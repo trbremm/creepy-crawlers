@@ -44,6 +44,7 @@ DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 22
 CLAWC, CLAWF, CLAWK = np.array([0, 0.5, 1.0]), np.array([1.0, 0.68, 0.05]), np.array([3.4, 1.05, 0.45])
 EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
 SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail', 'bump', 'listen', 'warm', 'climb', 'contour')
+EARD = float(E('EARD', '30'))   # distance over which a chirp fades to half. The first listen runs used 8 (too faint at 25-35 m: 3 of 3 learned to spin on the spot)
 PATCH, EARS = np.deg2rad([60.0, 0.0, -60.0]), np.deg2rad([90.0, -90.0])
 
 
@@ -135,7 +136,7 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
         d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
-        a = on / (1 + np.hypot(*d) / 8.0) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
+        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
     if s == 'flee':
         e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
         if d < 1.5: w['caught'] = True; return True
@@ -200,7 +201,7 @@ def main():
     skill, seed, gens, pop, K, H, steps, tag = E('SKILL', 'seek'), int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '6')), int(E('STEPS', '300')), E('TAG', '')
     sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 1300 + 17 * SKILLS.index(skill)); theta = brain.init(rng); n = brain.n; name = f'skill_{skill}_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:

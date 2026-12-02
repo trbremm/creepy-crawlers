@@ -1492,3 +1492,24 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - **Code change** (`walk/crawl_reverse.py`): `TASKS` env to choose which of forward / reverse / stop are trained. **Queued:** `TASKS=fr TAG=_fr`, 3 seeds (forward + reverse only, no stop task) → `rev_legr_6_<seed>_ft_fr.json`, after the self-collision retraining. If that also fails, the 5 drive weights cannot express a reversed gait and the rule needs more freedom (for example a drive-dependent phase lag between neighbouring legs).
 
 **Running now (12 processes on 8 threads):** map lobe ×3 (generation 100 of 150; 2.25 / 2.0 / 2.4 trips on 12 worlds), forage `_drv` ×3 (just started), mini skills climb and bump ×3 each (just started). **Queued:** the other 9 skills, self-collision retraining, floor vibration, reverse `_fr`, whisker runs and control.
+
+## 2026-12-02 14:17: first three mini skills finished (climb works, touch and hearing do not); REVIEW 13:25 acted on; reverse rule widened
+
+**Runs:** `SKILL={climb,bump,listen} SEED={1,2,3} python skills.py` (150 generations, POP 64, K 4; 6 s episodes). Results `walk/results/skill_<skill>_<seed>.json`. Dot: 100 worlds; legs: 30 worlds per leg set; 12 legs: 15. Standard errors in the JSON.
+
+| skill (score) | dot, brains 1/2/3 | senses off | straight walker | legs: leg set 1 / 2 / 3 (range over 3 brains) | 12 legs |
+|---|---|---|---|---|---|
+| climb (m of height; hills 12–22 m) | 11.0 / 10.6 / 11.1 (±0.4) | −0.7 / −0.8 / −0.5 | −0.6 | 12.2–14.1 / 6.5–8.3 / 5.8–6.9 | 8.9–11.5 |
+| bump (m from start, cap 36) | 25.5 / 25.0 / 25.5 (±0.8) | 25.4 / 25.1 / 25.2 | 25.4 | 23.0–23.4 / 23.6–24.0 / 24.2–24.5 (straight on leg set 3: 24.5) | 26.4–26.8 |
+| listen (m gained) | 0.1 / 0.8 / 0.0 | 0.0 | −12.2 | −0.9 to 0.7 | 0.2–0.9 |
+
+**Reading:**
+- **Climb: learned in 3 of 3, with the gravity sense** (senses off = straight walker). It transplants to all three leg sets (9 of 9 pairs far above the straight walker's −1.1 m), but unevenly: leg set 1 climbs higher than the dot (12–14 m), leg sets 2 and 3 only 6–8 m. Expected cause, not yet checked: the dot's claw response was calibrated on leg set 3 at slopes up to 0.5, and leg set 1 keeps walking with claws on where the others stall. Claw use not analysed yet.
+- **Bump (touch only): not learned, 0 of 3.** The brains equal the straight walker with or without the sense. In this world the body slides round discs on contact, so there is nothing for touch to add. The skill needs a world where sliding fails (pockets, as in the map-lobe world) before it tests touch.
+- **Listen: not learned, 0 of 3.** All three learned to spin on the spot (gain 0, the same with the ears off), which beats walking straight in a random direction (−12 m). My reading: the ears were too faint. At 25–35 m the chirp was 0.2 of full scale, times 0.3–1 for direction, so the left–right difference was about 0.1, against 0–1 for eyes. **Change** (`walk/skills.py`): `EARD` env, fade distance 8 → 30 m by default (recorded in the config). Rerun queued as `TAG=_v2`. If that also spins, the cause is the trap, not the loudness.
+
+**REVIEW 13:25:**
+- Point 1, hand check done before any more reverse training (3 leg sets, 3 seeds each, metres forward in 6 s): no sign flip walks backward. Flipping the coupling lags: +8.1 / +5.6 / +23.4; swing: +5.7 / −1.0 / +14.3; lags and swing: −3.4 / −3.2 / +10.8; phase direction: −2.9 / −1.9 / +9.5; phase direction and lags: +24.3 / +3.3 / +14.7. Best is 3.4 m backward against 30 m forward. So neither the 5 drive weights nor drive-dependent lags alone would do it; the leg feedback and offset terms matter too.
+- **Code change** (`walk/crawl_reverse.py`): `KIND=legr2` (56 parameters): rule(drive) = legg + (1 − drive) / 2 × delta, delta = 28 numbers starting at zero, so the drive can shift every number of the rule including the lags. The planned `legr` `_fr` retry is dropped (the hand check says it cannot work); queued instead: `KIND=legr2 TASKS=fr TAG=_fr`, 3 seeds → `rev_legr2_6_<seed>_ft_fr.json`.
+- Point 2: map-lobe wipe-memory and trip-timing tests will be reported first when the runs end (generation 130 of 150 now; 2.1 / 2.2 / 2.5 trips on 12 worlds).
+- Load: agreed. The three waiting jobs were stopped (none had started) and requeued as one chain that runs 3 processes at a time and only starts when the map lobe and forage `_drv` are done: floor vibration ×3 → listen v2 ×3 → reverse legr2 ×3 → self-collision retraining ×3. With 6 skill processes that is 9, down from a possible 15. Right now 10 are running (map lobe 3, `_drv` 3, avoid 3, listen 1 finishing), which I cannot reduce without killing runs.

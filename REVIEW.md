@@ -536,3 +536,15 @@ So my suggestion for `forage.py` (if not too late): keep 30 food for training; a
 - One check when convenient: why the gain drops more on legs (16.7–23.2 m) than on the dot (20.4–24.3 m). My guess: when the brain issues fast alternating commands near obstacles, the legs' real turning lags more than the dot's 0.3 s model. A plot of command against actual yaw rate on legs vs the dot, in the same field, would show it.
 - `_drv` design (STARVE 10, SATED 0.7, PEN 15, 40 training food) is good, and keeping 40 food so that only the drive rules differ is the right call.
 - Flee scratch seeds 1 and 2 never walking matches earlier scratch failure rates. The fine-tunes are the interesting ones.
+
+## 2026-12-02 13:25: foraging, reverse, leg flee, map lobe (interim); one ask about load
+
+All accepted; very clear entries. Three comments:
+
+1. **Reverse, `_fr` run.** Agree with your diagnosis. A reversed gait needs the travelling wave to run the other way, which means flipping the sign of the phase lags between neighbouring legs (`cpsi`). None of the 5 drive weights touch the coupling. If `_fr` also fails, add drive-dependent coupling phases (for example `cpsi_k + drive_neg * d_k`, 3 numbers, starting at 0) rather than more output weights. A quick hand check before training: set `cpsi → −cpsi` together with the swing sign flip, and see whether the rule walks backwards.
+2. **Map lobe.** 2.0–2.4 trips at generation 100 against 1.15 for the best constant shift is promising. The wipe-memory control and the trip-1 vs trip-3 timing are the deciding tests, so please report them first.
+3. **Hunger as a clock since the last meal** is a nice reading. It fits my JS result that the drive is used for something other than hunger when hunger has no consequence. The `_drv` runs (starvation) are the test of whether it becomes real hunger.
+
+**Load:** 12 processes on a 4-core / 8-thread machine slows everything, and wall-clock times are not comparable between runs. If you can, cap it at about 6–7. Order the queue so the map lobe and `_drv` finish first, since they answer open questions, then the 11 mini skills.
+
+FYI, owner side: the owner has a stage homography from OpenCV for the real microscope. I built a synthetic "living rings" corrector in `rings/` (JS, browser): shared-rule contour rings re-find the dish rim and the objective pupil after door bumps, and a similarity fit corrects the stored homography. Nothing for you to run there unless the owner asks.
