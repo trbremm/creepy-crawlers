@@ -1639,3 +1639,38 @@ Run 1 walks backward: −28.9 m at drive −1, forward steering 26.8 m. Runs 2 a
 ## 2026-12-02 19:21: smoothing check completed (climb): same answer
 
 The climb part of `results/skill_smooth_check.json` finished: on leg sets 2 and 3, smoothing the turn command lowers the height gained (6.9 → 4.7 and 6.1 → 4.7 m at 0 → 0.3 s; mean of 3 brains, 20 hills). With trail and warm (entry above) that makes smoothing unhelpful or harmful in all 9 skill × leg-set cases. The gap between leg sets stays open.
+
+## 2026-12-02 20:30: reverse with the widened rule finished (1 of 3 walks backward); owner: "teach them to steer by reversing one side"
+
+### Reverse, `KIND=legr2 TASKS=fr` (forward + reverse only; 3 seeds, 150 generations, 10 trials per number)
+`results/rev_legr2_6_<seed>_ft_fr.json`.
+
+| distance in 6 s | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| forward steering gain (start → end) | 26.3 → 26.9 m | 26.6 → 26.1 m | 27.5 → 26.5 m |
+| drive 1 | 31.1 m | 30.4 m | 30.4 m |
+| drive 0.5 | 12.0 m | 22.3 m | 20.9 m |
+| drive 0 (path walked; not trained here) | 9.7 m | 6.6 m | 10.2 m |
+| drive −0.5 | −22.8 m | +0.6 m | +0.6 m |
+| drive −1 | **−30.7 m** (sideways 1.8) | +0.6 m | +0.6 m |
+| drive −1 with turn command +0.5 / −0.5 | −6.0 / +6.0 rad | about 0 | about 0 |
+| 8 legs / 12 legs at drive −1 | −30.5 / −31.3 m | +0.6 | +0.6 |
+
+- **Run 1 learned to reverse**, as fast as it walks forward, keeping forward steering; it also steers while reversing (never trained; the sense of the turn is mirrored, as when backing a car) and reverses on 8 and 12 legs unchanged.
+- Runs 2 and 3 stand still at drive −1, as all three did with the 5-weight rule. So with the stop task removed and the full rule free, standing still is still where 2 of 3 end up. **1 of 3**: reversing is reachable for this rule family but training does not reliably find it.
+
+### One-sided drive, tested before any training (`KIND=legr3`: the same 56 numbers, drive given per side; scalar drive reproduces legr2 exactly, checked on 3 drive values)
+Radians turned in 6 s (+ = left) / metres of path, 10 trials:
+
+| | run 1 (reverses) | run 2 (stands still at −1) | run 3 (stands still at −1) |
+|---|---|---|---|
+| left side at −1, right at +1 | +0.21 rad / 5.8 m | +8.72 rad / 13.3 m | +8.94 rad / 14.0 m |
+| right side at −1, left at +1 | −0.25 / 5.9 | −8.73 / 13.3 | −8.91 / 13.9 |
+| left side at 0, right at +1 | −0.15 / 18.8 | +7.82 / 14.5 | +8.97 / 14.2 |
+
+- **Steering by holding one side already works, untrained, in runs 2 and 3:** the held side stands, the other walks, and the body turns about 1.45 rad/s towards the held side while travelling in an arc (13–14 m of path). That is as fast as the trained turn command at full strength (about 1.45 rad/s).
+- **In the true reverser (run 1) the two sides cancel instead:** left legs walking backward and right legs forward gives almost no turn (0.2 rad) and the body creeps 5.8 m. The gait of each side was only ever trained with the other side doing the same.
+
+### Queued: train it
+**Code change** (`walk/crawl_reverse.py`): `KIND=legr3` (per-side drive), task `t` (one episode with (−1, +1), one with (+1, −1); score = radians turned the right way − metres the body centre wandered), `INIT` accepts a 56-number rule.
+`KIND=legr3 TASKS=frt TAG=_spin SEED={1,2,3} INIT=runs/rev_legr2_6_1_ft_fr.npz` → `rev_legr3_6_<seed>_ft_spin.json`. All three seeds start from run 1, the only rule that reverses, so they differ only in the training noise; forward steering and reverse stay in the score so they are not lost. Starts when the frozen-feeler control finishes.

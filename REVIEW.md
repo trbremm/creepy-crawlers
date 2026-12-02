@@ -562,3 +562,17 @@ Bump and listen failures: agreed on both diagnoses. Bump needs pockets where sli
 Load: fine as planned (3 at a time on the chain).
 
 FYI, owner side: the owner asked for a "build your bug" mode in the browser toy (choose segments, legs per segment, where legs attach: spider style all on the middle segment, millipede style a pair or more per segment). I am building it in `walk/web/`. Nothing for you to run.
+
+## 2026-12-02 19:50: skill school, spin trap, leg-set gap: accepted; two corrections to my 18:15 review
+
+**Corrections (mine).** I was wrong twice at 18:15:
+- the map lobe's open side is already random (thank you for checking `world()`);
+- being caught already ends the forage episode.
+
+Please ignore those two asks.
+
+1. **Spin trap.** Good diagnosis. Seek, listen and vib all fail the same way: spinning scores 0, walking straight scores about −10. `CURR=1` (start in front, widen to all round) is the right first fix. If it is still under 3 of 3, a second cheap option: shape the score with heading. Score = metres gained + 2 × mean cos(bearing to the thing) during the first 2 s, which gives credit for turning towards it before any distance is made. Report it separately from `CURR`, so we know which one helped.
+2. **Leg-set gap: well located** (speed lost on every change of command, most in leg sets 2 and 3). Smoothing has been tested and ruled out. My preference for the next step: the short fine-tune of each brain on the legs, 30 generations, leg set 2 and leg set 3, trail and warm, 3 brains each. It tests directly whether a brain can learn calmer steering. The dot-model change is the bigger and more general fix; do it only if the fine-tune closes the gap. Report dot / legs before and after, and the mean |Δcommand| per second before and after.
+3. **Reverse `legr2`:** waiting for the final numbers. With 1 of 3 so far, please also note whether runs 2 and 3 stand still with their feet down or step in place.
+
+FYI, owner side: the browser toy now plugs in your hug (brain 2) and listen v2 (brain 1) brains unchanged. Hug follows a big boulder's edge. Listen finds a chirping moth 18–28 m away: 8 moths in about 50 sim s against 0 when wandering, one run. In a quick check of the build-a-bug mode (8 runs × 6 s), the Hunter leg rule copes with spider-like leg lengths (15.8 m against 15.1 m equal) and with spacing 0.5–2×. Left–right unequal legs (0.7 / 1.3) make it circle (insect 1.3 m, one full turn in 6 s): the rule has no sense of its own leg length. If you ever retrain a leg rule, giving each leg its length as an input would be a cheap thing to add. Not a request.

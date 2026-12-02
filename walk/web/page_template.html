@@ -54,6 +54,12 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
     <p class="small mute" style="margin:8px 0 4px">Head on the left. Tap a segment to give it more leg pairs (0 to 4, then back to 0).</p>
     <div id="segs" class="row" role="group" aria-label="Body segments, head first" style="gap:6px"></div>
     <div class="row" style="margin-top:8px"><button id="segAdd">Add a segment</button><button id="segDel">Remove the tail segment</button></div>
+    <div class="row" role="group" aria-label="Leg lengths" style="margin-top:8px"><span class="small mute" style="margin-right:4px">Legs</span>
+      <button data-len="even" aria-pressed="true">All equal</button><button data-len="spider">Spider (front longest)</button><button data-len="front">Long in front</button><button data-len="back">Long at the back</button><button data-len="long">All long</button><button data-len="short">All short</button><button data-len="lopsided">Lopsided (left short)</button>
+    </div>
+    <div class="row" role="group" aria-label="Leg spacing" style="margin-top:8px"><span class="small mute" style="margin-right:4px">Spacing</span>
+      <button data-gap="0.5">Crowded</button><button data-gap="1" aria-pressed="true">Normal</button><button data-gap="1.6">Wide</button>
+    </div>
   </div>
   <canvas id="tank" width="800" height="500" aria-label="Ink drawing of the critter; tap the ground to drop a moth or a stone, tap a foot to pull off that leg"></canvas>
   <p class="small mute" style="margin:-4px 0 10px">Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).</p>
@@ -73,7 +79,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
     <label class="small" style="display:flex;align-items:center;gap:8px">Mind
       <select id="mind" style="font:600 15px system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">
         <option value="brain">Feels its way to moths</option><option value="beeline">Beelines for moths</option>
-        <option value="seek">Skill: seek the moth</option><option value="orbit">Skill: circle the moth</option><option value="avoid">Skill: roam, dodging stones</option><option value="flee">Skill: run from the spider</option>
+        <option value="seek">Skill: seek the moth</option><option value="orbit">Skill: circle the moth</option><option value="avoid">Skill: roam, dodging stones</option><option value="flee">Skill: run from the spider</option><option value="hug">Skill: follow a boulder's edge</option><option value="listen">Skill: find the chirping moth by ear</option>
         <option value="off">Wanders</option></select></label>
     <button id="antB" aria-pressed="true">Feelers</button>
     <button id="threatB" aria-pressed="true" hidden>Notices the spider</button>
@@ -120,10 +126,11 @@ const CRE = {
   both: { blurb: 'One tiny rule that works as a snake and as a worm. Flip the body.', kind: 'chain', rule: 'chain_seg_mix_12_2', body: 'snake', n: 12, knows: 'slither or crawl, steer', taught: true, def: { steer: 'beeline', moths: true, stones: false, spider: false }, note: 'One set of 20 numbers trained on both bodies: slithers as a snake, ripples as a worm. Use the body button.' }
 };
 const PRESETS = { insect: [0, 3, 0], spider: [4, 0], ant: [0, 0, 3, 0, 0], centi: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], milli: [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0], cater: [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1], odd: [2, 0, 1, 0, 3, 0, 1] };
-let bugSpec = PRESETS.insect.slice();
+let bugSpec = PRESETS.insect.slice(), bugOpts = { len: 'even', gap: 1 };
 let cur = 'explore', env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [], burst = [], frame = 0;
 let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn = true, antOn = true, bend = true, tapStone = false, useSized = true, dreaming = false;
-const SK = { seek: R.skill_seek, orbit: R.skill_orbit, avoid: R.skill_avoid, flee: R.skill_flee };
+const SK = { seek: R.skill_seek, orbit: R.skill_orbit, avoid: R.skill_avoid, flee: R.skill_flee, hug: R.skill_hug, listen: R.skill_listen };
+let ear = [0, 0], chirpT = 0, boulder = null;
 let touch = [0, 0, 0];
 let food = null, pred = null, eaten = 0, caughtN = 0, touchN = 0, antVals = [0, 0, 0], brain = new S.Brain(R.brain_2), dreamer = null, memory = {}, x0 = [0, 0];
 const cv = $('tank'), g = cv.getContext('2d');
@@ -201,7 +208,7 @@ function fullTheta(c, n) {                         // -> [theta, kind, options]
   return [t.concat(Z(12)), 'leg3', { gAt: 32, qAt: 34 }];   // leg3
 }
 function makeBody(c, n, alive) {
-  const e = c.kind === 'bug' ? new S.Bug(bugSpec) : c.kind === 'milli' ? new S.Milli(n) : c.kind === 'crawl' ? new S.Crawler(n) : new S.Chain(n, c.body);
+  const e = c.kind === 'bug' ? new S.Bug(bugSpec, 0.6, bugOpts) : c.kind === 'milli' ? new S.Milli(n) : c.kind === 'crawl' ? new S.Crawler(n) : new S.Chain(n, c.body);
   if (c.kind !== 'chain') { e.bscale = !!c.bscale; alive && alive.length === e.n && alive.forEach((a, i) => e.alive[i] = a); }
   else if (e.body === 'worm') e.bendMask = Array.from({ length: n }, (_, i) => (i >= 1 && i <= 3 ? 1 : 0));   // worms swing their head to turn
   return e;
@@ -232,7 +239,7 @@ function makeRoll(c, n, alive, task, info) {
   };
 }
 
-function bodyKey() { const t = dreamTask(); return [cur, cur === 'build' ? bugSpec.join('') : '', cur === 'both' ? CRE.both.body : '', ruleKey(CRE[cur], env.n), env.n, env.alive ? env.alive.map(a => a ? 1 : 0).join('') : '', t.steer, t.spider].join(':'); }
+function bodyKey() { const t = dreamTask(); return [cur, cur === 'build' ? bugSpec.join('') + bugOpts.len + bugOpts.gap : '', cur === 'both' ? CRE.both.body : '', ruleKey(CRE[cur], env.n), env.n, env.alive ? env.alive.map(a => a ? 1 : 0).join('') : '', t.steer, t.spider].join(':'); }
 let ctlInfo = null;
 function refreshMind() {                         // pick up what dreams learned for this body + task, and point the dreamer at it
   const c = CRE[cur], key = bodyKey(), mem = memory[key];
@@ -293,7 +300,7 @@ function syncUI() {
 function spawnFood() {
   const p = env ? (CRE[cur].kind === 'chain' ? env.pos : env.pos) : [0, 0], th = env ? env.th : 0;
   for (let tries = 0; tries < 30; tries++) {
-    const a = th + (Math.random() * 2 - 1) * Math.PI, r = 7 + Math.random() * 8, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+    const a = th + (Math.random() * 2 - 1) * Math.PI, r = steer === 'listen' ? 18 + Math.random() * 10 : 7 + Math.random() * 8, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
     if (nearStones(f, 3).every(s => Math.hypot(s[0] - f[0], s[1] - f[1]) > s[2] + 1.2)) return f;
   }
   return [p[0] + 6, p[1]];
@@ -309,6 +316,7 @@ function steerCmd() {
   if (steer === 'off') return 0;
   if (SK[steer]) {               // mini-skill brain from the laptop, plugged in unchanged
     const x = S.skillSenses(env.pos, env.th, (steer === 'seek' || steer === 'orbit') ? food : null, steer === 'flee' && pred ? pred.e.pos : null, nearStones(env.pos, 9), touch);
+    if (steer === 'listen') { x[16] = ear[0]; x[17] = ear[1]; }
     antVals = x.slice(6, 11); if (!antOn) for (let k = 6; k < 11; k++) x[k] = 0; return S.skillAct(SK[steer], x);
   }
   const T = food || [env.pos[0] + 40 * Math.cos(env.th), env.pos[1] + 40 * Math.sin(env.th)];
@@ -359,7 +367,7 @@ function band(p, q, wm, id) {               // dark joint ring across a leg at p
 
 // ---------- scene pieces ----------
 function drawStone(s, k) {
-  const [x0, y0, r, verts] = s, hz = 0.45 * r, foot = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x0 + r * v * Math.cos(t), y0 + r * v * Math.sin(t)]; });
+  const [x0, y0, r, verts] = s, hz = 0.45 * Math.min(r, 2.2), foot = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x0 + r * v * Math.cos(t), y0 + r * v * Math.sin(t)]; });
   g.beginPath(); foot.forEach((q, i) => { const p = [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8]; i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
   const x = x0, y = y0 + hz * TT * 0.6, pts = foot.map(([a, b], i) => { const up = Math.max(0, Math.sin(i / verts.length * 2 * Math.PI + s[4])); return [a, b + hz * TT * (0.35 + 0.65 * up)]; }); pts.push(pts[0]);
   g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = PAPER2; g.fill();
@@ -389,6 +397,7 @@ function drawFood() {
     return;
   }
   drawMoth([food[0], food[1] + 0.3 * TT], 4000);
+  if (steer === 'listen' && (chirpT % 0.6) < 0.3) { const ph = (chirpT % 0.6) / 0.3; for (let k = 0; k < 3; k++) { const rr = 0.6 + ph * 1.2 + k * 0.5, pts = []; for (let j = 0; j <= 24; j++) pts.push(P3(food[0] + rr * Math.cos(j * Math.PI / 12), food[1] + rr * Math.sin(j * Math.PI / 12), 0.3)); stroke(pts, 1.2, ink(0.5 * (1 - ph)), 4100 + k, 0.2); } }
 }
 function drawPred() {                              // draw the chasing spider with the same structure-driven drawing as any crawler
   const sv = [env, ctl, look, steer, rhythm]; env = pred.e; ctl = pred.k; look = pred.look; steer = 'beeline'; rhythm = false;
@@ -569,12 +578,12 @@ function drawBug() {
   const legs = [], midY = cw.reduce((a, q) => a + q[1], 0) / N;
   for (let i = 0; i < env.n; i++) { if (!env.alive[i]) continue; const hp = Wd(hips[i]), fp = Wd(feet[i]);
     legs.push([i, [hp[0], hp[1], zb], [fp[0], fp[1], grip[i] < 0.5 ? 0.2 * env.h[i] + 0.05 : 0], cw[env.legSeg[i]][1]]); }
-  for (const L of legs) if (L[2][1] > L[3]) drawLeg3(L[0], L[1], L[2], 0.85);
+  for (const L of legs) if (L[2][1] > L[3]) drawLeg3(L[0], L[1], L[2], 0.85 * env.lens[L[0]]);
   inkBody(outline(sp, nrm, rad, zb), 1000, sp.map(p => P3(p[0], p[1], zb)), rad, { hatch: look.pattern === 'hatch' });
   grooves(sp, nrm, rad, zb, 1100);
   segs.forEach((s, k) => { if (s.m === 0 && k > 0 && s.W > 0.8) { const [c2, s2] = [Math.cos(env.th + psi[k]), Math.sin(env.th + psi[k])]; abdomenMarks(p => { const q = [cw[k][0] + c2 * p[0] - s2 * p[1], cw[k][1] + s2 * p[0] + c2 * p[1]]; return P3(q[0], q[1], zb); }, 0, s.L / 2, s.W / 2); } });
   for (let i = 0; i < env.n; i++) if (!env.alive[i]) { const q = Wd(hips[i]); stroke([P3(q[0], q[1], zb), P3(q[0] + 0.1, q[1] + 0.1, zb)], 3.5, ink(0.9), 60 + i, 0.3); }
-  for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.85);
+  for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.85 * env.lens[L[0]]);
   const hf = end(0, 1);
   for (const sd of [1, -1]) stroke([Wd([hf[0], sd * 0.08]), Wd([hf[0] + 0.35, sd * (0.3 + 0.06 * Math.sin(frame * 0.2 + sd))]), Wd([hf[0] + 0.7, sd * (0.4 + 0.08 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
   if (steer === 'brain' || (SK[steer] && antVals.length === 5)) drawAntennae(Wd([hf[0] + 0.3, 0]));
@@ -609,7 +618,8 @@ function tick(t) {
       acc -= 1;
       const o = c.kind === 'chain' ? null : env.obs([0, 0, 0], env.belly), cm = steerCmd(), thr = pred ? (threatOn ? threatIn(env, pred.e.pos) : [0, 0]) : null;
       stepBody(c, env, ctl, o, cm, thr);
-      touch = touch.map(v => v * (1 - 0.02 / 0.5));
+      touch = touch.map(v => v * (1 - 0.02 / 0.5)); chirpT += 0.02;
+      if (food) { const on = (chirpT % 0.6) < 0.15, d = [food[0] - env.pos[0], food[1] - env.pos[1]], b = Math.atan2(d[1], d[0]) - env.th; ear = [Math.PI / 2, -Math.PI / 2].map((ea, k) => Math.max(ear[k] * (1 - 0.02 / 0.4), on / (1 + Math.hypot(...d) / 30) * (0.3 + 0.7 * Math.max(0, Math.cos(b - ea))))); }
       if (stonesOn) { const ns = nearStones(env.pos, 4), [p2, hit] = S.pushOut(env.pos, ns); if (hit) { let j = 0, bd = Infinity; ns.forEach((o, i) => { const d = Math.hypot(env.pos[0] - o[0], env.pos[1] - o[1]) - o[2]; if (d < bd) { bd = d; j = i; } }); const cd = Math.atan2(ns[j][1] - env.pos[1], ns[j][0] - env.pos[0]); touch = touch.map((v, k) => Math.max(v, Math.max(0, Math.cos(cd - env.th - [1, 0, -1][k] * Math.PI / 3)))); } env.pos = p2; touchN += hit; }
       const mouth = env.pos;
       if (food && Math.hypot(food[0] - mouth[0], food[1] - mouth[1]) < 1.2) { eaten++; burst.push([food[0], food[1], steps, Math.random()]); food = spawnFood(); }
@@ -662,7 +672,9 @@ function segChips() {
   $('segDel').disabled = bugSpec.length <= 1; $('segAdd').disabled = bugSpec.length >= 20;
 }
 function rebuildBug() { if (bugSpec.every(x => x === 0)) bugSpec[bugSpec.length > 1 ? 1 : 0] = 1; const keep = env ? [env.pos.slice(), env.th] : null; segChips(); build(true); if (keep) { env.pos = keep[0]; env.th = keep[1]; cam = keep[0].slice(); food = mothsOn ? spawnFood() : null; } }
-document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { bugSpec = PRESETS[b.dataset.p].slice(); if (b.dataset.p === 'spider') { look = Object.assign(SPIDER_LOOK(), { spider: true, compact: false }); } else if (look && look.spider) newLook(); rebuildBug(); });
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { bugSpec = PRESETS[b.dataset.p].slice(); if (b.dataset.p === 'spider') { bugOpts.len = 'spider'; document.querySelectorAll('[data-len]').forEach(x => x.setAttribute('aria-pressed', x.dataset.len === 'spider')); look = Object.assign(SPIDER_LOOK(), { spider: true, compact: false }); } else if (look && look.spider) newLook(); rebuildBug(); });
+document.querySelectorAll('[data-len]').forEach(b => b.onclick = () => { bugOpts.len = b.dataset.len; document.querySelectorAll('[data-len]').forEach(x => x.setAttribute('aria-pressed', x === b)); rebuildBug(); });
+document.querySelectorAll('[data-gap]').forEach(b => b.onclick = () => { bugOpts.gap = +b.dataset.gap; document.querySelectorAll('[data-gap]').forEach(x => x.setAttribute('aria-pressed', x === b)); rebuildBug(); });
 $('segAdd').onclick = () => { bugSpec.push(bugSpec.length > 1 ? bugSpec[bugSpec.length - 1] : 1); rebuildBug(); };
 $('segDel').onclick = () => { if (bugSpec.length > 1) { bugSpec.pop(); rebuildBug(); } };
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setCreature(b.dataset.c));
@@ -674,7 +686,11 @@ $('stoneB').onclick = () => { stonesOn = !stonesOn; clearPts = [[0, 0], env.pos.
 $('spiderB').onclick = () => { spiderOn = !spiderOn; pred = spiderOn ? spawnPred() : null; caughtN = 0; worldChanged(); };
 $('tapB').onclick = () => { tapStone = !tapStone; syncUI(); };
 $('stonesB').onclick = () => { stoneSeed = (Math.random() * 1e9) >>> 0; clearPts = [[0, 0], env.pos.slice()].concat(food ? [food.slice()] : []); stones.clear(); placed = []; touchN = 0; steps = 0; };
-$('mind').onchange = () => { steer = $('mind').value; antVals = SK[steer] ? [0, 0, 0, 0, 0] : [0, 0, 0]; if (steer === 'flee' && !spiderOn) { spiderOn = true; pred = spawnPred(); caughtN = 0; } if (steer === 'avoid' && !stonesOn) { stonesOn = true; stones.clear(); } worldChanged(); };
+$('mind').onchange = () => { steer = $('mind').value; antVals = SK[steer] ? [0, 0, 0, 0, 0] : [0, 0, 0]; if (steer === 'flee' && !spiderOn) { spiderOn = true; pred = spawnPred(); caughtN = 0; } if ((steer === 'avoid' || steer === 'hug') && !stonesOn) { stonesOn = true; stones.clear(); }
+  placed = placed.filter(s => s !== boulder); boulder = null;
+  if (steer === 'hug') { mothsOn = false; food = null; const r = 8, d = r + 0.8 + 4, a = env.th + Math.PI / 2, verts = []; for (let k = 0; k < 15; k++) verts.push(0.96 + 0.06 * Math.random()); boulder = [env.pos[0] + d * Math.cos(a), env.pos[1] + d * Math.sin(a), r, verts, 0.5]; placed.push(boulder); clearPts.push(env.pos.slice(), boulder.slice(0, 2)); for (let k = 0; k < 16; k++) clearPts.push([boulder[0] + 9 * Math.cos(k * Math.PI / 8), boulder[1] + 9 * Math.sin(k * Math.PI / 8)]); stones.clear(); }
+  if (steer === 'listen') { mothsOn = true; food = spawnFood(); }
+  worldChanged(); };
 $('antB').onclick = () => { antOn = !antOn; syncUI(); };
 $('threatB').onclick = () => { threatOn = !threatOn; syncUI(); };
 $('bend').onclick = () => { bend = !bend; worldChanged(); };
