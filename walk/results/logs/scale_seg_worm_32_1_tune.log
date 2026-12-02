@@ -1,0 +1,18 @@
+{"body": "worm", "N": 32, "seed": 1, "mode": "tune", "ref": "runs/chain_seg_worm_12_1.npz", "gens": 150, "pop": 64, "steps": 300, "sigma": 0.1, "lr": 0.05, "fitm": "min"}
+gen    0    1.41 body lengths  train time     0s
+gen   10    2.41 body lengths  train time   113s
+gen   20    2.31 body lengths  train time   227s
+gen   30    2.45 body lengths  train time   340s
+gen   40    2.48 body lengths  train time   453s
+gen   50    2.47 body lengths  train time   564s
+gen   60    2.56 body lengths  train time   675s
+gen   70    2.51 body lengths  train time   788s
+gen   80    2.51 body lengths  train time   899s
+gen   90    2.59 body lengths  train time  1011s
+gen  100    2.60 body lengths  train time  1124s
+gen  110    2.58 body lengths  train time  1235s
+gen  120    2.59 body lengths  train time  1346s
+gen  130    2.59 body lengths  train time  1458s
+gen  140    2.69 body lengths  train time  1570s
+gen  150    2.65 body lengths  train time  1682s
+--- scale_seg_worm_32_1_tune: 2.72 body lengths, lag 0.024, lock 1.00, 11.2 s per generation

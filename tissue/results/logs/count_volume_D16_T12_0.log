@@ -1,0 +1,19 @@
+{"model": "volume", "D": 16, "T": 12, "seed": 0, "steps": 5000, "bs": 16, "lr": 0.003, "dev": "cuda", "jitter": 1, "jit_f": 0.2, "jit_o": 0.01, "fast": 1, "synth": 0, "scale": 100.0, "eval_every": 500, "tag": "", "nparams": 598, "cnn_depth": null, "cnn_width": null, "n_train": 4662, "n_val": 517, "n_test": 2722, "train_mean": [9.400900920311855, 4.155512658653751, 6.346632360098353, 0.3676533679149348, 3.403045905782278, 23.673745208712987]}
+HED round-trip check: max error 6.6e-07
+step    500  loss 0.1263  val total: MAE 14.69 rel 0.597 r 0.394  (baseline rel 0.546)  types rel 0.941 1.360 1.084 19.734 1.740  207s
+step   1000  loss 0.0916  val total: MAE 12.59 rel 0.511 r 0.427  (baseline rel 0.546)  types rel 0.909 1.989 0.989 9.764 1.753  416s
+step   1500  loss 0.0899  val total: MAE 12.90 rel 0.524 r 0.523  (baseline rel 0.546)  types rel 1.072 1.319 0.884 10.364 1.577  646s
+step   2000  loss 0.0868  val total: MAE 11.68 rel 0.475 r 0.578  (baseline rel 0.546)  types rel 0.956 1.145 0.839 12.288 1.472  874s
+step   2500  loss 0.0877  val total: MAE 10.22 rel 0.415 r 0.626  (baseline rel 0.546)  types rel 0.943 1.023 0.896 6.071 1.396  1101s
+step   3000  loss 0.0867  val total: MAE 11.34 rel 0.461 r 0.620  (baseline rel 0.546)  types rel 0.949 1.023 0.822 3.388 1.523  1290s
+step   3500  loss 0.0847  val total: MAE 9.94 rel 0.404 r 0.629  (baseline rel 0.546)  types rel 0.943 1.090 0.852 3.421 1.572  1421s
+step   4000  loss 0.0840  val total: MAE 9.66 rel 0.392 r 0.648  (baseline rel 0.546)  types rel 0.959 1.109 0.867 2.639 1.642  1552s
+step   4500  loss 0.0836  val total: MAE 9.71 rel 0.394 r 0.642  (baseline rel 0.546)  types rel 0.935 1.144 0.847 3.065 1.608  1684s
+step   5000  loss 0.0841  val total: MAE 9.62 rel 0.391 r 0.650  (baseline rel 0.546)  types rel 0.942 1.141 0.856 2.668 1.604  1815s
+--- test (2722 tiles), 598 weights, 1815s; saved count_volume_D16_T12_0
+neoplastic    mean  10.46  MAE   9.60 rel 0.918 r 0.397   |  train-mean baseline: MAE  11.17 rel 1.068
+inflammatory  mean   3.98  MAE   4.60 rel 1.156 r 0.537   |  train-mean baseline: MAE   5.36 rel 1.349
+connective    mean   6.41  MAE   5.69 rel 0.888 r 0.238   |  train-mean baseline: MAE   5.74 rel 0.896
+dead          mean   0.39  MAE   0.84 rel 2.175 r -0.028   |  train-mean baseline: MAE   0.73 rel 1.879
+epithelial    mean   3.25  MAE   5.44 rel 1.672 r 0.160   |  train-mean baseline: MAE   5.44 rel 1.670
+total         mean  24.49  MAE   9.81 rel 0.400 r 0.646   |  train-mean baseline: MAE  13.88 rel 0.567

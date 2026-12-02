@@ -1,0 +1,5 @@
+== controls, rep 0, part fresh, checkpoints [600, 2000, 5000]; seeds {'still': [0, 10, 20], 'osc': [1, 11, 21], 'ship': [2, 12, 22]}; % wrong on active cells
+  fresh 4 layers alone|all         D= 4 trained=  121 | mixed at 600: 6.87, 2000: 4.97, 5000: 4.73 | at 5000: still 0.20 osc 7.42 ship 17.37 soup 34.49 |   816s
+  fresh 8 layers alone|all         D= 8 trained=  241 | mixed at 600: 5.68, 2000: 0.42, 5000: 0.23 | at 5000: still 0.00 osc 0.00 ship 1.05 soup 19.89 |  1403s
+  fresh 16 layers alone|all        D=16 trained=  481 | mixed at 600: 2.76, 2000: 0.05, 5000: 0.00 | at 5000: still 0.00 osc 0.00 ship 0.00 soup 23.57 |  1900s
+wrote results/controls_fresh_rep0.json (1900s)

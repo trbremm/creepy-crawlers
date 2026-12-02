@@ -1,0 +1,103 @@
+== rep 1; all numbers below are % wrong on ACTIVE cells
+   baselines  all dead: still  23.02 osc  22.88 ship  25.49 mixed  23.46 soup  29.36
+            copy input: still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.00
+== parents
+still  still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.00
+osc    still  20.80 osc   0.00 ship  20.43 mixed  14.45 soup  42.03
+ship   still   6.04 osc   6.53 ship   0.01 mixed   4.86 soup  33.55
+mixed  still   0.00 osc   0.03 ship   2.33 mixed   0.30 soup  29.67
+soup   still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup   0.00
+== sanity checks
+  each family parent best on its own family (vs the other two family parents): {'still': True, 'osc': True, 'ship': True}
+  volume + itself side by side vs volume: max change 0.000 points (expect 0)
+  all layers off: still  23.02 osc  22.88 ship  25.49 mixed  23.46 soup  29.36 (all-dead baseline)
+== layer roles in the mixed volume (rise in % wrong when the layer is off: still osc ship)
+  layer  1   0.00   0.16  -0.01
+  layer  2   0.00   0.52   0.27
+  layer  3   2.03   3.31   4.04
+  layer  4   0.00   4.04   4.08
+  layer  5   1.85   3.11   3.84
+  layer  6   2.64   6.96   9.46
+  layer  7   2.58   8.29  10.08
+  layer  8   0.75   7.01   7.77
+  layer  9  16.45  15.88  17.36
+  layer 10   1.45   9.22  11.65
+  layer 11   2.82  13.44  13.34
+  layer 12   0.93  12.69  12.53
+  layer 13   3.83  11.42  13.17
+  layer 14   0.00   1.16   2.39
+  layer 15   0.00   0.50   1.97
+  layer 16   0.00   0.91   1.19
+  clusters by depth: AABBBCCBDCCCCAAA | runs per cluster {0: 2, 1: 2, 2: 2, 3: 1} | total 7 vs 12.2 for random order
+== deleting one cluster from the mixed volume (control: same number of random layers, median of 10)
+  A (layers [1, 2, 14, 15, 16])
+     cluster off: still   0.34 osc   3.15 ship   6.34 mixed   1.82 soup  32.07
+     random off:  still   9.55 osc  14.73 ship  20.25 mixed  12.47 soup  35.19
+  B (layers [3, 4, 5, 8])
+     cluster off: still   2.84 osc  10.48 ship  15.08 mixed   6.75 soup  35.96
+     random off:  still  17.77 osc  21.20 ship  24.97 mixed  20.31 soup  36.71
+  C (layers [6, 7, 10, 11, 12, 13])
+     cluster off: still  22.23 osc  22.88 ship  25.49 mixed  23.00 soup  29.84
+     random off:  still  14.47 osc  22.66 ship  25.50 mixed  18.03 soup  32.02
+  D (layers [9])
+     cluster off: still  16.45 osc  15.92 ship  19.69 mixed  16.89 soup  27.88
+     random off:  still   1.74 osc   5.17 ship   9.08 mixed   4.21 soup  30.79
+== single parents healed on mixed scenes (controls)
+  still  healed still   0.00 osc  19.68 ship  24.57 mixed   9.25 soup  33.40
+  osc    healed still   8.35 osc   2.87 ship  21.80 mixed   8.85 soup  38.72
+  ship   healed still   0.59 osc   2.83 ship   1.00 mixed   1.21 soup  27.99
+== overlay: B placed k layers above A (k=0 full superposition, k=16 side by side)
+  still+osc @ 0  raw: still  56.60 osc  58.37 ship  60.07 mixed  57.20 soup  59.60
+                 heal: still   8.29 osc  20.46 ship  27.52 mixed  14.08 soup  41.21
+  still+osc @ 2  raw: still   9.28 osc  20.83 ship  23.69 mixed  14.42 soup  35.81
+                 heal: still   4.11 osc  15.07 ship  23.32 mixed   9.82 soup  34.99
+  still+osc @ 4  raw: still  14.23 osc  23.24 ship  26.42 mixed  17.76 soup  39.34
+                 heal: still   1.85 osc  16.40 ship  23.66 mixed   9.01 soup  35.73
+  still+osc @ 8  raw: still   3.00 osc  16.60 ship  23.23 mixed  10.09 soup  35.18
+                 heal: still   0.45 osc  11.40 ship  21.55 mixed   6.89 soup  35.11
+  still+osc @12  raw: still   0.35 osc  19.29 ship  24.23 mixed   9.36 soup  34.80
+                 heal: still   2.77 osc   7.79 ship  21.45 mixed   6.84 soup  36.28
+  still+osc @16  raw: still   0.00 osc  19.68 ship  24.19 mixed   9.19 soup  33.65
+                 heal: still   1.86 osc   6.00 ship  19.75 mixed   6.03 soup  36.78
+  still+ship @ 0  raw: still  19.03 osc  34.71 ship  36.66 mixed  26.76 soup  44.25
+                 heal: still   2.26 osc  21.45 ship  26.21 mixed  11.28 soup  37.62
+  still+ship @ 2  raw: still  23.02 osc  23.27 ship  28.59 mixed  23.71 soup  37.47
+                 heal: still   2.85 osc  18.15 ship  24.06 mixed   9.96 soup  39.55
+  still+ship @ 4  raw: still  10.07 osc  26.65 ship  24.36 mixed  17.04 soup  36.44
+                 heal: still   0.95 osc  20.29 ship  21.47 mixed   9.35 soup  36.91
+  still+ship @ 8  raw: still   0.82 osc  19.38 ship  20.26 mixed   9.17 soup  36.00
+                 heal: still   1.45 osc  13.16 ship  13.74 mixed   6.20 soup  36.87
+  still+ship @12  raw: still   0.00 osc  20.42 ship  23.12 mixed   9.22 soup  33.86
+                 heal: still   1.20 osc  11.25 ship  10.28 mixed   4.66 soup  35.39
+  still+ship @16  raw: still   0.00 osc  19.68 ship  24.47 mixed   9.26 soup  33.27
+                 heal: still   0.39 osc   3.71 ship   1.62 mixed   1.35 soup  30.59
+  osc+ship @ 0  raw: still  20.14 osc  26.55 ship  26.49 mixed  23.00 soup  35.16
+                 heal: still   5.08 osc  20.76 ship  25.22 mixed  12.51 soup  38.19
+  osc+ship @ 2  raw: still  29.83 osc  25.92 ship  27.78 mixed  28.57 soup  38.51
+                 heal: still  14.53 osc  19.37 ship  24.17 mixed  16.94 soup  45.06
+  osc+ship @ 4  raw: still  23.41 osc  22.71 ship  26.31 mixed  23.71 soup  37.22
+                 heal: still   9.71 osc  18.02 ship  22.14 mixed  13.52 soup  43.18
+  osc+ship @ 8  raw: still  16.00 osc  10.41 ship  17.82 mixed  13.83 soup  42.68
+                 heal: still   4.77 osc  10.00 ship  15.94 mixed   7.45 soup  40.63
+  osc+ship @12  raw: still  17.84 osc   3.57 ship  14.16 mixed  12.75 soup  39.92
+                 heal: still   4.03 osc   5.69 ship   9.40 mixed   5.08 soup  37.78
+  osc+ship @16  raw: still  11.41 osc   0.00 ship   6.83 mixed   7.16 soup  36.00
+                 heal: still   0.41 osc   0.82 ship   1.79 mixed   0.66 soup  31.57
+  still|osc|ship side by side  raw: still   0.00 osc  16.39 ship  20.54 mixed   7.66 soup  33.79
+                              heal: still   0.20 osc   0.29 ship   2.55 mixed   0.47 soup  30.71
+  still+osc+ship superposed    raw: still  19.46 osc  23.86 ship  27.43 mixed  21.69 soup  38.55
+                              heal: still   5.88 osc  21.55 ship  25.49 mixed  13.12 soup  39.47
+== cut and paste
+  still layers 1-4 -> osc, replace top 4:  raw still  11.69 osc   4.83 ship  23.04 mixed  11.81 soup  38.86
+                                              heal still   2.27 osc   8.38 ship  21.78 mixed   7.00 soup  36.96
+  still layers 1-4 -> osc, stack on top:  raw still  14.26 osc   1.61 ship  22.01 mixed  11.56 soup  40.15
+                                              heal still   3.59 osc   4.58 ship  20.80 mixed   6.67 soup  36.61
+  ship layers 1-4 -> osc, replace top 4:  raw still  13.35 osc   2.01 ship  14.80 mixed  10.36 soup  33.20
+                                              heal still   2.71 osc   4.37 ship  11.01 mixed   4.40 soup  27.07
+  ship layers 1-4 -> osc, stack on top:  raw still  14.28 osc   0.02 ship  13.82 mixed  10.12 soup  34.47
+                                              heal still   1.33 osc   1.07 ship   8.04 mixed   2.54 soup  26.89
+  osc layers 7-10 -> still, replace top 4:  raw still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.04
+                                              heal still   1.22 osc  19.01 ship  24.00 mixed   9.95 soup  33.06
+  osc layers 7-10 -> still, stack on top:  raw still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.00
+                                              heal still   0.51 osc  18.85 ship  23.83 mixed   9.09 soup  33.21
+wrote results/sparith_rep1.json

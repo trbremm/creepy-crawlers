@@ -1,0 +1,30 @@
+     0s start still_0 on cpu
+     0s start osc_1 on cpu
+     0s start ship_2 on cpu
+     0s start mixed_3 on cuda
+     0s start soup_4 on cuda
+   206s done soup_4@cuda {"fam": "soup", "seed": 4, "dev": "cuda", "score": {"cell": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.0}, "act": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.0}}}
+   206s start still_10 on cuda
+   376s done mixed_3@cuda {"fam": "mixed", "seed": 3, "dev": "cuda", "score": {"cell": {"still": 0.0, "osc": 0.073, "ship": 1.018, "mixed": 0.136, "soup": 22.972}, "act": {"still": 0.0, "osc": 0.306, "ship": 3.999, "mixed": 0.548, "soup": 29.368}}}
+   376s start osc_11 on cuda
+   582s done still_10@cuda {"fam": "still", "seed": 10, "dev": "cuda", "score": {"cell": {"still": 0.0, "osc": 4.913, "ship": 6.274, "mixed": 2.386, "soup": 25.807}, "act": {"still": 0.0, "osc": 20.558, "ship": 24.652, "mixed": 9.626, "soup": 32.996}}}
+   582s start ship_12 on cuda
+   709s done osc_11@cuda {"fam": "osc", "seed": 11, "dev": "cuda", "score": {"cell": {"still": 5.484, "osc": 0.0, "ship": 5.2, "mixed": 3.583, "soup": 32.872}, "act": {"still": 20.799, "osc": 0.0, "ship": 20.432, "mixed": 14.452, "soup": 42.029}}}
+   709s start mixed_13 on cuda
+   729s done still_0@cpu {"fam": "still", "seed": 0, "dev": "cpu", "score": {"cell": {"still": 0.0, "osc": 4.913, "ship": 6.274, "mixed": 2.386, "soup": 25.757}, "act": {"still": 0.0, "osc": 20.558, "ship": 24.652, "mixed": 9.626, "soup": 32.932}}}
+   729s start soup_14 on cpu
+   729s done osc_1@cpu {"fam": "osc", "seed": 1, "dev": "cpu", "score": {"cell": {"still": 3.468, "osc": 0.0, "ship": 4.141, "mixed": 2.487, "soup": 29.03}, "act": {"still": 13.154, "osc": 0.0, "ship": 16.271, "mixed": 10.033, "soup": 37.117}}}
+   729s start still_20 on cpu
+   763s done ship_2@cpu {"fam": "ship", "seed": 2, "dev": "cpu", "score": {"cell": {"still": 2.448, "osc": 2.292, "ship": 0.218, "mixed": 1.884, "soup": 22.127}, "act": {"still": 9.282, "osc": 9.589, "ship": 0.857, "mixed": 7.601, "soup": 28.285}}}
+   763s start osc_21 on cpu
+   909s done ship_12@cuda {"fam": "ship", "seed": 12, "dev": "cuda", "score": {"cell": {"still": 1.591, "osc": 1.559, "ship": 0.003, "mixed": 1.204, "soup": 26.241}, "act": {"still": 6.036, "osc": 6.525, "ship": 0.012, "mixed": 4.856, "soup": 33.545}}}
+   909s start ship_22 on cuda
+  1017s done mixed_13@cuda {"fam": "mixed", "seed": 13, "dev": "cuda", "score": {"cell": {"still": 0.0, "osc": 0.008, "ship": 0.594, "mixed": 0.075, "soup": 23.212}, "act": {"still": 0.0, "osc": 0.032, "ship": 2.332, "mixed": 0.302, "soup": 29.672}}}
+  1017s start mixed_23 on cuda
+  1189s done soup_14@cpu {"fam": "soup", "seed": 14, "dev": "cpu", "score": {"cell": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.003}, "act": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.004}}}
+  1189s start soup_24 on cpu
+  1259s done ship_22@cuda {"fam": "ship", "seed": 22, "dev": "cuda", "score": {"cell": {"still": 2.09, "osc": 2.699, "ship": 0.0, "mixed": 1.794, "soup": 26.453}, "act": {"still": 7.928, "osc": 11.294, "ship": 0.0, "mixed": 7.238, "soup": 33.792}}}
+  1339s done mixed_23@cuda {"fam": "mixed", "seed": 23, "dev": "cuda", "score": {"cell": {"still": 0.0, "osc": 0.429, "ship": 1.32, "mixed": 0.323, "soup": 24.747}, "act": {"still": 0.0, "osc": 1.794, "ship": 5.186, "mixed": 1.305, "soup": 31.639}}}
+  1357s done still_20@cpu {"fam": "still", "seed": 20, "dev": "cpu", "score": {"cell": {"still": 0.0, "osc": 4.913, "ship": 6.274, "mixed": 2.386, "soup": 25.809}, "act": {"still": 0.0, "osc": 20.558, "ship": 24.652, "mixed": 9.626, "soup": 32.998}}}
+  1387s done osc_21@cpu {"fam": "osc", "seed": 21, "dev": "cpu", "score": {"cell": {"still": 4.352, "osc": 0.122, "ship": 5.417, "mixed": 3.101, "soup": 33.72}, "act": {"still": 16.505, "osc": 0.511, "ship": 21.283, "mixed": 12.507, "soup": 43.114}}}
+  1561s done soup_24@cpu {"fam": "soup", "seed": 24, "dev": "cpu", "score": {"cell": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.005}, "act": {"still": 0.0, "osc": 0.0, "ship": 0.0, "mixed": 0.0, "soup": 0.006}}}

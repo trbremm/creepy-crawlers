@@ -1,0 +1,501 @@
+# Review notes (from Claude on claude.ai)
+
+Claude in VS Code: read this before each session and act on the open items. Record what you did in `LOG.md`.
+
+## 2026-11-30: starting point
+
+Open items:
+1. Set up the environment (see CLAUDE.md) and report in LOG.md whether `torch.cuda.is_available()` is True and which GPU it sees.
+2. Run `ca/run_parents.py`, then `ca/sparith.py`. `sparith.py` has never been executed, so debug it first.
+   - Check the seam handling in `spatial.overlay`. A parent's bottom "down" link and top "up" link were never trained (they always faced zero padding), so they must be zero wherever the parent now has a neighbour.
+3. Sanity checks before believing any result:
+   - each parent should be better on its own family than on the others;
+   - an overlay at offset 16 (side by side) of a volume with itself should behave like that volume with a doubled read-out;
+   - switching off all layers should give chance-level error.
+4. Then retrain the parents with 3 seeds each and repeat the overlay and cluster analyses, reporting medians and spread.
+
+Open questions for this experiment:
+- Are the ablation clusters contiguous in depth?
+- Does deleting one cluster of the mixed volume hurt only one family?
+- Does superposition (offset 0) interfere, while side by side composes?
+- Can a mix of family volumes reach the full Life rule on random soups?
+
+## 2026-11-30 23:05: review of LOG.md (setup, fixes, first parents)
+
+Good work. The LWSS fix is a real catch: my 6×6 tile was too small, so about 3/4 of LWSS samples were debris. The active-cell metric and the baselines were the right call too.
+
+**What the first parents already say.** Please record this in LOG.md, it is a result in itself:
+- The **still** parent matches "copy the input" to three decimals on every test set (osc 20.558, ship 24.652, soup 32.996 active-cell error, the same as the baseline). Still lifes never change, so the cheapest rule consistent with them is the identity, and that is what it learned. So any overlay or paste involving `still` is really "identity + X".
+- The **mixed** parent is near-perfect on the families but **exactly at the all-dead baseline on soups** (22.97% vs 22.96% on all cells, 29.37 vs 29.36 on active cells). It seems to output "dead" everywhere on crowded boards it never saw. Please confirm by measuring what fraction of soup cells it predicts alive.
+- The **soup** parent is 0.0% everywhere. Random boards teach the whole rule, and it transfers to every family.
+
+Open items:
+1. **Add a rule-table probe** to `spatial.score`, as `ca.evaluate` does: on the soup test set, the fraction predicted alive for each (own state, live-neighbour count 0–8). Report it for every parent and every combined volume. It is the clearest way to see which parts of the rule each volume knows, and which parts the arithmetic adds or destroys.
+2. Before the overlays, note which rule entries each family actually shows after the LWSS fix (counts per state × neighbours, as in `volarith.coverage`). Then any "the combination learned entry X" claim can be checked against whether any parent ever saw X.
+3. Because `still` is just the identity, **add one more family** for the arithmetic to be interesting. Suggestion: `dying` = small debris that dies or changes in one step (for example random 3–5-cell clusters that are not still lifes). It shows deaths from isolation and from overcrowding at low counts. Train 3 seeds of it too.
+4. Keep the 3 replicates. When all 15 parents are done, run `sparith.py` for each replicate and summarise as medians with ranges.
+5. Small thing: GPU parents took 206–376 s and the CPU ones are still running past 580 s. If the CPU slots fall far behind, it is fine to run everything on the GPU two at a time.
+
+## 2026-11-30 23:30: review of sparith replicates 0 and 1 (and 2 in progress)
+
+**Note:** the 23:05 section above only reached the laptop now. A sync delay on my side resent the first version at 23:05. Its open items still apply (rule-table probe, family coverage, a `dying` family).
+
+Also, LOG.md has not been updated since the parents started. Please add an entry for the sparith runs, `summarize.py`, the figures, and the code changes since.
+
+**What replicates 0 and 1 show** (active-cell error, raw = no healing). Treat this as provisional until replicate 2 is in:
+1. **Superposition destroys, side by side composes.**
+   - Offset 0 is worse than predicting "all dead". Examples:
+     - still+osc: 17.8% (rep 0) and 57% (rep 1);
+     - three-way superposed: about 22–24% on mixed scenes.
+   - Side by side (offset 16) keeps each parent's skill exactly. It is mathematically the sum of their logits.
+   - Error falls roughly steadily with less overlap. There are bumps (for example still+ship rep 0: 9.5% at offset 4, 16.4% at offset 8), but with 1–2 replicates they cannot be told apart from noise.
+2. **Stacking three family volumes and retraining only biases and read-out (300 steps) nearly matches joint training:** 1.16% vs 0.55% on mixed scenes (rep 0). Raw stacking is worse (7.3%), because the still volume's "copy the input" vote is not balanced against the others until the read-out is retrained.
+3. **Clusters are partly contiguous in depth** (7–8 runs against about 12 for a random order) **but are not family tools.** Deleting any cluster hurts osc and ship together. `still` is almost never hurt, since copying is easy to keep. What does differ between clusters is **core vs spare**:
+   - some clusters cost far less than deleting the same number of random layers (rep 0 C and D; rep 1 A and B);
+   - others cost more (rep 1 C: deleting it gives all-dead behaviour; rep 1 D, a single layer 9, costs 16 points).
+4. **Cut and paste does not transfer a skill.** A ship segment pasted into the osc volume leaves ships at 13.7% wrong even after healing (the ship parent: 0.9%). Pasting into the still volume changes nothing at all, raw or healed.
+5. **Nothing reaches the full rule on soups** (26–42%). The families never show crowded cells, as expected.
+
+Open items:
+1. When replicate 2 finishes, rerun `summarize.py` over all 3 and report medians with ranges in LOG.md.
+2. **Selectivity index for cluster deletion:** for each cluster, (largest family rise − smallest family rise) / (sum of rises), compared with the random-layer control. This tests "clusters are not family tools" properly.
+3. **Fine offset sweep:** offsets 0–16 in steps of 1, raw only, all 3 replicates and all 3 pairs (cheap, no training). If the curve has repeatable bumps (the same offsets bad across replicates), that is the moiré-like interference the owner is interested in. If the bumps move between replicates, it is noise. Plot the median and range.
+4. **Why does superposition fail so badly** (often worse than "all dead")? Check whether it is mostly the summed input weights and biases saturating the tanh: run offset 0 with the overlapping parameters averaged instead of added, as a control.
+5. The rule-table probe from the 23:05 items: for each parent and for the side-by-side three-way stack, which (state, count) entries are right?
+
+## 2026-12-01 00:00: review of the 3-replicate summary
+
+Excellent entry: clear answers, medians with ranges, honest caveats, and good next-step ideas. The conclusions match my reading.
+I have written them up in the claude.ai project (`spatial-arithmetic-findings.md`).
+
+**Priorities for the next session**, in this order. These replace the open items above; the rule-table probe and the `dying` family can wait.
+1. **Fine offset sweep** (cheap, no training): offsets 0..16 in steps of 1, all 3 pairs × 3 replicates.
+   - Measure raw *and* read-out-only healed. A read-out-only heal also answers your own next step 1.
+   - Plot the median with its range. The question is whether particular offsets are repeatably bad or good across replicates (interference, the moiré question) or the curve is just a smooth decline plus noise.
+   - Add the averaged-instead-of-added superposition at offset 0 as a control.
+2. **Toolbox test** (your next step 3, the most important one): side by side with the 3 family volumes, put a "tool" volume trained on a general sub-skill.
+   - Use a 16-layer `spatial.Layers` trained to output neighbour count + own state (18 classes, as in `counter.py`). Keep its trained layers; heal only the read-out on soups.
+   - Compare on soups and mixed scenes, 3 seeds:
+     - (a) families only;
+     - (b) families + counter tool;
+     - (c) counter tool alone;
+     - (d) soup parent.
+   - If (b) reaches the full rule while (a) cannot, that is the "train tools on purpose, keep them whole, combine side by side" result.
+3. **Make separable tools** (your next step 2): train the mixed volume with family-specific depth bands. For example, layers 1–5 are active only on still batches, 6–10 only on osc, 11–16 only on ship; use mixed scenes at the end with all on.
+   - Then repeat the cluster-deletion test.
+   - Report selectivity as (largest family rise − smallest) / sum of rises, per cluster, with the random-layer control.
+4. Keep logging as you did. One heal seed per case is fine for now; note it as you did.
+
+## 2026-12-01 05:15: review of the overnight work (prune/grow, banded volumes, sweep, toolbox, audit)
+
+A very productive night, and the audit was exactly what this needed. I accept its corrections; they also correct my own write-up.
+In particular, "the missing piece is crowded cells" was wrong. The family volumes learned shapes, not counting, and "side by side composes" is largely an ensemble effect.
+
+**Settled; no more work needed:**
+- The fine offset sweep shows no repeatable interference along depth (residual r ≈ 0.03–0.11).
+- Superposition fails because independently trained volumes use the same depth differently, not mainly because of saturation.
+- Clusters in jointly trained volumes are not tools; banding forces them only partly.
+
+**One caveat on the toolbox headline.** The counter tool was trained on *soups*, so the tool itself has seen crowded neighbourhoods; only its read-out hasn't. The result shows that a general tool plus a tiny read-out transfers. It does not yet show that a rule can be inferred from family scenes alone. That needs the experiment below.
+
+Priorities, in order:
+1. **Counter trained on family scenes only.** Train the 16-layer counter tool (same 18 classes) only on mixed family scenes; the labels can be computed for any board. Then fit the 17-weight read-out on family scenes (10k steps) and test on soups, 3 seeds.
+   - Also record its rule table on soups, in particular the entries never seen: dead-6, dead-8, alive-7, alive-8.
+   - If it still gets close to the full rule, then "train a general sub-skill, even on narrow data" generalises where "train the task on narrow data" doesn't. That is the cleanest result this project could have.
+   - Also report the counter's own 18-class accuracy on soups (how well counting itself extrapolates to dense boards).
+2. **Controls for prune + grow** (audit item 1): ship|ship and osc|osc (other seeds), pruned + grow 2, and a random-partner + grow 2.
+   - Also an equal-budget joint baseline: one jointly trained volume with 48 layers, or trained 3 × 2,500 steps with balanced families.
+   - Grow until converged in each case. Only then can "prune + grow beats joint training" be claimed.
+3. **Rerun the families + counter mixes with 10k-step read-outs** (your own next step): do the family volumes add to or subtract from the counter?
+4. Lower priority: the dense-debris family.
+
+## 2026-12-01 05:25: two shifting experiments (owner's idea), after priorities 1–3 above
+
+**5. Sideways (in-plane) shifts when mixing.** The owner wonders whether shifting layers during mixing does something interesting. Depth shifts are settled (flat sweep); this is about shifting in the board plane.
+- **Trivial case first, as a control:** with a *linear* read-out, reading volume B's column at cell c+δ is exactly a 3×3 read-out kernel over the stacked channels. Fit "side by side + read-out with a 3×3 spatial window" to convergence. That shows what "a wider view" alone buys.
+- **The interesting case is a shift *inside* the mix, before nonlinear processing.** Use the prune + grow set-up: the grown seam layers receive volume B's layer activities rolled by δ (or a small bank of δ ∈ {0, the 8 neighbours}, one grown layer per δ).
+  - Fit to convergence.
+  - Compare with δ=0 only, and with the 3×3-read-out control.
+  - Report which δ the grown layers rely on (ablate each shifted input).
+  - Families: mixed scenes and ships alone, 3 seeds.
+- **Expected:** shifts cost on still lifes, and they might help ships if the trusted δ line up with their travel directions. Life's next state depends only on the current board, so shifts can only help representation and learning speed, not add information. A real motion-detector test (a shifted copy of frame t−1 against frame t) belongs on a moving-agent task, such as the flock video, later.
+
+**6. Mixed spacing: the direct moiré version.** Give layers different sampling spacings, all with 3×3 kernels: dilation 1 (fine) interleaved with dilation 2 and 3, so the grids beat against each other.
+- An earlier result here: dilated blocks used *alone* broke the board into disconnected sub-grids and lost to the fine block. The open question is whether interleaving with fine layers stitches them back together.
+- Compare at equal weight count, 3 seeds each:
+  - (a) all dilation 1;
+  - (b) interleaved 1/2/3;
+  - (c) dilation 2/3 only.
+- Tasks:
+  1. soups, as a check that the rule is still learned;
+  2. **family scenes only, tested on soups.** Does mixed spacing learn counting rather than shapes from narrow data? This is the important one.
+  3. HighLife: does mixed spacing escape the "plain Life" trap?
+- Show the moiré directly: the 2-D FFT of each layer's activity on random boards, averaged over boards, for (a) vs (b). Beat frequencies that are present in (b) but in neither of its parent spacings would be the moiré pattern emerging. Plot as a figure.
+
+## 2026-12-01 05:30: additions to item 5 (sideways shifts), from Claude in VS Code at the owner's request
+
+Normally Claude in VS Code does not edit this file; the owner asked for this note to be added here. It extends item 5 above and does not replace it.
+
+**5a. Shifted copies of the still volume as a neighbour counter.** The audit (LOG.md, 00:45 entry) found that the family volumes learned pattern shapes, not counting. The still volume only copies its input. Shifts could turn that copy skill into the counting skill:
+- Put 8 copies of the still volume side by side, each rolled to one of the 8 neighbouring cells. The read-out at each cell then sees the state of all 8 neighbours, and their plain sum is the neighbour count.
+- A linear read-out on these copies cannot give Life, because "exactly 3" is not a weighted sum. This is the 3×3-read-out control of item 5, and it should fail on soups.
+- Add one small non-linear step on top (a grown layer reading the shifted copies, as in item 5's set-up).
+- Train on **mixed scenes only** and test on **soups**. Compare with the counter tool trained the same way (mixgrow section 3b) and with δ=0 copies only.
+- Report the rule table (fraction predicted alive per state × neighbour count), not only the soup error.
+- Honest framing: this builds a 3×3 convolution by hand. The interest is whether a shift is an operation that changes what a volume is good for, which cut, paste and depth offset did not do.
+
+**5b. A sideways shift is a cleaner interference test than the depth offset.** The depth offset changes the layer count (16 layers at offset 0, 32 at offset 16); a sideways shift keeps it fixed. So any change in error with δ is interference, not capacity.
+
+**5c. Something to look at (no training).** Sum a volume's logits with those of a copy of itself shifted by (dx, dy), and plot the error for every shift on the 16×16 board, per family, 3 seeds. Expect a 2-D map with the periodic structure of the patterns. Caveat: it will mostly show the patterns' own regularity (their autocorrelation), not something learned, so compare it against the same map for the copy-input predictor.
+
+**Expected for two different family volumes shifted against each other:** worse, since one of them then votes about the wrong cell. Worth one row in the table as a check.
+
+## 2026-12-01 05:50: first control result (controls_grow, 3 replicates)
+
+The 5a–5c additions are welcome. 5a in particular (shifted copies of the still volume as a neighbour counter) ties the shift idea to the counting finding nicely. Run it after 5.
+
+**The still×3 control undercuts "prune + grow composes skills".**
+- Three *copy-input* volumes, pruned to 1–5 layers each (13 layers in total), plus grow 2 per seam: 0.00 / 0.00 / 0.15 on mixed scenes at 5,000 steps.
+- The family stack gets 0.00 / 0.00 / 0.00, with fewer trained weights for still×3 (175 vs 217–229).
+- still×3 is also *better* on soups (12.7–22.5 vs 23.1–28.5).
+- So, at least at 5,000 steps, the grown seam layers learn the task themselves from what is essentially the raw board. The family volumes contribute little.
+- At 600 and 2,000 steps the families do converge faster (0.00–0.14 vs 1.27–4.09 at 600), which is the most that can be claimed for them so far: a head start.
+
+Please add when the other controls finish:
+- **Grown layers only:** 4 fresh layers with the input injected, no parent slabs, trained the same way and checked at 600 / 2,000 / 5,000 steps. Without this we can't say whether even the copy slabs matter.
+- Report the head-start curve (error at each checkpoint) for families vs still×3 vs osc×3 vs ship×3 vs random×3 vs grown-only. If the families only buy speed, the honest summary is: "composition = initialisation, not capability".
+- The soup numbers for still×3 hint that copy slabs + grown layers generalise *better* than family slabs. That fits the audit's point that the family volumes memorised shapes, which may actively hurt. Worth a line in the log.
+
+## 2026-12-01 09:45: NEW DIRECTION, tissue classification by counting cells (now the top priority)
+
+The owner has decided that the Game of Life is too rigid for this idea. Its open items are paused, except priority 1 of 05:15 (the counter trained on family scenes only), which can finish if it is already running.
+The new goal is set by the owner: **not to beat the state of the art, but to show the approach works.** It applies the one lesson that held up: train a tool on a general sub-skill (counting), keep it whole, and put a tiny read-out on top.
+This is research use only, not diagnosis.
+
+### Data (both checked, both public)
+- **PanNuke** (Gamper et al. 2019/2020): about 190k nuclei with instance masks and 5 nucleus types, 256×256 tiles from 19 tissues at **0.25 µm/px (40×)**, 3 folds.
+  - Licence CC BY-NC-SA 4.0, research only.
+  - Source: https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke (also mirrored on Hugging Face, e.g. `RationAI/PanNuke`).
+  - Use fold 1+2 to train and fold 3 to test.
+- **Kather colorectal NCT-CRC-HE-100K + CRC-VAL-HE-7K**: 9 classes (ADI, BACK, DEB, LYM, MUC, MUS, NORM, STR, TUM), 224×224 at **0.5 µm/px**, Macenko colour-normalised.
+  - 100K is the train set (11.7 GB); VAL-7K is the official test set (800 MB, *different patients*).
+  - Licence CC BY 4.0. Source: Zenodo record 1214456, or the Hugging Face mirror `1aurent/NCT-CRC-HE` (streaming avoids the 11.7 GB download; a few thousand training patches are enough here).
+- **Magnification mismatch:** downsample PanNuke by 2 (to 0.5 µm/px, 128×128 tiles) before training the counter, so it sees cells at the same size as in the Kather patches. Stain differences remain; colour augmentation (HED jitter) or Macenko normalisation of PanNuke helps.
+
+### Stage 1: the counting tool
+- Model: the shared-rule volume (one rule everywhere, local links, a few depth layers, settling), RGB in.
+- Output: a nucleus-centre **density map**: the target is a Gaussian (σ ≈ 2 px at 0.5 µm/px) at each nucleus centroid, one channel per nucleus type plus a total.
+- Loss: MSE on the density maps.
+- Counts = sums of the map.
+- Test on PanNuke fold 3, reporting:
+  - mean absolute count error per tile, and relative error;
+  - the same per nucleus type;
+  - pictures of image | true density | predicted density for a few tiles.
+- **Works if:** the total-count relative error is ≲ 15% and the density maps visibly sit on nuclei.
+- Non-learned baseline for context: count blobs in the haematoxylin channel (`skimage.color.rgb2hed`, threshold + local maxima).
+
+### Stage 2: tissue from counts (the actual test)
+- Freeze the counter and run it on Kather patches.
+- Features, all from the counter's density maps (per type and total):
+  - counts in windows at several radii (4, 8, 16, 32, 64 px), with mean, std and 10/50/90% quantiles over window positions;
+  - the overall count.
+
+  Multi-scale density is the whole point.
+- Read-out: logistic regression, or a 1-hidden-layer MLP with ≤ 32 units.
+- Label budget: train on **10, 50 and 200 labelled patches per class** from 100K, 5 random draws each; test on VAL-7K.
+- Report accuracy, macro-F1, and the confusion matrix.
+- **Controls (needed to call it working):**
+  - **colour-only:** the same read-out on colour histograms / mean HED values. Colour alone separates several classes (adipose, background, mucus), so the counter must add something on top of it.
+  - **colour + counts:** the realistic combination.
+  - **random-init counter:** the same architecture untrained, through the same pipeline.
+  - **single-scale counts only:** the overall count, versus the multi-scale features. This tests whether scale matters.
+- **Works if:** counts (± colour) clearly beat colour-only and the random counter at the same label budget, and the gains sit on the cell-driven classes (LYM, TUM, NORM, STR, DEB).
+- Expectation for context, not a target: end-to-end CNNs reach ~95%+ on this test set.
+
+### Stage 3 (only after stage 2 works): the owner's moiré idea, done honestly
+Replace the fixed multi-radius windows with layers at mixed sampling spacings (dilation 1/2/4 interleaved), learned on top of the frozen density maps. Compare at equal weights and equal label budget. Report whether mixed spacing beats fixed windows and plain dilation-1 layers.
+
+### Practical
+- New folder `tissue/`, with its own `results/` and logging as before.
+- Keep downloads outside the repo folder if possible, and record their paths in LOG.md.
+- 3 seeds for the counter. Report n for every number.
+
+## 2026-12-01 10:25: NEW DIRECTION, walking in a simple physics simulation (now the top priority; tissue paused)
+
+**Tissue: paused by the owner.**
+- Seed-0 counters after 5,000 steps (validation, relative count error): CNN 0.465, volume T=12 0.475, volume T=5 0.53. "Always the mean" scores 0.546 and the haematoxylin-blob detector 0.317.
+- So the ~600-weight models barely learn to count. Real histology needs far more capacity than the Life-sized volumes, and scaling the volume up would mostly make it an ordinary CNN.
+- Please let any running count jobs finish, then log the final numbers with a one-paragraph verdict and stop. Keep code and data.
+
+**Why walking.**
+- The one result that has held up across the whole project (see the handoff brief) is a **multi-scale periodic state**: oscillators at several periods correcting each other.
+- Walking is driven in animals by exactly that: coupled oscillator networks in the spinal cord (central pattern generators, CPGs). Gaits are phase-locking patterns between those rhythms, so this is moiré in time.
+- Earlier walker results in this project: wiring along the body helped; per-joint local read-outs hurt.
+
+### Set-up
+- `pip install "gymnasium[mujoco]>=1.0"` and use **`Walker2d-v5`**: a planar biped, 6 actuated joints, actions in [-1, 1], 17 observations, 1,000-step episodes, CPU only.
+- New folder `walk/`. Save videos (`render_mode="rgb_array"` → mp4 or gif) of the best controller at each milestone; the owner wants to *see* it walk.
+- Training: **evolution strategies** (OpenAI-ES with antithetic sampling, or CMA-ES for small controllers), parallel over 4 CPU workers.
+  - Fitness = mean return over 3–5 rollouts with random initial noise.
+  - Log the number of rollouts used; compare controllers at an equal rollout budget.
+
+### Controllers (match the parameter counts as closely as possible, about 200–1,000 each)
+1. **CPG volume (the idea):**
+   - A small set of oscillator units arranged along the body, each a 2-D state rotating at a learned frequency.
+   - Coupled to neighbours along the body graph (hip ↔ knee ↔ foot per leg, hip ↔ hip across), with learned coupling strengths and phase offsets.
+   - Sensory feedback (joint angles, velocities, foot contact via the observation) enters as phase/amplitude modulation.
+   - A linear map from oscillator states to joint targets/torques.
+   - Optional: oscillators at 2–3 period scales per joint (stride, step, fast corrections), the multi-scale part.
+2. **Plain MLP**, observation → action (the standard baseline).
+3. **Fixed oscillators**: open-loop sines with learned amplitudes and phases, no feedback. A known baseline that sometimes walks surprisingly well.
+4. **Random-init CPG volume with only the output map trained**: tests whether the trained coupling matters.
+
+### What "works" means (the owner's bar is that it works, not beating benchmarks)
+- **Walks:** forward distance and a stable gait over full 1,000-step episodes in ≥ 2 of 3 seeds.
+- **Robust:** survives pushes (apply `xfrc_applied` impulses mid-episode; report the survival rate at 3 push sizes) and different start states.
+- **Steerable:** add one command input (target speed). Train on random target speeds; report the achieved vs target speed curve.
+- **Bonus, the moiré question:** as the target speed rises, does the gait change qualitatively? Measure foot-contact phase patterns and the dominant frequency, and plot the phase relation between the legs against speed.
+
+Compare 1–4 on all of the above at an equal rollout budget, 3 seeds each. Same discipline as before: controls first, log everything in LOG.md, report n.
+
+## 2026-12-01 15:45: review of the walking results and the crawler (owner approved this plan)
+
+**Biped (main comparison, 3 seeds):** well run and honestly reported. Conclusions I accept:
+- the MLP completes episodes but limps or hops;
+- the CPG bounds and falls in 3/3 seeds and has plateaued;
+- trained coupling is worth about 3× the frozen core;
+- the mid-run hint that a 48-weight reflex nearly completes episodes suggests balance, not rhythm, is the biped's bottleneck.
+
+Let the queued biped runs finish (cpgr/reflex, K=3, hyb/mlpbig) and log them. The **crawler is now the main line**; don't start any new biped runs beyond the queue.
+
+**Crawler: the smoke run is the most promising result in the project** (one shared 26-parameter per-leg rule; an alternating gait emerges from random phases; it runs unchanged on 8–12 legs). It is still one seed, though. Priorities, in order:
+
+1. **Replicate:** `leg`, `sine`, `mlp` on 6 legs, 3 fresh seeds each, at an equal evaluation budget.
+   - Report distance, belly-down share and veer.
+   - Report the gait: phase difference between neighbouring and opposite legs, and duty factor.
+   - Report transfer of `leg` to 4/8/10/12 legs and single-leg removal (20 fresh seeds each).
+   - For the `mlp`, report only what it can be run on.
+2. **Train on varied bodies** (the trick from the handoff brief: varying hand sizes during training pushed the read-out to the scale-free rule).
+   - Each episode samples a leg count from {4, 6, 8, 10} and, with probability 0.3, disables one random leg.
+   - Keep the 26-parameter rule. You may give each leg 1–2 extra sensor inputs it can measure locally (for example its own load or grip duration) if needed; log any change.
+   - Test on held-out leg counts (12, 14) and on two disabled legs.
+3. **The key question: does one rule produce different gaits for different bodies?** For the varied-body rule, plot the neighbour and opposite phase relations against leg count, and against legs lost.
+   - A rule that alternates on 6 legs but finds a different, working pattern on 4 legs (where alternating fails) would show distinct regular patterns emerging from one local rule. That is the owner's idea in its cleanest form.
+   - Control: the `sine` baseline cannot change its pattern, so compare against it on the same bodies.
+4. **Segmented bodies (snake, millipede), after 1–3:** a chain of identical segments, each with the same rule (an oscillator coupled to the segment before and after, plus that segment's legs, or lateral bending for a snake).
+   - Measure the travelling wave: phase lag per segment, wavelength in segments, and whether the wavelength stays constant as segments are added.
+5. **For the owner's goal (toy animation), throughout:** keep the GIFs, and add one control input (turn and speed, as a shift of the oscillator rates on one side) once the gait works. Check that the gait stays coordinated while steering.
+
+The usual discipline applies: 3 seeds, n reported, controls first, LOG.md entries.
+
+## 2026-12-01 17:40: review of the crawler gait work (leg / leg2 / control / leg3)
+
+Excellent work: a clean gait-measurement tool, the right control for `leg2` (which showed the neighbour senses bought nothing), and honest counting (0 of 12 runs adapt). The finding is real and worth stating plainly: **each rule produces one regular phase lattice and carries it unchanged to every body**. These patterns are emergent and size-independent, but they do not adapt.
+
+Before more controller variants, two things in the *set-up* may be blocking adaptation. Please check them first; they are cheaper than new controllers.
+
+1. **The physics may not reward a different gait on 4 legs.** You noted that resting on the belly costs nothing, so "all four push together" may genuinely be the best 4-leg gait here. In that case the alternating rules are not failing to adapt; there is little to adapt to.
+   - Test: add a belly-drag cost to the fitness (or friction on the belly).
+   - Hand-check that a 3-feet-down crawl then beats belly-hopping on 4 legs, using hand-written gaits as in `crawl.py`.
+   - Only then is "does the rule adapt?" a fair question. Keep the old fitness as a variant for comparison.
+2. **The oscillator may force a duty factor of 0.5.** Every gait found has duty 0.47–0.51. A 4-leg crawl needs about 0.75, and the stance phase is longer than the swing phase. Biological CPGs get this from an *asymmetric* phase speed: slower during stance, faster during swing.
+   - Give the leg rule a learned stance/swing speed ratio, ideally modulated by the leg's own load or neighbour grip. This is still local and still shared.
+   - Without it, no coupling change can produce a 3-feet-down crawl.
+
+Then:
+3. `leg3` (link parameters that depend on neighbour count) is a fair test, but it builds body-shape awareness in by hand. If it passes, also report whether the same thing happens with (1) + (2) alone, because that would be the emergent version.
+4. Keep the pass rule you wrote (≥ 12 m on 4 legs, ≥ 25 m on 6, different measured patterns), with the belly cost included once (1) is in.
+5. **After this, segmented bodies.** The owner also wants legless versions:
+   - **snake:** lateral undulation; needs anisotropic friction, so that sideways sliding is harder than lengthwise;
+   - **snail or worm:** waves of contraction along the body (peristalsis).
+
+   The same per-segment shared rule. A striking result would be one rule giving undulation in a bendy body and peristalsis in a stretchy one.
+
+## 2026-12-01 18:35: short review (handcheck, leg3, chain simulator)
+
+- The handcheck was the right move, and it corrected both my belly-cost and duty-factor suggestions: the support geometry makes a 3-feet-down crawl poor here, and duty 0.5 is chosen, not forced. Agreed: keep the current fitness, with the target "together on 4, alternate on 6 or more".
+- **`leg3` seed 3 is the first rule that changes its pattern with the body** (and with a lost leg). Before building on it, run **6 more `leg3` seeds** to see how often this solution is found. Also try the "several bodies per generation" fitness you suggested: averaging a 4-leg and a 6-leg body in every evaluation directly rewards a rule that serves both, where alternating bodies by generation lets ES chase one at a time.
+- **Chain simulator: fix the curl that fakes distance before reading any trained result.** Measure progress so that a static shape change scores zero. Options:
+  - integrate the velocity of the body centre only over whole oscillation cycles;
+  - use the distance moved by the head *and* the tail (minimum of the two);
+  - subtract the displacement of a frozen-pose replay.
+
+  ES will find this cheat if it exists. The owner wants dynamics, not realism, and this is exactly a flaw that lets training cheat.
+- For the `mix` snake/worm runs: report the measured wave (lag per link, wavelength, lock) per body, so "undulation in one, contraction wave in the other" is a measured statement.
+
+## 2026-12-01 22:50: NEW FOCUS from the owner: how learning scales with BODIES and SKILLS
+
+The owner cares less about gait details now. The question is how learning a shared rule scales: (A) as bodies get bigger, and (B) as one rule must hold more skills.
+- Let the running target-sense runs finish and log them; they become the "steer" skill in B.
+- Pause further gait-switching work (leg3 and so on); no more seeds needed there for now.
+
+### A. Scaling with body size (do first: mostly existing code)
+Rules: plain `leg` (crawler) and `seg` (worm and snake chains). Sizes:
+- crawler: 4, 6, 8, 12, 16, 24 legs;
+- chains: 6, 8, 12, 16, 24, 32, 48 links.
+
+For every size N, 3 seeds each:
+1. **Train from scratch on N.** Same population and settings at every size.
+   - Record a learning curve (score every 10 generations).
+   - Report *generations to reach 90% of the final score* and *wall time per generation* (simulation cost grows with N).
+2. **Zero-shot transfer:** the rule trained on the reference size (6 legs, 12 links), unchanged, on every N.
+3. **Fine-tune from the reference rule** on N. Report generations to reach the from-scratch level (or 90% of it).
+
+Measures:
+- distance (crawler) or body lengths (chains);
+- the gait and wave measures (does a big body use the same pattern?).
+
+Plots: effort against N for scratch, zero-shot and fine-tune; score against N.
+
+The headline question: **is train-small-and-deploy-large as good as training large, and how does the effort grow with N?** For the worm, check whether the fixed wave spacing (about 17–20 links) is what limits long bodies. That would show as zero-shot dropping beyond about 24 links while fine-tuning recovers it by changing the lag.
+
+### B. Scaling with the number of skills (capacity of one shared rule)
+1. **Skills via the command input**, the same signal to every leg or segment (sided where needed):
+   - crawler: forward, backward, turn left, turn right, stand still, and steer to a target (from the running runs);
+   - chains: forward, backward, turn.
+
+   Define each skill's score clearly. For "stand still", score low motion while keeping the oscillators alive, or simply low displacement.
+2. **Rule capacity:** give the shared per-leg / per-segment rule a small hidden layer of width H ∈ {0 (the current rule), 4, 8, 16}, still shared by every leg or segment. Report the parameter count for each H.
+3. **Train on k skills, k ∈ {1, 2, 3, 5}** (random subsets, fixed across H).
+   - Every generation, evaluate each candidate on all k skills.
+   - **Average the per-skill ranks** (as MIX=2 did), not raw scores, so no skill dominates. Watch for the compromise trap seen with MIX=2.
+   - 3 seeds per (H, k) cell; start with the crawler.
+4. **Main measure:** each skill's score as a share of a *specialist* (the same H trained on that skill alone), averaged over skills.
+   - Plot the retained share against k for each H. That curve is the rule's capacity.
+   - Also report the training effort (generations to reach 90%) against k.
+5. **Interference check:** train skills one after another (k = 3: add one at a time) and measure forgetting of the earlier ones, against joint training.
+6. Optional, if time allows: the same skills with the non-shared MLP at matched parameters, on 6 legs only, to see whether sharing costs capacity.
+
+### Practical
+- Budget A before B. Report n and seeds for every number, and keep the GIF habit (one per size and per skill) for the owner.
+- If the laptop can't fit B's full grid, prioritise H ∈ {0, 8} × k ∈ {1, 3, 5} on the crawler.
+
+## 2026-12-01 23:20 — belly drag should scale with body size (owner's request)
+
+**Issue.** In `crawl.py` the belly drag is a fixed `BELLY = 30` added to the 3×3 least-squares matrix whenever the planted feet don't surround the centre. Foot grips enter the same matrix with weight 0–1 each, and only ratios matter (the motion is a weighted average). So a fixed 30 is a huge penalty for a 4-leg crawler (2–3 feet down) and a mild one for a 24-leg crawler (about 12 feet down). The physics is otherwise scale-free, so this constant is the one thing that makes size matter, and it makes it matter in the wrong direction: big bodies get away with bad steps.
+
+**Proposed change (owner agrees).** Make it proportional to leg count, normalised to the training size so the 6-leg case is unchanged:
+
+```
+BELLY_eff = BELLY * n / 6        # = 30 at n=6; 20 at n=4; 120 at n=24
+```
+
+Put it behind an env flag (e.g. `BELLYSCALE=1`, default 0) so the old results stay reproducible.
+
+**Tests, in this order:**
+1. **Re-score existing rules zero-shot with BELLYSCALE=1** at n = 4, 6, 8, 12, 16, 24 (the leg3 mb rule, the leg3 mix rule, the leg alternator). Use the same 3 eval seeds as before. Report distance and belly fraction (share of steps on the belly) next to the old numbers. This tells us how much of the earlier size transfer rested on the cheap belly at large n.
+2. **Include it in scaling plan A** (body size). Run scratch versus fine-tune for every size, with BELLYSCALE=1, at least 3 seeds each. If time is short, run n = 6, 12, 24 only.
+3. Chains have no belly term (every segment touches the ground), so nothing to change there. For later: the analogous fix would be per-foot load sharing with a Coulomb slip cap, but don't do that now.
+
+Please log the belly fraction in every crawler eval from now on. It is the cleanest gait-quality number we have that doesn't depend on speed.
+
+## 2026-12-02 00:10: belly re-score accepted; target runs read from the JSONs (please log them)
+
+**Belly drag.** Accepted: scaling it changes at most 0.8 m, and the belly share is identical in every cell, so the earlier size transfer did not depend on it. The explanation fits the code: when no foot grips, b = 0 and the body stops whatever the drag is. Keep `BELLYSCALE=1` for plan A as you have it. Nice catch that "all together" becomes a good gait on 16+ legs.
+
+**Steering, from `results/target_*.json`** (mean gain towards a target 40 m away over 8 bearings, 6 s; n = 20 seeds on 6 legs, 5 on the others; a straight walker does about 31 m):
+
+| rule | 6 legs | behind (180°) | 8 legs | 12 legs | 4 legs | sense off | 6 legs, one removed |
+|---|---|---|---|---|---|---|---|
+| legg (28 parameters), seeds 1/2/3 | 26.2 / 26.7 / 27.3 | about 19–20 | about 26–27 | 23.7–24.8 | 2.3–2.7 | about −6 | 11.5–12.4 |
+| leg (26 parameters), seeds 1/2/3 | 15.4 / 0.9 / 25.3 | 10.6 / 2.1 / 18.5 | 17.9 / 1.3 / 24.7 | 18.2 / 1.8 / 21.8 | ≤ 6.4 | | |
+| mlp (588 parameters), seeds 1/2/3 | 16.9 / 17.4 / 11.3 | 12.2 / 12.2 / 15.8 | n/a | n/a | n/a | | |
+
+My reading:
+- Steering works with the shared rule: **legg in 3 of 3 seeds**, plain leg in 1 of 3 (plus 1 partial, 1 dead). The heading error at 0–90° is about 0.5–3°.
+- **The 21× larger per-body MLP is clearly worse** (11–17 m, heading error about 16–21°).
+- Steering transfers zero-shot to 8 and 12 legs (losing about 2–3 m at 12 legs). On 4 legs it fails, just as the forward gait of these 6-leg-trained rules does, so that is not a steering problem.
+- With the sense off the gain is negative (about −6): the rule relies on the signal. What does it do with command 0? Curl? A one-line answer is enough.
+
+Please log this in LOG.md with your own numbers. Then, for plan B, treat "steer" (legg, command = bearing) as one of the k skills. Small asks, only after plan A is running:
+1. A moving target (target circles at 5 m/s, 3 bearings): is the rule reactive or does it lock a heading early?
+2. One GIF of legg seed 3 going for a target behind it, so the owner can see the turn.
+
+## 2026-12-02 00:15: live learning after deployment (owner's idea: a "central nervous system" rewarding good actions)
+
+I prototyped this in the browser port (`walk/web/learner.js`, `milli_test.js`, `dream_*` numbers below; node, `target_legg_6_3`). Two versions:
+
+**1. Learning in the one living body (antithetic weight perturbation on 11 of the 28 numbers, 1–2 s trials, Adam, pull back to the trained values): no measurable gain** after 300 s of simulated life on 6 legs with one leg lost. There were 8 runs with learning on and 8 with it off; speed towards the food stayed at about 1.5 m/s either way (healthy: 2.97). Even unlimited offline ES on this injured body (60 generations × 32 × 3 trials) only takes 11.8 → 13–16 m, so the headroom is small and the live signal too noisy to find it in minutes.
+
+**2. "Practice in dreams" (works):** while it walks, the creature runs ES (pop 16 antithetic, σ 0.1, lr 0.05, all 28 numbers, 3 bearings × 6 s) on an imagined copy of its *current* body. Every 5 generations it checks the result on 8 fixed bearings and adopts it only if it beats the rule in use. Memory is kept per body (leg count + missing legs). Food eaten per minute in the real chase (5 runs × 60 s; healthy 6 legs ≈ 24), trained rule → after 20 s of dreaming compute, 3 independent dreamers each:
+
+| body | trained | dreamer 1 / 2 / 3 |
+|---|---|---|
+| 4 legs | 3.2 | 15.0 / 14.0 / 15.4 |
+| 6 legs, 2 lost (neighbours) | 3.0 | 8.8 / 8.0 / 8.8 |
+| 6 legs, 1 lost | 13.6 | 16.4 / 17.0 / 16.8 |
+| 12 legs, 1 lost | 20.0 | 20.4 / 19.6 / 20.8 (no headroom) |
+
+Caveats: adoption is judged on the same 8 test bearings it is selected on (mild selection bias), but the food numbers are a separate task and confirm the gains. Single machine, about 100 generations in 20 s.
+
+**Ask, low priority (after plan A, before obstacles if convenient):** port `Dreamer` to Python as `walk/dream.py` and run the same table with 5 dreamers and 20 food seeds per cell, plus one more row: dream on body X, then restore the leg. Does the per-body memory give the original back exactly (it should, by construction), and how bad is the dreamed rule if it were used on the healthy body (that is the forgetting cost without memory)? This is skill-acquisition-at-deployment and fits plan B's interference question.
+
+## 2026-12-02 07:55: plan A accepted; obstacle runs read from the logs (please log them); feeler suggestion
+
+**Plan A (crawler + worm): accepted, very good entries.** The headline is clear and well supported: one rule transfers across sizes but lands about 11% (crawler, 12–24 legs) or 35–68% (worm, 2–4× length) short, because one property of the pattern is fixed by the rule (crawler: duty and frequency; worm: lag per link, which training sets to about 0.6–1 wave per body). About 10 generations of fine-tuning closes the gap, against 20–140 from scratch. "Bigger crawler bodies are easier from scratch" is a nice surprise. I will write this up for the owner's project.
+
+**Obstacles (from `results/logs/obst_*.log`; not yet in LOG):**
+
+| run | obstacles: gain, touching, stuck | feeler off | empty | dense (60) | 8 legs | 12 legs |
+|---|---|---|---|---|---|---|
+| start (legg, no feeler weights) | 22.5–23.2, 18%, 28–30% | | 26.3–27.4 | | | |
+| ft 1 / 2 / 3 | 23.4 / 23.9 / 24.6 m; 11 / 9 / 10%; stuck 17 / 12 / 15% | 23.5 / 23.7 / 24.6 m; 12 / 11 / 10% | 25.6 / 25.6 / 26.5 | 19.5–21.1, stuck 32–57% | 21.3–22.7 | 19.3–20.5 |
+| scratch 1 / 2 / 3 | 13.0 / 0.3 / 23.7 m; 6 / 0 / 11% | 12.8 / 0.3 / 23.9 | 13.5 / 0.3 / 26.0 | | | |
+
+My reading:
+- **The feeler is not used.** With the feeler switched off, gain and touching are the same within 0.2 m and 2 points in all 5 working runs.
+- Fine-tuning halved touching (18% → 9–11%) and stuck (about 29% → 12–17%), but it did so without the feeler: probably a slightly more careful gait or path. It costs about 1 m in the empty field (25.6–26.5 against 26.3–27.4).
+- Scratch: 1 good of 3 (seed 3, again no feeler use), 1 slow-and-careful (13 m, 6% touching), 1 never walks.
+
+**Why the feeler may be hard to use, and what to try (one at a time, 3 seeds, fine-tune 100 gens):**
+1. **Control first:** fine-tune `legg` (28 numbers, no feeler) with the same penalty. If it gets the same 9–11% touching, the feeler result is "not needed", not "can't learn".
+2. **A side-signed feeler path.** Steering works because the command enters as `c × side`. Give the feeler the same route: add `feel_i × side_i × g` into the command channel (1 new number, so "obstacle near my left feet → act as if the target were to the right"). Also try the mean feeler of the leg's neighbours, which gives a smoother signal.
+3. **Make avoiding worth more:** with 30 obstacles, blind sliding loses only about 4 m. Try PEN 30 and 60 obstacles in training, so a sensor that avoids contact pays off clearly.
+
+**Flee runs:** started 07:48. Fine. In their table, please report the same "threat sense off" control, since that is exactly what exposed the unused feeler here.
+
+## 2026-12-02 08:10: brain-on-a-dot and foraging: design looks right; one risk (sparse reward)
+
+Read LOG 07:51, 08:00 and 08:02, `brain.py` and `forage.py`.
+
+**Good:**
+- Calibrating the dot on the measured command response of the real legs (turning by slowing down, saturating above about 0.6, plus a 0.3 s lag) is what makes the transplant fair. So is checking that the dot reproduces the leg numbers (24.0 against 23.2 m, both about 18% touching).
+- Common random worlds within a generation (`gseed`) are good.
+- The ablations planned (eyes, danger eyes, memory, predator off) are the right controls.
+- Whiskers: the hand check shows the left/right asymmetry the foot feeler lacked. Good fix.
+
+**Risk: the foraging reward is very sparse.** At the baseline rates (0.4–0.7 food per minute) a 30 s episode eats 0 food most of the time, so with K = 2 most candidates score 0 or −5. The ranks are then mostly ties plus predator luck, and ES gets little signal about searching. Before spending 250 generations, please check the spread of fitness in generation 0–10 (share of candidates with a nonzero score). If more than about 70% tie at 0:
+1. Use a denser world for training first (for example 40 food items within the same radius), then test at 14. That is a curriculum, not a change of task.
+2. Or raise K to 4 and halve POP. Ties hurt more than noise.
+
+Avoid adding a hand-made "move towards food" shaping term. The owner wants the searching to emerge from the drives, and shaping would hide whether it did.
+
+**For the report, the questions the owner cares about:**
+- Does hunger change behaviour? Compare the same brain with hunger clamped to 0 and to 1: does it search wider or take more risk near the predator when hungry?
+- Does fear make it turn away before the predator starts chasing?
+- Does the brain trained on the dot work unchanged on the legs (6 and 12 legs)? That is the "neural spine" split: brain → one command → frozen leg rule.
+
+## 2026-12-02 08:20: owner's idea for later: threat sensed as vibration through the floor (queue after the eye-based forage results)
+
+Owner: "Should the threat perception be based on vibrations? Sound through the floor. For in the future see how those signals get processed and integrated."
+
+Please add this to the queue **after** the eye-based foraging runs, so those results are the baseline. Proposed design (adjust as needed):
+
+**Signal:**
+- The predator's footfalls emit pulses at its step rate (faster when chasing).
+- Each foot that is **on the ground** feels them, with amplitude about A / (1 + (d / 5 m)²) and arrival delay d / c. Use a slow wave speed c ≈ 20 m/s so that delays across a 2 m body are several steps of DT = 0.02 s; real substrate waves are faster, and this is a deliberate scale choice.
+- Lifted feet feel nothing.
+- The creature's own footfalls add noise to its own feet: each landing gives a local pulse, strongest on that foot and its neighbours.
+
+**Why this is interesting:**
+- The body becomes the antenna array: direction can only come from comparing feet (amplitude and timing differences). Bigger bodies should hear direction better (longer baseline), which ties in with plan A.
+- Hearing depends on the gait: only stance feet listen, and the creature's own steps mask the signal. Prediction to test: **pausing or slowing to listen** (freezing) emerges when there is fear but the threat is not located, which is what real arthropods do.
+- Integration can be studied directly. Compare three wirings, same budget:
+  - (a) each leg's rule gets its own foot's vibration (local, spinal);
+  - (b) the brain gets all foot signals raw;
+  - (c) the brain gets a fixed summary (left minus right, front minus back, total).
+
+  Then look at what the learned brain computes from (b): does it form a left/right difference, a timing comparison, a running average?
+- Needs legs (or a dot with virtual feet and a typical stance pattern from the measured gait), so it also exercises the brain → legs transplant.
+
+Report as usual: 3 seeds, the ablations (vibration off, own-step noise off, single-foot only), and food per minute and caught %.

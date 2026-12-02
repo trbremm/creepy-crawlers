@@ -1,0 +1,17 @@
+== controls, rep 2, part grow, checkpoints [600, 2000, 5000]; seeds {'still': [20, 0, 10], 'osc': [21, 1, 11], 'ship': [22, 2, 12]}; % wrong on active cells
+  pruned still seed 20: kept  3/16, band length 3
+  pruned still seed  0: kept  5/16, band length 5
+  pruned still seed 10: kept  1/16, band length 1
+  pruned osc seed 21: kept 14/16, band length 15
+  pruned osc seed  1: kept 15/16, band length 15
+  pruned osc seed 11: kept 15/16, band length 15
+  pruned ship seed 22: kept 16/16, band length 16
+  pruned ship seed  2: kept 16/16, band length 16
+  pruned ship seed 12: kept 14/16, band length 14
+  families pruned+grow2|heal       D=38 trained=  225 | mixed at 600: 0.06, 2000: 0.00, 5000: 0.00 | at 5000: still 0.00 osc 0.00 ship 0.00 soup 28.46 |   593s
+  still x3 pruned+grow2|heal       D=13 trained=  175 | mixed at 600: 4.09, 2000: 0.86, 5000: 0.15 | at 5000: still 0.00 osc 0.00 ship 0.83 soup 22.52 |  1165s
+  osc x3 pruned+grow2|heal         D=49 trained=  247 | mixed at 600: 0.75, 2000: 0.04, 5000: 0.00 | at 5000: still 0.00 osc 0.00 ship 0.00 soup 20.43 |  1748s
+  ship x3 pruned+grow2|heal        D=50 trained=  249 | mixed at 600: 0.00, 2000: 0.00, 5000: 0.00 | at 5000: still 0.00 osc 0.00 ship 0.00 soup 26.27 |  2391s
+  random x3 pruned+grow2|heal      D=38 trained=  225 | mixed at 600: 8.61, 2000: 5.20, 5000: 2.09 | at 5000: still 0.00 osc 2.72 ship 8.20 soup 37.60 |  3044s
+  ship+random pruned+grow2|heal    D=38 trained=  225 | mixed at 600: 0.41, 2000: 0.00, 5000: 0.00 | at 5000: still 0.00 osc 0.00 ship 0.00 soup 30.55 |  3607s
+wrote results/controls_grow_rep2.json (3607s)

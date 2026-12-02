@@ -1,0 +1,45 @@
+== rep 0: steps 600, prune tolerance 1.0 points; % wrong on active cells
+== pruning (validation error on own family; kept layers, 1-based)
+  still  kept  1/16 layers [12] (band [12, 12], length 1); val 0.00 -> 0.00; test own family 0.00 -> 0.00
+  osc    kept 15/16 layers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (band [1, 15], length 15); val 0.00 -> 0.00; test own family 0.00 -> 0.00
+  ship   kept 16/16 layers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] (band [1, 16], length 16); val 0.68 -> 0.68; test own family 0.86 -> 0.86
+  mixed  kept 10/16 layers [2, 3, 4, 5, 6, 7, 8, 14, 15, 16] (band [2, 16], length 15); val 0.85 -> 1.78; test own family 0.55 -> 1.47
+  soup   kept  6/16 layers [1, 2, 3, 4, 5, 6] (band [1, 6], length 6); val 0.00 -> 0.29; test own family 0.00 -> 0.32
+== mixing (trained on mixed scenes)
+  full|heal                              D=48 trained=   97 | still   0.00 osc   1.39 ship   2.66 mixed   0.78 soup  28.95 |    92s
+  full|readout                           D=48 trained=   49 | still   0.41 osc   1.67 ship   3.42 mixed   1.15 soup  26.85 |   149s
+  pruned|heal                            D=32 trained=   65 | still   0.36 osc   1.77 ship   2.73 mixed   1.10 soup  28.26 |   217s
+  pruned|readout                         D=32 trained=   33 | still   0.95 osc   2.79 ship   3.59 mixed   1.83 soup  26.27 |   273s
+  pruned+grow2|heal                      D=36 trained=  221 | still   0.00 osc   0.29 ship   0.49 mixed   0.24 soup  27.68 |   342s
+  pruned+grow2 isolated|heal             D=36 trained=  149 | still   0.00 osc   0.14 ship   0.81 mixed   0.18 soup  26.36 |   411s
+  pruned+grow4|heal                      D=40 trained=  341 | still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup  25.10 |   482s
+  fresh 8 layers alone|all               D= 8 trained=  241 | still   0.00 osc  12.57 ship  20.47 mixed   6.11 soup  37.43 |   551s
+  mixed parent pruned|heal               D=15 trained=   31 | still   0.00 osc   2.82 ship   4.57 mixed   1.27 soup  27.21 |   618s
+== toolbox (trained on random soups)
+  families|readout@soup                  D=48 trained=   49 | still   2.57 osc   4.44 ship   6.02 mixed   3.69 soup  18.04 |   640s
+  families pruned|readout@soup           D=32 trained=   33 | still   3.46 osc   4.62 ship   6.46 mixed   4.15 soup  18.26 |   660s
+  families+counter|readout@soup          D=64 trained=   65 | still   0.84 osc   0.18 ship   0.00 mixed   0.60 soup   2.48 |   685s
+  families pruned+counter|readout@soup   D=48 trained=   49 | still   0.41 osc   0.22 ship   0.00 mixed   0.23 soup   1.35 |   708s
+  families pruned+counter|heal@soup      D=48 trained=   97 | still   1.82 osc   0.14 ship   0.26 mixed   1.19 soup   1.45 |   749s
+  families pruned+counter+grow2|heal@soup D=54 trained=  331 | still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup   0.42 |   804s
+  families pruned+grow2|heal@soup        D=36 trained=  221 | still   0.00 osc   1.22 ship   1.28 mixed   0.48 soup   3.12 |   838s
+  counter alone|readout@soup             D=16 trained=   17 | still   0.00 osc   0.00 ship   0.22 mixed   0.04 soup   0.80 |   860s
+  counter alone|heal@soup                D=16 trained=   33 | still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup   0.81 |   890s
+  old 8-layer counter alone|readout@soup D= 8 trained=    9 | still   2.63 osc  12.74 ship  14.05 mixed   7.39 soup  16.79 |   913s
+  fresh 8 layers alone|all@soup          D= 8 trained=  241 | still   0.00 osc   0.00 ship   0.20 mixed   0.01 soup   1.12 |   944s
+== toolbox, trained on mixed scenes only (no crowded cells), tested on soups
+  counter alone|readout@mixed            D=16 trained=   17 | still   0.35 osc  14.34 ship  21.09 mixed   7.04 soup  30.95 |   998s
+  counter alone|heal@mixed               D=16 trained=   33 | still   0.00 osc  11.29 ship  16.91 mixed   5.28 soup  24.39 |  1062s
+  families+counter|readout@mixed         D=64 trained=   65 | still   0.00 osc   0.29 ship   0.58 mixed   0.18 soup  20.25 |  1117s
+  families pruned+counter|heal@mixed     D=48 trained=   97 | still   0.00 osc   0.14 ship   0.35 mixed   0.12 soup  14.40 |  1182s
+  families pruned+counter+grow2|heal@mixed D=54 trained=  331 | still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup  19.31 |  1251s
+== banded volume (each family trained in its own band: still 1-4, osc 5-10, ship 11-16)
+  intact           still   0.00 osc  10.27 ship  17.75 mixed   5.03 soup  36.32
+  still band off   still  11.01 osc  11.21 ship  15.26 mixed  11.22 soup  39.06
+  still band alone still   0.00 osc  20.56 ship  24.44 mixed   9.60 soup  33.04
+  osc   band off   still   0.00 osc  20.41 ship  23.57 mixed   9.29 soup  33.49
+  osc   band alone still  12.36 osc   6.24 ship  17.34 mixed  10.82 soup  39.84
+  ship  band off   still   2.07 osc  14.69 ship  21.74 mixed   8.45 soup  40.17
+  ship  band alone still   9.63 osc  17.91 ship  15.38 mixed  12.64 soup  39.12
+  per-layer profiles: corr(osc, ship) over depth = 0.67 (joint mixed volumes: 0.97-0.99)
+wrote results/mixgrow_rep0_tol1.0.json (1253s)

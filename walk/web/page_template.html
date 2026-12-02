@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel critters</title>
+<style>
+/* VOICE: playful field notes; short, plain labels. IDEA: tiny shared rules animating pixel creatures you can poke.
+   PICTURE: a chunky pixel terrarium; the creature crawls, footprints fade. COLOUR: UI neutral; the art carries the colour.
+   LAYOUT: one-line finding, creature switch, the terrarium, controls, live numbers, a short how-it-works. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#121315);--panel:light-dark(#fff,#1b1d20);--ink:light-dark(#17191c,#e9ebee);--mute:light-dark(#5e646b,#9aa2aa);--line:light-dark(#dcd9d0,#2c3136);--acc:light-dark(#0f7d7a,#4cc3bd)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,12px)}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:650;text-wrap:balance}
+p{margin:0 0 10px;max-width:72ch}.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tank{display:block;width:100%;aspect-ratio:16/10;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:crosshair;margin:12px 0}
+label.sl{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;flex:1 1 260px}
+label.sl input{accent-color:var(--acc);height:36px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pixel critters, run by rules of 20 to 32 numbers</h1>
+  <p class="mute">Every leg or segment runs the same tiny rule, learned on one body size. Change the size, remove legs, scramble the rhythm: the rule is never retrained. The look is random pixel art; the motion is the real simulation.</p>
+  <div class="row" role="group" aria-label="Creature">
+    <button data-c="hunt" aria-pressed="true">Crawler: hunter</button>
+    <button data-c="milli" aria-pressed="false">Millipede</button>
+    <button data-c="switch" aria-pressed="false">Crawler: gait switcher</button>
+    <button data-c="alt" aria-pressed="false">Crawler: alternator</button>
+    <button data-c="snake" aria-pressed="false">Snake</button>
+    <button data-c="worm" aria-pressed="false">Worm</button>
+    <button data-c="both" aria-pressed="false">One rule, snake or worm</button>
+  </div>
+  <canvas id="tank" width="200" height="125" aria-label="Pixel terrarium; tap the ground to drop food, tap a foot to remove or restore that leg"></canvas>
+  <div class="row">
+    <label class="sl" id="sizeL"><span id="sizeName">Legs</span><input id="size" type="range" min="4" max="24" step="2" value="6"><span id="sizeV">6</span></label>
+    <label class="sl">Speed<input id="spd" type="range" min="0.1" max="2" step="0.1" value="1"><span id="spdV">1×</span></label>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="look">New look</button>
+    <button id="scr">Scramble rhythm</button>
+    <button id="rhy" aria-pressed="false">Show rhythm colours</button>
+    <button id="sense" aria-pressed="true" hidden>Target sense: on</button>
+    <button id="dream" aria-pressed="false" hidden>Practise in dreams: off</button>
+    <button id="bend" aria-pressed="true" hidden>Body bending: on</button>
+    <button id="bodyT" aria-pressed="false" hidden>Body: snake</button>
+    <button id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <p id="dreamS" class="small mute" hidden style="margin:10px 0 0"></p>
+  <div class="kpis">
+    <div class="kpi"><span id="kdL">Travelled</span><b id="kd">0 m</b></div>
+    <div class="kpi">Speed<b id="ks">0</b></div>
+    <div class="kpi">Body<b id="kb">6 legs</b></div>
+    <div class="kpi">Rule size<b id="kr">32</b>numbers, shared</div>
+  </div>
+  <ul class="small mute" id="how"></ul>
+</div>
+<script>
+/*SIM*/
+/*RULES*/
+/*LEARN*/
+{
+const $ = id => document.getElementById(id), S = window.Sim, R = window.RULES;
+const CRE = {
+  milli: { kind: 'milli', rule: 'target_legg_6_3', type: 'legg', n: 40, steer: true, note: 'The hunter\'s leg rule (trained on a stiff 6-leg body) on a long body that can bend. The bending is NOT learned: a hand-written follow-the-leader rule bends the head towards the food and passes each bend back along the body as it walks.' },
+  hunt: { kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', n: 6, steer: true, note: 'Trained to walk towards a target on 6 legs. Every leg gets one number: which way the food is (left legs get it with + sign, right legs with − sign). 28 numbers.' },
+  switch: { kind: 'crawl', rule: 'crawl_leg3_6_2_mb', type: 'leg3', n: 6, note: 'Learned on mixed bodies; on 4 legs it slows and staggers, on 6 or more it alternates. 32 numbers.' },
+  alt: { kind: 'crawl', rule: 'crawl_leg_6_1_mix_g300', type: 'leg', n: 6, note: 'Always alternates neighbours: fast on 6 legs or more, struggles on 4. 26 numbers.' },
+  snake: { kind: 'chain', rule: 'chain_seg_snake_12_2', body: 'snake', n: 12, note: 'Trained on a 12-segment snake: a bending wave runs head to tail. 20 numbers.' },
+  worm: { kind: 'chain', rule: 'chain_seg_worm_12_1', body: 'worm', n: 12, note: 'Trained on a 12-segment worm: a squeeze-and-stretch wave. 20 numbers.' },
+  both: { kind: 'chain', rule: 'chain_seg_mix_12_2', body: 'snake', n: 12, note: 'One set of 20 numbers trained on both bodies: slithers as a snake, ripples as a worm. Use the body button.' }
+};
+let dreaming = false, dreamer = null, memory = {}, dkey = '';
+let cur = 'hunt', food = null, eaten = 0, sense = true, bend = true, burst = [], env, ctl, look, steps = 0, x0 = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [];
+const cv = $('tank'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+const img = g.createImageData(W, H), px = img.data;
+
+let seed = 1;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const hsl = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [255 * f(0) | 0, 255 * f(8) | 0, 255 * f(4) | 0]; };
+function newLook() {
+  seed = (Math.random() * 1e9) >>> 0;
+  const h = rnd() * 360, h2 = (h + 140 + rnd() * 80) % 360, sat = 45 + rnd() * 40;
+  const g0 = rnd() * 360;
+  look = {
+    body: hsl(h, sat, 48), body2: hsl(h, sat, 36), acc: hsl(h2, 70, 58), out: hsl(h, 40, 14), belly: hsl(h, sat * 0.6, 70),
+    leg: hsl(h, sat * 0.7, 30), foot: hsl(h2, 60, 66), eye: [250, 250, 240], pupil: [12, 12, 16],
+    pattern: ['stripes', 'spots', 'saddle', 'plain'][rnd() * 4 | 0], spotSeed: (rnd() * 1e6) | 0,
+    ground: [hsl(g0, 22, 26), hsl(g0, 24, 30), hsl(g0 + 12, 26, 34), hsl(g0 - 10, 18, 22)], print: hsl(g0, 30, 17),
+    pebble: hsl(g0 + 40, 14, 46), eyes: 1 + (rnd() < 0.3 ? 1 : 0)
+  };
+}
+
+function build(keepLook) {
+  const c = CRE[cur], n = +$('size').value;
+  if (c.kind === 'crawl' || c.kind === 'milli') { env = c.kind === 'milli' ? new S.Milli(n) : new S.Crawler(n); env.reset(); ctl = new S.LegRule(R[c.rule], c.type); ctl.reset(env); }
+  else { env = new S.Chain(n, c.body); env.reset(); ctl = new S.SegRule(R[c.rule]); ctl.reset(env); }
+  bodyChanged();
+  if (!keepLook) newLook();
+  steps = 0; x0 = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; burst = []; food = c.steer ? spawnFood() : null;
+  $('kdL').textContent = c.steer ? 'Food eaten' : 'Travelled';
+  $('kr').textContent = R[c.rule].length; $('how').innerHTML = '';
+  [c.note,
+   c.kind === 'milli' ? 'Tap the ground to drop food. Try "Body bending: off" at different leg counts. In a test (6 runs of 60 s per size), legs alone ate about 23 berries a minute on 12 legs but 0 to 1 on 24 or more: they cannot swing a long stiff body round. Bending alone fails on short bodies. Together: 31 to 34 a minute at every length from 12 to 80 legs.' :
+   c.steer && c.kind === 'crawl' ? 'Live learning: switch on "Practise in dreams", then pull off a leg or set 4 legs. While it walks, it practises on imagined copies of its current body; reward = metres gained towards a target. Better rules replace the one in use only if they score higher. It remembers per body, so restoring the leg brings back the original rule. With the switch off it uses the trained rule.' : '',
+   c.steer ? 'Tap the ground to drop food; it turns and walks to it. Tap a foot to remove that leg. "Target sense: off" feeds it a 0: it then wanders, which shows it really uses the signal.' :
+   c.kind === 'crawl' ? 'Tap a foot to remove that leg (tap again to put it back). The same rule keeps running.' : 'Drag the slider to make the body longer or shorter; the rule was trained on 12 segments.',
+   'Footprints show where feet gripped; "Show rhythm colours" paints each leg or segment by the phase of its oscillator.'].filter(Boolean).forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+}
+
+function bodyKey() { return env.n + ':' + env.alive.map(a => a ? 1 : 0).join(''); }
+function bodyChanged() {                // pick up what was learned for this body, and point the dreamer at it
+  const c = CRE[cur]; if (!(c.steer && c.kind === 'crawl')) { dreamer = null; return; }
+  const key = bodyKey(), mem = memory[key]; dkey = key;
+  ctl.th = (dreaming && mem ? mem.inUse : R[c.rule]).slice(); ctl.reset(env, ctl.phi);
+  dreamer = dreaming ? (mem || (memory[key] = new window.Dreamer(S, R[c.rule], c.type, env.n, env.alive))) : null;
+  dreamStatus();
+}
+function dreamStatus() {
+  const el = $('dreamS'); el.hidden = !(dreaming && CRE[cur].steer && CRE[cur].kind === 'crawl'); if (el.hidden || !dreamer) return;
+  const d = dreamer, lost = env.alive.filter(a => !a).length, body = env.n + ' legs' + (lost ? ', ' + lost + ' missing' : '');
+  el.textContent = d.score0 == null ? `Dreaming about this body (${body})…` :
+    `Dreams for this body (${body}): ${d.gen} rounds of practice, imagined score ${d.score0.toFixed(1)} → ${d.scoreUse.toFixed(1)} m towards a target in 6 s (the trained rule on a healthy 6-leg body: 27). Rule updated ${d.adopted}×.`;
+}
+
+function setCreature(k) {
+  cur = k; const c = CRE[k];
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k));
+  const s = $('size');
+  if (c.kind === 'crawl') { s.min = 4; s.max = 24; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
+  else if (c.kind === 'milli') { s.min = 12; s.max = 80; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
+  else { s.min = 4; s.max = 40; s.step = 1; s.value = c.n; $('sizeName').textContent = 'Segments'; }
+  $('sizeV').textContent = s.value; $('bodyT').hidden = k !== 'both'; $('sense').hidden = !c.steer; $('dream').hidden = !(c.steer && c.kind === 'crawl'); $('bend').hidden = c.kind !== 'milli'; $('bodyT').textContent = 'Body: ' + c.body;
+  build(false);
+}
+
+const put = (x, y, c) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255; };
+const disc = (x, y, r, c) => { for (let j = Math.floor(y - r); j <= y + r; j++) for (let i = Math.floor(x - r); i <= x + r; i++) if ((i + 0.5 - x) ** 2 + (j + 0.5 - y) ** 2 <= r * r) put(i, j, c); };
+const line = (x0, y0, x1, y1, r, c) => { const d = Math.max(1, Math.hypot(x1 - x0, y1 - y0) * 2); for (let k = 0; k <= d; k++) disc(x0 + (x1 - x0) * k / d, y0 + (y1 - y0) * k / d, r, c); };
+const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) ^ look.spotSeed; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const phaseCol = p => hsl(((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 360, 75, 60);
+
+function spawnFood() {
+  const p = env ? env.pos : [0, 0], th = env ? env.th : 0, a = th + (Math.random() * 2 - 1) * Math.PI, r = 5 + Math.random() * 5;
+  return [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+}
+function bearingCmd() {
+  if (!food || !sense) return 0;
+  let b = Math.atan2(food[1] - env.pos[1], food[0] - env.pos[0]) - env.th; b = ((b + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  return Math.max(-1, Math.min(1, b / (Math.PI / 2)));
+}
+function drawFood(toS, sc) {
+  if (!food) return;
+  let [x, y] = toS(food[0], food[1]); const m = 4;
+  if (x < m || y < m || x > W - m || y > H - m) {           // off screen: an arrow on the edge pointing to it
+    const dx = x - W / 2, dy = y - H / 2, k = Math.min((W / 2 - m) / Math.abs(dx || 1e-9), (H / 2 - m) / Math.abs(dy || 1e-9));
+    const ex = W / 2 + dx * k, ey = H / 2 + dy * k, ux = dx / Math.hypot(dx, dy), uy = dy / Math.hypot(dx, dy);
+    for (let s = 0; s < 4; s++) for (let w = -s; w <= s; w++) put(ex - ux * s - uy * w * 0.8, ey - uy * s + ux * w * 0.8, look.foot);
+    return;
+  }
+  const r = Math.max(1.2, sc * 0.22), pulse = 1 + 0.25 * Math.sin(steps * 0.15);
+  disc(x, y, r * pulse + 1, look.out); disc(x, y, r * pulse, [214, 64, 72]); put(x - r * 0.4, y - r * 0.5, [255, 205, 205]); put(x + 0.5, y - r - 1, [90, 170, 80]);
+}
+function drawBurst(toS) {
+  burst = burst.filter(b => steps - b[2] < 30);
+  for (const b of burst) { const [x, y] = toS(b[0], b[1]), t = steps - b[2], rr = 1 + t * 0.25;
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if ((t + k) % 2) put(x + rr * Math.cos(a), y + rr * Math.sin(a), [255, 225, 120]); } }
+}
+
+function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 2.6 : n * 0.5 + 1; return Math.max(3, Math.min(12, (W * 0.62) / len)); }
+
+function draw() {
+  const sc = scale(), cx = W / 2, cy = H / 2;
+  const toS = (wx, wy) => [cx + (wx - cam[0]) * sc, cy - (wy - cam[1]) * sc];
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const wx = cam[0] + (i - cx) / sc, wy = cam[1] - (j - cy) / sc, gx = Math.floor(wx * 4), gy = Math.floor(wy * 4);
+    const hv = hash(gx, gy), base = look.ground[hv < 0.5 ? 0 : hv < 0.8 ? 1 : hv < 0.95 ? 3 : 2];
+    const k = (j * W + i) * 4; px[k] = base[0]; px[k + 1] = base[1]; px[k + 2] = base[2]; px[k + 3] = 255;
+    if (hash(Math.floor(wx), Math.floor(wy)) > 0.985 && hash(gx * 7, gy * 3) > 0.7) { px[k] = look.pebble[0]; px[k + 1] = look.pebble[1]; px[k + 2] = look.pebble[2]; }
+  }
+  const now = steps;
+  prints = prints.filter(p => now - p[2] < 400);
+  for (const p of prints) { const [sx, sy] = toS(p[0], p[1]), a = 1 - (now - p[2]) / 400; if (a > 0.35 || (now + p[2]) % 3) put(sx, sy, look.print); }
+  drawFood(toS, sc);
+  if (CRE[cur].kind === 'crawl') drawCrawler(toS, sc); else if (CRE[cur].kind === 'milli') drawMilli(toS, sc); else drawChain(toS, sc);
+  drawBurst(toS);
+  g.putImageData(img, 0, 0);
+}
+
+function drawCrawler(toS, sc) {
+  const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
+  const feet = env.feet(), grip = env.grip(), n = env.n, P = n / 2, len = 0.8 * (P - 1);
+  for (let i = 0; i < n; i++) {
+    if (!env.alive[i]) { const [hx, hy] = toS(...w2(env.hip[i])); disc(hx, hy, Math.max(0.6, sc * 0.08), look.out); continue; }
+    const [hx, hy] = toS(...w2(env.hip[i])), [fx, fy0] = toS(...w2(feet[i])), up = grip[i] < 0.5, fy = fy0 - (up ? 1 : 0);
+    const lc = rhythm ? phaseCol(ctl.phi[i]) : look.leg;
+    const kx = (hx + fx) / 2 + (fy - hy) * 0.12, ky = (hy + fy) / 2 - (fx - hx) * 0.12 - (up ? 1 : 0);
+    line(hx, hy, kx, ky, Math.max(0.5, sc * 0.07), lc); line(kx, ky, fx, fy, Math.max(0.5, sc * 0.06), lc);
+    put(fx, fy, up ? look.foot : look.out);
+  }
+  const r = Math.max(1.6, sc * 0.36), segs = Math.max(2, Math.round(len / 0.25)) + 1;
+  for (let k = 0; k < segs; k++) { const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1); const [x, y] = toS(...w2([bx, 0])); disc(x, y, r + 1, look.out); }
+  for (let k = 0; k < segs; k++) {
+    const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1), [x, y] = toS(...w2([bx, 0]));
+    const band = Math.floor(k / Math.max(1, segs / P)), col = look.pattern === 'stripes' && band % 2 ? look.body2 : look.body;
+    disc(x, y, r, env.belly && k % 2 ? look.belly : col);
+  }
+  if (look.pattern === 'spots' || look.pattern === 'saddle') for (let k = 1; k < segs - 1; k++) {
+    if (look.pattern === 'spots' && hash(k, 7) < 0.45) continue;
+    const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1), off = look.pattern === 'saddle' ? 0 : (hash(k, 3) - 0.5) * 0.3, [x, y] = toS(...w2([bx, off]));
+    disc(x, y, Math.max(0.6, r * 0.35), look.acc);
+  }
+  eyes(toS, w2, len / 2 + 0.35, 0.16, sc);
+}
+
+function drawChain(toS, sc) {
+  const w = env.world(), n = env.n;
+  const rad = i => { const base = env.body === 'worm' ? 0.26 / Math.sqrt(1 + env.s[i] * 2.2) : 0.2; const taper = i > n - 4 ? 1 - (i - (n - 4)) * 0.18 : 1; return Math.max(1.1, base * taper * sc); };
+  for (let i = 0; i < n; i++) { const [ax, ay] = toS(...w[i]), [bx, by] = toS(...w[i + 1]); line(ax, ay, bx, by, rad(i) + 1, look.out); }
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = toS(...w[i]), [bx, by] = toS(...w[i + 1]);
+    const col = rhythm ? phaseCol(ctl.phi[i]) : (look.pattern === 'stripes' && i % 2 ? look.body2 : look.body);
+    line(ax, ay, bx, by, rad(i), col);
+    if (!rhythm && (look.pattern === 'spots' ? hash(i, 5) > 0.5 : look.pattern === 'saddle')) disc((ax + bx) / 2, (ay + by) / 2, Math.max(0.6, rad(i) * 0.4), look.acc);
+  }
+  const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
+  eyes(toS, w2, -0.12, 0.1, sc);
+}
+
+function drawMilli(toS, sc) {
+  const [c, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), P = env.P, W2 = q => toS(...env.world(q));
+  for (let i = 0; i < env.n; i++) {
+    const [hx, hy] = W2(hips[i]);
+    if (!env.alive[i]) { disc(hx, hy, Math.max(0.6, sc * 0.08), look.out); continue; }
+    const [fx, fy0] = W2(feet[i]), up = grip[i] < 0.5, fy = fy0 - (up ? 1 : 0), lc = rhythm ? phaseCol(ctl.phi[i]) : look.leg;
+    const kx = (hx + fx) / 2 + (fy - hy) * 0.1, ky = (hy + fy) / 2 - (fx - hx) * 0.1 - (up ? 1 : 0);
+    line(hx, hy, kx, ky, Math.max(0.4, sc * 0.05), lc); line(kx, ky, fx, fy, Math.max(0.4, sc * 0.045), lc); put(fx, fy, up ? look.foot : look.out);
+  }
+  const r = Math.max(1.4, sc * 0.34), pts = [];
+  for (let k = 0; k < P; k++) { pts.push(c[k]); if (k + 1 < P) pts.push([(c[k][0] + c[k + 1][0]) / 2, (c[k][1] + c[k + 1][1]) / 2]); }
+  const head = [0.35, 0], tail = [c[P - 1][0] - 0.3 * Math.cos(psi[P - 1]), c[P - 1][1] - 0.3 * Math.sin(psi[P - 1])];
+  const all = [head, ...pts, tail];
+  for (const q of all) { const [x, y] = W2(q); disc(x, y, r + 1, look.out); }
+  all.forEach((q, j) => { const [x, y] = W2(q), k = Math.floor((j - 1) / 2), col = look.pattern === 'stripes' && k % 2 ? look.body2 : look.body;
+    disc(x, y, j === all.length - 1 ? r * 0.7 : r, env.belly && j % 3 === 0 ? look.belly : col); });
+  for (let k = 0; k < P; k++) { if (look.pattern === 'plain' || (look.pattern === 'spots' && hash(k, 7) < 0.5)) continue; const [x, y] = W2(c[k]); disc(x, y, Math.max(0.6, r * 0.35), look.acc); }
+  const [ax, ay] = W2([0.45, 0.18]), [bx, by] = W2([0.45, -0.18]), [tx1, ty1] = W2([1.0, 0.45 + 0.1 * Math.sin(steps * 0.2)]), [tx2, ty2] = W2([1.0, -0.45 - 0.1 * Math.cos(steps * 0.23)]);
+  line(ax, ay, tx1, ty1, 0.4, look.out); line(bx, by, tx2, ty2, 0.4, look.out);
+  const w2 = q => env.world(q); eyes(toS, w2, 0.35, 0.14, sc);
+}
+
+function eyes(toS, w2, fx, side, sc) {
+  const sides = look.eyes === 2 ? [1, -1] : [1, -1];
+  for (const sd of sides) { const [x, y] = toS(...w2([fx, sd * side])); put(x, y, look.eye); if (sc > 7) put(x + 1, y, look.pupil); else put(x, y + 0, look.eye); }
+  const [x, y] = toS(...w2([fx + 0.05, 0])); put(x, y, look.pupil);
+}
+
+let acc = 0, last = performance.now();
+const footW = q => env.world ? env.world(q) : [env.pos[0] + Math.cos(env.th) * q[0] - Math.sin(env.th) * q[1], env.pos[1] + Math.sin(env.th) * q[0] + Math.cos(env.th) * q[1]];
+function tick(t) {
+  const dt = Math.min(0.1, (t - last) / 1000); last = t;
+  if (!paused) {
+    acc += dt * 50 * +$('spd').value;
+    while (acc >= 1) {
+      acc -= 1;
+      if (CRE[cur].kind !== 'chain') {
+        const o = env.obs([0, 0, 0], env.belly), cm = CRE[cur].steer ? bearingCmd() : 0;
+        if (CRE[cur].kind === 'milli') env.step(ctl.act(o, cm), bend ? cm : 0); else env.step(ctl.act(o, cm));
+        if (food && Math.hypot(food[0] - env.pos[0], food[1] - env.pos[1]) < 0.9) { eaten++; burst.push([food[0], food[1], steps]); food = spawnFood(); }
+        const gr = env.grip(), ft = env.feet();
+        for (let i = 0; i < env.n; i++) { if (gr[i] > 0.5 && !(prevGrip[i] > 0.5)) prints.push([...footW(ft[i]), steps]); }
+        prevGrip = gr;
+      } else {
+        env.step(ctl.act(env.obs()));
+        if (steps % 6 === 0) { const w = env.world(), k = env.n; prints.push([w[k][0], w[k][1], steps]); }
+      }
+      steps++;
+    }
+  }
+  const p = CRE[cur].kind === 'crawl' ? env.pos : CRE[cur].kind === 'milli' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
+  cam[0] += (p[0] - cam[0]) * 0.15; cam[1] += (p[1] - cam[1]) * 0.15;
+  hist.push([t, p[0], p[1]]); while (hist.length && t - hist[0][0] > 2000) hist.shift();
+  const dist = Math.hypot(p[0], p[1]), sp = hist.length > 1 ? Math.hypot(p[0] - hist[0][1], p[1] - hist[0][2]) / Math.max(0.2, (t - hist[0][0]) / 1000) / (+$('spd').value || 1) : 0;
+  $('kd').textContent = CRE[cur].steer ? String(eaten) : dist.toFixed(1) + ' m'; $('ks').textContent = sp.toFixed(1) + ' m/s';
+  $('kb').textContent = CRE[cur].kind !== 'chain' ? (env.alive.filter(Boolean).length + ' of ' + env.n + ' legs') : (env.n + ' ' + env.body);
+  if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); } if (steps % 10 < 2) dreamStatus(); }
+  draw(); requestAnimationFrame(tick);
+}
+
+cv.addEventListener('pointerdown', e => {
+  if (CRE[cur].kind === 'chain') return;
+  const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, sc = scale();
+  const wx = cam[0] + (sx - W / 2) / sc, wy = cam[1] - (sy - H / 2) / sc, c = Math.cos(env.th), s = Math.sin(env.th), ft = env.feet();
+  let best = -1, bd = 0.7;
+  for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
+  if (best < 0) { if (CRE[cur].steer) food = [wx, wy]; return; }
+  env.alive[best] = !env.alive[best]; ctl.reset(env, ctl.phi); bodyChanged();
+});
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setCreature(b.dataset.c));
+$('size').oninput = () => { $('sizeV').textContent = $('size').value; build(true); };
+$('spd').oninput = () => { $('spdV').textContent = (+$('spd').value).toFixed(1) + '×'; };
+$('look').onclick = newLook;
+$('bend').onclick = () => { bend = !bend; $('bend').setAttribute('aria-pressed', bend); $('bend').textContent = 'Body bending: ' + (bend ? 'on' : 'off'); };
+$('dream').onclick = () => { dreaming = !dreaming; $('dream').setAttribute('aria-pressed', dreaming); $('dream').textContent = 'Practise in dreams: ' + (dreaming ? 'on' : 'off'); bodyChanged(); };
+$('sense').onclick = () => { sense = !sense; $('sense').setAttribute('aria-pressed', sense); $('sense').textContent = 'Target sense: ' + (sense ? 'on' : 'off'); };
+$('scr').onclick = () => { ctl.phi = ctl.phi.map(() => (Math.random() * 2 - 1) * Math.PI); };
+$('rhy').onclick = () => { rhythm = !rhythm; $('rhy').setAttribute('aria-pressed', rhythm); };
+$('pause').onclick = () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Play' : 'Pause'; };
+$('bodyT').onclick = () => { CRE.both.body = CRE.both.body === 'snake' ? 'worm' : 'snake'; $('bodyT').textContent = 'Body: ' + CRE.both.body; build(true); };
+setCreature('hunt'); requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

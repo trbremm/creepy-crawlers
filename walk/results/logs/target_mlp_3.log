@@ -1,0 +1,12 @@
+{"kind": "mlp", "seed": 3, "gens": 200, "pop": 64, "sigma": 0.1, "lr": 0.05, "legs": 6, "steps": 300, "K": 3, "D": 40.0, "nparams": 588}
+gen    0  gain towards target: mean of 8 bearings  -0.01 m  ahead  -0.29  behind   0.30      2s
+gen   20  gain towards target: mean of 8 bearings   0.01 m  ahead   0.32  behind  -0.16    648s
+gen   40  gain towards target: mean of 8 bearings   0.09 m  ahead  -0.30  behind  -0.03   1265s
+gen   60  gain towards target: mean of 8 bearings   0.76 m  ahead  -0.04  behind   0.18   1846s
+gen   80  gain towards target: mean of 8 bearings   1.03 m  ahead  -1.87  behind   0.30   2485s
+gen  100  gain towards target: mean of 8 bearings   1.45 m  ahead  -0.16  behind   0.67   3139s
+gen  120  gain towards target: mean of 8 bearings   1.61 m  ahead  -1.44  behind   1.02   3770s
+gen  140  gain towards target: mean of 8 bearings   4.77 m  ahead  -1.27  behind   7.29   4368s
+gen  160  gain towards target: mean of 8 bearings   7.39 m  ahead   4.88  behind  10.98   4966s
+gen  180  gain towards target: mean of 8 bearings  10.44 m  ahead   7.59  behind  14.06   5578s
+--- target_mlp_6_3: gain per bearing (m): 0: 8.6, 45: 10.4, -45: 2.2, 90: 12.2, -90: 11.6, 135: 13.9, -135: 15.2, 180: 15.8; mean 11.3; sense off -0.0; ; 6254s

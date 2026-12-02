@@ -1,0 +1,36 @@
+{"fit": "fwd", "kind": "reflex", "seed": 1, "budget": 10000000.0, "pop": 64, "sigma": 0.05, "lr": 0.03, "workers": 3, "K": 2, "cmd": 0, "nparams": 48, "eval_every": 10}
+gen     0  steps   0.00M  eval fitness    -18.6  distance  -0.15 m  length  118.8  std return    99.2  best fitness    -18.6      2s
+gen    10  steps   0.04M  eval fitness    116.7  distance   0.93 m  length  136.6  std return   252.3  best fitness    116.7     11s
+gen    20  steps   0.15M  eval fitness    127.3  distance   1.02 m  length  176.6  std return   302.9  best fitness    127.3     32s
+gen    30  steps   0.27M  eval fitness     83.7  distance   0.67 m  length  252.0  std return   334.7  best fitness    127.3     59s
+gen    40  steps   0.44M  eval fitness     88.0  distance   0.71 m  length  262.4  std return   349.4  best fitness    127.3     87s
+gen    50  steps   0.60M  eval fitness    131.9  distance   1.06 m  length  220.8  std return   351.7  best fitness    131.9    112s
+gen    60  steps   0.75M  eval fitness     44.9  distance   0.36 m  length  264.4  std return   308.3  best fitness    131.9    136s
+gen    70  steps   0.92M  eval fitness    143.0  distance   1.15 m  length  253.4  std return   395.4  best fitness    143.0    163s
+gen    80  steps   1.07M  eval fitness    187.8  distance   1.51 m  length  283.2  std return   470.0  best fitness    187.8    188s
+gen    90  steps   1.26M  eval fitness    220.4  distance   1.77 m  length  289.6  std return   509.0  best fitness    220.4    217s
+gen   100  steps   1.44M  eval fitness    250.0  distance   2.00 m  length  253.4  std return   502.4  best fitness    250.0    245s
+gen   110  steps   1.62M  eval fitness    265.0  distance   2.12 m  length  260.0  std return   524.0  best fitness    265.0    272s
+gen   120  steps   1.80M  eval fitness    272.1  distance   2.18 m  length  293.2  std return   564.3  best fitness    272.1    300s
+gen   130  steps   2.02M  eval fitness    283.5  distance   2.27 m  length  342.0  std return   624.5  best fitness    283.5    334s
+gen   140  steps   2.27M  eval fitness    284.6  distance   2.28 m  length  335.6  std return   619.2  best fitness    284.6    374s
+gen   150  steps   2.52M  eval fitness    283.0  distance   2.27 m  length  367.4  std return   649.4  best fitness    284.6    413s
+gen   160  steps   2.77M  eval fitness    298.1  distance   2.39 m  length  340.2  std return   637.3  best fitness    298.1    452s
+gen   170  steps   3.03M  eval fitness    313.8  distance   2.51 m  length  334.8  std return   647.6  best fitness    313.8    492s
+gen   180  steps   3.33M  eval fitness    324.1  distance   2.60 m  length  384.4  std return   707.5  best fitness    324.1    541s
+gen   190  steps   3.65M  eval fitness    344.9  distance   2.76 m  length  373.6  std return   717.5  best fitness    344.9    592s
+gen   200  steps   3.97M  eval fitness    299.3  distance   2.40 m  length  343.8  std return   642.1  best fitness    344.9    642s
+gen   210  steps   4.29M  eval fitness    354.0  distance   2.84 m  length  404.2  std return   757.2  best fitness    354.0    694s
+gen   220  steps   4.63M  eval fitness    348.0  distance   2.79 m  length  426.6  std return   773.6  best fitness    354.0    745s
+gen   230  steps   4.98M  eval fitness    455.1  distance   3.65 m  length  447.6  std return   901.7  best fitness    455.1    799s
+gen   240  steps   5.36M  eval fitness    729.1  distance   5.84 m  length  800.0  std return  1528.1  best fitness    729.1    858s
+gen   250  steps   5.80M  eval fitness    590.2  distance   4.73 m  length  814.2  std return  1404.0  best fitness    729.1    926s
+gen   260  steps   6.21M  eval fitness    635.5  distance   5.10 m  length  916.6  std return  1551.9  best fitness    729.1    989s
+gen   270  steps   6.69M  eval fitness    695.4  distance   5.58 m  length  980.8  std return  1676.0  best fitness    729.1   1062s
+gen   280  steps   7.19M  eval fitness    684.4  distance   5.49 m  length  827.4  std return  1511.2  best fitness    729.1   1136s
+gen   290  steps   7.71M  eval fitness    763.7  distance   6.12 m  length  892.6  std return  1656.1  best fitness    763.7   1215s
+gen   300  steps   8.23M  eval fitness    922.2  distance   7.39 m  length 1000.0  std return  1922.2  best fitness    922.2   1294s
+gen   310  steps   8.78M  eval fitness   1005.9  distance   8.06 m  length 1000.0  std return  2005.9  best fitness   1005.9   1376s
+gen   320  steps   9.34M  eval fitness   1065.8  distance   8.54 m  length 1000.0  std return  2065.8  best fitness   1065.8   1459s
+gen   330  steps   9.89M  eval fitness    913.6  distance   7.32 m  length  760.6  std return  1673.6  best fitness   1065.8   1540s
+--- es_reflex_K2_1: best eval fitness 1235.0; best parameters on 20 fresh seeds: {"fit_mean": 1178.0215129037902, "ret_mean": 2152.62151290379, "dist_mean": 9.43725057380222, "dist_min": 5.361516776355439, "len_mean": 974.7, "full_episodes": 18, "n": 20}; 1567s

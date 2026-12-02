@@ -1,0 +1,10 @@
+{"kind": "sine", "body": "snake", "n": 12, "seed": 3, "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "steps": 300, "nparams": 73}
+gen    0  snake  -0.08 body lengths     2s
+gen   20  snake   0.31 body lengths   181s
+gen   40  snake   0.70 body lengths   356s
+gen   60  snake   0.99 body lengths   532s
+gen   80  snake   1.39 body lengths   713s
+gen  100  snake   1.84 body lengths   892s
+gen  120  snake   2.08 body lengths  1069s
+gen  140  snake   2.20 body lengths  1244s
+--- chain_sine_snake_12_3: snake_12 2.14 (lag 0.003, lock 0.27); worm_12 0.25 (lag -0.109, lock 0.10); 1341s

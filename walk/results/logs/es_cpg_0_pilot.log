@@ -1,0 +1,19 @@
+{"kind": "cpg", "seed": 0, "budget": 5000000.0, "pop": 64, "sigma": 0.05, "lr": 0.03, "workers": 3, "K": 2, "cmd": 0, "nparams": 406, "eval_every": 10}
+gen     0  steps   0.00M  eval return     27.2  length   38.0  best     27.2      3s
+gen    10  steps   0.04M  eval return    128.5  length  115.8  best    128.5     15s
+gen    20  steps   0.14M  eval return    277.2  length  159.8  best    277.2     39s
+gen    30  steps   0.26M  eval return    322.0  length  202.2  best    322.0     68s
+gen    40  steps   0.40M  eval return    416.8  length  300.0  best    416.8    106s
+gen    50  steps   0.56M  eval return    374.8  length  302.8  best    416.8    145s
+gen    60  steps   0.74M  eval return    373.6  length  352.4  best    416.8    186s
+gen    70  steps   0.96M  eval return    448.5  length  402.0  best    448.5    240s
+gen    80  steps   1.23M  eval return    758.0  length  640.4  best    758.0    305s
+gen    90  steps   1.56M  eval return   1016.2  length 1000.0  best   1016.2    385s
+gen   100  steps   1.96M  eval return   1000.2  length 1000.0  best   1016.2    477s
+gen   110  steps   2.39M  eval return    990.5  length 1000.0  best   1016.2    570s
+gen   120  steps   2.89M  eval return    992.5  length 1000.0  best   1016.2    680s
+gen   130  steps   3.40M  eval return    993.3  length 1000.0  best   1016.2    793s
+gen   140  steps   3.93M  eval return    999.8  length 1000.0  best   1016.2    911s
+gen   150  steps   4.46M  eval return    992.6  length 1000.0  best   1016.2   1010s
+gen   160  steps   5.00M  eval return    995.8  length 1000.0  best   1016.2   1095s
+--- es_cpg_K2_0_pilot: best eval 1016.2; best parameters on 20 fresh seeds: {"ret_mean": 989.6760669354389, "ret_min": 984.6522232140884, "len_mean": 1000.0, "full_episodes": 20, "n": 20}; 1107s

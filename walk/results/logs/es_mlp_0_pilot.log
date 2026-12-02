@@ -1,0 +1,17 @@
+{"kind": "mlp", "seed": 0, "budget": 5000000.0, "pop": 64, "sigma": 0.05, "lr": 0.03, "workers": 3, "K": 2, "cmd": 0, "nparams": 396, "eval_every": 10}
+gen     0  steps   0.00M  eval return     45.0  length   69.8  best     45.0      3s
+gen    10  steps   0.11M  eval return    346.8  length  221.2  best    346.8     26s
+gen    20  steps   0.25M  eval return    250.0  length  265.6  best    346.8     56s
+gen    30  steps   0.39M  eval return    325.5  length  201.0  best    346.8     85s
+gen    40  steps   0.55M  eval return    291.3  length  261.6  best    346.8    118s
+gen    50  steps   0.71M  eval return    367.3  length  243.2  best    367.3    150s
+gen    60  steps   0.91M  eval return    347.7  length  270.6  best    367.3    188s
+gen    70  steps   1.19M  eval return    961.2  length 1000.0  best    961.2    244s
+gen    80  steps   1.73M  eval return    983.1  length 1000.0  best    983.1    347s
+gen    90  steps   2.30M  eval return    994.9  length 1000.0  best    994.9    454s
+gen   100  steps   2.84M  eval return   1006.3  length 1000.0  best   1006.3    552s
+gen   110  steps   3.33M  eval return   1002.1  length 1000.0  best   1006.3    644s
+gen   120  steps   3.86M  eval return   1017.2  length 1000.0  best   1017.2    742s
+gen   130  steps   4.40M  eval return   1040.1  length 1000.0  best   1040.1    840s
+gen   140  steps   4.95M  eval return   1050.9  length 1000.0  best   1050.9    940s
+--- es_mlp_K2_0_pilot: best eval 1050.9; best parameters on 20 fresh seeds: {"ret_mean": 1049.554530168702, "ret_min": 1037.822143046622, "len_mean": 1000.0, "full_episodes": 20, "n": 20}; 955s

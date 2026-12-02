@@ -1,0 +1,59 @@
+== rep 2; all numbers below are % wrong on ACTIVE cells
+   baselines  all dead: still  23.02 osc  22.88 ship  25.49 mixed  23.46 soup  29.36
+            copy input: still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.00
+== parents
+still  still   0.00 osc  20.56 ship  24.65 mixed   9.63 soup  33.00
+osc    still  16.50 osc   0.51 ship  21.28 mixed  12.51 soup  43.11
+ship   still   7.93 osc  11.29 ship   0.00 mixed   7.24 soup  33.79
+mixed  still   0.00 osc   1.79 ship   5.19 mixed   1.30 soup  31.64
+soup   still   0.00 osc   0.00 ship   0.00 mixed   0.00 soup   0.01
+== sanity checks
+  each family parent best on its own family (vs the other two family parents): {'still': True, 'osc': True, 'ship': True}
+  volume + itself side by side vs volume: max change 0.000 points (expect 0)
+  all layers off: still  23.02 osc  22.88 ship  25.49 mixed  23.46 soup  29.36 (all-dead baseline)
+== layer roles in the mixed volume (rise in % wrong when the layer is off: still osc ship)
+  layer  1   0.00   2.41   1.94
+  layer  2   1.49   4.78   4.22
+  layer  3   7.64  13.30  13.11
+  layer  4   7.08  14.31  14.95
+  layer  5   9.41  15.83  19.75
+  layer  6   5.27  11.25  13.02
+  layer  7   1.92   5.86   6.33
+  layer  8  14.73  18.26  15.37
+  layer  9   0.00   0.67   1.98
+  layer 10   0.00   2.58   0.45
+  layer 11   0.00   1.46  -0.68
+  layer 12   0.00   2.27   0.99
+  layer 13   0.00   1.33   2.10
+  layer 14   0.79   4.55   4.92
+  layer 15   0.49   4.79   6.87
+  layer 16   0.00   0.08   0.58
+  clusters by depth: ACBBBBCBDAAADCCD | runs per cluster {0: 2, 1: 2, 2: 3, 3: 3} | total 10 vs 12.8 for random order
+== deleting one cluster from the mixed volume (control: same number of random layers, median of 10)
+  A (layers [1, 10, 11, 12])
+     cluster off: still   0.72 osc   7.39 ship  11.73 mixed   3.79 soup  32.27
+     random off:  still  16.52 osc  20.58 ship  23.10 mixed  18.11 soup  38.00
+  B (layers [3, 4, 5, 6, 8])
+     cluster off: still   6.65 osc  18.86 ship  20.51 mixed  12.60 soup  32.60
+     random off:  still  17.55 osc  25.07 ship  28.93 mixed  21.98 soup  36.09
+  C (layers [2, 7, 14, 15])
+     cluster off: still  12.51 osc  14.50 ship  16.86 mixed  13.52 soup  38.86
+     random off:  still  12.78 osc  21.09 ship  23.59 mixed  16.76 soup  34.14
+  D (layers [9, 13, 16])
+     cluster off: still   3.67 osc   6.40 ship   9.16 mixed   5.29 soup  36.25
+     random off:  still  17.35 osc  20.43 ship  23.13 mixed  19.25 soup  34.02
+== single parents healed on mixed scenes (controls)
+  still  healed still   0.00 osc  20.59 ship  25.73 mixed   9.87 soup  35.07
+  osc    healed still   4.27 osc   5.83 ship  22.74 mixed   7.29 soup  36.70
+  ship   healed still   1.86 osc   7.07 ship   2.70 mixed   3.22 soup  30.34
+== overlay: B placed k layers above A (k=0 full superposition, k=16 side by side)
+  still+osc @ 0  raw: still  63.27 osc  69.62 ship  65.58 mixed  65.35 soup  52.74
+                 heal: still   6.71 osc  24.62 ship  25.39 mixed  14.54 soup  34.64
+  still+osc @ 2  raw: still  19.57 osc  24.04 ship  27.60 mixed  21.62 soup  41.46
+                 heal: still   1.16 osc  18.40 ship  25.49 mixed   9.69 soup  37.05
+  still+osc @ 4  raw: still  12.78 osc  18.90 ship  27.85 mixed  17.20 soup  40.58
+                 heal: still   1.46 osc  17.59 ship  25.59 mixed  10.09 soup  40.38
+  still+osc @ 8  raw: still  14.61 osc  14.40 ship  25.28 mixed  16.22 soup  38.98
+                 heal: still   4.32 osc  16.77 ship  24.05 mixed  10.96 soup  37.63
+  still+osc @12  raw: still   9.10 osc  13.77 ship  23.33 mixed  12.37 soup  36.64
+                 heal: still   2.37 osc   9.31 ship  22.67 mixed   7.13 soup  35.98
