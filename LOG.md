@@ -1430,3 +1430,18 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 - Pure fleeing (no target, 40 episodes): caught 15% with the sense and 15–17% without, in all four walking rules: no learned fleeing.
 - A faster threat (40 episodes) catches 33–40%; 8 and 12 legs 28–42%.
 - **Conclusion:** like the foot feeler (0 of 6), a threat sense wired into every leg is at best marginally used (3 of 3 fine-tunes by a few points, 0 of 1 walking scratch runs). The dot route is where fleeing should be learned; the `flee` mini skill (queued) is that test.
+
+## 2026-12-02 11:38: owner: "The legs should sense the sound and let the central brain decide"; floor-vibration world built and queued
+
+This settles the wiring question from the 08:14 and 08:23 entries: the legs are sensors only, the six foot signals go up to one brain, and the brain gives the turn command. (It also fits today's results: senses wired into the leg rule were not used, 0 of 6 feelers and a few points for the threat sense.)
+
+**New file** `walk/vib.py`.
+- A thumper 25–35 m away thumps every 0.5 s. The thump spreads as a ring at 15 m/s and fades with distance (1 / (1 + d / 5 m)). Task: find it (score = metres gained). Fleeing from it and "freeze to listen" come after, since freezing needs the drive command (reverse runs).
+- A foot feels the ring only at the step it passes under it and only while on the ground. Feet are up to 2.6 m apart, so the ring reaches the near feet up to 0.17 s (8 steps) before the far ones: direction is in the order of arrival, only weakly in loudness (both can be removed in tests).
+- Own noise: a foot feels its own landing (0.5). Conduction, as the owner asked: every leg also gets 0.2 × the mean of the other feet's signals. The belly hears the ring (× 2, no direction) only when it rests on the ground.
+- The brain also gets each foot's on-the-ground flag, so it can learn to discount its own steps (reviewer's point 5 in REVIEW 09:30: no pre-wired "fear from total vibration", which was always on).
+- Brain: 13 inputs → 10 recurrent units (half quick, half slow) → turn; 251 parameters.
+- Training body: the dot with six imagined feet stepping as two tripods (rate 4–7 Hz, feet-down share 0.3–0.8 drawn per episode; the real legs have feet down 71% of the time, so I widened the first range of 0.3–0.6). Transplant test: real legs, real foot contact; on 12 legs the brain listens to the front, middle and back pairs.
+- Smoke test: straight walker −10.4 m on the dot (n=30) and −10.2 m on legs (n=3). In one episode the feet behind felt a thump from behind 4–8 steps before the front feet, and two lifted feet missed it altogether. On real legs some foot signal is present in 47% of steps (own steps included), so the thumps are not buried but not clean either.
+- Fixed before queuing: a crash on 12-leg bodies (previous-contact array sized for 6).
+**Queued** (after the map-lobe runs): `SEED={1,2,3} GENS=150 python vib.py` → `results/vib_<seed>.json`. Tests: arrival order removed, loudness difference removed, both removed, own steps silent, own steps 3× louder, ground flags hidden, conduction off, straight walker, three sets of legs, 12 legs.

@@ -206,7 +206,7 @@ class Chain {
   step(act) {
     const n = this.n, b2 = [], s2 = [];
     for (let i = 0; i < n; i++) {
-      b2.push(clip(this.b[i] + K.VB * clip(act[i][0], -1, 1) * C.DT, -K.BMAX, K.BMAX) * this.bend);
+      b2.push(clip(this.b[i] + K.VB * clip(act[i][0], -1, 1) * C.DT, -K.BMAX, K.BMAX) * (this.bendMask ? this.bendMask[i] : this.bend));   // bendMask (browser only): e.g. a worm that can swing its head
       s2.push(clip(this.s[i] + K.VS * clip(act[i][1], -1, 1) * C.DT, -K.SMAX, K.SMAX) * this.stretch);
     }
     b2[0] = 0;
@@ -248,7 +248,7 @@ class SegRule {                                  // 20 numbers; optional 6 more 
       this.phi[i] = old[i] + (this.w0 * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
       const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), o[i][0], o[i][1], o[i][2], 1];
       const extra = E ? [E[0] * cmd + E[1] * cmd * i / Math.max(1, n - 1) + E[3] * t[0] + E[4] * t[1], 0] : [0, 0];
-      out.push(this.W.map((r, j) => Math.tanh(r.reduce((s, wk, k) => s + wk * x[k], 0) + extra[j])));
+      out.push(this.W.map((r, j) => Math.tanh((j === 0 && this.bendExtOnly ? 0 : r.reduce((s, wk, k) => s + wk * x[k], 0)) + extra[j])));
     }
     return out;
   }
