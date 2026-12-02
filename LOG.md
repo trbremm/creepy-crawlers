@@ -1283,3 +1283,40 @@ Owner: "The belly should also sense, or at least distribute the sound." Added to
 ## 2026-12-02 08:39: project is now a git repository, pushed to GitHub
 
 Owner: "Use this repo git@github.com:trbremm/creepy-crawlers.git" (scope chosen by the owner: the whole project). `git init` at the project root, branch `main`, first commit 4a3b018 (788 files; `.venv/` and `__pycache__/` ignored), pushed to `origin/main`. From now on I commit and push after each logged result.
+
+## 2026-12-02 09:50: dot brain finished (3 seeds): it avoids obstacles and transplants onto legs unchanged
+
+**Run:** `SEED={1,2,3} GENS=300 POP=64 K=4 python brain.py` (43 parameters, about 1 h 45 min each with the CPU shared). Results `walk/results/brain_{1,2,3}.json`, weights `walk/runs/brain_{1,2,3}.npz`. Test: 8 bearings × 20 fields = 160 episodes of 12 s (40 where marked n=40), 30 obstacles, target 40 m away.
+
+| | gain (m), brains 1/2/3 | share of time touching | episodes stuck (>25% touching) |
+|---|---|---|---|
+| dot, plain bearing rule (no brain) | 26.0 | 11.7% | 13.1% |
+| dot, brain | 23.5 / 24.3 / 20.4 | 2.1 / 2.1 / 1.0% | 0.6 / 1.9 / 0% |
+| dot, brain, antennae off | 25.4 / 25.0 / 25.3 | 10.6 / 10.2 / 10.4% | 13.1 / 14.4 / 11.9% |
+| dot, brain, empty field | 27.5 / 26.9 / 27.3 | 0 | 0 |
+| dot, brain, 60 obstacles | 19.6 / 21.8 / 14.6 | 6.4 / 5.4 / 1.6% | 5.0 / 6.2 / 0% |
+| legs (3 leg sets), bearing rule | 24.2 / 24.8 / 25.3 (per leg set) | 10.8–11.5% | 13.1–14.4% |
+| legs, brain (9 brain × leg pairs) | 16.7–23.2 | 0.6–3.2% | 0–2.5% |
+| legs, brain, antennae off (n=40) | 21.0–23.3 | 15.4–16.4% | 20–32.5% |
+| 8 legs, brain (n=40) | 15.6–21.4 | 1.1–5.9% | 0–2.5% |
+| 12 legs, brain (n=40) | 15.0–18.8 | 2.5–7.0% | 2.5–5.0% |
+
+**Reading:**
+- All 3 brains use the antennae: with them, touching falls from about 11% to 1–2% on the dot; with the antennae switched off it returns to about 10%. Compare the leg-level foot feeler, which 0 of 6 runs used.
+- The price is distance: 2–6 m less gain than the bearing rule (detours and slower turning speed). In score terms (gain − 10 m per second touching) the brain wins: about 21 against about 12.
+- **The transplant works in 9 of 9 brain × leg-set pairs, with no retraining**: touching 0.6–3.2% on legs the brain never saw. Gain drops more on legs (16.7–23.2 m) than on the dot (20.4–24.3 m), most for leg sets 2 and 3; the dot was calibrated on leg set 3 only, so this is not a calibration-set effect, and I have not checked why.
+- It also works on 8 and 12 legs (n=40 each, so rough).
+- Brain 3 is the most careful and the slowest (0–1% touching, 14.6 m in the dense field).
+- Not done: no GIF of the brain on legs yet.
+
+## 2026-12-02 09:52: REVIEW 09:30 read (reviewer's sense ablations in `walk/senselab/`); foraging variant added
+
+The reviewer's JS port finds that only the food eyes matter, and that hunger, fear and memory have nothing to do in the current world. Suggestion: starvation, bigger predator penalty.
+- The baseline foraging runs had just started as queued (`SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py`, PEN 5, no starvation). I let them run: they are the Python check of the reviewer's result and add the legs transplant, which the JS port lacks. They loaded the file before the patch below, so their JSON has no `dot_fear_0` test; I will compute it from the saved weights.
+- **Code change** (`walk/forage.py`, all off by default): `STARVE` = seconds at hunger 1 before the creature starves (episode ends, costs PEN; hunger then starts at a random level so both states are seen); `SATED` = s, food is worth (1 − s) + s × hunger; `fear_clamp` test (`dot_fear_0`); `starved` and `value_per_min` in the test output.
+- **Queued behind the baseline:** `STARVE=10 SATED=0.7 PEN=15 TAG=_drv SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py` → `forage_<seed>_drv.json`. I kept 40 training food (not the reviewer's 30) so that only the drive rules differ from my baseline.
+- Smoke test under these rules (dot, 60 s): random walker, 14 food: 0.74 food/min, starved 75%, caught 20% (n=20); 40 food: 3.7 food/min, starved 70%, caught 20% (n=20). So the rule is harsh for a non-forager; a brain eating 10+ per minute should rarely starve.
+- Noted for the vibration build (reviewer's point 5): fear must be driven by the predator's pulses only, or own-step pulses subtracted; otherwise the brain uses its own footsteps as a clock.
+
+**Flee runs, early note (2 of 6 finished):** from-scratch seeds 1 and 2 never learned to walk at all (gain 0.4 and 0.6 m, caught 100%). The other four are near generation 130–160 at about 25–27 m gain and 31–38% caught on the small in-training check; blind rules were caught 25% on the full test. Full reading when all six are done.
+**Running:** 4 flee, 3 forage baseline. **Queued:** forage `_drv` ×3, whisker obstacle runs ×6, frozen-feeler control ×3.

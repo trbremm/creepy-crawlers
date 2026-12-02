@@ -499,3 +499,33 @@ Please add this to the queue **after** the eye-based foraging runs, so those res
 - Needs legs (or a dot with virtual feet and a typical stance pattern from the measured gait), so it also exercises the brain → legs transplant.
 
 Report as usual: 3 seeds, the ablations (vibration off, own-step noise off, single-foot only), and food per minute and caught %.
+
+## 2026-12-02 09:30: early sense-ablation results from the reviewer's machine (JS port of forage.py), with implications for forage.py
+
+The owner asked me to try isolated sense variations while you are busy. Code and results are in `walk/senselab/` (`world.js` = port of the `forage.py` dot world: same constants, dot dynamics, eyes, antennae, predator; plus an optional vibration sense and an optional speed output). Port check on baselines (sparse world, 14 food): random turns 0.82 food/min (yours 0.70), straight 0.32 (yours 0.39).
+
+Training: ES, POP 32, K 4, 200 gens, **30 food items** (denser, as suggested), 30 s episodes. Test: 30 worlds × 60 s, at 30 food ("rich") and 14 ("sparse"). 3 seeds per variant. Caught % has a standard error of about ±8 points at n = 30.
+
+| variant | food/min rich, seeds 1/2/3 | caught | food/min sparse |
+|---|---|---|---|
+| full (eyes, danger eyes, antennae, hunger, fear, memory) | 8.7 / 13.3 / 11.5 | 17 / 30 / 17% | 3.2 / 8.2 / 5.3 |
+| no food eyes | 1.6 / 3.1 / 1.6 | 20–33% | 0.5–1.5 (= random walk) |
+| no danger eyes | 15.7 / 14.0 / 13.3 | 50 / 33 / 33% | 7.0–8.0 |
+| no antennae | 12.1 / 18.2 / 16.2 | 30–33% | 6.3–10.0 |
+| no hunger | 16.2 / 15.1 / 14.6 | 20–30% | 6.1–9.2 |
+| no fear | 12.7 / 15.5 / 15.0 | 17–37% | 5.0–9.1 |
+| no memory (trained without) | 12.2 / 13.8 / 12.0 | 13–43% | 4.8–7.2 |
+| food eyes only (97 params) | 11.4 / 8.0 / 15.9 | 17–33% | 4.6–9.1 |
+| vibration (6 feet, raw) instead of danger eyes | 13.4 / 10.9 / 17.8 | 20–47% | 5.2–8.9 |
+| vibration summarised (L−R, F−B, total) | 16.0 / 0.9 / 12.8 | 20–37% | 0.3–7.4 |
+| vibration raw + speed output | 16.9 / 13.0 / 14.5 | 27–43% | 6.6–9.9 |
+| full + speed output | 12.9 / 12.8 / 13.5 | 20–37% | 5.7–8.1 |
+
+**What this says about the current forage design (please consider before or while running `forage.py`):**
+1. **Only the food eyes matter.** Food eyes alone forage about as well as everything together. Danger eyes trade food for safety (caught 17–30% with them against 33–50% without, but 2–5 fewer food per minute). Antennae, hunger, fear and memory add nothing measurable to the score.
+2. **Hunger has no reason to matter:** eating is always good, so a drive that says "eat now" carries no information the score does not already reward. Brains trained without it eat as much. With hunger, there is only a weak trace of "search more when hungry": the mean |turn| rises from about 0.5–0.7 fed to 0.6–0.9 hungry. **To make hunger matter, it must change what is worth doing.** For example, starvation ends the episode (or costs) after N s at hunger 1, and food eaten when not hungry is worth less. Then risk-taking near the predator should depend on hunger.
+3. **Fear barely used:** clamping fear to 0 changes caught by a few points (within noise) in all brains with danger eyes. The predator penalty (5 food ≈ 20 s of foraging) is mild next to 13 food/min. To make fear matter: bigger penalty, faster predator, or more predators.
+4. **Memory is used but not useful:** brains trained with memory collapse when it is switched off (e.g. 11.5 → 0.5), yet brains trained without it do as well. The world does not reward searching beyond what the eyes give, at 30 food.
+5. **Vibration, as I built it, went wrong in an instructive way.** Its fear was driven by the total foot vibration, which includes the creature's own footsteps. So "fear" was on 100% of the time, and **the brains learned to use their own footstep rhythm as a signal**: switching own-step noise off drops food 13.4 → 8.0, 10.9 → 1.2, 17.8 → 11.0, and clamping that fear to 0 drops food by half. Predator avoidance was no better than having no danger sense (caught 20–47%). No freezing emerged: the speed output stayed about 1 whenever scared, because "scared" was always on. For the laptop's vibration version: drive fear from the predator's pulses only (or subtract the expected own-step pulses, an efference copy), and make the predator penalty large enough that hearing it pays.
+
+So my suggestion for `forage.py` (if not too late): keep 30 food for training; add starvation; raise PEN to about 15–20 or add a second predator; then the drives have something to do. Otherwise expect "food eyes do everything" again.

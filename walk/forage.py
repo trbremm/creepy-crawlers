@@ -25,6 +25,9 @@ E = os.environ.get
 DT, RB = crawl.DT, co.RB
 R_WORLD, NFOOD, NOBS, SEE, EAT, VT, EYES = 45.0, 14, 25, 15.0, 1.5, 3.5, np.deg2rad([45.0, -45.0])
 PEN = float(E('PEN', '5'))
+# REVIEW 09:30, to give the drives something to do. STARVE = seconds at hunger 1 after which the creature starves (episode ends, costs PEN; 0 = off;
+# hunger then starts at a random level). SATED = s in [0, 1]: a food item is worth (1 - s) + s * hunger, so eating when full pays less (0 = always 1).
+STARVE, SATED = float(E('STARVE', '0')), float(E('SATED', '0'))
 
 
 def eye(pos, th, P):
@@ -61,7 +64,7 @@ def new_food(rng, pos, obs, k=1):
     return np.array(out)
 
 
-def run(brain, theta, seed, body='dot', legs=None, n_legs=6, secs=30, eyes=True, danger=True, memory=True, predator=True, policy='brain', record=False, nfood=NFOOD, hunger_clamp=None):
+def run(brain, theta, seed, body='dot', legs=None, n_legs=6, secs=30, eyes=True, danger=True, memory=True, predator=True, policy='brain', record=False, nfood=NFOOD, hunger_clamp=None, fear_clamp=None):
     rng = np.random.default_rng(int(seed) + 7); steps = int(secs / DT)
     obs = co.field(rng, np.array([1e6, 1e6]), NOBS); food = new_food(rng, np.zeros(2), obs, nfood)
     a = rng.uniform(0, 2 * np.pi); X = rng.uniform(20, 35) * np.array([np.cos(a), np.sin(a)]); xh = rng.uniform(0, 2 * np.pi); chase = False
@@ -69,11 +72,13 @@ def run(brain, theta, seed, body='dot', legs=None, n_legs=6, secs=30, eyes=True,
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env)
     if policy == 'brain': W, U, b, v, c0 = brain.unpack(theta); h = np.zeros(brain.H)
     pos, th, c, hunger, fear, eaten, caught, touch, tr, u, t = np.zeros(2), 0.0, 0.0, 0.0, 0.0, 0, False, 0, [], 0.0, 0
+    value, starve_t, starved = 0.0, 0.0, False
+    if STARVE: hunger = float(np.random.default_rng(int(seed) + 8).uniform())
     for t in range(steps):
         ef = eye(pos, th, food) if eyes else np.zeros(2); ed = eye(pos, th, X[None, :]) if (danger and predator and eyes) else np.zeros(2)
         fear = max(fear * (1 - DT / 3.0), float(ed.max())); hunger = min(1.0, hunger + DT / 20.0)
         if policy == 'brain':
-            x = np.concatenate([ef, ed, antennae(pos, th, obs), [hunger if hunger_clamp is None else hunger_clamp, fear]]); h = np.tanh(W @ x + U @ (h if memory else h * 0) + b); u = float(np.tanh(v @ h + c0))
+            x = np.concatenate([ef, ed, antennae(pos, th, obs), [hunger if hunger_clamp is None else hunger_clamp, fear if fear_clamp is None else fear_clamp]]); h = np.tanh(W @ x + U @ (h if memory else h * 0) + b); u = float(np.tanh(v @ h + c0))
         elif policy == 'random':
             if t % 50 == 0: u = float(rng.uniform(-0.6, 0.6))
         else: u = 0.0
@@ -84,7 +89,7 @@ def run(brain, theta, seed, body='dot', legs=None, n_legs=6, secs=30, eyes=True,
         pos, hit = push_out(pos, obs); touch += hit
         if body == 'legs': env.pos = pos
         d = np.hypot(food[:, 0] - pos[0], food[:, 1] - pos[1]); j = int(d.argmin())
-        if d[j] < EAT: eaten += 1; hunger = 0.0; food[j] = new_food(rng, pos, obs)[0]
+        if d[j] < EAT: eaten += 1; value += (1 - SATED) + SATED * hunger; hunger = 0.0; food[j] = new_food(rng, pos, obs)[0]
         if predator:
             e = pos - X; dist = float(np.hypot(*e)); chase = dist < 12 or (chase and dist < 18)
             if chase: X = X + e / max(dist, 1e-9) * VT * DT
@@ -93,22 +98,24 @@ def run(brain, theta, seed, body='dot', legs=None, n_legs=6, secs=30, eyes=True,
                 if np.hypot(*X) > R_WORLD: xh = np.arctan2(-X[1], -X[0])
             if np.hypot(*(pos - X)) < 1.5: caught = True
         if record: tr.append((pos.copy(), th, u, hit, food.copy(), X.copy(), hunger, fear, chase) + ((env.feet().copy(), env.grip().copy(), ctrl.phi.copy()) if body == 'legs' else ()))
-        if caught: break
-    out = dict(eaten=eaten, caught=caught, alive_s=(t + 1) * DT, touch=touch / (t + 1), fit=eaten - PEN * caught)
+        starve_t = starve_t + DT if hunger >= 1.0 else 0.0
+        if STARVE and starve_t >= STARVE: starved = True
+        if caught or starved: break
+    out = dict(eaten=eaten, caught=caught, alive_s=(t + 1) * DT, touch=touch / (t + 1), starved=starved, value=value, fit=value - PEN * (caught or starved))
     if record: out.update(trace=tr, obs=obs, env=env if body == 'legs' else None)
     return out
 
 
 def test(brain, theta, seeds=range(200_000, 200_020), secs=60, **kw):
     r = [run(brain, theta, s, secs=secs, **kw) for s in seeds]; al = sum(q['alive_s'] for q in r)
-    return dict(food_per_min=float(60 * sum(q['eaten'] for q in r) / al), caught=float(np.mean([q['caught'] for q in r])), alive_s=float(al / len(r)), touch=float(np.mean([q['touch'] for q in r])), n=len(r))
+    return dict(food_per_min=float(60 * sum(q['eaten'] for q in r) / al), caught=float(np.mean([q['caught'] for q in r])), starved=float(np.mean([q['starved'] for q in r])), value_per_min=float(60 * sum(q['value'] for q in r) / al), alive_s=float(al / len(r)), touch=float(np.mean([q['touch'] for q in r])), n=len(r))
 
 
 def main():
     seed, gens, pop, K, H, secs, tag = int(E('SEED', '1')), int(E('GENS', '300')), int(E('POP', '64')), int(E('K', '2')), int(E('H', '8')), float(E('SECS', '30')), E('TAG', ''); TF = int(E('TRAINFOOD', '40'))   # food items while training (REVIEW 08:10: 14 gives mostly zero scores); tests use NFOOD
     sigma, lr = 0.1, 0.05; brain = RBrain(H); rng = np.random.default_rng(seed + 1100); theta = brain.init(rng); n = brain.n; name = f'forage_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(seed=seed, gens=gens, pop=pop, K=K, H=H, secs=secs, pen=PEN, nparams=n, nfood=NFOOD, trainfood=TF, nobs=NOBS, see=SEE); print(json.dumps(cfg), flush=True)
+    cfg = dict(seed=seed, gens=gens, pop=pop, K=K, H=H, secs=secs, pen=PEN, nparams=n, nfood=NFOOD, trainfood=TF, nobs=NOBS, see=SEE, starve=STARVE, sated=SATED); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0, ties = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time(), []
     for gen in range(gens + 1):
         if gen % 20 == 0:
@@ -123,12 +130,12 @@ def main():
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta, H=H)
     out = dict(dot=test(brain, theta), dot_eyes_off=test(brain, theta, eyes=False), dot_danger_eyes_off=test(brain, theta, danger=False), dot_memory_off=test(brain, theta, memory=False),
-               dot_no_predator=test(brain, theta, predator=False), dot_hunger_0=test(brain, theta, hunger_clamp=0.0), dot_hunger_1=test(brain, theta, hunger_clamp=1.0), dot_dense_40=test(brain, theta, nfood=40), random_walker=test(brain, theta, policy='random'), straight_walker=test(brain, theta, policy='straight'))
+               dot_no_predator=test(brain, theta, predator=False), dot_hunger_0=test(brain, theta, hunger_clamp=0.0), dot_hunger_1=test(brain, theta, hunger_clamp=1.0), dot_fear_0=test(brain, theta, fear_clamp=0.0), dot_dense_40=test(brain, theta, nfood=40), random_walker=test(brain, theta, policy='random'), straight_walker=test(brain, theta, policy='straight'))
     for ls in (1, 2, 3):
         legs = np.load(f'{HERE}/runs/target_legg_6_{ls}.npz')['theta']; out[f'legs{ls}'] = test(brain, theta, seeds=range(200_000, 200_010), body='legs', legs=legs)
     out['legs3_12legs'] = test(brain, theta, seeds=range(200_000, 200_005), body='legs', legs=legs, n_legs=12)
     json.dump(dict(config=cfg, history=hist, ties=ties, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
-    print(f'--- {name}: ' + '; '.join(f"{k} {q['food_per_min']:.1f} food/min, caught {q['caught']:.0%}" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
+    print(f'--- {name}: ' + '; '.join(f"{k} {q['food_per_min']:.1f} food/min, caught {q['caught']:.0%}, starved {q['starved']:.0%}" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
 
 
 if __name__ == '__main__':
