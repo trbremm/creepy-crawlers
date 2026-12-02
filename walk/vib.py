@@ -26,7 +26,8 @@ import crawl
 from brain import CMD, YAW, SPD, TAU
 from crawl_target import LegGain
 E = os.environ.get
-DT, NI, WAVE, PERIOD, OWN, COND = crawl.DT, 13, 15.0, 0.5, 0.5, 0.2
+DT, NI, WAVE, PERIOD, OWN, COND = crawl.DT, 13, 15.0, 0.5, float(E('VOWN', '0.5')), 0.2
+VDUTY = E('VDUTY', '')   # VDUTY=1: on the dot all six feet stay on the ground (easy version: no missed thumps, and with VOWN=0 no own noise)
 _c = crawl.Crawler(6); FEET0 = _c.feet().copy(); TRIPOD = np.array([0, 1, 1, 0, 0, 1])      # resting foot positions (body frame); two alternating tripods
 
 
@@ -48,6 +49,7 @@ def ring(S, phase, t, P, order=True, loud=True, centre=None):
 def run(brain, theta, seed, body='dot', legs=None, n_legs=6, steps=300, policy='brain', order=True, loud=True, own=OWN, flags=True, cond=COND, record=False, cone=np.pi):
     rng = np.random.default_rng(int(seed) + 31); a = rng.uniform(-cone, cone); D0 = rng.uniform(25, 35); S = D0 * np.array([np.cos(a), np.sin(a)]); phase = rng.uniform(0, PERIOD)
     freq, duty, ph0 = rng.uniform(4, 7), rng.uniform(0.3, 0.8), rng.uniform(0, 1)
+    if VDUTY: duty = float(VDUTY)
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env)
     W, U, b, v, c0 = brain.unpack(theta); h = np.zeros(brain.H); pos, th, c, u, belly, tr = np.zeros(2), 0.0, 0.0, 0.0, False, []; prev = None
@@ -78,7 +80,7 @@ def main():
     seed, gens, pop, K, H, steps, tag = int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '10')), int(E('STEPS', '300')), E('TAG', '')
     sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 1900); theta = brain.init(rng); n = brain.n; name = f'vib_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(curr=int(E('CURR', '0')), seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
+    cfg = dict(vduty=VDUTY, curr=int(E('CURR', '0')), seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):

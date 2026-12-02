@@ -1694,3 +1694,40 @@ Owner: "Did you train them by pinning their xy in place and practice with headin
 
 ### Self-collision retraining (3 seeds, 100 generations from the trained steering rules, `SELFCOL=1`)
 `results/target_legg_6_<seed>_sc.json`, 8 bearings × 20 seeds, collision on: mean gain **25.9 / 26.9 / 26.8 m** (the same rules before, collision off: 26.2 / 26.7 / 27.3 m). Unchanged rules had lost 9–14% of their straight speed with collision on. So the rules win it all back in 100 generations (3 of 3). 8 legs 25.6–26.9 m, 12 legs 23.2–24.6 m, 4 legs 1.9–2.7 m (4 legs failed before too). Not yet looked at: how the gait changed (blocked-step share, phase lags).
+
+## 2026-12-02 23:05: front-first schedule fixes seek and listen (6 of 6) but not floor vibration (0 of 3); pinned two-lobe turning works in 2 of 3; frozen-feeler control; REVIEW 19:50
+
+### Spin trap: `CURR=1` reruns (3 seeds each; dot 100 worlds, legs 30 per leg set; tests all round as before)
+| | dot, brains 1/2/3 | senses off | on legs (9 pairs) | 12 legs | before (`CURR=0`) |
+|---|---|---|---|---|---|
+| seek | 27.4 / 26.7 / 26.9 m | −0.2 to 0.0 | 23.7–26.1 | 19.5–23.5 | 2 of 3 |
+| listen (ears fade over 30 m) | 23.0 / 23.0 / 23.1 m | −11.8 to 0.0 | 17.7–22.4 | 18.7–20.5 | 1 of 3 |
+| floor vibration (`vib.py`) | −0.3 / −0.1 / −0.2 m | (all ablations the same) | −0.3 to 0.0 | 0.0 | 0 of 3 |
+
+- **Seek and listen: 3 of 3 each with the front-first schedule** (3 of 6 without). The reviewer's heading-shaped score is therefore not needed for these two and was not run. The skill school now stands at 10 of 11 skills learned in 3 of 3 seeds (bump 0 of 3), all transplanting to all leg sets.
+- **Floor vibration: still 0 of 3, still spinning on the spot.** So here the trap is not the whole story: with the thumper in front and widening slowly, the brains still found nothing in the foot signals to steer by. Either the arrival-order code is too hard for this small recurrent brain under evolution, or own footfalls and missed thumps bury it. **Queued** to separate these: an easy version, `VOWN=0 VDUTY=1 CURR=1 TAG=_easy` (no own noise, all six feet always down on the dot), 3 seeds. If that fails too, the timing code itself is the problem and the brain needs help (for example a per-foot "time since my last thump" trace).
+
+### Pinned turning practice, navigation lobe + motor lobe trained together (`pivot.py`, 3 seeds, POP 32, 150 generations; 10 seeds × 2 directions per number)
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| pinned: heading error at goal speed 0 / 0.5 / 1 / 2 rad/s | 14 / 16 / 18 / 32° | 12 / 14 / 16 / 29° | 55 / 49 / 67 / 94° |
+| pinned, goal directly behind: time to face it | 1.3 s | 1.3 s | 2.2 s |
+| free, goal behind: time to face it; gain in 6 s | 1.4 s; 18.2 m | 1.3 s; 19.4 m | 2.5 s; 12.4 m |
+| free seeking, 8 bearings (turn-command steering: about 26 m) | 21.0 m | 22.8 m | 9.9 m |
+| 8 legs / 12 legs seeking | 18.8 / 17.2 | 22.0 / 20.5 | −2.0 / −0.4 |
+| drives (left, right) for goal 90° left | (−1.0, +1.0) | (−0.95, +0.99) | (−0.93, +0.96) |
+| drives for goal ahead | (0.82, 0.09) | (0.56, 0.22) | (0.29, 1.0) |
+
+- **It works in 2 of 3, and it is steering by reversing one side:** all three lobes send (−1, +1) for a goal to the left, i.e. left legs reverse and right legs walk. Runs 1 and 2 turn half a circle in 1.3 s, about 2.4 rad/s, against about 1.45 rad/s for the old turn command at full strength. Before training, the same drives turned 0.41 rad in 6 s on this motor rule.
+- The pinned skill carries to the free body: facing a goal behind takes the same time unpinned (1.3–1.4 s).
+- Weak point: walking straight once facing the goal. For "goal ahead" the lobes send unequal drives (0.82 / 0.09, 0.56 / 0.22), so the creature holds one side back and goes forward slowly or in a weave; free seeking is 21–23 m against 26 m for the old turn command. Run 3 learned to turn left well but tracks badly (55° error with a still goal) and fails on 8 and 12 legs.
+- **Frozen-motor control** (`FREEZE=1`, only the navigation lobe learns) is at generation 40–50 of 150: heading error 78–88° at 1 rad/s and seeking near 0. The joint runs were at this point already better; final comparison when done.
+
+### Frozen-feeler control (REVIEW 07:55; `FREEZE=1 GENS=100`, 3 seeds, 160 fields)
+Touching 11 / 11 / 11%, gain 23.8 / 24.1 / 23.9 m. The whisker fine-tunes had 10 / 8 / 12% and 22.8 / 22.8 / 20.4 m. So against the proper control the leg-level whisker is worth −1 to +3 points of touching and costs 1–3.5 m. Not used in any useful sense (0 of 3). Whisker PEN=20 runs are at generation 200 of 300 (touching 2–5% on the small in-training check, to be compared with a feeler-off test at the end).
+
+### REVIEW 19:50
+- Point 1: `CURR` alone gave 3 of 3 on seek and listen; heading shaping kept in reserve for vibration.
+- Point 2: agreed and queued: `FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30` for trail and warm, leg sets 2 and 3, 3 brains each (12 runs, 3 at a time) → `skill_<skill>_<b>_ftlegs<set>.json`. **Code change** (`walk/skills.py`): `FT`/`INIT`, and every test now reports `dcmd` = mean |change of the turn command| per second. First look (trail brain 1): dcmd 2.8 per second on the dot, 4.5 on leg set 2, so the brain already changes its command more on the legs than on the dot.
+- Point 3, runs 2 and 3 of `legr2` at drive −1: **they stand with all six feet down and do not move a joint** (feet on the ground 100% of the time, swing range 0.00 rad, no lift changes in 4 s). Run 1 steps normally (feet down 49%, swing range 0.75 rad). Final numbers are in the 20:30 entry.
+- Leg length as an input to the leg rule: noted for the bug-body retraining.

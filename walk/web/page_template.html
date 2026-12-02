@@ -72,6 +72,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
     <button id="mothB" aria-pressed="true">Moths</button>
     <button id="stoneB" aria-pressed="true">Stones</button>
     <button id="spiderB" aria-pressed="false">Spider</button>
+    <button id="mazeB" aria-pressed="false">Maze</button>
     <button id="tapB" aria-pressed="false">Tapping drops a moth</button>
     <button id="stonesB">Shuffle stones</button>
   </div>
@@ -80,7 +81,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
       <select id="mind" style="font:600 15px system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">
         <option value="brain">Feels its way to moths</option><option value="beeline">Beelines for moths</option>
         <option value="seek">Skill: seek the moth</option><option value="orbit">Skill: circle the moth</option><option value="avoid">Skill: roam, dodging stones</option><option value="flee">Skill: run from the spider</option><option value="hug">Skill: follow a boulder's edge</option><option value="listen">Skill: find the chirping moth by ear</option>
-        <option value="off">Wanders</option></select></label>
+        <option value="wall">Rule of thumb: right hand on the wall (hand-written)</option><option value="off">Wanders</option></select></label>
     <button id="antB" aria-pressed="true">Feelers</button>
     <button id="threatB" aria-pressed="true" hidden>Notices the spider</button>
     <button id="bend" aria-pressed="true" hidden>Bendy body</button>
@@ -168,6 +169,35 @@ function makePaper() {
 function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); W = Math.max(320, Math.round(cv.clientWidth * DPR)); H = Math.round(W * 10 / 16); if (cv.width !== W) { cv.width = W; cv.height = H; } }
 
 // ---------- world: stones in chunks, plus placed ones ----------
+// Maze: a grid of 6 m cells carved by a random depth-first walk. Walls are drawn as low ink walls; for the senses and collisions
+// each wall is a row of small round posts, so the same antennae, touch and push-out code as for stones works unchanged.
+const MZ = { N: 5, CS: 8, R: 0.3 }; let mazeOn = false, mazeWalls = [], mazePosts = [], mazeGoal = null;
+function makeMaze() {
+  const N = MZ.N, CS = MZ.CS, seen = Array.from({ length: N }, () => new Array(N).fill(false)), H = Array.from({ length: N + 1 }, () => new Array(N).fill(true)), V = Array.from({ length: N + 1 }, () => new Array(N).fill(true));
+  // H[j][i]: wall below row j at column i (y = (j - 0.5) CS); V[i][j]: wall left of column i at row j
+  const st = [[0, 0]]; seen[0][0] = true;
+  while (st.length) { const [i, j] = st[st.length - 1], nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [i + a, j + b, a, b]).filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N && !seen[a][b]);
+    if (!nb.length) { st.pop(); continue; } const [a, b, da, db] = nb[Math.floor(Math.random() * nb.length)];
+    if (da === 1) V[i + 1][j] = false; if (da === -1) V[i][j] = false; if (db === 1) H[j + 1][i] = false; if (db === -1) H[j][i] = false; seen[a][b] = true; st.push([a, b]); }
+  mazeWalls = []; const h = CS / 2;
+  for (let j = 0; j <= N; j++) for (let i = 0; i < N; i++) if (H[j][i]) mazeWalls.push([i * CS - h, j * CS - h, i * CS + h, j * CS - h]);
+  for (let i = 0; i <= N; i++) for (let j = 0; j < N; j++) if (V[i][j]) mazeWalls.push([i * CS - h, j * CS - h, i * CS - h, j * CS + h]);
+  mazePosts = []; for (const [x1, y1, x2, y2] of mazeWalls) { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.ceil(L / 0.4); for (let k = 0; k <= n; k++) mazePosts.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, MZ.R, null, 0, true]); }
+  mazeGoal = [(N - 1) * CS, (N - 1) * CS];
+}
+function mazeFood() { const N = MZ.N; for (let t = 0; t < 50; t++) { const i = Math.floor(Math.random() * N), j = Math.floor(Math.random() * N), f = [i * MZ.CS, j * MZ.CS]; if (!env || Math.hypot(f[0] - env.pos[0], f[1] - env.pos[1]) > 2.5 * MZ.CS) return f; } return mazeGoal.slice(); }
+function drawMaze() {
+  const z = 0.55, w = 0.32, vis = Math.max(W, H) / sc / CT + 4;
+  const ws = mazeWalls.filter(([x1, y1, x2, y2]) => Math.min(Math.abs((x1 + x2) / 2 - cam[0]), 99) < vis && Math.abs((y1 + y2) / 2 - cam[1]) < vis).sort((a, b) => Math.max(b[1], b[3]) - Math.max(a[1], a[3]));
+  for (const [x1, y1, x2, y2] of ws) { const ux = (x2 - x1) / Math.hypot(x2 - x1, y2 - y1), uy = (y2 - y1) / Math.hypot(x2 - x1, y2 - y1), nx = -uy * w, ny = ux * w, ex = ux * w, ey = uy * w;
+    const A = [x1 - ex, y1 - ey], B = [x2 + ex, y2 + ey];
+    g.beginPath(); [[A[0] + nx, A[1] + ny], [B[0] + nx, B[1] + ny], [B[0] - nx, B[1] - ny], [A[0] - nx, A[1] - ny]].forEach((q, i) => { const s = P3(q[0] + LIGHT[0] * 0.5, q[1] - LIGHT[1] * 0.5, 0); i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); }); g.closePath(); g.fillStyle = 'rgba(90,60,30,0.14)'; g.fill();
+    const lo = ny < 0 ? -1 : 1, F = [P3(A[0] - lo * nx, A[1] - lo * ny, 0), P3(B[0] - lo * nx, B[1] - lo * ny, 0), P3(B[0] - lo * nx, B[1] - lo * ny, z), P3(A[0] - lo * nx, A[1] - lo * ny, z)];
+    const T = [P3(A[0] + nx, A[1] + ny, z), P3(B[0] + nx, B[1] + ny, z), P3(B[0] - nx, B[1] - ny, z), P3(A[0] - nx, A[1] - ny, z)];
+    for (const [poly, col] of [[F, 'rgb(214,192,156)'], [T, 'rgb(236,222,196)']]) { g.beginPath(); poly.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); g.closePath(); g.fillStyle = col; g.fill(); }
+    const id = (x1 * 7 + y1 * 13) | 0; hatchIn(F.concat([F[0]]), 700 + id, 2.2);
+    stroke(T.concat([T[0]]), 1.8, ink(0.85), 720 + id, 0.5); stroke([F[0], F[1]], 2.4, ink(0.9), 740 + id, 0.6); }
+}
 const STONE_CHUNK = 20; let stones = new Map(), placed = [], stoneSeed = 12345, clearPts = [[0, 0]];
 function chunkStones(cx, cy) {
   const key = cx + ',' + cy; if (stones.has(key)) return stones.get(key);
@@ -182,8 +212,10 @@ function chunkStones(cx, cy) {
   stones.set(key, out); return out;
 }
 function nearStones(p, R0) {
-  if (!stonesOn) return [];
-  const out = [], c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
+  const out = [];
+  if (mazeOn) for (const s of mazePosts) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
+  if (!stonesOn) return out;
+  const c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
   for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const s of chunkStones(i, j)) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   for (const s of placed) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   return out;
@@ -263,7 +295,7 @@ function build(keepLook) {
   const c = CRE[cur], n = +$('size').value;
   env = makeBody(c, n); env.reset(); ctlInfo = fullTheta(c, n); ctl = makeCtl(c, ctlInfo[0], ctlInfo); ctl.reset(env);
   if (!keepLook || !look) newLook();
-  steps = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; caughtN = 0; touchN = 0; burst = []; antVals = SK[steer] ? [0, 0, 0, 0, 0] : [0, 0, 0];
+  steps = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; caughtN = 0; touchN = 0; burst = []; antVals = (SK[steer] || steer === 'wall') ? [0, 0, 0, 0, 0] : [0, 0, 0];
   food = mothsOn ? spawnFood() : null; pred = spiderOn ? spawnPred() : null; x0 = c.kind === 'chain' ? env.centre() : env.pos.slice();
   refreshMind(); syncUI();
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
@@ -271,7 +303,7 @@ function build(keepLook) {
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
    '"Learn while walking" = practice in dreams: evolution strategies on imagined copies of the current body and task; a change is adopted only if it scores better, and it is remembered per body and task. Steering "feels its way" = a 43-number brain trained by the laptop on a dot with two eyes and three feelers, plugged unchanged into the legs; "beelines" = the plain bearing of the moth. Only the body centre (or head) bumps into stones. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
-function applyDefaults() { const d = CRE[cur].def; steer = d.steer; mothsOn = d.moths; stonesOn = d.stones; spiderOn = d.spider; }
+function applyDefaults() { const d = CRE[cur].def; steer = d.steer; mothsOn = d.moths || mazeOn; stonesOn = d.stones && !mazeOn; spiderOn = d.spider; }
 function setCreature(k) {
   cur = k; const c = CRE[k];
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k));
@@ -287,8 +319,8 @@ function syncUI() {
   const c = CRE[cur];
   tog('mothB', mothsOn, 'Moths'); tog('stoneB', stonesOn, 'Stones'); tog('spiderB', spiderOn, 'Spider');
   tog('tapB', tapStone, tapStone ? 'Tapping drops a stone' : 'Tapping drops a moth'); $('tapB').hidden = !stonesOn; $('stonesB').hidden = !stonesOn;
-  $('mind').value = steer;
-  tog('antB', antOn, 'Feelers'); $('antB').hidden = !['brain', 'avoid', 'seek', 'orbit', 'flee'].includes(steer);
+  $('mind').value = steer; $('mazeB').setAttribute('aria-pressed', mazeOn); $('stoneB').disabled = mazeOn; $('stonesB').disabled = mazeOn;
+  tog('antB', antOn, 'Feelers'); $('antB').hidden = !['brain', 'avoid', 'seek', 'orbit', 'flee', 'hug', 'wall'].includes(steer);
   tog('threatB', threatOn, 'Notices the spider'); $('threatB').hidden = !spiderOn;
   tog('bend', bend, 'Bendy body'); $('bend').hidden = c.kind !== 'milli' && c.kind !== 'bug';
   tog('dream', dreaming, 'Learn while walking');
@@ -298,6 +330,7 @@ function syncUI() {
 }
 
 function spawnFood() {
+  if (mazeOn) return mazeFood();
   const p = env ? (CRE[cur].kind === 'chain' ? env.pos : env.pos) : [0, 0], th = env ? env.th : 0;
   for (let tries = 0; tries < 30; tries++) {
     const a = th + (Math.random() * 2 - 1) * Math.PI, r = steer === 'listen' ? 18 + Math.random() * 10 : 7 + Math.random() * 8, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
@@ -312,15 +345,27 @@ function spiderStep(sp, target) {               // the chasing spider is a real 
   const cm = Math.max(-1, Math.min(1, wrap(Math.atan2(target[1] - sp.e.pos[1], target[0] - sp.e.pos[0]) - sp.e.th) / (Math.PI / 2)));
   sp.o = sp.e.step(sp.k.act(sp.o, cm));
 }
+function seenFood() {           // in the maze, walls hide the moth from the eyes
+  if (!food || !mazeOn) return food; const [ax, ay] = env.pos, [bx, by] = food;
+  const cr = (px, py, qx, qy, rx, ry) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
+  for (const [x1, y1, x2, y2] of mazeWalls) if (cr(ax, ay, bx, by, x1, y1) * cr(ax, ay, bx, by, x2, y2) < 0 && cr(x1, y1, x2, y2, ax, ay) * cr(x1, y1, x2, y2, bx, by) < 0) return null;
+  return food;
+}
 function steerCmd() {
   if (steer === 'off') return 0;
+  const F = seenFood();
+  if (steer === 'wall') {         // hand-written comparison, not learned: keep a wall about 2-3 m off the right side
+    const x = S.skillSenses(env.pos, env.th, null, null, nearStones(env.pos, 9), touch); antVals = x.slice(6, 11);
+    if (F && x[8] < 0.5) return Math.max(-1, Math.min(1, wrap(Math.atan2(F[1] - env.pos[1], F[0] - env.pos[0]) - env.th) / (Math.PI / 2)));
+    return Math.max(-1, Math.min(1, 3 * x[8] + 1.5 * x[9] + 2 * (x[10] - 0.55)));
+  }
   if (SK[steer]) {               // mini-skill brain from the laptop, plugged in unchanged
-    const x = S.skillSenses(env.pos, env.th, (steer === 'seek' || steer === 'orbit') ? food : null, steer === 'flee' && pred ? pred.e.pos : null, nearStones(env.pos, 9), touch);
+    const x = S.skillSenses(env.pos, env.th, (steer === 'seek' || steer === 'orbit') ? F : null, steer === 'flee' && pred ? pred.e.pos : null, nearStones(env.pos, 9), touch);
     if (steer === 'listen') { x[16] = ear[0]; x[17] = ear[1]; }
     antVals = x.slice(6, 11); if (!antOn) for (let k = 6; k < 11; k++) x[k] = 0; return S.skillAct(SK[steer], x);
   }
-  const T = food || [env.pos[0] + 40 * Math.cos(env.th), env.pos[1] + 40 * Math.sin(env.th)];
-  if (steer === 'beeline') return food ? Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - env.pos[1], T[0] - env.pos[0]) - env.th) / (Math.PI / 2))) : 0;
+  const T = F || [env.pos[0] + 40 * Math.cos(env.th), env.pos[1] + 40 * Math.sin(env.th)];
+  if (steer === 'beeline') return F ? Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - env.pos[1], T[0] - env.pos[0]) - env.th) / (Math.PI / 2))) : 0;
   const x = S.brainSenses(env.pos, env.th, T, nearStones(env.pos, 9), true); antVals = x.slice(2); if (!antOn) x[2] = x[3] = x[4] = 0; return brain.act(x);
 }
 
@@ -488,7 +533,7 @@ function drawCrawler() {
   const feet = env.feet(), grip = env.grip(), n = env.n, zb = env.belly ? 0.16 : 0.34;
   const pr = crawlerProfile(n, env.alive), spine = pr.xs.map(x => w2([x, 0])), nrm = pr.xs.map(() => [-s, c]);
   shadowOf(spine, nrm, pr.rs);
-  if (steer === 'brain' || (SK[steer] && antVals.length === 5)) drawAntennae(w2([pr.front + 0.6, 0]));
+  if (steer === 'brain' || ((SK[steer] || steer === 'wall') && antVals.length === 5)) drawAntennae(w2([pr.front + 0.6, 0]));
   const rAt = x => { let j = 0; while (j < pr.xs.length - 1 && pr.xs[j] > x) j++; return pr.rs[j]; };
   const legs = [];
   for (let i = 0; i < n; i++) {
@@ -542,7 +587,7 @@ function drawChain() {
   if (worm) { const j = Math.round(sp.length / 3), q = [], r = rad[j]; for (let k = j - 3; k <= j + 3; k++) if (sp[k]) q.push(sp[k]); if (q.length > 2) { const band = outline(q, spineNormals(q), q.map(() => r), z); g.save(); g.beginPath(); band.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip(); hatchIn(band, 77, 2); g.restore(); } }
   if (!worm) for (let j = 4; j < sp.length - 3; j += 4) { const [x, y] = sp[j], [nx, ny] = nrm[j], r = rad[j] * 0.65, tx = sp[j - 1][0] - x, ty = sp[j - 1][1] - y; stroke([P3(x + nx * r + tx, y + ny * r + ty, z), P3(x, y, z), P3(x - nx * r + tx, y - ny * r + ty, z)], 1.1, ink(0.5), 60 + j, 0.3); }
   const c = Math.cos(env.th), s = Math.sin(env.th), hx = w[0][0], hy = w[0][1];
-  if (steer === 'brain' || (SK[steer] && antVals.length === 5)) drawAntennae([hx + c * 0.2, hy + s * 0.2]);
+  if (steer === 'brain' || ((SK[steer] || steer === 'wall') && antVals.length === 5)) drawAntennae([hx + c * 0.2, hy + s * 0.2]);
   if (!worm) {
     if (frame % 90 < 14) stroke([P3(hx + c * 0.2, hy + s * 0.2, z), P3(hx + c * 0.42, hy + s * 0.42, z), P3(hx + c * 0.5 - s * 0.05, hy + s * 0.5 + c * 0.05, z)], 1, ink(0.8), 990, 0.2);
     for (const sd of [1, -1]) { const e = P3(hx - c * 0.02 - s * sd * 0.08, hy - s * 0.02 + c * sd * 0.08, z + 0.05); g.beginPath(); g.arc(e[0], e[1], Math.max(1.4 * px, 0.032), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
@@ -563,7 +608,7 @@ function drawMilli() {
   grooves(sp, nrm, rad, zb, 1100);
   for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.75);
   for (const sd of [1, -1]) stroke([Wd([0.6, sd * 0.12]), Wd([0.95, sd * (0.38 + 0.08 * Math.sin(frame * 0.2 + sd))]), Wd([1.3, sd * (0.46 + 0.1 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
-  if (steer === 'brain' || (SK[steer] && antVals.length === 5)) drawAntennae(Wd([0.9, 0]));
+  if (steer === 'brain' || ((SK[steer] || steer === 'wall') && antVals.length === 5)) drawAntennae(Wd([0.9, 0]));
   const e = Wd([0.5, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.22, 1320);
 }
 
@@ -586,11 +631,11 @@ function drawBug() {
   for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.85 * env.lens[L[0]]);
   const hf = end(0, 1);
   for (const sd of [1, -1]) stroke([Wd([hf[0], sd * 0.08]), Wd([hf[0] + 0.35, sd * (0.3 + 0.06 * Math.sin(frame * 0.2 + sd))]), Wd([hf[0] + 0.7, sd * (0.4 + 0.08 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
-  if (steer === 'brain' || (SK[steer] && antVals.length === 5)) drawAntennae(Wd([hf[0] + 0.3, 0]));
+  if (steer === 'brain' || ((SK[steer] || steer === 'wall') && antVals.length === 5)) drawAntennae(Wd([hf[0] + 0.3, 0]));
   const e = Wd([hf[0] - 0.12, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.2, 1320);
 }
 
-function scale() { const c = CRE[cur], n = env.n; const len = c.kind === 'bug' ? env.len + 3 : c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.6 : n * 0.5 + 1; return Math.max(W / 200 * 4, Math.min(W / 200 * (stonesOn ? 11 : 16), (W * 0.55) / len)); }
+function scale() { if (mazeOn) return W / 200 * 6.5; const c = CRE[cur], n = env.n; const len = c.kind === 'bug' ? env.len + 3 : c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.6 : n * 0.5 + 1; return Math.max(W / 200 * 4, Math.min(W / 200 * (stonesOn ? 11 : 16), (W * 0.55) / len)); }
 
 function draw() {
   resize(); sc = scale(); px = 1 / sc; frame++;
@@ -598,7 +643,8 @@ function draw() {
   g.setTransform(sc, 0, 0, -sc * CT, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc * CT);
   const now = steps; prints = prints.filter(p => now - p[2] < 400);
   for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
-  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
+  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).filter(s => !s[5]).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
+  if (mazeOn) drawMaze();
   drawFood();
   if (pred) drawPred();
   const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain();
@@ -620,13 +666,13 @@ function tick(t) {
       stepBody(c, env, ctl, o, cm, thr);
       touch = touch.map(v => v * (1 - 0.02 / 0.5)); chirpT += 0.02;
       if (food) { const on = (chirpT % 0.6) < 0.15, d = [food[0] - env.pos[0], food[1] - env.pos[1]], b = Math.atan2(d[1], d[0]) - env.th; ear = [Math.PI / 2, -Math.PI / 2].map((ea, k) => Math.max(ear[k] * (1 - 0.02 / 0.4), on / (1 + Math.hypot(...d) / 30) * (0.3 + 0.7 * Math.max(0, Math.cos(b - ea))))); }
-      if (stonesOn) { const ns = nearStones(env.pos, 4), [p2, hit] = S.pushOut(env.pos, ns); if (hit) { let j = 0, bd = Infinity; ns.forEach((o, i) => { const d = Math.hypot(env.pos[0] - o[0], env.pos[1] - o[1]) - o[2]; if (d < bd) { bd = d; j = i; } }); const cd = Math.atan2(ns[j][1] - env.pos[1], ns[j][0] - env.pos[0]); touch = touch.map((v, k) => Math.max(v, Math.max(0, Math.cos(cd - env.th - [1, 0, -1][k] * Math.PI / 3)))); } env.pos = p2; touchN += hit; }
+      if (stonesOn || mazeOn) { const ns = nearStones(env.pos, 4), [p2, hit] = S.pushOut(env.pos, ns); if (hit) { let j = 0, bd = Infinity; ns.forEach((o, i) => { const d = Math.hypot(env.pos[0] - o[0], env.pos[1] - o[1]) - o[2]; if (d < bd) { bd = d; j = i; } }); const cd = Math.atan2(ns[j][1] - env.pos[1], ns[j][0] - env.pos[0]); touch = touch.map((v, k) => Math.max(v, Math.max(0, Math.cos(cd - env.th - [1, 0, -1][k] * Math.PI / 3)))); } env.pos = p2; touchN += hit; }
       const mouth = env.pos;
       if (food && Math.hypot(food[0] - mouth[0], food[1] - mouth[1]) < 1.2) { eaten++; burst.push([food[0], food[1], steps, Math.random()]); food = spawnFood(); }
       if (pred) {
         if (steps - pred.catchT >= 75) {
           spiderStep(pred, env.pos);
-          if (stonesOn) { const [q2] = S.pushOut(pred.e.pos, nearStones(pred.e.pos, 4)); pred.e.pos = q2; }
+          if (stonesOn || mazeOn) { const [q2] = S.pushOut(pred.e.pos, nearStones(pred.e.pos, 4)); pred.e.pos = q2; }
           if (Math.hypot(env.pos[0] - pred.e.pos[0], env.pos[1] - pred.e.pos[1]) < 1.5) { caughtN++; burst.push([env.pos[0], env.pos[1], steps, Math.random()]); const a = Math.random() * 2 * Math.PI, dd = 9 + Math.random() * 5; Object.assign(pred, newSpider(env.pos[0] + dd * Math.cos(a), env.pos[1] + dd * Math.sin(a), a + Math.PI)); pred.catchT = steps; }
         }
       }
@@ -686,9 +732,12 @@ $('stoneB').onclick = () => { stonesOn = !stonesOn; clearPts = [[0, 0], env.pos.
 $('spiderB').onclick = () => { spiderOn = !spiderOn; pred = spiderOn ? spawnPred() : null; caughtN = 0; worldChanged(); };
 $('tapB').onclick = () => { tapStone = !tapStone; syncUI(); };
 $('stonesB').onclick = () => { stoneSeed = (Math.random() * 1e9) >>> 0; clearPts = [[0, 0], env.pos.slice()].concat(food ? [food.slice()] : []); stones.clear(); placed = []; touchN = 0; steps = 0; };
-$('mind').onchange = () => { steer = $('mind').value; antVals = SK[steer] ? [0, 0, 0, 0, 0] : [0, 0, 0]; if (steer === 'flee' && !spiderOn) { spiderOn = true; pred = spawnPred(); caughtN = 0; } if ((steer === 'avoid' || steer === 'hug') && !stonesOn) { stonesOn = true; stones.clear(); }
+$('mazeB').onclick = () => { mazeOn = !mazeOn; if (mazeOn) { makeMaze(); stonesOn = false; mothsOn = true; placed = placed.filter(s => s !== boulder); boulder = null; }
+  else { mazeWalls = []; mazePosts = []; }
+  const sp = steer; build(true); steer = sp; food = mothsOn ? spawnFood() : null; worldChanged(); };
+$('mind').onchange = () => { steer = $('mind').value; antVals = (SK[steer] || steer === 'wall') ? [0, 0, 0, 0, 0] : [0, 0, 0]; if (steer === 'flee' && !spiderOn) { spiderOn = true; pred = spawnPred(); caughtN = 0; } if ((steer === 'avoid' || steer === 'hug') && !stonesOn) { stonesOn = true; stones.clear(); }
   placed = placed.filter(s => s !== boulder); boulder = null;
-  if (steer === 'hug') { mothsOn = false; food = null; const r = 8, d = r + 0.8 + 4, a = env.th + Math.PI / 2, verts = []; for (let k = 0; k < 15; k++) verts.push(0.96 + 0.06 * Math.random()); boulder = [env.pos[0] + d * Math.cos(a), env.pos[1] + d * Math.sin(a), r, verts, 0.5]; placed.push(boulder); clearPts.push(env.pos.slice(), boulder.slice(0, 2)); for (let k = 0; k < 16; k++) clearPts.push([boulder[0] + 9 * Math.cos(k * Math.PI / 8), boulder[1] + 9 * Math.sin(k * Math.PI / 8)]); stones.clear(); }
+  if (steer === 'hug' && !mazeOn) { mothsOn = false; food = null; const r = 8, d = r + 0.8 + 4, a = env.th + Math.PI / 2, verts = []; for (let k = 0; k < 15; k++) verts.push(0.96 + 0.06 * Math.random()); boulder = [env.pos[0] + d * Math.cos(a), env.pos[1] + d * Math.sin(a), r, verts, 0.5]; placed.push(boulder); clearPts.push(env.pos.slice(), boulder.slice(0, 2)); for (let k = 0; k < 16; k++) clearPts.push([boulder[0] + 9 * Math.cos(k * Math.PI / 8), boulder[1] + 9 * Math.sin(k * Math.PI / 8)]); stones.clear(); }
   if (steer === 'listen') { mothsOn = true; food = spawnFood(); }
   worldChanged(); };
 $('antB').onclick = () => { antOn = !antOn; syncUI(); };

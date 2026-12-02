@@ -30,6 +30,8 @@ Skills (300 steps = 6 s episodes; score in metres unless said):
  Topology (owner: "touch and maybe sense of gravity to start adding topology (slopes)", "little claws to hold on to the ground or let go"):
   climb   one steep hill (12-22 m high, steepest slope 1.2-2.2), summit 2-2.8 hill widths away; gravity sense only.   score = metres of height gained
   contour start on the steep flank of such a hill: walk round it keeping level (within 10% of the hill's height).      score = metres of arc swept while level
+Fine-tune on legs (REVIEW 19:50): FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30 trains the brain further with the real legs as the body
+(does it learn calmer steering?). Every test also reports dcmd = mean |change of the turn command| per second.
 Env: SKILL, SEED, GENS (150), POP (64), K (4), H (6), STEPS (300), TAG. Outputs runs/skill_<skill>_<seed><tag>.npz, results/skill_<skill>_<seed><tag>.json.
 Tests: dot (100 worlds); senses switched off (all inputs 0); a straight walker; and the brain on three sets of trained legs, and on 12 legs."""
 import os, sys, json, time
@@ -175,9 +177,9 @@ def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, s
     rng = np.random.default_rng(int(seed) + 13); th0 = 0.0
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
-    w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []
+    w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []; dcmd, ulast = 0.0, 0.0
     for t in range(steps):
-        x = sense(w, pos, th) if senses else np.zeros(NI); u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos)
+        x = sense(w, pos, th) if senses else np.zeros(NI); u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos); dcmd += abs(u - ulast); ulast = u
         if body == 'dot':
             c += (u - c) * DT / TAU; ac = abs(c); f = np.interp(cl, CLAWC, CLAWF); th += np.sign(c) * np.interp(ac, CMD, YAW) * f * DT
             pos = pos + (np.interp(ac, CMD, SPD) * f * np.array([np.cos(th), np.sin(th)]) - np.interp(cl, CLAWC, CLAWK) * g) * DT
@@ -189,21 +191,24 @@ def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, s
         end = update(w, pos, hit, th, cdir)
         if record: tr.append((pos.copy(), th, u, hit, x.copy(), cl, None if w['X'] is None else w['X'].copy()) + ((env.feet().copy(), env.grip().copy(), ctrl.phi.copy()) if body == 'legs' else ()))
         if end: break
-    out = dict(score=float(score(w, pos, steps)), touch=w['band'] / w['n'], caught=bool(w['caught']))
+    out = dict(score=float(score(w, pos, steps)), touch=w['band'] / w['n'], caught=bool(w['caught']), dcmd=dcmd / (w['n'] * DT))
     if record: out.update(trace=tr, world=w, env=env if body == 'legs' else None)
     return out
 
 
 def test(brain, theta, skill, seeds=range(200_000, 200_100), **kw):
     r = [run(brain, theta, skill, s, **kw) for s in seeds]; sc = np.array([q['score'] for q in r])
-    return dict(score=float(sc.mean()), sem=float(sc.std() / np.sqrt(len(sc))), touch=float(np.mean([q['touch'] for q in r])), caught=float(np.mean([q['caught'] for q in r])), n=len(r))
+    return dict(score=float(sc.mean()), sem=float(sc.std() / np.sqrt(len(sc))), touch=float(np.mean([q['touch'] for q in r])), caught=float(np.mean([q['caught'] for q in r])), dcmd=float(np.mean([q['dcmd'] for q in r])), n=len(r))
 
 
 def main():
     skill, seed, gens, pop, K, H, steps, tag = E('SKILL', 'seek'), int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '6')), int(E('STEPS', '300')), E('TAG', '')
     sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 1300 + 17 * SKILLS.index(skill)); theta = brain.init(rng); n = brain.n; name = f'skill_{skill}_{seed}{tag}'
+    FT = E('FT', ''); ftkw = dict(body='legs', legs=np.load(f'{HERE}/runs/target_legg_6_{FT}.npz')['theta']) if FT else {}
+    if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
+    if FT: name = f"skill_{skill}_{seed}_ftlegs{FT}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
@@ -212,7 +217,7 @@ def main():
             print(f"gen {gen:4d}  {skill}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  caught {s['caught']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen))['score'] for j in range(K)]) for th in cand])
+        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen), **ftkw)['score'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
@@ -223,7 +228,7 @@ def main():
     out['legs3_straight'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, policy='straight', **kw)
     out['legs3_12legs'] = test(brain, theta, skill, seeds=range(200_000, 200_015), body='legs', legs=legs, n_legs=12, **kw)
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
-    print(f'--- {name}: ' + '; '.join(f"{k} {q['score']:.1f} (touch {q['touch']:.0%}, caught {q['caught']:.0%})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
+    print(f'--- {name}: ' + '; '.join(f"{k} {q['score']:.1f} (touch {q['touch']:.0%}, caught {q['caught']:.0%}, dcmd {q['dcmd']:.1f})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
 
 
 if __name__ == '__main__':
