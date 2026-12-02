@@ -1398,3 +1398,16 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 - Honest expectation: with position and heading given, "learn which side is open on trip 1 and reuse it" is learnable in principle, but a 301-parameter recurrent net under evolution may only learn a fixed habit (always try left, then right). The wipe-memory control separates the two.
 
 **Queue now:** running: flee ×1 (generation 200 of 250), forage baseline ×3, reverse ×3, map lobe ×3 (10 processes on 8 threads, so all are slowed). Then: 11 skills × 3 seeds (after flee and reverse), whisker runs and control, forage `_drv`.
+
+## 2026-12-02 10:47: owner: "Self collision should also be there"; added for legs, measured on the trained gaits, fine-tune queued
+
+**Code change** (`walk/crawl.py`; off by default so earlier results stand; `SELFCOL=1` or `env.selfcol = True`): neighbouring legs on the same side cannot cross. If the front leg's foot would come within `MINSEP` (0.15 m, measured along the body) of the foot behind it, the swing that closes the gap is blocked for that step. `info['selfhit']` counts blocked pairs (it is counted even with collision off, so old gaits can be audited). `walk/crawl_target.py`: `INIT` env to fine-tune from a trained rule.
+
+**Audit of the trained steering legs** (`results/selfcol_zeroshot.json`; 3 leg sets × 6 and 12 legs × turn command 0 and 0.5; 5 seeds, last 4 s of 6 s):
+- Walking straight, legs truly cross (feet passing each other) in 0–1% of steps for all three leg sets. Turning, leg set 1 crosses legs in 26% (6 legs) and 30% (12 legs) of steps; leg sets 2 and 3 in 0%.
+- With zero-thickness blocking (MINSEP 0): nothing changes except for leg set 1 when turning (2.89 → 2.51 m/s and it turns 15% less on 6 legs).
+- With 0.15 m clearance, unchanged rules lose speed everywhere: straight 5.19 / 5.38 / 5.63 → 4.70 / 4.82 / 4.83 m/s on 6 legs (9–14% slower), blocked in 18–24% of steps; on 12 legs 9–14% slower, blocked in 30–64% of steps. So the learned gaits run their feet within 15 cm of each other most of the time, but do not rely on crossing.
+- **My first version of this table was wrong** (printed a fraction as a percentage, "0% blocked" beside a 14% speed loss); caught because the two numbers did not fit together, and recomputed. Only the recomputed numbers are in the JSON.
+- Not done: self collision for the worm and snake chains (`chain.py`), where a body can pass through itself; left and right legs cannot meet in this body plan, so only same-side neighbours are checked.
+
+**Queued** (after the reverse and map-lobe runs): `SELFCOL=1 KIND=legg SEED={1,2,3} INIT=runs/target_legg_6_<seed>.npz GENS=100 TAG=_sc python crawl_target.py` → `results/target_legg_6_<seed>_sc.json`: do the rules win the speed back with collision on? The reverse runs already in progress were started without self collision. New leg training from here on (bug bodies) will have it on.

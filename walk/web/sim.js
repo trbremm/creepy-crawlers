@@ -53,7 +53,7 @@ class Crawler {
       b[0] -= wi * u[i][0]; b[1] -= wi * u[i][1]; b[2] -= wi * (J[0] * u[i][0] + J[1] * u[i][1]);
     }
     A[2][0] = A[0][2]; A[2][1] = A[1][2];
-    for (let k = 0; k < 3; k++) A[k][k] += 1e-6 + (belly ? C.BELLY : 0);
+    for (let k = 0; k < 3; k++) A[k][k] += 1e-6 + (belly ? C.BELLY * (this.bscale ? this.n / 6 : 1) : 0);   // bscale: belly drag grows with leg count (laptop BELLYSCALE=1)
     const v = solve3(A, b), c = Math.cos(this.th), s = Math.sin(this.th);
     this.pos = [this.pos[0] + C.DT * (c * v[0] - s * v[1]), this.pos[1] + C.DT * (s * v[0] + c * v[1])];
     this.th += C.DT * v[2]; this.a = a2; this.h = h2; this.t++; this.belly = belly;
@@ -148,8 +148,8 @@ function pushOut(pos, obs) {
   return [pos, false];
 }
 
-class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32) and 'legg' (28, steering)
-  constructor(theta, kind) { this.th = theta; this.kind = kind; }
+class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32), 'legg' (28, steering), 'legf' (38, steering + threat)
+  constructor(theta, kind, opt = {}) { this.th = theta; this.kind = kind; this.gAt = opt.gAt ?? (kind === 'legg' || kind === 'legf' ? 26 : null); this.qAt = opt.qAt ?? (kind === 'legf' ? 28 : null); }
   reset(env, phi0) {
     const th = this.th, n = env.n; this.side = env.side;
     this.w0 = 2 * Math.PI * 1.5 * Math.exp(th[0]); this.Fp = th.slice(1, 6);
@@ -169,18 +169,20 @@ class LegRule {                                  // kinds 'leg' (26 numbers), 'l
       }
       this.cw.push(cwr); this.cpsi.push(cpr);
     }
-    this.G = this.kind === 'legg' ? [th[26], th[27]] : [0, 0];   // legg: the command scales the swing/lift oscillation
+    this.G = this.gAt != null ? [th[this.gAt], th[this.gAt + 1]] : [0, 0];                // the command scales the swing/lift oscillation (legg)
+    this.Q = this.qAt != null ? [th.slice(this.qAt, this.qAt + 5), th.slice(this.qAt + 5, this.qAt + 10)] : null;   // per threat number [phase rate, 2 joint outputs, 2 oscillation sizes] (legf)
     this.phi = phi0 ? phi0.slice() : Array.from({ length: n }, () => (Math.random() * 2 - 1) * Math.PI);
   }
-  act(o, cmd = 0) {
-    const n = o.leg.length, out = [], old = this.phi.slice();
+  act(o, cmd = 0, threat = null) {
+    const n = o.leg.length, out = [], old = this.phi.slice(), Q = this.Q;
     for (let i = 0; i < n; i++) {
-      const c = (Array.isArray(cmd) ? cmd[i] : cmd) * this.side[i], L = o.leg[i];
+      const c = (Array.isArray(cmd) ? cmd[i] : cmd) * this.side[i], L = o.leg[i], t = Q && threat ? [threat[0] * this.side[i], threat[1]] : [0, 0];
       const f = [L[0], L[1], L[2], o.body[3], c]; let fp = 0; for (let k = 0; k < 5; k++) fp += f[k] * this.Fp[k];
+      if (Q) fp += t[0] * Q[0][0] + t[1] * Q[1][0];
       let coup = 0; for (let k = 0; k < 3; k++) if (this.ok[i][k]) coup += this.cw[i][k] * Math.sin(old[this.nb[i][k]] - old[i] - this.cpsi[i][k]);
       this.phi[i] = old[i] + (this.w0 * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
       const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), L[0], L[1], L[2], c, 1];
-      out.push(this.W.map((r, j) => Math.tanh((r[0] * x[0] + r[1] * x[1]) * (1 + c * this.G[j]) + r.slice(2).reduce((s, wk, k) => s + wk * x[k + 2], 0))));
+      out.push(this.W.map((r, j) => Math.tanh((r[0] * x[0] + r[1] * x[1]) * (1 + c * this.G[j] + (Q ? t[0] * Q[0][3 + j] + t[1] * Q[1][3 + j] : 0)) + r.slice(2).reduce((s, wk, k) => s + wk * x[k + 2], 0) + (Q ? t[0] * Q[0][1 + j] + t[1] * Q[1][1 + j] : 0))));
     }
     return out;
   }
@@ -229,22 +231,24 @@ class Chain {
   }
 }
 
-class SegRule {
-  constructor(theta) { this.th = theta; }
+class SegRule {                                  // 20 numbers; optional 6 more (browser only, start at 0): command and threat inputs
+  constructor(theta) { this.th = theta; this.E = theta.length >= 26 ? theta.slice(20, 26) : null; }
   reset(env, phi0) {
     const th = this.th, n = env.n; this.w0 = 2 * Math.PI * Math.exp(th[0]); this.Fp = th.slice(1, 4); this.cw = th.slice(4, 6); this.cpsi = th.slice(6, 8);
     this.W = [th.slice(8, 14), th.slice(14, 20)];
     this.phi = phi0 ? phi0.slice() : Array.from({ length: n }, () => (Math.random() * 2 - 1) * Math.PI);
   }
-  act(o) {
-    const n = o.length, old = this.phi.slice(), out = [];
+  act(o, cmd = 0, threat = null) {
+    const n = o.length, old = this.phi.slice(), out = [], E = this.E, t = threat || [0, 0];
     for (let i = 0; i < n; i++) {
       let coup = 0; const nb = [i - 1, i + 1];
       for (let k = 0; k < 2; k++) if (nb[k] >= 0 && nb[k] < n) coup += this.cw[k] * Math.sin(old[nb[k]] - old[i] - this.cpsi[k]);
-      const fp = o[i][0] * this.Fp[0] + o[i][1] * this.Fp[1] + o[i][2] * this.Fp[2];
+      let fp = o[i][0] * this.Fp[0] + o[i][1] * this.Fp[1] + o[i][2] * this.Fp[2];
+      if (E) fp += E[2] * cmd + E[5] * t[1];
       this.phi[i] = old[i] + (this.w0 * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
       const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), o[i][0], o[i][1], o[i][2], 1];
-      out.push(this.W.map(r => Math.tanh(r.reduce((s, wk, k) => s + wk * x[k], 0))));
+      const extra = E ? [E[0] * cmd + E[1] * cmd * i / Math.max(1, n - 1) + E[3] * t[0] + E[4] * t[1], 0] : [0, 0];
+      out.push(this.W.map((r, j) => Math.tanh(r.reduce((s, wk, k) => s + wk * x[k], 0) + extra[j])));
     }
     return out;
   }

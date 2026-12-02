@@ -93,9 +93,10 @@ def main():
     kind, seed, gens, pop = E('KIND', 'leg'), int(E('SEED', '0')), int(E('GENS', '200')), int(E('POP', '64'))
     sigma, lr, L, steps, K, D, tag = float(E('SIGMA', '0.1')), float(E('LR', '0.05')), int(E('LEGS', '6')), int(E('STEPS', '300')), int(E('K', '3')), float(E('D', '40')), E('TAG', '')
     ctrl = make(kind, L); rng = np.random.default_rng(seed); theta = ctrl.init(rng); n = ctrl.n
+    if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}", allow_pickle=True)['theta'].copy()     # fine-tune from a trained rule (e.g. with SELFCOL=1)
     name = f'target_{kind}_{L}_{seed}{tag}'; k = 1; base = name
     while os.path.exists(f'{HERE}/results/{name}.json'): k += 1; name = f'{base}_{k}'
-    cfg = dict(kind=kind, seed=seed, gens=gens, pop=pop, sigma=sigma, lr=lr, legs=L, steps=steps, K=K, D=D, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(init=E('INIT', ''), selfcol=crawl.SELFCOL, kind=kind, seed=seed, gens=gens, pop=pop, sigma=sigma, lr=lr, legs=L, steps=steps, K=K, D=D, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens):
         if gen % 20 == 0:

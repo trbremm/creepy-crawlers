@@ -16,11 +16,16 @@ Slopes and claws (owner, LOG 2026-12-02; both zero by default, which leaves ever
   env.pull = (fx, fy), a force in the world frame (gravity on a slope = -GRAV * gradient of the height). It enters the same least
      squares, so the body slides downhill at pull / (total grip weight): few feet down = more sliding; belly down = it holds.
   env.claw = per-leg numbers in [0, 1] (or one number for all). A clawed foot on the ground holds CLAWK times harder (grip weight
-     * (1 + CLAWK * claw)), but it lets go slowly: its lift speed is cut by CLAWSLOW * claw."""
+     * (1 + CLAWK * claw)), but it lets go slowly: its lift speed is cut by CLAWSLOW * claw.
+Self collision (owner, LOG 2026-12-02; env SELFCOL=1 or env.selfcol = True, off by default so earlier results stand):
+  neighbouring legs on the same side cannot cross. If the front leg's foot would come within MINSEP (0.15) of the foot behind it
+  (measured along the body), the swing that closes the gap is blocked for that step: the front leg cannot swing further back,
+  the rear leg cannot swing further forward. info['selfhit'] = number of leg pairs blocked this step."""
 import numpy as np
 DT, AMAX, VA, VH, LEG, BELLY = 0.02, 0.6, 6.0, 10.0, 1.0, 30.0
 import os
 GRAV, CLAWK, CLAWSLOW = 10.0, 3.0, 0.7
+MINSEP, SELFCOL = 0.15, int(os.environ.get('SELFCOL', '0'))
 BSCALE = int(os.environ.get('BELLYSCALE', '0'))   # 1 = belly drag grows with the number of legs: BELLY * n / 6 (REVIEW 2026-12-01 23:20); 0 = fixed (all results before that)
 
 
@@ -29,7 +34,7 @@ class Crawler:
         assert n_legs % 2 == 0; self.n = n = n_legs; P = n // 2; length = length or 0.8 * (P - 1)
         self.side = np.where(np.arange(n) % 2 == 0, 1.0, -1.0)
         self.hip = np.stack([np.repeat(np.linspace(length / 2, -length / 2, P), 2), self.side * width / 2], 1)   # pair 0 at the front
-        self.alive = np.ones(n, bool); self.pull = np.zeros(2); self.claw = np.zeros(n); self.reset()
+        self.alive = np.ones(n, bool); self.pull = np.zeros(2); self.claw = np.zeros(n); self.selfcol = bool(SELFCOL); self.reset()
 
     def reset(self, seed=None):
         rng = np.random.default_rng(seed); self.pos = np.zeros(2); self.th = 0.0
@@ -49,6 +54,11 @@ class Crawler:
     def step(self, action):
         act = np.clip(np.asarray(action, float).reshape(self.n, 2), -1, 1)
         a2 = np.clip(self.a + VA * act[:, 0] * DT, -AMAX, AMAX); h2 = np.clip(self.h + VH * act[:, 1] * np.where(act[:, 1] > 0, 1 - CLAWSLOW * self.claw, 1.0) * DT, 0, 1)
+        nhit = 0
+        for i in range(self.n - 2):                                # leg i + 2 is the next one back on the same side
+            if self.hip[i, 0] + LEG * np.sin(a2[i]) - self.hip[i + 2, 0] - LEG * np.sin(a2[i + 2]) < MINSEP:
+                nhit += 1
+                if self.selfcol: a2[i] = max(a2[i], self.a[i]); a2[i + 2] = min(a2[i + 2], self.a[i + 2])
         adot = (a2 - self.a) / DT; p = self.feet(); w = self.grip(); g0 = w
         u = LEG * adot[:, None] * np.stack([np.cos(self.a), -self.side * np.sin(self.a)], 1)      # foot velocity relative to the body
         st = p[g0 > 0.5]; belly = True; w = g0 * (1 + CLAWK * self.claw)
@@ -64,7 +74,7 @@ class Crawler:
         slip = float((w * ((v[:2] + v[2] * Jp + u) ** 2).sum(1)).sum())
         self.pos = self.pos + DT * np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]]); self.th += DT * v[2]; self.a, self.h = a2, h2; self.t += 1
         leg, body = self._obs(v, belly)
-        return leg, body, dict(x=self.pos[0], y=self.pos[1], heading=self.th, belly=belly, slip=slip, effort=float((act ** 2).mean()))
+        return leg, body, dict(x=self.pos[0], y=self.pos[1], heading=self.th, belly=belly, slip=slip, selfhit=nhit, effort=float((act ** 2).mean()))
 
 
 def hand_gait(env, phase_of_leg, freq=1.5, steps=500, seed=0):

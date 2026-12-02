@@ -1,4 +1,4 @@
-// Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (leg count, missing legs) and improves its
+// Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (any kind, size, missing legs) and improves its
 // trained rule on that copy with evolution strategies, in small time slices while it walks. The "central nervous system" is
 // the reward: metres gained towards a target in each imagined 6 s trial. Every few generations the improved rule is checked
 // against the one in use on the same imagined trials and adopted only if better. What it learned is remembered per body,
@@ -6,21 +6,16 @@
 (function (root) {
 const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 class Dreamer {
-  constructor(S, base, kind, n, alive, opt = {}) {
-    Object.assign(this, { S, kind, n, alive: alive.slice(), base: base.slice() });
+  constructor(roll, base, opt = {}) {           // roll(theta, bearing, k) -> score of one imagined 6-8 s trial
+    this.rollFn = roll; this.base = base.slice();
     this.th = (opt.start || base).slice(); this.pop = opt.pop || 16; this.sigma = opt.sigma || 0.1; this.lr = opt.lr || 0.05; this.steps = opt.steps || 300;
     this.m = this.th.map(() => 0); this.v = this.th.map(() => 0); this.gen = 0; this.queue = []; this.F = []; this.E = [];
     this.testB = [0, 1, 2, 3, 4, 5, 6, 7].map(k => k * Math.PI / 4); this.inUse = this.th.slice();
     this.score0 = null; this.scoreUse = null; this.history = []; this.adopted = 0; this.phase = 'baseline'; this.pending = null;
   }
   g() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-  roll(th, b) {
-    const S = this.S, env = new S.Crawler(this.n); let o = env.reset(); this.alive.forEach((a, i) => env.alive[i] = a);
-    const c = new S.LegRule(th, this.kind); c.reset(env); const T = [40 * Math.cos(b), 40 * Math.sin(b)];
-    for (let t = 0; t < this.steps; t++) { const cmd = Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - env.pos[1], T[0] - env.pos[0]) - env.th) / (Math.PI / 2))); o = env.step(c.act(o, cmd)); }
-    return 40 - Math.hypot(T[0] - env.pos[0], T[1] - env.pos[1]);
-  }
-  test(th) { return this.testB.reduce((s, b) => s + this.roll(th, b), 0) / this.testB.length; }
+  roll(th, b, k = 0) { return this.rollFn(th, b, k); }
+  test(th) { return this.testB.reduce((s, b, k) => s + this.roll(th, b, k), 0) / this.testB.length; }
   work(ms) {                                        // run for about ms milliseconds; returns true if the rule in use changed
     const t0 = performance.now(); let changed = false;
     while (performance.now() - t0 < ms) {
@@ -32,7 +27,7 @@ class Dreamer {
         this.F = new Array(2 * this.pop).fill(null);
       }
       const [p, s] = this.queue.shift(), cand = this.th.map((x, j) => x + s * this.sigma * this.E[p][j]);
-      this.F[2 * p + (s > 0 ? 0 : 1)] = this.bs.reduce((a, b) => a + this.roll(cand, b), 0) / 3;
+      this.F[2 * p + (s > 0 ? 0 : 1)] = this.bs.reduce((a, b, k) => a + this.roll(cand, b, 100 + this.gen * 3 + k), 0) / 3;
       if (!this.queue.length) {                       // all candidates done: rank-based gradient step (Adam)
         const F = this.F, N = F.length, ord = [...F.keys()].sort((a, b) => F[a] - F[b]), rk = []; ord.forEach((i, r) => rk[i] = r / (N - 1) - 0.5);
         this.gen++;

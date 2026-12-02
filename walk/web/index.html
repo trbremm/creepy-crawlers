@@ -24,51 +24,63 @@ label.sl input{accent-color:var(--acc);height:36px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
 .kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 @media(max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Ink critters, run by rules of 20 to 43 numbers</h1>
-  <p class="mute">Every leg or segment runs the same tiny rule, learned on one body size. Change the size, remove legs, scramble the rhythm: the rule is never retrained. The drawing is generated in a sepia ink style; the motion is the real simulation.</p>
-  <div class="row" role="group" aria-label="Creature">
-    <button data-c="explore" aria-pressed="true">Explorer: brain + legs</button>
-    <button data-c="hunt" aria-pressed="false">Crawler: hunter</button>
+  <h1>Ink critters</h1>
+  <p class="mute">Little creatures that taught themselves to walk. Every leg runs the same tiny learned rule. Poke them, feed them, set a spider on them.</p>
+  <div class="row" role="group" aria-label="Pick a critter">
+    <button data-c="explore" aria-pressed="true">Scout</button>
+    <button data-c="hunt" aria-pressed="false">Hunter</button>
+    <button data-c="prey" aria-pressed="false">Scaredy</button>
+    <button data-c="spec" aria-pressed="false">Many-legs</button>
+    <button data-c="switch" aria-pressed="false">Wobbler</button>
+    <button data-c="alt" aria-pressed="false">Trotter</button>
     <button data-c="milli" aria-pressed="false">Millipede</button>
-    <button data-c="switch" aria-pressed="false">Crawler: gait switcher</button>
-    <button data-c="alt" aria-pressed="false">Crawler: alternator</button>
     <button data-c="snake" aria-pressed="false">Snake</button>
     <button data-c="worm" aria-pressed="false">Worm</button>
-    <button data-c="both" aria-pressed="false">One rule, snake or worm</button>
+    <button data-c="both" aria-pressed="false">Snake-worm</button>
   </div>
-  <canvas id="tank" width="800" height="500" aria-label="Ink drawing of the creature; tap the ground to drop food or a stone, tap a foot to remove or restore that leg"></canvas>
+  <p id="blurb" class="small" style="margin:10px 0 0"></p>
+  <canvas id="tank" width="800" height="500" aria-label="Ink drawing of the critter; tap the ground to drop a moth or a stone, tap a foot to pull off that leg"></canvas>
+  <p class="small mute" style="margin:-4px 0 10px">Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).</p>
+  <p id="abil" class="small" style="margin:0 0 10px"></p>
   <div class="row">
     <label class="sl" id="sizeL"><span id="sizeName">Legs</span><input id="size" type="range" min="4" max="24" step="2" value="6"><span id="sizeV">6</span></label>
     <label class="sl">Speed<input id="spd" type="range" min="0.1" max="2" step="0.1" value="1"><span id="spdV">1×</span></label>
   </div>
-  <div class="row" style="margin-top:6px">
-    <button id="look">New look</button>
-    <button id="scr">Scramble rhythm</button>
-    <button id="rhy" aria-pressed="false">Show rhythm colours</button>
-    <button id="brainB" aria-pressed="true" hidden>Brain: on</button>
-    <button id="antB" aria-pressed="true" hidden>Antennae: on</button>
-    <button id="tapB" aria-pressed="false" hidden>Tap drops: food</button>
-    <button id="stonesB" hidden>New stones</button>
-    <button id="sense" aria-pressed="true" hidden>Target sense: on</button>
-    <button id="dream" aria-pressed="false" hidden>Practise in dreams: off</button>
-    <button id="bend" aria-pressed="true" hidden>Body bending: on</button>
+  <div class="row" style="margin-top:10px">
+    <button id="mothB" aria-pressed="true">Moths</button>
+    <button id="stoneB" aria-pressed="true">Stones</button>
+    <button id="spiderB" aria-pressed="false">Spider</button>
+    <button id="tapB" aria-pressed="false">Tapping drops a moth</button>
+    <button id="stonesB">Shuffle stones</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="steerB" aria-pressed="true">Steering: feels its way</button>
+    <button id="antB" aria-pressed="true">Feelers</button>
+    <button id="threatB" aria-pressed="true" hidden>Notices the spider</button>
+    <button id="bend" aria-pressed="true" hidden>Bendy body</button>
+    <button id="dream" aria-pressed="false">Learn while walking</button>
+    <button id="sizedB" aria-pressed="true" hidden>Legs tuned to this body</button>
+  </div>
+  <div class="row" style="margin-top:8px">
     <button id="bodyT" aria-pressed="false" hidden>Body: snake</button>
+    <button id="look">New look</button>
+    <button id="scr">Trip it up</button>
+    <button id="rhy" aria-pressed="false">Colour the rhythm</button>
     <button id="pause" aria-pressed="false">Pause</button>
   </div>
-  <p id="dreamS" class="small mute" hidden style="margin:10px 0 0"></p>
   <div class="kpis">
-    <div class="kpi"><span id="kdL">Travelled</span><b id="kd">0 m</b></div>
-    <div class="kpi"><span id="ksL">Speed</span><b id="ks">0</b></div>
+    <div class="kpi"><span id="kdL">Moths eaten</span><b id="kd">0</b></div>
+    <div class="kpi">Caught by spider<b id="kc">–</b></div>
+    <div class="kpi">Bumping stones<b id="kt">–</b></div>
     <div class="kpi">Body<b id="kb">6 legs</b></div>
-    <div class="kpi">Rule size<b id="kr">32</b>numbers, shared</div>
   </div>
-  <ul class="small mute" id="how"></ul>
+  <details class="small mute"><summary>How it works (the nerdy bit)</summary><ul id="how"></ul></details>
 </div>
 <script>
 // JavaScript port of walk/crawl.py (Crawler), walk/crawl_es.py (LegRule: leg / leg3) and walk/chain.py (Chain, SegRule).
@@ -126,7 +138,7 @@ class Crawler {
       b[0] -= wi * u[i][0]; b[1] -= wi * u[i][1]; b[2] -= wi * (J[0] * u[i][0] + J[1] * u[i][1]);
     }
     A[2][0] = A[0][2]; A[2][1] = A[1][2];
-    for (let k = 0; k < 3; k++) A[k][k] += 1e-6 + (belly ? C.BELLY : 0);
+    for (let k = 0; k < 3; k++) A[k][k] += 1e-6 + (belly ? C.BELLY * (this.bscale ? this.n / 6 : 1) : 0);   // bscale: belly drag grows with leg count (laptop BELLYSCALE=1)
     const v = solve3(A, b), c = Math.cos(this.th), s = Math.sin(this.th);
     this.pos = [this.pos[0] + C.DT * (c * v[0] - s * v[1]), this.pos[1] + C.DT * (s * v[0] + c * v[1])];
     this.th += C.DT * v[2]; this.a = a2; this.h = h2; this.t++; this.belly = belly;
@@ -221,8 +233,8 @@ function pushOut(pos, obs) {
   return [pos, false];
 }
 
-class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32) and 'legg' (28, steering)
-  constructor(theta, kind) { this.th = theta; this.kind = kind; }
+class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32), 'legg' (28, steering), 'legf' (38, steering + threat)
+  constructor(theta, kind, opt = {}) { this.th = theta; this.kind = kind; this.gAt = opt.gAt ?? (kind === 'legg' || kind === 'legf' ? 26 : null); this.qAt = opt.qAt ?? (kind === 'legf' ? 28 : null); }
   reset(env, phi0) {
     const th = this.th, n = env.n; this.side = env.side;
     this.w0 = 2 * Math.PI * 1.5 * Math.exp(th[0]); this.Fp = th.slice(1, 6);
@@ -242,18 +254,20 @@ class LegRule {                                  // kinds 'leg' (26 numbers), 'l
       }
       this.cw.push(cwr); this.cpsi.push(cpr);
     }
-    this.G = this.kind === 'legg' ? [th[26], th[27]] : [0, 0];   // legg: the command scales the swing/lift oscillation
+    this.G = this.gAt != null ? [th[this.gAt], th[this.gAt + 1]] : [0, 0];                // the command scales the swing/lift oscillation (legg)
+    this.Q = this.qAt != null ? [th.slice(this.qAt, this.qAt + 5), th.slice(this.qAt + 5, this.qAt + 10)] : null;   // per threat number [phase rate, 2 joint outputs, 2 oscillation sizes] (legf)
     this.phi = phi0 ? phi0.slice() : Array.from({ length: n }, () => (Math.random() * 2 - 1) * Math.PI);
   }
-  act(o, cmd = 0) {
-    const n = o.leg.length, out = [], old = this.phi.slice();
+  act(o, cmd = 0, threat = null) {
+    const n = o.leg.length, out = [], old = this.phi.slice(), Q = this.Q;
     for (let i = 0; i < n; i++) {
-      const c = (Array.isArray(cmd) ? cmd[i] : cmd) * this.side[i], L = o.leg[i];
+      const c = (Array.isArray(cmd) ? cmd[i] : cmd) * this.side[i], L = o.leg[i], t = Q && threat ? [threat[0] * this.side[i], threat[1]] : [0, 0];
       const f = [L[0], L[1], L[2], o.body[3], c]; let fp = 0; for (let k = 0; k < 5; k++) fp += f[k] * this.Fp[k];
+      if (Q) fp += t[0] * Q[0][0] + t[1] * Q[1][0];
       let coup = 0; for (let k = 0; k < 3; k++) if (this.ok[i][k]) coup += this.cw[i][k] * Math.sin(old[this.nb[i][k]] - old[i] - this.cpsi[i][k]);
       this.phi[i] = old[i] + (this.w0 * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
       const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), L[0], L[1], L[2], c, 1];
-      out.push(this.W.map((r, j) => Math.tanh((r[0] * x[0] + r[1] * x[1]) * (1 + c * this.G[j]) + r.slice(2).reduce((s, wk, k) => s + wk * x[k + 2], 0))));
+      out.push(this.W.map((r, j) => Math.tanh((r[0] * x[0] + r[1] * x[1]) * (1 + c * this.G[j] + (Q ? t[0] * Q[0][3 + j] + t[1] * Q[1][3 + j] : 0)) + r.slice(2).reduce((s, wk, k) => s + wk * x[k + 2], 0) + (Q ? t[0] * Q[0][1 + j] + t[1] * Q[1][1 + j] : 0))));
     }
     return out;
   }
@@ -302,22 +316,24 @@ class Chain {
   }
 }
 
-class SegRule {
-  constructor(theta) { this.th = theta; }
+class SegRule {                                  // 20 numbers; optional 6 more (browser only, start at 0): command and threat inputs
+  constructor(theta) { this.th = theta; this.E = theta.length >= 26 ? theta.slice(20, 26) : null; }
   reset(env, phi0) {
     const th = this.th, n = env.n; this.w0 = 2 * Math.PI * Math.exp(th[0]); this.Fp = th.slice(1, 4); this.cw = th.slice(4, 6); this.cpsi = th.slice(6, 8);
     this.W = [th.slice(8, 14), th.slice(14, 20)];
     this.phi = phi0 ? phi0.slice() : Array.from({ length: n }, () => (Math.random() * 2 - 1) * Math.PI);
   }
-  act(o) {
-    const n = o.length, old = this.phi.slice(), out = [];
+  act(o, cmd = 0, threat = null) {
+    const n = o.length, old = this.phi.slice(), out = [], E = this.E, t = threat || [0, 0];
     for (let i = 0; i < n; i++) {
       let coup = 0; const nb = [i - 1, i + 1];
       for (let k = 0; k < 2; k++) if (nb[k] >= 0 && nb[k] < n) coup += this.cw[k] * Math.sin(old[nb[k]] - old[i] - this.cpsi[k]);
-      const fp = o[i][0] * this.Fp[0] + o[i][1] * this.Fp[1] + o[i][2] * this.Fp[2];
+      let fp = o[i][0] * this.Fp[0] + o[i][1] * this.Fp[1] + o[i][2] * this.Fp[2];
+      if (E) fp += E[2] * cmd + E[5] * t[1];
       this.phi[i] = old[i] + (this.w0 * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
       const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), o[i][0], o[i][1], o[i][2], 1];
-      out.push(this.W.map(r => Math.tanh(r.reduce((s, wk, k) => s + wk * x[k], 0))));
+      const extra = E ? [E[0] * cmd + E[1] * cmd * i / Math.max(1, n - 1) + E[3] * t[0] + E[4] * t[1], 0] : [0, 0];
+      out.push(this.W.map((r, j) => Math.tanh(r.reduce((s, wk, k) => s + wk * x[k], 0) + extra[j])));
     }
     return out;
   }
@@ -327,9 +343,9 @@ root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule, Brain, brainSenses, 
 if (typeof module !== 'undefined') module.exports = root.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-window.RULES={"crawl_leg3_6_2_mb": [0.85360013, -0.50725166, 2.28763198, -0.52940447, -0.01550372, -0.35505059, 1.77612788, 2.22525335, 3.85745651, -2.1473095, -1.55532411, 1.58221442, 2.2574178, -1.25606697, -3.88483825, 1.92196192, -3.10530176, 0.32859552, 1.06135261, -1.65586664, -0.67790773, -1.63930652, -1.56358456, -0.56944284, -0.98265891, 0.12745329, 1.33986013, 2.29412493, 1.2282846, 0.28493661, -2.01892524, 0.97493928], "crawl_leg_6_1_mix_g300": [0.68949572, -1.60368259, 0.32690347, 1.08898248, -0.51572596, -0.97159743, -0.57231965, -1.29047879, 0.09582898, -0.40834167, 0.0394307, -0.83455885, 0.84147198, 1.6862087, -1.26754599, 2.37797321, -2.67225965, 0.61063411, 1.14302358, 1.80218775, -1.72325879, -2.39899962, -1.46584325, -0.53988522, 1.23415411, -0.11641178], "chain_seg_mix_12_2": [0.69909307, -0.7511532, 0.5193088, -0.24635483, 0.54612503, 2.09081309, 1.46822157, -0.29993184, 0.69565577, 0.02379373, -1.3367612, -1.05085972, -0.40062771, -0.00306275, -1.31823935, 2.40396747, 0.25925313, 0.07856587, -0.65074943, -0.09267483], "chain_seg_snake_12_2": [1.35504618, -0.27618381, 0.02780678, -0.57012531, 0.40434738, 2.05764088, 0.91259441, -0.47757553, -0.09228535, 1.12888931, -2.02205942, -2.20560502, 0.33042284, -0.0120143, -0.4482841, 0.6675817, 0.11597244, 0.15005219, 0.25365771, -0.10144383], "chain_seg_worm_12_1": [0.61434375, -0.10230196, -0.68317697, -0.23084487, -0.69783945, -2.70323469, -2.33753101, 2.83166857, -0.22976665, 0.59896993, 0.01519111, 0.20297714, 0.23154762, -0.12621885, 1.59847638, -2.90699517, -0.07957717, 0.68361298, -0.47554913, -0.00643256], "target_legg_6_3": [0.23651976420176546, 0.4219655018075793, 0.22726620021934166, 1.5028186332442857, -0.11642447508344975, -0.9745885264622496, 1.5417652471887064, -1.3822725420147988, -0.8456444526603085, -3.6679577218526322, 0.36439929396107135, -0.4851468516861406, -2.148953752358936, 0.11007855417012936, -1.9137261343768763, 2.2711246657056043, -2.751955623190723, -0.0529378576426264, 1.6368108647694037, 0.3349848248457897, 2.5485510331414196, -1.2551201220239878, -1.0504172240447058, 0.5267134399865455, -1.9068168445203868, -1.3123720119010027, -1.0079120075479615, -1.2396135923605194], "brain_1": [-1.6949392173634241, 0.4569324227392652, 0.5390888938467471, 0.687157038721942, -0.42188231942278925, -0.2264366088597549, 0.47562791203181104, 0.6535553926971883, -0.6065084941474376, -1.2058821177603614, -2.7990284195381316, 0.6862180813847353, -0.6434404499661159, 0.7720413022197916, 0.7580162542034161, -0.13086412752161652, 0.39314099633533184, 0.6559127056640854, 1.4052449032277647, -0.44457552935897665, 0.15520385792413816, -1.7477192896957523, -0.07514855384760158, -2.1438737275619615, 1.2531917019686434, 0.4922476548520568, -0.7250078077329896, -1.2673623991572474, -0.7799885767466977, 0.07137919370293075, -0.06113142500023819, 0.2897923535240595, 0.4139664051067658, -0.37205957977501425, 1.2296984946073444, -0.8072211550590054, -0.9569633774676403, -0.4344670251182952, -2.4159938814094586, -0.6468534948867448, 1.4134701316315974, 1.5569286357762098, -1.4544532951214733], "brain_2": [-1.4028094007114962, -0.3703044050367548, -0.3725004572769218, 1.166348768171836, -1.1093398688616154, -1.6080618204903154, -0.34585788909845183, -2.5982466102008313, 0.4900188707115038, 0.12573969759276468, -0.5003759178551155, 1.4854446411231979, -0.7363123472188031, -0.3126773190347713, -1.2671901834270591, 0.14574507408851506, -1.005485266140558, -0.7126119122943467, -1.3067770279245086, -0.3190570646029969, -1.362444080174714, 1.3134750297296782, 1.865439447292246, -0.3755284677731924, -0.3483088002752755, -1.8641088492704734, 1.5514049059836368, 0.33134584706770825, -0.7325054312956192, -0.8345193992936689, -1.2190368447282594, -0.1700209124052824, -0.07336121226107176, 0.779567776354834, -0.25785028318865943, -0.24153945557676015, 0.24252120430999607, -0.307754164781709, -1.7959735790287175, 0.49175131031449604, -2.2152888781746376, -1.9177699017376766, -0.025645310598663214], "brain_3": [-0.9410144694010335, 0.4703189258228962, -1.3397640342436763, -0.5605975650184791, 0.5025139736013358, -1.213671813669863, 1.535487263337209, 0.22988652924099487, -0.6278468392125643, -0.5801672850176816, -0.009132704794491228, -0.7575078810900547, 0.7106763814467754, 0.6104478929097314, 0.4616577636994923, -0.46148250428568854, 1.2335184163438473, -1.5769585561202244, -1.8007147038703952, -1.9721170923833917, 1.1405608990727183, -1.744850861050704, 0.5177853817995326, 0.9165700974185689, -0.9511134767537172, 0.36978627190186214, 0.4737965162585541, 1.0736276744465914, 1.0392273753487202, 1.0577376738269109, -0.46093879647590685, -0.2770738321932321, 0.7081091723413461, 0.5199800204629963, 0.4735856857613616, 2.095651375488031, -0.3228387041957515, -1.4637638723927813, 0.47528172398453045, -2.2512711657728186, 1.775461068894972, 0.35226229762628075, 1.2806313841681003]};
+window.RULES={"crawl_leg3_6_2_mb": [0.85360013, -0.50725166, 2.28763198, -0.52940447, -0.01550372, -0.35505059, 1.77612788, 2.22525335, 3.85745651, -2.1473095, -1.55532411, 1.58221442, 2.2574178, -1.25606697, -3.88483825, 1.92196192, -3.10530176, 0.32859552, 1.06135261, -1.65586664, -0.67790773, -1.63930652, -1.56358456, -0.56944284, -0.98265891, 0.12745329, 1.33986013, 2.29412493, 1.2282846, 0.28493661, -2.01892524, 0.97493928], "crawl_leg_6_1_mix_g300": [0.68949572, -1.60368259, 0.32690347, 1.08898248, -0.51572596, -0.97159743, -0.57231965, -1.29047879, 0.09582898, -0.40834167, 0.0394307, -0.83455885, 0.84147198, 1.6862087, -1.26754599, 2.37797321, -2.67225965, 0.61063411, 1.14302358, 1.80218775, -1.72325879, -2.39899962, -1.46584325, -0.53988522, 1.23415411, -0.11641178], "chain_seg_mix_12_2": [0.69909307, -0.7511532, 0.5193088, -0.24635483, 0.54612503, 2.09081309, 1.46822157, -0.29993184, 0.69565577, 0.02379373, -1.3367612, -1.05085972, -0.40062771, -0.00306275, -1.31823935, 2.40396747, 0.25925313, 0.07856587, -0.65074943, -0.09267483], "chain_seg_snake_12_2": [1.35504618, -0.27618381, 0.02780678, -0.57012531, 0.40434738, 2.05764088, 0.91259441, -0.47757553, -0.09228535, 1.12888931, -2.02205942, -2.20560502, 0.33042284, -0.0120143, -0.4482841, 0.6675817, 0.11597244, 0.15005219, 0.25365771, -0.10144383], "chain_seg_worm_12_1": [0.61434375, -0.10230196, -0.68317697, -0.23084487, -0.69783945, -2.70323469, -2.33753101, 2.83166857, -0.22976665, 0.59896993, 0.01519111, 0.20297714, 0.23154762, -0.12621885, 1.59847638, -2.90699517, -0.07957717, 0.68361298, -0.47554913, -0.00643256], "target_legg_6_3": [0.23651976420176546, 0.4219655018075793, 0.22726620021934166, 1.5028186332442857, -0.11642447508344975, -0.9745885264622496, 1.5417652471887064, -1.3822725420147988, -0.8456444526603085, -3.6679577218526322, 0.36439929396107135, -0.4851468516861406, -2.148953752358936, 0.11007855417012936, -1.9137261343768763, 2.2711246657056043, -2.751955623190723, -0.0529378576426264, 1.6368108647694037, 0.3349848248457897, 2.5485510331414196, -1.2551201220239878, -1.0504172240447058, 0.5267134399865455, -1.9068168445203868, -1.3123720119010027, -1.0079120075479615, -1.2396135923605194], "brain_1": [-1.6949392173634241, 0.4569324227392652, 0.5390888938467471, 0.687157038721942, -0.42188231942278925, -0.2264366088597549, 0.47562791203181104, 0.6535553926971883, -0.6065084941474376, -1.2058821177603614, -2.7990284195381316, 0.6862180813847353, -0.6434404499661159, 0.7720413022197916, 0.7580162542034161, -0.13086412752161652, 0.39314099633533184, 0.6559127056640854, 1.4052449032277647, -0.44457552935897665, 0.15520385792413816, -1.7477192896957523, -0.07514855384760158, -2.1438737275619615, 1.2531917019686434, 0.4922476548520568, -0.7250078077329896, -1.2673623991572474, -0.7799885767466977, 0.07137919370293075, -0.06113142500023819, 0.2897923535240595, 0.4139664051067658, -0.37205957977501425, 1.2296984946073444, -0.8072211550590054, -0.9569633774676403, -0.4344670251182952, -2.4159938814094586, -0.6468534948867448, 1.4134701316315974, 1.5569286357762098, -1.4544532951214733], "brain_2": [-1.4028094007114962, -0.3703044050367548, -0.3725004572769218, 1.166348768171836, -1.1093398688616154, -1.6080618204903154, -0.34585788909845183, -2.5982466102008313, 0.4900188707115038, 0.12573969759276468, -0.5003759178551155, 1.4854446411231979, -0.7363123472188031, -0.3126773190347713, -1.2671901834270591, 0.14574507408851506, -1.005485266140558, -0.7126119122943467, -1.3067770279245086, -0.3190570646029969, -1.362444080174714, 1.3134750297296782, 1.865439447292246, -0.3755284677731924, -0.3483088002752755, -1.8641088492704734, 1.5514049059836368, 0.33134584706770825, -0.7325054312956192, -0.8345193992936689, -1.2190368447282594, -0.1700209124052824, -0.07336121226107176, 0.779567776354834, -0.25785028318865943, -0.24153945557676015, 0.24252120430999607, -0.307754164781709, -1.7959735790287175, 0.49175131031449604, -2.2152888781746376, -1.9177699017376766, -0.025645310598663214], "brain_3": [-0.9410144694010335, 0.4703189258228962, -1.3397640342436763, -0.5605975650184791, 0.5025139736013358, -1.213671813669863, 1.535487263337209, 0.22988652924099487, -0.6278468392125643, -0.5801672850176816, -0.009132704794491228, -0.7575078810900547, 0.7106763814467754, 0.6104478929097314, 0.4616577636994923, -0.46148250428568854, 1.2335184163438473, -1.5769585561202244, -1.8007147038703952, -1.9721170923833917, 1.1405608990727183, -1.744850861050704, 0.5177853817995326, 0.9165700974185689, -0.9511134767537172, 0.36978627190186214, 0.4737965162585541, 1.0736276744465914, 1.0392273753487202, 1.0577376738269109, -0.46093879647590685, -0.2770738321932321, 0.7081091723413461, 0.5199800204629963, 0.4735856857613616, 2.095651375488031, -0.3228387041957515, -1.4637638723927813, 0.47528172398453045, -2.2512711657728186, 1.775461068894972, 0.35226229762628075, 1.2806313841681003], "crawl_leg_6_2": [0.22964283634903299, -0.6786920787924665, 0.21827058487568032, 0.362664276726094, 0.5160561153699961, 0.2804105710490598, 1.439564186807632, 1.1299284870795914, 0.3249556137535236, -3.67399219838008, -2.494698790749295, 1.6586533465410613, 1.5860177439522016, -0.9988292834201795, -1.1193957093803462, 1.6423204038538843, -1.8367960108306771, 0.163473812659563, 0.8729231514066482, -1.3014958479567058, -1.6387514690006564, -1.6949366340973198, -0.4007750619187764, -0.41792281991088576, -0.13846257866822992, -0.4046951456091974], "flee_legf_6_2_ft": [-0.3440192753242351, -0.07038378293998673, 0.05302261701297134, 0.7925445809559395, -0.17050515937278216, -0.891816299208053, 3.0751179894762926, 1.6557974167310316, -0.5255128628706507, -4.097493648748912, -3.175373953319124, -0.07558138365049298, 3.350178577997322, -1.202571098375524, -2.433697288512271, 3.499707818236772, -2.747212995370798, -0.15506108034105112, 1.78082359493739, -1.7897874823579263, -1.609785528128513, -1.546080866560094, -0.5464440733666772, 0.03887625544023042, -1.8964615594388103, -0.8607172841303012, 0.10283740756787328, -1.298306607775207, 0.003686934663484572, 0.827957936038347, 0.33900645185572703, 0.5167560429741732, 0.35481918329674816, -0.2137262198783458, -0.08897743102159371, -0.19122089052584168, 0.15846126792550588, 0.11553184909795207], "scale_leg_4_2_tune": [0.7358983941725585, -1.3754242469688676, 1.5854878489685142, -0.5010351642744011, -0.03966471358632656, 1.0645510477137634, 1.5513842128343798, 1.1769666484690324, 1.392261332416043, -3.3873191865771295, -2.0689351559628233, 1.1024472053543193, 2.7656265403957287, -0.41024156050284477, -3.193476544421886, 2.1070859686960763, -2.1798814316737367, 0.9577518510932768, 1.6917262688519776, -2.448973543601727, -0.4402287434293687, -2.465851737367003, -0.9966637373323054, 0.7665493076498601, -0.7858252073411888, -1.1160024148314251], "scale_leg_6_2_tune": [0.2841879599729988, -1.032598626602423, 0.5335196277466892, 0.22858647225175682, 0.9022372052744775, 0.41563797747224396, 2.0026770488254693, 1.2786347510422955, 1.2645684989728823, -3.610913584854966, -2.844145633281702, 2.5077211338851293, 0.400415641345772, -1.4830449551242024, -1.5200125390011816, 2.447601355497561, -2.7564147074788736, 1.2618145270433858, 1.5381759547300544, -1.193511692304114, -0.8175896094958335, -2.972716890518784, -1.7529507857481124, -0.3910578552378991, 0.938020616014167, -0.5536305237173076], "scale_leg_8_2_tune": [0.3243352926576451, -0.7178818201857774, -0.322974235452878, 0.2431150444660555, 0.2340930930704858, 0.7021590795749624, 2.2565974664032407, 2.4555480655607362, 2.2421318387410447, -3.767316787306117, -1.8636737399693812, 1.8236103786148907, 1.5001762951645679, -0.8685796910875817, -1.9613357129575968, 2.16454146566849, -3.476844787007241, 0.6341965426930319, 0.18873336766849402, -0.8596903120189285, -1.8601187180058638, -2.6526066307646707, -2.0549459249056716, -0.01881760425473713, -0.4619567150015595, -0.49754022480301974], "scale_leg_12_2_tune": [1.0201785863107276, -0.020649136988748835, 0.082250339391372, 0.7163061305133995, -0.5283405000418202, -0.2105693571267713, 2.8344007422969226, 3.3976273671059687, 1.2722473504974878, -3.649585712026311, -1.5512049268546406, 1.8184790543193745, 1.2452237728584763, -0.6468403426220644, -2.9521379246896777, 3.3409407077280173, -3.671452439882761, -0.11113277322840938, -0.4178066562379774, -1.368486568908757, -1.5534342908204877, -2.031934572849231, -2.2953564941728044, -0.0008777407899232502, -0.4089449168691249, -0.15717447053857367], "scale_leg_16_2_tune": [0.8249143223810956, -0.4934646412506666, 0.35179715145940776, 0.8729403196210828, -0.3594538261653921, 0.17596348388530092, 2.5163875112294787, 3.139494181860725, 1.5323380417541979, -3.5515997425282007, -1.7590094801208707, 1.3005853689401325, 1.7411501229012014, -1.1436275983862187, -3.118116984492877, 2.8843326387714603, -3.0761429498874, 0.26228181597509814, -0.6445279898772829, -1.54522829081629, -2.0004729587319194, -1.0919777543009639, -3.2376733499745556, 0.026478046263251852, -1.4361793816304076, 0.014086325832319667], "scale_leg_24_2_tune": [0.8733553911308151, 0.07314225761082847, 0.7829296597966038, 1.4484183052736697, -0.3398313120617396, -0.8585808162449997, 1.5305296123169538, 1.8366611002709503, 2.0407258071624064, -3.6470973827945152, -1.9157425923058053, 1.7395643671252035, 1.919263824889382, -1.4744888798059463, -3.344357928333202, 2.3252546876944082, -3.582190238661623, -0.233644503099099, -0.6469066967406106, -1.613026231831344, -1.683646466243612, -1.9189820172491618, -2.388620069984517, 0.6116617895421919, 0.48252993714214426, -0.49482258884176705], "scale_seg_worm_6_1_tune": [0.4773804157700432, -0.9846157209350597, -0.341834313491643, 0.1275472424527914, -0.16641933778744772, -3.5871898979734866, -2.04098900747784, 2.5503777835019603, -0.10415010092263983, -0.3986793881805861, -0.24034709303120855, -0.06282530457943523, -0.7922360941727747, 1.0176959688971239, 3.348262012406111, -4.101942253507742, 0.07776239079154534, 0.5314969615551762, -1.5065682548843033, 0.1900430329754025], "scale_seg_worm_8_1_tune": [0.7012312983881746, -0.1430610597969669, -0.8089877025184397, -0.20563539629289557, -0.744159432247414, -2.834340126093343, -2.0835059006485217, 2.67886254957885, -0.7397019744464897, -0.027923016511648486, 0.81888615971027, 0.30312743432141104, 0.3164351242636286, 0.3501512370347021, 2.0246624114839724, -4.67357154569515, 0.23819906412119954, 1.162930393023366, -0.347678404593018, -0.16074297317504363], "scale_seg_worm_12_1_tune": [0.5390174859243588, -0.5754217180974383, -0.21468472772627256, -0.28257587474088275, -0.20949161410818784, -4.214694802174169, -2.616433971693719, 2.819778363919447, 0.52993973289824, 0.47990345988221206, 0.8095996461840349, 1.2470298598249578, 0.3627872000595914, 0.15870936434971358, 2.356891315744716, -4.77221465252659, -0.6255047515320604, -0.18605420130540465, -1.1729483893701302, -0.08886371983081175], "scale_seg_worm_16_1_tune": [0.43851922032761526, -0.13222186400486263, -1.298806454635039, -0.243019783673104, 0.11570083362072994, -5.029618770311915, -2.461306776663228, 2.9006594279999294, -0.48462491946874886, -0.42810648308552346, -0.6798375004138957, 0.8520002818340341, 0.9975955608508784, -0.12608023112398695, 2.1308518051018255, -4.396303323683107, 0.13330448595199135, 2.071289686490863, -0.33246293534187277, -0.044930324903632066], "scale_seg_worm_24_1_tune": [0.4807803853644932, -0.6285073526327434, -1.0735373350795343, -0.15956711608164484, -0.0774992140036834, -3.9154091446518198, -2.197208900122123, 2.9559623533161745, -0.3667859842374837, 0.6255878220076677, -0.3377595251910953, -0.39625739780333974, 1.0451135925347377, 0.1953857374531196, 2.9524898616149162, -3.304658395944691, 0.26121913793535956, 1.0402280995923923, -0.20745961857338752, 0.060636820441313154], "scale_seg_worm_32_1_tune": [0.38244163659554054, -0.41846600368463205, -0.6431995900245535, -0.299067208718207, 0.12705898063218493, -3.9479295597692556, -2.154858996649096, 2.993316896275763, -0.4233694277425683, 0.6578519249480019, 0.4923763468832537, 0.00536363654775719, 1.3162347538261967, -0.10947885257346049, 1.365746047466558, -3.278321244332227, 0.028859956686410337, 0.49538278107843237, -0.394876012248759, 0.06214239783562436], "scale_seg_worm_48_1_tune": [0.4493105887057431, -0.4816181983655445, -0.4216768578516722, -0.17488312119087734, 0.03276706398312861, -3.9229088393244957, -2.2081993656150294, 3.0195750441845517, -0.2729375166112527, 0.6167466050937466, 0.7368869040692535, 0.10036819304115016, 1.338099994152715, 0.0030546937777927354, 1.136029417179594, -3.9125478331229266, -0.1428799869771469, 0.31541361361695075, -0.4732484477017485, 0.016565819632749102]};
 
-// Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (leg count, missing legs) and improves its
+// Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (any kind, size, missing legs) and improves its
 // trained rule on that copy with evolution strategies, in small time slices while it walks. The "central nervous system" is
 // the reward: metres gained towards a target in each imagined 6 s trial. Every few generations the improved rule is checked
 // against the one in use on the same imagined trials and adopted only if better. What it learned is remembered per body,
@@ -337,21 +353,16 @@ window.RULES={"crawl_leg3_6_2_mb": [0.85360013, -0.50725166, 2.28763198, -0.5294
 (function (root) {
 const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 class Dreamer {
-  constructor(S, base, kind, n, alive, opt = {}) {
-    Object.assign(this, { S, kind, n, alive: alive.slice(), base: base.slice() });
+  constructor(roll, base, opt = {}) {           // roll(theta, bearing, k) -> score of one imagined 6-8 s trial
+    this.rollFn = roll; this.base = base.slice();
     this.th = (opt.start || base).slice(); this.pop = opt.pop || 16; this.sigma = opt.sigma || 0.1; this.lr = opt.lr || 0.05; this.steps = opt.steps || 300;
     this.m = this.th.map(() => 0); this.v = this.th.map(() => 0); this.gen = 0; this.queue = []; this.F = []; this.E = [];
     this.testB = [0, 1, 2, 3, 4, 5, 6, 7].map(k => k * Math.PI / 4); this.inUse = this.th.slice();
     this.score0 = null; this.scoreUse = null; this.history = []; this.adopted = 0; this.phase = 'baseline'; this.pending = null;
   }
   g() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-  roll(th, b) {
-    const S = this.S, env = new S.Crawler(this.n); let o = env.reset(); this.alive.forEach((a, i) => env.alive[i] = a);
-    const c = new S.LegRule(th, this.kind); c.reset(env); const T = [40 * Math.cos(b), 40 * Math.sin(b)];
-    for (let t = 0; t < this.steps; t++) { const cmd = Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - env.pos[1], T[0] - env.pos[0]) - env.th) / (Math.PI / 2))); o = env.step(c.act(o, cmd)); }
-    return 40 - Math.hypot(T[0] - env.pos[0], T[1] - env.pos[1]);
-  }
-  test(th) { return this.testB.reduce((s, b) => s + this.roll(th, b), 0) / this.testB.length; }
+  roll(th, b, k = 0) { return this.rollFn(th, b, k); }
+  test(th) { return this.testB.reduce((s, b, k) => s + this.roll(th, b, k), 0) / this.testB.length; }
   work(ms) {                                        // run for about ms milliseconds; returns true if the rule in use changed
     const t0 = performance.now(); let changed = false;
     while (performance.now() - t0 < ms) {
@@ -363,7 +374,7 @@ class Dreamer {
         this.F = new Array(2 * this.pop).fill(null);
       }
       const [p, s] = this.queue.shift(), cand = this.th.map((x, j) => x + s * this.sigma * this.E[p][j]);
-      this.F[2 * p + (s > 0 ? 0 : 1)] = this.bs.reduce((a, b) => a + this.roll(cand, b), 0) / 3;
+      this.F[2 * p + (s > 0 ? 0 : 1)] = this.bs.reduce((a, b, k) => a + this.roll(cand, b, 100 + this.gen * 3 + k), 0) / 3;
       if (!this.queue.length) {                       // all candidates done: rank-based gradient step (Adam)
         const F = this.F, N = F.length, ord = [...F.keys()].sort((a, b) => F[a] - F[b]), rk = []; ord.forEach((i, r) => rk[i] = r / (N - 1) - 0.5);
         this.gen++;
@@ -383,138 +394,196 @@ root.Dreamer = Dreamer; if (typeof module !== 'undefined') module.exports = Drea
 
 {
 const $ = id => document.getElementById(id), S = window.Sim, R = window.RULES;
+// Every critter gets the same world (moths, stones, a spider) and the same mind options (steering by a brain or straight at
+// the moth, antennae, threat sense, practice in dreams). What a rule was actually TRAINED to do is listed per creature; any
+// missing ability starts switched off (its input weights are zero) and can only appear by practising in dreams.
 const CRE = {
-  explore: { kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', brain: 'brain_2', n: 6, steer: true, stones: true, note: 'A steering brain of 43 numbers, trained by the laptop on a simple dot body with two eyes for the target and three antennae for stones, then plugged unchanged into the trained legs through their single turn input. In the laptop\'s test (160 runs of 6 s with 30 stones) time spent touching a stone fell from about 11% with the plain "turn towards the food" rule to 1–3% with the brain, on legs it had never seen.' },
-  hunt: { kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', n: 6, steer: true, note: 'Trained to walk towards a target on 6 legs. Every leg gets one number: which way the food is (left legs get it with + sign, right legs with − sign). 28 numbers.' },
-  milli: { kind: 'milli', rule: 'target_legg_6_3', type: 'legg', n: 40, steer: true, note: 'The hunter\'s leg rule (trained on a stiff 6-leg body) on a long body that can bend. The bending is NOT learned: a hand-written follow-the-leader rule bends the head towards the food and passes each bend back along the body as it walks.' },
-  switch: { kind: 'crawl', rule: 'crawl_leg3_6_2_mb', type: 'leg3', n: 6, note: 'Learned on mixed bodies; on 4 legs it slows and staggers, on 6 or more it alternates. 32 numbers.' },
-  alt: { kind: 'crawl', rule: 'crawl_leg_6_1_mix_g300', type: 'leg', n: 6, note: 'Always alternates neighbours: fast on 6 legs or more, struggles on 4. 26 numbers.' },
-  snake: { kind: 'chain', rule: 'chain_seg_snake_12_2', body: 'snake', n: 12, note: 'Trained on a 12-segment snake: a bending wave runs head to tail. 20 numbers.' },
-  worm: { kind: 'chain', rule: 'chain_seg_worm_12_1', body: 'worm', n: 12, note: 'Trained on a 12-segment worm: a squeeze-and-stretch wave. 20 numbers.' },
-  both: { kind: 'chain', rule: 'chain_seg_mix_12_2', body: 'snake', n: 12, note: 'One set of 20 numbers trained on both bodies: slithers as a snake, ripples as a worm. Use the body button.' }
+  explore: { blurb: 'Has two eyes for food and three long feelers. It steers around stones on its own.', kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', n: 6, knows: 'walk, steer', def: { steer: 'brain', moths: true, stones: true, spider: false }, label: 'Explorer', note: 'The dot-trained steering brain (43 numbers, laptop) plugged unchanged into the trained steering legs. In the laptop\'s test with 30 stones, time touching a stone fell from about 11% (straight at the moth) to 1–3% (brain).' },
+  hunt: { blurb: 'Beelines for moths. Pull off a leg and watch it carry on.', kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', n: 6, knows: 'walk, steer', def: { steer: 'beeline', moths: true, stones: false, spider: false }, note: 'Trained to walk towards a target on 6 legs: every leg gets the bearing of the food (left legs +, right legs −). 28 numbers.' },
+  prey: { blurb: 'Hungry but jumpy: it was trained with a spider on its tail.', kind: 'crawl', rule: 'flee_legf_6_2_ft', type: 'legf', n: 6, knows: 'walk, steer, flee', def: { steer: 'beeline', moths: true, stones: false, spider: true }, note: 'The hunter plus two threat numbers per leg (how far to the side and ahead the spider is, fading beyond 15 m), fine-tuned by the laptop with a chasing spider. Laptop test (160 runs of 8 s): caught 35% before, 19% after, 25% with the threat sense off. So most of the gain is a faster gait.' },
+  spec: { blurb: 'Give it 4 to 24 legs. Each body size got its own practice session.', kind: 'crawl', rule: 'crawl_leg_6_2', type: 'leg', n: 12, bscale: true, knows: 'walk', sized: { 4: 'scale_leg_4_2_tune', 6: 'scale_leg_6_2_tune', 8: 'scale_leg_8_2_tune', 12: 'scale_leg_12_2_tune', 16: 'scale_leg_16_2_tune', 24: 'scale_leg_24_2_tune' }, def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'The body-size experiment: "6-leg rule unchanged" against the version fine-tuned on the nearest of 4–24 legs. Laptop (metres in 6 s): 12 legs 31.6 → 35.1, 24 legs 31.7 → 35.7, 4 legs 3.2 → 14.3.' },
+  switch: { blurb: 'Changes its walk with its body: staggers on 4 legs, trots on 6 or more.', kind: 'crawl', rule: 'crawl_leg3_6_2_mb', type: 'leg3', n: 6, knows: 'walk', def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'Learned on mixed bodies; on 4 legs it slows and staggers, on 6 or more it alternates. 32 numbers.' },
+  alt: { blurb: "A steady trotter. Can't steer at all, unless it learns while walking.", kind: 'crawl', rule: 'crawl_leg_6_1_mix_g300', type: 'leg', n: 6, knows: 'walk', def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'Always alternates neighbours: fast on 6 legs or more, struggles on 4. 26 numbers.' },
+  milli: { blurb: 'Up to 80 legs and a body that bends to turn.', kind: 'milli', rule: 'target_legg_6_3', type: 'legg', n: 40, knows: 'walk, steer (legs) + hand-written bending', def: { steer: 'beeline', moths: true, stones: false, spider: false }, note: 'The hunter\'s leg rule on a long body that bends. The bending is NOT learned: a hand-written follow-the-leader rule bends the head towards the command and passes each bend back. Test (6 × 60 s per size): legs alone stop reaching food beyond about 24 legs; with bending, 31–34 moths a minute at 12–80 legs.' },
+  snake: { blurb: 'Slithers with a wave from head to tail. Never learned to steer.', kind: 'chain', rule: 'chain_seg_snake_12_2', body: 'snake', n: 12, knows: 'slither', def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'Trained on a 12-segment snake: a bending wave runs head to tail. 20 numbers, plus 6 command/threat numbers that start at zero.' },
+  worm: { blurb: "Squeezes and stretches. Its body can't bend, so it only goes straight.", kind: 'chain', rule: 'chain_seg_worm_12_1', body: 'worm', n: 12, knows: 'crawl', sized: { 6: 'scale_seg_worm_6_1_tune', 8: 'scale_seg_worm_8_1_tune', 12: 'scale_seg_worm_12_1_tune', 16: 'scale_seg_worm_16_1_tune', 24: 'scale_seg_worm_24_1_tune', 32: 'scale_seg_worm_32_1_tune', 48: 'scale_seg_worm_48_1_tune' }, def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'A squeeze-and-stretch wave. The simulated worm body has no bending joints, so it can never turn: steering is impossible for it, even in dreams. "Rule: trained for this length" loads the version fine-tuned on the nearest of 6–48 segments.' },
+  both: { blurb: 'One tiny rule that works as a snake and as a worm. Flip the body.', kind: 'chain', rule: 'chain_seg_mix_12_2', body: 'snake', n: 12, knows: 'slither or crawl', def: { steer: 'off', moths: false, stones: false, spider: false }, note: 'One set of 20 numbers trained on both bodies: slithers as a snake, ripples as a worm. Use the body button.' }
 };
-let dreaming = false, dreamer = null, memory = {}, dkey = '';
-let cur = 'explore', food = null, eaten = 0, sense = true, bend = true, burst = [], env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [];
-let brain = null, brainOn = true, antOn = true, tapStone = false, stones = new Map(), placed = [], antVals = [0, 0, 0], touchN = 0, frame = 0;
+let cur = 'explore', env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [], burst = [], frame = 0;
+let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn = true, antOn = true, bend = true, tapStone = false, useSized = true, dreaming = false;
+let food = null, pred = null, eaten = 0, caughtN = 0, touchN = 0, antVals = [0, 0, 0], brain = new S.Brain(R.brain_2), dreamer = null, memory = {}, x0 = [0, 0];
 const cv = $('tank'), g = cv.getContext('2d');
 let W = 800, H = 500, DPR = 1;
 
-// ---------- random looks (ink style) ----------
 let seed = 1;
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const INKS = [[58, 36, 20], [74, 30, 36], [42, 32, 26], [86, 48, 22]];
 function newLook() {
   seed = (Math.random() * 1e9) >>> 0;
-  look = {
-    ink: INKS[rnd() * INKS.length | 0], abdomen: 0.8 + rnd() * 0.7, pattern: ['bands', 'stipple', 'chevrons', 'hatch'][rnd() * 4 | 0],
-    eyes: [2, 4, 8, 8][rnd() * 4 | 0], legW: 0.8 + rnd() * 0.5, legLen: 0.8 + rnd() * 0.25, hair: rnd() < 0.5, id: (rnd() * 1e6) | 0, wash: rnd() < 0.5 ? null : [150 + rnd() * 40 | 0, 110 + rnd() * 30 | 0, 70 + rnd() * 30 | 0]
-  };
+  look = { ink: INKS[rnd() * INKS.length | 0], abdomen: 0.8 + rnd() * 0.7, pattern: ['bands', 'stipple', 'chevrons', 'hatch'][rnd() * 4 | 0],
+    eyes: [2, 4, 8, 8][rnd() * 4 | 0], legW: 0.8 + rnd() * 0.5, legLen: 0.8 + rnd() * 0.25, hair: rnd() < 0.5, id: (rnd() * 1e6) | 0, wash: rnd() < 0.5 ? null : [150 + rnd() * 40 | 0, 110 + rnd() * 30 | 0, 70 + rnd() * 30 | 0] };
 }
 const ink = a => `rgba(${look.ink[0]},${look.ink[1]},${look.ink[2]},${a})`;
 const PAPER = '#efe6d2', PAPER2 = '#e4d7bd';
 const hsh = (a, b, c = 0) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) ^ look.id; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const phaseCol = (p, a) => `hsla(${(((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 360},55%,32%,${a})`;
+const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 
-// ---------- paper ----------
 let paperPat = null;
 function makePaper() {
   const t = document.createElement('canvas'); t.width = t.height = 512; const q = t.getContext('2d');
   q.fillStyle = '#ece2cc'; q.fillRect(0, 0, 512, 512);
   let s0 = 7; const r = () => (s0 = (s0 * 1664525 + 1013904223) >>> 0) / 4294967296;
-  for (let i = 0; i < 14; i++) {                         // faint wood grain
+  for (let i = 0; i < 14; i++) {
     const y0 = r() * 512, f = 1 + (r() * 2 | 0), ph = r() * 6.28, amp = 2 + r() * 6; q.strokeStyle = `rgba(150,112,68,${0.03 + r() * 0.05})`; q.lineWidth = 0.5 + r() * 2.2;
-    const ys = []; let d = 0; for (let x = 0; x <= 512; x += 8) { d += (r() - 0.5) * 1.2; ys.push(amp * Math.sin(x / 512 * 2 * Math.PI * f + ph) + d * (1 - x / 512) * 0); }
+    const ys = []; for (let x = 0; x <= 512; x += 8) ys.push(amp * Math.sin(x / 512 * 2 * Math.PI * f + ph));
     for (const dy of [0, 512, -512]) { q.beginPath(); ys.forEach((v, k) => q.lineTo(k * 8, y0 + dy + v + 1.5 * Math.sin(k * 0.9 + i))); q.stroke(); }
   }
   for (let i = 0; i < 2600; i++) { q.fillStyle = `rgba(120,90,55,${r() * 0.08})`; q.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
   paperPat = g.createPattern(t, 'repeat');
 }
-function resize() {
-  DPR = Math.min(2, window.devicePixelRatio || 1); W = Math.max(320, Math.round(cv.clientWidth * DPR)); H = Math.round(W * 10 / 16);
-  if (cv.width !== W) { cv.width = W; cv.height = H; }
-}
+function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); W = Math.max(320, Math.round(cv.clientWidth * DPR)); H = Math.round(W * 10 / 16); if (cv.width !== W) { cv.width = W; cv.height = H; } }
 
-// ---------- world ----------
-const STONE_CHUNK = 20;
+// ---------- world: stones in chunks, plus placed ones ----------
+const STONE_CHUNK = 20; let stones = new Map(), placed = [], stoneSeed = 12345, clearPts = [[0, 0]];
 function chunkStones(cx, cy) {
   const key = cx + ',' + cy; if (stones.has(key)) return stones.get(key);
   const out = []; let s0 = (cx * 73856093 ^ cy * 19349663 ^ stoneSeed) >>> 0; const r = () => (s0 = (s0 * 1664525 + 1013904223) >>> 0) / 4294967296;
   const n = 2 + (r() * 2.4 | 0);
   for (let i = 0; i < n; i++) {
     const x = (cx + r()) * STONE_CHUNK, y = (cy + r()) * STONE_CHUNK, rad = 1 + 1.5 * r();
-    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4)) continue;      // keep the start, the creature and the food clear
-    const verts = []; const nv = 15; let w0 = 0; for (let k = 0; k < nv; k++) { w0 = 0.6 * w0 + (r() - 0.5) * 0.22; verts.push(0.9 + w0); }
+    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4)) continue;
+    const verts = []; let w0 = 0; for (let k = 0; k < 15; k++) { w0 = 0.6 * w0 + (r() - 0.5) * 0.22; verts.push(0.9 + w0); }
     out.push([x, y, rad, verts, r()]);
   }
   stones.set(key, out); return out;
 }
-let stoneSeed = 12345, clearPts = [[0, 0]];
 function nearStones(p, R0) {
-  const out = []; const c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
+  if (!stonesOn) return [];
+  const out = [], c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
   for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const s of chunkStones(i, j)) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   for (const s of placed) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   return out;
 }
 
+// ---------- rules with every input slot (missing abilities start at zero) ----------
+function ruleKey(c, n) {
+  if (!c.sized || !useSized) return c.rule;
+  let best = null, bd = 1e9; for (const k of Object.keys(c.sized)) { const d = Math.abs(+k - n); if (d < bd || (d === bd && +k > +best)) { bd = d; best = k; } }
+  return c.sized[best];
+}
+const Z = k => new Array(k).fill(0);
+function fullTheta(c, n) {                         // -> [theta, kind, options]
+  const t = R[ruleKey(c, n)].slice();
+  if (c.kind === 'chain') return [t.concat(Z(6)), null, null];
+  if (c.type === 'legf') return [t, 'legf', {}];
+  if (c.type === 'legg') return [t.concat(Z(10)), 'legf', {}];
+  t[5] = t[17] = t[24] = 0;                       // command weights were never trained for walking-only rules: start them at zero
+  if (c.type === 'leg') return [t.concat(Z(12)), 'legf', {}];
+  return [t.concat(Z(12)), 'leg3', { gAt: 32, qAt: 34 }];   // leg3
+}
+function makeBody(c, n, alive) {
+  const e = c.kind === 'milli' ? new S.Milli(n) : c.kind === 'crawl' ? new S.Crawler(n) : new S.Chain(n, c.body);
+  if (c.kind !== 'chain') { e.bscale = !!c.bscale; alive && alive.forEach((a, i) => e.alive[i] = a); }
+  return e;
+}
+function makeCtl(c, th, info) { return c.kind === 'chain' ? new S.SegRule(th) : new S.LegRule(th, info[1], info[2]); }
+function stepBody(c, e, ctlr, o, cm, thr) {
+  if (c.kind === 'chain') return e.step(ctlr.act(e.obs(), cm, thr));
+  if (c.kind === 'milli') return e.step(ctlr.act(o, cm, thr), bend ? cm : 0);
+  return e.step(ctlr.act(o, cm, thr));
+}
+function threatIn(e, X) { const ex = X[0] - e.pos[0], ey = X[1] - e.pos[1], d = Math.hypot(ex, ey), b = Math.atan2(ey, ex) - e.th, near = Math.max(0, Math.min(1, 1 - d / 15)); return [Math.sin(b) * near, Math.cos(b) * near]; }
+
+// ---------- dreams: imagined trials on a copy of the current body, for the current task ----------
+function dreamTask() { return { steer: steer !== 'off' && mothsOn && CRE[cur].body !== 'worm' && !(cur === 'both' && CRE.both.body === 'worm'), spider: spiderOn }; }
+function makeRoll(c, n, alive, task, info) {
+  return (th, b, k) => {
+    const e = makeBody(c, n, alive); let o = e.reset(); const cl = makeCtl(c, th, info); cl.reset(e);
+    const T = task.steer ? [40 * Math.cos(b), 40 * Math.sin(b)] : null, steps = task.spider ? 400 : 300;
+    let X = null; if (task.spider) { const a = b + 2.2 + (k % 7) * 0.7, d = 8 + (k % 3) * 2.5; X = [d * Math.cos(a), d * Math.sin(a)]; }
+    let caught = false, h0 = e.th;
+    for (let t = 0; t < steps; t++) {
+      const cm = T ? Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - e.pos[1], T[0] - e.pos[0]) - e.th) / (Math.PI / 2))) : 0;
+      o = stepBody(c, e, cl, o, cm, X ? threatIn(e, X) : null);
+      if (X) { const fx = e.pos[0] - X[0], fy = e.pos[1] - X[1], d = Math.hypot(fx, fy), st = Math.min(3.5 * 0.02, d); X = [X[0] + fx / Math.max(d, 1e-9) * st, X[1] + fy / Math.max(d, 1e-9) * st]; if (Math.hypot(e.pos[0] - X[0], e.pos[1] - X[1]) < 1.5) { caught = true; break; } }
+    }
+    const p = c.kind === 'chain' ? e.centre() : e.pos, g0 = T ? 40 - Math.hypot(T[0] - p[0], T[1] - p[1]) : (c.kind === 'chain' ? Math.hypot(p[0] - e.x0[0], p[1] - e.x0[1]) : p[0] * Math.cos(h0) + p[1] * Math.sin(h0));
+    return g0 - 30 * caught;
+  };
+}
+
+function bodyKey() { const t = dreamTask(); return [cur, cur === 'both' ? CRE.both.body : '', ruleKey(CRE[cur], env.n), env.n, env.alive ? env.alive.map(a => a ? 1 : 0).join('') : '', t.steer, t.spider].join(':'); }
+let ctlInfo = null;
+function refreshMind() {                         // pick up what dreams learned for this body + task, and point the dreamer at it
+  const c = CRE[cur], key = bodyKey(), mem = memory[key];
+  ctl.th = (dreaming && mem ? mem.inUse : ctlInfo[0]).slice(); ctl.reset(env, ctl.phi); if (ctl.E !== undefined && c.kind === 'chain') ctl.E = ctl.th.slice(20, 26);
+  dreamer = dreaming ? (mem || (memory[key] = new window.Dreamer(makeRoll(c, env.n, env.alive ? env.alive.slice() : null, dreamTask(), ctlInfo), ctlInfo[0], { steps: 300 }))) : null;
+  status();
+}
+function status() {
+  const c = CRE[cur], t = dreamTask(), el = $('abil'), worm = c.body === 'worm' || (cur === 'both' && CRE.both.body === 'worm');
+  const nice = { 'walk': 'walk', 'walk, steer': 'walk and steer', 'walk, steer, flee': 'walk, steer and dodge spiders', 'walk, steer (legs) + hand-written bending': 'walk and steer', 'slither': 'slither', 'crawl': 'crawl', 'slither or crawl': 'slither or crawl' };
+  let s = `<b>Knows how to</b> ${nice[c.knows] || c.knows}.`;
+  const lacks = [];
+  if (steer !== 'off' && mothsOn && !/steer/.test(c.knows)) lacks.push(worm ? 'turn (its body can\'t bend)' : 'steer towards moths');
+  if (spiderOn && !/flee/.test(c.knows)) lacks.push('get away from spiders');
+  if (lacks.length) s += ` It never learned to ${lacks.join(' or ')}${dreaming || !lacks.some(l => !l.startsWith('turn')) ? '' : '. Switch on "Learn while walking" and give it a minute'}.`;
+  if (dreaming && dreamer) s += dreamer.score0 == null ? ' <b>Practising in its head…</b>' :
+    ` <b>Practising in its head:</b> ${dreamer.gen} tries so far, improved ${dreamer.adopted}× (score ${dreamer.score0.toFixed(0)} → ${dreamer.scoreUse.toFixed(0)}).`;
+  el.innerHTML = s;
+}
 function build(keepLook) {
   const c = CRE[cur], n = +$('size').value;
-  if (c.kind === 'crawl' || c.kind === 'milli') { env = c.kind === 'milli' ? new S.Milli(n) : new S.Crawler(n); env.reset(); ctl = new S.LegRule(R[c.rule], c.type); ctl.reset(env); }
-  else { env = new S.Chain(n, c.body); env.reset(); ctl = new S.SegRule(R[c.rule]); ctl.reset(env); }
-  brain = c.brain ? new S.Brain(R[c.brain]) : null;
-  bodyChanged();
+  env = makeBody(c, n); env.reset(); ctlInfo = fullTheta(c, n); ctl = makeCtl(c, ctlInfo[0], ctlInfo); ctl.reset(env);
   if (!keepLook || !look) newLook();
-  steps = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; burst = []; touchN = 0; antVals = [0, 0, 0]; food = c.steer ? spawnFood() : null;
-  $('kdL').textContent = c.steer ? 'Food eaten' : 'Travelled'; $('ksL').textContent = c.stones ? 'Touching stones' : 'Speed';
-  $('kr').textContent = (R[c.rule].length + (c.brain ? R[c.brain].length : 0)) + (c.brain ? ' (28 + 43)' : ''); $('how').innerHTML = '';
+  steps = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; caughtN = 0; touchN = 0; burst = []; antVals = [0, 0, 0];
+  food = mothsOn ? spawnFood() : null; pred = spiderOn ? spawnPred() : null; x0 = c.kind === 'chain' ? env.centre() : env.pos.slice();
+  refreshMind(); syncUI();
+  $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
-   c.stones ? 'Tap the ground to drop food (a moth), or switch "Tap drops" to stones and build a wall in its way. "Brain: off" swaps in the plain rule the legs were trained with (turn straight towards the food): it walks into stones and slides along them. "Antennae: off" blinds the brain to stones. The faint lines ahead are the three antennae, 6 m long; they darken when they touch a stone.' : '',
-   c.kind === 'milli' ? 'Tap the ground to drop food. Try "Body bending: off" at different leg counts. In a test (6 runs of 60 s per size), legs alone ate about 23 moths a minute on 12 legs but 0 to 1 on 24 or more: they cannot swing a long stiff body round. Bending alone fails on short bodies. Together: 31 to 34 a minute at every length from 12 to 80 legs.' :
-   c.steer && c.kind === 'crawl' && !c.stones ? 'Live learning: switch on "Practise in dreams", then pull off a leg or set 4 legs. While it walks, it practises on imagined copies of its current body; reward = metres gained towards a target. Better rules replace the one in use only if they score higher. It remembers per body, so restoring the leg brings back the original rule. With the switch off it uses the trained rule.' : '',
-   c.steer && !c.stones ? 'Tap the ground to drop food; it turns and walks to it. Tap a foot to remove that leg. "Target sense: off" feeds it a 0: it walks straight on, which shows it really uses the signal.' :
-   c.kind === 'crawl' && !c.steer ? 'Tap a foot to remove that leg (tap again to put it back). The same rule keeps running.' : c.kind === 'chain' ? 'Drag the slider to make the body longer or shorter; the rule was trained on 12 segments.' : '',
-   'Footprints show where feet gripped; "Show rhythm colours" tints each leg or segment by the phase of its oscillator. "New look" redraws it with another ink, eyes and markings.'].filter(Boolean).forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
+   '"Learn while walking" = practice in dreams: evolution strategies on imagined copies of the current body and task; a change is adopted only if it scores better, and it is remembered per body and task. Steering "feels its way" = a 43-number brain trained by the laptop on a dot with two eyes and three feelers, plugged unchanged into the legs; "beelines" = the plain bearing of the moth. Only the body centre (or head) bumps into stones. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
-
-function bodyKey() { return env.n + ':' + env.alive.map(a => a ? 1 : 0).join(''); }
-function bodyChanged() {
-  const c = CRE[cur]; if (!(c.steer && c.kind === 'crawl' && !c.stones)) { dreamer = null; $('dreamS').hidden = true; return; }
-  const key = bodyKey(), mem = memory[key]; dkey = key;
-  ctl.th = (dreaming && mem ? mem.inUse : R[c.rule]).slice(); ctl.reset(env, ctl.phi);
-  dreamer = dreaming ? (mem || (memory[key] = new window.Dreamer(S, R[c.rule], c.type, env.n, env.alive))) : null;
-  dreamStatus();
-}
-function dreamStatus() {
-  const c = CRE[cur], el = $('dreamS'); el.hidden = !(dreaming && c.steer && c.kind === 'crawl' && !c.stones); if (el.hidden || !dreamer) return;
-  const d = dreamer, lost = env.alive.filter(a => !a).length, body = env.n + ' legs' + (lost ? ', ' + lost + ' missing' : '');
-  el.textContent = d.score0 == null ? `Dreaming about this body (${body})…` :
-    `Dreams for this body (${body}): ${d.gen} rounds of practice, imagined score ${d.score0.toFixed(1)} → ${d.scoreUse.toFixed(1)} m towards a target in 6 s (the trained rule on a healthy 6-leg body: 27). Rule updated ${d.adopted}×.`;
-}
-
+function applyDefaults() { const d = CRE[cur].def; steer = d.steer; mothsOn = d.moths; stonesOn = d.stones; spiderOn = d.spider; }
 function setCreature(k) {
   cur = k; const c = CRE[k];
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k));
   const s = $('size');
-  if (c.kind === 'crawl') { s.min = 4; s.max = c.stones ? 12 : 24; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
+  if (c.kind === 'crawl') { s.min = 4; s.max = 24; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
   else if (c.kind === 'milli') { s.min = 12; s.max = 80; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
-  else { s.min = 4; s.max = 40; s.step = 1; s.value = c.n; $('sizeName').textContent = 'Segments'; }
-  $('sizeV').textContent = s.value; $('bodyT').hidden = k !== 'both';
-  $('sense').hidden = !c.steer || !!c.stones; $('dream').hidden = !(c.steer && c.kind === 'crawl' && !c.stones); $('bend').hidden = c.kind !== 'milli'; $('bodyT').textContent = 'Body: ' + c.body;
-  for (const id of ['brainB', 'antB', 'tapB', 'stonesB']) $(id).hidden = !c.stones;
-  build(true);
+  else { s.min = 4; s.max = c.sized ? 48 : 40; s.step = 1; s.value = c.n; $('sizeName').textContent = 'Segments'; }
+  $('sizeV').textContent = s.value; applyDefaults(); build(true);
+}
+const tog = (id, v, txt) => { $(id).setAttribute('aria-pressed', v); $(id).textContent = txt; };
+function syncUI() {
+  const c = CRE[cur];
+  tog('mothB', mothsOn, 'Moths'); tog('stoneB', stonesOn, 'Stones'); tog('spiderB', spiderOn, 'Spider');
+  tog('tapB', tapStone, tapStone ? 'Tapping drops a stone' : 'Tapping drops a moth'); $('tapB').hidden = !stonesOn; $('stonesB').hidden = !stonesOn;
+  $('steerB').textContent = 'Steering: ' + { brain: 'feels its way', beeline: 'beelines', off: 'wanders' }[steer]; $('steerB').setAttribute('aria-pressed', steer !== 'off');
+  tog('antB', antOn, 'Feelers'); $('antB').hidden = steer !== 'brain';
+  tog('threatB', threatOn, 'Notices the spider'); $('threatB').hidden = !spiderOn;
+  tog('bend', bend, 'Bendy body'); $('bend').hidden = c.kind !== 'milli';
+  tog('dream', dreaming, 'Learn while walking');
+  $('sizedB').hidden = !c.sized; tog('sizedB', useSized, c.kind === 'chain' ? 'Tuned to this length' : 'Legs tuned to this body');
+  $('bodyT').hidden = cur !== 'both'; $('bodyT').textContent = 'Body: ' + CRE.both.body;
+  $('kdL').textContent = mothsOn ? 'Moths eaten' : 'Distance';
 }
 
 function spawnFood() {
-  const p = env ? env.pos : [0, 0], th = env ? env.th : 0;
+  const p = env ? (CRE[cur].kind === 'chain' ? env.pos : env.pos) : [0, 0], th = env ? env.th : 0;
   for (let tries = 0; tries < 30; tries++) {
-    const a = th + (Math.random() * 2 - 1) * Math.PI, r = CRE[cur].stones ? 8 + Math.random() * 8 : 5 + Math.random() * 5, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
-    if (!CRE[cur].stones || nearStones(f, 3).every(s => Math.hypot(s[0] - f[0], s[1] - f[1]) > s[2] + 1.2)) return f;
+    const a = th + (Math.random() * 2 - 1) * Math.PI, r = 7 + Math.random() * 8, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+    if (nearStones(f, 3).every(s => Math.hypot(s[0] - f[0], s[1] - f[1]) > s[2] + 1.2)) return f;
   }
   return [p[0] + 6, p[1]];
 }
-function bearingCmd() {
-  if (!food || !sense) return 0;
-  let b = Math.atan2(food[1] - env.pos[1], food[0] - env.pos[0]) - env.th; b = ((b + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  return Math.max(-1, Math.min(1, b / (Math.PI / 2)));
+function spawnPred() { const a = Math.random() * 2 * Math.PI, d = 9 + Math.random() * 5; return { x: [env.pos[0] + d * Math.cos(a), env.pos[1] + d * Math.sin(a)], ph: 0, catchT: -999, dir: 0 }; }
+function steerCmd() {
+  if (steer === 'off') return 0;
+  const T = food || [env.pos[0] + 40 * Math.cos(env.th), env.pos[1] + 40 * Math.sin(env.th)];
+  if (steer === 'beeline') return food ? Math.max(-1, Math.min(1, wrap(Math.atan2(T[1] - env.pos[1], T[0] - env.pos[0]) - env.th) / (Math.PI / 2))) : 0;
+  const x = S.brainSenses(env.pos, env.th, T, nearStones(env.pos, 9), true); antVals = x.slice(2); if (!antOn) x[2] = x[3] = x[4] = 0; return brain.act(x);
 }
 
 // ---------- ink drawing primitives (world coordinates, metres) ----------
@@ -590,6 +659,20 @@ function drawFood() {
     return;
   }
   drawMoth([food[0], food[1] + 0.3 * TT], 4000);
+}
+function drawPred() {                              // the chaser: a dark hunting spider, legs rowing as it runs
+  const [x, y] = pred.x, a = pred.dir || 0, c = Math.cos(a), s = Math.sin(a), T = (u, v, z = 0) => P3(x + c * u - s * v, y + s * u + c * v, z), zb = 0.3;
+  g.beginPath(); g.ellipse(x + LIGHT[0], y - LIGHT[1], 1.1, 0.8, a, 0, 2 * Math.PI); g.fillStyle = 'rgba(70,40,20,0.15)'; g.fill();
+  for (let k = 0; k < 4; k++) for (const sd of [1, -1]) {
+    const sw = 0.35 * Math.sin(pred.ph + k * 1.6 + (sd > 0 ? 0 : Math.PI)), base = [0.35 - k * 0.22, sd * 0.2], ang = (0.9 - k * 0.55) + sw * 0.5;
+    const foot = [base[0] + 1.25 * Math.cos(ang) * (k < 2 ? 1 : -0.2) + (k >= 2 ? -0.5 - 0.35 * (k - 2) : 0), sd * (0.95 + 0.25 * Math.sin(ang))];
+    const h = [...(([u, v]) => [x + c * u - s * v, y + s * u + c * v])(base), zb], f = [...(([u, v]) => [x + c * u - s * v, y + s * u + c * v])(foot), 0], kn = knee3(h, f, 0.85, 0.85);
+    stroke([P3(...h), P3(...kn), P3(...f)], 3.2, 'rgba(35,22,14,0.95)', 7700 + k * 2 + (sd > 0), 0.4);
+  }
+  const ab = T(-0.55, 0, zb + 0.05), ce = T(0.25, 0, zb);
+  g.beginPath(); g.ellipse(ab[0], ab[1], 0.62, 0.46, a, 0, 2 * Math.PI); g.fillStyle = 'rgba(45,28,18,0.92)'; g.fill(); g.save(); g.clip(); hatchIn([[ab[0] - 0.7, ab[1] - 0.6], [ab[0] + 0.7, ab[1] - 0.6], [ab[0] + 0.7, ab[1] + 0.6], [ab[0] - 0.7, ab[1] + 0.6]], 7800, 0.6); g.restore();
+  g.beginPath(); g.ellipse(ce[0], ce[1], 0.36, 0.3, a, 0, 2 * Math.PI); g.fillStyle = 'rgba(45,28,18,0.95)'; g.fill();
+  for (const [u, v] of [[0.5, 0.08], [0.5, -0.08], [0.44, 0.18], [0.44, -0.18]]) { const e = T(u, v, zb + 0.05); g.beginPath(); g.arc(e[0], e[1], 0.045, 0, 2 * Math.PI); g.fillStyle = '#efe6d2'; g.fill(); }
 }
 function drawBurst() {
   burst = burst.filter(b => steps - b[2] < 30);
@@ -675,7 +758,7 @@ function drawCrawler() {
   const feet = env.feet(), grip = env.grip(), n = env.n, zb = env.belly ? 0.16 : 0.34;
   const pr = crawlerProfile(n, env.alive), spine = pr.xs.map(x => w2([x, 0])), nrm = pr.xs.map(() => [-s, c]);
   shadowOf(spine, nrm, pr.rs);
-  if (CRE[cur].stones) drawAntennae(w2([pr.front + 0.6, 0]));
+  if (steer === 'brain') drawAntennae(w2([pr.front + 0.6, 0]));
   const rAt = x => { let j = 0; while (j < pr.xs.length - 1 && pr.xs[j] > x) j++; return pr.rs[j]; };
   const legs = [];
   for (let i = 0; i < n; i++) {
@@ -703,8 +786,8 @@ function drawAntennae(base) {
   const ang = [25, 0, -25].map(d => d * Math.PI / 180);
   ang.forEach((a, k) => {
     const v = antVals[k], L = 6, hitL = v > 0 ? (1 - v) * L : L, dx = Math.cos(env.th + a), dy = Math.sin(env.th + a);
-    g.setLineDash([2 * px, 5 * px]); stroke([base, [base[0] + dx * L, base[1] + dy * L]], 1, ink(antOn && brainOn ? 0.28 : 0.1), 9000 + k, 0); g.setLineDash([]);
-    if (v > 0 && antOn && brainOn) { stroke([base, [base[0] + dx * hitL, base[1] + dy * hitL]], 2, ink(0.8), 9010 + k, 0.4); g.beginPath(); g.arc(base[0] + dx * hitL, base[1] + dy * hitL, 2.5 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.9); g.fill(); }
+    g.setLineDash([2 * px, 5 * px]); stroke([base, [base[0] + dx * L, base[1] + dy * L]], 1, ink(antOn ? 0.28 : 0.1), 9000 + k, 0); g.setLineDash([]);
+    if (v > 0 && antOn) { stroke([base, [base[0] + dx * hitL, base[1] + dy * hitL]], 2, ink(0.8), 9010 + k, 0.4); g.beginPath(); g.arc(base[0] + dx * hitL, base[1] + dy * hitL, 2.5 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.9); g.fill(); }
   });
 }
 function spineNormals(sp) { return sp.map((p, i) => { const a = sp[Math.max(0, i - 1)], b = sp[Math.min(sp.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; }); }
@@ -728,6 +811,7 @@ function drawChain() {
   if (worm) { const j = Math.round(sp.length / 3), q = [], r = rad[j]; for (let k = j - 3; k <= j + 3; k++) if (sp[k]) q.push(sp[k]); if (q.length > 2) { const band = outline(q, spineNormals(q), q.map(() => r), z); g.save(); g.beginPath(); band.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip(); hatchIn(band, 77, 2); g.restore(); } }
   if (!worm) for (let j = 4; j < sp.length - 3; j += 4) { const [x, y] = sp[j], [nx, ny] = nrm[j], r = rad[j] * 0.65, tx = sp[j - 1][0] - x, ty = sp[j - 1][1] - y; stroke([P3(x + nx * r + tx, y + ny * r + ty, z), P3(x, y, z), P3(x - nx * r + tx, y - ny * r + ty, z)], 1.1, ink(0.5), 60 + j, 0.3); }
   const c = Math.cos(env.th), s = Math.sin(env.th), hx = w[0][0], hy = w[0][1];
+  if (steer === 'brain') drawAntennae([hx + c * 0.2, hy + s * 0.2]);
   if (!worm) {
     if (frame % 90 < 14) stroke([P3(hx + c * 0.2, hy + s * 0.2, z), P3(hx + c * 0.42, hy + s * 0.42, z), P3(hx + c * 0.5 - s * 0.05, hy + s * 0.5 + c * 0.05, z)], 1, ink(0.8), 990, 0.2);
     for (const sd of [1, -1]) { const e = P3(hx - c * 0.02 - s * sd * 0.08, hy - s * 0.02 + c * sd * 0.08, z + 0.05); g.beginPath(); g.arc(e[0], e[1], Math.max(1.4 * px, 0.032), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
@@ -748,10 +832,11 @@ function drawMilli() {
   grooves(sp, nrm, rad, zb, 1100);
   for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.75);
   for (const sd of [1, -1]) stroke([Wd([0.6, sd * 0.12]), Wd([0.95, sd * (0.38 + 0.08 * Math.sin(frame * 0.2 + sd))]), Wd([1.3, sd * (0.46 + 0.1 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
+  if (steer === 'brain') drawAntennae(Wd([0.9, 0]));
   const e = Wd([0.5, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.22, 1320);
 }
 
-function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.6 : n * 0.5 + 1; return c.stones ? W / 15 : Math.max(W / 200 * 4, Math.min(W / 200 * 16, (W * 0.55) / len)); }
+function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.6 : n * 0.5 + 1; return Math.max(W / 200 * 4, Math.min(W / 200 * (stonesOn ? 11 : 16), (W * 0.55) / len)); }
 
 function draw() {
   resize(); sc = scale(); px = 1 / sc; frame++;
@@ -759,78 +844,87 @@ function draw() {
   g.setTransform(sc, 0, 0, -sc * CT, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc * CT);
   const now = steps; prints = prints.filter(p => now - p[2] < 400);
   for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
-  if (CRE[cur].stones) nearStones(cam, Math.max(W, H) / sc / CT).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
+  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
   drawFood();
+  if (pred) drawPred();
   const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else drawChain();
   drawBurst();
   g.setTransform(1, 0, 0, 1, 0, 0);
   const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(90,60,30,0)'); vg.addColorStop(1, 'rgba(90,60,30,0.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  g.font = `italic ${12 * DPR}px Georgia, serif`; g.fillStyle = ink(0.55); g.fillText(CRE[cur].stones ? (brainOn ? 'brain + legs' : 'plain rule + legs') : '', 12 * DPR, H - 12 * DPR);
+  g.font = `italic ${12 * DPR}px Georgia, serif`; g.fillStyle = ink(0.55); g.fillText('', 12 * DPR, H - 12 * DPR);
 }
 
 let acc = 0, last = performance.now();
-const footW = q => env.world ? env.world(q) : [env.pos[0] + Math.cos(env.th) * q[0] - Math.sin(env.th) * q[1], env.pos[1] + Math.sin(env.th) * q[0] + Math.cos(env.th) * q[1]];
+const footW = q => env.world && CRE[cur].kind === 'milli' ? env.world(q) : [env.pos[0] + Math.cos(env.th) * q[0] - Math.sin(env.th) * q[1], env.pos[1] + Math.sin(env.th) * q[0] + Math.cos(env.th) * q[1]];
 function tick(t) {
-  const dt = Math.min(0.1, (t - last) / 1000); last = t;
+  const dt = Math.min(0.1, (t - last) / 1000); last = t; const c = CRE[cur];
   if (!paused) {
     acc += dt * 50 * +$('spd').value;
     while (acc >= 1) {
-      acc -= 1; const c = CRE[cur];
-      if (c.kind !== 'chain') {
-        const o = env.obs([0, 0, 0], env.belly); let cm = c.steer ? bearingCmd() : 0, obs = null;
-        if (c.stones) { obs = nearStones(env.pos, 9); const x = S.brainSenses(env.pos, env.th, food, obs, true); antVals = x.slice(2); if (brainOn) { if (!antOn) x[2] = x[3] = x[4] = 0; cm = brain.act(x); } }
-        if (c.kind === 'milli') env.step(ctl.act(o, cm), bend ? cm : 0); else env.step(ctl.act(o, cm));
-        if (obs) { const [p2, hit] = S.pushOut(env.pos, obs); env.pos = p2; touchN += hit; }
-        if (food && Math.hypot(food[0] - env.pos[0], food[1] - env.pos[1]) < (c.stones ? 1.2 : 0.9)) { eaten++; burst.push([food[0], food[1], steps, Math.random()]); food = spawnFood(); }
-        const gr = env.grip(), ft = env.feet();
-        for (let i = 0; i < env.n; i++) { if (gr[i] > 0.5 && !(prevGrip[i] > 0.5)) prints.push([...footW(ft[i]), steps]); }
-        prevGrip = gr;
-      } else {
-        env.step(ctl.act(env.obs()));
-        if (steps % 6 === 0) { const w = env.world(), k = env.n; prints.push([w[k][0], w[k][1], steps]); }
+      acc -= 1;
+      const o = c.kind === 'chain' ? null : env.obs([0, 0, 0], env.belly), cm = steerCmd(), thr = pred ? (threatOn ? threatIn(env, pred.x) : [0, 0]) : null;
+      stepBody(c, env, ctl, o, cm, thr);
+      if (stonesOn) { const [p2, hit] = S.pushOut(env.pos, nearStones(env.pos, 4)); env.pos = p2; touchN += hit; }
+      const mouth = env.pos;
+      if (food && Math.hypot(food[0] - mouth[0], food[1] - mouth[1]) < 1.2) { eaten++; burst.push([food[0], food[1], steps, Math.random()]); food = spawnFood(); }
+      if (pred) {
+        if (steps - pred.catchT < 75) pred.ph += 0.05;
+        else { const fx = env.pos[0] - pred.x[0], fy = env.pos[1] - pred.x[1], d = Math.hypot(fx, fy), st = Math.min(3.5 * 0.02, d); pred.x = [pred.x[0] + fx / Math.max(d, 1e-9) * st, pred.x[1] + fy / Math.max(d, 1e-9) * st]; pred.ph += 0.35; pred.dir = Math.atan2(fy, fx);
+          if (Math.hypot(env.pos[0] - pred.x[0], env.pos[1] - pred.x[1]) < 1.5) { caughtN++; burst.push([env.pos[0], env.pos[1], steps, Math.random()]); const a = Math.random() * 2 * Math.PI, dd = 9 + Math.random() * 5; pred.x = [env.pos[0] + dd * Math.cos(a), env.pos[1] + dd * Math.sin(a)]; pred.catchT = steps; } }
       }
+      if (c.kind !== 'chain') {
+        const gr = env.grip(), ft = env.feet();
+        for (let i = 0; i < env.n; i++) if (gr[i] > 0.5 && !(prevGrip[i] > 0.5)) prints.push([...footW(ft[i]), steps]);
+        prevGrip = gr;
+      } else if (steps % 6 === 0) { const w = env.world(), k = env.n; prints.push([w[k][0], w[k][1], steps]); }
       steps++;
     }
   }
-  const k = CRE[cur].kind, p = k === 'crawl' ? env.pos : k === 'milli' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
+  const p = c.kind === 'crawl' ? env.pos : c.kind === 'milli' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
   cam[0] += (p[0] - cam[0]) * 0.12; cam[1] += (p[1] - cam[1]) * 0.12;
   hist.push([t, p[0], p[1]]); while (hist.length && t - hist[0][0] > 2000) hist.shift();
-  const dist = Math.hypot(p[0], p[1]), sp = hist.length > 1 ? Math.hypot(p[0] - hist[0][1], p[1] - hist[0][2]) / Math.max(0.2, (t - hist[0][0]) / 1000) / (+$('spd').value || 1) : 0;
-  $('kd').textContent = CRE[cur].steer ? String(eaten) : dist.toFixed(1) + ' m';
-  $('ks').textContent = CRE[cur].stones ? (steps ? Math.round(100 * touchN / steps) : 0) + '%' : sp.toFixed(1) + ' m/s';
-  $('kb').textContent = k !== 'chain' ? (env.alive.filter(Boolean).length + ' of ' + env.n + ' legs') : (env.n + ' ' + env.body);
-  if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); } if (steps % 10 < 2) dreamStatus(); }
+  const dist = Math.hypot(p[0] - x0[0], p[1] - x0[1]);
+  $('kd').textContent = mothsOn ? String(eaten) : dist.toFixed(1) + ' m';
+  $('kc').textContent = spiderOn ? String(caughtN) : '–';
+  $('kt').textContent = stonesOn ? (steps ? Math.round(100 * touchN / steps) : 0) + '%' : '–';
+  $('kb').textContent = c.kind !== 'chain' ? (env.alive.filter(Boolean).length + ' of ' + env.n + ' legs') : (env.n + ' ' + env.body);
+  if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }
   draw(); requestAnimationFrame(tick);
 }
 
 cv.addEventListener('pointerdown', e => {
-  if (CRE[cur].kind === 'chain') return;
   const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, s0 = scale();
-  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / (s0 * CT), ft = env.feet();
-  let best = -1, bd = 0.7;
-  for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
-  if (best < 0) {
-    if (CRE[cur].stones && tapStone) { if (Math.hypot(wx - env.pos[0], wy - env.pos[1]) > 2.8) { const verts = []; for (let k = 0; k < 9; k++) verts.push(0.86 + 0.2 * Math.random()); placed.push([wx, wy, 1 + Math.random() * 0.8, verts, Math.random()]); } return; }
-    if (CRE[cur].steer) { let f = [wx, wy]; if (CRE[cur].stones) for (const st of nearStones(f, 3)) { const d = Math.hypot(f[0] - st[0], f[1] - st[1]); if (d < st[2] + 1.2) f = [st[0] + (f[0] - st[0]) / (d || 1) * (st[2] + 1.3), st[1] + (f[1] - st[1]) / (d || 1) * (st[2] + 1.3)]; } food = f; } return;
+  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / (s0 * CT);
+  if (CRE[cur].kind !== 'chain') {
+    const ft = env.feet(); let best = -1, bd = 0.7;
+    for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
+    if (best >= 0) { env.alive[best] = !env.alive[best]; ctl.reset(env, ctl.phi); refreshMind(); return; }
   }
-  env.alive[best] = !env.alive[best]; ctl.reset(env, ctl.phi); bodyChanged();
+  if (stonesOn && tapStone) { if (Math.hypot(wx - env.pos[0], wy - env.pos[1]) > 2.8) { const verts = []; for (let k = 0; k < 15; k++) verts.push(0.88 + 0.18 * Math.random()); placed.push([wx, wy, 1 + Math.random() * 0.8, verts, Math.random()]); } return; }
+  if (!mothsOn) { mothsOn = true; syncUI(); refreshMind(); }
+  let f = [wx, wy]; for (const st of nearStones(f, 3)) { const d = Math.hypot(f[0] - st[0], f[1] - st[1]); if (d < st[2] + 1.2) f = [st[0] + (f[0] - st[0]) / (d || 1) * (st[2] + 1.3), st[1] + (f[1] - st[1]) / (d || 1) * (st[2] + 1.3)]; }
+  food = f;
 });
-const tog = (id, v, on, off) => { $(id).setAttribute('aria-pressed', v); $(id).textContent = v ? on : off; };
+const worldChanged = () => { syncUI(); refreshMind(); };
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setCreature(b.dataset.c));
 $('size').oninput = () => { $('sizeV').textContent = $('size').value; build(true); };
 $('spd').oninput = () => { $('spdV').textContent = (+$('spd').value).toFixed(1) + '×'; };
 $('look').onclick = newLook;
-$('brainB').onclick = () => { brainOn = !brainOn; tog('brainB', brainOn, 'Brain: on', 'Brain: off (plain rule)'); };
-$('antB').onclick = () => { antOn = !antOn; tog('antB', antOn, 'Antennae: on', 'Antennae: off'); };
-$('tapB').onclick = () => { tapStone = !tapStone; tog('tapB', tapStone, 'Tap drops: stone', 'Tap drops: food'); };
-$('stonesB').onclick = () => { stoneSeed = (Math.random() * 1e9) >>> 0; clearPts = [[0, 0], env.pos.slice()].concat(food ? [food.slice()] : []); stones.clear(); placed = []; touchN = 0; steps = 0; eaten = 0; };
-$('bend').onclick = () => { bend = !bend; tog('bend', bend, 'Body bending: on', 'Body bending: off'); };
-$('dream').onclick = () => { dreaming = !dreaming; tog('dream', dreaming, 'Practise in dreams: on', 'Practise in dreams: off'); bodyChanged(); };
-$('sense').onclick = () => { sense = !sense; tog('sense', sense, 'Target sense: on', 'Target sense: off'); };
+$('mothB').onclick = () => { mothsOn = !mothsOn; food = mothsOn ? spawnFood() : null; eaten = 0; worldChanged(); };
+$('stoneB').onclick = () => { stonesOn = !stonesOn; clearPts = [[0, 0], env.pos.slice()]; stones.clear(); touchN = 0; steps = 0; worldChanged(); };
+$('spiderB').onclick = () => { spiderOn = !spiderOn; pred = spiderOn ? spawnPred() : null; caughtN = 0; worldChanged(); };
+$('tapB').onclick = () => { tapStone = !tapStone; syncUI(); };
+$('stonesB').onclick = () => { stoneSeed = (Math.random() * 1e9) >>> 0; clearPts = [[0, 0], env.pos.slice()].concat(food ? [food.slice()] : []); stones.clear(); placed = []; touchN = 0; steps = 0; };
+$('steerB').onclick = () => { steer = { brain: 'beeline', beeline: 'off', off: 'brain' }[steer]; worldChanged(); };
+$('antB').onclick = () => { antOn = !antOn; syncUI(); };
+$('threatB').onclick = () => { threatOn = !threatOn; syncUI(); };
+$('bend').onclick = () => { bend = !bend; worldChanged(); };
+$('dream').onclick = () => { dreaming = !dreaming; worldChanged(); };
+$('sizedB').onclick = () => { useSized = !useSized; build(true); };
 $('scr').onclick = () => { ctl.phi = ctl.phi.map(() => (Math.random() * 2 - 1) * Math.PI); };
 $('rhy').onclick = () => { rhythm = !rhythm; $('rhy').setAttribute('aria-pressed', rhythm); };
 $('pause').onclick = () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Play' : 'Pause'; };
-$('bodyT').onclick = () => { CRE.both.body = CRE.both.body === 'snake' ? 'worm' : 'snake'; $('bodyT').textContent = 'Body: ' + CRE.both.body; build(true); };
+$('bodyT').onclick = () => { CRE.both.body = CRE.both.body === 'snake' ? 'worm' : 'snake'; build(true); };
 resize(); makePaper(); newLook(); setCreature('explore'); requestAnimationFrame(tick);
 }
 
