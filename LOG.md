@@ -1540,3 +1540,44 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - This is the outcome I flagged as likely when building it: a fixed habit. The world allowed it: going round the long end cost only a few seconds.
 
 **Follow-up** (`walk/maplobe.py`: `LONG` env, the long end of the wall, default 14 as before): with `LONG=28` the wrong side costs much more. The existing "always left" lobes in that world (30 worlds, 45 s): 2.50 trips, first trip 16.0 and 14.5 s, against about 9.5 s for the trips that happen to be on the right side. So a lobe that remembered the open side after trip 1 could do about a third more trips. **Queued at the end of the chain:** `LONG=28 SECS=45 TAG=_long SEED={1,2,3} NAV=3 POP=32 GENS=150` → `maplobe_<seed>_long.json`. Same deciding tests.
+
+## 2026-12-02 16:33: five more mini skills finished (avoid, contour, flee, trail, warm: all learned and all transplant); forage with starvation finished
+
+### Mini skills (3 seeds each; dot 100 worlds, legs 30 per leg set, 12 legs 15; 6 s episodes)
+
+| skill (score) | dot, brains 1/2/3 | senses off | straight walker (dot / legs) | on legs, range over 9 brain × leg pairs | 12 legs |
+|---|---|---|---|---|---|
+| avoid (m from start − touch penalty) | 27.1 / 26.5 / 27.0, touching 1% | 17.2–21.1, touching 16–20% | 20.6 (17%) / 17.0 (20%) | 24.4–26.4, touching 0–3% | 26.0–26.6 |
+| contour (m of level arc on a steep flank) | 8.3 / 6.1 / 7.3 | 1.3–2.8 | 2.4 / 2.0 | 4.2–8.6 | 3.3–4.1 |
+| flee (mean distance to predator; caught) | 10.1 / 10.1 / 10.0; caught 6–7% | 8.4–8.6; caught 13–14% | 8.9; 13% / 9.4; 7% | 10.3–11.2; caught 0% | 9.8–10.3; 0% |
+| trail (m of scent trail followed) | 24.8 / 26.3 / 26.1 | 3.6–6.5 | 6.2 / 5.7 | leg set 1: 23.6–26.9; leg sets 2, 3: 14.9–19.9 | 17.7–22.6 |
+| warm (m gained, one sensor, no direction) | 12.6 / 11.1 / 12.3 | −11.3 to −0.3 | −14.7 / −18.2 | 7.9–17.9 | 5.8–9.0 |
+
+**Reading:**
+- **All five learned in 3 of 3 seeds, each with its own sense** (senses off falls to the straight walker or below), and **all five transplant to legs in 9 of 9 pairs** (every pair above the straight walker on legs).
+- `flee` is the weak one, as I feared when building it: the gain over a straight walker is small (10.1 vs 8.9 m; caught 6–7% vs 13%), because the dot outruns the predator. The danger sense is used (off: 13–14% caught). On legs nothing was caught in 270 episodes (straight walker on legs: 7%).
+- `trail` and `warm` show the leg-set difference seen with `climb`: leg set 1 matches the dot, leg sets 2 and 3 are lower (trail 15–20 m against 25). Leg set 1 seems to answer turn commands most like the dot model; this fits the open question from REVIEW 10:10 (why legs lose more) and is still unchecked.
+- `warm` is solved with a sensor that has no direction (3 of 3): the brain must use "getting colder → turn".
+- **Score so far: 6 of 8 skills learned** (climb, avoid, contour, flee, trail, warm); bump and listen not (listen rerun queued). Remaining: hug and orbit (running), seek.
+
+### Forage with starvation (`_drv`)
+**Runs:** `STARVE=10 SATED=0.7 PEN=15 TAG=_drv SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py` → `walk/results/forage_{1,2,3}_drv.json`. Tests under the same rules; dot 20 worlds × 60 s.
+
+| test | food per minute, brains 1/2/3 | caught | starved |
+|---|---|---|---|
+| dot, 14 food | 6.2 / 5.1 / 5.0 | 10 / 25 / 5% | 60 / 65 / 75% |
+| random / straight walker, 14 food | 1.0 / 1.0 | 30 / 10% | 65 / 90% |
+| dot, 40 food (the training density) | 14.2 / 18.1 / 14.3 | 30 / 45 / 20% | 25 / 30 / 40% |
+| danger eyes off, 14 food | 6.2 / 5.2 / 5.2 | 10 / 30 / 10% | 65 / 65 / 75% |
+| fear clamped 0 | 7.1 / 5.1 / 5.9 | 10 / 15 / 0% | 60 / 75 / 75% |
+| hunger clamped 0 | 5.2 / 5.6 / 4.6 | 15 / 5 / 5% | 75 / 80 / 85% |
+| hunger clamped 1 | 4.8 / 7.8 / 3.6 | 30 / 10 / 5% | 60 / 40 / 90% |
+| memory off | 3.3 / 0.0 / 4.1 | 30 / 5 / 5% | 55 / 95 / 90% |
+| on legs (n=10) | 3.7–4.4 / 5.5–6.7 / 4.2–6.0 | 0–30% | 40–80% |
+
+**Reading:**
+- **The starvation rule was too harsh for the 14-food test world:** even the trained brains starve in 60–75% of episodes there (a random walker 65%), so most of this table is about starving, not about choices. At the training density (40 food) they starve 25–40% and are caught 20–45%: still high.
+- **The drives still do not show up as drives.** Danger eyes off and fear clamped to 0 change nothing beyond noise (n=20). Hunger: brain 2 eats more and starves less with hunger forced to 1 (7.8 vs 5.1 food per minute; starved 40% vs 65%), the direction real hunger would give; brain 3 goes the other way, brain 1 hardly changes. 1 of 3, not a result.
+- So the reviewer's prediction ("food eyes do everything") holds here too, and my `_drv` design did not fix it. Being caught 20–45% of the time with a 15-food penalty means the predator is mostly not being avoided: avoidance is either too hard for this brain (the predator chases at 3.5 m/s inside 12 m; the creature does 5.7 straight but 2–3 when turning) or not worth the food lost.
+- Clamp tests at 40 food (40 worlds) are computing now → `results/forage_drv_dense_clamps.json`; I will add them.
+- Not yet done: the reviewer's "does fear make it turn before the chase starts" trace analysis.

@@ -1,0 +1,325 @@
+{
+ "config": {
+  "seed": 1,
+  "gens": 150,
+  "pop": 32,
+  "K": 4,
+  "H": 8,
+  "secs": 30.0,
+  "pen": 15.0,
+  "nparams": 153,
+  "nfood": 14,
+  "trainfood": 40,
+  "nobs": 25,
+  "see": 15.0,
+  "starve": 10.0,
+  "sated": 0.7
+ },
+ "history": [
+  {
+   "gen": 0,
+   "food_per_min": 0.0,
+   "caught": 0.3333333333333333,
+   "starved": 0.6666666666666666,
+   "value_per_min": 0.0,
+   "alive_s": 13.713333333333333,
+   "touch": 0.04793974707603741,
+   "n": 6
+  },
+  {
+   "gen": 20,
+   "food_per_min": 2.72892662219527,
+   "caught": 0.0,
+   "starved": 0.5,
+   "value_per_min": 2.082184635891635,
+   "alive_s": 21.986666666666665,
+   "touch": 0.03939561985131605,
+   "n": 6
+  },
+  {
+   "gen": 40,
+   "food_per_min": 8.207399687337155,
+   "caught": 0.16666666666666666,
+   "starved": 0.0,
+   "value_per_min": 4.491766289222811,
+   "alive_s": 25.58666666666667,
+   "touch": 0.10288888888888888,
+   "n": 6
+  },
+  {
+   "gen": 60,
+   "food_per_min": 8.457201435161455,
+   "caught": 0.16666666666666666,
+   "starved": 0.0,
+   "value_per_min": 4.916068431070515,
+   "alive_s": 26.013333333333335,
+   "touch": 0.034555555555555555,
+   "n": 6
+  },
+  {
+   "gen": 80,
+   "food_per_min": 8.955223880597014,
+   "caught": 0.16666666666666666,
+   "starved": 0.16666666666666666,
+   "value_per_min": 4.621223587473776,
+   "alive_s": 22.333333333333332,
+   "touch": 0.058079365079365085,
+   "n": 6
+  },
+  {
+   "gen": 100,
+   "food_per_min": 6.770310932798394,
+   "caught": 0.16666666666666666,
+   "starved": 0.0,
+   "value_per_min": 3.8181667547736087,
+   "alive_s": 26.58666666666667,
+   "touch": 0.03228944911297852,
+   "n": 6
+  },
+  {
+   "gen": 120,
+   "food_per_min": 5.493068270991368,
+   "caught": 0.16666666666666666,
+   "starved": 0.0,
+   "value_per_min": 2.9876317793521205,
+   "alive_s": 25.486666666666665,
+   "touch": 0.0,
+   "n": 6
+  },
+  {
+   "gen": 140,
+   "food_per_min": 8.22429906542056,
+   "caught": 0.0,
+   "starved": 0.16666666666666666,
+   "value_per_min": 4.796215898433186,
+   "alive_s": 26.75,
+   "touch": 0.07349206349206348,
+   "n": 6
+  }
+ ],
+ "ties": [
+  {
+   "gen": 0,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 1,
+   "zero": 0.0,
+   "distinct": 25
+  },
+  {
+   "gen": 2,
+   "zero": 0.0,
+   "distinct": 29
+  },
+  {
+   "gen": 3,
+   "zero": 0.0,
+   "distinct": 27
+  },
+  {
+   "gen": 4,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 5,
+   "zero": 0.0,
+   "distinct": 29
+  },
+  {
+   "gen": 6,
+   "zero": 0.0,
+   "distinct": 29
+  },
+  {
+   "gen": 7,
+   "zero": 0.0,
+   "distinct": 29
+  },
+  {
+   "gen": 8,
+   "zero": 0.0,
+   "distinct": 31
+  },
+  {
+   "gen": 9,
+   "zero": 0.0,
+   "distinct": 28
+  },
+  {
+   "gen": 20,
+   "zero": 0.0,
+   "distinct": 31
+  },
+  {
+   "gen": 40,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 60,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 80,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 100,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 120,
+   "zero": 0.0,
+   "distinct": 32
+  },
+  {
+   "gen": 140,
+   "zero": 0.0,
+   "distinct": 32
+  }
+ ],
+ "test": {
+  "dot": {
+   "food_per_min": 6.194239102727504,
+   "caught": 0.1,
+   "starved": 0.6,
+   "value_per_min": 3.280275685730282,
+   "alive_s": 39.230000000000004,
+   "touch": 0.01521971416777913,
+   "n": 20
+  },
+  "dot_eyes_off": {
+   "food_per_min": 1.7478879687044822,
+   "caught": 0.15,
+   "starved": 0.8,
+   "value_per_min": 1.206045143402946,
+   "alive_s": 24.029,
+   "touch": 0.004852252109967692,
+   "n": 20
+  },
+  "dot_danger_eyes_off": {
+   "food_per_min": 6.208985360928824,
+   "caught": 0.1,
+   "starved": 0.65,
+   "value_per_min": 3.325868344037028,
+   "alive_s": 39.62,
+   "touch": 0.016932092020313826,
+   "n": 20
+  },
+  "dot_memory_off": {
+   "food_per_min": 3.264417845484222,
+   "caught": 0.3,
+   "starved": 0.55,
+   "value_per_min": 2.175351725137404,
+   "alive_s": 29.407999999999998,
+   "touch": 0.3490800545002338,
+   "n": 20
+  },
+  "dot_no_predator": {
+   "food_per_min": 6.554285582871468,
+   "caught": 0.0,
+   "starved": 0.7,
+   "value_per_min": 3.364669038262012,
+   "alive_s": 43.483,
+   "touch": 0.010414892598888417,
+   "n": 20
+  },
+  "dot_hunger_0": {
+   "food_per_min": 5.2237790776765065,
+   "caught": 0.15,
+   "starved": 0.75,
+   "value_per_min": 2.830558405587779,
+   "alive_s": 36.755,
+   "touch": 0.015881574927599548,
+   "n": 20
+  },
+  "dot_hunger_1": {
+   "food_per_min": 4.78516598544512,
+   "caught": 0.3,
+   "starved": 0.6,
+   "value_per_min": 2.662515519417318,
+   "alive_s": 30.093,
+   "touch": 0.020003338551930084,
+   "n": 20
+  },
+  "dot_fear_0": {
+   "food_per_min": 7.122925539726832,
+   "caught": 0.1,
+   "starved": 0.6,
+   "value_per_min": 3.665136921494763,
+   "alive_s": 40.854,
+   "touch": 0.01394680105283334,
+   "n": 20
+  },
+  "dot_dense_40": {
+   "food_per_min": 14.169622968401947,
+   "caught": 0.3,
+   "starved": 0.25,
+   "value_per_min": 6.123312414834726,
+   "alive_s": 48.483999999999995,
+   "touch": 0.03074968341379596,
+   "n": 20
+  },
+  "random_walker": {
+   "food_per_min": 0.9882352941176471,
+   "caught": 0.3,
+   "starved": 0.65,
+   "value_per_min": 0.8667130160439308,
+   "alive_s": 21.25,
+   "touch": 0.11395753753369546,
+   "n": 20
+  },
+  "straight_walker": {
+   "food_per_min": 1.0085002161071892,
+   "caught": 0.1,
+   "starved": 0.9,
+   "value_per_min": 0.6387150799837965,
+   "alive_s": 20.823,
+   "touch": 0.16512560227273404,
+   "n": 20
+  },
+  "legs1": {
+   "food_per_min": 4.400229577195332,
+   "caught": 0.2,
+   "starved": 0.6,
+   "value_per_min": 2.642426943159658,
+   "alive_s": 31.362000000000002,
+   "touch": 0.020455479290144282,
+   "n": 10
+  },
+  "legs2": {
+   "food_per_min": 3.663003663003663,
+   "caught": 0.2,
+   "starved": 0.8,
+   "value_per_min": 1.9839106976287277,
+   "alive_s": 21.294,
+   "touch": 0.00043057050592034443,
+   "n": 10
+  },
+  "legs3": {
+   "food_per_min": 3.645882022997102,
+   "caught": 0.2,
+   "starved": 0.8,
+   "value_per_min": 1.9952507429796265,
+   "alive_s": 21.394,
+   "touch": 0.0,
+   "n": 10
+  },
+  "legs3_12legs": {
+   "food_per_min": 1.6915703411333523,
+   "caught": 0.2,
+   "starved": 0.8,
+   "value_per_min": 1.1101672025041311,
+   "alive_s": 14.187999999999999,
+   "touch": 0.0,
+   "n": 5
+  }
+ },
+ "seconds": 11615
+}
