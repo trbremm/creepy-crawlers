@@ -8,7 +8,9 @@ at drive = -1 and give no swing at drive = 0; whether training finds that or som
 Training: every candidate does 4 episodes per generation: 2 forward with a target at a random bearing (score = metres gained),
 1 reverse with the turn command 0 (score = metres moved backward along its own body axis - metres of sideways drift),
 1 stop (score = - metres of path walked). The three tasks' ranks are averaged, so no task dominates by its units.
-Env: SEED, INIT, GENS (150), POP (64), LEGS (6), STEPS (300), TAG. Outputs runs/rev_legr_<legs>_<seed><tag>.npz, results/rev_....json.
+TASKS (default 'frs') picks which of forward / reverse / stop are trained: 'fr' = no stop task (follow-up, LOG 2026-12-02 13:10:
+with all three, 3 of 3 runs learned to stand still for reverse as well).
+Env: SEED, INIT, TASKS, GENS (150), POP (64), LEGS (6), STEPS (300), TAG. Outputs runs/rev_legr_<legs>_<seed><tag>.npz, results/rev_....json.
 Tests: forward steering (8 bearings), reverse, stop, half drive (0.5 and -0.5, never trained), steering while reversing
 (turn command +-0.5, never trained), and 8 and 12 legs."""
 import os, sys, json, time
@@ -18,6 +20,7 @@ if HERE not in sys.path: sys.path.insert(0, HERE)
 import crawl
 from crawl_target import LegGain, wrap, BEAR
 E = os.environ.get
+TASKS = E('TASKS', 'frs')
 
 
 class LegRev(LegGain):
@@ -68,7 +71,7 @@ def main():
     if init: theta = np.concatenate([np.load(f'{HERE}/{init}', allow_pickle=True)['theta'][:28], np.zeros(5)])
     name = f"rev_legr_{L}_{seed}{'_ft' if init else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(seed=seed, init=init, gens=gens, pop=pop, legs=L, steps=steps, sigma=sigma, lr=lr, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(tasks=TASKS, selfcol=crawl.SELFCOL, seed=seed, init=init, gens=gens, pop=pop, legs=L, steps=steps, sigma=sigma, lr=lr, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time(); start = test(theta, L, steps, n=3)
     rank = lambda F: (np.argsort(np.argsort(F)) / (pop - 1) - 0.5)
     for gen in range(gens + 1):
@@ -81,7 +84,7 @@ def main():
         for i, th in enumerate(cand):
             Ff[i] = np.mean([rollout(ctrl, th, gseed + j, 1.0, b, n_legs=L, steps=steps)['gain'] for j, b in enumerate(bs)])
             r = rollout(ctrl, th, gseed + 2, -1.0, n_legs=L, steps=steps); Fr[i] = -r['fwd'] - r['side']; Fs[i] = -rollout(ctrl, th, gseed + 3, 0.0, n_legs=L, steps=steps)['path']
-        rk = (rank(Ff) + rank(Fr) + rank(Fs)) / 3
+        rk = sum(rank(F_) for k_, F_ in (('f', Ff), ('r', Fr), ('s', Fs)) if k_ in TASKS) / len(TASKS)
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta, kind='legr', legs=L)

@@ -1,0 +1,270 @@
+{
+ "config": {
+  "seed": 2,
+  "gens": 150,
+  "pop": 32,
+  "K": 4,
+  "H": 8,
+  "secs": 30.0,
+  "pen": 5.0,
+  "nparams": 153,
+  "nfood": 14,
+  "trainfood": 40,
+  "nobs": 25,
+  "see": 15.0
+ },
+ "history": [
+  {
+   "gen": 0,
+   "food_per_min": 0.0,
+   "caught": 0.5,
+   "alive_s": 21.86,
+   "touch": 0.020076023391812865,
+   "n": 6
+  },
+  {
+   "gen": 20,
+   "food_per_min": 0.3333333333333333,
+   "caught": 0.0,
+   "alive_s": 30.0,
+   "touch": 0.010888888888888887,
+   "n": 6
+  },
+  {
+   "gen": 40,
+   "food_per_min": 10.0,
+   "caught": 0.0,
+   "alive_s": 30.0,
+   "touch": 0.012222222222222223,
+   "n": 6
+  },
+  {
+   "gen": 60,
+   "food_per_min": 9.428032683846638,
+   "caught": 0.16666666666666666,
+   "alive_s": 26.516666666666666,
+   "touch": 0.027838827838827837,
+   "n": 6
+  },
+  {
+   "gen": 80,
+   "food_per_min": 4.6929996089167,
+   "caught": 0.16666666666666666,
+   "alive_s": 25.569999999999997,
+   "touch": 0.022417153996101363,
+   "n": 6
+  },
+  {
+   "gen": 100,
+   "food_per_min": 11.333333333333334,
+   "caught": 0.0,
+   "alive_s": 30.0,
+   "touch": 0.008333333333333333,
+   "n": 6
+  },
+  {
+   "gen": 120,
+   "food_per_min": 9.06344410876133,
+   "caught": 0.16666666666666666,
+   "alive_s": 26.48,
+   "touch": 0.0022522522522522522,
+   "n": 6
+  },
+  {
+   "gen": 140,
+   "food_per_min": 7.8796561604584525,
+   "caught": 0.16666666666666666,
+   "alive_s": 27.92,
+   "touch": 0.04690867579908675,
+   "n": 6
+  }
+ ],
+ "ties": [
+  {
+   "gen": 0,
+   "zero": 0.0625,
+   "distinct": 10
+  },
+  {
+   "gen": 1,
+   "zero": 0.4375,
+   "distinct": 8
+  },
+  {
+   "gen": 2,
+   "zero": 0.0,
+   "distinct": 12
+  },
+  {
+   "gen": 3,
+   "zero": 0.0625,
+   "distinct": 17
+  },
+  {
+   "gen": 4,
+   "zero": 0.0625,
+   "distinct": 13
+  },
+  {
+   "gen": 5,
+   "zero": 0.40625,
+   "distinct": 10
+  },
+  {
+   "gen": 6,
+   "zero": 0.375,
+   "distinct": 11
+  },
+  {
+   "gen": 7,
+   "zero": 0.40625,
+   "distinct": 10
+  },
+  {
+   "gen": 8,
+   "zero": 0.4375,
+   "distinct": 10
+  },
+  {
+   "gen": 9,
+   "zero": 0.03125,
+   "distinct": 8
+  },
+  {
+   "gen": 20,
+   "zero": 0.0,
+   "distinct": 14
+  },
+  {
+   "gen": 40,
+   "zero": 0.0,
+   "distinct": 19
+  },
+  {
+   "gen": 60,
+   "zero": 0.0,
+   "distinct": 16
+  },
+  {
+   "gen": 80,
+   "zero": 0.0,
+   "distinct": 23
+  },
+  {
+   "gen": 100,
+   "zero": 0.0,
+   "distinct": 22
+  },
+  {
+   "gen": 120,
+   "zero": 0.0,
+   "distinct": 19
+  },
+  {
+   "gen": 140,
+   "zero": 0.0,
+   "distinct": 18
+  }
+ ],
+ "test": {
+  "dot": {
+   "food_per_min": 8.517064331017819,
+   "caught": 0.3,
+   "alive_s": 49.665,
+   "touch": 0.01181649657082173,
+   "n": 20
+  },
+  "dot_eyes_off": {
+   "food_per_min": 1.249954711785805,
+   "caught": 0.2,
+   "alive_s": 55.202,
+   "touch": 0.008099657240788347,
+   "n": 20
+  },
+  "dot_danger_eyes_off": {
+   "food_per_min": 9.459939598507727,
+   "caught": 0.35,
+   "alive_s": 45.032,
+   "touch": 0.021993040535678503,
+   "n": 20
+  },
+  "dot_memory_off": {
+   "food_per_min": 6.015931076740256,
+   "caught": 0.2,
+   "alive_s": 53.857000000000006,
+   "touch": 0.003935017421602788,
+   "n": 20
+  },
+  "dot_no_predator": {
+   "food_per_min": 7.7,
+   "caught": 0.0,
+   "alive_s": 60.0,
+   "touch": 0.03043333333333333,
+   "n": 20
+  },
+  "dot_hunger_0": {
+   "food_per_min": 2.702144827456794,
+   "caught": 0.2,
+   "alive_s": 53.291,
+   "touch": 0.03748333333333333,
+   "n": 20
+  },
+  "dot_hunger_1": {
+   "food_per_min": 6.719276578820672,
+   "caught": 0.25,
+   "alive_s": 47.773,
+   "touch": 0.008693678692568608,
+   "n": 20
+  },
+  "dot_dense_40": {
+   "food_per_min": 16.34838648533384,
+   "caught": 0.5,
+   "alive_s": 42.206,
+   "touch": 0.008444377869726533,
+   "n": 20
+  },
+  "random_walker": {
+   "food_per_min": 0.6981290142418318,
+   "caught": 0.4,
+   "alive_s": 42.972,
+   "touch": 0.07633033857006345,
+   "n": 20
+  },
+  "straight_walker": {
+   "food_per_min": 0.38990697933493007,
+   "caught": 0.15,
+   "alive_s": 53.859,
+   "touch": 0.1721712501254996,
+   "n": 20
+  },
+  "legs1": {
+   "food_per_min": 6.9132131574056865,
+   "caught": 0.2,
+   "alive_s": 53.81,
+   "touch": 0.0036,
+   "n": 10
+  },
+  "legs2": {
+   "food_per_min": 3.8759689922480622,
+   "caught": 0.2,
+   "alive_s": 54.17999999999999,
+   "touch": 0.0804,
+   "n": 10
+  },
+  "legs3": {
+   "food_per_min": 5.865102639296188,
+   "caught": 0.4,
+   "alive_s": 47.058,
+   "touch": 0.0758,
+   "n": 10
+  },
+  "legs3_12legs": {
+   "food_per_min": 5.829015544041451,
+   "caught": 0.4,
+   "alive_s": 43.232,
+   "touch": 0.0,
+   "n": 5
+  }
+ },
+ "seconds": 11648
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living rings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lab bench notes; plain, exact, numbers with units.
+   IDEA: the camera's live window: two rings of tiny shared rules settle onto the dish rim and the pupil, and keep a stage homography honest.
+   PICTURE: the synthetic camera frame, large, with stored homography (dashed), corrected homography (dotted) and the living rings.
+   COLOUR and TYPE: control room: steel panel, black camera field; teal ring, amber stored, orange corrected, red bumps. Inter Tight + Inter.
+   LAYOUT: title; camera beside live readouts; controls; error chart; paste-your-homography; how it works. */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e9edf0,#1f2327);--ink:light-dark(#0e1114,#eef1f3);--mute:light-dark(#4b5561,#9aa5af);--line:light-dark(#b9c2ca,#323940);--ring:#18b3a4;--bump:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px;text-wrap:balance;max-width:26ch}
+h2{font:600 20px/1.2 "Inter Tight",Inter,sans-serif;margin:22px 0 8px}
+p{margin:0 0 10px;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.cam{background:#000;border-radius:10px;border:1px solid var(--line);overflow:hidden;position:relative}
+.cam canvas{display:block;width:100%;aspect-ratio:4/3;cursor:crosshair;touch-action:none}
+.cam .hud{position:absolute;left:10px;bottom:8px;right:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#cfd6dc}
+.key{display:inline-flex;align-items:center;gap:6px}.sw{width:18px;height:0;border-top:2px solid}
+.flag{position:absolute;top:10px;left:10px;right:10px;background:rgba(232,37,26,.9);color:#fff;border-radius:6px;padding:6px 10px;font-size:14px}
+.side{display:grid;gap:10px;align-content:start}
+.read{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.read h3{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.rows b{font-weight:600;text-align:right;white-space:nowrap}.rows span.h{color:var(--mute);font-size:13px;text-align:right}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.bump{background:var(--bump);color:#fff;border-color:var(--bump)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.fig{position:relative;height:200px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.paste{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+@media(max-width:700px){.paste{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{font-size:14px;display:block;margin:6px 0 2px}input[type=number]{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dir{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0;max-width:75ch}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Two living rings keep a stage homography honest</h1>
+  <p class="mute">Synthetic camera view. The dish rides a precise XY stage mapped to the image by a stored homography; the objective pupil is fixed to the optics. Door bumps shift and twist the camera a little. Each ring is 32 cells running one shared rule of 114 numbers that only looks along its own short line across the edge.</p>
+  <div class="top">
+    <div class="cam">
+      <canvas id="cv" width="640" height="480" aria-label="Synthetic camera frame with the dish rim and objective pupil, the homography predictions and the living rings"></canvas>
+      <div class="flag" id="flag" hidden></div>
+      <div class="hud"><span class="key"><i class="sw" style="border-color:#ffb400;border-top-style:dashed"></i>stored homography</span><span class="key"><i class="sw" style="border-color:#ff7a1a;border-top-style:dotted"></i>corrected</span><span class="key"><i class="sw" style="border-color:#18b3a4"></i>living ring</span><span class="key" id="truthKey" hidden><i class="sw" style="border-color:#fff"></i>truth</span></div>
+    </div>
+    <div class="side">
+      <div class="read"><h3>Centre error now (px)</h3><div class="rows" id="errRows"></div></div>
+      <div class="read"><h3>Correction on top of the homography</h3><div class="rows" id="corRows"></div>
+        <p class="small mute" style="margin:6px 0 0">A small shift, rotation and scale about the image centre, fitted to the dish ring's answers as the stage moves. The shift is learned within a few seconds. Rotation and scale are learned only loosely: within this field a 0.2° twist moves a point 14 px from the centre by just 0.05 px, about the ring's own precision, so they barely change any prediction.</p></div>
+      <div class="read small" id="status"></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button id="bumpB" class="bump">Open and close the door</button>
+    <button id="moveB">Move stage</button>
+    <button id="autoB" aria-pressed="true">Auto-move</button>
+    <button id="zB">Refocus (Z within 200 µm)</button>
+    <button id="startB" aria-pressed="true">Rings start from: corrected</button>
+    <button id="nbB" aria-pressed="true">Neighbours</button>
+    <button id="cfB" aria-pressed="true">Confidence</button>
+    <button id="slowB" aria-pressed="false">Slow settling</button>
+    <button id="truthB" aria-pressed="false">Show truth</button>
+  </div>
+  <p class="small mute" style="margin-top:8px">Tap the camera view to send the stage there.</p>
+  <div class="fig"><canvas id="ch" aria-label="Dish centre error over the last 20 seconds"></canvas></div>
+  <p class="small mute" style="margin-top:6px">Dish centre error over the last 20 s, px (log scale): <span style="color:#ffb400">stored homography</span>, <span style="color:#ff7a1a">corrected</span>, <span style="color:#18b3a4">ring</span>. Red ticks are door bumps.</p>
+
+  <h2>Use your own homography</h2>
+  <div class="paste">
+    <div>
+      <label for="hIn">3×3 matrix from OpenCV (rows; commas, spaces or brackets are fine)</label>
+      <textarea id="hIn" spellcheck="false"></textarea>
+      <div class="dir" role="group" aria-label="Direction of the matrix">
+        <button id="dirSI" aria-pressed="true">Maps stage → image</button><button id="dirIS" aria-pressed="false">Maps image → stage</button>
+      </div>
+    </div>
+    <div>
+      <label for="wIn">Camera image width (px)</label><input id="wIn" type="number" value="1440" min="16">
+      <label for="hgIn">Camera image height (px)</label><input id="hgIn" type="number" value="1080" min="16">
+      <div class="ctl"><button id="applyB">Use this matrix</button><button id="resetB">Back to the example</button></div>
+      <p class="small mute" id="hMsg" style="margin-top:8px"></p>
+    </div>
+  </div>
+  <p class="small mute" style="margin-top:6px">Your matrix is rescaled to this 160 × 120 synthetic frame; the dish is drawn 44 px in radius at the image centre and the stage roams the region your matrix maps into the middle of the frame. Nothing leaves the page.</p>
+
+  <h2>How it works</h2>
+  <ul class="small">
+    <li><b>The world.</b> The stage reports X and Y exactly; the stored homography maps them to pixels (the example has 1.6° rotation, 1.5% shear and slight perspective). The truth adds a drift transform about the image centre: door bumps shift the camera by about 2–3 px and twist and scale it by a fraction of a percent, plus slow wander. Z only moves within ±100 µm: it changes focus (blur) and magnification by at most 0.3%.</li>
+    <li><b>A living ring.</b> Its 32 cells start on the predicted contour: the dish circle pushed through the (corrected) homography, so an ellipse if the matrix has perspective. Every cell reads 9 brightness values along the contour's normal (−4 to +4 px), normalised, plus how far it sits from its two neighbours and its own confidence; it outputs a step along the normal (up to 2 px) and a new confidence. After each step a weighted least-squares fit finds the shift, rotation and scale that carry the predicted contour onto the cells. 10 steps per frame.</li>
+    <li><b>Training.</b> Evolution strategies on random frames (random drift, stage position, focus, glare on half, noise), starting at the stored homography. 3 seeds per ring, 250 generations, about 80 s each. On 300 test frames: dish centre error 3.98 px (median, stored) → 0.05–0.06 px; pupil 1.74 → 0.07–0.08 px; all 3 seeds. Here neighbours and confidence matter: without them the radius error roughly doubles to triples (e.g. dish 0.06–0.08 → 0.12–0.33 px, or 0.37–0.42 px without confidence).</li>
+    <li><b>The correction.</b> Each frame gives one pair: where the corrected homography predicts the dish centre, and where the ring found it. A recursive least-squares fit of a similarity transform (shift, rotation, scale about the image centre) on those pairs, with slow forgetting, is composed on top of the stored homography. The rings then start from the corrected prediction. If the pairs stop fitting a similarity (leftover error above 0.5 px), the page flags that the homography itself may need recalibrating.</li>
+    <li><b>Limits.</b> Synthetic frames: ideal circles, no dust or real objective reflections. The dish ring measures the centre of the imaged ellipse, which under perspective is not exactly the image of the dish's centre; for microscope-like matrices this is far below 0.01 px.</li>
+  </ul>
+</div>
+<script>/*SIM*/</script>
+<script>
+{
+const S = window.RingSim, X = window.RingSim2, Hm = X.Hm, RULES = /*RULES*/null;
+const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d'), ch = $('ch'), gc = ch.getContext('2d');
+const W = S.W, H = S.H, img = new Float32Array(W * H), id = g.createImageData(W, H), off = document.createElement('canvas'); off.width = W; off.height = H; const og = off.getContext('2d');
+let world = new X.HWorld(7), auto = true, startMode = 'corr', nb = true, cf = true, slow = false, truth = false, nextMove = 0, frame = 0, bumps = [], settle = 0, dirSI = true;
+world.glare = { a: 2.4, w: 0.35, k: 0.6 };
+const rings = { pupil: new X.ContourRing(32), dish: new X.ContourRing(32) };
+// corrector: similarity C about the image centre, x' = a u - b v + tx (u, v relative to centre); RLS on [a, b, tx, ty]
+function rls(n, lam) { return { n, lam, w: [1, 0, 0, 0], P: Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? (i < 2 ? 1e-4 : 25) : 0))) }; }
+function rlsUpdate(m, x, y, wt) {
+  const n = m.n, Px = m.P.map(r => r.reduce((s, v, j) => s + v * x[j], 0)), den = m.lam / wt + x.reduce((s, v, i) => s + v * Px[i], 0), k = Px.map(v => v / den);
+  const e = y - x.reduce((s, v, i) => s + v * m.w[i], 0); m.w = m.w.map((v, i) => v + k[i] * e);
+  m.P = m.P.map((r, i) => r.map((v, j) => (v - k[i] * Px[j]) / m.lam)); return e;
+}
+let C = rls(4, 0.985), pupOff = [0, 0], resid = [];
+const Cmat = () => Hm.about(Hm.sim(C.w[0], C.w[1], C.w[2], C.w[3]), world.img.cx, world.img.cy);
+const Hcor = () => Hm.mul(Cmat(), world.H);
+function predict(Hx, s) { return { dish: X.circlePts(32, s.x, s.y, world.rDish, Hx), dishC: Hm.apply(Hx, s.x, s.y) }; }
+function learn(predC) {
+  const d = rings.dish, conf = d.conf.reduce((s, c) => s + c, 0) / d.n; if (conf < 0.2) return;
+  const u = Hm.apply(world.H, world.stage.x, world.stage.y), ux = u[0] - world.img.cx, uy = u[1] - world.img.cy, mx = d.cx - world.img.cx, my = d.cy - world.img.cy;
+  const e1 = rlsUpdate(C, [ux, -uy, 1, 0], mx, conf), e2 = rlsUpdate(C, [uy, ux, 0, 1], my, conf);
+  resid.push(Math.hypot(e1, e2)); if (resid.length > 90) resid.shift();
+  const p = rings.pupil; pupOff[0] += (p.cx - 80 - pupOff[0]) * 0.05; pupOff[1] += (p.cy - 60 - pupOff[1]) * 0.05;
+}
+const hist = []; let st, pr;
+function moveStage(x, y) { const s0 = world.s0, sc = 1 / world.pxPerUnit; world.goal.x = x ?? s0[0] + (Math.random() * 2 - 1) * 14 * sc; world.goal.y = y ?? s0[1] + (Math.random() * 2 - 1) * 10 * sc; }
+function newFrame() {
+  world.tick(); st = world.state();
+  const ps = predict(world.H, world.stage), pc = predict(Hcor(), world.stage);
+  pr = { stored: ps, corr: pc };
+  const useP = startMode === 'stale' ? ps : pc;
+  if (!(startMode === 'track' && frame > 0)) { rings.dish.start(useP.dish, ...useP.dishC); const pp = startMode === 'stale' ? [80, 60] : [80 + pupOff[0], 60 + pupOff[1]]; rings.pupil.start(X.circlePts(32, pp[0], pp[1], 22), pp[0], pp[1]); }
+  else { rings.dish.start(rings.dish.pts(), rings.dish.cx, rings.dish.cy); rings.pupil.start(rings.pupil.pts(), rings.pupil.cx, rings.pupil.cy); }
+  S.render(st, img); settle = 0;
+}
+function settleStep() { for (const k of ['pupil', 'dish']) rings[k].step(img, RULES[k], { noNeighbours: !nb, noConfidence: !cf }); settle++; }
+function finishFrame() {
+  learn(); const D = st.dish, P = st.pupil, pc = Hm.apply(Hcor(), world.stage.x, world.stage.y), ps = pr.stored.dishC;
+  const e = { cal: Math.hypot(ps[0] - D.x, ps[1] - D.y), cor: Math.hypot(pc[0] - D.x, pc[1] - D.y), ring: Math.hypot(rings.dish.cx - D.x, rings.dish.cy - D.y),
+    pcal: Math.hypot(80 - P.x, 60 - P.y), pcor: Math.hypot(80 + pupOff[0] - P.x, 60 + pupOff[1] - P.y), pring: Math.hypot(rings.pupil.cx - P.x, rings.pupil.cy - P.y) };
+  hist.push([frame, e]); while (hist.length > 600) hist.shift(); readouts(e); frame++;
+}
+const f2 = x => x.toFixed(2), deg = r => (r * 180 / Math.PI).toFixed(3) + '°', pct = s => ((s - 1) * 100).toFixed(2) + '%';
+function readouts(e) {
+  $('errRows').innerHTML = `<span></span><span class="h">dish</span><span class="h">pupil</span>
+    <span>stored homography</span><b>${f2(e.cal)}</b><b>${f2(e.pcal)}</b><span>corrected</span><b>${f2(e.cor)}</b><b>${f2(e.pcor)}</b><span>living ring</span><b>${f2(e.ring)}</b><b>${f2(e.pring)}</b>`;
+  const [a, b, tx, ty] = C.w, [ta, tb, ttx, tty] = world.D, T = truth;
+  $('corRows').innerHTML = `<span></span><span class="h">learned</span><span class="h">${T ? 'truth' : ''}</span>
+    <span>shift x, y (px)</span><b>${f2(tx)}, ${f2(ty)}</b><b>${T ? f2(ttx) + ', ' + f2(tty) : ''}</b>
+    <span>rotation</span><b>${deg(Math.atan2(b, a))}</b><b>${T ? deg(Math.atan2(tb, ta)) : ''}</b>
+    <span>scale</span><b>${pct(Math.hypot(a, b))}</b><b>${T ? pct(Math.hypot(ta, tb)) : ''}</b>
+    <span>pupil offset x, y (px)</span><b>${f2(pupOff[0])}, ${f2(pupOff[1])}</b><b>${T ? f2(world.opt.x) + ', ' + f2(world.opt.y) : ''}</b>`;
+  const rr = resid.length ? Math.sqrt(resid.reduce((s, v) => s + v * v, 0) / resid.length) : 0;
+  $('status').textContent = `Stage X ${world.stage.x.toFixed(3)}, Y ${world.stage.y.toFixed(3)} (stage units, as read out), Z ${(world.stage.z * 1000).toFixed(0)} µm. Leftover error after the correction: ${f2(rr)} px (last 3 s).`;
+  const fl = $('flag'); fl.hidden = !(rr > 0.5 && frame > 120); fl.textContent = 'The pairs no longer fit a shift + rotation + scale (' + f2(rr) + ' px): the homography itself may need recalibrating.';
+}
+function draw() {
+  for (let i = 0; i < W * H; i++) { const v = Math.round(img[i] * 255); id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = v; id.data[4 * i + 3] = 255; }
+  og.putImageData(id, 0, 0); const s = cv.width / W; g.drawImage(off, 0, 0, cv.width, cv.height);
+  const poly = (P, col, dash, w) => { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0] * s, p[1] * s) : g.moveTo(p[0] * s, p[1] * s)); g.closePath(); g.setLineDash(dash); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
+  poly(pr.stored.dish, '#ffb400', [8, 6], 2); poly(X.circlePts(32, 80, 60, 22), '#ffb400', [8, 6], 2);
+  poly(predict(Hcor(), world.stage).dish, '#ff7a1a', [2, 5], 2.5); poly(X.circlePts(32, 80 + pupOff[0], 60 + pupOff[1], 22), '#ff7a1a', [2, 5], 2.5);
+  for (const k of ['pupil', 'dish']) { const r = rings[k], P = r.pts();
+    P.forEach((p, i) => { g.beginPath(); g.arc(p[0] * s, p[1] * s, 3.2, 0, 2 * Math.PI); g.fillStyle = `rgba(24,179,164,${0.25 + 0.75 * r.conf[i]})`; g.fill(); });
+    poly(r.q.map(q => r.tf(q)), '#18b3a4', [], 2); g.beginPath(); g.arc(r.cx * s, r.cy * s, 3, 0, 2 * Math.PI); g.fillStyle = '#18b3a4'; g.fill(); }
+  if (truth) { const Ht = world.Htrue(); poly(X.circlePts(48, world.stage.x, world.stage.y, world.rDish * (1 + 0.03 * world.stage.z), Ht), 'rgba(255,255,255,.9)', [], 1); poly(X.circlePts(48, st.pupil.x, st.pupil.y, 22), 'rgba(255,255,255,.9)', [], 1); }
+  drawChart();
+}
+function drawChart() {
+  const w = ch.clientWidth, h = ch.clientHeight, d = devicePixelRatio || 1; if (ch.width !== Math.round(w * d)) { ch.width = Math.round(w * d); ch.height = Math.round(h * d); }
+  gc.setTransform(d, 0, 0, d, 0, 0); gc.clearRect(0, 0, w, h);
+  const th = document.documentElement.dataset.theme, dark = th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const L = 40, R = 10, T = 10, B = 22, lo = Math.log10(0.02), hi = Math.log10(20), y = v => T + (h - T - B) * (1 - (Math.log10(Math.max(0.02, Math.min(20, v))) - lo) / (hi - lo));
+  gc.font = '12px Inter, sans-serif'; gc.fillStyle = dark ? '#9aa5af' : '#4b5561';
+  for (const v of [0.05, 0.1, 0.5, 1, 5, 10]) { gc.strokeStyle = dark ? '#323940' : '#b9c2ca'; gc.lineWidth = 1; gc.beginPath(); gc.moveTo(L, y(v)); gc.lineTo(w - R, y(v)); gc.stroke(); gc.fillText(String(v), 4, y(v) + 4); }
+  if (hist.length < 2) return; const f0 = hist[0][0], f1 = Math.max(f0 + 1, hist[hist.length - 1][0]), x = f => L + (w - L - R) * (f - f0) / (f1 - f0);
+  for (const b of bumps) if (b >= f0) { gc.strokeStyle = '#e8251a'; gc.lineWidth = 1; gc.beginPath(); gc.moveTo(x(b), T); gc.lineTo(x(b), h - B); gc.stroke(); }
+  for (const [key, col] of [['cal', '#ffb400'], ['cor', '#ff7a1a'], ['ring', '#18b3a4']]) { gc.strokeStyle = col; gc.lineWidth = 2; gc.beginPath(); hist.forEach(([f, e], i) => i ? gc.lineTo(x(f), y(e[key])) : gc.moveTo(x(f), y(e[key]))); gc.stroke(); }
+}
+let last = performance.now(), acc = 0;
+function loop(t) {
+  acc += Math.min(0.2, (t - last) / 1000); last = t;
+  while (acc > 1 / 30) { acc -= 1 / 30;
+    if (auto && frame >= nextMove) { if (Math.random() < 0.3) world.goal.z = (Math.random() * 2 - 1) * 0.1; moveStage(); nextMove = frame + 75 + (Math.random() * 75 | 0); }
+    if (slow) { if (settle === 0 || settle >= 10) { if (settle >= 10) finishFrame(); newFrame(); } settleStep(); }
+    else { newFrame(); for (let k = 0; k < 10; k++) settleStep(); finishFrame(); } }
+  draw(); requestAnimationFrame(loop);
+}
+const tog = (b, v, txt) => { $(b).setAttribute('aria-pressed', v); if (txt) $(b).textContent = txt; };
+$('bumpB').onclick = () => { world.bump(1); bumps.push(frame); };
+$('zB').onclick = () => { world.goal.z = (Math.random() * 2 - 1) * 0.1; };
+$('moveB').onclick = () => moveStage();
+$('autoB').onclick = () => { auto = !auto; tog('autoB', auto); };
+$('startB').onclick = () => { startMode = { corr: 'stale', stale: 'track', track: 'corr' }[startMode]; tog('startB', true, 'Rings start from: ' + { corr: 'corrected', stale: 'stored homography', track: 'last frame' }[startMode]); };
+$('nbB').onclick = () => { nb = !nb; tog('nbB', nb); };
+$('cfB').onclick = () => { cf = !cf; tog('cfB', cf); };
+$('slowB').onclick = () => { slow = !slow; tog('slowB', slow); };
+$('truthB').onclick = () => { truth = !truth; tog('truthB', truth); $('truthKey').hidden = !truth; };
+cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H, q = Hm.apply(Hm.inv(Hcor()), px, py); moveStage(q[0], q[1]); auto = false; tog('autoB', false); });
+// ---- your homography ----
+const fmt = M => [0, 1, 2].map(i => M.slice(3 * i, 3 * i + 3).map(v => (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(4) : v.toFixed(5))).join('  ')).join('\n');
+$('hIn').value = fmt(X.H_STORED.map((v, i) => v));
+$('dirSI').onclick = () => { dirSI = true; tog('dirSI', true); tog('dirIS', false); };
+$('dirIS').onclick = () => { dirSI = false; tog('dirSI', false); tog('dirIS', true); };
+function useH(Hpage, msg) {
+  const w = new X.HWorld(7, Hpage); w.glare = world.glare; world = w; C = rls(4, 0.985); pupOff = [0, 0]; resid = []; hist.length = 0; bumps = []; frame = 0; nextMove = 0;
+  $('hMsg').textContent = msg; newFrame(); for (let k = 0; k < 10; k++) settleStep(); finishFrame();
+}
+$('applyB').onclick = () => {
+  const nums = ($('hIn').value.match(/[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/gi) || []).map(Number);
+  if (nums.length !== 9 || nums.some(v => !isFinite(v))) { $('hMsg').textContent = `Found ${nums.length} numbers; I need exactly 9.`; return; }
+  let Hu = dirSI ? nums : Hm.inv(nums); const iw = +$('wIn').value, ih = +$('hgIn').value;
+  if (!(iw > 0 && ih > 0)) { $('hMsg').textContent = 'Image width and height must be positive.'; return; }
+  const sx = W / iw, sy = H / ih, Hp = Hm.mul([sx, 0, 0, 0, sy, 0, 0, 0, 1], Hu), n = Hp.map(v => v / Hp[8]);
+  const c = Hm.apply(Hm.inv(n), 80, 60), p = Hm.apply(Hm.inv(n), 81, 60), units = Math.hypot(p[0] - c[0], p[1] - c[1]);
+  if (!isFinite(units) || units === 0) { $('hMsg').textContent = 'That matrix cannot be inverted.'; return; }
+  const rot = Math.atan2(n[3], n[0]) * 180 / Math.PI;
+  useH(n, `In use. Image centre = stage (${c[0].toFixed(4)}, ${c[1].toFixed(4)}); one synthetic px ≈ ${units.toPrecision(3)} stage units (one camera px ≈ ${(units * sx).toPrecision(3)}); rotation ${rot.toFixed(2)}°.`);
+};
+$('resetB').onclick = () => { $('hIn').value = fmt(X.H_STORED); dirSI = true; tog('dirSI', true); tog('dirIS', false); useH(X.H_STORED, 'Back to the example matrix.'); };
+newFrame(); for (let k = 0; k < 10; k++) settleStep(); finishFrame();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

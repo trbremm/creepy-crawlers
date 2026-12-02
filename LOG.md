@@ -1445,3 +1445,50 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - Smoke test: straight walker −10.4 m on the dot (n=30) and −10.2 m on legs (n=3). In one episode the feet behind felt a thump from behind 4–8 steps before the front feet, and two lifted feet missed it altogether. On real legs some foot signal is present in 47% of steps (own steps included), so the thumps are not buried but not clean either.
 - Fixed before queuing: a crash on 12-leg bodies (previous-contact array sized for 6).
 **Queued** (after the map-lobe runs): `SEED={1,2,3} GENS=150 python vib.py` → `results/vib_<seed>.json`. Tests: arrival order removed, loudness difference removed, both removed, own steps silent, own steps 3× louder, ground flags hidden, conduction off, straight walker, three sets of legs, 12 legs.
+
+## 2026-12-02 13:09: foraging baseline finished (3 seeds); reverse finished (3 seeds): stop learned, reverse not
+
+### Foraging baseline
+**Runs:** `SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py` (PEN 5, no starvation; about 3 h 15 min each with the CPU shared). Results `walk/results/forage_{1,2,3}.json`. Tests: dot, 20 worlds × 60 s, 14 food items (sparse); legs 10 worlds; `dot_fear_0` computed afterwards from the saved weights (20 worlds).
+
+| test | food per minute, brains 1/2/3 | caught |
+|---|---|---|
+| dot | 6.2 / 8.5 / 6.7 | 5 / 30 / 25% |
+| random walker / straight walker | 0.70 / 0.39 | 40% / 15% |
+| food eyes and danger eyes off | 0.7 / 1.3 / 0.4 | 20 / 20 / 25% |
+| danger eyes off | 5.8 / 9.5 / 5.1 | 20 / 35 / 30% |
+| fear clamped to 0 | 5.7 / 9.6 / 5.9 | 10 / 15 / 15% |
+| memory off | 5.2 / 6.0 / 2.3 | 35 / 20 / 15% |
+| no predator | 7.5 / 7.7 / 5.6 | 0 |
+| hunger clamped to 0 | 10.4 / 2.7 / 1.9 | 20 / 20 / 40% |
+| hunger clamped to 1 | 1.9 / 6.7 / 3.3 | 35 / 25 / 5% |
+| 40 food items | 18.5 / 16.4 / 17.0 | 40 / 50 / 25% |
+| on legs, leg sets 1/2/3 (n=10) | 6.8, 6.1, 5.8 / 6.9, 3.9, 5.9 / 6.0, 4.2, 5.2 | 10–50% |
+| on 12 legs (n=5) | 5.8 / 5.8 / 3.2 | 40 / 40 / 0% |
+
+**Reading** (caught % rests on 20 episodes, so ±10 points is noise):
+- All 3 brains forage about ten times better than a random walker, and it is the eyes: without them they fall to random-walk level. This confirms the reviewer's JS result in Python.
+- **The transplant to legs works here too:** 3.9–6.9 food per minute on legs in 9 of 9 brain × leg pairs (dot 6.2–8.5), far above the walkers.
+- Danger eyes: caught goes up by 5–15 points without them in all 3 brains, each within noise; same direction as the reviewer's result. Clamping fear to 0 changes little.
+- Memory is used by all 3 (food drops without it, most in brain 3: 6.7 → 2.3); whether it is useful needs the trained-without-memory comparison the reviewer did (there: not useful).
+- **Hunger is used, but not as hunger.** Clamping it changes food a lot in every brain, in opposite directions (brain 1 eats more with hunger at 0 and collapses at 1; brains 2 and 3 collapse at 0). It works as some internal signal (it resets at every meal, so it is a clock since the last food), not as a consistent "search harder when hungry".
+- Ties check (reviewer's worry): with 40 training food and K=4, zero-score shares were 0–9% at the start and 0 later, 10–25 distinct scores among 32 candidates. Fine.
+
+### Reverse (drive command), first attempt
+**Runs:** `SEED={1,2,3} INIT=runs/target_legg_6_<seed>.npz python crawl_reverse.py` (150 generations; self collision off). Results `walk/results/rev_legr_6_<seed>_ft.json`. Distances over 6 s, 10 seeds per number.
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| forward steering gain (before → after) | 26.3 → 25.2 m | 26.6 → 25.1 m | 27.5 → 25.6 m |
+| drive 1 (straight) | 29.8 m | 29.0 m | 29.1 m |
+| drive 0.5 (never trained) | 2.1 m | 12.8 m | 13.8 m |
+| drive 0 (stop): path walked | 0.20 m | 0.58 m | 0.58 m |
+| drive −1 (reverse): metres along own axis | −0.6 | +0.6 | +0.6 |
+
+**Reading:**
+- **Stop: learned in 3 of 3**, and forward steering is kept (about 1.5 m lower). In runs 2 and 3 half drive gives about half speed without having been trained: a usable speed command. In run 1 half drive already nearly stops.
+- **Reverse: learned in 0 of 3.** At drive −1 all three stand still (run 1 creeps 0.6 m backward). This is the compromise trap the reviewer warned about: standing still scores well on "stop" and is the first improvement on "reverse" (0 instead of +30 m), and nothing pulls the rule from there to walking backward.
+- 8 and 12 legs behave the same (reverse ±0.6 m).
+- **Code change** (`walk/crawl_reverse.py`): `TASKS` env to choose which of forward / reverse / stop are trained. **Queued:** `TASKS=fr TAG=_fr`, 3 seeds (forward + reverse only, no stop task) → `rev_legr_6_<seed>_ft_fr.json`, after the self-collision retraining. If that also fails, the 5 drive weights cannot express a reversed gait and the rule needs more freedom (for example a drive-dependent phase lag between neighbouring legs).
+
+**Running now (12 processes on 8 threads):** map lobe ×3 (generation 100 of 150; 2.25 / 2.0 / 2.4 trips on 12 worlds), forage `_drv` ×3 (just started), mini skills climb and bump ×3 each (just started). **Queued:** the other 9 skills, self-collision retraining, floor vibration, reverse `_fr`, whisker runs and control.
