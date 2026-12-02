@@ -1320,3 +1320,11 @@ The reviewer's JS port finds that only the food eyes matter, and that hunger, fe
 
 **Flee runs, early note (2 of 6 finished):** from-scratch seeds 1 and 2 never learned to walk at all (gain 0.4 and 0.6 m, caught 100%). The other four are near generation 130–160 at about 25–27 m gain and 31–38% caught on the small in-training check; blind rules were caught 25% on the full test. Full reading when all six are done.
 **Running:** 4 flee, 3 forage baseline. **Queued:** forage `_drv` ×3, whisker obstacle runs ×6, frozen-feeler control ×3.
+
+## 2026-12-02 10:05: animations of the dot brain on legs
+
+**New file** `walk/brain_anim.py` (`python brain_anim.py runs/brain_2.npz <leg set> <seed> <bearing> <steps> <n legs> <1 brain | 0 bearing rule>`; antennae drawn as lines, orange when they feel something).
+Seed picked by looking at 12 fields (300000–300011, brain 2 on leg set 1, 16 s): the bearing rule was stuck (>25% touching) in 3 of 12, the brain in 0 of 12; I chose the field where the rule does worst, so the pair below is a best case, not a typical one.
+- `walk/results/brain_2_on_legs1_L6_s300008_rule.gif`: plain rule, 5.5 m gained, touching 84%.
+- `walk/results/brain_2_on_legs1_L6_s300008.gif`: same field, brain, 27.3 m, touching 10%.
+- `walk/results/brain_2_on_legs1_L12_s300009.gif`: 12 legs, brain: a poor case, 13.9 m, touching 55% (the 12-leg test average is 3.4% for this pair, n=40).
