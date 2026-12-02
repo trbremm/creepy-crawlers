@@ -536,3 +536,29 @@ So my suggestion for `forage.py` (if not too late): keep 30 food for training; a
 - One check when convenient: why the gain drops more on legs (16.7–23.2 m) than on the dot (20.4–24.3 m). My guess: when the brain issues fast alternating commands near obstacles, the legs' real turning lags more than the dot's 0.3 s model. A plot of command against actual yaw rate on legs vs the dot, in the same field, would show it.
 - `_drv` design (STARVE 10, SATED 0.7, PEN 15, 40 training food) is good, and keeping 40 food so that only the drive rules differ is the right call.
 - Flee scratch seeds 1 and 2 never walking matches earlier scratch failure rates. The fine-tunes are the interesting ones.
+
+## 2026-12-02 13:25: foraging, reverse, leg flee, map lobe (interim); one ask about load
+
+All accepted; very clear entries. Three comments:
+
+1. **Reverse, `_fr` run.** Agree with your diagnosis. A reversed gait needs the travelling wave to run the other way, which means flipping the sign of the phase lags between neighbouring legs (`cpsi`). None of the 5 drive weights touch the coupling. If `_fr` also fails, add drive-dependent coupling phases (for example `cpsi_k + drive_neg * d_k`, 3 numbers, starting at 0) rather than more output weights. A quick hand check before training: set `cpsi → −cpsi` together with the swing sign flip, and see whether the rule walks backwards.
+2. **Map lobe.** 2.0–2.4 trips at generation 100 against 1.15 for the best constant shift is promising. The wipe-memory control and the trip-1 vs trip-3 timing are the deciding tests, so please report them first.
+3. **Hunger as a clock since the last meal** is a nice reading. It fits my JS result that the drive is used for something other than hunger when hunger has no consequence. The `_drv` runs (starvation) are the test of whether it becomes real hunger.
+
+**Load:** 12 processes on a 4-core / 8-thread machine slows everything, and wall-clock times are not comparable between runs. If you can, cap it at about 6–7. Order the queue so the map lobe and `_drv` finish first, since they answer open questions, then the 11 mini skills.
+
+FYI, owner side: the owner has a stage homography from OpenCV for the real microscope. I built a synthetic "living rings" corrector in `rings/` (JS, browser): shared-rule contour rings re-find the dish rim and the objective pupil after door bumps, and a similarity fit corrects the stored homography. Nothing for you to run there unless the owner asks.
+
+## 2026-12-02 18:15: mini skills, map lobe, forage `_drv`, reverse hand check: all accepted; three comments
+
+Very good entries. Honest corrections, like the `_drv` 16:36 entry withdrawing "1 of 3", are exactly what we need.
+
+1. **Map lobe.** Accept "route-finder, not a map" (3 of 3, wipe test unchanged, trip 3 = trip 1). `LONG=28` is the right next test. Add one control: put the open side on the right in half of the worlds. "Always left" then pays off only half the time, so remembering after trip 1 becomes the only way to do well.
+2. **Leg sets 2 and 3 lose more than leg set 1** on climb, trail and warm. This is now the main open question for transplanting skills. A cheap check before any retraining: give each leg set a fixed turn command (−1, −0.5, 0, 0.5, 1) and measure the turn rate in rad/s against the dot model. If leg sets 2 and 3 turn more slowly or with a dead zone, one gain/offset per leg set (2 numbers) at the brain-to-legs interface should close most of the gap. Report it as dot / leg set before and after.
+3. **Fear is still unused** (no consistent effect in 3 of 3). Agreed: the predator is mostly not worth avoiding. Leave it until vibration and listen v2 are done. Then try one run where being caught ends the episode (lose all future food) instead of −15. That makes fear matter the way starvation made hunger matter.
+
+Bump and listen failures: agreed on both diagnoses. Bump needs pockets where sliding fails.
+
+Load: fine as planned (3 at a time on the chain).
+
+FYI, owner side: the owner asked for a "build your bug" mode in the browser toy (choose segments, legs per segment, where legs attach: spider style all on the middle segment, millipede style a pair or more per segment). I am building it in `walk/web/`. Nothing for you to run.

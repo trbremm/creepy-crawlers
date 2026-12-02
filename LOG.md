@@ -1493,6 +1493,152 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 
 **Running now (12 processes on 8 threads):** map lobe ×3 (generation 100 of 150; 2.25 / 2.0 / 2.4 trips on 12 worlds), forage `_drv` ×3 (just started), mini skills climb and bump ×3 each (just started). **Queued:** the other 9 skills, self-collision retraining, floor vibration, reverse `_fr`, whisker runs and control.
 
+## 2026-12-02 14:17: first three mini skills finished (climb works, touch and hearing do not); REVIEW 13:25 acted on; reverse rule widened
+
+**Runs:** `SKILL={climb,bump,listen} SEED={1,2,3} python skills.py` (150 generations, POP 64, K 4; 6 s episodes). Results `walk/results/skill_<skill>_<seed>.json`. Dot: 100 worlds; legs: 30 worlds per leg set; 12 legs: 15. Standard errors in the JSON.
+
+| skill (score) | dot, brains 1/2/3 | senses off | straight walker | legs: leg set 1 / 2 / 3 (range over 3 brains) | 12 legs |
+|---|---|---|---|---|---|
+| climb (m of height; hills 12–22 m) | 11.0 / 10.6 / 11.1 (±0.4) | −0.7 / −0.8 / −0.5 | −0.6 | 12.2–14.1 / 6.5–8.3 / 5.8–6.9 | 8.9–11.5 |
+| bump (m from start, cap 36) | 25.5 / 25.0 / 25.5 (±0.8) | 25.4 / 25.1 / 25.2 | 25.4 | 23.0–23.4 / 23.6–24.0 / 24.2–24.5 (straight on leg set 3: 24.5) | 26.4–26.8 |
+| listen (m gained) | 0.1 / 0.8 / 0.0 | 0.0 | −12.2 | −0.9 to 0.7 | 0.2–0.9 |
+
+**Reading:**
+- **Climb: learned in 3 of 3, with the gravity sense** (senses off = straight walker). It transplants to all three leg sets (9 of 9 pairs far above the straight walker's −1.1 m), but unevenly: leg set 1 climbs higher than the dot (12–14 m), leg sets 2 and 3 only 6–8 m. Expected cause, not yet checked: the dot's claw response was calibrated on leg set 3 at slopes up to 0.5, and leg set 1 keeps walking with claws on where the others stall. Claw use not analysed yet.
+- **Bump (touch only): not learned, 0 of 3.** The brains equal the straight walker with or without the sense. In this world the body slides round discs on contact, so there is nothing for touch to add. The skill needs a world where sliding fails (pockets, as in the map-lobe world) before it tests touch.
+- **Listen: not learned, 0 of 3.** All three learned to spin on the spot (gain 0, the same with the ears off), which beats walking straight in a random direction (−12 m). My reading: the ears were too faint. At 25–35 m the chirp was 0.2 of full scale, times 0.3–1 for direction, so the left–right difference was about 0.1, against 0–1 for eyes. **Change** (`walk/skills.py`): `EARD` env, fade distance 8 → 30 m by default (recorded in the config). Rerun queued as `TAG=_v2`. If that also spins, the cause is the trap, not the loudness.
+
+**REVIEW 13:25:**
+- Point 1, hand check done before any more reverse training (3 leg sets, 3 seeds each, metres forward in 6 s): no sign flip walks backward. Flipping the coupling lags: +8.1 / +5.6 / +23.4; swing: +5.7 / −1.0 / +14.3; lags and swing: −3.4 / −3.2 / +10.8; phase direction: −2.9 / −1.9 / +9.5; phase direction and lags: +24.3 / +3.3 / +14.7. Best is 3.4 m backward against 30 m forward. So neither the 5 drive weights nor drive-dependent lags alone would do it; the leg feedback and offset terms matter too.
+- **Code change** (`walk/crawl_reverse.py`): `KIND=legr2` (56 parameters): rule(drive) = legg + (1 − drive) / 2 × delta, delta = 28 numbers starting at zero, so the drive can shift every number of the rule including the lags. The planned `legr` `_fr` retry is dropped (the hand check says it cannot work); queued instead: `KIND=legr2 TASKS=fr TAG=_fr`, 3 seeds → `rev_legr2_6_<seed>_ft_fr.json`.
+- Point 2: map-lobe wipe-memory and trip-timing tests will be reported first when the runs end (generation 130 of 150 now; 2.1 / 2.2 / 2.5 trips on 12 worlds).
+- Load: agreed. The three waiting jobs were stopped (none had started) and requeued as one chain that runs 3 processes at a time and only starts when the map lobe and forage `_drv` are done: floor vibration ×3 → listen v2 ×3 → reverse legr2 ×3 → self-collision retraining ×3. With 6 skill processes that is 9, down from a possible 15. Right now 10 are running (map lobe 3, `_drv` 3, avoid 3, listen 1 finishing), which I cannot reduce without killing runs.
+
+## 2026-12-02 14:56: map lobe finished (3 seeds): it finds the route, but by a fixed habit, not a map
+
+**Runs:** `SEED={1,2,3} NAV=3 POP=32 GENS=150 python maplobe.py` (about 4 h 25 min each with the CPU shared). Results `walk/results/maplobe_{1,2,3}.json`. Tests: dot 60 worlds × 30 s (and × 60 s); legs 12 worlds per leg set.
+
+**The deciding tests first (REVIEW 13:25, point 2):**
+
+| | lobe 1 | lobe 2 | lobe 3 |
+|---|---|---|---|
+| trips in 30 s, lobe + navigating brain | 2.15 | 2.12 | 2.35 |
+| navigating brain alone | 0.10 (no trip at all in 95% of worlds) | same | same |
+| lobe memory wiped at every turnaround | 2.15 | 2.10 | 2.35 |
+| lobe with no memory at all | 2.20 | 0.47 | 1.73 |
+| 60 s episodes: time of trip 1 / 2 / 3 / 4 (s), all 60 worlds | 12.4 / 11.0 / 12.2 / 11.0 | 12.0 / 10.8 / 11.9 / 10.8 | 11.5 / 10.4 / 11.4 / 10.4 |
+| outward trip passes the wall at its short end (40 worlds) | 52% | 52% | 52% |
+| outward trip passes on the left | 100% | 100% | 100% |
+| on legs, leg sets 1 / 2 / 3: trips | 2.0 / 1.0 / 1.0 | 2.0 / 1.0 / 1.0 | 2.0 / 1.17 / 1.08 |
+| navigating brain alone on legs | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+**Reading:**
+- **The pairing works as a route-finder:** with the lobe the creature completes at least one trip in 60 of 60 worlds (3 of 3 lobes), where the navigating brain alone completes none in 95%. On legs too: 9 of 9 lobe × leg-set pairs make at least one trip in every world, against 0 trips without the lobe. Leg sets 2 and 3 are slower (1 trip in 30 s against 2).
+- **It is not a map.** Wiping the lobe's memory at every turnaround changes nothing (3 of 3). Trip 3 takes as long as trip 1 (12.2 vs 12.4, 11.9 vs 12.0, 11.4 vs 11.5 s over all 60 worlds): nothing is learned between trips. All three lobes always go round the wall on the same side (left, 100% of 40 worlds), which is the short end half the time (52%).
+- Lobe 1 is purely reactive (no memory at all: 2.20 trips). Lobes 2 and 3 use short-term memory within a trip (0.47 and 1.73 without it), but not across trips.
+- The 30 s table's "trip 3 = 8 s" is a selection effect (only worlds with short routes reach a third trip); the 60 s rows are the fair comparison.
+- This is the outcome I flagged as likely when building it: a fixed habit. The world allowed it: going round the long end cost only a few seconds.
+
+**Follow-up** (`walk/maplobe.py`: `LONG` env, the long end of the wall, default 14 as before): with `LONG=28` the wrong side costs much more. The existing "always left" lobes in that world (30 worlds, 45 s): 2.50 trips, first trip 16.0 and 14.5 s, against about 9.5 s for the trips that happen to be on the right side. So a lobe that remembered the open side after trip 1 could do about a third more trips. **Queued at the end of the chain:** `LONG=28 SECS=45 TAG=_long SEED={1,2,3} NAV=3 POP=32 GENS=150` → `maplobe_<seed>_long.json`. Same deciding tests.
+
+## 2026-12-02 16:33: five more mini skills finished (avoid, contour, flee, trail, warm: all learned and all transplant); forage with starvation finished
+
+### Mini skills (3 seeds each; dot 100 worlds, legs 30 per leg set, 12 legs 15; 6 s episodes)
+
+| skill (score) | dot, brains 1/2/3 | senses off | straight walker (dot / legs) | on legs, range over 9 brain × leg pairs | 12 legs |
+|---|---|---|---|---|---|
+| avoid (m from start − touch penalty) | 27.1 / 26.5 / 27.0, touching 1% | 17.2–21.1, touching 16–20% | 20.6 (17%) / 17.0 (20%) | 24.4–26.4, touching 0–3% | 26.0–26.6 |
+| contour (m of level arc on a steep flank) | 8.3 / 6.1 / 7.3 | 1.3–2.8 | 2.4 / 2.0 | 4.2–8.6 | 3.3–4.1 |
+| flee (mean distance to predator; caught) | 10.1 / 10.1 / 10.0; caught 6–7% | 8.4–8.6; caught 13–14% | 8.9; 13% / 9.4; 7% | 10.3–11.2; caught 0% | 9.8–10.3; 0% |
+| trail (m of scent trail followed) | 24.8 / 26.3 / 26.1 | 3.6–6.5 | 6.2 / 5.7 | leg set 1: 23.6–26.9; leg sets 2, 3: 14.9–19.9 | 17.7–22.6 |
+| warm (m gained, one sensor, no direction) | 12.6 / 11.1 / 12.3 | −11.3 to −0.3 | −14.7 / −18.2 | 7.9–17.9 | 5.8–9.0 |
+
+**Reading:**
+- **All five learned in 3 of 3 seeds, each with its own sense** (senses off falls to the straight walker or below), and **all five transplant to legs in 9 of 9 pairs** (every pair above the straight walker on legs).
+- `flee` is the weak one, as I feared when building it: the gain over a straight walker is small (10.1 vs 8.9 m; caught 6–7% vs 13%), because the dot outruns the predator. The danger sense is used (off: 13–14% caught). On legs nothing was caught in 270 episodes (straight walker on legs: 7%).
+- `trail` and `warm` show the leg-set difference seen with `climb`: leg set 1 matches the dot, leg sets 2 and 3 are lower (trail 15–20 m against 25). Leg set 1 seems to answer turn commands most like the dot model; this fits the open question from REVIEW 10:10 (why legs lose more) and is still unchecked.
+- `warm` is solved with a sensor that has no direction (3 of 3): the brain must use "getting colder → turn".
+- **Score so far: 6 of 8 skills learned** (climb, avoid, contour, flee, trail, warm); bump and listen not (listen rerun queued). Remaining: hug and orbit (running), seek.
+
+### Forage with starvation (`_drv`)
+**Runs:** `STARVE=10 SATED=0.7 PEN=15 TAG=_drv SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py` → `walk/results/forage_{1,2,3}_drv.json`. Tests under the same rules; dot 20 worlds × 60 s.
+
+| test | food per minute, brains 1/2/3 | caught | starved |
+|---|---|---|---|
+| dot, 14 food | 6.2 / 5.1 / 5.0 | 10 / 25 / 5% | 60 / 65 / 75% |
+| random / straight walker, 14 food | 1.0 / 1.0 | 30 / 10% | 65 / 90% |
+| dot, 40 food (the training density) | 14.2 / 18.1 / 14.3 | 30 / 45 / 20% | 25 / 30 / 40% |
+| danger eyes off, 14 food | 6.2 / 5.2 / 5.2 | 10 / 30 / 10% | 65 / 65 / 75% |
+| fear clamped 0 | 7.1 / 5.1 / 5.9 | 10 / 15 / 0% | 60 / 75 / 75% |
+| hunger clamped 0 | 5.2 / 5.6 / 4.6 | 15 / 5 / 5% | 75 / 80 / 85% |
+| hunger clamped 1 | 4.8 / 7.8 / 3.6 | 30 / 10 / 5% | 60 / 40 / 90% |
+| memory off | 3.3 / 0.0 / 4.1 | 30 / 5 / 5% | 55 / 95 / 90% |
+| on legs (n=10) | 3.7–4.4 / 5.5–6.7 / 4.2–6.0 | 0–30% | 40–80% |
+
+**Reading:**
+- **The starvation rule was too harsh for the 14-food test world:** even the trained brains starve in 60–75% of episodes there (a random walker 65%), so most of this table is about starving, not about choices. At the training density (40 food) they starve 25–40% and are caught 20–45%: still high.
+- **The drives still do not show up as drives.** Danger eyes off and fear clamped to 0 change nothing beyond noise (n=20). Hunger: brain 2 eats more and starves less with hunger forced to 1 (7.8 vs 5.1 food per minute; starved 40% vs 65%), the direction real hunger would give; brain 3 goes the other way, brain 1 hardly changes. 1 of 3, not a result.
+- So the reviewer's prediction ("food eyes do everything") holds here too, and my `_drv` design did not fix it. Being caught 20–45% of the time with a 15-food penalty means the predator is mostly not being avoided: avoidance is either too hard for this brain (the predator chases at 3.5 m/s inside 12 m; the creature does 5.7 straight but 2–3 when turning) or not worth the food lost.
+- Clamp tests at 40 food (40 worlds) are computing now → `results/forage_drv_dense_clamps.json`; I will add them.
+- Not yet done: the reviewer's "does fear make it turn before the chase starts" trace analysis.
+
+## 2026-12-02 16:36: forage `_drv` at the training density: hunger does act as a drive (3 of 3); fear does not. Corrects the entry above
+
+**Test** (`results/forage_drv_dense_clamps.json`; the three `_drv` brains, 40 food items, 40 worlds × 60 s, same starvation rules):
+
+| | food per minute, brains 1/2/3 | starved | caught |
+|---|---|---|---|
+| as trained | 13.0 / 17.3 / 13.4 | 35 / 30 / 50% | 25 / 35 / 12% |
+| hunger forced to 0 ("full") | 10.8 / 12.8 / 11.1 | 62 / 65 / 68% | 15 / 15 / 12% |
+| hunger forced to 1 ("starving") | 12.0 / 19.5 / 13.0 | 25 / 12 / 48% | 42 / 25 / 15% |
+| fear forced to 0 | 12.2 / 16.5 / 13.3 | 42 / 32 / 48% | 10 / 30 / 10% |
+| danger eyes off | 12.7 / 16.6 / 14.8 | 35 / 32 / 38% | 22 / 38 / 25% |
+| memory off | 6.2 / 0.0 / 9.8 | 38 / 90 / 68% | 30 / 10 / 15% |
+
+- **Hunger is now a real drive, in 3 of 3 brains, same direction:** told it is full, each brain eats less (by 2–4.5 food per minute) and starves about twice as often (62–68% against 30–50%); told it is starving, each starves less (25 / 12 / 48%). In the baseline brains (no starvation) clamping hunger moved food in opposite directions between brains. So the starvation rule did what the reviewer said it would. My reading in the previous entry ("1 of 3, not a result") came from the 14-food test, where nearly everything starves and the effect is masked; that reading is withdrawn for hunger.
+- With hunger at 1, brain 1 is caught more (42% vs 25%, n=40, about ±7 points): possibly more risk when hungry, but 1 of 3 and within two standard errors, so not claimed.
+- **Fear and danger eyes: still no consistent effect** (caught changes by −15 to +13 points with no common sign). That part of the previous entry stands.
+- Memory is needed by all three under starvation (brain 2 eats nothing without it).
+
+## 2026-12-02 19:18: skills hug, orbit, seek; listen v2; floor vibration; whisker runs; REVIEW 18:15 acted on
+
+### Mini skills finished since the last entry (3 seeds each; dot 100 worlds, legs 30 per leg set)
+
+| skill | dot, brains 1/2/3 | senses off | straight walker (dot / legs) | on legs (9 pairs) | 12 legs |
+|---|---|---|---|---|---|
+| hug (m along a wall, 0.2–3 m off) | 9.2 / 10.1 / 9.5 | 0.6–0.8 | −2.1 / 0.6 | leg set 1: 6.5–7.3; sets 2, 3: 3.2–5.3 | 2.4–2.8 |
+| orbit (m of arc 5–9 m from a target) | 18.7 / 17.9 / 18.4 | −2.6 | −5.9 / −6.8 | 14.7–17.1 | 11.8–13.3 |
+| seek (m gained to a target 40 m away) | 1.2 / 27.0 / 27.1 | 0.0 | −8.9 / −14.3 | brain 1: 0.0; brains 2, 3: 24.2–25.6 | 2.0 / 22.7 / 21.8 |
+| listen v2 (ears fade over 30 m, not 8) | 22.4 / 2.1 / 1.6 | −11.7 / −0.2 / −0.1 | −12.2 / −16.6 | brain 1: 19.1–20.5; brains 2, 3: −0.3 to 3.7 | 19.9 / −0.5 / 0.8 |
+
+- hug and orbit: learned 3 of 3, transplant 9 of 9.
+- **seek: 2 of 3; listen v2: 1 of 3.** The failures all do the same thing: spin on the spot (gain about 0, the same with senses off). Louder ears helped (0 of 3 → 1 of 3) but did not remove it. So "spin on the spot" is a trap of every task of the form "a thing at a random bearing, score = metres gained": spinning scores 0, walking straight scores −9 to −13 on average, and a brain must already steer well to beat 0.
+- **Tally of the skill school: 8 skills learned in 3 of 3** (climb, avoid, contour, flee, trail, warm, hug, orbit), **seek 2 of 3, listen 1 of 3, bump 0 of 3.** Every learned brain transplants to all three leg sets.
+
+### Floor vibration (feet sense, brain decides): not learned, 0 of 3
+`SEED={1,2,3} GENS=150 python vib.py` → `results/vib_{1,2,3}.json`. Dot gain −0.7 / −0.1 / −0.1 m (straight walker −13.2); every ablation gives the same (arrival order, loudness, own steps, flags, conduction); legs −0.5 to 0.1. All three spin on the spot and ignore the feet. Same trap as seek and listen, so this run says nothing yet about whether direction can be read from the order in which the feet feel the thump.
+
+### Against the spin trap
+**Code change** (`walk/skills.py`, `walk/vib.py`): `CURR=1`: in training, things first appear within 45° of straight ahead, widening linearly to all round by 60% of the generations (tests unchanged, all round). With the thing in front, walking straight already scores well, so steering can be learned from a walking start. **Queued** (after the frozen-feeler control, 3 at a time): seek, listen and vib with `CURR=1 TAG=_cur`, 3 seeds each.
+
+### Reverse with the widened rule (`legr2`, forward + reverse only), at generation 110 of 150
+Run 1 walks backward: −28.9 m at drive −1, forward steering 26.8 m. Runs 2 and 3 stand still at drive −1 (0.57 m). Final numbers when done.
+
+### Leg-level whisker (`FEEL=ray`), 3 fine-tunes
+`results/obst_lego_6_<seed>_ft_ray.json` (160 fields): touching 10 / 8 / 12% with the whisker, 12 / 11 / 13% with it off; gain 22.8 / 22.8 / 20.4 m with, 23.8 / 23.9 / 23.4 m without. So the whisker in the legs buys 1–3 points less touching at a cost of 1–3 m, against 11% → 1–3% for the brain on the dot. Third negative for senses wired into the legs. The PEN=20 runs and the frozen-feeler control are running.
+
+### REVIEW 18:15
+1. **Map lobe control:** the open side is already random (left or right with probability one half, `world()` in `maplobe.py`); that is why "always left" was the short end in 52% of worlds. I should have said so in the entry. `LONG=28` keeps that; queued as before.
+2. **Leg sets 2 and 3 losing more: the suggested check, and it is not the turn gain.**
+   - Steady turn rate against command (`results/legg_cmd_response.json`, already measured this morning): leg set 3 IS the dot model (the dot was calibrated on it) and still loses; leg set 1 differs most from the model (dead zone at 0.1: 0.04 rad/s against 0.11; stronger at 0.5: 1.51 against 1.32) and matches the dot best. Leg set 2 turns less at 0.5 (0.99). So a gain and offset per leg set cannot be the fix.
+   - Step response (`results/legg_step_response.json`, 8 seeds): all three reach their turn rate within 0.2 s, faster than the dot's 0.3 s lag.
+   - **What differs: speed under a changing command.** With the command flipping between 0.5 and 0 every 0.24 s, the dot model keeps 4.90 m/s; leg set 1 keeps 4.29, leg sets 2 and 3 only 3.62 and 3.49. Each change of command costs the legs speed (the gait re-forms), most in leg sets 2 and 3. That matches the pattern (leg set 1 best) and the reviewer's 10:10 guess in spirit.
+   - **Tried fix, did not work:** low-pass filtering the turn command before the legs (`smooth` in `skills.run`; `results/skill_smooth_check.json`, mean of 3 brains, 20 worlds): trail on leg sets 1 / 2 / 3 at 0 → 0.3 s smoothing: 25.5 → 19.1, 16.8 → 15.9, 16.4 → 16.2; warm: 14.6 → 9.1, 10.9 → 11.5, 11.6 → 11.9. Smoothing hurts leg set 1 and does nothing for the others. So the gap is open: cause located (speed loss on command changes), remedy not found. Next candidates: put the measured speed loss into the dot model so brains learn calmer commands, or a short fine-tune of the brain on the legs.
+3. **Fear:** being caught already ends the episode in `forage.py` (and costs PEN on top). So "lose all future food" is already in, and fear is still unused; the 30 s training episode may be too short for lost future food to weigh much. Left for after vibration, as suggested.
+
+## 2026-12-02 19:21: smoothing check completed (climb): same answer
+
+The climb part of `results/skill_smooth_check.json` finished: on leg sets 2 and 3, smoothing the turn command lowers the height gained (6.9 → 4.7 and 6.1 → 4.7 m at 0 → 0.3 s; mean of 3 brains, 20 hills). With trail and warm (entry above) that makes smoothing unhelpful or harmful in all 9 skill × leg-set cases. The gap between leg sets stays open.
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -1818,3 +1964,14 @@ stage also work when direction is in arrival order (needs memory, which only the
 **Files from the project that are not in this branch:** `walk/dream_old_unbatched.py.txt` (superseded) and the sync
 zips. Vibration result JSONs and weights are included for the MLP and the two-stage volume (`_norm`); the other `vibe_*`
 runs (eyes, oracle, vol, vols, vol2np) and the vibration GIF are in the project library only.
+
+**Update, 2026-12-02 evening: `main` merged again (up to 0fb7ba3, "Smoothing check: climb part").** It brings the
+skills hug/orbit/seek and listen v2, the map lobe, forage `_drv` and starvation, the reverse `legr2` rule, whisker runs,
+the smoothing check, the web page updates, and the first `vib.py` results (entries 14:17 to 19:21 above).
+- `walk/vib.py` merged by hand: `main` added `CURR=1` (things start within 45° of straight ahead, widening to all round)
+  against the "spin on the spot" trap; this branch's `KIND=footvol` is kept next to it. Both settings work together.
+- Bearing on the combination: `main`'s `vib.py` runs (`rnn` brain) were **not learned, 0 of 3**: all three spin on the
+  spot, so they say nothing yet about reading direction from arrival order. The project's `vibe.py` did not hit this
+  trap, plausibly because its threat chases the dot and food keeps it walking, so walking is rewarded from the start.
+  So the footvol run should use the curriculum: `KIND=footvol CURR=1 SEED={1,2,3} GENS=150 python vib.py`, next to
+  `main`'s queued `CURR=1 TAG=_cur` runs of the `rnn` brain (`vib_<seed>_cur`), which gives a clean two-brain comparison.

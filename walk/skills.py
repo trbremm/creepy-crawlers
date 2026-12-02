@@ -44,6 +44,7 @@ DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 22
 CLAWC, CLAWF, CLAWK = np.array([0, 0.5, 1.0]), np.array([1.0, 0.68, 0.05]), np.array([3.4, 1.05, 0.45])
 EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
 SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail', 'bump', 'listen', 'warm', 'climb', 'contour')
+EARD = float(E('EARD', '30'))   # distance over which a chirp fades to half. The first listen runs used 8 (too faint at 25-35 m: 3 of 3 learned to spin on the spot)
 PATCH, EARS = np.deg2rad([60.0, 0.0, -60.0]), np.deg2rad([90.0, -90.0])
 
 
@@ -92,10 +93,10 @@ def grad(hill, pos):
     d = pos - hill[:2]; return -d / hill[3] ** 2 * hill[2] * np.exp(-(d ** 2).sum() / (2 * hill[3] ** 2))
 
 
-def make_world(skill, rng, th0):
+def make_world(skill, rng, th0, cone=np.pi):
     """Things in the world, placed relative to the creature's starting heading th0."""
     w = dict(skill=skill, T=None, X=None, obs=np.zeros((0, 3)), pts=None, swept=0.0, band=0.0, n=0, dsum=0.0, prog=0, caught=False, prev=None, ant=True, S=None, Wm=None, touch=np.zeros(3), ear=np.zeros(2), wslow=None, D0=0.0, phase=float(rng.uniform(0, 0.6)), hill=None, h0=0.0)
-    a = th0 + rng.uniform(-np.pi, np.pi); u = np.array([np.cos(a), np.sin(a)])
+    a = th0 + rng.uniform(-cone, cone); u = np.array([np.cos(a), np.sin(a)])
     if skill == 'seek': w['T'] = 40.0 * u
     elif skill == 'avoid': w['obs'] = co.field(rng, np.array([1e6, 1e6]), 45)
     elif skill == 'flee': w['X'] = rng.uniform(8, 14) * u
@@ -135,7 +136,7 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
         d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
-        a = on / (1 + np.hypot(*d) / 8.0) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
+        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
     if s == 'flee':
         e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
         if d < 1.5: w['caught'] = True; return True
@@ -169,18 +170,20 @@ def score(w, pos, steps):
     return 0.5 * w['prog']
 
 
-def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False):
+def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False, smooth=0.0, cone=np.pi):
+    """smooth (s): on legs, the turn command is low-pass filtered with this time constant before it reaches the leg rule (LOG 2026-12-02 19:20)."""
     rng = np.random.default_rng(int(seed) + 13); th0 = 0.0
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
-    w = make_world(skill, rng, th0); pos, th, c, tr = np.zeros(2), th0, 0.0, []
+    w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []
     for t in range(steps):
         x = sense(w, pos, th) if senses else np.zeros(NI); u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos)
         if body == 'dot':
             c += (u - c) * DT / TAU; ac = abs(c); f = np.interp(cl, CLAWC, CLAWF); th += np.sign(c) * np.interp(ac, CMD, YAW) * f * DT
             pos = pos + (np.interp(ac, CMD, SPD) * f * np.array([np.cos(th), np.sin(th)]) - np.interp(cl, CLAWC, CLAWK) * g) * DT
         else:
-            env.pull = -crawl.GRAV * g; env.claw = np.full(env.n, cl); leg, bd, info = env.step(ctrl.act(leg, bd, u)); pos, th = env.pos, env.th
+            c = c + (u - c) * DT / smooth if smooth else u
+            env.pull = -crawl.GRAV * g; env.claw = np.full(env.n, cl); leg, bd, info = env.step(ctrl.act(leg, bd, c)); pos, th = env.pos, env.th
         pos, hit, cdir = push(pos, w['obs'])
         if body == 'legs': env.pos = pos
         end = update(w, pos, hit, th, cdir)
@@ -200,7 +203,8 @@ def main():
     skill, seed, gens, pop, K, H, steps, tag = E('SKILL', 'seek'), int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '6')), int(E('STEPS', '300')), E('TAG', '')
     sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 1300 + 17 * SKILLS.index(skill)); theta = brain.init(rng); n = brain.n; name = f'skill_{skill}_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
@@ -208,7 +212,7 @@ def main():
             print(f"gen {gen:4d}  {skill}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  caught {s['caught']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps)['score'] for j in range(K)]) for th in cand])
+        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen))['score'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)

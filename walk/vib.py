@@ -89,8 +89,8 @@ def ring(S, phase, t, P, order=True, loud=True, centre=None):
     return on / (1 + (d if loud else dc) / 5.0)
 
 
-def run(brain, theta, seed, body='dot', legs=None, n_legs=6, steps=300, policy='brain', order=True, loud=True, own=OWN, flags=True, cond=COND, record=False):
-    rng = np.random.default_rng(int(seed) + 31); a = rng.uniform(-np.pi, np.pi); D0 = rng.uniform(25, 35); S = D0 * np.array([np.cos(a), np.sin(a)]); phase = rng.uniform(0, PERIOD)
+def run(brain, theta, seed, body='dot', legs=None, n_legs=6, steps=300, policy='brain', order=True, loud=True, own=OWN, flags=True, cond=COND, record=False, cone=np.pi):
+    rng = np.random.default_rng(int(seed) + 31); a = rng.uniform(-cone, cone); D0 = rng.uniform(25, 35); S = D0 * np.array([np.cos(a), np.sin(a)]); phase = rng.uniform(0, PERIOD)
     freq, duty, ph0 = rng.uniform(4, 7), rng.uniform(0.3, 0.8), rng.uniform(0, 1)
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env)
@@ -122,14 +122,15 @@ def main():
     kind = E('KIND', 'rnn'); sigma, lr = 0.1, 0.05; brain = make(kind, H); rng = np.random.default_rng(seed + 1900); theta = brain.init(rng); n = brain.n
     name = f'vib_{seed}{tag}' if kind == 'rnn' else f'vib_{kind}_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(kind=kind, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
+    cfg = dict(kind=kind, curr=int(E('CURR', '0')), seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
+    CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
             s = test(brain, theta, seeds=range(100_000, 100_030), steps=steps); hist.append(dict(gen=gen, **s)); print(f"gen {gen:4d}  dot: gain {s['gain']:6.2f} m  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(brain, th, gseed + j, steps=steps)['gain'] for j in range(K)]) for th in cand])
+        F = np.array([np.mean([run(brain, th, gseed + j, steps=steps, cone=cone_of(gen))['gain'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)

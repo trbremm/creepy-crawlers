@@ -88,7 +88,7 @@ class Milli extends Crawler {
     const vf = Math.max(0, this.vlast || 0), q2 = this.q.slice();
     let tq = -steer * this.QMAX; const tot = this.q.reduce((a, x) => a + x, 0);
     if (tq * tot > 0 && Math.abs(tot) > this.QTOT) tq = 0;       // anti-coil: no more bending once the body already curls by QTOT
-    q2[0] = clip(this.q[0] + clip(tq * this.HEAD - this.q[0], -this.QV * C.DT, this.QV * C.DT), -this.QMAX * this.HEAD, this.QMAX * this.HEAD);   // the head joint can bend further than the body
+    if (this.q.length) q2[0] = clip(this.q[0] + clip(tq * this.HEAD - this.q[0], -this.QV * C.DT, this.QV * C.DT), -this.QMAX * this.HEAD, this.QMAX * this.HEAD);   // the head joint can bend further than the body
     const r = Math.min(1, vf * C.DT / this.SP);
     for (let k = 1; k < this.q.length; k++) q2[k] = clip(this.q[k] + r * (this.q[k - 1] - this.q[k]), -this.QMAX, this.QMAX);
     const p = this.feet(), p2 = this.feetAt(q2, a2), w = this.grip();
@@ -107,7 +107,7 @@ class Milli extends Crawler {
     }
     A[2][0] = A[0][2]; A[2][1] = A[1][2];
     const B = belly ? C.BELLY * n / 6 : 0;          // belly drag acts at the body's middle
-    A[0][0] += 1e-6 + B; A[1][1] += 1e-6 + B; A[0][2] += B * -cy; A[2][0] += B * -cy; A[1][2] += B * cx; A[2][1] += B * cx; A[2][2] += 1e-6 + B * (cx * cx + cy * cy + this.P * this.SP * this.SP / 12);
+    A[0][0] += 1e-6 + B; A[1][1] += 1e-6 + B; A[0][2] += B * -cy; A[2][0] += B * -cy; A[1][2] += B * cx; A[2][1] += B * cx; A[2][2] += 1e-6 + B * (cx * cx + cy * cy + (this.IZ ?? this.P * this.SP * this.SP / 12));
     const v = solve3(A, b), cs = Math.cos(this.th), sn = Math.sin(this.th);
     this.pos = [this.pos[0] + C.DT * (cs * v[0] - sn * v[1]), this.pos[1] + C.DT * (sn * v[0] + cs * v[1])];
     this.th += C.DT * v[2]; this.a = a2; this.h = h2; this.q = q2; this.t++; this.belly = belly; this.vlast = v[0];
@@ -120,6 +120,41 @@ class Milli extends Crawler {
     return out;
   }
   world(pt) { const cs = Math.cos(this.th), sn = Math.sin(this.th); return [this.pos[0] + cs * pt[0] - sn * pt[1], this.pos[1] + sn * pt[0] + cs * pt[1]]; }
+}
+
+
+// Build-your-bug body (NEW, browser only, not trained): a chain of segments, each carrying 0-4 leg pairs. Legs are numbered pair
+// by pair from head to tail, so the shared leg rule's neighbours (partner across, pair ahead, pair behind) still make sense
+// whether the pairs sit on one segment (spider, insect thorax) or one or two per segment (centipede, millipede).
+// When several pairs share a segment, their resting angles fan out (front legs reach forward, rear legs back), as on a spider.
+// Joints exist only BETWEEN segments; with "bendy body" on they follow the leader as in Milli. Physics as in Milli.
+const SEGROLE = { head: [0.55, 0.5], legs: [0.34, 0.62], plain: [0.75, 0.7] };   // [length, width] base sizes
+function bugPlan(spec) {
+  const segs = spec.map((m, k) => { const L = m > 0 ? SEGROLE.legs[0] + 0.32 * m : (k === 0 ? SEGROLE.head[0] : SEGROLE.plain[0]);
+    const Wd = m > 0 ? SEGROLE.legs[1] + 0.05 * m : (k === 0 ? SEGROLE.head[1] : SEGROLE.plain[1] + (k === spec.length - 1 && spec.length <= 3 ? 0.35 : 0)); return { m, L, W: Wd }; });
+  const legSeg = [], legX = [], splay = [];
+  segs.forEach((g, k) => { for (let j = 0; j < g.m; j++) { const x = g.m === 1 ? 0 : g.L * 0.32 * (1 - 2 * j / (g.m - 1)), sp = g.m === 1 ? 0 : 0.45 * Math.min(1, (g.m - 1) / 3) * 2 * (0.5 - j / (g.m - 1));
+    for (let s = 0; s < 2; s++) { legSeg.push(k); legX.push(x); splay.push(sp); } } });
+  return { segs, legSeg, legX, splay };
+}
+class Bug extends Milli {
+  constructor(spec, width = 0.6) {
+    const plan = bugPlan(spec), n = plan.legSeg.length; super(Math.max(2, n), width);
+    this.spec = spec.slice(); Object.assign(this, plan); this.P = plan.segs.length; this.q = new Array(this.P - 1).fill(0);
+    const tot = plan.segs.reduce((a, g) => a + g.L, 0); this.SP = tot / this.P; this.len = tot; this.IZ = tot * tot / 12;
+  }
+  shape(q) {                       // segment centres and headings in the head frame
+    const g = this.segs, c = [[0, 0]], psi = [0];
+    for (let k = 1; k < g.length; k++) { const p = psi[k - 1] + q[k - 1], a = g[k - 1].L / 2, b = g[k].L / 2;
+      c.push([c[k - 1][0] - a * Math.cos(psi[k - 1]) - b * Math.cos(p), c[k - 1][1] - a * Math.sin(psi[k - 1]) - b * Math.sin(p)]); psi.push(p); }
+    return [c, psi];
+  }
+  feetAt(q, a) {
+    const [c, psi] = this.shape(q);
+    return a.map((ai, i) => { const k = this.legSeg[i], s = this.side[i], sp = this.splay[i], lx = this.legX[i] + C.LEG * Math.sin(ai + sp), ly = s * (this.segs[k].W / 2 + C.LEG * Math.cos(ai + sp)), cs = Math.cos(psi[k]), sn = Math.sin(psi[k]);
+      return [c[k][0] + cs * lx - sn * ly, c[k][1] + sn * lx + cs * ly]; });
+  }
+  hips() { const [c, psi] = this.shape(this.q); return this.side.map((s, i) => { const k = this.legSeg[i], lx = this.legX[i], ly = s * this.segs[k].W / 2, cs = Math.cos(psi[k]), sn = Math.sin(psi[k]); return [c[k][0] + cs * lx - sn * ly, c[k][1] + sn * lx + cs * ly]; }); }
 }
 
 // Steering brain trained on a dot body (laptop, walk/brain.py): 2 target eyes + 3 antennae -> 6 tanh -> 1 turn command.
@@ -148,6 +183,22 @@ function pushOut(pos, obs) {
   return [pos, false];
 }
 
+
+// Mini-skill brains (laptop, walk/skills.py): 22 senses -> 6 tanh -> turn command (and a claw command, unused here).
+// Senses: target eyes 2 + nearness, danger eyes 2 + nearness, 5 antennae (70/25/0/-25/-70 deg, 6 m), smell 2, touch 3, ears 2, warmth 2, gravity 2.
+const SKA = [70, 25, 0, -25, -70].map(d => d * Math.PI / 180);
+function skillSenses(pos, th, T, X, obs, touch) {
+  const x = new Array(22).fill(0), look = (P, o) => { const b = Math.atan2(P[1] - pos[1], P[0] - pos[0]) - th; x[o] = (1 + Math.cos(b - BR.EYES[0])) / 2; x[o + 1] = (1 + Math.cos(b - BR.EYES[1])) / 2; x[o + 2] = clip(1 - Math.hypot(P[0] - pos[0], P[1] - pos[1]) / 20, 0, 1); };
+  if (T) look(T, 0); if (X) look(X, 3);
+  for (let k = 0; k < 5; k++) { const ux = Math.cos(th + SKA[k]), uy = Math.sin(th + SKA[k]); let best = Infinity;
+    for (const o of obs) { const wx = o[0] - pos[0], wy = o[1] - pos[1], rr = o[2] + 0.8 * BR.RB, pr = wx * ux + wy * uy, disc = rr * rr - (wx * wx + wy * wy) + pr * pr;
+      if (disc >= 0) { const sq = Math.sqrt(disc); if (pr + sq > 0) best = Math.min(best, Math.max(pr - sq, 0)); } }
+    x[6 + k] = clip(1 - best / 6, 0, 1); }
+  if (touch) { x[13] = touch[0]; x[14] = touch[1]; x[15] = touch[2]; }
+  return x;
+}
+function skillAct(t, x) { const H = 6, NI = 22, i = H * NI, h = []; for (let j = 0; j < H; j++) { let s = t[i + j]; for (let k = 0; k < NI; k++) s += t[j * NI + k] * x[k]; h.push(Math.tanh(s)); }
+  let o = t[i + 3 * H]; for (let j = 0; j < H; j++) o += t[i + H + j] * h[j]; return Math.tanh(o); }
 class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32), 'legg' (28, steering), 'legf' (38, steering + threat)
   constructor(theta, kind, opt = {}) { this.th = theta; this.kind = kind; this.gAt = opt.gAt ?? (kind === 'legg' || kind === 'legf' ? 26 : null); this.qAt = opt.qAt ?? (kind === 'legf' ? 28 : null); }
   reset(env, phi0) {
@@ -254,6 +305,6 @@ class SegRule {                                  // 20 numbers; optional 6 more 
   }
 }
 
-root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
+root.Sim = { C, K, Crawler, Milli, Bug, bugPlan, skillSenses, skillAct, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
 if (typeof module !== 'undefined') module.exports = root.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -10,7 +10,10 @@ Training: every candidate does 4 episodes per generation: 2 forward with a targe
 1 stop (score = - metres of path walked). The three tasks' ranks are averaged, so no task dominates by its units.
 TASKS (default 'frs') picks which of forward / reverse / stop are trained: 'fr' = no stop task (follow-up, LOG 2026-12-02 13:10:
 with all three, 3 of 3 runs learned to stand still for reverse as well).
-Env: SEED, INIT, TASKS, GENS (150), POP (64), LEGS (6), STEPS (300), TAG. Outputs runs/rev_legr_<legs>_<seed><tag>.npz, results/rev_....json.
+KIND=legr2 (56 parameters; LOG 2026-12-02 14:20): the drive shifts EVERY number of the rule, including the phase lags between
+neighbouring legs: rule(drive) = legg + (1 - drive) / 2 * delta, delta = 28 numbers starting at zero. (Hand checks showed that no
+simple sign flip of swing, phase direction or coupling lags makes a trained rule walk backward.)
+Env: KIND (legr), SEED, INIT, TASKS, GENS (150), POP (64), LEGS (6), STEPS (300), TAG. Outputs runs/rev_legr_<legs>_<seed><tag>.npz, results/rev_....json.
 Tests: forward steering (8 bearings), reverse, stop, half drive (0.5 and -0.5, never trained), steering while reversing
 (turn command +-0.5, never trained), and 8 and 12 legs."""
 import os, sys, json, time
@@ -39,6 +42,22 @@ class LegRev(LegGain):
         return np.tanh(osc + rest + e * self.Wd)
 
 
+class LegRev2(LegGain):
+    def __init__(self, n_legs=None): super().__init__(); self.n = 56
+
+    def init(self, rng): return np.concatenate([super().init(rng), np.zeros(28)])
+
+    def reset(self, theta, rng, env): super().reset(theta[:28], rng, env); self.th = theta; self.cw0 = None
+
+    def act(self, leg, body, cmd=0.0, drive=1.0):
+        t = self.th[:28] + (1 - drive) / 2 * self.th[28:]
+        self.w0 = 2 * np.pi * 1.5 * np.exp(t[0]); self.Fp = t[1:6]; self.cw = t[6:9]; self.cpsi = t[9:12]; self.W = t[12:26].reshape(2, 7); self.G = t[26:28]
+        return super().act(leg, body, cmd)
+
+
+KIND = E('KIND', 'legr'); Rule = LegRev2 if KIND == 'legr2' else LegRev
+
+
 def rollout(ctrl, theta, seed, drive=1.0, bearing=None, cmd=0.0, n_legs=6, steps=300, D=40.0, record=False):
     """bearing given -> steer to a target at that bearing (turn command = its bearing / 90 degrees); otherwise a fixed turn command.
     Returns gain (m towards the target), fwd (m moved along the body's own axis, negative = backward), side (m of sideways motion,
@@ -55,7 +74,7 @@ def rollout(ctrl, theta, seed, drive=1.0, bearing=None, cmd=0.0, n_legs=6, steps
 
 
 def test(theta, L=6, steps=300, n=10):
-    c = LegRev(); S = range(200_000, 200_000 + n); mean = lambda r, k: float(np.mean([q[k] for q in r])); o = {}
+    c = Rule(); S = range(200_000, 200_000 + n); mean = lambda r, k: float(np.mean([q[k] for q in r])); o = {}
     o['forward_steer_gain'] = mean([rollout(c, theta, s * 10 + j, 1.0, np.deg2rad(b), n_legs=L, steps=steps) for j, b in enumerate(BEAR) for s in S], 'gain')
     for name, d in (('forward', 1.0), ('half_forward', 0.5), ('stop', 0.0), ('half_reverse', -0.5), ('reverse', -1.0)):
         r = [rollout(c, theta, s, d, n_legs=L, steps=steps) for s in S]; o[name] = dict(fwd=mean(r, 'fwd'), side=mean(r, 'side'), path=mean(r, 'path'), turn=mean(r, 'turn'))
@@ -67,11 +86,11 @@ def test(theta, L=6, steps=300, n=10):
 def main():
     seed, init, gens, pop = int(E('SEED', '1')), E('INIT', ''), int(E('GENS', '150')), int(E('POP', '64'))
     L, steps, tag, sigma, lr = int(E('LEGS', '6')), int(E('STEPS', '300')), E('TAG', ''), 0.1, 0.05
-    ctrl = LegRev(); rng = np.random.default_rng(seed + 1500); theta = ctrl.init(rng); n = ctrl.n
-    if init: theta = np.concatenate([np.load(f'{HERE}/{init}', allow_pickle=True)['theta'][:28], np.zeros(5)])
-    name = f"rev_legr_{L}_{seed}{'_ft' if init else ''}{tag}"
+    ctrl = Rule(); rng = np.random.default_rng(seed + 1500); theta = ctrl.init(rng); n = ctrl.n
+    if init: theta = np.concatenate([np.load(f'{HERE}/{init}', allow_pickle=True)['theta'][:28], np.zeros(n - 28)])
+    name = f"rev_{KIND}_{L}_{seed}{'_ft' if init else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(tasks=TASKS, selfcol=crawl.SELFCOL, seed=seed, init=init, gens=gens, pop=pop, legs=L, steps=steps, sigma=sigma, lr=lr, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(kind=KIND, tasks=TASKS, selfcol=crawl.SELFCOL, seed=seed, init=init, gens=gens, pop=pop, legs=L, steps=steps, sigma=sigma, lr=lr, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time(); start = test(theta, L, steps, n=3)
     rank = lambda F: (np.argsort(np.argsort(F)) / (pop - 1) - 0.5)
     for gen in range(gens + 1):
@@ -87,7 +106,7 @@ def main():
         rk = sum(rank(F_) for k_, F_ in (('f', Ff), ('r', Fr), ('s', Fs)) if k_ in TASKS) / len(TASKS)
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
-    np.savez(f'{HERE}/runs/{name}.npz', theta=theta, kind='legr', legs=L)
+    np.savez(f'{HERE}/runs/{name}.npz', theta=theta, kind=KIND, legs=L)
     out = dict(start=start, legs_6=test(theta, L, steps), legs_8=test(theta, 8, steps, n=5), legs_12=test(theta, 12, steps, n=5), drive_params=theta[28:].tolist())
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     t = out['legs_6']; print(f"--- {name}: forward steering {t['forward_steer_gain']:.1f} m (start {start['forward_steer_gain']:.1f}); forward {t['forward']['fwd']:.1f} m, half {t['half_forward']['fwd']:.1f}, stop path {t['stop']['path']:.2f}, "

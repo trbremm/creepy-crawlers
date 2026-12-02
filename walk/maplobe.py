@@ -25,10 +25,12 @@ import crawl, brain as B
 from crawl_target import LegGain, wrap
 E = os.environ.get
 DT, NI, DG, REACH, PENT = crawl.DT, 11, 30.0, 2.5, 0.3
+LONG = float(E('LONG', '14'))   # the long end of the wall is LONG to LONG + 4 m from the middle. 14 in the first runs: all 3 lobes learned 'always go left', no memory needed.
+                                # LONG=28 makes the wrong side cost about 60 m of extra path per trip, so remembering which side is open should pay.
 
 
 def world(rng):
-    a = rng.uniform(-np.pi, np.pi); u = np.array([np.cos(a), np.sin(a)]); l = np.array([-u[1], u[0]]); xw = rng.uniform(15, 19); short, long_ = rng.uniform(5, 8), rng.uniform(14, 18)
+    a = rng.uniform(-np.pi, np.pi); u = np.array([np.cos(a), np.sin(a)]); l = np.array([-u[1], u[0]]); xw = rng.uniform(15, 19); short, long_ = rng.uniform(5, 8), rng.uniform(LONG, LONG + 4)
     lo, hi = (-long_, short) if rng.uniform() < 0.5 else (-short, long_); P = [(xw, y) for y in np.arange(lo, hi + 0.01, 2.2)]
     P += [(x, y) for y in (lo, hi) for x in np.arange(xw - 6.6, xw - 0.01, 2.2)]
     obs = np.array([[*(x * u + y * l), 1.5] for x, y in P]); return DG * u, obs, (1 if hi < -lo else -1)       # third = side of the short end (+1 = left of the home->goal line)
@@ -83,7 +85,7 @@ def main():
     sigma, lr = 0.1, 0.05; z = np.load(f'{HERE}/runs/brain_{navs}.npz'); nav = B.Brain(int(z['H'])); nt = z['theta']
     lobe = Lobe(H); rng = np.random.default_rng(seed + 1700); theta = lobe.init(rng); n = lobe.n; name = f'maplobe_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(seed=seed, nav=navs, gens=gens, pop=pop, K=K, H=H, secs=secs, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(long=LONG, seed=seed, nav=navs, gens=gens, pop=pop, K=K, H=H, secs=secs, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
