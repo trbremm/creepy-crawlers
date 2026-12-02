@@ -1791,3 +1791,23 @@ Seconds fully cold per day: switch 11.7 / 11.7 / 13.0; without warm 15.9 / 17.4 
 - So the arbiter composes behaviours correctly but is badly tuned for the score I wrote, and the score undervalues safety and warmth. Both are my choices, not properties of the brains.
 
 **REVIEW 00:15, point 4, running now:** `V=2 N=30 python creature.py` → `results/creature_v2.json`: seek paired with each other skill alone (5 conditions), seek + flee + avoid, and the warm rule firing at cold > 0.4 and > 0.8 (code: `warm_at`, `main2`). Point 2 (a pinned episode with a still goal straight ahead, to fix the unequal drives when facing the goal) and point 3 (the rules that cannot reverse are the ones that steer by holding a side) noted; point 2 will go in after the frozen control ends. The maze failure mode (avoid owning the body near walls) noted for when walls are added.
+
+## 2026-12-03 00:47: frozen-motor control for pinned turning: fails 3 of 3, so the two lobes had to learn together; whisker PEN=20 finished
+
+### `FREEZE=1 python pivot.py` (motor lobe frozen at the reversing rule, only the navigation lobe learns; 3 seeds, same schedule and budget)
+| | joint, runs 1/2/3 | frozen motor, runs 1/2/3 |
+|---|---|---|
+| pinned heading error, still goal | 14 / 12 / 55° | 90 / 89 / 91° |
+| pinned heading error at 1 rad/s | 18 / 16 / 67° | 83 / 82 / 83° |
+| goal behind: faced it (share of 20 trials) | 100 / 100 / 100% in 1.3 / 1.3 / 2.2 s | 0 / 0 / 0% |
+| free seeking, 8 bearings | 21.0 / 22.8 / 9.9 m | 2.6 / 2.4 / 3.2 m |
+| drives for goal 90° left | (−1, +1) in all | (−0.95, +0.96), (−0.99, +1.0), (−0.90, +0.91) |
+
+- **The navigation lobe alone finds the right command and it does not help.** All three frozen runs also send "left reverse, right forward" for a goal to the left, but the frozen legs barely turn on it (about 90° error is what not turning at all gives). The joint runs changed the legs so that the two sides stop cancelling. So for this skill the owner's "collaborating" is not a nicety: 2 of 3 joint against 0 of 3 frozen, with the same commands learned in both.
+- Even joint run 3, the poor one, beats every frozen run.
+- Still to do (REVIEW 00:15 point 2): a pinned episode with a still goal straight ahead, to reward equal drives when facing the goal.
+
+### Whisker with the doubled penalty (`FEEL=ray PEN=20 GENS=300`, 3 fine-tunes, 160 fields)
+Touching 9 / 8 / 8% with the whisker, 14 / 12 / 11% with it switched off; gain 18.9 / 16.8 / 23.1 m with, 21.6 / 19.8 / 24.1 m without (frozen-feeler control at PEN=10: 11%, 23.8–24.1 m). So with twice the penalty and twice the training the leg-level whisker is used a little, 3–5 points in 3 of 3, and two of the three rules lost 5–7 m of gain on the way. The brain on the dot reached 1–3% touching at 20–24 m. That closes the leg-level sense line: 4 attempts (foot feeler, threat sense, whisker, whisker with doubled penalty), best case a few points.
+
+**Running:** spin baseline ×3 (free body, no goal), map lobe long wall ×3 (generation 70 of 150: 2.6 / 0.9 / 0.4 trips on 12 worlds), creature v2, then vib easy ×3 and the fine-tunes on legs.
