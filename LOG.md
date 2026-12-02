@@ -1347,3 +1347,14 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 3. After the skills: whisker `FEEL=ray` ×3 with the frozen-feeler control ×3, then whisker `PEN=20 GENS=300` ×3.
 4. Forage `_drv` ×3 follows the forage baselines as before.
 **Next after the specialists:** animations per skill on legs; a drive-based switch between skills; one brain trained on k skills with rank averaging (plan B on the dot).
+
+## 2026-12-02 10:08: owner: "something more tactile, localized hearing or such fundamentals that we can later combine"; three sense fundamentals added
+
+**Code change** (`walk/skills.py`, before any skill run had started, so all nine skills share the new layout): senses grow from 13 to 20 inputs (brain 133 parameters).
+- **Touch:** 3 patches on the body (60° left, front, 60° right), 1 when an obstacle presses there, fading over 0.5 s. Nothing at a distance.
+- **Ears:** 2 (pointing 90° left and right), loudness of a chirping source: louder when near (1 / (1 + d / 8 m)) and on the ear's side, fading over 0.4 s.
+- **Warmth:** one sensor with no direction (exp(−d / 15 m)) and whether it is rising or falling (difference from its own 1 s running average, × 10, clipped).
+- New skills: `bump` (90 obstacles, antennae off, touch only; score = distance from start capped at 36 m), `listen` (source 25–35 m away chirping 0.15 s in every 0.6 s, ears only; score = metres gained), `warm` (warm spot 20–30 m away, the one sensor only; score = metres gained). `warm` cannot be solved by turning towards a side, since there is no side: it needs "turn when it gets colder".
+- Smoke test, dot, no training: straight walker bump 24.9 (n=40, touching 38%; with the 45-obstacle field it was 30.3 of 36, too easy, so I doubled the obstacles), listen −8.2, warm −11.7 (n=20).
+- The earlier straight-walker numbers shift a little (e.g. seek −7.9 → −3.2 on 20 worlds) because the world generator now draws one more random number; nothing was trained on the old layout.
+**Queue:** six skills (after flee, 1 run still training) → bump, listen, warm ×3 seeds → whisker runs and control. Vibration through the feet and belly stays a later, legs-needed sense.

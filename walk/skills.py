@@ -5,7 +5,10 @@ Every skill brain has the SAME senses and the same size, so that skills can late
   danger   the same three numbers for a predator
   antennae 5 (70 and 25 degrees left, ahead, 25 and 70 degrees right), 6 m long: 1 - distance to the first obstacle / 6
   smell    2 scent tips, 2.5 m out at 35 degrees left / right: strength of a scent trail there (1 on the trail, fading over about 2 m)
-A sense is 0 when its thing is not in the world. Brain: 13 inputs -> H (6) tanh -> 1 turn command in [-1, 1].  6 * 13 + 6 + 6 + 1 = 91 parameters.
+  touch    3 patches on the body (60 degrees left, front, 60 degrees right): 1 when an obstacle presses there, fading over 0.5 s. Nothing at a distance.
+  ears     2 (pointing 90 degrees left / right): loudness of a chirping sound source, louder when near and on the ear's side, fading over 0.4 s
+  warmth   1 sensor with no direction: warmth at the body (1 at the source, falls off over about 15 m), and whether it is rising or falling
+A sense is 0 when its thing is not in the world. Brain: 20 inputs -> H (6) tanh -> 1 turn command in [-1, 1].  6 * 20 + 6 + 6 + 1 = 133 parameters.
 The dot body answers the turn command like the trained legs (brain.py); on legs the command goes into the frozen `legg` rule.
 Skills (12 s episodes; score in metres unless said):
   seek    a target 40 m away, empty field.            score = metres gained towards it
@@ -15,6 +18,10 @@ Skills (12 s episodes; score in metres unless said):
   orbit   a target 10-15 m away: circle it at 5-9 m.  score = metres of arc swept inside that band - 0.5 * mean |distance - 7|
   hug     one big round obstacle (radius 6-10 m): walk along its wall, 0.2-3 m off.   score = metres of wall passed - 10 m per second touching
   trail   a wiggly scent trail starting under the creature.   score = metres of trail followed (within 2 m of it, in order)
+ Sense fundamentals (owner: "something more tactile, localized hearing or such fundamentals that we can later combine"):
+  bump    90 obstacles, NO antennae, only touch.              score = distance from the start (capped at 36 m); being stuck is its own cost
+  listen  a source 25-35 m away that chirps 0.15 s in every 0.6 s; ears only.   score = metres gained towards it
+  warm    a warm spot 20-30 m away; one warmth sensor only.   score = metres gained towards it
 Env: SKILL, SEED, GENS (150), POP (64), K (4), H (6), STEPS (300), TAG. Outputs runs/skill_<skill>_<seed><tag>.npz, results/skill_<skill>_<seed><tag>.json.
 Tests: dot (100 worlds); senses switched off (all inputs 0); a straight walker; and the brain on three sets of trained legs, and on 12 legs."""
 import os, sys, json, time
@@ -25,9 +32,10 @@ import crawl, crawl_obst as co
 from brain import CMD, YAW, SPD, TAU, push_out
 from crawl_target import LegGain, wrap
 E = os.environ.get
-DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 13
+DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 20
 EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
-SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail')
+SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail', 'bump', 'listen', 'warm')
+PATCH, EARS = np.deg2rad([60.0, 0.0, -60.0]), np.deg2rad([90.0, -90.0])
 
 
 def look(pos, th, P):
@@ -46,6 +54,14 @@ def smell(pos, th, pts):
     d = np.hypot(tip[:, None, 0] - pts[None, :, 0], tip[:, None, 1] - pts[None, :, 1]).min(1); return np.exp(-d ** 2 / 8.0)
 
 
+def push(pos, obs):
+    """Push the body out of an obstacle; also give the direction (world angle) from the body to the obstacle it touches."""
+    if not len(obs): return pos, False, 0.0
+    v = pos - obs[:, :2]; dist = np.hypot(v[:, 0], v[:, 1]); j = int(np.argmin(dist - obs[:, 2]))
+    if dist[j] < obs[j, 2] + RB: return obs[j, :2] + v[j] / max(dist[j], 1e-9) * (obs[j, 2] + RB), True, float(np.arctan2(-v[j, 1], -v[j, 0]))
+    return pos, False, 0.0
+
+
 class Brain:
     def __init__(self, H=6): self.H = H; self.n = H * NI + H + H + 1
 
@@ -57,13 +73,16 @@ class Brain:
 
 def make_world(skill, rng, th0):
     """Things in the world, placed relative to the creature's starting heading th0."""
-    w = dict(skill=skill, T=None, X=None, obs=np.zeros((0, 3)), pts=None, swept=0.0, band=0.0, n=0, dsum=0.0, prog=0, caught=False, prev=None)
+    w = dict(skill=skill, T=None, X=None, obs=np.zeros((0, 3)), pts=None, swept=0.0, band=0.0, n=0, dsum=0.0, prog=0, caught=False, prev=None, ant=True, S=None, Wm=None, touch=np.zeros(3), ear=np.zeros(2), wslow=None, D0=0.0, phase=float(rng.uniform(0, 0.6)))
     a = th0 + rng.uniform(-np.pi, np.pi); u = np.array([np.cos(a), np.sin(a)])
     if skill == 'seek': w['T'] = 40.0 * u
     elif skill == 'avoid': w['obs'] = co.field(rng, np.array([1e6, 1e6]), 45)
     elif skill == 'flee': w['X'] = rng.uniform(8, 14) * u
     elif skill == 'orbit': w['T'] = rng.uniform(10, 15) * u
     elif skill == 'hug': r = rng.uniform(6, 10); w['obs'] = np.array([[*( (r + RB + rng.uniform(4, 8)) * u), r]])
+    elif skill == 'bump': w['obs'] = co.field(rng, np.array([1e6, 1e6]), 90); w['ant'] = False
+    elif skill == 'listen': w['D0'] = rng.uniform(25, 35); w['S'] = w['D0'] * u
+    elif skill == 'warm': w['D0'] = rng.uniform(20, 30); w['Wm'] = w['D0'] * u
     elif skill == 'trail':
         h = th0 + rng.uniform(-1.0, 1.0); k = 0.0; p = np.zeros(2); pts = [p.copy()]
         for i in range(180):
@@ -76,14 +95,22 @@ def sense(w, pos, th):
     x = np.zeros(NI)
     if w['T'] is not None: x[0:3] = look(pos, th, w['T'])
     if w['X'] is not None: x[3:6] = look(pos, th, w['X'])
-    if len(w['obs']): x[6:11] = antennae(pos, th, w['obs'])
+    if len(w['obs']) and w['ant']: x[6:11] = antennae(pos, th, w['obs'])
     if w['pts'] is not None: x[11:13] = smell(pos, th, w['pts'])
+    x[13:16] = w['touch']; x[16:18] = w['ear']
+    if w['Wm'] is not None:
+        v = float(np.exp(-np.hypot(*(w['Wm'] - pos)) / 15.0)); w['wslow'] = v if w['wslow'] is None else w['wslow'] + (v - w['wslow']) * DT / 1.0
+        x[18:20] = v, np.clip(10 * (v - w['wslow']), -1, 1)
     return x
 
 
-def update(w, pos, hit):
+def update(w, pos, hit, th=0.0, cdir=0.0):
     """Advance the world one step and keep the running pieces of the score. Returns True when the episode ends early."""
-    s = w['skill']; w['n'] += 1; w['band'] += hit
+    s = w['skill']; w['n'] += 1; w['band'] += hit; w['touch'] = w['touch'] * (1 - DT / 0.5)
+    if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
+    if w['S'] is not None:
+        d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
+        a = on / (1 + np.hypot(*d) / 8.0) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
     if s == 'flee':
         e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
         if d < 1.5: w['caught'] = True; return True
@@ -106,6 +133,8 @@ def score(w, pos, steps):
     if s == 'flee': return w['dsum'] / steps
     if s == 'orbit': return abs(w['swept']) * 7.0 - 0.5 * w['dsum'] / w['n']
     if s == 'hug': return abs(w['swept']) * w['obs'][0, 2] - PEN * w['band'] * DT
+    if s == 'bump': return min(float(np.hypot(*pos)), 36.0)
+    if s in ('listen', 'warm'): return w['D0'] - float(np.hypot(*((w['S'] if s == 'listen' else w['Wm']) - pos)))
     return 0.5 * w['prog']
 
 
@@ -120,9 +149,9 @@ def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, s
             c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; pos = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
         else:
             leg, bd, info = env.step(ctrl.act(leg, bd, u)); pos, th = env.pos, env.th
-        pos, hit = push_out(pos, w['obs'])
+        pos, hit, cdir = push(pos, w['obs'])
         if body == 'legs': env.pos = pos
-        end = update(w, pos, hit)
+        end = update(w, pos, hit, th, cdir)
         if record: tr.append((pos.copy(), th, u, hit, x.copy(), None if w['X'] is None else w['X'].copy()) + ((env.feet().copy(), env.grip().copy(), ctrl.phi.copy()) if body == 'legs' else ()))
         if end: break
     out = dict(score=float(score(w, pos, steps)), touch=w['band'] / w['n'], caught=bool(w['caught']))
