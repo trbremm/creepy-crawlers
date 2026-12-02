@@ -1411,3 +1411,22 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 - Not done: self collision for the worm and snake chains (`chain.py`), where a body can pass through itself; left and right legs cannot meet in this body plan, so only same-side neighbours are checked.
 
 **Queued** (after the reverse and map-lobe runs): `SELFCOL=1 KIND=legg SEED={1,2,3} INIT=runs/target_legg_6_<seed>.npz GENS=100 TAG=_sc python crawl_target.py` → `results/target_legg_6_<seed>_sc.json`: do the rules win the speed back with collision on? The reverse runs already in progress were started without self collision. New leg training from here on (bug bodies) will have it on.
+
+## 2026-12-02 11:00: leg-level flee runs finished (6 runs): the threat sense in the legs is barely used
+
+**Runs:** `SEED={1,2,3} INIT=runs/target_legg_6_<seed>.npz python crawl_flee.py` (fine-tune, 150 generations) and `SEED={1,2,3} GENS=250 python crawl_flee.py` (from scratch). Results `walk/results/flee_legf_6_<seed>[_ft].json`. Test: 160 episodes of 8 s (40 where marked), target to reach while a threat chases at 3.5 m/s.
+
+| run | caught, threat sense on | caught, sense off | gain on / off (m) | caught before training (n=40) |
+|---|---|---|---|---|
+| fine-tune 1 | 19% | 22% | 30.3 / 29.7 | 35% |
+| fine-tune 2 | 19% | 25% | 30.7 / 28.8 | 35% |
+| fine-tune 3 | 21% | 24% | 30.0 / 29.1 | 38% |
+| scratch 3 | 27% | 26% | 27.9 / 28.0 | (did not walk) |
+| scratch 1, 2 | 100% | 100% | 0.4, 0.6 | never learned to walk |
+
+**Reading:**
+- Fine-tuning roughly halved the catches (35–38% → 19–21%), but most of that does not come from the sense: with the sense switched off the same rules are caught 22–25%. The sense is worth 3–6 points, about one standard error each (±3 points at n=160), consistent in sign over 3 runs but small. The rest is a general change of gait or path (gain also rose from about 25 to 30 m).
+- Scratch run 3 does not use the sense at all (27% vs 26%). Scratch runs 1 and 2 never walked (2 of 3 scratch failures, in line with earlier scratch failure rates).
+- Pure fleeing (no target, 40 episodes): caught 15% with the sense and 15–17% without, in all four walking rules: no learned fleeing.
+- A faster threat (40 episodes) catches 33–40%; 8 and 12 legs 28–42%.
+- **Conclusion:** like the foot feeler (0 of 6), a threat sense wired into every leg is at best marginally used (3 of 3 fine-tunes by a few points, 0 of 1 walking scratch runs). The dot route is where fleeing should be learned; the `flee` mini skill (queued) is that test.
