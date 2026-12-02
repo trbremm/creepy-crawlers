@@ -1279,3 +1279,7 @@ Owner (via the reviewer): "Should the threat perception be based on vibrations? 
 ## 2026-12-02 08:23: owner's addition to the vibration design
 
 Owner: "The belly should also sense, or at least distribute the sound." Added to the queued vibration build: (1) the belly is a sensor too, hearing the ground whenever it rests on it (in this simulator: when the gripping feet do not surround the body centre), with a large contact area so it hears strongly but with no direction of its own; (2) the body conducts: a pulse arriving at one foot, or at the belly, spreads through the body to the other legs, attenuated and delayed per leg-to-leg step, so even a lifted leg feels a faint, late copy. Consequences to test: a crawler that drops onto its belly hears best but cannot move (a second route to "freeze to listen"); conduction blurs the left/right difference, so direction finding must rely on the early, direct part of the signal. Ablations to add: belly sensing off, body conduction off.
+
+## 2026-12-02 08:39: project is now a git repository, pushed to GitHub
+
+Owner: "Use this repo git@github.com:trbremm/creepy-crawlers.git" (scope chosen by the owner: the whole project). `git init` at the project root, branch `main`, first commit 4a3b018 (788 files; `.venv/` and `__pycache__/` ignored), pushed to `origin/main`. From now on I commit and push after each logged result.
