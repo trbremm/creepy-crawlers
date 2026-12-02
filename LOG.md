@@ -1599,3 +1599,39 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - With hunger at 1, brain 1 is caught more (42% vs 25%, n=40, about ±7 points): possibly more risk when hungry, but 1 of 3 and within two standard errors, so not claimed.
 - **Fear and danger eyes: still no consistent effect** (caught changes by −15 to +13 points with no common sign). That part of the previous entry stands.
 - Memory is needed by all three under starvation (brain 2 eats nothing without it).
+
+## 2026-12-02 19:18: skills hug, orbit, seek; listen v2; floor vibration; whisker runs; REVIEW 18:15 acted on
+
+### Mini skills finished since the last entry (3 seeds each; dot 100 worlds, legs 30 per leg set)
+
+| skill | dot, brains 1/2/3 | senses off | straight walker (dot / legs) | on legs (9 pairs) | 12 legs |
+|---|---|---|---|---|---|
+| hug (m along a wall, 0.2–3 m off) | 9.2 / 10.1 / 9.5 | 0.6–0.8 | −2.1 / 0.6 | leg set 1: 6.5–7.3; sets 2, 3: 3.2–5.3 | 2.4–2.8 |
+| orbit (m of arc 5–9 m from a target) | 18.7 / 17.9 / 18.4 | −2.6 | −5.9 / −6.8 | 14.7–17.1 | 11.8–13.3 |
+| seek (m gained to a target 40 m away) | 1.2 / 27.0 / 27.1 | 0.0 | −8.9 / −14.3 | brain 1: 0.0; brains 2, 3: 24.2–25.6 | 2.0 / 22.7 / 21.8 |
+| listen v2 (ears fade over 30 m, not 8) | 22.4 / 2.1 / 1.6 | −11.7 / −0.2 / −0.1 | −12.2 / −16.6 | brain 1: 19.1–20.5; brains 2, 3: −0.3 to 3.7 | 19.9 / −0.5 / 0.8 |
+
+- hug and orbit: learned 3 of 3, transplant 9 of 9.
+- **seek: 2 of 3; listen v2: 1 of 3.** The failures all do the same thing: spin on the spot (gain about 0, the same with senses off). Louder ears helped (0 of 3 → 1 of 3) but did not remove it. So "spin on the spot" is a trap of every task of the form "a thing at a random bearing, score = metres gained": spinning scores 0, walking straight scores −9 to −13 on average, and a brain must already steer well to beat 0.
+- **Tally of the skill school: 8 skills learned in 3 of 3** (climb, avoid, contour, flee, trail, warm, hug, orbit), **seek 2 of 3, listen 1 of 3, bump 0 of 3.** Every learned brain transplants to all three leg sets.
+
+### Floor vibration (feet sense, brain decides): not learned, 0 of 3
+`SEED={1,2,3} GENS=150 python vib.py` → `results/vib_{1,2,3}.json`. Dot gain −0.7 / −0.1 / −0.1 m (straight walker −13.2); every ablation gives the same (arrival order, loudness, own steps, flags, conduction); legs −0.5 to 0.1. All three spin on the spot and ignore the feet. Same trap as seek and listen, so this run says nothing yet about whether direction can be read from the order in which the feet feel the thump.
+
+### Against the spin trap
+**Code change** (`walk/skills.py`, `walk/vib.py`): `CURR=1`: in training, things first appear within 45° of straight ahead, widening linearly to all round by 60% of the generations (tests unchanged, all round). With the thing in front, walking straight already scores well, so steering can be learned from a walking start. **Queued** (after the frozen-feeler control, 3 at a time): seek, listen and vib with `CURR=1 TAG=_cur`, 3 seeds each.
+
+### Reverse with the widened rule (`legr2`, forward + reverse only), at generation 110 of 150
+Run 1 walks backward: −28.9 m at drive −1, forward steering 26.8 m. Runs 2 and 3 stand still at drive −1 (0.57 m). Final numbers when done.
+
+### Leg-level whisker (`FEEL=ray`), 3 fine-tunes
+`results/obst_lego_6_<seed>_ft_ray.json` (160 fields): touching 10 / 8 / 12% with the whisker, 12 / 11 / 13% with it off; gain 22.8 / 22.8 / 20.4 m with, 23.8 / 23.9 / 23.4 m without. So the whisker in the legs buys 1–3 points less touching at a cost of 1–3 m, against 11% → 1–3% for the brain on the dot. Third negative for senses wired into the legs. The PEN=20 runs and the frozen-feeler control are running.
+
+### REVIEW 18:15
+1. **Map lobe control:** the open side is already random (left or right with probability one half, `world()` in `maplobe.py`); that is why "always left" was the short end in 52% of worlds. I should have said so in the entry. `LONG=28` keeps that; queued as before.
+2. **Leg sets 2 and 3 losing more: the suggested check, and it is not the turn gain.**
+   - Steady turn rate against command (`results/legg_cmd_response.json`, already measured this morning): leg set 3 IS the dot model (the dot was calibrated on it) and still loses; leg set 1 differs most from the model (dead zone at 0.1: 0.04 rad/s against 0.11; stronger at 0.5: 1.51 against 1.32) and matches the dot best. Leg set 2 turns less at 0.5 (0.99). So a gain and offset per leg set cannot be the fix.
+   - Step response (`results/legg_step_response.json`, 8 seeds): all three reach their turn rate within 0.2 s, faster than the dot's 0.3 s lag.
+   - **What differs: speed under a changing command.** With the command flipping between 0.5 and 0 every 0.24 s, the dot model keeps 4.90 m/s; leg set 1 keeps 4.29, leg sets 2 and 3 only 3.62 and 3.49. Each change of command costs the legs speed (the gait re-forms), most in leg sets 2 and 3. That matches the pattern (leg set 1 best) and the reviewer's 10:10 guess in spirit.
+   - **Tried fix, did not work:** low-pass filtering the turn command before the legs (`smooth` in `skills.run`; `results/skill_smooth_check.json`, mean of 3 brains, 20 worlds): trail on leg sets 1 / 2 / 3 at 0 → 0.3 s smoothing: 25.5 → 19.1, 16.8 → 15.9, 16.4 → 16.2; warm: 14.6 → 9.1, 10.9 → 11.5, 11.6 → 11.9. Smoothing hurts leg set 1 and does nothing for the others. So the gap is open: cause located (speed loss on command changes), remedy not found. Next candidates: put the measured speed loss into the dot model so brains learn calmer commands, or a short fine-tune of the brain on the legs.
+3. **Fear:** being caught already ends the episode in `forage.py` (and costs PEN on top). So "lose all future food" is already in, and fear is still unused; the 30 s training episode may be too short for lost future food to weigh much. Left for after vibration, as suggested.
