@@ -1674,3 +1674,23 @@ Radians turned in 6 s (+ = left) / metres of path, 10 trials:
 ### Queued: train it
 **Code change** (`walk/crawl_reverse.py`): `KIND=legr3` (per-side drive), task `t` (one episode with (−1, +1), one with (+1, −1); score = radians turned the right way − metres the body centre wandered), `INIT` accepts a 56-number rule.
 `KIND=legr3 TASKS=frt TAG=_spin SEED={1,2,3} INIT=runs/rev_legr2_6_1_ft_fr.npz` → `rev_legr3_6_<seed>_ft_spin.json`. All three seeds start from run 1, the only rule that reverses, so they differ only in the training noise; forward steering and reverse stay in the score so they are not lost. Starts when the frozen-feeler control finishes.
+
+## 2026-12-02 21:10: owner: pin the body in place and practise with a heading goal rotating round it, navigation lobe and motor lobe collaborating; built and started. Self-collision retraining finished
+
+Owner: "Did you train them by pinning their xy in place and practice with heading goal rotating around? Maybe the navigation lobe and motor control lobe collaborating." Answer: no. The spin runs I had queued used a free body, fixed drives (−1, +1) and no goal. So:
+
+**Code change** (`walk/crawl.py`): `env.pin = True` holds the body centre in place; the same least squares is solved for the turn rate alone, so feet pushing forward or backward just slip.
+**New file** `walk/pivot.py`:
+- Navigation lobe (32 numbers): sees the goal direction with two eyes, gives the drive of the left legs and of the right legs. Motor lobe: the leg rule `legr3` (56 numbers), starting from the rule that learned to reverse (`rev_legr2_6_1_ft_fr`), turn command held at 0 so all steering goes through the two drives. Both are trained together, on the real legs (88 numbers).
+- Pinned practice: a goal direction moves round the pinned body (speed redrawn every 1.5 s in ±1.5 rad/s); score = −mean heading error. Free episodes: a target 40 m away at a random bearing; score = metres gained.
+- Schedule: first 60% of generations 3 pinned episodes; then 1 pinned + 2 free, ranks averaged.
+- `FREEZE=1`: motor lobe frozen, only the navigation lobe learns. This is the test of "collaborating".
+- Smoke test with the starting motor rule (one seed, 6 s): pinned, left side reversing and right side forward turns only 0.41 rad; with the run-2 motor rule (which stands still on reverse) the same drives turn 6.17 rad. So the starting point is the hard one, as in the free test of the previous entry.
+- Tests: pinned heading error at goal speeds 0 / 0.5 / 1 / 2 rad/s; time to face a goal directly behind, pinned and free (and how far the body wanders); free seeking over 8 bearings (the trained turn command gets about 26 m); the drives for goal ahead / left / behind; 8 and 12 legs.
+
+**Mistake:** I stopped the waiting job for the free-body spin runs believing it had not started. It had started 30 minutes earlier (the control it waited for had finished), and stopping the launcher killed the three runs at generation 10–20. Partial logs kept as `results/logs/rev3_spin_<seed>_killed.log`; no result files were written. The runs are requeued unchanged at the end of the new chain, as the free-body, no-goal baseline.
+
+**Running:** `SEED={1,2,3} POP=32 python pivot.py` (POP 32: an episode with the per-leg rule costs 0.3 s under load) → `results/pivot_<seed>.json`; then `FREEZE=1` ×3 → `pivot_<seed>_frozen.json`; then spin baseline ×3. Also running: map lobe long wall ×3, seek with the front-first schedule ×3, whisker PEN=20 ×3: 12 processes, above the agreed cap, because the owner's request went in front.
+
+### Self-collision retraining (3 seeds, 100 generations from the trained steering rules, `SELFCOL=1`)
+`results/target_legg_6_<seed>_sc.json`, 8 bearings × 20 seeds, collision on: mean gain **25.9 / 26.9 / 26.8 m** (the same rules before, collision off: 26.2 / 26.7 / 27.3 m). Unchanged rules had lost 9–14% of their straight speed with collision on. So the rules win it all back in 100 generations (3 of 3). 8 legs 25.6–26.9 m, 12 legs 23.2–24.6 m, 4 legs 1.9–2.7 m (4 legs failed before too). Not yet looked at: how the gait changed (blocked-step share, phase lags).
