@@ -1513,3 +1513,30 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - **Code change** (`walk/crawl_reverse.py`): `KIND=legr2` (56 parameters): rule(drive) = legg + (1 − drive) / 2 × delta, delta = 28 numbers starting at zero, so the drive can shift every number of the rule including the lags. The planned `legr` `_fr` retry is dropped (the hand check says it cannot work); queued instead: `KIND=legr2 TASKS=fr TAG=_fr`, 3 seeds → `rev_legr2_6_<seed>_ft_fr.json`.
 - Point 2: map-lobe wipe-memory and trip-timing tests will be reported first when the runs end (generation 130 of 150 now; 2.1 / 2.2 / 2.5 trips on 12 worlds).
 - Load: agreed. The three waiting jobs were stopped (none had started) and requeued as one chain that runs 3 processes at a time and only starts when the map lobe and forage `_drv` are done: floor vibration ×3 → listen v2 ×3 → reverse legr2 ×3 → self-collision retraining ×3. With 6 skill processes that is 9, down from a possible 15. Right now 10 are running (map lobe 3, `_drv` 3, avoid 3, listen 1 finishing), which I cannot reduce without killing runs.
+
+## 2026-12-02 14:56: map lobe finished (3 seeds): it finds the route, but by a fixed habit, not a map
+
+**Runs:** `SEED={1,2,3} NAV=3 POP=32 GENS=150 python maplobe.py` (about 4 h 25 min each with the CPU shared). Results `walk/results/maplobe_{1,2,3}.json`. Tests: dot 60 worlds × 30 s (and × 60 s); legs 12 worlds per leg set.
+
+**The deciding tests first (REVIEW 13:25, point 2):**
+
+| | lobe 1 | lobe 2 | lobe 3 |
+|---|---|---|---|
+| trips in 30 s, lobe + navigating brain | 2.15 | 2.12 | 2.35 |
+| navigating brain alone | 0.10 (no trip at all in 95% of worlds) | same | same |
+| lobe memory wiped at every turnaround | 2.15 | 2.10 | 2.35 |
+| lobe with no memory at all | 2.20 | 0.47 | 1.73 |
+| 60 s episodes: time of trip 1 / 2 / 3 / 4 (s), all 60 worlds | 12.4 / 11.0 / 12.2 / 11.0 | 12.0 / 10.8 / 11.9 / 10.8 | 11.5 / 10.4 / 11.4 / 10.4 |
+| outward trip passes the wall at its short end (40 worlds) | 52% | 52% | 52% |
+| outward trip passes on the left | 100% | 100% | 100% |
+| on legs, leg sets 1 / 2 / 3: trips | 2.0 / 1.0 / 1.0 | 2.0 / 1.0 / 1.0 | 2.0 / 1.17 / 1.08 |
+| navigating brain alone on legs | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+**Reading:**
+- **The pairing works as a route-finder:** with the lobe the creature completes at least one trip in 60 of 60 worlds (3 of 3 lobes), where the navigating brain alone completes none in 95%. On legs too: 9 of 9 lobe × leg-set pairs make at least one trip in every world, against 0 trips without the lobe. Leg sets 2 and 3 are slower (1 trip in 30 s against 2).
+- **It is not a map.** Wiping the lobe's memory at every turnaround changes nothing (3 of 3). Trip 3 takes as long as trip 1 (12.2 vs 12.4, 11.9 vs 12.0, 11.4 vs 11.5 s over all 60 worlds): nothing is learned between trips. All three lobes always go round the wall on the same side (left, 100% of 40 worlds), which is the short end half the time (52%).
+- Lobe 1 is purely reactive (no memory at all: 2.20 trips). Lobes 2 and 3 use short-term memory within a trip (0.47 and 1.73 without it), but not across trips.
+- The 30 s table's "trip 3 = 8 s" is a selection effect (only worlds with short routes reach a third trip); the 60 s rows are the fair comparison.
+- This is the outcome I flagged as likely when building it: a fixed habit. The world allowed it: going round the long end cost only a few seconds.
+
+**Follow-up** (`walk/maplobe.py`: `LONG` env, the long end of the wall, default 14 as before): with `LONG=28` the wrong side costs much more. The existing "always left" lobes in that world (30 worlds, 45 s): 2.50 trips, first trip 16.0 and 14.5 s, against about 9.5 s for the trips that happen to be on the right side. So a lobe that remembered the open side after trip 1 could do about a third more trips. **Queued at the end of the chain:** `LONG=28 SECS=45 TAG=_long SEED={1,2,3} NAV=3 POP=32 GENS=150` → `maplobe_<seed>_long.json`. Same deciding tests.
