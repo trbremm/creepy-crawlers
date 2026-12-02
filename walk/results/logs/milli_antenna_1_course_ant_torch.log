@@ -1,0 +1,5 @@
+{"kind": "antenna", "seed": 1, "src": "crawl_leg_6_1", "gens": 60, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 2, "stiff": true, "wave": [], "shapes": 0, "courses": ["posts", "wall"], "antennae": 1, "reach": 1.7, "init": "milli_stiff_1_steer_v3m_torch", "steer": 0, "turnw": 4.0, "steerfit": "mult", "turn_target": 1.5707963267948966, "turnk": 10.0, "epis": 1, "device": "cpu", "gpu": null}
+gen    0  forward  27.71 m  sideways  0.23  belly down   0%     0s
+gen   20  forward  27.71 m  sideways  0.23  belly down   0%    28s
+gen   40  forward  27.71 m  sideways  0.23  belly down   0%    55s
+--- milli_antenna_1_course_ant_torch: 4_seg 28.6 m; 6_seg 27.9 m; 10_seg 27.7 m; 16_seg 27.8 m; 24_seg 27.7 m; 40_seg 27.7 m; one_leg_removed 22.8 m; cmd_-1 15.3 m; cmd_+1 15.6 m; course_flat 27.8 m; course_posts 25.6 m; course_gaps 12.8 m; course_mixed 11.5 m; course_wall 7.4 m; 10 seg: belly 0%, lag +2.89 rad/seg (wavelength 2.2 seg), L/R -0.00, duty 0.57, bend 0.00; training 83s, total 100s

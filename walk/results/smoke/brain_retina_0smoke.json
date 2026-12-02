@@ -1,0 +1,84 @@
+{
+ "config": {
+  "kind": "retina",
+  "seed": 0,
+  "gens": 3,
+  "pop": 8,
+  "epis": 4,
+  "sigma": 0.1,
+  "lr": 0.05,
+  "courses": [
+   "boulders",
+   "pits",
+   "mixed",
+   "wall",
+   "all"
+  ],
+  "nparams": 27,
+  "V": 4.0,
+  "WMAX": 1.0
+ },
+ "history": [
+  {
+   "gen": 0,
+   "progress": 5.6667849055931026,
+   "fell": 0.3,
+   "pressed": 2.2049999999999974,
+   "reached": 0.0,
+   "n": 10
+  },
+  {
+   "gen": 2,
+   "progress": -1.7999877798648136,
+   "fell": 0.3,
+   "pressed": 0.61,
+   "reached": 0.0,
+   "n": 10
+  }
+ ],
+ "test": {
+  "open": {
+   "progress": 19.929068804989182,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 0.0,
+   "n": 30
+  },
+  "boulders": {
+   "progress": 4.25836683886819,
+   "fell": 0.0,
+   "pressed": 0.9416666666666663,
+   "reached": 0.0,
+   "n": 30
+  },
+  "pits": {
+   "progress": 10.399434833379631,
+   "fell": 0.36666666666666664,
+   "pressed": 0.0,
+   "reached": 0.0,
+   "n": 30
+  },
+  "mixed": {
+   "progress": 3.0679297120548594,
+   "fell": 0.3333333333333333,
+   "pressed": 0.8516666666666665,
+   "reached": 0.0,
+   "n": 30
+  },
+  "wall": {
+   "progress": 4.090009589178674,
+   "fell": 0.0,
+   "pressed": 0.17166666666666672,
+   "reached": 0.0,
+   "n": 30
+  },
+  "all": {
+   "progress": 1.1785546846470545,
+   "fell": 0.3333333333333333,
+   "pressed": 0.8483333333333333,
+   "reached": 0.0,
+   "n": 30
+  }
+ },
+ "seconds": 14
+}

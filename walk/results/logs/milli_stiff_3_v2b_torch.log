@@ -1,0 +1,7 @@
+{"kind": "stiff", "seed": 3, "src": "crawl_leg_6_0_smoke", "gens": 100, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 26, "stiff": true, "wave": [], "shapes": 0, "epis": 1, "device": "cpu", "gpu": null}
+gen    0  forward  26.44 m  sideways  0.40  belly down   3%     0s
+gen   20  forward  29.65 m  sideways  0.49  belly down   2%    13s
+gen   40  forward  30.56 m  sideways  0.56  belly down   1%    25s
+gen   60  forward  30.65 m  sideways  0.77  belly down   1%    45s
+gen   80  forward  31.65 m  sideways  0.31  belly down   1%    57s
+--- milli_stiff_3_v2b_torch: 4_seg 31.5 m; 6_seg 31.6 m; 10_seg 31.5 m; 16_seg 31.5 m; 24_seg 31.4 m; 40_seg 31.4 m; one_leg_removed 22.7 m; cmd_-1 28.4 m; cmd_+1 28.4 m; shape_uniform 31.5 m; shape_taper 31.5 m; shape_taper_rev 31.5 m; shape_long_legs 50.4 m; shape_short_legs 18.9 m; shape_long_seg 31.5 m; shape_short_seg 31.5 m; shape_head 9.2 m; shape_abdomen 6.1 m; shape_gaps 7.2 m; shape_beetle 5.2 m; shape_random_heldout 15.4 m; 10 seg: belly 0%, lag +3.11 rad/seg (wavelength 2.0 seg), L/R -3.14, duty 0.50, bend 0.00; training 72s, total 87s

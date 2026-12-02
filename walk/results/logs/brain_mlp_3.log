@@ -1,0 +1,11 @@
+{"kind": "mlp", "seed": 3, "gens": 200, "pop": 64, "epis": 4, "sigma": 0.1, "lr": 0.05, "courses": ["boulders", "pits", "mixed", "wall", "all"], "nparams": 402, "V": 4.0, "WMAX": 1.0}
+gen    0  'all' course: progress -36.7 m  reached   0%  fell   0%  pressed  0.3s     4s
+gen   25  'all' course: progress  35.8 m  reached  90%  fell  10%  pressed  1.1s    58s
+gen   50  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.0s   106s
+gen   75  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.2s   161s
+gen  100  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.0s   210s
+gen  125  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.0s   256s
+gen  150  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.1s   302s
+gen  175  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.0s   347s
+gen  199  'all' course: progress  39.1 m  reached 100%  fell   0%  pressed  0.0s   397s
+--- brain_mlp_3: open 39.0 m, reached 100%, fell 0%; boulders 39.1 m, reached 100%, fell 0%; pits 39.1 m, reached 100%, fell 0%; mixed 38.0 m, reached 97%, fell 3%; wall 39.1 m, reached 100%, fell 0%; all 36.9 m, reached 93%, fell 7%

@@ -1,0 +1,88 @@
+{
+ "config": {
+  "vnorm": 1,
+  "kind": "mlp",
+  "seed": 2,
+  "gens": 200,
+  "pop": 64,
+  "epis": 4,
+  "sigma": 0.1,
+  "lr": 0.05,
+  "nparams": 338,
+  "threat_v": 3.0,
+  "V": 4.0,
+  "WMAX": 1.0
+ },
+ "history": [
+  {
+   "gen": 0,
+   "food": 0.15,
+   "caught": 0.3,
+   "survive_s": 27.160000000000004,
+   "n": 20
+  },
+  {
+   "gen": 25,
+   "food": 1.85,
+   "caught": 0.05,
+   "survive_s": 28.9125,
+   "n": 20
+  },
+  {
+   "gen": 50,
+   "food": 5.4,
+   "caught": 0.0,
+   "survive_s": 30.0,
+   "n": 20
+  },
+  {
+   "gen": 75,
+   "food": 4.5,
+   "caught": 0.45,
+   "survive_s": 19.005,
+   "n": 20
+  },
+  {
+   "gen": 100,
+   "food": 5.25,
+   "caught": 0.35,
+   "survive_s": 21.2725,
+   "n": 20
+  },
+  {
+   "gen": 125,
+   "food": 5.7,
+   "caught": 0.2,
+   "survive_s": 24.982499999999998,
+   "n": 20
+  },
+  {
+   "gen": 150,
+   "food": 7.1,
+   "caught": 0.1,
+   "survive_s": 27.360000000000003,
+   "n": 20
+  },
+  {
+   "gen": 175,
+   "food": 7.25,
+   "caught": 0.05,
+   "survive_s": 28.630000000000003,
+   "n": 20
+  },
+  {
+   "gen": 199,
+   "food": 7.2,
+   "caught": 0.1,
+   "survive_s": 27.452499999999997,
+   "n": 20
+  }
+ ],
+ "test": {
+  "food": 6.26,
+  "caught": 0.11,
+  "survive_s": 27.095499999999998,
+  "n": 100
+ },
+ "seconds": 252
+}

@@ -1,0 +1,10 @@
+{"kind": "stiff", "seed": 1, "src": "crawl_leg_6_1", "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 26, "stiff": true, "wave": [], "shapes": 0, "steer": 1, "turnw": 4.0, "steerfit": "mult", "turn_target": 1.5707963267948966, "turnk": 10.0, "epis": 3, "device": "cpu", "gpu": null}
+gen    0  forward  11.84 m  sideways  0.07  belly down  22%     0s
+gen   20  forward  24.37 m  sideways  0.17  belly down   3%    16s
+gen   40  forward  27.44 m  sideways  0.12  belly down   1%    31s
+gen   60  forward  26.96 m  sideways  0.23  belly down   0%    46s
+gen   80  forward  27.12 m  sideways  0.19  belly down   0%    65s
+gen  100  forward  27.52 m  sideways  0.26  belly down   0%    96s
+gen  120  forward  27.76 m  sideways  0.44  belly down   0%   113s
+gen  140  forward  28.00 m  sideways  0.35  belly down   0%   146s
+--- milli_stiff_1_steer_v3m_torch: 4_seg 28.6 m; 6_seg 27.9 m; 10_seg 27.7 m; 16_seg 27.8 m; 24_seg 27.7 m; 40_seg 27.7 m; one_leg_removed 22.8 m; cmd_-1.0 15.3 m; cmd_-0.5 24.0 m; cmd_+0.5 24.1 m; cmd_+1.0 15.6 m; 10 seg: belly 0%, lag +2.89 rad/seg (wavelength 2.2 seg), L/R -0.00, duty 0.57, bend 0.00; training 162s, total 170s

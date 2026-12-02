@@ -1,0 +1,140 @@
+{
+ "config": {
+  "kind": "mlp",
+  "seed": 3,
+  "gens": 200,
+  "pop": 64,
+  "epis": 4,
+  "sigma": 0.1,
+  "lr": 0.05,
+  "courses": [
+   "boulders",
+   "pits",
+   "mixed",
+   "wall",
+   "all"
+  ],
+  "nparams": 402,
+  "V": 4.0,
+  "WMAX": 1.0
+ },
+ "history": [
+  {
+   "gen": 0,
+   "progress": -36.67462714040054,
+   "fell": 0.0,
+   "pressed": 0.2800000000000001,
+   "reached": 0.0,
+   "n": 10
+  },
+  {
+   "gen": 25,
+   "progress": 35.80980621107003,
+   "fell": 0.1,
+   "pressed": 1.1150000000000004,
+   "reached": 0.9,
+   "n": 10
+  },
+  {
+   "gen": 50,
+   "progress": 39.09443245710193,
+   "fell": 0.0,
+   "pressed": 0.04,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 75,
+   "progress": 39.10372059977463,
+   "fell": 0.0,
+   "pressed": 0.18000000000000008,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 100,
+   "progress": 39.08901901420738,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 125,
+   "progress": 39.10253441958739,
+   "fell": 0.0,
+   "pressed": 0.02,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 150,
+   "progress": 39.08747754362348,
+   "fell": 0.0,
+   "pressed": 0.07,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 175,
+   "progress": 39.12183087887394,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 10
+  },
+  {
+   "gen": 199,
+   "progress": 39.079291358693574,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 10
+  }
+ ],
+ "test": {
+  "open": {
+   "progress": 39.03828971369391,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 30
+  },
+  "boulders": {
+   "progress": 39.09416792092633,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 30
+  },
+  "pits": {
+   "progress": 39.08947656979582,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 30
+  },
+  "mixed": {
+   "progress": 37.96509885338177,
+   "fell": 0.03333333333333333,
+   "pressed": 0.04500000000000002,
+   "reached": 0.9666666666666667,
+   "n": 30
+  },
+  "wall": {
+   "progress": 39.07867624032425,
+   "fell": 0.0,
+   "pressed": 0.0,
+   "reached": 1.0,
+   "n": 30
+  },
+  "all": {
+   "progress": 36.9082574155839,
+   "fell": 0.06666666666666667,
+   "pressed": 0.21333333333333312,
+   "reached": 0.9333333333333333,
+   "n": 30
+  }
+ },
+ "seconds": 412
+}

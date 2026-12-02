@@ -1,0 +1,10 @@
+{"kind": "tune", "seed": 1, "src": "crawl_leg_6_1", "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 39, "stiff": false, "wave": [], "shapes": 0, "steer": 1, "turnw": 4.0, "epis": 3, "device": "cpu", "gpu": null}
+gen    0  forward   2.65 m  sideways  0.42  belly down  22%     0s
+gen   20  forward   2.30 m  sideways  1.33  belly down  10%    15s
+gen   40  forward   7.43 m  sideways  4.74  belly down   3%    31s
+gen   60  forward   5.84 m  sideways  2.99  belly down   2%    46s
+gen   80  forward   6.38 m  sideways  2.43  belly down   3%    62s
+gen  100  forward   6.38 m  sideways  2.11  belly down   2%    77s
+gen  120  forward   6.16 m  sideways  2.20  belly down   2%    92s
+gen  140  forward   6.95 m  sideways  2.40  belly down   2%   108s
+--- milli_tune_1_steer_v2_torch: 4_seg 24.6 m; 6_seg 2.9 m; 10_seg 5.5 m; 16_seg 4.8 m; 24_seg 3.3 m; 40_seg 1.8 m; one_leg_removed 2.9 m; cmd_-1.0 -0.2 m; cmd_-0.5 -0.1 m; cmd_+0.5 -0.1 m; cmd_+1.0 -0.5 m; 10 seg: belly 2%, lag -2.80 rad/seg (wavelength 2.2 seg), L/R +0.00, duty 0.48, bend 0.11; training 116s, total 125s

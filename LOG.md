@@ -1492,3 +1492,329 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - **Code change** (`walk/crawl_reverse.py`): `TASKS` env to choose which of forward / reverse / stop are trained. **Queued:** `TASKS=fr TAG=_fr`, 3 seeds (forward + reverse only, no stop task) → `rev_legr_6_<seed>_ft_fr.json`, after the self-collision retraining. If that also fails, the 5 drive weights cannot express a reversed gait and the rule needs more freedom (for example a drive-dependent phase lag between neighbouring legs).
 
 **Running now (12 processes on 8 threads):** map lobe ×3 (generation 100 of 150; 2.25 / 2.0 / 2.4 trips on 12 worlds), forage `_drv` ×3 (just started), mini skills climb and bump ×3 each (just started). **Queued:** the other 9 skills, self-collision retraining, floor vibration, reverse `_fr`, whisker runs and control.
+
+---
+
+# Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
+
+The entries below were written in a separate Claude project ("creepy-crawlers"), in a copy of this log that split off
+after the 2026-12-01 15:30 entry above. They ran at the same time as the entries above from 2026-12-01 16:00 on, so their
+times interleave with them. They are copied here unchanged, except that the project's `walk/brain.py` and
+`walk/brain_anim.py` are now `walk/brain_milli.py` and `walk/brain_milli_anim.py` (this repository already had a different
+`walk/brain.py`). Read the names in these entries with that rename in mind. The combination itself is described in the last entry.
+
+## 2026-12-01 ~15:00–15:45: millipede, a segmented crawler driven by a volume of segment cells (Claude, project thread "Add millipede segments")
+
+Owner: "use the volumetric network to enhance the creepy crawlers to have segments like millipedes". REVIEW 15:45 item 4. Ran in a cloud container (4 CPU cores, numpy), not on the experiment PC. No existing file was changed.
+**New files (`walk/`):**
+- `milli.py`: chain of n segments, one leg pair each, bending joint between segments (±0.5 rad). Same leg geometry, joints and quasi-static friction physics as `crawl.py`; foot and segment velocities caused by bending enter the slip minimisation, so bending can move the body. **Support differs:** a segment is held up if, among its own and its two neighbours' legs, at least one left and one right foot grip; an unsupported segment drags at its own centre (weight 10). Displacement = centroid of the segment centres. Check: 3 rigid segments, hand alternating gait 24.3 m (crawl.py 6 legs: 23.6 m); speed is the same for 3–20 segments (alternating 24.3 m, all-together 11.8 m).
+- `milli_es.py`: the controller is a 1-D volume along the body, one identical cell per segment wired only to the cells in front and behind. Each cell = the crawler's 26-parameter leg rule (own-segment belly input instead of whole-body) + a shared 13-parameter bend unit (phases of the 4 legs it joins, own and neighbouring bends, command). Kinds: `frozen` (leg rule copied from a 6-legged crawler, stiff body, nothing trained), `bend` (leg rule frozen, only the bend unit trained), `tune` (both trained, leg rule as start), `stiff` (leg rule trained, stiff body), `scratch` (both from random). Same ES as crawl_es (pop 64, 100 gens, 300 steps, train on 10 segments). Leg-rule sources: seed 1 → crawl_leg_6_1, 2 → crawl_leg_6_2, 3 → crawl_leg_6_0_smoke (the 41-gen smoke run; no seed-3 crawler exists). Env `WAVE=2,3,4,6,8` fixes the same-side phase offsets to a dialled wave length per generation.
+- `milli_knob.py` (wave-length dial probe, no training), `milli_anim.py` (GIFs; env `KNOB`), `milli_torch.py` (GPU/batched version, below).
+
+**Results, 3 seeds each, 20 fresh seeds per test, distance in 6 s; columns: 10 segments / 40 segments / 4 segments (same weights), belly down on 10, same-side lag per segment on 10:**
+
+| kind | trained | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| frozen | 0 | 11.9 / 11.5 / 15.7, 22%, +0.92 | 22.9 / 27.2 / 17.9, 7%, +2.28 | 26.6 / 22.4 / 27.4, 3%, −3.13 |
+| bend | 13 | 11.4 / 8.3 / 13.1, 22% | 29.6 / 29.4 / 23.3, 7% | 33.5 / 21.9 / 35.4, 3% |
+| tune | 39 | 29.3 / 27.6 / 30.1, 2%, +3.08 | 37.8 / 35.2 / 38.7, 1%, +3.13 | 38.1 / 32.7 / 38.8, 1%, +3.14 |
+| stiff | 26 | 31.8 / 31.6 / 32.0, 1% | 30.5 / 30.0 / 30.6, 1% | 30.9 / 30.5 / 31.0, 1% |
+| scratch | 39 | 26.8 / 24.8 / 27.1, 4% | **−0.2** (stuck, all feet down) | 36.1 / 32.9 / 37.3, 1% |
+
+- **The 6-legged crawler's leg rule runs a millipede with no retraining** (frozen: 12–27 m on 10 segments, 3/3 seeds, still working on 40 segments). In two of three seeds it forms a travelling wave that is not the crawler's alternation: lag 0.92 rad/segment (wave length 6.8 segments) and 2.28 (2.8 segments), coherent along the body (coherence 0.97–0.99). These are the most millipede-like gaits found; they are also the slowest.
+- Adding a learned bend unit on top of the frozen legs: +29% and +26% in seeds 2 and 3, −4% in seed 1. Small and mixed.
+- Whenever the legs are trained (tune, stiff, scratch), ES goes to the alternating gait (lag ≈ π, wave length 2 segments) in 8/8 working runs: fastest under this physics. Bending in `tune` is worth −8%, +24%, +23% vs `stiff`: not established.
+- Transfer vs scratch: tune 3/3 work (29–38 m), scratch 2/3 (one run stuck at 0). Hint that the transferred skill makes training reliable; 3 seeds is too few to say more.
+- All trained volumes run unchanged on 4–40 segments with at most 20% loss; one leg removed costs about 25%.
+- Steering command (never trained): no consistent turn; sign flips between seeds. Not working yet.
+
+**Wave-length dial.** Probe on `tune_2` (overwrite the same-side offsets, 10 seeds): the wave follows the dial exactly (coherence 1.00), but speed falls with longer waves: k = 2/3/4/6/8/12 segments → 37.9/27.0/18.2/7.6/5.4/3.1 m, belly down 1% → 68%. With duty ≈ 0.5, long waves leave whole stretches without a left or a right foot down.
+Trained with the dial (`KIND=tune WAVE=2,3,4,6,8 GENS=150`, 3 seeds): faster at long settings (k = 12: 21.8, 9.8, 13.2 m vs 3.1 before), but mostly by **resisting the dial**: seed 1 keeps a lag of 2.5–3.0 rad whatever the setting; seeds 2–3 follow partly (k = 12 gives lag 1.16 and 0.95 rad, target 0.52). Fitness rewards only speed, so the legs learn to override the coupling. A dial that holds needs either a wave-matching term in the fitness or the dial as an input the legs can use (e.g. to raise duty factor).
+
+**GIFs** (`walk/results/`): `milli_frozen_2_S16.gif` (untrained transfer, 2.8-segment wave), `milli_tune_2_S16.gif`, `milli_tune_2_S40.gif` (alternating), `milli_tune_1_wave_S20_wave6.gif`, `…_wave12.gif`, `milli_tune_2_wave_S20_wave4.gif`.
+Results: `walk/results/milli_*.json`, logs `walk/results/logs/milli_*.log`, weights `walk/runs/milli_*.npz`.
+
+**GPU version** (`walk/milli_torch.py`): same physics and controller in torch, whole population as one batch. `python milli_torch.py check` gives the numpy trajectory to 6 decimals (10 segments bending, 16 segments stiff). Final tests reuse `milli_es.score`, so numbers are comparable. Copied with the whole project to the owner's laptop (Documents\creepy-crawlers) to run on its GPU.
+**Next:** dial as an input + wave-matching fitness (a gait-style control for animation); train steering; more seeds on the GPU.
+
+## 2026-12-01 ~16:30–18:00: millipede physics fix, laptop GPU runs, snakes and snails (Claude, project thread "Add millipede segments")
+
+### Correction: integration error in `milli.py` (now v2)
+- The first version moved the head frame with a first-order update and took lever arms at the start-of-step shape. Whenever the body bends this is badly off: hand gait + bending wave on 10 segments gave 5.4 m at dt 0.02 and 22.0 m at dt 0.005. Fixed by lever arms at the midpoint shape and an exact rigid-motion update; now 26.4 / 27.2 / 27.1 m at dt 0.02 / 0.005 / 0.00125. Stiff bodies were barely affected (24.3 vs 24.7 m).
+- **The 15:00–15:45 results that involve bending (bend, tune, scratch, wave) are unreliable.** Re-run with v2 using `milli_torch.py` on the cloud CPU (float32, different noise draws than the numpy runs), 3 seeds each, `results/milli_*_v2_torch.json`. Distance in 6 s on 10 segments (40 segments):
+
+| kind | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| frozen (no training) | 11.9 (11.5) | 22.9 (27.2) | 26.6 (22.4) |
+| bend | 11.6 (11.2) | 21.8 (25.7) | 27.3 (22.9) |
+| tune | 29.6 (28.9) | 9.3 (5.6) | 34.4 (32.6) |
+| stiff | 30.8 (30.8) | 30.8 (30.3) | 31.5 (31.4) |
+| scratch | 30.5 (29.8) | 0.6 (0.6) | 19.1 (0.0) |
+
+- Revised conclusions: **bending adds nothing** with the legs frozen (bend ≈ frozen in 3/3; the earlier +26–29% was the integration error). Training legs + bend is less reliable than legs on a stiff body (tune 1 poor of 3, stiff 3/3 at 31 m). Transfer still beats scratch on reliability (scratch: 1 stuck, 1 that only works on 10 segments). The untrained transfer and its travelling waves (6.8 and 2.8 segments) are unchanged. Steering is still untrained and does not work.
+- The wave-dial training was also re-run (`milli_tune_*_wave_v2_torch`); not analysed yet.
+
+### Laptop GPU runs (owner's laptop, RTX 5060 Laptop 8 GB, torch 2.11 cu128, Python 3.12 in `.venv`)
+- These used the **pre-fix** `milli.py` (v1). Files: `results/milli_*_gpu.json`, logs `results/logs/*_gpu.log` on the laptop copy (`C:\Projects\Personal\creepy-crawlers`).
+- Equivalence check passed (numpy = torch to 6 decimals).
+- Speed, `KIND=tune`, 20 generations: POP 64: GPU 166 s, CPU 25 s. POP 1024: GPU 31 s, CPU 107 s. The GPU pays off only for large populations (kernel-launch overhead per physics step); timings swung a lot (equal runs 113–445 s).
+- POP 64 (v1): 30.3 / 7.6 / 26.6 m on 10 segments. POP 512, 2 episodes per candidate (v1): 30.7 / 39.4 / 13.5 m. Big populations did not make training reliable (1 poor seed in each set).
+
+### Snakes and snails (`walk/worm.py`, `worm_es.py`, `worm_torch.py`, `worm_anim.py`; all new)
+- `worm.py`: legless chain of segments (0.5 m each), bending joints (±0.6 rad), contact at each segment centre, same quasi-static friction physics with the v2 integration. **Snake:** anisotropic friction (sideways 10, forward 1, backward 1.5). **Snail:** each segment sets its grip (friction 0.05 gliding to 1 gripping) and stretches its length by ±30%.
+- Checks with hand gaits (10 s): snake serpenoid wave head→tail 16–27 m, tail→head goes backwards, standing wave ≈ 0 with symmetric friction (5 m with the forward/backward asymmetry, as expected). Snail peristaltic wave 3.5 m, direction set by wave direction × whether it grips while short or long, independent of length (8–20 segments).
+- Controller: one 38-weight cell per segment (phase oscillator coupled to the cells in front and behind; outputs bend, stretch, grip). `cell` outputs velocities, `cellt` outputs targets the joint tracks. Control `sine`: open loop, separate parameters per segment (109 for 12 segments). 12 segments, 100 generations, 300 steps (6 s), 3 seeds each.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| snake, cell | 3.4 | 4.3 | 5.1 |
+| snake, cellt | 4.3 | 5.8 | 4.4 |
+| snake, cellt, 300 gens, sigma 0.2 | 4.3 | 5.2 | 4.4 |
+| snake, cellt, started from a designed bending wave (INIT=serp, torch) | 13.8 | 12.1 | 12.9 |
+| snake, sine (control) | 18.6 | 7.8 | 19.9 |
+| snail, cell | 6.5 | 6.6 | 6.7 |
+| snail, cellt | 5.6 | 11.1 | 6.0 |
+| snail, sine (control) | 12.7 | 6.6 | 7.2 |
+
+- Snakes: from random weights the cells settle on a low-amplitude wiggle (4–6 m), and longer training does not help. Starting from a designed head-to-tail wave (1 Hz, 1/8 cycle per segment, untrained 7.6–12.2 m with much veering) gives 12–14 m in 3/3, with a coherent wave of 7–10 segments. It does not transfer to other lengths (20 segments 3–9 m, 32 segments ≈ 0): the per-segment lag is fixed, so a longer body carries more wavelengths. The open-loop sines are still faster in 2/3 seeds but are tied to one length.
+- Snails: cells and sines are comparable (5.6–11.1 vs 6.6–12.7 m); the best cell (cellt seed 2) also works on 6 and 20 segments (5.1, 12.2 m). Untrained steering does not work for either.
+- `worm_torch.py check`: snail matches numpy exactly; snake to 4e-5 m (the forward/backward friction switch is a threshold).
+- GIFs: `walk/results/worm_snake_cellt_1_serp_torch_S12.gif`, `worm_snake_sine_3_S12.gif`, `worm_snail_cellt_2_S12.gif`, `milli_stiff_3_v2_torch_S16.gif`.
+**Next:** a body-length-aware wave (lag per segment = 2π / body length, learned from a length input) for snakes; steering for all bodies; then different body shapes, per the owner. GPU only for large populations / heavier worlds (obstacles).
+
+## 2026-12-01 ~21:45–23:00: body shapes and steering (Claude, project thread "Add millipede segments"; owner: "Body shape", "Then steering", "Belly penalty should be proportional to body size")
+
+### Body shapes
+- `milli.py`: `Millipede.set_shape(seg_len, width, leg_len, legs)`: every segment can have its own length, body width and leg length, and can be legless (its legs never grip). Defaults give the old body exactly (`milli_torch.py check` unchanged). `milli_torch.rollout_batch(shape=...)` matches numpy (beetle: −4.369908 m both).
+- **Belly drag is now proportional to the segment's belly area** (length × width / 0.8 × 0.6), per the owner. Same as before for the default body.
+- `shapes.py`: named families for testing (uniform, taper = big front/small rear, taper_rev, long_legs 1.6, short_legs 0.6, long_seg 1.2, short_seg 0.5, head = 2 legless front segments, abdomen = legless rear third, wider and longer, gaps = every third segment legless, beetle = short leggy front, long wide legless rear) and `random_shape` for training (smooth random profiles of length 0.5–1.2, width 0.3–1.0, leg length 0.6–1.5, 20% of segments legless).
+- `milli_torch.py SHAPES=1`: a random body every generation; the test adds every family and 20 held-out random bodies. `SHAPETEST=1` adds the same test to uniform-trained runs. `shape_rescore.py` re-scores saved runs (`results/shape_rescore_area.json`).
+- Distance in 6 s, 10 segments, 10 seeds per family (20 held-out random bodies × 4 seeds), area-scaled drag:
+
+| run | uniform | taper | long legs | short legs | long seg | head | abdomen | gaps | beetle | random held-out |
+|---|---|---|---|---|---|---|---|---|---|---|
+| frozen 1/2/3 (no training) | 11.9/22.9/26.6 | 12.1/23.3/26.5 | 19.0/36.7/42.6 | 7.1/13.8/16.0 | 9.5/21.5/26.3 | 6.0/5.8/6.0 | 3.1/2.9/2.9 | 10.6/5.2/6.4 | 2.2/2.1/2.1 | 11.6/11.4/13.5 |
+| stiff, uniform-trained | 30.8/30.8/31.5 | 30.8/30.9/31.5 | 49.2/49.2/50.4 | 18.5/18.5/18.9 | 30.6/30.7/31.4 | 8.7/6.7/6.8 | 3.9/3.2/3.2 | 16.5/7.1/7.2 | 2.6/2.3/2.3 | 22.4/14.8/15.5 |
+| stiff, shape-trained | 30.2/28.1/24.3 | 30.3/28.2/24.4 | 48.4/45.0/38.9 | 18.1/16.9/14.6 | 30.1/28.1/24.3 | 8.9/6.6/5.9 | 3.9/3.2/2.9 | 16.8/9.0/10.3 | 2.6/2.2/2.0 | 22.7/15.4/14.8 |
+| tune, uniform-trained | 29.6/9.0/34.7 | 29.6/8.9/34.9 | 47.3/13.3/54.2 | 17.8/5.2/21.6 | 29.5/8.5/34.7 | 8.6/5.4/7.7 | 3.7/0.8/3.6 | 13.7/4.6/8.6 | 2.4/0.7/2.5 | 20.4/5.0/17.1 |
+| tune, shape-trained | 27.2/33.7/25.2 | 27.3/33.7/25.3 | 43.4/52.6/39.4 | 16.3/21.0/15.7 | 27.1/33.7/25.3 | 8.2/8.2/7.0 | 3.5/3.9/3.2 | 16.2/10.7/12.4 | 2.3/2.7/2.2 | 20.2/18.8/17.4 |
+
+- **One shared local rule already copes with geometry**: tapering, segment length and body width change almost nothing, and speed scales with leg length (longer legs, longer strides), with no retraining.
+- **Legless parts are what hurts** (head −70%, abdomen and beetle −90%): under this physics a segment is held up only by gripping feet on its own or its two neighbouring segments, so a legless stretch longer than one segment always drags, whatever the gait. That is a property of the support model, not of the controller.
+- **Training on random shapes did not improve held-out shapes** (stiff: 14.8–22.7 vs 14.8–22.4 m). For legs + bend it made training reliable (3/3 good, vs one stuck seed when trained on the uniform body). 3 seeds each.
+- If we want bodies like beetles or spiders to work, the support model needs to change: support by reach (feet within some distance, straddling the segment), so a rigid abdomen can be carried by the legs in front.
+
+### Steering (`milli_torch.py` / `worm_torch.py` `STEER=1`)
+- Each candidate gets three episodes, with command −1, 0 and +1 (the command was already an input of the leg rule, bend unit and worm cell, but untrained). Command 0: forward − 0.5 |sideways|.
+- First reward (`STEERFIT=gain`: distance + 4 × command × heading change): the bending millipedes (tune) learned to **spin in place** (±12–15 rad, 0 m) and the stiff ones ignored it (±0.1 rad). Runs `milli_{stiff_1,2,3,tune_1,2}_steer_v2_torch`.
+- Second reward (`STEERFIT=target`, default): distance − 10 × |heading change − command × π/2| for ±1, i.e. hit a quarter turn in 6 s while still travelling. 150 generations. (`milli_tune_3_steer_v2_torch` was launched after this change, so it is a target run despite its name; it equals `milli_tune_3_steer_v2t_torch`.) Heading change in rad at commands −1 / −0.5 / +0.5 / +1, and straight-line distance (target ±1.57):
+
+| run | turns | straight | distance at ±1 |
+|---|---|---|---|
+| millipede stiff 1/2/3 | −1.41/−0.68/+0.68/+1.40; −0.99/−0.56/+0.55/+0.99; −1.43/−0.60/+0.60/+1.46 | 29.1/29.5/30.4 | 21–25 m |
+| millipede tune 1/2/3 | −1.49/−0.82/+0.46/+1.25; −1.06/−0.50/+0.95/+1.63; −1.53/−2.18/+2.23/+1.54 | 30.1/38.7/37.6 | 28–37 m; **seed 3 turns in place** (0.4 m) |
+| snake (from serp-trained) 1/2/3 | −1.45/−0.91/+0.32/+0.80; −0.99/−0.56/+0.48/+1.12; −1.46/−0.97/+0.81/+1.68 | 16.5/15.9/19.7 | 14–24 m |
+| snail (from cellt-trained) 1/2/3 | −1.38/−1.31/+0.42/+1.73; −1.10/−0.84/+1.02/+1.49; −1.53/−0.80/+1.68/+1.69 | 4.4/10.0/5.0 | seed 2: 7–9 m; seeds 1, 3 mostly turn in place |
+
+- **Steering works, graded by the command, in stiff millipedes 3/3, bending millipedes 2/3, snakes 3/3, snails 1/3.** Half commands give roughly half the turn. Training to steer did not cost straight-line speed (snakes even improved: 16–20 m vs 12–14).
+- Failure mode in the rest: turning in place. A remedy would be a minimum-distance term for ±1 episodes.
+- GIFs: `walk/results/milli_tune_2_steer_v2t_torch_S12_cmd+1.gif`, `worm_snake_cellt_3_steer_torch_S12_cmd+1.gif`, `worm_snail_cellt_2_steer_torch_S12_cmd-1.gif`, and shapes `milli_tune_2_shapes_v3_torch_S10_{taper,beetle,random900003}.gif`.
+**Next:** a reach-based support model (so legless abdomens can be carried), steering by a continuous command for animation, laptop sync.
+
+## 2026-12-01 ~23:00 – 12-02 ~01:15: steering that works, obstacles and gaps, food seeking, dreamer (Claude, project thread "Add millipede segments")
+
+Owner: "After the steering works well, add obstacles and gaps"; then a queue borrowed from the other session (dreamer port, threat, six bodies, skill capacity), and "after that list make your own browser port leveraging the GPU if useful". The reviewer's `walk/web/` dreamer is not in this copy or on the laptop; the Python dreamer here is written from the review's description.
+
+### Steering, third reward (`STEERFIT=mult`, default now)
+- ±1 episodes score distance × max(0, 1 − |heading change − command × π/2| / (π/2)): turning in place and going straight both score 0. 150 generations, 3 seeds each.
+- Millipede stiff (`milli_stiff_{1,2,3}_steer_v3m_torch`): turns −1.46/−1.51/−1.48 and +1.43/+1.53/+1.52 rad at ±1 (target 1.57), about half at ±0.5, 19–21 m travelled while turning; straight 27.7/28.2/30.9 m.
+- Millipede with bending (`milli_tune_*_steer_v3m_torch`): ±1.51 to ±1.72 rad, 29–34 m while turning; straight 30.8/37.9/34.2 m. **No more turning in place (6/6 millipedes).**
+- Snake (`worm_snake_cellt_*_steer_m_torch`, from the serp-trained runs): ±0.83–1.76 rad, 13–18 m while turning; straight 15.3–17.9 m. 3/3, seed 1 under-turns at −1.
+- Snail (`worm_snail_cellt_*_steer_m_torch`, 200 gens): seeds 1, 2 graded (±1.58/1.99, ±0.94/1.61 rad) but slow (5–10 m); seed 3 turns left whatever the command.
+
+### World (`walk/world.py`, new; `milli.py`, `milli_torch.py`, `milli_es.py` extended, defaults unchanged)
+- Posts (circles): segment centres (radius 0.3) cannot enter; one-sided contact added to the same least squares with weight 1e4, sliding along the post allowed. Feet cannot grip on a post. Gaps (bands): no grip, no belly drag; a segment over a gap that is not held up for more than `FALL_T` = 0.04 s (2 steps) makes the body fall in and stop.
+- Support reach (`env.reach`, metres): a segment is held up if a left and a right foot grip on segments within `reach` along the body. Used here with 1.7 (about two segments each way). Default (None) is the old ±1 segment rule.
+- Courses (`world.course`): posts (r 0.3–0.7 in a ±1.5 m lane, every 3–6 m), gaps (0.6–1.6 m wide, every 4–8 m), mixed, wall (across the path at 8 m with a 2 m opening 2–4 m to one side), flat.
+- Antennae (`ANT=1`, 2 weights appended to the 39): whiskers at the head sense posts ahead-left/right within 1.5 m; command = clip(cmd + tanh(w0 (right − left) + w1 (left + right))).
+- numpy and torch agree exactly on posts, gaps and mixed; to 2 cm on the wall (sustained sliding contact).
+- Tuning history (all superseded, kept in `results/superseded/`): with a 0.25 s hang allowance every walker crossed even 1.8 m gaps at 5 m/s, so the allowance was cut to 0.04 s and gaps widened to 0.6–1.6 m. The first course runs used the earlier rule and were stopped.
+
+### Courses, 20 fresh layouts each, distance in 6 s, reach 1.7 (`results/course_test_baseline_v4.json`, `milli_*_course_*4_torch.json`)
+| run | flat | posts | gaps (fell) | mixed (fell) | wall |
+|---|---|---|---|---|---|
+| steer-trained stiff 1/2/3 (no course training) | 27.8/28.4/31.5 | 25.7/26.0/27.6 | 13.1 (90%) / 8.8 (100%) / 7.5 (100%) | 10.3/8.4/8.3 (95%) | 7.4 (stuck) |
+| steer-trained bending 1/2/3 | 31.5/39.2/36.9 | 28.5/35.5/34.3 | 15.0 (90%) / 8.6 / 10.2 (100%) | 9.6/11.5/9.2 (100%) | 7.5–10.1 |
+| antennae only trained (2 weights, start 2.0/0.5), 1/2/3 | 27.8/28.4/31.5 | 25.7/25.2/28.5 | as untrained | as untrained | 7.4 |
+| legs + antennae trained on flat/posts/gaps/mixed, 1/2 | 33.7/33.9 | 30.6/30.2 | 18.7 (65%) / 11.1 (100%) | 11.1/10.1 (90%) | 7.4 |
+
+- **Posts are not an obstacle yet**: bodies slide around them and lose only 5–10%, so the antennae have nothing to learn (trained weights drift to ≈0).
+- **Gaps of 0.6–1.6 m drop almost everyone**; course training helped one seed (65% falls). Hand gaits show why: with reach 1.7 an alternating gait with 75% duty factor crosses 0.4–0.8 m gaps, nothing crosses 1.2 m+.
+- **The wall stops everyone** (no one finds the side opening).
+- Next round: boulders that actually block the path (larger, on the path), a reward that counts gaps crossed, and the wall as a steering test with the antennae.
+
+### Food seeking and the dreamer
+- `milli_es.food_course`: a chain of food items 4–8 m apart; the command is the bearing error to the next item / 0.8 rad; eaten within 1 m. `milli_torch.py FOOD=1` trains on it (fitness = items eaten + fraction of the way to the next). numpy and torch agree.
+- The steering rules (quarter turn per 6 s) are far too gentle to catch food (0–3 items/min: they orbit it). Trained a food rule from each stiff steering rule on a healthy 6-leg body (3 segments), 20 s episodes, 100 gens: `milli_stiff_{1,2,3}_food_torch`. Seed 1 on 6 food layouts, items/min: healthy 6 legs 33–35; 4 legs 34–37; 6 legs with 2 neighbouring lost 4–5; 6 legs with 1 lost 16–23; 12 legs with 1 lost 2–23.
+- `walk/dream.py` (new): dreaming = the ES (pop 32, 40 generations, 2 imagined 20 s episodes each, σ 0.05) on an imagined copy of the current body; every 10 generations the dreamed rule replaces the rule in use only if it scores better on 4 fixed imagined episodes; per-body memory returns the original rule when the leg is restored. Rows: 4 legs; 6 legs, 2 neighbouring lost; 6 legs, 1 lost; 12 legs, 1 lost; restore (dream on 6 legs with 1 lost, then the leg comes back). 5 dreamers × 20 food layouts × 60 s per cell. Running: `RULE=milli_stiff_1_food_torch python dream.py` → `results/dream_milli_stiff_1_food_torch.json`.
+- Differences from the reviewer's set-up: this is the segmented-crawler physics (support per segment), not crawl.py; the dream budget is counted in simulated seconds (51,200 s per dreamer), not wall-clock.
+
+## 2026-12-02 07:00–07:45 UTC: brain first, then legs (owner's idea)
+
+**Idea (owner):** train the "central nervous system" on a dot that moves for free, with simple eyes and antennae, then put it on the legs.
+
+**Code (new):** `walk/brain.py` (dot world, senses, two brains, ES), `walk/brain_legs.py` (brain drives the legged millipede), `walk/brain_anim.py` (GIFs).
+- Dot: speed 4 m/s × speed output, turn rate up to 1 rad/s, radius 0.5 m, 20 s episodes, goal 40 m ahead.
+- Fields: boulders (block, dot slides along them), pits (centre inside = fell), wall (row of boulders across, one opening), mixed, all (everything).
+- Senses: 9 eye rays over ±70°, 8 m range, each giving closeness of the nearest boulder and of the nearest pit; 2 antennae at ±30°, 1.5 m; goal bearing as sin/cos.
+- Brains: `retina` = one small cell shared by every ray (sees its ray and both neighbours, 2 hidden units), 27 parameters; `mlp` = 16 hidden units, 386 parameters.
+- Fitness: progress − 10 × fell − 0.5 × seconds pressed against a boulder. ES pop 64, 200 generations, 4 episodes per generation.
+
+**Dot results** (30 test fields per course, seeds 1/2/3; reached goal %):
+
+| brain | boulders | pits | mixed | wall | all |
+|---|---|---|---|---|---|
+| retina (27 params) | 100/100/100 | 97/97/97 | 80/93/100 | 100/100/100 | 27/90/97 |
+| mlp (386 params) | 100/100/100 | 100/100/100 | 93/93/97 | 100/100/100 | 93/97/93 |
+
+- Both learn the task. The retina matches the MLP with 14× fewer parameters in 2/3 seeds; retina seed 1 fails the 'all' course (63% fell into pits).
+
+**Legs:** the food-chasing leg rules (`milli_stiff_{1,2,3}_food_torch`, 3 segments, 6 legs) already turn 1.6 rad/s (seed 3: 2.6) at about 3 m/s, more than the dot's 1 rad/s, so no leg retraining was needed. Each rule's turn rate vs command was measured with constant commands, and the brain's turn is converted to a leg command through that curve. The brain's speed output is ignored (legs always walk at full speed). Boulders become world posts (they block the body); the body falls if its centroid enters a pit. Brain seed k is paired with leg rule seed k. 30 fields per course, 25 s. Reached goal %:
+
+| controller | boulders | pits | mixed | wall | all |
+|---|---|---|---|---|---|
+| retina brain + legs | 77/100/97 | 93/100/93 | 63/97/90 | 97/100/100 | 30/97/90 |
+| mlp brain + legs | 43/63/83 | 100/97/93 | 60/60/93 | 100/100/100 | 83/77/90 |
+| goal-only steering (no brain) | 30/23/23 | 33/37/40 (fell 60–67%) | 0/3/3 | 10/13/10 | 0/3/3 |
+
+- **The dot-trained brain transfers to legs with no further training.** On the hardest course ('all') legs reach the goal 77–97% of the time (5 of 6 brains) vs 0–3% without a brain.
+- Fell into pits: ≤10% with any brain except retina seed 1 on 'all' (20%).
+- Weak spot: boulders for the MLP brains (43–83%). They neither fall nor press; they run out of time, probably because the legged body is longer and turns at a different speed than the dot. Not investigated yet.
+- The retina brains transferred somewhat better than the MLPs (on boulders 77–100% vs 43–83%). Three seeds each; suggestive only.
+
+**GIFs:** `results/brain_all_300000_brain_retina_3.gif`, `results/brain_all_300003_brain_retina_3.gif` (dot, brain + legs, goal-only legs on the same field). First versions with a cut-off view in `results/superseded/`.
+**Results:** `results/brain_{retina,mlp}_{1,2,3}.json`, `results/brain_legs.json`.
+
+**Dreamer table:** the first background run stopped while idle; restarted 07:15 UTC.
+**Next (owner, 07:14):** floor vibration sense: footfalls felt through the ground by each leg, to locate a threat or prey; later look at how these signals are combined with eyes and antennae.
+
+## 2026-12-02 08:00–09:00 UTC: floor vibrations (owner's idea), on the dot first
+
+**Idea (owner, 07:14):** perception through vibrations in the floor; later see how those signals get processed and combined.
+
+**Code (new):** `walk/vibe.py`, `walk/vibe_anim.py`.
+- Task: the dot forages (food smell gives the bearing to one item at a time; eaten within 1 m; next item 6–12 m away in a random direction).
+- A predator starts 12–18 m away in a random direction and walks straight at the dot at 3 m/s (the dot's full speed is 4 m/s, turning at most 1 rad/s). Caught = within 1 m, which ends the episode. 30 s episodes.
+- Senses: smell (sin, cos of the food bearing); eyes (9 rays over ±70°, predator closeness, blind behind); vibration at 6 "feet" on a 2.4 × 0.8 m body.
+- Vibration model: 4 footfalls per second; amplitude 1/(1 + d²/4) per foot with 5% noise, held in a leaky trace (half-life 0.2 s). Wave travel time is ignored; only the loudness differences across the body carry direction.
+- A check by linear regression shows the 6 foot signals carry the predator's direction: R² 0.75–0.79 for its sine and cosine, from 0.62 at 12–18 m to about 0.85 at 6–12 m.
+- Fitness: food eaten − 5 × caught. ES pop 64, 200 generations, 4 episodes each; test on 100 episodes.
+
+**Results** (3 seeds each, 100 test episodes; caught % / food items):
+
+| brain | caught | food |
+|---|---|---|
+| eyes only (MLP 16, no vibration) | 14* / 41 / 40% | 0.0* / 5.1 / 4.8 |
+| vibration MLP, raw foot signals | 31 / 35 / 35% | 5.5 / 5.3 / 5.6 |
+| **vibration MLP, foot signals scaled to order 1** (`_norm`) | **7 / 11 / 21%** | 5.9 / 6.3 / 5.6 |
+| control: told the predator's true bearing and distance (`oracle`) | 13 / 15 / 18% | 6.3 / 6.3 / 6.8 |
+| shared foot cell (`vol`), raw / scaled | 39 / 36 / 29%; 40 / 30 / 32% | 5.0–5.6 |
+| shared foot cell, left/right mirrored (`vols`, scaled) | 36 / 33 / 34% | 5.1–5.7 |
+
+\* eyes seed 1 gave up foraging and only runs (0 food).
+- **Floor vibration works when fed to an MLP:** caught 7–21% vs 40–41% with eyes only (the foraging seeds), with slightly more food. That is as good as the oracle control, so the MLP gets about all the direction information the feet offer.
+- The raw foot signals were too small (log-amplitude differences of about 0.1–0.3) for ES to pick up in 200 generations; scaling them ×5 fixed it. The first runs are kept (`vibe_{mlp,vol}_*`), the scaled ones carry `_norm`.
+- **Failure: the shared foot cell (one small cell per foot, votes summed) does not use the feet,** with or without left/right mirroring: 29–40% caught, the same as eyes only. Not yet understood. One possible cause is that turning away needs a front/back × left/right product that summed per-foot votes cannot form. Another is the gating design (alarm × food term).
+
+**GIF:** `results/vibe_vibe_eyes_2_vs_vibe_mlp_1_norm_200004.gif` (same episode: eyes-only brain caught from behind at 3.5 s; vibration brain swerves away twice and eats 9 items). Orange discs = how strongly each foot feels the floor.
+**Dreamer table:** running on the laptop GPU since 07:46 UTC (GPU about 2% busy: small batches, CPU-bound); no row finished after 25 min.
+
+## 2026-12-02 09:15–09:35 UTC: why the shared foot cell failed
+
+- New brain `vol2` in `walk/vibe.py`: two-stage volume. Every foot runs the same cell (4 tanh units) on [relative log-amplitude, x, y, rel·x, rel·y, 1]. The outputs are summed over feet (works for any number of feet). A small central cell (8 tanh units) combines the pooled foot features with loudness, smell and eyes. 122 parameters (MLP: 338). `vol2np` = the same without the rel·x, rel·y inputs.
+- Results (scaled signals, 3 seeds, 100 test episodes; caught %):
+
+| brain | caught | food |
+|---|---|---|
+| vol2 | **7 / 18 / 5%** | 6.2 / 6.5 / 5.2 |
+| vol2np (no position-weighted signal) | 26 / 19 / 29% | 6.1 / 5.1 / 5.6 |
+| (earlier) vibration MLP | 7 / 11 / 21% | |
+| (earlier) oracle control | 13 / 15 / 18% | |
+| (earlier) one-stage foot cell `vol`/`vols` | 29–40% | |
+
+- **Answer: a shared foot cell works once there is a central stage after the pooling.** Feet weight their own signal by where they sit on the body (rel·x, rel·y: a local "louder here, and I am a front-left foot"); the sum over feet then holds the direction of the source; a central nonlinearity turns that into flee-or-forage. It matches the MLP and the oracle with about a third of the MLP's parameters.
+- Without the position-weighted inputs, the two-stage volume is half as good (19–29%). Without the central stage (summed votes straight to the turn), the feet are not used at all.
+- This is the owner's "how the signals get processed and integrated": local weighting at each foot, pooling along the body, central decision.
+
+## 2026-12-02 09:40 UTC: dreamer table batched (owner approved)
+
+- The laptop GPU run of `dream.py` was too slow: no row after 1.5 h, about 8 h projected, GPU about 2% busy. Cause: each dreamer ran alone with 32 candidates, and each food layout ran as its own batch.
+- `walk/milli_torch.py`: `rollout_batch(food=...)` now also accepts one food course per row (B, K, 2). The old (K, 2) form is unchanged.
+- `walk/dream.py`:
+  - `food_rate` runs all rules × food layouts as one batch.
+  - New `dream_all` runs all dreamers in lockstep. It uses the same per-dreamer noise, imagined episodes and comparisons as `dream()`, which is kept.
+  - Check: the same food counts as the numpy rollout (12 and 24 items/min on two layouts), and `dream_all` gives the same rule as `dream()` for dreamer 1 (allclose).
+- The unbatched laptop run was stopped. Restarted as `TAG=_gpu_batched` (results/dream_milli_stiff_1_food_torch_gpu_batched.json).
+
+## 2026-12-02 ~13:00 UTC: inside the vibration brains (first look)
+
+- `walk/vibe_probe.py` (new): puts the predator at fixed bearings and distances with steady foot signals and reads the brain's turn; `results/vibe_probe_*.json`.
+- Episode statistics over 30 test episodes each (turn correlated with food side, sin(food bearing), and with "away from the predator", −sin(predator bearing)):
+
+| brain | predator < 6 m (fraction of time) | corr(turn, food side), near | corr(turn, away from predator), near |
+|---|---|---|---|
+| vibration MLP seed 1 | 88% | +0.87 | −0.63 |
+| two-stage foot volume seed 3 | 87% | +0.88 | −0.80 |
+| eyes only seed 2 | 89% | +0.74 | −0.24 |
+
+- Both vibration brains keep foraging with the predator close behind (within 6 m almost 90% of the time). The predator is slower, so the dot does not have to break off.
+- The turn follows the food strongly in all three. The vibration brains add a strong turn component tied to the predator's side, and its sign is *towards* the predator's side, not away. A guess is that this is jinking: a sharp turn towards the side puts the slower pursuer abeam instead of behind. Not verified.
+- Eyes play no part in the foot volume: zeroing them changes no probed turn.
+- Static probes are hard to read: with food ahead and the predator far, both brains turn hard left in the probe (they spend 64–66% of the time at |turn| > 0.9 in episodes too). They forage in tight curves and use speed. A proper analysis should look at trajectories, not single states.
+
+## 2026-12-02 ~14:00 local: the two lines of work combined (branch `combine/project-milli-vibe`)
+
+Two Claude sessions worked from the same starting log since 2026-12-01 ~15:30 without seeing each other. This branch puts
+them together on top of `main`. Nothing on `main` was changed in place except `walk/vib.py` (an added brain, the existing
+one is untouched and gives identical results) and this log.
+
+**What each side has that the other did not**
+- This repository (`main`): the leg-rule crawler line: leg2/leg3 rules, mixed-body training, scaling with body size and
+  length (`scale_*`), chains, target steering (`legg`), obstacles with feelers and whiskers, flee, foraging with hunger and
+  fear, the dot brain on legs (`brain.py`), mini skills (`skills.py`), slopes, claws, self collision, reverse/stop drive,
+  the map lobe, floor vibration with arrival order (`vib.py`, queued, no results yet), and the reviewer's JS labs.
+- The project thread (added here): the millipede (`milli*.py`: a volume of segment cells, any number of segments, GPU
+  simulator `milli_torch.py`), snakes and snails (`worm*.py`), body shapes (`shapes.py`), steering, courses with boulders,
+  pits and walls (`world.py`, `course_test.py`), food seeking, the dreamer (`dream.py`, batched), the dot brain for the
+  millipede with a shared-ray "retina" (`brain_milli.py`, `brain_legs.py`, `brain_milli_anim.py`), and floor vibration on
+  the dot with a predator (`vibe.py`, `vibe_probe.py`, `vibe_anim.py`) with results.
+
+**Overlaps, kept side by side**
+- *Brain first, then legs.* Both sides did it and both found that the dot-trained brain transfers to legs unchanged
+  (here: `legg` crawler, 5 senses, 43 parameters; project: millipede, 9 eye rays, retina 27 parameters vs MLP 386).
+  The two are complementary: one shows it on the 6-leg rule crawler, the other on the segmented millipede.
+- *Floor vibration.* Different questions. `vib.py` (here): find a thumper; direction must come from the ORDER in which
+  the ring reaches the feet; the brain also gets ground flags and its own footfalls. `vibe.py` (project): flee a chasing
+  predator while foraging; direction from LOUDNESS differences. The project's finding: a single foot cell shared by all
+  feet works only with (a) position-weighted inputs at each foot (signal·x, signal·y) and (b) a central stage after
+  pooling over feet; then it matches an MLP and an oracle with a third of the parameters.
+- `crawl.py`: both sides added the same belly-scaling switch (`BELLYSCALE`); `main`'s version is kept (it also has slopes,
+  claws and self collision, all off by default). `crawl_es.py`, `crawl_anim.py`: `main`'s versions are supersets.
+- `REVIEW.md`: the project's copy is an older prefix of `main`'s; `main`'s is kept.
+- `results/logs/crawl_leg_3.log`: the project's copy is the complete one (ends with the final test line); it replaces `main`'s.
+
+**New combination in code: `KIND=footvol` in `walk/vib.py`.** The project's two-stage foot volume, put into this
+repository's vibration world, which is the owner's "the legs sense the sound and let the central brain decide" (11:38).
+Each foot runs one shared cell (4 tanh units) on [signal, on-the-ground flag, x, y, signal·x, signal·y, 1]; the cells
+are pooled over feet; a central recurrent stage (same as `Brain`: 10 units, half quick, half slow) gets the pooled
+features and the belly and gives the turn. 199 parameters (the `rnn` brain: 251). Unlike the `rnn` brain it needs no
+front/middle/back subsampling on 12 legs: every foot reports. Question it answers: does the shared foot cell plus central
+stage also work when direction is in arrival order (needs memory, which only the central stage has)?
+- Checks: the default `KIND=rnn` gives bit-identical gains to `main`'s `vib.py` (dot; flags hidden; order removed; 6 and
+  12 real legs). A 2-generation smoke run of `KIND=footvol` completes all tests, including 12 legs.
+- **Not run yet** (the laptop GPU and CPU are busy with the dreamer table). To run, after the queued `vib.py` runs:
+  `KIND=footvol SEED={1,2,3} GENS=150 python vib.py` → `results/vib_footvol_<seed>.json`, compared with `vib_<seed>.json`.
+
+**Files from the project that are not in this branch:** `walk/dream_old_unbatched.py.txt` (superseded) and the sync
+zips. Vibration result JSONs and weights are included for the MLP and the two-stage volume (`_norm`); the other `vibe_*`
+runs (eyes, oracle, vol, vols, vol2np) and the vibration GIF are in the project library only.

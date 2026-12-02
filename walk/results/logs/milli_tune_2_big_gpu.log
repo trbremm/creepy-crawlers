@@ -1,0 +1,7 @@
+{"kind": "tune", "seed": 2, "src": "crawl_leg_6_2", "gens": 100, "pop": 512, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 39, "stiff": false, "wave": [], "epis": 2, "device": "cuda", "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"}
+gen    0  forward   7.11 m  sideways  5.10  belly down   7%     3s
+gen   20  forward  33.23 m  sideways  1.43  belly down   2%    27s
+gen   40  forward  38.68 m  sideways  1.48  belly down   1%    52s
+gen   60  forward  38.79 m  sideways  4.57  belly down   1%   212s
+gen   80  forward  39.33 m  sideways  1.78  belly down   1%   391s
+--- milli_tune_2_big_gpu: 4_seg 40.3 m; 6_seg 39.8 m; 10_seg 39.4 m; 16_seg 39.0 m; 24_seg 38.5 m; 40_seg 37.3 m; one_leg_removed 28.4 m; cmd_-1 33.0 m; cmd_+1 31.9 m; 10 seg: belly 0%, lag -3.13 rad/seg (wavelength 2.0 seg), L/R -3.14, duty 0.50, bend 0.34; training 570s, total 604s

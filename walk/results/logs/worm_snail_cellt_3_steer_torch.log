@@ -1,0 +1,10 @@
+{"mode": "snail", "kind": "cellt", "init": "worm_snail_cellt_3", "seed": 3, "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 12, "steps": 300, "nparams": 38, "epis": 3, "steer": 1, "turnw": 4.0, "steerfit": "target", "turn_target": 1.5707963267948966, "turnk": 10.0, "device": "cpu", "gpu": null}
+gen    0  forward   5.91 m  sideways  0.59     0s
+gen   20  forward   1.79 m  sideways  1.37    12s
+gen   40  forward   2.20 m  sideways  1.74    23s
+gen   60  forward   3.08 m  sideways  2.62    34s
+gen   80  forward   4.20 m  sideways  3.71    46s
+gen  100  forward   4.71 m  sideways  2.45    57s
+gen  120  forward   4.78 m  sideways  2.53    68s
+gen  140  forward   4.44 m  sideways  2.36    80s
+--- worm_snail_cellt_3_steer_torch: 6_seg 0.6 m (sideways 0.8, turn -0.26); 12_seg 5.0 m (sideways 2.3, turn +1.19); 20_seg 4.5 m (sideways 2.7, turn -3.29); 32_seg 1.9 m (sideways 2.5, turn -4.10); cmd_-1.0 0.4 m (sideways 0.1, turn -1.53); cmd_-0.5 1.6 m (sideways 0.2, turn -0.80); cmd_+0.5 5.9 m (sideways 3.2, turn +1.68); cmd_+1.0 5.8 m (sideways 4.0, turn +1.69); 12 seg: lag +1.90 rad/seg (wave length 3.3 seg), coherence 0.99; training 86s

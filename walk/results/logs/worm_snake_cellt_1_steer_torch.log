@@ -1,0 +1,10 @@
+{"mode": "snake", "kind": "cellt", "init": "worm_snake_cellt_1_serp_torch", "seed": 1, "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 12, "steps": 300, "nparams": 38, "epis": 3, "steer": 1, "turnw": 4.0, "steerfit": "target", "turn_target": 1.5707963267948966, "turnk": 10.0, "device": "cpu", "gpu": null}
+gen    0  forward  14.49 m  sideways  2.30     0s
+gen   20  forward  14.56 m  sideways  3.09    17s
+gen   40  forward  13.49 m  sideways  1.43    33s
+gen   60  forward  12.27 m  sideways  2.43    49s
+gen   80  forward  18.37 m  sideways  3.01    65s
+gen  100  forward  17.78 m  sideways  3.55    81s
+gen  120  forward  18.03 m  sideways  2.13    96s
+gen  140  forward  16.84 m  sideways  3.66   112s
+--- worm_snake_cellt_1_steer_torch: 6_seg 9.0 m (sideways 0.8, turn -0.11); 12_seg 16.5 m (sideways 3.2, turn -0.36); 20_seg -2.0 m (sideways 0.8, turn -0.43); 32_seg 0.1 m (sideways 1.9, turn +0.13); cmd_-1.0 12.2 m (sideways 9.3, turn -1.45); cmd_-0.5 14.8 m (sideways 5.9, turn -0.91); cmd_+0.5 16.4 m (sideways 3.6, turn +0.32); cmd_+1.0 14.1 m (sideways 7.8, turn +0.80); 12 seg: lag -0.73 rad/seg (wave length 8.7 seg), coherence 0.99; training 120s

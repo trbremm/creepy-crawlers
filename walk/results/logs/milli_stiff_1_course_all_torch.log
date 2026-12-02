@@ -1,0 +1,10 @@
+{"kind": "stiff", "seed": 1, "src": "crawl_leg_6_1", "gens": 150, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 28, "stiff": true, "wave": [], "shapes": 0, "courses": ["flat", "posts", "gaps", "mixed", "wall"], "antennae": 1, "reach": 1.7, "init": "milli_stiff_1_steer_v3m_torch", "steer": 0, "turnw": 4.0, "steerfit": "mult", "turn_target": 1.5707963267948966, "turnk": 10.0, "epis": 1, "device": "cpu", "gpu": null}
+gen    0  forward  27.71 m  sideways  0.23  belly down   0%     0s
+gen   20  forward  29.72 m  sideways  0.16  belly down   1%    20s
+gen   40  forward  30.40 m  sideways  0.28  belly down   2%    37s
+gen   60  forward  30.48 m  sideways  0.31  belly down   2%    55s
+gen   80  forward  30.10 m  sideways  0.57  belly down   2%    77s
+gen  100  forward  29.75 m  sideways  0.38  belly down   3%   102s
+gen  120  forward  29.06 m  sideways  0.56  belly down   3%   122s
+gen  140  forward  28.48 m  sideways  0.24  belly down   4%   143s
+--- milli_stiff_1_course_all_torch: 4_seg 26.0 m; 6_seg 27.2 m; 10_seg 28.4 m; 16_seg 28.9 m; 24_seg 29.5 m; 40_seg 29.5 m; one_leg_removed 22.0 m; cmd_-1 4.6 m; cmd_+1 4.6 m; course_flat 33.5 m; course_posts 29.1 m; course_gaps 8.3 m; course_mixed 7.1 m; course_wall 7.4 m; 10 seg: belly 4%, lag +2.46 rad/seg (wavelength 2.6 seg), L/R -0.00, duty 0.45, bend 0.00; training 153s, total 169s

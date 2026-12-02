@@ -1,0 +1,7 @@
+{"kind": "bend", "seed": 1, "src": "crawl_leg_6_1", "gens": 100, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 13, "stiff": false, "wave": [], "epis": 1, "device": "cpu", "gpu": null}
+gen    0  forward   2.65 m  sideways  0.42  belly down  22%     0s
+gen   20  forward  11.43 m  sideways  0.80  belly down  22%     9s
+gen   40  forward  11.48 m  sideways  0.93  belly down  22%    17s
+gen   60  forward  11.56 m  sideways  0.33  belly down  22%    24s
+gen   80  forward  11.57 m  sideways  0.19  belly down  22%    32s
+--- milli_bend_1_v2_torch: 4_seg 15.3 m; 6_seg 12.0 m; 10_seg 11.6 m; 16_seg 11.2 m; 24_seg 11.0 m; 40_seg 11.2 m; one_leg_removed 10.8 m; cmd_-1 7.8 m; cmd_+1 7.6 m; 10 seg: belly 22%, lag +0.92 rad/seg (wavelength 6.8 seg), L/R -0.00, duty 0.51, bend 0.48; training 39s, total 45s

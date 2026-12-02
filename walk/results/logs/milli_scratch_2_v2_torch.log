@@ -1,0 +1,7 @@
+{"kind": "scratch", "seed": 2, "src": null, "gens": 100, "pop": 64, "sigma": 0.1, "lr": 0.05, "nseg": 10, "mix": 0, "steps": 300, "ntrained": 39, "stiff": false, "wave": [], "epis": 1, "device": "cpu", "gpu": null}
+gen    0  forward  -0.28 m  sideways  0.05  belly down   0%     0s
+gen   20  forward   0.21 m  sideways  0.16  belly down  94%     7s
+gen   40  forward   0.42 m  sideways  0.11  belly down  98%    14s
+gen   60  forward   0.56 m  sideways  0.02  belly down  98%    21s
+gen   80  forward   0.57 m  sideways  0.01  belly down  98%    28s
+--- milli_scratch_2_v2_torch: 4_seg 0.6 m; 6_seg 0.6 m; 10_seg 0.6 m; 16_seg 0.6 m; 24_seg 0.6 m; 40_seg 0.6 m; one_leg_removed 0.6 m; cmd_-1 0.6 m; cmd_+1 0.5 m; 10 seg: belly 98%, lag -2.58 rad/seg (wavelength 2.4 seg), L/R -0.61, duty 0.00, bend 0.12; training 35s, total 40s
