@@ -1581,3 +1581,21 @@ This settles the wiring question from the 08:14 and 08:23 entries: the legs are 
 - So the reviewer's prediction ("food eyes do everything") holds here too, and my `_drv` design did not fix it. Being caught 20–45% of the time with a 15-food penalty means the predator is mostly not being avoided: avoidance is either too hard for this brain (the predator chases at 3.5 m/s inside 12 m; the creature does 5.7 straight but 2–3 when turning) or not worth the food lost.
 - Clamp tests at 40 food (40 worlds) are computing now → `results/forage_drv_dense_clamps.json`; I will add them.
 - Not yet done: the reviewer's "does fear make it turn before the chase starts" trace analysis.
+
+## 2026-12-02 16:36: forage `_drv` at the training density: hunger does act as a drive (3 of 3); fear does not. Corrects the entry above
+
+**Test** (`results/forage_drv_dense_clamps.json`; the three `_drv` brains, 40 food items, 40 worlds × 60 s, same starvation rules):
+
+| | food per minute, brains 1/2/3 | starved | caught |
+|---|---|---|---|
+| as trained | 13.0 / 17.3 / 13.4 | 35 / 30 / 50% | 25 / 35 / 12% |
+| hunger forced to 0 ("full") | 10.8 / 12.8 / 11.1 | 62 / 65 / 68% | 15 / 15 / 12% |
+| hunger forced to 1 ("starving") | 12.0 / 19.5 / 13.0 | 25 / 12 / 48% | 42 / 25 / 15% |
+| fear forced to 0 | 12.2 / 16.5 / 13.3 | 42 / 32 / 48% | 10 / 30 / 10% |
+| danger eyes off | 12.7 / 16.6 / 14.8 | 35 / 32 / 38% | 22 / 38 / 25% |
+| memory off | 6.2 / 0.0 / 9.8 | 38 / 90 / 68% | 30 / 10 / 15% |
+
+- **Hunger is now a real drive, in 3 of 3 brains, same direction:** told it is full, each brain eats less (by 2–4.5 food per minute) and starves about twice as often (62–68% against 30–50%); told it is starving, each starves less (25 / 12 / 48%). In the baseline brains (no starvation) clamping hunger moved food in opposite directions between brains. So the starvation rule did what the reviewer said it would. My reading in the previous entry ("1 of 3, not a result") came from the 14-food test, where nearly everything starves and the effect is masked; that reading is withdrawn for hunger.
+- With hunger at 1, brain 1 is caught more (42% vs 25%, n=40, about ±7 points): possibly more risk when hungry, but 1 of 3 and within two standard errors, so not claimed.
+- **Fear and danger eyes: still no consistent effect** (caught changes by −15 to +13 points with no common sign). That part of the previous entry stands.
+- Memory is needed by all three under starvation (brain 2 eats nothing without it).
