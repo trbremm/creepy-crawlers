@@ -54,18 +54,18 @@ def lay_trail(rng, pos, obs):
     return np.array(pts)
 
 
-def wanted(x, hunger, cold, have):
+def wanted(x, hunger, cold, have, warm_at=0.6):
     """Which skills the rules call for, in priority order (only skills the creature has)."""
     w = []
     if x[5] > 0.35: w.append('flee')
     if x[6:11].max() > 0.5: w.append('avoid')
-    if cold > 0.6: w.append('warm')
+    if cold > warm_at: w.append('warm')
     if x[11:13].max() > 0.15: w.append('trail')
     if hunger < 0.3 and x[16:18].max() > 0.02: w.append('listen')
     w.append('seek'); return [k for k in w if k in have]
 
 
-def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, secs=60, record=False):
+def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, secs=60, record=False, warm_at=0.6):
     rng = np.random.default_rng(int(seed) + 51); steps = int(secs / DT); obs = co.field(rng, np.array([1e6, 1e6]), 30); pos, th, c = np.zeros(2), 0.0, 0.0
     food = np.array([spot(rng, pos, obs, 6) for _ in range(12)]); X = spot(rng, pos, obs, 20, 35); xh = rng.uniform(0, 2 * np.pi); chase = False
     mate = spot(rng, pos, obs, 20, 35); warm = spot(rng, pos, obs, 10, 30); pts = lay_trail(rng, pos, obs); phase = rng.uniform(0, 0.6)
@@ -81,7 +81,7 @@ def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, s
         v = float(np.exp(-np.hypot(*(warm - pos)) / 15.0)); wslow = v if wslow is None else wslow + (v - wslow) * DT; x[18:20] = v, np.clip(10 * (v - wslow), -1, 1)
         hunger = min(1.0, hunger + DT / 20); cold = min(1.0, cold + DT / 40); active = []
         if mode in ('switch', 'blend', 'nomask'):
-            w = wanted(x, hunger, cold, have); active = w if mode == 'blend' else w[:1]; us = []
+            w = wanted(x, hunger, cold, have, warm_at); active = w if mode == 'blend' else w[:1]; us = []
             for k in active:
                 b, thk = brains[k]; xi = x
                 if mode != 'nomask': xi = np.zeros(S.NI); xi[MASK[k]] = x[MASK[k]]
@@ -123,7 +123,19 @@ def test(brains, seeds, **kw):
                 use={k: float(np.mean([q['use'][k] for q in r])) for k in SK}, n=len(r))
 
 
+def main2():
+    """V=2 (REVIEW 2026-12-03 00:15): seek with one other skill at a time, and the warm rule firing earlier."""
+    N = int(E('N', '30')); S0 = range(300_000, 300_000 + N); out = {}; t0 = time.time(); name = 'creature_v2'
+    if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    for cs in (1, 2, 3):
+        B = load(cs); o = {f'seek_and_{k}': test(B, S0, have=(k, 'seek')) for k in SK[:-1]}
+        o['switch_warm_at_0.4'] = test(B, S0, warm_at=0.4); o['switch_warm_at_0.8'] = test(B, S0, warm_at=0.8); o['seek_flee_avoid'] = test(B, S0, have=('flee', 'avoid', 'seek')); out[cs] = o
+        for k, q in o.items(): print(f"creature {cs} {k:18s} points {q['points']:6.1f} +-{q['sem']:.1f}  food {q['food']:5.1f} cache {q['cache']:4.2f} mate {q['mate']:4.2f} cold {q['cold_s']:4.1f}s caught {q['caught']:4.0%} touching {q['touch']:4.0%}  " + ' '.join(f"{a}:{b:.0%}" for a, b in q['use'].items()) + f"  {time.time() - t0:.0f}s", flush=True)
+    json.dump(dict(config=dict(n=N, secs=60), test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+
+
 def main():
+    if E('V', '') == '2': return main2()
     N, tag = int(E('N', '40')), E('TAG', '_v1'); S0 = range(300_000, 300_000 + N); out = {}; t0 = time.time(); name = f'creature{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     for cs in (1, 2, 3):

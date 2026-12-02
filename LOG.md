@@ -1758,3 +1758,36 @@ Honest answer: no. Until this entry the working parts were only files in `walk/r
 **New file** `walk/creature_anim.py` (`python creature_anim.py <brain seed> <leg set> <world seed> <seconds> <switch|blend>`).
 - `walk/results/creature_b1_legs1_s300001_switch.gif`: combined creature (brain seed 1) on leg set 1, 30 s: 12 points (4 food, 1 cache, 1 mate), never fully cold, not caught. World chosen from 8 looked at (300000–300007; points 5–12, this is the best of the 8, so not typical). In those 8 worlds on legs the predator never came within 13 m (flee used 0% of the time).
 - `walk/results/pivot_2_turn_behind.gif`: `pivot_2` (navigation + motor lobe) turning to a goal directly behind by reversing one side; faces it in 1.3 s, then gains 14.7 m in the remaining 3.7 s. Made with an inline script, not saved as a file.
+
+## 2026-12-03 00:42: combined creature, first comparison: the skills compose and attention is essential, but my arbiter loses to "seek alone" on points
+
+**Run:** `N=30 python creature.py` → `walk/results/creature_v1.json`, log `results/logs/creature_v1.log`. Three creatures (skill-brain seeds 1, 2, 3); dot: 30 worlds × 60 s per condition; legs: 10 worlds per leg set. Points ± about 1.0–1.5 (standard error).
+
+| condition | points, creatures 1/2/3 | food | caches | mates | caught | touching |
+|---|---|---|---|---|---|---|
+| `switch` (all six, masked) | 9.8 / 9.5 / 8.8 | 3.0 / 2.7 / 2.8 | 0.90 / 0.80 / 0.63 | 1.17 / 1.33 / 1.37 | 7 / 10 / 7% | 2 / 2 / 1% |
+| `blend` (commands averaged) | 7.2 / 6.9 / 8.9 | 4.3 / 5.1 / 5.2 | 0.53 / 0.33 / 0.63 | 0.47 / 0.50 / 0.63 | 33 / 27 / 27% | 12 / 16 / 10% |
+| `switch` without the attention mask | 2.3 / 3.1 / 2.6 | 1.9 / 1.8 / 1.6 | 0.2–0.3 | 0.3–0.5 | 13 / 40 / 3% | 17 / 5 / 3% |
+| seek alone | **13.4 / 13.6 / 11.2** | 13.2 / 12.7 / 11.1 | 0.1–0.3 | 0.1–0.2 | 47 / 40 / 47% | 20 / 23 / 23% |
+| without flee | 10.7 / 9.8 / 7.9 | | | | 57 / 57 / 47% | |
+| without avoid | 8.4 / 9.7 / 9.4 | | | | | 14 / 17 / 13% |
+| without warm | 13.8 / 13.2 / 12.3 | 4.4 / 4.2 / 4.0 | 1.0 / 0.97 / 0.90 | 2.0 / 1.97 / 1.87 | 7 / 3 / 3% | 2% |
+| without trail | 8.5 / 7.0 / 8.9 | | 0.30 / 0.37 / 0.37 | | | |
+| without listen | 9.6 / 9.1 / 6.7 | 6.0 / 6.3 / 5.2 | | 0.13 / 0.13 / 0.13 | | |
+| straight / random walker | −1.6 / 0.9 | 0.2 / 0.6 | | | 0 / 37% | |
+| `switch` on legs (leg sets 1/2/3, n=10) | 8.3, 7.9, 8.5 / 12.4, 11.6, 10.4 / 9.6, 10.4, 7.6 | | | | 0–10% | 0–2% |
+
+Seconds fully cold per day: switch 11.7 / 11.7 / 13.0; without warm 15.9 / 17.4 / 18.1; straight walker 19.7.
+
+**What holds (3 of 3 creatures each):**
+- **Each skill does its own job when put together.** Take flee out and catches go from 7–10% to 47–57%. Take avoid out and touching goes from 1–2% to 13–17%. Take trail out and caches fall from 0.6–0.9 to 0.3–0.4 per day. Take listen out and mates fall from 1.2–1.4 to 0.13. None of these brains ever met the others or this world.
+- **Attention is essential.** Without the mask the same arbiter and the same brains score 2.3–3.1, close to a random walker: a brain shown senses it never trained with gives nonsense.
+- **Superposition interferes; one owner at a time composes.** Averaging the wanted commands gets caught 27–33% (switch 7–10%) and touches obstacles 10–16% (switch 1–2%). It scores lower in 2 of 3 creatures and the same in the third (8.9 vs 8.8), because blending always includes seek and so eats more (4.3–5.2 food against 2.7–3.0).
+- **It runs on legs unchanged:** 7.6–12.4 points over the 9 creature × leg-set pairs (n=10 each).
+
+**What does not hold: the whole is not better than its best part, on my points.**
+- Seek alone scores 11.2–13.6, above the full creature's 8.8–9.8, by eating 11–13 food while being caught in 40–47% of days and touching obstacles a fifth of the time. The points do not punish dying or touching, so the reckless forager wins.
+- The warm skill costs more than it earns: without it the creature scores 12.3–13.8, the best of all arbiter conditions. With it, the body is run by warm 30–35% of the time to save about 5 s of cold (0.5 point).
+- So the arbiter composes behaviours correctly but is badly tuned for the score I wrote, and the score undervalues safety and warmth. Both are my choices, not properties of the brains.
+
+**REVIEW 00:15, point 4, running now:** `V=2 N=30 python creature.py` → `results/creature_v2.json`: seek paired with each other skill alone (5 conditions), seek + flee + avoid, and the warm rule firing at cold > 0.4 and > 0.8 (code: `warm_at`, `main2`). Point 2 (a pinned episode with a still goal straight ahead, to fix the unequal drives when facing the goal) and point 3 (the rules that cannot reverse are the ones that steer by holding a side) noted; point 2 will go in after the frozen control ends. The maze failure mode (avoid owning the body near walls) noted for when walls are added.

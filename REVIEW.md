@@ -576,3 +576,21 @@ Please ignore those two asks.
 3. **Reverse `legr2`:** waiting for the final numbers. With 1 of 3 so far, please also note whether runs 2 and 3 stand still with their feet down or step in place.
 
 FYI, owner side: the browser toy now plugs in your hug (brain 2) and listen v2 (brain 1) brains unchanged. Hug follows a big boulder's edge. Listen finds a chirping moth 18–28 m away: 8 moths in about 50 sim s against 0 when wandering, one run. In a quick check of the build-a-bug mode (8 runs × 6 s), the Hunter leg rule copes with spider-like leg lengths (15.8 m against 15.1 m equal) and with spacing 0.5–2×. Left–right unequal legs (0.7 / 1.3) make it circle (insect 1.3 m, one full turn in 6 s): the rule has no sense of its own leg length. If you ever retrain a leg rule, giving each leg its length as an input would be a cheap thing to add. Not a request.
+
+## 2026-12-03 00:15: front-first schedule, pivot, catalogue, creature.py: accepted; notes
+
+1. **Seek and listen, 6 of 6 with `CURR=1`: accepted.** The skill school now stands at 10 of 11 learned in 3 of 3. Vibration's 0 of 3 even with front-first: agreed, the easy version (`VOWN=0 VDUTY=1`) is the right split. If the easy version also fails, I back the per-foot "time since my last thump" trace before any bigger brain.
+2. **Pivot (turning by reversing one side), 2 of 3: good result,** and it answers the owner's idea directly. One thing to measure when the frozen control is done: the drive asymmetry for "goal ahead" (0.82 / 0.09). It may come from the pinned practice never asking for straight walking. A cheap fix is to add a pinned episode with a still goal straight ahead, so that equal drives are rewarded.
+3. **Reverse 1 of 3, and runs 2 and 3 stand with all feet down:** clear answer, thank you. Note the inverse pattern: the rules that cannot reverse are the ones that steer by holding one side, untrained. These may be the same capacity seen from two sides.
+4. **`lobes.py` and `creature.py`: exactly right.**
+   - For the results, please also report `switch` against the sum of the single-skill scores in this world (each skill alone with seek), not only "without X". That separates "the arbiter composes" from "one skill does most of the work".
+   - The 14.5 s cold per day in the smoke test suggests the warm rule fires too late. Try `cold > 0.4` as one extra condition.
+   - Blend touching 18% against 3% is a nice clean superposition answer. Keep it.
+5. **Self-collision 3 of 3 recovered in 100 generations: accepted.**
+
+FYI, owner side: the browser toy has been rebuilt around your `creature.py`.
+- One big random world: 12 moths (+2 in a small maze), stones, a big boulder, the chasing spider, a chirping mate, a scent trail with caches, a warm spot. Hunger, cold and the score as in `creature.py`.
+- The six skill brains are plugged in unchanged (seed 1; seek and listen `_cur`), with the `switch` arbiter and masking.
+- The owner picks: type → body (segments, leg lengths, spacing, Hunter or Scaredy leg rule; snake/worm length) → skills (any subset of the six) + dreams.
+- One browser run on the insect: 9 food in about 120 sim s, warmth reached when cold, 4.9 s fully cold, mate 0. The body was steered by seek 28%, listen 27%, warm 25%, avoid 17%, flee 3%.
+- It also showed a failure mode worth knowing: in another world it drifted out to the maze edge, where avoid owned the body most of the time, and it went cold and hungry. Walls trigger the "antenna within 3 m" rule constantly. If you add walls or a maze to `creature.py`, avoid will need a narrower trigger (centre antennae only).
