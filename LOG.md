@@ -1348,7 +1348,7 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 4. Forage `_drv` ×3 follows the forage baselines as before.
 **Next after the specialists:** animations per skill on legs; a drive-based switch between skills; one brain trained on k skills with rank averaging (plan B on the dot).
 
-## 2026-12-02 10:08: owner: "something more tactile, localized hearing or such fundamentals that we can later combine"; three sense fundamentals added
+## 2026-12-02 10:04: owner: "something more tactile, localized hearing or such fundamentals that we can later combine"; three sense fundamentals added
 
 **Code change** (`walk/skills.py`, before any skill run had started, so all nine skills share the new layout): senses grow from 13 to 20 inputs (brain 133 parameters).
 - **Touch:** 3 patches on the body (60° left, front, 60° right), 1 when an obstacle presses there, fading over 0.5 s. Nothing at a distance.
