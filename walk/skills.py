@@ -1,0 +1,165 @@
+"""Mini skills, each trained on the dot creature and then plugged unchanged into the legs (owner: "train more mini skills in that fashion", LOG 2026-12-02).
+  SKILL=flee SEED=1 python skills.py
+Every skill brain has the SAME senses and the same size, so that skills can later be compared, switched or merged:
+  target   2 eyes (45 degrees left / right, brightness (1 + cos) / 2, any distance) + nearness clip(1 - distance / 20 m)
+  danger   the same three numbers for a predator
+  antennae 5 (70 and 25 degrees left, ahead, 25 and 70 degrees right), 6 m long: 1 - distance to the first obstacle / 6
+  smell    2 scent tips, 2.5 m out at 35 degrees left / right: strength of a scent trail there (1 on the trail, fading over about 2 m)
+A sense is 0 when its thing is not in the world. Brain: 13 inputs -> H (6) tanh -> 1 turn command in [-1, 1].  6 * 13 + 6 + 6 + 1 = 91 parameters.
+The dot body answers the turn command like the trained legs (brain.py); on legs the command goes into the frozen `legg` rule.
+Skills (12 s episodes; score in metres unless said):
+  seek    a target 40 m away, empty field.            score = metres gained towards it
+  avoid   45 obstacles, no target.                    score = distance from the start (capped at 36 m) - 10 m per second touching
+  flee    a predator starts 8-14 m away and chases at 4.5 m/s (the dot does 5.7 straight, 2.1 turning hard); 1.5 m = caught, episode ends.
+                                                      score = mean distance to the predator (capped at 30 m; 0 after being caught)
+  orbit   a target 10-15 m away: circle it at 5-9 m.  score = metres of arc swept inside that band - 0.5 * mean |distance - 7|
+  hug     one big round obstacle (radius 6-10 m): walk along its wall, 0.2-3 m off.   score = metres of wall passed - 10 m per second touching
+  trail   a wiggly scent trail starting under the creature.   score = metres of trail followed (within 2 m of it, in order)
+Env: SKILL, SEED, GENS (150), POP (64), K (4), H (6), STEPS (300), TAG. Outputs runs/skill_<skill>_<seed><tag>.npz, results/skill_<skill>_<seed><tag>.json.
+Tests: dot (100 worlds); senses switched off (all inputs 0); a straight walker; and the brain on three sets of trained legs, and on 12 legs."""
+import os, sys, json, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import crawl, crawl_obst as co
+from brain import CMD, YAW, SPD, TAU, push_out
+from crawl_target import LegGain, wrap
+E = os.environ.get
+DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 13
+EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
+SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail')
+
+
+def look(pos, th, P):
+    d = P - pos; dist = float(np.hypot(*d)); return np.concatenate([(1 + np.cos(np.arctan2(d[1], d[0]) - th - EYES)) / 2, [np.clip(1 - dist / 20.0, 0, 1)]])
+
+
+def antennae(pos, th, obs):
+    if not len(obs): return np.zeros(5)
+    ang = th + ANT5; u = np.stack([np.cos(ang), np.sin(ang)], 1); w = obs[None, :, :2] - pos[None, None, :]; rr = (obs[:, 2] + 0.8 * RB)[None, :]
+    pr = (w * u[:, None, :]).sum(2); disc = rr ** 2 - (w ** 2).sum(2) + pr ** 2; sq = np.sqrt(np.maximum(disc, 0))
+    t = np.where((disc >= 0) & (pr + sq > 0), np.maximum(pr - sq, 0), np.inf); return np.clip(1 - t.min(1) / ANTL, 0, 1)
+
+
+def smell(pos, th, pts):
+    tip = pos[None, :] + TIPL * np.stack([np.cos(th + TIPS), np.sin(th + TIPS)], 1)
+    d = np.hypot(tip[:, None, 0] - pts[None, :, 0], tip[:, None, 1] - pts[None, :, 1]).min(1); return np.exp(-d ** 2 / 8.0)
+
+
+class Brain:
+    def __init__(self, H=6): self.H = H; self.n = H * NI + H + H + 1
+
+    def init(self, rng): H = self.H; return np.concatenate([rng.standard_normal(H * NI) * 0.5, np.zeros(H), rng.standard_normal(H) * 0.5, [0.0]])
+
+    def act(self, theta, x):
+        H = self.H; return float(np.tanh(theta[H * NI + H:H * NI + 2 * H] @ np.tanh(theta[:H * NI].reshape(H, NI) @ x + theta[H * NI:H * NI + H]) + theta[-1]))
+
+
+def make_world(skill, rng, th0):
+    """Things in the world, placed relative to the creature's starting heading th0."""
+    w = dict(skill=skill, T=None, X=None, obs=np.zeros((0, 3)), pts=None, swept=0.0, band=0.0, n=0, dsum=0.0, prog=0, caught=False, prev=None)
+    a = th0 + rng.uniform(-np.pi, np.pi); u = np.array([np.cos(a), np.sin(a)])
+    if skill == 'seek': w['T'] = 40.0 * u
+    elif skill == 'avoid': w['obs'] = co.field(rng, np.array([1e6, 1e6]), 45)
+    elif skill == 'flee': w['X'] = rng.uniform(8, 14) * u
+    elif skill == 'orbit': w['T'] = rng.uniform(10, 15) * u
+    elif skill == 'hug': r = rng.uniform(6, 10); w['obs'] = np.array([[*( (r + RB + rng.uniform(4, 8)) * u), r]])
+    elif skill == 'trail':
+        h = th0 + rng.uniform(-1.0, 1.0); k = 0.0; p = np.zeros(2); pts = [p.copy()]
+        for i in range(180):
+            k = 0.9 * k + rng.normal(0, 0.035); h += k; p = p + 0.5 * np.array([np.cos(h), np.sin(h)]); pts.append(p.copy())
+        w['pts'] = np.array(pts)
+    return w
+
+
+def sense(w, pos, th):
+    x = np.zeros(NI)
+    if w['T'] is not None: x[0:3] = look(pos, th, w['T'])
+    if w['X'] is not None: x[3:6] = look(pos, th, w['X'])
+    if len(w['obs']): x[6:11] = antennae(pos, th, w['obs'])
+    if w['pts'] is not None: x[11:13] = smell(pos, th, w['pts'])
+    return x
+
+
+def update(w, pos, hit):
+    """Advance the world one step and keep the running pieces of the score. Returns True when the episode ends early."""
+    s = w['skill']; w['n'] += 1; w['band'] += hit
+    if s == 'flee':
+        e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
+        if d < 1.5: w['caught'] = True; return True
+        w['dsum'] += min(d, 30.0)
+    elif s in ('orbit', 'hug'):
+        C = w['T'] if s == 'orbit' else w['obs'][0, :2]; e = pos - C; d = float(np.hypot(*e)); ang = float(np.arctan2(e[1], e[0]))
+        sd = d if s == 'orbit' else d - w['obs'][0, 2] - RB; ok = (5 <= sd <= 9) if s == 'orbit' else (0.2 <= sd <= 3)
+        if w['prev'] is not None and ok: w['swept'] += wrap(ang - w['prev'])
+        w['prev'] = ang; w['dsum'] += abs(sd - 7)
+    elif s == 'trail':
+        j = w['prog']; seg = w['pts'][j:j + 12]; near = np.nonzero(np.hypot(seg[:, 0] - pos[0], seg[:, 1] - pos[1]) < 2.0)[0]
+        if len(near): w['prog'] = j + int(near.max())
+    return False
+
+
+def score(w, pos, steps):
+    s = w['skill']
+    if s == 'seek': return 40.0 - float(np.hypot(*(w['T'] - pos)))
+    if s == 'avoid': return min(float(np.hypot(*pos)), 36.0) - PEN * w['band'] * DT
+    if s == 'flee': return w['dsum'] / steps
+    if s == 'orbit': return abs(w['swept']) * 7.0 - 0.5 * w['dsum'] / w['n']
+    if s == 'hug': return abs(w['swept']) * w['obs'][0, 2] - PEN * w['band'] * DT
+    return 0.5 * w['prog']
+
+
+def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False):
+    rng = np.random.default_rng(int(seed) + 13); th0 = 0.0
+    if body == 'legs':
+        env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
+    w = make_world(skill, rng, th0); pos, th, c, tr = np.zeros(2), th0, 0.0, []
+    for t in range(steps):
+        x = sense(w, pos, th) if senses else np.zeros(NI); u = brain.act(theta, x) if policy == 'brain' else 0.0
+        if body == 'dot':
+            c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; pos = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
+        else:
+            leg, bd, info = env.step(ctrl.act(leg, bd, u)); pos, th = env.pos, env.th
+        pos, hit = push_out(pos, w['obs'])
+        if body == 'legs': env.pos = pos
+        end = update(w, pos, hit)
+        if record: tr.append((pos.copy(), th, u, hit, x.copy(), None if w['X'] is None else w['X'].copy()) + ((env.feet().copy(), env.grip().copy(), ctrl.phi.copy()) if body == 'legs' else ()))
+        if end: break
+    out = dict(score=float(score(w, pos, steps)), touch=w['band'] / w['n'], caught=bool(w['caught']))
+    if record: out.update(trace=tr, world=w, env=env if body == 'legs' else None)
+    return out
+
+
+def test(brain, theta, skill, seeds=range(200_000, 200_100), **kw):
+    r = [run(brain, theta, skill, s, **kw) for s in seeds]; sc = np.array([q['score'] for q in r])
+    return dict(score=float(sc.mean()), sem=float(sc.std() / np.sqrt(len(sc))), touch=float(np.mean([q['touch'] for q in r])), caught=float(np.mean([q['caught'] for q in r])), n=len(r))
+
+
+def main():
+    skill, seed, gens, pop, K, H, steps, tag = E('SKILL', 'seek'), int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '6')), int(E('STEPS', '300')), E('TAG', '')
+    sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 1300 + 17 * SKILLS.index(skill)); theta = brain.init(rng); n = brain.n; name = f'skill_{skill}_{seed}{tag}'
+    if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    cfg = dict(skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
+    for gen in range(gens + 1):
+        if gen % 10 == 0:
+            s = test(brain, theta, skill, seeds=range(100_000, 100_020), steps=steps); hist.append(dict(gen=gen, **s))
+            print(f"gen {gen:4d}  {skill}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  caught {s['caught']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
+        if gen == gens: break
+        eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
+        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps)['score'] for j in range(K)]) for th in cand])
+        rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
+        g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
+        theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
+    np.savez(f'{HERE}/runs/{name}.npz', theta=theta, H=H, skill=skill)
+    kw = dict(steps=steps); out = dict(dot=test(brain, theta, skill, **kw), dot_senses_off=test(brain, theta, skill, senses=False, **kw), dot_straight=test(brain, theta, skill, policy='straight', **kw))
+    for ls in (1, 2, 3):
+        legs = np.load(f'{HERE}/runs/target_legg_6_{ls}.npz')['theta']; out[f'legs{ls}'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, **kw)
+    out['legs3_straight'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, policy='straight', **kw)
+    out['legs3_12legs'] = test(brain, theta, skill, seeds=range(200_000, 200_015), body='legs', legs=legs, n_legs=12, **kw)
+    json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+    print(f'--- {name}: ' + '; '.join(f"{k} {q['score']:.1f} (touch {q['touch']:.0%}, caught {q['caught']:.0%})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
+
+
+if __name__ == '__main__':
+    main()

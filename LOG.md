@@ -1284,7 +1284,7 @@ Owner: "The belly should also sense, or at least distribute the sound." Added to
 
 Owner: "Use this repo git@github.com:trbremm/creepy-crawlers.git" (scope chosen by the owner: the whole project). `git init` at the project root, branch `main`, first commit 4a3b018 (788 files; `.venv/` and `__pycache__/` ignored), pushed to `origin/main`. From now on I commit and push after each logged result.
 
-## 2026-12-02 09:50: dot brain finished (3 seeds): it avoids obstacles and transplants onto legs unchanged
+## 2026-12-02 09:48: dot brain finished (3 seeds): it avoids obstacles and transplants onto legs unchanged
 
 **Run:** `SEED={1,2,3} GENS=300 POP=64 K=4 python brain.py` (43 parameters, about 1 h 45 min each with the CPU shared). Results `walk/results/brain_{1,2,3}.json`, weights `walk/runs/brain_{1,2,3}.npz`. Test: 8 bearings × 20 fields = 160 episodes of 12 s (40 where marked n=40), 30 obstacles, target 40 m away.
 
@@ -1309,7 +1309,7 @@ Owner: "Use this repo git@github.com:trbremm/creepy-crawlers.git" (scope chosen 
 - Brain 3 is the most careful and the slowest (0–1% touching, 14.6 m in the dense field).
 - Not done: no GIF of the brain on legs yet.
 
-## 2026-12-02 09:52: REVIEW 09:30 read (reviewer's sense ablations in `walk/senselab/`); foraging variant added
+## 2026-12-02 09:49: REVIEW 09:30 read (reviewer's sense ablations in `walk/senselab/`); foraging variant added
 
 The reviewer's JS port finds that only the food eyes matter, and that hunger, fear and memory have nothing to do in the current world. Suggestion: starvation, bigger predator penalty.
 - The baseline foraging runs had just started as queued (`SEED={1,2,3} POP=32 K=4 GENS=150 TRAINFOOD=40 python forage.py`, PEN 5, no starvation). I let them run: they are the Python check of the reviewer's result and add the legs transplant, which the JS port lacks. They loaded the file before the patch below, so their JSON has no `dot_fear_0` test; I will compute it from the saved weights.
@@ -1321,10 +1321,29 @@ The reviewer's JS port finds that only the food eyes matter, and that hunger, fe
 **Flee runs, early note (2 of 6 finished):** from-scratch seeds 1 and 2 never learned to walk at all (gain 0.4 and 0.6 m, caught 100%). The other four are near generation 130–160 at about 25–27 m gain and 31–38% caught on the small in-training check; blind rules were caught 25% on the full test. Full reading when all six are done.
 **Running:** 4 flee, 3 forage baseline. **Queued:** forage `_drv` ×3, whisker obstacle runs ×6, frozen-feeler control ×3.
 
-## 2026-12-02 10:05: animations of the dot brain on legs
+## 2026-12-02 09:52: animations of the dot brain on legs
 
 **New file** `walk/brain_anim.py` (`python brain_anim.py runs/brain_2.npz <leg set> <seed> <bearing> <steps> <n legs> <1 brain | 0 bearing rule>`; antennae drawn as lines, orange when they feel something).
 Seed picked by looking at 12 fields (300000–300011, brain 2 on leg set 1, 16 s): the bearing rule was stuck (>25% touching) in 3 of 12, the brain in 0 of 12; I chose the field where the rule does worst, so the pair below is a best case, not a typical one.
 - `walk/results/brain_2_on_legs1_L6_s300008_rule.gif`: plain rule, 5.5 m gained, touching 84%.
 - `walk/results/brain_2_on_legs1_L6_s300008.gif`: same field, brain, 27.3 m, touching 10%.
 - `walk/results/brain_2_on_legs1_L12_s300009.gif`: 12 legs, brain: a poor case, 13.9 m, touching 55% (the 12-leg test average is 3.4% for this pair, n=40).
+
+## 2026-12-02 09:58: owner: "We should train more mini skills in that fashion"; six mini skills built and queued
+
+(Clock note: the three entries above were first headed 09:50, 09:52 and 10:05, ahead of the laptop clock; corrected to 09:48, 09:49, 09:52. The reviewer's "10:10" header is on the reviewer's clock.)
+
+REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs than on the dot (plot command against actual yaw rate, legs vs dot, same field). Not done yet.
+
+**New file** `walk/skills.py`. Each skill is a small brain trained alone on the dot, then tested unchanged on legs (3 leg sets, and 12 legs). All skill brains share one sense layout and one size (13 inputs → 6 tanh → turn command, 91 parameters), so they can later be switched or merged; this is also the cheap place to run the reviewer's plan B (one brain holding k skills against specialists).
+- Senses: target (2 eyes + nearness), danger (2 eyes + nearness), 5 antennae (±70°, ±25°, 0°; 6 m), 2 scent tips (±35°, 2.5 m out). A sense reads 0 when its thing is absent.
+- Skills and scores (12 s episodes): `seek` (metres gained to a target 40 m away); `avoid` (distance from start through 45 obstacles, capped at 36 m, − 10 m per second touching); `flee` (mean distance to a predator that starts 8–14 m away and chases at 4.5 m/s; caught within 1.5 m); `orbit` (metres of arc round a target while 5–9 m from it); `hug` (metres along the wall of one big round obstacle while 0.2–3 m off it, − touch penalty); `trail` (metres of a wiggly scent trail followed).
+- Smoke test, dot, 20 worlds, no training: straight walker seek −7.9, avoid 20.1 (touching 18%), flee 8.5 (caught 15%), orbit −5.3, hug −2.9, trail 6.0. An untrained brain: −18.7, 7.4, 9.0, −3.9, −12.0, 6.9. About 0.03–0.07 s per episode with the CPU busy.
+- Worry noted in advance: `flee` may be too easy (the dot outruns the predator at 5.7 against 4.5 m/s, so a straight walker is caught only when the predator starts ahead). The senses-off and straight-walker controls will show whether the danger sense is used.
+
+**Queue changed** (the whisker and control waiters had not started; stopped and requeued behind the skills):
+1. Now: 4 flee runs (finishing), 3 forage baselines.
+2. When flee is done: `SKILL=<k> SEED={1,2,3} python skills.py` (GENS 150, POP 64, K 4), two skills at a time: avoid+flee, trail+hug, orbit+seek → `results/skill_<k>_<seed>.json`.
+3. After the skills: whisker `FEEL=ray` ×3 with the frozen-feeler control ×3, then whisker `PEN=20 GENS=300` ×3.
+4. Forage `_drv` ×3 follows the forage baselines as before.
+**Next after the specialists:** animations per skill on legs; a drive-based switch between skills; one brain trained on k skills with rank averaging (plan B on the dot).
