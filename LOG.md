@@ -1380,3 +1380,21 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 - Touch is per body patch for now (the `bump` skill). Per-foot touch and per-leg claws, set by the leg rule itself, are the natural next step but need leg retraining.
 
 **Queue** (the two skill waiters were stopped before starting, and replaced): when the last flee run ends, 11 skills × 3 seeds, six processes at a time (climb+bump, listen+avoid, contour+warm, flee+trail, hug+orbit, then seek with the whisker runs), then the frozen-feeler control and whisker PEN=20. Forage baseline (running) and `_drv` unchanged.
+
+## 2026-12-02 10:18: owner: "queue a run to learn to reverse" and "the dot navigating brain paired with a brain lobe that hopefully will learn how to map and find routes"; both built and started
+
+**Reverse: new file** `walk/crawl_reverse.py`. A second command for the legs, "drive": 1 forward, 0 stand still, −1 backward. Rule `legr` = `legg` (28) + 5 drive weights that start at zero (phase rate 1, oscillation size 2, joint offsets 2), so with drive 1 it is the trained rule. Training: per candidate 2 forward steering episodes, 1 reverse (score = metres backward along its own axis − sideways metres), 1 stop (score = −path walked); the three tasks' ranks are averaged (reviewer's plan B advice). This is also the speed/pause command the vibration work needs, and "forward, backward, stand still" from plan B's skill list.
+- Smoke test (leg set 3, one seed): flipping the swing by hand (swing gain 2) does not reverse: 14.3 m forward at drive −1 instead of 31.9; flipping swing and lift together walks forward again. So reversing is not a trivial sign flip for these rules; training has to find it.
+- **Running:** `SEED={1,2,3} INIT=runs/target_legg_6_<seed>.npz python crawl_reverse.py` (GENS 150, POP 64) → `results/rev_legr_6_<seed>_ft.json`. Tests include half drive (±0.5) and steering while reversing, neither trained.
+
+**Map lobe: new file** `walk/maplobe.py`. Three levels: lobe → navigating brain (frozen `brain_3`) → body.
+- The lobe cannot steer. Its one output shifts the target by up to ±90° in the navigating brain's eyes ("aim left of the goal for now").
+- World: home, a goal 30 m away, and between them a wall shaped like a pocket open towards home; one end short (5–8 m), one long (14–18 m), side random. Reaching the goal switches the target to home, and so on for 30 s. Score = trips + fraction of the current one − 0.3 per second touching.
+- Lobe: 11 inputs (the navigating brain's 5 senses, own position by path integration and heading, which target, touching) → 12 recurrent units, half of them slow (5% change per step) → 1 output; 301 parameters.
+- **The world does defeat the navigating brain alone** (20 worlds, 30 s): brain 1: 0 trips (touching 19%), brain 2: 0 trips (touching 87%, it presses on the wall), brain 3: 0.10 trips (touching 0%, it hovers in the pocket). I use brain 3 because it does not press on walls.
+- Reference: a constant 54° shift towards the short side gives 1.15 trips (20 worlds, brain 2); towards the long side 0. A constant cannot do the return trip well, so a good lobe should beat 1.15.
+- Tests planned: lobe; navigating brain alone; lobe with memory wiped at every target switch; no memory at all; time of trips 1–4 (is trip 3 faster than trip 1? that is the "it mapped it" measure); 60 s episodes; three sets of legs.
+- **Running:** `SEED={1,2,3} NAV=3 POP=32 GENS=150 python maplobe.py` (POP 32 because a 30 s episode costs 0.3 s with the CPU shared) → `results/maplobe_<seed>.json`.
+- Honest expectation: with position and heading given, "learn which side is open on trip 1 and reuse it" is learnable in principle, but a 301-parameter recurrent net under evolution may only learn a fixed habit (always try left, then right). The wipe-memory control separates the two.
+
+**Queue now:** running: flee ×1 (generation 200 of 250), forage baseline ×3, reverse ×3, map lobe ×3 (10 processes on 8 threads, so all are slowed). Then: 11 skills × 3 seeds (after flee and reverse), whisker runs and control, forage `_drv`.

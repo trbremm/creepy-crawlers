@@ -407,7 +407,7 @@ function newLook() {
   seed = (Math.random() * 1e9) >>> 0;
   look = {
     ink: INKS[rnd() * INKS.length | 0], abdomen: 0.8 + rnd() * 0.7, pattern: ['bands', 'stipple', 'chevrons', 'hatch'][rnd() * 4 | 0],
-    eyes: [2, 4, 8, 8][rnd() * 4 | 0], legW: 0.8 + rnd() * 0.5, hair: rnd() < 0.5, id: (rnd() * 1e6) | 0, wash: rnd() < 0.5 ? null : [150 + rnd() * 40 | 0, 110 + rnd() * 30 | 0, 70 + rnd() * 30 | 0]
+    eyes: [2, 4, 8, 8][rnd() * 4 | 0], legW: 0.8 + rnd() * 0.5, legLen: 0.8 + rnd() * 0.25, hair: rnd() < 0.5, id: (rnd() * 1e6) | 0, wash: rnd() < 0.5 ? null : [150 + rnd() * 40 | 0, 110 + rnd() * 30 | 0, 70 + rnd() * 30 | 0]
   };
 }
 const ink = a => `rgba(${look.ink[0]},${look.ink[1]},${look.ink[2]},${a})`;
@@ -560,7 +560,9 @@ function band(p, q, wm, id) {               // dark joint ring across a leg at p
 
 // ---------- scene pieces ----------
 function drawStone(s, k) {
-  const [x, y, r, verts] = s, pts = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x + r * v * Math.cos(t), y + r * v * Math.sin(t)]; }); pts.push(pts[0]);
+  const [x0, y0, r, verts] = s, hz = 0.45 * r, foot = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x0 + r * v * Math.cos(t), y0 + r * v * Math.sin(t)]; });
+  g.beginPath(); foot.forEach((q, i) => { const p = [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8]; i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
+  const x = x0, y = y0 + hz * TT * 0.6, pts = foot.map(([a, b], i) => { const up = Math.max(0, Math.sin(i / verts.length * 2 * Math.PI + s[4])); return [a, b + hz * TT * (0.35 + 0.65 * up)]; }); pts.push(pts[0]);
   g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = PAPER2; g.fill();
   const gr = g.createRadialGradient(x - 0.3 * r, y + 0.3 * r, 0, x, y, r * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(150,105,60,0.12)'); gr.addColorStop(1, 'rgba(120,80,40,0.5)'); g.fillStyle = gr; g.fill();
   g.save(); g.clip(); g.beginPath(); g.arc(x + 0.55 * r, y - 0.55 * r, r * 1.05, 0, 2 * Math.PI); g.clip();
@@ -580,14 +582,14 @@ function drawMoth(f, id) {
 }
 function drawFood() {
   if (!food) return;
-  const [sx, sy] = [W / 2 + (food[0] - cam[0]) * sc, H / 2 - (food[1] - cam[1]) * sc], m = 18 * DPR;
+  const [sx, sy] = [W / 2 + (food[0] - cam[0]) * sc, H / 2 - (food[1] + 0.3 * TT - cam[1]) * sc * CT], m = 18 * DPR;
   if (sx < m || sy < m || sx > W - m || sy > H - m) {             // off the page: a small inked arrow at the edge
     const dx = sx - W / 2, dy = sy - H / 2, k = Math.min((W / 2 - m) / Math.abs(dx || 1e-9), (H / 2 - m) / Math.abs(dy || 1e-9)), ex = W / 2 + dx * k, ey = H / 2 + dy * k, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = ink(0.8); g.lineWidth = 2 * DPR; g.beginPath();
     g.moveTo(ex - ux * 16 * DPR, ey - uy * 16 * DPR); g.lineTo(ex, ey); g.moveTo(ex - ux * 7 * DPR - uy * 6 * DPR, ey - uy * 7 * DPR + ux * 6 * DPR); g.lineTo(ex, ey); g.lineTo(ex - ux * 7 * DPR + uy * 6 * DPR, ey - uy * 7 * DPR - ux * 6 * DPR); g.stroke(); g.restore();
     return;
   }
-  drawMoth(food, 4000);
+  drawMoth([food[0], food[1] + 0.3 * TT], 4000);
 }
 function drawBurst() {
   burst = burst.filter(b => steps - b[2] < 30);
@@ -601,87 +603,163 @@ function eyesAt(cx, cy, rot, size, id) {
   for (const [u, v, r] of layout) { const [x, y] = T(u * size, v * size); g.beginPath(); g.arc(x, y, Math.max(1.4 * px, r * size * 0.22), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill();
     g.beginPath(); g.arc(x + 0.25 * r * size * 0.22, y + 0.25 * r * size * 0.22, Math.max(0.5 * px, r * size * 0.06), 0, 2 * Math.PI); g.fillStyle = PAPER; g.fill(); }
 }
-function legPath(h, f, up, bx, by) {                // hip -> knee -> ankle -> foot, bowed like a spider leg seen from above (bx,by = bow direction)
-  const dx = f[0] - h[0], dy = f[1] - h[1], k = up ? 1.25 : 1;
-  const knee = [h[0] + dx * 0.55 + bx * 0.42 * k, h[1] + dy * 0.55 + by * 0.42 * k], ank = [h[0] + dx * 0.9 + bx * 0.22 * k, h[1] + dy * 0.9 + by * 0.22 * k];
-  return [h, knee, ank, f];
+// ---------- structure-driven drawing ----------
+// Seen from above at a slant (TILT), like a drawing on the board. Everything is placed from the simulated structure:
+// the body outline is one smooth shape grown around the hips (a lobe per leg pair, plus head and abdomen, merged with a
+// soft maximum), each leg is two segments whose knee position comes from simple inverse kinematics between the hip on
+// the body edge and the simulated foot (lifted feet leave the ground), and grooves appear only where the outline pinches.
+const TILT = 0.62, CT = Math.cos(TILT), TT = Math.tan(TILT);
+const P3 = (x, y, z) => [x, y + z * TT];
+const LIGHT = [0.35, 0.45];
+function softMax(vals, p = 5) { let s = 0; for (const v of vals) if (v > 0) s += v ** p; return s ** (1 / p); }
+function outline(spine, nrm, rad, z) {            // closed outline from a spine (world xy), unit normals and radii
+  const L = [], Rr = [];
+  for (let i = 0; i < spine.length; i++) { const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i]; L.push(P3(x + nx * r, y + ny * r, z)); Rr.push(P3(x - nx * r, y - ny * r, z)); }
+  return L.concat(Rr.reverse());
 }
-function drawLeg(i, h, f, up, ox, oy, wid) {
-  const [a, k, an, b] = legPath(h, f, up, ox, oy), col = rhythm ? phaseCol(ctl.phi[i], 0.95) : null, lw = 0.1 * look.legW * wid;
-  if (up) stroke([[a[0] + 3 * px, a[1] - 4 * px], [k[0] + 5 * px, k[1] - 7 * px], [an[0] + 3 * px, an[1] - 4 * px], [b[0] + 3 * px, b[1] - 4 * px]], lw * sc * 0.8, 'rgba(90,60,30,0.10)', 8000 + i, 0);
-  tube(a, k, lw * 1.2, 100 + i * 7, col); tube(k, an, lw * 0.9, 200 + i * 7, col); tube(an, b, lw * 0.6, 220 + i * 7, col);
-  band(k, an, lw * 0.95, 300 + i); band(an, b, lw * 0.7, 350 + i); band([a[0] + (k[0] - a[0]) * 0.12, a[1] + (k[1] - a[1]) * 0.12], k, lw * 1.1, 360 + i);
-  if (look.hair && sc > 22) for (let q = 1; q < 5; q++) { const t = q / 5, x = k[0] + (an[0] - k[0]) * t, y = k[1] + (an[1] - k[1]) * t; stroke([[x, y], [x + ox * 0.12 + (an[0] - k[0]) * 0.08, y + oy * 0.12 + (an[1] - k[1]) * 0.08]], 0.9, ink(0.75), 400 + i * 5 + q, 0); }
-  if (!up) { g.beginPath(); g.arc(b[0], b[1], 1.8 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
+function shadowOf(spine, nrm, rad) {
+  const poly = []; const L = [], Rr = []; for (let i = 0; i < spine.length; i++) { const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i] * 1.05; L.push([x + nx * r + LIGHT[0], y + ny * r - LIGHT[1]]); Rr.push([x - nx * r + LIGHT[0], y - ny * r - LIGHT[1]]); }
+  const p = L.concat(Rr.reverse()); g.beginPath(); p.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
 }
-
+function inkBody(poly, id, spineFlat, rad, opt = {}) {
+  g.beginPath(); poly.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath();
+  g.fillStyle = PAPER; g.fill(); if (look.wash) { g.fillStyle = `rgba(${look.wash[0]},${look.wash[1]},${look.wash[2]},0.25)`; g.fill(); }
+  g.save(); g.clip();
+  const rmax = Math.max(...rad);
+  g.lineJoin = 'round'; g.strokeStyle = 'rgba(130,85,45,0.30)'; g.lineWidth = rmax * 0.9; g.stroke();          // burned rim
+  g.strokeStyle = 'rgba(110,70,35,0.35)'; g.lineWidth = rmax * 0.35; g.stroke();
+  const step = Math.max(1, Math.round(0.18 / 0.06));
+  for (let i = 0; i < spineFlat.length; i += step) {                                                     // stipple on the rim, heavier on the shadow side
+    const [x, y] = spineFlat[i], r = rad[i], n = Math.min(26, Math.round(r * sc * 0.9));
+    dots(n, (u, v, w) => { const t = u * 2 * Math.PI, rr = r * (0.78 + 0.22 * v); const sh = Math.max(0, -Math.sin(t) * 0.7 + Math.cos(t) * 0.3); return w < 0.25 + 0.75 * sh ? [x + rr * Math.cos(t), y + rr * Math.sin(t), 0.3 + 0.7 * sh] : [-1e9, -1e9, 0]; }, id * 131 + i, ink(0.6), 1.8);
+  }
+  if (opt.hatch) hatchIn(poly, id, 1.2);
+  g.restore();
+  stroke(poly.concat([poly[0]]), 2.6, ink(0.92), id, 0.7); if (sc > 25) stroke(poly.concat([poly[0]]).map(([x, y]) => [x + 1.1 * px, y - 0.9 * px]), 1, ink(0.45), id + 3, 1.1);
+}
+function grooves(spine, nrm, rad, z, id) {        // draw a crease only where the outline pinches (a local minimum of the radius)
+  for (let i = 2; i < rad.length - 2; i++) {
+    if (rad[i] < rad[i - 1] && rad[i] <= rad[i + 1] && rad[i] < 0.92 * Math.max(rad[i - 2], rad[i + 2])) {
+      const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i] * 0.96, tx = -ny, ty = nx;
+      stroke([P3(x + nx * r, y + ny * r, z), P3(x + tx * r * 0.25, y + ty * r * 0.25, z + r * 0.5), P3(x - nx * r, y - ny * r, z)], 1.6, ink(0.6), id + i, 0.5);
+    }
+  }
+}
+function knee3(h, f, Lf, Lt) {                      // two-link leg: knee in the vertical plane through hip and foot, bent upward
+  const d = [f[0] - h[0], f[1] - h[1], f[2] - h[2]], D = Math.hypot(...d) || 1e-6, u = d.map(v => v / D);
+  const dd = Math.min(D, Lf + Lt - 1e-3), a = (Lf * Lf - Lt * Lt + dd * dd) / (2 * dd), hk = Math.sqrt(Math.max(0, Lf * Lf - a * a));
+  let up = [-u[2] * u[0], -u[2] * u[1], 1 - u[2] * u[2]]; const n = Math.hypot(...up) || 1; up = up.map(v => v / n);
+  return [h[0] + u[0] * a + up[0] * hk, h[1] + u[1] * a + up[1] * hk, h[2] + u[2] * a + up[2] * hk];
+}
+function drawLeg3(i, h, f, wid) {
+  const Lf = 0.62 * look.legLen, Lt = 0.74 * look.legLen, k = knee3(h, f, Lf, Lt), col = rhythm ? phaseCol(ctl.phi[i], 0.95) : null, lw = 0.11 * look.legW * wid;
+  stroke([[h[0] + LIGHT[0] * 0.6, h[1] - LIGHT[1] * 0.6], [k[0] + LIGHT[0] * (1 + k[2]), k[1] - LIGHT[1] * (1 + k[2])], [f[0] + LIGHT[0] * (0.2 + f[2]), f[1] - LIGHT[1] * (0.2 + f[2])]], lw * sc * 0.7, 'rgba(90,60,30,0.10)', 8000 + i, 0);
+  const H = P3(...h), K = P3(...k), F = P3(...f);
+  tube(H, K, lw * 1.15, 100 + i * 7, col); tube(K, F, lw * 0.8, 200 + i * 7, col);
+  g.beginPath(); g.arc(K[0], K[1], Math.max(1.6 * px, lw * 0.75), 0, 2 * Math.PI); g.fillStyle = col || ink(0.95); g.fill();
+  if (look.hair && sc > 22) for (let q = 1; q < 4; q++) { const t = q / 4, x = K[0] + (F[0] - K[0]) * t, y = K[1] + (F[1] - K[1]) * t; stroke([[x, y], [x + (F[0] - K[0]) * 0.07 + 0.05, y + (F[1] - K[1]) * 0.07 + 0.04]], 0.9, ink(0.7), 400 + i * 5 + q, 0); }
+  stroke([F, [F[0] + (F[0] - K[0]) * 0.12, F[1] + (F[1] - K[1]) * 0.12 - 0.03]], 1.4, col || ink(0.95), 450 + i, 0);
+  if (f[2] < 0.02) { g.beginPath(); g.arc(F[0], F[1], 1.7 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
+}
+function crawlerProfile(n, alive) {                 // radius along the body axis: one lobe per leg pair, head, abdomen; merged softly
+  const P = n / 2, len = 0.8 * (P - 1), front = len / 2, back = -len / 2, ab = look.abdomen, abx = back - 0.3 - 0.42 * ab, abrx = 0.5 * ab + 0.1 * P / 3, abry = 0.4 * ab;
+  const lobes = [];
+  for (let k = 0; k < P; k++) { const live = (alive[2 * k] ? 1 : 0) + (alive[2 * k + 1] ? 1 : 0); lobes.push([front - 0.8 * k, 0.5, 0.26 + 0.03 * live]); }
+  lobes.push([front + 0.42, 0.3, 0.25]); lobes.push([abx, abrx, abry]);
+  const x0 = abx - abrx, x1 = front + 0.72, N = Math.max(40, Math.round((x1 - x0) * 22)), xs = [], rs = [];
+  for (let j = 0; j <= N; j++) { const x = x1 - (x1 - x0) * j / N; xs.push(x); rs.push(Math.max(0.012, softMax(lobes.map(([c, rx, ry]) => ry * Math.sqrt(Math.max(0, 1 - ((x - c) / rx) ** 2)))))); }
+  return { xs, rs, front, abx, abrx, abry };
+}
 function drawCrawler() {
   const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
-  const feet = env.feet(), grip = env.grip(), n = env.n, P = n / 2, len = 0.8 * (P - 1), front = len / 2, back = -len / 2;
-  if (CRE[cur].stones) drawAntennae(w2(env.pos.map(() => 0)), c, s, front);
+  const feet = env.feet(), grip = env.grip(), n = env.n, zb = env.belly ? 0.16 : 0.34;
+  const pr = crawlerProfile(n, env.alive), spine = pr.xs.map(x => w2([x, 0])), nrm = pr.xs.map(() => [-s, c]);
+  shadowOf(spine, nrm, pr.rs);
+  if (CRE[cur].stones) drawAntennae(w2([pr.front + 0.6, 0]));
+  const rAt = x => { let j = 0; while (j < pr.xs.length - 1 && pr.xs[j] > x) j++; return pr.rs[j]; };
+  const legs = [];
   for (let i = 0; i < n; i++) {
-    const h = w2(env.hip[i]); if (!env.alive[i]) { stroke([h, w2([env.hip[i][0], env.hip[i][1] * 1.6])], 3, ink(0.9), 60 + i, 0.3); continue; }
-    const fr = Math.max(-1, Math.min(1, env.hip[i][0] / (len / 2 + 0.4) * 1.4)); drawLeg(i, h, w2(feet[i]), grip[i] < 0.5, c * fr, s * fr, 1);
+    if (!env.alive[i]) continue;
+    const hx = env.hip[i][0], sd = env.side[i], hr = rAt(hx) * 0.85, hp = w2([hx, sd * hr]), fp = w2(feet[i]);
+    legs.push([i, [hp[0], hp[1], zb], [fp[0], fp[1], grip[i] < 0.5 ? 0.22 * env.h[i] + 0.05 : 0]]);
   }
-  const ab = look.abdomen, th = env.th;
-  oval(...w2([back - 0.35 - 0.45 * ab, 0]), 0.55 * ab + 0.12 * P / 3, 0.44 * ab, th, 30, { hatch: look.pattern === 'hatch' ? 1 : 0, wash: look.wash });
-  abdomenMarks(w2, back - 0.35 - 0.45 * ab, 0.55 * ab + 0.12 * P / 3, 0.44 * ab);
-  for (let k = P - 1; k >= 0; k--) { const x = front - 0.8 * k; oval(...w2([x, 0]), 0.42, 0.3, th, 40 + k, { sparse: true, wash: look.wash }); }
-  oval(...w2([front + 0.38, 0]), 0.3, 0.26, th, 70, { sparse: true, wash: look.wash });
-  for (const sd of [1, -1]) stroke([w2([front + 0.6, sd * 0.07]), w2([front + 0.74, sd * 0.1]), w2([front + 0.78, sd * 0.03])], 2.2, ink(0.9), 80 + sd, 0.2);
-  eyesAt(...w2([front + 0.42, 0]), th, 0.26, 90);
+  const midY = env.pos[1];
+  for (const L of legs) if (L[2][1] > midY) drawLeg3(L[0], L[1], L[2], 1);
+  const poly = outline(spine, nrm, pr.rs, zb);
+  inkBody(poly, 30, spine.map(p => P3(p[0], p[1], zb)), pr.rs, { hatch: look.pattern === 'hatch' });
+  grooves(spine, nrm, pr.rs, zb, 50);
+  abdomenMarks(p => { const q = w2(p); return P3(q[0], q[1], zb); }, pr.abx, pr.abrx, pr.abry);
+  for (let i = 0; i < n; i++) if (!env.alive[i]) { const hx = env.hip[i][0], sd = env.side[i], q = w2([hx, sd * rAt(hx) * 0.9]); stroke([P3(q[0], q[1], zb), P3(q[0] - s * sd * 0.12, q[1] + c * sd * 0.12, zb)], 3.5, ink(0.9), 60 + i, 0.3); }
+  for (const L of legs) if (L[2][1] <= midY) drawLeg3(L[0], L[1], L[2], 1);
+  for (const sd of [1, -1]) stroke([w2([pr.front + 0.62, sd * 0.07]), w2([pr.front + 0.76, sd * 0.1]), w2([pr.front + 0.8, sd * 0.03])].map(q => P3(q[0], q[1], zb)), 2.2, ink(0.9), 80 + sd, 0.2);
+  const e = w2([pr.front + 0.47, 0]); eyesAt(...P3(e[0], e[1], zb + 0.1), env.th, 0.26, 90);
 }
 function abdomenMarks(w2, x, rx, ry) {
-  const th = env.th;
-  if (look.pattern === 'bands') for (let k = -2; k <= 2; k++) { const u = x + k * rx * 0.32, v = ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * 0.92; stroke([w2([u + 0.04, v]), w2([u - 0.03, 0]), w2([u + 0.04, -v])], 1.6, ink(0.6), 120 + k, 0.6); }
+  if (look.pattern === 'bands') for (let k = -2; k <= 2; k++) { const u = x + k * rx * 0.32, v = ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * 0.9; stroke([w2([u + 0.04, v]), w2([u - 0.03, 0]), w2([u + 0.04, -v])], 1.6, ink(0.6), 120 + k, 0.6); }
   if (look.pattern === 'chevrons') for (let k = -1; k <= 2; k++) { const u = x + k * rx * 0.3; stroke([w2([u - 0.12, ry * 0.4]), w2([u + 0.06, 0]), w2([u - 0.12, -ry * 0.4])], 2.2, ink(0.75), 130 + k, 0.4); }
-  if (look.pattern === 'stipple') { const [cx, cy] = w2([x, 0]); dots(160, (a, b) => { const t = a * 2 * Math.PI, r = Math.pow(b, 0.15); return [cx + Math.cos(t) * rx * r * Math.cos(th) - Math.sin(t) * ry * r * Math.sin(th), cy + Math.cos(t) * rx * r * Math.sin(th) + Math.sin(t) * ry * r * Math.cos(th), 0.8]; }, 140, ink(0.7), 1.8); }
+  if (look.pattern === 'stipple') { const [cx, cy] = w2([x, 0]); dots(160, (a, b) => { const t = a * 2 * Math.PI, r = Math.pow(b, 0.15); const p = w2([x + Math.cos(t) * rx * r, Math.sin(t) * ry * r]); return [p[0], p[1], 0.8]; }, 140, ink(0.7), 1.8); }
 }
-function drawAntennae(o, c, s, front) {
-  const base = [env.pos[0] + c * (front + 0.6), env.pos[1] + s * (front + 0.6)], ang = [25, 0, -25].map(d => d * Math.PI / 180);
+function drawAntennae(base) {
+  const ang = [25, 0, -25].map(d => d * Math.PI / 180);
   ang.forEach((a, k) => {
     const v = antVals[k], L = 6, hitL = v > 0 ? (1 - v) * L : L, dx = Math.cos(env.th + a), dy = Math.sin(env.th + a);
     g.setLineDash([2 * px, 5 * px]); stroke([base, [base[0] + dx * L, base[1] + dy * L]], 1, ink(antOn && brainOn ? 0.28 : 0.1), 9000 + k, 0); g.setLineDash([]);
     if (v > 0 && antOn && brainOn) { stroke([base, [base[0] + dx * hitL, base[1] + dy * hitL]], 2, ink(0.8), 9010 + k, 0.4); g.beginPath(); g.arc(base[0] + dx * hitL, base[1] + dy * hitL, 2.5 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.9); g.fill(); }
   });
 }
+function spineNormals(sp) { return sp.map((p, i) => { const a = sp[Math.max(0, i - 1)], b = sp[Math.min(sp.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; }); }
+function resample(pts, step) {                     // evenly spaced points along a polyline
+  const out = [pts[0]]; let carry = 0;
+  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let t = step - carry;
+    while (t <= L) { out.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L]); t += step; } carry = L - (t - step); }
+  out.push(pts[pts.length - 1]); return out;
+}
 function drawChain() {
   const w = env.world(), n = env.n, worm = env.body === 'worm';
-  const rad = i => { const base = worm ? 0.26 / Math.sqrt(1 + env.s[Math.min(i, n - 1)] * 2.2) : 0.2; const taper = i > n - 4 ? 1 - (i - (n - 4)) * 0.18 : 1; return Math.max(1.5 * px, base * taper); };
-  for (let i = 0; i < n; i++) stroke([w[i], w[i + 1]], rad(i) * 2 * sc + 2.6, ink(0.92), 20 + i, 0.4);
-  for (let i = 0; i < n; i++) stroke([w[i], w[i + 1]], Math.max(0.5, rad(i) * 2 * sc - 1.6), rhythm ? phaseCol(ctl.phi[i], 0.35) : PAPER, 40 + i, 0.2);
-  for (let i = 0; i < n; i++) {
-    const a = w[i], b = w[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, r = rad(i);
-    if (worm) for (const t of [0, 0.5]) { const x = a[0] + dx * t, y = a[1] + dy * t; stroke([[x + nx * r * 0.95, y + ny * r * 0.95], [x + dx * 0.04 / L, y + dy * 0.04 / L], [x - nx * r * 0.95, y - ny * r * 0.95]], 1.1, ink(0.65), 60 + i * 3 + t * 2, 0.3); }
-    else { const x = a[0] + dx * 0.5, y = a[1] + dy * 0.5; stroke([[x + nx * r * 0.7 + dx * 0.15, y + ny * r * 0.7 + dy * 0.15], [x, y], [x - nx * r * 0.7 + dx * 0.15, y - ny * r * 0.7 + dy * 0.15]], 1.2, ink(0.6), 60 + i, 0.3); }
-    dots(Math.min(30, (L * r * sc * sc / 18) | 0), (u, v) => { const t = u, e = (v < 0.5 ? 1 : -1) * r * (0.55 + 0.4 * Math.abs(v - 0.5) * 2); return [a[0] + dx * t + nx * e, a[1] + dy * t + ny * e, 0.5]; }, 600 + i, ink(0.5), 1.4);
-    if (worm && i === Math.round(n / 3)) { const poly = [[a[0] + nx * r, a[1] + ny * r], [b[0] + nx * r, b[1] + ny * r], [b[0] - nx * r, b[1] - ny * r], [a[0] - nx * r, a[1] - ny * r]]; hatchIn(poly, 77, 1.8); }
-  }
+  const segR = i => worm ? 0.26 / Math.sqrt(1 + env.s[Math.min(i, n - 1)] * 2.2) : 0.21;
+  const sp = resample(w, 0.06), nrm = spineNormals(sp);
+  let acc = 0; const cum = [0]; for (let i = 1; i < w.length; i++) cum.push(cum[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]));
+  const rad = sp.map((p, j) => { const d = j * 0.06; let i = 0; while (i < n - 1 && cum[i + 1] < d) i++; const head = Math.min(1, 0.55 + d / 0.25 * 0.45); return Math.max(0.015, segR(i) * (worm ? 1 : head)); });
+  const Ltot = (sp.length - 1) * 0.06; for (let j = 0; j < rad.length; j++) { const d = Ltot - j * 0.06; if (d < 0.6) rad[j] *= Math.max(0.12, Math.sqrt(Math.max(0, d) / 0.6)); }
+  shadowOf(sp, nrm, rad);
+  const z = 0.15, poly = outline(sp, nrm, rad, z), flat = sp.map(p => P3(p[0], p[1], z));
+  inkBody(poly, 20, flat, rad, {});
+  if (worm) grooves(sp, nrm, rad, z, 300);
+  if (worm) { const j = Math.round(sp.length / 3), q = [], r = rad[j]; for (let k = j - 3; k <= j + 3; k++) if (sp[k]) q.push(sp[k]); if (q.length > 2) { const band = outline(q, spineNormals(q), q.map(() => r), z); g.save(); g.beginPath(); band.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip(); hatchIn(band, 77, 2); g.restore(); } }
+  if (!worm) for (let j = 4; j < sp.length - 3; j += 4) { const [x, y] = sp[j], [nx, ny] = nrm[j], r = rad[j] * 0.65, tx = sp[j - 1][0] - x, ty = sp[j - 1][1] - y; stroke([P3(x + nx * r + tx, y + ny * r + ty, z), P3(x, y, z), P3(x - nx * r + tx, y - ny * r + ty, z)], 1.1, ink(0.5), 60 + j, 0.3); }
   const c = Math.cos(env.th), s = Math.sin(env.th), hx = w[0][0], hy = w[0][1];
   if (!worm) {
-    if (frame % 90 < 14) stroke([[hx + c * 0.2, hy + s * 0.2], [hx + c * 0.42, hy + s * 0.42], [hx + c * 0.5 - s * 0.05, hy + s * 0.5 + c * 0.05]], 1, ink(0.8), 990, 0.2);
-    for (const sd of [1, -1]) { g.beginPath(); g.arc(hx + c * 0.02 - s * sd * 0.09, hy + s * 0.02 + c * sd * 0.09, Math.max(1.3 * px, 0.035), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
+    if (frame % 90 < 14) stroke([P3(hx + c * 0.2, hy + s * 0.2, z), P3(hx + c * 0.42, hy + s * 0.42, z), P3(hx + c * 0.5 - s * 0.05, hy + s * 0.5 + c * 0.05, z)], 1, ink(0.8), 990, 0.2);
+    for (const sd of [1, -1]) { const e = P3(hx - c * 0.02 - s * sd * 0.08, hy - s * 0.02 + c * sd * 0.08, z + 0.05); g.beginPath(); g.arc(e[0], e[1], Math.max(1.4 * px, 0.032), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
   }
 }
 function drawMilli() {
-  const [c, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), P = env.P, Wd = q => env.world(q);
-  for (let i = 0; i < env.n; i++) { const h = Wd(hips[i]); if (!env.alive[i]) continue; const k = i >> 1, ang = env.th + psi[k]; drawLeg(i, h, Wd(feet[i]), grip[i] < 0.5, -Math.cos(ang) * 0.5, -Math.sin(ang) * 0.5, 0.7); }
-  for (let k = P - 1; k >= 0; k--) { const [x, y] = Wd(c[k]); const rot = env.th + psi[k]; oval(x, y, 0.46, 0.38, rot, 1000 + k, { sparse: true, maxDots: 40, wash: look.wash });
-    if (look.pattern !== 'stipple') { const cs = Math.cos(rot), sn = Math.sin(rot); stroke([[x - cs * 0.12 - sn * 0.3, y - sn * 0.12 + cs * 0.3], [x - cs * 0.18, y - sn * 0.18], [x - cs * 0.12 + sn * 0.3, y - sn * 0.12 - cs * 0.3]], 1.1, ink(0.55), 1200 + k, 0.4); } }
-  const [hx, hy] = Wd([0.35, 0]); oval(hx, hy, 0.3, 0.27, env.th, 1300, { sparse: true });
-  for (const sd of [1, -1]) stroke([Wd([0.5, sd * 0.15]), Wd([0.85, sd * (0.4 + 0.08 * Math.sin(frame * 0.2 + sd))]), Wd([1.2, sd * (0.48 + 0.1 * Math.cos(frame * 0.23))])], 1.2, ink(0.85), 1310 + sd, 0.3);
-  eyesAt(...Wd([0.42, 0]), env.th, 0.22, 1320);
+  const [cc, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), P = env.P, Wd = q => env.world(q), zb = 0.26;
+  const pts = [Wd([0.55, 0])].concat(cc.map(Wd)).concat([Wd([cc[P - 1][0] - 0.35 * Math.cos(psi[P - 1]), cc[P - 1][1] - 0.35 * Math.sin(psi[P - 1])])]);
+  const sp = resample(pts, 0.07), nrm = spineNormals(sp);
+  const pairPos = cc.map(Wd), rad = sp.map((p, j) => { const lobes = pairPos.map(q => 0.3 * Math.sqrt(Math.max(0, 1 - (Math.hypot(p[0] - q[0], p[1] - q[1]) / 0.62) ** 2)));
+    const hd = 0.27 * Math.sqrt(Math.max(0, 1 - (Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]) / 0.42) ** 2)); return Math.max(0.015, softMax(lobes.concat([hd]), 6)); });
+  shadowOf(sp, nrm, rad);
+  const legs = [];
+  for (let i = 0; i < env.n; i++) { if (!env.alive[i]) continue; const k = i >> 1, ang = env.th + psi[k], sd = env.side[i], cw = Wd(cc[k]), hp = [cw[0] - Math.sin(ang) * sd * 0.24, cw[1] + Math.cos(ang) * sd * 0.24], fp = Wd(feet[i]);
+    legs.push([i, [hp[0], hp[1], zb], [fp[0], fp[1], grip[i] < 0.5 ? 0.18 * env.h[i] + 0.04 : 0], cw[1]]); }
+  for (const L of legs) if (L[2][1] > L[3]) drawLeg3(L[0], L[1], L[2], 0.75);
+  inkBody(outline(sp, nrm, rad, zb), 1000, sp.map(p => P3(p[0], p[1], zb)), rad, { hatch: look.pattern === 'hatch' });
+  grooves(sp, nrm, rad, zb, 1100);
+  for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.75);
+  for (const sd of [1, -1]) stroke([Wd([0.6, sd * 0.12]), Wd([0.95, sd * (0.38 + 0.08 * Math.sin(frame * 0.2 + sd))]), Wd([1.3, sd * (0.46 + 0.1 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
+  const e = Wd([0.5, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.22, 1320);
 }
 
-function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.2 : n * 0.5 + 1; return c.stones ? W / 15 : Math.max(W / 200 * 4, Math.min(W / 200 * 16, (W * 0.55) / len)); }
+function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.6 : n * 0.5 + 1; return c.stones ? W / 15 : Math.max(W / 200 * 4, Math.min(W / 200 * 16, (W * 0.55) / len)); }
 
 function draw() {
   resize(); sc = scale(); px = 1 / sc; frame++;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = paperPat; g.save(); g.translate(-cam[0] * sc % 512, cam[1] * sc % 512); g.fillRect(-512, -512, W + 1024, H + 1024); g.restore();
-  g.setTransform(sc, 0, 0, -sc, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc);
+  g.setTransform(sc, 0, 0, -sc * CT, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc * CT);
   const now = steps; prints = prints.filter(p => now - p[2] < 400);
   for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
-  if (CRE[cur].stones) nearStones(cam, Math.max(W, H) / sc).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
+  if (CRE[cur].stones) nearStones(cam, Math.max(W, H) / sc / CT).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
   drawFood();
   const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else drawChain();
   drawBurst();
@@ -728,7 +806,7 @@ function tick(t) {
 cv.addEventListener('pointerdown', e => {
   if (CRE[cur].kind === 'chain') return;
   const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, s0 = scale();
-  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / s0, ft = env.feet();
+  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / (s0 * CT), ft = env.feet();
   let best = -1, bd = 0.7;
   for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
   if (best < 0) {
