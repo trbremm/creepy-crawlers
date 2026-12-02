@@ -1752,3 +1752,9 @@ Honest answer: no. Until this entry the working parts were only files in `walk/r
 - Conditions: switch, blend, switch without mask, switch minus each skill (5), seek alone, straight and random walkers; three creatures (brain seeds 1, 2, 3); `switch` on the three leg sets.
 - Smoke test (creature 1, 6 worlds only, so rough): switch 8.2 points (±3.1), blend 7.8 (±2.0), straight walker −1.2. Under `switch` the body was run by warm 32% of the time, avoid 22%, listen 18%, flee 12%, seek 10%, trail 5%; still 14.5 s fully cold per day. Blend touched obstacles 18% of the time against 3% for switch.
 **Running:** `N=30 python creature.py` → `results/creature_v1.json`, log `results/logs/creature_v1.log` (an episode costs 2.5 s with the CPU shared, about an hour in all). Not included yet: climb, contour, hug, orbit (no hill or wall task in this world), and the `forage`, `navigate`, `route_habit`, `turn_by_sides` parts, which have other sense layouts.
+
+## 2026-12-03 00:09: videos for the owner
+
+**New file** `walk/creature_anim.py` (`python creature_anim.py <brain seed> <leg set> <world seed> <seconds> <switch|blend>`).
+- `walk/results/creature_b1_legs1_s300001_switch.gif`: combined creature (brain seed 1) on leg set 1, 30 s: 12 points (4 food, 1 cache, 1 mate), never fully cold, not caught. World chosen from 8 looked at (300000–300007; points 5–12, this is the best of the 8, so not typical). In those 8 worlds on legs the predator never came within 13 m (flee used 0% of the time).
+- `walk/results/pivot_2_turn_behind.gif`: `pivot_2` (navigation + motor lobe) turning to a goal directly behind by reversing one side; faces it in 1.3 s, then gains 14.7 m in the remaining 3.7 s. Made with an inline script, not saved as a file.
