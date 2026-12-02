@@ -1286,7 +1286,7 @@ Owner: "Use this repo git@github.com:trbremm/creepy-crawlers.git" (scope chosen 
 
 ## 2026-12-02 09:48: dot brain finished (3 seeds): it avoids obstacles and transplants onto legs unchanged
 
-**Run:** `SEED={1,2,3} GENS=300 POP=64 K=4 python brain.py` (43 parameters, about 1 h 45 min each with the CPU shared). Results `walk/results/brain_{1,2,3}.json`, weights `walk/runs/brain_{1,2,3}.npz`. Test: 8 bearings × 20 fields = 160 episodes of 12 s (40 where marked n=40), 30 obstacles, target 40 m away.
+**Run:** `SEED={1,2,3} GENS=300 POP=64 K=4 python brain.py` (43 parameters, about 1 h 45 min each with the CPU shared). Results `walk/results/brain_{1,2,3}.json`, weights `walk/runs/brain_{1,2,3}.npz`. Test: 8 bearings × 20 fields = 160 episodes of 300 steps = 6 s (40 where marked n=40; first written as 12 s, wrong: the time step is 0.02 s), 30 obstacles, target 40 m away.
 
 | | gain (m), brains 1/2/3 | share of time touching | episodes stuck (>25% touching) |
 |---|---|---|---|
@@ -1324,7 +1324,7 @@ The reviewer's JS port finds that only the food eyes matter, and that hunger, fe
 ## 2026-12-02 09:52: animations of the dot brain on legs
 
 **New file** `walk/brain_anim.py` (`python brain_anim.py runs/brain_2.npz <leg set> <seed> <bearing> <steps> <n legs> <1 brain | 0 bearing rule>`; antennae drawn as lines, orange when they feel something).
-Seed picked by looking at 12 fields (300000–300011, brain 2 on leg set 1, 16 s): the bearing rule was stuck (>25% touching) in 3 of 12, the brain in 0 of 12; I chose the field where the rule does worst, so the pair below is a best case, not a typical one.
+Seed picked by looking at 12 fields (300000–300011, brain 2 on leg set 1, 400 steps = 8 s): the bearing rule was stuck (>25% touching) in 3 of 12, the brain in 0 of 12; I chose the field where the rule does worst, so the pair below is a best case, not a typical one.
 - `walk/results/brain_2_on_legs1_L6_s300008_rule.gif`: plain rule, 5.5 m gained, touching 84%.
 - `walk/results/brain_2_on_legs1_L6_s300008.gif`: same field, brain, 27.3 m, touching 10%.
 - `walk/results/brain_2_on_legs1_L12_s300009.gif`: 12 legs, brain: a poor case, 13.9 m, touching 55% (the 12-leg test average is 3.4% for this pair, n=40).
@@ -1337,7 +1337,7 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 
 **New file** `walk/skills.py`. Each skill is a small brain trained alone on the dot, then tested unchanged on legs (3 leg sets, and 12 legs). All skill brains share one sense layout and one size (13 inputs → 6 tanh → turn command, 91 parameters), so they can later be switched or merged; this is also the cheap place to run the reviewer's plan B (one brain holding k skills against specialists).
 - Senses: target (2 eyes + nearness), danger (2 eyes + nearness), 5 antennae (±70°, ±25°, 0°; 6 m), 2 scent tips (±35°, 2.5 m out). A sense reads 0 when its thing is absent.
-- Skills and scores (12 s episodes): `seek` (metres gained to a target 40 m away); `avoid` (distance from start through 45 obstacles, capped at 36 m, − 10 m per second touching); `flee` (mean distance to a predator that starts 8–14 m away and chases at 4.5 m/s; caught within 1.5 m); `orbit` (metres of arc round a target while 5–9 m from it); `hug` (metres along the wall of one big round obstacle while 0.2–3 m off it, − touch penalty); `trail` (metres of a wiggly scent trail followed).
+- Skills and scores (6 s episodes; first written as 12 s, wrong): `seek` (metres gained to a target 40 m away); `avoid` (distance from start through 45 obstacles, capped at 36 m, − 10 m per second touching); `flee` (mean distance to a predator that starts 8–14 m away and chases at 4.5 m/s; caught within 1.5 m); `orbit` (metres of arc round a target while 5–9 m from it); `hug` (metres along the wall of one big round obstacle while 0.2–3 m off it, − touch penalty); `trail` (metres of a wiggly scent trail followed).
 - Smoke test, dot, 20 worlds, no training: straight walker seek −7.9, avoid 20.1 (touching 18%), flee 8.5 (caught 15%), orbit −5.3, hug −2.9, trail 6.0. An untrained brain: −18.7, 7.4, 9.0, −3.9, −12.0, 6.9. About 0.03–0.07 s per episode with the CPU busy.
 - Worry noted in advance: `flee` may be too easy (the dot outruns the predator at 5.7 against 4.5 m/s, so a straight walker is caught only when the predator starts ahead). The senses-off and straight-walker controls will show whether the danger sense is used.
 
@@ -1358,3 +1358,25 @@ REVIEW "10:10" read: dot brain accepted. Open ask: why gain drops more on legs t
 - Smoke test, dot, no training: straight walker bump 24.9 (n=40, touching 38%; with the 45-obstacle field it was 30.3 of 36, too easy, so I doubled the obstacles), listen −8.2, warm −11.7 (n=20).
 - The earlier straight-walker numbers shift a little (e.g. seek −7.9 → −3.2 on 20 worlds) because the world generator now draws one more random number; nothing was trained on the old layout.
 **Queue:** six skills (after flee, 1 run still training) → bump, listen, warm ×3 seeds → whisker runs and control. Vibration through the feet and belly stays a later, legs-needed sense.
+
+## 2026-12-02 10:10: owner: slopes ("touch and maybe sense of gravity to start adding topology") and claws ("to hold on to the ground or let go")
+
+**Correction first:** episodes of 300 steps are 6 s, not 12 s (the simulator's time step is 0.02 s; I had 0.04 in my head). The 09:48 and 09:58 entries are corrected in place; scores and the "10 m per second touching" penalty were computed with the right step and do not change. The GIFs of 400 steps are 8 s.
+
+**Code change, simulator** (`walk/crawl.py`; both new things are zero by default and a regression check reproduces the old flat speed, 5.63 m/s for leg set 3 over 4 seeds against 5.67 over 5):
+- `env.pull`: a force in the world frame, gravity on a slope = −GRAV (10) × gradient of the height. It enters the same least squares as the feet, so the body slides downhill at pull / (total grip weight): fewer feet down = more sliding.
+- `env.claw` (per leg, 0–1): a clawed foot on the ground holds 1 + 3 × claw times harder, but lets go slowly (lift speed × (1 − 0.7 × claw)).
+
+**Measured on the trained legs** (`results/legg_slope_response.json`, log `results/logs/calib_slope.log`; 3 leg sets, slopes 0–0.5, walking uphill / across / downhill, claw 0 / 0.5 / 1, command 0, 4 seeds each). Leg set 3:
+- No claws: slide about 3.4 m/s per unit slope (across a 0.3 slope: 1.02 m/s sideways; uphill 5.63 → 4.55, downhill → 6.71 m/s). No turning caused by the slope.
+- Claw 0.5: walking speed 3.82 m/s (68%), slide cut to about 1.05 m/s per unit slope.
+- Claw 1: the gait stalls (0.30 m/s), slide 0.45 per unit slope: a "hold on" posture.
+- Leg sets differ in how they take claws (leg set 1 at claw 1 still walks 1.7–1.9 m/s on a 0.3 slope), so the transplant tests on leg sets 1 and 2 are a real test.
+- Not measured: claws while turning (the dot assumes turn rate slows like speed), slopes above 0.5.
+
+**Code change, skills** (`walk/skills.py`; still before any skill run started, so all skills share it): 22 inputs (new: gravity sense = slope ahead and slope to the left, / 1.5, clipped) and 2 outputs (turn, claw; claw starts near 0), 152 parameters. The dot copies the measured leg response. New skills: `climb` (one steep hill 12–22 m high, steepest slope 1.2–2.2, gravity sense only; score = metres of height gained) and `contour` (start on the steep flank, walk round keeping level; score = metres of arc while level).
+- Check with a hand-written rule ("turn uphill", 10 hills): without claws 6.1 m of height on the dot and 5.5 m on legs; with claws at 0.5 on steep ground 9.7 m on the dot and 10.2 m on legs. So claws pay on steep ground, and the dot agrees with the legs there, even though the calibration stopped at slope 0.5.
+- Untrained baselines (20 worlds, dot): straight walker climb −0.6, contour 3.5.
+- Touch is per body patch for now (the `bump` skill). Per-foot touch and per-leg claws, set by the leg rule itself, are the natural next step but need leg retraining.
+
+**Queue** (the two skill waiters were stopped before starting, and replaced): when the last flee run ends, 11 skills × 3 seeds, six processes at a time (climb+bump, listen+avoid, contour+warm, flee+trail, hug+orbit, then seek with the whisker runs), then the frozen-feeler control and whisker PEN=20. Forage baseline (running) and `_drv` unchanged.

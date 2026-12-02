@@ -122,6 +122,32 @@ class Milli extends Crawler {
   world(pt) { const cs = Math.cos(this.th), sn = Math.sin(this.th); return [this.pos[0] + cs * pt[0] - sn * pt[1], this.pos[1] + sn * pt[0] + cs * pt[1]]; }
 }
 
+// Steering brain trained on a dot body (laptop, walk/brain.py): 2 target eyes + 3 antennae -> 6 tanh -> 1 turn command.
+const BR = { EYES: [Math.PI / 4, -Math.PI / 4], ANT: [25, 0, -25].map(d => d * Math.PI / 180), ANTL: 6.0, RB: 1.0 };
+function brainSenses(pos, th, T, obs, ant = true) {
+  const b = Math.atan2(T[1] - pos[1], T[0] - pos[0]) - th, x = [(1 + Math.cos(b - BR.EYES[0])) / 2, (1 + Math.cos(b - BR.EYES[1])) / 2, 0, 0, 0];
+  if (ant) for (let k = 0; k < 3; k++) {
+    const ux = Math.cos(th + BR.ANT[k]), uy = Math.sin(th + BR.ANT[k]); let best = Infinity;
+    for (const o of obs) { const wx = o[0] - pos[0], wy = o[1] - pos[1], rr = o[2] + 0.8 * BR.RB, pr = wx * ux + wy * uy, disc = rr * rr - (wx * wx + wy * wy) + pr * pr;
+      if (disc >= 0) { const sq = Math.sqrt(disc); if (pr + sq > 0) best = Math.min(best, Math.max(pr - sq, 0)); } }
+    x[2 + k] = clip(1 - best / BR.ANTL, 0, 1);
+  }
+  return x;
+}
+class Brain {
+  constructor(theta, H = 6) { this.th = theta; this.H = H; }
+  act(x) { const H = this.H, t = this.th; let s = t[t.length - 1];
+    for (let i = 0; i < H; i++) { let z = t[H * 5 + i]; for (let j = 0; j < 5; j++) z += t[i * 5 + j] * x[j]; s += t[H * 6 + i] * Math.tanh(z); }
+    return Math.tanh(s); }
+}
+function pushOut(pos, obs) {
+  if (!obs.length) return [pos, false];
+  let j = -1, bd = Infinity; for (let i = 0; i < obs.length; i++) { const d = Math.hypot(pos[0] - obs[i][0], pos[1] - obs[i][1]) - obs[i][2]; if (d < bd) { bd = d; j = i; } }
+  const o = obs[j], vx = pos[0] - o[0], vy = pos[1] - o[1], d = Math.hypot(vx, vy);
+  if (d < o[2] + BR.RB) return [[o[0] + vx / Math.max(d, 1e-9) * (o[2] + BR.RB), o[1] + vy / Math.max(d, 1e-9) * (o[2] + BR.RB)], true];
+  return [pos, false];
+}
+
 class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32) and 'legg' (28, steering)
   constructor(theta, kind) { this.th = theta; this.kind = kind; }
   reset(env, phi0) {
@@ -224,6 +250,6 @@ class SegRule {
   }
 }
 
-root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule };
+root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
 if (typeof module !== 'undefined') module.exports = root.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);

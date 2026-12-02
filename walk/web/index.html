@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel critters</title>
+<title>Ink critters</title>
 <style>
-/* VOICE: playful field notes; short, plain labels. IDEA: tiny shared rules animating pixel creatures you can poke.
-   PICTURE: a chunky pixel terrarium; the creature crawls, footprints fade. COLOUR: UI neutral; the art carries the colour.
-   LAYOUT: one-line finding, creature switch, the terrarium, controls, live numbers, a short how-it-works. */
-:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#121315);--panel:light-dark(#fff,#1b1d20);--ink:light-dark(#17191c,#e9ebee);--mute:light-dark(#5e646b,#9aa2aa);--line:light-dark(#dcd9d0,#2c3136);--acc:light-dark(#0f7d7a,#4cc3bd)}
+/* VOICE: field notes from a sketchbook; short, plain labels. IDEA: tiny shared rules animating creatures you can poke.
+   PICTURE: sepia ink on cream paper, like a pyrography board or pen drawing: outlined tubes for legs, stippled shading, hatching.
+   COLOUR: paper and ink carry the look; UI stays neutral. LAYOUT: finding, creature switch, the drawing, controls, numbers, notes. */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#16130f);--panel:light-dark(#fbf8f1,#211c16);--ink:light-dark(#2b1d12,#efe4d2);--mute:light-dark(#6b5a49,#b3a28c);--line:light-dark(#ddd2bf,#3a3128);--acc:light-dark(#7a3b1e,#d9925f)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,12px)}
-h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:650;text-wrap:balance}
+h1{font:600 clamp(24px,4vw,34px)/1.1 Georgia,"Iowan Old Style","Palatino Linotype",serif;margin:0 0 6px;text-wrap:balance}
 p{margin:0 0 10px;max-width:72ch}.mute{color:var(--mute)}.small{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#tank{display:block;width:100%;aspect-ratio:16/10;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:crosshair;margin:12px 0}
+#tank{display:block;width:100%;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);touch-action:none;cursor:crosshair;margin:12px 0;background:#ece2cc}
 label.sl{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;flex:1 1 260px}
 label.sl input{accent-color:var(--acc);height:36px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -30,10 +30,11 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-  <h1>Pixel critters, run by rules of 20 to 32 numbers</h1>
-  <p class="mute">Every leg or segment runs the same tiny rule, learned on one body size. Change the size, remove legs, scramble the rhythm: the rule is never retrained. The look is random pixel art; the motion is the real simulation.</p>
+  <h1>Ink critters, run by rules of 20 to 43 numbers</h1>
+  <p class="mute">Every leg or segment runs the same tiny rule, learned on one body size. Change the size, remove legs, scramble the rhythm: the rule is never retrained. The drawing is generated in a sepia ink style; the motion is the real simulation.</p>
   <div class="row" role="group" aria-label="Creature">
-    <button data-c="hunt" aria-pressed="true">Crawler: hunter</button>
+    <button data-c="explore" aria-pressed="true">Explorer: brain + legs</button>
+    <button data-c="hunt" aria-pressed="false">Crawler: hunter</button>
     <button data-c="milli" aria-pressed="false">Millipede</button>
     <button data-c="switch" aria-pressed="false">Crawler: gait switcher</button>
     <button data-c="alt" aria-pressed="false">Crawler: alternator</button>
@@ -41,7 +42,7 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
     <button data-c="worm" aria-pressed="false">Worm</button>
     <button data-c="both" aria-pressed="false">One rule, snake or worm</button>
   </div>
-  <canvas id="tank" width="200" height="125" aria-label="Pixel terrarium; tap the ground to drop food, tap a foot to remove or restore that leg"></canvas>
+  <canvas id="tank" width="800" height="500" aria-label="Ink drawing of the creature; tap the ground to drop food or a stone, tap a foot to remove or restore that leg"></canvas>
   <div class="row">
     <label class="sl" id="sizeL"><span id="sizeName">Legs</span><input id="size" type="range" min="4" max="24" step="2" value="6"><span id="sizeV">6</span></label>
     <label class="sl">Speed<input id="spd" type="range" min="0.1" max="2" step="0.1" value="1"><span id="spdV">1×</span></label>
@@ -50,6 +51,10 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
     <button id="look">New look</button>
     <button id="scr">Scramble rhythm</button>
     <button id="rhy" aria-pressed="false">Show rhythm colours</button>
+    <button id="brainB" aria-pressed="true" hidden>Brain: on</button>
+    <button id="antB" aria-pressed="true" hidden>Antennae: on</button>
+    <button id="tapB" aria-pressed="false" hidden>Tap drops: food</button>
+    <button id="stonesB" hidden>New stones</button>
     <button id="sense" aria-pressed="true" hidden>Target sense: on</button>
     <button id="dream" aria-pressed="false" hidden>Practise in dreams: off</button>
     <button id="bend" aria-pressed="true" hidden>Body bending: on</button>
@@ -59,7 +64,7 @@ ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
   <p id="dreamS" class="small mute" hidden style="margin:10px 0 0"></p>
   <div class="kpis">
     <div class="kpi"><span id="kdL">Travelled</span><b id="kd">0 m</b></div>
-    <div class="kpi">Speed<b id="ks">0</b></div>
+    <div class="kpi"><span id="ksL">Speed</span><b id="ks">0</b></div>
     <div class="kpi">Body<b id="kb">6 legs</b></div>
     <div class="kpi">Rule size<b id="kr">32</b>numbers, shared</div>
   </div>
@@ -190,6 +195,32 @@ class Milli extends Crawler {
   world(pt) { const cs = Math.cos(this.th), sn = Math.sin(this.th); return [this.pos[0] + cs * pt[0] - sn * pt[1], this.pos[1] + sn * pt[0] + cs * pt[1]]; }
 }
 
+// Steering brain trained on a dot body (laptop, walk/brain.py): 2 target eyes + 3 antennae -> 6 tanh -> 1 turn command.
+const BR = { EYES: [Math.PI / 4, -Math.PI / 4], ANT: [25, 0, -25].map(d => d * Math.PI / 180), ANTL: 6.0, RB: 1.0 };
+function brainSenses(pos, th, T, obs, ant = true) {
+  const b = Math.atan2(T[1] - pos[1], T[0] - pos[0]) - th, x = [(1 + Math.cos(b - BR.EYES[0])) / 2, (1 + Math.cos(b - BR.EYES[1])) / 2, 0, 0, 0];
+  if (ant) for (let k = 0; k < 3; k++) {
+    const ux = Math.cos(th + BR.ANT[k]), uy = Math.sin(th + BR.ANT[k]); let best = Infinity;
+    for (const o of obs) { const wx = o[0] - pos[0], wy = o[1] - pos[1], rr = o[2] + 0.8 * BR.RB, pr = wx * ux + wy * uy, disc = rr * rr - (wx * wx + wy * wy) + pr * pr;
+      if (disc >= 0) { const sq = Math.sqrt(disc); if (pr + sq > 0) best = Math.min(best, Math.max(pr - sq, 0)); } }
+    x[2 + k] = clip(1 - best / BR.ANTL, 0, 1);
+  }
+  return x;
+}
+class Brain {
+  constructor(theta, H = 6) { this.th = theta; this.H = H; }
+  act(x) { const H = this.H, t = this.th; let s = t[t.length - 1];
+    for (let i = 0; i < H; i++) { let z = t[H * 5 + i]; for (let j = 0; j < 5; j++) z += t[i * 5 + j] * x[j]; s += t[H * 6 + i] * Math.tanh(z); }
+    return Math.tanh(s); }
+}
+function pushOut(pos, obs) {
+  if (!obs.length) return [pos, false];
+  let j = -1, bd = Infinity; for (let i = 0; i < obs.length; i++) { const d = Math.hypot(pos[0] - obs[i][0], pos[1] - obs[i][1]) - obs[i][2]; if (d < bd) { bd = d; j = i; } }
+  const o = obs[j], vx = pos[0] - o[0], vy = pos[1] - o[1], d = Math.hypot(vx, vy);
+  if (d < o[2] + BR.RB) return [[o[0] + vx / Math.max(d, 1e-9) * (o[2] + BR.RB), o[1] + vy / Math.max(d, 1e-9) * (o[2] + BR.RB)], true];
+  return [pos, false];
+}
+
 class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32) and 'legg' (28, steering)
   constructor(theta, kind) { this.th = theta; this.kind = kind; }
   reset(env, phi0) {
@@ -292,11 +323,11 @@ class SegRule {
   }
 }
 
-root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule };
+root.Sim = { C, K, Crawler, Milli, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
 if (typeof module !== 'undefined') module.exports = root.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-window.RULES={"crawl_leg3_6_2_mb": [0.85360013, -0.50725166, 2.28763198, -0.52940447, -0.01550372, -0.35505059, 1.77612788, 2.22525335, 3.85745651, -2.1473095, -1.55532411, 1.58221442, 2.2574178, -1.25606697, -3.88483825, 1.92196192, -3.10530176, 0.32859552, 1.06135261, -1.65586664, -0.67790773, -1.63930652, -1.56358456, -0.56944284, -0.98265891, 0.12745329, 1.33986013, 2.29412493, 1.2282846, 0.28493661, -2.01892524, 0.97493928], "crawl_leg_6_1_mix_g300": [0.68949572, -1.60368259, 0.32690347, 1.08898248, -0.51572596, -0.97159743, -0.57231965, -1.29047879, 0.09582898, -0.40834167, 0.0394307, -0.83455885, 0.84147198, 1.6862087, -1.26754599, 2.37797321, -2.67225965, 0.61063411, 1.14302358, 1.80218775, -1.72325879, -2.39899962, -1.46584325, -0.53988522, 1.23415411, -0.11641178], "chain_seg_mix_12_2": [0.69909307, -0.7511532, 0.5193088, -0.24635483, 0.54612503, 2.09081309, 1.46822157, -0.29993184, 0.69565577, 0.02379373, -1.3367612, -1.05085972, -0.40062771, -0.00306275, -1.31823935, 2.40396747, 0.25925313, 0.07856587, -0.65074943, -0.09267483], "chain_seg_snake_12_2": [1.35504618, -0.27618381, 0.02780678, -0.57012531, 0.40434738, 2.05764088, 0.91259441, -0.47757553, -0.09228535, 1.12888931, -2.02205942, -2.20560502, 0.33042284, -0.0120143, -0.4482841, 0.6675817, 0.11597244, 0.15005219, 0.25365771, -0.10144383], "chain_seg_worm_12_1": [0.61434375, -0.10230196, -0.68317697, -0.23084487, -0.69783945, -2.70323469, -2.33753101, 2.83166857, -0.22976665, 0.59896993, 0.01519111, 0.20297714, 0.23154762, -0.12621885, 1.59847638, -2.90699517, -0.07957717, 0.68361298, -0.47554913, -0.00643256], "target_legg_6_3": [0.23651976420176546, 0.4219655018075793, 0.22726620021934166, 1.5028186332442857, -0.11642447508344975, -0.9745885264622496, 1.5417652471887064, -1.3822725420147988, -0.8456444526603085, -3.6679577218526322, 0.36439929396107135, -0.4851468516861406, -2.148953752358936, 0.11007855417012936, -1.9137261343768763, 2.2711246657056043, -2.751955623190723, -0.0529378576426264, 1.6368108647694037, 0.3349848248457897, 2.5485510331414196, -1.2551201220239878, -1.0504172240447058, 0.5267134399865455, -1.9068168445203868, -1.3123720119010027, -1.0079120075479615, -1.2396135923605194]};
+window.RULES={"crawl_leg3_6_2_mb": [0.85360013, -0.50725166, 2.28763198, -0.52940447, -0.01550372, -0.35505059, 1.77612788, 2.22525335, 3.85745651, -2.1473095, -1.55532411, 1.58221442, 2.2574178, -1.25606697, -3.88483825, 1.92196192, -3.10530176, 0.32859552, 1.06135261, -1.65586664, -0.67790773, -1.63930652, -1.56358456, -0.56944284, -0.98265891, 0.12745329, 1.33986013, 2.29412493, 1.2282846, 0.28493661, -2.01892524, 0.97493928], "crawl_leg_6_1_mix_g300": [0.68949572, -1.60368259, 0.32690347, 1.08898248, -0.51572596, -0.97159743, -0.57231965, -1.29047879, 0.09582898, -0.40834167, 0.0394307, -0.83455885, 0.84147198, 1.6862087, -1.26754599, 2.37797321, -2.67225965, 0.61063411, 1.14302358, 1.80218775, -1.72325879, -2.39899962, -1.46584325, -0.53988522, 1.23415411, -0.11641178], "chain_seg_mix_12_2": [0.69909307, -0.7511532, 0.5193088, -0.24635483, 0.54612503, 2.09081309, 1.46822157, -0.29993184, 0.69565577, 0.02379373, -1.3367612, -1.05085972, -0.40062771, -0.00306275, -1.31823935, 2.40396747, 0.25925313, 0.07856587, -0.65074943, -0.09267483], "chain_seg_snake_12_2": [1.35504618, -0.27618381, 0.02780678, -0.57012531, 0.40434738, 2.05764088, 0.91259441, -0.47757553, -0.09228535, 1.12888931, -2.02205942, -2.20560502, 0.33042284, -0.0120143, -0.4482841, 0.6675817, 0.11597244, 0.15005219, 0.25365771, -0.10144383], "chain_seg_worm_12_1": [0.61434375, -0.10230196, -0.68317697, -0.23084487, -0.69783945, -2.70323469, -2.33753101, 2.83166857, -0.22976665, 0.59896993, 0.01519111, 0.20297714, 0.23154762, -0.12621885, 1.59847638, -2.90699517, -0.07957717, 0.68361298, -0.47554913, -0.00643256], "target_legg_6_3": [0.23651976420176546, 0.4219655018075793, 0.22726620021934166, 1.5028186332442857, -0.11642447508344975, -0.9745885264622496, 1.5417652471887064, -1.3822725420147988, -0.8456444526603085, -3.6679577218526322, 0.36439929396107135, -0.4851468516861406, -2.148953752358936, 0.11007855417012936, -1.9137261343768763, 2.2711246657056043, -2.751955623190723, -0.0529378576426264, 1.6368108647694037, 0.3349848248457897, 2.5485510331414196, -1.2551201220239878, -1.0504172240447058, 0.5267134399865455, -1.9068168445203868, -1.3123720119010027, -1.0079120075479615, -1.2396135923605194], "brain_1": [-1.6949392173634241, 0.4569324227392652, 0.5390888938467471, 0.687157038721942, -0.42188231942278925, -0.2264366088597549, 0.47562791203181104, 0.6535553926971883, -0.6065084941474376, -1.2058821177603614, -2.7990284195381316, 0.6862180813847353, -0.6434404499661159, 0.7720413022197916, 0.7580162542034161, -0.13086412752161652, 0.39314099633533184, 0.6559127056640854, 1.4052449032277647, -0.44457552935897665, 0.15520385792413816, -1.7477192896957523, -0.07514855384760158, -2.1438737275619615, 1.2531917019686434, 0.4922476548520568, -0.7250078077329896, -1.2673623991572474, -0.7799885767466977, 0.07137919370293075, -0.06113142500023819, 0.2897923535240595, 0.4139664051067658, -0.37205957977501425, 1.2296984946073444, -0.8072211550590054, -0.9569633774676403, -0.4344670251182952, -2.4159938814094586, -0.6468534948867448, 1.4134701316315974, 1.5569286357762098, -1.4544532951214733], "brain_2": [-1.4028094007114962, -0.3703044050367548, -0.3725004572769218, 1.166348768171836, -1.1093398688616154, -1.6080618204903154, -0.34585788909845183, -2.5982466102008313, 0.4900188707115038, 0.12573969759276468, -0.5003759178551155, 1.4854446411231979, -0.7363123472188031, -0.3126773190347713, -1.2671901834270591, 0.14574507408851506, -1.005485266140558, -0.7126119122943467, -1.3067770279245086, -0.3190570646029969, -1.362444080174714, 1.3134750297296782, 1.865439447292246, -0.3755284677731924, -0.3483088002752755, -1.8641088492704734, 1.5514049059836368, 0.33134584706770825, -0.7325054312956192, -0.8345193992936689, -1.2190368447282594, -0.1700209124052824, -0.07336121226107176, 0.779567776354834, -0.25785028318865943, -0.24153945557676015, 0.24252120430999607, -0.307754164781709, -1.7959735790287175, 0.49175131031449604, -2.2152888781746376, -1.9177699017376766, -0.025645310598663214], "brain_3": [-0.9410144694010335, 0.4703189258228962, -1.3397640342436763, -0.5605975650184791, 0.5025139736013358, -1.213671813669863, 1.535487263337209, 0.22988652924099487, -0.6278468392125643, -0.5801672850176816, -0.009132704794491228, -0.7575078810900547, 0.7106763814467754, 0.6104478929097314, 0.4616577636994923, -0.46148250428568854, 1.2335184163438473, -1.5769585561202244, -1.8007147038703952, -1.9721170923833917, 1.1405608990727183, -1.744850861050704, 0.5177853817995326, 0.9165700974185689, -0.9511134767537172, 0.36978627190186214, 0.4737965162585541, 1.0736276744465914, 1.0392273753487202, 1.0577376738269109, -0.46093879647590685, -0.2770738321932321, 0.7081091723413461, 0.5199800204629963, 0.4735856857613616, 2.095651375488031, -0.3228387041957515, -1.4637638723927813, 0.47528172398453045, -2.2512711657728186, 1.775461068894972, 0.35226229762628075, 1.2806313841681003]};
 
 // Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (leg count, missing legs) and improves its
 // trained rule on that copy with evolution strategies, in small time slices while it walks. The "central nervous system" is
@@ -353,8 +384,9 @@ root.Dreamer = Dreamer; if (typeof module !== 'undefined') module.exports = Drea
 {
 const $ = id => document.getElementById(id), S = window.Sim, R = window.RULES;
 const CRE = {
-  milli: { kind: 'milli', rule: 'target_legg_6_3', type: 'legg', n: 40, steer: true, note: 'The hunter\'s leg rule (trained on a stiff 6-leg body) on a long body that can bend. The bending is NOT learned: a hand-written follow-the-leader rule bends the head towards the food and passes each bend back along the body as it walks.' },
+  explore: { kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', brain: 'brain_2', n: 6, steer: true, stones: true, note: 'A steering brain of 43 numbers, trained by the laptop on a simple dot body with two eyes for the target and three antennae for stones, then plugged unchanged into the trained legs through their single turn input. In the laptop\'s test (160 runs of 6 s with 30 stones) time spent touching a stone fell from about 11% with the plain "turn towards the food" rule to 1–3% with the brain, on legs it had never seen.' },
   hunt: { kind: 'crawl', rule: 'target_legg_6_3', type: 'legg', n: 6, steer: true, note: 'Trained to walk towards a target on 6 legs. Every leg gets one number: which way the food is (left legs get it with + sign, right legs with − sign). 28 numbers.' },
+  milli: { kind: 'milli', rule: 'target_legg_6_3', type: 'legg', n: 40, steer: true, note: 'The hunter\'s leg rule (trained on a stiff 6-leg body) on a long body that can bend. The bending is NOT learned: a hand-written follow-the-leader rule bends the head towards the food and passes each bend back along the body as it walks.' },
   switch: { kind: 'crawl', rule: 'crawl_leg3_6_2_mb', type: 'leg3', n: 6, note: 'Learned on mixed bodies; on 4 legs it slows and staggers, on 6 or more it alternates. 32 numbers.' },
   alt: { kind: 'crawl', rule: 'crawl_leg_6_1_mix_g300', type: 'leg', n: 6, note: 'Always alternates neighbours: fast on 6 legs or more, struggles on 4. 26 numbers.' },
   snake: { kind: 'chain', rule: 'chain_seg_snake_12_2', body: 'snake', n: 12, note: 'Trained on a 12-segment snake: a bending wave runs head to tail. 20 numbers.' },
@@ -362,53 +394,97 @@ const CRE = {
   both: { kind: 'chain', rule: 'chain_seg_mix_12_2', body: 'snake', n: 12, note: 'One set of 20 numbers trained on both bodies: slithers as a snake, ripples as a worm. Use the body button.' }
 };
 let dreaming = false, dreamer = null, memory = {}, dkey = '';
-let cur = 'hunt', food = null, eaten = 0, sense = true, bend = true, burst = [], env, ctl, look, steps = 0, x0 = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [];
-const cv = $('tank'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
-const img = g.createImageData(W, H), px = img.data;
+let cur = 'explore', food = null, eaten = 0, sense = true, bend = true, burst = [], env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [];
+let brain = null, brainOn = true, antOn = true, tapStone = false, stones = new Map(), placed = [], antVals = [0, 0, 0], touchN = 0, frame = 0;
+const cv = $('tank'), g = cv.getContext('2d');
+let W = 800, H = 500, DPR = 1;
 
+// ---------- random looks (ink style) ----------
 let seed = 1;
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-const hsl = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [255 * f(0) | 0, 255 * f(8) | 0, 255 * f(4) | 0]; };
+const INKS = [[58, 36, 20], [74, 30, 36], [42, 32, 26], [86, 48, 22]];
 function newLook() {
   seed = (Math.random() * 1e9) >>> 0;
-  const h = rnd() * 360, h2 = (h + 140 + rnd() * 80) % 360, sat = 45 + rnd() * 40;
-  const g0 = rnd() * 360;
   look = {
-    body: hsl(h, sat, 48), body2: hsl(h, sat, 36), acc: hsl(h2, 70, 58), out: hsl(h, 40, 14), belly: hsl(h, sat * 0.6, 70),
-    leg: hsl(h, sat * 0.7, 30), foot: hsl(h2, 60, 66), eye: [250, 250, 240], pupil: [12, 12, 16],
-    pattern: ['stripes', 'spots', 'saddle', 'plain'][rnd() * 4 | 0], spotSeed: (rnd() * 1e6) | 0,
-    ground: [hsl(g0, 22, 26), hsl(g0, 24, 30), hsl(g0 + 12, 26, 34), hsl(g0 - 10, 18, 22)], print: hsl(g0, 30, 17),
-    pebble: hsl(g0 + 40, 14, 46), eyes: 1 + (rnd() < 0.3 ? 1 : 0)
+    ink: INKS[rnd() * INKS.length | 0], abdomen: 0.8 + rnd() * 0.7, pattern: ['bands', 'stipple', 'chevrons', 'hatch'][rnd() * 4 | 0],
+    eyes: [2, 4, 8, 8][rnd() * 4 | 0], legW: 0.8 + rnd() * 0.5, hair: rnd() < 0.5, id: (rnd() * 1e6) | 0, wash: rnd() < 0.5 ? null : [150 + rnd() * 40 | 0, 110 + rnd() * 30 | 0, 70 + rnd() * 30 | 0]
   };
+}
+const ink = a => `rgba(${look.ink[0]},${look.ink[1]},${look.ink[2]},${a})`;
+const PAPER = '#efe6d2', PAPER2 = '#e4d7bd';
+const hsh = (a, b, c = 0) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) ^ look.id; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const phaseCol = (p, a) => `hsla(${(((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 360},55%,32%,${a})`;
+
+// ---------- paper ----------
+let paperPat = null;
+function makePaper() {
+  const t = document.createElement('canvas'); t.width = t.height = 512; const q = t.getContext('2d');
+  q.fillStyle = '#ece2cc'; q.fillRect(0, 0, 512, 512);
+  let s0 = 7; const r = () => (s0 = (s0 * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < 14; i++) {                         // faint wood grain
+    const y0 = r() * 512, f = 1 + (r() * 2 | 0), ph = r() * 6.28, amp = 2 + r() * 6; q.strokeStyle = `rgba(150,112,68,${0.03 + r() * 0.05})`; q.lineWidth = 0.5 + r() * 2.2;
+    const ys = []; let d = 0; for (let x = 0; x <= 512; x += 8) { d += (r() - 0.5) * 1.2; ys.push(amp * Math.sin(x / 512 * 2 * Math.PI * f + ph) + d * (1 - x / 512) * 0); }
+    for (const dy of [0, 512, -512]) { q.beginPath(); ys.forEach((v, k) => q.lineTo(k * 8, y0 + dy + v + 1.5 * Math.sin(k * 0.9 + i))); q.stroke(); }
+  }
+  for (let i = 0; i < 2600; i++) { q.fillStyle = `rgba(120,90,55,${r() * 0.08})`; q.fillRect(r() * 512, r() * 512, 1 + r(), 1 + r()); }
+  paperPat = g.createPattern(t, 'repeat');
+}
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1); W = Math.max(320, Math.round(cv.clientWidth * DPR)); H = Math.round(W * 10 / 16);
+  if (cv.width !== W) { cv.width = W; cv.height = H; }
+}
+
+// ---------- world ----------
+const STONE_CHUNK = 20;
+function chunkStones(cx, cy) {
+  const key = cx + ',' + cy; if (stones.has(key)) return stones.get(key);
+  const out = []; let s0 = (cx * 73856093 ^ cy * 19349663 ^ stoneSeed) >>> 0; const r = () => (s0 = (s0 * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const n = 2 + (r() * 2.4 | 0);
+  for (let i = 0; i < n; i++) {
+    const x = (cx + r()) * STONE_CHUNK, y = (cy + r()) * STONE_CHUNK, rad = 1 + 1.5 * r();
+    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4)) continue;      // keep the start, the creature and the food clear
+    const verts = []; const nv = 15; let w0 = 0; for (let k = 0; k < nv; k++) { w0 = 0.6 * w0 + (r() - 0.5) * 0.22; verts.push(0.9 + w0); }
+    out.push([x, y, rad, verts, r()]);
+  }
+  stones.set(key, out); return out;
+}
+let stoneSeed = 12345, clearPts = [[0, 0]];
+function nearStones(p, R0) {
+  const out = []; const c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
+  for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const s of chunkStones(i, j)) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
+  for (const s of placed) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
+  return out;
 }
 
 function build(keepLook) {
   const c = CRE[cur], n = +$('size').value;
   if (c.kind === 'crawl' || c.kind === 'milli') { env = c.kind === 'milli' ? new S.Milli(n) : new S.Crawler(n); env.reset(); ctl = new S.LegRule(R[c.rule], c.type); ctl.reset(env); }
   else { env = new S.Chain(n, c.body); env.reset(); ctl = new S.SegRule(R[c.rule]); ctl.reset(env); }
+  brain = c.brain ? new S.Brain(R[c.brain]) : null;
   bodyChanged();
-  if (!keepLook) newLook();
-  steps = 0; x0 = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; burst = []; food = c.steer ? spawnFood() : null;
-  $('kdL').textContent = c.steer ? 'Food eaten' : 'Travelled';
-  $('kr').textContent = R[c.rule].length; $('how').innerHTML = '';
+  if (!keepLook || !look) newLook();
+  steps = 0; prints = []; prevGrip = []; hist = []; cam = [0, 0]; eaten = 0; burst = []; touchN = 0; antVals = [0, 0, 0]; food = c.steer ? spawnFood() : null;
+  $('kdL').textContent = c.steer ? 'Food eaten' : 'Travelled'; $('ksL').textContent = c.stones ? 'Touching stones' : 'Speed';
+  $('kr').textContent = (R[c.rule].length + (c.brain ? R[c.brain].length : 0)) + (c.brain ? ' (28 + 43)' : ''); $('how').innerHTML = '';
   [c.note,
-   c.kind === 'milli' ? 'Tap the ground to drop food. Try "Body bending: off" at different leg counts. In a test (6 runs of 60 s per size), legs alone ate about 23 berries a minute on 12 legs but 0 to 1 on 24 or more: they cannot swing a long stiff body round. Bending alone fails on short bodies. Together: 31 to 34 a minute at every length from 12 to 80 legs.' :
-   c.steer && c.kind === 'crawl' ? 'Live learning: switch on "Practise in dreams", then pull off a leg or set 4 legs. While it walks, it practises on imagined copies of its current body; reward = metres gained towards a target. Better rules replace the one in use only if they score higher. It remembers per body, so restoring the leg brings back the original rule. With the switch off it uses the trained rule.' : '',
-   c.steer ? 'Tap the ground to drop food; it turns and walks to it. Tap a foot to remove that leg. "Target sense: off" feeds it a 0: it then wanders, which shows it really uses the signal.' :
-   c.kind === 'crawl' ? 'Tap a foot to remove that leg (tap again to put it back). The same rule keeps running.' : 'Drag the slider to make the body longer or shorter; the rule was trained on 12 segments.',
-   'Footprints show where feet gripped; "Show rhythm colours" paints each leg or segment by the phase of its oscillator.'].filter(Boolean).forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   c.stones ? 'Tap the ground to drop food (a moth), or switch "Tap drops" to stones and build a wall in its way. "Brain: off" swaps in the plain rule the legs were trained with (turn straight towards the food): it walks into stones and slides along them. "Antennae: off" blinds the brain to stones. The faint lines ahead are the three antennae, 6 m long; they darken when they touch a stone.' : '',
+   c.kind === 'milli' ? 'Tap the ground to drop food. Try "Body bending: off" at different leg counts. In a test (6 runs of 60 s per size), legs alone ate about 23 moths a minute on 12 legs but 0 to 1 on 24 or more: they cannot swing a long stiff body round. Bending alone fails on short bodies. Together: 31 to 34 a minute at every length from 12 to 80 legs.' :
+   c.steer && c.kind === 'crawl' && !c.stones ? 'Live learning: switch on "Practise in dreams", then pull off a leg or set 4 legs. While it walks, it practises on imagined copies of its current body; reward = metres gained towards a target. Better rules replace the one in use only if they score higher. It remembers per body, so restoring the leg brings back the original rule. With the switch off it uses the trained rule.' : '',
+   c.steer && !c.stones ? 'Tap the ground to drop food; it turns and walks to it. Tap a foot to remove that leg. "Target sense: off" feeds it a 0: it walks straight on, which shows it really uses the signal.' :
+   c.kind === 'crawl' && !c.steer ? 'Tap a foot to remove that leg (tap again to put it back). The same rule keeps running.' : c.kind === 'chain' ? 'Drag the slider to make the body longer or shorter; the rule was trained on 12 segments.' : '',
+   'Footprints show where feet gripped; "Show rhythm colours" tints each leg or segment by the phase of its oscillator. "New look" redraws it with another ink, eyes and markings.'].filter(Boolean).forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
 
 function bodyKey() { return env.n + ':' + env.alive.map(a => a ? 1 : 0).join(''); }
-function bodyChanged() {                // pick up what was learned for this body, and point the dreamer at it
-  const c = CRE[cur]; if (!(c.steer && c.kind === 'crawl')) { dreamer = null; return; }
+function bodyChanged() {
+  const c = CRE[cur]; if (!(c.steer && c.kind === 'crawl' && !c.stones)) { dreamer = null; $('dreamS').hidden = true; return; }
   const key = bodyKey(), mem = memory[key]; dkey = key;
   ctl.th = (dreaming && mem ? mem.inUse : R[c.rule]).slice(); ctl.reset(env, ctl.phi);
   dreamer = dreaming ? (mem || (memory[key] = new window.Dreamer(S, R[c.rule], c.type, env.n, env.alive))) : null;
   dreamStatus();
 }
 function dreamStatus() {
-  const el = $('dreamS'); el.hidden = !(dreaming && CRE[cur].steer && CRE[cur].kind === 'crawl'); if (el.hidden || !dreamer) return;
+  const c = CRE[cur], el = $('dreamS'); el.hidden = !(dreaming && c.steer && c.kind === 'crawl' && !c.stones); if (el.hidden || !dreamer) return;
   const d = dreamer, lost = env.alive.filter(a => !a).length, body = env.n + ' legs' + (lost ? ', ' + lost + ' missing' : '');
   el.textContent = d.score0 == null ? `Dreaming about this body (${body})…` :
     `Dreams for this body (${body}): ${d.gen} rounds of practice, imagined score ${d.score0.toFixed(1)} → ${d.scoreUse.toFixed(1)} m towards a target in 6 s (the trained rule on a healthy 6-leg body: 27). Rule updated ${d.adopted}×.`;
@@ -418,132 +494,200 @@ function setCreature(k) {
   cur = k; const c = CRE[k];
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k));
   const s = $('size');
-  if (c.kind === 'crawl') { s.min = 4; s.max = 24; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
+  if (c.kind === 'crawl') { s.min = 4; s.max = c.stones ? 12 : 24; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
   else if (c.kind === 'milli') { s.min = 12; s.max = 80; s.step = 2; s.value = c.n; $('sizeName').textContent = 'Legs'; }
   else { s.min = 4; s.max = 40; s.step = 1; s.value = c.n; $('sizeName').textContent = 'Segments'; }
-  $('sizeV').textContent = s.value; $('bodyT').hidden = k !== 'both'; $('sense').hidden = !c.steer; $('dream').hidden = !(c.steer && c.kind === 'crawl'); $('bend').hidden = c.kind !== 'milli'; $('bodyT').textContent = 'Body: ' + c.body;
-  build(false);
+  $('sizeV').textContent = s.value; $('bodyT').hidden = k !== 'both';
+  $('sense').hidden = !c.steer || !!c.stones; $('dream').hidden = !(c.steer && c.kind === 'crawl' && !c.stones); $('bend').hidden = c.kind !== 'milli'; $('bodyT').textContent = 'Body: ' + c.body;
+  for (const id of ['brainB', 'antB', 'tapB', 'stonesB']) $(id).hidden = !c.stones;
+  build(true);
 }
 
-const put = (x, y, c) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255; };
-const disc = (x, y, r, c) => { for (let j = Math.floor(y - r); j <= y + r; j++) for (let i = Math.floor(x - r); i <= x + r; i++) if ((i + 0.5 - x) ** 2 + (j + 0.5 - y) ** 2 <= r * r) put(i, j, c); };
-const line = (x0, y0, x1, y1, r, c) => { const d = Math.max(1, Math.hypot(x1 - x0, y1 - y0) * 2); for (let k = 0; k <= d; k++) disc(x0 + (x1 - x0) * k / d, y0 + (y1 - y0) * k / d, r, c); };
-const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) ^ look.spotSeed; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-const phaseCol = p => hsl(((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 360, 75, 60);
-
 function spawnFood() {
-  const p = env ? env.pos : [0, 0], th = env ? env.th : 0, a = th + (Math.random() * 2 - 1) * Math.PI, r = 5 + Math.random() * 5;
-  return [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+  const p = env ? env.pos : [0, 0], th = env ? env.th : 0;
+  for (let tries = 0; tries < 30; tries++) {
+    const a = th + (Math.random() * 2 - 1) * Math.PI, r = CRE[cur].stones ? 8 + Math.random() * 8 : 5 + Math.random() * 5, f = [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
+    if (!CRE[cur].stones || nearStones(f, 3).every(s => Math.hypot(s[0] - f[0], s[1] - f[1]) > s[2] + 1.2)) return f;
+  }
+  return [p[0] + 6, p[1]];
 }
 function bearingCmd() {
   if (!food || !sense) return 0;
   let b = Math.atan2(food[1] - env.pos[1], food[0] - env.pos[0]) - env.th; b = ((b + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
   return Math.max(-1, Math.min(1, b / (Math.PI / 2)));
 }
-function drawFood(toS, sc) {
+
+// ---------- ink drawing primitives (world coordinates, metres) ----------
+let sc = 40, px = 1 / 40;
+const boil = () => Math.floor(frame / 6);
+function path(pts, wob, id) {
+  g.beginPath();
+  for (let k = 0; k < pts.length; k++) {
+    let [x, y] = pts[k];
+    if (wob) { const j = (hsh(id, k, boil()) - 0.5) * 2 * wob * px, j2 = (hsh(id + 7, k, boil()) - 0.5) * 2 * wob * px; x += j; y += j2; }
+    k ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+}
+function stroke(pts, wpx, col, id, wob = 0.5) { path(pts, wob, id); g.lineWidth = wpx * px; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); }
+function dots(n, fn, id, col, sz = 1.2) { g.fillStyle = col; for (let k = 0; k < n; k++) { const [x, y, s] = fn(hsh(id, k), hsh(id, k + 991), hsh(id, k + 1777)); const d = (sz * (0.6 + 0.8 * (s ?? 0.5))) * px; g.fillRect(x - d / 2, y - d / 2, d, d); } }
+function oval(cx, cy, rx, ry, rot, id, opt = {}) {
+  const c = Math.cos(rot), s = Math.sin(rot), P = t => [cx + c * rx * Math.cos(t) - s * ry * Math.sin(t), cy + s * rx * Math.cos(t) + c * ry * Math.sin(t)];
+  const pts = []; const nn = 22; for (let k = 0; k <= nn; k++) pts.push(P(k / nn * 2 * Math.PI));
+  g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  if (opt.fill) { g.fillStyle = opt.fill; g.fill(); } else { const gr = g.createRadialGradient(cx - 0.25 * rx, cy + 0.25 * ry, 0, cx, cy, Math.max(rx, ry) * 1.05); gr.addColorStop(0, PAPER); gr.addColorStop(0.62, '#e8dcc2'); gr.addColorStop(1, 'rgba(140,95,52,0.75)'); g.fillStyle = PAPER; g.fill(); g.fillStyle = gr; g.fill(); }
+  if (opt.wash) { g.fillStyle = `rgba(${opt.wash[0]},${opt.wash[1]},${opt.wash[2]},0.28)`; g.fill(); }
+  const area = Math.PI * rx * ry * sc * sc, n = Math.min(opt.maxDots || 420, Math.round(area / (opt.sparse ? 30 : 14)));
+  dots(n, (a, b, s2) => { const t = a * 2 * Math.PI, r = Math.pow(b, 0.16), sh = 0.55 + 0.45 * Math.cos(t - 2.4); return [...P(t).map((v, i) => i ? cy + (v - cy) * r : cx + (v - cx) * r), s2 * sh]; }, id, ink(opt.dotA ?? 0.6), 1.9);
+  if (opt.hatch) hatchIn(pts, id, opt.hatch);
+  stroke(pts, opt.w || 2.6, ink(0.92), id, 0.7); if (sc > 25) stroke(pts.map(([x, y]) => [x + 1.1 * px, y - 0.8 * px]), 1, ink(0.5), id + 3, 1.1);
+}
+function hatchIn(poly, id, a) {
+  g.save(); g.beginPath(); poly.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip();
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const [x, y] of poly) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const gap = Math.max(4 * px, (x1 - x0) / 16); g.strokeStyle = ink(Math.min(0.75, 0.4 * a)); g.lineWidth = 1.1 * px; g.beginPath();
+  for (let x = x0 - (y1 - y0); x < x1; x += gap) { const j = (hsh(id, x * 100 | 0) - 0.5) * gap * 0.4; g.moveTo(x + j, y0); g.lineTo(x + j + (y1 - y0), y1); }
+  g.stroke(); g.restore();
+}
+function tube(a, b, wm, id, col) {          // a leg segment: outlined tube with paper core, like the burned legs
+  const w = Math.max(1.4, wm * sc);
+  stroke([a, b], w + 1.4, col || ink(0.92), id, 0.4);
+  if (w > 3.2) { stroke([a, b], w - 1.6, PAPER, id + 1, 0.2); stroke([[a[0] + (b[0] - a[0]) * 0.15, a[1] + (b[1] - a[1]) * 0.15], [a[0] + (b[0] - a[0]) * 0.8, a[1] + (b[1] - a[1]) * 0.8]], 0.7, ink(0.35), id + 2, 0.8); }
+}
+function band(p, q, wm, id) {               // dark joint ring across a leg at p, perpendicular to p->q
+  const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, h = Math.max(1.2 * px, wm * 0.75);
+  stroke([[p[0] + nx * h, p[1] + ny * h], [p[0] - nx * h, p[1] - ny * h]], 2.4, ink(0.95), id, 0.2);
+}
+
+// ---------- scene pieces ----------
+function drawStone(s, k) {
+  const [x, y, r, verts] = s, pts = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x + r * v * Math.cos(t), y + r * v * Math.sin(t)]; }); pts.push(pts[0]);
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = PAPER2; g.fill();
+  const gr = g.createRadialGradient(x - 0.3 * r, y + 0.3 * r, 0, x, y, r * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(150,105,60,0.12)'); gr.addColorStop(1, 'rgba(120,80,40,0.5)'); g.fillStyle = gr; g.fill();
+  g.save(); g.clip(); g.beginPath(); g.arc(x + 0.55 * r, y - 0.55 * r, r * 1.05, 0, 2 * Math.PI); g.clip();
+  hatchIn(pts, 500 + k, 1.9); g.restore();
+  g.save(); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip(); g.beginPath(); g.arc(x + 0.8 * r, y - 0.8 * r, r * 0.95, 0, 2 * Math.PI); g.clip(); hatchIn(pts.map(([a, b]) => [a, b]).map(([a, b]) => [x + (a - x), y + (b - y)]), 520 + k, 2.6); g.restore();
+  dots(Math.min(260, r * r * sc * sc / 22 | 0), (a, b) => { const t = a * 2 * Math.PI, rr = r * 0.88 * Math.pow(b, 0.25); return [x + rr * Math.cos(t), y + rr * Math.sin(t), 0.3 + 0.5 * Math.max(0, Math.cos(t + 0.8))]; }, 900 + k, ink(0.55), 1.7);
+  stroke(pts, 2.8, ink(0.92), 300 + k, 0.9); stroke(pts.map(([a, b]) => [a + 1.4 * px, b - 1.2 * px]), 1.1, ink(0.45), 310 + k, 1.4);
+}
+function drawMoth(f, id) {
+  const [x, y] = f, fl = 0.75 + 0.25 * Math.sin(frame * 0.35), s = 0.62;
+  for (const sd of [1, -1]) {
+    oval(x + 0.05 * s, y + sd * 0.42 * s * fl, 0.32 * s, 0.42 * s * fl, sd * 0.5, id + sd * 11, { hatch: 0.9, sparse: true, w: 1.1, maxDots: 30 });
+    oval(x - 0.32 * s, y + sd * 0.3 * s * fl, 0.24 * s, 0.3 * s * fl, -sd * 0.6, id + sd * 13, { sparse: true, w: 1.1, maxDots: 20 });
+  }
+  oval(x, y, 0.36 * s, 0.1 * s, 0, id + 20, { fill: ink(0.85), w: 1.2, maxDots: 0 });
+  for (const sd of [1, -1]) stroke([[x + 0.32 * s, y + sd * 0.04 * s], [x + 0.55 * s, y + sd * 0.16 * s], [x + 0.62 * s, y + sd * 0.1 * s]], 1, ink(0.9), id + 30 + sd, 0.2);
+}
+function drawFood() {
   if (!food) return;
-  let [x, y] = toS(food[0], food[1]); const m = 4;
-  if (x < m || y < m || x > W - m || y > H - m) {           // off screen: an arrow on the edge pointing to it
-    const dx = x - W / 2, dy = y - H / 2, k = Math.min((W / 2 - m) / Math.abs(dx || 1e-9), (H / 2 - m) / Math.abs(dy || 1e-9));
-    const ex = W / 2 + dx * k, ey = H / 2 + dy * k, ux = dx / Math.hypot(dx, dy), uy = dy / Math.hypot(dx, dy);
-    for (let s = 0; s < 4; s++) for (let w = -s; w <= s; w++) put(ex - ux * s - uy * w * 0.8, ey - uy * s + ux * w * 0.8, look.foot);
+  const [sx, sy] = [W / 2 + (food[0] - cam[0]) * sc, H / 2 - (food[1] - cam[1]) * sc], m = 18 * DPR;
+  if (sx < m || sy < m || sx > W - m || sy > H - m) {             // off the page: a small inked arrow at the edge
+    const dx = sx - W / 2, dy = sy - H / 2, k = Math.min((W / 2 - m) / Math.abs(dx || 1e-9), (H / 2 - m) / Math.abs(dy || 1e-9)), ex = W / 2 + dx * k, ey = H / 2 + dy * k, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = ink(0.8); g.lineWidth = 2 * DPR; g.beginPath();
+    g.moveTo(ex - ux * 16 * DPR, ey - uy * 16 * DPR); g.lineTo(ex, ey); g.moveTo(ex - ux * 7 * DPR - uy * 6 * DPR, ey - uy * 7 * DPR + ux * 6 * DPR); g.lineTo(ex, ey); g.lineTo(ex - ux * 7 * DPR + uy * 6 * DPR, ey - uy * 7 * DPR - ux * 6 * DPR); g.stroke(); g.restore();
     return;
   }
-  const r = Math.max(1.2, sc * 0.22), pulse = 1 + 0.25 * Math.sin(steps * 0.15);
-  disc(x, y, r * pulse + 1, look.out); disc(x, y, r * pulse, [214, 64, 72]); put(x - r * 0.4, y - r * 0.5, [255, 205, 205]); put(x + 0.5, y - r - 1, [90, 170, 80]);
+  drawMoth(food, 4000);
 }
-function drawBurst(toS) {
+function drawBurst() {
   burst = burst.filter(b => steps - b[2] < 30);
-  for (const b of burst) { const [x, y] = toS(b[0], b[1]), t = steps - b[2], rr = 1 + t * 0.25;
-    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if ((t + k) % 2) put(x + rr * Math.cos(a), y + rr * Math.sin(a), [255, 225, 120]); } }
+  for (const b of burst) { const t = steps - b[2], r0 = 0.3 + t * 0.03, r1 = r0 + 0.25;
+    for (let k = 0; k < 9; k++) { const a = k * 2 * Math.PI / 9 + b[3]; stroke([[b[0] + r0 * Math.cos(a), b[1] + r0 * Math.sin(a)], [b[0] + r1 * Math.cos(a), b[1] + r1 * Math.sin(a)]], 1.3, ink(1 - t / 30), 7000 + k, 0.3); } }
+}
+function eyesAt(cx, cy, rot, size, id) {
+  const c = Math.cos(rot), s = Math.sin(rot), T = (u, v) => [cx + c * u - s * v, cy + s * u + c * v], n = look.eyes;
+  const layout = n === 2 ? [[0, 0.5, 1]] .concat([[0, -0.5, 1]]) : n === 4 ? [[0.1, 0.3, 0.9], [0.1, -0.3, 0.9], [-0.3, 0.6, 0.7], [-0.3, -0.6, 0.7]] :
+    [[0.15, 0.18, 1], [0.15, -0.18, 1], [0.05, 0.5, 0.75], [0.05, -0.5, 0.75], [-0.25, 0.3, 0.6], [-0.25, -0.3, 0.6], [-0.3, 0.62, 0.5], [-0.3, -0.62, 0.5]];
+  for (const [u, v, r] of layout) { const [x, y] = T(u * size, v * size); g.beginPath(); g.arc(x, y, Math.max(1.4 * px, r * size * 0.22), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill();
+    g.beginPath(); g.arc(x + 0.25 * r * size * 0.22, y + 0.25 * r * size * 0.22, Math.max(0.5 * px, r * size * 0.06), 0, 2 * Math.PI); g.fillStyle = PAPER; g.fill(); }
+}
+function legPath(h, f, up, bx, by) {                // hip -> knee -> ankle -> foot, bowed like a spider leg seen from above (bx,by = bow direction)
+  const dx = f[0] - h[0], dy = f[1] - h[1], k = up ? 1.25 : 1;
+  const knee = [h[0] + dx * 0.55 + bx * 0.42 * k, h[1] + dy * 0.55 + by * 0.42 * k], ank = [h[0] + dx * 0.9 + bx * 0.22 * k, h[1] + dy * 0.9 + by * 0.22 * k];
+  return [h, knee, ank, f];
+}
+function drawLeg(i, h, f, up, ox, oy, wid) {
+  const [a, k, an, b] = legPath(h, f, up, ox, oy), col = rhythm ? phaseCol(ctl.phi[i], 0.95) : null, lw = 0.1 * look.legW * wid;
+  if (up) stroke([[a[0] + 3 * px, a[1] - 4 * px], [k[0] + 5 * px, k[1] - 7 * px], [an[0] + 3 * px, an[1] - 4 * px], [b[0] + 3 * px, b[1] - 4 * px]], lw * sc * 0.8, 'rgba(90,60,30,0.10)', 8000 + i, 0);
+  tube(a, k, lw * 1.2, 100 + i * 7, col); tube(k, an, lw * 0.9, 200 + i * 7, col); tube(an, b, lw * 0.6, 220 + i * 7, col);
+  band(k, an, lw * 0.95, 300 + i); band(an, b, lw * 0.7, 350 + i); band([a[0] + (k[0] - a[0]) * 0.12, a[1] + (k[1] - a[1]) * 0.12], k, lw * 1.1, 360 + i);
+  if (look.hair && sc > 22) for (let q = 1; q < 5; q++) { const t = q / 5, x = k[0] + (an[0] - k[0]) * t, y = k[1] + (an[1] - k[1]) * t; stroke([[x, y], [x + ox * 0.12 + (an[0] - k[0]) * 0.08, y + oy * 0.12 + (an[1] - k[1]) * 0.08]], 0.9, ink(0.75), 400 + i * 5 + q, 0); }
+  if (!up) { g.beginPath(); g.arc(b[0], b[1], 1.8 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
 }
 
-function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 2.6 : n * 0.5 + 1; return Math.max(3, Math.min(12, (W * 0.62) / len)); }
+function drawCrawler() {
+  const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
+  const feet = env.feet(), grip = env.grip(), n = env.n, P = n / 2, len = 0.8 * (P - 1), front = len / 2, back = -len / 2;
+  if (CRE[cur].stones) drawAntennae(w2(env.pos.map(() => 0)), c, s, front);
+  for (let i = 0; i < n; i++) {
+    const h = w2(env.hip[i]); if (!env.alive[i]) { stroke([h, w2([env.hip[i][0], env.hip[i][1] * 1.6])], 3, ink(0.9), 60 + i, 0.3); continue; }
+    const fr = Math.max(-1, Math.min(1, env.hip[i][0] / (len / 2 + 0.4) * 1.4)); drawLeg(i, h, w2(feet[i]), grip[i] < 0.5, c * fr, s * fr, 1);
+  }
+  const ab = look.abdomen, th = env.th;
+  oval(...w2([back - 0.35 - 0.45 * ab, 0]), 0.55 * ab + 0.12 * P / 3, 0.44 * ab, th, 30, { hatch: look.pattern === 'hatch' ? 1 : 0, wash: look.wash });
+  abdomenMarks(w2, back - 0.35 - 0.45 * ab, 0.55 * ab + 0.12 * P / 3, 0.44 * ab);
+  for (let k = P - 1; k >= 0; k--) { const x = front - 0.8 * k; oval(...w2([x, 0]), 0.42, 0.3, th, 40 + k, { sparse: true, wash: look.wash }); }
+  oval(...w2([front + 0.38, 0]), 0.3, 0.26, th, 70, { sparse: true, wash: look.wash });
+  for (const sd of [1, -1]) stroke([w2([front + 0.6, sd * 0.07]), w2([front + 0.74, sd * 0.1]), w2([front + 0.78, sd * 0.03])], 2.2, ink(0.9), 80 + sd, 0.2);
+  eyesAt(...w2([front + 0.42, 0]), th, 0.26, 90);
+}
+function abdomenMarks(w2, x, rx, ry) {
+  const th = env.th;
+  if (look.pattern === 'bands') for (let k = -2; k <= 2; k++) { const u = x + k * rx * 0.32, v = ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * 0.92; stroke([w2([u + 0.04, v]), w2([u - 0.03, 0]), w2([u + 0.04, -v])], 1.6, ink(0.6), 120 + k, 0.6); }
+  if (look.pattern === 'chevrons') for (let k = -1; k <= 2; k++) { const u = x + k * rx * 0.3; stroke([w2([u - 0.12, ry * 0.4]), w2([u + 0.06, 0]), w2([u - 0.12, -ry * 0.4])], 2.2, ink(0.75), 130 + k, 0.4); }
+  if (look.pattern === 'stipple') { const [cx, cy] = w2([x, 0]); dots(160, (a, b) => { const t = a * 2 * Math.PI, r = Math.pow(b, 0.15); return [cx + Math.cos(t) * rx * r * Math.cos(th) - Math.sin(t) * ry * r * Math.sin(th), cy + Math.cos(t) * rx * r * Math.sin(th) + Math.sin(t) * ry * r * Math.cos(th), 0.8]; }, 140, ink(0.7), 1.8); }
+}
+function drawAntennae(o, c, s, front) {
+  const base = [env.pos[0] + c * (front + 0.6), env.pos[1] + s * (front + 0.6)], ang = [25, 0, -25].map(d => d * Math.PI / 180);
+  ang.forEach((a, k) => {
+    const v = antVals[k], L = 6, hitL = v > 0 ? (1 - v) * L : L, dx = Math.cos(env.th + a), dy = Math.sin(env.th + a);
+    g.setLineDash([2 * px, 5 * px]); stroke([base, [base[0] + dx * L, base[1] + dy * L]], 1, ink(antOn && brainOn ? 0.28 : 0.1), 9000 + k, 0); g.setLineDash([]);
+    if (v > 0 && antOn && brainOn) { stroke([base, [base[0] + dx * hitL, base[1] + dy * hitL]], 2, ink(0.8), 9010 + k, 0.4); g.beginPath(); g.arc(base[0] + dx * hitL, base[1] + dy * hitL, 2.5 * px, 0, 2 * Math.PI); g.fillStyle = ink(0.9); g.fill(); }
+  });
+}
+function drawChain() {
+  const w = env.world(), n = env.n, worm = env.body === 'worm';
+  const rad = i => { const base = worm ? 0.26 / Math.sqrt(1 + env.s[Math.min(i, n - 1)] * 2.2) : 0.2; const taper = i > n - 4 ? 1 - (i - (n - 4)) * 0.18 : 1; return Math.max(1.5 * px, base * taper); };
+  for (let i = 0; i < n; i++) stroke([w[i], w[i + 1]], rad(i) * 2 * sc + 2.6, ink(0.92), 20 + i, 0.4);
+  for (let i = 0; i < n; i++) stroke([w[i], w[i + 1]], Math.max(0.5, rad(i) * 2 * sc - 1.6), rhythm ? phaseCol(ctl.phi[i], 0.35) : PAPER, 40 + i, 0.2);
+  for (let i = 0; i < n; i++) {
+    const a = w[i], b = w[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, r = rad(i);
+    if (worm) for (const t of [0, 0.5]) { const x = a[0] + dx * t, y = a[1] + dy * t; stroke([[x + nx * r * 0.95, y + ny * r * 0.95], [x + dx * 0.04 / L, y + dy * 0.04 / L], [x - nx * r * 0.95, y - ny * r * 0.95]], 1.1, ink(0.65), 60 + i * 3 + t * 2, 0.3); }
+    else { const x = a[0] + dx * 0.5, y = a[1] + dy * 0.5; stroke([[x + nx * r * 0.7 + dx * 0.15, y + ny * r * 0.7 + dy * 0.15], [x, y], [x - nx * r * 0.7 + dx * 0.15, y - ny * r * 0.7 + dy * 0.15]], 1.2, ink(0.6), 60 + i, 0.3); }
+    dots(Math.min(30, (L * r * sc * sc / 18) | 0), (u, v) => { const t = u, e = (v < 0.5 ? 1 : -1) * r * (0.55 + 0.4 * Math.abs(v - 0.5) * 2); return [a[0] + dx * t + nx * e, a[1] + dy * t + ny * e, 0.5]; }, 600 + i, ink(0.5), 1.4);
+    if (worm && i === Math.round(n / 3)) { const poly = [[a[0] + nx * r, a[1] + ny * r], [b[0] + nx * r, b[1] + ny * r], [b[0] - nx * r, b[1] - ny * r], [a[0] - nx * r, a[1] - ny * r]]; hatchIn(poly, 77, 1.8); }
+  }
+  const c = Math.cos(env.th), s = Math.sin(env.th), hx = w[0][0], hy = w[0][1];
+  if (!worm) {
+    if (frame % 90 < 14) stroke([[hx + c * 0.2, hy + s * 0.2], [hx + c * 0.42, hy + s * 0.42], [hx + c * 0.5 - s * 0.05, hy + s * 0.5 + c * 0.05]], 1, ink(0.8), 990, 0.2);
+    for (const sd of [1, -1]) { g.beginPath(); g.arc(hx + c * 0.02 - s * sd * 0.09, hy + s * 0.02 + c * sd * 0.09, Math.max(1.3 * px, 0.035), 0, 2 * Math.PI); g.fillStyle = ink(0.95); g.fill(); }
+  }
+}
+function drawMilli() {
+  const [c, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), P = env.P, Wd = q => env.world(q);
+  for (let i = 0; i < env.n; i++) { const h = Wd(hips[i]); if (!env.alive[i]) continue; const k = i >> 1, ang = env.th + psi[k]; drawLeg(i, h, Wd(feet[i]), grip[i] < 0.5, -Math.cos(ang) * 0.5, -Math.sin(ang) * 0.5, 0.7); }
+  for (let k = P - 1; k >= 0; k--) { const [x, y] = Wd(c[k]); const rot = env.th + psi[k]; oval(x, y, 0.46, 0.38, rot, 1000 + k, { sparse: true, maxDots: 40, wash: look.wash });
+    if (look.pattern !== 'stipple') { const cs = Math.cos(rot), sn = Math.sin(rot); stroke([[x - cs * 0.12 - sn * 0.3, y - sn * 0.12 + cs * 0.3], [x - cs * 0.18, y - sn * 0.18], [x - cs * 0.12 + sn * 0.3, y - sn * 0.12 - cs * 0.3]], 1.1, ink(0.55), 1200 + k, 0.4); } }
+  const [hx, hy] = Wd([0.35, 0]); oval(hx, hy, 0.3, 0.27, env.th, 1300, { sparse: true });
+  for (const sd of [1, -1]) stroke([Wd([0.5, sd * 0.15]), Wd([0.85, sd * (0.4 + 0.08 * Math.sin(frame * 0.2 + sd))]), Wd([1.2, sd * (0.48 + 0.1 * Math.cos(frame * 0.23))])], 1.2, ink(0.85), 1310 + sd, 0.3);
+  eyesAt(...Wd([0.42, 0]), env.th, 0.22, 1320);
+}
+
+function scale() { const c = CRE[cur], n = env.n; const len = c.kind !== 'chain' ? 0.8 * (n / 2 - 1) + 3.2 : n * 0.5 + 1; return c.stones ? W / 15 : Math.max(W / 200 * 4, Math.min(W / 200 * 16, (W * 0.55) / len)); }
 
 function draw() {
-  const sc = scale(), cx = W / 2, cy = H / 2;
-  const toS = (wx, wy) => [cx + (wx - cam[0]) * sc, cy - (wy - cam[1]) * sc];
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const wx = cam[0] + (i - cx) / sc, wy = cam[1] - (j - cy) / sc, gx = Math.floor(wx * 4), gy = Math.floor(wy * 4);
-    const hv = hash(gx, gy), base = look.ground[hv < 0.5 ? 0 : hv < 0.8 ? 1 : hv < 0.95 ? 3 : 2];
-    const k = (j * W + i) * 4; px[k] = base[0]; px[k + 1] = base[1]; px[k + 2] = base[2]; px[k + 3] = 255;
-    if (hash(Math.floor(wx), Math.floor(wy)) > 0.985 && hash(gx * 7, gy * 3) > 0.7) { px[k] = look.pebble[0]; px[k + 1] = look.pebble[1]; px[k + 2] = look.pebble[2]; }
-  }
-  const now = steps;
-  prints = prints.filter(p => now - p[2] < 400);
-  for (const p of prints) { const [sx, sy] = toS(p[0], p[1]), a = 1 - (now - p[2]) / 400; if (a > 0.35 || (now + p[2]) % 3) put(sx, sy, look.print); }
-  drawFood(toS, sc);
-  if (CRE[cur].kind === 'crawl') drawCrawler(toS, sc); else if (CRE[cur].kind === 'milli') drawMilli(toS, sc); else drawChain(toS, sc);
-  drawBurst(toS);
-  g.putImageData(img, 0, 0);
-}
-
-function drawCrawler(toS, sc) {
-  const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
-  const feet = env.feet(), grip = env.grip(), n = env.n, P = n / 2, len = 0.8 * (P - 1);
-  for (let i = 0; i < n; i++) {
-    if (!env.alive[i]) { const [hx, hy] = toS(...w2(env.hip[i])); disc(hx, hy, Math.max(0.6, sc * 0.08), look.out); continue; }
-    const [hx, hy] = toS(...w2(env.hip[i])), [fx, fy0] = toS(...w2(feet[i])), up = grip[i] < 0.5, fy = fy0 - (up ? 1 : 0);
-    const lc = rhythm ? phaseCol(ctl.phi[i]) : look.leg;
-    const kx = (hx + fx) / 2 + (fy - hy) * 0.12, ky = (hy + fy) / 2 - (fx - hx) * 0.12 - (up ? 1 : 0);
-    line(hx, hy, kx, ky, Math.max(0.5, sc * 0.07), lc); line(kx, ky, fx, fy, Math.max(0.5, sc * 0.06), lc);
-    put(fx, fy, up ? look.foot : look.out);
-  }
-  const r = Math.max(1.6, sc * 0.36), segs = Math.max(2, Math.round(len / 0.25)) + 1;
-  for (let k = 0; k < segs; k++) { const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1); const [x, y] = toS(...w2([bx, 0])); disc(x, y, r + 1, look.out); }
-  for (let k = 0; k < segs; k++) {
-    const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1), [x, y] = toS(...w2([bx, 0]));
-    const band = Math.floor(k / Math.max(1, segs / P)), col = look.pattern === 'stripes' && band % 2 ? look.body2 : look.body;
-    disc(x, y, r, env.belly && k % 2 ? look.belly : col);
-  }
-  if (look.pattern === 'spots' || look.pattern === 'saddle') for (let k = 1; k < segs - 1; k++) {
-    if (look.pattern === 'spots' && hash(k, 7) < 0.45) continue;
-    const bx = len / 2 + 0.35 - (len + 0.7) * k / (segs - 1), off = look.pattern === 'saddle' ? 0 : (hash(k, 3) - 0.5) * 0.3, [x, y] = toS(...w2([bx, off]));
-    disc(x, y, Math.max(0.6, r * 0.35), look.acc);
-  }
-  eyes(toS, w2, len / 2 + 0.35, 0.16, sc);
-}
-
-function drawChain(toS, sc) {
-  const w = env.world(), n = env.n;
-  const rad = i => { const base = env.body === 'worm' ? 0.26 / Math.sqrt(1 + env.s[i] * 2.2) : 0.2; const taper = i > n - 4 ? 1 - (i - (n - 4)) * 0.18 : 1; return Math.max(1.1, base * taper * sc); };
-  for (let i = 0; i < n; i++) { const [ax, ay] = toS(...w[i]), [bx, by] = toS(...w[i + 1]); line(ax, ay, bx, by, rad(i) + 1, look.out); }
-  for (let i = 0; i < n; i++) {
-    const [ax, ay] = toS(...w[i]), [bx, by] = toS(...w[i + 1]);
-    const col = rhythm ? phaseCol(ctl.phi[i]) : (look.pattern === 'stripes' && i % 2 ? look.body2 : look.body);
-    line(ax, ay, bx, by, rad(i), col);
-    if (!rhythm && (look.pattern === 'spots' ? hash(i, 5) > 0.5 : look.pattern === 'saddle')) disc((ax + bx) / 2, (ay + by) / 2, Math.max(0.6, rad(i) * 0.4), look.acc);
-  }
-  const c = Math.cos(env.th), s = Math.sin(env.th), w2 = p => [env.pos[0] + c * p[0] - s * p[1], env.pos[1] + s * p[0] + c * p[1]];
-  eyes(toS, w2, -0.12, 0.1, sc);
-}
-
-function drawMilli(toS, sc) {
-  const [c, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), P = env.P, W2 = q => toS(...env.world(q));
-  for (let i = 0; i < env.n; i++) {
-    const [hx, hy] = W2(hips[i]);
-    if (!env.alive[i]) { disc(hx, hy, Math.max(0.6, sc * 0.08), look.out); continue; }
-    const [fx, fy0] = W2(feet[i]), up = grip[i] < 0.5, fy = fy0 - (up ? 1 : 0), lc = rhythm ? phaseCol(ctl.phi[i]) : look.leg;
-    const kx = (hx + fx) / 2 + (fy - hy) * 0.1, ky = (hy + fy) / 2 - (fx - hx) * 0.1 - (up ? 1 : 0);
-    line(hx, hy, kx, ky, Math.max(0.4, sc * 0.05), lc); line(kx, ky, fx, fy, Math.max(0.4, sc * 0.045), lc); put(fx, fy, up ? look.foot : look.out);
-  }
-  const r = Math.max(1.4, sc * 0.34), pts = [];
-  for (let k = 0; k < P; k++) { pts.push(c[k]); if (k + 1 < P) pts.push([(c[k][0] + c[k + 1][0]) / 2, (c[k][1] + c[k + 1][1]) / 2]); }
-  const head = [0.35, 0], tail = [c[P - 1][0] - 0.3 * Math.cos(psi[P - 1]), c[P - 1][1] - 0.3 * Math.sin(psi[P - 1])];
-  const all = [head, ...pts, tail];
-  for (const q of all) { const [x, y] = W2(q); disc(x, y, r + 1, look.out); }
-  all.forEach((q, j) => { const [x, y] = W2(q), k = Math.floor((j - 1) / 2), col = look.pattern === 'stripes' && k % 2 ? look.body2 : look.body;
-    disc(x, y, j === all.length - 1 ? r * 0.7 : r, env.belly && j % 3 === 0 ? look.belly : col); });
-  for (let k = 0; k < P; k++) { if (look.pattern === 'plain' || (look.pattern === 'spots' && hash(k, 7) < 0.5)) continue; const [x, y] = W2(c[k]); disc(x, y, Math.max(0.6, r * 0.35), look.acc); }
-  const [ax, ay] = W2([0.45, 0.18]), [bx, by] = W2([0.45, -0.18]), [tx1, ty1] = W2([1.0, 0.45 + 0.1 * Math.sin(steps * 0.2)]), [tx2, ty2] = W2([1.0, -0.45 - 0.1 * Math.cos(steps * 0.23)]);
-  line(ax, ay, tx1, ty1, 0.4, look.out); line(bx, by, tx2, ty2, 0.4, look.out);
-  const w2 = q => env.world(q); eyes(toS, w2, 0.35, 0.14, sc);
-}
-
-function eyes(toS, w2, fx, side, sc) {
-  const sides = look.eyes === 2 ? [1, -1] : [1, -1];
-  for (const sd of sides) { const [x, y] = toS(...w2([fx, sd * side])); put(x, y, look.eye); if (sc > 7) put(x + 1, y, look.pupil); else put(x, y + 0, look.eye); }
-  const [x, y] = toS(...w2([fx + 0.05, 0])); put(x, y, look.pupil);
+  resize(); sc = scale(); px = 1 / sc; frame++;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = paperPat; g.save(); g.translate(-cam[0] * sc % 512, cam[1] * sc % 512); g.fillRect(-512, -512, W + 1024, H + 1024); g.restore();
+  g.setTransform(sc, 0, 0, -sc, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc);
+  const now = steps; prints = prints.filter(p => now - p[2] < 400);
+  for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
+  if (CRE[cur].stones) nearStones(cam, Math.max(W, H) / sc).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
+  drawFood();
+  const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else drawChain();
+  drawBurst();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(90,60,30,0)'); vg.addColorStop(1, 'rgba(90,60,30,0.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.font = `italic ${12 * DPR}px Georgia, serif`; g.fillStyle = ink(0.55); g.fillText(CRE[cur].stones ? (brainOn ? 'brain + legs' : 'plain rule + legs') : '', 12 * DPR, H - 12 * DPR);
 }
 
 let acc = 0, last = performance.now();
@@ -553,11 +697,13 @@ function tick(t) {
   if (!paused) {
     acc += dt * 50 * +$('spd').value;
     while (acc >= 1) {
-      acc -= 1;
-      if (CRE[cur].kind !== 'chain') {
-        const o = env.obs([0, 0, 0], env.belly), cm = CRE[cur].steer ? bearingCmd() : 0;
-        if (CRE[cur].kind === 'milli') env.step(ctl.act(o, cm), bend ? cm : 0); else env.step(ctl.act(o, cm));
-        if (food && Math.hypot(food[0] - env.pos[0], food[1] - env.pos[1]) < 0.9) { eaten++; burst.push([food[0], food[1], steps]); food = spawnFood(); }
+      acc -= 1; const c = CRE[cur];
+      if (c.kind !== 'chain') {
+        const o = env.obs([0, 0, 0], env.belly); let cm = c.steer ? bearingCmd() : 0, obs = null;
+        if (c.stones) { obs = nearStones(env.pos, 9); const x = S.brainSenses(env.pos, env.th, food, obs, true); antVals = x.slice(2); if (brainOn) { if (!antOn) x[2] = x[3] = x[4] = 0; cm = brain.act(x); } }
+        if (c.kind === 'milli') env.step(ctl.act(o, cm), bend ? cm : 0); else env.step(ctl.act(o, cm));
+        if (obs) { const [p2, hit] = S.pushOut(env.pos, obs); env.pos = p2; touchN += hit; }
+        if (food && Math.hypot(food[0] - env.pos[0], food[1] - env.pos[1]) < (c.stones ? 1.2 : 0.9)) { eaten++; burst.push([food[0], food[1], steps, Math.random()]); food = spawnFood(); }
         const gr = env.grip(), ft = env.feet();
         for (let i = 0; i < env.n; i++) { if (gr[i] > 0.5 && !(prevGrip[i] > 0.5)) prints.push([...footW(ft[i]), steps]); }
         prevGrip = gr;
@@ -568,38 +714,48 @@ function tick(t) {
       steps++;
     }
   }
-  const p = CRE[cur].kind === 'crawl' ? env.pos : CRE[cur].kind === 'milli' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
-  cam[0] += (p[0] - cam[0]) * 0.15; cam[1] += (p[1] - cam[1]) * 0.15;
+  const k = CRE[cur].kind, p = k === 'crawl' ? env.pos : k === 'milli' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
+  cam[0] += (p[0] - cam[0]) * 0.12; cam[1] += (p[1] - cam[1]) * 0.12;
   hist.push([t, p[0], p[1]]); while (hist.length && t - hist[0][0] > 2000) hist.shift();
   const dist = Math.hypot(p[0], p[1]), sp = hist.length > 1 ? Math.hypot(p[0] - hist[0][1], p[1] - hist[0][2]) / Math.max(0.2, (t - hist[0][0]) / 1000) / (+$('spd').value || 1) : 0;
-  $('kd').textContent = CRE[cur].steer ? String(eaten) : dist.toFixed(1) + ' m'; $('ks').textContent = sp.toFixed(1) + ' m/s';
-  $('kb').textContent = CRE[cur].kind !== 'chain' ? (env.alive.filter(Boolean).length + ' of ' + env.n + ' legs') : (env.n + ' ' + env.body);
+  $('kd').textContent = CRE[cur].steer ? String(eaten) : dist.toFixed(1) + ' m';
+  $('ks').textContent = CRE[cur].stones ? (steps ? Math.round(100 * touchN / steps) : 0) + '%' : sp.toFixed(1) + ' m/s';
+  $('kb').textContent = k !== 'chain' ? (env.alive.filter(Boolean).length + ' of ' + env.n + ' legs') : (env.n + ' ' + env.body);
   if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); } if (steps % 10 < 2) dreamStatus(); }
   draw(); requestAnimationFrame(tick);
 }
 
 cv.addEventListener('pointerdown', e => {
   if (CRE[cur].kind === 'chain') return;
-  const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, sc = scale();
-  const wx = cam[0] + (sx - W / 2) / sc, wy = cam[1] - (sy - H / 2) / sc, c = Math.cos(env.th), s = Math.sin(env.th), ft = env.feet();
+  const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, s0 = scale();
+  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / s0, ft = env.feet();
   let best = -1, bd = 0.7;
   for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
-  if (best < 0) { if (CRE[cur].steer) food = [wx, wy]; return; }
+  if (best < 0) {
+    if (CRE[cur].stones && tapStone) { if (Math.hypot(wx - env.pos[0], wy - env.pos[1]) > 2.8) { const verts = []; for (let k = 0; k < 9; k++) verts.push(0.86 + 0.2 * Math.random()); placed.push([wx, wy, 1 + Math.random() * 0.8, verts, Math.random()]); } return; }
+    if (CRE[cur].steer) { let f = [wx, wy]; if (CRE[cur].stones) for (const st of nearStones(f, 3)) { const d = Math.hypot(f[0] - st[0], f[1] - st[1]); if (d < st[2] + 1.2) f = [st[0] + (f[0] - st[0]) / (d || 1) * (st[2] + 1.3), st[1] + (f[1] - st[1]) / (d || 1) * (st[2] + 1.3)]; } food = f; } return;
+  }
   env.alive[best] = !env.alive[best]; ctl.reset(env, ctl.phi); bodyChanged();
 });
+const tog = (id, v, on, off) => { $(id).setAttribute('aria-pressed', v); $(id).textContent = v ? on : off; };
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => setCreature(b.dataset.c));
 $('size').oninput = () => { $('sizeV').textContent = $('size').value; build(true); };
 $('spd').oninput = () => { $('spdV').textContent = (+$('spd').value).toFixed(1) + '×'; };
 $('look').onclick = newLook;
-$('bend').onclick = () => { bend = !bend; $('bend').setAttribute('aria-pressed', bend); $('bend').textContent = 'Body bending: ' + (bend ? 'on' : 'off'); };
-$('dream').onclick = () => { dreaming = !dreaming; $('dream').setAttribute('aria-pressed', dreaming); $('dream').textContent = 'Practise in dreams: ' + (dreaming ? 'on' : 'off'); bodyChanged(); };
-$('sense').onclick = () => { sense = !sense; $('sense').setAttribute('aria-pressed', sense); $('sense').textContent = 'Target sense: ' + (sense ? 'on' : 'off'); };
+$('brainB').onclick = () => { brainOn = !brainOn; tog('brainB', brainOn, 'Brain: on', 'Brain: off (plain rule)'); };
+$('antB').onclick = () => { antOn = !antOn; tog('antB', antOn, 'Antennae: on', 'Antennae: off'); };
+$('tapB').onclick = () => { tapStone = !tapStone; tog('tapB', tapStone, 'Tap drops: stone', 'Tap drops: food'); };
+$('stonesB').onclick = () => { stoneSeed = (Math.random() * 1e9) >>> 0; clearPts = [[0, 0], env.pos.slice()].concat(food ? [food.slice()] : []); stones.clear(); placed = []; touchN = 0; steps = 0; eaten = 0; };
+$('bend').onclick = () => { bend = !bend; tog('bend', bend, 'Body bending: on', 'Body bending: off'); };
+$('dream').onclick = () => { dreaming = !dreaming; tog('dream', dreaming, 'Practise in dreams: on', 'Practise in dreams: off'); bodyChanged(); };
+$('sense').onclick = () => { sense = !sense; tog('sense', sense, 'Target sense: on', 'Target sense: off'); };
 $('scr').onclick = () => { ctl.phi = ctl.phi.map(() => (Math.random() * 2 - 1) * Math.PI); };
 $('rhy').onclick = () => { rhythm = !rhythm; $('rhy').setAttribute('aria-pressed', rhythm); };
 $('pause').onclick = () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Play' : 'Pause'; };
 $('bodyT').onclick = () => { CRE.both.body = CRE.both.body === 'snake' ? 'worm' : 'snake'; $('bodyT').textContent = 'Body: ' + CRE.both.body; build(true); };
-setCreature('hunt'); requestAnimationFrame(tick);
+resize(); makePaper(); newLook(); setCreature('explore'); requestAnimationFrame(tick);
 }
+
 </script>
 </body>
 </html>
