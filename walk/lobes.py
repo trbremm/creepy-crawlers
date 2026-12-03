@@ -33,6 +33,13 @@ part('legs_stop', 'MOTOR', ['runs/rev_legr_6_2_ft.npz', 'runs/rev_legr_6_3_ft.np
 part('turn_by_sides', 'NAV+MOTOR', ['runs/pivot_1.npz', 'runs/pivot_2.npz'], 'direction of a goal (2 eyes)', 'left drive, right drive -> its own leg rule (trained together)',
      'pivot.lobe + crawl_reverse.LegRev3 (theta[:32] lobe, theta[32:] legs)', '2 of 3 seeds: faces a goal behind in 1.3 s (2.4 rad/s); seeking 21-23 m', '2026-12-02 23:10',
      'walks weakly once it faces the goal')
+part('legs_spin', 'MOTOR', [f'runs/rev_legr3_6_{s}_ft_spin.npz' for s in (1, 2, 3)], 'turn command, drive per side (left, right) in [-1, 1]', 'joint velocities',
+     'crawl_reverse.LegRev3', '3 of 3: (-1, +1) turns on the spot at 2.4-2.5 rad/s; forward steering 26.5-27.1 m and reverse 30-31 m kept; 12 legs too', '2026-12-03 04:45',
+     'the most complete leg rule so far: steer, reverse, spin (no stop)')
+part('face_and_go', 'NAV', [f'runs/pivot_{s}_frozen_on_spin.npz' for s in (1, 2, 3)], 'direction of a goal (2 eyes)', 'left drive, right drive -> legs_spin run 1 (frozen; theta[:32] lobe, theta[32:] legs)',
+     'pivot.lobe + crawl_reverse.LegRev3', '3 of 3: faces a goal behind in 1.2-1.3 s, then walks: 24.4-25.4 m; 26-28 m on 8 and 12 legs', '2026-12-03 06:30')
+part('feel_thump', 'NAV', [f'runs/vib_{s}_lag.npz' for s in (1, 2, 3)], '6 foot lags from the lag organ (run with VLAG=1), 6 ground flags, belly (recurrent)', 'turn command', 'vib.Brain',
+     '3 of 3 walk to a thumper by the order in which the feet feel it (12-13.5 m; -8 to -11 without the order); legs 9 of 9', '2026-12-03 06:30', 'the lag organ is hand-built')
 # ---- NAV: brains trained on the dot, plugged into `legs` unchanged ---------------------------------------------------------
 part('navigate', 'NAV', [f'runs/brain_{s}.npz' for s in (1, 2, 3)], '2 target eyes, 3 antennae', 'turn command', 'brain.Brain',
      '3 of 3; touching obstacles 11% -> 1-2%; on legs 9 of 9 pairs', '2026-12-02 09:48', 'brain 3 is the careful one (used under the map lobe)')

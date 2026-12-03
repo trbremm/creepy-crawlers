@@ -1937,6 +1937,51 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 **Consequence** (reviewer's condition was "change the dot model only if the fine-tune closes the gap"; it does for trail): the dot model should charge for changing the command, so that brains trained on the dot learn the calm steering directly. Measured cost to put in: with the command flipping every 0.24 s the legs keep 3.5–4.3 m/s against 4.9 for the dot (`legg_step_response.json`). Not done yet.
 
 **Other runs, in passing:** floor vibration with the lag organ is at generation 120 of 150 with 9.2 m gained on the in-training check (the first time any vibration run is above 0). Memory schools: `hold` with the gated lobe reaches 10 s silences within 250 steps (first of 27 runs).
+
+## 2026-12-03 06:27: navigation lobe on legs that spin: 3 of 3; feet-listening with the lag organ: 3 of 3; Hold school: 6 of 6; REVIEW 05:25
+
+### Navigation lobe alone, on legs that already spin (`FREEZE=1 INIT=runs/rev_legr3_6_1_ft_spin.npz TAG=_on_spin`, 3 seeds)
+`results/pivot_<seed>_frozen_on_spin.json`.
+
+| | lobe 1 | lobe 2 | lobe 3 | joint training earlier (runs 1/2/3) | frozen on legs that cannot spin |
+|---|---|---|---|---|---|
+| pinned heading error, still goal / 1 rad/s | 16 / 22° | 14 / 18° | 12 / 19° | 14/18, 12/16, 55/67° | about 90° |
+| goal behind: time to face it, pinned / free | 1.2 / 1.2 s | 1.2 / 1.3 s | 1.3 / 1.3 s | 1.3–2.5 s | never |
+| free seeking, 8 bearings | 24.4 m | 25.2 m | 25.4 m | 21.0 / 22.8 / 9.9 m | 2.4–3.2 m |
+| 8 legs / 12 legs | 27.4 / 26.3 | 27.9 / 26.6 | 27.6 / 26.7 | 18.8/17.2, 22.0/20.5, −2.0/−0.4 | 3–5 |
+
+- **3 of 3, and better than training both lobes together:** the same turning speed, straight walking kept (24–25 m against about 26 m for the old turn-command steering, which cannot turn on the spot), and it works on 8 and 12 legs.
+- So the clean recipe is two steps, each isolated: first teach the legs what the two drives mean (the spin baseline, 3 of 3), then teach a navigation lobe to use them (3 of 3). The joint version (2 of 3) had to do both at once. The first frozen control failed only because those legs could not spin.
+- For "goal ahead" the drives are still unequal in lobes 1 and 2 (0.96 / 0.59, 0.97 / 0.67), less so than before; lobe 3 is near equal (0.75 / 0.94). REVIEW 00:15 point 2 (a still goal straight ahead in pinned practice) not yet run.
+- Added to the catalogue as `legs_spin` and `face_and_go`.
+
+### Floor vibration with the lag organ (`VLAG=1 CURR=1`, 3 seeds; dot 100 worlds, legs 30)
+`results/vib_<seed>_lag.json`.
+
+| | brain 1 | brain 2 | brain 3 |
+|---|---|---|---|
+| dot, metres gained (straight walker −13.2) | 11.9 | 13.5 | 13.5 |
+| arrival order removed (ring arrives everywhere at once) | −8.0 | −9.2 | −10.9 |
+| loudness difference removed | 11.9 | 13.5 | 13.5 |
+| ground flags hidden | 9.5 | 11.7 | 11.3 |
+| on legs, leg sets 1 / 2 / 3 (straight −11.9) | 10.3 / 9.1 / 9.4 | 11.7 / 6.3 / 6.2 | 12.1 / 8.3 / 8.1 |
+| 12 legs | 2.7 | 4.1 | 4.1 |
+
+- **3 of 3: the creature walks to a thumper it can only feel through its feet, and it does so by the order of arrival** (without the order it walks away; loudness is not used at all). First success on this line after 9 failed runs.
+- It transplants to real legs with real foot contact in 9 of 9 pairs (6–12 m against −11.9 for a straight walker), weaker on leg sets 2 and 3 as with other skills, and weak on 12 legs.
+- Own-footfall tests are identical by construction (the lag organ cancels own steps), so they say nothing here.
+- Slower than hearing by ear (listen: 23 m): a thump only every 0.5 s, and a lag reading that is 0.24 s old.
+- This is with a hand-built organ. The learned organ is the follow-up, and is itself a memory problem ("which foot was first"), so it belongs in the memory schools.
+- Added to the catalogue as `feel_thump`.
+
+### Memory school `hold` (6 of 27 runs done)
+`dense` seeds 1–3 and `gate` seeds 1–3: all six trained up to 10 s silences and are **100% right at 10, 20, 40 and 80 s**. In all six, all 24 units tell the two sides apart at the end. So holding one fact is easy for both ordinary and gated units under gradient training, and it is spread over every unit, not kept in a few. (`ring`, `latest`, `bandit` still running.)
+
+### REVIEW 03:xx and 05:25, acted on or queued
+- No-memory control lobe: `NOMEM=1` added to `memschool.py` (units reset before every tick); queued for the three schools after the 27 runs.
+- Commands changed per second: in every skill test since the 23:10 entry (`dcmd`).
+- Still to do: the command-change cost in the dot model; warm brain 1 fine-tuned on leg set 2 scoring 4.9 on leg set 1; a refractory mate (20 s) in `creature.py`; switches per minute for the arbiters; `creature.py` on `legs_spin` with a pivot reflex against `legg`; the explicit memory slot for the map lobe (now second in line behind the memory schools, which attack the same problem without a designed slot, as the owner asked).
+**Running:** arbiter v2 ×3 (generation 50 of 80), memory schools (21 runs to go).
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2294,3 +2339,34 @@ lobes (`lobes.py`), the combined creature with hand-written and learned arbiters
 **Update, 2026-12-03 ~04:25 UTC: `main` merged again (up to 379b168).** Brings the memory schools (`memschool.py`: hold,
 latest, bandit on dense/gate/ring lobes), the fine-tune on legs that closes the leg-set gap for trail, REVIEW notes and web
 page updates. No code conflicts; this log was the only conflict (appended entries on both sides).
+
+**Update, 2026-12-03 ~08:30 UTC: `main` merged again (up to f657e2f).** Brings the navigation lobe on spinning legs
+(3 of 3), the lag-organ vibration results (3 of 3), the hold memory school (6 of 6) with its weights, and the catalogue
+update. No code conflicts; this log was the only conflict.
+
+## 2026-12-03 ~08:30 UTC: shared foot cell + lag organ finds the thumper in 2 of 3; better than `main`'s brain on 12 legs
+
+**Runs:** `VLAG=1 CURR=1 KIND=footvol TAG=_lag SEED={1,2,3} GENS=150 python vib.py` on the laptop (about 1 h 55 min
+each, three at once) → `results/vib_footvol_<seed>_lag.json`, weights `runs/vib_footvol_<seed>_lag.npz`. Same world,
+curriculum, lag organ and tests as `main`'s `vib_<seed>_lag` (entry 06:27 above); only the brain differs.
+
+| metres gained (straight walker: dot −13.2, legs −11.9) | footvol 1 / 2 / 3 (199 params) | `main` rnn 1 / 2 / 3 (251 params) |
+|---|---|---|
+| dot | 0.5 / **11.1** / **10.9** | 11.9 / 13.5 / 13.5 |
+| arrival order removed | −0.5 / −1.7 / −6.1 | −8.0 / −9.2 / −10.9 |
+| ground flags hidden | −0.3 / 4.4 / 8.9 | 9.5 / 11.7 / 11.3 |
+| legs, leg sets 1 / 2 / 3 | 0.8, 2.3, 1.0 / 10.4, 8.4, 9.1 / 13.0, 10.2, 9.8 | 10.3, 9.1, 9.4 / 11.7, 6.3, 6.2 / 12.1, 8.3, 8.1 |
+| **12 legs** (leg set 3) | 1.1 / **6.3** / **9.4** | 2.7 / 4.1 / 4.1 |
+
+- **Learned in 2 of 3** (`main`'s brain: 3 of 3). Seed 1 stayed near 0 throughout (spins), the trap the curriculum
+  was meant to remove; one seed of three is within what three seeds can tell.
+- The two that learned use the arrival order (removing it drops them below zero) and read it through the foot cell.
+- On the dot they gain about 2 m less than `main`'s brain; on 6 legs they are about level (8.4–13.0 against 6.2–12.1).
+- **On 12 legs they do clearly better: 6.3 and 9.4 m against 2.7–4.1 m.** `main`'s brain listens only to a front,
+  middle and back pair when there are more than 6 legs; the foot cell hears every foot and pools them, which is what it
+  was built for. Two seeds and 15 worlds each, so suggestive, not settled.
+- They rely more on the ground flags than `main`'s brain (hidden flags: 4.4 and 8.9 vs 9.5–11.7), probably because the
+  foot cell uses "this foot is down" to tell a 0.5 "in the air" lag from a real one.
+- Reading: a single shared foot cell, weighted by where the foot sits, then pooled and passed to a central stage, works
+  on arrival-order hearing too (the project found the same for loudness hearing), and it is the version that scales
+  with the number of legs. A candidate for the learned lag organ: train the foot cell alone to report the bearing.
