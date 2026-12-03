@@ -201,6 +201,30 @@ function skillSenses(pos, th, T, X, obs, touch) {
 }
 function skillAct(t, x) { const H = 6, NI = 22, i = H * NI, h = []; for (let j = 0; j < H; j++) { let s = t[i + j]; for (let k = 0; k < NI; k++) s += t[j * NI + k] * x[k]; h.push(Math.tanh(s)); }
   let o = t[i + 3 * H]; for (let j = 0; j < H; j++) o += t[i + H + j] * h[j]; return Math.tanh(o); }
+
+// Reversing / spinning leg rule (laptop crawl_reverse.py, KIND=legr3, 56 numbers): every leg runs the 28-number steering rule
+// shifted by (1 - drive) / 2 times a learned 28-number delta, with a drive per SIDE: (1, 1) walk, (-1, -1) walk backwards,
+// (-1, 1) left legs reverse while right legs walk = a turn on the spot to the left.
+class LegRev3 {
+  constructor(theta) { this.th = theta; this.kind = 'legr3'; }
+  reset(env, phi0) {
+    const n = env.n; this.side = env.side; this.nb = []; this.ok = [];
+    for (let i = 0; i < n; i++) { const nb = [i ^ 1, i - 2, i + 2], okr = [], nbr = []; for (let k = 0; k < 3; k++) { const inr = nb[k] >= 0 && nb[k] < n, j = inr ? nb[k] : 0; nbr.push(j); okr.push(inr && env.alive[j]); } this.nb.push(nbr); this.ok.push(okr); }
+    this.phi = phi0 ? phi0.slice() : Array.from({ length: n }, () => (Math.random() * 2 - 1) * Math.PI);
+  }
+  act(o, cmd = 0, drive = [1, 1]) {
+    const n = o.leg.length, out = [], old = this.phi.slice(), th = this.th;
+    for (let i = 0; i < n; i++) {
+      const d = this.side[i] > 0 ? drive[0] : drive[1], e = (1 - d) / 2, t = k => th[k] + e * th[28 + k];
+      const c = cmd * this.side[i], L = o.leg[i], f = [L[0], L[1], L[2], o.body[3], c]; let fp = 0; for (let k = 0; k < 5; k++) fp += f[k] * t(1 + k);
+      let coup = 0; for (let k = 0; k < 3; k++) if (this.ok[i][k]) coup += t(6 + k) * Math.sin(old[this.nb[i][k]] - old[i] - t(9 + k));
+      this.phi[i] = old[i] + (2 * Math.PI * 1.5 * Math.exp(t(0)) * (1 + Math.tanh(fp)) + 2 * Math.PI * coup) * C.DT;
+      const x = [Math.cos(this.phi[i]), Math.sin(this.phi[i]), L[0], L[1], L[2], c, 1];
+      out.push([0, 1].map(j => { const b = 12 + 7 * j; let r = 0; for (let k = 2; k < 7; k++) r += t(b + k) * x[k]; return Math.tanh((t(b) * x[0] + t(b + 1) * x[1]) * (1 + c * t(26 + j)) + r); }));
+    }
+    return out;
+  }
+}
 class LegRule {                                  // kinds 'leg' (26 numbers), 'leg3' (32), 'legg' (28, steering), 'legf' (38, steering + threat)
   constructor(theta, kind, opt = {}) { this.th = theta; this.kind = kind; this.gAt = opt.gAt ?? (kind === 'legg' || kind === 'legf' ? 26 : null); this.qAt = opt.qAt ?? (kind === 'legf' ? 28 : null); }
   reset(env, phi0) {
@@ -307,6 +331,6 @@ class SegRule {                                  // 20 numbers; optional 6 more 
   }
 }
 
-root.Sim = { C, K, Crawler, Milli, Bug, bugPlan, skillSenses, skillAct, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
+root.Sim = { C, K, Crawler, Milli, Bug, LegRev3, bugPlan, skillSenses, skillAct, LegRule, Chain, SegRule, Brain, brainSenses, pushOut };
 if (typeof module !== 'undefined') module.exports = root.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);

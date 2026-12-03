@@ -1,0 +1,111 @@
+"""Memory schools: isolated lessons where memory is the only way to score (owner: "a foundational memory lobe ... emergent
+instead of by design. Think of isolated schools", LOG 2026-12-03).
+  SCHOOL=hold CELL=gate SEED=1 python memschool.py
+One generic lobe for every school: 7 input sockets, N (24) units, 2 output sockets. Nothing in it is a slot or a register.
+  inputs : flash left, flash right, "answer now", found food, found nothing, I chose left, I chose right
+  outputs: left / right (the larger one is the answer)
+The lobe ticks every 0.1 s.
+Schools (score = share of right answers; a lobe with no memory gets the ceiling in brackets):
+  hold    a flash on one side (0.2 s), a silence, then "answer now": which side was it?                         [50%]
+  latest  1 to 4 flashes on random sides at random times, a silence, then "answer now": which side was LAST?    [50%]
+  bandit  "which side is good today": 8 choices in a row with silences between. Each day one side has food, at random.
+          After a choice the lobe is told what it chose and whether it found food. Scored on choices 2 to 8.     [50%]
+Cells (substrates), compared:
+  dense   every unit sees every unit; each unit has its own learned leak (how fast it forgets)
+  gate    the same with learned gates (a GRU): units can learn to hold or to let in
+  ring    a volume: N units on a ring, each wired only to itself and 2 neighbours each side, ONE shared local rule (5 weights);
+          inputs land at learned places on the ring, the answer is read from learned places
+Training: gradient descent on the right answer (the lesson is given, the mechanism is not). The silence starts at up to 1 s and
+grows by half each time the lobe is 95% right, up to 10 s. NOISE (0.1): random jitter on every unit while training (0 = none);
+long addition (arith/) only generalised with a gate and with noise, so both are tested here.
+Tests: silences 1, 2, 4 and 8 times the longest trained; bandit also with 16 choices. No noise in tests.
+Env: SCHOOL, CELL, SEED, N (24), STEPS (2000), NOISE (0.1), TAG. Outputs runs/mem_<school>_<cell>_<seed><tag>.pt (weights and unit traces of 64
+test episodes, for looking inside), results/mem_<school>_<cell>_<seed><tag>.json."""
+import os, sys, json, time
+import numpy as np
+import torch, torch.nn as nn, torch.nn.functional as Fn
+HERE = os.path.dirname(os.path.abspath(__file__))
+E = os.environ.get
+NI, NO = 7, 2
+DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
+
+
+class Lobe(nn.Module):
+    def __init__(self, cell='gate', n=24):
+        super().__init__(); self.cell, self.n = cell, n
+        if cell == 'gate': self.core = nn.GRUCell(NI, n)
+        elif cell == 'dense': self.win = nn.Linear(NI, n); self.rec = nn.Linear(n, n, bias=False); self.leak = nn.Parameter(torch.zeros(n))
+        elif cell == 'ring': self.win = nn.Linear(NI, n); self.k = nn.Parameter(torch.randn(5) * 0.3); self.leak = nn.Parameter(torch.zeros(1))
+        self.out = nn.Linear(n, NO)
+
+    def step(self, x, h):
+        if self.cell == 'gate': return self.core(x, h)
+        if self.cell == 'dense': return h + torch.sigmoid(self.leak) * (torch.tanh(self.win(x) + self.rec(h)) - h)
+        r = Fn.conv1d(Fn.pad(h[:, None, :], (2, 2), mode='circular'), self.k[None, None, :])[:, 0, :]
+        return h + torch.sigmoid(self.leak) * (torch.tanh(self.win(x) + r) - h)
+
+
+def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
+    """Run B episodes with silences up to D ticks. Returns (loss, share right, [unit traces, sides] if keep)."""
+    g = torch.Generator(device=DEV); g.manual_seed(int(torch.randint(0, 2 ** 31, (1,)).item())); R = lambda *s: torch.rand(*s, device=DEV, generator=g)
+    h = torch.zeros(B, lobe.n, device=DEV); loss, right, cnt, tr = 0.0, 0.0, 0, []; AR = torch.arange(B, device=DEV)
+    def tick(x):
+        nonlocal h
+        h = lobe.step(x, h)
+        if noise: h = h + noise * torch.randn_like(h)
+        if keep: tr.append(h.detach().cpu())
+        return lobe.out(h)
+    Z = lambda: torch.zeros(B, NI, device=DEV)
+    if school in ('hold', 'latest'):
+        W = D if school == 'latest' else 2; T = 5 + W + D + 4; X = torch.zeros(B, T, NI, device=DEV); side = (R(B) < 0.5).long(); go = 5 + W + (R(B) * (D - 4)).long() + 4
+        if school == 'hold': X[AR, 5, side] = 1; X[AR, 6, side] = 1
+        else:
+            ncue = 1 + (R(B) * 4).long(); last = torch.full((B,), -1, device=DEV)
+            for j in range(4):
+                t = 5 + (R(B) * W).long(); s = (R(B) < 0.5).long(); on = j < ncue; X[AR[on], t[on], s[on]] = 1
+                X[AR[on], t[on], 1 - s[on]] = 0; newer = on & (t >= last); side = torch.where(newer, s, side); last = torch.where(newer, t, last)
+        X[AR, go, 2] = 1
+        for t in range(T):
+            o = tick(X[:, t]); m = (go == t)
+            if m.any(): loss = loss + Fn.cross_entropy(o[m], side[m], reduction='sum'); right += (o[m].argmax(1) == side[m]).float().sum().item(); cnt += int(m.sum())
+        return loss / max(cnt, 1), right / max(cnt, 1), (torch.stack(tr, 1), side.cpu()) if keep else None
+    good = (R(B) < 0.5).long(); per = []
+    for k in range(trials):
+        gap = 3 + int(R(1).item() * max(D - 3, 1))
+        for _ in range(gap): tick(Z())
+        x = Z(); x[:, 2] = 1; o = tick(x); ch = torch.multinomial(torch.softmax(o.detach(), 1), 1)[:, 0] if sample else o.argmax(1)
+        if k > 0: loss = loss + Fn.cross_entropy(o, good, reduction='sum'); right += (o.argmax(1) == good).float().sum().item(); cnt += B
+        per.append((o.argmax(1) == good).float().mean().item()); fb = Z(); fb[AR, 5 + ch] = 1; fb[AR, torch.where(ch == good, 3, 4)] = 1
+        tick(fb); tick(fb)
+    return loss / max(cnt, 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
+
+
+def main():
+    school, cell, seed, n, steps, noise, tag = E('SCHOOL', 'hold'), E('CELL', 'gate'), int(E('SEED', '1')), int(E('N', '24')), int(E("STEPS", "2000")), float(E('NOISE', '0.1')), E('TAG', '')
+    name = f'mem_{school}_{cell}_{seed}{tag}'
+    if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    torch.manual_seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); D, streak, hist, t0 = 10, 0, [], time.time()
+    cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
+    for it in range(steps + 1):
+        loss, acc, _ = episode(lobe, school, 128, D, noise)
+        if it % 250 == 0: hist.append(dict(step=it, silence_s=D / 10, right=acc)); print(f'step {it:5d}  silences up to {D / 10:4.1f} s  right {acc:4.0%}  {time.time() - t0:5.0f}s', flush=True)
+        if it == steps: break
+        opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(lobe.parameters(), 1.0); opt.step(); streak = streak + 1 if acc >= 0.95 else 0
+        if streak >= 20 and D < 100: D = min(100, int(D * 1.5) + 1); streak = 0
+    out = dict(longest_trained_s=D / 10)
+    with torch.no_grad():
+        for mult in (1, 2, 4, 8): out[f'right_at_{mult}x'] = float(np.mean([episode(lobe, school, 500, D * mult, 0.0, sample=False)[1] for _ in range(4)]))
+        if school == 'bandit':
+            out['right_16_choices'] = float(np.mean([episode(lobe, school, 500, D, 0.0, trials=16, sample=False)[1] for _ in range(4)]))
+            out['right_by_choice'] = np.mean([episode(lobe, school, 500, D, 0.0, sample=False)[2] for _ in range(4)], 0).round(3).tolist()
+        k = episode(lobe, school, 64, D, 0.0, sample=False, keep=True)[2]; H, side = k[0], k[1]; last = H[:, -1].numpy(); a, b = last[side.numpy() == 0], last[side.numpy() == 1]
+        dp = np.abs(a.mean(0) - b.mean(0)) / (np.sqrt((a.var(0) + b.var(0)) / 2) + 1e-6); out['units_that_tell_the_sides_apart_at_the_end'] = int((dp > 2).sum()); out['unit_separation'] = np.sort(dp)[::-1].round(1).tolist()
+        if cell != 'gate': out['leak'] = torch.sigmoid(lobe.leak).detach().cpu().numpy().round(3).tolist()
+    torch.save(dict(state=lobe.state_dict(), cfg=cfg, traces=H.numpy().astype(np.float32), sides=side.numpy()), f'{HERE}/runs/{name}.pt')
+    json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+    print(f"--- {name}: trained up to {out['longest_trained_s']:.1f} s; right at 1x / 2x / 4x / 8x the silence: " + ' / '.join(f"{out[f'right_at_{m}x']:.0%}" for m in (1, 2, 4, 8))
+          + (f"; 16 choices {out['right_16_choices']:.0%}; by choice {out['right_by_choice']}" if school == 'bandit' else '') + f"; units telling the sides apart {out['units_that_tell_the_sides_apart_at_the_end']} of {n}; {time.time() - t0:.0f}s", flush=True)
+
+
+if __name__ == '__main__':
+    main()

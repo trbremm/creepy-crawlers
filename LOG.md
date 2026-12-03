@@ -1899,6 +1899,44 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - **0 of 3 remember which side is open** (wipe test unchanged in all three; trip 3 no faster than trip 1 for lobe 1 over all 60 worlds; for lobes 2 and 3 the trip-3 worlds are a selected subset).
 - Lobe 1 found a habit that gets round in every world (60 of 60) at about 14 s per trip. Lobes 2 and 3 found a worse habit: they complete trips in only half the worlds (no trip in 48–50%), presumably the half where their fixed side is the short end. So making the wrong side costly did not produce memory; it made two of three runs settle for "one side only".
 - With 6 lobes over two worlds, "learn it on trip 1, reuse it" has not appeared once. The lobe has the inputs to do it (own position, heading, touch, which target) and slow units to hold it; evolution with a 301-number recurrent net and a score counted in whole trips does not find it. Next candidates, not started: reward the second and later trips more than the first; or give the lobe an explicit memory slot it can write when it passes the wall (where it crossed), so that only the use of the memory has to be learned.
+
+## 2026-12-03 05:15: owner: "a foundational memory lobe ... emergent still instead of by design. Think of isolated schools"; memory schools designed, first three started
+
+**Why the map lobe never grew a memory (my reading of 6 failed lobes):** a habit scored well enough; the score (whole trips) was too coarse for evolution to climb; and memory had to be learned together with steering.
+**Schools proposed to the owner** (isolated, graded, memory the only way to score; ceiling without memory in brackets): Hold (which side flashed, after a silence) [50%]; Latest wins (report the last of several flashes) [50%; I wrote "about 60%" to the owner, which is wrong, the sides are independent]; How many (count flashes) [25%]; How long ago (interval) [chance]; Which side is good today (repeated choices, learn from the first outcome) [50%], which is the wall problem stripped to its core; Way home (path integration from own speed and turning) [chance]; Where was it (point back to a landmark passed earlier); Distraction (any of these with irrelevant flashes).
+**Kept emergent by:** one generic lobe for all schools (same sockets, no hand-made slot); testing at silences far longer than trained; opening the lobe afterwards (which units hold the fact). Substrates compared: `dense` (leaky units, learned leak per unit), `gate` (GRU), `ring` (a volume: units on a ring, wired to 2 neighbours each side, one shared 5-weight rule, inputs and read-out at learned places).
+**Training by gradient descent**, not evolution: the right answer is known at each moment, so the lesson is given and the mechanism is not. (First use of the GPU in this project; all other runs are on the CPU.)
+
+**New file** `walk/memschool.py`: schools `hold`, `latest`, `bandit` (8 choices a day, the lobe is told what it chose and whether it found food; scored on choices 2–8). Lobe: 7 input sockets, 24 units, 2 outputs; ticks every 0.1 s. Curriculum: silences up to 1 s, × 1.5 each time it is 95% right for 20 batches, up to 10 s. `NOISE=0.1` on the units in training. Tests at 1, 2, 4, 8 times the longest trained silence; bandit also with 16 choices; unit traces of 64 test episodes saved in `runs/mem_*.pt`.
+- Sizes (owner asked "is the current lobe small?"): yes. The map lobe has 12 units and 301 numbers; these lobes have 24 units and about 250 (ring), 800 (dense) or 2,400 (gate) numbers.
+- Smoke test (one run each, not results): `hold` with `gate` reached 10 s silences within 250 steps and was 100% right at 80 s; `latest` with `dense` after 40 steps: 85% at 1 s, chance beyond.
+- Bug fixed before the runs: index tensors on the wrong device in `latest`.
+**Running:** 3 schools × 3 cells × 3 seeds = 27 runs, 2000 steps each, two at a time on the GPU → `results/mem_<school>_<cell>_<seed>.json`. Next: the same without noise; Way home; one lobe through all schools; then the transplant into the wall world.
+
+## 2026-12-03 05:18: fine-tuning skill brains on the legs closes the leg-set gap for trail (6 of 6), by calmer steering (REVIEW 19:50 point 2)
+
+**Runs:** `FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30 SKILL=<skill> SEED=<b> python skills.py` for trail and warm, leg sets 2 and 3, brains 1–3 (12 runs, 30 generations each, real legs as the training body) → `results/skill_<skill>_<b>_ftlegs<set>.json`. Tests as for the skills (dot 100 worlds, legs 30).
+
+**Trail** (metres of scent trail followed):
+| brain, fine-tuned on | before: dot / that leg set | after: dot / leg set 1 / 2 / 3 | command changes per second after (dot / legs) |
+|---|---|---|---|
+| 1, leg set 2 | 24.8 / 14.9 | 24.1 / 27.1 / 25.7 / 26.3 | 0.9 / 0.8 |
+| 2, leg set 2 | 26.3 / 16.0 | 23.9 / 26.4 / 25.4 / 26.6 | 0.9 / 0.8 |
+| 3, leg set 2 | 26.1 / 19.9 | 23.8 / 24.2 / 26.0 / 25.3 | 1.0 / 0.8 |
+| 1, leg set 3 | 24.8 / 15.1 | 24.0 / 23.8 / 26.3 / 25.3 | 1.0 / 0.8 |
+| 2, leg set 3 | 26.3 / 16.1 | 22.6 / 24.8 / 22.2 / 22.6 | 0.8 / 0.7 |
+| 3, leg set 3 | 26.1 / 18.6 | 23.5 / 23.7 / 24.7 / 24.4 | 0.9 / 0.7 |
+
+- **The gap closes in 6 of 6:** on the slow leg sets trail goes from 15–20 m to 22–26 m, the dot's level, after 30 generations.
+- **It is calmer steering, as predicted:** the mean change of the turn command falls to 0.7–1.0 per second. Before fine-tuning I measured it once (trail brain 1): 2.8 per second on the dot and 4.5 on leg set 2. (The old result files do not have this measure, so "before" rests on that one brain.)
+- **It carries across leg sets:** a brain fine-tuned on leg set 2 does as well on leg sets 1 and 3 (and the reverse). So the brains did not fit one leg set; they learned something all the legs like.
+- Cost: 1–3.7 m less on the dot (22.6–24.1 against 24.8–26.3). The dot rewards twitchy steering that the legs punish.
+
+**Warm** (metres gained): improves in 4 of 6 on the leg set it was tuned on (10.8 → 14.6, 7.9 → 13.3, 11.4 → 14.5, 8.8 → 12.6) and gets worse for brain 3 (14.2 → 11.1, 15.1 → 10.3), which was already the best on legs. Commands change 0.3–0.4 times per second after. Mixed; the gap for warm was smaller to begin with.
+
+**Consequence** (reviewer's condition was "change the dot model only if the fine-tune closes the gap"; it does for trail): the dot model should charge for changing the command, so that brains trained on the dot learn the calm steering directly. Measured cost to put in: with the command flipping every 0.24 s the legs keep 3.5–4.3 m/s against 4.9 for the dot (`legg_step_response.json`). Not done yet.
+
+**Other runs, in passing:** floor vibration with the lag organ is at generation 120 of 150 with 9.2 m gained on the in-training check (the first time any vibration run is above 0). Memory schools: `hold` with the gated lobe reaches 10 s silences within 250 steps (first of 27 runs).
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2252,3 +2290,7 @@ lobes (`lobes.py`), the combined creature with hand-written and learned arbiters
   `VLAG=1 CURR=1 KIND=footvol TAG=_lag SEED={1,2,3} GENS=150 python vib.py` → `vib_footvol_<seed>_lag.json`.
   If `main`'s learned follow-up ("a small lobe trained to report the bearing from the raw foot signals") is built, the
   shared foot cell is a candidate for it, since it works for any number of feet.
+
+**Update, 2026-12-03 ~04:25 UTC: `main` merged again (up to 379b168).** Brings the memory schools (`memschool.py`: hold,
+latest, bandit on dense/gate/ring lobes), the fine-tune on legs that closes the leg-set gap for trail, REVIEW notes and web
+page updates. No code conflicts; this log was the only conflict (appended entries on both sides).
