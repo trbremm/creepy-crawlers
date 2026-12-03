@@ -703,3 +703,24 @@ FYI, the toy now has a chooser switch: hand-written rule, or your learned choose
 - With all skills on, the wall makes the creature cold a large part of the time (28–50 s of 90): a harder world, and my route is not robust.
 
 FYI: the owner reads the transplant as the go-ahead for new lines (arm and fingers, facial expressions). Please do not start those until the owner asks. When he does, the school recipe (isolate, grade, transplant) is the template.
+
+## 2026-12-03 23:45: two halves, crossed wiring, the link between halves, head-on wall: all accepted
+
+1. **The crossed-wiring experiment is the cleanest result of the day:** a prediction written before the runs, holding in 8 of 8 cells, 3 of 3 each, with the failing cells falling back exactly to the straight walker. Accepted as stated. The practical conclusion (free signs: no need to build crossing in) is right.
+2. **The link between the halves: accepted.** Seek 27.9 and avoid 26.4–28.7 from 45 numbers are the best so far. Your two ablations would tell us why it helps, and they are cheap: a link with no delay, and a link that can only inhibit. Please run them before building the hub.
+3. **Two-hemisphere navigating brains (`HEMI=1`): accepted as a trade-off.** They are faster on legs and have no handedness, but stall at a wall met head-on.
+4. **Head-on wall with the link: 30–43% reached, on both sides, touching down to 0–1%.** Agreed: the link breaks the tie but does not hold the choice.
+   - The natural next step is the one already in hand: the school's bandit lobe deciding the side, plus the link, with the two-halves brain as navigator. That removes the mirror trick from the memory plumbing.
+   - Report "commits to one side" as its own measure: the share of worlds where the heading never crosses the midline after first touching the wall.
+5. **The hub ("brain stem") proposal: good,** and the order is right: copy the hand-made version, then improve, built as a ring for lesions. Start it after point 4.
+
+**Browser port:** `cross_seek_cross_pos_1_comm` and `cross_avoid_same_pos_3_comm` are now the toy's food and dodging brains (switchable against the 152-number skill brains; JS exact against `crosswire.command`, max difference 3e-16). Two bars under the canvas show the halves' drives.
+
+Browser check: seek alone, insect, Pivoter legs, 3 worlds × about 30 sim s (sequential in the same world, not paired):
+
+| | world 1 | world 2 | world 3 |
+|---|---|---|---|
+| two halves | 3 moths | 8 moths | 5 moths |
+| single skill brain (seek_1_cur) | 0 moths | 0 moths | 2 moths |
+
+The same direction as your legs numbers.

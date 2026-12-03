@@ -30,6 +30,7 @@ from brain import CMD, YAW, SPD, TAU
 from crawl_target import LegGain
 E = os.environ.get
 DT, RW = crawl.DT, 45.0
+REFRACT = float(E('REFRACT', '0'))   # > 0: after a visit the mate moves and stays silent (and does not count) for this many seconds (REVIEW 2026-12-03 03:xx: against mate farming)
 SK = ('flee', 'avoid', 'warm', 'trail', 'listen', 'seek')
 MASK = dict(seek=slice(0, 3), flee=slice(3, 6), avoid=slice(6, 11), trail=slice(11, 13), listen=slice(16, 18), warm=slice(18, 20))
 FILE = dict(seek='skill_seek_{}_cur', listen='skill_listen_{}_cur', flee='skill_flee_{}', avoid='skill_avoid_{}', trail='skill_trail_{}', warm='skill_warm_{}')
@@ -72,12 +73,13 @@ def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, s
     mate = spot(rng, pos, obs, 20, 35); warm = spot(rng, pos, obs, 10, 30); pts = lay_trail(rng, pos, obs); phase = rng.uniform(0, 0.6)
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env)
-    ear, wslow, hunger, cold, u, ur = np.zeros(2), None, 0.0, 0.0, 0.0, 0.0
+    ear, wslow, hunger, cold, u, ur = np.zeros(2), None, 0.0, 0.0, 0.0, 0.0; quiet = -1.0
+    if mode == 'hub': arb.reset()
     n = dict(food=0, cache=0, mate=0, cold_s=0.0, caught=False, touch=0); use = {k: 0 for k in SK}; tr = []; t = 0
     for t in range(steps):
         x = np.zeros(S.NI); j = int(np.hypot(food[:, 0] - pos[0], food[:, 1] - pos[1]).argmin()); x[0:3] = S.look(pos, th, food[j]); x[3:6] = S.look(pos, th, X)
         x[6:11] = S.antennae(pos, th, obs); x[11:13] = S.smell(pos, th, pts)
-        d = mate - pos; on = ((t * DT + phase) % 0.6) < 0.15
+        d = mate - pos; on = (((t * DT + phase) % 0.6) < 0.15) and t * DT >= quiet
         ear = np.maximum(ear * (1 - DT / 0.4), on / (1 + np.hypot(*d) / S.EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - S.EARS)))); x[16:18] = ear
         v = float(np.exp(-np.hypot(*(warm - pos)) / 15.0)); wslow = v if wslow is None else wslow + (v - wslow) * DT; x[18:20] = v, np.clip(10 * (v - wslow), -1, 1)
         hunger = min(1.0, hunger + DT / 20); cold = min(1.0, cold + DT / 40); active = []
@@ -88,6 +90,11 @@ def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, s
                 if mode != 'nomask': xi = np.zeros(S.NI); xi[MASK[k]] = x[MASK[k]]
                 us.append(b.act(thk, xi)[0]); use[k] += 1 / len(active)
             u = float(np.mean(us)) if us else 0.0
+        elif mode == 'hub':      # hub.py: every skill brain runs on its own senses every step; the hub turns all six commands and the drives into one command
+            cmds = np.zeros(len(SK))
+            for i, k in enumerate(SK):
+                b, thk = brains[k]; xi = np.zeros(S.NI); xi[MASK[k]] = x[MASK[k]]; cmds[i] = b.act(thk, xi)[0]
+            u = arb(x, hunger, cold, cmds); use[SK[int(np.argmin(np.abs(cmds - u)))]] += 1
         elif mode == 'random':
             if t % 50 == 0: ur = float(rng.uniform(-0.6, 0.6))
             u = ur
@@ -101,7 +108,7 @@ def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, s
         dd = np.hypot(food[:, 0] - pos[0], food[:, 1] - pos[1]); j = int(dd.argmin())
         if dd[j] < 1.5: n['food'] += 1; hunger = 0.0; food[j] = spot(rng, pos, obs, 6)
         if min(np.hypot(*(pts[0] - pos)), np.hypot(*(pts[-1] - pos))) < 2.0: n['cache'] += 1; hunger = 0.0; pts = lay_trail(rng, pos, obs)
-        if np.hypot(*(mate - pos)) < 2.0: n['mate'] += 1; mate = spot(rng, pos, obs, 20, 35)
+        if np.hypot(*(mate - pos)) < 2.0 and t * DT >= quiet: n['mate'] += 1; mate = spot(rng, pos, obs, 20, 35); quiet = t * DT + REFRACT
         if np.hypot(*(warm - pos)) < 3.0: cold = 0.0
         if cold >= 1.0: n['cold_s'] += DT
         e = pos - X; dist = float(np.hypot(*e)); chase = dist < 12 or (chase and dist < 18)

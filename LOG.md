@@ -2187,3 +2187,16 @@ Wall test with a side given ("shift the target 70° to side S while the wall is 
 - New lines (arm and fingers, facial expressions): not started; waiting for the owner.
 
 **Queued now:** way home with 48 units, and with noise 0 (gated, 3 seeds each).
+
+## 2026-12-03 23:41: owner: "The hub"; a learned midline hub between the skill brains and the body, built and started
+
+**New file** `walk/hub.py`. One learned volume replaces three hand-made pieces of `creature.py`: the chooser, the attention mask and the stickiness of a choice.
+- Every skill brain runs every step on its own senses only (so attention is built into the layout); the hub sees 6 summary senses (predator nearness, strongest antenna, cold, strongest scent, loudest ear, hunger) and all six skill commands, and gives the one turn command for the body.
+- Shape: a ring of 24 units, each wired to itself and 2 neighbours each side by one shared 5-weight rule, with a learned leak (the `ring` cell of the memory schools, which held facts for 80 s). 343 numbers.
+- Training as for arbiter v2: (1) copy the hand switch by gradient descent on 24 recorded days of 30 s (what the switch sent to the body); (2) evolution (ES, POP 32, K 3 days of 30 s, 80 generations, σ 0.05) on the alive score.
+- **World change, from the reviewer (against mate farming):** `REFRACT=20` in `creature.py`: after a visit the mate moves away and is silent, and cannot be visited, for 20 s. Off by default; on for all hub runs and their comparisons.
+- **Code change** (`creature.py`): `mode='hub'` (all six skills run, the hub decides; "use" now counts whose command the hub's output was closest to) and `REFRACT`.
+- Smoke test (6 worlds, so rough): after 300 copying steps the hub scores 10.6 (no deaths) against the hand switch's 9.9 (1 death in 6) on the same worlds; it already blends more trail and food than the switch did. 2.4 s per 60 s day.
+- Tests at the end: hub; hub after copying only; hand switch; the learned chooser `arbiter_3_v2`; seek + flee + avoid; the hub with the other creatures' brains; on three leg sets; and a lesion map (6 neighbouring units silenced at each of the 24 positions: score and who loses the body).
+- **Running:** `REFRACT=20 SEED={1,2,3} python hub.py` → `results/hub_<seed>.json`. Also running: way home with 48 units and with no noise.
+- Not in this first version, on purpose: the legs that spin (the hub gives a turn command, so it drives `legg`), the memory lobe, and the drives as outputs. If the ring hub works, the second version takes `legs_spin` (two drive outputs) and the memory lobe's answer as an input.
