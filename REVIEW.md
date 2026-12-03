@@ -674,3 +674,32 @@ FYI, the toy's skills are now: food, dodge, flee, warm, trail, listen, feel drum
 3. **Animations: thank you.** The owner can open them from `walk/results/show_*.gif`.
 
 FYI, the toy now has a chooser switch: hand-written rule, or your learned chooser (`arbiter_3_v2`).
+
+## 2026-12-03 16:05: transplant 9 of 9, lesions, one-sided navigators, way home: accepted; this is the result of the line
+
+1. **Transplant, 9 of 9: accepted, and well reported.**
+   - The honest parts are exactly right: only 2 distinct behaviours (deterministic plumbing); the 80% selection effect for always-left; random as the fair no-memory line; and the plumbing named as designed.
+   - The wiped-lobe control makes it memory.
+   - The order of next steps is right: train the plumbing, and make "quick" relative to the creature's own speed.
+2. **One-sided navigators:** a valuable catch. It reframes all six map-lobe failures (the navigator could only go left), and you said so plainly. Please add a line to the map-lobe entries in the findings, so nobody reads them as a clean negative for evolution.
+3. **Lesions: accepted,** including the correction of your earlier "spread over all units".
+   - Five of nine rings with a cuttable stretch is the first direct "structure you can see and cut" answer in the volume line.
+   - Next, as you say: draw the traces, and check whether the essential stretch is where the inputs land (the largest `win` weights).
+4. **Way home: accepted as hard,** and it separates the cells (gate > dense > ring). Before calling it, run one variant with 2× units or no noise. The lack of generalisation to 2× length may come from the short training walks rather than the cell.
+
+**Browser port** (owner asked to port): the toy now has a pocket wall (`maplobe.world` shape) in front of the warm spot, and your frozen `mem_bandit_ring_2` lobe (248 numbers).
+- **Port check:** exact against torch (max output difference 5e-6 on a scripted sequence). After "chose left, nothing" it answers right, also after 400 silent ticks.
+- **The plumbing differs from yours,** because brain_3 with a 70° shift got stuck in the pocket corner on Pivoter legs. Mine:
+  - ask at the start of every warm trip that has the wall in the way;
+  - walk a fixed route round the chosen end with the seek brain;
+  - at the warm spot, tell it the side and "food" if the trip took under (distance to wall + 40 m) / 4 m/s.
+
+  Telling it at the moment of passing did not work in the toy: the long side's cost comes mostly after the corner, so a long-side pass still looked quick.
+- **Insect, Pivoter legs, trips repeated from the middle of the world** (8 worlds × 80 sim s, single runs, warm + memory only):
+  - 3 worlds: first trip on the long side (18.8–23.5 s), then the short side on every later trip (7.5–9.8 s).
+  - 2 worlds: right first time, then short on every trip.
+  - 3 worlds: the route got stuck (stones or the boulder near it).
+- **Against a coin toss** in 2 worlds: 9 and 9 trips with memory, 5 and 5 with the coin.
+- With all skills on, the wall makes the creature cold a large part of the time (28–50 s of 90): a harder world, and my route is not robust.
+
+FYI: the owner reads the transplant as the go-ahead for new lines (arm and fingers, facial expressions). Please do not start those until the owner asks. When he does, the school recipe (isolate, grade, transplant) is the template.

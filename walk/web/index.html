@@ -61,7 +61,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   </div>
   <h2 class="step">3 · Skills</h2>
   <div class="row" role="group" aria-label="Skills">
-    <button data-s="seek" aria-pressed="true">Finds food</button><button data-s="avoid" aria-pressed="true">Dodges obstacles</button><button data-s="flee" aria-pressed="true">Runs from the spider</button><button data-s="warm" aria-pressed="true">Seeks warmth</button><button data-s="trail" aria-pressed="true">Follows scent trails</button><button data-s="listen" aria-pressed="true">Listens for a mate</button><button data-s="feel" aria-pressed="true">Feels the mate drumming</button>
+    <button data-s="seek" aria-pressed="true">Finds food</button><button data-s="avoid" aria-pressed="true">Dodges obstacles</button><button data-s="flee" aria-pressed="true">Runs from the spider</button><button data-s="warm" aria-pressed="true">Seeks warmth</button><button data-s="trail" aria-pressed="true">Follows scent trails</button><button data-s="listen" aria-pressed="true">Listens for a mate</button><button data-s="feel" aria-pressed="true">Feels the mate drumming</button><button data-s="mem" aria-pressed="true">Remembers the way round the wall</button>
     <button id="dream" aria-pressed="false">Learns while walking</button>
   </div>
   <div class="row" role="group" aria-label="Who chooses the skill" style="margin-top:8px"><span class="small mute lab">Who picks the skill</span>
@@ -431,6 +431,7 @@ Object.assign(window.RULES, {"spin_legr3_1": [0.108423, 0.050196, -0.248251, 1.5
 Object.assign(window.RULES, {"c_trail": [1.490429, 0.456919, -0.614964, 0.889066, 1.211142, 1.333438, -0.062149, -1.312111, -0.52104, 1.011813, 0.469536, -0.806571, -0.488704, 1.261529, 0.965377, 0.693351, 0.46601, 1.524602, -1.360817, -0.375069, -0.780713, 0.059598, -0.241022, -0.540232, -0.548805, -0.215911, -0.413372, -1.038673, 0.573275, 0.160351, -1.740108, 0.237698, -0.327044, -1.433019, 0.277283, 2.569064, 0.728393, 0.174085, 0.608904, -3.270224, 0.072755, -0.84467, 1.285667, 1.031848, 0.074744, -0.018448, 0.516513, 0.776535, 0.210705, -1.032553, -0.966138, -0.697413, 1.145045, 0.889997, 0.172667, 0.869386, -0.875747, 2.232115, 1.248735, -0.401737, -0.245639, -0.145991, -1.191872, -0.101009, -0.530673, 1.318415, -0.448943, -1.260076, 0.782819, 1.983202, 0.146386, 1.218793, 0.965966, -0.515156, 1.141602, 0.617954, 0.990053, -1.895246, 0.595862, -0.119982, 1.374065, -0.355341, -0.851969, -0.708752, -1.039426, 0.043642, -0.073203, -0.476656, -1.946334, 1.367999, 1.121942, -1.871987, 1.727111, 0.981842, -0.095506, -0.800072, 0.678015, -0.838934, 0.772032, 0.21426, 0.481162, -1.770813, -0.913465, -0.350127, 0.28124, 0.488992, -0.640242, -1.352881, -1.205666, 0.118941, -0.11373, 0.50752, 1.319447, -0.147669, -0.195003, 1.084403, -0.328059, 1.85377, -0.672699, -0.396595, -0.134739, -1.533591, 0.643997, 1.110364, -0.394711, -0.620191, 1.194717, 2.434533, -1.219559, -0.199226, -0.994547, 0.442596, 1.453618, 0.289574, -0.187805, 0.00739, -0.531017, -0.323662, 0.092329, -0.03877, 1.514761, -0.751544, -0.081752, 0.308166, -1.364116, 0.099082, 0.7878, 0.769869, -0.930513, 0.776306, -0.14565, -3.697619], "c_warm": [-0.476934, -1.588881, 0.745129, 0.535408, -1.136938, -1.151397, -0.786684, -0.026547, -0.878452, -0.1512, -1.657917, 0.227394, -0.575967, 0.612686, 0.619745, -0.735526, 0.90077, -1.462299, 0.244138, -0.654431, 2.742407, -0.326421, -0.155739, -0.115523, -1.413006, 0.679237, -0.712866, 0.788035, 1.505535, -0.169938, 0.83592, -0.170569, 0.827166, -0.574714, 1.47345, -0.888072, 0.479728, -0.638794, 0.248672, -0.3588, 1.157188, -0.650783, 0.395344, -0.054974, 0.070142, -1.871566, 0.429881, -0.122773, -0.636829, 2.275821, -1.384255, -1.212106, -0.495896, 1.486571, -0.289707, -0.080172, 0.205737, 0.621372, -0.347653, -0.600563, 0.88822, 1.638161, 0.817819, -1.637933, -1.064371, -1.417784, 0.203585, -0.184261, 0.182608, 1.164549, -0.598049, -0.059519, 0.507929, -0.172105, -0.42293, -0.612784, 1.001973, -2.107475, 0.277811, -0.218213, 0.016358, -0.207553, 1.375084, -0.081131, 0.428744, -0.184702, 1.535821, -0.143281, 0.111078, -0.453327, 2.451457, 0.946159, 1.435232, -2.070717, 0.250349, -0.270375, -0.42389, -1.193147, 0.269185, 0.165914, 0.509257, 1.273705, -1.169568, -0.005093, 0.629053, 0.66869, 0.470171, -0.306855, 0.753098, -0.660873, 0.287956, 0.740953, 1.716484, 1.302498, -0.175338, -0.134635, 0.498304, 0.459169, -0.097113, 0.99384, -0.010913, -0.360573, 0.765461, -0.689168, 1.066351, 0.474192, -0.111575, -0.185123, -1.587649, 1.273843, 0.136201, 1.448834, 0.391609, -0.301409, -0.260297, 0.321942, 0.230213, -0.422298, -0.304848, 0.802379, 0.716152, -0.376062, 0.036101, -0.359061, 0.410491, 0.941477, -0.05224, -0.266799, -0.296365, 0.603981, 0.834429, -2.434832]});   // trail and warm brain 1, fine-tuned on leg set 2 (laptop 05:18)
 Object.assign(window.RULES, {"vib_lag_3": [0.062705, -0.533927, 0.003079, -0.191237, -0.481382, 0.914576, -0.972381, -0.5832, 0.015533, -1.750022, 0.852589, 0.980195, -1.367077, 0.864966, 0.154066, 2.278103, -0.360932, 0.295655, -1.544571, 0.679993, -0.904511, 0.153821, 0.813513, -0.07038, 0.577543, -1.081366, -0.481339, -1.90325, -0.064703, -1.31176, 1.165567, -2.384882, -0.057573, 0.359994, -0.635833, -0.185159, 0.935329, -0.496665, 1.470985, -1.041794, 0.468844, 0.419821, -0.902186, -0.170645, 0.424054, 0.535324, -1.563625, 0.472993, -0.121141, -0.8671, 0.5618, -0.429693, -0.897262, 0.092706, -1.776396, -0.147624, -0.862561, 0.708053, -0.170893, 0.534556, 1.024327, 0.530875, -0.024431, 0.174591, -0.283026, -0.229149, -1.008379, 1.190107, -1.573721, -1.010163, 1.577281, 0.308144, -0.020801, -0.572291, -0.255967, 0.563817, 1.149147, 0.43862, 0.7288, 1.143552, -0.076503, 0.206212, 0.310138, 0.378715, -0.735003, 0.227431, 0.049043, 0.352965, 1.754615, -1.77904, -0.91049, 1.327686, -0.333886, 0.860067, 0.377789, -1.287325, 1.093767, 0.352017, 0.334054, -0.64796, 0.447945, -0.444473, -1.355167, -0.620388, -0.344168, -0.408974, 1.643435, -0.382107, 0.022637, 1.309326, 0.293682, -0.1182, -0.501624, -0.807318, -0.286105, 0.197543, -0.602555, -1.028289, 0.068737, -0.190582, -1.42919, -0.599597, -0.443076, 0.911951, 0.877379, -0.06356, -1.071391, 1.474344, 1.585747, -0.923113, -1.216128, 0.596452, -1.348021, -0.176089, 0.253243, 0.028053, 0.379579, 0.402421, 0.627226, 0.196333, -0.651928, -1.75301, 0.563126, 0.454033, -1.032467, 0.869544, 0.531088, -0.671266, 0.15815, 0.724987, -0.83986, 0.762947, -0.863791, -0.879024, 0.720294, 1.11224, 0.174197, 0.533655, 0.214063, 0.927806, 0.459309, -0.4211, -0.266421, -1.574432, -0.643812, 0.125, 0.446661, 0.878752, -0.142408, 0.197806, 0.514246, -0.372688, -0.135943, 0.41224, -0.125074, 0.010299, -0.076782, 0.386441, -0.248812, 0.258465, 1.10587, -0.798099, -0.324327, 0.765243, -0.115443, -0.359886, -0.71675, -0.879505, -0.960051, -0.56836, -0.493926, 0.041528, 0.175022, -0.918564, -0.313425, 1.213381, -0.767623, 0.401624, -0.549263, -1.430416, -0.993498, -1.282122, -0.483967, -0.307444, 0.838171, 0.307664, 0.67624, -0.916074, -0.332976, 0.168914, -0.638529, 0.141373, 0.864808, -0.409749, -0.123751, 0.58612, 0.048901, 0.067153, -0.200403, -0.560922, 1.074608, -0.771516, 0.084033, 0.049773, 1.792149, -0.10358, -0.614417, 0.0723, 1.241832, 0.745278, 0.194406, 0.296419, 0.736167, -0.484789, 0.822254, 0.236518, 0.973306, 0.306379, -0.084415, -0.785056, 1.604978, -1.416032, -0.078509, -0.001146, 1.684855, 0.661006, 0.073306, 0.692988, -0.315371, 0.076686, -0.191015]});
 Object.assign(window.RULES, {"arb_v2_3": [3.834858, -0.152805, 3.102182, -0.332921, 0.141096, -0.353916, 1.386558, -1.746686, 2.37258, 4.544187, -0.03826, 0.41902, -1.522471, -4.582416, 0.375546, 0.024887, 0.623053, 1.079173, 3.00379, -0.485485, 1.865839, 1.729622, -0.712966, -0.712371, -2.122852, 0.513252, 3.276557, -0.88642, -0.85768, 0.944712, -0.376125, -3.711897, -0.12908, -4.182584, 0.421098, 0.856913, -6.560304, -0.541179, 1.212432, -0.885555, 0.573403, -0.435903, -2.501008, -0.792656, 1.450969, 0.440935, 1.21348, -3.295987, -0.989643, -1.262231, 1.718881, -1.542232, -3.511825, 1.383875, 2.123524, 1.960784, 3.725576, -1.13083, 0.062885, 4.221819, -1.010506, -0.706791, -5.885606, -1.81632, -3.626641, 0.376627, -5.687773, -0.363001, 0.796496, -4.199734, 1.678874, -0.360713, 2.228262, 1.752298, 3.162934, 1.080671, 5.256853, 0.589019, 2.305288, 0.760708, -1.800793, 3.46458, 2.353359, -1.449797, -2.647353, -2.275919, -0.732689, 0.404299, 0.65516, -2.961563, -0.355175, -2.137009, -1.88394, 2.565175, 0.516955, 3.058346, -2.023739, -1.71997, 1.485103, -1.480521, -0.6433, 2.841627, 1.187994, -3.795003, -0.692046, 0.909889, -0.489042, -0.258413, -0.386118, 0.032254]});
+Object.assign(window.RULES, {"mem_ring_2": {"k": [-0.37441954016685486, 0.05614287406206131, 0.7647073268890381, 0.2822214663028717, -0.4207209348678589], "leak": 1.3507678508758545, "win": [[0.08670133352279663, -0.08994582295417786, -0.7123963236808777, 0.9247886538505554, -0.864530086517334, 0.3917357921600342, -1.000827431678772], [-0.30557018518447876, 0.0862947404384613, -0.4296041429042816, 0.15458811819553375, -0.21212391555309296, 0.415805459022522, 0.08646663278341293], [0.025224149227142334, 0.15673372149467468, 0.5963035225868225, -0.9881591200828552, 0.34682661294937134, -0.2284550964832306, -0.12851427495479584], [-0.02567070722579956, -0.029953598976135254, 0.34576982259750366, -0.7444496750831604, 0.6435306072235107, -0.8403984308242798, 0.2844495475292206], [-0.21422655880451202, -0.1836279034614563, -0.3143210709095001, -0.18458101153373718, 1.4339381456375122, 1.1637356281280518, 0.19269992411136627], [-0.1732550412416458, 0.16610917448997498, -0.372915118932724, 0.8871974349021912, -1.0197515487670898, 0.8420379161834717, -1.1979659795761108], [0.16127362847328186, 0.1469661295413971, 0.18353068828582764, 0.8581367135047913, 0.06082101911306381, 1.0103213787078857, -0.43394050002098083], [0.028861820697784424, 0.201680988073349, 0.18053291738033295, -0.5163477063179016, 1.0420622825622559, -0.7590144276618958, 0.7022174000740051], [-0.07681083679199219, 0.21987399458885193, 0.04639434069395065, -0.16677100956439972, 0.5217276215553284, -1.2973500490188599, 1.0778816938400269], [0.3631763160228729, 0.3357246220111847, 0.5369600057601929, 1.116463541984558, -0.8521546721458435, -0.26049208641052246, 1.0200241804122925], [-0.3443116247653961, 0.32928386330604553, -0.3315480053424835, 1.0218279361724854, -0.8485050201416016, 0.9561848640441895, -0.8992162346839905], [-0.353333443403244, -0.08118680119514465, -0.18754810094833374, 0.952553927898407, -0.7281813621520996, -1.3167893886566162, 0.7717001438140869], [0.16413870453834534, -0.16919901967048645, 0.02924877591431141, -0.5828721523284912, 0.6890164017677307, -0.8692687153816223, 0.8799453973770142], [-0.2654270827770233, 0.23229631781578064, 0.12052682787179947, 0.28020477294921875, 0.9854039549827576, 0.22719614207744598, 0.06242552772164345], [-0.2585209608078003, -0.1214781105518341, -0.05429321900010109, 0.6201295852661133, -1.1685388088226318, 0.9568052291870117, -0.7982537746429443], [0.1197894811630249, 0.24018016457557678, 0.37011080980300903, -0.9791420698165894, 0.10266048461198807, 0.7218071818351746, -1.1049678325653076], [-0.16829045116901398, -0.019904285669326782, -0.9431450963020325, 0.48711419105529785, -0.9269670248031616, 0.5615511536598206, -0.7848738431930542], [0.20495954155921936, 0.276774138212204, 0.2609933018684387, -0.13157886266708374, 1.272121548652649, 1.0550929307937622, 0.18826845288276672], [-0.134771466255188, 0.25725385546684265, -0.1135287955403328, -0.6079459190368652, 0.8121117949485779, 0.26910972595214844, 0.6648297309875488], [-0.3370840549468994, 0.14651039242744446, 0.9419631958007812, 0.9400440454483032, -1.3885153532028198, 1.0586059093475342, -1.1111387014389038], [-0.35973721742630005, -0.05689921975135803, 0.10253491252660751, 0.02818407490849495, -1.249284029006958, 0.011364808306097984, -1.793473720550537], [0.26224878430366516, 0.375187486410141, -0.9203543066978455, -0.7609714269638062, 1.2033703327178955, -1.1609511375427246, 0.7211281061172485], [-0.12666457891464233, -0.322836309671402, -0.22736939787864685, -0.6402449011802673, 1.4360381364822388, 0.09716246277093887, 1.2262595891952515], [0.26070013642311096, 0.031024813652038574, -0.21298524737358093, -0.34902694821357727, 0.6307268142700195, -0.6034387350082397, 0.5216439366340637]], "wb": [-0.20445525646209717, -0.6153391599655151, -0.15430140495300293, 0.5206664800643921, 0.2820090055465698, -0.2184375375509262, -0.09208977967500687, 0.19906488060951233, -0.13564909994602203, 0.06480628997087479, 0.2293197512626648, 0.0178809966892004, -0.22728706896305084, -0.05312672629952431, 0.031074736267328262, 0.1278223991394043, 0.00361365033313632, 0.09239790588617325, -0.39699527621269226, 0.4662162661552429, 0.46005043387413025, -0.23007193207740784, -0.20472390949726105, -0.2421448528766632], "wo": [[0.10668222606182098, -0.2560732364654541, -0.17964430153369904, 0.2503582537174225, 0.5656812191009521, -0.36537984013557434, -0.7882336378097534, 0.42021265625953674, 0.4791261553764343, -0.36607107520103455, -0.5861302018165588, 0.31941041350364685, 0.2849568724632263, -0.30996936559677124, -0.23781730234622955, 0.6175424456596375, 0.033136799931526184, -0.7902519702911377, -0.8445380926132202, 0.33795297145843506, 0.7594191431999207, -0.3360278904438019, -0.849571943283081, 0.3397792875766754], [-0.023455007001757622, 0.2782493233680725, 0.2641873061656952, -0.2742786407470703, -0.5370613932609558, 0.2650735378265381, 0.5166222453117371, -0.4822078049182892, -0.5214239954948425, 0.19401684403419495, 0.33200886845588684, -0.35875189304351807, -0.3510647714138031, 0.3268999457359314, 0.12111999094486237, -0.6230348348617554, 0.1526082307100296, 0.7236301898956299, 1.146196722984314, -0.10202666372060776, -0.8567624688148499, 0.11563467234373093, 0.6243004202842712, -0.17467300593852997]], "ob": [0.22007660567760468, -0.3606642186641693]}});
 
 // Practice in dreams: on deployment, the creature keeps a copy of its CURRENT body (any kind, size, missing legs) and improves its
 // trained rule on that copy with evolution strategies, in small time slices while it walks. The "central nervous system" is
@@ -506,7 +507,7 @@ let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn
 // ---------- skills: the laptop's creature.py, ported. Six skill brains (seed 1; seek and listen from the front-first `_cur` runs; trail and warm fine-tuned on real legs) ----------
 const SKB = { seek: R.c_seek, avoid: R.c_avoid, flee: R.c_flee, warm: R.c_warm, trail: R.c_trail, listen: R.c_listen };
 const MASK = { seek: [0, 3], flee: [3, 6], avoid: [6, 11], trail: [11, 13], listen: [16, 18], warm: [18, 20] };
-const SKNAME = { feel: 'following the drumming it feels in its feet', seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', none: 'wandering' };
+const SKNAME = { detour: 'going round the wall to the warm spot', mem: 'remembering the way round the wall', feel: 'following the drumming it feels in its feet', seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', none: 'wandering' };
 let chooser = 'hand';
 const ARB = R.arb_v2_3, ARBSK = ['flee', 'avoid', 'warm', 'trail', 'listen', 'seek'];
 function learnedPick(x) {        // creature_arb.py v2 seed 3: 6 features -> 8 tanh -> 6 scores; the best skill it has wins
@@ -515,7 +516,33 @@ function learnedPick(x) {        // creature_arb.py v2 seed 3: 6 features -> 8 t
   let best = 'none', bs = -Infinity; for (let i = 0; i < 6; i++) { if (!have.has(ARBSK[i])) continue; let s = ARB[104 + i]; for (let j = 0; j < 8; j++) s += ARB[56 + i * 8 + j] * h[j]; if (s > bs) { bs = s; best = ARBSK[i]; } }
   return best;
 }
-let have = new Set(Object.keys(SKB).concat(['feel'])), active = 'none';
+let have = new Set(Object.keys(SKB).concat(['feel', 'mem'])), active = 'none';
+// ---------- the wall in front of the warm spot, and a school-trained memory lobe (laptop memschool.py `bandit` school, ring cell, seed 2,
+// 248 numbers, plugged in frozen as in mapmem.py). The wall has a short end (5-8 m) and a long end (28-32 m), and arms 6.6 m back
+// towards the middle of the world, so the warm spot must be reached round one end. Plumbing (hand-written, as on the laptop): when a warm
+// trip starts with the wall in the way, the lobe is asked which side; the creature heads 70 degrees off to that side (seek brain) until it is past the wall;
+// then the lobe is told what it chose and "food" if that took under 6 s, else "nothing". Between, it ticks in silence every 0.1 s.
+const MR = R.mem_ring_2, MRS = 1 / (1 + Math.exp(-MR.leak));
+let mem = { h: new Array(24).fill(0), side: 0, o: [0, 0], asked: false, passed: false, t0: 0, last: null, picks: [] }, pocket = null, pocketWalls = [], pocketPosts = [];
+function memTick(on = {}) {
+  const x = new Array(7).fill(0), idx = { ask: 2, food: 3, nothing: 4, chose_left: 5, chose_right: 6 }; for (const k in on) x[idx[k]] = 1; const h = mem.h;
+  mem.h = h.map((_, i) => { let w = MR.wb[i]; for (let k = 0; k < 7; k++) w += MR.win[i][k] * x[k]; let r = 0; for (let j = 0; j < 5; j++) r += MR.k[j] * h[(i + j - 2 + 24) % 24]; return h[i] + MRS * (Math.tanh(w + r) - h[i]); });
+  mem.o = [0, 1].map(q => { let s = MR.ob[q]; for (let i = 0; i < 24; i++) s += MR.wo[q][i] * mem.h[i]; return s; }); return mem.o[0] > mem.o[1] ? 1 : -1;
+}
+function memArrive() {            // at the warm spot: tell the lobe what it chose and whether the trip was quick for that distance
+  if (mem.asked) { const quick = (steps - mem.t0) * 0.02 < (mem.d0 + 40) / 4, fb = { [mem.side > 0 ? 'chose_left' : 'chose_right']: 1, [quick ? 'food' : 'nothing']: 1 };
+    if (have.has('mem')) { memTick(fb); memTick(fb); } mem.last = quick; }
+  mem.asked = false; mem.passed = false;
+}
+function makePocket() {           // maplobe.py's pocket wall, placed in front of the warm spot as seen from the middle of the world
+  const D = Math.hypot(...warmSpot), u = [warmSpot[0] / D, warmSpot[1] / D], l = [-u[1], u[0]], xw = D - 5, sh = 5 + 3 * Math.random(), lg = 28 + 4 * Math.random(), left = Math.random() < 0.5;
+  const lo = left ? -lg : -sh, hi = left ? sh : lg, W = (x, y) => [x * u[0] + y * l[0], x * u[1] + y * l[1]];
+  pocketWalls = [[...W(xw, lo), ...W(xw, hi)], [...W(xw, lo), ...W(xw - 6.6, lo)], [...W(xw, hi), ...W(xw - 6.6, hi)]];
+  pocketPosts = []; for (const [x1, y1, x2, y2] of pocketWalls) { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.ceil(L / 0.5); for (let k = 0; k <= n; k++) pocketPosts.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, 0.4, null, 0, true]); }
+  pocket = { u, l, xw, lo, hi, short: hi < -lo ? 1 : -1 };
+  mem = { h: new Array(24).fill(0), side: 0, o: [0, 0], asked: false, passed: false, t0: 0, last: null, picks: [] };
+}
+const nearPocket = q => pocketPosts.some(s => Math.abs(s[0] - q[0]) < 5 && Math.abs(s[1] - q[1]) < 5 && Math.hypot(s[0] - q[0], s[1] - q[1]) < 5);
 // ---------- feeling the mate's drumming through the feet (laptop vib.py, VLAG=1, brain 3): the mate thumps every 0.5 s; the thump spreads
 // through the ground at 15 m/s. A hand-built 'lag organ' notes, for each thump, how many steps after the first foot each foot felt it
 // (0 = first, 1 = 9 steps later, 0.5 = foot in the air) and holds those six numbers. A 10-unit recurrent brain (251 numbers) turns them into a turn command.
@@ -596,7 +623,7 @@ const inMaze = (q, m = 0) => mazeOn && q[0] > MZ.ox - MZ.CS / 2 - m && q[0] < MZ
 function mazeFood() { const N = MZ.N; for (let t = 0; t < 50; t++) { const i = Math.floor(Math.random() * N), j = Math.floor(Math.random() * N), f = [i * MZ.CS, j * MZ.CS]; if (!env || Math.hypot(f[0] - env.pos[0], f[1] - env.pos[1]) > 2.5 * MZ.CS) return f; } return mazeGoal.slice(); }
 function drawMaze() {
   const z = 0.55, w = 0.32, vis = Math.max(W, H) / sc / CT + 4;
-  const ws = mazeWalls.filter(([x1, y1, x2, y2]) => Math.min(Math.abs((x1 + x2) / 2 - cam[0]), 99) < vis && Math.abs((y1 + y2) / 2 - cam[1]) < vis).sort((a, b) => Math.max(b[1], b[3]) - Math.max(a[1], a[3]));
+  const ws = mazeWalls.concat(pocketWalls).filter(([x1, y1, x2, y2]) => Math.min(Math.abs((x1 + x2) / 2 - cam[0]), 99) < vis && Math.abs((y1 + y2) / 2 - cam[1]) < vis).sort((a, b) => Math.max(b[1], b[3]) - Math.max(a[1], a[3]));
   for (const [x1, y1, x2, y2] of ws) { const ux = (x2 - x1) / Math.hypot(x2 - x1, y2 - y1), uy = (y2 - y1) / Math.hypot(x2 - x1, y2 - y1), nx = -uy * w, ny = ux * w, ex = ux * w, ey = uy * w;
     const A = [x1 - ex, y1 - ey], B = [x2 + ex, y2 + ey];
     g.beginPath(); [[A[0] + nx, A[1] + ny], [B[0] + nx, B[1] + ny], [B[0] - nx, B[1] - ny], [A[0] - nx, A[1] - ny]].forEach((q, i) => { const s = P3(q[0] + LIGHT[0] * 0.5, q[1] - LIGHT[1] * 0.5, 0); i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); }); g.closePath(); g.fillStyle = 'rgba(90,60,30,0.14)'; g.fill();
@@ -613,7 +640,7 @@ function chunkStones(cx, cy) {
   const n = 2 + (r() * 2.4 | 0);
   for (let i = 0; i < n; i++) {
     const x = (cx + r()) * STONE_CHUNK, y = (cy + r()) * STONE_CHUNK, rad = 1 + 1.5 * r();
-    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4) || inMaze([x, y], rad + 3)) continue;
+    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4) || inMaze([x, y], rad + 3) || pocketPosts.some(s => Math.hypot(s[0] - x, s[1] - y) < rad + 3)) continue;
     const verts = []; let w0 = 0; for (let k = 0; k < 15; k++) { w0 = 0.6 * w0 + (r() - 0.5) * 0.22; verts.push(0.9 + w0); }
     out.push([x, y, rad, verts, r()]);
   }
@@ -622,6 +649,7 @@ function chunkStones(cx, cy) {
 function nearStones(p, R0) {
   const out = [];
   if (mazeOn) for (const s of mazePosts) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
+  for (const s of pocketPosts) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   if (!stonesOn) return out;
   const c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
   for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const s of chunkStones(i, j)) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
@@ -710,7 +738,7 @@ function build(keepLook) {
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
-   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. The wall in front of the warm spot and the memory lobe follow mapmem.py: the lobe is the frozen `bandit` school lobe (ring cell, seed 2, 248 numbers), which never saw a wall, a body or a trip; the plumbing is hand-written: ask it when a trip to the warm spot starts with the wall in the way; walk a fixed route round that end (out past the arm, along the outside, round the corner) with the seek brain; at the warm spot, tell it what it chose and whether the trip was quick (under (distance to the wall + 40 m) ÷ 4 m/s). On the laptop the plumbing was a little different (the navigating brain steered 70° off to the chosen side); here a fixed route was more reliable on legs. With the memory skill off, the side is a coin toss each time. The 24 dots in the top-right corner are its units. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
 function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; mazeOn = true; }
 const TYPES = { insect: 'Three pairs of legs on the middle segment.', ant: 'A long-waisted insect: legs on the middle segment of five.', spider: 'Four pairs of legs on the front segment, longest at the front, and a big round abdomen.',
@@ -735,7 +763,7 @@ function syncUI() {
 
 // ---------- the one big world (after the laptop's creature.py): 12 moths, stones, a big boulder, a small maze, a spider,
 // a chirping mate, a scent trail with a seed cache at each end, a warm spot ----------
-function freeAt(q, cl = 1.5) { return !inMaze(q, 2) && nearStones(q, 8).every(s => Math.hypot(s[0] - q[0], s[1] - q[1]) > s[2] + cl); }
+function freeAt(q, cl = 1.5) { return !inMaze(q, 2) && !pocketPosts.some(s => Math.hypot(s[0] - q[0], s[1] - q[1]) < 3) && nearStones(q, 8).every(s => Math.hypot(s[0] - q[0], s[1] - q[1]) > s[2] + cl); }
 function spot(dmin, dmax = RW) {
   const c = env ? env.pos : [0, 0];
   for (let t = 0; t < 200; t++) { const a = Math.random() * 2 * Math.PI, d = Math.sqrt(Math.random()) * RW, q = [d * Math.cos(a), d * Math.sin(a)], dd = Math.hypot(q[0] - c[0], q[1] - c[1]); if (dd > dmin && dd < dmax && freeAt(q)) return q; }
@@ -752,7 +780,7 @@ function newWorld() {
   const ba = ma + Math.PI * (0.6 + 0.8 * Math.random()), verts = []; for (let k = 0; k < 15; k++) verts.push(0.96 + 0.06 * Math.random());
   boulder = [30 * Math.cos(ba), 30 * Math.sin(ba), 6, verts, 0.5]; placed.push(boulder);
   clearPts = [[0, 0]]; for (let k = 0; k < 16; k++) clearPts.push([boulder[0] + 7 * Math.cos(k * Math.PI / 8), boulder[1] + 7 * Math.sin(k * Math.PI / 8)]);
-  warmSpot = spot(10, 30); clearPts.push(warmSpot); stones.clear();
+  pocketPosts = []; pocketWalls = []; warmSpot = spot(22, 32); makePocket(); clearPts.push(warmSpot); stones.clear();
   trail = layTrail(); mate = spot(20, 35); moths = []; for (let i = 0; i < 12; i++) moths.push(spot(6));
   for (let i = 0; i < 2; i++) { const c = Math.floor(Math.random() * MZ.N), r = Math.floor(Math.random() * MZ.N); moths.push([MZ.ox + c * MZ.CS, MZ.oy + r * MZ.CS]); }
   const X = spot(20, 35); pred = Object.assign(newSpider(X[0], X[1], Math.random() * 6.28), { catchT: -999, look: SPIDER_LOOK() }); predChase = false; predH = pred.e.th;
@@ -769,7 +797,7 @@ function spiderStep(sp, target) {               // the chasing spider is a real 
 function seenFood() {           // in the maze, walls hide the moth from the eyes
   if (!food || !mazeOn) return food; const [ax, ay] = env.pos, [bx, by] = food;
   const cr = (px, py, qx, qy, rx, ry) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
-  for (const [x1, y1, x2, y2] of mazeWalls) if (cr(ax, ay, bx, by, x1, y1) * cr(ax, ay, bx, by, x2, y2) < 0 && cr(x1, y1, x2, y2, ax, ay) * cr(x1, y1, x2, y2, bx, by) < 0) return null;
+  for (const [x1, y1, x2, y2] of mazeWalls.concat(pocketWalls)) if (cr(ax, ay, bx, by, x1, y1) * cr(ax, ay, bx, by, x2, y2) < 0 && cr(x1, y1, x2, y2, ax, ay) * cr(x1, y1, x2, y2, bx, by) < 0) return null;
   return food;
 }
 function look3(P, o, x) { const b = Math.atan2(P[1] - env.pos[1], P[0] - env.pos[0]) - env.th; x[o] = (1 + Math.cos(b - Math.PI / 4)) / 2; x[o + 1] = (1 + Math.cos(b + Math.PI / 4)) / 2; x[o + 2] = Math.max(0, Math.min(1, 1 - Math.hypot(P[0] - env.pos[0], P[1] - env.pos[1]) / 20)); }
@@ -784,6 +812,25 @@ function senses() {                // the 22 senses of skills.py, for the whole 
   const v = Math.exp(-Math.hypot(warmSpot[0] - env.pos[0], warmSpot[1] - env.pos[1]) / 15); wslow = wslow == null ? v : wslow + (v - wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - wslow)));
   return x;
 }
+function mask(x, k, eyes) { const xi = new Array(22).fill(0), [a, b] = MASK[k]; for (let i = a; i < b; i++) xi[i] = x[i]; if (eyes) look3(eyes, 0, xi); return xi; }
+function detourStep(x) {          // the memory plumbing; returns true while the detour owns the body
+  if (!pocket || !have.has('warm')) return false;
+  const ax = env.pos[0] * pocket.u[0] + env.pos[1] * pocket.u[1];
+  if (!mem.asked && !mem.passed && cold > 0.6 && ax < pocket.xw) {              // a warm trip starts with the wall in the way: ask the lobe
+    mem.side = have.has('mem') ? memTick({ ask: 1 }) : (Math.random() < 0.5 ? 1 : -1); mem.asked = true; mem.wp = null; mem.d0 = Math.max(0, pocket.xw - ax); mem.t0 = steps; mem.picks.push(mem.side === pocket.short); }
+  if (mem.asked && !mem.passed && ax > pocket.xw + 1.5) {
+    mem.passed = true; }
+  if (mem.asked && !mem.passed && (steps - mem.t0) * 0.02 > 45) { mem.asked = false; mem.passed = true; }     // stuck for 45 s: give up on this trip
+  if (!mem.asked || mem.passed) return false;
+  active = 'detour'; return true;
+}
+function detourCmd() {            // hand-written route round the chosen end (the memory only picks the side): out past the end of the arm,
+  const P = pocket, s = mem.side, ye = s > 0 ? P.hi : P.lo, W = (a, b) => [a * P.u[0] + b * P.l[0], a * P.u[1] + b * P.l[1]];   // along the outside, round the corner;
+  const route = [W(P.xw - 9, ye - s * 2), W(P.xw - 9, ye + s * 3.5), W(P.xw + 3, ye + s * 3.5), warmSpot];                       // the seek brain walks each leg
+  if (mem.wp == null) { mem.wp = 0; const ay = env.pos[0] * P.l[0] + env.pos[1] * P.l[1]; if (s * (ay - ye) > 0) mem.wp = 1; }
+  while (mem.wp < 3 && Math.hypot(route[mem.wp][0] - env.pos[0], route[mem.wp][1] - env.pos[1]) < 2.5) mem.wp++;
+  const xi = new Array(22).fill(0); look3(route[mem.wp], 0, xi); mem.target = route[mem.wp]; return S.skillAct(SKB.seek, xi);
+}
 function wanted(x) {               // creature.py's `switch` arbiter: first rule that applies wins
   const w = [];
   if (x[5] > 0.35) w.push('flee'); if (Math.max(...x.slice(6, 11)) > 0.5) w.push('avoid'); if (cold > 0.6) w.push('warm');
@@ -791,7 +838,11 @@ function wanted(x) {               // creature.py's `switch` arbiter: first rule
   return w.filter(k => have.has(k));
 }
 function steerCmd() {
-  const x = senses(); antVals = x.slice(6, 11); active = chooser === 'learned' ? learnedPick(x) : (wanted(x)[0] || 'none');
+  const x = senses();
+  if (detourStep(x)) {             // the route yields to running and dodging, as every other skill does
+    const w = wanted(x).filter(k => k === 'flee' || k === 'avoid'); if (w.length && chooser === 'hand') { active = w[0]; return S.skillAct(SKB[w[0]], mask(x, w[0])); }
+    return detourCmd();
+  } antVals = x.slice(6, 11); active = chooser === 'learned' ? learnedPick(x) : (wanted(x)[0] || 'none');
   if (active === 'none') return 0;
   if (active === 'feel') return vib.u;
   const xi = new Array(22).fill(0), [a, b] = MASK[active]; for (let k = a; k < b; k++) xi[k] = x[k];    // the chosen brain sees only its own senses
@@ -883,6 +934,12 @@ function drawMate() {
   for (const s of [1, -1]) stroke([P3(x + 0.55, y + s * 0.05, z), P3(x + 1.2, y + s * (0.35 + wig), z + 0.1), P3(x + 1.7, y + s * (0.55 - wig), z)], 1, ink(0.8), 5240 + s, 0.3);
   if (have.has('feel')) { const t = steps * 0.02, k = Math.floor((t - vib.ph) / 0.5), r = (t - vib.ph - k * 0.5) * 15; if (r < 6) { const pts = []; for (let j = 0; j <= 32; j++) pts.push(P3(x + r * Math.cos(j * Math.PI / 16), y + r * Math.sin(j * Math.PI / 16), 0)); stroke(pts, 1.6, `rgba(120,70,30,${0.45 * (1 - r / 6)})`, 5260, 0.5); } }
   const ph = ((chirpT + mphase) % 0.6) / 0.6; if (ph < 0.5) for (let k = 0; k < 3; k++) { const rr = 0.8 + ph * 2.4 + k * 0.5, pts = []; for (let j = -6; j <= 6; j++) pts.push(P3(x + rr * Math.cos(j * Math.PI / 12 + Math.PI / 2), y + rr * Math.sin(j * Math.PI / 12 + Math.PI / 2) * 0.8, 0.3)); stroke(pts, 1.2, ink(0.5 * (1 - 2 * ph)), 5250 + k, 0.2); }
+}
+function drawMemRing() {          // the 24 ring units of the memory lobe, drawn in the corner (ink = active, colour = sign)
+  if (!have.has('mem') || !pocket) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const R0 = 26 * DPR, cx = W - R0 - 14 * DPR, cy = R0 + 14 * DPR;
+  g.fillStyle = 'rgba(250,244,230,0.85)'; g.beginPath(); g.arc(cx, cy, R0 + 10 * DPR, 0, 7); g.fill();
+  for (let i = 0; i < 24; i++) { const a = -Math.PI / 2 + i * Math.PI / 12, v = mem.h[i], r = (2 + 4 * Math.min(1, Math.abs(v))) * DPR; g.fillStyle = v > 0 ? `rgba(40,30,20,${0.25 + 0.7 * Math.min(1, v)})` : `rgba(170,80,30,${0.25 + 0.7 * Math.min(1, -v)})`; g.beginPath(); g.arc(cx + R0 * Math.cos(a), cy + R0 * Math.sin(a), r, 0, 7); g.fill(); }
+  g.fillStyle = ink(0.8); g.font = `${10 * DPR}px Georgia,serif`; g.textAlign = 'center'; g.fillText(mem.o[0] > mem.o[1] ? '← left' : 'right →', cx, cy + 4 * DPR); g.fillText('memory', cx, cy + R0 + 22 * DPR); g.restore();
 }
 function drawFood() {
   for (const m of moths) if (onScreen(m)[0]) drawMoth([m[0], m[1] + 0.3 * TT], 4000 + ((m[0] * 7) | 0));
@@ -1089,8 +1146,8 @@ function draw() {
   for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
   drawGround();
   if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).filter(s => !s[5]).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
-  if (mazeOn) drawMaze();
-  drawFood(); drawMate();
+  if (mazeOn || pocketWalls.length) drawMaze();
+  drawFood(); drawMate(); drawMemRing();
   if (pred) drawPred();
   const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain();
   drawBurst();
@@ -1116,7 +1173,8 @@ function tick(t) {
       for (let i = 0; i < moths.length; i++) if (Math.hypot(moths[i][0] - mouth[0], moths[i][1] - mouth[1]) < 1.5) { eaten++; hunger = 0; burst.push([moths[i][0], moths[i][1], steps, Math.random()]); moths[i] = spot(6); }
       if (Math.min(Math.hypot(trail[0][0] - mouth[0], trail[0][1] - mouth[1]), Math.hypot(trail[80][0] - mouth[0], trail[80][1] - mouth[1])) < 2) { caches++; hunger = 0; burst.push([mouth[0], mouth[1], steps, Math.random()]); trail = layTrail(); }
       if (Math.hypot(mate[0] - mouth[0], mate[1] - mouth[1]) < 2) { mates++; burst.push([mate[0], mate[1], steps, Math.random()]); mate = spot(20, 35); }
-      if (Math.hypot(warmSpot[0] - mouth[0], warmSpot[1] - mouth[1]) < 3) cold = 0;
+      if (Math.hypot(warmSpot[0] - mouth[0], warmSpot[1] - mouth[1]) < 3) { cold = 0; memArrive(); }
+      if (have.has('mem') && steps % 5 === 4) memTick();
       if (pred && steps - pred.catchT >= 75) {            // creature.py's predator: wanders slowly, chases within 12 m, gives up beyond 18 m
         const dd = Math.hypot(env.pos[0] - pred.e.pos[0], env.pos[1] - pred.e.pos[1]); predChase = dd < 12 || (predChase && dd < 18);
         if (predChase) spiderStep(pred, env.pos);
@@ -1139,7 +1197,7 @@ function tick(t) {
   const dist = Math.hypot(p[0] - x0[0], p[1] - x0[1]);
   $('kd').textContent = String(eaten + caches); $('km').textContent = String(mates); $('kc').textContent = String(caughtN);
   $('kscore').textContent = (eaten + 5 * caches + 3 * mates - 0.1 * coldS).toFixed(1);
-  if (frame % 6 === 0) $('now').innerHTML = `<b>Now:</b> ${SKNAME[active]}${pivoting ? ' (spinning on the spot)' : ''} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
+  if (frame % 6 === 0) $('now').innerHTML = `<b>Now:</b> ${SKNAME[active]}${pivoting ? ' (spinning on the spot)' : ''}${mem.picks.length ? ` · round the wall: short side ${mem.picks.filter(Boolean).length} of ${mem.picks.length} times` : ''} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
   if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }
   draw(); requestAnimationFrame(tick);
 }

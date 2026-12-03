@@ -2107,3 +2107,24 @@ My answer to the owner, for the record:
 My answer to the owner: two different structures are meant, and we need both, in different senses.
 1. **A link between the two halves (commissure).** In `crosswire.py` the halves only meet where their drives are subtracted. For one task at a time that is enough; it is not enough for a decision between the sides (a wall dead ahead, two targets), where the halves should compete. **Code change** (`crosswire.py`): `COMM=1`: each half's 4 units also hear the other half's units from the step before (16 connections, the same on both sides, free in sign). Default behaviour unchanged (hand check reproduces 14.9 m). **Queued** behind the 24 wiring runs: the excite-only cases with a commissure, 12 runs → `cross_<task>_<wire>_pos_<seed>_comm.json`. Not yet built: a test world that needs it (head-on walls or two equal targets).
 2. **A midline hub between the lobes and the legs ("brain stem").** We already have one, hand-made and in pieces: the chooser, the attention mask, the pivot reflex in the browser toy, and the plumbing that wires the memory lobe into the wall world (when to ask, what counts as quick). Proposed, not started: make these one learned volume. Inputs: every skill brain's command, the drives (hunger, cold, fear), the memory lobe's answer. Outputs: left and right leg drives for `legs_spin`, and the attention (which sense is passed on). Train it as arbiter v2 was trained (copy the hand-made version first, then improve), and build it as a ring so that lesions can show which stretch serves which job.
+
+## 2026-12-03 17:15: two-hemisphere navigating brains (3 seeds): better on legs, no handedness, but they stall at a wall met head-on
+
+**Runs:** `HEMI=1 SEED={1,2,3} python brain.py` → `results/brain_<seed>_hemi.json` (same budget and tests as the originals: 160 fields, 6 s).
+
+| | two halves, brains 1/2/3 | originals 1/2/3 |
+|---|---|---|
+| dot: gain / touching / stuck | 22.4, 22.1, 21.8 m / 3.1, 3.2, 4.1% / 5.6, 6.9, 6.9% | 23.5, 24.3, 20.4 m / 2.1, 2.1, 1.0% / 0.6, 1.9, 0% |
+| dot, 60 obstacles: gain / stuck | 22.0, 21.7, 21.2 m / 11–13% | 19.6, 21.8, 14.6 m / 0–6% |
+| on legs (leg sets 1–3): gain | 23.1–24.4 m in all 9 pairs | 16.7–23.2 m |
+| on legs: touching / stuck | 2.0–3.9% / 3.1–4.4% | 0.6–3.2% / 0–2.5% |
+
+Wall test with a side given ("shift the target 70° to side S while the wall is felt", 16 long-wall worlds, 40 s, no mirror trick): the two-halves brains make a trip in 1 of 6 and 1 of 10, 1 of 6 and 1 of 10, 1 of 6 and 0 of 10 worlds (short end left / right), pressing on the wall 82–90% of the time. The originals went round on their one side every time and never on the other.
+
+**Reading:**
+- **Good:** the three symmetric brains are alike (the originals differ a lot from each other), they are faster on legs in all 9 pairs (23–24 m against 17–23 m), and they have no preferred side.
+- **Bad, and it is the thing I flagged when building them:** a mirror-symmetric brain with no state cannot choose. Stuck episodes rise from 0–2% to 6–7% (11–13% in dense fields), and at a long wall met head-on it presses against it on both sides and gets nowhere. The one-sided originals at least got round on their side. So symmetry alone trades "works on one side" for "fair to both sides and stalls when both look the same".
+- This is the owner's "symmetry / asymmetry" in one result: the symmetric layout needs something that breaks ties and then sticks to its choice. Candidates: a link between the halves so they compete (queued below), or a memory lobe saying which side (the transplant plumbing already does that for the wall world).
+
+**Code change** (`walk/crosswire.py`): `TASK=wall`: the pocket wall met head-on, target 30 m away, short end random, 12 s; reports the share of worlds where the target is reached, per side. A hand-made crossed seeker reaches it in 0 of 10 worlds (touching 43%).
+**Queued** (after the commissure runs): `TASK=wall WIRE=cross SIGN=free GENS=150`, with `COMM=0` and `COMM=1`, 3 seeds each → `cross_wall_cross_free_<seed>[_comm].json`. The link carries the other half's state from the step before, so the two halves can settle on one side and stay there. Prediction: without the link, stalls as above; with it, round the wall on either side.
