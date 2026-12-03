@@ -27,6 +27,7 @@ import torch, torch.nn as nn, torch.nn.functional as Fn
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.environ.get
 NI, NO = 7, 2
+NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
 
@@ -51,7 +52,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
     h = torch.zeros(B, lobe.n, device=DEV); loss, right, cnt, tr = 0.0, 0.0, 0, []; AR = torch.arange(B, device=DEV)
     def tick(x):
         nonlocal h
-        h = lobe.step(x, h)
+        h = lobe.step(x, h * 0 if NOMEM else h)
         if noise: h = h + noise * torch.randn_like(h)
         if keep: tr.append(h.detach().cpu())
         return lobe.out(h)
@@ -82,7 +83,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
 
 def main():
     school, cell, seed, n, steps, noise, tag = E('SCHOOL', 'hold'), E('CELL', 'gate'), int(E('SEED', '1')), int(E('N', '24')), int(E("STEPS", "2000")), float(E('NOISE', '0.1')), E('TAG', '')
-    name = f'mem_{school}_{cell}_{seed}{tag}'
+    name = f"mem_{school}_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); D, streak, hist, t0 = 10, 0, [], time.time()
     cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)

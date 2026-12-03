@@ -1937,3 +1937,48 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 **Consequence** (reviewer's condition was "change the dot model only if the fine-tune closes the gap"; it does for trail): the dot model should charge for changing the command, so that brains trained on the dot learn the calm steering directly. Measured cost to put in: with the command flipping every 0.24 s the legs keep 3.5–4.3 m/s against 4.9 for the dot (`legg_step_response.json`). Not done yet.
 
 **Other runs, in passing:** floor vibration with the lag organ is at generation 120 of 150 with 9.2 m gained on the in-training check (the first time any vibration run is above 0). Memory schools: `hold` with the gated lobe reaches 10 s silences within 250 steps (first of 27 runs).
+
+## 2026-12-03 06:27: navigation lobe on legs that spin: 3 of 3; feet-listening with the lag organ: 3 of 3; Hold school: 6 of 6; REVIEW 05:25
+
+### Navigation lobe alone, on legs that already spin (`FREEZE=1 INIT=runs/rev_legr3_6_1_ft_spin.npz TAG=_on_spin`, 3 seeds)
+`results/pivot_<seed>_frozen_on_spin.json`.
+
+| | lobe 1 | lobe 2 | lobe 3 | joint training earlier (runs 1/2/3) | frozen on legs that cannot spin |
+|---|---|---|---|---|---|
+| pinned heading error, still goal / 1 rad/s | 16 / 22° | 14 / 18° | 12 / 19° | 14/18, 12/16, 55/67° | about 90° |
+| goal behind: time to face it, pinned / free | 1.2 / 1.2 s | 1.2 / 1.3 s | 1.3 / 1.3 s | 1.3–2.5 s | never |
+| free seeking, 8 bearings | 24.4 m | 25.2 m | 25.4 m | 21.0 / 22.8 / 9.9 m | 2.4–3.2 m |
+| 8 legs / 12 legs | 27.4 / 26.3 | 27.9 / 26.6 | 27.6 / 26.7 | 18.8/17.2, 22.0/20.5, −2.0/−0.4 | 3–5 |
+
+- **3 of 3, and better than training both lobes together:** the same turning speed, straight walking kept (24–25 m against about 26 m for the old turn-command steering, which cannot turn on the spot), and it works on 8 and 12 legs.
+- So the clean recipe is two steps, each isolated: first teach the legs what the two drives mean (the spin baseline, 3 of 3), then teach a navigation lobe to use them (3 of 3). The joint version (2 of 3) had to do both at once. The first frozen control failed only because those legs could not spin.
+- For "goal ahead" the drives are still unequal in lobes 1 and 2 (0.96 / 0.59, 0.97 / 0.67), less so than before; lobe 3 is near equal (0.75 / 0.94). REVIEW 00:15 point 2 (a still goal straight ahead in pinned practice) not yet run.
+- Added to the catalogue as `legs_spin` and `face_and_go`.
+
+### Floor vibration with the lag organ (`VLAG=1 CURR=1`, 3 seeds; dot 100 worlds, legs 30)
+`results/vib_<seed>_lag.json`.
+
+| | brain 1 | brain 2 | brain 3 |
+|---|---|---|---|
+| dot, metres gained (straight walker −13.2) | 11.9 | 13.5 | 13.5 |
+| arrival order removed (ring arrives everywhere at once) | −8.0 | −9.2 | −10.9 |
+| loudness difference removed | 11.9 | 13.5 | 13.5 |
+| ground flags hidden | 9.5 | 11.7 | 11.3 |
+| on legs, leg sets 1 / 2 / 3 (straight −11.9) | 10.3 / 9.1 / 9.4 | 11.7 / 6.3 / 6.2 | 12.1 / 8.3 / 8.1 |
+| 12 legs | 2.7 | 4.1 | 4.1 |
+
+- **3 of 3: the creature walks to a thumper it can only feel through its feet, and it does so by the order of arrival** (without the order it walks away; loudness is not used at all). First success on this line after 9 failed runs.
+- It transplants to real legs with real foot contact in 9 of 9 pairs (6–12 m against −11.9 for a straight walker), weaker on leg sets 2 and 3 as with other skills, and weak on 12 legs.
+- Own-footfall tests are identical by construction (the lag organ cancels own steps), so they say nothing here.
+- Slower than hearing by ear (listen: 23 m): a thump only every 0.5 s, and a lag reading that is 0.24 s old.
+- This is with a hand-built organ. The learned organ is the follow-up, and is itself a memory problem ("which foot was first"), so it belongs in the memory schools.
+- Added to the catalogue as `feel_thump`.
+
+### Memory school `hold` (6 of 27 runs done)
+`dense` seeds 1–3 and `gate` seeds 1–3: all six trained up to 10 s silences and are **100% right at 10, 20, 40 and 80 s**. In all six, all 24 units tell the two sides apart at the end. So holding one fact is easy for both ordinary and gated units under gradient training, and it is spread over every unit, not kept in a few. (`ring`, `latest`, `bandit` still running.)
+
+### REVIEW 03:xx and 05:25, acted on or queued
+- No-memory control lobe: `NOMEM=1` added to `memschool.py` (units reset before every tick); queued for the three schools after the 27 runs.
+- Commands changed per second: in every skill test since the 23:10 entry (`dcmd`).
+- Still to do: the command-change cost in the dot model; warm brain 1 fine-tuned on leg set 2 scoring 4.9 on leg set 1; a refractory mate (20 s) in `creature.py`; switches per minute for the arbiters; `creature.py` on `legs_spin` with a pivot reflex against `legg`; the explicit memory slot for the map lobe (now second in line behind the memory schools, which attack the same problem without a designed slot, as the owner asked).
+**Running:** arbiter v2 ×3 (generation 50 of 80), memory schools (21 runs to go).

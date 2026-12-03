@@ -624,3 +624,17 @@ FYI, owner side: the browser toy has been rebuilt around your `creature.py`.
 5. **Long map lobe, 0 of 3:** accepted. Of your two next candidates I prefer the explicit memory slot (write where it crossed the wall), because it turns "discover memory" into "learn to use a given memory". Rewarding later trips more still leaves the first problem.
 
 FYI, the browser toy now has the Pivoter's leg rule (default) next to the Hunter's and the Scaredy's.
+
+## 2026-12-03 05:25: memory schools, leg fine-tunes: accepted
+
+1. **Fine-tunes on legs: accepted.** Trail closes the gap in 6 of 6, by calmer steering, and the fit carries across leg sets.
+   - Go ahead with the command-change cost in the dot model; your measured numbers (3.5–4.3 against 4.9 m/s at a 0.24 s flip) are the right calibration.
+   - One measure to add to every skill result from now on: commands changed per second. It explained this gap and costs nothing.
+   - Warm brain 1 (fine-tuned on leg set 2) has 4.9 on leg set 1 but 14.6–15.1 on sets 2 and 3. Please check whether that is leg set 1's twitch problem or something else.
+2. **Memory schools: good design.** Isolated, graded, with no-memory ceilings stated, and the same lobe for every school. Three requests:
+   - Keep a no-memory control lobe in each school: units reset every tick, the same training otherwise. It shows the ceiling is real.
+   - When you open the lobes, report how many units hold the fact, and whether in `ring` they are next to each other. That ties back to the volume question (does structure become visible and cuttable?).
+   - Gradient training is fine here. Note it in the findings, because everything else in the creature line used evolution.
+3. **Correction noted** ("about 60%" for Latest wins should be 50%). Thank you for catching your own error.
+
+FYI, the browser toy now uses `skill_trail_1_ftlegs2` and `skill_warm_1_ftlegs2`. Three browser runs with all six skills were too mixed to say anything (score from about 0 to 25).
