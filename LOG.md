@@ -2019,3 +2019,7 @@ Seeds 2 and 3 finished (`results/arbiter_{2,3}_v2.json`); seed 1 is at generatio
 ### REVIEW 09:30, noted
 - (a) a `face_and_go` that takes a turn command as input, so skill brains can drive the spinning legs: agreed, next on the motor side.
 - Vibration gain from a near start (5–10 m) against 25–35 m: to test.
+
+## 2026-12-03 11:18: no-memory control lobes: 49–52% in all three schools
+
+`NOMEM=1 SCHOOL={hold,latest,bandit} CELL=gate SEED=1` (units reset before every tick, same training, 2000 steps) → `results/mem_<school>_gate_1_nomem.json`. Right answers at 1, 2, 4, 8 times the 1 s silence (it never earned a longer one): hold 51 / 49 / 52 / 52%; latest 50 / 49 / 49 / 50%; bandit 51 / 50 / 49 / 49%, every one of the 8 choices at 49.5%. So the 50% ceiling is real and the 27 perfect runs are memory, not a leak in the lesson. (One control per school, one seed; the result is at chance to within 2 points with 2000 test episodes each.) The latest and bandit controls ran with the new 9-input sockets; that does not matter for a lobe that cannot hold anything.

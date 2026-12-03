@@ -1,0 +1,94 @@
+{
+ "config": {
+  "school": "hold",
+  "cell": "gate",
+  "seed": 1,
+  "n": 24,
+  "steps": 2000,
+  "noise": 0.1,
+  "nparams": 2426,
+  "device": "cuda"
+ },
+ "history": [
+  {
+   "step": 0,
+   "silence_s": 1.0,
+   "right": 0.4453125
+  },
+  {
+   "step": 250,
+   "silence_s": 1.0,
+   "right": 0.4765625
+  },
+  {
+   "step": 500,
+   "silence_s": 1.0,
+   "right": 0.5234375
+  },
+  {
+   "step": 750,
+   "silence_s": 1.0,
+   "right": 0.5
+  },
+  {
+   "step": 1000,
+   "silence_s": 1.0,
+   "right": 0.5625
+  },
+  {
+   "step": 1250,
+   "silence_s": 1.0,
+   "right": 0.515625
+  },
+  {
+   "step": 1500,
+   "silence_s": 1.0,
+   "right": 0.5078125
+  },
+  {
+   "step": 1750,
+   "silence_s": 1.0,
+   "right": 0.4921875
+  },
+  {
+   "step": 2000,
+   "silence_s": 1.0,
+   "right": 0.4765625
+  }
+ ],
+ "test": {
+  "longest_trained_s": 1.0,
+  "right_at_1x": 0.5145,
+  "right_at_2x": 0.4915,
+  "right_at_4x": 0.518,
+  "right_at_8x": 0.516,
+  "units_that_tell_the_sides_apart_at_the_end": 0,
+  "unit_separation": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "seconds": 112
+}
