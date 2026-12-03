@@ -1982,3 +1982,10 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - Commands changed per second: in every skill test since the 23:10 entry (`dcmd`).
 - Still to do: the command-change cost in the dot model; warm brain 1 fine-tuned on leg set 2 scoring 4.9 on leg set 1; a refractory mate (20 s) in `creature.py`; switches per minute for the arbiters; `creature.py` on `legs_spin` with a pivot reflex against `legg`; the explicit memory slot for the map lobe (now second in line behind the memory schools, which attack the same problem without a designed slot, as the owner asked).
 **Running:** arbiter v2 ×3 (generation 50 of 80), memory schools (21 runs to go).
+
+## 2026-12-03 09:26: more animations for the owner
+
+**New file** `walk/show_anim.py` (three clips; usage in its docstring).
+- `walk/results/show_thump_b3_legs1_s7.gif`: `feel_thump` brain 3 on leg set 1, 12 s, world 7: gains 24.6 m towards the thumper. Rings are the thumps; foot colour is the lag organ's reading (blue = felt it first, red = last, grey = in the air). World picked as the middle of 8 looked at (gains 14.2–31.1 m in 12 s, all 8 positive).
+- `walk/results/show_face_and_go_2_s3.gif`: `face_and_go` lobe 2: goal directly behind, faced in 1.1 s, 18.8 m gained in 5.2 s.
+- `walk/results/show_legs_spin_1.gif`: `legs_spin` run 1 with fixed drives: spin left, spin right, walk, reverse (2.2 s each).
