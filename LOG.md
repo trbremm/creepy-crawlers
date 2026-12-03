@@ -1811,3 +1811,31 @@ Seconds fully cold per day: switch 11.7 / 11.7 / 13.0; without warm 15.9 / 17.4 
 Touching 9 / 8 / 8% with the whisker, 14 / 12 / 11% with it switched off; gain 18.9 / 16.8 / 23.1 m with, 21.6 / 19.8 / 24.1 m without (frozen-feeler control at PEN=10: 11%, 23.8–24.1 m). So with twice the penalty and twice the training the leg-level whisker is used a little, 3–5 points in 3 of 3, and two of the three rules lost 5–7 m of gain on the way. The brain on the dot reached 1–3% touching at 20–24 m. That closes the leg-level sense line: 4 attempts (foot feeler, threat sense, whisker, whisker with doubled penalty), best case a few points.
 
 **Running:** spin baseline ×3 (free body, no goal), map lobe long wall ×3 (generation 70 of 150: 2.6 / 0.9 / 0.4 trips on 12 worlds), creature v2, then vib easy ×3 and the fine-tunes on legs.
+
+## 2026-12-03 01:06: combined creature, second comparison (seek paired with each skill); learned arbiter started
+
+**Run:** `V=2 N=30 python creature.py` → `walk/results/creature_v2.json` (three creatures, 30 worlds × 60 s, dot).
+
+| condition | points 1/2/3 | food | caches | mates | s fully cold | caught | touching |
+|---|---|---|---|---|---|---|---|
+| seek alone (from v1) | 13.4 / 13.6 / 11.2 | 13.2 / 12.7 / 11.1 | 0.1–0.3 | 0.1–0.2 | 10–14 | 47 / 40 / 47% | 20 / 23 / 23% |
+| seek + flee | 13.1 / 11.9 / 10.4 | 13.1 / 11.4 / 10.7 | | | | **3 / 13 / 13%** | 22–24% |
+| seek + avoid | 11.4 / 13.8 / 11.5 | 10.7 / 13.2 / 10.5 | | | | 60 / 47 / 53% | **1 / 0 / 1%** |
+| seek + flee + avoid | 11.6 / 12.9 / 12.1 | 11.2 / 12.8 / 11.2 | | | | 13 / 17 / 7% | 4 / 2 / 2% |
+| seek + trail | **16.9 / 14.4 / 12.2** | 11.9 / 11.0 / 9.0 | **1.17 / 0.87 / 0.73** | | | 33–50% | 20–25% |
+| seek + listen | 10.9 / 9.2 / 10.6 | 4.1 / 3.1 / 3.9 | | **2.3 / 2.0 / 2.2** | | 37–60% | 19–23% |
+| seek + warm | 11.5 / 10.4 / 8.8 | 10.3 / 8.9 / 7.7 | | | **7.2 / 5.9 / 7.6** | 27–47% | 12–14% |
+| all six, warm rule at cold > 0.4 | 9.6 / 8.2 / 8.8 | 2.4–2.8 | | | 10.6 / 10.0 / 12.3 | 0–7% | 2% |
+| all six, warm rule at cold > 0.8 | 10.9 / 9.4 / 8.8 | 3.0–3.4 | | | 12.4 / 12.8 / 17.3 | 0–13% | 2–3% |
+| all six, warm rule at 0.6 (v1) | 9.8 / 9.5 / 8.8 | 2.7–3.0 | 0.6–0.9 | 1.2–1.4 | 11.7–13.0 | 7–10% | 1–2% |
+
+**Reading (the reviewer's question: does the arbiter compose, or does one skill do the work?):**
+- **Each skill adds its own thing to seek, in 3 of 3 creatures:** flee cuts catches from 40–47% to 3–13%; avoid cuts touching from 20–23% to 0–1%; trail triples to quadruples the caches; listen takes mates from 0.1–0.2 to 2.0–2.3; warm halves the time spent cold.
+- **Flee and avoid are nearly free:** seek + flee + avoid eats as much as seek alone (11.2–12.8 food against 11.1–13.2) with a third of the deaths and a tenth of the touching. On points it equals seek alone only because my points give nothing for staying alive.
+- **Listen and warm are expensive as I wired them:** listen owns the body about 60% of the time and food drops from about 12 to 3–4; warm owns it a third of the time and costs 2–3 food. That is where the six-skill creature loses its food (2.7–3.0).
+- **The earlier warm rule does not help** (cold 10.0–12.3 s at 0.4 against 11.7–13.0 at 0.6; points no better). The warm skill itself is slow from far away (it was trained for 6 s episodes, 20–30 m), so the fix is not the threshold.
+- Best on points: seek + trail (12.2–16.9), still caught 33–50% of days.
+
+**So:** the brains compose; what is weak is the hand-written chooser (how long to stay with the mate or the warmth) and a score with no price on dying.
+**New file** `walk/creature_arb.py`: a learned arbiter. Six summary numbers (predator nearness, strongest antenna, cold, strongest scent, loudest ear, hunger) → 8 tanh → one of six skills; 110 numbers; the six skill brains stay frozen. Trained and compared on a "fair" score = points − 10 if caught. Tests: against the hand switch, seek alone and seek + flee + avoid under the same score; the arbiter with the other creatures' brains; on legs. `creature.py`: `mode='learned'`, `arb=`.
+**Running:** `SEED={1,2,3} python creature_arb.py` (BRAINS=1, POP 32, K 3, 30 s days, 80 generations; an episode costs 1.6 s under load, so about 3.5 h) → `results/arbiter_<seed>.json`. With these, 12 processes are running (map lobe long ×3, spin baseline ×3, vib easy ×3).

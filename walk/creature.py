@@ -65,7 +65,8 @@ def wanted(x, hunger, cold, have, warm_at=0.6):
     w.append('seek'); return [k for k in w if k in have]
 
 
-def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, secs=60, record=False, warm_at=0.6):
+def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, secs=60, record=False, warm_at=0.6, arb=None):
+    """arb: a function (x, hunger, cold) -> skill name, used with mode='learned' (creature_arb.py)."""
     rng = np.random.default_rng(int(seed) + 51); steps = int(secs / DT); obs = co.field(rng, np.array([1e6, 1e6]), 30); pos, th, c = np.zeros(2), 0.0, 0.0
     food = np.array([spot(rng, pos, obs, 6) for _ in range(12)]); X = spot(rng, pos, obs, 20, 35); xh = rng.uniform(0, 2 * np.pi); chase = False
     mate = spot(rng, pos, obs, 20, 35); warm = spot(rng, pos, obs, 10, 30); pts = lay_trail(rng, pos, obs); phase = rng.uniform(0, 0.6)
@@ -80,8 +81,8 @@ def run(brains, seed, mode='switch', have=SK, body='dot', legs=None, n_legs=6, s
         ear = np.maximum(ear * (1 - DT / 0.4), on / (1 + np.hypot(*d) / S.EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - S.EARS)))); x[16:18] = ear
         v = float(np.exp(-np.hypot(*(warm - pos)) / 15.0)); wslow = v if wslow is None else wslow + (v - wslow) * DT; x[18:20] = v, np.clip(10 * (v - wslow), -1, 1)
         hunger = min(1.0, hunger + DT / 20); cold = min(1.0, cold + DT / 40); active = []
-        if mode in ('switch', 'blend', 'nomask'):
-            w = wanted(x, hunger, cold, have, warm_at); active = w if mode == 'blend' else w[:1]; us = []
+        if mode in ('switch', 'blend', 'nomask', 'learned'):
+            w = [arb(x, hunger, cold)] if mode == 'learned' else wanted(x, hunger, cold, have, warm_at); active = w if mode == 'blend' else w[:1]; us = []
             for k in active:
                 b, thk = brains[k]; xi = x
                 if mode != 'nomask': xi = np.zeros(S.NI); xi[MASK[k]] = x[MASK[k]]
