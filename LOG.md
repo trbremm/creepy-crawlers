@@ -2101,6 +2101,128 @@ My answer to the owner, for the record:
 - Hand check that the set-up behaves as the classic picture says (one excitatory path from own eye to the drive, 20 worlds): seek crossed +14.9 m, uncrossed −11.3 m (it turns away from the target).
 - **Running:** 2 tasks × 2 signs × 2 wirings × 3 seeds = 24 runs, 100 generations, POP 64, K 4, six at a time → `results/cross_<task>_<wire>_<sign>_<seed>.json`. Tests: dot 100 worlds, straight walker, leg set 1 (30 worlds).
 - Also running: two-hemisphere navigating brains ×3 (`HEMI=1`).
+
+## 2026-12-03 15:33: owner: "does it need a connection volume? like the brain stem or something"; commissure variant queued, hub proposed
+
+My answer to the owner: two different structures are meant, and we need both, in different senses.
+1. **A link between the two halves (commissure).** In `crosswire.py` the halves only meet where their drives are subtracted. For one task at a time that is enough; it is not enough for a decision between the sides (a wall dead ahead, two targets), where the halves should compete. **Code change** (`crosswire.py`): `COMM=1`: each half's 4 units also hear the other half's units from the step before (16 connections, the same on both sides, free in sign). Default behaviour unchanged (hand check reproduces 14.9 m). **Queued** behind the 24 wiring runs: the excite-only cases with a commissure, 12 runs → `cross_<task>_<wire>_pos_<seed>_comm.json`. Not yet built: a test world that needs it (head-on walls or two equal targets).
+2. **A midline hub between the lobes and the legs ("brain stem").** We already have one, hand-made and in pieces: the chooser, the attention mask, the pivot reflex in the browser toy, and the plumbing that wires the memory lobe into the wall world (when to ask, what counts as quick). Proposed, not started: make these one learned volume. Inputs: every skill brain's command, the drives (hunger, cold, fear), the memory lobe's answer. Outputs: left and right leg drives for `legs_spin`, and the attention (which sense is passed on). Train it as arbiter v2 was trained (copy the hand-made version first, then improve), and build it as a ring so that lesions can show which stretch serves which job.
+
+## 2026-12-03 17:15: two-hemisphere navigating brains (3 seeds): better on legs, no handedness, but they stall at a wall met head-on
+
+**Runs:** `HEMI=1 SEED={1,2,3} python brain.py` → `results/brain_<seed>_hemi.json` (same budget and tests as the originals: 160 fields, 6 s).
+
+| | two halves, brains 1/2/3 | originals 1/2/3 |
+|---|---|---|
+| dot: gain / touching / stuck | 22.4, 22.1, 21.8 m / 3.1, 3.2, 4.1% / 5.6, 6.9, 6.9% | 23.5, 24.3, 20.4 m / 2.1, 2.1, 1.0% / 0.6, 1.9, 0% |
+| dot, 60 obstacles: gain / stuck | 22.0, 21.7, 21.2 m / 11–13% | 19.6, 21.8, 14.6 m / 0–6% |
+| on legs (leg sets 1–3): gain | 23.1–24.4 m in all 9 pairs | 16.7–23.2 m |
+| on legs: touching / stuck | 2.0–3.9% / 3.1–4.4% | 0.6–3.2% / 0–2.5% |
+
+Wall test with a side given ("shift the target 70° to side S while the wall is felt", 16 long-wall worlds, 40 s, no mirror trick): the two-halves brains make a trip in 1 of 6 and 1 of 10, 1 of 6 and 1 of 10, 1 of 6 and 0 of 10 worlds (short end left / right), pressing on the wall 82–90% of the time. The originals went round on their one side every time and never on the other.
+
+**Reading:**
+- **Good:** the three symmetric brains are alike (the originals differ a lot from each other), they are faster on legs in all 9 pairs (23–24 m against 17–23 m), and they have no preferred side.
+- **Bad, and it is the thing I flagged when building them:** a mirror-symmetric brain with no state cannot choose. Stuck episodes rise from 0–2% to 6–7% (11–13% in dense fields), and at a long wall met head-on it presses against it on both sides and gets nowhere. The one-sided originals at least got round on their side. So symmetry alone trades "works on one side" for "fair to both sides and stalls when both look the same".
+- This is the owner's "symmetry / asymmetry" in one result: the symmetric layout needs something that breaks ties and then sticks to its choice. Candidates: a link between the halves so they compete (queued below), or a memory lobe saying which side (the transplant plumbing already does that for the wall world).
+
+**Code change** (`walk/crosswire.py`): `TASK=wall`: the pocket wall met head-on, target 30 m away, short end random, 12 s; reports the share of worlds where the target is reached, per side. A hand-made crossed seeker reaches it in 0 of 10 worlds (touching 43%).
+**Queued** (after the commissure runs): `TASK=wall WIRE=cross SIGN=free GENS=150`, with `COMM=0` and `COMM=1`, 3 seeds each → `cross_wall_cross_free_<seed>[_comm].json`. The link carries the other half's state from the step before, so the two halves can settle on one side and stay there. Prediction: without the link, stalls as above; with it, round the wall on either side.
+
+## 2026-12-03 17:45: crossed-wiring experiment: the prediction holds in every cell (24 runs)
+
+**Runs:** `TASK={seek,avoid} WIRE={cross,same} SIGN={pos,free} SEED={1,2,3} python crosswire.py` (100 generations) → `results/cross_<task>_<wire>_<sign>_<seed>.json`. Dot 100 worlds; leg set 1, 30 worlds.
+
+| task | connections | wiring | dot score, seeds 1/2/3 | touching | on legs |
+|---|---|---|---|---|---|
+| seek (m gained; straight walker −8.9) | excite only | crossed | **22.7 / 23.1 / 22.3** | | 18.0 / 19.9 / 18.4 |
+| | excite only | uncrossed | −8.9 / −8.9 / −8.9 | | −12.8 ×3 |
+| | free | crossed | 22.5 / 23.1 / 21.3 | | 17.8 / 20.0 / 16.3 |
+| | free | uncrossed | 21.4 / 22.8 / 21.7 | | 16.1 / 18.6 / 15.9 |
+| avoid (m from start − touching; straight walker 20.6, touching 17%) | excite only | crossed | 20.6 / 20.7 / 20.6 | 17% | 16.5 / 16.3 / 16.4 |
+| | excite only | uncrossed | **24.6 / 24.7 / 24.7** | 6–7% | 22.0 / 20.5 / 23.5 |
+| | free | crossed | 25.5 / 26.5 / 27.1 | 5–6% | 23.6 / 24.1 / 25.0 |
+| | free | uncrossed | 26.1 / 28.1 / 27.8 | 4–6% | 23.0 / 25.8 / 26.9 |
+
+- **The prediction written before the runs holds in all 8 cells, 3 of 3 seeds each.** With excite-only connections, crossed wiring learns to seek and uncrossed cannot (it ends as a straight walker, exactly −8.9); uncrossed wiring learns to avoid and crossed cannot (exactly the straight walker's 20.6). With connections free in sign, both wirings learn both tasks.
+- The excite-only brains that fail do not half-learn: all six fall back to doing nothing. With these constraints the wrong wiring cannot express the task at all.
+- Excite-only avoid (24.6–24.7) is a little below free avoid (25.5–28.1): an inhibiting connection is worth something even on the right wiring.
+- So crossing is not needed if connections can inhibit; if long pathways can only excite, a creature that both approaches and avoids needs both crossed and uncrossed pathways. For our brains (free signs) the practical conclusion is: no need to build crossing in.
+- Running now: the same excite-only cases with a commissure (12 runs), then the head-on wall with and without the commissure.
+
+## 2026-12-03 18:47: a link between the halves (commissure) helps a lot on the right wiring (6 of 6) and sometimes rescues the wrong one (1 of 6)
+
+**Runs:** `COMM=1 SIGN=pos`, 2 tasks × 2 wirings × 3 seeds → `results/cross_<task>_<wire>_pos_<seed>_comm.json` (excite-only pathways from senses to drive; the 16 link connections between the halves are free in sign and carry the other half's state from the step before).
+
+| | with the link, seeds 1/2/3 | without (same seeds) | on legs with the link |
+|---|---|---|---|
+| seek, crossed | **27.9 / 27.9 / 28.0** | 22.7 / 23.1 / 22.3 | 25.0 / 25.1 / 25.1 |
+| seek, uncrossed (the wrong wiring) | −8.9 / **27.7** / −8.9 | −8.9 ×3 | −12.8 / 24.0 / −12.8 |
+| avoid, uncrossed | **28.1 / 26.4 / 28.7**, touching 3 / 3 / 1% | 24.6 / 24.7 / 24.7, touching 6–7% | 25.9 / 24.9 / 27.9 |
+| avoid, crossed (the wrong wiring) | 20.6 ×3 | 20.6 ×3 | 16.5 ×3 |
+
+- **On the right wiring the link is worth a lot, 6 of 6:** seek 22–23 → 27.9 m (and 25 m on legs, against 18–20 without the link and 24–26 for the skill school's seek); avoid 24.7 → 26.4–28.7 with touching down from 6–7% to 1–3%. These are the best seek and avoid scores so far, from 45 numbers.
+- **It can rescue the wrong wiring, but rarely:** seek with uncrossed wiring is learned in 1 of 3 (27.7; the signal has to cross through the link instead); avoid with crossed wiring in 0 of 3.
+- Why it helps, my reading (not yet tested by ablation): the link is the only place where one side can inhibit the other, so it turns two separate "more of this → more drive" halves into a comparison between the sides; it also gives one step of memory. To separate the two: a link with no delay, and a link restricted to inhibition. Not run.
+- For the owner's question "does it need a connection?": for one task on the right wiring, no; but it is clearly better with one.
+**Running:** the head-on wall with and without the link (6 runs).
+
+## 2026-12-03 23:33: head-on wall: the link between the halves lets a symmetric brain get round (3 of 3 better, both sides), but only 30–43% of worlds; REVIEW 16:05 noted
+
+**Runs:** `TASK=wall WIRE=cross SIGN=free GENS=150 SEED={1,2,3}`, `COMM=0` and `COMM=1` → `results/cross_wall_cross_free_<seed>[_comm].json`. Mirror-symmetric two-half brains (shared numbers), a pocket wall met head-on, target 30 m away, short end random, 12 s. Dot 100 worlds; leg set 1, 30 worlds.
+
+| | reached the target (short end left / right) | score (straight walker −56.7) | touching | on legs: reached |
+|---|---|---|---|---|
+| no link, seeds 1/2/3 | 17% (15/19), 29% (26/32), 0% | 1.9 / 2.4 / −2.7 | 6–12% | 0 / 7 / 0% |
+| **with link**, seeds 1/2/3 | **38% (40/36), 43% (45/42), 30% (34/26)** | **17.1 / 16.9 / 15.3** | 0–1% | 33 / 37 / 20% |
+
+- **The prediction holds in direction, 3 of 3:** with the link the symmetric brain gets round on both sides about equally (left and right within 4–8 points of each other), stops pressing on the wall (touching 0–1% against 6–12%), and scores 15–17 against −3 to 2. Without it, one seed never gets round at all.
+- **But only in 30–43% of worlds.** The rest end somewhere in or near the pocket after 12 s. So the link breaks the tie (no side preference, no stalling against the wall), but the brain does not reliably commit to one side long enough to clear an 8–18 m wall end. A memory of a few seconds, or the memory lobe from the school, is the natural next piece; the link only carries one step.
+- It carries to legs: 20–37% reached, touching 0–1%.
+
+### REVIEW 16:05, noted
+- One-sided navigators: the map-lobe entries (2026-12-02 15:00, 2026-12-03 04:52) should be read with the 2026-12-03 14:00 entry: brain 3 could only go round on the left, so those six runs were not a fair test of evolved memory. There is no separate findings file in this folder (the project write-ups are kept by the reviewer); this line is the note.
+- Way home: before calling it, one variant with 2× units or no noise, and longer training walks. Queued below.
+- Lesions: draw the traces and compare the essential stretch with where the inputs land (largest input weights). To do.
+- New lines (arm and fingers, facial expressions): not started; waiting for the owner.
+
+**Queued now:** way home with 48 units, and with noise 0 (gated, 3 seeds each).
+
+## 2026-12-03 23:41: owner: "The hub"; a learned midline hub between the skill brains and the body, built and started
+
+**New file** `walk/hub.py`. One learned volume replaces three hand-made pieces of `creature.py`: the chooser, the attention mask and the stickiness of a choice.
+- Every skill brain runs every step on its own senses only (so attention is built into the layout); the hub sees 6 summary senses (predator nearness, strongest antenna, cold, strongest scent, loudest ear, hunger) and all six skill commands, and gives the one turn command for the body.
+- Shape: a ring of 24 units, each wired to itself and 2 neighbours each side by one shared 5-weight rule, with a learned leak (the `ring` cell of the memory schools, which held facts for 80 s). 343 numbers.
+- Training as for arbiter v2: (1) copy the hand switch by gradient descent on 24 recorded days of 30 s (what the switch sent to the body); (2) evolution (ES, POP 32, K 3 days of 30 s, 80 generations, σ 0.05) on the alive score.
+- **World change, from the reviewer (against mate farming):** `REFRACT=20` in `creature.py`: after a visit the mate moves away and is silent, and cannot be visited, for 20 s. Off by default; on for all hub runs and their comparisons.
+- **Code change** (`creature.py`): `mode='hub'` (all six skills run, the hub decides; "use" now counts whose command the hub's output was closest to) and `REFRACT`.
+- Smoke test (6 worlds, so rough): after 300 copying steps the hub scores 10.6 (no deaths) against the hand switch's 9.9 (1 death in 6) on the same worlds; it already blends more trail and food than the switch did. 2.4 s per 60 s day.
+- Tests at the end: hub; hub after copying only; hand switch; the learned chooser `arbiter_3_v2`; seek + flee + avoid; the hub with the other creatures' brains; on three leg sets; and a lesion map (6 neighbouring units silenced at each of the 24 positions: score and who loses the body).
+- **Running:** `REFRACT=20 SEED={1,2,3} python hub.py` → `results/hub_<seed>.json`. Also running: way home with 48 units and with no noise.
+- Not in this first version, on purpose: the legs that spin (the hub gives a turn command, so it drives `legg`), the memory lobe, and the drives as outputs. If the ring hub works, the second version takes `legs_spin` (two drive outputs) and the memory lobe's answer as an input.
+
+## 2026-12-03 23:42: owner: "Are we considering the bandwidth sharing of real spines? Up and down modes" Answered; experiment proposed, not started
+
+My answer, for the record:
+- **Partly, by accident, and only downward.** Brain → legs is already a narrow channel: one number (turn) or two (left and right drive), while the legs keep their own rhythm locally, like a spinal pattern generator. Upward almost nothing goes: the brains get their senses directly from the world, not through the body; only the floor-vibration brain hears from the feet, over 13 wide-open lines.
+- **Biology, as far as I know it:** nerve fibres carry one way, so the cord does not share wires between up and down; it has separate ascending and descending tracts, and the descending command is small next to the brain (insects: a few hundred descending neurons). The "modes" are real but are gating: during movement, sensory signals coming up are damped (presynaptic inhibition), and the brain cancels its own expected input (corollary discharge; a chirping cricket deafens itself to its own chirp). So the limit is real, and what is shared is the capacity to attend, switched by state.
+- **Proposed experiment** (fits the vibration line): a spine of k channels between the hub and the legs. Down: the drives. Up: the six foot signals, summarised by the spine itself. Variants: fixed split (k_up, k_down); and shared gating (a learned gate per channel deciding up or down, driven by the hub's state). Task: find a thumper while walking, where own footsteps are loud. Question: with few channels, does the creature learn to stop and listen (walking and hearing in turns), which is the "freeze to listen" behaviour that never appeared in the reviewer's JS runs? Needs the stop command (the `legr` rule has it) and a learned summary of the feet (the hand-built lag organ is the ceiling to beat).
+
+## 2026-12-03 23:46: owner: "Queue that to start after the hub finishes"; spine experiment built and queued
+
+**New file** `walk/spine.py` (design in its docstring). Find a thumper felt only through the feet, 12 s; own footfalls are loud (1.0) and NOT cancelled; standing still, all feet are down and silent. Body: the dot with six imagined feet; two down numbers (turn, drive); stepping rate and speed scale with drive.
+- Up: a spine encoder at the legs turns 6 foot signals (+ 6 ground flags) into 2 numbers. `ENC=hand`: the lag organ fed with the raw signals, reduced to left-minus-right and front-minus-back lag. `ENC=learned`: a small recurrent net at the legs (8 units), trained with the brain.
+- `SPINE=wide` (2 down + 2 up, ceiling), `deaf` (2 down, nothing up, floor), `fixed` (2 lines split: 1 down = turn with drive fixed at 1, 1 up), `shared` (2 lines the brain switches between MOVE: turn and drive go down, nothing comes up; and LISTEN: the 2 summary numbers come up, the legs keep their last command).
+- **Check that the world is built right** (hand encoder, 40 worlds): the left-minus-right lag against the sine of the thumper's bearing correlates **−1.00 when standing and 0.01 when walking**. So hearing is perfect standing and useless walking, by construction; the experiment asks whether the creature finds that out.
+- Smoke test (untrained, 10 worlds): straight walker −37.9 m; random brains −4 to −35 m. 0.13 s per 12 s episode.
+- **Queued** (starts when the three hub runs are done): 4 spines × 2 encoders × 3 seeds = 24 runs, 150 generations, POP 48, K 3, front-first schedule, six at a time → `results/spine_<spine>_<enc>_<seed>.json`. Tests: 100 worlds; up lines silenced; own steps silent; share of time in LISTEN mode and how often it is standing then.
+- **Prediction, written before the runs:** with the hand encoder, wide > shared > fixed ≈ deaf, and the shared creatures listen mostly while standing (stop-and-listen in turns). The fixed spine always walks, so it can never hear cleanly and should do no better than deaf. With the learned encoder, possibly all fail at the reading stage, as the brain without the lag organ did.
+
+## 2026-12-04 00:05: owner: "Do we have background noise?" No; answered, proposal noted
+
+Checked in the code (`skills.py`, `vib.py`, `spine.py`, `forage.py`, `brain.py`, `creature.py`): **no sense has background noise.** Eyes, antennae, ears, scent, warmth, gravity and the foot signals are all exact functions of the geometry. The only randomness is in the world layouts, the predator's wandering and the trail's shape; the only "noise" on a sense is the creature's own footsteps (`vib.py`, `spine.py`); and the memory schools add noise to the lobe's units in training (internal, not sensory).
+Consequences: the skill brains may rely on exact values (a reason some skills could break on a noisier body or world); the spine world's "standing = perfect hearing" (correlation −1.00) means one thump is enough, so there is no reason to listen longer than one beat.
+Proposal (not started): a `BGN` option per sense, off by default: (a) random thump-like pulses on each foot (from other animals, rain), (b) jitter on every sense, (c) distant decoys (a second, fainter thumper or chirper). For the spine experiment this makes listening for several thumps (integrating) pay, so the length of the pauses becomes something to learn. For the skill school, a test of every trained brain under noise is cheap (no training) and shows which ones are brittle.
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2502,3 +2624,11 @@ and the two-hemisphere (mirror-symmetric) brain option in `brain.py`. No code co
 
 **Update, 2026-12-03 ~14:35 UTC: `main` merged again (up to 0775fcb).** Brings the crossed-wiring question and the
 crossed-wiring experiment (`crosswire.py`, started). No code conflicts; this log was the only conflict.
+
+**Update, 2026-12-04: `main` merged again (up to b790183).** Brings the crossed-wiring results, the commissure (link
+between the halves), the two-hemisphere wall test, the learned hub (`hub.py`) and the spine experiment (`spine.py`).
+No code conflicts; this log was the only conflict.
+- Bearing on the foot volume: `spine.py`'s up channel has an `ENC=learned` encoder (an 8-unit recurrent net at the legs)
+  and a hand encoder (the lag organ). The shared foot cell (`KIND=footvol` in `vib.py`) is a natural third encoder: one
+  cell per foot, weighted by foot position, pooled into the 2 up numbers. It found the thumper in 2 of 3 with the lag
+  organ and held up better on 12 legs. Not added to `spine.py` yet.
