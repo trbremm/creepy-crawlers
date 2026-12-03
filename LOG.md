@@ -2247,3 +2247,17 @@ seek 26.2 / 25.6 / 24.3 / 20.0 (−15.5); listen 21.6 / 15.6 / 6.3 / −4.5 (−
 
 **Queued** (after the link ablations): all ten skill brains fine-tuned with the noise schedule from their trained versions, 60 generations, 3 seeds each, three at a time (30 runs) → `results/skill_<skill>_<seed>_noisy.json`. Question: does training across noise levels make them resilient at L = 4–8 without losing their clean score?
 Not yet noisy: `vib.py`, `forage.py`, `creature.py` (the creature can use the noisy skill brains once they exist).
+
+## 2026-12-04 00:46: owner: "I think actual nervous systems are fairly robust against noise. I was thinking more of environment noise." Sensor noise replaced by a busier world, before any training ran
+
+The sensor-noise version of the previous entry never trained (its queue was stopped before starting). **Code changes:**
+- `walk/skills.py`: the senses stay exact; the world gets busier at level L, and everything reaches the creature through the same sense physics: wind gusts that push the body (up to 0.3 L m/s, new every 2 s); round(2 L) wandering look-alikes that catch the target and danger eyes at 0.6 of the real thing's brightness; round(4 L) blowing leaves the antennae feel but the body walks through; round(L) other chirpers with their own rhythms plus wind clicks from random directions; round(3 L) odour patches; round(2 L) drifting warm and cool puffs; round(6 L) small bumps on the ground that tilt the gravity sense and the slide. The sensor-noise function is kept (`sensor_noise`) but not used. Schedule: each training episode draws L from U(0, Lmax), Lmax rising 0 → 3 over the first 60% of generations; tests at L = 0, 1, 2, 4 (4 never trained) and leg set 1 at L = 2.
+- `walk/spine.py`: rain instead of foot pulses: drops land at random places within 20 m (1.5 L per second, size 0.3–1), each sending its own ring through the ground; the decoy thumper stays.
+
+**Existing skill brains in the busy world** (seed 1 of each, not trained for it, 30 worlds; `results/skill_envnoise_zeroshot.json`), score at L = 0 / 1 / 2 / 4:
+listen 21.6 / 10.0 / 1.6 / −0.4; orbit 16.5 / 8.3 / 5.5 / 1.7; warm 11.7 / 7.7 / 3.4 / 2.6; seek 26.2 / 23.2 / 20.1 / 20.4; flee 11.4 / 10.6 / 10.3 / 9.2 (straight walker 10.4–10.5: the advantage is gone); climb 10.3 / 9.3 / 8.1 / 8.1; contour 7.7 / 6.9 / 6.2 / 6.0; hug 6.1 / 5.7 / 4.5 / 4.0; avoid 27.4 / 26.2 / 25.4 / 25.7; trail 24.9 / 24.5 / 24.5 / 23.1. The straight walker barely changes (wind only).
+- Other chirpers ruin listening (−20 m by L = 2), drafts ruin warmth, look-alikes hurt seek and orbit, and the flee brain's small edge disappears. Avoid, trail, hug, climb and contour cope. So the brains are robust to some clutter and not to the kind that imitates their own signal, which is what one would expect.
+
+**Rain in the spine world** (hand lag organ, standing, 30 worlds): correlation of one reading with the thumper's direction −1.00 / −0.27 / −0.13 / −0.08 at L = 0 / 1 / 2 / 3; averaged over 2 s −1.00 / −0.65 / −0.46 / −0.19. Listening longer pays up to about L = 2.
+
+**Queued** (after the link ablations): the ten skill brains fine-tuned in the busy world with the changing-level schedule, 60 generations, 3 seeds each, three skills at a time, the most affected first (listen, orbit, warm) → `results/skill_<skill>_<seed>_noisy.json`. The spine runs (after the hub) now train with rain.

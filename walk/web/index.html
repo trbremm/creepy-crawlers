@@ -35,7 +35,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <body>
 <div class="wrap">
   <h1>Ink critters toy</h1>
-  <p class="mute">Little creatures that taught themselves to walk, and a handful of skills they learned one at a time. Pick a critter, shape its body, choose what it knows, then watch it get through a day.</p>
+  <p class="mute">Little creatures that taught themselves to walk, and a handful of skills they learned one at a time. Pick a critter, shape its body, then watch its brain get it through a day.</p>
   <h2 class="step">1 · Type</h2>
   <div class="row" role="group" aria-label="Type of critter">
     <button data-t="insect" aria-pressed="true">Insect</button><button data-t="ant">Ant</button><button data-t="spider">Spider</button><button data-t="centi">Centipede</button><button data-t="milli">Millipede</button><button data-t="cater">Caterpillar</button><button data-t="odd">Your own bug</button><button data-t="snake">Snake</button><button data-t="worm">Worm</button>
@@ -52,29 +52,15 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
     <div class="row" role="group" aria-label="Leg spacing" style="margin-top:8px"><span class="small mute lab">Spacing</span>
       <button data-gap="0.5">Crowded</button><button data-gap="1" aria-pressed="true">Normal</button><button data-gap="1.6">Wide</button>
     </div>
-    <div class="row" role="group" aria-label="Walking rule" style="margin-top:8px"><span class="small mute lab">Walking rule</span>
-      <button data-rule="hunt">Hunter's</button><button data-rule="prey">Scaredy's (trained with a spider on its tail)</button><button data-rule="pivot" aria-pressed="true">Pivoter's (can spin on the spot)</button>
-    </div>
   </div>
   <div id="chainBody" class="panel" hidden>
     <label class="sl" id="sizeL"><span id="sizeName">Segments</span><input id="size" type="range" min="4" max="40" step="1" value="12"><span id="sizeV">12</span></label>
   </div>
-  <h2 class="step">3 · Skills</h2>
-  <div class="row" role="group" aria-label="Skills">
-    <button data-s="seek" aria-pressed="true">Finds food</button><button data-s="avoid" aria-pressed="true">Dodges obstacles</button><button data-s="flee" aria-pressed="true">Runs from the spider</button><button data-s="warm" aria-pressed="true">Seeks warmth</button><button data-s="trail" aria-pressed="true">Follows scent trails</button><button data-s="listen" aria-pressed="true">Listens for a mate</button><button data-s="feel" aria-pressed="true">Feels the mate drumming</button><button data-s="mem" aria-pressed="true">Remembers the way round the wall</button>
-    <button id="dream" aria-pressed="false">Learns while walking</button>
-  </div>
-  <div class="row" role="group" aria-label="Who chooses the skill" style="margin-top:8px"><span class="small mute lab">Who picks the skill</span>
-    <button data-ch="hand" aria-pressed="true">A hand-written rule</button><button data-ch="learned">A learned chooser</button>
-  </div>
-  <div class="row" role="group" aria-label="Food and dodging brains" style="margin-top:8px"><span class="small mute lab">Food and dodging brains</span>
-    <button data-hv="1" aria-pressed="true">Two mirror halves, linked</button><button data-hv="0">One piece</button>
-  </div>
-  <p class="small mute" style="margin:6px 0 10px">Each skill is a separate 152-number brain the laptop trained alone, in its own little world. Something has to decide which one steers. The hand-written rule: spider close → run; something in front → dodge; cold → warmth; scent → follow it; fed and hearing a chirp → go to the mate; otherwise → food. The learned chooser is a 110-number net the laptop evolved for this (it sees six numbers: spider, nearest obstacle, cold, scent, loudness, hunger). It found its own priorities: mostly the mate and scent trails, little food, and it never drops its guard for the spider.</p>
+  <h2 class="step">3 · Its brain</h2>
+  <p class="small" style="margin:0 0 10px">One brain, put together from parts the laptop trained separately, each in its own little world: finding food and dodging (each two mirror halves joined by a link), running from the spider, seeking warmth, following scent trails, hearing the mate chirp, feeling it drum through the feet, and a memory that learns which way round the wall is shorter. A simple rule decides which part steers: spider close → run; something in front → dodge; cold → warmth (round the wall the remembered way); scent → follow it; fed → go to the mate by ear or by feel; otherwise → food. Bugs walk with the Pivoter's leg rule, which can spin on the spot. All the while it practises in its head, on imagined copies of its own body: walking, and in turn each skill in that skill\'s own little practice world. It keeps a change only if it does better on fresh practice runs. Everything it senses is a little noisy, as real senses are.</p>
   <canvas id="tank" width="800" height="500" aria-label="Ink drawing of the critter; tap the ground to drop a moth or a stone, tap a foot to pull off that leg"></canvas>
   <p id="now" class="small" style="margin:-4px 0 6px"></p>
   <p class="small mute" style="margin:0 0 10px">Tap the ground to drop a moth. Tap a foot to pull off a leg (tap again to put it back).</p>
-  <p id="abil" class="small" style="margin:0 0 10px"></p>
   <div class="row">
     <label class="sl">Speed<input id="spd" type="range" min="0.1" max="2" step="0.1" value="1"><span id="spdV">1×</span></label>
   </div>
@@ -505,9 +491,9 @@ const CRE = {
 };
 const PRESETS = { insect: [0, 3, 0], spider: [4, 0], ant: [0, 0, 3, 0, 0], centi: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], milli: [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0], cater: [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1], odd: [2, 0, 1, 0, 3, 0, 1] };
 let bugSpec = PRESETS.insect.slice(), bugOpts = { len: 'even', gap: 1 };
-let curType = 'insect', ruleSel = 'pivot';
+let curType = 'insect', ruleSel = 'pivot';   // fixed: the integrated brain
 let cur = 'explore', env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [], burst = [], frame = 0;
-let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn = true, antOn = true, bend = true, tapStone = false, useSized = true, dreaming = false;
+let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn = true, antOn = true, bend = true, tapStone = false, useSized = true, dreaming = true;   // live learning: always on
 // ---------- skills: the laptop's creature.py, ported. Six skill brains (seed 1; seek and listen from the front-first `_cur` runs; trail and warm fine-tuned on real legs) ----------
 const SKB = { seek: R.c_seek, avoid: R.c_avoid, flee: R.c_flee, warm: R.c_warm, trail: R.c_trail, listen: R.c_listen };
 const MASK = { seek: [0, 3], flee: [3, 6], avoid: [6, 11], trail: [11, 13], listen: [16, 18], warm: [18, 20] };
@@ -555,7 +541,7 @@ let vib = { h: new Array(VH).fill(0), lag: new Array(6).fill(0.5), t0: null, hit
 function ringAt(S, q, t) { const d = Math.hypot(q[0] - S[0], q[1] - S[1]), k = Math.floor((t - d / 15 - vib.ph) / 0.5); return (t - d / 15 - vib.ph - k * 0.5) < 0.02 ? 1 / (1 + d / 5) : 0; }
 function vibStep() {
   if (CRE[cur].kind === 'chain' || !mate) { vib.u = 0; return; }
-  const t = steps * 0.02, ft = env.feet().map(footW), g = env.grip().map(v => v > 0.5), n = g.length, ext = ft.map((q, i) => g[i] ? ringAt(mate, q, t) : 0), hx = ext.map(v => v > 0);
+  const t = steps * 0.02, ft = env.feet().map(footW), g = env.grip().map(v => v > 0.5), n = g.length, ext = ft.map((q, i) => g[i] ? ringAt(mate, q, t) : 0), hx = ext.map((v, i) => v > 0 ? Math.random() > 0.03 : g[i] && Math.random() < 0.002);
   if (vib.t0 === null && hx.some(Boolean)) { vib.t0 = steps; vib.hits = new Array(n).fill(-1); }
   if (vib.t0 !== null) { vib.hits = vib.hits.map((h, i) => h < 0 && hx[i] ? steps - vib.t0 : h); if (steps - vib.t0 >= 12) { vib.lag = vib.hits.map(h => h >= 0 ? Math.min(h, 9) / 9 : 0.5); vib.t0 = null; vib.last = steps; } }
   let lag = vib.lag.length === n ? vib.lag : new Array(n).fill(0.5), gg = g;
@@ -718,15 +704,65 @@ function makeRoll(c, n, alive, task, info) {
 }
 
 function bodyKey() { const t = dreamTask(); return [cur, cur === 'build' ? bugSpec.join('') + bugOpts.len + bugOpts.gap : '', cur === 'both' ? CRE.both.body : '', ruleKey(CRE[cur], env.n), env.n, env.alive ? env.alive.map(a => a ? 1 : 0).join('') : '', t.steer, t.spider].join(':'); }
+// ---------- live learning for the skills: each skill practises in its own little imagined world (the laptop's skill-school worlds,
+// skills.py), on this body with its current legs and noisy senses; a change is kept only if it scores better on fresh dreams.
+// Skills take turns with each other (the walking practice keeps its own share of time).
+const SKILLS_PRACTISED = ['warm', 'trail', 'seek', 'avoid', 'flee', 'listen'], SKWORD = { warm: 'finding warmth', trail: 'following scent', seek: 'finding food', avoid: 'dodging', flee: 'escaping the spider', listen: 'finding the mate by ear' };
+let skillDreamers = {}, skillTurn = 0, skillDreamer = null, skillHist = 0;
+function rngOf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function skillWorld(k, b, seed, th0) {
+  const r = rngOf(seed * 7919 + k.length), U = (a, z) => a + (z - a) * r(), a = th0 + b, u = [Math.cos(a), Math.sin(a)], w = { k, obs: [], ear: [0, 0], wslow: null, n: 0, band: 0, dsum: 0, prog: 0, phase: U(0, 0.6) };
+  if (k === 'seek') w.T = [40 * u[0], 40 * u[1]];
+  if (k === 'flee') { const d = U(8, 14); w.X = [d * u[0], d * u[1]]; }
+  if (k === 'listen') { w.D0 = U(25, 35); w.S = [w.D0 * u[0], w.D0 * u[1]]; }
+  if (k === 'warm') { w.D0 = U(20, 30); w.Wm = [w.D0 * u[0], w.D0 * u[1]]; }
+  if (k === 'avoid') while (w.obs.length < 45) { const aa = U(0, 2 * Math.PI), d = 38 * Math.sqrt(r()), rr = U(1, 2.5); if (d > rr + 3.5) w.obs.push([d * Math.cos(aa), d * Math.sin(aa), rr]); }
+  if (k === 'trail') { let h = th0 + U(-1, 1), kk = 0, q = [0, 0]; w.pts = [q]; for (let i = 0; i < 180; i++) { kk = 0.9 * kk + (U(-1, 1) + U(-1, 1) + U(-1, 1)) * 0.035; h += kk; q = [q[0] + 0.5 * Math.cos(h), q[1] + 0.5 * Math.sin(h)]; w.pts.push(q); } }
+  return w;
+}
+function senseWorld(w, pos, th) {
+  const x = S.skillSenses(pos, th, w.T || null, w.X || null, w.obs, null);
+  if (w.pts) for (let s = 0; s < 2; s++) { const a = th + (s ? -1 : 1) * 35 * Math.PI / 180, tx = pos[0] + 2.5 * Math.cos(a), ty = pos[1] + 2.5 * Math.sin(a); let dm = Infinity; for (const q of w.pts) { const d = (q[0] - tx) ** 2 + (q[1] - ty) ** 2; if (d < dm) dm = d; } x[11 + s] = Math.exp(-dm / 8); }
+  x[16] = w.ear[0]; x[17] = w.ear[1];
+  if (w.Wm) { const v = Math.max(0, Math.exp(-Math.hypot(w.Wm[0] - pos[0], w.Wm[1] - pos[1]) / 15) + 0.001 * gauss()); w.wslow = w.wslow == null ? v : w.wslow + (v - w.wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - w.wslow))); }
+  for (let i = 0; i < 18; i++) if (NOISE[i]) x[i] = Math.max(0, Math.min(1, x[i] + NOISE[i] * gauss()));
+  return x;
+}
+function makeSkillRoll(k, c, n, alive, info, legTh) {
+  return (th, b, kk) => {
+    const e = makeBody(c, n, alive); let o = e.reset(); const cl = makeCtl(c, legTh, info); cl.reset(e); const th0 = e.th, w = skillWorld(k, b, kk, th0), st = [[0, 0, 0, 0], [0, 0, 0, 0]];
+    for (let t = 0; t < 300; t++) {
+      const x = senseWorld(w, e.pos, e.th), xi = mask(x, k), cm = k === 'seek' || k === 'avoid' ? halvesCmd(th, xi, k === 'seek' ? 'cross' : 'same', st) : S.skillAct(th, xi);
+      o = stepBody(c, e, cl, o && noisyObs(o), cm, null); w.n++;
+      if (w.obs.length) { const [p2, hit] = S.pushOut(e.pos, w.obs.filter(s => Math.abs(s[0] - e.pos[0]) < 4 && Math.abs(s[1] - e.pos[1]) < 4)); e.pos = p2; w.band += hit; }
+      if (w.S) { const d = [w.S[0] - e.pos[0], w.S[1] - e.pos[1]], on = ((w.n * 0.02 + w.phase) % 0.6) < 0.15, bb = Math.atan2(d[1], d[0]) - e.th; w.ear = [Math.PI / 2, -Math.PI / 2].map((ea, j) => Math.max(w.ear[j] * (1 - 0.02 / 0.4), on / (1 + Math.hypot(...d) / 30) * (0.3 + 0.7 * Math.max(0, Math.cos(bb - ea))))); }
+      if (w.X) { const ex = [e.pos[0] - w.X[0], e.pos[1] - w.X[1]], d = Math.hypot(...ex) || 1e-9; w.X = [w.X[0] + ex[0] / d * 4.5 * 0.02, w.X[1] + ex[1] / d * 4.5 * 0.02]; const d2 = Math.hypot(e.pos[0] - w.X[0], e.pos[1] - w.X[1]); if (d2 < 1.5) break; w.dsum += Math.min(d2, 30); }
+      if (w.pts) { for (let j = Math.min(w.prog + 11, w.pts.length - 1); j >= w.prog; j--) if (Math.hypot(w.pts[j][0] - e.pos[0], w.pts[j][1] - e.pos[1]) < 2) { w.prog = j; break; } }
+    }
+    const p = e.pos;
+    if (k === 'seek') return 40 - Math.hypot(w.T[0] - p[0], w.T[1] - p[1]);
+    if (k === 'avoid') return Math.min(Math.hypot(...p), 36) - 10 * w.band * 0.02;
+    if (k === 'flee') return w.dsum / 300;
+    if (k === 'listen') return w.D0 - Math.hypot(w.S[0] - p[0], w.S[1] - p[1]);
+    if (k === 'warm') return w.D0 - Math.hypot(w.Wm[0] - p[0], w.Wm[1] - p[1]);
+    return 0.5 * w.prog;
+  };
+}
+function nextSkillDreamer() {
+  const k = SKILLS_PRACTISED[skillTurn++ % SKILLS_PRACTISED.length], key = bodyKey() + '|' + k, c = CRE[cur];
+  if (!skillDreamers[key]) skillDreamers[key] = Object.assign(new window.Dreamer(makeSkillRoll(k, c, env.n, env.alive ? env.alive.slice() : null, ctlInfo, ctl.th.slice()), SKTH()[k], { pop: 8, sigma: 0.08 }), { skill: k });
+  skillDreamer = skillDreamers[key]; skillHist = skillDreamer.history.length;
+}
 let ctlInfo = null;
 function refreshMind() {                         // pick up what dreams learned for this body + task, and point the dreamer at it
   const c = CRE[cur], key = bodyKey(), mem = memory[key];
   ctl.th = (dreaming && mem ? mem.inUse : ctlInfo[0]).slice(); ctl.reset(env, ctl.phi); if (ctl.E !== undefined && c.kind === 'chain') ctl.E = ctl.th.slice(20, 26);
+  skillDreamer = null;
   dreamer = dreaming ? (mem || (memory[key] = new window.Dreamer(makeRoll(c, env.n, env.alive ? env.alive.slice() : null, dreamTask(), ctlInfo), ctlInfo[0], { steps: 300 }))) : null;
   status();
 }
 function status() {
-  const c = CRE[cur], el = $('abil'); let s = `<b>Its body</b> ${cur === 'build' ? 'walks with ' + (ruleSel === 'prey' ? 'the Scaredy\'s' : ruleSel === 'pivot' ? 'the Pivoter\'s' : 'the Hunter\'s') + ' leg rule' : c.knows.replace(', steer', '') + 's with one shared rule'}; <b>its skills</b> ${have.size ? [...have].map(k => SKNAME[k].replace('going to ', '').replace('heading for ', '').replace('running from', 'escaping')).join(', ') : 'none: it just wanders'}.`;
+  const c = CRE[cur], el = $('abil'); if (!el) return; let s = `<b>Its body</b> ${cur === 'build' ? 'walks with ' + (ruleSel === 'prey' ? 'the Scaredy\'s' : ruleSel === 'pivot' ? 'the Pivoter\'s' : 'the Hunter\'s') + ' leg rule' : c.knows.replace(', steer', '') + 's with one shared rule'}; <b>its skills</b> ${have.size ? [...have].map(k => SKNAME[k].replace('going to ', '').replace('heading for ', '').replace('running from', 'escaping')).join(', ') : 'none: it just wanders'}.`;
   if (dreaming && dreamer) s += dreamer.score0 == null ? ' <b>Practising in its head…</b>' : ` <b>Practising in its head:</b> ${dreamer.gen} tries so far, improved ${dreamer.adopted}× (score ${dreamer.score0.toFixed(0)} → ${dreamer.scoreUse.toFixed(0)}).`;
   el.innerHTML = s;
 }
@@ -742,7 +778,7 @@ function build(keepLook) {
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
-   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. The wall in front of the warm spot and the memory lobe follow mapmem.py: the lobe is the frozen `bandit` school lobe (ring cell, seed 2, 248 numbers), which never saw a wall, a body or a trip; the plumbing is hand-written: ask it when a trip to the warm spot starts with the wall in the way; walk a fixed route round that end (out past the arm, along the outside, round the corner) with the seek brain; at the warm spot, tell it what it chose and whether the trip was quick (under (distance to the wall + 40 m) ÷ 4 m/s). On the laptop the plumbing was a little different (the navigating brain steered 70° off to the chosen side); here a fixed route was more reliable on legs. With the memory skill off, the side is a coin toss each time. The 24 dots in the top-right corner are its units. "Two mirror halves, linked" (laptop crosswire.py, the owner\'s idea): the food and dodging brains are two copies of one small net, one per side, each seeing only its own side; connections from the senses only excite, food-seeking is wired crossed (each half drives the opposite legs) and dodging uncrossed, and a 16-number link lets each half hear the other. 45 numbers each, the best seek and avoid scores so far on the laptop (27.9 m and 28.7 m, against 22–23 m and 24.7 m without the link). The bars under the canvas show the two halves\' drives. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. The wall in front of the warm spot and the memory lobe follow mapmem.py: the lobe is the frozen `bandit` school lobe (ring cell, seed 2, 248 numbers), which never saw a wall, a body or a trip; the plumbing is hand-written: ask it when a trip to the warm spot starts with the wall in the way; walk a fixed route round that end (out past the arm, along the outside, round the corner) with the seek brain; at the warm spot, tell it what it chose and whether the trip was quick (under (distance to the wall + 40 m) ÷ 4 m/s). On the laptop the plumbing was a little different (the navigating brain steered 70° off to the chosen side); here a fixed route was more reliable on legs. With the memory skill off, the side is a coin toss each time. The 24 dots in the top-right corner are its units. "Two mirror halves, linked" (laptop crosswire.py, the owner\'s idea): the food and dodging brains are two copies of one small net, one per side, each seeing only its own side; connections from the senses only excite, food-seeking is wired crossed (each half drives the opposite legs) and dodging uncrossed, and a 16-number link lets each half hear the other. 45 numbers each, the best seek and avoid scores so far on the laptop (27.9 m and 28.7 m, against 22–23 m and 24.7 m without the link). The bars under the canvas show the two halves\' drives. Sensor noise (added for realism, none of the brains was trained with it): eyes ±0.02 on a 0–1 reading, target nearness ±0.01, antennae ±0.02, smell ±0.01, ears ±0.003, warmth ±0.001, the feet miss 3% of thumps and feel a false one in 0.2% of steps, and the legs\' sense of their own angle, height, grip and motion ±0.02. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
 function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; mazeOn = true; }
 const TYPES = { insect: 'Three pairs of legs on the middle segment.', ant: 'A long-waisted insect: legs on the middle segment of five.', spider: 'Four pairs of legs on the front segment, longest at the front, and a big round abdomen.',
@@ -760,9 +796,7 @@ function setType(t) {
 }
 const tog = (id, v, txt) => { $(id).setAttribute('aria-pressed', v); $(id).textContent = txt; };
 function syncUI() {
-  tog('bend', bend, 'Bendy body'); tog('dream', dreaming, 'Learns while walking');
-  document.querySelectorAll('[data-s]').forEach(b => { b.setAttribute('aria-pressed', have.has(b.dataset.s)); if (b.dataset.s === 'feel') b.disabled = CRE[cur].kind === 'chain' || chooser === 'learned'; });
-  document.querySelectorAll('[data-rule]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rule === ruleSel));
+  tog('bend', bend, 'Bendy body');
 }
 
 // ---------- the one big world (after the laptop's creature.py): 12 moths, stones, a big boulder, a small maze, a spider,
@@ -805,6 +839,13 @@ function seenFood() {           // in the maze, walls hide the moth from the eye
   return food;
 }
 function look3(P, o, x) { const b = Math.atan2(P[1] - env.pos[1], P[0] - env.pos[0]) - env.th; x[o] = (1 + Math.cos(b - Math.PI / 4)) / 2; x[o + 1] = (1 + Math.cos(b + Math.PI / 4)) / 2; x[o + 2] = Math.max(0, Math.min(1, 1 - Math.hypot(P[0] - env.pos[0], P[1] - env.pos[1]) / 20)); }
+// ---------- sensor noise: every sense gets a little Gaussian noise, its size set by the sense's own working range ----------
+// eyes ±0.02 (they read 0..1), nearness ±0.01, antennae ±0.02, smell ±0.01 (a scent counts from 0.15), ears ±0.003 (a chirp counts from 0.02),
+// warmth ±0.001 (it is read as its change over time, ×10), the feet's thump detector misses 3% of thumps and feels a false one 0.2% of steps,
+// and the legs' sense of their own angle, height, grip and body motion ±0.02.
+const gauss = () => { let u = 0; for (let k = 0; k < 6; k++) u += Math.random(); return (u - 3) / Math.sqrt(0.5); };
+const NOISE = [0.02, 0.02, 0.01, 0.02, 0.02, 0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0, 0, 0, 0.003, 0.003];
+function noisyObs(o) { if (!o) return o; return { leg: o.leg.map(l => l.map(v => v + 0.02 * gauss())), body: o.body.map((v, i) => i < 3 ? v + 0.02 * gauss() : v) }; }
 function senses() {                // the 22 senses of skills.py, for the whole world at once
   const x = S.skillSenses(env.pos, env.th, null, null, nearStones(env.pos, 9), null);
   food = null; let bd = Infinity; for (const m of moths) { const d = Math.hypot(m[0] - env.pos[0], m[1] - env.pos[1]); if (d < bd) { bd = d; food = m; } }
@@ -813,7 +854,8 @@ function senses() {                // the 22 senses of skills.py, for the whole 
   for (let k = 0; k < 2; k++) { const a = env.th + (k ? -1 : 1) * 35 * Math.PI / 180, tx = env.pos[0] + 2.5 * Math.cos(a), ty = env.pos[1] + 2.5 * Math.sin(a); let dm = Infinity;
     for (let i = 0; i < trail.length; i += 1) { const d = (trail[i][0] - tx) ** 2 + (trail[i][1] - ty) ** 2; if (d < dm) dm = d; } x[11 + k] = Math.exp(-dm / 8); }
   x[16] = ear[0]; x[17] = ear[1];
-  const v = Math.exp(-Math.hypot(warmSpot[0] - env.pos[0], warmSpot[1] - env.pos[1]) / 15); wslow = wslow == null ? v : wslow + (v - wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - wslow)));
+  for (let i = 0; i < 18; i++) if (NOISE[i]) x[i] = Math.max(0, Math.min(1, x[i] + NOISE[i] * gauss()));
+  const v = Math.max(0, Math.exp(-Math.hypot(warmSpot[0] - env.pos[0], warmSpot[1] - env.pos[1]) / 15) + 0.001 * gauss()); wslow = wslow == null ? v : wslow + (v - wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - wslow)));
   return x;
 }
 function mask(x, k, eyes) { const xi = new Array(22).fill(0), [a, b] = MASK[k]; for (let i = a; i < b; i++) xi[i] = x[i]; if (eyes) look3(eyes, 0, xi); return xi; }
@@ -833,7 +875,7 @@ function detourCmd() {            // hand-written route round the chosen end (th
   const route = [W(P.xw - 9, ye - s * 2), W(P.xw - 9, ye + s * 3.5), W(P.xw + 3, ye + s * 3.5), warmSpot];                       // the seek brain walks each leg
   if (mem.wp == null) { mem.wp = 0; const ay = env.pos[0] * P.l[0] + env.pos[1] * P.l[1]; if (s * (ay - ye) > 0) mem.wp = 1; }
   while (mem.wp < 3 && Math.hypot(route[mem.wp][0] - env.pos[0], route[mem.wp][1] - env.pos[1]) < 2.5) mem.wp++;
-  const xi = new Array(22).fill(0); look3(route[mem.wp], 0, xi); mem.target = route[mem.wp]; return S.skillAct(SKB.seek, xi);
+  const xi = new Array(22).fill(0); look3(route[mem.wp], 0, xi); for (let i = 0; i < 3; i++) xi[i] = Math.max(0, Math.min(1, xi[i] + NOISE[i] * gauss())); mem.target = route[mem.wp]; return S.skillAct(SKB.seek, xi);
 }
 function wanted(x) {               // creature.py's `switch` arbiter: first rule that applies wins
   const w = [];
@@ -854,19 +896,21 @@ function halvesCmd(th, x, wire, st) {
   st.drives = [dl, dr]; return Math.max(-1, Math.min(1, dr - dl));
 }
 let useHalves = true, hst = { k: null, st: [[0, 0, 0, 0], [0, 0, 0, 0]] };
+const SKTH = () => ({ seek: R.h_seek, avoid: R.h_avoid, flee: R.c_flee, warm: R.c_warm, trail: R.c_trail, listen: R.c_listen });
+function skillBrain(k) { const d = skillDreamers[bodyKey() + '|' + k]; return d ? d.inUse : SKTH()[k]; }
 function steerCmd() {
   const x = senses();
   if (detourStep(x)) {             // the route yields to running and dodging, as every other skill does
-    const w = wanted(x).filter(k => k === 'flee' || k === 'avoid'); if (w.length && chooser === 'hand') { active = w[0]; return S.skillAct(SKB[w[0]], mask(x, w[0])); }
+    const w = wanted(x).filter(k => k === 'flee' || k === 'avoid'); if (w.length && chooser === 'hand') { active = w[0]; return w[0] === 'avoid' ? halvesCmd(skillBrain('avoid'), mask(x, 'avoid'), 'same', hst.st) : S.skillAct(skillBrain('flee'), mask(x, 'flee')); }
     return detourCmd();
   } antVals = x.slice(6, 11); active = chooser === 'learned' ? learnedPick(x) : (wanted(x)[0] || 'none');
   if (active === 'none') return 0;
   if (active === 'feel') return vib.u;
   if (useHalves && (active === 'seek' || active === 'avoid')) { if (hst.k !== active) hst = { k: active, st: [[0, 0, 0, 0], [0, 0, 0, 0]] };
-    return halvesCmd(R['h_' + active], mask(x, active), active === 'seek' ? 'cross' : 'same', hst.st); }
+    return halvesCmd(skillBrain(active), mask(x, active), active === 'seek' ? 'cross' : 'same', hst.st); }
   hst.k = null;
   const xi = new Array(22).fill(0), [a, b] = MASK[active]; for (let k = a; k < b; k++) xi[k] = x[k];    // the chosen brain sees only its own senses
-  return S.skillAct(SKB[active], xi);
+  return S.skillAct(skillBrain(active), xi);
 }
 
 // ---------- ink drawing primitives (world coordinates, metres) ----------
@@ -1184,7 +1228,7 @@ function tick(t) {
     acc += dt * 50 * +$('spd').value;
     while (acc >= 1) {
       acc -= 1;
-      const o = c.kind === 'chain' ? null : env.obs([0, 0, 0], env.belly), cm = steerCmd(), thr = pred && steps - pred.catchT >= 75 ? threatIn(env, pred.e.pos) : [0, 0];
+      const o = c.kind === 'chain' ? null : noisyObs(env.obs([0, 0, 0], env.belly)), cm = steerCmd(), thr = pred && steps - pred.catchT >= 75 ? threatIn(env, pred.e.pos) : [0, 0];
       stepBody(c, env, ctl, o, cm, thr);
       vibStep(); chirpT += 0.02; hunger = Math.min(1, hunger + 0.02 / 20); cold = Math.min(1, cold + 0.02 / 40); if (cold >= 1) coldS += 0.02;
       { const on = ((chirpT + mphase) % 0.6) < 0.15, d = [mate[0] - env.pos[0], mate[1] - env.pos[1]], b = Math.atan2(d[1], d[0]) - env.th; ear = [Math.PI / 2, -Math.PI / 2].map((ea, k) => Math.max(ear[k] * (1 - 0.02 / 0.4), on / (1 + Math.hypot(...d) / 30) * (0.3 + 0.7 * Math.max(0, Math.cos(b - ea))))); }
@@ -1217,7 +1261,8 @@ function tick(t) {
   const dist = Math.hypot(p[0] - x0[0], p[1] - x0[1]);
   $('kd').textContent = String(eaten + caches); $('km').textContent = String(mates); $('kc').textContent = String(caughtN);
   $('kscore').textContent = (eaten + 5 * caches + 3 * mates - 0.1 * coldS).toFixed(1);
-  if (frame % 6 === 0) $('now').innerHTML = `<b>Now:</b> ${SKNAME[active]}${pivoting ? ' (spinning on the spot)' : ''}${hst.k && hst.st.drives ? ` · left half <span class="meter"><i style="width:${(hst.st.drives[0] * 100).toFixed(0)}%"></i></span> right half <span class="meter"><i style="width:${(hst.st.drives[1] * 100).toFixed(0)}%"></i></span>` : ''}${mem.picks.length ? ` · round the wall: short side ${mem.picks.filter(Boolean).length} of ${mem.picks.length} times` : ''} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
+  if (frame % 6 === 0) $('now').innerHTML = `${dreamer && dreamer.score0 != null ? `<b>Practising in its head:</b> ${dreamer.gen} tries, kept ${dreamer.adopted} improvement${dreamer.adopted === 1 ? '' : 's'} (walk score ${dreamer.score0.toFixed(0)} → ${dreamer.scoreUse.toFixed(0)}).<br>` : '<b>Practising in its head…</b><br>'}${skillDreamer && skillDreamer.score0 != null ? `<b>Also practising ${SKWORD[skillDreamer.skill]}:</b> ${skillDreamer.gen} tries, kept ${skillDreamer.adopted} (score ${skillDreamer.score0.toFixed(1)} → ${skillDreamer.scoreUse.toFixed(1)}).<br>` : ''}<b>Now:</b> ${SKNAME[active]}${pivoting ? ' (spinning on the spot)' : ''}${hst.k && hst.st.drives ? ` · left half <span class="meter"><i style="width:${(hst.st.drives[0] * 100).toFixed(0)}%"></i></span> right half <span class="meter"><i style="width:${(hst.st.drives[1] * 100).toFixed(0)}%"></i></span>` : ''}${mem.picks.length ? ` · round the wall: short side ${mem.picks.filter(Boolean).length} of ${mem.picks.length} times` : ''} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
+  if (dreaming && !paused && env) { if (!skillDreamer) nextSkillDreamer(); skillDreamer.work(5); if (skillDreamer.history.length > skillHist + 1) nextSkillDreamer(); }
   if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }
   draw(); requestAnimationFrame(tick);
 }
@@ -1244,11 +1289,7 @@ function segChips() {
 function rebuildBug() { if (bugSpec.every(x => x === 0)) bugSpec[bugSpec.length > 1 ? 1 : 0] = 1; keepWorld = env ? [env.pos.slice(), env.th] : null; segChips(); build(true); keepWorld = null; }
 document.querySelectorAll('[data-len]').forEach(b => b.onclick = () => { bugOpts.len = b.dataset.len; document.querySelectorAll('[data-len]').forEach(x => x.setAttribute('aria-pressed', x === b)); rebuildBug(); });
 document.querySelectorAll('[data-gap]').forEach(b => b.onclick = () => { bugOpts.gap = +b.dataset.gap; document.querySelectorAll('[data-gap]').forEach(x => x.setAttribute('aria-pressed', x === b)); rebuildBug(); });
-document.querySelectorAll('[data-rule]').forEach(b => b.onclick = () => { ruleSel = b.dataset.rule; syncUI(); rebuildBug(); });
 document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => setType(b.dataset.t));
-document.querySelectorAll('[data-hv]').forEach(b => b.onclick = () => { useHalves = b.dataset.hv === '1'; document.querySelectorAll('[data-hv]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-document.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { chooser = b.dataset.ch; document.querySelectorAll('[data-ch]').forEach(x => x.setAttribute('aria-pressed', x === b)); syncUI(); });
-document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; have.has(k) ? have.delete(k) : have.add(k); worldChanged(); });
 $('segAdd').onclick = () => { bugSpec.push(bugSpec.length > 1 ? bugSpec[bugSpec.length - 1] : 1); rebuildBug(); };
 $('segDel').onclick = () => { if (bugSpec.length > 1) { bugSpec.pop(); rebuildBug(); } };
 $('size').oninput = () => { $('sizeV').textContent = $('size').value; keepWorld = [env.pos.slice(), env.th]; build(true); keepWorld = null; };
@@ -1256,7 +1297,6 @@ $('spd').oninput = () => { $('spdV').textContent = (+$('spd').value).toFixed(1) 
 $('look').onclick = newLook;
 $('world').onclick = () => { newWorld(); cam = env.pos.slice(); x0 = env.pos.slice(); prints = []; };
 $('bend').onclick = () => { bend = !bend; worldChanged(); };
-$('dream').onclick = () => { dreaming = !dreaming; worldChanged(); };
 $('scr').onclick = () => { ctl.phi = ctl.phi.map(() => (Math.random() * 2 - 1) * Math.PI); };
 $('rhy').onclick = () => { rhythm = !rhythm; $('rhy').setAttribute('aria-pressed', rhythm); };
 $('pause').onclick = () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Play' : 'Pause'; };
