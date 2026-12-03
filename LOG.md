@@ -2632,3 +2632,37 @@ No code conflicts; this log was the only conflict.
   and a hand encoder (the lag organ). The shared foot cell (`KIND=footvol` in `vib.py`) is a natural third encoder: one
   cell per foot, weighted by foot position, pooled into the 2 up numbers. It found the thumper in 2 of 3 with the lag
   organ and held up better on 12 legs. Not added to `spine.py` yet.
+
+## 2026-12-04 ~01:00 UTC: the foot cell as a spine encoder (`ENC=footvol`): not learned, 0 of 6; so far only the hand lag organ on the wide spine learns
+
+**Code** (`walk/spine.py`, combined branch): `ENC=footvol`, a third up-encoder at the legs. Every foot runs one shared cell
+(4 tanh units) on [signal, ground flag, x, y, signal·x, signal·y, 1]; pooled over feet; an 8-unit recurrent stage (same
+leak as `learned`) gives the 2 up numbers. 150 encoder numbers (`learned`: 186). `ENC=hand` and `ENC=learned` give
+identical results to `main`'s `spine.py` (checked on shared and wide spines, with up lines muted and own steps silent).
+
+**Runs** on the laptop, default settings (POP 48, K 3, 150 generations, 100 test worlds). Controls were run here too,
+because `main`'s spine grid had not reported yet; their files are in `results/laptop_controls/` (not under `main`'s file
+names, to avoid clashing with `main`'s own runs of the same cells). Metres gained, seeds 1/2/3 (straight walker −43.3):
+
+| spine, encoder | test | up lines silenced | own steps silent | time in LISTEN mode |
+|---|---|---|---|---|
+| shared, footvol | −0.2 / 0.1 / −0.0 | −0.2 / −0.0 / −0.0 | −0.2 / 0.1 / −0.0 | 0 / 53 / 0% |
+| shared, learned | −0.1 / 0.0 / −0.1 | | | 0 / 0 / 66% |
+| shared, hand | −1.2 / −0.2 / 0.1 | | 4.9 / −0.2 / 0.1 | 82 / 0 / 0% |
+| wide, footvol | −0.0 / −0.0 / −0.1 | | | |
+| **wide, hand** | 0.5 / **9.5 / 13.0** | −0.0 / −0.0 / −0.0 | −0.2 / 8.8 / 17.2 | |
+
+- **The foot cell does not learn to read the thumper through the spine, 0 of 6** (shared and wide). All six settle at
+  about 0 m: they stay near the start (spinning or standing), the same trap as `vib.py` without a curriculum.
+- **The plain learned encoder fails the same way (0 of 3, shared spine)**, as `main` predicted ("possibly all fail at
+  the reading stage"). So this is not a foot-cell problem specifically: neither learned encoder reads arrival order from
+  raw foot signals with own footsteps loud and uncancelled.
+- **Only the hand lag organ on the wide spine learns (2 of 3: 9.5 and 13.0 m),** and silencing the up lines drops it to
+  0, so it is hearing. **The shared spine fails with every encoder (0 of 9)**: switching between moving and listening is
+  not found in 150 generations. Some seeds sit in LISTEN mode most of the time (53–82%) without standing still, so they
+  never get clean hearing.
+- Reading: the foot cell worked in `vib.py` only on top of the lag organ (per-foot lags as input). Here it gets raw
+  signals, so it has to discover "which foot was first" by itself, a memory problem (as `main` noted 06:27). The natural
+  next variant: the foot cell reading per-foot lags from the hand organ (lag organ for timing, foot cell for the
+  direction), and the shared spine with a stop-and-listen schedule (start with LISTEN forced while standing).
+- Caveat: one setting each, 3 seeds, 150 generations; `main`'s own spine grid may differ in schedule.
