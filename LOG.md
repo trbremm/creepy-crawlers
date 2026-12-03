@@ -1839,3 +1839,45 @@ Touching 9 / 8 / 8% with the whisker, 14 / 12 / 11% with it switched off; gain 1
 **So:** the brains compose; what is weak is the hand-written chooser (how long to stay with the mate or the warmth) and a score with no price on dying.
 **New file** `walk/creature_arb.py`: a learned arbiter. Six summary numbers (predator nearness, strongest antenna, cold, strongest scent, loudest ear, hunger) → 8 tanh → one of six skills; 110 numbers; the six skill brains stay frozen. Trained and compared on a "fair" score = points − 10 if caught. Tests: against the hand switch, seek alone and seek + flee + avoid under the same score; the arbiter with the other creatures' brains; on legs. `creature.py`: `mode='learned'`, `arb=`.
 **Running:** `SEED={1,2,3} python creature_arb.py` (BRAINS=1, POP 32, K 3, 30 s days, 80 generations; an episode costs 1.6 s under load, so about 3.5 h) → `results/arbiter_<seed>.json`. With these, 12 processes are running (map lobe long ×3, spin baseline ×3, vib easy ×3).
+
+## 2026-12-03 04:17: learned arbiter v1 (0 of 3 learned to switch); spin baseline works 3 of 3; vibration easy version fails and why; fixes started
+
+### Learned arbiter, first version (`creature_arb.py`, 3 seeds, score = points − 10 if caught; 30 worlds × 60 s)
+| | fair score | food | mates | caught | touching | who runs the body |
+|---|---|---|---|---|---|---|
+| learned, seed 1 | 11.1 ± 2.0 | 0.9 | 4.80 | 43% | 21% | listen 100% |
+| learned, seed 2 | 10.0 ± 2.2 | 0.9 | 4.60 | 43% | 20% | listen 99% |
+| learned, seed 3 | 8.3 ± 1.4 | 13.1 | 0.07 | 50% | 20% | seek 100% |
+| hand-written switch | 9.1 ± 1.0 | 3.0 | 1.17 | 7% | 2% | all six |
+| seek + flee + avoid (hand rules) | 10.3 ± 1.3 | 11.2 | 0.30 | 13% | 4% | three |
+| seek alone | 8.7 ± 1.5 | 13.2 | 0.07 | 47% | 20% | seek |
+
+- **0 of 3 learned to switch.** Two choosers hand the body to listen for the whole day (the mate reappears each time it is reached, so 4.6–4.8 mates × 3 points), one to seek. All three ignore the predator and the obstacles.
+- On my "fair" score these constant choices are not worse than the hand switch (all within about one standard error of each other, 8.3–11.1). So the score still does not make composing pay: −10 for a death that happens in 43% of days costs 4.3, about what a few minutes of mates earn.
+- The constant choosers work the same with the other creatures' brains and on legs (10.7–13.6 for the listen ones on legs, n=10), which only says that listen and seek transplant.
+- **Fix started** (`creature_arb.py`): `SCORE=alive` (the day's points count only if the creature is alive at the end) and `INIT=hand` (the chooser first copies the hand switch: fitted to its choices in 20 recorded days, agreement 93% of steps; on 10 test worlds the copy scores 11.7 ± 1.7 against 7.4 ± 1.7 for the hand switch under the new score, no deaths against 2 in 10, so the copy is not identical, and with n=10 that difference is not established). Running: `SCORE=alive INIT=hand TAG=_v2 SEED={1,2,3}` → `arbiter_<seed>_v2.json`.
+
+### Spin baseline (free body, no goal, fixed drives; `KIND=legr3 TASKS=frt`, 3 seeds, all from the reversing rule)
+The three runs crashed at their final print (my bug: `KeyError: 'path'`), after saving the weights. Fixed; tests recomputed from the saved weights → `results/rev_legr3_6_spin_recomputed.json` (10 trials; training curves only in `results/logs/rev3_spin_<seed>.log`).
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| left side −1, right +1: turned in 6 s / path of the body centre | +14.5 rad / 3.3 m | +14.8 / 3.7 | +15.2 / 3.6 |
+| right side −1, left +1 | −14.5 / 3.2 | −14.8 / 3.7 | −15.1 / 3.7 |
+| one side held (0), other +1 (not trained) | ±9.7 rad / 9.0 m | ±5.8 / 13.0 | ±7.6 / 11.8 |
+| forward steering with the turn command | 26.5 m | 26.8 m | 27.1 m |
+| reverse | −31.2 m | −30.2 m | −30.9 m |
+| 12 legs, left side reversed | 12.1 rad | 12.0 | 12.1 |
+
+- **3 of 3: a turn on the spot at about 2.4–2.5 rad/s** (before training 0.2 rad in 6 s), with the body centre wandering only 3–4 m, and forward steering and reverse both kept. It works on 12 legs.
+- Honest comparison with the owner's pinned practice (`pivot`, 2 of 3): the simple version, with no pin, no moving goal and no navigation lobe, is the more reliable way to get the turn itself, and it keeps straight walking, which `pivot` weakened. What the two share is that the legs had to change; the frozen-legs control (0 of 3) showed that. What `pivot` adds is a brain that decides when to use the turn.
+- **Queued, to join the two:** `FREEZE=1 INIT=runs/rev_legr3_6_1_ft_spin.npz TAG=_on_spin` ×3: only the navigation lobe learns, on legs that already spin. If the earlier frozen failure was only because those legs could not spin, this should now work, and it would keep straight walking.
+
+### Floor vibration, easy version (`VOWN=0 VDUTY=1 CURR=1`): 0 of 3 again, and a measurement of why
+All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whether the direction is in the signals at all (dot walking straight, 60 worlds, correlation between a left-minus-right foot quantity and the sine of the thumper's bearing):
+- fading trace of each foot's signal (0.3 s, own steps cancelled): 0.08 with normal stepping; −0.08 with all feet down; best case (0.15 s trace, all feet down) −0.23.
+- **So as I built it, the direction is barely readable at any single moment:** while the ring crosses the body the near side is "on" and the far side "off", and just afterwards it is the other way round, so the sign of any instant comparison flips within each thump. Reading it needs "which foot was first", a comparison across time that this small brain did not find by evolution. The three failures say that, not that feet cannot hear direction.
+- **Code change** (`walk/vib.py`): `VLAG=1`, a hand-built "lag organ": for each thump it notes how many steps after the first foot each foot felt the ring (own footfalls cancelled, a foot in the air reads 0.5), and holds those six numbers until the next thump. With it the same correlation is **−0.80** (normal stepping) and −0.87 (all feet down); front-minus-back against cosine −0.44 / −0.60. Also added `VTRACE` (the fading trace), kept for the record.
+- Running: `VLAG=1 CURR=1 TAG=_lag SEED={1,2,3}` → `vib_<seed>_lag.json`. This is a built organ, not a learned one; a learned version (a small lobe trained to report the bearing from the raw foot signals) is the follow-up if this works. A bug of mine on the way: the first lag-organ patch reused the brain's state variable name and crashed; fixed before any run.
+
+**Also running:** map lobe long wall (generation 140 of 150: 2.7 / 1.2 / 1.0 trips), fine-tunes on legs (6 of 12 done). 12–15 processes for the next hours.

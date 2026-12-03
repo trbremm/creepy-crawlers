@@ -130,7 +130,7 @@ def main():
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta, kind=KIND, legs=L)
-    if KIND == 'legr3': print('spin tests (rad turned in 6 s, + = left; m of path): ' + '; '.join(f"{k} {v['turn']:.2f} rad / {v['path']:.1f} m" for k, v in test(theta, L, steps).items() if isinstance(v, dict) and 'turn' in v and 'side' not in v), flush=True)
+    if KIND == 'legr3': print('spin tests (rad turned in 6 s, + = left; m of path): ' + '; '.join(f"{k} {v['turn']:.2f} rad / {v['path']:.1f} m" for k, v in test(theta, L, steps).items() if isinstance(v, dict) and 'turn' in v and 'path' in v and 'side' not in v), flush=True)
     out = dict(start=start, legs_6=test(theta, L, steps), legs_8=test(theta, 8, steps, n=5), legs_12=test(theta, 12, steps, n=5), drive_params=theta[28:].tolist())
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     t = out['legs_6']; print(f"--- {name}: forward steering {t['forward_steer_gain']:.1f} m (start {start['forward_steer_gain']:.1f}); forward {t['forward']['fwd']:.1f} m, half {t['half_forward']['fwd']:.1f}, stop path {t['stop']['path']:.2f}, "

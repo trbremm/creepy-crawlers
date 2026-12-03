@@ -9,6 +9,9 @@ Training: creature built from skill-brain seed BRAINS (1), ES with POP (32), K (
 Tests (60 s days, N (30) worlds, never seen in training): learned arbiter; hand-written `switch`; seek alone; seek + flee + avoid;
 the learned arbiter with the other two creatures' brains (does a chooser trained with one set of brains work with another?);
 how much of the day each skill runs the body; and the learned arbiter on three leg sets.
+Second version (LOG 2026-12-03 04:40; the first one learned 'always listen' or 'always seek', 0 of 3 learned to switch):
+  SCORE=alive  the day's points count only if the creature is alive at the end (caught = 0 for the day);
+  INIT=hand    the chooser first copies the hand-written switch (fitted to its choices in 20 recorded days), then evolution improves on it.
 Outputs runs/arbiter_<seed>.npz, results/arbiter_<seed>.json."""
 import os, sys, json, time
 import numpy as np
@@ -23,11 +26,31 @@ def make(theta):
     W1, b1, W2, b2 = theta[:48].reshape(8, 6), theta[48:56], theta[56:104].reshape(6, 8), theta[104:110]
 
     def arb(x, hunger, cold):
-        f = np.array([x[5], x[6:11].max(), cold, x[11:13].max(), 5 * x[16:18].max(), hunger]); return C.SK[int(np.argmax(W2 @ np.tanh(W1 @ f + b1) + b2))]
+        f = feats(x, hunger, cold); return C.SK[int(np.argmax(W2 @ np.tanh(W1 @ f + b1) + b2))]
     return arb
 
 
-def fair(q): return q['points'] - 10.0 * q['caught']
+SCORE = E('SCORE', 'minus10')
+
+
+def fair(q): return q['points'] * (not q['caught']) if SCORE == 'alive' else q['points'] - 10.0 * q['caught']
+
+
+def feats(x, hunger, cold): return np.array([x[5], x[6:11].max(), cold, x[11:13].max(), 5 * x[16:18].max(), hunger])
+
+
+def imitate(rng, iters=4000, lr=0.3):
+    """Fit the chooser net to the hand-written switch. Returns (theta, share of steps where it agrees)."""
+    F, Y = [], []
+    class Rec:
+        def __call__(self, x, hunger, cold): k = C.wanted(x, hunger, cold, C.SK)[0]; F.append(feats(x, hunger, cold)); Y.append(C.SK.index(k)); return k
+    B = C.load(1)
+    for s in range(400_000, 400_020): C.run(B, s, mode='learned', arb=Rec(), secs=30)
+    F, Y = np.array(F[::3]), np.array(Y[::3]); W1, b1, W2, b2 = rng.standard_normal((8, 6)) * 0.5, np.zeros(8), rng.standard_normal((6, 8)) * 0.5, np.zeros(6); T = np.eye(6)[Y]
+    for i in range(iters):
+        H = np.tanh(F @ W1.T + b1); Z = H @ W2.T + b2; P = np.exp(Z - Z.max(1, keepdims=True)); P /= P.sum(1, keepdims=True); G = (P - T) / len(F)
+        gH = G @ W2 * (1 - H ** 2); W2 -= lr * G.T @ H; b2 -= lr * G.sum(0); W1 -= lr * gH.T @ F; b1 -= lr * gH.sum(0)
+    acc = float((np.argmax(np.tanh(F @ W1.T + b1) @ W2.T + b2, 1) == Y).mean()); return np.concatenate([W1.ravel(), b1, W2.ravel(), b2]), acc
 
 
 def test(B, seeds, **kw):
@@ -42,7 +65,9 @@ def main():
     name = f'arbiter_{seed}' + E('TAG', '')
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     B = C.load(bs); rng = np.random.default_rng(seed + 2300); theta = np.concatenate([rng.standard_normal(48) * 0.5, np.zeros(8), rng.standard_normal(48) * 0.5, np.zeros(6)]); n = NA; sigma, lr = 0.1, 0.05
-    cfg = dict(seed=seed, brains=bs, gens=gens, pop=pop, K=K, secs=secs, nparams=n, death=10.0); print(json.dumps(cfg), flush=True)
+    acc = None
+    if E('INIT', '') == 'hand': theta, acc = imitate(rng); print(f'copied the hand switch: agrees on {acc:.0%} of steps', flush=True)
+    cfg = dict(score=SCORE, init=E('INIT', ''), imitation_agreement=acc, seed=seed, brains=bs, gens=gens, pop=pop, K=K, secs=secs, nparams=n, death=10.0); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
