@@ -2149,3 +2149,20 @@ Wall test with a side given ("shift the target 70° to side S while the wall is 
 - Excite-only avoid (24.6–24.7) is a little below free avoid (25.5–28.1): an inhibiting connection is worth something even on the right wiring.
 - So crossing is not needed if connections can inhibit; if long pathways can only excite, a creature that both approaches and avoids needs both crossed and uncrossed pathways. For our brains (free signs) the practical conclusion is: no need to build crossing in.
 - Running now: the same excite-only cases with a commissure (12 runs), then the head-on wall with and without the commissure.
+
+## 2026-12-03 18:47: a link between the halves (commissure) helps a lot on the right wiring (6 of 6) and sometimes rescues the wrong one (1 of 6)
+
+**Runs:** `COMM=1 SIGN=pos`, 2 tasks × 2 wirings × 3 seeds → `results/cross_<task>_<wire>_pos_<seed>_comm.json` (excite-only pathways from senses to drive; the 16 link connections between the halves are free in sign and carry the other half's state from the step before).
+
+| | with the link, seeds 1/2/3 | without (same seeds) | on legs with the link |
+|---|---|---|---|
+| seek, crossed | **27.9 / 27.9 / 28.0** | 22.7 / 23.1 / 22.3 | 25.0 / 25.1 / 25.1 |
+| seek, uncrossed (the wrong wiring) | −8.9 / **27.7** / −8.9 | −8.9 ×3 | −12.8 / 24.0 / −12.8 |
+| avoid, uncrossed | **28.1 / 26.4 / 28.7**, touching 3 / 3 / 1% | 24.6 / 24.7 / 24.7, touching 6–7% | 25.9 / 24.9 / 27.9 |
+| avoid, crossed (the wrong wiring) | 20.6 ×3 | 20.6 ×3 | 16.5 ×3 |
+
+- **On the right wiring the link is worth a lot, 6 of 6:** seek 22–23 → 27.9 m (and 25 m on legs, against 18–20 without the link and 24–26 for the skill school's seek); avoid 24.7 → 26.4–28.7 with touching down from 6–7% to 1–3%. These are the best seek and avoid scores so far, from 45 numbers.
+- **It can rescue the wrong wiring, but rarely:** seek with uncrossed wiring is learned in 1 of 3 (27.7; the signal has to cross through the link instead); avoid with crossed wiring in 0 of 3.
+- Why it helps, my reading (not yet tested by ablation): the link is the only place where one side can inhibit the other, so it turns two separate "more of this → more drive" halves into a comparison between the sides; it also gives one step of memory. To separate the two: a link with no delay, and a link restricted to inhibition. Not run.
+- For the owner's question "does it need a connection?": for one task on the right wiring, no; but it is clearly better with one.
+**Running:** the head-on wall with and without the link (6 runs).
