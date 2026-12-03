@@ -32,6 +32,12 @@ Skills (300 steps = 6 s episodes; score in metres unless said):
   contour start on the steep flank of such a hill: walk round it keeping level (within 10% of the hill's height).      score = metres of arc swept while level
 Fine-tune on legs (REVIEW 19:50): FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30 trains the brain further with the real legs as the body
 (does it learn calmer steering?). Every test also reports dcmd = mean |change of the turn command| per second.
+Background noise (owner: "add the noisy environment, but play with the levels throughout the learning", LOG 2026-12-04). noise = level L >= 0:
+  jitter   every sense gets Gaussian noise of 0.05 L
+  flicker  each sense channel drops to 0 for a step with probability 0.02 L
+  spikes   each channel takes a random value in [0, 1] for a step with probability 0.01 L (decoys: a flash, a click, a whiff)
+NOISECUR=1: every training episode draws its own level from U(0, Lmax), Lmax rising from 0 to NOISEMAX (6) over the first 60% of
+generations and then staying there, so the brain meets every level from clean to very noisy throughout. Tests add levels 0, 2, 4, 8 (8 never trained).
 Env: SKILL, SEED, GENS (150), POP (64), K (4), H (6), STEPS (300), TAG. Outputs runs/skill_<skill>_<seed><tag>.npz, results/skill_<skill>_<seed><tag>.json.
 Tests: dot (100 worlds); senses switched off (all inputs 0); a straight walker; and the brain on three sets of trained legs, and on 12 legs."""
 import os, sys, json, time
@@ -46,6 +52,7 @@ DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 22
 CLAWC, CLAWF, CLAWK = np.array([0, 0.5, 1.0]), np.array([1.0, 0.68, 0.05]), np.array([3.4, 1.05, 0.45])
 EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
 SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail', 'bump', 'listen', 'warm', 'climb', 'contour')
+NCUR, NMAX = int(E('NOISECUR', '0')), float(E('NOISEMAX', '6'))
 EARD = float(E('EARD', '30'))   # distance over which a chirp fades to half. The first listen runs used 8 (too faint at 25-35 m: 3 of 3 learned to spin on the spot)
 PATCH, EARS = np.deg2rad([60.0, 0.0, -60.0]), np.deg2rad([90.0, -90.0])
 
@@ -172,14 +179,21 @@ def score(w, pos, steps):
     return 0.5 * w['prog']
 
 
-def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False, smooth=0.0, cone=np.pi):
+def noisy(x, rng, L):
+    x = x + rng.normal(0, 0.05 * L, x.shape); x = np.where(rng.uniform(size=x.shape) < 0.02 * L, 0.0, x)
+    return np.where(rng.uniform(size=x.shape) < 0.01 * L, rng.uniform(size=x.shape), x)
+
+
+def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False, smooth=0.0, cone=np.pi, noise=0.0):
     """smooth (s): on legs, the turn command is low-pass filtered with this time constant before it reaches the leg rule (LOG 2026-12-02 19:20)."""
     rng = np.random.default_rng(int(seed) + 13); th0 = 0.0
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
-    w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []; dcmd, ulast = 0.0, 0.0
+    nrng = np.random.default_rng(int(seed) + 977); w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []; dcmd, ulast = 0.0, 0.0
     for t in range(steps):
-        x = sense(w, pos, th) if senses else np.zeros(NI); u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos); dcmd += abs(u - ulast); ulast = u
+        x = sense(w, pos, th) if senses else np.zeros(NI)
+        if noise: x = noisy(x, nrng, noise)
+        u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos); dcmd += abs(u - ulast); ulast = u
         if body == 'dot':
             c += (u - c) * DT / TAU; ac = abs(c); f = np.interp(cl, CLAWC, CLAWF); th += np.sign(c) * np.interp(ac, CMD, YAW) * f * DT
             pos = pos + (np.interp(ac, CMD, SPD) * f * np.array([np.cos(th), np.sin(th)]) - np.interp(cl, CLAWC, CLAWK) * g) * DT
@@ -207,8 +221,9 @@ def main():
     FT = E('FT', ''); ftkw = dict(body='legs', legs=np.load(f'{HERE}/runs/target_legg_6_{FT}.npz')['theta']) if FT else {}
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
     if FT: name = f"skill_{skill}_{seed}_ftlegs{FT}{tag}"
+    if NCUR and not FT: name = f'skill_{skill}_{seed}_noisy{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(noisecur=NCUR, noisemax=NMAX, ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
@@ -217,7 +232,8 @@ def main():
             print(f"gen {gen:4d}  {skill}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  caught {s['caught']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen), **ftkw)['score'] for j in range(K)]) for th in cand])
+        lev = np.random.default_rng(gseed + 3).uniform(0, NMAX * min(1.0, gen / (0.6 * gens)), K) if NCUR else np.zeros(K)
+        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen), noise=lev[j], **ftkw)['score'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
@@ -226,6 +242,8 @@ def main():
     for ls in (1, 2, 3):
         legs = np.load(f'{HERE}/runs/target_legg_6_{ls}.npz')['theta']; out[f'legs{ls}'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, **kw)
     out['legs3_straight'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, policy='straight', **kw)
+    for L in (0, 2, 4, 8): out[f'dot_noise_{L}'] = test(brain, theta, skill, noise=float(L), **kw)
+    out['legs1_noise_4'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=np.load(f'{HERE}/runs/target_legg_6_1.npz')['theta'], noise=4.0, **kw)
     out['legs3_12legs'] = test(brain, theta, skill, seeds=range(200_000, 200_015), body='legs', legs=legs, n_legs=12, **kw)
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f'--- {name}: ' + '; '.join(f"{k} {q['score']:.1f} (touch {q['touch']:.0%}, caught {q['caught']:.0%}, dcmd {q['dcmd']:.1f})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)

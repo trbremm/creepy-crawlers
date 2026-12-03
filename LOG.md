@@ -2232,3 +2232,18 @@ Proposal (not started): a `BGN` option per sense, off by default: (a) random thu
 4. **Next, after the ablations:** the school's bandit lobe deciding the side + the link + the two-halves navigator on the long wall, with "commits to one side" reported (share of worlds where the heading never crosses the midline after first touching the wall). This removes the mirror trick from the memory plumbing. Not started.
 5. Hub: running (generation 0 to 10 of 80; 4.8–7.0 on the 8-world in-training check).
 Running now: hub ×3, link ablations ×6 (9 processes), way home 48 units / no noise on the GPU. Queued: spine ×24 after the hub.
+
+## 2026-12-04 00:22: owner: "Add the noisy environment, but play with the levels throughout the learning, let's make it resilient"; noise added to the skill school and the spine world
+
+**Code changes:**
+- `walk/skills.py`: `noise` level L on every sense: jitter (Gaussian 0.05 L), flicker (a channel drops to 0 with probability 0.02 L per step), spikes (a channel takes a random value with probability 0.01 L: decoy flashes, clicks, whiffs). `NOISECUR=1`: each training episode draws its own level from U(0, Lmax), Lmax rising from 0 to `NOISEMAX` (6) over the first 60% of generations, then staying. Tests add L = 0, 2, 4, 8 (8 never trained) and leg set 1 at L = 4. Files `skill_<skill>_<seed>_noisy`.
+- `walk/spine.py`: spurious pulses on each foot (probability 0.01 L per step) and a decoy thumper elsewhere (size 0.15 L, every 0.73 s). `NOISECUR` on by default (Lmax to 3). Tests add L = 1, 2, 4.
+
+**Where the existing skill brains break** (seed 1 of each, untrained for noise, 30 worlds; `results/skill_noise_zeroshot.json`), score at L = 0 / 2 / 4 / 8, straight walker in brackets:
+seek 26.2 / 25.6 / 24.3 / 20.0 (−15.5); listen 21.6 / 15.6 / 6.3 / −4.5 (−18.0); avoid 27.4 / 26.7 / 19.4 / 16.3 (17.1); flee 11.4 / 11.2 / 10.9 / 10.5 (10.4); orbit 16.5 / 11.6 / 4.2 / −0.6 (−7.3); hug 6.1 / 4.4 / 1.9 / −0.9 (0.2); trail 24.9 / 24.4 / 20.4 / 13.7 (6.2); warm 11.7 / 11.2 / 8.3 / 2.2 (−19.7); climb 10.3 / 7.2 / 4.7 / 2.0 (−1.1); contour 7.7 / 6.2 / 3.1 / 1.6 (2.1).
+- Seek, trail, flee and warm are fairly robust; listen, orbit, hug, climb and contour are brittle (half their score gone by L = 4); avoid falls to the straight walker's level at L = 4. So L = 2–6 is the range where training against noise has something to fix.
+
+**Spine world under noise** (hand lag organ, standing still, 30 worlds): one reading's correlation with the thumper's direction falls from −1.00 (clean) to −0.24 / −0.15 / −0.08 at L = 1 / 2 / 4, but averaging the readings over 2 s brings it back to −0.66 / −0.56 / −0.36. So under noise one thump is no longer enough and listening longer pays, as intended. **The queued spine runs (start after the hub) now train with the noise schedule;** my earlier prediction was written for the clean world, so I add: the shared spine should now pause for several beats rather than one.
+
+**Queued** (after the link ablations): all ten skill brains fine-tuned with the noise schedule from their trained versions, 60 generations, 3 seeds each, three at a time (30 runs) → `results/skill_<skill>_<seed>_noisy.json`. Question: does training across noise levels make them resilient at L = 4–8 without losing their clean score?
+Not yet noisy: `vib.py`, `forage.py`, `creature.py` (the creature can use the noisy skill brains once they exist).

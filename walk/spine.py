@@ -17,6 +17,9 @@ The brain (10 recurrent units, half quick, half slow) gets the up lines and a mo
   SPINE=shared  2 lines that the brain switches: MOVE mode, both lines carry turn and drive down (and nothing comes up);
                 LISTEN mode, both lines carry the 2 summary numbers up, and the legs keep the last command they got.
 Question: with the shared spine, does the creature learn to stop and listen, walking and hearing in turns?
+Background noise (owner, LOG 2026-12-04), level L: spurious pulses on each foot (probability 0.01 L per step, size 0.2-1), and a DECOY
+thumper elsewhere (size 0.15 L, every 0.73 s). NOISECUR (default 1): each training episode draws L from U(0, Lmax), Lmax rising from 0
+to NOISEMAX (3) over the first 60% of generations. One clean thump is then not enough: listening over several beats should pay.
 Training: ES, POP (48), K (3), GENS (150); things start in front and widen to all round (CURR). Tests: 100 worlds; with the up lines
 silenced; with own footsteps silent; share of time in LISTEN mode, and how often it is standing when it listens.
 Outputs runs/spine_<spine>_<enc>_<seed>.npz, results/spine_<spine>_<enc>_<seed>.json."""
@@ -28,6 +31,7 @@ import crawl, vib as V
 from brain import CMD, YAW, SPD, TAU
 E = os.environ.get
 DT, OWN = crawl.DT, float(E('OWN', '1.0'))
+NCUR, NMAX = int(E('NOISECUR', '1')), float(E('NOISEMAX', '3'))
 SP, ENC = E('SPINE', 'shared'), E('ENC', 'hand')
 NE = 8 * (12 + 8 + 1) + 2 * 8 + 2 if ENC == 'learned' else 0          # encoder numbers
 NB = 10 * (3 + 10 + 1) + 3 * 10 + 3                                   # brain numbers
@@ -35,9 +39,10 @@ ALPHA_B = np.where(np.arange(10) < 5, 1.0, 0.3)
 FRONT, BACK, LEFT = np.array([0, 1]), np.array([4, 5]), V._c.side > 0
 
 
-def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brain', record=False):
+def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brain', record=False, noise=0.0):
     rng = np.random.default_rng(int(seed) + 31); a = rng.uniform(-cone, cone); D0 = rng.uniform(25, 35); S = D0 * np.array([np.cos(a), np.sin(a)]); phase = rng.uniform(0, V.PERIOD)
     freq, duty, ph0 = rng.uniform(4, 7), rng.uniform(0.3, 0.8), rng.uniform(0, 1)
+    nrng = np.random.default_rng(int(seed) + 991); a2 = rng.uniform(-np.pi, np.pi); S2 = rng.uniform(15, 40) * np.array([np.cos(a2), np.sin(a2)]); ph2 = rng.uniform(0, 0.73)
     tb = theta[NE:]; Wb, Ub, bb, vb, cb = tb[:30].reshape(10, 3), tb[30:130].reshape(10, 10), tb[130:140], tb[140:170].reshape(3, 10), tb[170:173]; hb = np.zeros(10)
     if ENC == 'learned': te = theta[:NE]; We, Ue, be, ve, ce = te[:96].reshape(8, 12), te[96:160].reshape(8, 8), te[160:168], te[168:184].reshape(2, 8), te[184:186]; he = np.zeros(8)
     pos, th, c, ph, prev = np.zeros(2), 0.0, 0.0, 0.0, np.ones(6, bool); turn, drive, mode = 0.0, 1.0, 0; up = np.zeros(2); lag, t_first, hits = np.zeros(2), None, None
@@ -46,6 +51,9 @@ def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brai
         tt = t * DT; cs, sn = np.cos(th), np.sin(th); R = np.array([[cs, -sn], [sn, cs]])
         ph += freq * drive * DT if drive >= 0.1 else 0.0; g = ((ph + ph0 + 0.5 * V.TRIPOD) % 1.0) < duty if drive >= 0.1 else np.ones(6, bool)
         sig = V.ring(S, phase, tt, pos + V.FEET0 @ R.T, True, True, pos) * g + own * (g & ~prev); prev = g.copy()
+        if noise:
+            per, V.PERIOD = V.PERIOD, 0.73; dec = V.ring(S2, ph2, tt, pos + V.FEET0 @ R.T, True, True, pos) * g * 0.15 * noise; V.PERIOD = per
+            sig = sig + dec + (nrng.uniform(size=6) < 0.01 * noise) * nrng.uniform(0.2, 1.0, 6)
         if ENC == 'hand':
             hx = sig > 0
             if t_first is None and hx.any(): t_first, hits = t, np.full(6, -1)
@@ -81,7 +89,7 @@ def main():
     seed, gens, pop, K = int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '48')), int(E('K', '3')); name = f'spine_{SP}_{ENC}_{seed}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 3300); n = NE + NB; theta = rng.standard_normal(n) * 0.3; sigma, lr = 0.1, 0.05
-    cfg = dict(spine=SP, enc=ENC, seed=seed, gens=gens, pop=pop, K=K, own=OWN, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(noisecur=NCUR, noisemax=NMAX, spine=SP, enc=ENC, seed=seed, gens=gens, pop=pop, K=K, own=OWN, nparams=n); print(json.dumps(cfg), flush=True)
     cone_of = lambda gen: np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens))); m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
@@ -89,12 +97,13 @@ def main():
             print(f"gen {gen:4d}  gain {s['gain']:6.2f} m  listening {s['listen']:4.0%} of the time, standing while listening {s['listen_still']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(th, gseed + j, cone=cone_of(gen))['gain'] for j in range(K)]) for th in cand])
+        lev = np.random.default_rng(gseed + 3).uniform(0, NMAX * min(1.0, gen / (0.6 * gens)), K) if NCUR else np.zeros(K)
+        F = np.array([np.mean([run(th, gseed + j, cone=cone_of(gen), noise=lev[j])['gain'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta)
-    out = dict(test=test(theta), up_silenced=test(theta, mute_up=True), own_steps_silent=test(theta, own=0.0), straight=test(theta, policy='straight'))
+    out = dict(test=test(theta), up_silenced=test(theta, mute_up=True), own_steps_silent=test(theta, own=0.0), straight=test(theta, policy='straight'), **{f'noise_{L}': test(theta, noise=float(L)) for L in (1, 2, 4)})
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f'--- {name}: ' + '; '.join(f"{k} {q['gain']:.1f} m (listening {q['listen']:.0%}, standing while listening {q['listen_still']:.0%})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
 
