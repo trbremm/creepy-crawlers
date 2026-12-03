@@ -2153,3 +2153,27 @@ Controls: the navigate brains made symmetric with main's `HEMI` formula give 0.0
 - Equal torque on every joint mostly swings the tentacle from its base (the torques cancel along the chain); curling needs a gradient of torque along the tentacle, which is what a cell has to learn.
 
 **Next (not started):** the shared segment cell and its schools (hang still, curl / uncurl on command, point the tip at a spot below, grab and lift), then food passing beneath.
+
+## 2026-12-03 ~16:40–17:50 local (UTC+1): shared segment cell on the hanging tentacle: hangs still 6 of 6; curls on command only when every cell hears the command (3 of 3), not when the command must travel down cell by cell (0 of 3) (owner: "yes" to the cell's first two lessons)
+
+**Code:** `walk/tentcell.py` (new). One cell, the same 217 numbers in every segment (the docstring says 207; it is 217: 13 inputs × 10 + 10 + 7 × 10 + 7). Every 0.02 s each segment's cell sees its bend, bend speed, angle from straight down (sin, cos) and touch, plus 3 numbers from the segment above and 3 from the one below (sent on the last tick), and gives its joint torque and 3 numbers up and 3 down. Two ways the command reaches the tentacle: `VAR=bcast`, every cell hears it (like a hormone); `VAR=msg`, only the top cell hears it, as the first number of its "message from above", so it must be passed down. Suckers off in these lessons.
+**Lesson:** 6 s episodes from a random bent, moving pose; the command changes every 2 s: 0 (hang still) with probability 1/3, else uniform in [−1, 1]; target = uniform curl, every joint at c × 2.5 rad / n (the same shape for any n). Score = − mean |bend − target| − 0.02 × mean torque². Evolution as in `skills.py` (POP 64, K 4, 200 generations, about 55 min per run, 6 runs on the 4-core cloud machine). **Runs:** `SEED={1,2,3} VAR={msg,bcast} GENS=200 python tentcell.py` → `results/tcell_<var>_<seed>.json`, weights `runs/tcell_<var>_<seed>.npz`, logs `results/logs/tcell_*.log`. **Baselines:** `python tentcell.py baselines` → `results/tcell_baselines.json`: passive tentacle (no torque), and a hand PD controller per joint (knows its target angle; gains tuned on a 4 × 3 grid: kp 4, kd 0.1).
+Errors are mean |bend − target| in radians per joint (scaled to 8-segment units for n = 12, 16). Tests: 40 hang-still episodes from a bent pose, 10 episodes per held command, 40 with random commands, fixed seeds.
+
+| | hang still: error 1st s | time to error < 0.05 | hold c = −1 / −0.5 / +0.5 / +1 (last 2 s) | random commands | 12 segments, random | 16 segments, random |
+|---|---|---|---|---|---|---|
+| passive | 0.096 | 0.78 s | 0.31 / 0.16 / 0.16 / 0.31 | 0.121 | | |
+| hand PD | 0.070 | 0.22 s | 0.14 / 0.08 / 0.08 / 0.14 | 0.082 | 0.094 | 0.102 |
+| cell, command to all, seed 1 | 0.059 | 0.22 s | 0.15 / 0.08 / 0.07 / 0.13 | **0.070** | 0.084 | 0.111 (fails at ±1: 0.61–0.63) |
+| seed 2 | 0.057 | 0.19 s | 0.06 / 0.04 / 0.07 / 0.09 | **0.072** | 0.091 (fails at −1: 0.56) | 0.118 (fails at ±1) |
+| seed 3 | 0.057 | 0.22 s | 0.16 / 0.08 / 0.07 / 0.12 | **0.069** | **0.078** | **0.094** (holds ±1: 0.13–0.16) |
+| cell, command passed down, seeds 1/2/3 | 0.061 / 0.059 / 0.063 | 0.25 / 0.27 / 0.21 s | 0.31 / 0.15 / 0.16 / 0.32 (all three) | 0.116–0.117 | 0.116–0.118 | 0.118–0.119 |
+
+- **Hang still: 6 of 6.** Every trained cell damps the swing faster than the passive tentacle (0.19–0.27 s against 0.78 s to get under 0.05) and as fast as the hand PD; its error in the first second is lower than the PD's (0.057–0.063 against 0.070).
+- **Curl on command, command heard by every cell: 3 of 3.** Over random commands all three beat the tuned hand PD (0.069–0.072 against 0.082), which has no gravity compensation and sags short of a strong curl. Seed 2 holds strong curls best (0.06–0.09 at ±1). Some asymmetry: seeds 1 and 3 hold −1 worse than +1 by 0.015–0.04; seed 2 the other way. In the animation the cells bend more near the base than a uniform curl, and are slower than the PD to reach −0.6 in that one episode, so the shape is not the PD's.
+- **Command passed down cell by cell: 0 of 3 learned to curl.** The errors for held commands equal the passive tentacle's (0.31 at ±1): the tentacle ignores the command entirely; evolution found only "hang still". The plain reading: a command that reaches the 8th cell only after 7 learned relays gives no reward for any partial relay at the start, so there is nothing to climb. The same set-up with the command at every cell finds it in all three runs. Not yet tested: a curriculum (start with the command at every cell and fade it), or the command entering at the top AND the top cell's reward weighted more.
+- **More segments, untrained (the volume-scaling question):** seed 3 works on 12 and 16 segments with no retraining (0.078 and 0.094 against the PD's 0.094 and 0.102); seeds 1 and 2 keep working for half commands but fail to hold full curls on 16 segments (one fails on 12). So 1 of 3 scales cleanly to twice the segments.
+- Sizes: the cell has 217 numbers for any length; the PD needs to be told each joint's target, the cell is told only c.
+
+**Animations** (`results/`): `tcell_compare_n8.gif` (passive, hand PD, command-to-all seed 3, passed-down seed 1; same start, commands 0 → +1 → −0.6; dashed line = target shape); `tcell_bcast_3_n16.gif` (hand PD and seed 3 on 16 segments).
+**Next (not started):** fix the passed-down command (curriculum), then the tip-pointing and grab-and-lift lessons with the suckers.
