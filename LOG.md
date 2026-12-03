@@ -2166,3 +2166,24 @@ Wall test with a side given ("shift the target 70° to side S while the wall is 
 - Why it helps, my reading (not yet tested by ablation): the link is the only place where one side can inhibit the other, so it turns two separate "more of this → more drive" halves into a comparison between the sides; it also gives one step of memory. To separate the two: a link with no delay, and a link restricted to inhibition. Not run.
 - For the owner's question "does it need a connection?": for one task on the right wiring, no; but it is clearly better with one.
 **Running:** the head-on wall with and without the link (6 runs).
+
+## 2026-12-03 23:33: head-on wall: the link between the halves lets a symmetric brain get round (3 of 3 better, both sides), but only 30–43% of worlds; REVIEW 16:05 noted
+
+**Runs:** `TASK=wall WIRE=cross SIGN=free GENS=150 SEED={1,2,3}`, `COMM=0` and `COMM=1` → `results/cross_wall_cross_free_<seed>[_comm].json`. Mirror-symmetric two-half brains (shared numbers), a pocket wall met head-on, target 30 m away, short end random, 12 s. Dot 100 worlds; leg set 1, 30 worlds.
+
+| | reached the target (short end left / right) | score (straight walker −56.7) | touching | on legs: reached |
+|---|---|---|---|---|
+| no link, seeds 1/2/3 | 17% (15/19), 29% (26/32), 0% | 1.9 / 2.4 / −2.7 | 6–12% | 0 / 7 / 0% |
+| **with link**, seeds 1/2/3 | **38% (40/36), 43% (45/42), 30% (34/26)** | **17.1 / 16.9 / 15.3** | 0–1% | 33 / 37 / 20% |
+
+- **The prediction holds in direction, 3 of 3:** with the link the symmetric brain gets round on both sides about equally (left and right within 4–8 points of each other), stops pressing on the wall (touching 0–1% against 6–12%), and scores 15–17 against −3 to 2. Without it, one seed never gets round at all.
+- **But only in 30–43% of worlds.** The rest end somewhere in or near the pocket after 12 s. So the link breaks the tie (no side preference, no stalling against the wall), but the brain does not reliably commit to one side long enough to clear an 8–18 m wall end. A memory of a few seconds, or the memory lobe from the school, is the natural next piece; the link only carries one step.
+- It carries to legs: 20–37% reached, touching 0–1%.
+
+### REVIEW 16:05, noted
+- One-sided navigators: the map-lobe entries (2026-12-02 15:00, 2026-12-03 04:52) should be read with the 2026-12-03 14:00 entry: brain 3 could only go round on the left, so those six runs were not a fair test of evolved memory. There is no separate findings file in this folder (the project write-ups are kept by the reviewer); this line is the note.
+- Way home: before calling it, one variant with 2× units or no noise, and longer training walks. Queued below.
+- Lesions: draw the traces and compare the essential stretch with where the inputs land (largest input weights). To do.
+- New lines (arm and fingers, facial expressions): not started; waiting for the owner.
+
+**Queued now:** way home with 48 units, and with noise 0 (gated, 3 seeds each).

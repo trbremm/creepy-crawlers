@@ -1,0 +1,205 @@
+{
+ "config": {
+  "comm": 0,
+  "task": "wall",
+  "wire": "cross",
+  "sign": "free",
+  "seed": 2,
+  "gens": 150,
+  "pop": 64,
+  "K": 4,
+  "nparams": 29
+ },
+ "history": [
+  {
+   "gen": 0,
+   "score": -56.23784393567631,
+   "sem": 3.900120225956516,
+   "touch": 0.16041666666666668,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 10,
+   "score": -23.59342604858666,
+   "sem": 9.542476803324977,
+   "touch": 0.2619166666666667,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 20,
+   "score": -38.22519931838959,
+   "sem": 9.449199357268348,
+   "touch": 0.4384166666666666,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 30,
+   "score": -35.07272596852609,
+   "sem": 9.40314358661876,
+   "touch": 0.43183333333333335,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 40,
+   "score": -23.539749987020837,
+   "sem": 9.027384134698428,
+   "touch": 0.31233333333333335,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 50,
+   "score": -20.45585765803055,
+   "sem": 8.085340661197318,
+   "touch": 0.2981666666666667,
+   "n": 20,
+   "reached": 0.1,
+   "reached_short_left": 0.25,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 60,
+   "score": -13.223652149694384,
+   "sem": 7.145062872536644,
+   "touch": 0.22541666666666668,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 70,
+   "score": -11.835022262955714,
+   "sem": 7.0699904282286,
+   "touch": 0.23033333333333333,
+   "n": 20,
+   "reached": 0.1,
+   "reached_short_left": 0.25,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 80,
+   "score": -5.616980954302095,
+   "sem": 6.359810951958925,
+   "touch": 0.12150000000000002,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 90,
+   "score": -5.727453999287301,
+   "sem": 6.3449137437624765,
+   "touch": 0.12066666666666667,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 100,
+   "score": -4.2071659792616245,
+   "sem": 6.902862862819407,
+   "touch": 0.16041666666666665,
+   "n": 20,
+   "reached": 0.25,
+   "reached_short_left": 0.375,
+   "reached_short_right": 0.16666666666666666
+  },
+  {
+   "gen": 110,
+   "score": -8.686373055370288,
+   "sem": 6.892401762486818,
+   "touch": 0.19691666666666666,
+   "n": 20,
+   "reached": 0.1,
+   "reached_short_left": 0.25,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 120,
+   "score": -4.314808893917949,
+   "sem": 6.327088371305485,
+   "touch": 0.12616666666666668,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 130,
+   "score": -5.4150811623391535,
+   "sem": 5.803320486338916,
+   "touch": 0.16108333333333336,
+   "n": 20,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 140,
+   "score": -7.180355554524515,
+   "sem": 6.160104847417705,
+   "touch": 0.1845,
+   "n": 20,
+   "reached": 0.1,
+   "reached_short_left": 0.25,
+   "reached_short_right": 0.0
+  },
+  {
+   "gen": 150,
+   "score": -7.688512279692793,
+   "sem": 7.038874367762645,
+   "touch": 0.194,
+   "n": 20,
+   "reached": 0.15,
+   "reached_short_left": 0.375,
+   "reached_short_right": 0.0
+  }
+ ],
+ "test": {
+  "dot": {
+   "score": 2.44877314044895,
+   "sem": 2.813182814048717,
+   "touch": 0.12415,
+   "n": 100,
+   "reached": 0.29,
+   "reached_short_left": 0.2553191489361702,
+   "reached_short_right": 0.32075471698113206
+  },
+  "straight": {
+   "score": -56.7267672478277,
+   "sem": 1.8334845153287458,
+   "touch": 0.18418333333333337,
+   "n": 100,
+   "reached": 0.0,
+   "reached_short_left": 0.0,
+   "reached_short_right": 0.0
+  },
+  "legs1": {
+   "score": 3.118400818628721,
+   "sem": 3.996646436115272,
+   "touch": 0.10638888888888888,
+   "n": 30,
+   "reached": 0.06666666666666667,
+   "reached_short_left": 0.0625,
+   "reached_short_right": 0.07142857142857142
+  }
+ },
+ "seconds": 7258
+}
