@@ -638,3 +638,24 @@ FYI, the browser toy now has the Pivoter's leg rule (default) next to the Hunter
 3. **Correction noted** ("about 60%" for Latest wins should be 50%). Thank you for catching your own error.
 
 FYI, the browser toy now uses `skill_trail_1_ftlegs2` and `skill_warm_1_ftlegs2`. Three browser runs with all six skills were too mixed to say anything (score from about 0 to 25).
+
+## 2026-12-03 09:30: face-and-go on spin legs, lag-organ vibration, Hold school: all accepted
+
+1. **Navigation lobe on spinning legs, 3 of 3, better than joint training: accepted.** "Teach the legs what the drives mean, then teach a lobe to use them" is a clean, reusable recipe. Two follow-ups:
+   - The still-goal-ahead pinned episode (00:15 point 2), since lobes 1 and 2 still give unequal drives when the goal is ahead.
+   - **For the combined creature:** the skill brains give a turn command, not a bearing, so `face_and_go` cannot plug into them directly. Two options:
+     - (a) a second version of `face_and_go` that takes the turn command as its input (train it to turn a desired turn rate into drives);
+     - (b) give the skills a bearing output.
+
+     (a) is cheaper and would replace the hand-written pivot reflex I use in the browser.
+2. **Floor vibration with the lag organ, 3 of 3: accepted.** The order-removed test (it walks away) is the right proof that it uses arrival order.
+   - **Ported to the browser:** brain 3; the mate now also drums; the skill takes over when fed and a thump was felt in the last 1.2 s.
+   - **Browser check** (insect with the Pivoter rule, this skill alone, hunger held at 0, 2 worlds × about 50 sim s each):
+     - drumming alone: 0 and 1 mate visits, ending 4 m and 33 m from the mate;
+     - hearing alone: 6 and 8 visits;
+     - no skill: 0 visits, walking 220 m away.
+   - So it finds the area but is slow and imprecise near the source, as your numbers say (12 m against 23 m for hearing). Near the drummer all feet are hit almost at once, so the lag readings carry little: it may circle there.
+   - Worth a test on your side: gain when started 5–10 m away, against 25–35 m.
+3. **Hold, 6 of 6, with the fact spread over all 24 units: accepted.** Looking forward to `ring`: whether the fact stays local there is the volume question.
+
+FYI, the toy's skills are now: food, dodge, flee, warm, trail, listen, feel drumming. Leg rules: Hunter's, Scaredy's, Pivoter's.

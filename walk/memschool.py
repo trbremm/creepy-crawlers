@@ -19,6 +19,12 @@ Training: gradient descent on the right answer (the lesson is given, the mechani
 grows by half each time the lobe is 95% right, up to 10 s. NOISE (0.1): random jitter on every unit while training (0 = none);
 long addition (arith/) only generalised with a gate and with noise, so both are tested here.
 Tests: silences 1, 2, 4 and 8 times the longest trained; bandit also with 16 choices. No noise in tests.
+School `home` (way home, LOG 2026-12-03 11:20): the lobe is carried on a random wandering walk and is told only its own forward speed and
+turn rate each tick (two more input sockets). Now and then it is asked (the "answer now" socket) and must give the direction home relative to
+its own heading (sin, cos) and the distance (/ 30 m) on three more output sockets. Walks last up to 5 s at first and grow by half, up to 30 s,
+each time the mean direction error is under 15 degrees. A lobe with no memory is 90 degrees off on average. Tests at 1, 2 and 4 times the longest walk.
+Sockets from this entry on: 9 inputs, 5 outputs for every school (the 27 first runs have 7 and 2; their files say so).
+LESION analysis: python memschool.py lesion  (silences groups of units in the trained lobes; results/mem_lesion.json).
 Env: SCHOOL, CELL, SEED, N (24), STEPS (2000), NOISE (0.1), TAG. Outputs runs/mem_<school>_<cell>_<seed><tag>.pt (weights and unit traces of 64
 test episodes, for looking inside), results/mem_<school>_<cell>_<seed><tag>.json."""
 import os, sys, json, time
@@ -26,14 +32,15 @@ import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as Fn
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.environ.get
-NI, NO = 7, 2
+NI, NO = 9, 5
+MASK = None   # set to a 0/1 tensor over units to silence some of them (lesion tests)
 NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
 
 class Lobe(nn.Module):
-    def __init__(self, cell='gate', n=24):
-        super().__init__(); self.cell, self.n = cell, n
+    def __init__(self, cell='gate', n=24, ni=NI, no=NO):
+        super().__init__(); self.cell, self.n, self.ni = cell, n, ni; NI, NO = ni, no
         if cell == 'gate': self.core = nn.GRUCell(NI, n)
         elif cell == 'dense': self.win = nn.Linear(NI, n); self.rec = nn.Linear(n, n, bias=False); self.leak = nn.Parameter(torch.zeros(n))
         elif cell == 'ring': self.win = nn.Linear(NI, n); self.k = nn.Parameter(torch.randn(5) * 0.3); self.leak = nn.Parameter(torch.zeros(1))
@@ -53,10 +60,11 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
     def tick(x):
         nonlocal h
         h = lobe.step(x, h * 0 if NOMEM else h)
+        if MASK is not None: h = h * MASK
         if noise: h = h + noise * torch.randn_like(h)
         if keep: tr.append(h.detach().cpu())
-        return lobe.out(h)
-    Z = lambda: torch.zeros(B, NI, device=DEV)
+        return lobe.out(h)[:, :2]
+    NI = lobe.ni; Z = lambda: torch.zeros(B, NI, device=DEV)
     if school in ('hold', 'latest'):
         W = D if school == 'latest' else 2; T = 5 + W + D + 4; X = torch.zeros(B, T, NI, device=DEV); side = (R(B) < 0.5).long(); go = 5 + W + (R(B) * (D - 4)).long() + 4
         if school == 'hold': X[AR, 5, side] = 1; X[AR, 6, side] = 1
@@ -81,12 +89,75 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
     return loss / max(cnt, 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
 
 
+def home_episode(lobe, B, T, noise=0.0):
+    """Wandering walks of T ticks (0.1 s). Returns (loss, mean direction error in degrees, mean distance error in m)."""
+    h = torch.zeros(B, lobe.n, device=DEV); pos = torch.zeros(B, 2, device=DEV); th = torch.rand(B, device=DEV) * 6.283; v = torch.rand(B, device=DEV) * 5; w = (torch.rand(B, device=DEV) - 0.5) * 3
+    loss, ang, dis, cnt = 0.0, 0.0, 0.0, 0; ask_t = set(np.random.randint(max(T // 3, 1), T, 3).tolist()) | {T - 1}
+    for t in range(T):
+        ch = torch.rand(B, device=DEV) < 0.1; v = torch.where(ch, torch.rand(B, device=DEV) * 5, v); w = torch.where(ch, (torch.rand(B, device=DEV) - 0.5) * 3, w)
+        th = th + w * 0.1; pos = pos + (v * 0.1)[:, None] * torch.stack([torch.cos(th), torch.sin(th)], 1)
+        x = torch.zeros(B, lobe.ni, device=DEV); x[:, 7] = v / 5; x[:, 8] = w / 1.5; x[:, 2] = float(t in ask_t); h = lobe.step(x, h * 0 if NOMEM else h)
+        if MASK is not None: h = h * MASK
+        if noise: h = h + noise * torch.randn_like(h)
+        if t in ask_t:
+            o = lobe.out(h)[:, 2:5]; b = torch.atan2(-pos[:, 1], -pos[:, 0]) - th; d = pos.norm(dim=1); tgt = torch.stack([torch.sin(b), torch.cos(b), d / 30], 1)
+            loss = loss + ((o - tgt) ** 2).mean(); e = torch.atan2(o[:, 0], o[:, 1]) - b; e = torch.atan2(torch.sin(e), torch.cos(e)).abs()
+            far = d > 2.0; ang += float(torch.rad2deg(e[far]).mean()) if far.any() else 0.0; dis += float((o[:, 2] * 30 - d).abs().mean()); cnt += 1
+    return loss / cnt, ang / cnt, dis / cnt
+
+
+def main_home():
+    cell, seed, n, steps, noise, tag = E('CELL', 'gate'), int(E('SEED', '1')), int(E('N', '24')), int(E('STEPS', '4000')), float(E('NOISE', '0.1')), E('TAG', '')
+    name = f"mem_home_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
+    if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    torch.manual_seed(seed); np.random.seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); T, streak, hist, t0 = 50, 0, [], time.time()
+    cfg = dict(school='home', cell=cell, seed=seed, n=n, ni=NI, no=NO, steps=steps, noise=noise, nomem=NOMEM, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
+    for it in range(steps + 1):
+        loss, ang, dis = home_episode(lobe, 128, T, noise)
+        if it % 250 == 0: hist.append(dict(step=it, walk_s=T / 10, deg=ang, m=dis)); print(f'step {it:5d}  walks of {T / 10:4.1f} s  direction error {ang:5.1f} deg  distance error {dis:4.1f} m  {time.time() - t0:5.0f}s', flush=True)
+        if it == steps: break
+        opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(lobe.parameters(), 1.0); opt.step(); streak = streak + 1 if ang < 15 else 0
+        if streak >= 20 and T < 300: T = min(300, int(T * 1.5)); streak = 0
+    out = dict(longest_trained_s=T / 10)
+    with torch.no_grad():
+        for mult in (1, 2, 4):
+            r = np.mean([home_episode(lobe, 500, T * mult)[1:] for _ in range(4)], 0); out[f'deg_at_{mult}x'] = float(r[0]); out[f'm_at_{mult}x'] = float(r[1])
+    torch.save(dict(state=lobe.state_dict(), cfg=cfg), f'{HERE}/runs/{name}.pt')
+    json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+    print(f"--- {name}: walks trained up to {out['longest_trained_s']:.0f} s; direction error at 1x / 2x / 4x: {out['deg_at_1x']:.0f} / {out['deg_at_2x']:.0f} / {out['deg_at_4x']:.0f} deg; distance error {out['m_at_1x']:.1f} / {out['m_at_2x']:.1f} / {out['m_at_4x']:.1f} m; {time.time() - t0:.0f}s", flush=True)
+
+
+def lesion():
+    """Silence groups of units in the trained hold / latest / bandit lobes: k units next to each other (on the ring: neighbours) against k units spread evenly."""
+    global MASK
+    out = {}
+    for school in ('hold', 'latest', 'bandit'):
+        for cell in ('ring', 'dense', 'gate'):
+            for seed in (1, 2, 3):
+                z = torch.load(f'{HERE}/runs/mem_{school}_{cell}_{seed}.pt', map_location=DEV, weights_only=False); lobe = Lobe(cell, 24, 7, 2).to(DEV); lobe.load_state_dict(z['state']); row = {}
+                with torch.no_grad():
+                    for k in (0, 6, 12, 18, 22):
+                        for kind in ('together', 'spread'):
+                            acc = []
+                            for rep_ in range(4):
+                                m = torch.ones(24, device=DEV); st = np.random.randint(24)
+                                idx = [(st + j) % 24 for j in range(k)] if kind == 'together' else [int(st + j * 24 / max(k, 1)) % 24 for j in range(k)]
+                                m[idx] = 0; MASK = m[None, :]; acc.append(episode(lobe, school, 500, 100, 0.0, sample=False)[1])
+                            row[f'{k}_{kind}'] = float(np.mean(acc))
+                MASK = None; out[f'{school}_{cell}_{seed}'] = row
+                print(school, cell, seed, ' '.join(f"{a}:{b:.0%}" for a, b in row.items()), flush=True)
+    json.dump(out, open(f'{HERE}/results/mem_lesion.json', 'w'), indent=1)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'lesion': return lesion()
+    if E('SCHOOL', 'hold') == 'home': return main_home()
     school, cell, seed, n, steps, noise, tag = E('SCHOOL', 'hold'), E('CELL', 'gate'), int(E('SEED', '1')), int(E('N', '24')), int(E("STEPS", "2000")), float(E('NOISE', '0.1')), E('TAG', '')
     name = f"mem_{school}_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); D, streak, hist, t0 = 10, 0, [], time.time()
-    cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
+    cfg0 = dict(ni=NI, no=NO, nomem=NOMEM)
+    cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV, **cfg0); print(json.dumps(cfg), flush=True)
     for it in range(steps + 1):
         loss, acc, _ = episode(lobe, school, 128, D, noise)
         if it % 250 == 0: hist.append(dict(step=it, silence_s=D / 10, right=acc)); print(f'step {it:5d}  silences up to {D / 10:4.1f} s  right {acc:4.0%}  {time.time() - t0:5.0f}s', flush=True)
