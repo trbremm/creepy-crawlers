@@ -2470,7 +2470,7 @@ Figure: `results/arena/arena_history.png` (copied to `arena/results/`).
   - a real bite cost;
   - fitness measured against a fixed reference population, so restraint can pay.
 
-## 2026-12-03 ~05:30–08:30 UTC: scenario arenas with cross-pollination (owner 05:05: "arenas with different interesting scenarios, mazes, two sided worlds with narrow bridges, etc. Cross pollinate high scoring individuals")
+## 2026-12-03 ~05:30–08:00 UTC: scenario arenas with cross-pollination (owner 05:05: "arenas with different interesting scenarios, mazes, two sided worlds with narrow bridges, etc. Cross pollinate high scoring individuals")
 
 - **Code.** The arena commit was re-applied on top of `combine/project-milli-vibe` at 343be38, the latest; local branch `arena2`.
   - `walk/arena.py`:
