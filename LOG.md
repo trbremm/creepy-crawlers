@@ -2370,3 +2370,102 @@ curriculum, lag organ and tests as `main`'s `vib_<seed>_lag` (entry 06:27 above)
 - Reading: a single shared foot cell, weighted by where the foot sits, then pooled and passed to a central stage, works
   on arrival-order hearing too (the project found the same for loudness hearing), and it is the version that scales
   with the number of legs. A candidate for the learned lag organ: train the foot cell alone to report the bearing.
+### Reverse, `KIND=legr2 TASKS=fr` (forward + reverse only; 3 seeds, 150 generations, 10 trials per number)
+`results/rev_legr2_6_<seed>_ft_fr.json`.
+
+| distance in 6 s | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| forward steering gain (start → end) | 26.3 → 26.9 m | 26.6 → 26.1 m | 27.5 → 26.5 m |
+| drive 1 | 31.1 m | 30.4 m | 30.4 m |
+| drive 0.5 | 12.0 m | 22.3 m | 20.9 m |
+| drive 0 (path walked; not trained here) | 9.7 m | 6.6 m | 10.2 m |
+| drive −0.5 | −22.8 m | +0.6 m | +0.6 m |
+| drive −1 | **−30.7 m** (sideways 1.8) | +0.6 m | +0.6 m |
+| drive −1 with turn command +0.5 / −0.5 | −6.0 / +6.0 rad | about 0 | about 0 |
+| 8 legs / 12 legs at drive −1 | −30.5 / −31.3 m | +0.6 | +0.6 |
+
+- **Run 1 learned to reverse**, as fast as it walks forward, keeping forward steering; it also steers while reversing (never trained; the sense of the turn is mirrored, as when backing a car) and reverses on 8 and 12 legs unchanged.
+- Runs 2 and 3 stand still at drive −1, as all three did with the 5-weight rule. So with the stop task removed and the full rule free, standing still is still where 2 of 3 end up. **1 of 3**: reversing is reachable for this rule family but training does not reliably find it.
+
+### One-sided drive, tested before any training (`KIND=legr3`: the same 56 numbers, drive given per side; scalar drive reproduces legr2 exactly, checked on 3 drive values)
+Radians turned in 6 s (+ = left) / metres of path, 10 trials:
+
+| | run 1 (reverses) | run 2 (stands still at −1) | run 3 (stands still at −1) |
+|---|---|---|---|
+| left side at −1, right at +1 | +0.21 rad / 5.8 m | +8.72 rad / 13.3 m | +8.94 rad / 14.0 m |
+| right side at −1, left at +1 | −0.25 / 5.9 | −8.73 / 13.3 | −8.91 / 13.9 |
+| left side at 0, right at +1 | −0.15 / 18.8 | +7.82 / 14.5 | +8.97 / 14.2 |
+
+- **Steering by holding one side already works, untrained, in runs 2 and 3:** the held side stands, the other walks, and the body turns about 1.45 rad/s towards the held side while travelling in an arc (13–14 m of path). That is as fast as the trained turn command at full strength (about 1.45 rad/s).
+- **In the true reverser (run 1) the two sides cancel instead:** left legs walking backward and right legs forward gives almost no turn (0.2 rad) and the body creeps 5.8 m. The gait of each side was only ever trained with the other side doing the same.
+
+### Queued: train it
+**Code change** (`walk/crawl_reverse.py`): `KIND=legr3` (per-side drive), task `t` (one episode with (−1, +1), one with (+1, −1); score = radians turned the right way − metres the body centre wandered), `INIT` accepts a 56-number rule.
+`KIND=legr3 TASKS=frt TAG=_spin SEED={1,2,3} INIT=runs/rev_legr2_6_1_ft_fr.npz` → `rev_legr3_6_<seed>_ft_spin.json`. All three seeds start from run 1, the only rule that reverses, so they differ only in the training noise; forward steering and reverse stay in the score so they are not lost. Starts when the frozen-feeler control finishes.
+
+## 2026-12-02 20:05 – 2026-12-03 ~01:50 UTC: spider arena, evolution with the top 3 as parents (owner: "an arena of spiders that need to eat each other ... top 3 get their genes mixed", "collect all training there, all of them should have live training", "their bodies could also vary")
+
+- **Code** (branch `arena`, local to the cloud session: main 4b0c292 merged into `combine/project-milli-vibe` 8aa08f8; LOG.md conflict resolved by keeping both sides). Copies are in this folder under `arena/`.
+  - `walk/arena.py`: the arena and the evolution loop (see its docstring).
+  - `walk/arena_anim.py`: GIF of one generation.
+  - `walk/arena_summary.py`: pooled table over blocks of generations.
+- **Reused training.**
+  - Body: `crawl.Crawler`, 8 legs, run as one batch for all spiders. It uses the whole-body support polygon, so every leg holds the whole body up; this fixes the old weak-spider problem.
+  - Batch check: same seeds and commands as the original Crawler + LegGain; maximum difference 2e-14 over 300 steps.
+  - Legs: main's `legg` rule, `target_legg_6_3`.
+  - Skills: 8 dot-trained skill brains, unchanged at the start. Each sees only the inputs it was trained on:
+    - `seek_3` aimed at food, and again (as hunt) at a weaker spider;
+    - `flee_2` from a stronger spider;
+    - `avoid_3`, `hug_2`;
+    - `listen_1_v2` on other spiders' footfall chirps;
+    - `warm_3` on food scent;
+    - `forage_1_drv`.
+  - A new gate (12 drives and senses → 8 tanh → 8 skill weights + bite) mixes the skills' turn commands.
+- **Live training.** The gate's output layer learns during life by reward-modulated node perturbation; the reward is the energy change. The learning rate eta and the noise are genes. Darwinian: children inherit genes, not what was learned. `PLAST=0` is the control.
+- **Bodies.** 7 genes, each clipped to ×0.61–1.65: size, body length, width, leg length per pair.
+  - Size² scales the energy store, bite strength and upkeep.
+  - Leg length adds upkeep.
+  - Flat-ground speed with the same gait: short legs 3.2 m/s, normal 5.3, long 8.7.
+- **World.** 70 × 70 m, walled; 25 boulders, 2 walls with an opening, 8 pits (fall in = die); 40 food items that regrow; corpses become food.
+- **Generation.** 30 spiders, 90 s. Fitness = seconds alive + 0.5 × energy gained. The top 3 are kept, and 27 children are made by block crossover of two of them plus mutation.
+- **Runs.** `SEED={1,2,3} PLAST=1` and `SEED=1 PLAST=0`, `GENS=1500`, cloud CPU, about 13 s per generation. A first launch without body genes was stopped at gen 40; its files are suffixed `_v1nobody`.
+- Results: `walk/results/arena/arena_legs_p{0,1}_<seed>.jsonl`, one line per generation. GIFs: `arena/results/*.gif`.
+
+**Final, 1500 generations each. Means over the last 100 generations; gate weights and bodies are for the top 3 of each generation.** One cloud restart at about gen 1300–1500; the runs resumed from their per-generation checkpoints. The resumed generations re-run with the same seeds, and the jsonl keeps the last line per generation.
+
+| run | main skill (gate weight) | kills / gen | food / gen | mean life | top-3 score |
+|---|---|---|---|---|---|
+| seed 1, learning | hunt 0.84 | 21.0 | 28 | 12.3 s | 443 |
+| seed 2, learning | hunt 0.91 | 23.0 | 26 | 14.0 s | 434 |
+| seed 3, learning | hunt 0.77 | 23.2 | 25 | 11.1 s | 470 |
+| seed 1, no lifetime learning | food 0.92 | 10.6 | 303 | 35.4 s | 693 |
+
+Figure: `results/arena/arena_history.png` (copied to `arena/results/`).
+
+- **All 3 learning runs ended as cannibal societies; the control stayed a society of foragers that bite opportunistically.**
+  - Takeover times: seed 1 about gen 300, seed 2 about gen 200, seed 3 about gen 450.
+  - Seed 3 first had a cannibal phase at gens 200–300, then foraged until about gen 450.
+  - In seed 3's cannibal phase from about gen 450 to 1300, the top spiders hunted **by ear** (listen 0.47–0.72, hunt under 0.05). They switched to hunting by sight (hunt 0.79) only after about gen 1300. Two different routes to the same predator.
+  - The control had 1 run only. Whether lifetime learning causes the cannibal takeover cannot be told from 3 vs 1 runs, because the takeover is a single event per run. Needed: more control seeds, and learning runs with eta frozen at 0 from mid-run.
+- **Cannibal societies score about 35% lower** (434–470 vs 693 for the top 3) and spiders live a third as long. Selection is relative within one arena, so a hunter beats its arena-mates even when the whole arena does worse.
+- **Lifetime learning was switched off by evolution.** Median eta went from 0.05 to 0.000–0.003 in all 3 learning runs (most of the fall by gen 500). With this reward (energy change) and this learner (node perturbation on the gate's output layer), learning during a 10–90 s life did not pay. A longer life or a denser reward may change that.
+- **Bodies:**
+  - **Size** went to the cap (1.65) in all 4 runs. **Body length** also went to the cap (3.96 m) in 3 of 4 runs; seed 3 ended at 3.64 m.
+  - **Leg lengths** ended at the extremes (0.61–0.71 or 1.52–1.65 m), never in between, and the pattern differs by run:
+    - seed 1: long, short, long, short (front to back);
+    - seed 2: short, long, long, long;
+    - seed 3: long, long, long, short;
+    - control: short, long, short, long.
+  - So the extremes are robust; the order is not. Width went to the minimum (0.36–0.39) in 3 runs and to the maximum (0.99) in seed 3.
+  - The size cost is too weak: the caps bind. Next time, size should also cost speed or turning.
+- **Biting is on whenever alive** in every run (bite seconds ≈ seconds alive). The bite cost (3/s) is too low to matter. Pits kill 5–11 per generation in every run; no run learned to avoid them well.
+- GIFs (`arena/results/`):
+  - generation 0: `arena_legs_p1_1_g0.gif`;
+  - first cannibals: `arena_legs_p1_3_g200.gif`;
+  - hunters vs foragers at about gen 500: `arena_legs_p1_1_g550.gif`, `arena_legs_p0_1_g500.gif`;
+  - final: `arena_legs_p1_2_g1499.gif`, `arena_legs_p0_1_g1499.gif`.
+- Next, if wanted:
+  - more seeds of the control (and of learning with eta frozen) to test the learning ↔ cannibalism link;
+  - a size cost on speed;
+  - a real bite cost;
+  - fitness measured against a fixed reference population, so restraint can pay.
