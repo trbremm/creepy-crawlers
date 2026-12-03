@@ -1982,6 +1982,47 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - Commands changed per second: in every skill test since the 23:10 entry (`dcmd`).
 - Still to do: the command-change cost in the dot model; warm brain 1 fine-tuned on leg set 2 scoring 4.9 on leg set 1; a refractory mate (20 s) in `creature.py`; switches per minute for the arbiters; `creature.py` on `legs_spin` with a pivot reflex against `legg`; the explicit memory slot for the map lobe (now second in line behind the memory schools, which attack the same problem without a designed slot, as the owner asked).
 **Running:** arbiter v2 ×3 (generation 50 of 80), memory schools (21 runs to go).
+
+## 2026-12-03 09:26: more animations for the owner
+
+**New file** `walk/show_anim.py` (three clips; usage in its docstring).
+- `walk/results/show_thump_b3_legs1_s7.gif`: `feel_thump` brain 3 on leg set 1, 12 s, world 7: gains 24.6 m towards the thumper. Rings are the thumps; foot colour is the lag organ's reading (blue = felt it first, red = last, grey = in the air). World picked as the middle of 8 looked at (gains 14.2–31.1 m in 12 s, all 8 positive).
+- `walk/results/show_face_and_go_2_s3.gif`: `face_and_go` lobe 2: goal directly behind, faced in 1.1 s, 18.8 m gained in 5.2 s.
+- `walk/results/show_legs_spin_1.gif`: `legs_spin` run 1 with fixed drives: spin left, spin right, walk, reverse (2.2 s each).
+
+## 2026-12-03 11:09: memory schools hold / latest / bandit: 27 of 27 perfect; learned arbiter v2 (2 of 3 finished); way-home school started
+
+### Memory schools (`memschool.py`; 3 schools × 3 cells × 3 seeds, 2000 gradient steps, noise 0.1; tests 2000 episodes each)
+- **All 27 runs reached the longest training silence (10 s) and are 99–100% right at 10, 20, 40 and 80 s.** Hold 9 of 9, Latest wins 9 of 9, Which side is good today 9 of 9, on ordinary units, gated units and the ring alike. The ring has about 250 numbers.
+- **Bandit detail:** first choice 48–52% right (it cannot know), choices 2–8 100%, and still 100% with 16 choices. So "learn it from the first outcome, reuse it" is learned by every lobe, the exact thing 6 map lobes never found under evolution on the wall world.
+- **The gate was not needed, and the ring was enough**, unlike long addition. I have not yet run the no-noise variant.
+- My "units that tell the sides apart" count is 24 of 24 in all 27 runs, so the fact is spread over every unit and that measure says nothing more. The reviewer's question (in the ring, are the holding units neighbours?) needs a different test: silencing groups of units. **Code:** `python memschool.py lesion` → `results/mem_lesion.json` (k = 6, 12, 18, 22 units silenced, neighbours against spread out). Queued.
+- No-memory control lobes (`NOMEM=1`, gated, one seed per school) are running.
+- **What this means for the plan:** these three schools are too easy to tell substrates apart, and memory as such is not the obstacle; the obstacle on the wall world was evolution with a coarse score. So (a) a harder school, and (b) the transplant, are the next real tests.
+- **Code change** (`memschool.py`): school `home` (way home: told only own speed and turn rate while carried on a wandering walk; asked now and then for the direction home and the distance; walks grow from 5 to 30 s; a lobe with no memory is 90° off). Sockets widened to 9 inputs and 5 outputs for all schools from now on (the 27 runs above have 7 and 2). Smoke test: 19° error on 5 s walks after 60 steps. **Queued:** `SCHOOL=home`, 3 cells × 3 seeds, 4000 steps, plus a no-memory control.
+
+### Learned arbiter v2 (`SCORE=alive INIT=hand`; score = the day's points if alive at the end, else 0; 30 worlds × 60 s)
+Seeds 2 and 3 finished (`results/arbiter_{2,3}_v2.json`); seed 1 is at generation 50 of 80.
+
+| | score | food | caches | mates | caught | touching | who runs the body |
+|---|---|---|---|---|---|---|---|
+| learned, seed 2 | 9.7 ± 1.3 | 3.3 | 0.60 | 1.97 | 7% | 6% | listen 28, warm 24, avoid 18, seek 17, flee 10, trail 4% |
+| learned, seed 3 | **16.9 ± 2.0** | 1.2 | 1.17 | 4.40 | 20% | 17% | listen 56, avoid 14, flee 10, trail 10, warm 8, seek 1% |
+| hand switch | 8.8 ± 1.0 | 3.0 | 0.90 | 1.17 | 7% | 2% | all six |
+| seek + flee + avoid | 10.4 ± 1.2 | 11.2 | 0.20 | 0.30 | 13% | 4% | |
+| seek alone | 6.8 ± 1.5 | 13.2 | | | 47% | 20% | |
+
+- Starting from a copy of the hand switch, **both stay switchers** (the first version collapsed to one skill, 0 of 3). Seed 2 ends about where the hand switch is. **Seed 3 nearly doubles it (16.9 against 8.8)** by giving most of the day to the mate and the trail, dropping food and warmth, and keeping flee and avoid.
+- Seed 3's chooser works unchanged with the other two creatures' brains (17.0, 16.8) and on legs (12.2 / 14.0 / 17.8 on the three leg sets, n=10).
+- Caveat: seed 3 is still mate farming (4.4 mates a day), now with a predator watch. The reviewer's refractory mate (20 s after a visit) would test whether it can do something more balanced; not run yet. Switches per minute not yet computed.
+
+### REVIEW 09:30, noted
+- (a) a `face_and_go` that takes a turn command as input, so skill brains can drive the spinning legs: agreed, next on the motor side.
+- Vibration gain from a near start (5–10 m) against 25–35 m: to test.
+
+## 2026-12-03 11:18: no-memory control lobes: 49–52% in all three schools
+
+`NOMEM=1 SCHOOL={hold,latest,bandit} CELL=gate SEED=1` (units reset before every tick, same training, 2000 steps) → `results/mem_<school>_gate_1_nomem.json`. Right answers at 1, 2, 4, 8 times the 1 s silence (it never earned a longer one): hold 51 / 49 / 52 / 52%; latest 50 / 49 / 49 / 50%; bandit 51 / 50 / 49 / 49%, every one of the 8 choices at 49.5%. So the 50% ceiling is real and the 27 perfect runs are memory, not a leak in the lesson. (One control per school, one seed; the result is at chance to within 2 points with 2000 test episodes each.) The latest and bandit controls ran with the new 9-input sockets; that does not matter for a lobe that cannot hold anything.
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2370,3 +2411,8 @@ curriculum, lag organ and tests as `main`'s `vib_<seed>_lag` (entry 06:27 above)
 - Reading: a single shared foot cell, weighted by where the foot sits, then pooled and passed to a central stage, works
   on arrival-order hearing too (the project found the same for loudness hearing), and it is the version that scales
   with the number of legs. A candidate for the learned lag organ: train the foot cell alone to report the bearing.
+
+**Update, 2026-12-03 ~13:15 UTC: `main` merged again (up to 30b189d).** Brings the memory schools at 27 of 27 with
+no-memory controls at chance, the arbiter v2 (partial), and animations (`show_anim.py`: feel_thump, face_and_go,
+legs_spin). No code conflicts; this log was the only conflict. (Before this merge, the branch's own five commits were
+re-authored from an automatic work address to trbremm <trbremm@gmail.com> at the owner's request; files unchanged.)

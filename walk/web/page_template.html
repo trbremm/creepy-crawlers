@@ -61,7 +61,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   </div>
   <h2 class="step">3 · Skills</h2>
   <div class="row" role="group" aria-label="Skills">
-    <button data-s="seek" aria-pressed="true">Finds food</button><button data-s="avoid" aria-pressed="true">Dodges obstacles</button><button data-s="flee" aria-pressed="true">Runs from the spider</button><button data-s="warm" aria-pressed="true">Seeks warmth</button><button data-s="trail" aria-pressed="true">Follows scent trails</button><button data-s="listen" aria-pressed="true">Listens for a mate</button>
+    <button data-s="seek" aria-pressed="true">Finds food</button><button data-s="avoid" aria-pressed="true">Dodges obstacles</button><button data-s="flee" aria-pressed="true">Runs from the spider</button><button data-s="warm" aria-pressed="true">Seeks warmth</button><button data-s="trail" aria-pressed="true">Follows scent trails</button><button data-s="listen" aria-pressed="true">Listens for a mate</button><button data-s="feel" aria-pressed="true">Feels the mate drumming</button>
     <button id="dream" aria-pressed="false">Learns while walking</button>
   </div>
   <p class="small mute" style="margin:6px 0 10px">Each skill is a separate 152-number brain the laptop trained alone, in its own little world. A simple hand-written rule decides which one steers: spider close → run; something in front → dodge; cold → warmth; scent → follow it; fed and hearing a chirp → go to the mate; otherwise → food.</p>
@@ -114,8 +114,25 @@ let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn
 // ---------- skills: the laptop's creature.py, ported. Six skill brains (seed 1; seek and listen from the front-first `_cur` runs; trail and warm fine-tuned on real legs) ----------
 const SKB = { seek: R.c_seek, avoid: R.c_avoid, flee: R.c_flee, warm: R.c_warm, trail: R.c_trail, listen: R.c_listen };
 const MASK = { seek: [0, 3], flee: [3, 6], avoid: [6, 11], trail: [11, 13], listen: [16, 18], warm: [18, 20] };
-const SKNAME = { seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', none: 'wandering' };
-let have = new Set(Object.keys(SKB)), active = 'none';
+const SKNAME = { feel: 'following the drumming it feels in its feet', seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', none: 'wandering' };
+let have = new Set(Object.keys(SKB).concat(['feel'])), active = 'none';
+// ---------- feeling the mate's drumming through the feet (laptop vib.py, VLAG=1, brain 3): the mate thumps every 0.5 s; the thump spreads
+// through the ground at 15 m/s. A hand-built 'lag organ' notes, for each thump, how many steps after the first foot each foot felt it
+// (0 = first, 1 = 9 steps later, 0.5 = foot in the air) and holds those six numbers. A 10-unit recurrent brain (251 numbers) turns them into a turn command.
+const VB = R.vib_lag_3, VH = 10, VNI = 13, VALPHA = Array.from({ length: VH }, (_, i) => i < VH / 2 ? 1 : 0.3);
+let vib = { h: new Array(VH).fill(0), lag: new Array(6).fill(0.5), t0: null, hits: null, last: -1e9, u: 0, ph: 0 };
+function ringAt(S, q, t) { const d = Math.hypot(q[0] - S[0], q[1] - S[1]), k = Math.floor((t - d / 15 - vib.ph) / 0.5); return (t - d / 15 - vib.ph - k * 0.5) < 0.02 ? 1 / (1 + d / 5) : 0; }
+function vibStep() {
+  if (CRE[cur].kind === 'chain' || !mate) { vib.u = 0; return; }
+  const t = steps * 0.02, ft = env.feet().map(footW), g = env.grip().map(v => v > 0.5), n = g.length, ext = ft.map((q, i) => g[i] ? ringAt(mate, q, t) : 0), hx = ext.map(v => v > 0);
+  if (vib.t0 === null && hx.some(Boolean)) { vib.t0 = steps; vib.hits = new Array(n).fill(-1); }
+  if (vib.t0 !== null) { vib.hits = vib.hits.map((h, i) => h < 0 && hx[i] ? steps - vib.t0 : h); if (steps - vib.t0 >= 12) { vib.lag = vib.hits.map(h => h >= 0 ? Math.min(h, 9) / 9 : 0.5); vib.t0 = null; vib.last = steps; } }
+  let lag = vib.lag.length === n ? vib.lag : new Array(n).fill(0.5), gg = g;
+  if (n !== 6) { const idx = []; for (let k = 0; k < 3; k++) { const j = Math.floor(Math.round((n - 2) * k / 2) / 2) * 2; idx.push(j, j + 1); } lag = idx.map(i => lag[i]); gg = idx.map(i => g[i]); }
+  const bl = 2 * ringAt(mate, env.pos, t) * (env.belly ? 1 : 0), x = lag.concat(gg.map(Number), [bl]), Wo = VH * VNI, Uo = Wo + VH * VH, bo = Uo + VH, h0 = vib.h.slice();
+  for (let j = 0; j < VH; j++) { let s = VB[Uo + j]; for (let k = 0; k < VNI; k++) s += VB[j * VNI + k] * x[k]; for (let k = 0; k < VH; k++) s += VB[Wo + j * VH + k] * h0[k]; vib.h[j] = (1 - VALPHA[j]) * h0[j] + VALPHA[j] * Math.tanh(s); }
+  let o = VB[VB.length - 1]; for (let j = 0; j < VH; j++) o += VB[bo + j] * vib.h[j]; vib.u = Math.tanh(o);
+}
 let ear = [0, 0], chirpT = 0, boulder = null, hunger = 0, cold = 0, wslow = null, coldS = 0, caches = 0, mates = 0;
 let moths = [], mate = null, warmSpot = null, trail = [], RW = 45, mphase = 0, predChase = false, predH = 0;
 let touch = [0, 0, 0];
@@ -293,7 +310,7 @@ function build(keepLook) {
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
-   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
 function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; mazeOn = true; }
 const TYPES = { insect: 'Three pairs of legs on the middle segment.', ant: 'A long-waisted insect: legs on the middle segment of five.', spider: 'Four pairs of legs on the front segment, longest at the front, and a big round abdomen.',
@@ -312,7 +329,7 @@ function setType(t) {
 const tog = (id, v, txt) => { $(id).setAttribute('aria-pressed', v); $(id).textContent = txt; };
 function syncUI() {
   tog('bend', bend, 'Bendy body'); tog('dream', dreaming, 'Learns while walking');
-  document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', have.has(b.dataset.s)));
+  document.querySelectorAll('[data-s]').forEach(b => { b.setAttribute('aria-pressed', have.has(b.dataset.s)); if (b.dataset.s === 'feel') b.disabled = CRE[cur].kind === 'chain'; });
   document.querySelectorAll('[data-rule]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rule === ruleSel));
 }
 
@@ -339,6 +356,7 @@ function newWorld() {
   trail = layTrail(); mate = spot(20, 35); moths = []; for (let i = 0; i < 12; i++) moths.push(spot(6));
   for (let i = 0; i < 2; i++) { const c = Math.floor(Math.random() * MZ.N), r = Math.floor(Math.random() * MZ.N); moths.push([MZ.ox + c * MZ.CS, MZ.oy + r * MZ.CS]); }
   const X = spot(20, 35); pred = Object.assign(newSpider(X[0], X[1], Math.random() * 6.28), { catchT: -999, look: SPIDER_LOOK() }); predChase = false; predH = pred.e.th;
+  vib = { h: new Array(VH).fill(0), lag: new Array(6).fill(0.5), t0: null, hits: null, last: -1e9, u: 0, ph: Math.random() * 0.5 };
   hunger = 0; cold = 0; wslow = null; coldS = 0; eaten = 0; caches = 0; mates = 0; caughtN = 0; touchN = 0; mphase = Math.random() * 0.6; food = null;
 }
 const SPIDER_TH = R.target_legg_6_3.concat(Z(10));
@@ -369,12 +387,13 @@ function senses() {                // the 22 senses of skills.py, for the whole 
 function wanted(x) {               // creature.py's `switch` arbiter: first rule that applies wins
   const w = [];
   if (x[5] > 0.35) w.push('flee'); if (Math.max(...x.slice(6, 11)) > 0.5) w.push('avoid'); if (cold > 0.6) w.push('warm');
-  if (Math.max(x[11], x[12]) > 0.15) w.push('trail'); if (hunger < 0.3 && Math.max(x[16], x[17]) > 0.02) w.push('listen'); w.push('seek');
+  if (Math.max(x[11], x[12]) > 0.15) w.push('trail'); if (hunger < 0.3 && Math.max(x[16], x[17]) > 0.02) w.push('listen'); if (hunger < 0.3 && CRE[cur].kind !== 'chain' && steps - vib.last < 60) w.push('feel'); w.push('seek');
   return w.filter(k => have.has(k));
 }
 function steerCmd() {
   const x = senses(); antVals = x.slice(6, 11); const w = wanted(x); active = w[0] || 'none';
   if (active === 'none') return 0;
+  if (active === 'feel') return vib.u;
   const xi = new Array(22).fill(0), [a, b] = MASK[active]; for (let k = a; k < b; k++) xi[k] = x[k];    // the chosen brain sees only its own senses
   return S.skillAct(SKB[active], xi);
 }
@@ -462,6 +481,7 @@ function drawMate() {
   for (const s of [1, -1]) for (let k = 0; k < 3; k++) { const hx = x + 0.25 - 0.3 * k, hy = y; stroke([P3(hx, hy + s * 0.1, z), P3(hx + (k === 2 ? -0.4 : 0.1), hy + s * 0.45, z + 0.15), P3(hx + (k === 2 ? -0.75 : 0.05), hy + s * 0.6, 0)], k === 2 ? 2.2 : 1.6, ink(0.85), 5200 + k + (s > 0 ? 9 : 0), 0.3); }
   oval(...P3(x, y, z), 0.6, 0.24, 0, 5230, { fill: 'rgb(196,168,110)', maxDots: 40, w: 2 });
   for (const s of [1, -1]) stroke([P3(x + 0.55, y + s * 0.05, z), P3(x + 1.2, y + s * (0.35 + wig), z + 0.1), P3(x + 1.7, y + s * (0.55 - wig), z)], 1, ink(0.8), 5240 + s, 0.3);
+  if (have.has('feel')) { const t = steps * 0.02, k = Math.floor((t - vib.ph) / 0.5), r = (t - vib.ph - k * 0.5) * 15; if (r < 6) { const pts = []; for (let j = 0; j <= 32; j++) pts.push(P3(x + r * Math.cos(j * Math.PI / 16), y + r * Math.sin(j * Math.PI / 16), 0)); stroke(pts, 1.6, `rgba(120,70,30,${0.45 * (1 - r / 6)})`, 5260, 0.5); } }
   const ph = ((chirpT + mphase) % 0.6) / 0.6; if (ph < 0.5) for (let k = 0; k < 3; k++) { const rr = 0.8 + ph * 2.4 + k * 0.5, pts = []; for (let j = -6; j <= 6; j++) pts.push(P3(x + rr * Math.cos(j * Math.PI / 12 + Math.PI / 2), y + rr * Math.sin(j * Math.PI / 12 + Math.PI / 2) * 0.8, 0.3)); stroke(pts, 1.2, ink(0.5 * (1 - 2 * ph)), 5250 + k, 0.2); }
 }
 function drawFood() {
@@ -689,7 +709,7 @@ function tick(t) {
       acc -= 1;
       const o = c.kind === 'chain' ? null : env.obs([0, 0, 0], env.belly), cm = steerCmd(), thr = pred && steps - pred.catchT >= 75 ? threatIn(env, pred.e.pos) : [0, 0];
       stepBody(c, env, ctl, o, cm, thr);
-      chirpT += 0.02; hunger = Math.min(1, hunger + 0.02 / 20); cold = Math.min(1, cold + 0.02 / 40); if (cold >= 1) coldS += 0.02;
+      vibStep(); chirpT += 0.02; hunger = Math.min(1, hunger + 0.02 / 20); cold = Math.min(1, cold + 0.02 / 40); if (cold >= 1) coldS += 0.02;
       { const on = ((chirpT + mphase) % 0.6) < 0.15, d = [mate[0] - env.pos[0], mate[1] - env.pos[1]], b = Math.atan2(d[1], d[0]) - env.th; ear = [Math.PI / 2, -Math.PI / 2].map((ea, k) => Math.max(ear[k] * (1 - 0.02 / 0.4), on / (1 + Math.hypot(...d) / 30) * (0.3 + 0.7 * Math.max(0, Math.cos(b - ea))))); }
       { const ns = nearStones(env.pos, 4), [p2, hit] = S.pushOut(env.pos, ns); env.pos = p2; touchN += hit; }
       const mouth = env.pos;

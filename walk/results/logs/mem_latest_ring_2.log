@@ -1,0 +1,11 @@
+{"school": "latest", "cell": "ring", "seed": 2, "n": 24, "steps": 2000, "noise": 0.1, "nparams": 248, "device": "cuda"}
+step     0  silences up to  1.0 s  right  50%      1s
+step   250  silences up to  1.0 s  right  92%     39s
+step   500  silences up to  2.5 s  right  97%     85s
+step   750  silences up to 10.0 s  right  98%    305s
+step  1000  silences up to 10.0 s  right 100%    573s
+step  1250  silences up to 10.0 s  right 100%    841s
+step  1500  silences up to 10.0 s  right 100%   1109s
+step  1750  silences up to 10.0 s  right 100%   1378s
+step  2000  silences up to 10.0 s  right 100%   1649s
+--- mem_latest_ring_2: trained up to 10.0 s; right at 1x / 2x / 4x / 8x the silence: 100% / 100% / 100% / 100%; units telling the sides apart 24 of 24; 1671s
