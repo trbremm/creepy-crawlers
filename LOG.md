@@ -2053,3 +2053,25 @@ With a hand rule "shift the target 50 / 70 / 90° to side S while an antenna fee
 
 ### Transplant test, running: `CPU=1 LONG=28 FAST=11.5 python mapmem.py` → `results/mapmem.json`
 **New file** `walk/mapmem.py`. The frozen `bandit` lobes (never saw a wall or a body) are plugged into the wall world with hand-wired plumbing only: ask the lobe at the start of each trip which side; steer to that side while the wall is felt; when the wall is passed, tell it what it chose and "food" if that took under 11.5 s, else "nothing" (measured: short side 8.1–11.3 s, long side 11.2–53.5 s). Conditions: 9 lobes (gate, ring, dense × 3 seeds); the same with memory wiped at each trip; random side; always left; oracle; and on legs. Nothing is trained in this step; the reviewer's version with a trained interface comes after.
+
+## 2026-12-03 14:33: transplant works: school-trained memory lobes remember the open side in the wall world, 9 of 9, with nothing retrained
+
+**Run:** `CPU=1 LONG=28 FAST=11.5 python mapmem.py` → `walk/results/mapmem.json`, log `results/logs/mapmem.log`. 40 long-wall worlds × 60 s on the dot (the same worlds for every condition); legs 10 worlds per leg set. The lobes are the frozen `bandit` lobes from the school; plumbing hand-wired (previous entry); navigator = brain 3 and its mirror image.
+
+| condition | trips in 60 s | time of trip 1 / 2 / 3 (s) | short side taken: trip 1 | trips 2 onward |
+|---|---|---|---|---|
+| oracle (always the short side) | 4.20 | 12.8 / 11.4 / 12.9 | 100% | 100% |
+| **memory lobe** (9 lobes: gate, ring, dense × 3 seeds) | **3.05 or 3.38** | 22.3–24.4 / **11.5–11.7** / 12.7–12.8 | 53–54% | **99–100%** |
+| the same lobe, memory wiped at every trip (3 lobes) | 2.83–2.98 | 22.3–24.4 / 14.0–14.5 / 12.9 | 53–54% | 80–83% |
+| always left | 2.98 | 22.3 / 14.5 / 12.9 | 53% | 80% |
+| random side every trip | 2.55 | 23.6 / 14.6 / 16.2 | 59% | 57% |
+| memory lobe (gate 1) on legs, leg sets 1 / 2 / 3 | 3.90 / 2.70 / 2.40 | 16.1 / 11.6, 18.4 / 18.8, 19.5 / 18.3 | 70–78% | 100 / 78 / 80% |
+
+**Reading:**
+- **All 9 lobes do it: a coin toss on the first trip (53–54% short side), then the short side on 99–100% of all later trips.** Trip 2 takes 11.5–11.7 s, the oracle's time, against 14.0–14.6 s without memory. This is "learn it on trip 1, reuse it", which 6 evolved map lobes never showed, obtained with nothing trained in this world: the lobe learned it in a school that has no wall, body or trip in it.
+- **It is the memory:** wiping the lobe at each trip puts it back to the always-one-side level (2.83–2.98 trips; a wiped lobe always gives the same answer, so it equals "always left" or "always right").
+- Trips: 3.05–3.38 against 2.55 (random) and 2.98 (always left); the oracle gets 4.20. The remaining gap is the first trip, which is wrong half the time and then costs about 12 s extra; no memory can remove that.
+- The 9 lobes give only two different sets of numbers because the plumbing is deterministic: a lobe's first guess is left or right, and after that they all behave alike. So "9 of 9" is 9 lobes that each learned the rule, but only 2 distinct behaviours in this test.
+- The "80%" for always-left and wiped lobes on later trips is a selection effect (worlds where that side is the long one complete fewer trips), not memory. Random is the fair no-memory line: 57%.
+- **On legs:** leg set 1 works fully (100% short side on later trips, 3.9 trips, n=10). Leg sets 2 and 3: 78–80%. Likely cause, not yet checked: they are slower, so even the short side sometimes takes longer than my fixed 11.5 s "that was quick" line, and the lobe is told "nothing" for a correct choice.
+- **What was by design here, stated plainly:** the plumbing (when to ask, how the answer steers, what counts as quick) and the mirror-image trick. What was not designed: how the lobe holds and updates the fact. Next, as the reviewer asked: train the plumbing too, and replace the fixed "quick" line with something relative to the creature's own speed.
