@@ -11,6 +11,9 @@ World and score are those of crawl_obst.py: target 40 m away, 30 round obstacles
 fitness = metres gained - PEN (10) m per second touching.
 Transplant: the brain's output is fed, unchanged, into the command input of the frozen `legg` leg rule (the input that used
 to carry "bearing of the target"). The legs were never trained with this brain and the brain never saw legs.
+HEMI=1 (owner: two hemispheres, LOG 2026-12-03): the brain is two mirror-image halves sharing the same numbers. The left half sees the senses as
+they are, the right half sees them mirrored (left and right swapped), and the turn command is (left half - right half) / 2. So whatever it does for
+something on the left, it does the mirror image for the same thing on the right. Same 43 numbers. Files get the suffix _hemi.
 Env: SEED, GENS (300), POP (64), K (4), H (6), STEPS (300), NOBS (30), TAG. Outputs runs/brain_<seed><tag>.npz, results/brain_<seed><tag>.json."""
 import os, sys, json, time
 import numpy as np
@@ -23,6 +26,7 @@ DT, RB, TAU = crawl.DT, co.RB, 0.3
 EYES, ANT, ANTL = np.deg2rad([45.0, -45.0]), np.deg2rad([25.0, 0.0, -25.0]), 6.0
 CMD = np.array([0, 0.1, 0.25, 0.5, 0.75, 1.0]); YAW = np.array([0, 0.11, 0.43, 1.32, 1.52, 1.45]); SPD = np.array([5.67, 5.52, 4.99, 2.88, 2.24, 2.13])
 PEN = float(E('PEN', '10'))
+HEMI, MIRROR = int(E('HEMI', '0')), [1, 0, 4, 3, 2]
 
 
 def senses(pos, th, T, obs, ant=True, eyes=True):
@@ -39,8 +43,12 @@ class Brain:
 
     def init(self, rng): H = self.H; return np.concatenate([rng.standard_normal(H * 5) * 0.5, np.zeros(H), rng.standard_normal(H) * 0.5, [0.0]])
 
-    def act(self, theta, x):
+    def half(self, theta, x):
         H = self.H; W1 = theta[:H * 5].reshape(H, 5); return float(np.tanh(theta[H * 6:H * 7] @ np.tanh(W1 @ x + theta[H * 5:H * 6]) + theta[-1]))
+
+    def act(self, theta, x, hemi=None):
+        if (HEMI if hemi is None else hemi): return (self.half(theta, x) - self.half(theta, x[MIRROR])) / 2
+        return self.half(theta, x)
 
 
 def bearing_rule(pos, th, T): d = T - pos; return float(np.clip(wrap(np.arctan2(d[1], d[0]) - th) / (np.pi / 2), -1, 1))     # what the legs were trained with
@@ -80,9 +88,9 @@ def test(brain, theta, seeds=range(200_000, 200_020), **kw):
 
 def main():
     seed, gens, pop, K, H, steps, nobs, tag = int(E('SEED', '1')), int(E('GENS', '300')), int(E('POP', '64')), int(E('K', '4')), int(E('H', '6')), int(E('STEPS', '300')), int(E('NOBS', '30')), E('TAG', '')
-    sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 900); theta = brain.init(rng); n = brain.n; name = f'brain_{seed}{tag}'
+    sigma, lr = 0.1, 0.05; brain = Brain(H); rng = np.random.default_rng(seed + 900); theta = brain.init(rng); n = brain.n; name = f"brain_{seed}{'_hemi' if HEMI else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nobs=nobs, pen=PEN, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(hemi=HEMI, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nobs=nobs, pen=PEN, nparams=n); print(json.dumps(cfg), flush=True)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 20 == 0:

@@ -1982,6 +1982,118 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - Commands changed per second: in every skill test since the 23:10 entry (`dcmd`).
 - Still to do: the command-change cost in the dot model; warm brain 1 fine-tuned on leg set 2 scoring 4.9 on leg set 1; a refractory mate (20 s) in `creature.py`; switches per minute for the arbiters; `creature.py` on `legs_spin` with a pivot reflex against `legg`; the explicit memory slot for the map lobe (now second in line behind the memory schools, which attack the same problem without a designed slot, as the owner asked).
 **Running:** arbiter v2 ×3 (generation 50 of 80), memory schools (21 runs to go).
+
+## 2026-12-03 09:26: more animations for the owner
+
+**New file** `walk/show_anim.py` (three clips; usage in its docstring).
+- `walk/results/show_thump_b3_legs1_s7.gif`: `feel_thump` brain 3 on leg set 1, 12 s, world 7: gains 24.6 m towards the thumper. Rings are the thumps; foot colour is the lag organ's reading (blue = felt it first, red = last, grey = in the air). World picked as the middle of 8 looked at (gains 14.2–31.1 m in 12 s, all 8 positive).
+- `walk/results/show_face_and_go_2_s3.gif`: `face_and_go` lobe 2: goal directly behind, faced in 1.1 s, 18.8 m gained in 5.2 s.
+- `walk/results/show_legs_spin_1.gif`: `legs_spin` run 1 with fixed drives: spin left, spin right, walk, reverse (2.2 s each).
+
+## 2026-12-03 11:09: memory schools hold / latest / bandit: 27 of 27 perfect; learned arbiter v2 (2 of 3 finished); way-home school started
+
+### Memory schools (`memschool.py`; 3 schools × 3 cells × 3 seeds, 2000 gradient steps, noise 0.1; tests 2000 episodes each)
+- **All 27 runs reached the longest training silence (10 s) and are 99–100% right at 10, 20, 40 and 80 s.** Hold 9 of 9, Latest wins 9 of 9, Which side is good today 9 of 9, on ordinary units, gated units and the ring alike. The ring has about 250 numbers.
+- **Bandit detail:** first choice 48–52% right (it cannot know), choices 2–8 100%, and still 100% with 16 choices. So "learn it from the first outcome, reuse it" is learned by every lobe, the exact thing 6 map lobes never found under evolution on the wall world.
+- **The gate was not needed, and the ring was enough**, unlike long addition. I have not yet run the no-noise variant.
+- My "units that tell the sides apart" count is 24 of 24 in all 27 runs, so the fact is spread over every unit and that measure says nothing more. The reviewer's question (in the ring, are the holding units neighbours?) needs a different test: silencing groups of units. **Code:** `python memschool.py lesion` → `results/mem_lesion.json` (k = 6, 12, 18, 22 units silenced, neighbours against spread out). Queued.
+- No-memory control lobes (`NOMEM=1`, gated, one seed per school) are running.
+- **What this means for the plan:** these three schools are too easy to tell substrates apart, and memory as such is not the obstacle; the obstacle on the wall world was evolution with a coarse score. So (a) a harder school, and (b) the transplant, are the next real tests.
+- **Code change** (`memschool.py`): school `home` (way home: told only own speed and turn rate while carried on a wandering walk; asked now and then for the direction home and the distance; walks grow from 5 to 30 s; a lobe with no memory is 90° off). Sockets widened to 9 inputs and 5 outputs for all schools from now on (the 27 runs above have 7 and 2). Smoke test: 19° error on 5 s walks after 60 steps. **Queued:** `SCHOOL=home`, 3 cells × 3 seeds, 4000 steps, plus a no-memory control.
+
+### Learned arbiter v2 (`SCORE=alive INIT=hand`; score = the day's points if alive at the end, else 0; 30 worlds × 60 s)
+Seeds 2 and 3 finished (`results/arbiter_{2,3}_v2.json`); seed 1 is at generation 50 of 80.
+
+| | score | food | caches | mates | caught | touching | who runs the body |
+|---|---|---|---|---|---|---|---|
+| learned, seed 2 | 9.7 ± 1.3 | 3.3 | 0.60 | 1.97 | 7% | 6% | listen 28, warm 24, avoid 18, seek 17, flee 10, trail 4% |
+| learned, seed 3 | **16.9 ± 2.0** | 1.2 | 1.17 | 4.40 | 20% | 17% | listen 56, avoid 14, flee 10, trail 10, warm 8, seek 1% |
+| hand switch | 8.8 ± 1.0 | 3.0 | 0.90 | 1.17 | 7% | 2% | all six |
+| seek + flee + avoid | 10.4 ± 1.2 | 11.2 | 0.20 | 0.30 | 13% | 4% | |
+| seek alone | 6.8 ± 1.5 | 13.2 | | | 47% | 20% | |
+
+- Starting from a copy of the hand switch, **both stay switchers** (the first version collapsed to one skill, 0 of 3). Seed 2 ends about where the hand switch is. **Seed 3 nearly doubles it (16.9 against 8.8)** by giving most of the day to the mate and the trail, dropping food and warmth, and keeping flee and avoid.
+- Seed 3's chooser works unchanged with the other two creatures' brains (17.0, 16.8) and on legs (12.2 / 14.0 / 17.8 on the three leg sets, n=10).
+- Caveat: seed 3 is still mate farming (4.4 mates a day), now with a predator watch. The reviewer's refractory mate (20 s after a visit) would test whether it can do something more balanced; not run yet. Switches per minute not yet computed.
+
+### REVIEW 09:30, noted
+- (a) a `face_and_go` that takes a turn command as input, so skill brains can drive the spinning legs: agreed, next on the motor side.
+- Vibration gain from a near start (5–10 m) against 25–35 m: to test.
+
+## 2026-12-03 11:18: no-memory control lobes: 49–52% in all three schools
+
+`NOMEM=1 SCHOOL={hold,latest,bandit} CELL=gate SEED=1` (units reset before every tick, same training, 2000 steps) → `results/mem_<school>_gate_1_nomem.json`. Right answers at 1, 2, 4, 8 times the 1 s silence (it never earned a longer one): hold 51 / 49 / 52 / 52%; latest 50 / 49 / 49 / 50%; bandit 51 / 50 / 49 / 49%, every one of the 8 choices at 49.5%. So the 50% ceiling is real and the 27 perfect runs are memory, not a leak in the lesson. (One control per school, one seed; the result is at chance to within 2 points with 2000 test episodes each.) The latest and bandit controls ran with the new 9-input sockets; that does not matter for a lobe that cannot hold anything.
+
+## 2026-12-03 14:24: way-home school (hard: does not hold beyond trained length); where the memory sits (local after all); every navigating brain is one-sided; transplant test started
+
+### School `home` (way home; 3 cells × 3 seeds, 4000 steps, 24 units; tests 2000 walks)
+| lobe | longest walk earned | direction error at 1× / 2× / 4× that length | distance error (m) |
+|---|---|---|---|
+| gate 1 / 2 / 3 | 17 / 11 / 11 s | 10/25/43°, 8/22/40°, 13/28/50° | 4.6/9.4/17.6, 3.2/7.7/14.4, 3.8/7.9/15.9 |
+| dense 1 / 2 / 3 | 11 / 8 / 8 s | 15/33/53°, 10/27/45°, 11/32/46° | 3.2/7.8/16.0, 2.6/5.8/11.5, 1.9/6.6/11.7 |
+| ring 1 / 2 / 3 | 8 / 8 / 8 s | 13/37/52°, 12/34/58°, 12/33/66° | 2.4/6.7/12.2, 2.4/6.1/12.7, 2.9/6.6/14.8 |
+| no memory (gate, 1 seed) | 5 s | 38 / 56 / 69° | 2.7 / 5.4 / 10.6 |
+
+- **This school is hard, and it separates the lobes.** All nine learn to point home within 8–15° on walks of 8–17 s, far better than the control, but none earned the full 30 s, and **none holds beyond what it trained on**: at twice the length the error is 22–37°, at four times 40–66°, approaching the control. So the lobes have a short tally, not a stable one.
+- Order: gated (11–17 s) > ordinary (8–11 s) > ring (8 s). Here the gate matters, as it did for long addition.
+- The control is not 90° off, as I had said: on a short walk home is mostly behind, so "behind" scores 38° at 5 s. It gets worse with length (69° at 20 s).
+- Not yet tried: more training, more units, no noise, a ring with more than one channel.
+
+### Where the memory sits (`python memschool.py lesion` → `results/mem_lesion.json`; and 6 neighbours silenced at every position → `results/mem_lesion_by_position.json`; hold, latest, bandit; ring and dense, 3 seeds; 400 episodes per position)
+- My earlier line "the fact is spread over all 24 units" was wrong as a statement about what is needed. **Silencing 6 units is either harmless (100%) or fatal (about 50%), depending on which 6**, in almost every lobe; few in-between values.
+- **In the ring the fatal positions sit together.** Examples: hold ring 3: only the four stretches starting at units 10–13 hurt (56–76%), the other 20 are harmless; hold ring 2: 22 of 24 stretches harmless; latest ring 1: one harmless block of 10 neighbouring starts (and units 1–2), 14 fatal; latest ring 2 and 3: 19 of 24 harmless. Not all: hold ring 1 and bandit rings 1 and 3 are fragile almost everywhere (3–4 harmless starts).
+- In the dense lobes there are also essential and dispensable units (2–14 harmless starts of 24), but unit numbers there have no geometry, so "together" means nothing.
+- With 12 or more units silenced nearly everything fails; with 6 spread evenly round the ring, latest and bandit fail (50–61%) while 6 neighbours are often harmless: the ring needs an unbroken stretch, not a number of units.
+- So, for the reviewer's volume question: **in 5 of 9 ring lobes the memory is a visible, cuttable place** (a stretch that must stay, the rest can go). Not yet done: drawing the unit traces, and checking whether the essential stretch is where the inputs land.
+
+### Every navigating brain dodges to one side only (found while wiring the transplant)
+With a hand rule "shift the target 50 / 70 / 90° to side S while an antenna feels the wall" (12 long-wall worlds, 40 s): brain 1 gets round on the right in 7 of 7 worlds and on the left in 0 of 5; brain 3 on the left 5 of 5 and on the right 0 of 7; brain 2 on the left at 90° only (5 of 5), never on the right.
+- **This changes the reading of the map-lobe results.** All 6 map lobes were built on brain 3, which cannot go round a wall on the right whatever it is told. "Always left" was not only a habit the lobe preferred; it was the only route its navigator had. The lobe could not have used a memory of the open side. The conclusion "evolution did not find memory" stands for those runs, but they were not a fair test of it.
+- Fix used below: for the right-hand side, brain 3 is run as its own mirror image (left and right senses swapped, command negated). With that, both sides work: short-side trips 12.1 s (n=66, max 14.9), long-side 27 s (n=18, min 17.4).
+
+### Transplant test, running: `CPU=1 LONG=28 FAST=11.5 python mapmem.py` → `results/mapmem.json`
+**New file** `walk/mapmem.py`. The frozen `bandit` lobes (never saw a wall or a body) are plugged into the wall world with hand-wired plumbing only: ask the lobe at the start of each trip which side; steer to that side while the wall is felt; when the wall is passed, tell it what it chose and "food" if that took under 11.5 s, else "nothing" (measured: short side 8.1–11.3 s, long side 11.2–53.5 s). Conditions: 9 lobes (gate, ring, dense × 3 seeds); the same with memory wiped at each trip; random side; always left; oracle; and on legs. Nothing is trained in this step; the reviewer's version with a trained interface comes after.
+
+## 2026-12-03 14:33: transplant works: school-trained memory lobes remember the open side in the wall world, 9 of 9, with nothing retrained
+
+**Run:** `CPU=1 LONG=28 FAST=11.5 python mapmem.py` → `walk/results/mapmem.json`, log `results/logs/mapmem.log`. 40 long-wall worlds × 60 s on the dot (the same worlds for every condition); legs 10 worlds per leg set. The lobes are the frozen `bandit` lobes from the school; plumbing hand-wired (previous entry); navigator = brain 3 and its mirror image.
+
+| condition | trips in 60 s | time of trip 1 / 2 / 3 (s) | short side taken: trip 1 | trips 2 onward |
+|---|---|---|---|---|
+| oracle (always the short side) | 4.20 | 12.8 / 11.4 / 12.9 | 100% | 100% |
+| **memory lobe** (9 lobes: gate, ring, dense × 3 seeds) | **3.05 or 3.38** | 22.3–24.4 / **11.5–11.7** / 12.7–12.8 | 53–54% | **99–100%** |
+| the same lobe, memory wiped at every trip (3 lobes) | 2.83–2.98 | 22.3–24.4 / 14.0–14.5 / 12.9 | 53–54% | 80–83% |
+| always left | 2.98 | 22.3 / 14.5 / 12.9 | 53% | 80% |
+| random side every trip | 2.55 | 23.6 / 14.6 / 16.2 | 59% | 57% |
+| memory lobe (gate 1) on legs, leg sets 1 / 2 / 3 | 3.90 / 2.70 / 2.40 | 16.1 / 11.6, 18.4 / 18.8, 19.5 / 18.3 | 70–78% | 100 / 78 / 80% |
+
+**Reading:**
+- **All 9 lobes do it: a coin toss on the first trip (53–54% short side), then the short side on 99–100% of all later trips.** Trip 2 takes 11.5–11.7 s, the oracle's time, against 14.0–14.6 s without memory. This is "learn it on trip 1, reuse it", which 6 evolved map lobes never showed, obtained with nothing trained in this world: the lobe learned it in a school that has no wall, body or trip in it.
+- **It is the memory:** wiping the lobe at each trip puts it back to the always-one-side level (2.83–2.98 trips; a wiped lobe always gives the same answer, so it equals "always left" or "always right").
+- Trips: 3.05–3.38 against 2.55 (random) and 2.98 (always left); the oracle gets 4.20. The remaining gap is the first trip, which is wrong half the time and then costs about 12 s extra; no memory can remove that.
+- The 9 lobes give only two different sets of numbers because the plumbing is deterministic: a lobe's first guess is left or right, and after that they all behave alike. So "9 of 9" is 9 lobes that each learned the rule, but only 2 distinct behaviours in this test.
+- The "80%" for always-left and wiped lobes on later trips is a selection effect (worlds where that side is the long one complete fewer trips), not memory. Random is the fair no-memory line: 57%.
+- **On legs:** leg set 1 works fully (100% short side on later trips, 3.9 trips, n=10). Leg sets 2 and 3: 78–80%. Likely cause, not yet checked: they are slower, so even the short side sometimes takes longer than my fixed 11.5 s "that was quick" line, and the lobe is told "nothing" for a correct choice.
+- **What was by design here, stated plainly:** the plumbing (when to ask, how the answer steers, what counts as quick) and the mirror-image trick. What was not designed: how the lobe holds and updates the fact. Next, as the reviewer asked: train the plumbing too, and replace the fixed "quick" line with something relative to the creature's own speed.
+
+## 2026-12-03 15:10: owner: nervous systems are two mirror halves; should we build that in? Yes; two-hemisphere navigating brains started
+
+Owner: "most nervous systems have symmetry/asymmetry but basically the two hemispheres thing, right? Should we incorporate this 'design' principle?"
+- My answer: yes on the biology (almost all animals with a nervous system are bilateral: paired ganglia or hemispheres, mirror-image circuits joined across the midline, with modest asymmetries on top; insects have paired lobes and an unpaired midline centre rather than two hemispheres as such). And yes on building it in: today's finding that every evolved navigating brain dodges to one side only is exactly what a mirror-symmetric brain cannot do. The leg rule already has this principle (one rule for both sides, the command mirrored per side), and it never showed handedness in steering.
+- **Code change** (`walk/brain.py`): `HEMI=1`: two mirror-image halves sharing the same 43 numbers; the left half sees the senses as they are, the right half sees them left-right swapped; turn command = (left − right) / 2. Whatever it does for something on the left, it must do mirrored for the same thing on the right. No extra numbers.
+- **Check first: symmetry cannot be added afterwards.** The three existing brains made symmetric by this formula, untrained in that form (obstacle field, 40 episodes): touching 2.3 → 17.4%, 3.9 → 8.4%, 1.4 → 18.4%; gain 22.5 → 16.1, 23.4 → 18.5, 19.8 → 16.0 m. Their one-sidedness is part of how they work.
+- **Running:** `HEMI=1 SEED={1,2,3} python brain.py` (300 generations, as the originals) → `results/brain_<seed>_hemi.json`. Then: the wall test on both sides without the mirror trick, and the obstacle scores against the originals.
+- Open design point, the "asymmetry" half of the owner's remark: a perfectly symmetric brain gives no turn when the world in front is perfectly symmetric (head-on at a wall). In these runs that case is rare and never exact, so nothing is added for it yet. If it shows up as hovering in front of walls, the natural fix is the biological one: a small learned bias to one side as a tie-breaker.
+- If this works, the same option belongs in the skill brains (seek, avoid, flee, hug, trail and so on are all left-right tasks) and in the memory plumbing (which would no longer need the mirror trick).
+
+## 2026-12-03 15:12: owner: "should we cross the wires like humans do?" Answered, nothing run
+
+My answer to the owner, for the record:
+- In the two-hemisphere brain as built (`HEMI=1`) each half sees all the senses (one mirrored) and the two outputs are subtracted, so there is no "own side" to cross. Crossing would only swap two numbers that training is free to set either way: mathematically the same family of brains.
+- Crossing becomes a real choice only if (a) each half is restricted to its own side's sensors and drives one side's legs (possible now, since `legs_spin` takes a drive per side), and (b) the connections are restricted in sign (excitatory only, as most long nerve tracts are). Then the classic result applies: crossed wiring turns towards what it senses, uncrossed turns away. With free signs both wirings can learn both.
+- Unlike mirror symmetry, crossing is not universal (vertebrates cross most pathways; insects largely do not), and why vertebrates do is still debated. So I would not adopt it as a principle.
+- Offered as an experiment, not started: lateral halves (own-side eye and antenna in, own-side or opposite-side leg drive out), crossed against uncrossed, with free and with excitatory-only connections, on seek and on avoid, 3 seeds each. Prediction to test: no difference with free signs; with excitatory-only, crossed learns seek and uncrossed learns avoid, which would argue for having both kinds of pathway.
+
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
