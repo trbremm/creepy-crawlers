@@ -10,6 +10,11 @@ Up: a spine encoder sitting at the legs turns the six foot signals (+ six ground
   ENC=hand     the lag organ of vib.py, fed with the RAW foot signals (own steps included), reduced to 2 numbers:
                left-minus-right lag and front-minus-back lag, held until the next thump. Clean when standing, garbage when walking.
   ENC=learned  a small recurrent net at the legs (12 -> 8 units -> 2), trained together with the brain.
+  ENC=footvol  the shared foot cell of vib.py's KIND=footvol (combined branch, LOG 2026-12-03 ~08:30): every foot runs the SAME
+               small cell (4 tanh units) on [signal, ground flag, x, y, signal*x, signal*y, 1] with x, y its place on the body;
+               the cells are pooled over feet (mean x 6) and a small recurrent stage at the legs (8 units, same leak as
+               `learned`) turns the pooled features into the 2 up numbers. Trained together with the brain; 150 numbers
+               (`learned`: 186). Question: does a position-aware shared foot cell read the order better than a plain net?
 The brain (10 recurrent units, half quick, half slow) gets the up lines and a mode flag, and gives turn, drive and mode.
   SPINE=wide    2 lines down and 2 lines up, all the time (ceiling)
   SPINE=deaf    2 lines down, nothing up (floor: it can only wander)
@@ -29,10 +34,12 @@ from brain import CMD, YAW, SPD, TAU
 E = os.environ.get
 DT, OWN = crawl.DT, float(E('OWN', '1.0'))
 SP, ENC = E('SPINE', 'shared'), E('ENC', 'hand')
-NE = 8 * (12 + 8 + 1) + 2 * 8 + 2 if ENC == 'learned' else 0          # encoder numbers
+FK, FI = 4, 7                                                         # footvol: foot cell units, inputs per foot
+NE = {'learned': 8 * (12 + 8 + 1) + 2 * 8 + 2, 'footvol': FK * FI + 8 * (FK + 8 + 1) + 2 * 8 + 2}.get(ENC, 0)   # encoder numbers
 NB = 10 * (3 + 10 + 1) + 3 * 10 + 3                                   # brain numbers
 ALPHA_B = np.where(np.arange(10) < 5, 1.0, 0.3)
 FRONT, BACK, LEFT = np.array([0, 1]), np.array([4, 5]), V._c.side > 0
+FX, FY = V.FEET0[:, 0] / V.FPOS, V.FEET0[:, 1] / V.FPOS                 # footvol: foot positions on the body
 
 
 def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brain', record=False):
@@ -40,6 +47,8 @@ def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brai
     freq, duty, ph0 = rng.uniform(4, 7), rng.uniform(0.3, 0.8), rng.uniform(0, 1)
     tb = theta[NE:]; Wb, Ub, bb, vb, cb = tb[:30].reshape(10, 3), tb[30:130].reshape(10, 10), tb[130:140], tb[140:170].reshape(3, 10), tb[170:173]; hb = np.zeros(10)
     if ENC == 'learned': te = theta[:NE]; We, Ue, be, ve, ce = te[:96].reshape(8, 12), te[96:160].reshape(8, 8), te[160:168], te[168:184].reshape(2, 8), te[184:186]; he = np.zeros(8)
+    if ENC == 'footvol':
+        te = theta[:NE]; i = FK * FI; Wf = te[:i].reshape(FK, FI); We, Ue, be, ve, ce = te[i:i + 32].reshape(8, FK), te[i + 32:i + 96].reshape(8, 8), te[i + 96:i + 104], te[i + 104:i + 120].reshape(2, 8), te[i + 120:i + 122]; he = np.zeros(8)
     pos, th, c, ph, prev = np.zeros(2), 0.0, 0.0, 0.0, np.ones(6, bool); turn, drive, mode = 0.0, 1.0, 0; up = np.zeros(2); lag, t_first, hits = np.zeros(2), None, None
     listen_n = listen_still = 0; tr = []
     for t in range(steps):
@@ -54,6 +63,9 @@ def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brai
                 if t - t_first >= 12:
                     L = np.where(hits >= 0, np.minimum(hits, 9) / 9.0, 0.5); lag = np.array([L[LEFT].mean() - L[~LEFT].mean(), L[FRONT].mean() - L[BACK].mean()]) * 2; t_first = None
             up = lag
+        elif ENC == 'footvol':
+            f = np.stack([sig, g.astype(float), FX, FY, sig * FX, sig * FY, np.ones(6)], 1); pooled = np.tanh(f @ Wf.T).mean(0) * 6
+            he = 0.5 * he + 0.5 * np.tanh(We @ pooled + Ue @ he + be); up = np.tanh(ve @ he + ce)
         else:
             he = 0.5 * he + 0.5 * np.tanh(We @ np.concatenate([sig, g.astype(float)]) + Ue @ he + be); up = np.tanh(ve @ he + ce)
         recv = up if (SP == 'wide' or SP == 'fixed' or (SP == 'shared' and mode == 1)) else np.zeros(2)
