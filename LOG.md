@@ -1881,3 +1881,21 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - Running: `VLAG=1 CURR=1 TAG=_lag SEED={1,2,3}` → `vib_<seed>_lag.json`. This is a built organ, not a learned one; a learned version (a small lobe trained to report the bearing from the raw foot signals) is the follow-up if this works. A bug of mine on the way: the first lag-organ patch reused the brain's state variable name and crashed; fixed before any run.
 
 **Also running:** map lobe long wall (generation 140 of 150: 2.7 / 1.2 / 1.0 trips), fine-tunes on legs (6 of 12 done). 12–15 processes for the next hours.
+
+## 2026-12-03 04:52: map lobe with the long wall (3 seeds): still no map
+
+**Runs:** `LONG=28 SECS=45 TAG=_long SEED={1,2,3} NAV=3 POP=32 GENS=150 python maplobe.py` (about 7.5 h each, CPU shared) → `results/maplobe_<seed>_long.json`. Dot 60 worlds × 45 s (and × 60 s); legs 12 worlds.
+
+| | lobe 1 | lobe 2 | lobe 3 |
+|---|---|---|---|
+| trips in 45 s | 2.53 | 1.50 | 1.25 |
+| worlds with no trip at all | 0% | 48% | 50% |
+| memory wiped at every turnaround | 2.57 | 1.45 | 1.28 |
+| no memory at all | 1.80 | 0.77 | 0.00 |
+| 60 s: time of trip 1 / 3 (s), worlds that got there | 14.2 / 13.9 (60, 60) | 16.0 / 16.5 (31, 28) | 18.8 / 16.0 (30, 18) |
+| navigating brain alone | 0.10 | 0.10 | 0.10 |
+| on legs, leg sets 1 / 2 / 3 | 2.50 / 1.58 / 1.25 | 1.58 / 0.92 / 0.75 | 1.08 / 1.08 / 1.00 |
+
+- **0 of 3 remember which side is open** (wipe test unchanged in all three; trip 3 no faster than trip 1 for lobe 1 over all 60 worlds; for lobes 2 and 3 the trip-3 worlds are a selected subset).
+- Lobe 1 found a habit that gets round in every world (60 of 60) at about 14 s per trip. Lobes 2 and 3 found a worse habit: they complete trips in only half the worlds (no trip in 48–50%), presumably the half where their fixed side is the short end. So making the wrong side costly did not produce memory; it made two of three runs settle for "one side only".
+- With 6 lobes over two worlds, "learn it on trip 1, reuse it" has not appeared once. The lobe has the inputs to do it (own position, heading, touch, which target) and slow units to hold it; evolution with a 301-number recurrent net and a score counted in whole trips does not find it. Next candidates, not started: reward the second and later trips more than the first; or give the lobe an explicit memory slot it can write when it passes the wall (where it crossed), so that only the use of the memory has to be learned.
