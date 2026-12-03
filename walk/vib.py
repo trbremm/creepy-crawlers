@@ -27,7 +27,12 @@ import crawl
 from brain import CMD, YAW, SPD, TAU
 from crawl_target import LegGain
 E = os.environ.get
-DT, NI, WAVE, PERIOD, OWN, COND = crawl.DT, 13, 15.0, 0.5, 0.5, 0.2
+DT, NI, WAVE, PERIOD, OWN, COND = crawl.DT, 13, 15.0, 0.5, float(E('VOWN', '0.5')), 0.2
+VTRACE = float(E('VTRACE', '0'))   # > 0: each foot's signal is replaced by a fading trace of it (time constant VTRACE s), so a foot hit later reads higher than one hit earlier: arrival order becomes a difference the brain can read at one moment (LOG 2026-12-03 04:10)
+VLAG = int(E('VLAG', '0'))   # 1: a hand-built 'lag organ' (LOG 2026-12-03 04:30). For every thump it notes, per foot, how many steps after the FIRST foot it felt the ring
+# (own footfalls cancelled), and once the ring has passed (0.24 s) it holds these six lags (0 = first, 1 = 9 steps later, 0.5 = that foot was in the air)
+# as the six foot inputs until the next thump. The brain then sees the arrival order as six steady numbers.
+VDUTY = E('VDUTY', '')   # VDUTY=1: on the dot all six feet stay on the ground (easy version: no missed thumps, and with VOWN=0 no own noise)
 _c = crawl.Crawler(6); FEET0 = _c.feet().copy(); TRIPOD = np.array([0, 1, 1, 0, 0, 1])      # resting foot positions (body frame); two alternating tripods
 
 
@@ -92,15 +97,26 @@ def ring(S, phase, t, P, order=True, loud=True, centre=None):
 def run(brain, theta, seed, body='dot', legs=None, n_legs=6, steps=300, policy='brain', order=True, loud=True, own=OWN, flags=True, cond=COND, record=False, cone=np.pi):
     rng = np.random.default_rng(int(seed) + 31); a = rng.uniform(-cone, cone); D0 = rng.uniform(25, 35); S = D0 * np.array([np.cos(a), np.sin(a)]); phase = rng.uniform(0, PERIOD)
     freq, duty, ph0 = rng.uniform(4, 7), rng.uniform(0.3, 0.8), rng.uniform(0, 1)
+    if VDUTY: duty = float(VDUTY)
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env)
-    P = brain.unpack(theta); h = np.zeros(brain.H); pos, th, c, u, belly, tr = np.zeros(2), 0.0, 0.0, 0.0, False, []; prev = None
+    P = brain.unpack(theta); h = np.zeros(brain.H); pos, th, c, u, belly, tr = np.zeros(2), 0.0, 0.0, 0.0, False, []; prev = None; trace = None; lag, t_first, hits = np.full(6, 0.5), None, None
     for t in range(steps):
         tt = t * DT; cs, sn = np.cos(th), np.sin(th); R = np.array([[cs, -sn], [sn, cs]])
         if body == 'dot': ft = FEET0; g = ((tt * freq + ph0 + 0.5 * TRIPOD) % 1.0) < duty
         else: ft = env.feet(); g = env.grip() > 0.5
-        n = len(g); prev = g if prev is None else prev; sig = ring(S, phase, tt, pos + ft @ R.T, order, loud, pos) * g + own * (g & ~prev); prev = g.copy()
+        n = len(g); prev = g if prev is None else prev; ext = ring(S, phase, tt, pos + ft @ R.T, order, loud, pos) * g; sig = ext + own * (g & ~prev); prev = g.copy()
         sig = sig + cond * (sig.sum() - sig) / (n - 1); bl = 2.0 * float(ring(S, phase, tt, pos[None, :], order, loud, pos)[0]) * belly
+        if VTRACE:      # the trace is built from the ground signal with the creature's own footfalls cancelled (it knows when it steps: an efference copy)
+            ext = ext + cond * (ext.sum() - ext) / (n - 1); trace = ext.copy() if trace is None else np.maximum(ext, trace * (1 - DT / VTRACE)); sig = trace
+        if VLAG:
+            hx = ext > 0
+            if t_first is None and hx.any(): t_first, hits = t, np.full(n, -1)
+            if t_first is not None:
+                hits = np.where((hits < 0) & hx, t - t_first, hits)
+                if t - t_first >= 12: lag = np.where(hits >= 0, np.minimum(hits, 9) / 9.0, 0.5); t_first = None
+            if len(lag) != n: lag = np.full(n, 0.5)
+            sig = lag
         h, u, x = brain.step(P, h, sig, g if flags else np.zeros(n, bool), bl, ft)
         u = u if policy == 'brain' else 0.0
         if body == 'dot':
@@ -122,7 +138,7 @@ def main():
     kind = E('KIND', 'rnn'); sigma, lr = 0.1, 0.05; brain = make(kind, H); rng = np.random.default_rng(seed + 1900); theta = brain.init(rng); n = brain.n
     name = f'vib_{seed}{tag}' if kind == 'rnn' else f'vib_{kind}_{seed}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(kind=kind, curr=int(E('CURR', '0')), seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
+    cfg = dict(kind=kind, vlag=VLAG, vtrace=VTRACE, vduty=VDUTY, curr=int(E('CURR', '0')), seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n, wave=WAVE, period=PERIOD, own=OWN, cond=COND); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):

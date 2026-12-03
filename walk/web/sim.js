@@ -129,8 +129,8 @@ class Milli extends Crawler {
 // When several pairs share a segment, their resting angles fan out (front legs reach forward, rear legs back), as on a spider.
 // Joints exist only BETWEEN segments; with "bendy body" on they follow the leader as in Milli. Physics as in Milli.
 const SEGROLE = { head: [0.55, 0.5], legs: [0.34, 0.62], plain: [0.75, 0.7] };   // [length, width] base sizes
-function bugPlan(spec) {
-  const segs = spec.map((m, k) => { const L = m > 0 ? SEGROLE.legs[0] + 0.32 * m : (k === 0 ? SEGROLE.head[0] : SEGROLE.plain[0]);
+function bugPlan(spec, gap = 1) {
+  const segs = spec.map((m, k) => { const L = m > 0 ? SEGROLE.legs[0] + 0.32 * m * gap : (k === 0 ? SEGROLE.head[0] : SEGROLE.plain[0]);
     const Wd = m > 0 ? SEGROLE.legs[1] + 0.05 * m : (k === 0 ? SEGROLE.head[1] : SEGROLE.plain[1] + (k === spec.length - 1 && spec.length <= 3 ? 0.35 : 0)); return { m, L, W: Wd }; });
   const legSeg = [], legX = [], splay = [];
   segs.forEach((g, k) => { for (let j = 0; j < g.m; j++) { const x = g.m === 1 ? 0 : g.L * 0.32 * (1 - 2 * j / (g.m - 1)), sp = g.m === 1 ? 0 : 0.45 * Math.min(1, (g.m - 1) / 3) * 2 * (0.5 - j / (g.m - 1));
@@ -138,9 +138,11 @@ function bugPlan(spec) {
   return { segs, legSeg, legX, splay };
 }
 class Bug extends Milli {
-  constructor(spec, width = 0.6) {
-    const plan = bugPlan(spec), n = plan.legSeg.length; super(Math.max(2, n), width);
+  constructor(spec, width = 0.6, opts = {}) {
+    const plan = bugPlan(spec, opts.gap || 1), n = plan.legSeg.length; super(Math.max(2, n), width);
     this.spec = spec.slice(); Object.assign(this, plan); this.P = plan.segs.length; this.q = new Array(this.P - 1).fill(0);
+    const P = n / 2; this.lens = Array.from({ length: n }, (_, i) => { const j = i >> 1, f = P > 1 ? j / (P - 1) : 0.5, sd = i % 2;
+      return { even: 1, spider: [1.35, 1.05, 0.85, 1.2][Math.min(3, Math.round(f * 3))], front: 1.35 - 0.6 * f, back: 0.75 + 0.6 * f, long: 1.3, short: 0.7, lopsided: sd ? 1.3 : 0.7 }[opts.len || 'even']; });
     const tot = plan.segs.reduce((a, g) => a + g.L, 0); this.SP = tot / this.P; this.len = tot; this.IZ = tot * tot / 12;
   }
   shape(q) {                       // segment centres and headings in the head frame
@@ -151,7 +153,7 @@ class Bug extends Milli {
   }
   feetAt(q, a) {
     const [c, psi] = this.shape(q);
-    return a.map((ai, i) => { const k = this.legSeg[i], s = this.side[i], sp = this.splay[i], lx = this.legX[i] + C.LEG * Math.sin(ai + sp), ly = s * (this.segs[k].W / 2 + C.LEG * Math.cos(ai + sp)), cs = Math.cos(psi[k]), sn = Math.sin(psi[k]);
+    return a.map((ai, i) => { const k = this.legSeg[i], s = this.side[i], sp = this.splay[i], LL = C.LEG * this.lens[i], lx = this.legX[i] + LL * Math.sin(ai + sp), ly = s * (this.segs[k].W / 2 + LL * Math.cos(ai + sp)), cs = Math.cos(psi[k]), sn = Math.sin(psi[k]);
       return [c[k][0] + cs * lx - sn * ly, c[k][1] + sn * lx + cs * ly]; });
   }
   hips() { const [c, psi] = this.shape(this.q); return this.side.map((s, i) => { const k = this.legSeg[i], lx = this.legX[i], ly = s * this.segs[k].W / 2, cs = Math.cos(psi[k]), sn = Math.sin(psi[k]); return [c[k][0] + cs * lx - sn * ly, c[k][1] + sn * lx + cs * ly]; }); }

@@ -1,3 +1,13 @@
 {"seed": 2, "init": "runs/target_legg_6_2.npz", "gens": 100, "pop": 64, "legs": 6, "steps": 300, "K": 3, "nobs": 30, "sigma": 0.1, "lr": 0.05, "pen": 10.0, "feel": "foot", "nparams": 33, "bellyscale": 0}
 gen    0  gain  24.94 m  touching  10%     19s
 gen   10  gain  23.63 m  touching  10%    549s
+gen   20  gain  23.45 m  touching  11%   1336s
+gen   30  gain  23.21 m  touching   9%   1909s
+gen   40  gain  23.92 m  touching  10%   2434s
+gen   50  gain  24.57 m  touching   8%   2934s
+gen   60  gain  24.08 m  touching   8%   3487s
+gen   70  gain  24.07 m  touching  10%   3973s
+gen   80  gain  23.82 m  touching   9%   4548s
+gen   90  gain  23.42 m  touching   8%   5039s
+gen  100  gain  24.61 m  touching   9%   5542s
+--- obst_lego_6_2_ft_ctl: obstacles gain 24.1 m, touching 11%, stuck 14%; feeler_off gain 24.1 m, touching 11%, stuck 14%; empty_field gain 26.0 m, touching 0%, stuck 0%; dense gain 20.0 m, touching 28%, stuck 45%; legs_8 gain 21.6 m, touching 18%, stuck 30%; legs_12 gain 19.5 m, touching 17%, stuck 20%; start 22.8; 5738s

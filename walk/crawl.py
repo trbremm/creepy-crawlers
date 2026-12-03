@@ -17,6 +17,8 @@ Slopes and claws (owner, LOG 2026-12-02; both zero by default, which leaves ever
      squares, so the body slides downhill at pull / (total grip weight): few feet down = more sliding; belly down = it holds.
   env.claw = per-leg numbers in [0, 1] (or one number for all). A clawed foot on the ground holds CLAWK times harder (grip weight
      * (1 + CLAWK * claw)), but it lets go slowly: its lift speed is cut by CLAWSLOW * claw.
+Pinned practice (owner, LOG 2026-12-02): env.pin = True holds the body centre in place, like a pin through it; the body can only
+  turn. The same least squares is solved for the turn rate alone, so feet that push forward or backward just slip.
 Self collision (owner, LOG 2026-12-02; env SELFCOL=1 or env.selfcol = True, off by default so earlier results stand):
   neighbouring legs on the same side cannot cross. If the front leg's foot would come within MINSEP (0.15) of the foot behind it
   (measured along the body), the swing that closes the gap is blocked for that step: the front leg cannot swing further back,
@@ -34,7 +36,7 @@ class Crawler:
         assert n_legs % 2 == 0; self.n = n = n_legs; P = n // 2; length = length or 0.8 * (P - 1)
         self.side = np.where(np.arange(n) % 2 == 0, 1.0, -1.0)
         self.hip = np.stack([np.repeat(np.linspace(length / 2, -length / 2, P), 2), self.side * width / 2], 1)   # pair 0 at the front
-        self.alive = np.ones(n, bool); self.pull = np.zeros(2); self.claw = np.zeros(n); self.selfcol = bool(SELFCOL); self.reset()
+        self.alive = np.ones(n, bool); self.pull = np.zeros(2); self.claw = np.zeros(n); self.selfcol = bool(SELFCOL); self.pin = False; self.reset()
 
     def reset(self, seed=None):
         rng = np.random.default_rng(seed); self.pos = np.zeros(2); self.th = 0.0
@@ -70,7 +72,7 @@ class Crawler:
         b[:2] = -(w[:, None] * u).sum(0); b[2] = -(w * (Jp * u).sum(1)).sum()
         c, s = np.cos(self.th), np.sin(self.th); b[:2] += np.array([c * self.pull[0] + s * self.pull[1], -s * self.pull[0] + c * self.pull[1]])
         A += np.diag([1e-6, 1e-6, 1e-6]) + (np.eye(3) * BELLY * (self.n / 6 if BSCALE else 1) if belly else 0)
-        v = np.linalg.solve(A, b); c, s = np.cos(self.th), np.sin(self.th)
+        v = np.array([0.0, 0.0, b[2] / A[2, 2]]) if self.pin else np.linalg.solve(A, b); c, s = np.cos(self.th), np.sin(self.th)
         slip = float((w * ((v[:2] + v[2] * Jp + u) ** 2).sum(1)).sum())
         self.pos = self.pos + DT * np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]]); self.th += DT * v[2]; self.a, self.h = a2, h2; self.t += 1
         leg, body = self._obs(v, belly)

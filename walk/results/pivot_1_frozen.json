@@ -1,0 +1,193 @@
+{
+ "config": {
+  "seed": 1,
+  "gens": 150,
+  "pop": 32,
+  "freeze": 1,
+  "init": "runs/rev_legr2_6_1_ft_fr.npz",
+  "pingens": 0.6,
+  "nparams": 88,
+  "lobe": 32,
+  "motor": 56,
+  "selfcol": 0
+ },
+ "history": [
+  {
+   "gen": 0,
+   "pinned_err": 89.68783392310374,
+   "seek": 2.0110895950863683
+  },
+  {
+   "gen": 10,
+   "pinned_err": 89.5889140336024,
+   "seek": 2.0102646734493357
+  },
+  {
+   "gen": 20,
+   "pinned_err": 87.75069831874511,
+   "seek": 2.4987854698719723
+  },
+  {
+   "gen": 30,
+   "pinned_err": 87.61366948297224,
+   "seek": 2.6311646555951307
+  },
+  {
+   "gen": 40,
+   "pinned_err": 85.60569681614768,
+   "seek": 1.5869343975322878
+  },
+  {
+   "gen": 50,
+   "pinned_err": 83.28269727852837,
+   "seek": 1.2624906304199044
+  },
+  {
+   "gen": 60,
+   "pinned_err": 82.12192342673676,
+   "seek": 2.875988330847983
+  },
+  {
+   "gen": 70,
+   "pinned_err": 81.608286832567,
+   "seek": 1.9466081823529224
+  },
+  {
+   "gen": 80,
+   "pinned_err": 78.58379229824885,
+   "seek": 0.9407102332580706
+  },
+  {
+   "gen": 90,
+   "pinned_err": 80.36607140581413,
+   "seek": 0.24016006508569987
+  },
+  {
+   "gen": 100,
+   "pinned_err": 77.22885991292506,
+   "seek": 0.9738981205881505
+  },
+  {
+   "gen": 110,
+   "pinned_err": 79.17946717631928,
+   "seek": 1.4350368209679483
+  },
+  {
+   "gen": 120,
+   "pinned_err": 78.61401825140297,
+   "seek": 1.9719019654820613
+  },
+  {
+   "gen": 130,
+   "pinned_err": 80.75119965510498,
+   "seek": 2.511816385389233
+  },
+  {
+   "gen": 140,
+   "pinned_err": 82.38165919570234,
+   "seek": 2.403279650408278
+  },
+  {
+   "gen": 150,
+   "pinned_err": 81.33853743060267,
+   "seek": 3.119139699761477
+  }
+ ],
+ "test": {
+  "legs_6": {
+   "pinned_err_deg_speed_0.0": 89.99613756038859,
+   "pinned_err_deg_speed_0.5": 84.21271849913384,
+   "pinned_err_deg_speed_1.0": 82.52078549147572,
+   "pinned_err_deg_speed_2.0": 81.10837883440574,
+   "pinned_behind": {
+    "faced": 0.0,
+    "seconds": NaN
+   },
+   "free_behind": {
+    "faced": 0.0,
+    "seconds": NaN,
+    "gain": 7.712086014809357,
+    "path": 8.599269762176233
+   },
+   "free_seek_gain": 2.616003539419283,
+   "drives_goal_ahead_left90_behind": [
+    [
+     0.74,
+     0.15
+    ],
+    [
+     -0.95,
+     0.96
+    ],
+    [
+     0.09,
+     -0.91
+    ]
+   ]
+  },
+  "legs_8": {
+   "pinned_err_deg_speed_0.0": 79.2091716818357,
+   "pinned_err_deg_speed_0.5": 77.02024785571322,
+   "pinned_err_deg_speed_1.0": 81.82432247745832,
+   "pinned_err_deg_speed_2.0": 82.02339461605085,
+   "pinned_behind": {
+    "faced": 0.0,
+    "seconds": NaN
+   },
+   "free_behind": {
+    "faced": 0.0,
+    "seconds": NaN,
+    "gain": 6.186063262409522,
+    "path": 10.65740588681761
+   },
+   "free_seek_gain": 3.0565518621059242,
+   "drives_goal_ahead_left90_behind": [
+    [
+     0.74,
+     0.15
+    ],
+    [
+     -0.95,
+     0.96
+    ],
+    [
+     0.09,
+     -0.91
+    ]
+   ]
+  },
+  "legs_12": {
+   "pinned_err_deg_speed_0.0": 89.90990109755398,
+   "pinned_err_deg_speed_0.5": 80.092874169525,
+   "pinned_err_deg_speed_1.0": 85.00311401501007,
+   "pinned_err_deg_speed_2.0": 85.46931521904469,
+   "pinned_behind": {
+    "faced": 0.0,
+    "seconds": NaN
+   },
+   "free_behind": {
+    "faced": 0.0,
+    "seconds": NaN,
+    "gain": 9.184804206005326,
+    "path": 13.139171670495918
+   },
+   "free_seek_gain": 3.585428436433754,
+   "drives_goal_ahead_left90_behind": [
+    [
+     0.74,
+     0.15
+    ],
+    [
+     -0.95,
+     0.96
+    ],
+    [
+     0.09,
+     -0.91
+    ]
+   ]
+  },
+  "motor_change": 0.0
+ },
+ "seconds": 4101
+}

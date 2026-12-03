@@ -1639,6 +1639,266 @@ Run 1 walks backward: −28.9 m at drive −1, forward steering 26.8 m. Runs 2 a
 ## 2026-12-02 19:21: smoothing check completed (climb): same answer
 
 The climb part of `results/skill_smooth_check.json` finished: on leg sets 2 and 3, smoothing the turn command lowers the height gained (6.9 → 4.7 and 6.1 → 4.7 m at 0 → 0.3 s; mean of 3 brains, 20 hills). With trail and warm (entry above) that makes smoothing unhelpful or harmful in all 9 skill × leg-set cases. The gap between leg sets stays open.
+
+## 2026-12-02 20:30: reverse with the widened rule finished (1 of 3 walks backward); owner: "teach them to steer by reversing one side"
+
+### Reverse, `KIND=legr2 TASKS=fr` (forward + reverse only; 3 seeds, 150 generations, 10 trials per number)
+`results/rev_legr2_6_<seed>_ft_fr.json`.
+
+| distance in 6 s | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| forward steering gain (start → end) | 26.3 → 26.9 m | 26.6 → 26.1 m | 27.5 → 26.5 m |
+| drive 1 | 31.1 m | 30.4 m | 30.4 m |
+| drive 0.5 | 12.0 m | 22.3 m | 20.9 m |
+| drive 0 (path walked; not trained here) | 9.7 m | 6.6 m | 10.2 m |
+| drive −0.5 | −22.8 m | +0.6 m | +0.6 m |
+| drive −1 | **−30.7 m** (sideways 1.8) | +0.6 m | +0.6 m |
+| drive −1 with turn command +0.5 / −0.5 | −6.0 / +6.0 rad | about 0 | about 0 |
+| 8 legs / 12 legs at drive −1 | −30.5 / −31.3 m | +0.6 | +0.6 |
+
+- **Run 1 learned to reverse**, as fast as it walks forward, keeping forward steering; it also steers while reversing (never trained; the sense of the turn is mirrored, as when backing a car) and reverses on 8 and 12 legs unchanged.
+- Runs 2 and 3 stand still at drive −1, as all three did with the 5-weight rule. So with the stop task removed and the full rule free, standing still is still where 2 of 3 end up. **1 of 3**: reversing is reachable for this rule family but training does not reliably find it.
+
+### One-sided drive, tested before any training (`KIND=legr3`: the same 56 numbers, drive given per side; scalar drive reproduces legr2 exactly, checked on 3 drive values)
+Radians turned in 6 s (+ = left) / metres of path, 10 trials:
+
+| | run 1 (reverses) | run 2 (stands still at −1) | run 3 (stands still at −1) |
+|---|---|---|---|
+| left side at −1, right at +1 | +0.21 rad / 5.8 m | +8.72 rad / 13.3 m | +8.94 rad / 14.0 m |
+| right side at −1, left at +1 | −0.25 / 5.9 | −8.73 / 13.3 | −8.91 / 13.9 |
+| left side at 0, right at +1 | −0.15 / 18.8 | +7.82 / 14.5 | +8.97 / 14.2 |
+
+- **Steering by holding one side already works, untrained, in runs 2 and 3:** the held side stands, the other walks, and the body turns about 1.45 rad/s towards the held side while travelling in an arc (13–14 m of path). That is as fast as the trained turn command at full strength (about 1.45 rad/s).
+- **In the true reverser (run 1) the two sides cancel instead:** left legs walking backward and right legs forward gives almost no turn (0.2 rad) and the body creeps 5.8 m. The gait of each side was only ever trained with the other side doing the same.
+
+### Queued: train it
+**Code change** (`walk/crawl_reverse.py`): `KIND=legr3` (per-side drive), task `t` (one episode with (−1, +1), one with (+1, −1); score = radians turned the right way − metres the body centre wandered), `INIT` accepts a 56-number rule.
+`KIND=legr3 TASKS=frt TAG=_spin SEED={1,2,3} INIT=runs/rev_legr2_6_1_ft_fr.npz` → `rev_legr3_6_<seed>_ft_spin.json`. All three seeds start from run 1, the only rule that reverses, so they differ only in the training noise; forward steering and reverse stay in the score so they are not lost. Starts when the frozen-feeler control finishes.
+
+## 2026-12-02 21:10: owner: pin the body in place and practise with a heading goal rotating round it, navigation lobe and motor lobe collaborating; built and started. Self-collision retraining finished
+
+Owner: "Did you train them by pinning their xy in place and practice with heading goal rotating around? Maybe the navigation lobe and motor control lobe collaborating." Answer: no. The spin runs I had queued used a free body, fixed drives (−1, +1) and no goal. So:
+
+**Code change** (`walk/crawl.py`): `env.pin = True` holds the body centre in place; the same least squares is solved for the turn rate alone, so feet pushing forward or backward just slip.
+**New file** `walk/pivot.py`:
+- Navigation lobe (32 numbers): sees the goal direction with two eyes, gives the drive of the left legs and of the right legs. Motor lobe: the leg rule `legr3` (56 numbers), starting from the rule that learned to reverse (`rev_legr2_6_1_ft_fr`), turn command held at 0 so all steering goes through the two drives. Both are trained together, on the real legs (88 numbers).
+- Pinned practice: a goal direction moves round the pinned body (speed redrawn every 1.5 s in ±1.5 rad/s); score = −mean heading error. Free episodes: a target 40 m away at a random bearing; score = metres gained.
+- Schedule: first 60% of generations 3 pinned episodes; then 1 pinned + 2 free, ranks averaged.
+- `FREEZE=1`: motor lobe frozen, only the navigation lobe learns. This is the test of "collaborating".
+- Smoke test with the starting motor rule (one seed, 6 s): pinned, left side reversing and right side forward turns only 0.41 rad; with the run-2 motor rule (which stands still on reverse) the same drives turn 6.17 rad. So the starting point is the hard one, as in the free test of the previous entry.
+- Tests: pinned heading error at goal speeds 0 / 0.5 / 1 / 2 rad/s; time to face a goal directly behind, pinned and free (and how far the body wanders); free seeking over 8 bearings (the trained turn command gets about 26 m); the drives for goal ahead / left / behind; 8 and 12 legs.
+
+**Mistake:** I stopped the waiting job for the free-body spin runs believing it had not started. It had started 30 minutes earlier (the control it waited for had finished), and stopping the launcher killed the three runs at generation 10–20. Partial logs kept as `results/logs/rev3_spin_<seed>_killed.log`; no result files were written. The runs are requeued unchanged at the end of the new chain, as the free-body, no-goal baseline.
+
+**Running:** `SEED={1,2,3} POP=32 python pivot.py` (POP 32: an episode with the per-leg rule costs 0.3 s under load) → `results/pivot_<seed>.json`; then `FREEZE=1` ×3 → `pivot_<seed>_frozen.json`; then spin baseline ×3. Also running: map lobe long wall ×3, seek with the front-first schedule ×3, whisker PEN=20 ×3: 12 processes, above the agreed cap, because the owner's request went in front.
+
+### Self-collision retraining (3 seeds, 100 generations from the trained steering rules, `SELFCOL=1`)
+`results/target_legg_6_<seed>_sc.json`, 8 bearings × 20 seeds, collision on: mean gain **25.9 / 26.9 / 26.8 m** (the same rules before, collision off: 26.2 / 26.7 / 27.3 m). Unchanged rules had lost 9–14% of their straight speed with collision on. So the rules win it all back in 100 generations (3 of 3). 8 legs 25.6–26.9 m, 12 legs 23.2–24.6 m, 4 legs 1.9–2.7 m (4 legs failed before too). Not yet looked at: how the gait changed (blocked-step share, phase lags).
+
+## 2026-12-02 23:05: front-first schedule fixes seek and listen (6 of 6) but not floor vibration (0 of 3); pinned two-lobe turning works in 2 of 3; frozen-feeler control; REVIEW 19:50
+
+### Spin trap: `CURR=1` reruns (3 seeds each; dot 100 worlds, legs 30 per leg set; tests all round as before)
+| | dot, brains 1/2/3 | senses off | on legs (9 pairs) | 12 legs | before (`CURR=0`) |
+|---|---|---|---|---|---|
+| seek | 27.4 / 26.7 / 26.9 m | −0.2 to 0.0 | 23.7–26.1 | 19.5–23.5 | 2 of 3 |
+| listen (ears fade over 30 m) | 23.0 / 23.0 / 23.1 m | −11.8 to 0.0 | 17.7–22.4 | 18.7–20.5 | 1 of 3 |
+| floor vibration (`vib.py`) | −0.3 / −0.1 / −0.2 m | (all ablations the same) | −0.3 to 0.0 | 0.0 | 0 of 3 |
+
+- **Seek and listen: 3 of 3 each with the front-first schedule** (3 of 6 without). The reviewer's heading-shaped score is therefore not needed for these two and was not run. The skill school now stands at 10 of 11 skills learned in 3 of 3 seeds (bump 0 of 3), all transplanting to all leg sets.
+- **Floor vibration: still 0 of 3, still spinning on the spot.** So here the trap is not the whole story: with the thumper in front and widening slowly, the brains still found nothing in the foot signals to steer by. Either the arrival-order code is too hard for this small recurrent brain under evolution, or own footfalls and missed thumps bury it. **Queued** to separate these: an easy version, `VOWN=0 VDUTY=1 CURR=1 TAG=_easy` (no own noise, all six feet always down on the dot), 3 seeds. If that fails too, the timing code itself is the problem and the brain needs help (for example a per-foot "time since my last thump" trace).
+
+### Pinned turning practice, navigation lobe + motor lobe trained together (`pivot.py`, 3 seeds, POP 32, 150 generations; 10 seeds × 2 directions per number)
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| pinned: heading error at goal speed 0 / 0.5 / 1 / 2 rad/s | 14 / 16 / 18 / 32° | 12 / 14 / 16 / 29° | 55 / 49 / 67 / 94° |
+| pinned, goal directly behind: time to face it | 1.3 s | 1.3 s | 2.2 s |
+| free, goal behind: time to face it; gain in 6 s | 1.4 s; 18.2 m | 1.3 s; 19.4 m | 2.5 s; 12.4 m |
+| free seeking, 8 bearings (turn-command steering: about 26 m) | 21.0 m | 22.8 m | 9.9 m |
+| 8 legs / 12 legs seeking | 18.8 / 17.2 | 22.0 / 20.5 | −2.0 / −0.4 |
+| drives (left, right) for goal 90° left | (−1.0, +1.0) | (−0.95, +0.99) | (−0.93, +0.96) |
+| drives for goal ahead | (0.82, 0.09) | (0.56, 0.22) | (0.29, 1.0) |
+
+- **It works in 2 of 3, and it is steering by reversing one side:** all three lobes send (−1, +1) for a goal to the left, i.e. left legs reverse and right legs walk. Runs 1 and 2 turn half a circle in 1.3 s, about 2.4 rad/s, against about 1.45 rad/s for the old turn command at full strength. Before training, the same drives turned 0.41 rad in 6 s on this motor rule.
+- The pinned skill carries to the free body: facing a goal behind takes the same time unpinned (1.3–1.4 s).
+- Weak point: walking straight once facing the goal. For "goal ahead" the lobes send unequal drives (0.82 / 0.09, 0.56 / 0.22), so the creature holds one side back and goes forward slowly or in a weave; free seeking is 21–23 m against 26 m for the old turn command. Run 3 learned to turn left well but tracks badly (55° error with a still goal) and fails on 8 and 12 legs.
+- **Frozen-motor control** (`FREEZE=1`, only the navigation lobe learns) is at generation 40–50 of 150: heading error 78–88° at 1 rad/s and seeking near 0. The joint runs were at this point already better; final comparison when done.
+
+### Frozen-feeler control (REVIEW 07:55; `FREEZE=1 GENS=100`, 3 seeds, 160 fields)
+Touching 11 / 11 / 11%, gain 23.8 / 24.1 / 23.9 m. The whisker fine-tunes had 10 / 8 / 12% and 22.8 / 22.8 / 20.4 m. So against the proper control the leg-level whisker is worth −1 to +3 points of touching and costs 1–3.5 m. Not used in any useful sense (0 of 3). Whisker PEN=20 runs are at generation 200 of 300 (touching 2–5% on the small in-training check, to be compared with a feeler-off test at the end).
+
+### REVIEW 19:50
+- Point 1: `CURR` alone gave 3 of 3 on seek and listen; heading shaping kept in reserve for vibration.
+- Point 2: agreed and queued: `FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30` for trail and warm, leg sets 2 and 3, 3 brains each (12 runs, 3 at a time) → `skill_<skill>_<b>_ftlegs<set>.json`. **Code change** (`walk/skills.py`): `FT`/`INIT`, and every test now reports `dcmd` = mean |change of the turn command| per second. First look (trail brain 1): dcmd 2.8 per second on the dot, 4.5 on leg set 2, so the brain already changes its command more on the legs than on the dot.
+- Point 3, runs 2 and 3 of `legr2` at drive −1: **they stand with all six feet down and do not move a joint** (feet on the ground 100% of the time, swing range 0.00 rad, no lift changes in 4 s). Run 1 steps normally (feet down 49%, swing range 0.75 rad). Final numbers are in the 20:30 entry.
+- Leg length as an input to the leg rule: noted for the bug-body retraining.
+
+## 2026-12-02 23:57: owner: "Are you creating some sort of integrated collection of all good learnings and lobes?" Not until now; catalogue added
+
+Honest answer: no. Until this entry the working parts were only files in `walk/runs/` and paragraphs in this log.
+**New file** `walk/lobes.py`: one catalogue of every part that works (19 parts, 53 weight files, all present): its level (MOTOR leg rule / NAV brain / LOBE on top of a brain), what it takes and gives, the class that runs it, the evidence (seeds, legs transplant) and the LOG entry. `python lobes.py` prints it and checks the files; `lobes.load('trail', seed)` returns the numbers. It also lists what did not work, so it is not rebuilt by accident.
+**What it is not yet:** an integrated creature. The parts run one at a time. Three things stand between the catalogue and one animal:
+1. Interfaces differ. Ten skills share one sense layout (`skills.py`, 22 senses), but `navigate`, `forage`, `route_habit` and `turn_by_sides` each have their own, and three motor rules take different commands (turn; turn + drive; left drive + right drive).
+2. Nothing chooses between skills. Needed: an arbiter (hand-written first, then learned from hunger / fear / what is sensed) that decides which brain's command reaches the legs.
+3. No single motor rule has everything: steering, stop, reverse, turn-by-sides and self collision live in five different rules.
+**Proposed next step** (not started; the queue is full until the fine-tunes end): a `creature.py` that puts all 22 senses in one world (food to seek, obstacles, a predator, a chirper, a hill, a scent trail), runs the ten skill brains side by side on one body, and switches between them with a hand-written arbiter. That is also the owner's original "mix and match volumes" question, asked of brains instead of Life volumes: does switching compose, and can several skill brains be merged into one (plan B)?
+
+## 2026-12-03 00:01: owner said yes to the integrated creature; `creature.py` built, comparison running
+
+**New file** `walk/creature.py`. Nothing is trained. Six skill brains from the school (seek, avoid, flee, listen, trail, warm; seek and listen from the `_cur` runs), each trained alone in its own world, share one body in one world with everything at once, and a hand-written arbiter picks, every step, which brain's command reaches the body.
+- World (60 s): 12 food items, 30 obstacles, a predator (as in `forage.py`), a chirping mate, a scent trail with a cache at each end, a warm spot. The creature gets hungry (20 s) and cold (40 s). Points: food 1, cache 5, mate 3, −0.1 per second fully cold; caught = the day ends.
+- **Attention mask:** each skill brain was trained with only its own sense on, so the chosen brain is shown only its own sense channels. A `nomask` condition shows what happens without that.
+- Arbiter `switch`, first rule that applies: predator within 13 m → flee; antenna feels something within 3 m → avoid; cold > 0.6 → warm; scent > 0.15 → trail; not hungry and chirp heard → listen; else seek.
+- Arbiter `blend`: all skills whose rule applies, commands averaged. This is the owner's superposition question (does adding work, or must one skill own the body?).
+- Conditions: switch, blend, switch without mask, switch minus each skill (5), seek alone, straight and random walkers; three creatures (brain seeds 1, 2, 3); `switch` on the three leg sets.
+- Smoke test (creature 1, 6 worlds only, so rough): switch 8.2 points (±3.1), blend 7.8 (±2.0), straight walker −1.2. Under `switch` the body was run by warm 32% of the time, avoid 22%, listen 18%, flee 12%, seek 10%, trail 5%; still 14.5 s fully cold per day. Blend touched obstacles 18% of the time against 3% for switch.
+**Running:** `N=30 python creature.py` → `results/creature_v1.json`, log `results/logs/creature_v1.log` (an episode costs 2.5 s with the CPU shared, about an hour in all). Not included yet: climb, contour, hug, orbit (no hill or wall task in this world), and the `forage`, `navigate`, `route_habit`, `turn_by_sides` parts, which have other sense layouts.
+
+## 2026-12-03 00:09: videos for the owner
+
+**New file** `walk/creature_anim.py` (`python creature_anim.py <brain seed> <leg set> <world seed> <seconds> <switch|blend>`).
+- `walk/results/creature_b1_legs1_s300001_switch.gif`: combined creature (brain seed 1) on leg set 1, 30 s: 12 points (4 food, 1 cache, 1 mate), never fully cold, not caught. World chosen from 8 looked at (300000–300007; points 5–12, this is the best of the 8, so not typical). In those 8 worlds on legs the predator never came within 13 m (flee used 0% of the time).
+- `walk/results/pivot_2_turn_behind.gif`: `pivot_2` (navigation + motor lobe) turning to a goal directly behind by reversing one side; faces it in 1.3 s, then gains 14.7 m in the remaining 3.7 s. Made with an inline script, not saved as a file.
+
+## 2026-12-03 00:42: combined creature, first comparison: the skills compose and attention is essential, but my arbiter loses to "seek alone" on points
+
+**Run:** `N=30 python creature.py` → `walk/results/creature_v1.json`, log `results/logs/creature_v1.log`. Three creatures (skill-brain seeds 1, 2, 3); dot: 30 worlds × 60 s per condition; legs: 10 worlds per leg set. Points ± about 1.0–1.5 (standard error).
+
+| condition | points, creatures 1/2/3 | food | caches | mates | caught | touching |
+|---|---|---|---|---|---|---|
+| `switch` (all six, masked) | 9.8 / 9.5 / 8.8 | 3.0 / 2.7 / 2.8 | 0.90 / 0.80 / 0.63 | 1.17 / 1.33 / 1.37 | 7 / 10 / 7% | 2 / 2 / 1% |
+| `blend` (commands averaged) | 7.2 / 6.9 / 8.9 | 4.3 / 5.1 / 5.2 | 0.53 / 0.33 / 0.63 | 0.47 / 0.50 / 0.63 | 33 / 27 / 27% | 12 / 16 / 10% |
+| `switch` without the attention mask | 2.3 / 3.1 / 2.6 | 1.9 / 1.8 / 1.6 | 0.2–0.3 | 0.3–0.5 | 13 / 40 / 3% | 17 / 5 / 3% |
+| seek alone | **13.4 / 13.6 / 11.2** | 13.2 / 12.7 / 11.1 | 0.1–0.3 | 0.1–0.2 | 47 / 40 / 47% | 20 / 23 / 23% |
+| without flee | 10.7 / 9.8 / 7.9 | | | | 57 / 57 / 47% | |
+| without avoid | 8.4 / 9.7 / 9.4 | | | | | 14 / 17 / 13% |
+| without warm | 13.8 / 13.2 / 12.3 | 4.4 / 4.2 / 4.0 | 1.0 / 0.97 / 0.90 | 2.0 / 1.97 / 1.87 | 7 / 3 / 3% | 2% |
+| without trail | 8.5 / 7.0 / 8.9 | | 0.30 / 0.37 / 0.37 | | | |
+| without listen | 9.6 / 9.1 / 6.7 | 6.0 / 6.3 / 5.2 | | 0.13 / 0.13 / 0.13 | | |
+| straight / random walker | −1.6 / 0.9 | 0.2 / 0.6 | | | 0 / 37% | |
+| `switch` on legs (leg sets 1/2/3, n=10) | 8.3, 7.9, 8.5 / 12.4, 11.6, 10.4 / 9.6, 10.4, 7.6 | | | | 0–10% | 0–2% |
+
+Seconds fully cold per day: switch 11.7 / 11.7 / 13.0; without warm 15.9 / 17.4 / 18.1; straight walker 19.7.
+
+**What holds (3 of 3 creatures each):**
+- **Each skill does its own job when put together.** Take flee out and catches go from 7–10% to 47–57%. Take avoid out and touching goes from 1–2% to 13–17%. Take trail out and caches fall from 0.6–0.9 to 0.3–0.4 per day. Take listen out and mates fall from 1.2–1.4 to 0.13. None of these brains ever met the others or this world.
+- **Attention is essential.** Without the mask the same arbiter and the same brains score 2.3–3.1, close to a random walker: a brain shown senses it never trained with gives nonsense.
+- **Superposition interferes; one owner at a time composes.** Averaging the wanted commands gets caught 27–33% (switch 7–10%) and touches obstacles 10–16% (switch 1–2%). It scores lower in 2 of 3 creatures and the same in the third (8.9 vs 8.8), because blending always includes seek and so eats more (4.3–5.2 food against 2.7–3.0).
+- **It runs on legs unchanged:** 7.6–12.4 points over the 9 creature × leg-set pairs (n=10 each).
+
+**What does not hold: the whole is not better than its best part, on my points.**
+- Seek alone scores 11.2–13.6, above the full creature's 8.8–9.8, by eating 11–13 food while being caught in 40–47% of days and touching obstacles a fifth of the time. The points do not punish dying or touching, so the reckless forager wins.
+- The warm skill costs more than it earns: without it the creature scores 12.3–13.8, the best of all arbiter conditions. With it, the body is run by warm 30–35% of the time to save about 5 s of cold (0.5 point).
+- So the arbiter composes behaviours correctly but is badly tuned for the score I wrote, and the score undervalues safety and warmth. Both are my choices, not properties of the brains.
+
+**REVIEW 00:15, point 4, running now:** `V=2 N=30 python creature.py` → `results/creature_v2.json`: seek paired with each other skill alone (5 conditions), seek + flee + avoid, and the warm rule firing at cold > 0.4 and > 0.8 (code: `warm_at`, `main2`). Point 2 (a pinned episode with a still goal straight ahead, to fix the unequal drives when facing the goal) and point 3 (the rules that cannot reverse are the ones that steer by holding a side) noted; point 2 will go in after the frozen control ends. The maze failure mode (avoid owning the body near walls) noted for when walls are added.
+
+## 2026-12-03 00:47: frozen-motor control for pinned turning: fails 3 of 3, so the two lobes had to learn together; whisker PEN=20 finished
+
+### `FREEZE=1 python pivot.py` (motor lobe frozen at the reversing rule, only the navigation lobe learns; 3 seeds, same schedule and budget)
+| | joint, runs 1/2/3 | frozen motor, runs 1/2/3 |
+|---|---|---|
+| pinned heading error, still goal | 14 / 12 / 55° | 90 / 89 / 91° |
+| pinned heading error at 1 rad/s | 18 / 16 / 67° | 83 / 82 / 83° |
+| goal behind: faced it (share of 20 trials) | 100 / 100 / 100% in 1.3 / 1.3 / 2.2 s | 0 / 0 / 0% |
+| free seeking, 8 bearings | 21.0 / 22.8 / 9.9 m | 2.6 / 2.4 / 3.2 m |
+| drives for goal 90° left | (−1, +1) in all | (−0.95, +0.96), (−0.99, +1.0), (−0.90, +0.91) |
+
+- **The navigation lobe alone finds the right command and it does not help.** All three frozen runs also send "left reverse, right forward" for a goal to the left, but the frozen legs barely turn on it (about 90° error is what not turning at all gives). The joint runs changed the legs so that the two sides stop cancelling. So for this skill the owner's "collaborating" is not a nicety: 2 of 3 joint against 0 of 3 frozen, with the same commands learned in both.
+- Even joint run 3, the poor one, beats every frozen run.
+- Still to do (REVIEW 00:15 point 2): a pinned episode with a still goal straight ahead, to reward equal drives when facing the goal.
+
+### Whisker with the doubled penalty (`FEEL=ray PEN=20 GENS=300`, 3 fine-tunes, 160 fields)
+Touching 9 / 8 / 8% with the whisker, 14 / 12 / 11% with it switched off; gain 18.9 / 16.8 / 23.1 m with, 21.6 / 19.8 / 24.1 m without (frozen-feeler control at PEN=10: 11%, 23.8–24.1 m). So with twice the penalty and twice the training the leg-level whisker is used a little, 3–5 points in 3 of 3, and two of the three rules lost 5–7 m of gain on the way. The brain on the dot reached 1–3% touching at 20–24 m. That closes the leg-level sense line: 4 attempts (foot feeler, threat sense, whisker, whisker with doubled penalty), best case a few points.
+
+**Running:** spin baseline ×3 (free body, no goal), map lobe long wall ×3 (generation 70 of 150: 2.6 / 0.9 / 0.4 trips on 12 worlds), creature v2, then vib easy ×3 and the fine-tunes on legs.
+
+## 2026-12-03 01:06: combined creature, second comparison (seek paired with each skill); learned arbiter started
+
+**Run:** `V=2 N=30 python creature.py` → `walk/results/creature_v2.json` (three creatures, 30 worlds × 60 s, dot).
+
+| condition | points 1/2/3 | food | caches | mates | s fully cold | caught | touching |
+|---|---|---|---|---|---|---|---|
+| seek alone (from v1) | 13.4 / 13.6 / 11.2 | 13.2 / 12.7 / 11.1 | 0.1–0.3 | 0.1–0.2 | 10–14 | 47 / 40 / 47% | 20 / 23 / 23% |
+| seek + flee | 13.1 / 11.9 / 10.4 | 13.1 / 11.4 / 10.7 | | | | **3 / 13 / 13%** | 22–24% |
+| seek + avoid | 11.4 / 13.8 / 11.5 | 10.7 / 13.2 / 10.5 | | | | 60 / 47 / 53% | **1 / 0 / 1%** |
+| seek + flee + avoid | 11.6 / 12.9 / 12.1 | 11.2 / 12.8 / 11.2 | | | | 13 / 17 / 7% | 4 / 2 / 2% |
+| seek + trail | **16.9 / 14.4 / 12.2** | 11.9 / 11.0 / 9.0 | **1.17 / 0.87 / 0.73** | | | 33–50% | 20–25% |
+| seek + listen | 10.9 / 9.2 / 10.6 | 4.1 / 3.1 / 3.9 | | **2.3 / 2.0 / 2.2** | | 37–60% | 19–23% |
+| seek + warm | 11.5 / 10.4 / 8.8 | 10.3 / 8.9 / 7.7 | | | **7.2 / 5.9 / 7.6** | 27–47% | 12–14% |
+| all six, warm rule at cold > 0.4 | 9.6 / 8.2 / 8.8 | 2.4–2.8 | | | 10.6 / 10.0 / 12.3 | 0–7% | 2% |
+| all six, warm rule at cold > 0.8 | 10.9 / 9.4 / 8.8 | 3.0–3.4 | | | 12.4 / 12.8 / 17.3 | 0–13% | 2–3% |
+| all six, warm rule at 0.6 (v1) | 9.8 / 9.5 / 8.8 | 2.7–3.0 | 0.6–0.9 | 1.2–1.4 | 11.7–13.0 | 7–10% | 1–2% |
+
+**Reading (the reviewer's question: does the arbiter compose, or does one skill do the work?):**
+- **Each skill adds its own thing to seek, in 3 of 3 creatures:** flee cuts catches from 40–47% to 3–13%; avoid cuts touching from 20–23% to 0–1%; trail triples to quadruples the caches; listen takes mates from 0.1–0.2 to 2.0–2.3; warm halves the time spent cold.
+- **Flee and avoid are nearly free:** seek + flee + avoid eats as much as seek alone (11.2–12.8 food against 11.1–13.2) with a third of the deaths and a tenth of the touching. On points it equals seek alone only because my points give nothing for staying alive.
+- **Listen and warm are expensive as I wired them:** listen owns the body about 60% of the time and food drops from about 12 to 3–4; warm owns it a third of the time and costs 2–3 food. That is where the six-skill creature loses its food (2.7–3.0).
+- **The earlier warm rule does not help** (cold 10.0–12.3 s at 0.4 against 11.7–13.0 at 0.6; points no better). The warm skill itself is slow from far away (it was trained for 6 s episodes, 20–30 m), so the fix is not the threshold.
+- Best on points: seek + trail (12.2–16.9), still caught 33–50% of days.
+
+**So:** the brains compose; what is weak is the hand-written chooser (how long to stay with the mate or the warmth) and a score with no price on dying.
+**New file** `walk/creature_arb.py`: a learned arbiter. Six summary numbers (predator nearness, strongest antenna, cold, strongest scent, loudest ear, hunger) → 8 tanh → one of six skills; 110 numbers; the six skill brains stay frozen. Trained and compared on a "fair" score = points − 10 if caught. Tests: against the hand switch, seek alone and seek + flee + avoid under the same score; the arbiter with the other creatures' brains; on legs. `creature.py`: `mode='learned'`, `arb=`.
+**Running:** `SEED={1,2,3} python creature_arb.py` (BRAINS=1, POP 32, K 3, 30 s days, 80 generations; an episode costs 1.6 s under load, so about 3.5 h) → `results/arbiter_<seed>.json`. With these, 12 processes are running (map lobe long ×3, spin baseline ×3, vib easy ×3).
+
+## 2026-12-03 04:17: learned arbiter v1 (0 of 3 learned to switch); spin baseline works 3 of 3; vibration easy version fails and why; fixes started
+
+### Learned arbiter, first version (`creature_arb.py`, 3 seeds, score = points − 10 if caught; 30 worlds × 60 s)
+| | fair score | food | mates | caught | touching | who runs the body |
+|---|---|---|---|---|---|---|
+| learned, seed 1 | 11.1 ± 2.0 | 0.9 | 4.80 | 43% | 21% | listen 100% |
+| learned, seed 2 | 10.0 ± 2.2 | 0.9 | 4.60 | 43% | 20% | listen 99% |
+| learned, seed 3 | 8.3 ± 1.4 | 13.1 | 0.07 | 50% | 20% | seek 100% |
+| hand-written switch | 9.1 ± 1.0 | 3.0 | 1.17 | 7% | 2% | all six |
+| seek + flee + avoid (hand rules) | 10.3 ± 1.3 | 11.2 | 0.30 | 13% | 4% | three |
+| seek alone | 8.7 ± 1.5 | 13.2 | 0.07 | 47% | 20% | seek |
+
+- **0 of 3 learned to switch.** Two choosers hand the body to listen for the whole day (the mate reappears each time it is reached, so 4.6–4.8 mates × 3 points), one to seek. All three ignore the predator and the obstacles.
+- On my "fair" score these constant choices are not worse than the hand switch (all within about one standard error of each other, 8.3–11.1). So the score still does not make composing pay: −10 for a death that happens in 43% of days costs 4.3, about what a few minutes of mates earn.
+- The constant choosers work the same with the other creatures' brains and on legs (10.7–13.6 for the listen ones on legs, n=10), which only says that listen and seek transplant.
+- **Fix started** (`creature_arb.py`): `SCORE=alive` (the day's points count only if the creature is alive at the end) and `INIT=hand` (the chooser first copies the hand switch: fitted to its choices in 20 recorded days, agreement 93% of steps; on 10 test worlds the copy scores 11.7 ± 1.7 against 7.4 ± 1.7 for the hand switch under the new score, no deaths against 2 in 10, so the copy is not identical, and with n=10 that difference is not established). Running: `SCORE=alive INIT=hand TAG=_v2 SEED={1,2,3}` → `arbiter_<seed>_v2.json`.
+
+### Spin baseline (free body, no goal, fixed drives; `KIND=legr3 TASKS=frt`, 3 seeds, all from the reversing rule)
+The three runs crashed at their final print (my bug: `KeyError: 'path'`), after saving the weights. Fixed; tests recomputed from the saved weights → `results/rev_legr3_6_spin_recomputed.json` (10 trials; training curves only in `results/logs/rev3_spin_<seed>.log`).
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| left side −1, right +1: turned in 6 s / path of the body centre | +14.5 rad / 3.3 m | +14.8 / 3.7 | +15.2 / 3.6 |
+| right side −1, left +1 | −14.5 / 3.2 | −14.8 / 3.7 | −15.1 / 3.7 |
+| one side held (0), other +1 (not trained) | ±9.7 rad / 9.0 m | ±5.8 / 13.0 | ±7.6 / 11.8 |
+| forward steering with the turn command | 26.5 m | 26.8 m | 27.1 m |
+| reverse | −31.2 m | −30.2 m | −30.9 m |
+| 12 legs, left side reversed | 12.1 rad | 12.0 | 12.1 |
+
+- **3 of 3: a turn on the spot at about 2.4–2.5 rad/s** (before training 0.2 rad in 6 s), with the body centre wandering only 3–4 m, and forward steering and reverse both kept. It works on 12 legs.
+- Honest comparison with the owner's pinned practice (`pivot`, 2 of 3): the simple version, with no pin, no moving goal and no navigation lobe, is the more reliable way to get the turn itself, and it keeps straight walking, which `pivot` weakened. What the two share is that the legs had to change; the frozen-legs control (0 of 3) showed that. What `pivot` adds is a brain that decides when to use the turn.
+- **Queued, to join the two:** `FREEZE=1 INIT=runs/rev_legr3_6_1_ft_spin.npz TAG=_on_spin` ×3: only the navigation lobe learns, on legs that already spin. If the earlier frozen failure was only because those legs could not spin, this should now work, and it would keep straight walking.
+
+### Floor vibration, easy version (`VOWN=0 VDUTY=1 CURR=1`): 0 of 3 again, and a measurement of why
+All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whether the direction is in the signals at all (dot walking straight, 60 worlds, correlation between a left-minus-right foot quantity and the sine of the thumper's bearing):
+- fading trace of each foot's signal (0.3 s, own steps cancelled): 0.08 with normal stepping; −0.08 with all feet down; best case (0.15 s trace, all feet down) −0.23.
+- **So as I built it, the direction is barely readable at any single moment:** while the ring crosses the body the near side is "on" and the far side "off", and just afterwards it is the other way round, so the sign of any instant comparison flips within each thump. Reading it needs "which foot was first", a comparison across time that this small brain did not find by evolution. The three failures say that, not that feet cannot hear direction.
+- **Code change** (`walk/vib.py`): `VLAG=1`, a hand-built "lag organ": for each thump it notes how many steps after the first foot each foot felt the ring (own footfalls cancelled, a foot in the air reads 0.5), and holds those six numbers until the next thump. With it the same correlation is **−0.80** (normal stepping) and −0.87 (all feet down); front-minus-back against cosine −0.44 / −0.60. Also added `VTRACE` (the fading trace), kept for the record.
+- Running: `VLAG=1 CURR=1 TAG=_lag SEED={1,2,3}` → `vib_<seed>_lag.json`. This is a built organ, not a learned one; a learned version (a small lobe trained to report the bearing from the raw foot signals) is the follow-up if this works. A bug of mine on the way: the first lag-organ patch reused the brain's state variable name and crashed; fixed before any run.
+
+**Also running:** map lobe long wall (generation 140 of 150: 2.7 / 1.2 / 1.0 trips), fine-tunes on legs (6 of 12 done). 12–15 processes for the next hours.
+
+## 2026-12-03 04:52: map lobe with the long wall (3 seeds): still no map
+
+**Runs:** `LONG=28 SECS=45 TAG=_long SEED={1,2,3} NAV=3 POP=32 GENS=150 python maplobe.py` (about 7.5 h each, CPU shared) → `results/maplobe_<seed>_long.json`. Dot 60 worlds × 45 s (and × 60 s); legs 12 worlds.
+
+| | lobe 1 | lobe 2 | lobe 3 |
+|---|---|---|---|
+| trips in 45 s | 2.53 | 1.50 | 1.25 |
+| worlds with no trip at all | 0% | 48% | 50% |
+| memory wiped at every turnaround | 2.57 | 1.45 | 1.28 |
+| no memory at all | 1.80 | 0.77 | 0.00 |
+| 60 s: time of trip 1 / 3 (s), worlds that got there | 14.2 / 13.9 (60, 60) | 16.0 / 16.5 (31, 28) | 18.8 / 16.0 (30, 18) |
+| navigating brain alone | 0.10 | 0.10 | 0.10 |
+| on legs, leg sets 1 / 2 / 3 | 2.50 / 1.58 / 1.25 | 1.58 / 0.92 / 0.75 | 1.08 / 1.08 / 1.00 |
+
+- **0 of 3 remember which side is open** (wipe test unchanged in all three; trip 3 no faster than trip 1 for lobe 1 over all 60 worlds; for lobes 2 and 3 the trip-3 worlds are a selected subset).
+- Lobe 1 found a habit that gets round in every world (60 of 60) at about 14 s per trip. Lobes 2 and 3 found a worse habit: they complete trips in only half the worlds (no trip in 48–50%), presumably the half where their fixed side is the short end. So making the wrong side costly did not produce memory; it made two of three runs settle for "one side only".
+- With 6 lobes over two worlds, "learn it on trip 1, reuse it" has not appeared once. The lobe has the inputs to do it (own position, heading, touch, which target) and slow units to hold it; evolution with a 301-number recurrent net and a score counted in whole trips does not find it. Next candidates, not started: reward the second and later trips more than the first; or give the lobe an explicit memory slot it can write when it passes the wall (where it crossed), so that only the use of the memory has to be learned.
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -1975,3 +2235,20 @@ the smoothing check, the web page updates, and the first `vib.py` results (entri
   trap, plausibly because its threat chases the dot and food keeps it walking, so walking is rewarded from the start.
   So the footvol run should use the curriculum: `KIND=footvol CURR=1 SEED={1,2,3} GENS=150 python vib.py`, next to
   `main`'s queued `CURR=1 TAG=_cur` runs of the `rnn` brain (`vib_<seed>_cur`), which gives a clean two-brain comparison.
+
+**Update, 2026-12-03 early morning: `main` merged again (up to 46d377d, "Map lobe long wall").** It brings the reverse
+and one-sided drive work (`legr2`, `legr3`), pinned turning practice (`pivot.py`, `crawl.py` pin mode), the catalogue of
+lobes (`lobes.py`), the combined creature with hand-written and learned arbiters (`creature.py`, `creature_arb.py`,
+`creature_anim.py`), the curriculum reruns, the map lobe long wall, and more vibration work (entries 20:30 to 04:52 above).
+- `walk/vib.py` merged by hand: `main`'s new `VOWN`, `VDUTY`, `VTRACE` and `VLAG` switches are kept as written; the
+  `KIND=footvol` brain is put back on top. Checked: with `KIND=rnn` the gains are identical to `main`'s `vib.py` in the
+  default setting, with `VTRACE=0.2`, and with `VLAG=1 VDUTY=1 VOWN=0` (dot, flags hidden, order removed, 6 and 12 legs).
+  A smoke run of `VLAG=1 KIND=footvol CURR=1` completes all tests.
+- Bearing on the combination: `main` measured (04:17) that arrival order is barely readable at any single moment and
+  built the lag organ (`VLAG=1`), which holds per foot "how many steps after the first foot the ring arrived". That is
+  exactly the kind of per-foot signal the foot volume was made for: with the lag organ, each foot's `signal·x` and
+  `signal·y` inputs already point at the source, and the pooled sum over feet is the direction (the project's `vibe.py`
+  finding: position-weighted foot inputs plus a central stage). Suggested run, next to `main`'s `_lag` runs:
+  `VLAG=1 CURR=1 KIND=footvol TAG=_lag SEED={1,2,3} GENS=150 python vib.py` → `vib_footvol_<seed>_lag.json`.
+  If `main`'s learned follow-up ("a small lobe trained to report the bearing from the raw foot signals") is built, the
+  shared foot cell is a candidate for it, since it works for any number of feet.

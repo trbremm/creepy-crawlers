@@ -1,0 +1,7 @@
+{"init": "runs/target_legg_6_1.npz", "selfcol": 1, "kind": "legg", "seed": 1, "gens": 100, "pop": 64, "sigma": 0.1, "lr": 0.05, "legs": 6, "steps": 300, "K": 3, "D": 40.0, "nparams": 28}
+gen    0  gain towards target: mean of 8 bearings  22.57 m  ahead  26.76  behind  15.55      3s
+gen   20  gain towards target: mean of 8 bearings  25.03 m  ahead  29.63  behind  17.44    877s
+gen   40  gain towards target: mean of 8 bearings  25.54 m  ahead  30.53  behind  18.56   1729s
+gen   60  gain towards target: mean of 8 bearings  25.90 m  ahead  30.39  behind  18.67   2580s
+gen   80  gain towards target: mean of 8 bearings  26.26 m  ahead  30.84  behind  19.82   3512s
+--- target_legg_6_1_sc: gain per bearing (m): 0: 30.6, 45: 29.1, -45: 29.2, 90: 26.5, -90: 26.7, 135: 23.0, -135: 23.2, 180: 18.7; mean 25.9; sense off -6.0; 4_legs 1.9; 8_legs 25.6; 12_legs 23.2; 6_legs_one_removed 11.8; 4847s

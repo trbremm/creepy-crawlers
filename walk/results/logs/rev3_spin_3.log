@@ -1,0 +1,28 @@
+{"kind": "legr3", "tasks": "frt", "selfcol": 0, "seed": 3, "init": "runs/rev_legr2_6_1_ft_fr.npz", "gens": 150, "pop": 64, "legs": 6, "steps": 300, "sigma": 0.1, "lr": 0.05, "nparams": 56}
+gen    0  forward steering gain  26.86 m  reverse -30.33 m  stop: path  9.76 m     32s
+gen   10  forward steering gain  26.66 m  reverse -29.58 m  stop: path  7.55 m   1046s
+gen   20  forward steering gain  26.68 m  reverse -29.96 m  stop: path  4.41 m   1847s
+gen   30  forward steering gain  26.47 m  reverse -29.97 m  stop: path  6.19 m   2736s
+gen   40  forward steering gain  26.08 m  reverse -29.39 m  stop: path 10.57 m   3579s
+gen   50  forward steering gain  27.16 m  reverse -29.49 m  stop: path 13.10 m   4615s
+gen   60  forward steering gain  25.95 m  reverse -30.38 m  stop: path 11.50 m   5693s
+gen   70  forward steering gain  26.85 m  reverse -30.73 m  stop: path 10.16 m   7034s
+gen   80  forward steering gain  25.46 m  reverse -30.53 m  stop: path  7.14 m   8100s
+gen   90  forward steering gain  26.65 m  reverse -30.78 m  stop: path  5.41 m   9489s
+gen  100  forward steering gain  26.67 m  reverse -30.98 m  stop: path  5.68 m  10460s
+gen  110  forward steering gain  26.90 m  reverse -31.13 m  stop: path  6.57 m  11503s
+gen  120  forward steering gain  25.68 m  reverse -30.89 m  stop: path  6.50 m  12507s
+gen  130  forward steering gain  26.46 m  reverse -31.18 m  stop: path  7.26 m  13652s
+gen  140  forward steering gain  26.05 m  reverse -30.72 m  stop: path  7.35 m  14565s
+gen  150  forward steering gain  27.06 m  reverse -30.67 m  stop: path  7.08 m  15384s
+Traceback (most recent call last):
+  File "c:\Users\trbre\Projects\volumetric-networks\walk\crawl_reverse.py", line 142, in <module>
+    main()
+    ~~~~^^
+  File "c:\Users\trbre\Projects\volumetric-networks\walk\crawl_reverse.py", line 133, in main
+    if KIND == 'legr3': print('spin tests (rad turned in 6 s, + = left; m of path): ' + '; '.join(f"{k} {v['turn']:.2f} rad / {v['path']:.1f} m" for k, v in test(theta, L, steps).items() if isinstance(v, dict) and 'turn' in v and 'path' in v and 'side' not in v), flush=True)
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\trbre\Projects\volumetric-networks\walk\crawl_reverse.py", line 133, in <genexpr>
+    if KIND == 'legr3': print('spin tests (rad turned in 6 s, + = left; m of path): ' + '; '.join(f"{k} {v['turn']:.2f} rad / {v['path']:.1f} m" for k, v in test(theta, L, steps).items() if isinstance(v, dict) and 'turn' in v and 'path' in v and 'side' not in v), flush=True)
+                                                                                                                               ~^^^^^^^^
+KeyError: 'path'
