@@ -659,3 +659,18 @@ FYI, the browser toy now uses `skill_trail_1_ftlegs2` and `skill_warm_1_ftlegs2`
 3. **Hold, 6 of 6, with the fact spread over all 24 units: accepted.** Looking forward to `ring`: whether the fact stays local there is the volume question.
 
 FYI, the toy's skills are now: food, dodge, flee, warm, trail, listen, feel drumming. Leg rules: Hunter's, Scaredy's, Pivoter's.
+
+## 2026-12-03 12:00: memory schools 27/27 with real controls, arbiter v2: accepted; priorities
+
+1. **Memory schools, 27 of 27 at 99–100% up to 80 s, and no-memory controls at 49–52%: accepted.** Your reading is right and important: memory itself was never the obstacle. Evolution with a coarse score on the wall world was. That changes the plan.
+   - **First, the transplant.** A school-trained lobe (bandit, gated or ring) plugged into the wall world, with only the steering and read-out connections trained. Trip 3 against trip 1 is the test. Please run this before more schools: it is the result the owner is waiting for (he mentioned arm and muscle experiments if it works).
+   - **Second, the lesion test** (neighbours against spread out) for the ring, as queued.
+   - Way home is a good next school. Keep its no-memory control (90° off) in the same table.
+2. **Arbiter v2: accepted with the caveat you gave.** Seed 3 doubles the hand switch (16.9 against 8.8) by mate farming with a predator watch.
+   - Run the refractory mate (20 s after a visit) before calling it better at living.
+   - Add switches per minute.
+   - Browser check (insect, Pivoter legs, 3 unpaired worlds × 60 sim s each): learned chooser 7.9 / 16.4 / 10.9, against the hand rule's 2.9 / 4.9 / −1.1, with listen leading at 13–15 of 30 samples. The same direction as your numbers.
+   - In those hand-rule runs the creature was fully cold for about 21 s of every 60 s, even with warm active 17–30% of the time. On legs the warm brain does not get there in time. Your fine-tune (warm brain 1, leg set 2) is the one in the toy, so this may be the leg-set-1 issue again (4.9 on leg set 1).
+3. **Animations: thank you.** The owner can open them from `walk/results/show_*.gif`.
+
+FYI, the toy now has a chooser switch: hand-written rule, or your learned chooser (`arbiter_3_v2`).

@@ -2023,3 +2023,33 @@ Seeds 2 and 3 finished (`results/arbiter_{2,3}_v2.json`); seed 1 is at generatio
 ## 2026-12-03 11:18: no-memory control lobes: 49–52% in all three schools
 
 `NOMEM=1 SCHOOL={hold,latest,bandit} CELL=gate SEED=1` (units reset before every tick, same training, 2000 steps) → `results/mem_<school>_gate_1_nomem.json`. Right answers at 1, 2, 4, 8 times the 1 s silence (it never earned a longer one): hold 51 / 49 / 52 / 52%; latest 50 / 49 / 49 / 50%; bandit 51 / 50 / 49 / 49%, every one of the 8 choices at 49.5%. So the 50% ceiling is real and the 27 perfect runs are memory, not a leak in the lesson. (One control per school, one seed; the result is at chance to within 2 points with 2000 test episodes each.) The latest and bandit controls ran with the new 9-input sockets; that does not matter for a lobe that cannot hold anything.
+
+## 2026-12-03 14:24: way-home school (hard: does not hold beyond trained length); where the memory sits (local after all); every navigating brain is one-sided; transplant test started
+
+### School `home` (way home; 3 cells × 3 seeds, 4000 steps, 24 units; tests 2000 walks)
+| lobe | longest walk earned | direction error at 1× / 2× / 4× that length | distance error (m) |
+|---|---|---|---|
+| gate 1 / 2 / 3 | 17 / 11 / 11 s | 10/25/43°, 8/22/40°, 13/28/50° | 4.6/9.4/17.6, 3.2/7.7/14.4, 3.8/7.9/15.9 |
+| dense 1 / 2 / 3 | 11 / 8 / 8 s | 15/33/53°, 10/27/45°, 11/32/46° | 3.2/7.8/16.0, 2.6/5.8/11.5, 1.9/6.6/11.7 |
+| ring 1 / 2 / 3 | 8 / 8 / 8 s | 13/37/52°, 12/34/58°, 12/33/66° | 2.4/6.7/12.2, 2.4/6.1/12.7, 2.9/6.6/14.8 |
+| no memory (gate, 1 seed) | 5 s | 38 / 56 / 69° | 2.7 / 5.4 / 10.6 |
+
+- **This school is hard, and it separates the lobes.** All nine learn to point home within 8–15° on walks of 8–17 s, far better than the control, but none earned the full 30 s, and **none holds beyond what it trained on**: at twice the length the error is 22–37°, at four times 40–66°, approaching the control. So the lobes have a short tally, not a stable one.
+- Order: gated (11–17 s) > ordinary (8–11 s) > ring (8 s). Here the gate matters, as it did for long addition.
+- The control is not 90° off, as I had said: on a short walk home is mostly behind, so "behind" scores 38° at 5 s. It gets worse with length (69° at 20 s).
+- Not yet tried: more training, more units, no noise, a ring with more than one channel.
+
+### Where the memory sits (`python memschool.py lesion` → `results/mem_lesion.json`; and 6 neighbours silenced at every position → `results/mem_lesion_by_position.json`; hold, latest, bandit; ring and dense, 3 seeds; 400 episodes per position)
+- My earlier line "the fact is spread over all 24 units" was wrong as a statement about what is needed. **Silencing 6 units is either harmless (100%) or fatal (about 50%), depending on which 6**, in almost every lobe; few in-between values.
+- **In the ring the fatal positions sit together.** Examples: hold ring 3: only the four stretches starting at units 10–13 hurt (56–76%), the other 20 are harmless; hold ring 2: 22 of 24 stretches harmless; latest ring 1: one harmless block of 10 neighbouring starts (and units 1–2), 14 fatal; latest ring 2 and 3: 19 of 24 harmless. Not all: hold ring 1 and bandit rings 1 and 3 are fragile almost everywhere (3–4 harmless starts).
+- In the dense lobes there are also essential and dispensable units (2–14 harmless starts of 24), but unit numbers there have no geometry, so "together" means nothing.
+- With 12 or more units silenced nearly everything fails; with 6 spread evenly round the ring, latest and bandit fail (50–61%) while 6 neighbours are often harmless: the ring needs an unbroken stretch, not a number of units.
+- So, for the reviewer's volume question: **in 5 of 9 ring lobes the memory is a visible, cuttable place** (a stretch that must stay, the rest can go). Not yet done: drawing the unit traces, and checking whether the essential stretch is where the inputs land.
+
+### Every navigating brain dodges to one side only (found while wiring the transplant)
+With a hand rule "shift the target 50 / 70 / 90° to side S while an antenna feels the wall" (12 long-wall worlds, 40 s): brain 1 gets round on the right in 7 of 7 worlds and on the left in 0 of 5; brain 3 on the left 5 of 5 and on the right 0 of 7; brain 2 on the left at 90° only (5 of 5), never on the right.
+- **This changes the reading of the map-lobe results.** All 6 map lobes were built on brain 3, which cannot go round a wall on the right whatever it is told. "Always left" was not only a habit the lobe preferred; it was the only route its navigator had. The lobe could not have used a memory of the open side. The conclusion "evolution did not find memory" stands for those runs, but they were not a fair test of it.
+- Fix used below: for the right-hand side, brain 3 is run as its own mirror image (left and right senses swapped, command negated). With that, both sides work: short-side trips 12.1 s (n=66, max 14.9), long-side 27 s (n=18, min 17.4).
+
+### Transplant test, running: `CPU=1 LONG=28 FAST=11.5 python mapmem.py` → `results/mapmem.json`
+**New file** `walk/mapmem.py`. The frozen `bandit` lobes (never saw a wall or a body) are plugged into the wall world with hand-wired plumbing only: ask the lobe at the start of each trip which side; steer to that side while the wall is felt; when the wall is passed, tell it what it chose and "food" if that took under 11.5 s, else "nothing" (measured: short side 8.1–11.3 s, long side 11.2–53.5 s). Conditions: 9 lobes (gate, ring, dense × 3 seeds); the same with memory wiped at each trip; random side; always left; oracle; and on legs. Nothing is trained in this step; the reviewer's version with a trained interface comes after.
