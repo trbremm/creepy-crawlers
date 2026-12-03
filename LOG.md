@@ -2085,3 +2085,11 @@ Owner: "most nervous systems have symmetry/asymmetry but basically the two hemis
 - **Running:** `HEMI=1 SEED={1,2,3} python brain.py` (300 generations, as the originals) → `results/brain_<seed>_hemi.json`. Then: the wall test on both sides without the mirror trick, and the obstacle scores against the originals.
 - Open design point, the "asymmetry" half of the owner's remark: a perfectly symmetric brain gives no turn when the world in front is perfectly symmetric (head-on at a wall). In these runs that case is rare and never exact, so nothing is added for it yet. If it shows up as hovering in front of walls, the natural fix is the biological one: a small learned bias to one side as a tie-breaker.
 - If this works, the same option belongs in the skill brains (seek, avoid, flee, hug, trail and so on are all left-right tasks) and in the memory plumbing (which would no longer need the mirror trick).
+
+## 2026-12-03 15:12: owner: "should we cross the wires like humans do?" Answered, nothing run
+
+My answer to the owner, for the record:
+- In the two-hemisphere brain as built (`HEMI=1`) each half sees all the senses (one mirrored) and the two outputs are subtracted, so there is no "own side" to cross. Crossing would only swap two numbers that training is free to set either way: mathematically the same family of brains.
+- Crossing becomes a real choice only if (a) each half is restricted to its own side's sensors and drives one side's legs (possible now, since `legs_spin` takes a drive per side), and (b) the connections are restricted in sign (excitatory only, as most long nerve tracts are). Then the classic result applies: crossed wiring turns towards what it senses, uncrossed turns away. With free signs both wirings can learn both.
+- Unlike mirror symmetry, crossing is not universal (vertebrates cross most pathways; insects largely do not), and why vertebrates do is still debated. So I would not adopt it as a principle.
+- Offered as an experiment, not started: lateral halves (own-side eye and antenna in, own-side or opposite-side leg drive out), crossed against uncrossed, with free and with excitatory-only connections, on seek and on avoid, 3 seeds each. Prediction to test: no difference with free signs; with excitatory-only, crossed learns seek and uncrossed learns avoid, which would argue for having both kinds of pathway.
