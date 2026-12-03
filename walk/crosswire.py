@@ -25,6 +25,7 @@ from brain import CMD, YAW, SPD, TAU
 from crawl_target import LegGain
 E = os.environ.get
 COMM = int(E('COMM', '0'))
+CK = E('CK', 'delay')   # REVIEW 2026-12-03 23:45 ablations of the link: delay (as first run), now (no delay: each half hears the other's units of the same step), inhib (with delay, link weights can only inhibit)
 DT, NP_ = crawl.DT, 5 * 4 + 4 + 4 + 1 + 16 * COMM
 LEFT, RIGHT = [0, 2, 6, 7, 8], [1, 2, 10, 9, 8]          # own eye, target nearness, own antenna at 70 deg, own antenna at 25 deg, centre antenna
 
@@ -33,12 +34,16 @@ def half(theta, x, pos, other=None):
     """-> (drive, this half's units). other = the other half's units from the step before (commissure)."""
     W1, b1, w2, b2 = theta[:20].reshape(4, 5), theta[20:24], theta[24:28], theta[28]
     if pos: W1, w2 = np.abs(W1), np.abs(w2)
-    h = np.tanh(W1 @ x + b1 + (theta[29:45].reshape(4, 4) @ other if other is not None else 0)); return 1 / (1 + np.exp(-(w2 @ h + b2))), h
+    L = theta[29:45].reshape(4, 4)
+    if CK == 'inhib': L = -np.abs(L)
+    h = np.tanh(W1 @ x + b1 + (L @ other if other is not None else 0)); return 1 / (1 + np.exp(-(w2 @ h + b2))), h
 
 
 def command(theta, x, wire, pos, st=None):
     """st = [left units, right units] from the step before, updated in place when the commissure is on."""
     (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, st[1] if st else None), half(theta, x[RIGHT], pos, st[0] if st else None)
+    if st and CK == 'now':      # settle within the step: two more passes, each half hearing the other's units of this step
+        for _ in range(2): (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, hr), half(theta, x[RIGHT], pos, hl)
     if st: st[0], st[1] = hl, hr
     if wire == 'cross': dl, dr = dr, dl
     return float(np.clip(dr - dl, -1, 1))
@@ -70,10 +75,10 @@ def test(theta, task, wire, pos, seeds=range(200_000, 200_100), **kw):
 
 def main():
     task, wire, sign, seed, gens, pop, K = E('TASK', 'seek'), E('WIRE', 'cross'), E('SIGN', 'pos'), int(E('SEED', '1')), int(E('GENS', '100')), int(E('POP', '64')), int(E('K', '4'))
-    name = f"cross_{task}_{wire}_{sign}_{seed}{'_comm' if COMM else ''}"; pos = sign == 'pos'; sigma, lr = 0.1, 0.05
+    name = f"cross_{task}_{wire}_{sign}_{seed}{'_comm' if COMM else ''}{'_' + CK if COMM and CK != 'delay' else ''}"; pos = sign == 'pos'; sigma, lr = 0.1, 0.05
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 2700 + 7 * (task == 'avoid')); theta = np.concatenate([rng.standard_normal(20) * 0.5, np.zeros(4), rng.standard_normal(4) * 0.5, [0.0], np.zeros(16 * COMM)]); n = NP_
-    cfg = dict(comm=COMM, task=task, wire=wire, sign=sign, seed=seed, gens=gens, pop=pop, K=K, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(ck=CK, comm=COMM, task=task, wire=wire, sign=sign, seed=seed, gens=gens, pop=pop, K=K, nparams=n); print(json.dumps(cfg), flush=True)
     cone_of = lambda g: np.deg2rad(min(180.0, 45 + 135 * g / (0.6 * gens))); m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
