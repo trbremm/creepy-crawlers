@@ -2527,3 +2527,68 @@ Figure: `results/arena/arena_history.png` (copied to `arena/results/`).
   - a no-migration control on the same 4 worlds;
   - a bridges world where all food is on the far side at the start, so crossing is required;
   - fitness against a fixed reference population, to break the relative-fitness traps.
+
+## 2026-12-03 ~08:00–12:40 UTC: sweep arena, moving walls force a bridge crossing (owner: "flee a moving wall or something like that, to force crossing the bridge"; then "they should be pushed, not killed", "make the death by starvation a bit longer", "the wall should trigger fear like a predator", "inject more bridges, some a bit wider and make the gap a bit longer in some parts", "scramble the arena every time with the wall coming from a different direction")
+
+- **World `SCEN=sweep`** (`walk/arena.py`, `make_world`, `sweep_fronts`):
+  - a chasm of pits across the middle with 4 bridges, widths U(2, 4.5) m, at random heights at least 10 m apart; the pit segments have radii U(3, 5) m, so the gap is longer in some places;
+  - spiders start on one side (canonical x < −6);
+  - wall 1 sweeps from that edge to x = −3.5 between 10 and 40 s, holds until 50 s, then goes back by 60 s; wall 2 sweeps from the far edge to x = +3.5 between 50 and 80 s. So a spider must cross, then cross back;
+  - walls **push** (bodies are clipped to the free strip; `pushed_s` logs the seconds pushed). They do not kill; pits do;
+  - the wall counts as danger for the flee skill and the danger eyes. A fear trace (nearness max(0, 1 − d/15), fading over 3 s) feeds the gate. **This fear trace is now on in every world, which changes the other scenarios slightly;**
+  - in the sweep world bites do 0.25× damage (`SWEEP_BITE`) and energy drain is 0.5× (`SWEEP_DRAIN`, the "starvation a bit longer" request);
+  - fitness (`FITW=survive`) = seconds alive + 0.1 × energy gained + 60 if alive at 90 s;
+  - **v5, direction scramble:** each generation the whole world is rotated by a random multiple of 90° and mirrored at random (`Rw`, saved in `stats['R']`). Note: the spiders have no compass, since all senses are body-relative. So this removes layout regularity, not a compass bias.
+- **Earlier versions were stopped and their files kept with suffixes:**
+  - `_v1fit`: default fitness → cannibal massacre at the start;
+  - `_v2kill`: walls killed;
+  - `_v3push`: walls push;
+  - `_v4fixed`: more bridges, before the scramble.
+  - All are in `runs/arena`, `results/arena` and `results/arena/logs`.
+  - **Also changed:** the bridges world is now built by the same segment code (29 pits instead of 24), so the bridges scenario differs a little from the island run.
+- **Run.** `SCEN=sweep SEED={1,2,3} GENS=1000`, plus `SEED=4 TAG=_frombridges INIT=runs/arena/isl_bridges_p1_1_x_g999.npz`. No islands, 30 spiders, 90 s, lifetime learning on, cloud CPU at 7–9 s per generation. The cloud container restarted several times; runs resumed from `_last.npz` (a watchdog restarts dead runs). **4 runs.**
+- **Evaluation:** `sweep_eval.py <run> 3` runs every 50-generation checkpoint in 3 fresh scrambled worlds (seeds 950000–950002) and reports shares of the 30 spiders. "Crossed" means reached x > 3.5 alive; "back" means returned to x < −3.5 after crossing. Output: `results/arena/islands/sweep_eval_<run>.json`.
+  - **Fixed:** an `A = ...` line in `sweep_eval.py` had been commented out by mistake, and old suffixed checkpoints matched the glob.
+
+| run | crossed g0 → g500 → g750–999 | alive at 45 s (g750–999) | back | alive at 88 s | main cause of death | top-3 gate (g750–999) |
+|---|---|---|---|---|---|---|
+| seed 1 | 0.16 → 0.18 → **0.17–0.43** (mean 0.27) | 0.13–0.33 | 0.01–0.10 | 0.00–0.07 | pit 0.8–0.9 | food 0.56, avoid 0.29, flee 0.08 |
+| seed 2 | 0.13 → 0.00 → 0.00–0.03 | ≤0.01 | 0 | 0 | eaten 0.7–0.8 | hunt 0.92 |
+| seed 3 | 0.11 → 0.00 → 0.00–0.01 | ≤0.01 | 0 | 0 | eaten 0.7–0.8 | hunt 0.76, listen 0.21 |
+| from bridges | 0.20 → 0.16 → 0.08–0.14 | 0.04–0.13 | 0–0.02 | 0–0.03 | pit 0.6–0.9 | food 0.90 |
+
+- **Only seed 1 learned to cross (1 of 4 runs).** From about generation 550 it crosses 2–3× more often than at the start, and some spiders cross back before wall 2. In training (g750–999) 2.7 of 30 survive both walls per generation; the others manage 0.1–0.8.
+- **2 of 4 runs became hunter societies** (hunt 0.76–0.92 of the gate), even with bites at 0.25× damage. About 23 of 30 are eaten per generation, mostly before wall 1 arrives. With survive-fitness, eating a neighbour early still pays: energy, and fewer rivals in the gate area?
+- **Bridge champions stayed foragers** (food 0.9) and kept falling into the chasm. Pre-training on the static bridges world did not help.
+- **Bodies:** size at the cap in all runs. Body length 3.96 m (the cap) in the three runs that failed; **seed 1 has short bodies (1.46 m)**. Perhaps short bodies turn better on narrow bridges (1 run, untested).
+- Lifetime learning: median eta 0.000–0.03 by the end (near zero again).
+- GIFs (`results/arena/islands/`, copied to `arena/results/islands/`): `preview_sweep_v5_11.gif`, `preview_sweep_v5_12.gif`, `sweep_v5_s{1,2,4}_g200.gif`, `sweep_v5_s1_g999.gif`, `sweep_v5_s4_g999.gif`.
+- Possible next steps:
+  - more seeds;
+  - make the chasm edges visible to a sense (pits are currently seen only as danger nearby);
+  - reward crossing directly;
+  - test whether short bodies cross better.
+
+## 2026-12-03 ~10:05–14:10 UTC: no-migration control of the scenario arenas (owner 10:03: "Run the experiment")
+
+- **Question:** in the island run (entry above, 1 seed) no world went cannibal, while all 3 learning runs of the first arena did. Was it the migration?
+- **Run.** `SCEN={open,forest,maze,bridges} SEED=1 TAG=_nomig GENS=1000`, with no `ISLANDS`, so each world evolves alone. Otherwise as in the island run (30 spiders, 90 s, lifetime learning on).
+  - Logs: `results/arena/{arena_legs_p1_1_nomig,isl_<scen>_p1_1_nomig}.jsonl`.
+  - Comparison: `nomig_compare.py` → `results/arena/islands/nomig_compare.json`.
+  - **1 seed per world.** All 4 finished 1000 generations before the owner's stop at 14:09.
+  - Caveat: the code changed in between (fear trace in every world; the bridges chasm is built by the sweep segment code), so this is not an exact replay.
+- **Result: no cannibal takeover without migration either.** The top-3 gate weight on hunt stayed at 0.00–0.04 in all 4 worlds and all 250-generation blocks. Food-seeking skills (food + forage + smell) were 0.65–1.00.
+
+| world | kills/gen g750–999, islands vs alone | food/gen, islands vs alone | forage weight, islands vs alone |
+|---|---|---|---|
+| open | 11.2 vs 11.2 | 418 vs 378 | 0.97 vs 0.98 |
+| forest | 14.6 vs 15.0 | 515 vs 453 | 0.99 vs 1.00 |
+| maze | 12.9 vs 11.3 | 191 vs 113 | 0.57 vs 0.97 |
+| bridges | 11.5 vs 8.4 | 423 vs 566 | 0.99 vs 0.65 |
+
+- **So migration is not needed to prevent the takeover.** In the first arena, hunt passed 0.5 at generations 294, 218 and 177 (`arena_legs_p1_{1,2,3}`). The control open world (same scenario) never got there in 1000 generations.
+  - Differences from the first arena: the new fear trace; the island-era code (more food? check `make_world`); and chance (1 seed vs 3).
+  - The fear trace is the most likely cause to test next: `open` with fear off, several seeds.
+- **Note the sweep world (entry above):** with the same code, 2 of 4 sweep runs did go hunter. So cannibalism still evolves when a crowded start makes neighbours the easiest food.
+- **Maze alone** dropped the avoid and hug strategy the island maze had: forage 0.97 vs 0.57, and food fell to 113 per generation, with more starving (about 15 per generation). The island maze's avoid and hug mix may have come from migrants or from chance.
+- Stopped by the owner at 14:09 UTC (all runs had finished). Next was to have been the fear-off control.

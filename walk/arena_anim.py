@@ -28,6 +28,11 @@ def main():
     hip = st['body']['hip']; bl = st['body']['blen']; sz = st['body']['size']; frames = []; kills = 0; ev = st['events']; ei = 0
     for fr in st['rec']:
         im = Image.new('RGB', (SZ, SZ + 24), (225, 215, 190)); d = ImageDraw.Draw(im)
+        if fr.get('fronts') is not None:
+            fl, frr = fr['fronts']; Rw = st['R']; H = arena.HALF + 2
+            for x0, x1 in ((-H, fl), (frr, H)):
+                if x1 > x0:
+                    poly = np.array([[x0, -H], [x1, -H], [x1, H], [x0, H]]) @ Rw.T; d.polygon([tuple(map(float, w2p(q))) for q in poly], fill=(200, 60, 40))
         for x, y, r in st['pits']:
             cx, cy = w2p(np.array([x, y])); d.ellipse([cx - r * PX, cy - r * PX, cx + r * PX, cy + r * PX], fill=(25, 20, 15))
         for x, y, r in st['bo']:
@@ -52,7 +57,7 @@ def main():
         d.text((10, SZ + 4), f"{label}   t {fr['t']:4.1f} s   alive {int(fr['alive'].sum())}/{len(fr['alive'])}   kills so far {kills}", fill=(0, 0, 0))
         frames.append(im)
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=100, loop=0, optimize=True)
-    print(out, len(frames), 'frames; deaths:', {c: int((st['cause'] == c).sum()) for c in ('starved', 'eaten', 'pit', '')}, 'kills', int(st['kills'].sum()), 'food', int(st['eaten'].sum()))
+    print(out, len(frames), 'frames; deaths:', {c: int((st['cause'] == c).sum()) for c in ('starved', 'eaten', 'pit', 'wall', '')}, 'kills', int(st['kills'].sum()), 'food', int(st['eaten'].sum()))
 
 
 if __name__ == '__main__':

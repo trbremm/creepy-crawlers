@@ -47,6 +47,9 @@ RB, EAT, BITE_R = 0.6, 1.5, 1.6
 EYES, ANT5, ANTL, EARS, EARD = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([90.0, -90.0]), 30.0
 ANT3, SEE = np.deg2rad([25.0, 0.0, -25.0]), 15.0
 PATCH = np.deg2rad([60.0, 0.0, -60.0])
+SWEEP_BITE = float(E('SWEEP_BITE', '0.25'))
+SWEEP_DRAIN = float(E('SWEEP_DRAIN', '0.5'))
+FITW = E('FITW', 'survive')      # sweep world only: 'survive' = seconds alive + 0.1 x energy gained + 60 if alive at the end; 'default' = as elsewhere
 SKILLS = [('food', 'skill_seek_3'), ('hunt', 'skill_seek_3'), ('flee', 'skill_flee_2'), ('avoid', 'skill_avoid_3'),
           ('hug', 'skill_hug_2'), ('listen', 'skill_listen_1_v2'), ('smell', 'skill_warm_3'), ('forage', 'forage_1_drv')]
 NK = len(SKILLS); NI = 22; H6 = 6; NSK = H6 * NI + H6 + 2 * H6 + 2      # 152 numbers per skill brain
@@ -189,6 +192,9 @@ def make_world(rng, scen='open'):
               plus 15% extra doorways for loops; 4 small pits in rooms
       bridges a chasm of pits (radius 3) across the middle with 2 bridges 2 m wide at their narrowest; spiders start on both sides,
               75% of the food grows on one side (chosen per generation), so it pays to cross
+      sweep   (v4) a chasm 6-10 m wide (pit radius 3-5 m per stretch) with 4 bridges 2-4.5 m wide, food anywhere, every spider starting on the left, and two deadly moving walls
+              (sweep_fronts, owner 2026-12-03 08:30: "flee a moving wall ... to force crossing the bridge"). The nearest wall
+              point is the danger seen by the flee skill and the danger eyes when it is closer than 25 m (and than any stronger spider)
     Returns boulders (n, 3), pits (n, 3) and a food sampler side(p) -> True where food may grow (None = anywhere)."""
     bo = border(); side = None
     if scen == 'open':
@@ -221,15 +227,25 @@ def make_world(rng, scen='open'):
                         if door and abs(t - cs / 2) < 2.0: continue
                         bo.append((X(i + 1), X(j) + t, 0.6) if vert else (X(i) + t, X(j + 1), 0.6))
         pits = random_pits(rng, bo, 4, 0.8, 1.5)
-    elif scen == 'bridges':
-        yb = sorted([rng.uniform(-HALF + 8, -5), rng.uniform(5, HALF - 8)]); pits = []
-        ends = [(-HALF - 2, yb[0] - 4.0), (yb[0] + 4.0, yb[1] - 4.0), (yb[1] + 4.0, HALF + 2)]   # pit radius 3: each bridge is 2 m wide at its narrowest
-        for a_, b_ in ends:
-            for y in np.linspace(a_, b_, int(np.ceil((b_ - a_) / 2.5)) + 1): pits.append((0.0, y, 3.0))
+    elif scen in ('bridges', 'sweep'):
+        pits = []
+        if scen == 'bridges':
+            bridges = sorted([(rng.uniform(-HALF + 8, -5), 2.0), (rng.uniform(5, HALF - 8), 2.0)]); rads = [3.0, 3.0, 3.0]
+        else:                                    # sweep v4 (owner 08:56: "more bridges, some a bit wider, the gap a bit longer in some parts")
+            while True:
+                ys = np.sort(rng.uniform(-HALF + 6, HALF - 6, 4))
+                if np.diff(ys).min() > 10: break
+            bridges = [(y, float(rng.uniform(2.0, 4.5))) for y in ys]; rads = list(rng.uniform(3.0, 5.0, len(bridges) + 1))
+        lo = -HALF - 2
+        for k in range(len(bridges) + 1):        # chasm segment k runs between bridge k-1 and bridge k, pit radius rads[k]; bridge width = gap at x = 0
+            r = rads[k]; a_ = lo if k == 0 else bridges[k - 1][0] + bridges[k - 1][1] / 2 + r
+            b_ = HALF + 2 if k == len(bridges) else bridges[k][0] - bridges[k][1] / 2 - r
+            if b_ >= a_:
+                for y in np.linspace(a_, b_, int(np.ceil((b_ - a_) / (0.8 * r))) + 1): pits.append((0.0, y, r))
         nb = len(bo)
         for _ in range(16): bo.append((*rng.uniform(-HALF + 3, HALF - 3, 2), rng.uniform(0.6, 1.8)))
-        bo = bo[:nb] + [q for q in bo[nb:] if abs(q[0]) > q[2] + 4.5]                          # keep the chasm edges clear
-        rich = rng.choice([-1, 1]); side = lambda p, rich=rich, rng=rng: (np.sign(p[0]) == rich) == (rng.uniform() < 0.75)
+        bo = bo[:nb] + [q for q in bo[nb:] if abs(q[0]) > q[2] + max(rads) + 1.5]                          # keep the chasm edges clear
+        if scen == 'bridges': rich = rng.choice([-1, 1]); side = lambda p, rich=rich, rng=rng: (np.sign(p[0]) == rich) == (rng.uniform() < 0.75)
     else:
         raise ValueError(scen)
     return np.array(bo, float), np.array(pits, float).reshape(-1, 3), side
@@ -260,6 +276,18 @@ def ray_ant_local(pos, th, angles, circ, rad):
     t = np.where((disc >= 0) & (pr + sq > 0), np.maximum(pr - sq, 0), np.inf); return np.clip(1 - t.min(2) / ANTL, 0, 1)
 
 
+def sweep_fronts(t):
+    """The two moving walls of the sweep world (x of the left and right wall at time t). 
+    Left wall: waits until 10 s, sweeps from the left edge to x = -3.5 (the chasm's edge) by 40 s, holds, goes back by 60 s.
+    Right wall: waits until 50 s, sweeps from the right edge to x = +3.5 by 80 s, holds to the end (90 s).
+    Spiders start on the left, so they must cross a bridge by 40 s and cross back between 50 and 80 s.
+    v3 (owner 08:45): the walls PUSH bodies ahead of them (into the chasm, unless on or over a bridge) instead of killing."""
+    lo, hi = -HALF - 1.0, HALF + 1.0
+    fl = lo if t < 10 else (lo + (-3.5 - lo) * (t - 10) / 30 if t < 40 else (-3.5 if t < 50 else (-3.5 + (lo + 3.5) * (t - 50) / 10 if t < 60 else lo)))
+    fr = hi if t < 50 else (hi + (3.5 - hi) * (t - 50) / 30 if t < 80 else 3.5)
+    return fl, fr
+
+
 def ray_ant(pos, th, angles, circ, rad):
     """Antennae: 1 - distance to the first circle along each ray / ANTL (as skills.antennae), for S bodies."""
     ang = th[:, None] + angles[None]; u = np.stack([np.cos(ang), np.sin(ang)], 2)               # (S, A, 2)
@@ -285,9 +313,14 @@ def eye15(pos, th, P, valid):
 # ---------------------------------------------------------------- one generation
 def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, rec_every=5, scen='open'):
     rng = np.random.default_rng(seed); S = len(G); steps = int(secs / DT)
-    bo, pits, fside = make_world(rng, scen); food = np.array([free_points(rng, bo, pits, 1, where=fside)[0] for _ in range(40)])
+    bo, pits, fside = make_world(rng, scen); Rw = np.eye(2)
+    if scen == 'sweep':                                   # v5 (owner 09:19): scramble the direction each generation: rotate by k x 90 degrees, maybe mirror
+        k = int(rng.integers(4)); c_, s_ = np.cos(k * np.pi / 2), np.sin(k * np.pi / 2); Rw = np.round(np.array([[c_, -s_], [s_, c_]]) @ np.diag([1.0, rng.choice([-1.0, 1.0])]))
+        bo = bo.copy(); pits = pits.copy(); bo[:, :2] = bo[:, :2] @ Rw.T; pits[:, :2] = pits[:, :2] @ Rw.T
+    food = np.array([free_points(rng, bo, pits, 1, where=fside)[0] for _ in range(40)])
     obs_all = np.concatenate([bo, pits])                                         # what antennae feel
-    start = free_points(rng, bo, pits, S, margin=3.0)
+    start = free_points(rng, bo, pits, S, margin=3.0, where=(lambda p: (Rw.T @ p)[0] < -6) if scen == 'sweep' else None)    # canonical x = world point rotated back
+    fronts = sweep_fronts if scen == 'sweep' else None
     bt_ = body_traits(G); size2 = bt_['size'] ** 2
     emax = EMAX * size2; drain = DRAIN * (0.5 * size2 + 0.5 * bt_['legl'].mean(1) / LEG); dmg_rate = BITE_DMG * size2
     hoff = bt_['blen'] / 2 + 0.1; rcol = 0.8 * bt_['size']
@@ -305,7 +338,8 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
     chirp = rng.uniform(0, 0.6, S); elig = np.zeros_like(W2); rbase = np.zeros(S); Eprev = En.copy()
     u = np.zeros(S); bite = np.zeros(S, bool); noise = np.zeros((S, NG_OUT)); gsum = np.zeros((S, NK)); nbrain = np.zeros(S)
     kills = np.zeros(S, int); eaten = np.zeros(S, int); bites = np.zeros(S); lam = np.exp(-kb * DT / 2.0)
-    corpses = np.zeros((0, 2)); rec = []; events = []
+    corpses = np.zeros((0, 2)); rec = []; events = []; pushed_s = np.zeros(S); fear_tr = np.zeros(S)
+    if scen == 'sweep': dmg_rate = dmg_rate * SWEEP_BITE; drain = drain * SWEEP_DRAIN   # v4 (owner 08:52): starving takes longer    # sweep v3: bites are 4x weaker, so the crowded start is not an instant massacre
     for t in range(steps):
         tt = t * DT
         # ---- senses + brain every kb steps
@@ -324,7 +358,12 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
             x = np.zeros((NK, S, NI))
             x[0, :, 0:3] = look(pos, th, Tf, np.ones(S, bool))
             x[1, :, 0:3] = look(pos, th, pos[jw], hasw)
-            x[2, :, 3:6] = look(pos, th, pos[js], hass)
+            Xd, hasd = pos[js].copy(), hass.copy()
+            if fronts is not None:                                   # the moving walls are felt as danger (flee skill, danger eyes, fear)
+                fl, fr = fronts(tt); qc = pos @ Rw; dl, dr = qc[:, 0] - fl, fr - qc[:, 0]; wl = dl <= dr; dw = np.where(wl, dl, dr)
+                wp = np.stack([np.where(wl, fl, fr), qc[:, 1]], 1) @ Rw.T; use = (dw < 25) & (~hasd | (dw < ds[np.arange(S), js]))
+                Xd = np.where(use[:, None], wp, Xd); hasd = hasd | use
+            x[2, :, 3:6] = look(pos, th, Xd, hasd)
             x[3, :, 6:11] = ant; x[3, :, 13:16] = touch
             x[4, :, 6:11] = ant; x[4, :, 13:16] = touch
             x[5, :, 16:18] = ear
@@ -338,7 +377,11 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
             # forage (recurrent): food eyes, danger eyes, 3 antennae, hunger, fear
             Pf = np.concatenate([food[None].repeat(S, 0), corpses[None].repeat(S, 0)], 1) if len(corpses) else food[None].repeat(S, 0)
             ef = eye15(pos, th, Pf, np.ones(Pf.shape[:2], bool)); ed = eye15(pos, th, pos[None].repeat(S, 0), strong & (dd < np.inf))
-            hunger = np.clip(1 - En / emax * 1.5, 0, 1); fear = np.maximum(pain, ed.max(1))
+            if fronts is not None: ed = np.maximum(ed, eye15(pos, th, Xd[:, None, :], hasd[:, None]))
+            hunger = np.clip(1 - En / emax * 1.5, 0, 1)
+            fnow = np.maximum(pain, ed.max(1))
+            if fronts is not None: fnow = np.maximum(fnow, np.where(dw < 15, 1 - dw / 15, 0.0))   # sweep v4 (owner 08:53): the wall frightens like a chasing predator, from any direction
+            fear_tr = np.maximum(fear_tr * (1 - kb * DT / 3.0), fnow); fear = fear_tr                # fear fades over 3 s, as in forage.py
             xf = np.concatenate([ef, ed, ray_ant_local(pos, th, ANT3, nob, 0.8 * RB), hunger[:, None], fear[:, None]], 1)
             i = HF * 9; Wf = Fw[:, :i].reshape(S, HF, 9); Uf = Fw[:, i:i + HF * HF].reshape(S, HF, HF); bf = Fw[:, i + HF * HF:i + HF * HF + HF]
             vf = Fw[:, i + HF * HF + HF:i + HF * HF + 2 * HF]; cf = Fw[:, -1]
@@ -379,6 +422,11 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
         if ov.any():
             push = -(np.where(ov, (rr - dd2) / 2, 0)[..., None] * dS / np.maximum(dd2, 1e-9)[..., None]).sum(1); pos = pos + push * alive[:, None]
         pos = np.clip(pos, -HALF, HALF)
+        if fronts is not None:                                       # the walls push (owner 08:45: "they should be pushed, not killed")
+            fl, fr = fronts(tt); qc = pos @ Rw; pl, pr_ = qc[:, 0] < fl + RB, qc[:, 0] > fr - RB
+            qc[:, 0] = np.clip(qc[:, 0], fl + RB, fr - RB); pos = qc @ Rw.T; pw = (pl | pr_) & alive; pushed_s += DT * pw
+            wdir = np.arctan2(*(np.stack([np.where(pl, -1.0, 1.0), np.zeros(S)], 1) @ Rw.T)[:, ::-1].T)     # world direction from the body to the wall
+            touch = np.where(pw[:, None], np.maximum(touch, np.maximum(0, np.cos(wdir[:, None] - th[:, None] - PATCH[None]))), touch)
         # ears: footfall chirps of every other living spider (skills.update with many sources)
         dS = pos[None, :, :] - pos[:, None, :]; dd = np.hypot(dS[..., 0], dS[..., 1]); on = (((tt + chirp) % 0.6) < 0.15) & alive
         brg = np.arctan2(dS[..., 1], dS[..., 0]) - th[:, None]
@@ -413,15 +461,20 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
         for q in np.nonzero(starved)[0]: corpses = np.concatenate([corpses, pos[q][None]]); events.append((t, 'starve', int(q)))
         dp = np.hypot(*(pits[None, :, :2] - pos[:, None]).transpose(2, 0, 1)); fell = alive & (dp < pits[None, :, 2]).any(1)
         cause[fell] = 'pit'; alive &= ~fell
+
         for q in np.nonzero(fell)[0]: events.append((t, 'pit', int(q)))
         t_alive += DT * alive
         if record and t % rec_every == 0:
-            rec.append(dict(t=tt, pos=pos.copy(), th=th.copy(), alive=alive.copy(), E=En.copy(), bite=(bite & alive).copy(), food=food.copy(), corpses=corpses.copy(),
+            rec.append(dict(fronts=(fronts(tt) if fronts is not None else None), t=tt, pos=pos.copy(), th=th.copy(), alive=alive.copy(), E=En.copy(), bite=(bite & alive).copy(), food=food.copy(), corpses=corpses.copy(),
                             feet=(B.feet().copy() if body == 'legs' else None), grip=(B.grip() if body == 'legs' else None), gw=gw.copy() if t > 0 else None))
         if not alive.any(): break
-    fit = t_alive + 0.5 * gained
+    if scen == 'sweep' and FITW == 'survive':
+        fit = t_alive + 0.1 * gained + 60.0 * alive     # sweep v2: surviving both walls is what counts (v1 = default score: spiders killed each other before 10 s)
+    else:
+        fit = t_alive + 0.5 * gained
     stats = dict(fit=fit, t_alive=t_alive, gained=gained, kills=kills, eaten=eaten, bites=bites, cause=cause, gate=gsum / np.maximum(nbrain, 1)[:, None],
-                 eta=eta, sig=sig, dW2=np.abs(W2 - W2_0).mean((1, 2)), body=bt_)
+                 pushed=pushed_s, eta=eta, sig=sig, dW2=np.abs(W2 - W2_0).mean((1, 2)), body=bt_)
+    stats['R'] = Rw
     if record: stats.update(rec=rec, bo=bo, pits=pits, events=events)
     return stats
 
@@ -464,8 +517,8 @@ def main():
     for gen in range(g0, gens):
         st = generation(P, seed * 1_000_003 + gen + 7919 * (islands.index(scen) if scen in islands else 0), secs, body, bool(plast), kb, scen=scen)
         order = np.argsort(-st['fit']); top = P[order[:3]]
-        causes = {c: int((st['cause'] == c).sum()) for c in ('starved', 'eaten', 'pit', '')}
-        row = dict(scen=scen, gen=gen, best=float(st['fit'].max()), top3=float(st['fit'][order[:3]].mean()), mean=float(st['fit'].mean()),
+        causes = {c: int((st['cause'] == c).sum()) for c in ('starved', 'eaten', 'pit', 'wall', '')}
+        row = dict(wall=causes['wall'], pushed_s=float(st['pushed'].mean()), scen=scen, gen=gen, best=float(st['fit'].max()), top3=float(st['fit'][order[:3]].mean()), mean=float(st['fit'].mean()),
                    alive_s=float(st['t_alive'].mean()), survivors=causes[''], starved=causes['starved'], eaten=causes['eaten'], pit=causes['pit'],
                    kills=int(st['kills'].sum()), food=int(st['eaten'].sum()), bite_s=float(st['bites'].mean()),
                    gate=dict(zip([s for s, _ in SKILLS], np.round(st['gate'].mean(0), 3).tolist())),
