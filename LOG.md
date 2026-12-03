@@ -2128,3 +2128,24 @@ Wall test with a side given ("shift the target 70° to side S while the wall is 
 
 **Code change** (`walk/crosswire.py`): `TASK=wall`: the pocket wall met head-on, target 30 m away, short end random, 12 s; reports the share of worlds where the target is reached, per side. A hand-made crossed seeker reaches it in 0 of 10 worlds (touching 43%).
 **Queued** (after the commissure runs): `TASK=wall WIRE=cross SIGN=free GENS=150`, with `COMM=0` and `COMM=1`, 3 seeds each → `cross_wall_cross_free_<seed>[_comm].json`. The link carries the other half's state from the step before, so the two halves can settle on one side and stay there. Prediction: without the link, stalls as above; with it, round the wall on either side.
+
+## 2026-12-03 17:45: crossed-wiring experiment: the prediction holds in every cell (24 runs)
+
+**Runs:** `TASK={seek,avoid} WIRE={cross,same} SIGN={pos,free} SEED={1,2,3} python crosswire.py` (100 generations) → `results/cross_<task>_<wire>_<sign>_<seed>.json`. Dot 100 worlds; leg set 1, 30 worlds.
+
+| task | connections | wiring | dot score, seeds 1/2/3 | touching | on legs |
+|---|---|---|---|---|---|
+| seek (m gained; straight walker −8.9) | excite only | crossed | **22.7 / 23.1 / 22.3** | | 18.0 / 19.9 / 18.4 |
+| | excite only | uncrossed | −8.9 / −8.9 / −8.9 | | −12.8 ×3 |
+| | free | crossed | 22.5 / 23.1 / 21.3 | | 17.8 / 20.0 / 16.3 |
+| | free | uncrossed | 21.4 / 22.8 / 21.7 | | 16.1 / 18.6 / 15.9 |
+| avoid (m from start − touching; straight walker 20.6, touching 17%) | excite only | crossed | 20.6 / 20.7 / 20.6 | 17% | 16.5 / 16.3 / 16.4 |
+| | excite only | uncrossed | **24.6 / 24.7 / 24.7** | 6–7% | 22.0 / 20.5 / 23.5 |
+| | free | crossed | 25.5 / 26.5 / 27.1 | 5–6% | 23.6 / 24.1 / 25.0 |
+| | free | uncrossed | 26.1 / 28.1 / 27.8 | 4–6% | 23.0 / 25.8 / 26.9 |
+
+- **The prediction written before the runs holds in all 8 cells, 3 of 3 seeds each.** With excite-only connections, crossed wiring learns to seek and uncrossed cannot (it ends as a straight walker, exactly −8.9); uncrossed wiring learns to avoid and crossed cannot (exactly the straight walker's 20.6). With connections free in sign, both wirings learn both tasks.
+- The excite-only brains that fail do not half-learn: all six fall back to doing nothing. With these constraints the wrong wiring cannot express the task at all.
+- Excite-only avoid (24.6–24.7) is a little below free avoid (25.5–28.1): an inhibiting connection is worth something even on the right wiring.
+- So crossing is not needed if connections can inhibit; if long pathways can only excite, a creature that both approaches and avoids needs both crossed and uncrossed pathways. For our brains (free signs) the practical conclusion is: no need to build crossing in.
+- Running now: the same excite-only cases with a commissure (12 runs), then the head-on wall with and without the commissure.
