@@ -2101,3 +2101,55 @@ My answer to the owner, for the record:
 - Hand check that the set-up behaves as the classic picture says (one excitatory path from own eye to the drive, 20 worlds): seek crossed +14.9 m, uncrossed −11.3 m (it turns away from the target).
 - **Running:** 2 tasks × 2 signs × 2 wirings × 3 seeds = 24 runs, 100 generations, POP 64, K 4, six at a time → `results/cross_<task>_<wire>_<sign>_<seed>.json`. Tests: dot 100 worlds, straight walker, leg set 1 (30 worlds).
 - Also running: two-hemisphere navigating brains ×3 (`HEMI=1`).
+
+# Parallel line of work: Claude project thread "Plan lobe integration and tentacle creature" (branch `tentacle`, from main 0775fcb)
+
+## 2026-12-03 ~16:00–17:15 local: Stage 0 one-sidedness check of every skill brain; MuJoCo hanging tentacle built and checked (owner: "yes" to Stage 0 + tentacle physics; "tentacles fixed on a ceiling, side view, dangling to gravity ... grab food that passes beneath"; "leverage from simple physics engines")
+
+### One-sidedness check (`walk/sidecheck.py` → `walk/results/sidecheck.json`; no training; dot body; 200 test worlds, each run as is and mirrored left↔right)
+A left-right symmetric brain gives exactly the mirrored path in the mirrored world, so every difference within a pair comes from the brain.
+Columns: score; left/right = mean score with the thing starting on the left / right (± s.e. of the paired gap); drift = mean heading change over a pair (0 for a symmetric brain, + = left).
+Controls: the navigate brains made symmetric with main's `HEMI` formula give 0.0 on every measure (checked), so the test can see symmetry.
+
+| part (seeds 1/2/3) | score | left − right gap (m) | drift (deg) | reading |
+|---|---|---|---|---|
+| seek (`_cur`) | 27.0–27.4 | −0.8 / +1.2 / +0.2 (±0.2) | −17 / +33 / +17 | nearly symmetric in behaviour |
+| flee | 9.8–10.0 | +0.8 / −0.3 / +0.8 (±0.1) | −11 / −1 / −1 | symmetric enough |
+| listen (`_cur`) | 22.7–23.7 | −1.0 / −1.8 / +1.4 (±0.3–0.6) | −1 / +6 / +16 | small |
+| trail | 25.0–26.1 | +0.6 / +0.1 / +0.5 | −13 / −2 / −5 | symmetric enough |
+| climb | 10.7–11.0 | −1.1 / +0.9 / −0.7 (±0.2) | −41 / +34 / −23 | small gap, but each spirals one way |
+| navigate (brain.py, goal field) | 23.6–27.9 | −0.2 / −0.9 / +1.3 | −6 / +1 / +35 | small here; main's wall test is the sharper one |
+| avoid | 26.3–26.4 | (no single side) | **−42 / −16 / −50** | all three veer right through obstacle fields |
+| bump | 24.2–24.4 | (no single side) | −14 / −8 / −24 | all three veer right |
+| contour | 6.2–8.3 | **−5.4 / −3.0 / −4.0** (±0.3–0.5) | −94 / −130 / −89 | all three only do well with the hill on their right |
+| hug | 9.2–10.3 | **+6.8 / +7.5 / +6.4** (±0.5) | +178 to +221 | wall on the left scores twice the wall on the right; brains 1 and 3 always go round clockwise (100% of pairs), brain 2 mixed |
+| orbit | 17.9–18.8 | +2.5 / +2.6 / +1.5 (±0.2) | +81 to +102 | **always counter-clockwise, 3 of 3** (198 of 198 pairs) |
+| warm | 11.7–12.8 | **+5.0 / −3.9 / −9.2** (±0.3) | +162 / −148 / −200 | must be one-sided: one sensor with no direction, so it searches by circling one way |
+
+- **One-sided by construction or by habit: hug, orbit, contour, warm (all seeds), and avoid/bump drift (all seeds).** These are the parts that a tentacle (or any creature reaching both ways) would inherit as handedness. Seek, flee, listen and trail are close to symmetric in what they do.
+- Warm cannot be made symmetric as it stands (a feedforward brain with one directionless sensor must pick a side to search); a `HEMI` version would go straight. Orbit and hug with `HEMI` would have to pick the direction from the start geometry, which is the question main's two-hemisphere runs answer for navigate.
+- Main's `HEMI` formula applied afterwards to the navigate brains raises touching in obstacle fields from 2% to 4–13% (this test; main saw 8–18%), the same finding as main's: symmetry has to be trained in.
+- Not covered: forage, feel_thump (needs the lag organ mirrored foot by foot), face_and_go, the arena gates. Policy measure (|u(x)+u(mirror x)|/|u(x)|) is in the JSON but is hard to read for saturating brains; the behavioural columns above are the ones to use.
+
+### Hanging tentacle in MuJoCo (`walk/tentacle.py`; `python tentacle.py check` → `walk/results/tentacle_check.json`; `python tentacle.py show` → `walk/results/tentacle_show.gif`)
+- **Engine:** MuJoCo 4.1.0 (`pip install mujoco`, Windows wheels exist). Chosen over pymunk (no suckers, long chains stretch) and Box2D (awkward Python install on Windows). Nothing trained yet.
+- **Body:** 1.6 m tentacle hung from a ceiling at 2.2 m, side view (x–z plane), n segments of 1.6/n m (more segments = finer, not longer), radius tapering 5 → 1.8 cm, density of water (8.05 kg). Every joint, including the one at the ceiling, is a hinge across the plane, range ±1.2 rad. Per joint: a torque motor (ctrl −1..1), passive bending stiffness and damping. All three scale with the load the joint carries ("hold" = torque to hold everything below it out horizontally): motor 1.5 × hold, stiffness 0.3 × hold per rad, damping 0.25 × hold per rad/s, so the tip is weaker and softer than the base. Per segment a **sucker** (MuJoCo adhesion actuator, ctrl 0..1) of 3 × the weight hanging from that segment. Segments do not hit each other; they hit the ceiling, the floor, posts and food. Built by `xml(n)` for any n, so a shared segment cell can be tried on 8, 16, 32.
+- **Senses per segment (for the coming cell):** bend and bend speed of its joint, its angle from straight down (sin, cos), touch (contact force), sucker state.
+
+**Checks:**
+| check | result |
+|---|---|
+| one segment as a physical pendulum, small swing: period vs 2π√(I/mgd) | 0.81885 s vs 0.81872 s (0.016%) |
+| same at 60° amplitude vs the series formula | 0.87863 vs 0.87861 s (0.003%) |
+| energy, 8 segments, no damping, 10 s of chaotic swinging (energy released from the start pose: 18.6 J) | RK4 0.5 ms: drift 9e-7 J; RK4 2 ms: 7e-5 J; implicitfast 2 ms: 5.4 J (29%) |
+| training integrator (implicitfast 2 ms) vs RK4 0.2 ms, with damping: hanging release | tip within 3 mm at 1, 2, 3, 5, 10 s; hangs straight (tip z 0.6005 vs 0.6000) by 10 s |
+| same, random torques changing every 0.1 s for 5 s (tip travels 6.3 m) | tip error mean 3.5 mm, max 8.9 mm |
+| stability, random torques every 20 ms + random suckers, 10 s, 5 seeds | 0 of 5 unstable at n = 8, 12, 16, 24, 32, 48 (implicitfast 2 ms) |
+| ball (0.1 kg) on a post under the tip, slow curl from 1 s | sucker off: the tip leaves it, it falls off the post; **sucker on: carried up, 0.69 m at most** |
+| speed, one process | 8 segments: 320 simulated s per s; 16: 200; 24: 136; 32: 69 |
+
+- **Choice made on the way, stated plainly:** with this much damping, RK4 at 2 ms is NOT stable: it sat in a hidden high-frequency jitter (joint speeds 36 rad/s while the shape looked still) and blew up at 32+ segments of 0.2 m. implicitfast treats damping implicitly and is stable; it loses energy accuracy only when there is no damping (the 29% above), which never happens in training. So: RK4 for the conservation checks, implicitfast for everything else, with the agreement measured above.
+- Two of my bugs, caught by the checks: joint ranges were read as degrees (MuJoCo's default; the tentacle could bend only ±1.2°), fixed with `<compiler angle="radian"/>`; and the ball could not touch the floor (collision masks).
+- Equal torque on every joint mostly swings the tentacle from its base (the torques cancel along the chain); curling needs a gradient of torque along the tentacle, which is what a cell has to learn.
+
+**Next (not started):** the shared segment cell and its schools (hang still, curl / uncurl on command, point the tip at a spot below, grab and lift), then food passing beneath.
