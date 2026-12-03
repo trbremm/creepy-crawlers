@@ -1912,3 +1912,28 @@ All three still spin on the spot (−0.4 / −0.1 / −0.1 m). So I measured whe
 - Smoke test (one run each, not results): `hold` with `gate` reached 10 s silences within 250 steps and was 100% right at 80 s; `latest` with `dense` after 40 steps: 85% at 1 s, chance beyond.
 - Bug fixed before the runs: index tensors on the wrong device in `latest`.
 **Running:** 3 schools × 3 cells × 3 seeds = 27 runs, 2000 steps each, two at a time on the GPU → `results/mem_<school>_<cell>_<seed>.json`. Next: the same without noise; Way home; one lobe through all schools; then the transplant into the wall world.
+
+## 2026-12-03 05:18: fine-tuning skill brains on the legs closes the leg-set gap for trail (6 of 6), by calmer steering (REVIEW 19:50 point 2)
+
+**Runs:** `FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30 SKILL=<skill> SEED=<b> python skills.py` for trail and warm, leg sets 2 and 3, brains 1–3 (12 runs, 30 generations each, real legs as the training body) → `results/skill_<skill>_<b>_ftlegs<set>.json`. Tests as for the skills (dot 100 worlds, legs 30).
+
+**Trail** (metres of scent trail followed):
+| brain, fine-tuned on | before: dot / that leg set | after: dot / leg set 1 / 2 / 3 | command changes per second after (dot / legs) |
+|---|---|---|---|
+| 1, leg set 2 | 24.8 / 14.9 | 24.1 / 27.1 / 25.7 / 26.3 | 0.9 / 0.8 |
+| 2, leg set 2 | 26.3 / 16.0 | 23.9 / 26.4 / 25.4 / 26.6 | 0.9 / 0.8 |
+| 3, leg set 2 | 26.1 / 19.9 | 23.8 / 24.2 / 26.0 / 25.3 | 1.0 / 0.8 |
+| 1, leg set 3 | 24.8 / 15.1 | 24.0 / 23.8 / 26.3 / 25.3 | 1.0 / 0.8 |
+| 2, leg set 3 | 26.3 / 16.1 | 22.6 / 24.8 / 22.2 / 22.6 | 0.8 / 0.7 |
+| 3, leg set 3 | 26.1 / 18.6 | 23.5 / 23.7 / 24.7 / 24.4 | 0.9 / 0.7 |
+
+- **The gap closes in 6 of 6:** on the slow leg sets trail goes from 15–20 m to 22–26 m, the dot's level, after 30 generations.
+- **It is calmer steering, as predicted:** the mean change of the turn command falls to 0.7–1.0 per second. Before fine-tuning I measured it once (trail brain 1): 2.8 per second on the dot and 4.5 on leg set 2. (The old result files do not have this measure, so "before" rests on that one brain.)
+- **It carries across leg sets:** a brain fine-tuned on leg set 2 does as well on leg sets 1 and 3 (and the reverse). So the brains did not fit one leg set; they learned something all the legs like.
+- Cost: 1–3.7 m less on the dot (22.6–24.1 against 24.8–26.3). The dot rewards twitchy steering that the legs punish.
+
+**Warm** (metres gained): improves in 4 of 6 on the leg set it was tuned on (10.8 → 14.6, 7.9 → 13.3, 11.4 → 14.5, 8.8 → 12.6) and gets worse for brain 3 (14.2 → 11.1, 15.1 → 10.3), which was already the best on legs. Commands change 0.3–0.4 times per second after. Mixed; the gap for warm was smaller to begin with.
+
+**Consequence** (reviewer's condition was "change the dot model only if the fine-tune closes the gap"; it does for trail): the dot model should charge for changing the command, so that brains trained on the dot learn the calm steering directly. Measured cost to put in: with the command flipping every 0.24 s the legs keep 3.5–4.3 m/s against 4.9 for the dot (`legg_step_response.json`). Not done yet.
+
+**Other runs, in passing:** floor vibration with the lag organ is at generation 120 of 150 with 9.2 m gained on the in-training check (the first time any vibration run is above 0). Memory schools: `hold` with the gated lobe reaches 10 s silences within 250 steps (first of 27 runs).
