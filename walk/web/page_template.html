@@ -53,7 +53,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
       <button data-gap="0.5">Crowded</button><button data-gap="1" aria-pressed="true">Normal</button><button data-gap="1.6">Wide</button>
     </div>
     <div class="row" role="group" aria-label="Walking rule" style="margin-top:8px"><span class="small mute lab">Walking rule</span>
-      <button data-rule="hunt" aria-pressed="true">Hunter's</button><button data-rule="prey">Scaredy's (trained with a spider on its tail)</button>
+      <button data-rule="hunt">Hunter's</button><button data-rule="prey">Scaredy's (trained with a spider on its tail)</button><button data-rule="pivot" aria-pressed="true">Pivoter's (can spin on the spot)</button>
     </div>
   </div>
   <div id="chainBody" class="panel" hidden>
@@ -108,7 +108,7 @@ const CRE = {
 };
 const PRESETS = { insect: [0, 3, 0], spider: [4, 0], ant: [0, 0, 3, 0, 0], centi: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], milli: [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0], cater: [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1], odd: [2, 0, 1, 0, 3, 0, 1] };
 let bugSpec = PRESETS.insect.slice(), bugOpts = { len: 'even', gap: 1 };
-let curType = 'insect', ruleSel = 'hunt';
+let curType = 'insect', ruleSel = 'pivot';
 let cur = 'explore', env, ctl, look, steps = 0, cam = [0, 0], prints = [], prevGrip = [], paused = false, rhythm = false, hist = [], burst = [], frame = 0;
 let steer = 'brain', mothsOn = true, stonesOn = true, spiderOn = false, threatOn = true, antOn = true, bend = true, tapStone = false, useSized = true, dreaming = false;
 // ---------- skills: the laptop's creature.py, ported. Six skill brains (seed 1; seek and listen from the front-first `_cur` runs) ----------
@@ -223,6 +223,7 @@ function fullTheta(c, n) {                         // -> [theta, kind, options]
   const key = ruleKey(c, n), st = R['steer_' + key];
   if (st) return c.kind === 'chain' ? [st.slice(), null, null] : c.type === 'leg3' ? [st.slice(), 'leg3', { gAt: 32, qAt: 34 }] : [st.slice(), 'legf', {}];
   const t = R[key].slice();
+  if (c.type === 'legr3') return [t, 'legr3', {}];
   if (c.kind === 'chain') return [t.concat(Z(6)), null, null];
   if (c.type === 'legf') return [t, 'legf', {}];
   if (c.type === 'legg') return [t.concat(Z(10)), 'legf', {}];
@@ -236,9 +237,14 @@ function makeBody(c, n, alive) {
   else if (e.body === 'worm') e.bendMask = Array.from({ length: n }, (_, i) => (i >= 1 && i <= 3 ? 1 : 0));   // worms swing their head to turn
   return e;
 }
-function makeCtl(c, th, info) { if (c.kind === 'chain') { const r = new S.SegRule(th); r.bendExtOnly = (c.body === 'worm'); return r; } return new S.LegRule(th, info[1], info[2]); }
+function makeCtl(c, th, info) { if (info && info[1] === 'legr3') return new S.LegRev3(th); if (c.kind === 'chain') { const r = new S.SegRule(th); r.bendExtOnly = (c.body === 'worm'); return r; } return new S.LegRule(th, info[1], info[2]); }
+let pivoting = false;
 function stepBody(c, e, ctlr, o, cm, thr) {
   if (c.kind === 'chain') return e.step(ctlr.act(e.obs(), cm, thr));
+  if (ctlr.kind === 'legr3') {        // hand-written pivot reflex: a hard turn (|command| > 0.8) becomes a spin on the spot, one side reversing
+    const sp = Math.abs(cm) > 0.8; if (e === env) pivoting = sp; const a = ctlr.act(o, sp ? 0 : cm, sp ? (cm > 0 ? [-1, 1] : [1, -1]) : [1, 1]);
+    return c.kind === 'crawl' ? e.step(a) : e.step(a, bend && !sp ? cm : 0);
+  }
   if (c.kind === 'milli' || c.kind === 'bug') return e.step(ctlr.act(o, cm, thr), bend ? cm : 0);
   return e.step(ctlr.act(o, cm, thr));
 }
@@ -271,14 +277,14 @@ function refreshMind() {                         // pick up what dreams learned 
   status();
 }
 function status() {
-  const c = CRE[cur], el = $('abil'); let s = `<b>Its body</b> ${cur === 'build' ? 'walks with ' + (ruleSel === 'prey' ? 'the Scaredy\'s' : 'the Hunter\'s') + ' leg rule' : c.knows.replace(', steer', '') + 's with one shared rule'}; <b>its skills</b> ${have.size ? [...have].map(k => SKNAME[k].replace('going to ', '').replace('heading for ', '').replace('running from', 'escaping')).join(', ') : 'none: it just wanders'}.`;
+  const c = CRE[cur], el = $('abil'); let s = `<b>Its body</b> ${cur === 'build' ? 'walks with ' + (ruleSel === 'prey' ? 'the Scaredy\'s' : ruleSel === 'pivot' ? 'the Pivoter\'s' : 'the Hunter\'s') + ' leg rule' : c.knows.replace(', steer', '') + 's with one shared rule'}; <b>its skills</b> ${have.size ? [...have].map(k => SKNAME[k].replace('going to ', '').replace('heading for ', '').replace('running from', 'escaping')).join(', ') : 'none: it just wanders'}.`;
   if (dreaming && dreamer) s += dreamer.score0 == null ? ' <b>Practising in its head…</b>' : ` <b>Practising in its head:</b> ${dreamer.gen} tries so far, improved ${dreamer.adopted}× (score ${dreamer.score0.toFixed(0)} → ${dreamer.scoreUse.toFixed(0)}).`;
   el.innerHTML = s;
 }
 let keepWorld = null;
 function build(keepLook) {
   const c = CRE[cur], n = +$('size').value;
-  if (cur === 'build') Object.assign(c, ruleSel === 'prey' ? { rule: 'flee_legf_6_2_ft', type: 'legf' } : { rule: 'target_legg_6_3', type: 'legg' });
+  if (cur === 'build') Object.assign(c, ruleSel === 'prey' ? { rule: 'flee_legf_6_2_ft', type: 'legf' } : ruleSel === 'pivot' ? { rule: 'spin_legr3_1', type: 'legr3' } : { rule: 'target_legg_6_3', type: 'legg' });
   env = makeBody(c, n); env.reset(); ctlInfo = fullTheta(c, n); ctl = makeCtl(c, ctlInfo[0], ctlInfo); ctl.reset(env);
   if (!keepLook || !look) newLook();
   steps = 0; prints = []; prevGrip = []; hist = []; burst = []; antVals = [0, 0, 0, 0, 0];
@@ -287,7 +293,7 @@ function build(keepLook) {
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
-   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged. The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged. The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
 function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; mazeOn = true; }
 const TYPES = { insect: 'Three pairs of legs on the middle segment.', ant: 'A long-waisted insect: legs on the middle segment of five.', spider: 'Four pairs of legs on the front segment, longest at the front, and a big round abdomen.',
@@ -713,7 +719,7 @@ function tick(t) {
   const dist = Math.hypot(p[0] - x0[0], p[1] - x0[1]);
   $('kd').textContent = String(eaten + caches); $('km').textContent = String(mates); $('kc').textContent = String(caughtN);
   $('kscore').textContent = (eaten + 5 * caches + 3 * mates - 0.1 * coldS).toFixed(1);
-  if (frame % 6 === 0) $('now').innerHTML = `<b>Now:</b> ${SKNAME[active]} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
+  if (frame % 6 === 0) $('now').innerHTML = `<b>Now:</b> ${SKNAME[active]}${pivoting ? ' (spinning on the spot)' : ''} · hunger <span class="meter"><i style="width:${(hunger * 100).toFixed(0)}%"></i></span> · cold <span class="meter"><i style="width:${(cold * 100).toFixed(0)}%"></i></span>`;
   if (dreamer && !paused) { if (dreamer.work(7)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }
   draw(); requestAnimationFrame(tick);
 }

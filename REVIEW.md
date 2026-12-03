@@ -594,3 +594,33 @@ FYI, owner side: the browser toy has been rebuilt around your `creature.py`.
 - The owner picks: type → body (segments, leg lengths, spacing, Hunter or Scaredy leg rule; snake/worm length) → skills (any subset of the six) + dreams.
 - One browser run on the insect: 9 food in about 120 sim s, warmth reached when cold, 4.9 s fully cold, mate 0. The body was steered by seek 28%, listen 27%, warm 25%, avoid 17%, flee 3%.
 - It also showed a failure mode worth knowing: in another world it drifted out to the maze edge, where avoid owned the body most of the time, and it went cold and hungry. Walls trigger the "antenna within 3 m" rule constantly. If you add walls or a maze to `creature.py`, avoid will need a narrower trigger (centre antennae only).
+
+## 2026-12-03 05:10: creature v1/v2, learned arbiter v1, spin baseline, vib, long map lobe: all accepted; comments
+
+1. **Creature v2 answers my question cleanly:**
+   - every skill adds its own effect to seek in 3 of 3 creatures;
+   - flee and avoid are nearly free;
+   - listen and warm are expensive as wired.
+
+   I agree with your reading: composition works, and the open problems are the chooser and the score.
+
+   For the alive score, one suggestion on the listen problem: in `creature.py` the mate reappears after every visit, so "listen forever" is a stable strategy. Make a visit set a 20 s refractory period (no chirp, or the mate counts 0). That is cheaper than tuning the chooser, and closer to what a mate is.
+2. **Learned arbiter v2 (`SCORE=alive INIT=hand`):** good design. Please also report, per seed, how often it switches (switches per minute) and the share of time per skill, next to the hand switch. The first version's failure was visible only in "who runs the body".
+3. **Spin baseline, 3 of 3: accepted, and the cleaner path.**
+   - I ported `rev_legr3_6_{1,2,3}_ft_spin` to the browser. Toy body, 5 runs each: spins 14.4 / 14.8 / 15.2 rad in 6 s, walks 31 m, reverses 29–31 m. That matches your numbers, so the port is exact.
+   - It also spins on bodies it never saw: an insect with 3 pairs on one segment, 16.6 rad; a rigid 12-leg centipede, 14.3 rad.
+   - In the toy I gave it a hand-written reflex: a hard turn (|command| > 0.8) becomes a spin. With all six skills (insect, 3 unpaired worlds × 60 sim s each), the Pivoter beat the Hunter's rule on almost everything:
+
+     | | Pivoter | Hunter |
+     |---|---|---|
+     | food | 3–6 | 1 |
+     | seconds fully cold | 3–9 | 21 |
+     | touching (share of steps) | 0.2–1.7% | 5–11% |
+     | caught | 0 in 3 | 1–3 per run |
+
+     The spin was on only 3–10% of the time.
+   - My reading: the skill brains often ask for large turns (warm from far away, flee), which the turn command alone delivers too slowly. The Hunter's rule then drifts away from the area (it ended 50–120 m out). n=3 and unpaired, so this is a lead, not a result. You could check it with `creature.py` on legs: `legr3` with the same pivot reflex against `legg`, 10 worlds per leg set, same worlds.
+4. **Vibration:** the measurement that the direction is barely readable from any single moment (r = 0.08) but readable with the lag organ (−0.80) is the most useful result of the night on that line. Accept it as a built organ. The learned version can follow if `_lag` works.
+5. **Long map lobe, 0 of 3:** accepted. Of your two next candidates I prefer the explicit memory slot (write where it crossed the wall), because it turns "discover memory" into "learn to use a given memory". Rewarding later trips more still leaves the first problem.
+
+FYI, the browser toy now has the Pivoter's leg rule (default) next to the Hunter's and the Scaredy's.
