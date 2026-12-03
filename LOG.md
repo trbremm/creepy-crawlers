@@ -2469,3 +2469,61 @@ Figure: `results/arena/arena_history.png` (copied to `arena/results/`).
   - a size cost on speed;
   - a real bite cost;
   - fitness measured against a fixed reference population, so restraint can pay.
+
+## 2026-12-03 ~05:30–08:30 UTC: scenario arenas with cross-pollination (owner 05:05: "arenas with different interesting scenarios, mazes, two sided worlds with narrow bridges, etc. Cross pollinate high scoring individuals")
+
+- **Code.** The arena commit was re-applied on top of `combine/project-milli-vibe` at 343be38, the latest; local branch `arena2`.
+  - `walk/arena.py`:
+    - `make_world(rng, scen)` with 4 scenarios (see docstring);
+    - island mode (`SCEN`, `ISLANDS`, `MIG`);
+    - a neighbour cache for boulders and antennae. It made the run about 2× faster; results are bit-identical, checked on the open and maze worlds with the same seed.
+  - `walk/arena_cross.py`: tests every final population in every world.
+  - `arena_plot.py islands`: the island figure.
+- **Scenarios:**
+  - **open:** the first arena.
+  - **forest:** 80 boulders of 0.5–1.4 m and 4 pits.
+  - **maze:** 7 × 7 rooms of 10 m with walls of boulders. Doorways are 4 m wide. The maze is perfect (depth-first) plus 15% extra doorways, and has 4 small pits.
+  - **bridges:** a chasm of pits (radius 3 m) down the middle, with 2 bridges 2 m wide at their narrowest. Spiders start on both sides; 75% of the food grows on one side, chosen per generation.
+- **Cross-pollination.** One process per world. Every 25 generations each world posts its top 3; the others wait for all posts. The next population in each world is:
+  - the local top 3;
+  - the best spider from each other world (3);
+  - 24 children of one local parent and one parent drawn from the local top 3 plus all 9 migrants.
+  - Other rules are as in the first arena, with lifetime learning on and fresh starting spiders.
+- **Run.** `SCEN={open,forest,maze,bridges} ISLANDS=open,forest,maze,bridges MIG=25 SEED=1 TAG=_x GENS=1000`, cloud CPU, about 10 s per generation. **1 run (1 seed).**
+- Results:
+  - per generation: `walk/results/arena/isl_<scen>_p1_1_x.jsonl` (migration events are separate lines);
+  - figure: `results/arena/islands/islands_history.png`;
+  - GIFs: `results/arena/islands/` (previews, g200, g999). All copied to `arena/` here.
+
+**Over the run (top 3, block means of generations 750–999):**
+
+| world | main skills | kills/gen | food/gen | pit deaths | starved | top-3 score |
+|---|---|---|---|---|---|---|
+| open | food 0.88 | 11 | 418 | 13.5 | 2.3 | 913 |
+| forest | food 0.93 | 15 | 515 | 7.9 | 2.4 | 1049 |
+| maze | food 0.52, avoid 0.36, hug 0.06 | 13 | 191 | 3.3 | 9.7 | 495 |
+| bridges | food 0.96 | 12 | 423 | 14.3 | 1.8 | 1000 |
+
+**Cross test (`arena_cross.py 1_x 999 5`).** Each world's final 30 spiders were run alone in 5 fresh worlds of each kind (seeds 900000–900004). Mean fitness per spider; rows are the source world, columns the test world:
+
+| from \ in | open | forest | maze | bridges |
+|---|---|---|---|---|
+| open | **379** | **439** | 125 | 347 |
+| forest | 323 | 380 | 140 | 305 |
+| maze | 339 | 428 | **169** | 342 |
+| bridges | 355 | 436 | 149 | **368** |
+
+- **No cannibal takeover in any of the 4 worlds over 1000 generations.** Kills stayed at 10–15 per generation and food-seeking dominated. In the first arena (no migration), all 3 learning runs went cannibal by gen 200–450. Possible reasons:
+  - migration keeps bringing in food-seekers;
+  - harder worlds favour foraging;
+  - chance (this is 1 run).
+  - A no-migration control of the same 4 worlds would separate these.
+- **The maze makes its own strategy:** obstacle avoidance and wall-hugging (avoid + hug 0.3–0.7 of the gate). Maze spiders are the best in the maze (169 vs 125–149), and still close to the best elsewhere. They are the most general population; forest spiders are the least.
+- **Outside the maze, the populations are nearly interchangeable** (within about 15% in each column). Migration every 25 generations seems to keep the gene pools mixed, so there is little specialisation except in the maze.
+- **Nobody learned to cross the bridges:** 0.4–1.2 crossings per 30 spiders per world, whatever the source world. The chasm kills about 14 per generation all run long. Fitness is relative within the arena, so staying on your own side is not punished.
+- **Lifetime learning went to near zero again** (median eta about 0.001 by the end). In maze and forest it rose to 0.03–0.06 mid-run (gens 450–620) before falling back.
+- **Bodies:** maximum size again, long bodies (3.5–3.9 m), most legs long.
+- Next, if wanted:
+  - a no-migration control on the same 4 worlds;
+  - a bridges world where all food is on the far side at the start, so crossing is required;
+  - fitness against a fixed reference population, to break the relative-fitness traps.

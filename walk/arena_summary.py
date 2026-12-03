@@ -2,8 +2,12 @@
 import json, glob, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); WIN = int(sys.argv[1]) if len(sys.argv) > 1 else 25
-for f in sorted([f for f in glob.glob(f'{HERE}/results/arena/arena_*.jsonl') if 'v1nobody' not in f]):
-    R = [json.loads(l) for l in open(f)]; print(os.path.basename(f), len(R), 'gens')
+for f in sorted([f for f in glob.glob(f'{HERE}/results/arena/' + (sys.argv[2] if len(sys.argv) > 2 else 'arena_*') + '.jsonl') if 'v1nobody' not in f]):
+    R = {}
+    for l in open(f):
+        q = json.loads(l)
+        if 'migration' not in q: R[q['gen']] = q
+    R = [R[g] for g in sorted(R)]; print(os.path.basename(f), len(R), 'gens')
     for a in range(0, len(R), WIN):
         r = R[a:a + WIN]; m = lambda k: np.mean([q[k] for q in r])
         g = {k: np.mean([q['gate_top3'][k] for q in r]) for k in r[0]['gate']}

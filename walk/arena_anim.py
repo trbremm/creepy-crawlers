@@ -23,7 +23,8 @@ def main():
     path = sys.argv[1]; secs = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0; seed = int(sys.argv[3]) if len(sys.argv) > 3 else 777
     out = sys.argv[4] if len(sys.argv) > 4 else path.replace('.npz', '.gif').replace('/runs/', '/results/'); label = sys.argv[5] if len(sys.argv) > 5 else os.path.basename(path)
     P = np.load(path)['pop']; body = 'dot' if '_dot_' in path else 'legs'
-    st = arena.generation(P, seed, secs, body, '_p0_' not in path, record=True, rec_every=10)
+    scen = os.path.basename(path).split('_')[1] if os.path.basename(path).startswith('isl_') else 'open'
+    st = arena.generation(P, seed, secs, body, '_p0_' not in path, record=True, rec_every=10, scen=scen)
     hip = st['body']['hip']; bl = st['body']['blen']; sz = st['body']['size']; frames = []; kills = 0; ev = st['events']; ei = 0
     for fr in st['rec']:
         im = Image.new('RGB', (SZ, SZ + 24), (225, 215, 190)); d = ImageDraw.Draw(im)

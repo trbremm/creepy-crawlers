@@ -165,30 +165,99 @@ def check(steps=300):
 
 
 # ---------------------------------------------------------------- world
-def make_world(rng):
+def border():
     bo = []
     for t in np.arange(-HALF, HALF, 1.5):
         for x, y in ((t, -HALF - 0.6), (t, HALF + 0.6), (-HALF - 0.6, t), (HALF + 0.6, t)): bo.append((x, y, 1.0))
-    for _ in range(25): bo.append((*rng.uniform(-HALF + 3, HALF - 3, 2), rng.uniform(0.8, 2.5)))
-    for _ in range(2):
-        c = rng.uniform(-HALF + 12, HALF - 12, 2); ln = rng.uniform(16, 26); vert = rng.uniform() < 0.5; gap = rng.uniform(-ln / 2 + 3, ln / 2 - 3)
-        for s in np.arange(-ln / 2, ln / 2, 1.0):
-            if abs(s - gap) > 2.5: bo.append((c[0] + (0 if vert else s), c[1] + (s if vert else 0), 0.6))
-    bo = np.array(bo)
-    pits = []
-    while len(pits) < 8:
-        p = rng.uniform(-HALF + 4, HALF - 4, 2); r = rng.uniform(1.0, 2.5)
+    return bo
+
+
+def random_pits(rng, bo, n, rmin=1.0, rmax=2.5, region=None):
+    pits = []; bo = np.array(bo)
+    while len(pits) < n:
+        p = rng.uniform(-HALF + 4, HALF - 4, 2); r = rng.uniform(rmin, rmax)
+        if region is not None and not region(p): continue
         if (np.hypot(*(bo[:, :2] - p).T) > bo[:, 2] + r + 1).all(): pits.append((*p, r))
-    return bo, np.array(pits)
+    return pits
 
 
-def free_points(rng, bo, pits, k, margin=1.5, avoid=None, avoid_d=0.0):
-    out = []
+def make_world(rng, scen='open'):
+    """Scenarios (owner 2026-12-03 05:05: "mazes, two sided worlds with narrow bridges, etc."):
+      open    25 boulders, 2 walls with an opening, 8 pits (the first arena)
+      forest  80 smaller boulders (0.5-1.4 m), 4 pits: crowded, short sight lines
+      maze    a 7 x 7 grid of 10 m rooms, walls of boulders, each removed wall a 4 m doorway; a perfect maze (depth-first)
+              plus 15% extra doorways for loops; 4 small pits in rooms
+      bridges a chasm of pits (radius 3) across the middle with 2 bridges 2 m wide at their narrowest; spiders start on both sides,
+              75% of the food grows on one side (chosen per generation), so it pays to cross
+    Returns boulders (n, 3), pits (n, 3) and a food sampler side(p) -> True where food may grow (None = anywhere)."""
+    bo = border(); side = None
+    if scen == 'open':
+        for _ in range(25): bo.append((*rng.uniform(-HALF + 3, HALF - 3, 2), rng.uniform(0.8, 2.5)))
+        for _ in range(2):
+            c = rng.uniform(-HALF + 12, HALF - 12, 2); ln = rng.uniform(16, 26); vert = rng.uniform() < 0.5; gap = rng.uniform(-ln / 2 + 3, ln / 2 - 3)
+            for t in np.arange(-ln / 2, ln / 2, 1.0):
+                if abs(t - gap) > 2.5: bo.append((c[0] + (0 if vert else t), c[1] + (t if vert else 0), 0.6))
+        pits = random_pits(rng, bo, 8)
+    elif scen == 'forest':
+        for _ in range(80): bo.append((*rng.uniform(-HALF + 2, HALF - 2, 2), rng.uniform(0.5, 1.4)))
+        pits = random_pits(rng, bo, 4)
+    elif scen == 'maze':
+        n, cs = 7, 2 * HALF / 7; open_ = set(); seen = {(0, 0)}; stack = [(0, 0)]
+        while stack:
+            c = stack[-1]; nb = [(c[0] + dx, c[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= c[0] + dx < n and 0 <= c[1] + dy < n and (c[0] + dx, c[1] + dy) not in seen]
+            if not nb: stack.pop(); continue
+            q = nb[rng.integers(len(nb))]; open_.add(frozenset((c, q))); seen.add(q); stack.append(q)
+        for i in range(n):
+            for j in range(n):
+                for q in ((i + 1, j), (i, j + 1)):
+                    if q[0] < n and q[1] < n and frozenset(((i, j), q)) not in open_ and rng.uniform() < 0.15: open_.add(frozenset(((i, j), q)))
+        X = lambda i: -HALF + i * cs
+        for i in range(n):
+            for j in range(n):
+                for q, vert in (((i + 1, j), True), ((i, j + 1), False)):
+                    if q[0] >= n or q[1] >= n: continue
+                    door = frozenset(((i, j), q)) in open_
+                    for t in np.arange(0.5, cs, 1.0):
+                        if door and abs(t - cs / 2) < 2.0: continue
+                        bo.append((X(i + 1), X(j) + t, 0.6) if vert else (X(i) + t, X(j + 1), 0.6))
+        pits = random_pits(rng, bo, 4, 0.8, 1.5)
+    elif scen == 'bridges':
+        yb = sorted([rng.uniform(-HALF + 8, -5), rng.uniform(5, HALF - 8)]); pits = []
+        ends = [(-HALF - 2, yb[0] - 4.0), (yb[0] + 4.0, yb[1] - 4.0), (yb[1] + 4.0, HALF + 2)]   # pit radius 3: each bridge is 2 m wide at its narrowest
+        for a_, b_ in ends:
+            for y in np.linspace(a_, b_, int(np.ceil((b_ - a_) / 2.5)) + 1): pits.append((0.0, y, 3.0))
+        nb = len(bo)
+        for _ in range(16): bo.append((*rng.uniform(-HALF + 3, HALF - 3, 2), rng.uniform(0.6, 1.8)))
+        bo = bo[:nb] + [q for q in bo[nb:] if abs(q[0]) > q[2] + 4.5]                          # keep the chasm edges clear
+        rich = rng.choice([-1, 1]); side = lambda p, rich=rich, rng=rng: (np.sign(p[0]) == rich) == (rng.uniform() < 0.75)
+    else:
+        raise ValueError(scen)
+    return np.array(bo, float), np.array(pits, float).reshape(-1, 3), side
+
+
+def free_points(rng, bo, pits, k, margin=1.5, avoid=None, avoid_d=0.0, where=None):
+    out = []; ok = (lambda p: True) if where is None else where
     while len(out) < k:
         p = rng.uniform(-HALF + 2, HALF - 2, 2)
+        if not ok(p): continue
         if (np.hypot(*(bo[:, :2] - p).T) > bo[:, 2] + margin).all() and (np.hypot(*(pits[:, :2] - p).T) > pits[:, 2] + margin).all():
             if avoid is None or len(avoid) == 0 or (np.hypot(*(avoid - p).T) > avoid_d).all(): out.append(p)
     return np.array(out)
+
+
+def near_cache(pos, circ, reach):
+    """Per body, the circles whose edge lies within reach (padded with a far-away dummy): (S, K, 3)."""
+    d = np.hypot(*(circ[None, :, :2] - pos[:, None, :]).transpose(2, 0, 1)) - circ[None, :, 2]; m = d < reach
+    K = max(1, int(m.sum(1).max())); idx = np.argsort(~m, axis=1, kind='stable')[:, :K]; out = circ[idx]
+    out[~np.take_along_axis(m, idx, 1)] = (1e6, 1e6, 0.1); return out
+
+
+def ray_ant_local(pos, th, angles, circ, rad):
+    """ray_ant with a different circle set per body, circ (S, K, 3)."""
+    ang = th[:, None] + angles[None]; u = np.stack([np.cos(ang), np.sin(ang)], 2)
+    w = circ[:, None, :, :2] - pos[:, None, None, :]; rr = (circ[:, :, 2] + rad)[:, None, :]
+    pr = (w * u[:, :, None, :]).sum(3); disc = rr ** 2 - (w ** 2).sum(3) + pr ** 2; sq = np.sqrt(np.maximum(disc, 0))
+    t = np.where((disc >= 0) & (pr + sq > 0), np.maximum(pr - sq, 0), np.inf); return np.clip(1 - t.min(2) / ANTL, 0, 1)
 
 
 def ray_ant(pos, th, angles, circ, rad):
@@ -214,9 +283,9 @@ def eye15(pos, th, P, valid):
 
 
 # ---------------------------------------------------------------- one generation
-def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, rec_every=5):
+def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, rec_every=5, scen='open'):
     rng = np.random.default_rng(seed); S = len(G); steps = int(secs / DT)
-    bo, pits = make_world(rng); food = free_points(rng, bo, pits, 40)
+    bo, pits, fside = make_world(rng, scen); food = np.array([free_points(rng, bo, pits, 1, where=fside)[0] for _ in range(40)])
     obs_all = np.concatenate([bo, pits])                                         # what antennae feel
     start = free_points(rng, bo, pits, S, margin=3.0)
     bt_ = body_traits(G); size2 = bt_['size'] ** 2
@@ -250,7 +319,8 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
             weak = En[None, :] < 0.8 * En[:, None]; strong = En[None, :] > 1.25 * En[:, None]
             dw = np.where(weak, dd, np.inf); jw = dw.argmin(1); hasw = np.isfinite(dw[np.arange(S), jw])
             ds = np.where(strong & (dd < 25), dd, np.inf); js = ds.argmin(1); hass = np.isfinite(ds[np.arange(S), js])
-            ant = ray_ant(pos, th, ANT5, obs_all, 0.8 * RB)
+            if t % 10 == 0: nob = near_cache(pos, obs_all, ANTL + 8.0); nbo = near_cache(pos, bo, 8.0)   # 10 steps x 0.2 m/step max < 8 m margin
+            ant = ray_ant_local(pos, th, ANT5, nob, 0.8 * RB)
             x = np.zeros((NK, S, NI))
             x[0, :, 0:3] = look(pos, th, Tf, np.ones(S, bool))
             x[1, :, 0:3] = look(pos, th, pos[jw], hasw)
@@ -269,7 +339,7 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
             Pf = np.concatenate([food[None].repeat(S, 0), corpses[None].repeat(S, 0)], 1) if len(corpses) else food[None].repeat(S, 0)
             ef = eye15(pos, th, Pf, np.ones(Pf.shape[:2], bool)); ed = eye15(pos, th, pos[None].repeat(S, 0), strong & (dd < np.inf))
             hunger = np.clip(1 - En / emax * 1.5, 0, 1); fear = np.maximum(pain, ed.max(1))
-            xf = np.concatenate([ef, ed, ray_ant(pos, th, ANT3, obs_all, 0.8 * RB), hunger[:, None], fear[:, None]], 1)
+            xf = np.concatenate([ef, ed, ray_ant_local(pos, th, ANT3, nob, 0.8 * RB), hunger[:, None], fear[:, None]], 1)
             i = HF * 9; Wf = Fw[:, :i].reshape(S, HF, 9); Uf = Fw[:, i:i + HF * HF].reshape(S, HF, HF); bf = Fw[:, i + HF * HF:i + HF * HF + HF]
             vf = Fw[:, i + HF * HF + HF:i + HF * HF + 2 * HF]; cf = Fw[:, -1]
             fH = np.tanh(np.einsum('shi,si->sh', Wf, xf) + np.einsum('shk,sk->sh', Uf, fH) + bf); turns[:, NK - 1] = np.tanh(np.einsum('sh,sh->s', vf, fH) + cf)
@@ -297,10 +367,10 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
             cdot += (u - cdot) * DT / TAU; ac = np.abs(cdot); th = th + np.sign(cdot) * np.interp(ac, CMD, YAW) * DT * alive
             pos = pos + (np.interp(ac, CMD, SPD) * DT * alive)[:, None] * np.stack([np.cos(th), np.sin(th)], 1)
         # boulders (nearest one pushes out), touch patches as skills.update
-        vv = pos[:, None, :] - bo[None, :, :2]; dist = np.hypot(vv[..., 0], vv[..., 1]); j = np.argmin(dist - bo[None, :, 2], 1)
-        dj = dist[np.arange(S), j]; hit = (dj < bo[j, 2] + RB) & alive
-        nrm = vv[np.arange(S), j] / np.maximum(dj, 1e-9)[:, None]
-        pos = np.where(hit[:, None], bo[j, :2] + nrm * (bo[j, 2] + RB)[:, None], pos)
+        vv = pos[:, None, :] - nbo[:, :, :2]; dist = np.hypot(vv[..., 0], vv[..., 1]); j = np.argmin(dist - nbo[:, :, 2], 1); ar = np.arange(S)
+        bj = nbo[ar, j]; dj = dist[ar, j]; hit = (dj < bj[:, 2] + RB) & alive
+        nrm = vv[ar, j] / np.maximum(dj, 1e-9)[:, None]
+        pos = np.where(hit[:, None], bj[:, :2] + nrm * (bj[:, 2] + RB)[:, None], pos)
         cdir = np.arctan2(-nrm[:, 1], -nrm[:, 0]); touch = touch * (1 - DT / 0.5)
         touch = np.where(hit[:, None], np.maximum(touch, np.maximum(0, np.cos(cdir[:, None] - th[:, None] - PATCH[None]))), touch)
         # spiders push each other apart (bodies as discs of radius 0.8)
@@ -320,7 +390,7 @@ def generation(G, seed, secs=90.0, body='legs', plast=True, kb=2, record=False, 
         for s in np.nonzero(alive & (dfh[np.arange(S), jf] < EAT))[0]:
             if np.hypot(*(food[jf[s]] - head[s])) < EAT:
                 g = min(FOOD_E, emax[s] - En[s]); En[s] += g; gained[s] += FOOD_E; eaten[s] += 1
-                food[jf[s]] = free_points(rng, bo, pits, 1)[0]; events.append((t, 'eat', int(s)))
+                food[jf[s]] = free_points(rng, bo, pits, 1, where=fside)[0]; events.append((t, 'eat', int(s)))
         if len(corpses):
             dch = np.hypot(*(corpses[None] - head[:, None]).transpose(2, 0, 1)); keep = np.ones(len(corpses), bool)
             for s in np.nonzero(alive)[0]:
@@ -372,7 +442,9 @@ def breed(top, rng, n):
 def main():
     seed, gens, pop, secs = int(E('SEED', '1')), int(E('GENS', '2000')), int(E('POP', '30')), float(E('SECS', '90'))
     body, plast, kb, tag = E('BODY', 'legs'), int(E('PLAST', '1')), int(E('KB', '2')), E('TAG', '')
-    name = f'arena_{body}_p{plast}_{seed}{tag}'; os.makedirs(f'{HERE}/runs/arena', exist_ok=True); os.makedirs(f'{HERE}/results/arena', exist_ok=True)
+    scen, islands, mig = E('SCEN', 'open'), [x for x in E('ISLANDS', '').split(',') if x], int(E('MIG', '25'))
+    name = f'arena_{body}_p{plast}_{seed}{tag}' if scen == 'open' and not islands else f'isl_{scen}_p{plast}_{seed}{tag}'
+    idir = f'{HERE}/runs/arena/islands_{seed}{tag}'; os.makedirs(idir, exist_ok=True); os.makedirs(f'{HERE}/runs/arena', exist_ok=True); os.makedirs(f'{HERE}/results/arena', exist_ok=True)
     ck = f'{HERE}/runs/arena/{name}_last.npz'; logf = f'{HERE}/results/arena/{name}.jsonl'
     rng = np.random.default_rng(seed + 4242)
     if os.path.exists(ck):
@@ -387,13 +459,13 @@ def main():
                 for r in range(NG_OUT): a, b = BLOCKS[f'g2_{r}']; P[s, a:b] = rng.standard_normal(b - a) * 0.5
                 a, b = BLOCKS['body']; P[s, a:b] = rng.standard_normal(b - a) * 0.15            # start with varied bodies
         g0 = 0
-        json.dump(dict(seed=seed, gens=gens, pop=pop, secs=secs, body=body, plast=plast, kb=kb, ngene=NGENE, skills=SKILLS), open(logf.replace('.jsonl', '_config.json'), 'w'))
+        json.dump(dict(scen=scen, islands=islands, mig=mig, seed=seed, gens=gens, pop=pop, secs=secs, body=body, plast=plast, kb=kb, ngene=NGENE, skills=SKILLS), open(logf.replace('.jsonl', '_config.json'), 'w'))
     t0 = time.time()
     for gen in range(g0, gens):
-        st = generation(P, seed * 1_000_003 + gen, secs, body, bool(plast), kb)
+        st = generation(P, seed * 1_000_003 + gen + 7919 * (islands.index(scen) if scen in islands else 0), secs, body, bool(plast), kb, scen=scen)
         order = np.argsort(-st['fit']); top = P[order[:3]]
         causes = {c: int((st['cause'] == c).sum()) for c in ('starved', 'eaten', 'pit', '')}
-        row = dict(gen=gen, best=float(st['fit'].max()), top3=float(st['fit'][order[:3]].mean()), mean=float(st['fit'].mean()),
+        row = dict(scen=scen, gen=gen, best=float(st['fit'].max()), top3=float(st['fit'][order[:3]].mean()), mean=float(st['fit'].mean()),
                    alive_s=float(st['t_alive'].mean()), survivors=causes[''], starved=causes['starved'], eaten=causes['eaten'], pit=causes['pit'],
                    kills=int(st['kills'].sum()), food=int(st['eaten'].sum()), bite_s=float(st['bites'].mean()),
                    gate=dict(zip([s for s, _ in SKILLS], np.round(st['gate'].mean(0), 3).tolist())),
@@ -405,7 +477,28 @@ def main():
         print(f"gen {gen:5d} best {row['best']:6.1f} top3 {row['top3']:6.1f} mean {row['mean']:6.1f} alive {row['alive_s']:5.1f}s surv {causes['']:2d} "
               f"starve {causes['starved']:2d} eaten {causes['eaten']:2d} pit {causes['pit']:2d} kills {row['kills']:2d} food {row['food']:3d} "
               f"eta {row['eta']:.3f} size {np.mean(row['body_top3']['size']):.2f} legs {np.mean(row['body_top3']['legl']):.2f} {row['secs']:.0f}s", flush=True)
-        P = np.concatenate([top, breed(top, rng, pop - 3)])
+        if islands and (gen + 1) % mig == 0:
+            # cross-pollination (owner 05:05): every MIG generations each island posts its top 3; the next population is the
+            # local top 3 + the best of each other island + children of (a local parent, a parent from the local top 3 or any migrant)
+            np.savez(f'{idir}/{scen}_g{gen}.npz', top=top, fit=st['fit'][order[:3]])
+            others = [x for x in islands if x != scen]; got = {}; t1 = time.time()
+            while len(got) < len(others) and time.time() - t1 < 3600:
+                for x in others:
+                    f = f'{idir}/{x}_g{gen}.npz'
+                    if x not in got and os.path.exists(f):
+                        try: got[x] = np.load(f)['top']
+                        except Exception: pass
+                if len(got) < len(others): time.sleep(5)
+            mig_in = [got[x] for x in others if x in got]; best_in = np.array([m[0] for m in mig_in]).reshape(-1, NGENE)
+            pool = np.concatenate([top] + mig_in) if mig_in else top
+            kids = []
+            for _ in range(pop - 3 - len(best_in)):
+                c = breed(np.stack([top[rng.integers(3)], pool[rng.integers(len(pool))]]), rng, 1)[0] if len(pool) > 3 else breed(top, rng, 1)[0]
+                kids.append(c)
+            P = np.concatenate([top, best_in, np.array(kids)])
+            open(logf, 'a').write(json.dumps(dict(scen=scen, gen=gen, migration=sorted(got))) + '\n')
+        else:
+            P = np.concatenate([top, breed(top, rng, pop - 3)])
         np.savez(ck, pop=P, gen=gen, rng=np.array(rng.bit_generator.state, dtype=object))
         if gen % 50 == 0 or gen == gens - 1: np.savez(f'{HERE}/runs/arena/{name}_g{gen}.npz', pop=P, gen=gen)
 
