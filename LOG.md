@@ -2104,7 +2104,7 @@ My answer to the owner, for the record:
 
 # Parallel line of work: Claude project thread "Plan lobe integration and tentacle creature" (branch `tentacle`, from main 0775fcb)
 
-## 2026-12-03 ~16:00–17:15 local: Stage 0 one-sidedness check of every skill brain; MuJoCo hanging tentacle built and checked (owner: "yes" to Stage 0 + tentacle physics; "tentacles fixed on a ceiling, side view, dangling to gravity ... grab food that passes beneath"; "leverage from simple physics engines")
+## 2026-12-03 ~16:00–16:45 local (UTC+1): Stage 0 one-sidedness check of every skill brain; MuJoCo hanging tentacle built and checked (owner: "yes" to Stage 0 + tentacle physics; "tentacles fixed on a ceiling, side view, dangling to gravity ... grab food that passes beneath"; "leverage from simple physics engines")
 
 ### One-sidedness check (`walk/sidecheck.py` → `walk/results/sidecheck.json`; no training; dot body; 200 test worlds, each run as is and mirrored left↔right)
 A left-right symmetric brain gives exactly the mirrored path in the mirrored world, so every difference within a pair comes from the brain.
