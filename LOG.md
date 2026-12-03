@@ -2085,6 +2085,22 @@ Owner: "most nervous systems have symmetry/asymmetry but basically the two hemis
 - **Running:** `HEMI=1 SEED={1,2,3} python brain.py` (300 generations, as the originals) → `results/brain_<seed>_hemi.json`. Then: the wall test on both sides without the mirror trick, and the obstacle scores against the originals.
 - Open design point, the "asymmetry" half of the owner's remark: a perfectly symmetric brain gives no turn when the world in front is perfectly symmetric (head-on at a wall). In these runs that case is rare and never exact, so nothing is added for it yet. If it shows up as hovering in front of walls, the natural fix is the biological one: a small learned bias to one side as a tie-breaker.
 - If this works, the same option belongs in the skill brains (seek, avoid, flee, hug, trail and so on are all left-right tasks) and in the memory plumbing (which would no longer need the mirror trick).
+
+## 2026-12-03 15:12: owner: "should we cross the wires like humans do?" Answered, nothing run
+
+My answer to the owner, for the record:
+- In the two-hemisphere brain as built (`HEMI=1`) each half sees all the senses (one mirrored) and the two outputs are subtracted, so there is no "own side" to cross. Crossing would only swap two numbers that training is free to set either way: mathematically the same family of brains.
+- Crossing becomes a real choice only if (a) each half is restricted to its own side's sensors and drives one side's legs (possible now, since `legs_spin` takes a drive per side), and (b) the connections are restricted in sign (excitatory only, as most long nerve tracts are). Then the classic result applies: crossed wiring turns towards what it senses, uncrossed turns away. With free signs both wirings can learn both.
+- Unlike mirror symmetry, crossing is not universal (vertebrates cross most pathways; insects largely do not), and why vertebrates do is still debated. So I would not adopt it as a principle.
+- Offered as an experiment, not started: lateral halves (own-side eye and antenna in, own-side or opposite-side leg drive out), crossed against uncrossed, with free and with excitatory-only connections, on seek and on avoid, 3 seeds each. Prediction to test: no difference with free signs; with excitatory-only, crossed learns seek and uncrossed learns avoid, which would argue for having both kinds of pathway.
+
+## 2026-12-03 15:26: owner: "add it"; crossed-wiring experiment built and started
+
+**New file** `walk/crosswire.py`. Two mirror-image halves with shared numbers (29), each tied to a side: 5 inputs (own eye on the target, own two antennae, and the two midline things: target nearness and the centre antenna) → 4 units → one drive in [0, 1]. `WIRE=same`: each half drives its own side's legs; `WIRE=cross`: the opposite side's. Turn command = right drive − left drive (on the dot and on the `legg` legs). `SIGN=free` or `SIGN=pos` (every connection excites; resting levels free). Tasks `seek` (front-first schedule) and `avoid` from `skills.py`.
+- **Prediction, written before the runs:** with free signs no difference between crossed and uncrossed; with excite-only, crossed learns seek and uncrossed learns avoid.
+- Hand check that the set-up behaves as the classic picture says (one excitatory path from own eye to the drive, 20 worlds): seek crossed +14.9 m, uncrossed −11.3 m (it turns away from the target).
+- **Running:** 2 tasks × 2 signs × 2 wirings × 3 seeds = 24 runs, 100 generations, POP 64, K 4, six at a time → `results/cross_<task>_<wire>_<sign>_<seed>.json`. Tests: dot 100 worlds, straight walker, leg set 1 (30 worlds).
+- Also running: two-hemisphere navigating brains ×3 (`HEMI=1`).
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2483,3 +2499,6 @@ re-authored from an automatic work address to trbremm <trbremm@gmail.com> at the
 one-sided navigating brains, the transplant of school-trained memory lobes into the wall world (`mapmem.py`, 9 of 9),
 and the two-hemisphere (mirror-symmetric) brain option in `brain.py`. No code conflicts; this log was the only conflict.
 `vib.py` (which imports from `brain.py`) still gives identical results to `main`'s.
+
+**Update, 2026-12-03 ~14:35 UTC: `main` merged again (up to 0775fcb).** Brings the crossed-wiring question and the
+crossed-wiring experiment (`crosswire.py`, started). No code conflicts; this log was the only conflict.
