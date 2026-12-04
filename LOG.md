@@ -2444,3 +2444,24 @@ Finished: hand encoder wide / deaf (rain up to 3), and all 12 learned-encoder ru
 - **Thinking** (`memschool.py ACT`): cost now ACT × mean |activity| instead of activity². Signalling energy in grey matter grows with firing rate (Attwell & Laughlin 2001), and an L1 cost favours sparse firing (Lennie 2003). Smoke test passed. ACT 0.1 kept.
 - **Later, noted:** a wiring cost proportional to connection length (Chen, Hall & Chklovskii 2006 on *C. elegans*; Clune, Mouret & Lipson 2013: connection cost alone gives modular networks) for volumes with real geometry; Kleiber resting cost and M^−0.32 cost of transport for the creature, where bodies of 4–24 legs differ in mass and energy is a budget; Froude-number gait changes (walk–run near Fr ≈ 0.5).
 - Predictions as in the 14:15 entry.
+
+## 2026-12-04 15:00 — Speed school v2 ("keep it in front", FACE = 5): 1 of 3 learns the intended skill; 1 stops but cannot finish the turn; 1 still orbits
+Run: `FACE=5 TAG=_face SEED=1..3 python speedschool.py` → `results/speed_<s>_face.json` (100 worlds; legs 30). Fixed pace: error 3.19 m.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| changing: error / r / leader in front | 1.14 m / +0.50 / 57% | **0.54 m / +0.75 / 99%** | 1.52 m / +0.04 / 5% (beside 65%) |
+| leader still: standing / in front | 100% / 0% (at ~44°) | **95% / 100%** | 0% / 0% (beside 100%: orbits) |
+| sudden stop: error / r / standing | 1.70 / +0.74 / 66% | **0.77 / +0.85 / 53%** | 0.83 / +0.66 / 2% |
+| leader at 4 m/s: error | 3.70 | 1.42 | 3.18 |
+| legs: changing error / in front | 1.18 / 58% | **0.54 / 95%** | 2.16 / 9% |
+| own-speed sense cut: error | 1.26 | 0.61 | 1.59 |
+
+- **Seed 2 is the skill asked for:** it slows, stops facing a standing leader 95% of the time, its speed follows the leader's (r = 0.75; 0.85 in the sudden stop), error 0.54 m (a sixth of the fixed pace), and it works unchanged on the legs (0.54 m, in front 95%).
+- **Seed 1 slows and stops (100% standing with the leader still, r = 0.50), but ends ~3.4 m away with the leader ~44° to the side** (traced: drives 0.29 / 0.22, own speed 0.01 m/s, for the last 9 s). Near standstill the legs have a turning dead zone (drive table: small side differences give 0.0 rad/s turn between drives 0.15 and 0.35), so the small correction it asks for does nothing. A motor limit, not a missing decision.
+- **Seed 3 still orbits** (leader beside 65–100%), even though the facing cost makes that score worse than following (checked: −4.0 against −1.2 to −2.2). A local optimum ES did not leave.
+- Prediction (≥ 2 of 3 with front > 70%, standing > 50% when still, r > 0.5, error < 2 m): **not met, 1 of 3** (seed 2). With seed 1, slowing down and stopping as such appears in 2 of 3.
+- The own-speed sense is barely used (cutting it changes the error by +0.07 to +0.12 m).
+- Note for the creature: the leg dead zone near standstill means fine turning has to happen while walking, or with opposite drives (spin), not with small differences at low drive.
+
+Next (queued, starting now): v3 with the energy cost (linear in speed) instead of the facing rule, then the memory activity-cost runs.
