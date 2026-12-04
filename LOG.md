@@ -2361,3 +2361,28 @@ So the world can be solved without rain (13 m, about what vib.py's lag organ rea
 - New `docs/`: `index.html` (field notes: 12 chapters with numbers and seed counts, the honest failures, three code snippets, and an inline SVG schematic of the demo creature's nervous system marking learned vs hand-built parts), `critters/index.html` (copy of `walk/web/index.html`), `media/` (10 animations/figures copied from `walk/results/`, plus `walk/site_figs.py` output: `memory_rings.png` from `results/mem_lesion_by_position.json`, and four panels cropped from `results/fig_20261204.png`), `.nojekyll`, `README.md`.
 - Claims on the page checked against this log; four corrected while writing (antennae-off comparison is 15–16% on legs; gait adaptation 1 of 3 with body-shape links, not 0; the wave-count claim is for the worm grid; the hub's evolution was better than its start in 2 of 3, worse in 1).
 - Not done: switching Pages on (needs the repository settings; `gh` is not installed here).
+
+## 2026-12-04 11:00 — Busy-world fine-tunes vs their parents, same worlds (9 skills × 3 seeds; contour still running)
+
+Runs: `NOISECUR=1 INIT=runs/<parent>.npz GENS=60 SKILL=<k> SEED=1..3 python skills.py` (levels per episode U(0, Lmax), Lmax rising to 3) → `results/skill_<k>_<s>_noisy.json`. Comparison: `python noisy_compare.py <skills>` tests each parent on the same worlds (dot: 100 worlds at levels 0/1/2/4; leg set 1: 30 worlds at level 2) → `results/skill_noisy_compare_<k>.json`.
+
+Fine-tuned minus parent, seeds 1 / 2 / 3:
+
+| skill | quiet | level 2 | level 4 | legs, level 2 |
+|---|---|---|---|---|
+| hearing | −2.2 −0.1 −1.0 | −0.8 +2.3 +0.1 | −2.9 +0.5 +0.6 | +2.5 +1.0 +0.6 |
+| orbit | −0.2 +1.2 **−14.9** | +1.5 +0.7 −1.2 | +1.7 −0.2 +1.6 | +3.1 +0.7 −0.7 |
+| warmth | −1.6 −0.9 −0.4 | **+2.0 +1.3 +1.8** | **+2.8 +1.5 +1.0** | +0.3 +0.9 +1.1 |
+| seek | −0.2 +0.4 +0.1 | **+0.9 +1.9 +0.4** | +1.7 −0.7 −0.3 | **+1.1 +2.8 +0.9** |
+| flee | ≈0 | ≈0 | +0.6 −0.2 +0.4 | +0.4 +0.1 +0.5 |
+| avoid | −0.4 +0.2 −0.2 | +0.8 +1.0 +0.6 | −0.1 −1.0 +1.5 | −0.8 −0.1 +0.4 |
+| trail | −0.0 −0.6 −1.2 | −0.3 −0.6 −0.7 | ≈0 | −0.1 −2.8 −2.4 |
+| hug | +0.5 −1.6 −0.5 | +0.8 −0.8 −0.4 | +0.9 −1.2 +0.2 | ≈0 |
+| climb | ≈0 | +0.8 +0.2 +0.1 | +0.3 +0.5 +0.1 | +0.8 +0.1 +1.4 |
+
+Reading:
+- **Modest gains where the clutter imitates the signal and the brain can tell them apart: warmth 3/3 (+1.3 to +2.0 m at level 2, +1.0 to +2.8 at level 4), seek 3/3 at level 2 and on legs.** Small price in a quiet world (warmth −0.4 to −1.6).
+- **Hearing is not rescued** (−0.8 / +2.3 / +0.1 at level 2; still 3–5 m against 23 m quiet). My reading, not yet tested: **the skill brain has no memory** (22 → 6 tanh → 2, feed-forward), so it cannot use the only thing that separates the mate from other chirpers, its rhythm (mate every 0.6 s, others 0.45–0.8 s). The ears only carry a 0.4 s fading trace. If this is right, hearing in a busy world needs a memory lobe, a direct use for the memory schools. Test: a "which rhythm" school, then a ring lobe in front of the hearing brain; prediction: level-2 hearing rises clearly above 5 m in at least 2 of 3 seeds, while a no-memory control does not.
+- **Orbit seed 3 collapsed** in the quiet world (18.4 → 3.5); 60 generations of noisy training broke it. Seeds 1–2 small gains.
+- Trail and wall-hug got slightly worse, trail on legs by 2.4–2.8 m in 2 of 3. They were already robust; the fine-tune spent their budget on nothing useful.
+- So: 60 generations of busy-world training buys 1–2 m where it can, and cannot fix what the brain cannot represent. n = 3 seeds per skill; differences under ~1 m are within seed noise.
