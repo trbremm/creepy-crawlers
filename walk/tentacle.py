@@ -23,6 +23,8 @@ SEGL = LENGTH / 8
 # motor gear = GEARK * hold, bending stiffness = STIFFK * hold per rad, damping = DAMPK * hold per rad/s. Sucker force = ADHK * the weight of
 # everything from that segment to the tip (so a sucker can carry about ADHK times what hangs from it).
 STIFFK, DAMPK, GEARK, ADHK, JMAX = 0.3, 0.25, 1.5, 3.0, 1.2
+MUSCTH = 0.6
+MUSCD = 0.25       # muscle damping per unit activation, x hold (muscles=True)
 
 
 def seg_mass(r, sl): return RHO * (np.pi * r ** 2 * sl + 4 / 3 * np.pi * r ** 3)
@@ -37,7 +39,7 @@ def hold(n, sl=None):
 def radii(n): return np.linspace(R0, R1, n) if n > 1 else np.array([R0])
 
 
-def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=True, dt=0.002, integrator='implicitfast', limited=True, pedestal=None, ceiling=True, seglen=None):
+def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=True, dt=0.002, integrator='implicitfast', limited=True, pedestal=None, ceiling=True, seglen=None, muscles=False):
     """food = list of (x, z, radius, mass) spheres with a free joint (or None); pedestal = (x, top z) of a fixed post under a ball.
     stiff, damp, gear, adh are multiples of each joint's load (see hold). Returns the MJCF string."""
     sl = LENGTH / n if seglen is None else seglen; r = radii(n); s, wt = hold(n, sl)   # implicitfast at 2 ms: 0 of 5 unstable 10 s runs under random torques and suckers for n = 8, 16, 24, 32 (RK4 at 2 ms is not stable with this damping)
@@ -48,7 +50,14 @@ def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=Tr
                  f'<joint name="j{k}" type="hinge" axis="0 1 0" {rng} stiffness="{stiff * s[k]:.6g}" damping="{damp * s[k]:.6g}"/>'
                  f'<geom name="g{k}" type="capsule" fromto="0 0 0 0 0 {-sl}" size="{r[k]:.4f}" density="{RHO}" contype="1" conaffinity="2" condim="3" friction="1 0.01 0.001" rgba="0.75 0.35 0.55 1"/>')
         close += '</body>'
-    acts = ''.join(f'<motor name="m{k}" joint="j{k}" gear="{gear * s[k]:.6g}" ctrlrange="-1 1" ctrllimited="true"/>' for k in range(n))
+    if muscles:     # antagonist pair per joint (equilibrium-point springs): side R pulls towards +MUSCTH, side L towards -MUSCTH, each with
+        # stiffness k * activation and damping c * activation. Torque = k MUSCTH (aR - aL) - k (aR + aL) q - c (aR + aL) qdot:
+        # the difference bends, the sum stiffens (co-contraction). k MUSCTH = the motor's full torque; c = MUSCD * hold.
+        # MUSCTH (0.6 rad) is where each muscle's pull would vanish, so one joint bends at most about 0.6 rad by its own muscles.
+        kk = gear * s / MUSCTH; cc = MUSCD * s
+        acts = ''.join(f'<general name="mR{k}" joint="j{k}" gear="1" gaintype="affine" gainprm="{kk[k] * MUSCTH:.6g} {-kk[k]:.6g} {-cc[k]:.6g}" biastype="none" ctrlrange="0 1" ctrllimited="true"/>' for k in range(n))
+        acts += ''.join(f'<general name="mL{k}" joint="j{k}" gear="-1" gaintype="affine" gainprm="{kk[k] * MUSCTH:.6g} {-kk[k]:.6g} {-cc[k]:.6g}" biastype="none" ctrlrange="0 1" ctrllimited="true"/>' for k in range(n))
+    else: acts = ''.join(f'<motor name="m{k}" joint="j{k}" gear="{gear * s[k]:.6g}" ctrlrange="-1 1" ctrllimited="true"/>' for k in range(n))
     acts += ''.join(f'<adhesion name="a{k}" body="s{k}" gain="{adh * wt[k]:.6g}" ctrlrange="0 1"/>' for k in range(n))
     fd = ''
     for i, (x, z, rr, m) in enumerate(food or []):
@@ -65,7 +74,7 @@ def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=Tr
 
 class Tentacle:
     def __init__(self, n=8, **kw):
-        self.n = n; self.sl = LENGTH / n if kw.get('seglen') is None else kw['seglen']; self.m = mujoco.MjModel.from_xml_string(xml(n, **kw)); self.d = mujoco.MjData(self.m)
+        self.n = n; self.na = 2 * n if kw.get('muscles') else n; self.sl = LENGTH / n if kw.get('seglen') is None else kw['seglen']; self.m = mujoco.MjModel.from_xml_string(xml(n, **kw)); self.d = mujoco.MjData(self.m)
         self.gid = np.array([mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, f'g{k}') for k in range(n)])
         self.bid = np.array([mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, f's{k}') for k in range(n)])
 
@@ -75,8 +84,9 @@ class Tentacle:
         mujoco.mj_forward(self.m, self.d)
 
     def step(self, torque, suck=None, k=1):
-        self.d.ctrl[:self.n] = torque
-        if suck is not None: self.d.ctrl[self.n:2 * self.n] = suck
+        """torque: n motor commands in [-1, 1], or with muscles=True 2n activations in [0, 1] (all R, then all L)."""
+        self.d.ctrl[:self.na] = torque
+        if suck is not None: self.d.ctrl[self.na:self.na + self.n] = suck
         for _ in range(k): mujoco.mj_step(self.m, self.d)
 
     def points(self):
@@ -95,7 +105,7 @@ class Tentacle:
 
     def senses(self):
         q, v = self.d.qpos[:self.n], self.d.qvel[:self.n]; a = np.cumsum(q)
-        return np.stack([q / JMAX, np.tanh(v / 5), np.sin(a), np.cos(a), np.tanh(self.touch() / 5), self.d.ctrl[self.n:2 * self.n]], 1)
+        return np.stack([q / JMAX, np.tanh(v / 5), np.sin(a), np.cos(a), np.tanh(self.touch() / 5), self.d.ctrl[self.na:self.na + self.n]], 1)
 
     def energy(self):
         mujoco.mj_energyPos(self.m, self.d); mujoco.mj_energyVel(self.m, self.d); return float(self.d.energy[0] + self.d.energy[1])

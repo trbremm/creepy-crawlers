@@ -2204,3 +2204,39 @@ Errors are mean |bend − target| in radians per joint (scaled to 8-segment unit
 - Next, not started: split it into smaller schools, as main did for memory: (1) **hold and lift** — the ball starts stuck to the tip, the lesson is suckers on and curl up (the physics check showed it can be done); (2) **touch gently** — reach the ball and stop on contact without knocking it; then put them together. Or replace the post with food that drifts by slowly (the owner's eventual scene), where knocking it costs nothing.
 
 Animations (`results/`): `tskill_reach.gif` (passive, hand, cell seed 3 on 8 and on 16 segments; green × = target; purple segments = sucker on); `tskill_grab.gif` (passive, hand, grab cell from scratch seed 3, from reach seed 2; a world where the hand controller lifts the ball 21 cm).
+
+## 2026-12-04 ~02:00–09:45 local (UTC+1): grab split into smaller lessons (lift 1 of 3, touch 0 of 3, combined from the lifter keeps lifting but cannot grab); antagonist muscle pairs remove the zig-zag and make reach more accurate, 3 of 3 (owner: "Start" to the split; then "the zig zag ... must involve commands of relaxation paired with tension" and "Yes" to muscle pairs + retraining reach)
+
+**Code:** `walk/tentskill.py` gains `SKILL=lift` (ball starts stuck against the tip on its post), `SKILL=touch` (reach the ball and stay in contact without knocking it off: score = −0.5·mean surface distance/L + share of the last 3 s in contact − 2 if it fell), `SKILL=grabmix` (half lift starts, half grab starts), `MUSC=1` and `python tentskill.py baselines2`. `walk/tentacle.py` gains `muscles=True`: each joint gets two MuJoCo general actuators (gaintype affine), torque = k·0.6·(aR − aL) − k·(aR + aL)·q − c·(aR + aL)·q̇, activations in [0, 1]. The difference bends; the sum stiffens and damps (co-contraction). Check (`results/tentacle_muscle_check.json`): no activation leaves it straight; aR = 1, aL = 0 curls 1.78 rad; a 5 N tip push bends it 1.08 rad relaxed, 0.83 at half co-contraction, 0.66 at full; 5 random-activation runs finite with no warnings. `walk/zz.py` (new): zig-zag statistics over 20 reach episodes.
+
+### Lift (ball stuck to the tip; 40 test episodes)
+| | lifted ≥ 15 cm | dropped | rise at the end |
+|---|---|---|---|
+| passive | 0% | 73% | −36 cm |
+| hand controller (best of 12 gains) | 0% | 100% | −49 cm |
+| open-loop rule (all suckers on, equal curl torque rising to 0.4) | 98% (16 segments 100%) | 0% | +19 cm |
+| cell seeds 1 / 2 / 3 | 0 / **100** / 0% | 70 / 0 / 70% | −35 / **+34** / −35 cm |
+- **1 of 3 learned to hold and lift**; seed 2 lifts 34 cm in every test, 95% on 16 segments untrained, and 0% with its suckers switched off (it really holds). Seeds 1 and 3 stayed at passive. The hand controller fails because it aims the tip, not the ball's support.
+
+### Touch gently (started from the reach cells; 40 tests)
+- **0 of 3.** Touched 25 / 25 / 35% (passive 18%, hand 38%), stayed in contact over the last 3 s 0–3%, knocked the ball off 23–33%. Touching and staying is harder than it looks: the ball sits on a post and any push rolls it off.
+
+### Combined grab from the lifting cell (`SKILL=grabmix INIT=runs/tskill_lift_2.npz TAG=_fromlift2`, 2 ES seeds, 120 generations)
+| | on the mixed lesson: lifted / dropped | on grab alone: touched / lifted | on lift alone: lifted |
+|---|---|---|---|
+| ES seed 1 | 63% / 30% | 88% / **0%** | 100% |
+| ES seed 2 | 63% / 8% | 13% / **0%** | 100% |
+- Both keep lifting (100%); the 63% on the mixed lesson is the lift half plus a few grab starts where the ball was already close. In the animation it runs the lift routine (all suckers on, curl up) whether or not it holds the ball. **Neither ever grabs a ball it has to reach for** (0 of 80 grab tests). Grab from reach is still 0 of 8 cells in all.
+- Side note: both seeds logged exactly 0.086 at generation 30; they share the same evaluation worlds and the start, and the score is coarse (few lift/drop events), so this looks like a coincidence, not a bug (generations 10, 20, 40… differ).
+
+### Muscle pairs and the zig-zag (reach, 3 seeds, 150 generations, otherwise identical to the motor cells; `results/tskill_reach_<seed>_musc.json`, `results/zz_motor.json`, `results/zz_musc.json`)
+| | tip distance at end of each 2 s | within 10 cm | within 5 cm | 16 segments untrained: within 10 cm | neighbour joints bent opposite ways | total bend / net bend (rad) |
+|---|---|---|---|---|---|---|
+| hand controller | 8 cm | 78% | 55% | 3% | 12% | 1.68 / 1.19 |
+| motor cell seeds 1 / 2 / 3 | 16.2 / 15.3 / 15.0 | 25 / 26 / 43% | 3 / 3 / 7% | 10 / 11 / 21% | 77 / 66 / 88% | 4.6 / 4.2 / 4.0 vs 0.5 / 0.8 / 0.7 |
+| **muscle cell** seeds 1 / 2 / 3 | **12.7 / 14.1 / 14.0** | **60 / 62 / 58%** | 16 / 23 / 13% | 20 / **74** / 44% | **4 / 17 / 1%** | **0.9 / 1.4 / 0.9** vs 0.8 / 0.7 / 0.8 |
+- **The zig-zag is gone in 3 of 3.** Neighbouring joints bend opposite ways 1–17% of the time (motor cells 66–88%, hand 12%), and the tentacle no longer winds 4+ rad of bend to get 0.5–0.8 rad net: it bends about as much as it needs. Reach within 10 cm more than doubles on average (25–43% → 58–62%); still short of the hand controller (78%, 8 cm).
+- The cells keep the muscles about 65% co-contracted on average (mean (aR + aL)/2 = 0.63–0.69), so they hold the tentacle stiff and steer with the difference.
+- **Caveat on the cause:** the muscle actuator itself pulls each joint toward its own equilibrium and adds stiffness with activation, so a zig-zag now has to be commanded joint by joint against that pull, where a torque motor got it for free. So this supports "structure matters" (tension paired with relaxation, built into the actuator), not a claim about fibres in real tentacles. Not tested: the same stiffness without antagonism, which would separate "stiffer joints" from "paired muscles".
+
+Animations (`results/`): `tskill_reach_musc.gif` (hand controller, motor cell seed 1, muscle cell seed 1, same targets); `tskill_grabmix_grab.gif` (combined cell, seed 2, on a grab world: it switches all suckers on and curls up and away, the lift routine, without going to the ball).
