@@ -34,6 +34,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.environ.get
 NI, NO = 9, 5
 MASK = None   # set to a 0/1 tensor over units to silence some of them (lesion tests)
+TMAX = int(E('TMAX', '300'))
+ACT = float(E('ACT', '0'))   # LOG 2026-12-04 14:40 (owner: energy demand, tied to nature's laws): loss += ACT * mean |unit activity|. Linear in activity, as the
+# brain's signalling energy grows with firing rate (Attwell & Laughlin 2001); an L1 cost also favours sparse firing (Lennie 2003). (First version, never run: activity^2.)
 NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
@@ -56,10 +59,10 @@ class Lobe(nn.Module):
 def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
     """Run B episodes with silences up to D ticks. Returns (loss, share right, [unit traces, sides] if keep)."""
     g = torch.Generator(device=DEV); g.manual_seed(int(torch.randint(0, 2 ** 31, (1,)).item())); R = lambda *s: torch.rand(*s, device=DEV, generator=g)
-    h = torch.zeros(B, lobe.n, device=DEV); loss, right, cnt, tr = 0.0, 0.0, 0, []; AR = torch.arange(B, device=DEV)
+    h = torch.zeros(B, lobe.n, device=DEV); loss, right, cnt, tr = 0.0, 0.0, 0, []; AR = torch.arange(B, device=DEV); en = [0.0, 0]
     def tick(x):
         nonlocal h
-        h = lobe.step(x, h * 0 if NOMEM else h)
+        h = lobe.step(x, h * 0 if NOMEM else h); en[0] = en[0] + h.abs().mean(); en[1] += 1
         if MASK is not None: h = h * MASK
         if noise: h = h + noise * torch.randn_like(h)
         if keep: tr.append(h.detach().cpu())
@@ -77,7 +80,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
         for t in range(T):
             o = tick(X[:, t]); m = (go == t)
             if m.any(): loss = loss + Fn.cross_entropy(o[m], side[m], reduction='sum'); right += (o[m].argmax(1) == side[m]).float().sum().item(); cnt += int(m.sum())
-        return loss / max(cnt, 1), right / max(cnt, 1), (torch.stack(tr, 1), side.cpu()) if keep else None
+        ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), side.cpu()) if keep else None
     good = (R(B) < 0.5).long(); per = []
     for k in range(trials):
         gap = 3 + int(R(1).item() * max(D - 3, 1))
@@ -86,7 +89,19 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
         if k > 0: loss = loss + Fn.cross_entropy(o, good, reduction='sum'); right += (o.argmax(1) == good).float().sum().item(); cnt += B
         per.append((o.argmax(1) == good).float().mean().item()); fb = Z(); fb[AR, 5 + ch] = 1; fb[AR, torch.where(ch == good, 3, 4)] = 1
         tick(fb); tick(fb)
-    return loss / max(cnt, 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
+    ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
+
+
+ENERGY_LAST = [0.0]
+
+
+def lesion_by_position(lobe, school, D=100, k=6, B=400):
+    """Share right with k neighbouring units silenced, starting at each unit (LOG 2026-12-04 14:10; same measure as results/mem_lesion_by_position.json)."""
+    global MASK
+    acc = []
+    for st in range(lobe.n):
+        m = torch.ones(lobe.n, device=DEV); m[[(st + j) % lobe.n for j in range(k)]] = 0; MASK = m[None, :]; acc.append(float(episode(lobe, school, B, D, 0.0, sample=False)[1]))
+    MASK = None; return acc
 
 
 def home_episode(lobe, B, T, noise=0.0):
@@ -111,13 +126,13 @@ def main_home():
     name = f"mem_home_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); np.random.seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); T, streak, hist, t0 = 50, 0, [], time.time()
-    cfg = dict(school='home', cell=cell, seed=seed, n=n, ni=NI, no=NO, steps=steps, noise=noise, nomem=NOMEM, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
+    cfg = dict(school='home', cell=cell, seed=seed, n=n, tmax_s=TMAX / 10, ni=NI, no=NO, steps=steps, noise=noise, nomem=NOMEM, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
     for it in range(steps + 1):
         loss, ang, dis = home_episode(lobe, 128, T, noise)
         if it % 250 == 0: hist.append(dict(step=it, walk_s=T / 10, deg=ang, m=dis)); print(f'step {it:5d}  walks of {T / 10:4.1f} s  direction error {ang:5.1f} deg  distance error {dis:4.1f} m  {time.time() - t0:5.0f}s', flush=True)
         if it == steps: break
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(lobe.parameters(), 1.0); opt.step(); streak = streak + 1 if ang < 15 else 0
-        if streak >= 20 and T < 300: T = min(300, int(T * 1.5)); streak = 0
+        if streak >= 20 and T < TMAX: T = min(TMAX, int(T * 1.5)); streak = 0   # TMAX env (ticks of 0.1 s; default 300 = 30 s), LOG 2026-12-04 03:45
     out = dict(longest_trained_s=T / 10)
     with torch.no_grad():
         for mult in (1, 2, 4):
@@ -156,7 +171,7 @@ def main():
     name = f"mem_{school}_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); D, streak, hist, t0 = 10, 0, [], time.time()
-    cfg0 = dict(ni=NI, no=NO, nomem=NOMEM)
+    cfg0 = dict(ni=NI, no=NO, nomem=NOMEM, act=ACT)
     cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV, **cfg0); print(json.dumps(cfg), flush=True)
     for it in range(steps + 1):
         loss, acc, _ = episode(lobe, school, 128, D, noise)
@@ -173,10 +188,12 @@ def main():
         k = episode(lobe, school, 64, D, 0.0, sample=False, keep=True)[2]; H, side = k[0], k[1]; last = H[:, -1].numpy(); a, b = last[side.numpy() == 0], last[side.numpy() == 1]
         dp = np.abs(a.mean(0) - b.mean(0)) / (np.sqrt((a.var(0) + b.var(0)) / 2) + 1e-6); out['units_that_tell_the_sides_apart_at_the_end'] = int((dp > 2).sum()); out['unit_separation'] = np.sort(dp)[::-1].round(1).tolist()
         if cell != 'gate': out['leak'] = torch.sigmoid(lobe.leak).detach().cpu().numpy().round(3).tolist()
+        episode(lobe, school, 500, D, 0.0, sample=False); out['mean_activity'] = ENERGY_LAST[0]
+        if cell == 'ring': out['lesion_by_position'] = lesion_by_position(lobe, school, D); out['harmless_positions'] = int(sum(a > 0.95 for a in out['lesion_by_position']))
     torch.save(dict(state=lobe.state_dict(), cfg=cfg, traces=H.numpy().astype(np.float32), sides=side.numpy()), f'{HERE}/runs/{name}.pt')
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f"--- {name}: trained up to {out['longest_trained_s']:.1f} s; right at 1x / 2x / 4x / 8x the silence: " + ' / '.join(f"{out[f'right_at_{m}x']:.0%}" for m in (1, 2, 4, 8))
-          + (f"; 16 choices {out['right_16_choices']:.0%}; by choice {out['right_by_choice']}" if school == 'bandit' else '') + f"; units telling the sides apart {out['units_that_tell_the_sides_apart_at_the_end']} of {n}; {time.time() - t0:.0f}s", flush=True)
+          + (f"; 16 choices {out['right_16_choices']:.0%}; by choice {out['right_by_choice']}" if school == 'bandit' else '') + f"; units telling the sides apart {out['units_that_tell_the_sides_apart_at_the_end']} of {n}; mean activity {out['mean_activity']:.3f}" + (f"; harmless lesion positions {out['harmless_positions']} of {n}" if cell == 'ring' else '') + f"; {time.time() - t0:.0f}s", flush=True)
 
 
 if __name__ == '__main__':

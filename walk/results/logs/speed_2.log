@@ -1,0 +1,28 @@
+{"seed": 2, "gens": 150, "pop": 64, "K": 4, "curr": 1, "nparams": 44, "d0": 5.0, "speeds": [0.0, 0.5, 1.5, 2.5, 4.0], "motor": "rev_legr3_6_1_ft_spin.npz"}
+gen    0  distance error 17.69 m  too close   0%  own speed follows leader r=+0.03      8s
+gen   10  distance error  4.01 m  too close  14%  own speed follows leader r=+0.19    469s
+gen   20  distance error  4.16 m  too close  35%  own speed follows leader r=+0.31   1020s
+gen   30  distance error  3.27 m  too close  19%  own speed follows leader r=+0.21   1469s
+gen   40  distance error  2.30 m  too close  16%  own speed follows leader r=+0.17   1966s
+gen   50  distance error  2.81 m  too close   9%  own speed follows leader r=+0.07   2403s
+gen   60  distance error  3.23 m  too close  10%  own speed follows leader r=+0.11   2878s
+gen   70  distance error  2.32 m  too close   8%  own speed follows leader r=+0.09   3293s
+gen   80  distance error  1.87 m  too close  11%  own speed follows leader r=+0.17   3750s
+gen   90  distance error  2.21 m  too close  12%  own speed follows leader r=+0.08   4175s
+gen  100  distance error  1.76 m  too close  11%  own speed follows leader r=+0.16   4656s
+gen  110  distance error  1.47 m  too close   8%  own speed follows leader r=+0.17   5047s
+gen  120  distance error  1.34 m  too close   7%  own speed follows leader r=+0.16   5569s
+gen  130  distance error  1.22 m  too close   7%  own speed follows leader r=+0.08   6015s
+gen  140  distance error  1.33 m  too close   7%  own speed follows leader r=+0.11   6485s
+gen  150  distance error  1.36 m  too close   7%  own speed follows leader r=+0.13   7016s
+C:\Users\trbre\Projects\volumetric-networks\walk\speedschool.py:112: RuntimeWarning: Mean of empty slice
+  r = [run(theta, s, **kw) for s in seeds]; f = lambda k: float(np.nanmean([q[k] for q in r]))
+--- speed_2 changing             distance error  1.55 m  too close   7%  own speed follows leader r=+0.20
+--- speed_2 hold_0               distance error  0.91 m  too close   6%  own speed follows leader r=+nan
+--- speed_2 hold_1_5             distance error  1.23 m  too close   8%  own speed follows leader r=+nan
+--- speed_2 hold_4               distance error  4.65 m  too close   8%  own speed follows leader r=+nan
+--- speed_2 sudden_stop          distance error  1.23 m  too close   2%  own speed follows leader r=+0.77
+--- speed_2 fixed_pace           distance error  3.19 m  too close  10%  own speed follows leader r=-0.01
+--- speed_2 own_speed_sense_cut  distance error  1.68 m  too close   6%  own speed follows leader r=+0.19
+--- speed_2 legs                 distance error  1.59 m  too close   6%  own speed follows leader r=+0.15
+--- speed_2 legs_sudden_stop     distance error  1.49 m  too close   5%  own speed follows leader r=+0.68

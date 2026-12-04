@@ -2223,6 +2223,249 @@ My answer, for the record:
 Checked in the code (`skills.py`, `vib.py`, `spine.py`, `forage.py`, `brain.py`, `creature.py`): **no sense has background noise.** Eyes, antennae, ears, scent, warmth, gravity and the foot signals are all exact functions of the geometry. The only randomness is in the world layouts, the predator's wandering and the trail's shape; the only "noise" on a sense is the creature's own footsteps (`vib.py`, `spine.py`); and the memory schools add noise to the lobe's units in training (internal, not sensory).
 Consequences: the skill brains may rely on exact values (a reason some skills could break on a noisier body or world); the spine world's "standing = perfect hearing" (correlation −1.00) means one thump is enough, so there is no reason to listen longer than one beat.
 Proposal (not started): a `BGN` option per sense, off by default: (a) random thump-like pulses on each foot (from other animals, rain), (b) jitter on every sense, (c) distant decoys (a second, fainter thumper or chirper). For the spine experiment this makes listening for several thumps (integrating) pay, so the length of the pauses becomes something to learn. For the skill school, a test of every trained brain under noise is cheap (no training) and shows which ones are brittle.
+
+## 2026-12-04 00:07: REVIEW 2026-12-03 23:45 read and acted on
+
+1. Crossed wiring: accepted, nothing to do.
+2. **Link ablations, running now:** `COMM=1 CK=now` (no delay: within each step the halves settle in two extra passes, hearing each other's units of the same step) and `CK=inhib` (with delay, the link can only inhibit), on seek-crossed and avoid-uncrossed with excite-only pathways, 3 seeds each → `results/cross_<task>_<wire>_pos_<seed>_comm_<ck>.json`. **Code change** (`crosswire.py`): `CK`; the default reproduces the first link run exactly (seek seed 1: 27.9 m). The reviewer asked for these before building the hub; the hub had already been started at the owner's request ("The hub"), so the ablations run alongside it.
+3. Two halves: accepted as a trade-off, nothing to do.
+4. **Next, after the ablations:** the school's bandit lobe deciding the side + the link + the two-halves navigator on the long wall, with "commits to one side" reported (share of worlds where the heading never crosses the midline after first touching the wall). This removes the mirror trick from the memory plumbing. Not started.
+5. Hub: running (generation 0 to 10 of 80; 4.8–7.0 on the 8-world in-training check).
+Running now: hub ×3, link ablations ×6 (9 processes), way home 48 units / no noise on the GPU. Queued: spine ×24 after the hub.
+
+## 2026-12-04 00:22: owner: "Add the noisy environment, but play with the levels throughout the learning, let's make it resilient"; noise added to the skill school and the spine world
+
+**Code changes:**
+- `walk/skills.py`: `noise` level L on every sense: jitter (Gaussian 0.05 L), flicker (a channel drops to 0 with probability 0.02 L per step), spikes (a channel takes a random value with probability 0.01 L: decoy flashes, clicks, whiffs). `NOISECUR=1`: each training episode draws its own level from U(0, Lmax), Lmax rising from 0 to `NOISEMAX` (6) over the first 60% of generations, then staying. Tests add L = 0, 2, 4, 8 (8 never trained) and leg set 1 at L = 4. Files `skill_<skill>_<seed>_noisy`.
+- `walk/spine.py`: spurious pulses on each foot (probability 0.01 L per step) and a decoy thumper elsewhere (size 0.15 L, every 0.73 s). `NOISECUR` on by default (Lmax to 3). Tests add L = 1, 2, 4.
+
+**Where the existing skill brains break** (seed 1 of each, untrained for noise, 30 worlds; `results/skill_noise_zeroshot.json`), score at L = 0 / 2 / 4 / 8, straight walker in brackets:
+seek 26.2 / 25.6 / 24.3 / 20.0 (−15.5); listen 21.6 / 15.6 / 6.3 / −4.5 (−18.0); avoid 27.4 / 26.7 / 19.4 / 16.3 (17.1); flee 11.4 / 11.2 / 10.9 / 10.5 (10.4); orbit 16.5 / 11.6 / 4.2 / −0.6 (−7.3); hug 6.1 / 4.4 / 1.9 / −0.9 (0.2); trail 24.9 / 24.4 / 20.4 / 13.7 (6.2); warm 11.7 / 11.2 / 8.3 / 2.2 (−19.7); climb 10.3 / 7.2 / 4.7 / 2.0 (−1.1); contour 7.7 / 6.2 / 3.1 / 1.6 (2.1).
+- Seek, trail, flee and warm are fairly robust; listen, orbit, hug, climb and contour are brittle (half their score gone by L = 4); avoid falls to the straight walker's level at L = 4. So L = 2–6 is the range where training against noise has something to fix.
+
+**Spine world under noise** (hand lag organ, standing still, 30 worlds): one reading's correlation with the thumper's direction falls from −1.00 (clean) to −0.24 / −0.15 / −0.08 at L = 1 / 2 / 4, but averaging the readings over 2 s brings it back to −0.66 / −0.56 / −0.36. So under noise one thump is no longer enough and listening longer pays, as intended. **The queued spine runs (start after the hub) now train with the noise schedule;** my earlier prediction was written for the clean world, so I add: the shared spine should now pause for several beats rather than one.
+
+**Queued** (after the link ablations): all ten skill brains fine-tuned with the noise schedule from their trained versions, 60 generations, 3 seeds each, three at a time (30 runs) → `results/skill_<skill>_<seed>_noisy.json`. Question: does training across noise levels make them resilient at L = 4–8 without losing their clean score?
+Not yet noisy: `vib.py`, `forage.py`, `creature.py` (the creature can use the noisy skill brains once they exist).
+
+## 2026-12-04 00:46: owner: "I think actual nervous systems are fairly robust against noise. I was thinking more of environment noise." Sensor noise replaced by a busier world, before any training ran
+
+The sensor-noise version of the previous entry never trained (its queue was stopped before starting). **Code changes:**
+- `walk/skills.py`: the senses stay exact; the world gets busier at level L, and everything reaches the creature through the same sense physics: wind gusts that push the body (up to 0.3 L m/s, new every 2 s); round(2 L) wandering look-alikes that catch the target and danger eyes at 0.6 of the real thing's brightness; round(4 L) blowing leaves the antennae feel but the body walks through; round(L) other chirpers with their own rhythms plus wind clicks from random directions; round(3 L) odour patches; round(2 L) drifting warm and cool puffs; round(6 L) small bumps on the ground that tilt the gravity sense and the slide. The sensor-noise function is kept (`sensor_noise`) but not used. Schedule: each training episode draws L from U(0, Lmax), Lmax rising 0 → 3 over the first 60% of generations; tests at L = 0, 1, 2, 4 (4 never trained) and leg set 1 at L = 2.
+- `walk/spine.py`: rain instead of foot pulses: drops land at random places within 20 m (1.5 L per second, size 0.3–1), each sending its own ring through the ground; the decoy thumper stays.
+
+**Existing skill brains in the busy world** (seed 1 of each, not trained for it, 30 worlds; `results/skill_envnoise_zeroshot.json`), score at L = 0 / 1 / 2 / 4:
+listen 21.6 / 10.0 / 1.6 / −0.4; orbit 16.5 / 8.3 / 5.5 / 1.7; warm 11.7 / 7.7 / 3.4 / 2.6; seek 26.2 / 23.2 / 20.1 / 20.4; flee 11.4 / 10.6 / 10.3 / 9.2 (straight walker 10.4–10.5: the advantage is gone); climb 10.3 / 9.3 / 8.1 / 8.1; contour 7.7 / 6.9 / 6.2 / 6.0; hug 6.1 / 5.7 / 4.5 / 4.0; avoid 27.4 / 26.2 / 25.4 / 25.7; trail 24.9 / 24.5 / 24.5 / 23.1. The straight walker barely changes (wind only).
+- Other chirpers ruin listening (−20 m by L = 2), drafts ruin warmth, look-alikes hurt seek and orbit, and the flee brain's small edge disappears. Avoid, trail, hug, climb and contour cope. So the brains are robust to some clutter and not to the kind that imitates their own signal, which is what one would expect.
+
+**Rain in the spine world** (hand lag organ, standing, 30 worlds): correlation of one reading with the thumper's direction −1.00 / −0.27 / −0.13 / −0.08 at L = 0 / 1 / 2 / 3; averaged over 2 s −1.00 / −0.65 / −0.46 / −0.19. Listening longer pays up to about L = 2.
+
+**Queued** (after the link ablations): the ten skill brains fine-tuned in the busy world with the changing-level schedule, 60 generations, 3 seeds each, three skills at a time, the most affected first (listen, orbit, warm) → `results/skill_<skill>_<seed>_noisy.json`. The spine runs (after the hub) now train with rain.
+
+## 2026-12-04 03:05 — Link (commissure) ablations: no delay, inhibit-only (REVIEW 2026-12-03 23:45)
+
+Run: `COMM=1 CK=now|inhib SIGN=pos` crosswire.py, seek crossed and avoid uncrossed, seeds 1–3, 100 gens, POP 64, K 4 (12 runs). Tests: dot 100 worlds, legs set 1 30 worlds. Files `results/cross_<task>_<wire>_pos_<s>_comm_{now,inhib}.json`.
+
+| | no link | link, 1-step delay (first run) | link, no delay | link, inhibit-only (delay) |
+|---|---|---|---|---|
+| seek crossed, dot | 22.7 23.1 22.3 | 27.9 27.9 28.0 | 28.0 28.1 28.1 | 27.9 27.9 28.0 |
+| seek crossed, legs 1 | 18.0 19.9 18.4 | 25.0 25.1 25.1 | 25.1 25.2 25.1 | 24.7 25.1 24.9 |
+| avoid uncrossed, dot | 24.6 24.7 24.7 | 28.1 26.4 28.7 | 26.6 27.6 29.9 | 27.5 27.1 25.1 |
+| avoid uncrossed, legs 1 | 22.0 20.5 23.5 | 25.9 24.9 27.9 | 25.1 26.1 28.0 | 26.4 26.4 24.3 |
+| avoid touching (dot) | 6% 7% 6% | 3% 3% 1% | 3% 1% 2% | 1% 2% 5% |
+
+- The gain comes from the link existing, not from its delay or its sign. Seek: all three link forms give 27.9–28.1 (3/3 each). Avoid: all three are within the seed spread of each other (25.1–29.9), all above no link in 9/9.
+- So "the link has to inhibit" is not needed: an inhibit-only link does as well as a free one, and a free one does as well as an inhibit-only one. The delay is not what makes it work either.
+- Not yet checked: what sign the free link's weights actually took (whether it learned inhibition by itself). Cheap to read from the saved npz; next.
+
+Next: the noisy skill fine-tunes start now (queued job), the spine runs after the hub.
+- Sign of the free link's learned weights (delay runs, 16 weights each): seek crossed 11/9/11 of 16 negative (sums −3.7, −3.0, −5.6), so mostly inhibiting in 3/3; avoid uncrossed 8/11/6 negative (sums −0.3, −4.2, +0.7), so mixed: 1 of 3 leans inhibiting. Seek finds inhibition by itself; avoid does not need it.
+
+## 2026-12-04 03:25 — The hub: results (3 seeds)
+
+Run: `REFRACT=20 SEED=1..3 python hub.py` (ring of 24 units, 343 numbers; copy the hand switch on 24 recorded 30 s days, 1500 Adam steps; then ES 80 gens, POP 32, K 3 days of 30 s, score = points if alive at the end). ~3.4 h each, 3 in parallel. Files `results/hub_<s>.json`, `runs/hub_<s>.npz`, logs `results/logs/hub_<s>.log`.
+Tests: 60 s days, 30 worlds (legs: 10), REFRACT 20, score = points if alive (± SEM).
+
+| | hub_1 | hub_2 | hub_3 |
+|---|---|---|---|
+| hub (after ES) | 8.8 ± 2.0 | 9.9 ± 2.0 | 6.8 ± 1.3 |
+| hub, copy only | 11.2 ± 1.6 | 7.9 ± 1.4 | 6.1 ± 1.2 |
+| caught by the spider (hub) | 53% | 43% | 37% |
+| hub with brains set 2 / set 3 | 8.7 / 8.4 | 9.8 / 3.9 | 9.1 / 3.4 |
+| hub on leg sets 1/2/3 | 8.9 / 8.6 / 6.2 | 4.4 / 8.4 / 8.7 | 9.8 / 10.6 / 7.4 |
+
+Same 30 worlds, controls: hand switch 7.5 ± 1.0 (caught 13%); learned chooser arbiter_3_v2 9.0 ± 1.2; **only seek + flee + avoid with the hand switch 10.4 ± 1.2** (caught 13%).
+
+Reading:
+- **The hub does not clearly beat the hand switch.** 2 of 3 hubs score above it (8.8, 9.9 vs 7.5) but within ~1 SEM; hub_3 is below. Mean of 3 hubs 8.5 vs 7.5.
+- **Evolution did not help.** Score during ES (8 worlds every 10 gens) wanders 4–9 with no trend in all 3 seeds; the final ES hub beats its own copy-only start in 2/3 (hub_1 got worse: 11.2 → 8.8). 80 gens × K 3 is probably too few for 343 numbers with this noisy score; the gradient signal is buried.
+- **The copy is not a copy.** The copy-only hubs (squared error 0.02–0.08) behave differently from the switch: they eat more and get caught 23–40% of the time vs 13%. Small errors in a recurrent controller add up over a 60 s day.
+- **The hubs trade safety for food**: food 5.8–9.5 vs 4.3, caught 37–53% vs 13%. With the alive score that is a bad trade, but it is the direction ES pushed.
+- **Simplest wins:** three skills (seek, flee, avoid) under the hand switch, 10.4, beat everything with six skills under REFRACT 20. Warmth/trail/mate don't pay their way in this scoring once mate-farming is blocked. Worth knowing before building more chooser machinery.
+- **Not tied to one brain set:** hubs 2 and 3 drop to 3.4–3.9 with brain set 3; hub_1 holds 8.4. Leg sets: 4.4–10.6, noisy (10 worlds, SEM 2–3.5).
+- **Lesion map** (6 neighbouring units silenced at each of 24 positions, 10 worlds each, noisy): mean over positions 6.1 / 5.7 / 4.4 vs intact 8.8 / 9.9 / 6.8. Each hub has an essential stretch where the score falls to ~0: hub_1 units 2–7, hub_2 units 9–11 and 17–22, hub_3 units 0–4 (and 8). Some lesions raise the score (hub_1 start 12: 16.8; hub_2 start 12: 12.0; hub_3 start 19: 11.7) — with 10 worlds these may be luck. Which skill loses its share at the essential stretches differs per hub (seek in hub_1/2, avoid+trail in hub_3, with flee/warm gaining). "Share" in hub mode = whose command was nearest the hub's output, a loose attribution. No clean "this stretch = this skill" map.
+- Answer to the open question (can one learned volume replace chooser + attention + stickiness?): it can **match** the hand pieces, not beat them, at this budget.
+
+Next: spine runs start now (they were waiting for the hub). Possible follow-ups (not started): hub with more generations/worlds per candidate; hub trained with only seek+flee+avoid; why the copy drifts (compare decisions step by step).
+
+## 2026-12-04 03:45 — Way home: 48 units, and no noise (gated, 3 seeds each)
+
+Run: `N=48 TAG=_n48 SCHOOL=home CELL=gate SEED=1..3` and `NOISE=0 TAG=_nonoise SCHOOL=home CELL=gate SEED=1..3` memschool.py (GPU, one at a time; 4000 steps; walks grow 5 → 30 s as earned; tests 2000 walks). Files `results/mem_home_gate_<s>_n48.json`, `_nonoise.json`.
+
+| lobe | longest walk earned | direction error at 1× / 2× / 4× that length | distance error (m) |
+|---|---|---|---|
+| gate 24 units, noise (before) | 17 / 11 / 11 s | 10/25/43°, 8/22/40°, 13/28/50° | 4.6/9.4/17.6, 3.2/7.7/14.4, 3.8/7.9/15.9 |
+| **gate 48 units**, noise | 25 / 25 / 25 s | 7/15/30°, 9/14/31°, 15/30/51° | 2.9/7.8/18.3, 3.3/8.3/22.3, 3.7/9.8/20.8 |
+| **gate 24 units, no noise** | 30 / 30 / 30 s (the cap) | 15/26/44°, 15/31/51°, 7/13/21° | 3.3/8.8/20.5, 2.9/8.2/18.2, 2.2/5.2/13.8 |
+
+- **Both help a lot, in 3/3 seeds each.** Before, the gated lobes stalled at 11–17 s; with twice the units all three reach 25 s, without noise all three reach the 30 s cap.
+- So the earlier ceiling was partly the lobe's size and partly the noise on its units, not a hard limit of the school.
+- **Measured in seconds rather than multiples**, they hold much longer: the 48-unit lobes are 14–30° off after 50 s, the no-noise lobes 13–31° after 60 s (the 24-unit noisy lobes were 22–28° off after only 22–34 s).
+- **They still drift**: the error roughly doubles each time the walk doubles. That is what real path integration does too (insects' home vectors drift with distance), so it is not by itself a failure; but no lobe found an error-free tally.
+- No-noise seed 3 is the best lobe so far: 7 / 13 / 21° at 30 / 60 / 120 s.
+
+Next (not started): 48 units AND no noise; raise the 30 s cap; then a lesion map of the best way-home lobe.
+- **Code change** (`walk/memschool.py`): env `TMAX` (walk cap in 0.1 s ticks, default 300 = 30 s, unchanged behaviour); `tmax_s` added to the way-home config.
+- **Running** (GPU, one at a time): `N=48 NOISE=0 TMAX=600 TAG=_n48_nonoise_t60 SCHOOL=home CELL=gate SEED=1..3` → `results/mem_home_gate_<s>_n48_nonoise_t60.json`. Tests will be at 1/2/4× of up to 60 s.
+
+## 2026-12-04 — Pictures (owner: "Any images to show me?")
+- New `walk/show_busy.py`: one skill brain in a quiet world and the same world made busy, side by side. `python show_busy.py listen runs/skill_listen_1_cur.npz 200000 2` → `results/show_busy_listen_s200000_L2.gif`. World 200000 chosen from 16 scanned because the contrast is clear (quiet +28.4 m, busy −13.0 m); across those 16 worlds the brain scored 13–29 m quiet and −25 to +16 m busy, so this is one of the bad busy cases, not a typical one. In it the brain walks to another chirper.
+- New `walk/fig_20261204.py` → `results/fig_20261204.png`: the link ablations, the hub against its controls, the hub lesion maps, and way-home error against walk length (all from the result files above).
+
+## 2026-12-04 10:30 — Way home 48 units + no noise + 60 s cap; first spine runs fail, and why
+
+### Way home: 48 units, no noise, walks up to 60 s (gated, 3 seeds)
+Run: `N=48 NOISE=0 TMAX=600 TAG=_n48_nonoise_t60 SCHOOL=home CELL=gate SEED=1..3` (GPU, 4000 steps, ~1.7 h each). Files `results/mem_home_gate_<s>_n48_nonoise_t60.json`.
+- All 3 earn the full 60 s (by step ~2750).
+- Direction error at 60 / 120 / 240 s: seed 1 **10 / 18 / 31°**, seed 2 21 / 48 / 76°, seed 3 12 / 29 / 61°. Distance error 2.8–3.9 m at 60 s.
+- Compared with 24 units / no noise / 30 s cap at the same 60 s and 120 s: 13–31° and 21–51°. So seed 1 is the best way-home lobe so far (18° after 2 minutes), but the other two are no better than before. Doubling the walk still roughly doubles the error. 3 seeds; the spread between seeds is large.
+- Seed 2 tests worse (21°) than its training printout (9–16° in the last 1000 steps); its training walks may have been easy draws. Not investigated.
+
+### Spine: the first 6 runs (hand encoder, shared and fixed spines, rain up to level 3) all learned to go nowhere
+`grep "^---" results/logs/spine_{shared,fixed}_hand_*.log`: test gain −0.4 / 0.0 / −0.0 (fixed), −0.1 / −0.0 / 0.0 (shared) m on 100 worlds; listening 0% of the time; a straight walker −43.3 m. The training histories show the same in all 6: from −2 to −23 m at gen 0 up to about 0 m by gen 20–40, then flat. The fixed spine (always walking) circles on the spot; the shared spine stands. Shared seed 1 briefly listened, standing, at gen 80 (+1.7 m, listening 69%), then lost it. The wide (ceiling) and deaf (floor) hand runs, still running, sit at −0.2 to +1.1 m at gen 110–120: even the ceiling fails.
+
+**Why**, checked with a hand-written policy (new `policy='hand+'/'hand-'` in `spine.py`: stand 1 s reading the hand encoder, then walk 1 s steering by what it held; turn sign checked both ways; 30 worlds):
+
+| rain level | 0 | 1 | 2 |
+|---|---|---|---|
+| hand stop-listen-walk (right sign), gain m | **13.2 ± 0.5** | 2.0 ± 1.2 | −0.0 ± 1.2 |
+
+So the world can be solved without rain (13 m, about what vib.py's lag organ reached), but the hand encoder takes the first arrival of anything, and raindrops ruin that from level 1 on. With training levels rising to 3, the honest best is to stay put, which is what all 6 found. That is a fault in my set-up (too much rain for this encoder), not an answer to the spine question.
+
+**Changes:**
+- `walk/spine.py`: the hand check policy (above); default `NOISEMAX` lowered 3 → 1; file names get `_nmax<L>` unless the maximum is 3, so the first 6 runs are kept as they are. Running processes are not affected; the learned-encoder batch (next in the queue, 12 runs) will start with the new default → `results/spine_<spine>_learned_<s>_nmax1.json`.
+- Queued after that (`bti0jqj8z`): the 12 hand-encoder runs again with rain up to 1 → `spine_<spine>_hand_<s>_nmax1.json`.
+- Also running: `noisy_compare.py` (new) tests each busy-world fine-tune's parent on the same worlds, 3 seeds per skill, for a fair before/after table.
+
+## 2026-12-04 10:40 — Project page for GitHub Pages (owner: "put that page and snippets and a live demo in a github.io page", "Could it also have a simple schematic of the nervous system?")
+- New `docs/`: `index.html` (field notes: 12 chapters with numbers and seed counts, the honest failures, three code snippets, and an inline SVG schematic of the demo creature's nervous system marking learned vs hand-built parts), `critters/index.html` (copy of `walk/web/index.html`), `media/` (10 animations/figures copied from `walk/results/`, plus `walk/site_figs.py` output: `memory_rings.png` from `results/mem_lesion_by_position.json`, and four panels cropped from `results/fig_20261204.png`), `.nojekyll`, `README.md`.
+- Claims on the page checked against this log; four corrected while writing (antennae-off comparison is 15–16% on legs; gait adaptation 1 of 3 with body-shape links, not 0; the wave-count claim is for the worm grid; the hub's evolution was better than its start in 2 of 3, worse in 1).
+- Not done: switching Pages on (needs the repository settings; `gh` is not installed here).
+
+## 2026-12-04 11:00 — Busy-world fine-tunes vs their parents, same worlds (9 skills × 3 seeds; contour still running)
+
+Runs: `NOISECUR=1 INIT=runs/<parent>.npz GENS=60 SKILL=<k> SEED=1..3 python skills.py` (levels per episode U(0, Lmax), Lmax rising to 3) → `results/skill_<k>_<s>_noisy.json`. Comparison: `python noisy_compare.py <skills>` tests each parent on the same worlds (dot: 100 worlds at levels 0/1/2/4; leg set 1: 30 worlds at level 2) → `results/skill_noisy_compare_<k>.json`.
+
+Fine-tuned minus parent, seeds 1 / 2 / 3:
+
+| skill | quiet | level 2 | level 4 | legs, level 2 |
+|---|---|---|---|---|
+| hearing | −2.2 −0.1 −1.0 | −0.8 +2.3 +0.1 | −2.9 +0.5 +0.6 | +2.5 +1.0 +0.6 |
+| orbit | −0.2 +1.2 **−14.9** | +1.5 +0.7 −1.2 | +1.7 −0.2 +1.6 | +3.1 +0.7 −0.7 |
+| warmth | −1.6 −0.9 −0.4 | **+2.0 +1.3 +1.8** | **+2.8 +1.5 +1.0** | +0.3 +0.9 +1.1 |
+| seek | −0.2 +0.4 +0.1 | **+0.9 +1.9 +0.4** | +1.7 −0.7 −0.3 | **+1.1 +2.8 +0.9** |
+| flee | ≈0 | ≈0 | +0.6 −0.2 +0.4 | +0.4 +0.1 +0.5 |
+| avoid | −0.4 +0.2 −0.2 | +0.8 +1.0 +0.6 | −0.1 −1.0 +1.5 | −0.8 −0.1 +0.4 |
+| trail | −0.0 −0.6 −1.2 | −0.3 −0.6 −0.7 | ≈0 | −0.1 −2.8 −2.4 |
+| hug | +0.5 −1.6 −0.5 | +0.8 −0.8 −0.4 | +0.9 −1.2 +0.2 | ≈0 |
+| climb | ≈0 | +0.8 +0.2 +0.1 | +0.3 +0.5 +0.1 | +0.8 +0.1 +1.4 |
+
+Reading:
+- **Modest gains where the clutter imitates the signal and the brain can tell them apart: warmth 3/3 (+1.3 to +2.0 m at level 2, +1.0 to +2.8 at level 4), seek 3/3 at level 2 and on legs.** Small price in a quiet world (warmth −0.4 to −1.6).
+- **Hearing is not rescued** (−0.8 / +2.3 / +0.1 at level 2; still 3–5 m against 23 m quiet). My reading, not yet tested: **the skill brain has no memory** (22 → 6 tanh → 2, feed-forward), so it cannot use the only thing that separates the mate from other chirpers, its rhythm (mate every 0.6 s, others 0.45–0.8 s). The ears only carry a 0.4 s fading trace. If this is right, hearing in a busy world needs a memory lobe, a direct use for the memory schools. Test: a "which rhythm" school, then a ring lobe in front of the hearing brain; prediction: level-2 hearing rises clearly above 5 m in at least 2 of 3 seeds, while a no-memory control does not.
+- **Orbit seed 3 collapsed** in the quiet world (18.4 → 3.5); 60 generations of noisy training broke it. Seeds 1–2 small gains.
+- Trail and wall-hug got slightly worse, trail on legs by 2.4–2.8 m in 2 of 3. They were already robust; the fine-tune spent their budget on nothing useful.
+- So: 60 generations of busy-world training buys 1–2 m where it can, and cannot fix what the brain cannot represent. n = 3 seeds per skill; differences under ~1 m are within seed noise.
+- **Contour** (finished after the entry above), fine-tuned minus parent, seeds 1/2/3: quiet +0.1 +2.7 +1.3; level 2 +0.3 +1.3 +1.1; level 4 +0.1 +0.9 +1.0; legs level 2 +0.6 +2.4 +2.1. It improved everywhere, quiet world included, so this is mostly 60 more generations of training (parents 2 and 3 were under-trained), not noise robustness as such. All 30 busy-world fine-tunes done.
+
+## 2026-12-04 11:30 — Speed school built and started (owner: "a foundational school to change speed of walking (to decide to slow down or not) ... keep a distance to a moving target that changes speed")
+- **New `walk/speedschool.py`.** Motor language = the spinning legs' two side drives (`legr3`, `runs/rev_legr3_6_1_ft_spin.npz`). Measured on the legs (equal drives, 4 starts each): −1 → −5.0 m/s, 0 → −1.8, 0.25 → 0.0 (standing), 0.5 → +2.0, 1 → +5.2 m/s, smooth in between. So these legs can slow, stop and back off with one number.
+- **Calibrated dot:** `python speedschool.py table` → `runs/legr3_drive_table.npz`, a 9 × 9 table of (left, right) drive → forward speed and turn rate measured on the legs (3 starts, 200 steps each, after 50 steps settling); the dot interpolates it with a 0.3 s lag. Opposite drives spin at 2.1–2.4 rad/s; small side differences barely turn (a dead zone of the legs). First version of the table measured turning wrongly (heading difference over 4 s wraps when spinning); fixed by summing step by step before any training.
+- **School:** a leader 5 m ahead; its speed redrawn every 1.5–4 s from {0, 0.5, 1.5, 2.5, 4} m/s; heading wander graded in (none for the first 30% of generations, up to 0.6 rad/s by 60%). 12 s episodes. Score = −mean |distance − 5| − 2 × share of time closer than 2 m. Senses: two eyes on the leader, its nearness, own forward speed. Brain 4 → 6 tanh → 2 drives (44 numbers), no memory.
+- **Baseline, fixed pace** (30 worlds): best constant drive 0.5 → distance error 3.6 m, 9% of the time too close.
+- **Prediction, written before running:** in at least 2 of 3 seeds the brain (a) keeps the distance error under 2 m on the changing-speed test, about half the fixed-pace error; (b) its own speed follows the leader's (correlation above 0.5); (c) stops within 2 m of the 5 m mark when the leader stops dead from 4 m/s; (d) transfers to the legs with less than 1 m extra error.
+- **Running:** `SEED=1..3 python speedschool.py` (150 gens, POP 64, K 4) → `results/speed_<seed>.json`, alongside the spine runs.
+
+## 2026-12-04 13:55 — Speed school v1: the brains learned to ORBIT, not to slow down (0 of 3); v2 with "keep it in front" started
+
+Run: `SEED=1..3 python speedschool.py` (150 gens, ~2 h each) → `results/speed_<s>.json`.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| changing speed: distance error (fixed pace 3.19 m) | 1.59 m | 1.55 m | 1.16 m |
+| own speed vs leader speed, r | +0.10 | +0.20 | +0.11 |
+| leader still: error | 0.99 | 0.91 | 0.62 |
+| leader at 4 m/s: error | 3.95 | 4.65 | 2.12 |
+| sudden stop: error / r | 1.19 / +0.54 | 1.23 / +0.77 | 0.66 / +0.69 |
+| own speed sense cut | 1.76 | 1.68 | 1.19 |
+| legs: changing / sudden stop | 1.85 / 0.92 | 1.59 / 1.49 | 1.43 / 0.80 |
+
+**But what they do** (traced, 20 worlds after the first 3 s): with the leader standing still, the leader is within 30° of straight ahead 0% of the time in all 3 seeds. Seeds 1 and 3 **orbit it** at 5 m (leader at the side 90% / 77% of the time, walking 2.8 / 2.0 m/s); seed 2 stands 61% of the time, but side-on or turned away. Each episode starts with a rush past the leader within ~1 m (the 6–8% "too close" in every condition). Keeping the distance can be scored without ever slowing down, so the school did not isolate the skill (the same lesson as mate farming).
+Prediction check: (a) error under 2 m — met, by orbiting; (b) r > 0.5 — failed (0.10–0.20); (c) stopping when the leader stops — not really (it swings round); (d) legs within 1 m — met. **The intended skill, deciding to slow down: 0 of 3.**
+
+**Fix (`walk/speedschool.py`):** `FACE` env: a cost of FACE × (1 − cos bearing) / 2 m per step for not having the leader in front (default 0 = v1 unchanged). New test measures: share of time with the leader in front (< 30°), beside (60–120°), standing (|speed| < 0.3 m/s), after the first 3 s.
+**Check before running (30 worlds, FACE = 5):** a hand follower (base drive 0.25 + k (d − 5), steer by the eye difference) scores −1.18 to −2.18 on changing speed, leader in front 100%, stands 100% of the time when the leader stands, speed follows the leader r = 0.56–0.81. The v1 orbiters score −3.96 / −4.10 under the new score. So the task is solvable and orbiting no longer pays.
+**Prediction for v2, written before running:** in at least 2 of 3 seeds: leader in front > 70% of the time on changing speed; standing > 50% when the leader stands; r > 0.5; distance error under 2 m.
+**Running:** `FACE=5 TAG=_face SEED=1..3 python speedschool.py` → `results/speed_<s>_face.json`.
+
+## 2026-12-04 13:50 — Spine experiment: 24 of 24 runs learn nothing (~0 m); the rerun is cancelled; diagnosis
+
+Finished: hand encoder wide / deaf (rain up to 3), and all 12 learned-encoder runs (shared, fixed, wide, deaf × 3 seeds, rain up to 1, `_nmax1`). Test gain on 100 worlds, every one between −0.3 and +0.1 m; straight walker −43.3 m. Files `results/spine_*.json`, logs `results/logs/spine_*.log`.
+- **Even the "wide" spine (2 lines each way, all the time) fails, with either encoder and with light rain.** So bandwidth is not what blocks learning, and the spine question (does a shared spine learn to alternate?) cannot be answered from these runs.
+- **Training histories show why:** at gen 30 the test gain is −6.5 / −10.9 m (shared learned 3, wide learned 1). Early in training things start in front (graded cone), so walking straight pays; as the cone widens to all round, walking loses, and every run falls back to standing or circling (0 m). The useful chain (stop → hear → read direction → turn → walk) has to appear all at once to pay, and never did.
+- **One partial thing:** shared-spine learned seed 3 does alternate, LISTEN mode exactly 50% of the time and standing 99% of it, but gains nothing from what it hears. So the mode switching itself is learnable; reading the direction from the feet is the missing piece.
+- **Contrast:** vib.py's feet-listening brain learned 3 of 3 (12–13.5 m) with the lag organ, own steps cancelled, and no spine. Here the own steps are loud and the creature must stop to hear. A hand-written stop-listen-walk policy gains 13.2 m (no rain), so the world is fine; evolution from scratch does not find it.
+- **Cancelled:** the queued rerun of the 12 hand-encoder runs at rain ≤ 1 (`bti0jqj8z`), stopped before any of it started (no log files were created). Same set-up, same expected outcome, 8 CPU-hours.
+- **Proposed instead (school recipe, not started):** (1) a standing school: the creature stands, the thumper is anywhere, it must turn to face it using only what comes up the spine (like the pinned pivot practice); (2) then the walking task, starting from that brain and encoder, with the spine variants compared there. Prediction to write before running.
+
+## 2026-12-04 14:15 — Energy demand, first two experiments queued in series (owner: "should we add energy demand ...?" → "yes, queue both in serial")
+**1. Speed school v3, energy instead of the facing rule.** `walk/speedschool.py`: env `ENERGY`: cost ENERGY × (speed / 5 m/s)² per step, in metres of distance error (default 0, earlier runs unchanged); new test measure `energy` (mean (speed/5)²).
+- Check before running (30 worlds, changing speed): hand follower −1.35 (energy 0.18) at price 1 and −1.71 at price 3; the v1 orbiters −1.78 / −2.09 / −2.41 at price 1, −2.70 to −3.44 at price 3 (they spend 2–3× the energy: 0.36–0.52). So orbiting no longer pays. Chosen price: 2.
+- Run: `ENERGY=2 TAG=_energy SEED=1..3` (FACE = 0) → `results/speed_<s>_energy.json`, after v2 finishes.
+- Prediction: in at least 2 of 3 seeds, with the leader standing: standing > 50% of the time and leader beside < 30%; own speed follows the leader r > 0.5; distance error under 2 m on changing speed.
+
+**2. An energy cost for the memory lobe's own firing.** `walk/memschool.py`: env `ACT`: loss += ACT × mean squared unit activity (default 0); every run now reports `mean_activity`, and ring lobes get a lesion map built in (`lesion_by_position`: 6 neighbouring units silenced at each of the 24 starts, 400 episodes, at the longest trained silence) and `harmless_positions` (right > 95%). Smoke test passed (30 steps, deleted).
+- Runs: hold / latest / bandit × ring × seeds 1–3, with `ACT=0.1 TAG=_act` and controls `ACT=0 TAG=_ctl` (fresh controls, because the original 27 lobes had 7/2 sockets and today's code has 9/5) → `results/mem_<school>_ring_<s>_{act,ctl}.json`. GPU, two at a time, after speed v3.
+- Prediction: with the cost, at least 7 of 9 lobes still ≥ 95% right at the trained silence, with lower mean activity; and harmless lesion positions rise against the matching control in at least 2 of 3 seeds per school (the memory packed into a narrower stretch).
+
+## 2026-12-04 14:40 — Energy costs tied to nature's scaling laws (owner: "I would love to have some tie in with nature's power laws for those costs"); queued runs not yet started, so changed before running
+- **Moving** (`speedschool.py ENERGY`): cost now ENERGY × |speed| / 5 per step instead of (speed/5)². Metabolic power in running animals rises about linearly with speed, so the cost per metre (cost of transport) is about constant; per kg it scales as M^−0.32 (Taylor, Heglund & Maloiy 1982; arthropods fit the same line). Resting cost (Kleiber, M^0.75) is equal for all candidates in a school, so it is left out there; it matters only where energy is a budget (the creature).
+  - Recheck (30 worlds, changing speed): price 1 / 2 / 3: hand follower −1.51 / −1.85 / −2.19 (energy 0.34); v1 orbiters −1.93 to −2.54 / −2.54 to −3.19 / −3.15 to −3.84 (energy 0.52–0.65). Price 2 kept; the queued command is unchanged and picks up the new formula.
+- **Thinking** (`memschool.py ACT`): cost now ACT × mean |activity| instead of activity². Signalling energy in grey matter grows with firing rate (Attwell & Laughlin 2001), and an L1 cost favours sparse firing (Lennie 2003). Smoke test passed. ACT 0.1 kept.
+- **Later, noted:** a wiring cost proportional to connection length (Chen, Hall & Chklovskii 2006 on *C. elegans*; Clune, Mouret & Lipson 2013: connection cost alone gives modular networks) for volumes with real geometry; Kleiber resting cost and M^−0.32 cost of transport for the creature, where bodies of 4–24 legs differ in mass and energy is a budget; Froude-number gait changes (walk–run near Fr ≈ 0.5).
+- Predictions as in the 14:15 entry.
+
+## 2026-12-04 15:00 — Speed school v2 ("keep it in front", FACE = 5): 1 of 3 learns the intended skill; 1 stops but cannot finish the turn; 1 still orbits
+Run: `FACE=5 TAG=_face SEED=1..3 python speedschool.py` → `results/speed_<s>_face.json` (100 worlds; legs 30). Fixed pace: error 3.19 m.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| changing: error / r / leader in front | 1.14 m / +0.50 / 57% | **0.54 m / +0.75 / 99%** | 1.52 m / +0.04 / 5% (beside 65%) |
+| leader still: standing / in front | 100% / 0% (at ~44°) | **95% / 100%** | 0% / 0% (beside 100%: orbits) |
+| sudden stop: error / r / standing | 1.70 / +0.74 / 66% | **0.77 / +0.85 / 53%** | 0.83 / +0.66 / 2% |
+| leader at 4 m/s: error | 3.70 | 1.42 | 3.18 |
+| legs: changing error / in front | 1.18 / 58% | **0.54 / 95%** | 2.16 / 9% |
+| own-speed sense cut: error | 1.26 | 0.61 | 1.59 |
+
+- **Seed 2 is the skill asked for:** it slows, stops facing a standing leader 95% of the time, its speed follows the leader's (r = 0.75; 0.85 in the sudden stop), error 0.54 m (a sixth of the fixed pace), and it works unchanged on the legs (0.54 m, in front 95%).
+- **Seed 1 slows and stops (100% standing with the leader still, r = 0.50), but ends ~3.4 m away with the leader ~44° to the side** (traced: drives 0.29 / 0.22, own speed 0.01 m/s, for the last 9 s). Near standstill the legs have a turning dead zone (drive table: small side differences give 0.0 rad/s turn between drives 0.15 and 0.35), so the small correction it asks for does nothing. A motor limit, not a missing decision.
+- **Seed 3 still orbits** (leader beside 65–100%), even though the facing cost makes that score worse than following (checked: −4.0 against −1.2 to −2.2). A local optimum ES did not leave.
+- Prediction (≥ 2 of 3 with front > 70%, standing > 50% when still, r > 0.5, error < 2 m): **not met, 1 of 3** (seed 2). With seed 1, slowing down and stopping as such appears in 2 of 3.
+- The own-speed sense is barely used (cutting it changes the error by +0.07 to +0.12 m).
+- Note for the creature: the leg dead zone near standstill means fine turning has to happen while walking, or with opposite drives (spin), not with small differences at low drive.
+
+Next (queued, starting now): v3 with the energy cost (linear in speed) instead of the facing rule, then the memory activity-cost runs.
+- Animation: `walk/results/show_speed_2_face_s200000.gif` (brain 2 on the dot, world 200000: leader stands 3.3 s, then 2.5 m/s, then 4 m/s; error 0.42 m in that world). The follower backs up a little at the start and oscillates about the leader's speed for ~4 s before settling.
 ---
 
 # Parallel line of work: Claude project thread (merged 2026-12-02 on branch `combine/project-milli-vibe`)
@@ -2666,3 +2909,13 @@ names, to avoid clashing with `main`'s own runs of the same cells). Metres gaine
   next variant: the foot cell reading per-foot lags from the hand organ (lag organ for timing, foot cell for the
   direction), and the shared spine with a stop-and-listen schedule (start with LISTEN forced while standing).
 - Caveat: one setting each, 3 seeds, 150 generations; `main`'s own spine grid may differ in schedule.
+
+**Update, 2026-12-04 ~14:45 UTC: `main` merged again (up to 85bc780).** Brings the busy-world (environmental noise)
+training and fine-tunes, the link ablations, the hub results, way home at 60 s, the spine diagnosis, the speed school
+v1/v2, the energy costs, and the GitHub Pages site (`docs/`). `walk/spine.py` merged automatically: `main`'s rain/decoy
+noise and hand check policy sit next to this branch's `ENC=footvol`.
+- `main`'s spine diagnosis (13:50) matches the footvol entry above: 24 of 24 of its runs, wide spine included, also
+  learned nothing. Note one difference: this branch's laptop controls ran the pre-noise `spine.py`, and there the hand
+  lag organ on the wide spine learned in 2 of 3 (9.5, 13.0 m). `main`'s wide/hand runs had rain up to 3, which its own
+  hand policy check shows ruins the hand encoder. So the wide spine is learnable in a quiet world; the rain was the
+  blocker there. Footvol and the learned encoder fail even in the quiet world.

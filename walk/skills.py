@@ -32,6 +32,20 @@ Skills (300 steps = 6 s episodes; score in metres unless said):
   contour start on the steep flank of such a hill: walk round it keeping level (within 10% of the hill's height).      score = metres of arc swept while level
 Fine-tune on legs (REVIEW 19:50): FT=<leg set> INIT=runs/skill_<skill>_<b>.npz GENS=30 trains the brain further with the real legs as the body
 (does it learn calmer steering?). Every test also reports dcmd = mean |change of the turn command| per second.
+Environmental noise (owner: "add the noisy environment ... I was thinking more of environment noise", LOG 2026-12-04). The senses stay exact;
+the WORLD gets busier, and everything reaches the creature through the same sense physics. noise = level L >= 0:
+  wind      gusts push the body: a drift of up to 0.3 L m/s that changes direction and size every 2 s
+  glints    round(2 L) look-alikes wander at 1 m/s within 25 m: things that catch the target eyes (and the danger eyes) at 0.6 of the
+            brightness of the real thing, more when near
+  leaves    round(4 L) small leaves (radius 0.3 m) blow past at 1-3 m/s: the antennae feel them, the body walks through them
+  chirpers  round(L) other chirpers 15-40 m away, each with its own rhythm (0.45-0.8 s); and wind clicks from random directions
+            (probability 0.02 L per step, loudness 0.1-0.4)
+  smells    round(3 L) odour patches (1.5 m) scattered over the area, at 0.6 of the trail's strength
+  drafts    round(2 L) warm and cool puffs (4 m wide, +-0.15) drifting at 1 m/s
+  rough     round(6 L) small bumps (0.6 m high, 1.5 m wide) on the ground near the path: they tilt the gravity sense and the slide
+The old sensor-noise version (jitter, flicker, spikes) is kept as `sensor_noise` but not used for training.
+NOISECUR=1: every training episode draws its own level from U(0, Lmax), Lmax rising from 0 to NOISEMAX (3) over the first 60% of
+generations and then staying there, so the brain meets every level from clean to very noisy throughout. Tests add levels 0, 1, 2, 4 (4 never trained).
 Env: SKILL, SEED, GENS (150), POP (64), K (4), H (6), STEPS (300), TAG. Outputs runs/skill_<skill>_<seed><tag>.npz, results/skill_<skill>_<seed><tag>.json.
 Tests: dot (100 worlds); senses switched off (all inputs 0); a straight walker; and the brain on three sets of trained legs, and on 12 legs."""
 import os, sys, json, time
@@ -46,6 +60,7 @@ DT, RB, PEN, NI = crawl.DT, co.RB, 10.0, 22
 CLAWC, CLAWF, CLAWK = np.array([0, 0.5, 1.0]), np.array([1.0, 0.68, 0.05]), np.array([3.4, 1.05, 0.45])
 EYES, ANT5, ANTL, TIPS, TIPL, VP = np.deg2rad([45.0, -45.0]), np.deg2rad([70.0, 25.0, 0.0, -25.0, -70.0]), 6.0, np.deg2rad([35.0, -35.0]), 2.5, 4.5
 SKILLS = ('seek', 'avoid', 'flee', 'orbit', 'hug', 'trail', 'bump', 'listen', 'warm', 'climb', 'contour')
+NCUR, NMAX = int(E('NOISECUR', '0')), float(E('NOISEMAX', '3'))
 EARD = float(E('EARD', '30'))   # distance over which a chirp fades to half. The first listen runs used 8 (too faint at 25-35 m: 3 of 3 learned to spin on the spot)
 PATCH, EARS = np.deg2rad([60.0, 0.0, -60.0]), np.deg2rad([90.0, -90.0])
 
@@ -120,25 +135,37 @@ def make_world(skill, rng, th0, cone=np.pi):
 
 def sense(w, pos, th):
     x = np.zeros(NI)
-    if w['T'] is not None: x[0:3] = look(pos, th, w['T'])
-    if w['X'] is not None: x[3:6] = look(pos, th, w['X'])
-    if len(w['obs']) and w['ant']: x[6:11] = antennae(pos, th, w['obs'])
-    if w['pts'] is not None: x[11:13] = smell(pos, th, w['pts'])
+    L = w.get('L', 0)
+    if w['T'] is not None: x[0:3] = look(pos, th, w['T']); x[0:2] = env_eyes(x[0:2], pos, th, w['glint']) if L else x[0:2]
+    if w['X'] is not None: x[3:6] = look(pos, th, w['X']); x[3:5] = env_eyes(x[3:5], pos, th, w['glint']) if L else x[3:5]
+    obs = w['obs']
+    if L and len(w['leaf']): obs = np.concatenate([obs, np.concatenate([w['leaf'], np.full((len(w['leaf']), 1), 0.3 - 0.8 * RB)], 1)])
+    if len(obs) and w['ant']: x[6:11] = antennae(pos, th, obs)
+    if w['pts'] is not None:
+        x[11:13] = smell(pos, th, w['pts'])
+        if L and len(w['patch']): x[11:13] = np.maximum(x[11:13], 0.6 * smell(pos, th, w['patch']))
     x[13:16] = w['touch']; x[16:18] = w['ear']
     if w['Wm'] is not None:
-        v = float(np.exp(-np.hypot(*(w['Wm'] - pos)) / 15.0)); w['wslow'] = v if w['wslow'] is None else w['wslow'] + (v - w['wslow']) * DT / 1.0
+        v = float(np.exp(-np.hypot(*(w['Wm'] - pos)) / 15.0)) + (sum(a * np.exp(-((pos - q) ** 2).sum() / 32.0) for q, a in zip(w['puff'], w['puff_a'])) if L else 0.0); w['wslow'] = v if w['wslow'] is None else w['wslow'] + (v - w['wslow']) * DT / 1.0
         x[18:20] = v, np.clip(10 * (v - w['wslow']), -1, 1)
-    if w['hill'] is not None: g = grad(w['hill'], pos); x[20:22] = np.clip(np.array([g[0] * np.cos(th) + g[1] * np.sin(th), -g[0] * np.sin(th) + g[1] * np.cos(th)]) / 1.5, -1, 1)
+    if w['hill'] is not None: g = grad(w['hill'], pos) + (env_grad(w, pos) if L else 0); x[20:22] = np.clip(np.array([g[0] * np.cos(th) + g[1] * np.sin(th), -g[0] * np.sin(th) + g[1] * np.cos(th)]) / 1.5, -1, 1)
     return x
 
 
 def update(w, pos, hit, th=0.0, cdir=0.0):
     """Advance the world one step and keep the running pieces of the score. Returns True when the episode ends early."""
-    s = w['skill']; w['n'] += 1; w['band'] += hit; w['touch'] = w['touch'] * (1 - DT / 0.5)
+    s = w['skill']; w['n'] += 1; w['band'] += hit
+    if w.get('L', 0): env_step(w)
+    w['touch'] = w['touch'] * (1 - DT / 0.5)
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
         d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
-        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
+        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS)))
+        if w.get('L', 0):
+            for q, pp, ph in zip(w['chirp'], w['chirp_p'], w['chirp_ph']):
+                d2 = q - pos; on2 = ((w['n'] * DT + ph) % pp) < 0.15; a = np.maximum(a, on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))))
+            if w['erng'].uniform() < 0.02 * w['L']: a = np.maximum(a, w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))))
+        w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
     if s == 'flee':
         e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
         if d < 1.5: w['caught'] = True; return True
@@ -172,20 +199,61 @@ def score(w, pos, steps):
     return 0.5 * w['prog']
 
 
-def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False, smooth=0.0, cone=np.pi):
+def env_make(w, rng, L, th0):
+    """Add the environmental clutter of level L to a world."""
+    n = lambda k: int(round(k * L)); ang = lambda m: rng.uniform(0, 2 * np.pi, m); rad = lambda m, a, b: rng.uniform(a, b, m)[:, None]
+    a = ang(n(2)); w['glint'] = rad(len(a), 3, 25) * np.stack([np.cos(a), np.sin(a)], 1); w['glint_h'] = ang(len(a))
+    a = ang(n(4)); w['leaf'] = rad(len(a), 2, 20) * np.stack([np.cos(a), np.sin(a)], 1); w['leaf_v'] = rad(len(a), 1, 3) * np.stack([np.cos(ang(len(a))), np.sin(ang(len(a)))], 1)
+    a = ang(n(1)); w['chirp'] = rad(len(a), 15, 40) * np.stack([np.cos(a), np.sin(a)], 1); w['chirp_p'] = rng.uniform(0.45, 0.8, len(a)); w['chirp_ph'] = rng.uniform(0, 0.8, len(a))
+    a = ang(n(3)); w['patch'] = rad(len(a), 2, 30) * np.stack([np.cos(a), np.sin(a)], 1)
+    a = ang(n(2)); w['puff'] = rad(len(a), 2, 30) * np.stack([np.cos(a), np.sin(a)], 1); w['puff_a'] = rng.choice([-0.15, 0.15], len(a)); w['puff_h'] = ang(len(a))
+    a = ang(n(6)); w['bump'] = rad(len(a), 2, 30) * np.stack([np.cos(a), np.sin(a)], 1)
+    w['L'], w['gust'], w['erng'] = L, np.zeros(2), rng
+
+
+def env_step(w):
+    L, r = w['L'], w['erng']
+    if w['n'] % 100 == 0: a = r.uniform(0, 2 * np.pi); w['gust'] = r.uniform(0, 0.3 * L) * np.array([np.cos(a), np.sin(a)])
+    w['glint_h'] = w['glint_h'] + r.normal(0, 0.1, len(w['glint_h'])); w['glint'] = w['glint'] + DT * np.stack([np.cos(w['glint_h']), np.sin(w['glint_h'])], 1)
+    w['leaf'] = w['leaf'] + DT * w['leaf_v']; w['puff_h'] = w['puff_h'] + r.normal(0, 0.1, len(w['puff_h'])); w['puff'] = w['puff'] + DT * np.stack([np.cos(w['puff_h']), np.sin(w['puff_h'])], 1)
+
+
+def env_eyes(x, pos, th, P):
+    """Eye brightness with look-alikes: each eye takes the brighter of the real thing and 0.6 x (nearness-weighted) look-alikes."""
+    for q in P:
+        d = q - pos; dist = float(np.hypot(*d)); b = np.arctan2(d[1], d[0]) - th; x = np.maximum(x, 0.6 * np.clip(1.5 - dist / 20, 0, 1) * (1 + np.cos(b - EYES)) / 2)
+    return x
+
+
+def env_grad(w, pos):
+    g = np.zeros(2)
+    for q in w.get('bump', ()): d = pos - q; g += -d / 1.5 ** 2 * 0.6 * np.exp(-(d ** 2).sum() / (2 * 1.5 ** 2))
+    return g
+
+
+def sensor_noise(x, rng, L):
+    x = x + rng.normal(0, 0.05 * L, x.shape); x = np.where(rng.uniform(size=x.shape) < 0.02 * L, 0.0, x)
+    return np.where(rng.uniform(size=x.shape) < 0.01 * L, rng.uniform(size=x.shape), x)
+
+
+def run(brain, theta, skill, seed, body='dot', legs=None, n_legs=6, steps=300, senses=True, policy='brain', record=False, smooth=0.0, cone=np.pi, noise=0.0):
     """smooth (s): on legs, the turn command is low-pass filtered with this time constant before it reaches the leg rule (LOG 2026-12-02 19:20)."""
     rng = np.random.default_rng(int(seed) + 13); th0 = 0.0
     if body == 'legs':
         env = crawl.Crawler(n_legs); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
-    w = make_world(skill, rng, th0, cone); pos, th, c, tr = np.zeros(2), th0, 0.0, []; dcmd, ulast = 0.0, 0.0
+    nrng = np.random.default_rng(int(seed) + 977); w = make_world(skill, rng, th0, cone)
+    if noise: env_make(w, np.random.default_rng(int(seed) + 978), noise, th0)
+    pos, th, c, tr = np.zeros(2), th0, 0.0, []; dcmd, ulast = 0.0, 0.0
     for t in range(steps):
-        x = sense(w, pos, th) if senses else np.zeros(NI); u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos); dcmd += abs(u - ulast); ulast = u
+        x = sense(w, pos, th) if senses else np.zeros(NI)
+        u, cl = brain.act(theta, x) if policy == 'brain' else (0.0, 0.0); g = grad(w['hill'], pos) + (env_grad(w, pos) if noise else 0); dcmd += abs(u - ulast); ulast = u
         if body == 'dot':
             c += (u - c) * DT / TAU; ac = abs(c); f = np.interp(cl, CLAWC, CLAWF); th += np.sign(c) * np.interp(ac, CMD, YAW) * f * DT
             pos = pos + (np.interp(ac, CMD, SPD) * f * np.array([np.cos(th), np.sin(th)]) - np.interp(cl, CLAWC, CLAWK) * g) * DT
         else:
             c = c + (u - c) * DT / smooth if smooth else u
             env.pull = -crawl.GRAV * g; env.claw = np.full(env.n, cl); leg, bd, info = env.step(ctrl.act(leg, bd, c)); pos, th = env.pos, env.th
+        if noise: pos = pos + w['gust'] * DT
         pos, hit, cdir = push(pos, w['obs'])
         if body == 'legs': env.pos = pos
         end = update(w, pos, hit, th, cdir)
@@ -207,8 +275,9 @@ def main():
     FT = E('FT', ''); ftkw = dict(body='legs', legs=np.load(f'{HERE}/runs/target_legg_6_{FT}.npz')['theta']) if FT else {}
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
     if FT: name = f"skill_{skill}_{seed}_ftlegs{FT}{tag}"
+    if NCUR and not FT: name = f'skill_{skill}_{seed}_noisy{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(noise_kind='environment', noisecur=NCUR, noisemax=NMAX, ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
@@ -217,7 +286,8 @@ def main():
             print(f"gen {gen:4d}  {skill}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  caught {s['caught']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
-        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen), **ftkw)['score'] for j in range(K)]) for th in cand])
+        lev = np.random.default_rng(gseed + 3).uniform(0, NMAX * min(1.0, gen / (0.6 * gens)), K) if NCUR else np.zeros(K)
+        F = np.array([np.mean([run(brain, th, skill, gseed + j, steps=steps, cone=cone_of(gen), noise=lev[j], **ftkw)['score'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
@@ -226,6 +296,8 @@ def main():
     for ls in (1, 2, 3):
         legs = np.load(f'{HERE}/runs/target_legg_6_{ls}.npz')['theta']; out[f'legs{ls}'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, **kw)
     out['legs3_straight'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=legs, policy='straight', **kw)
+    for L in (0, 1, 2, 4): out[f'dot_noise_{L}'] = test(brain, theta, skill, noise=float(L), **kw)
+    out['legs1_noise_2'] = test(brain, theta, skill, seeds=range(200_000, 200_030), body='legs', legs=np.load(f'{HERE}/runs/target_legg_6_1.npz')['theta'], noise=2.0, **kw)
     out['legs3_12legs'] = test(brain, theta, skill, seeds=range(200_000, 200_015), body='legs', legs=legs, n_legs=12, **kw)
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f'--- {name}: ' + '; '.join(f"{k} {q['score']:.1f} (touch {q['touch']:.0%}, caught {q['caught']:.0%}, dcmd {q['dcmd']:.1f})" for k, q in out.items()) + f'; {time.time() - t0:.0f}s', flush=True)
