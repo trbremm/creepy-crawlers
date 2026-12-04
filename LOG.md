@@ -2369,3 +2369,18 @@ Runs as in the 21:10 prediction (`walk/tentlad.py`, 100 generations, 3 seeds, an
 
 Videos: `results/ladder1_notice.gif` (start cell against notice seed 2), `results/ladder1_notice_nohab.gif` (no habituation, seed 2, same world).
 Next on the ladder (not started): stage 2, map the shape by touch (coverage reward, habituation per region, read-out test of the map).
+
+## 2026-12-04 ~23:30–00:15 local (UTC+1): learned imagination, stage 1 "my own body": predicts its own 8-segment arm 1 s ahead to 7–8 cm (3 of 3); one rule for other lengths only partly (owner 23:01: "a learned imagination ... predicts the next moment from this moment plus what I'm doing")
+
+No prediction was written before these runs (they were a first build, run while the reaching arms train). **Code:** `walk/tentimag.py` (new; PyTorch 2.15 CPU, installed in the venv). Data: motor babbling on the real tentacle with muscle pairs (each muscle's activation a slow random walk with held phases and jumps, varied co-contraction, suckers off, no objects), 300 episodes × 6 s = 90,000 ticks of (q, qd, aR, aL) → next (q, qd). Model: one shared segment rule (own angle, speed, absolute angle, its two activations, its radius; 3 rounds of 4-number messages each way along the chain; outputs its own change), 28k numbers; trained 3,000 batches on one-step changes, then 3,000 on 10-step roll-outs with its own predictions fed back. Test: 400 windows from 40 held-out babbling episodes per length; 1 s = 50 steps rolled out from one true state with the true muscle commands.
+
+| | 1 step: joint error | 1 s roll-out: joint error / tip error |
+|---|---|---|
+| "nothing changes" | 0.007 rad | 0.134 rad / 32 cm (n8); 0.13–0.14 / 39–40 cm (n12–24) |
+| "keeps its speed" | 0.0025 | 0.33–0.36 / 79–90 cm |
+| trained on 8 segments, seeds 1 / 2 / 3: on 8 | 0.001 | **0.012–0.015 / 7.2–8.3 cm** |
+| same, on 12 / 16 / 24 (untrained) | 0.0012–0.0018 | 0.05–0.11 / 26–70 cm; 0.11–0.35 / 57–105 cm; 0.32–0.78 / 83–127 cm |
+| trained on 8 and 16, on 8 / 12 / 16 / 24 | 0.0012–0.0017 | 0.021–0.024 / 12–15 cm; 0.022–0.027 / 18–24 cm; 0.029–0.045 / 23–43 cm; 0.11–0.12 / 54–81 cm |
+- **It learns its own body:** 1 s ahead the tip is off by 7–8 cm, a quarter of "nothing changes", 3 of 3 seeds. The one-step-only phase was not enough: before the roll-out training its 1 s roll-outs were worse than "nothing changes" (1.5–1.8 rad), so carrying the arm's state had to be trained explicitly, as the owner expected (the history problem).
+- **One local rule for any length: partly.** Trained on 8 only, it fails on other lengths. Trained on 8 and 16, it works in between (12 segments, untrained: 18–24 cm against 39 for "nothing changes") and on 16 (joint error a third of "nothing changes"), but not beyond (24 segments fails). Unlike the brains here, which carry over from 8 to 16 untrained.
+- Next stages, not started: things on their own (a drifting ball), touch (how a touched ball moves), then dreaming a skill in the learned head and testing it on the real arm.
