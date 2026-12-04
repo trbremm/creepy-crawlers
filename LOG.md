@@ -2177,3 +2177,30 @@ Errors are mean |bend − target| in radians per joint (scaled to 8-segment unit
 
 **Animations** (`results/`): `tcell_compare_n8.gif` (passive, hand PD, command-to-all seed 3, passed-down seed 1; same start, commands 0 → +1 → −0.6; dashed line = target shape); `tcell_bcast_3_n16.gif` (hand PD and seed 3 on 16 segments).
 **Next (not started):** fix the passed-down command (curriculum), then the tip-pointing and grab-and-lift lessons with the suckers.
+
+## 2026-12-03 23:35 – 2026-12-04 ~01:50 local (UTC+1): tentacle skills with a "nerve" to every cell: reach 3 of 3 (but worse than a hand controller); grab and lift 0 of 6 (owner: "we don't need too much passing down ... we can mimic an effective nerve system, let's go to skills")
+
+**Code:** `walk/tentskill.py` (new). One socket layout for every tentacle skill, so cells can be swapped and started from each other. Each segment's cell sees its own 6 senses (bend, bend speed, angle from straight down as sin/cos, touch, own sucker), 3 numbers from each neighbour, a **nerve** that is the same for every cell (target position from the base, tip minus target, grab command), and the target as seen from the end of its own segment (along / across). It gives the joint torque, its sucker (on/off) and 3 numbers each way. 356 numbers for any length. Evolution as before (POP 64, K 3, 150 generations; reach about 58 min per run, grab about 95 min, several in parallel on the 4-core cloud machine; one machine restart, runs resumed from their 10-generation checkpoints).
+**Baselines** (`python tentskill.py baselines` → `results/tskill_baselines.json`): passive; and a **hand controller that knows the physics**: gravity and stiffness compensation from MuJoCo + a spring from the tip to the target through the tip's Jacobian + tip damping (gains tuned on a 4 × 3 grid). For grab it turns all suckers on at the first touch and then aims 0.5 m above where the ball started.
+
+### Reach (target moves every 2 s; `SKILL=reach SEED={1,2,3}` → `results/tskill_reach_<seed>.json`; 40 test episodes = 120 targets)
+| | tip distance at the end of each 2 s (cm) | within 10 cm | within 5 cm | time to 10 cm | 16 segments untrained: distance / within 10 cm |
+|---|---|---|---|---|---|
+| passive | 78 | 8% | 1% | | |
+| hand controller (kp 40, kd 10) | **8** | **78%** | **55%** | 0.68 s | 54 cm / 3% (gains tuned for 8) |
+| cell seed 1 / 2 / 3 | 16.2 / 15.3 / 15.0 | 25 / 26 / 43% | 3 / 3 / 7% | 0.52 / 0.44 / 0.56 s | 17.8 / 16.3 / 15.8 cm, 10 / 11 / 21% |
+- **3 of 3 learned to point the tip** at a moving target (78 → 15–16 cm) and get there quickly, but **all three are about twice as far off as the hand controller** at the end, which knows the gravity load exactly. The cells hold a zig-zag posture (neighbouring joints bent opposite ways; see the GIF), and their suckers flicker, which costs nothing in this lesson.
+- **All three work on 16 segments untrained** at nearly the same accuracy (16–18 cm), where the hand controller with its 8-segment gains falls apart (54 cm). Same pattern as the curl lesson: the shared cell carries over to a finer tentacle.
+
+### Grab and lift (ball on a post at a random reachable place; `SKILL=grab SEED={1,2,3}`, and the same started from each reach cell: `INIT=runs/tskill_reach_<seed>.npz TAG=_fromreach`)
+| | touched the ball | lifted ≥ 15 cm | knocked it off the post | score |
+|---|---|---|---|---|
+| passive | 18% | 0% | 15% | −0.236 |
+| hand controller (kp 5, kd 10) | 38% | **10%** | 12% | −0.070 |
+| cell from scratch, seeds 1 / 2 / 3 | 20 / 43 / 13% | 0 / 0 / 0% | 18 / 35 / 13% | −0.17 / −0.28 / −0.14 |
+| cell from reach, seeds 1 / 2 / 3 | 18 / 38 / 25% | 0 / 0 / 0% | 18 / 20 / 25% | −0.20 / −0.17 / −0.22 |
+- **0 of 6 lift the ball.** The best cells score better than passive only by moving near the ball without knocking it off; in the animation they hover a few cm from it and never close in. Starting from a reach cell did not help (it lost most of its reach on the way).
+- The lesson is hard as posed: even the hand controller lifts in only 10% (it tends to push the ball off the post with the tip). Touching is risky (the ball falls and the score drops below zero), and the lift reward comes only after touching, sucking and curling all line up, so evolution sees no gradient towards it. The same kind of failure as the command passed down cell by cell.
+- Next, not started: split it into smaller schools, as main did for memory: (1) **hold and lift** — the ball starts stuck to the tip, the lesson is suckers on and curl up (the physics check showed it can be done); (2) **touch gently** — reach the ball and stop on contact without knocking it; then put them together. Or replace the post with food that drifts by slowly (the owner's eventual scene), where knocking it costs nothing.
+
+Animations (`results/`): `tskill_reach.gif` (passive, hand, cell seed 3 on 8 and on 16 segments; green × = target; purple segments = sucker on); `tskill_grab.gif` (passive, hand, grab cell from scratch seed 3, from reach seed 2; a world where the hand controller lifts the ball 21 cm).

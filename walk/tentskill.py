@@ -1,0 +1,225 @@
+"""Skills for the hanging tentacle (tentacle.py), each learned by one shared segment cell (owner 2026-12-03: "we don't need too much
+passing down ... we can mimic an effective nerve system, let's go to skills"). So the commands and the target reach every cell
+directly (a nerve to every segment, as VAR=bcast in tentcell.py, which learned in 3 of 3 where passing down learned in 0 of 3).
+  SKILL=reach SEED=1 python tentskill.py                         train, then test -> runs/tskill_<skill>_<seed><tag>.npz, results/...json
+  SKILL=grab SEED=1 INIT=runs/tskill_reach_1.npz TAG=_fromreach python tentskill.py      start from the reach cell
+  python tentskill.py baselines                                  passive and a hand controller (below) -> results/tskill_baselines.json
+One socket layout for every skill (unused sockets are 0), so cells can be compared, swapped and started from each other:
+  own (6): bend / JMAX, tanh(bend speed / 5), angle from straight down (sin, cos), touch (tanh(force / 5)), own sucker on;
+  neighbours (2M = 6): 3 numbers from the segment above, 3 from below (last tick);
+  nerve, the same for every cell (5): target position from the base (x / L, z / L), tip minus target (x / L, z / L), grab command;
+  local (2): the target seen from the end of this segment, along and across the segment (/ L);  bias.
+Out: joint torque (tanh), sucker (on if > 0), 3 numbers up, 3 down. H = 12: 20 * 12 + 12 + 8 * 12 + 8 = 356 numbers for any n.
+Skills (6 s episodes, a tick every 0.02 s, starting from a random bent, moving pose):
+  reach  a target point that moves every 2 s (to a random reachable place: the tip position of a random pose with every joint
+         within +-0.6 rad, kept 0.15 m below the ceiling). Score = - mean tip distance / L - 0.02 mean torque^2.
+  grab   a ball (5 cm, 0.1 kg) rests on a post at a random reachable place; the tentacle starts nearly still, hanging; grab command on.
+         Score = - 0.5 mean distance from the tentacle's surface to the ball / L + 2 * mean over the last 2 s of the ball's rise (clipped to [-0.1, 0.6] m)
+         - 0.01 * share of suckers on. The target sockets point at the ball (wherever it is).
+Hand controller (the baseline, knows the physics): torque = gravity and stiffness compensation (MuJoCo's bias force + k q) + gear *
+(kp * J^T (target - tip) - kd * J^T tip velocity) / L (J = the tip's Jacobian), clipped; for grab: reach the ball, all suckers on once anything touches it, then aim 0.5 m above
+where it started. Env: SKILL, SEED, GENS (200), POP (64), K (4), N (8), INIT, TAG."""
+import os, sys, json, time
+import numpy as np
+import mujoco
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import tentacle as tt
+E = os.environ.get
+M, H, TICK, SECS = 3, 12, 10, 6.0
+NI, NO = 6 + 2 * M + 5 + 2 + 1, 2 + 2 * M
+L = tt.LENGTH
+DTT = TICK * 0.002
+
+
+class Cell:
+    n = NI * H + H + NO * H + NO
+
+    @staticmethod
+    def init(rng): return np.concatenate([rng.standard_normal(NI * H) * 0.4, np.zeros(H), rng.standard_normal(NO * H) * 0.3, np.zeros(NO)])
+
+    @staticmethod
+    def act(theta, X):
+        i = NI * H; W1 = theta[:i].reshape(H, NI); b1 = theta[i:i + H]; j = i + H; W2 = theta[j:j + NO * H].reshape(NO, H); b2 = theta[j + NO * H:]
+        return np.tanh(np.tanh(X @ W1.T + b1) @ W2.T + b2)
+
+
+def sample_target(rng, n):
+    for _ in range(100):
+        a = np.cumsum(rng.uniform(-0.6, 0.6, n) * 8 / n); sl = L / n
+        p = np.array([0.0, tt.BASEZ]) + sl * np.array([-np.sin(a).sum(), -np.cos(a).sum()])
+        if p[1] < tt.BASEZ - 0.15: return p
+    return np.array([0.0, tt.BASEZ - L])
+
+
+class World:
+    def __init__(self, skill, seed, n=8):
+        self.rng = np.random.default_rng(int(seed)); self.skill, self.n = skill, n
+        if skill == 'grab':
+            b = sample_target(self.rng, n); self.rb = 0.05
+            b[1] = max(b[1], 0.25); self.ball0 = b.copy()
+            self.T = tt.Tentacle(n, floor=True, food=[(b[0], b[1], self.rb, 0.1)], pedestal=(b[0], b[1] - self.rb))
+            self.bid = mujoco.mj_name2id(self.T.m, mujoco.mjtObj.mjOBJ_BODY, 'f0')
+        else:
+            self.T = tt.Tentacle(n, floor=False); self.targets = [sample_target(self.rng, n) for _ in range(3)]
+        T = self.T; q0 = self.rng.normal(0, 0.25 if skill != 'grab' else 0.05, n) * 8 / n   # grab starts nearly still, or the swing knocks the ball off
+        if skill == 'grab':     # do not start inside the ball: retry the start pose until no contact
+            for _ in range(20):
+                T.reset(q0);
+                if T.d.ncon == 0 or all(T.m.geom_bodyid[c.geom1] != self.bid and T.m.geom_bodyid[c.geom2] != self.bid for c in T.d.contact[:T.d.ncon]): break
+                q0 = self.rng.normal(0, 0.25, n) * 8 / n
+        T.reset(q0); T.d.qvel[:n] = self.rng.normal(0, 0.5 if skill != 'grab' else 0.0, n); mujoco.mj_forward(T.m, T.d)
+        if skill == 'grab': self.bg = mujoco.mj_name2id(T.m, mujoco.mjtObj.mjOBJ_GEOM, 'fg0'); self.tg = set(T.gid.tolist())
+        self.ballz0 = float(T.d.xpos[self.bid][2]) if skill == 'grab' else 0.0
+
+    def target(self, t):
+        if self.skill == 'grab': return self.T.d.xpos[self.bid][[0, 2]].copy()
+        return self.targets[min(2, int(t * DTT // 2.0))]
+
+    def senses(self, tgt, g):
+        T, n = self.T, self.n; q, v = T.d.qpos[:n], T.d.qvel[:n]; a = np.cumsum(q); P = T.points()
+        touch = np.zeros(n) if T.d.ncon == 0 else np.tanh(T.touch() / 5); suck = (T.d.ctrl[n:2 * n] > 0.5).astype(float)
+        own = np.stack([q / tt.JMAX, np.tanh(v / 5), np.sin(a), np.cos(a), touch, suck], 1)
+        nerve = np.array([tgt[0] / L, (tgt[1] - tt.BASEZ) / L, (P[-1, 0] - tgt[0]) / L, (P[-1, 1] - tgt[1]) / L, g])
+        d = tgt[None, :] - P[1:]; u = np.stack([-np.sin(a), -np.cos(a)], 1); w = np.stack([np.cos(a), -np.sin(a)], 1)
+        loc = np.stack([(d * u).sum(1), (d * w).sum(1)], 1) / L
+        return own, nerve, loc, P
+
+
+class CellCtl:
+    def __init__(self, theta, n):
+        self.theta, self.n = theta, n; self.up = np.zeros((n, M)); self.down = np.zeros((n, M))
+
+    def __call__(self, W, own, nerve, loc, P, t):
+        n = self.n; above = np.zeros((n, M)); below = np.zeros((n, M)); above[1:] = self.down[:-1]; below[:-1] = self.up[1:]
+        X = np.concatenate([own, above, below, np.repeat(nerve[None], n, 0), loc, np.ones((n, 1))], 1)
+        o = Cell.act(self.theta, X); self.up, self.down = o[:, 2:2 + M], o[:, 2 + M:]; return o[:, 0], (o[:, 1] > 0).astype(float)
+
+
+class HandCtl:
+    """gravity compensation + Jacobian-transpose spring to the target + damping; grab: suckers on at contact, then lift."""
+    def __init__(self, kp, kd, n): self.kp, self.kd, self.n, self.held = kp, kd, n, False; self.jp = None
+
+    def __call__(self, W, own, nerve, loc, P, t):
+        T, n = W.T, self.n; m, d = T.m, T.d
+        if self.jp is None: self.jp = np.zeros((3, m.nv)); self.jr = np.zeros((3, m.nv)); self.gear = m.actuator_gear[:n, 0].copy()
+        tgt = W.target(t)
+        if W.skill == 'grab':
+            if own[:, 4].max() > 0.05 and self.held is False: self.held = True
+            if self.held: tgt = W.ball0 + np.array([0.0, 0.5])
+        tip = np.array([P[-1, 0], 0.0, P[-1, 1]]); mujoco.mj_jac(m, d, self.jp, self.jr, tip, T.bid[-1])
+        J = self.jp[:, :n]; e = np.array([tgt[0] - P[-1, 0], 0.0, tgt[1] - P[-1, 1]]); vt = J @ d.qvel[:n]
+        tau = d.qfrc_bias[:n] + m.jnt_stiffness[:n] * d.qpos[:n] + self.gear * (self.kp * (J.T @ e) - self.kd * (J.T @ vt)) / L
+        return np.clip(tau / self.gear, -1, 1), np.full(n, 1.0 if self.held else 0.0)
+
+
+def segdist(P, p, n):
+    """distance from point p to the tentacle's surface (segments as capsules with their radii)"""
+    a, b = P[:-1], P[1:]; ab = b - a; t = np.clip(((p - a) * ab).sum(1) / (ab * ab).sum(1), 0, 1); c = a + t[:, None] * ab
+    return float(np.min(np.hypot(*(p - c).T) - tt.radii(n)))
+
+
+def episode(skill, ctl, seed, n=8, record=False):
+    W = World(skill, seed, n); T = W.T; nt = int(SECS / DTT); dist = np.zeros(nt); rise = np.zeros(nt); con = np.zeros(nt, bool); tq2 = 0.0; sk = 0.0; tr = []
+    g = 1.0 if skill == 'grab' else 0.0
+    for t in range(nt):
+        tgt = W.target(t); own, nerve, loc, P = W.senses(tgt, g); u, s = ctl(W, own, nerve, loc, P, t)
+        T.step(u, s, TICK); P = T.points(); tgt = W.target(t)
+        if skill == 'grab':
+            dist[t] = max(0.0, segdist(P, tgt, n) - W.rb); rise[t] = T.d.xpos[W.bid][2] - W.ballz0
+            con[t] = any((c.geom1 == W.bg and c.geom2 in W.tg) or (c.geom2 == W.bg and c.geom1 in W.tg) for c in T.d.contact[:T.d.ncon])
+        else: dist[t] = np.hypot(*(P[-1] - tgt))
+        tq2 += np.mean(u ** 2); sk += np.mean(s)
+        if record: tr.append((P.copy(), tgt.copy(), s.copy()))
+    last = int(2.0 / DTT)
+    if skill == 'grab': score = -0.5 * dist.mean() / L + 2 * np.clip(rise[-last:], -0.1, 0.6).mean() - 0.01 * sk / nt
+    else: score = -dist.mean() / L - 0.02 * tq2 / nt
+    out = dict(score=float(score), dist=dist, rise=rise, con=con)
+    if record: out['trace'] = tr; out['world'] = W
+    return out
+
+
+def tests(skill, mk, n=8, nep=40):
+    r = [episode(skill, mk(n), 400_000 + s, n) for s in range(nep)]; per = int(2.0 / DTT); out = dict(score=float(np.mean([q['score'] for q in r])), n=nep)
+    if skill == 'reach':
+        D = np.array([q['dist'] for q in r]).reshape(nep, 3, per); end = D[:, :, -per // 4:].mean(2)
+        out.update(end_dist_cm=float(100 * end.mean()), within_10cm=float((end < 0.10).mean()), within_5cm=float((end < 0.05).mean()),
+                   time_to_10cm=float(np.mean([(np.argmax(x < 0.10) if (x < 0.10).any() else per) * DTT for x in D.reshape(-1, per)])))
+    else:
+        R = np.array([q['rise'] for q in r]); D = np.array([q['dist'] for q in r])
+        C = np.array([q['con'] for q in r]); out.update(touched=float(C.any(1).mean()), lifted_15cm=float((R[:, -per // 4:].mean(1) > 0.15).mean()), mean_rise_end=float(R[:, -per // 4:].mean()),
+                   dropped=float((R[:, -per // 4:].mean(1) < -0.1).mean()))
+    return out
+
+
+def baselines():
+    res = {}
+    for skill in ('reach', 'grab'):
+        res[f'{skill}_passive'] = tests(skill, lambda n: (lambda W, *a: (np.zeros(n), np.zeros(n))))
+        best = None
+        for kp in (5, 10, 20, 40):
+            for kd in (1, 3, 10):
+                s = np.mean([episode(skill, HandCtl(kp, kd, 8), 330_000 + j)['score'] for j in range(12)])
+                if best is None or s > best[0]: best = (s, kp, kd)
+        res[f'{skill}_hand'] = dict(kp=best[1], kd=best[2], **tests(skill, lambda n: HandCtl(best[1], best[2], n)))
+        res[f'{skill}_hand_n16'] = tests(skill, lambda n: HandCtl(best[1], best[2], n), n=16)
+        print(skill, json.dumps({k: v for k, v in res.items() if k.startswith(skill)}), flush=True)
+    json.dump(res, open(f'{HERE}/results/tskill_baselines.json', 'w'), indent=1)
+
+
+def main():
+    skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
+    name = f'tskill_{skill}_{seed}{tag}'
+    if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + (0 if skill == 'reach' else 40) + (7 if tag else 0)); theta = Cell.init(rng); nn = Cell.n
+    if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
+    cfg = dict(skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
+    mom, v, b1, b2, hist, t0 = np.zeros(nn), np.zeros(nn), 0.9, 0.999, [], time.time(); ck = f'{HERE}/runs/{name}_last.npz'; g0 = 0
+    if os.path.exists(ck):
+        z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
+    for gen in range(g0, gens + 1):
+        if gen % 10 == 0:
+            np.savez(ck, theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object))
+            s = float(np.mean([episode(skill, CellCtl(theta, n), 100_000 + j, n)['score'] for j in range(16)]))
+            if not hist or hist[-1]['gen'] != gen: hist.append(dict(gen=gen, score=s))
+            print(f'gen {gen:4d}  score {s:7.3f}  {time.time() - t0:5.0f}s', flush=True)
+        if gen == gens: break
+        eps = rng.standard_normal((pop // 2, nn)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
+        F = np.array([np.mean([episode(skill, CellCtl(th, n), gseed + j, n)['score'] for j in range(K)]) for th in cand])
+        rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
+        g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); mom = b1 * mom + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
+        theta = theta + lr * (mom / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
+    np.savez(f'{HERE}/runs/{name}.npz', theta=theta, skill=skill)
+    out = {f'n{n}': tests(skill, lambda n_: CellCtl(theta, n_), n=n), 'n16': tests(skill, lambda n_: CellCtl(theta, n_), n=16)}
+    if skill == 'grab': out['n8_suckers_off'] = tests(skill, lambda n_: (lambda c: (lambda *a: (c(*a)[0], np.zeros(n_))))(CellCtl(theta, n_)))
+    json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+    print(f'--- {name}: ' + json.dumps(out) + f'; {time.time() - t0:.0f}s', flush=True)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'baselines': baselines()
+    else: main()
+
+
+def anim(skill, runs, path, n=8, seed=400_003):
+    """runs: list of (label, npz path | 'hand' | 'passive'[, n segments]). Side view GIF, same world for all."""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.animation import FuncAnimation, PillowWriter
+    bl = json.load(open(f'{HERE}/results/tskill_baselines.json')); R = []
+    for run in runs:
+        lab, f = run[:2]; nn = run[2] if len(run) > 2 else n
+        if f == 'passive': c = lambda W, *a, nn=nn: (np.zeros(nn), np.zeros(nn))
+        elif f == 'hand': c = HandCtl(bl[f'{skill}_hand']['kp'], bl[f'{skill}_hand']['kd'], nn)
+        else: c = CellCtl(np.load(f'{HERE}/{f}')['theta'], nn)
+        R.append((lab, episode(skill, c, seed, nn, record=True), nn))
+    k = len(R); fig, axs = plt.subplots(1, k, figsize=(2.6 * k, 3.3)); axs = np.atleast_1d(axs); nt = len(R[0][1]['trace'])
+    def draw(i):
+        for ax, (lab, r, n) in zip(axs, R):
+            ax.clear(); P, tgt, s = r['trace'][i]; W = r['world']; ax.fill_between([-1.8, 1.8], tt.BASEZ + 0.06, tt.BASEZ + 0.2, color='0.3')
+            if skill == 'grab':
+                ax.add_patch(plt.Rectangle((W.ball0[0] - 0.04, 0), 0.08, W.ball0[1] - W.rb, color='0.6')); ax.add_patch(plt.Circle(tgt, W.rb, color=(0.3, 0.7, 0.3)))
+            else: ax.plot(*tgt, 'x', color='g', ms=9, mew=2)
+            for j in range(n): ax.plot(P[j:j + 2, 0], P[j:j + 2, 1], '-', color=(0.55, 0.2, 0.75) if s[j] > 0.5 else (0.75, 0.35, 0.55), lw=1.5 + 8 * tt.radii(n)[j] / tt.R0, solid_capstyle='round')
+            ax.set_xlim(-1.8, 1.8); ax.set_ylim(0, tt.BASEZ + 0.2); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+            ex = f'tip {100 * r["dist"][i]:.0f} cm' if skill == 'reach' else f'ball rise {100 * r["rise"][i]:+.0f} cm'
+            ax.set_title(f'{lab}\nt {i * DTT:.1f} s   {ex}', fontsize=7)
+    a = FuncAnimation(fig, draw, frames=range(0, nt, 2)); a.save(path, writer=PillowWriter(fps=25)); return path
