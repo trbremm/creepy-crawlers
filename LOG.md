@@ -2311,3 +2311,13 @@ Runs: the combined grab lesson from the same reach cells and with the same seeds
 - So after 4 brain changes (muscles, hubs, hub eyes, rich touch), grab from a post stays at about 0 (2 lifts in 1,040 tests across 26 cells). The obstacle is the lesson: the reward gives no step between "touch the ball" and "lift it". Candidates: food that drifts or falls past (no post to press against; a curl at the right moment catches it), or a shaped reward for contact from below / the ball between two segments.
 
 Animation: `results/tskill_rt_grab.gif`.
+
+## 2026-12-04 21:10 local (UTC+1): PREDICTION, written before the runs: curiosity ladder stage 1, "notice" (owner's ladder, 20:47–21:00; chose "Ladder stage 1 first")
+
+Built `walk/tentlad.py` (see its docstring): 0–3 loose objects drift slowly past the arm (gravity-compensated, pushed but never dropped, light or heavy, 4–8 cm), a plain wall beside it in 60% of worlds, nothing in 20%. Reward = time in contact with an object, worn down per object by familiarity (novelty fades with a 1.5 s time constant while touched); wall and self pay nothing; small pull towards what the eye at the base flags; small effort cost. Each segment also gets a fading trace of object contact (2 s) and the whole arm's touch map (touch × position pooled over all segments). Starts from the eye-at-the-base reach cells, padded with zero weights. Before training (reach cell seed 1, 6 worlds): on objects 1–7% of the time.
+Runs, starting when the grab schools finish: 3 seeds, 100 generations; control: the same without habituation (`NOHAB=1`), 3 seeds.
+**Predictions:**
+1. Time on objects (worlds with objects) rises at least 3-fold over the start cell, 3 of 3.
+2. Share of contact on objects rather than the wall ≥ 70%, 3 of 3.
+3. With nothing present the arm moves less than with objects present, 3 of 3.
+4. With habituation, more of the objects present get touched than without (objects touched per world), 2 of 3 seed pairs.

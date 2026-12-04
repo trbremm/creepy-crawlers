@@ -47,7 +47,7 @@ EYE = int(E('EYE', '0'))
 #   ball push across the segment (signed: which side), ball push along it, where along the segment the ball touches (0 base .. 1 end),
 #   slip (ball sliding along the segment, signed), push from anything else (post, floor), ball contact (0/1). Old cells are padded
 #   with zero weights for the new sockets, so they start out behaving exactly as before.
-RT = int(E('RT', '0')); NOWN = 6 + 6 * RT
+RT, LAD = int(E('RT', '0')), int(E('LAD', '0')); NOWN = 6 + 6 * RT + 4 * LAD   # LAD: 4 more own senses for the ladder (tentlad.py)
 NI, NO = NOWN + 2 * M + (C if HUB else 5) + 2 + 1, 2 + MUSC + 2 * M
 HI, HO = NOWN + 2 + 2 * MH + 5 + 1, C + 2 * MH
 L = tt.LENGTH
@@ -79,12 +79,12 @@ class Hub:
 
 
 def pad_rt(theta):
-    """an RT=0 brain -> RT=1 sizes, zero weights from the 6 new own senses (cell, and hub if any)"""
-    ni0 = NI - 6; cn0 = ni0 * H + H + NO * H + NO; W1 = theta[:ni0 * H].reshape(H, ni0)
-    cell = np.concatenate([np.insert(W1, [6] * 6, 0.0, axis=1).ravel(), theta[ni0 * H:cn0]])
+    """a brain with the 6 basic own senses -> these sizes (RT, LAD), zero weights from the new own senses (cell, and hub if any)"""
+    x = NOWN - 6; ni0 = NI - x; cn0 = ni0 * H + H + NO * H + NO; W1 = theta[:ni0 * H].reshape(H, ni0)
+    cell = np.concatenate([np.insert(W1, [6] * x, 0.0, axis=1).ravel(), theta[ni0 * H:cn0]])
     if not HUB: assert len(theta) == cn0; return cell
-    hi0 = HI - 6; hub = theta[cn0:]; V1 = hub[:hi0 * HH].reshape(HH, hi0)
-    return np.concatenate([cell, np.insert(V1, [6] * 6, 0.0, axis=1).ravel(), hub[hi0 * HH:]])
+    hi0 = HI - x; hub = theta[cn0:]; V1 = hub[:hi0 * HH].reshape(HH, hi0)
+    return np.concatenate([cell, np.insert(V1, [6] * x, 0.0, axis=1).ravel(), hub[hi0 * HH:]])
 
 
 def brain_init(rng): return np.concatenate([Cell.init(rng)] + ([Hub.init(rng)] if HUB else []))
@@ -98,16 +98,35 @@ def sample_target(rng, n):
     return np.array([0.0, tt.BASEZ - L])
 
 
-BALL = ('grab', 'lift', 'touch', 'grabmix')
+BALL = ('grab', 'lift', 'touch', 'grabmix', 'land', 'wrap', 'alift', 's2', 's3', 's4')
+# Grab schools (owner 2026-12-04: "We need to break this down into simple schools again" ... "just reward the brain that achieves each"):
+#   land   the ball is fixed in place (it cannot be knocked off); score: tip region (last quarter) touching it, with a sucker on that touches
+#   wrap   ball fixed; score: 2 or more segments touching it at once
+#   alift  lift from any hold: the ball starts stuck at the tip or beside the last segment, the tentacle in a random bent pose
+#   s2 = land + wrap, s3 = + alift, s4 = + grab (the real post): each school keeps practising the ones before (one per episode)
+# CLAP=1 (owner 2026-12-04, the "clap for trying" note: graded credit for getting warmer, no booing): ball score = - 0.5 closest approach / L
+#   + 0.3 any touch + 0.3 share of time with tip and sucker on the ball + 0.3 most segments on it at once (/3, up to 3)
+#   + 2 * the best lift held for 0.5 s at any moment (clipped to [0, 0.6] m), no penalty for dropping it.
+# THERMO=1: ES step size thermostat: no gain in the 10-generation check twice in a row -> sigma * 1.5 (up to 0.4); a gain -> * 0.7 (down to 0.05).
+CLAP, THERMO = int(E('CLAP', '0')), int(E('THERMO', '0'))
+ALS = float(E('ALS', '0.12'))   # alift: spread of the bent start pose (rad per joint at n = 8)
+MIX = {'s2': ('land', 'wrap'), 's3': ('land', 'wrap', 'alift'), 's4': ('land', 'wrap', 'alift', 'grab')}
 
 
 class World:
     def __init__(self, skill, seed, n=8):
         self.rng = np.random.default_rng(int(seed)); self.skill, self.n = skill, n; self.ball = skill in BALL
-        self.stuck = skill == 'lift' or (skill == 'grabmix' and self.rng.random() < 0.5)   # ball starts against the tip
+        self.stuck = skill in ('lift', 'alift') or (skill == 'grabmix' and self.rng.random() < 0.5)   # ball starts against the tip
+        self.fixed = skill in ('land', 'wrap')
         if self.stuck:
-            q0 = self.rng.normal(0, 0.05, n) * 8 / n; T0 = tt.Tentacle(n, floor=False); T0.reset(q0); P0 = T0.points(); a = np.cumsum(q0)[-1]
-            self.rb = 0.05; b = P0[-1] + (tt.R1 + self.rb - 0.002) * np.array([-np.sin(a), -np.cos(a)]); self.ball0 = b.copy()
+            self.rb = 0.05; T0 = tt.Tentacle(n, floor=False)
+            for _ in range(30):
+                q0 = self.rng.normal(0, ALS if skill == 'alift' else 0.05, n) * 8 / n; T0.reset(q0); P0 = T0.points(); a = np.cumsum(q0)[-1]
+                if skill == 'alift' and self.rng.random() < 0.5:   # beside the last segment, on either side
+                    side = self.rng.choice([-1.0, 1.0]); b = (P0[-2] + P0[-1]) / 2 + side * (tt.radii(n)[-1] + self.rb - 0.002) * np.array([np.cos(a), -np.sin(a)])
+                else: b = P0[-1] + (tt.R1 + self.rb - 0.002) * np.array([-np.sin(a), -np.cos(a)])
+                if b[1] > 0.2 and segdist(P0, b, n) > self.rb - 0.006: break
+            self.ball0 = b.copy()
             self.T = tt.Tentacle(n, muscles=bool(MUSC), floor=True, food=[(b[0], b[1], self.rb, 0.1)], pedestal=(b[0], b[1] - self.rb))
             self.bid = mujoco.mj_name2id(self.T.m, mujoco.mjtObj.mjOBJ_BODY, 'f0'); T = self.T; T.reset(q0); mujoco.mj_forward(T.m, T.d)
             self.bg = mujoco.mj_name2id(T.m, mujoco.mjtObj.mjOBJ_GEOM, 'fg0'); self.tg = set(T.gid.tolist()); self.ballz0 = float(T.d.xpos[self.bid][2]); return
@@ -127,6 +146,7 @@ class World:
         T.reset(q0); T.d.qvel[:n] = self.rng.normal(0, 0.5 if not self.ball else 0.0, n); mujoco.mj_forward(T.m, T.d)
         if self.ball: self.bg = mujoco.mj_name2id(T.m, mujoco.mjtObj.mjOBJ_GEOM, 'fg0'); self.tg = set(T.gid.tolist())
         self.ballz0 = float(T.d.xpos[self.bid][2]) if self.ball else 0.0
+        if self.fixed: jn = T.m.body_jntadr[self.bid]; self.qa, self.va = T.m.jnt_qposadr[jn], T.m.jnt_dofadr[jn]; self.bq0 = T.d.qpos[self.qa:self.qa + 7].copy()
 
     def target(self, t):
         if self.ball: return self.T.d.xpos[self.bid][[0, 2]].copy()
@@ -209,22 +229,33 @@ def segdist(P, p, n):
 
 
 def episode(skill, ctl, seed, n=8, record=False):
+    if skill in MIX: return episode(MIX[skill][int(seed) % len(MIX[skill])], ctl, seed, n, record)
     W = World(skill, seed, n); T = W.T; nt = int(SECS / DTT); dist = np.zeros(nt); rise = np.zeros(nt); con = np.zeros(nt, bool); tq2 = 0.0; sk = 0.0; tr = []
+    tipatt = np.zeros(nt, bool); tipc = np.zeros(nt, bool); nseg = np.zeros(nt); gidx = {g: k for k, g in enumerate(T.gid)} if W.ball else {}
     g = 1.0 if skill in BALL else 0.0
     for t in range(nt):
         tgt = W.target(t); own, nerve, loc, P = W.senses(tgt, g); u, s = ctl(W, own, nerve, loc, P, t)
-        T.step(u, s, TICK); P = T.points(); tgt = W.target(t)
+        T.step(u, s, TICK)
+        if W.fixed: T.d.qpos[W.qa:W.qa + 7] = W.bq0; T.d.qvel[W.va:W.va + 6] = 0.0; mujoco.mj_forward(T.m, T.d)
+        P = T.points(); tgt = W.target(t)
         if W.ball:
             dist[t] = max(0.0, segdist(P, tgt, n) - W.rb); rise[t] = T.d.xpos[W.bid][2] - W.ballz0
-            con[t] = any((c.geom1 == W.bg and c.geom2 in W.tg) or (c.geom2 == W.bg and c.geom1 in W.tg) for c in T.d.contact[:T.d.ncon])
+            ks = {gidx[c.geom2] for c in T.d.contact[:T.d.ncon] if c.geom1 == W.bg and c.geom2 in gidx} | {gidx[c.geom1] for c in T.d.contact[:T.d.ncon] if c.geom2 == W.bg and c.geom1 in gidx}
+            con[t] = bool(ks); nseg[t] = len(ks); tip = [k for k in ks if k >= n - max(1, n // 4)]; tipc[t] = bool(tip); tipatt[t] = any(s[k] > 0.5 for k in tip)
         else: dist[t] = np.hypot(*(P[-1] - tgt))
         tq2 += np.mean(u ** 2); sk += np.mean(s)
         if record: tr.append((P.copy(), tgt.copy(), s.copy()))
     last = int(2.0 / DTT)
-    if skill == 'touch': score = -0.5 * dist.mean() / L + con[-int(3.0 / DTT):].mean() - 2.0 * (rise[-last:].mean() < -0.05)
+    l3 = int(3.0 / DTT)
+    if skill == 'land': score = -0.5 * dist.mean() / L + tipatt[-l3:].mean() + 0.5 * tipc[-l3:].mean()
+    elif skill == 'wrap': score = -0.5 * dist.mean() / L + (nseg[-l3:] >= 2).mean() + 0.5 * (np.minimum(nseg[-l3:], 3) / 3).mean()
+    elif CLAP and W.ball:
+        k = int(0.5 / DTT); best = np.convolve(rise, np.ones(k) / k, 'valid').max()
+        score = -0.5 * dist.min() / L + 0.3 * con.any() + 0.3 * tipatt.mean() + 0.3 * min(nseg.max(), 3) / 3 + 2 * np.clip(best, 0, 0.6) - 0.01 * sk / nt
+    elif skill == 'touch': score = -0.5 * dist.mean() / L + con[-int(3.0 / DTT):].mean() - 2.0 * (rise[-last:].mean() < -0.05)
     elif W.ball: score = -0.5 * dist.mean() / L + 2 * np.clip(rise[-last:], -0.1, 0.6).mean() - 0.01 * sk / nt
     else: score = -dist.mean() / L - 0.02 * tq2 / nt
-    out = dict(score=float(score), dist=dist, rise=rise, con=con)
+    out = dict(score=float(score), dist=dist, rise=rise, con=con, tipatt=tipatt, nseg=nseg)
     if record: out['trace'] = tr; out['world'] = W
     return out
 
@@ -238,7 +269,8 @@ def tests(skill, mk, n=8, nep=40):
     else:
         R = np.array([q['rise'] for q in r]); D = np.array([q['dist'] for q in r])
         C = np.array([q['con'] for q in r]); out.update(touched=float(C.any(1).mean()), lifted_15cm=float((R[:, -per // 4:].mean(1) > 0.15).mean()), mean_rise_end=float(R[:, -per // 4:].mean()),
-                   dropped=float((R[:, -per // 4:].mean(1) < -0.1).mean()), contact_last_2s=float(C[:, -per:].mean()))
+                   dropped=float((R[:, -per // 4:].mean(1) < -0.1).mean()), contact_last_2s=float(C[:, -per:].mean()),
+                   tip_attached_last_3s=float(np.mean([q['tipatt'][-int(3.0 / DTT):].mean() for q in r])), two_segments_last_3s=float(np.mean([(q['nseg'][-int(3.0 / DTT):] >= 2).mean() for q in r])))
     return out
 
 
@@ -259,21 +291,29 @@ def baselines(skills=('reach', 'grab'), out='tskill_baselines'):
 
 def main():
     skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
-    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{"_rt" if RT else ""}{tag}'
+    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{"_rt" if RT else ""}{"_clap" if CLAP else ""}{"_thermo" if THERMO else ""}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
+    sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100, 'land': 120, 'wrap': 140, 'alift': 160, 's2': 180, 's3': 200, 's4': 220}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
     if RT and len(theta) != nn: theta = pad_rt(theta)
-    cfg = dict(rt=RT, eye=EYE, hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
+    cfg = dict(clap=CLAP, thermo=THERMO, rt=RT, eye=EYE, hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
     mom, v, b1, b2, hist, t0 = np.zeros(nn), np.zeros(nn), 0.9, 0.999, [], time.time(); ck = f'{HERE}/runs/{name}_last.npz'; g0 = 0
     if os.path.exists(ck):
         z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
+        if 'sigma' in z: sigma = float(z['sigma'])
+    tbest, stale = (max(h['score'] for h in hist) if hist else -1e9), 0
     for gen in range(g0, gens + 1):
         if gen % 10 == 0:
-            np.savez(ck, theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object))
             s = float(np.mean([episode(skill, CellCtl(theta, n), 100_000 + j, n)['score'] for j in range(16)]))
-            if not hist or hist[-1]['gen'] != gen: hist.append(dict(gen=gen, score=s))
-            print(f'gen {gen:4d}  score {s:7.3f}  {time.time() - t0:5.0f}s', flush=True)
+            if THERMO and (not hist or hist[-1]['gen'] != gen):
+                if not hist: tbest = s
+                elif s > tbest + 1e-3: tbest, stale, sigma = s, 0, max(0.05, sigma * 0.7)
+                else:
+                    stale += 1
+                    if stale >= 2: sigma, stale = min(0.4, sigma * 1.5), 0
+            if not hist or hist[-1]['gen'] != gen: hist.append(dict(gen=gen, score=s, sigma=sigma))
+            np.savez(ck, theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object), sigma=sigma)
+            print(f'gen {gen:4d}  score {s:7.3f}  sigma {sigma:.3f}  {time.time() - t0:5.0f}s', flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, nn)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
         F = np.array([np.mean([episode(skill, CellCtl(th, n), gseed + j, n)['score'] for j in range(K)]) for th in cand])
@@ -282,6 +322,8 @@ def main():
         theta = theta + lr * (mom / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta, skill=skill)
     out = {f'n{n}': tests(skill, lambda n_: CellCtl(theta, n_), n=n), 'n16': tests(skill, lambda n_: CellCtl(theta, n_), n=16)}
+    if skill in MIX or skill in ('land', 'wrap', 'alift'):
+        for sub in ('land', 'wrap', 'alift', 'grab'): out[f'{sub}_n8'] = tests(sub, lambda n_: CellCtl(theta, n_), n=n)
     if skill in ('grabmix', 'touch'): out['grab_n8'] = tests('grab', lambda n_: CellCtl(theta, n_), n=n)
     if skill in ('grabmix', 'touch'): out['lift_n8'] = tests('lift', lambda n_: CellCtl(theta, n_), n=n)
     if skill in BALL and skill != 'touch': out['n8_suckers_off'] = tests(skill, lambda n_: (lambda c: (lambda *a: (c(*a)[0], np.zeros(n_))))(CellCtl(theta, n_)))

@@ -39,8 +39,9 @@ def hold(n, sl=None):
 def radii(n): return np.linspace(R0, R1, n) if n > 1 else np.array([R0])
 
 
-def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=True, dt=0.002, integrator='implicitfast', limited=True, pedestal=None, ceiling=True, seglen=None, muscles=False):
+def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=True, dt=0.002, integrator='implicitfast', limited=True, pedestal=None, ceiling=True, seglen=None, muscles=False, drift=False, wall=None):
     """food = list of (x, z, radius, mass) spheres with a free joint (or None); pedestal = (x, top z) of a fixed post under a ball.
+    drift: the food floats (gravity compensated: it drifts and is pushed, it does not fall); wall = x of a fixed vertical wall (plain surface).
     stiff, damp, gear, adh are multiples of each joint's load (see hold). Returns the MJCF string."""
     sl = LENGTH / n if seglen is None else seglen; r = radii(n); s, wt = hold(n, sl)   # implicitfast at 2 ms: 0 of 5 unstable 10 s runs under random torques and suckers for n = 8, 16, 24, 32 (RK4 at 2 ms is not stable with this damping)
     body = ''; close = ''
@@ -61,9 +62,10 @@ def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=Tr
     acts += ''.join(f'<adhesion name="a{k}" body="s{k}" gain="{adh * wt[k]:.6g}" ctrlrange="0 1"/>' for k in range(n))
     fd = ''
     for i, (x, z, rr, m) in enumerate(food or []):
-        fd += f'<body name="f{i}" pos="{x} 0 {z}"><freejoint name="fj{i}"/><geom name="fg{i}" type="sphere" size="{rr}" mass="{m}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001" rgba="0.3 0.7 0.3 1"/></body>'
+        fd += f'<body name="f{i}" pos="{x} 0 {z}"{' gravcomp="1"' if drift else ''}><freejoint name="fj{i}"/><geom name="fg{i}" type="sphere" size="{rr}" mass="{m}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001" rgba="0.3 0.7 0.3 1"/></body>'
     fl = '<geom name="floor" type="plane" size="10 10 0.1" contype="3" conaffinity="3" rgba="0.8 0.8 0.8 1"/>' if floor else ''
     if ceiling: fl += f'<geom name="ceiling" type="box" pos="0 0 {BASEZ + R0 + 0.06}" size="10 10 0.05" contype="2" conaffinity="1" rgba="0.3 0.3 0.3 1"/>'
+    if wall is not None: fl += f'<geom name="wall" type="box" pos="{wall} 0 1.2" size="0.05 0.5 1.2" contype="3" conaffinity="3" rgba="0.6 0.6 0.6 1"/>'
     if pedestal is not None: fl += f'<geom name="post" type="box" pos="{pedestal[0]} 0 {pedestal[1] / 2}" size="0.04 0.04 {pedestal[1] / 2}" contype="2" conaffinity="2" rgba="0.5 0.5 0.5 1"/>'
     return f'''<mujoco model="tentacle"><compiler angle="radian"/>
 <option timestep="{dt}" gravity="0 0 -9.81" integrator="{integrator}"/>
