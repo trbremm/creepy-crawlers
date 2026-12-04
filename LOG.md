@@ -2331,3 +2331,28 @@ Next (not started): 48 units AND no noise; raise the 30 s cap; then a lesion map
 ## 2026-12-04 — Pictures (owner: "Any images to show me?")
 - New `walk/show_busy.py`: one skill brain in a quiet world and the same world made busy, side by side. `python show_busy.py listen runs/skill_listen_1_cur.npz 200000 2` → `results/show_busy_listen_s200000_L2.gif`. World 200000 chosen from 16 scanned because the contrast is clear (quiet +28.4 m, busy −13.0 m); across those 16 worlds the brain scored 13–29 m quiet and −25 to +16 m busy, so this is one of the bad busy cases, not a typical one. In it the brain walks to another chirper.
 - New `walk/fig_20261204.py` → `results/fig_20261204.png`: the link ablations, the hub against its controls, the hub lesion maps, and way-home error against walk length (all from the result files above).
+
+## 2026-12-04 10:30 — Way home 48 units + no noise + 60 s cap; first spine runs fail, and why
+
+### Way home: 48 units, no noise, walks up to 60 s (gated, 3 seeds)
+Run: `N=48 NOISE=0 TMAX=600 TAG=_n48_nonoise_t60 SCHOOL=home CELL=gate SEED=1..3` (GPU, 4000 steps, ~1.7 h each). Files `results/mem_home_gate_<s>_n48_nonoise_t60.json`.
+- All 3 earn the full 60 s (by step ~2750).
+- Direction error at 60 / 120 / 240 s: seed 1 **10 / 18 / 31°**, seed 2 21 / 48 / 76°, seed 3 12 / 29 / 61°. Distance error 2.8–3.9 m at 60 s.
+- Compared with 24 units / no noise / 30 s cap at the same 60 s and 120 s: 13–31° and 21–51°. So seed 1 is the best way-home lobe so far (18° after 2 minutes), but the other two are no better than before. Doubling the walk still roughly doubles the error. 3 seeds; the spread between seeds is large.
+- Seed 2 tests worse (21°) than its training printout (9–16° in the last 1000 steps); its training walks may have been easy draws. Not investigated.
+
+### Spine: the first 6 runs (hand encoder, shared and fixed spines, rain up to level 3) all learned to go nowhere
+`grep "^---" results/logs/spine_{shared,fixed}_hand_*.log`: test gain −0.4 / 0.0 / −0.0 (fixed), −0.1 / −0.0 / 0.0 (shared) m on 100 worlds; listening 0% of the time; a straight walker −43.3 m. The training histories show the same in all 6: from −2 to −23 m at gen 0 up to about 0 m by gen 20–40, then flat. The fixed spine (always walking) circles on the spot; the shared spine stands. Shared seed 1 briefly listened, standing, at gen 80 (+1.7 m, listening 69%), then lost it. The wide (ceiling) and deaf (floor) hand runs, still running, sit at −0.2 to +1.1 m at gen 110–120: even the ceiling fails.
+
+**Why**, checked with a hand-written policy (new `policy='hand+'/'hand-'` in `spine.py`: stand 1 s reading the hand encoder, then walk 1 s steering by what it held; turn sign checked both ways; 30 worlds):
+
+| rain level | 0 | 1 | 2 |
+|---|---|---|---|
+| hand stop-listen-walk (right sign), gain m | **13.2 ± 0.5** | 2.0 ± 1.2 | −0.0 ± 1.2 |
+
+So the world can be solved without rain (13 m, about what vib.py's lag organ reached), but the hand encoder takes the first arrival of anything, and raindrops ruin that from level 1 on. With training levels rising to 3, the honest best is to stay put, which is what all 6 found. That is a fault in my set-up (too much rain for this encoder), not an answer to the spine question.
+
+**Changes:**
+- `walk/spine.py`: the hand check policy (above); default `NOISEMAX` lowered 3 → 1; file names get `_nmax<L>` unless the maximum is 3, so the first 6 runs are kept as they are. Running processes are not affected; the learned-encoder batch (next in the queue, 12 runs) will start with the new default → `results/spine_<spine>_learned_<s>_nmax1.json`.
+- Queued after that (`bti0jqj8z`): the 12 hand-encoder runs again with rain up to 1 → `spine_<spine>_hand_<s>_nmax1.json`.
+- Also running: `noisy_compare.py` (new) tests each busy-world fine-tune's parent on the same worlds, 3 seeds per skill, for a fair before/after table.

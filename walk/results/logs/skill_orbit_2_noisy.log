@@ -1,0 +1,9 @@
+{"noise_kind": "environment", "noisecur": 1, "noisemax": 3.0, "ft": "", "init": "runs/skill_orbit_2.npz", "curr": 0, "eard": 30.0, "skill": "orbit", "seed": 2, "gens": 60, "pop": 64, "K": 4, "H": 6, "steps": 300, "nparams": 152}
+gen    0  orbit: score  20.51  touching   0%  caught   0%      3s
+gen   10  orbit: score  22.63  touching   0%  caught   0%    808s
+gen   20  orbit: score  22.61  touching   0%  caught   0%   2004s
+gen   30  orbit: score  22.40  touching   0%  caught   0%   3430s
+gen   40  orbit: score  20.51  touching   0%  caught   0%   4698s
+gen   50  orbit: score  22.50  touching   0%  caught   0%   6313s
+gen   60  orbit: score  21.67  touching   0%  caught   0%   7320s
+--- skill_orbit_2_noisy: dot 19.1 (touch 0%, caught 0%, dcmd 0.5); dot_senses_off -2.6 (touch 0%, caught 0%, dcmd 0.2); dot_straight -5.9 (touch 0%, caught 0%, dcmd 0.0); legs1 17.2 (touch 0%, caught 0%, dcmd 0.7); legs2 16.3 (touch 0%, caught 0%, dcmd 0.7); legs3 15.3 (touch 0%, caught 0%, dcmd 0.8); legs3_straight -6.8 (touch 0%, caught 0%, dcmd 0.0); dot_noise_0 19.1 (touch 0%, caught 0%, dcmd 0.5); dot_noise_1 9.4 (touch 0%, caught 0%, dcmd 1.0); dot_noise_2 6.4 (touch 0%, caught 0%, dcmd 1.2); dot_noise_4 2.2 (touch 0%, caught 0%, dcmd 1.5); legs1_noise_2 5.9 (touch 0%, caught 0%, dcmd 1.7); legs3_12legs 13.1 (touch 0%, caught 0%, dcmd 0.5); 7480s

@@ -19,7 +19,7 @@ The brain (10 recurrent units, half quick, half slow) gets the up lines and a mo
 Question: with the shared spine, does the creature learn to stop and listen, walking and hearing in turns?
 Environmental noise (owner, LOG 2026-12-04), level L: RAIN, drops hitting the ground at random places within 20 m (1.5 L drops per
 second, size 0.3-1), each sending its own ring through the ground to the feet; and a DECOY thumper elsewhere (size 0.15 L, every 0.73 s). NOISECUR (default 1): each training episode draws L from U(0, Lmax), Lmax rising from 0
-to NOISEMAX (3) over the first 60% of generations. One clean thump is then not enough: listening over several beats should pay.
+to NOISEMAX (default 1; the first 6 hand runs used 3) over the first 60% of generations. One clean thump is then not enough: listening over several beats should pay.
 Training: ES, POP (48), K (3), GENS (150); things start in front and widen to all round (CURR). Tests: 100 worlds; with the up lines
 silenced; with own footsteps silent; share of time in LISTEN mode, and how often it is standing when it listens.
 Outputs runs/spine_<spine>_<enc>_<seed>.npz, results/spine_<spine>_<enc>_<seed>.json."""
@@ -31,7 +31,7 @@ import crawl, vib as V
 from brain import CMD, YAW, SPD, TAU
 E = os.environ.get
 DT, OWN = crawl.DT, float(E('OWN', '1.0'))
-NCUR, NMAX = int(E('NOISECUR', '1')), float(E('NOISEMAX', '3'))
+NCUR, NMAX = int(E('NOISECUR', '1')), float(E('NOISEMAX', '1'))   # default lowered 3 -> 1 (LOG 2026-12-04 10:20: at L 2 even a hand stop-listen-walk policy gains nothing); files get _nmax<L> unless 3
 SP, ENC = E('SPINE', 'shared'), E('ENC', 'hand')
 NE = 8 * (12 + 8 + 1) + 2 * 8 + 2 if ENC == 'learned' else 0          # encoder numbers
 NB = 10 * (3 + 10 + 1) + 3 * 10 + 3                                   # brain numbers
@@ -73,9 +73,14 @@ def run(theta, seed, steps=600, cone=np.pi, mute_up=False, own=OWN, policy='brai
         if mute_up: recv = recv * 0
         hb = (1 - ALPHA_B) * hb + ALPHA_B * np.tanh(Wb @ np.array([recv[0], recv[1], float(mode)]) + Ub @ hb + bb); o = vb @ hb + cb
         if policy == 'straight': o = np.array([0.0, 10.0, -10.0])
-        new_mode = int(o[2] > 0) if SP == 'shared' else 0
-        if new_mode == 0: turn, drive = float(np.tanh(o[0])), (1.0 if SP == 'fixed' else float(1 / (1 + np.exp(-o[1]))))
-        mode = new_mode
+        if policy.startswith('hand'):   # LOG 2026-12-04 10:20: hand-written check 'hand+' / 'hand-' (turn sign): stand 1 s reading the encoder, then walk 1 s steering by what it held
+            sgn = -1.0 if policy.endswith('-') else 1.0
+            if tt % 2.0 < 1.0: turn, drive, mode, held = 0.0, 0.0, 1, up.copy()
+            else: turn, drive, mode = float(np.clip(sgn * 3 * held[0] + (sgn if held[1] > 0.3 else 0.0), -1, 1)), 1.0, 0
+        else:
+            new_mode = int(o[2] > 0) if SP == 'shared' else 0
+            if new_mode == 0: turn, drive = float(np.tanh(o[0])), (1.0 if SP == 'fixed' else float(1 / (1 + np.exp(-o[1]))))
+            mode = new_mode
         if mode == 1: listen_n += 1; listen_still += drive < 0.1
         c += (turn - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * drive * DT; pos = pos + np.interp(ac, CMD, SPD) * drive * DT * np.array([np.cos(th), np.sin(th)])
         if record: tr.append((pos.copy(), th, turn, drive, mode, recv.copy(), sig.copy(), g.copy()))
@@ -90,7 +95,7 @@ def test(theta, seeds=range(200_000, 200_100), **kw):
 
 
 def main():
-    seed, gens, pop, K = int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '48')), int(E('K', '3')); name = f'spine_{SP}_{ENC}_{seed}'
+    seed, gens, pop, K = int(E('SEED', '1')), int(E('GENS', '150')), int(E('POP', '48')), int(E('K', '3')); name = f'spine_{SP}_{ENC}_{seed}' + ('' if NMAX == 3 else f'_nmax{NMAX:g}')
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 3300); n = NE + NB; theta = rng.standard_normal(n) * 0.3; sigma, lr = 0.1, 0.05
     cfg = dict(noise_kind='environment: rain and a decoy thumper', noisecur=NCUR, noisemax=NMAX, spine=SP, enc=ENC, seed=seed, gens=gens, pop=pop, K=K, own=OWN, nparams=n); print(json.dumps(cfg), flush=True)
