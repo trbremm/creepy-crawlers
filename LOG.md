@@ -2348,3 +2348,24 @@ Built `walk/tentbody.py` (see its docstring). Body school: a fresh muscle-pair c
 4. Body + aiming does not beat the hand controller (78% within 10 cm).
 
 **Revision, 22:25, before any run** (owner shared notes from a small laptop run: the body learned shapes but the same command landed the tip 27–29 cm apart depending on the previous shape, and every aimer failed). Changed: body score counts only the held last 1 s of each command; body runs 300 generations; body test adds the pass bar (held joint error < 0.15 rad and tip spread < 10 cm for the same command from 3 earlier shapes); the aimer also sees its last command; aiming trains and tests on targets spread by radius (0.3–1.55 m, angle ±1.4 rad), reported at 0.4 / 0.8 / 1.2 / 1.45 m, alongside the single cells and the hand controller on the same targets. Already measured on the old reach test (before these runs): the single muscle cells are bad near and good far (near half within 10 cm 22–37%, far half 62–93%), so prediction 3 above (gain on far targets) is likely wrong in direction: the room to gain is near. Added prediction 5: the body cell passes the bar in at least 1 of 3 (the laptop's cell did not).
+
+## 2026-12-04 ~21:45–23:05 local (UTC+1): ladder stage 1 "notice": learned 3 of 3; predictions 1 and 4 held, 2 and 3 held in 2 of 3
+
+Runs as in the 21:10 prediction (`walk/tentlad.py`, 100 generations, 3 seeds, and 3 without habituation). Tests: 60 worlds (0–3 objects, wall in 60%).
+
+| | objects touched (share of those present) | time on objects (worlds with objects) | contact on objects rather than wall | arm motion: objects / nothing |
+|---|---|---|---|---|
+| start cells (eye-at-base reach) | 41–82% | 3–7% | 26–43% | 0.27–0.65 / 1.1–1.9 |
+| passive | 35% | 4% | | 0.02 / 0.02 |
+| notice, seeds 1 / 2 / 3 | 71 / 85 / 86% | **50 / 64 / 52%** | 86 / 86 / 68% | 0.36 / 0.04; 0.33 / 0.84; 0.34 / 0.18 |
+| no habituation, seeds 1 / 2 / 3 | 62 / 61 / 71% | 66 / 77 / 60% | 96 / 90 / 75% | 0.17 / 0.11; 0.22 / 0.13; 0.50 / 0.18 |
+| notice on 16 segments, untrained | 88 / 88 / 88% | 32 / 39 / 27% | 77 / 75 / 56% | |
+- Prediction 1 (time on objects ≥ 3× the start cell, 3 of 3): **held**, 7–20×.
+- Prediction 2 (≥ 70% of contact on objects, 3 of 3): 2 of 3 (seed 3: 68%, it also leans on the wall).
+- Prediction 3 (moves less when nothing is there, 3 of 3): 2 of 3 (seed 2 keeps moving with nothing present).
+- Prediction 4 (habituation → more of the objects touched, 2 of 3): **held, 3 of 3** (71–86% against 61–71%). Without habituation the arm stays longer on one object (60–77% of the time on objects) and touches fewer of them: the habituation does what it was for.
+- Both kinds carry to 16 segments untrained (objects touched 74–88%).
+- In the GIF world (3 objects) the habituated cell still settles on one object for most of the episode (it turns pale: familiar); moving on to the next object is not yet strong.
+
+Videos: `results/ladder1_notice.gif` (start cell against notice seed 2), `results/ladder1_notice_nohab.gif` (no habituation, seed 2, same world).
+Next on the ladder (not started): stage 2, map the shape by touch (coverage reward, habituation per region, read-out test of the map).

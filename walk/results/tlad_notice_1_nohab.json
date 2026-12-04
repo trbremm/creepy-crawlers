@@ -1,0 +1,104 @@
+{
+ "config": {
+  "skill": "notice",
+  "nohab": 1,
+  "tiponly": 0,
+  "seed": 1,
+  "gens": 100,
+  "pop": 64,
+  "K": 3,
+  "n": 8,
+  "H": 19,
+  "nparams": 655,
+  "init": "runs/tskill_reach_1_musc_h19_eye.npz"
+ },
+ "history": [
+  {
+   "gen": 0,
+   "score": 0.10920418777476135
+  },
+  {
+   "gen": 10,
+   "score": 0.007101008462099184
+  },
+  {
+   "gen": 20,
+   "score": 1.548526894450866
+  },
+  {
+   "gen": 30,
+   "score": 1.4910219246066314
+  },
+  {
+   "gen": 40,
+   "score": 1.5978696593161308
+  },
+  {
+   "gen": 50,
+   "score": 1.4424046044141758
+  },
+  {
+   "gen": 60,
+   "score": 1.3923592915544853
+  },
+  {
+   "gen": 70,
+   "score": 1.2519584114171005
+  },
+  {
+   "gen": 80,
+   "score": 1.457288124993826
+  },
+  {
+   "gen": 90,
+   "score": 1.5188499852142254
+  },
+  {
+   "gen": 100,
+   "score": 1.2514056803858713
+  }
+ ],
+ "test": {
+  "n8": {
+   "score": 2.217011464088739,
+   "n": 60,
+   "objects_touched": 0.625,
+   "time_on_objects": 0.6608527131782945,
+   "share_of_contact_on_objects": 0.9586191386483751,
+   "time_on_wall_when_present": 0.043809523809523805,
+   "motion_with_objects": 0.17060512760065133,
+   "motion_with_nothing": 0.10580386212646536
+  },
+  "n16": {
+   "score": 2.011698203878784,
+   "n": 60,
+   "objects_touched": 0.7625,
+   "time_on_objects": 0.6253488372093025,
+   "share_of_contact_on_objects": 0.9424065420560748,
+   "time_on_wall_when_present": 0.04695238095238096,
+   "motion_with_objects": 0.2060297966260239,
+   "motion_with_nothing": 0.09930771279636248
+  },
+  "start_cell_n8": {
+   "score": 0.2060925783649303,
+   "n": 60,
+   "objects_touched": 0.775,
+   "time_on_objects": 0.09899224806201551,
+   "share_of_contact_on_objects": 0.5849748053137883,
+   "time_on_wall_when_present": 0.10785714285714286,
+   "motion_with_objects": 0.24579034923040005,
+   "motion_with_nothing": 1.4493808808314124
+  },
+  "passive_n8": {
+   "score": 0.07860826855247002,
+   "n": 60,
+   "objects_touched": 0.35,
+   "time_on_objects": 0.037286821705426354,
+   "share_of_contact_on_objects": 1.0,
+   "time_on_wall_when_present": 0.0,
+   "motion_with_objects": 0.02338349763467639,
+   "motion_with_nothing": 0.017877340922001106
+  }
+ },
+ "seconds": 4033
+}
