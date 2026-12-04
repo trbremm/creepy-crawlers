@@ -37,6 +37,7 @@ MASK = None   # set to a 0/1 tensor over units to silence some of them (lesion t
 TMAX = int(E('TMAX', '300'))
 ACT = float(E('ACT', '0'))   # LOG 2026-12-04 14:40 (owner: energy demand, tied to nature's laws): loss += ACT * mean |unit activity|. Linear in activity, as the
 # brain's signalling energy grows with firing rate (Attwell & Laughlin 2001); an L1 cost also favours sparse firing (Lennie 2003). (First version, never run: activity^2.)
+ACT_NOW = [ACT]   # the cost actually applied this step (ACTRAMP ramps it in)
 NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
@@ -80,7 +81,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
         for t in range(T):
             o = tick(X[:, t]); m = (go == t)
             if m.any(): loss = loss + Fn.cross_entropy(o[m], side[m], reduction='sum'); right += (o[m].argmax(1) == side[m]).float().sum().item(); cnt += int(m.sum())
-        ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), side.cpu()) if keep else None
+        ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT_NOW[0] * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), side.cpu()) if keep else None
     good = (R(B) < 0.5).long(); per = []
     for k in range(trials):
         gap = 3 + int(R(1).item() * max(D - 3, 1))
@@ -89,7 +90,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
         if k > 0: loss = loss + Fn.cross_entropy(o, good, reduction='sum'); right += (o.argmax(1) == good).float().sum().item(); cnt += B
         per.append((o.argmax(1) == good).float().mean().item()); fb = Z(); fb[AR, 5 + ch] = 1; fb[AR, torch.where(ch == good, 3, 4)] = 1
         tick(fb); tick(fb)
-    ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
+    ENERGY_LAST[0] = float(en[0] / max(en[1], 1)); return loss / max(cnt, 1) + ACT_NOW[0] * en[0] / max(en[1], 1), right / max(cnt, 1), (torch.stack(tr, 1), good.cpu(), per) if keep else per
 
 
 ENERGY_LAST = [0.0]
@@ -171,13 +172,23 @@ def main():
     name = f"mem_{school}_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); D, streak, hist, t0 = 10, 0, [], time.time()
-    cfg0 = dict(ni=NI, no=NO, nomem=NOMEM, act=ACT)
+    # LOG 2026-12-04 20:40: INIT (a tag, e.g. _ctl) starts from runs/mem_<school>_<cell>_<seed><INIT>.pt at the full 10 s silence; ACTRAMP (steps) ramps the
+    # activity cost in; RBOUND=1 keeps the norm of the 2 side read-out rows at most its starting value (so a lobe cannot fire less and amplify the read-out)
+    ACTRAMP, RBOUND = int(E('ACTRAMP', '0')), int(E('RBOUND', '0'))
+    if E('INIT', ''): lobe.load_state_dict(torch.load(f"{HERE}/runs/mem_{school}_{cell}_{seed}{E('INIT')}.pt", map_location=DEV, weights_only=False)['state']); D = 100
+    r0 = float(lobe.out.weight[:2].norm())
+    cfg0 = dict(ni=NI, no=NO, nomem=NOMEM, act=ACT, actramp=int(E('ACTRAMP', '0')), rbound=int(E('RBOUND', '0')), init=E('INIT', ''))
     cfg = dict(school=school, cell=cell, seed=seed, n=n, steps=steps, noise=noise, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV, **cfg0); print(json.dumps(cfg), flush=True)
     for it in range(steps + 1):
+        ACT_NOW[0] = ACT * (min(1.0, it / ACTRAMP) if ACTRAMP else 1.0)
         loss, acc, _ = episode(lobe, school, 128, D, noise)
-        if it % 250 == 0: hist.append(dict(step=it, silence_s=D / 10, right=acc)); print(f'step {it:5d}  silences up to {D / 10:4.1f} s  right {acc:4.0%}  {time.time() - t0:5.0f}s', flush=True)
+        if it % 250 == 0: hist.append(dict(step=it, silence_s=D / 10, right=acc, activity=ENERGY_LAST[0], readout_norm=float(lobe.out.weight[:2].norm()))); print(f'step {it:5d}  silences up to {D / 10:4.1f} s  right {acc:4.0%}  activity {ENERGY_LAST[0]:.3f}  cost now {ACT_NOW[0]:.3f}  {time.time() - t0:5.0f}s', flush=True)
         if it == steps: break
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(lobe.parameters(), 1.0); opt.step(); streak = streak + 1 if acc >= 0.95 else 0
+        if RBOUND:
+            with torch.no_grad():
+                nw = lobe.out.weight[:2].norm()
+                if nw > r0: lobe.out.weight[:2] *= r0 / nw
         if streak >= 20 and D < 100: D = min(100, int(D * 1.5) + 1); streak = 0
     out = dict(longest_trained_s=D / 10)
     with torch.no_grad():
