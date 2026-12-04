@@ -2337,3 +2337,12 @@ Runs, starting when the grab schools finish: 3 seeds, 100 generations; control: 
 - **Grab from the post is still 0** for every cell (6 cells, 240 tests). The schools did not beat the plain mixed lesson: the control learned landing (2 of 3) and some lifting (1 of 3) just as well, in the same total time.
 - After school 4 (gen 20) seed 2 lifts 30% from any hold and lands 85%: the best combined cell so far, but it still knocks the posted ball off.
 - Stopped checkpoints tested: `results/tskill_s4_stopped.json`. Videos: `results/school1_land.gif`, `school2_wrap.gif`, `school3_alift.gif`.
+
+## 2026-12-04 22:05 local (UTC+1): PREDICTION, written before the runs: body first, then aiming (owner 21:59 "Yes" to the bugs' recipe)
+
+Built `walk/tentbody.py` (see its docstring). Body school: a fresh muscle-pair cell (369 numbers, segments blind to the target) turns a 2-number command (curl of every joint after the first, up to ±0.4 rad each; lean of the first joint, up to ±0.5 rad; new command every 2 s) into shapes, scored on joint-angle error, no target; 150 generations. Aiming school: a 66-number brain sees the target (from the base and from the tip) and outputs the command, body cell frozen; 100 generations. 3 seeds each, run after ladder stage 1. Compared on the tentskill reach test worlds with near / far targets (split at the median distance from the base) against the single cells: muscle cells that see the target at every segment (`tskill_reach_<s>_musc`) and eye-at-the-base cells (`..._h19_eye`).
+**Predictions:**
+1. The body cell follows commands to within 0.1 rad mean joint error, 3 of 3, and on 16 segments untrained to within 0.15, 2 of 3.
+2. Body + aiming reaches within 10 cm at least as often as the eye-at-the-base single cells, 2 of 3 seed pairs.
+3. The gain is on far targets (where the arm must curl or lean hard): far within-10-cm higher than the single cells' far, 2 of 3; near about the same.
+4. Body + aiming does not beat the hand controller (78% within 10 cm).

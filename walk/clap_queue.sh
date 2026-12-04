@@ -1,8 +1,5 @@
 #!/bin/bash
+# (replaced 2026-12-04 22:05: owner chose body-then-aiming in this slot; the clapping test is in clap_test.sh)
 cd "$(dirname "$0")"
-while pgrep -f "school_chain.sh" > /dev/null || pgrep -f "SKILL=s4" > /dev/null || [ $(pgrep -fc "python tentskill.py") -gt 0 ]; do sleep 60; done
-for s in 1 2 3; do
-  MUSC=1 OMP_NUM_THREADS=1 K=3 SKILL=grab SEED=$s GENS=120 INIT=runs/tskill_reach_${s}_musc.npz TAG=_fromreach /home/user/venv/bin/python tentskill.py > results/logs/tskill_grab_${s}_musc_fromreach.log 2>&1 &
-  CLAP=1 MUSC=1 OMP_NUM_THREADS=1 K=3 SKILL=grab SEED=$s GENS=120 INIT=runs/tskill_reach_${s}_musc.npz TAG=_fromreach /home/user/venv/bin/python tentskill.py > results/logs/tskill_grab_${s}_musc_clap_fromreach.log 2>&1 &
-  CLAP=1 THERMO=1 MUSC=1 OMP_NUM_THREADS=1 K=3 SKILL=grab SEED=$s GENS=120 INIT=runs/tskill_reach_${s}_musc.npz TAG=_fromreach /home/user/venv/bin/python tentskill.py > results/logs/tskill_grab_${s}_musc_clap_thermo_fromreach.log 2>&1 &
-done; wait
+for s in 1 2 3; do ( OMP_NUM_THREADS=1 SKILL=body SEED=$s GENS=150 /home/user/venv/bin/python tentbody.py > results/logs/tbody_body_$s.log 2>&1 && \
+  OMP_NUM_THREADS=1 SKILL=aim SEED=$s GENS=100 /home/user/venv/bin/python tentbody.py > results/logs/tbody_aim_$s.log 2>&1 ) & done; wait
