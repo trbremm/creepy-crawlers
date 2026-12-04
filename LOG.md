@@ -2280,3 +2280,30 @@ Run: `COMM=1 CK=now|inhib SIGN=pos` crosswire.py, seek crossed and avoid uncross
 
 Next: the noisy skill fine-tunes start now (queued job), the spine runs after the hub.
 - Sign of the free link's learned weights (delay runs, 16 weights each): seek crossed 11/9/11 of 16 negative (sums −3.7, −3.0, −5.6), so mostly inhibiting in 3/3; avoid uncrossed 8/11/6 negative (sums −0.3, −4.2, +0.7), so mixed: 1 of 3 leans inhibiting. Seek finds inhibition by itself; avoid does not need it.
+
+## 2026-12-04 03:25 — The hub: results (3 seeds)
+
+Run: `REFRACT=20 SEED=1..3 python hub.py` (ring of 24 units, 343 numbers; copy the hand switch on 24 recorded 30 s days, 1500 Adam steps; then ES 80 gens, POP 32, K 3 days of 30 s, score = points if alive at the end). ~3.4 h each, 3 in parallel. Files `results/hub_<s>.json`, `runs/hub_<s>.npz`, logs `results/logs/hub_<s>.log`.
+Tests: 60 s days, 30 worlds (legs: 10), REFRACT 20, score = points if alive (± SEM).
+
+| | hub_1 | hub_2 | hub_3 |
+|---|---|---|---|
+| hub (after ES) | 8.8 ± 2.0 | 9.9 ± 2.0 | 6.8 ± 1.3 |
+| hub, copy only | 11.2 ± 1.6 | 7.9 ± 1.4 | 6.1 ± 1.2 |
+| caught by the spider (hub) | 53% | 43% | 37% |
+| hub with brains set 2 / set 3 | 8.7 / 8.4 | 9.8 / 3.9 | 9.1 / 3.4 |
+| hub on leg sets 1/2/3 | 8.9 / 8.6 / 6.2 | 4.4 / 8.4 / 8.7 | 9.8 / 10.6 / 7.4 |
+
+Same 30 worlds, controls: hand switch 7.5 ± 1.0 (caught 13%); learned chooser arbiter_3_v2 9.0 ± 1.2; **only seek + flee + avoid with the hand switch 10.4 ± 1.2** (caught 13%).
+
+Reading:
+- **The hub does not clearly beat the hand switch.** 2 of 3 hubs score above it (8.8, 9.9 vs 7.5) but within ~1 SEM; hub_3 is below. Mean of 3 hubs 8.5 vs 7.5.
+- **Evolution did not help.** Score during ES (8 worlds every 10 gens) wanders 4–9 with no trend in all 3 seeds; the final ES hub beats its own copy-only start in 2/3 (hub_1 got worse: 11.2 → 8.8). 80 gens × K 3 is probably too few for 343 numbers with this noisy score; the gradient signal is buried.
+- **The copy is not a copy.** The copy-only hubs (squared error 0.02–0.08) behave differently from the switch: they eat more and get caught 23–40% of the time vs 13%. Small errors in a recurrent controller add up over a 60 s day.
+- **The hubs trade safety for food**: food 5.8–9.5 vs 4.3, caught 37–53% vs 13%. With the alive score that is a bad trade, but it is the direction ES pushed.
+- **Simplest wins:** three skills (seek, flee, avoid) under the hand switch, 10.4, beat everything with six skills under REFRACT 20. Warmth/trail/mate don't pay their way in this scoring once mate-farming is blocked. Worth knowing before building more chooser machinery.
+- **Not tied to one brain set:** hubs 2 and 3 drop to 3.4–3.9 with brain set 3; hub_1 holds 8.4. Leg sets: 4.4–10.6, noisy (10 worlds, SEM 2–3.5).
+- **Lesion map** (6 neighbouring units silenced at each of 24 positions, 10 worlds each, noisy): mean over positions 6.1 / 5.7 / 4.4 vs intact 8.8 / 9.9 / 6.8. Each hub has an essential stretch where the score falls to ~0: hub_1 units 2–7, hub_2 units 9–11 and 17–22, hub_3 units 0–4 (and 8). Some lesions raise the score (hub_1 start 12: 16.8; hub_2 start 12: 12.0; hub_3 start 19: 11.7) — with 10 worlds these may be luck. Which skill loses its share at the essential stretches differs per hub (seek in hub_1/2, avoid+trail in hub_3, with flee/warm gaining). "Share" in hub mode = whose command was nearest the hub's output, a loose attribution. No clean "this stretch = this skill" map.
+- Answer to the open question (can one learned volume replace chooser + attention + stickiness?): it can **match** the hand pieces, not beat them, at this budget.
+
+Next: spine runs start now (they were waiting for the hub). Possible follow-ups (not started): hub with more generations/worlds per candidate; hub trained with only seek+flee+avoid; why the copy drifts (compare decisions step by step).

@@ -5,3 +5,22 @@ copying the hand switch: step 900  mean squared error 0.019
 copying the hand switch: step 1200  mean squared error 0.030
 {"seed": 3, "gens": 80, "pop": 32, "K": 3, "secs": 30.0, "n_units": 24, "nparams": 343, "refract": 20.0, "copy_mse": 0.017770248651504516, "score": "alive"}
 gen    0  score   6.00  food  1.6 mate 0.50 caught  25%  flee:10% avoid:22% warm:17% trail:18% listen:20% seek:13%   1364s
+gen   10  score   3.75  food  1.8 mate 0.25 caught   0%  flee:13% avoid:18% warm:14% trail:17% listen:16% seek:20%   2666s
+gen   20  score   4.25  food  1.6 mate 0.50 caught  12%  flee:12% avoid:20% warm:16% trail:15% listen:21% seek:17%   4071s
+gen   30  score   5.25  food  2.8 mate 0.62 caught  12%  flee:13% avoid:17% warm:13% trail:18% listen:17% seek:22%   5380s
+gen   40  score   6.38  food  3.4 mate 0.75 caught  12%  flee:13% avoid:18% warm:14% trail:15% listen:18% seek:22%   6629s
+gen   50  score   8.38  food  4.4 mate 0.50 caught   0%  flee:13% avoid:15% warm:14% trail:16% listen:16% seek:26%   7859s
+gen   60  score   5.12  food  3.8 mate 0.25 caught   0%  flee:11% avoid:18% warm:13% trail:18% listen:16% seek:24%   9174s
+gen   70  score   9.38  food  4.4 mate 0.62 caught   0%  flee:11% avoid:18% warm:14% trail:17% listen:14% seek:26%  10489s
+gen   80  score   4.62  food  3.9 mate 0.12 caught  25%  flee:11% avoid:21% warm:13% trail:19% listen:13% seek:23%  11712s
+--- hub_3 hub                            score    6.8 +-1.3  food  6.2 cache 0.67 mate 0.37 cold 10.1s caught  37% touching  8%  flee:10% avoid:22% warm:12% trail:20% listen:12% seek:23%
+--- hub_3 hub_copy_only                  score    6.1 +-1.2  food  2.9 cache 0.77 mate 0.67 cold 13.7s caught  30% touching 12%  flee:9% avoid:23% warm:18% trail:20% listen:18% seek:13%
+--- hub_3 hand_switch                    score    7.5 +-1.0  food  4.3 cache 0.63 mate 0.83 cold 11.9s caught  13% touching  2%  flee:9% avoid:24% warm:28% trail:4% listen:15% seek:19%
+--- hub_3 learned_chooser_arbiter_3_v2   score    9.0 +-1.2  food  1.8 cache 0.93 mate 1.67 cold 12.2s caught  20% touching  8%  flee:11% avoid:11% warm:19% trail:6% listen:45% seek:8%
+--- hub_3 seek_flee_avoid                score   10.4 +-1.2  food 11.2 cache 0.20 mate 0.30 cold 15.0s caught  13% touching  4%  flee:19% avoid:18% warm:0% trail:0% listen:0% seek:62%
+--- hub_3 hub_with_brains_2              score    9.1 +-1.7  food  6.8 cache 0.87 mate 0.63 cold 12.8s caught  23% touching 10%  flee:13% avoid:25% warm:17% trail:5% listen:18% seek:23%
+--- hub_3 hub_with_brains_3              score    3.4 +-1.1  food  1.2 cache 0.60 mate 0.20 cold 10.7s caught  30% touching  8%  flee:16% avoid:14% warm:4% trail:12% listen:20% seek:34%
+--- hub_3 hub_legs1                      score    9.8 +-2.0  food  7.6 cache 0.80 mate 0.40 cold 14.3s caught  10% touching 19%  flee:12% avoid:19% warm:13% trail:23% listen:12% seek:22%
+--- hub_3 hub_legs2                      score   10.6 +-1.7  food  6.9 cache 0.90 mate 0.20 cold 14.3s caught  10% touching  8%  flee:10% avoid:21% warm:13% trail:23% listen:12% seek:21%
+--- hub_3 hub_legs3                      score    7.4 +-2.4  food  7.7 cache 0.60 mate 0.50 cold 10.7s caught  40% touching  8%  flee:12% avoid:22% warm:14% trail:18% listen:13% seek:22%
+--- hub_3 lesion (6 neighbours silenced, start 0..23): 0.4 -0.1 -1.2 1.5 0.1 10.2 2.0 3.8 -0.1 4.5 5.6 4.5 3.0 6.0 5.6 2.8 8.7 4.8 8.2 11.7 6.3 5.1 7.1 5.0
