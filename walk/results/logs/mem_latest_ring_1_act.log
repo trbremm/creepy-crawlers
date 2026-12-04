@@ -1,0 +1,11 @@
+{"school": "latest", "cell": "ring", "seed": 1, "n": 24, "steps": 2000, "noise": 0.1, "nparams": 371, "device": "cuda", "ni": 9, "no": 5, "nomem": 0, "act": 0.1}
+step     0  silences up to  1.0 s  right  50%      0s
+step   250  silences up to  1.0 s  right  94%     48s
+step   500  silences up to 10.0 s  right  99%    166s
+step   750  silences up to 10.0 s  right 100%    442s
+step  1000  silences up to 10.0 s  right 100%    715s
+step  1250  silences up to 10.0 s  right 100%    987s
+step  1500  silences up to 10.0 s  right 100%   1259s
+step  1750  silences up to 10.0 s  right 100%   1534s
+step  2000  silences up to 10.0 s  right  98%   1787s
+--- mem_latest_ring_1_act: trained up to 10.0 s; right at 1x / 2x / 4x / 8x the silence: 100% / 100% / 100% / 100%; units telling the sides apart 18 of 24; mean activity 0.415; read-out weight norm 4.15; harmless lesion positions 16 of 24; 1811s

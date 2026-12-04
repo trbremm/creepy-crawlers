@@ -3465,3 +3465,18 @@ Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=60 INIT=runs/cross_wall_cross_
   Any real tiring (u ≥ 0.5) takes every trained brain to 0% reached: it weakens the drives the brain was tuned on. "Commit" rises only because the brain stops moving sideways (walks straight into the pocket). So from a trained brain every step toward tiring costs at once, and near u = 0.0025 there is no slope at all (a flat start, the same trap the reviewer flagged for u = p²). The fine-tune design could not answer the question.
 - **Next (started):** grow up with tiring. `FATP` (start value of p) and `FATFIX=1` (u, τ held fixed, not evolved) added to `crosswire.py`. From scratch, 150 gens, `TASK=wall WIRE=cross SIGN=free COMM=1`: `FAT=1 FATP=0 FATFIX=1 TAG=_u1` (u = 1, τ = 1 s: resource down to ~0.5) against the existing no-tiring runs `cross_wall_cross_free_<s>_comm` (same seeds, same budget, same code path apart from FAT), seeds 1–3 → `results/cross_wall_cross_free_<s>_comm_fat_u1.json`.
 - **Prediction (written first):** with tiring from the start, reach above the no-tiring brains of the same seed (38 / 43 / 30%) in at least 2 of 3, and commit higher in at least 2 of 3.
+
+## 2026-12-04 22:10 — Memory lobes with an activity cost from step 0: final table (9 + 9 runs); fine-tune version now running
+Runs: `ACT=0.1 TAG=_act` and `ACT=0 TAG=_ctl`, hold / latest / bandit × ring × seeds 1–3, 2000 steps, GPU → `results/mem_<school>_ring_<s>_{act,ctl}.json`.
+
+| | with cost: learned / activity / read-out norm / harmless positions | control: activity / read-out norm / harmless |
+|---|---|---|
+| hold 1 / 2 / 3 | yes, yes, **no** / 0.39, 0.40, 0 / 4.09, 4.18, 0.68 / 24, 22, 0 | 0.73, 0.73, 0.68 / 3.19, 2.92, 2.61 / 24, 22, 23 |
+| latest 1 / 2 / 3 | yes, **no, no** / 0.41, 0, 0 / 4.15, 0.57, 0.67 / 16, 0, 0 | 0.75, 0.64, 0.70 / 3.56, 3.56, 3.18 / 23, 16, 19 |
+| bandit 1 / 2 / 3 | **no, no, no** (all ~50%) | 0.86, 0.71, 0.65 / 3.00, 2.84, 2.30 / 10, 12, 4 |
+
+- **The cost from step 0 killed learning in 6 of 9** (all three bandit lobes): activity collapsed to ~0 in the first few hundred steps, before memory paid. Controls 9 of 9 at 100% (1×–8× the silence, one 81% at 8×).
+- The 3 that learned fire ~45% less but grew their read-out 28–43% (the reviewer's trap, partly), and their memory is not more compact (harmless 24 / 22 equal to control, 16 against 23).
+- Prediction (≥ 7 of 9 still ≥ 95% right; harmless rises in ≥ 2 of 3 per school): **failed on both.**
+- Side finding: the new controls (9/5 sockets) are far more lesion-tolerant in hold and latest (16–24 harmless of 24) than the original 27 lobes (7/2 sockets; 3–22), and bandit stays fragile (4–12). Same training otherwise; not understood.
+- Now running (GPU): the fine-tune version (cost ramped in on trained lobes, read-out bounded, prices 0.1 / 0.03 / 0), 27 runs. CPU: wall brains growing up with tiring (u = 1 fixed), 3 seeds.

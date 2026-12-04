@@ -1,0 +1,130 @@
+{
+ "config": {
+  "school": "latest",
+  "cell": "ring",
+  "seed": 2,
+  "n": 24,
+  "steps": 2000,
+  "noise": 0.1,
+  "nparams": 371,
+  "device": "cuda",
+  "ni": 9,
+  "no": 5,
+  "nomem": 0,
+  "act": 0.1
+ },
+ "history": [
+  {
+   "step": 0,
+   "silence_s": 1.0,
+   "right": 0.5234375
+  },
+  {
+   "step": 250,
+   "silence_s": 1.0,
+   "right": 0.4921875
+  },
+  {
+   "step": 500,
+   "silence_s": 1.0,
+   "right": 0.5234375
+  },
+  {
+   "step": 750,
+   "silence_s": 1.0,
+   "right": 0.5390625
+  },
+  {
+   "step": 1000,
+   "silence_s": 1.0,
+   "right": 0.5390625
+  },
+  {
+   "step": 1250,
+   "silence_s": 1.0,
+   "right": 0.5234375
+  },
+  {
+   "step": 1500,
+   "silence_s": 1.0,
+   "right": 0.4609375
+  },
+  {
+   "step": 1750,
+   "silence_s": 1.0,
+   "right": 0.578125
+  },
+  {
+   "step": 2000,
+   "silence_s": 1.0,
+   "right": 0.5234375
+  }
+ ],
+ "test": {
+  "longest_trained_s": 1.0,
+  "right_at_1x": 0.5025,
+  "right_at_2x": 0.501,
+  "right_at_4x": 0.51,
+  "right_at_8x": 0.493,
+  "units_that_tell_the_sides_apart_at_the_end": 0,
+  "unit_separation": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "leak": [
+   0.5680000185966492
+  ],
+  "mean_activity": 0.0007097751367837191,
+  "readout_weight_norm": 0.5716537237167358,
+  "lesion_by_position": [
+   0.4775,
+   0.465,
+   0.47,
+   0.515,
+   0.4625,
+   0.4875,
+   0.4775,
+   0.5125,
+   0.5425,
+   0.4725,
+   0.515,
+   0.505,
+   0.5175,
+   0.4975,
+   0.475,
+   0.4975,
+   0.4975,
+   0.5,
+   0.5025,
+   0.4775,
+   0.505,
+   0.5275,
+   0.4725,
+   0.4725
+  ],
+  "harmless_positions": 0
+ },
+ "seconds": 344
+}
