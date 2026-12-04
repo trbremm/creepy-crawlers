@@ -25,26 +25,31 @@ from brain import CMD, YAW, SPD, TAU
 from crawl_target import LegGain
 E = os.environ.get
 COMM = int(E('COMM', '0'))
-CK = E('CK', 'delay')   # REVIEW 2026-12-03 23:45 ablations of the link: delay (as first run), now (no delay: each half hears the other's units of the same step), inhib (with delay, link weights can only inhibit)
-DT, NP_ = crawl.DT, 5 * 4 + 4 + 4 + 1 + 16 * COMM
+CK = E('CK', 'delay')
+FAT = int(E('FAT', '0'))   # REVIEW 2026-12-04 15:10 #4 (owner: tiring units): each half's units carry a resource r (starts 1): r += DT*((1-r)/tau - u*r*|h|);
+# a unit passes on h*r (to its drive and across the link). u = exp(p), tau = exp(q): two shared numbers appended to theta, p from -6 (u ~ 0.0025, ~off), q from log(1 s)   # REVIEW 2026-12-03 23:45 ablations of the link: delay (as first run), now (no delay: each half hears the other's units of the same step), inhib (with delay, link weights can only inhibit)
+DT, NP_ = crawl.DT, 5 * 4 + 4 + 4 + 1 + 16 * COMM + 2 * FAT
 LEFT, RIGHT = [0, 2, 6, 7, 8], [1, 2, 10, 9, 8]          # own eye, target nearness, own antenna at 70 deg, own antenna at 25 deg, centre antenna
 
 
-def half(theta, x, pos, other=None):
-    """-> (drive, this half's units). other = the other half's units from the step before (commissure)."""
+def half(theta, x, pos, other=None, r=None):
+    """-> (drive, this half's units h, what it passes on a = h*r). other = what the other half passed on the step before (commissure)."""
     W1, b1, w2, b2 = theta[:20].reshape(4, 5), theta[20:24], theta[24:28], theta[28]
     if pos: W1, w2 = np.abs(W1), np.abs(w2)
     L = theta[29:45].reshape(4, 4)
     if CK == 'inhib': L = -np.abs(L)
-    h = np.tanh(W1 @ x + b1 + (L @ other if other is not None else 0)); return 1 / (1 + np.exp(-(w2 @ h + b2))), h
+    h = np.tanh(W1 @ x + b1 + (L @ other if other is not None else 0)); a = h * r if r is not None else h; return 1 / (1 + np.exp(-(w2 @ a + b2))), h, a
 
 
 def command(theta, x, wire, pos, st=None):
-    """st = [left units, right units] from the step before, updated in place when the commissure is on."""
-    (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, st[1] if st else None), half(theta, x[RIGHT], pos, st[0] if st else None)
+    """st = [left passed-on, right passed-on(, left r, right r with FAT)] from the step before, updated in place when the commissure is on."""
+    rl, rr = (st[2], st[3]) if st and FAT else (None, None)
+    (dl, hl, al), (dr, hr, ar) = half(theta, x[LEFT], pos, st[1] if st else None, rl), half(theta, x[RIGHT], pos, st[0] if st else None, rr)
     if st and CK == 'now':      # settle within the step: two more passes, each half hearing the other's units of this step
-        for _ in range(2): (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, hr), half(theta, x[RIGHT], pos, hl)
-    if st: st[0], st[1] = hl, hr
+        for _ in range(2): (dl, hl, al), (dr, hr, ar) = half(theta, x[LEFT], pos, ar, rl), half(theta, x[RIGHT], pos, al, rr)
+    if st:
+        st[0], st[1] = al, ar
+        if FAT: u, tau = np.exp(theta[-2]), np.exp(theta[-1]); st[2] = np.clip(rl + DT * ((1 - rl) / tau - u * rl * np.abs(hl)), 0, 1); st[3] = np.clip(rr + DT * ((1 - rr) / tau - u * rr * np.abs(hr)), 0, 1)
     if wire == 'cross': dl, dr = dr, dl
     return float(np.clip(dr - dl, -1, 1))
 
@@ -55,7 +60,8 @@ def run(theta, task, seed, wire, pos, body='dot', legs=None, steps=300, cone=np.
         env = crawl.Crawler(6); leg, bd = env.reset(int(seed)); ctrl = LegGain(); ctrl.reset(legs, np.random.default_rng(int(seed) + 1), env); th0 = float(env.th)
     w = S.make_world('seek' if task == 'wall' else task, rng, th0, cone)
     if task == 'wall': G, obs, w['short'] = ML.world(rng); w['T'], w['obs'] = G, obs; steps = 600
-    p, th, c = np.zeros(2), th0, 0.0; st = [np.zeros(4), np.zeros(4)] if COMM else None
+    p, th, c = np.zeros(2), th0, 0.0; st = ([np.zeros(4), np.zeros(4)] + ([np.ones(4), np.ones(4)] if FAT else [])) if COMM else None
+    touched, sides, rmin = False, set(), 1.0
     for t in range(steps):
         u = command(theta, S.sense(w, p, th), wire, pos, st) if policy == 'brain' else 0.0
         if body == 'dot':
@@ -65,24 +71,31 @@ def run(theta, task, seed, wire, pos, body='dot', legs=None, steps=300, cone=np.
         p, hit, cdir = S.push(p, w['obs'])
         if body == 'legs': env.pos = p
         S.update(w, p, hit, th, cdir)
-    if task == 'wall': d = float(np.hypot(*(w['T'] - p))); return dict(score=30.0 - d - 10.0 * w['band'] * DT, touch=w['band'] / w['n'], reached=d < 3.0, short=w['short'])
+        if task == 'wall':   # commits to one side: after first coming within 3 m of the wall, the body never changes side of the start-target line (|offset| > 0.5 m)
+            touched = touched or bool((np.hypot(w['obs'][:, 0] - p[0], w['obs'][:, 1] - p[1]) - w['obs'][:, 2]).min() < 3.0); g = w['T'] / np.linalg.norm(w['T']); lat = g[0] * p[1] - g[1] * p[0]
+            if touched and abs(lat) > 0.5: sides.add(lat > 0)
+            if st and FAT: rmin = min(rmin, float(min(st[2].min(), st[3].min())))
+    if task == 'wall': d = float(np.hypot(*(w['T'] - p))); return dict(score=30.0 - d - 10.0 * w['band'] * DT, touch=w['band'] / w['n'], reached=d < 3.0, short=w['short'], commit=(len(sides) <= 1) if touched else None, rmin=rmin)
     return dict(score=float(S.score(w, p, steps)), touch=w['band'] / w['n'])
 
 
 def test(theta, task, wire, pos, seeds=range(200_000, 200_100), **kw):
-    r = [run(theta, task, s, wire, pos, **kw) for s in seeds]; sc = np.array([q['score'] for q in r]); return dict(score=float(sc.mean()), sem=float(sc.std() / np.sqrt(len(sc))), touch=float(np.mean([q['touch'] for q in r])), n=len(r), **(dict(reached=float(np.mean([q['reached'] for q in r])), reached_short_left=float(np.mean([q['reached'] for q in r if q['short'] > 0])), reached_short_right=float(np.mean([q['reached'] for q in r if q['short'] < 0]))) if 'reached' in r[0] else {}))
+    r = [run(theta, task, s, wire, pos, **kw) for s in seeds]; sc = np.array([q['score'] for q in r]); return dict(score=float(sc.mean()), sem=float(sc.std() / np.sqrt(len(sc))), touch=float(np.mean([q['touch'] for q in r])), n=len(r), **(dict(reached=float(np.mean([q['reached'] for q in r])), reached_short_left=float(np.mean([q['reached'] for q in r if q['short'] > 0])), reached_short_right=float(np.mean([q['reached'] for q in r if q['short'] < 0])), commit=float(np.mean([q['commit'] for q in r if q['commit'] is not None])) if any(q['commit'] is not None for q in r) else float('nan'), touched_share=float(np.mean([q['commit'] is not None for q in r])), rmin=float(np.mean([q['rmin'] for q in r]))) if 'reached' in r[0] else {}))
 
 
 def main():
     task, wire, sign, seed, gens, pop, K = E('TASK', 'seek'), E('WIRE', 'cross'), E('SIGN', 'pos'), int(E('SEED', '1')), int(E('GENS', '100')), int(E('POP', '64')), int(E('K', '4'))
-    name = f"cross_{task}_{wire}_{sign}_{seed}{'_comm' if COMM else ''}{'_' + CK if COMM and CK != 'delay' else ''}"; pos = sign == 'pos'; sigma, lr = 0.1, 0.05
+    name = f"cross_{task}_{wire}_{sign}_{seed}{'_comm' if COMM else ''}{'_' + CK if COMM and CK != 'delay' else ''}{'_fat' if FAT else ''}" + E('TAG', ''); pos = sign == 'pos'; sigma, lr = 0.1, 0.05
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 2700 + 7 * (task == 'avoid')); theta = np.concatenate([rng.standard_normal(20) * 0.5, np.zeros(4), rng.standard_normal(4) * 0.5, [0.0], np.zeros(16 * COMM)]); n = NP_
-    cfg = dict(ck=CK, comm=COMM, task=task, wire=wire, sign=sign, seed=seed, gens=gens, pop=pop, K=K, nparams=n); print(json.dumps(cfg), flush=True)
+    if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'][:29 + 16 * COMM].astype(float).copy()   # fine-tune from a trained brain (LOG 2026-12-04 20:20)
+    if FAT: theta = np.concatenate([theta, [-6.0, 0.0]])
+    theta0 = theta.copy()
+    cfg = dict(fat=FAT, init=E('INIT', ''), ck=CK, comm=COMM, task=task, wire=wire, sign=sign, seed=seed, gens=gens, pop=pop, K=K, nparams=n); print(json.dumps(cfg), flush=True)
     cone_of = lambda g: np.deg2rad(min(180.0, 45 + 135 * g / (0.6 * gens))); m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
-            s = test(theta, task, wire, pos, seeds=range(100_000, 100_020)); hist.append(dict(gen=gen, **s)); print(f"gen {gen:4d}  {task} {wire} {sign}: score {s['score']:6.2f}  touching {s['touch']:4.0%}  {time.time() - t0:5.0f}s", flush=True)
+            s = test(theta, task, wire, pos, seeds=range(100_000, 100_020)); hist.append(dict(gen=gen, **s, **(dict(u=float(np.exp(theta[-2])), tau=float(np.exp(theta[-1]))) if FAT else {}))); print(f"gen {gen:4d}  {task} {wire} {sign}: score {s['score']:6.2f}  touching {s['touch']:4.0%}" + (f"  reached {s['reached']:.0%} commit {s['commit']:.0%}" if 'reached' in s else '') + (f"  u {np.exp(theta[-2]):.4f} tau {np.exp(theta[-1]):.2f}s" if FAT else '') + f"  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
         F = np.array([np.mean([run(th, task, gseed + j, wire, pos, cone=cone_of(gen))['score'] for j in range(K)]) for th in cand])
@@ -91,9 +104,10 @@ def main():
         theta = theta + lr * (m / (1 - b1 ** (gen + 1))) / (np.sqrt(v / (1 - b2 ** (gen + 1))) + 1e-8)
     np.savez(f'{HERE}/runs/{name}.npz', theta=theta, task=task, wire=wire, sign=sign)
     legs = np.load(f'{HERE}/runs/target_legg_6_1.npz')['theta']
-    out = dict(dot=test(theta, task, wire, pos), straight=test(theta, task, wire, pos, policy='straight'), legs1=test(theta, task, wire, pos, seeds=range(200_000, 200_030), body='legs', legs=legs))
+    out = dict(start=test(theta0, task, wire, pos), dot=test(theta, task, wire, pos), straight=test(theta, task, wire, pos, policy='straight'), legs1=test(theta, task, wire, pos, seeds=range(200_000, 200_030), body='legs', legs=legs))
+    if FAT: out['learned_u'], out['learned_tau_s'] = float(np.exp(theta[-2])), float(np.exp(theta[-1]))
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
-    if task == 'wall': print(f"wall: reached the target in {out['dot']['reached']:.0%} of worlds (short end left {out['dot']['reached_short_left']:.0%}, right {out['dot']['reached_short_right']:.0%}); legs {out['legs1']['reached']:.0%}", flush=True)
+    if task == 'wall': print(f"start: reached {out['start']['reached']:.0%} commit {out['start']['commit']:.0%}; now: commit {out['dot']['commit']:.0%}" + (f"; u {out['learned_u']:.4f} tau {out['learned_tau_s']:.2f}s" if FAT else ''), flush=True); print(f"wall: reached the target in {out['dot']['reached']:.0%} of worlds (short end left {out['dot']['reached_short_left']:.0%}, right {out['dot']['reached_short_right']:.0%}); legs {out['legs1']['reached']:.0%}", flush=True)
     print(f"--- {name}: dot {out['dot']['score']:.1f} (touching {out['dot']['touch']:.0%}); straight walker {out['straight']['score']:.1f} ({out['straight']['touch']:.0%}); legs {out['legs1']['score']:.1f} ({out['legs1']['touch']:.0%}); {time.time() - t0:.0f}s", flush=True)
 
 
