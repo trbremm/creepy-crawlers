@@ -2267,3 +2267,29 @@ Animations (`results/`): `tskill_reach_musc.gif` (hand controller, motor cell se
 
 Animations (`results/`): `tskill_hub_lift.gif`, `tskill_hub_grab.gif` (hub seed 2 against flat seed 3; purple = sucker on), `tskill_hub_reach_n16.gif` (hub seed 3 and flat seed 1, on 16 segments, untrained).
 Next, not started: give the hubs something only a middle level can do: grab that needs wrapping round the ball (food drifting by, no post), or one sense the cells lack (e.g. a hub "eye" that sees the ball while the segments only feel touch).
+
+## 2026-12-04 ~12:45–16:00 local (UTC+1): hubs as the tentacle's eyes: segments only feel, hubs see; small edge for hubs on reach (3 of 3 seed pairs), none on grab (owner: "Yes!" to a test only a hub can do)
+
+**Code:** `walk/tentskill.py` gains `EYE=1`: the cells' "target seen from this segment" sockets are zeroed, so segments feel only their own body, touch and suckers. Hubs (`HUB=1`) see the target from their last segment plus the nerve; `HUB=2` keeps the hub's eye but zeroes the summary of its segments; the flat cell (`HUB=0 H=19`, 579 numbers) gets only the nerve (an eye at the base). Muscle pairs on. Names `..._eye`.
+
+### Reach (150 generations, 3 seeds each; 40 tests = 120 targets)
+| | within 10 cm, seeds 1 / 2 / 3 | within 5 cm | tip distance (cm) | 16 segments, within 10 cm |
+|---|---|---|---|---|
+| flat, eye at the base | 43 / 48 / 58% | 17 / 18 / 18% | 15.5 / 15.7 / 13.5 | 33 / 23 / 31% |
+| hubs that see | **65 / 64 / 67%** | 25 / 23 / 22% | 13.1 / 13.6 / 12.3 | 32 / 11 / 12% |
+| hubs that see but don't feel their segments | 62 / 42 / 64% | 23 / 3 / 32% | 12.5 / 22.0 / 11.5 | 8 / 22 / 65% |
+- **Hubs ahead in all 3 seed pairs** (+7 to +22 points within 10 cm), and as good as the earlier cells where every segment saw the target (58–62%). Small sample: 3 against 3, but the first consistent hub effect.
+- Body-blind hubs do about as well on 2 of 3 seeds: what helps is **seeing from along the tentacle**, more than gathering what the segments feel.
+- Hub cells do not carry over to 16 segments (11–32%), unlike the earlier cells.
+
+### Grab (combined lesson from each reach cell, 120 generations; hubs against flat, 3 seeds each)
+| | lift a stuck ball (lift alone), seeds 1 / 2 / 3 | grab from the post: touched / lifted | mixed lesson on 16 segments: lifted |
+|---|---|---|---|
+| flat, eye at the base | 0 / 0 / 98% | 35 / 25 / 60% touched; 0 / 0 / 0% | 0 / 0 / 0% |
+| hubs that see | 0 / **98** / 78% | 12 / 22 / 20% touched; 0 / 0 / 0% | 0 / **45** / 0% |
+- **Grab from the post: 0 of 240 again.** Hold and lift: hubs 2 of 3, flat 1 of 3. Flat seed 1 learned to hold the ball without dropping it (0% dropped) but not to lift it.
+- Hub seed 2 is the first grab-lesson cell to work on 16 segments at all (45% lifted on the mixed lesson); in the GIF world it drops it.
+- Hub cells touch the ball less (12–22% against 25–60%).
+
+Animations (`results/`): `tskill_eye_reach.gif` (hub eyes against the eye at the base, seed 3 each), `tskill_eye_lift.gif` (hub seed 2 on 8 and on 16 segments).
+Reading across the three hub entries: hubs pay off only where they hold information the segments lack (here, where the target is), and then modestly; grabbing a ball off the post fails in every brain tried (0 of 26 cells), so the obstacle there is the lesson, not the wiring.

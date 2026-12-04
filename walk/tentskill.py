@@ -39,6 +39,10 @@ MUSC = int(E('MUSC', '0'))       # 1: an antagonist muscle pair per joint (tenta
 #   it sends its segments a command (C numbers), which replaces the nerve in their input; 2 the same, blind: the hub gets no
 #   summary of its segments (only the nerve and the other hubs), the control for "more numbers" against "local orchestration".
 HUB, SEG, HT, C, MH, HH = int(E('HUB', '0')), 4, 5, 4, 2, 8
+# EYE=1 (owner 2026-12-04 "Yes!" to a test only a hub can do): segments feel only their own body and touch (their 'target seen from
+#   this segment' sockets are zeroed); the target is seen by the hubs (from their last segment) and the nerve. HUB=2 then keeps the
+#   hub's eye but zeroes the summary of its segments; a flat cell (HUB=0) gets only the nerve (the eye at the base).
+EYE = int(E('EYE', '0'))
 NI, NO = 6 + 2 * M + (C if HUB else 5) + 2 + 1, 2 + MUSC + 2 * M
 HI, HO = 6 + 2 + 2 * MH + 5 + 1, C + 2 * MH
 L = tt.LENGTH
@@ -134,13 +138,13 @@ class CellCtl:
         if HUB:
             if t % HT == 0:
                 nh = n // SEG; summ = own.reshape(nh, SEG, 6).mean(1); hloc = loc[SEG - 1::SEG]
-                if HUB == 2: summ = np.zeros_like(summ); hloc = np.zeros_like(hloc)
+                if HUB == 2: summ = np.zeros_like(summ); hloc = hloc if EYE else np.zeros_like(hloc)
                 ha = np.zeros((nh, MH)); hb = np.zeros((nh, MH)); ha[1:] = self.hdown[:-1]; hb[:-1] = self.hup[1:]
                 ho = Hub.act(self.ht, np.concatenate([summ, hloc, ha, hb, np.repeat(nerve[None], nh, 0), np.ones((nh, 1))], 1))
                 self.cmd, self.hup, self.hdown = ho[:, :C], ho[:, C:C + MH], ho[:, C + MH:]
             top = np.repeat(self.cmd, SEG, 0)
         else: top = np.repeat(nerve[None], n, 0)
-        X = np.concatenate([own, above, below, top, loc, np.ones((n, 1))], 1)
+        X = np.concatenate([own, above, below, top, loc * (0 if EYE else 1), np.ones((n, 1))], 1)
         o = Cell.act(self.theta, X); j = 2 + MUSC; self.up, self.down = o[:, j:j + M], o[:, j + M:]
         if MUSC: return np.concatenate([(o[:, 0] + 1) / 2, (o[:, 1] + 1) / 2]), (o[:, 2] > 0).astype(float)
         return o[:, 0], (o[:, 1] > 0).astype(float)
@@ -220,11 +224,11 @@ def baselines(skills=('reach', 'grab'), out='tskill_baselines'):
 
 def main():
     skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
-    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{tag}'
+    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
-    cfg = dict(hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
+    cfg = dict(eye=EYE, hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
     mom, v, b1, b2, hist, t0 = np.zeros(nn), np.zeros(nn), 0.9, 0.999, [], time.time(); ck = f'{HERE}/runs/{name}_last.npz'; g0 = 0
     if os.path.exists(ck):
         z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
