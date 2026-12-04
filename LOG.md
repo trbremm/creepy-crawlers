@@ -2240,3 +2240,30 @@ Animations (`results/`): `tskill_reach.gif` (passive, hand, cell seed 3 on 8 and
 - **Caveat on the cause:** the muscle actuator itself pulls each joint toward its own equilibrium and adds stiffness with activation, so a zig-zag now has to be commanded joint by joint against that pull, where a torque motor got it for free. So this supports "structure matters" (tension paired with relaxation, built into the actuator), not a claim about fibres in real tentacles. Not tested: the same stiffness without antagonism, which would separate "stiffer joints" from "paired muscles".
 
 Animations (`results/`): `tskill_reach_musc.gif` (hand controller, motor cell seed 1, muscle cell seed 1, same targets); `tskill_grabmix_grab.gif` (combined cell, seed 2, on a grab world: it switches all suckers on and curls up and away, the lift routine, without going to the ball).
+
+## 2026-12-04 ~10:10–12:40 local (UTC+1): orchestration hubs along the tentacle: no gain on reach or grab over a flat cell of the same size, 3 seeds each (owner: "Maybe we need some layers of different scale of that control. Maybe some orchestration hubs along the tentacle?"; chose "Start hubs vs flat, 3 seeds each")
+
+**Code:** `walk/tentskill.py` gains `HUB` and `H`. `HUB=1`: a hub every 4 segments, all hubs one shared net (18 in → 8 hidden → 8 out, 224 numbers), updated every 5 ticks (0.1 s, five times slower than the cells). It reads the mean senses of its 4 segments, the target seen from its last segment, 2 numbers from the hub above and 2 from below, and the nerve; it sends its 4 segments a 4-number command, which takes the nerve's place in their input (cells no longer hear the nerve directly; they still see the target from their own segment). 581 numbers in all. `HUB=2`: blind hubs, the same with the summary of their segments zeroed (control for "more numbers" against "local orchestration"). `H=19`: a flat cell grown to the same size (579 numbers). All with muscle pairs (`MUSC=1`). Run names `tskill_<skill>_<seed>_musc_{hub,hubblind,h19}[_fromreach]`. `anim()` takes (label, npz, n, musc, hub, H) to mix kinds in one GIF; balls are now drawn for every ball skill.
+
+### Reach (150 generations, POP 64, K 3; 40 test episodes = 120 targets)
+| | within 10 cm, seeds 1 / 2 / 3 | within 5 cm | tip distance (cm) | 16 segments untrained, within 10 cm | neighbours bent opposite ways |
+|---|---|---|---|---|---|
+| flat cell, 369 numbers (previous entry) | 60 / 62 / 58% | 16 / 23 / 13% | 12.7 / 14.1 / 14.0 | 20 / 74 / 44% | 4 / 17 / 1% |
+| flat cell, 579 numbers | 50 / 43 / 53% | 15 / 12 / 18% | 13.9 / 14.3 / 14.3 | 68 / 50 / 59% | 9 / 17 / 10% |
+| hubs | 39 / 61 / 62% | 5 / 26 / 32% | 15.2 / 14.1 / 12.0 | 54 / 7 / 80% | 5 / 4 / 5% |
+| blind hubs | 64 / 51 / 43% | 28 / 14 / 10% | 12.9 / 16.0 / 13.4 | 36 / 48 / 32% | |
+- **No clear difference.** The spread between seeds is larger than any gap between kinds. Blind hubs do as well as seeing hubs, so on reach the hubs add nothing that local orchestration explains. The hand controller is still best (78%). Hub tentacles bend the most evenly (4–5% of neighbours bent opposite ways in all 3), the only consistent difference, and a small one.
+- Probably reach is the wrong test for hubs: every segment already sees the target from where it is, so there is little for a middle level to coordinate.
+
+### Grab (combined lesson, half the episodes start with the ball stuck to the tip; started from each kind's reach cells; 120 generations)
+| | lift a stuck ball ≥ 15 cm (lift alone), seeds 1 / 2 / 3 | grab a ball on its post: touched / lifted | 16 segments, mixed lesson: lifted |
+|---|---|---|---|
+| flat cell, 579 numbers | 65 / 0 / 82% | 48 / 22 / 45% touched; **0 / 0 / 2%** lifted | 0 / 0 / 0% |
+| hubs | 38 / 98 / 95% | 48 / 30 / 52% touched; **0 / 0 / 0%** lifted | 0 / 0 / 0% |
+- **Hubs no better at grabbing.** Grab from the post: 1 lift in 240 tests across all 6 (the first non-zero ever, flat seed 3, 1 of 40). Hold-and-lift was learned by 5 of 6 (hubs 3 of 3, flat 2 of 3), and with suckers off all drop the ball, so they really hold it.
+- Compared with the motor cells of the previous entry (lift from scratch 1 of 3; grab cells that hovered or curled away), these muscle cells, started from reach, learn lifting more often and **now go to the ball and touch it** (22–52% against 13–43%) but sit on top of it and do not pick it off the post: the GIF shows the tip pressing the ball from above. Not separated: muscles against starting from reach against the mixed lesson.
+- **Nothing carries to 16 segments in grab** (0 of 6 lift), for hubs (4 hubs instead of 2) as for flat cells. In reach, 16 segments works for most cells.
+- The hub cell keeps the top segments' suckers off and the lower ones on (visible in the GIF), i.e. it does use its hubs to split the tentacle into regions, just not to better effect.
+
+Animations (`results/`): `tskill_hub_lift.gif`, `tskill_hub_grab.gif` (hub seed 2 against flat seed 3; purple = sucker on), `tskill_hub_reach_n16.gif` (hub seed 3 and flat seed 1, on 16 segments, untrained).
+Next, not started: give the hubs something only a middle level can do: grab that needs wrapping round the ball (food drifting by, no post), or one sense the cells lack (e.g. a hub "eye" that sees the ball while the segments only feel touch).

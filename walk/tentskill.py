@@ -30,9 +30,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import tentacle as tt
 E = os.environ.get
-M, H, TICK, SECS = 3, 12, 10, 6.0
+M, TICK, SECS = 3, 10, 6.0
+H = int(E('H', '12'))
 MUSC = int(E('MUSC', '0'))       # 1: an antagonist muscle pair per joint (tentacle.xml muscles=True): the cell gives two activations, not one torque
-NI, NO = 6 + 2 * M + 5 + 2 + 1, 2 + MUSC + 2 * M
+# HUB (owner 2026-12-04: "some layers of different scale of that control ... orchestration hubs along the tentacle"):
+#   0 flat (nerve to every cell); 1 a hub every SEG segments, one shared hub net, updated every HT ticks (0.1 s): it reads the
+#   mean senses of its segments and the target seen from its last segment, messages from the hubs above and below, and the nerve;
+#   it sends its segments a command (C numbers), which replaces the nerve in their input; 2 the same, blind: the hub gets no
+#   summary of its segments (only the nerve and the other hubs), the control for "more numbers" against "local orchestration".
+HUB, SEG, HT, C, MH, HH = int(E('HUB', '0')), 4, 5, 4, 2, 8
+NI, NO = 6 + 2 * M + (C if HUB else 5) + 2 + 1, 2 + MUSC + 2 * M
+HI, HO = 6 + 2 + 2 * MH + 5 + 1, C + 2 * MH
 L = tt.LENGTH
 DTT = TICK * 0.002
 
@@ -47,6 +55,21 @@ class Cell:
     def act(theta, X):
         i = NI * H; W1 = theta[:i].reshape(H, NI); b1 = theta[i:i + H]; j = i + H; W2 = theta[j:j + NO * H].reshape(NO, H); b2 = theta[j + NO * H:]
         return np.tanh(np.tanh(X @ W1.T + b1) @ W2.T + b2)
+
+
+class Hub:
+    n = HI * HH + HH + HO * HH + HO
+
+    @staticmethod
+    def init(rng): return np.concatenate([rng.standard_normal(HI * HH) * 0.4, np.zeros(HH), rng.standard_normal(HO * HH) * 0.3, np.zeros(HO)])
+
+    @staticmethod
+    def act(theta, X):
+        i = HI * HH; W1 = theta[:i].reshape(HH, HI); b1 = theta[i:i + HH]; j = i + HH; W2 = theta[j:j + HO * HH].reshape(HO, HH); b2 = theta[j + HO * HH:]
+        return np.tanh(np.tanh(X @ W1.T + b1) @ W2.T + b2)
+
+
+def brain_init(rng): return np.concatenate([Cell.init(rng)] + ([Hub.init(rng)] if HUB else []))
 
 
 def sample_target(rng, n):
@@ -103,11 +126,21 @@ class World:
 
 class CellCtl:
     def __init__(self, theta, n):
-        self.theta, self.n = theta, n; self.up = np.zeros((n, M)); self.down = np.zeros((n, M))
+        self.theta, self.n = theta[:Cell.n], n; self.up = np.zeros((n, M)); self.down = np.zeros((n, M))
+        if HUB: self.ht = theta[Cell.n:]; nh = n // SEG; self.hup = np.zeros((nh, MH)); self.hdown = np.zeros((nh, MH)); self.cmd = np.zeros((nh, C)); assert n % SEG == 0
 
     def __call__(self, W, own, nerve, loc, P, t):
         n = self.n; above = np.zeros((n, M)); below = np.zeros((n, M)); above[1:] = self.down[:-1]; below[:-1] = self.up[1:]
-        X = np.concatenate([own, above, below, np.repeat(nerve[None], n, 0), loc, np.ones((n, 1))], 1)
+        if HUB:
+            if t % HT == 0:
+                nh = n // SEG; summ = own.reshape(nh, SEG, 6).mean(1); hloc = loc[SEG - 1::SEG]
+                if HUB == 2: summ = np.zeros_like(summ); hloc = np.zeros_like(hloc)
+                ha = np.zeros((nh, MH)); hb = np.zeros((nh, MH)); ha[1:] = self.hdown[:-1]; hb[:-1] = self.hup[1:]
+                ho = Hub.act(self.ht, np.concatenate([summ, hloc, ha, hb, np.repeat(nerve[None], nh, 0), np.ones((nh, 1))], 1))
+                self.cmd, self.hup, self.hdown = ho[:, :C], ho[:, C:C + MH], ho[:, C + MH:]
+            top = np.repeat(self.cmd, SEG, 0)
+        else: top = np.repeat(nerve[None], n, 0)
+        X = np.concatenate([own, above, below, top, loc, np.ones((n, 1))], 1)
         o = Cell.act(self.theta, X); j = 2 + MUSC; self.up, self.down = o[:, j:j + M], o[:, j + M:]
         if MUSC: return np.concatenate([(o[:, 0] + 1) / 2, (o[:, 1] + 1) / 2]), (o[:, 2] > 0).astype(float)
         return o[:, 0], (o[:, 1] > 0).astype(float)
@@ -187,11 +220,11 @@ def baselines(skills=('reach', 'grab'), out='tskill_baselines'):
 
 def main():
     skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
-    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{tag}'
+    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100}[skill] + (7 if tag else 0)); theta = Cell.init(rng); nn = Cell.n
+    sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
-    cfg = dict(musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
+    cfg = dict(hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
     mom, v, b1, b2, hist, t0 = np.zeros(nn), np.zeros(nn), 0.9, 0.999, [], time.time(); ck = f'{HERE}/runs/{name}_last.npz'; g0 = 0
     if os.path.exists(ck):
         z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
@@ -229,6 +262,9 @@ def anim(skill, runs, path, n=8, seed=400_003):
     for run in runs:
         lab, f = run[:2]; nn = run[2] if len(run) > 2 else n
         if len(run) > 3: globals()['MUSC'] = run[3]; globals()['NO'] = 2 + run[3] + 2 * M   # mix motor and muscle cells in one GIF
+        if len(run) > 4:   # (..., hub 0/1/2, H): mix hub and flat cells in one GIF
+            g = globals(); g['HUB'], g['H'] = run[4], run[5]; g['NI'] = 6 + 2 * M + (C if run[4] else 5) + 2 + 1
+            Cell.n = g['NI'] * g['H'] + g['H'] + g['NO'] * g['H'] + g['NO']
         if f == 'passive': c = lambda W, *a, nn=nn: (np.zeros(nn), np.zeros(nn))
         elif f == 'hand': c = HandCtl(bl[f'{skill}_hand']['kp'], bl[f'{skill}_hand']['kd'], nn)
         else: c = CellCtl(np.load(f'{HERE}/{f}')['theta'], nn)
@@ -237,7 +273,7 @@ def anim(skill, runs, path, n=8, seed=400_003):
     def draw(i):
         for ax, (lab, r, n) in zip(axs, R):
             ax.clear(); P, tgt, s = r['trace'][i]; W = r['world']; ax.fill_between([-1.8, 1.8], tt.BASEZ + 0.06, tt.BASEZ + 0.2, color='0.3')
-            if skill == 'grab':
+            if skill in BALL:
                 ax.add_patch(plt.Rectangle((W.ball0[0] - 0.04, 0), 0.08, W.ball0[1] - W.rb, color='0.6')); ax.add_patch(plt.Circle(tgt, W.rb, color=(0.3, 0.7, 0.3)))
             else: ax.plot(*tgt, 'x', color='g', ms=9, mew=2)
             for j in range(n): ax.plot(P[j:j + 2, 0], P[j:j + 2, 1], '-', color=(0.55, 0.2, 0.75) if s[j] > 0.5 else (0.75, 0.35, 0.55), lw=1.5 + 8 * tt.radii(n)[j] / tt.R0, solid_capstyle='round')
