@@ -2327,3 +2327,7 @@ Run: `N=48 TAG=_n48 SCHOOL=home CELL=gate SEED=1..3` and `NOISE=0 TAG=_nonoise S
 Next (not started): 48 units AND no noise; raise the 30 s cap; then a lesion map of the best way-home lobe.
 - **Code change** (`walk/memschool.py`): env `TMAX` (walk cap in 0.1 s ticks, default 300 = 30 s, unchanged behaviour); `tmax_s` added to the way-home config.
 - **Running** (GPU, one at a time): `N=48 NOISE=0 TMAX=600 TAG=_n48_nonoise_t60 SCHOOL=home CELL=gate SEED=1..3` → `results/mem_home_gate_<s>_n48_nonoise_t60.json`. Tests will be at 1/2/4× of up to 60 s.
+
+## 2026-12-04 — Pictures (owner: "Any images to show me?")
+- New `walk/show_busy.py`: one skill brain in a quiet world and the same world made busy, side by side. `python show_busy.py listen runs/skill_listen_1_cur.npz 200000 2` → `results/show_busy_listen_s200000_L2.gif`. World 200000 chosen from 16 scanned because the contrast is clear (quiet +28.4 m, busy −13.0 m); across those 16 worlds the brain scored 13–29 m quiet and −25 to +16 m busy, so this is one of the bad busy cases, not a typical one. In it the brain walks to another chirper.
+- New `walk/fig_20261204.py` → `results/fig_20261204.png`: the link ablations, the hub against its controls, the hub lesion maps, and way-home error against walk length (all from the result files above).
