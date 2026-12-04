@@ -2292,4 +2292,4 @@ Next, not started: give the hubs something only a middle level can do: grab that
 - Hub cells touch the ball less (12–22% against 25–60%).
 
 Animations (`results/`): `tskill_eye_reach.gif` (hub eyes against the eye at the base, seed 3 each), `tskill_eye_lift.gif` (hub seed 2 on 8 and on 16 segments).
-Reading across the three hub entries: hubs pay off only where they hold information the segments lack (here, where the target is), and then modestly; grabbing a ball off the post fails in every brain tried (0 of 26 cells), so the obstacle there is the lesson, not the wiring.
+Reading across the three hub entries: hubs pay off only where they hold information the segments lack (here, where the target is), and then modestly; grabbing a ball off the post fails in every brain tried (20 cells trained on grab or the mixed lesson; 1 lift in about 700 grab tests), so the obstacle there is the lesson, not the wiring.
