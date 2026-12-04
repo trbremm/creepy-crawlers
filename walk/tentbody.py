@@ -137,7 +137,7 @@ def es(f, theta, name, seed, gens, pop=64, K=3, sigma=0.1, lr=0.03):
 
 def main():
     skill, seed, gens = E('SKILL', 'body'), int(E('SEED', '1')), int(E('GENS', '150'))
-    name = f'tbody_{skill}_{seed}'
+    hs = f'_h{ts.H}' if ts.H != 12 else ''; name = f'tbody_{skill}_{seed}{hs}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     if skill == 'body':
         theta0 = ts.brain_init(np.random.default_rng(seed + 9200)); print(json.dumps(dict(skill=skill, seed=seed, gens=gens, nparams=len(theta0))), flush=True)
@@ -148,7 +148,7 @@ def main():
         out = dict(held_joint_error_rad_n8=err[8], held_joint_error_rad_n16=err[16], tip_spread_same_command_cm=100 * spread,
                    pass_bar=bool(err[8] < 0.15 and spread < 0.10))
     else:
-        body = np.load(f'{HERE}/{E("BODY", f"runs/tbody_body_{seed}.npz")}')['theta']
+        body = np.load(f'{HERE}/{E("BODY", f"runs/tbody_body_{seed}{hs}.npz")}')['theta']
         a0 = np.random.default_rng(seed + 9250).standard_normal(AN) * 0.3; print(json.dumps(dict(skill=skill, seed=seed, gens=gens, nparams=AN)), flush=True)
         ts.sample_target = radial_target   # aiming trains on targets spread by radius
         theta, hist, sec = es(lambda a, sd: ts.episode('reach', AimCtl(a, body, 8), sd, 8)['score'], a0, name, seed, gens)
