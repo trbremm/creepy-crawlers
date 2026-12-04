@@ -25,7 +25,9 @@ import crawl
 from crawl_reverse import LegRev3
 E = os.environ.get
 DT, D0, TAU = crawl.DT, 5.0, 0.3
-ENERGY = float(E('ENERGY', '0'))   # LOG 2026-12-04 14:10 (owner: energy demand): cost ENERGY * (speed / 5 m/s)^2 per step, in metres of distance error
+ENERGY = float(E('ENERGY', '0'))   # LOG 2026-12-04 14:40 (owner: energy demand, tied to nature's laws): cost ENERGY * |speed| / 5 m/s per step, in metres of distance error.
+# Linear in speed = a constant cost of transport per metre, as measured in running animals (Taylor, Heglund & Maloiy 1982; arthropods fall on the same line).
+# The resting cost (Kleiber, M^0.75) is the same for every candidate in a school and is left out of the score. (First version, never run: (speed/5)^2.)
 FACE = float(E('FACE', '0'))   # LOG 2026-12-04 13:50: cost (in m) for not having the leader in front, FACE * (1 - cos bearing) / 2 per step; v1 runs had 0 and learned to orbit
 EYES = np.deg2rad([45.0, -45.0]); NI, H = 4, 6; NP = NI * H + H + 2 * H + 2
 GRID = np.array([-1.0, -0.5, 0.0, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0])
@@ -103,7 +105,7 @@ def run(theta, seed, body='dot', steps=600, stage=1.0, hold=None, stop=False, po
             p0 = env.pos.copy(); leg, bd, info = env.step(ctrl.act(leg, bd, 0.0, (float(dr[0]), float(dr[1])))); d = env.pos - p0
             v = float(d[0] * np.cos(env.th) + d[1] * np.sin(env.th)) / DT; pos, th = env.pos.copy(), float(env.th)
         dist = float(np.hypot(*(L - pos))); err += abs(dist - D0); close += dist < 2.0; own.append(v); lead.append(ls)
-        bb = abs(wrap(np.arctan2(L[1] - pos[1], L[0] - pos[0]) - th)); face_cost += FACE * (1 - np.cos(bb)) / 2; energy += (v / 5) ** 2
+        bb = abs(wrap(np.arctan2(L[1] - pos[1], L[0] - pos[0]) - th)); face_cost += FACE * (1 - np.cos(bb)) / 2; energy += abs(v) / 5
         if t >= 150: front += bb < np.deg2rad(30); side += np.deg2rad(60) < bb < np.deg2rad(120); standing += abs(v) < 0.3
         if record: tr.append((pos.copy(), th, L.copy(), ls, v, dr.copy()))
     own, lead = np.array(own), np.array(lead); c = float(np.corrcoef(own, lead)[0, 1]) if own.std() > 1e-6 and lead.std() > 1e-6 else float('nan')

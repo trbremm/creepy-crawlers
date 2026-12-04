@@ -35,7 +35,8 @@ E = os.environ.get
 NI, NO = 9, 5
 MASK = None   # set to a 0/1 tensor over units to silence some of them (lesion tests)
 TMAX = int(E('TMAX', '300'))
-ACT = float(E('ACT', '0'))   # LOG 2026-12-04 14:10 (owner: energy demand): loss += ACT * mean squared unit activity (an energy cost for the lobe's own firing)
+ACT = float(E('ACT', '0'))   # LOG 2026-12-04 14:40 (owner: energy demand, tied to nature's laws): loss += ACT * mean |unit activity|. Linear in activity, as the
+# brain's signalling energy grows with firing rate (Attwell & Laughlin 2001); an L1 cost also favours sparse firing (Lennie 2003). (First version, never run: activity^2.)
 NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
@@ -61,7 +62,7 @@ def episode(lobe, school, B, D, noise=0.0, trials=8, sample=True, keep=False):
     h = torch.zeros(B, lobe.n, device=DEV); loss, right, cnt, tr = 0.0, 0.0, 0, []; AR = torch.arange(B, device=DEV); en = [0.0, 0]
     def tick(x):
         nonlocal h
-        h = lobe.step(x, h * 0 if NOMEM else h); en[0] = en[0] + (h ** 2).mean(); en[1] += 1
+        h = lobe.step(x, h * 0 if NOMEM else h); en[0] = en[0] + h.abs().mean(); en[1] += 1
         if MASK is not None: h = h * MASK
         if noise: h = h + noise * torch.randn_like(h)
         if keep: tr.append(h.detach().cpu())
