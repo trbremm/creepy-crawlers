@@ -3441,3 +3441,27 @@ Reading of the from-scratch runs (15 of 18 finished; full table when the last pa
 **New design (`walk/memschool.py`):** `INIT=_ctl` starts from the trained control lobe at the full 10 s silence; `ACTRAMP=500` ramps the cost in over 500 steps; `RBOUND=1` keeps the read-out norm (2 side rows) at most its starting value, in every arm. History now logs activity and read-out norm every 250 steps. Smoke test: starts at 100% right, activity 0.72, cost 0 at step 0.
 **Runs (queued after the from-scratch memory runs):** hold / latest / bandit × seeds 1–3 × arms `ACT=0.1`, `ACT=0.03`, `ACT=0` (control fine-tune), 2000 steps each, `TAG=_ft_act0.1 / _ft_act0.03 / _ft_ctl` → `results/mem_<school>_ring_<s>_ft_*.json`. 27 runs, two at a time on the GPU.
 **Prediction (written first):** at ACT = 0.03, at least 7 of 9 lobes stay ≥ 95% right with activity at least 30% below their control fine-tune; and harmless lesion positions are higher than the control fine-tune's in at least 2 of 3 seeds per school (memory packed into a narrower stretch). ACT = 0.1: same, or collapse; reported either way.
+
+## 2026-12-04 22:00 — Tiring units, experiment A: evolution did not turn them on (0 of 3); bolted onto a trained brain they wreck it
+Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=60 INIT=runs/cross_wall_cross_free_<s>_comm.npz TAG=_ft`, `FAT=1` vs `FAT=0`, seeds 1–3 (~70–80 min each) → `results/cross_wall_cross_free_<s>_comm[_fat]_ft.json`. 100 worlds; legs 30.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| parent: reached / commit | 38% / 11% | 43% / 46% | 30% / 17% |
+| FAT fine-tune: reached / commit | 33% / 50% | 42% / 9% | 41% / 10% |
+| control fine-tune: reached / commit | 39% / 12% | 40% / 3% | 42% / 15% |
+| learned u (start 0.0025) / τ | 0.0018 / 1.65 s | 0.0039 / 0.74 s | 0.0041 / 1.32 s |
+| lowest resource reached | 1.00 | 1.00 | 0.99 |
+
+- **u stayed at its "off" value in 3 of 3** (needed > 0.025), and the resource never drops below 0.99, so tiring had no effect. Reach is the same as the control fine-tune (seed 3's rise from 31% to 41–42% happens in both arms: extra training). The commit differences cannot come from tiring (r ≈ 1); fine-tune noise. **Prediction failed (0 of 3 on every part). Experiment B (hub) not started, as planned.**
+- **Why, checked:** the parent brains with tiring set by hand (no retraining), 100 worlds each, τ = 1 s:
+
+| u | 0.0025 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|
+| reached, seeds 1/2/3 | 38/43/31% | 0/0/0% | 0/0/0% | 0/0/0% | 0/0/0% |
+| commit | 11/49/17% | 27/42/26% | 45/68/39% | 61/97/64% | 88/100/100% |
+| lowest resource | 1.00 | 0.67 | 0.51 | 0.35 | 0.21 |
+
+  Any real tiring (u ≥ 0.5) takes every trained brain to 0% reached: it weakens the drives the brain was tuned on. "Commit" rises only because the brain stops moving sideways (walks straight into the pocket). So from a trained brain every step toward tiring costs at once, and near u = 0.0025 there is no slope at all (a flat start, the same trap the reviewer flagged for u = p²). The fine-tune design could not answer the question.
+- **Next (started):** grow up with tiring. `FATP` (start value of p) and `FATFIX=1` (u, τ held fixed, not evolved) added to `crosswire.py`. From scratch, 150 gens, `TASK=wall WIRE=cross SIGN=free COMM=1`: `FAT=1 FATP=0 FATFIX=1 TAG=_u1` (u = 1, τ = 1 s: resource down to ~0.5) against the existing no-tiring runs `cross_wall_cross_free_<s>_comm` (same seeds, same budget, same code path apart from FAT), seeds 1–3 → `results/cross_wall_cross_free_<s>_comm_fat_u1.json`.
+- **Prediction (written first):** with tiring from the start, reach above the no-tiring brains of the same seed (38 / 43 / 30%) in at least 2 of 3, and commit higher in at least 2 of 3.

@@ -1,0 +1,11 @@
+{"fat": 1, "init": "runs/cross_wall_cross_free_3_comm.npz", "ck": "delay", "comm": 1, "task": "wall", "wire": "cross", "sign": "free", "seed": 3, "gens": 60, "pop": 64, "K": 4, "nparams": 47}
+gen    0  wall cross free: score  12.64  touching   2%  reached 20% commit 25%  u 0.0025 tau 1.00s      7s
+gen   10  wall cross free: score  13.67  touching   0%  reached 10% commit 7%  u 0.0025 tau 1.24s    819s
+gen   20  wall cross free: score  13.56  touching   0%  reached 5% commit 11%  u 0.0027 tau 1.21s   1728s
+gen   30  wall cross free: score  13.16  touching   1%  reached 25% commit 25%  u 0.0028 tau 1.22s   2593s
+gen   40  wall cross free: score  14.36  touching   0%  reached 25% commit 20%  u 0.0030 tau 1.29s   3368s
+gen   50  wall cross free: score  11.09  touching   0%  reached 20% commit 42%  u 0.0036 tau 1.35s   4134s
+gen   60  wall cross free: score  14.46  touching   0%  reached 25% commit 31%  u 0.0041 tau 1.32s   4752s
+start: reached 31% commit 17%; now: commit 10%; u 0.0041 tau 1.32s
+wall: reached the target in 41% of worlds (short end left 43%, right 40%); legs 40%
+--- cross_wall_cross_free_3_comm_fat_ft: dot 17.0 (touching 0%); straight walker -56.7 (18%); legs 16.8 (1%); 4820s

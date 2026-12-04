@@ -26,7 +26,8 @@ from crawl_target import LegGain
 E = os.environ.get
 COMM = int(E('COMM', '0'))
 CK = E('CK', 'delay')
-FAT = int(E('FAT', '0'))   # REVIEW 2026-12-04 15:10 #4 (owner: tiring units): each half's units carry a resource r (starts 1): r += DT*((1-r)/tau - u*r*|h|);
+FAT = int(E('FAT', '0'))
+FATP, FATFIX = float(E('FATP', '-6')), int(E('FATFIX', '0'))   # LOG 2026-12-04 22:00: start value of p (u = exp p) and 1 = keep u, tau fixed (not evolved)   # REVIEW 2026-12-04 15:10 #4 (owner: tiring units): each half's units carry a resource r (starts 1): r += DT*((1-r)/tau - u*r*|h|);
 # a unit passes on h*r (to its drive and across the link). u = exp(p), tau = exp(q): two shared numbers appended to theta, p from -6 (u ~ 0.0025, ~off), q from log(1 s)   # REVIEW 2026-12-03 23:45 ablations of the link: delay (as first run), now (no delay: each half hears the other's units of the same step), inhib (with delay, link weights can only inhibit)
 DT, NP_ = crawl.DT, 5 * 4 + 4 + 4 + 1 + 16 * COMM + 2 * FAT
 LEFT, RIGHT = [0, 2, 6, 7, 8], [1, 2, 10, 9, 8]          # own eye, target nearness, own antenna at 70 deg, own antenna at 25 deg, centre antenna
@@ -89,7 +90,7 @@ def main():
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 2700 + 7 * (task == 'avoid')); theta = np.concatenate([rng.standard_normal(20) * 0.5, np.zeros(4), rng.standard_normal(4) * 0.5, [0.0], np.zeros(16 * COMM)]); n = NP_
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'][:29 + 16 * COMM].astype(float).copy()   # fine-tune from a trained brain (LOG 2026-12-04 20:20)
-    if FAT: theta = np.concatenate([theta, [-6.0, 0.0]])
+    if FAT: theta = np.concatenate([theta, [FATP, 0.0]])
     theta0 = theta.copy()
     cfg = dict(fat=FAT, init=E('INIT', ''), ck=CK, comm=COMM, task=task, wire=wire, sign=sign, seed=seed, gens=gens, pop=pop, K=K, nparams=n); print(json.dumps(cfg), flush=True)
     cone_of = lambda g: np.deg2rad(min(180.0, 45 + 135 * g / (0.6 * gens))); m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
@@ -97,7 +98,9 @@ def main():
         if gen % 10 == 0:
             s = test(theta, task, wire, pos, seeds=range(100_000, 100_020)); hist.append(dict(gen=gen, **s, **(dict(u=float(np.exp(theta[-2])), tau=float(np.exp(theta[-1]))) if FAT else {}))); print(f"gen {gen:4d}  {task} {wire} {sign}: score {s['score']:6.2f}  touching {s['touch']:4.0%}" + (f"  reached {s['reached']:.0%} commit {s['commit']:.0%}" if 'reached' in s else '') + (f"  u {np.exp(theta[-2]):.4f} tau {np.exp(theta[-1]):.2f}s" if FAT else '') + f"  {time.time() - t0:5.0f}s", flush=True)
         if gen == gens: break
-        eps = rng.standard_normal((pop // 2, n)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
+        eps = rng.standard_normal((pop // 2, n)); gseed = seed * 1_000_000 + gen * 10
+        if FAT and FATFIX: eps[:, -2:] = 0.0
+        cand = np.concatenate([theta + sigma * eps, theta - sigma * eps])
         F = np.array([np.mean([run(th, task, gseed + j, wire, pos, cone=cone_of(gen))['score'] for j in range(K)]) for th in cand])
         rk = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
         g = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma); m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g * g
