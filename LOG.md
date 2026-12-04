@@ -2386,3 +2386,4 @@ Reading:
 - **Orbit seed 3 collapsed** in the quiet world (18.4 → 3.5); 60 generations of noisy training broke it. Seeds 1–2 small gains.
 - Trail and wall-hug got slightly worse, trail on legs by 2.4–2.8 m in 2 of 3. They were already robust; the fine-tune spent their budget on nothing useful.
 - So: 60 generations of busy-world training buys 1–2 m where it can, and cannot fix what the brain cannot represent. n = 3 seeds per skill; differences under ~1 m are within seed noise.
+- **Contour** (finished after the entry above), fine-tuned minus parent, seeds 1/2/3: quiet +0.1 +2.7 +1.3; level 2 +0.3 +1.3 +1.1; level 4 +0.1 +0.9 +1.0; legs level 2 +0.6 +2.4 +2.1. It improved everywhere, quiet world included, so this is mostly 60 more generations of training (parents 2 and 3 were under-trained), not noise robustness as such. All 30 busy-world fine-tunes done.
