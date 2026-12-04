@@ -43,9 +43,12 @@ def load(seed):
 
 
 def spot(rng, pos, obs, dmin, dmax=RW):
-    while True:
+    for _ in range(100_000):   # was `while True`: hung arbiter_v2 seed 1 for 35 h (LOG 2026-12-04 17:20) when the creature was out of reach of the world disc
         a, d = rng.uniform(0, 2 * np.pi), rng.uniform(0, 1) ** 0.5 * RW; p = d * np.array([np.cos(a), np.sin(a)]); dd = np.hypot(*(p - pos))
         if dmin < dd < dmax and (not len(obs) or (np.hypot(obs[:, 0] - p[0], obs[:, 1] - p[1]) > obs[:, 2] + 1.5).all()): return p
+    # fallback: no spot inside the world fits (the creature has wandered far off, or its position is not finite): place it dmin..dmax from the creature
+    if not np.all(np.isfinite(pos)): pos = np.zeros(2)
+    a, d = rng.uniform(0, 2 * np.pi), rng.uniform(dmin, max(dmin, min(dmax, dmin + 20))); return pos + d * np.array([np.cos(a), np.sin(a)])
 
 
 def lay_trail(rng, pos, obs):

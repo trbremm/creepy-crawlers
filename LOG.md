@@ -3408,3 +3408,24 @@ Measured: one-step cell error and board accuracy (teacher-forced, from frame 2 o
 - 11:20 #6: `docs/critters/index.html` refreshed from the current `walk/web/index.html` (reviewer's browser work: arena, speed port, snake taper, warm_3_noisy). The reviewer's uncommitted `walk/web/*` and `REVIEW.md` changes are committed as they are (not edited).
 - `docs/index.html`: the spine line in "What did not work" corrected (shared 0/9, wide learns 2/3 in quiet, my 24 rainy runs).
 **REVIEW items open:** 11:20 #3 (signed direction error for way home; seed 2 walk lengths), #4 (averaging hand control for the spine), #2 (DAgger for the hub copy; cold penalty in the score); 15:10 #4 tiring units (FAT), experiments A then B, CPU, after speed v3; speed v3 results due shortly.
+
+## 2026-12-04 17:25 — A job hung for 35 h (fixed); speed school v3 (energy) results
+
+**Hung job (owner noticed a worker running for over a day).** `creature_arb.py` arbiter v2 seed 1 (`SCORE=alive INIT=hand TAG=_v2 SEED=1`, started 2026-12-03 04:10 in job `bnh014mjx`) stopped logging at gen 50 (06:06 yesterday) and then spun one core for ~30 CPU-hours (107,000 CPU s) without output. Cause: `creature.spot()` drew random points inside the world disc `while True` until one lay dmin..dmax from the creature; when a candidate brain took the creature out of reach of the disc (or its position became non-finite), no point could qualify. **Fix** (`walk/creature.py`): at most 100,000 tries, then a fallback spot dmin..dmax from the creature (position reset to the origin if not finite). Tested: normal case unchanged, a creature 500 m away gets a spot after 2.6 s, NaN position handled. Results already produced are unaffected (the cap is never reached where placement succeeds). The process and its shell were stopped (TaskStop); seed 1 of arbiter v2 has no result (seeds 2 and 3 were finished and logged on 2026-12-03). It also slowed every other run since yesterday morning by taking a core.
+
+**Speed school v3** (`ENERGY=2 TAG=_energy SEED=1..3`, cost ∝ |speed|, no facing rule) → `results/speed_<s>_energy.json`. 100 worlds; legs 30.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| changing: error / r / leader in front / beside | 1.52 m / +0.30 / 1% / 20% | 1.48 / +0.07 / 4% / 43% | **0.97 / +0.14 / 0% / 2%** |
+| leader still: standing / beside | 68% / 14% | 6% / 79% (orbits) | **86% / 0%** |
+| sudden stop: error / r | 1.04 / +0.77 | 1.02 / +0.60 | 0.78 / +0.79 |
+| legs: changing error | 1.66 | 1.82 | 0.91 |
+| energy (mean speed/5) | 0.47 | 0.53 | 0.43 (hand follower 0.34) |
+
+- **Seeds 1 and 3 found a third solution: lead from the front.** Traced (seed 3, world 200000): it dashes past the leader in the first 2 s, then keeps ~5 m AHEAD with the leader behind it (bearing −160 to −178°), walking on when the leader closes in, slowing, stopping, and **walking backwards** (to −1.4 m/s) when the gap grows. It never turns to face the leader. Distance alone (the nearness sense) is enough for this, and turning round would cost time and energy.
+- So speed control (go, slow, stop, reverse) emerged without any facing rule in 2 of 3, but in a geometry nobody intended. Seed 2 orbits.
+- Prediction (≥ 2 of 3: standing > 50% when still, beside < 30%, r > 0.5, error < 2 m): **failed on r** (0.07–0.30 on changing speed; 0.60–0.79 in the sudden stop). Standing/beside/error met by seeds 1 and 3.
+- Energy did not get them cheaper than a plain follower (0.43–0.53 against 0.34): the opening dash at full speed costs, and the price (2) is small next to the distance error.
+- Side by side with v2 (REVIEW 15:10 #1): facing rule → the intended follower in 1 of 3; energy → a vanguard in 2 of 3, an orbiter in 1. Neither gives the intended skill in 2 of 3. Per REVIEW 15:50 #1, the next try would be a curriculum (leader standing still first, starting behind it) rather than more seeds.
+- Running now: the memory lobes with and without the activity cost (GPU, started 16:51).
