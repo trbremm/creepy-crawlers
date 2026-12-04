@@ -98,6 +98,15 @@ def sample_target(rng, n):
     return np.array([0.0, tt.BASEZ - L])
 
 
+RADIAL = int(E('RADIAL', '0'))   # owner 2026-12-04 22:37: control arm, the single cell on targets spread by radius (as tentbody.radial_target)
+if RADIAL:
+    def sample_target(rng, n):
+        for _ in range(100):
+            r = rng.uniform(0.3, 1.55); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
+            if p[1] < tt.BASEZ - 0.15: return p
+        return np.array([0.0, tt.BASEZ - 1.0])
+
+
 BALL = ('grab', 'lift', 'touch', 'grabmix', 'land', 'wrap', 'alift', 's2', 's3', 's4')
 # Grab schools (owner 2026-12-04: "We need to break this down into simple schools again" ... "just reward the brain that achieves each"):
 #   land   the ball is fixed in place (it cannot be knocked off); score: tip region (last quarter) touching it, with a sucker on that touches
@@ -291,7 +300,7 @@ def baselines(skills=('reach', 'grab'), out='tskill_baselines'):
 
 def main():
     skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
-    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{"_rt" if RT else ""}{"_clap" if CLAP else ""}{"_thermo" if THERMO else ""}{tag}'
+    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{"_rt" if RT else ""}{"_radial" if RADIAL else ""}{"_clap" if CLAP else ""}{"_thermo" if THERMO else ""}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100, 'land': 120, 'wrap': 140, 'alift': 160, 's2': 180, 's3': 200, 's4': 220}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
