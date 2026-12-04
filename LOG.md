@@ -2465,3 +2465,4 @@ Run: `FACE=5 TAG=_face SEED=1..3 python speedschool.py` → `results/speed_<s>_f
 - Note for the creature: the leg dead zone near standstill means fine turning has to happen while walking, or with opposite drives (spin), not with small differences at low drive.
 
 Next (queued, starting now): v3 with the energy cost (linear in speed) instead of the facing rule, then the memory activity-cost runs.
+- Animation: `walk/results/show_speed_2_face_s200000.gif` (brain 2 on the dot, world 200000: leader stands 3.3 s, then 2.5 m/s, then 4 m/s; error 0.42 m in that world). The follower backs up a little at the start and oscillates about the leader's speed for ~4 s before settling.
