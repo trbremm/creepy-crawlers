@@ -2307,3 +2307,21 @@ Reading:
 - Answer to the open question (can one learned volume replace chooser + attention + stickiness?): it can **match** the hand pieces, not beat them, at this budget.
 
 Next: spine runs start now (they were waiting for the hub). Possible follow-ups (not started): hub with more generations/worlds per candidate; hub trained with only seek+flee+avoid; why the copy drifts (compare decisions step by step).
+
+## 2026-12-04 03:45 — Way home: 48 units, and no noise (gated, 3 seeds each)
+
+Run: `N=48 TAG=_n48 SCHOOL=home CELL=gate SEED=1..3` and `NOISE=0 TAG=_nonoise SCHOOL=home CELL=gate SEED=1..3` memschool.py (GPU, one at a time; 4000 steps; walks grow 5 → 30 s as earned; tests 2000 walks). Files `results/mem_home_gate_<s>_n48.json`, `_nonoise.json`.
+
+| lobe | longest walk earned | direction error at 1× / 2× / 4× that length | distance error (m) |
+|---|---|---|---|
+| gate 24 units, noise (before) | 17 / 11 / 11 s | 10/25/43°, 8/22/40°, 13/28/50° | 4.6/9.4/17.6, 3.2/7.7/14.4, 3.8/7.9/15.9 |
+| **gate 48 units**, noise | 25 / 25 / 25 s | 7/15/30°, 9/14/31°, 15/30/51° | 2.9/7.8/18.3, 3.3/8.3/22.3, 3.7/9.8/20.8 |
+| **gate 24 units, no noise** | 30 / 30 / 30 s (the cap) | 15/26/44°, 15/31/51°, 7/13/21° | 3.3/8.8/20.5, 2.9/8.2/18.2, 2.2/5.2/13.8 |
+
+- **Both help a lot, in 3/3 seeds each.** Before, the gated lobes stalled at 11–17 s; with twice the units all three reach 25 s, without noise all three reach the 30 s cap.
+- So the earlier ceiling was partly the lobe's size and partly the noise on its units, not a hard limit of the school.
+- **Measured in seconds rather than multiples**, they hold much longer: the 48-unit lobes are 14–30° off after 50 s, the no-noise lobes 13–31° after 60 s (the 24-unit noisy lobes were 22–28° off after only 22–34 s).
+- **They still drift**: the error roughly doubles each time the walk doubles. That is what real path integration does too (insects' home vectors drift with distance), so it is not by itself a failure; but no lobe found an error-free tally.
+- No-noise seed 3 is the best lobe so far: 7 / 13 / 21° at 30 / 60 / 120 s.
+
+Next (not started): 48 units AND no noise; raise the 30 s cap; then a lesion map of the best way-home lobe.
