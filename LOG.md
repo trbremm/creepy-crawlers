@@ -2279,3 +2279,4 @@ Run: `COMM=1 CK=now|inhib SIGN=pos` crosswire.py, seek crossed and avoid uncross
 - Not yet checked: what sign the free link's weights actually took (whether it learned inhibition by itself). Cheap to read from the saved npz; next.
 
 Next: the noisy skill fine-tunes start now (queued job), the spine runs after the hub.
+- Sign of the free link's learned weights (delay runs, 16 weights each): seek crossed 11/9/11 of 16 negative (sums −3.7, −3.0, −5.6), so mostly inhibiting in 3/3; avoid uncrossed 8/11/6 negative (sums −0.3, −4.2, +0.7), so mixed: 1 of 3 leans inhibiting. Seek finds inhibition by itself; avoid does not need it.
