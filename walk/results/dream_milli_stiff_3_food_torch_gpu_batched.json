@@ -1,0 +1,288 @@
+{
+ "rule": "milli_stiff_3_food_torch",
+ "dreamers": 5,
+ "food_seeds": 20,
+ "dream_gens": 40,
+ "pop": 32,
+ "dream_secs": 20.0,
+ "test_secs": 60.0,
+ "device": "cuda",
+ "rows": {
+  "4 legs": {
+   "trained": {
+    "mean": 41.6,
+    "each": [
+     43.0,
+     42.0,
+     41.0,
+     42.0,
+     41.0,
+     40.0,
+     41.0,
+     40.0,
+     44.0,
+     43.0,
+     40.0,
+     43.0,
+     41.0,
+     41.0,
+     40.0,
+     42.0,
+     43.0,
+     42.0,
+     41.0,
+     42.0
+    ]
+   },
+   "dreamers": [
+    {
+     "seed": 1,
+     "adopted": 3,
+     "mean": 43.75
+    },
+    {
+     "seed": 2,
+     "adopted": 2,
+     "mean": 43.4
+    },
+    {
+     "seed": 3,
+     "adopted": 1,
+     "mean": 43.15
+    },
+    {
+     "seed": 4,
+     "adopted": 1,
+     "mean": 42.9
+    },
+    {
+     "seed": 5,
+     "adopted": 2,
+     "mean": 43.55
+    }
+   ]
+  },
+  "6 legs, 2 neighbouring lost": {
+   "trained": {
+    "mean": 3.55,
+    "each": [
+     5.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     3.0,
+     3.0,
+     4.0,
+     3.0,
+     3.0,
+     4.0,
+     3.0,
+     4.0,
+     3.0,
+     3.0,
+     4.0,
+     3.0,
+     3.0,
+     3.0
+    ]
+   },
+   "dreamers": [
+    {
+     "seed": 1,
+     "adopted": 0,
+     "mean": 3.55
+    },
+    {
+     "seed": 2,
+     "adopted": 0,
+     "mean": 3.55
+    },
+    {
+     "seed": 3,
+     "adopted": 0,
+     "mean": 3.55
+    },
+    {
+     "seed": 4,
+     "adopted": 1,
+     "mean": 3.9
+    },
+    {
+     "seed": 5,
+     "adopted": 0,
+     "mean": 3.55
+    }
+   ]
+  },
+  "6 legs, 1 lost": {
+   "trained": {
+    "mean": 17.6,
+    "each": [
+     19.0,
+     18.0,
+     19.0,
+     17.0,
+     17.0,
+     17.0,
+     18.0,
+     17.0,
+     20.0,
+     18.0,
+     19.0,
+     17.0,
+     17.0,
+     17.0,
+     17.0,
+     16.0,
+     19.0,
+     16.0,
+     18.0,
+     16.0
+    ]
+   },
+   "dreamers": [
+    {
+     "seed": 1,
+     "adopted": 0,
+     "mean": 17.6
+    },
+    {
+     "seed": 2,
+     "adopted": 2,
+     "mean": 17.35
+    },
+    {
+     "seed": 3,
+     "adopted": 0,
+     "mean": 17.6
+    },
+    {
+     "seed": 4,
+     "adopted": 2,
+     "mean": 18.0
+    },
+    {
+     "seed": 5,
+     "adopted": 3,
+     "mean": 17.9
+    }
+   ]
+  },
+  "12 legs, 1 lost": {
+   "trained": {
+    "mean": 25.7,
+    "each": [
+     3.0,
+     33.0,
+     25.0,
+     16.0,
+     28.0,
+     31.0,
+     26.0,
+     32.0,
+     30.0,
+     37.0,
+     30.0,
+     36.0,
+     34.0,
+     33.0,
+     24.0,
+     33.0,
+     19.0,
+     35.0,
+     5.0,
+     4.0
+    ]
+   },
+   "dreamers": [
+    {
+     "seed": 1,
+     "adopted": 2,
+     "mean": 30.85
+    },
+    {
+     "seed": 2,
+     "adopted": 0,
+     "mean": 25.7
+    },
+    {
+     "seed": 3,
+     "adopted": 0,
+     "mean": 25.7
+    },
+    {
+     "seed": 4,
+     "adopted": 1,
+     "mean": 31.5
+    },
+    {
+     "seed": 5,
+     "adopted": 2,
+     "mean": 29.7
+    }
+   ]
+  },
+  "restore": {
+   "trained": {
+    "mean": 17.6,
+    "each": [
+     19.0,
+     18.0,
+     19.0,
+     17.0,
+     17.0,
+     17.0,
+     18.0,
+     17.0,
+     20.0,
+     18.0,
+     19.0,
+     17.0,
+     17.0,
+     17.0,
+     17.0,
+     16.0,
+     19.0,
+     16.0,
+     18.0,
+     16.0
+    ]
+   },
+   "dreamers": [
+    {
+     "seed": 1,
+     "adopted": 0,
+     "mean": 17.6,
+     "healthy_with_dreamed_rule": 42.35
+    },
+    {
+     "seed": 2,
+     "adopted": 2,
+     "mean": 17.35,
+     "healthy_with_dreamed_rule": 36.4
+    },
+    {
+     "seed": 3,
+     "adopted": 0,
+     "mean": 17.6,
+     "healthy_with_dreamed_rule": 42.35
+    },
+    {
+     "seed": 4,
+     "adopted": 2,
+     "mean": 18.0,
+     "healthy_with_dreamed_rule": 35.15
+    },
+    {
+     "seed": 5,
+     "adopted": 3,
+     "mean": 17.9,
+     "healthy_with_dreamed_rule": 34.55
+    }
+   ],
+   "healthy_with_original_rule_from_memory": 42.35
+  }
+ }
+}

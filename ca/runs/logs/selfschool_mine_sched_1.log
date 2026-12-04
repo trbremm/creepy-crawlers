@@ -1,0 +1,21 @@
+250 {'born6': 0.0, 'cell_err': 0.2581329345703125, 'board_ok': 0.0078125, 'born7': 0.0} designed dead6/dead7 share 0.0286 0.0061
+500 {'born6': 0.0016652789342214821, 'cell_err': 0.18670654296875, 'board_ok': 0.0078125, 'born7': 0.0} designed dead6/dead7 share 0.0312 0.0087
+750 {'born6': 0.0008326394671107411, 'cell_err': 0.132659912109375, 'board_ok': 0.0078125, 'born7': 0.0} designed dead6/dead7 share 0.0386 0.0098
+1000 {'born6': 0.0, 'cell_err': 0.081573486328125, 'board_ok': 0.01171875, 'born7': 0.0} designed dead6/dead7 share 0.0361 0.0091
+1250 {'born6': 0.0, 'cell_err': 0.0594024658203125, 'board_ok': 0.01171875, 'born7': 0.0} designed dead6/dead7 share 0.0336 0.0076
+1500 {'born6': 0.0, 'cell_err': 0.04296875, 'board_ok': 0.05078125, 'born7': 0.0} designed dead6/dead7 share 0.0442 0.013
+1750 {'born6': 0.0, 'cell_err': 0.0361328125, 'board_ok': 0.06640625, 'born7': 0.0} designed dead6/dead7 share 0.0425 0.0124
+2000 {'born6': 0.0, 'cell_err': 0.0322113037109375, 'board_ok': 0.07421875, 'born7': 0.0} designed dead6/dead7 share 0.0625 0.0211
+2250 {'born6': 0.0, 'cell_err': 0.0290069580078125, 'board_ok': 0.09375, 'born7': 0.0} designed dead6/dead7 share 0.0632 0.015
+2500 {'born6': 0.0, 'cell_err': 0.027099609375, 'board_ok': 0.109375, 'born7': 0.0} designed dead6/dead7 share 0.0808 0.0229
+2750 {'born6': 0.0, 'cell_err': 0.025634765625, 'board_ok': 0.125, 'born7': 0.0} designed dead6/dead7 share 0.084 0.0327
+C:\Projects\Personal\creepy-crawlers\ca\selfschool.py:27: RuntimeWarning: Mean of empty slice
+  n = counts(X); return [[round(float(((X == s) & (n == k)).mean()), 4) for k in range(9)] for s in (0, 1)]
+C:\Projects\Personal\creepy-crawlers\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+3000 {'born6': 0.0, 'cell_err': 0.0250091552734375, 'board_ok': 0.12109375, 'born7': 0.0} designed dead6/dead7 share nan nan
+3250 {'born6': 0.0, 'cell_err': 0.02484130859375, 'board_ok': 0.12109375, 'born7': 0.0} designed dead6/dead7 share nan nan
+3500 {'born6': 0.0, 'cell_err': 0.0243682861328125, 'board_ok': 0.13671875, 'born7': 0.0} designed dead6/dead7 share nan nan
+3750 {'born6': 0.0, 'cell_err': 0.0242919921875, 'board_ok': 0.13671875, 'born7': 0.0} designed dead6/dead7 share nan nan
+4000 {'born6': 0.0, 'cell_err': 0.0242919921875, 'board_ok': 0.13671875, 'born7': 0.0} designed dead6/dead7 share nan nan
+{"cond": "mine_sched", "seed": 1, "born6_final": 0.0, "born7_final": 0.0, "board_ok": 0.134765625, "cell_err": 0.02252960205078125, "exact": false, "secs": 623}

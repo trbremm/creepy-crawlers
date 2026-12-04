@@ -1,0 +1,21 @@
+250 {'born6': 0.0, 'cell_err': 0.24761962890625, 'board_ok': 0.00390625, 'born7': 0.0} designed dead6/dead7 share 0.0264 0.0079
+500 {'born6': 0.0033305578684429643, 'cell_err': 0.1804656982421875, 'board_ok': 0.01171875, 'born7': 0.0} designed dead6/dead7 share 0.0206 0.003
+750 {'born6': 0.014154870940882597, 'cell_err': 0.1771392822265625, 'board_ok': 0.0078125, 'born7': 0.009345794392523364} designed dead6/dead7 share 0.0208 0.0052
+1000 {'born6': 0.018318068276436304, 'cell_err': 0.1719970703125, 'board_ok': 0.0078125, 'born7': 0.018691588785046728} designed dead6/dead7 share 0.0251 0.0073
+1250 {'born6': 0.04079933388842631, 'cell_err': 0.16082763671875, 'board_ok': 0.0078125, 'born7': 0.024922118380062305} designed dead6/dead7 share 0.0307 0.0066
+1500 {'born6': 0.093255620316403, 'cell_err': 0.1539764404296875, 'board_ok': 0.00390625, 'born7': 0.04984423676012461} designed dead6/dead7 share 0.0322 0.0096
+1750 {'born6': 0.05995004163197336, 'cell_err': 0.1360015869140625, 'board_ok': 0.00390625, 'born7': 0.024922118380062305} designed dead6/dead7 share 0.0321 0.0078
+2000 {'born6': 0.10324729392173189, 'cell_err': 0.135223388671875, 'board_ok': 0.00390625, 'born7': 0.0529595015576324} designed dead6/dead7 share 0.0392 0.0088
+2250 {'born6': 0.4571190674437968, 'cell_err': 0.144378662109375, 'board_ok': 0.00390625, 'born7': 0.3426791277258567} designed dead6/dead7 share 0.0352 0.0098
+2500 {'born6': 0.6311407160699417, 'cell_err': 0.1459808349609375, 'board_ok': 0.00390625, 'born7': 0.6261682242990654} designed dead6/dead7 share 0.0366 0.0103
+2750 {'born6': 0.7302248126561199, 'cell_err': 0.1342315673828125, 'board_ok': 0.00390625, 'born7': 0.7476635514018691} designed dead6/dead7 share 0.0449 0.0088
+C:\Projects\Personal\creepy-crawlers\ca\selfschool.py:27: RuntimeWarning: Mean of empty slice
+  n = counts(X); return [[round(float(((X == s) & (n == k)).mean()), 4) for k in range(9)] for s in (0, 1)]
+C:\Projects\Personal\creepy-crawlers\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+3000 {'born6': 0.7585345545378851, 'cell_err': 0.126861572265625, 'board_ok': 0.00390625, 'born7': 0.7850467289719626} designed dead6/dead7 share nan nan
+3250 {'born6': 0.7710241465445462, 'cell_err': 0.12396240234375, 'board_ok': 0.00390625, 'born7': 0.7912772585669782} designed dead6/dead7 share nan nan
+3500 {'born6': 0.7693588676103247, 'cell_err': 0.12432861328125, 'board_ok': 0.00390625, 'born7': 0.8037383177570093} designed dead6/dead7 share nan nan
+3750 {'born6': 0.7726894254787677, 'cell_err': 0.1234130859375, 'board_ok': 0.00390625, 'born7': 0.8006230529595015} designed dead6/dead7 share nan nan
+4000 {'born6': 0.7726894254787677, 'cell_err': 0.1233978271484375, 'board_ok': 0.00390625, 'born7': 0.8006230529595015} designed dead6/dead7 share nan nan
+{"cond": "mine_sched", "seed": 2, "born6_final": 0.798, "born7_final": 0.823, "board_ok": 0.005859375, "cell_err": 0.11768341064453125, "exact": false, "secs": 616}

@@ -2919,3 +2919,475 @@ noise and hand check policy sit next to this branch's `ENC=footvol`.
   lag organ on the wide spine learned in 2 of 3 (9.5, 13.0 m). `main`'s wide/hand runs had rain up to 3, which its own
   hand policy check shows ruins the hand encoder. So the wide spine is learnable in a quiet world; the rain was the
   blocker there. Footvol and the learned encoder fail even in the quiet world.
+
+## Project thread, 2026-12-04: Life schools, entropy demon, Brian's Brain, self-designed school (`ca/`)
+
+The entries below come from the Claude project's Life (cellular automaton) line of work on 2026-12-04, copied unchanged
+from the project's log. Code in `ca/` (`hlschool.py`, `hlskill.py`, `imagine.py`, `entropy.py`, `demon.py`,
+`demon2.py`, `demon_pics.py`, `demon2_pics.py`, `bb.py`, `selfschool.py`), results in `ca/results/`, weights in `ca/runs/`.
+Also added: the finished batched dreamer table runs (`walk/results/dream_milli_stiff_{1,2,3}_food_torch_gpu_batched.json`).
+
+## 2026-12-04 09:40 UTC: HighLife school, prediction written before running (Claude, project thread)
+
+**Question:** the HighLife trap (every volume learns plain Life and never learns "born with 6"). Does a school break it: start on boards where born-at-6 is common, then slowly mix back to normal soups?
+
+**Note before running:** on normal `boards()` soups, dead cells with exactly 6 live neighbours are already 2.0% of cells and appear in 75% of boards (512 boards checked). So the trap is not plain data rarity; the case is seen and still ignored.
+
+**Plan:** new `ca/hlschool.py`, tied volume (594 weights, same as `ca.py`), 4,000 steps, seeds 0/1/2.
+- `scratch`: normal HighLife soups all the way (re-check the trap on these seeds).
+- `school`: steps 0–1,000 on enriched boards only (dead cells with exactly 6 live neighbours planted into each board), steps 1,000–3,000 enriched share falls linearly to 0, steps 3,000–4,000 normal soups only.
+- Evaluated on normal soups (`ca.evaluate`): P(born | dead, 6 neighbours), board accuracy, rollout; plus born-at-6 tracked during training to see whether it is kept or lost after the school ends.
+
+**Trap broken** = at the end, on normal soups, P(born | dead, 6) ≥ 0.9 and board accuracy ≥ 0.9.
+
+**Prediction (written first):** the trap breaks in at least 2 of 3 school seeds, and in 0 of 3 scratch seeds.
+
+## 2026-12-04 ~09:55 UTC: HighLife school, results (3 seeds per condition)
+
+**Run:** `cd ca; python hlschool.py {scratch,school} {0,1,2}`, 4,000 steps, A=1000, B=2000→3000 schedule as above, SITES=30, below-normal priority, ~2 min each.
+- Enriched boards: dead cells with exactly 6 neighbours are 8.5% of cells (vs 2.0% in normal soups). Planting more sites does not raise it (they overwrite each other), so "common" here means about 4×.
+
+| cond | seed | P(born \| dead, 6) | board ok | cell err | other wrong table entries (normal-soup eval) |
+|---|---|---|---|---|---|
+| scratch | 0 | 0.00 | 0.25 | 0.017 | none: exact plain Life |
+| scratch | 1 | 0.00 | 0.26 | 0.017 | none: exact plain Life |
+| scratch | 2 | 0.00 | 0.25 | 0.018 | none: exact plain Life |
+| school | 0 | 0.90 | 0.02 | 0.046 | survive with 0: 0.14 (should be 0) |
+| school | 1 | 0.99 | 0.60 | 0.003 | born with 7: 0.56 (should be 0) |
+| school | 2 | 0.71 | 0.20 | 0.012 | born with 7: 0.20 |
+
+- **Pre-registered prediction failed: trap broken (born6 ≥ 0.9 and board ≥ 0.9) in 0 of 3 school seeds.** Scratch 0/3 as expected (the trap reproduces exactly: born6 = 0.000 in all 3, and board accuracy 0.25 is the share of boards with no born-at-6 cell).
+- **But the school did move every seed out of the trap:** born-at-6 went from 0.00 to 0.71–0.99 in 3/3, learned during the enriched phase (by step 500–750) and **kept after normal soups returned** (curve flat from step 1,000 to 4,000; e.g. seed 1 stays at 0.99). The slow mix back did not pull the nets back into plain Life.
+- What blocks the full rule now is precision, not the trap: the nets blur "6" into "7" (born with 7 at 0.20–0.56) or leave a side error (seed 0 survival at 0). Dead cells with 7 neighbours are rare in both soups and the school, so nothing tells the net "6 yes, 7 no".
+- Rollouts on soups fail early for all nets (median 0–1 steps), consistent with board accuracy < 0.9. None transfers exactly to 64×64.
+- Files: `ca/results/hlschool_{scratch,school}_{0,1,2}.json` (curves every 250 steps), `ca/runs/hlschool_*.pt`, logs in `ca/runs/logs/`.
+
+## 2026-12-04 ~10:00 UTC: contrast school, prediction written before running
+
+**Change:** `hlschool.py` env `KS`: planted sites get a neighbour count drawn from KS (here 5,6,7), so the school shows "6 is born, 5 and 7 are not" side by side. Enriched boards then have dead-with-5/6/7 at 10.7/6.9/2.8% of cells. Everything else unchanged (seeds 0/1/2, 4,000 steps). Results go to `hlschool_schoolK567_<seed>.json`.
+
+**Prediction (written first):** contrast school breaks the trap (born6 ≥ 0.9 and board ≥ 0.9) in at least 2 of 3 seeds.
+
+## 2026-12-04 ~10:10 UTC: contrast school, results (3 seeds)
+
+**Run:** `cd ca; KS=5,6,7 python hlschool.py school {0,1,2}`, otherwise as before.
+
+| seed | P(born \| dead, 6) | board ok | cell err | wrong table entries (normal-soup eval) |
+|---|---|---|---|---|
+| 0 | 0.99 | 0.01 | 0.148 | born with 3: 0.50, born with 4: 0.49, 5: 0.30; survive with 1: 1.00, 0: 0.16 (a broken rule) |
+| 1 | 0.99 | 0.57 | 0.003 | born with 7: 0.59 |
+| 2 | 0.98 | 0.53 | 0.006 | born with 7: 1.00, born with 8: 1.00 (learned "born with 6 or more") |
+
+- **Second prediction also failed: 0 of 3 meet the full criterion.** Born-at-6 is now learned cleanly in 3/3 (0.98–0.99, kept through the last 1,000 normal-soup steps), better than the plain school (0.71–0.99).
+- Planting 5 and 7 next to 6 did not stop "6" spreading to "7": seed 2 learned a threshold (born at 6, 7, 8), seed 1 half of 7. Seed 0 damaged the Life part instead (birth at 3 dropped to 0.50).
+- I did not track born-with-7 during training, so I can't tell whether the net learned "7 = no" during the school and lost it in the normal-soup phase (where dead-with-7 is very rare), or never learned it.
+- **Overall across 6 school runs:** escaping the trap (born6 0.00 → ≥0.7) 6/6; the exact HighLife rule 0/6. Scratch: trapped 3/3.
+
+**Reading:** grading does break this trap: the "plain Life" attractor is left in every seed and not re-entered. What it does not give is an exact rule. The volume appears to find "6 but not 7" (a two-sided bump in the count) hard; the cheaper shapes it falls into are a threshold (≥6) or a half-way blur. The earlier result that a frozen neighbour counter + new read-out escaped the trap fits this: a counter makes "exactly 6" a separate feature.
+
+**Possible next:** (a) keep a small share of contrast boards to the end, and track born-with-7 in the curve; (b) school on the counter first (skill school), then the HighLife read-out, compared at the same steps. Not started. Files: `ca/results/hlschool_schoolK567_{0,1,2}.json`.
+
+## 2026-12-04 ~10:05 UTC: HighLife skill school, prediction written before running (owner picked "counter first, then the HighLife read-out")
+
+**Plan:** new `ca/hlskill.py`, 3 seeds (0/1/2) per condition, all evaluated on normal HighLife soups with `ca.evaluate` (rule table, board accuracy, rollout) and on 64×64.
+- `skill`: the 8-layer tied volume (594 weights) is trained 4,000 steps to report each cell's own state × live-neighbour count (18 classes, `counter.train_counter`, normal soups), then frozen. A per-cell read-out (8 → 32 → 1, 321 weights, as in `counter.readout`) is trained 4,000 steps on normal HighLife soups. No enriched boards anywhere.
+- `randread` (control: does the counter matter?): random frozen volume, same read-out, same 4,000 steps.
+- `scratch8k` (control: equal total steps): `hlschool.py scratch` with STEPS=8000, the whole volume trained on HighLife soups.
+
+**Exact rule** = born6 ≥ 0.9 and board accuracy ≥ 0.9 (same bar as the school runs).
+
+**Prediction (written first):** `skill` reaches the exact rule in at least 2 of 3 seeds; `randread` 0/3; `scratch8k` 0/3 (still trapped at born6 ≈ 0).
+
+## 2026-12-04 ~10:20 UTC: HighLife skill school, results (3 seeds per condition)
+
+**Run:** `cd ca; python hlskill.py {skill,randread} {0,1,2}` (counter 4,000 steps + read-out 4,000 steps); `STEPS=8000 python hlschool.py scratch {0,1,2}` (results `hlschool_scratch8k_*.json`). Below-normal priority, 2–4 min each.
+- Code: `hlskill.py` (new); `hlschool.py` now adds the step count to the file name when STEPS ≠ 4000, so the 8k runs don't overwrite the 4k ones.
+
+| cond | seed | counter acc | born6 | born7 | born8 | board ok | cell err |
+|---|---|---|---|---|---|---|---|
+| skill | 0 | 0.964 | 0.86 | 0.62 | 0.03 | 0.42 | 0.007 |
+| skill | 1 | 0.940 | 0.54 | 0.98 | 1.00 | 0.19 | 0.016 |
+| skill | 2 | 0.971 | 0.97 | 1.00 | 1.00 | 0.49 | 0.006 |
+| randread | 0/1/2 | – | 0.01/0.02/0.01 | | | 0.01/0.01/0.01 | 0.22–0.25 |
+| scratch8k | 0/1/2 | – | 0.00/0.00/0.21 | 0.00/0.00/0.72 | | 0.27/0.26/0.25 | 0.017–0.019 |
+
+- **Prediction failed again on "exact": 0 of 3 skill seeds.** The controls behaved as predicted: randread can't even learn Life (0/3), scratch8k stays trapped in 2/3 (seed 2 started to leave by itself after ~5,000 steps: born6 0.21, but born7 0.72).
+- **The counter does free the read-out from the trap** (born6 0.54–0.97, vs 0.00–0.21 for scratch at the same total steps), with no enriched boards at all. Counter accuracy 94–97%, below the 99% of the 16-layer tools; not checked whether that limits the read-out.
+- **The same 6 → 7 spill as in the schools.** In every method that escaped (6 school, 3 contrast school, 3 skill runs), born-with-7 is also wrong.
+- **Why board accuracy stalls near 0.5:** on the normal-soup eval, dead cells with 7 neighbours are 0.43% of cells (4× rarer than 6) but appear in 40% of boards; 7 or 8 in 42%. Skill seed 2 gets every count right except 7 and 8 and scores 0.49, so those few cells explain nearly all board failures. **"Born with 7" is a second, rarer trap of the same kind:** once 6 is learned, the cheap shape is "born with 6 or more", and the clause that says "but not 7" is too rare to be graded.
+
+## 2026-12-04 ~10:25 UTC: skill school with contrast boards in the read-out, prediction first
+
+**Change:** `hlskill.py` env `MIX` (share of each batch from planted boards) and `KS` (counts planted). Run `MIX=0.5 KS=6,7,8 python hlskill.py skill {0,1,2}`: same counter school, the read-out sees half normal soups, half boards with dead cells planted at 6, 7 or 8 neighbours, for all 4,000 steps (a read-out can't fall back into a trap, so no anneal). Evaluated on normal soups as before.
+
+**Prediction (written first):** exact rule (born6 ≥ 0.9, board ≥ 0.9) in at least 2 of 3 seeds.
+
+## 2026-12-04 ~10:35 UTC: skill school with contrast boards in the read-out, results (3 seeds)
+
+| seed | counter acc | born6 | born7 | born8 | board ok | cell err |
+|---|---|---|---|---|---|---|
+| 0 | 0.964 | 0.73 | 0.43 | 0.00 | 0.40 | 0.008 |
+| 1 | 0.940 | 0.41 | 0.32 | 0.10 | 0.19 | 0.016 |
+| 2 | 0.971 | 0.95 | 0.00 | 0.00 | 0.61 | 0.002 |
+
+- **Prediction failed: 0 of 3 exact.** Seed 2 now has the whole HighLife table right (born 3 and 6 only, survive 2–3), the first run in this thread to get there, but board accuracy is only 0.61: born6 is 0.95, not 1.0, plus a few % errors elsewhere, and one wrong cell sinks a board.
+- Seeds 0 and 1 can't separate 6 from 7 even with 6/7/8 shown side by side: born6 and born7 move together (0.77/0.41, 0.41/0.35 during training). The read-out is fitted to the same frozen counter as before, so **the counter's own features don't tell 6 from 7 apart** in those seeds. The seed with the best counter (97.1%) is the one that separates them.
+- So the limit has moved into the counter. It was trained on normal soups, where dead cells with 6–8 neighbours are rare: the same rare-case problem, one level down.
+
+## 2026-12-04 ~10:35 UTC: counter school with planted high counts, prediction first
+
+**Change:** `hlskill.py` env `CMIX`/`CKS`: half of each counter-school batch has dead cells planted at 5–8 neighbours (`train_counter_mix`, otherwise the same as `counter.train_counter`); it also reports the counter's accuracy per count for dead cells. Read-out as in the last run (MIX=0.5, KS=6,7,8). Run `CMIX=0.5 MIX=0.5 python hlskill.py skill {0,1,2}`.
+
+**Prediction (written first):** exact rule (born6 ≥ 0.9, board ≥ 0.9) in at least 2 of 3 seeds.
+
+## 2026-12-04 ~10:45 UTC: counter school with planted high counts, results (3 seeds)
+
+**Run:** `cd ca; CMIX=0.5 MIX=0.5 python hlskill.py skill {0,1,2}` → `results/hlskill_skill_cmix0.5K5678_mix0.5K678_<seed>.json`.
+
+| seed | counter acc (all) | counter acc, dead cells with 6 / 7 / 8 | born6 | born7 | board ok | rollout from soup | 64×64 boards ok |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.978 | 0.98 / 0.99 / 0.00 | 0.99 | 0.00 | 0.41 | fails at step 0 | 0.05 |
+| 1 | 0.967 | 0.92 / 0.11 / 0.00 | 0.91 | 0.87 | 0.17 | fails at step 0 | 0.00 |
+| **2** | **0.999** | **1.00 / 1.00 / 1.00** | **1.00** | **0.00** | **1.00** | **200/200 steps on all 64 soups** | **1.00** |
+
+- **Prediction failed (1 of 3, needed 2), but seed 2 is the first exact HighLife in the project:** every rule-table entry right, all 512 eval boards right, 64 closed-loop runs from random soup stay exact for all 200 steps, and it runs unchanged on 64×64 boards (all right). Neither the counter nor the read-out ever saw a HighLife board bigger than 16×16.
+- One seed only. The other two fail for a visible reason: their counters are not exact. Seed 1 can't count 7 (0.11), so born-with-7 copies born-with-6. Seed 0 gets the table right, but ~1% errors across several counts (e.g. count 1 at 0.96, count 4 at 0.97) sink 59% of boards.
+- **Across this whole thread the pattern holds:** the exact rule appeared only when the counter itself was exact (99.9%). Counters at 94–98% gave 0 exact rules in 9 runs.
+
+**Summary of the HighLife thread (all 3 seeds each, normal-soup eval):**
+
+| method | escaped the trap (born6 ≥ 0.5) | exact rule |
+|---|---|---|
+| scratch 4k / 8k steps | 0/3 / 0/3 (one at 0.21) | 0/6 |
+| school (plant 6, mix back) | 3/3 | 0/3 |
+| contrast school (plant 5/6/7) | 3/3 | 0/3 |
+| counter (soups) + read-out | 3/3 | 0/3 |
+| counter (soups) + read-out with 6/7/8 boards | 2/3 | 0/3 |
+| **counter with planted 5–8 + read-out with 6/7/8 boards** | 3/3 | **1/3** |
+| random frozen volume + read-out | 0/3 | 0/3 |
+
+**Next (not started):** make the counter exact more reliably (longer counter school, e.g. 10k steps; or keep training until the per-count accuracy is 1.0 everywhere), then re-run the read-out on 3+ seeds. If exact counters give exact HighLife in ≥ 2/3, the recipe is "grade the sub-skill until it is exact, then grade the rare clause".
+
+## 2026-12-04 ~10:30 UTC: exact counter first, then HighLife: prediction written before running (owner approved, 10:17)
+
+**Change:** `hlskill.py` env `EXACT`: the counter school (CMIX=0.5, planted 5–8) trains in 1,000-step chunks and stops when **every** state × count class (18) reaches ≥ 0.999 on a held-apart check set (256 soups + 256 planted boards), cap 20,000 steps; lr 3e-3, dropped to 1e-3 after 10,000. Then the read-out as before (4,000 steps, MIX=0.5 KS=6,7,8). Run `EXACT=0.999 CMIX=0.5 MIX=0.5 STEPS_C=20000 python hlskill.py skill {0..5}` (6 seeds; seed 2 repeats the earlier exact run's counter seed with the new stopping rule).
+
+**Predictions (written first):**
+1. The counter reaches the exactness bar in at least 4 of 6 seeds within 20,000 steps.
+2. Of the seeds whose counter is exact, at least 2/3 give exact HighLife (born6 ≥ 0.9 and board ≥ 0.9); overall at least 4 of 6.
+
+## 2026-12-04 ~10:50 UTC: exact counter first, then HighLife: results (6 seeds)
+
+**Run:** as above; results `ca/results/hlskill_skill_exact_cmix0.5K5678_mix0.5K678_{0..5}.json`, logs `ca/runs/logs/hlskill_exact_*.log`. ~12 min each, 6 in parallel, below-normal priority.
+
+**The stopping rule never fired:** all 6 counters ran to the 20,000-step cap, because class 17 (alive cell with 8 neighbours) stayed at 0.00 in every seed. That case is almost absent from training: planting makes the centre dead, and soups seldom have it. It does not matter for HighLife (alive cells with 7 or 8 neighbours die either way). This was a flaw in my bar, written before running. **Prediction 1 failed as written (0/6).** Leaving class 17 out:
+
+| seed | counter classes below 0.999 (check set) | born6 | born7 | board ok | cell err | 200-step rollouts exact | 64×64 boards ok | HighLife bar (born6 ≥ 0.9, board ≥ 0.9) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | none | 1.00 | 0.00 | 0.95 | 0.0002 | 3/64 | 0.36 | yes |
+| 1 | dead-with-7: 0.78 (+4 at 0.993–0.999) | 1.00 | 0.27 | 0.78 | 0.0013 | 1/64 | 0.20 | no |
+| 2 | none | 1.00 | 0.00 | **1.00** | 0 | **64/64** | **1.00** | yes, perfect |
+| 3 | 9 classes at 0.997–0.999 | 1.00 | 0.00 | 0.93 | 0.0003 | 4/64 | 0.45 | yes |
+| 4 | none | 1.00 | 0.00 | **1.00** | 0 | **64/64** | **1.00** | yes, perfect |
+| 5 | dead-with-8: 0.00, alive-with-7: 0.00 | 1.00 | 0.00 | **1.00** | 0 | **64/64** | **1.00** | yes, perfect |
+
+- **Prediction 2 (overall ≥ 4 of 6 meet the HighLife bar): held, 5 of 6.** The trap is gone in 6/6 (born6 ≥ 0.999 everywhere).
+- **Perfect HighLife** (every test board right, all 64 closed-loop runs from soup exact for 200 steps, exact on 64×64): **3 of 6** (seeds 2, 4, 5). Seeds 0 and 3 pass the bar but drift in closed loop: ~1 cell in 5,000 wrong is enough to derail a 200-step run.
+- Seed 1 fails for the reason seen before: its counter can't count 7 for dead cells (0.78), so born-with-7 leaks (0.27).
+- Seed 5 is perfect although its counter can't recognise dead-with-8. The read-out only needs "8 is not 6", not the exact count, so an imperfect counter can still be good enough. Counter exactness on the classes the rule needs is what tracks success, not on all 18.
+- Seed 2 matches the earlier exact run (same counter seed), now with the longer counter school.
+
+**Summary, HighLife from a graded counter school (exact counter, 20k steps):** trap escaped 6/6, HighLife bar 5/6, perfect 3/6. Compare: scratch 0/6, plain and contrast schools 0/6 exact, soup-only counter 0/3.
+
+**Possible next:** a bar on the classes the rule needs (dead 0–8, alive 0–8 except 8), or more planting of the rare classes, then a longer read-out to close the 1-in-5,000 drift in seeds 0 and 3.
+
+## 2026-12-04 ~11:20 UTC: imagining Life patterns by running the volumes backwards: method and prediction (owner's idea, approved 10:34)
+
+**Idea:** use a trained Life volume in reverse. Search for a start board that the model says becomes a still life / an oscillator / a spaceship, then place it on a real Life board (64×64, empty around it, so no wrap-around) and check whether the pattern really appears.
+
+**Models (all plain Life, tied 594-weight volume):** a ladder from exact to near-exact, measured with `ca.evaluate(m, 'life')` (exact 200-step closed-loop runs from soup out of 64 / board accuracy):
+- `hlschool_scratch_1` 64/64, 0.998 (tag s1); `tied_life_1_None` 45/64, 0.990 (life1); `hlschool_scratch8k_0` 31/64, 0.965 (s8k0); `hlschool_scratch8k_1` 25/64, 0.963 (s8k1); `hlschool_scratch_0` 11/64, 0.912 (s0); `hlschool_scratch_2` 0/64, 0.795 (s2).
+- (The "scratch" HighLife runs learned plain Life, the trap itself, so they double as Life models.)
+
+**Method (`ca/imagine.py`), pilot on s1:**
+- Plain gradient descent on a soft (sigmoid) board through the model failed: 0–9 still lifes out of 64 at best (pilots, not kept). The model only behaves on 0/1 boards, and its sigmoid outputs saturate.
+- What works: **gradient-guided cell flips** ("Gibbs with gradients"). The board stays binary. The gradient of a soft loss through the model estimates what flipping each cell would do; a flip is sampled from those estimates and kept if the model's exact wrong-cell count doesn't rise (Metropolis, T = 0.3). 2,000 proposals per chain, start density 0.15, live cells only inside a central 8×8 window, a random minimum of 3–12 live cells per chain.
+- Pilot (s1, 64 chains): still life 22/64 real; p2 oscillator 14/64; "settles into a still life within 4 steps" 32/64; diagonal spaceship 0/64 (loss stuck around 9 wrong cells).
+
+**Run:** `B=64 python imagine.py runs/<model>.pt <tag>` for the 6 models, targets still / p2 / shipd (one cell diagonally per 4 steps) / shipo (two cells sideways per 4 steps), each with N=0 (the start board *is* the pattern) and N=4 (it *becomes* the pattern after 4 steps). Controls:
+- `blind`: the same chains with uniformly random flips (does the model's gradient help?);
+- `rand` (once, with s1): as many random 8×8 boards as the guided search evaluates (64 × 2,000 = 128,000), checked in real Life.
+
+**Predictions (written first):**
+1. With the exact model (s1), real-Life-verified still lifes in ≥ 25% of chains and period-2 oscillators in ≥ 10% (N=0); spaceships in < 5% of chains (the pilot found none).
+2. Guided flips beat blind flips on still and p2 (N=0) for ≥ 5 of 6 models.
+3. Guided beats random boards on still and p2 at N=0, at equal board count.
+4. Near-exact models (s0, s2) produce "imagined" patterns, valid in the model but not in real Life, in ≥ 10% of their model-valid designs; the exact model (s1) in ~0%.
+
+## 2026-12-04 ~11:45 UTC: imagining Life patterns: stopped early (owner: "stop the pattern short if it doesn't get anything too interesting")
+
+Only the first target (still life, N=0, 64 chains per model) finished before I stopped the runs; nothing else was saved as JSON. From `ca/runs/logs/imagine_*.log`:
+
+| model (exact rollouts /64) | guided: real still lifes | blind flips: real still lifes | valid in model but not in real Life | random 8×8 boards (128k) |
+|---|---|---|---|---|
+| s1 (64) | 22 | 21 | 0 | 0 |
+| life1 (45) | 9 | 21 | 0 | – |
+| s8k0 (31) | 24 | 21 | 0 | – |
+| s8k1 (25) | 5 | 22 | 0 | – |
+| s0 (11) | 19 | 21 | 0 | – |
+| s2 (0) | 11 | 22 | 0 | – |
+
+- **Prediction 1 held for still lifes** (s1: 22/64 = 34% ≥ 25%); p2 and ships not run.
+- **Prediction 2 failed: the model's gradient does not help.** Blind random flips with the same accept rule find as many or more still lifes (21–22/64 for every model) than gradient-guided ones (5–24). So the "imagination" is local search with the model as a checker; the backwards pass adds nothing here.
+- **Prediction 3 held** (random boards: 0 still lifes in 128,000; the search: 21–22): but that is search vs no search, not a property of the network.
+- **Prediction 4 failed: no imagined fakes.** Even the worst model (s2, 0/64 exact rollouts) had 0 designs valid in the model but not in real Life. Its errors are in rare, busy neighbourhoods; a still life is a quiet board where every model is exact.
+- Verdict: nothing interesting enough to continue; stopped as the owner asked. Code stays in `ca/imagine.py`.
+
+## 2026-12-04 ~11:50 UTC: entropy in Life (asked by the owner alongside the stop)
+
+**Run:** `cd ca; python entropy.py` → `ca/results/entropy_life.json` (new script, 9 s).
+
+**How much one Life step erases (exhaustive, every board equally likely):**
+
+| torus | input bits | bits left after 1 / 2 / 4 / 8 steps | share of boards with no predecessor | boards that die out by step 1 / 8 |
+|---|---|---|---|---|
+| 4×4 | 16 | 11.1 / 7.8 / 4.1 / 2.8 | 72.7% | 14.7% / 75.0% |
+| 5×4 | 20 | 14.8 / 11.7 / 8.0 / 4.0 | 73.4% | 7.4% / 69.1% |
+
+- The first step erases ~5 bits on these tiny tori (25–31% of the information); after 8 steps, 80% or more is gone.
+- About 73% of all boards can never occur after a step (Gardens of Eden on these tori). The typical reachable board has exactly 1 predecessor (median), while the empty board has 9,628 (4×4) and 78,051 (5×4): almost all erasure flows into "nothing".
+- Small tori wrap tightly, so these numbers are illustrations, not values for the infinite plane.
+
+**Coarse entropy of soups (64×64 torus, 32 soups, density 0.35; overlapping 2×2 patches, bits per cell):**
+
+| step | 0 | 1 | 2 | 10 | 20 | 50 | 100 | 200 | 500 |
+|---|---|---|---|---|---|---|---|---|---|
+| density | 0.35 | 0.37 | 0.31 | 0.23 | 0.18 | 0.12 | 0.10 | 0.07 | 0.05 |
+| h(2×2), bits/cell | 0.93 | 0.94 | 0.88 | 0.73 | 0.62 | 0.49 | 0.40 | 0.33 | 0.25 |
+| board total (h × 4,096) | 3,820 | 3,835 | 3,615 | 3,001 | 2,547 | 1,991 | 1,645 | 1,346 | 1,020 |
+
+- Coarse entropy falls fast at first (~80 bits per step in the first 10 steps on 64×64), then slowly (~1 bit per step after step 200). The very first step slightly *raises* it: a coarse measure is not a strict information count.
+- 3×3 patches give the same picture, slightly lower (0.92 → 0.22).
+
+## 2026-12-04 ~11:55 UTC: entropy-goal player ("Maxwell's demon"): plan and prediction
+
+**Game (`ca/demon.py`):** 32×32 torus, start from a 0.35 soup. Each round: one real Life step; the coarse entropy it removed, S = h(2×2) × cells, goes into a bank (it can be negative when Life raises it); the player may flip floor(bank) cells, each flip costing 1 bit from the bank. Goal: hold h(2×2) at a target h* (0.6 bits/cell, about a 20-step-old soup, still churning). Score: mean |h − h*| over rounds 50–300.
+- Once the board is ash, Life erases nothing, the bank stays empty and the player is out of moves. The only way to stay alive is to spend the recycled bits well.
+
+**Players, all with the same budget rule:**
+- `none`: Life alone.
+- `random`: flip uniformly random cells.
+- `near`: flip random dead cells that have 1–3 live neighbours (a hand-made "plant next to life" heuristic).
+- `vol`: a tied volumetric player (one shared local rule, 8 layers, 3×3×3 links, 5 settles, like the Life volume) that sees the board plus the global error h − h* and the bank, and scores every cell; the top-k cells are flipped. Trained with the exact Life volume (s1) as a differentiable simulator (straight-through flips). If that pilot fails, the fallback is evolution strategies with real Life, and the log will say so.
+- 3 seeds for `vol`; the baselines are averaged over the same 32 test soups.
+
+**Predictions (written first):**
+1. `none` and `random` both miss the target: mean |h − h*| ≥ 0.15 over rounds 50–300.
+2. `vol` gets mean |h − h*| at least 2× lower than the best baseline (`near` or `random`) in ≥ 2 of 3 seeds.
+3. Its strategy is clustered: most of its flips land next to live cells (≥ 70%, vs ~30% for random at this density).
+4. Being one shared local rule, it works unchanged on a 64×64 board, within 1.5× of its 32×32 error.
+
+**12:10 UTC, baselines before training (h* = 0.6, 32 test soups, rounds 50–300; 32×32 / 64×64):**
+- `none` 0.256 / 0.249 (h decays to ~0.3); `random` 0.223 / 0.220: **random flips overshoot**, the board settles at h ≈ 0.82. `near` 0.343 / 0.343 (h ≈ 0.94).
+- So the recycled bits are *more* than enough to keep Life churning: random flips raise entropy, Life then erases more, which pays for more flips. The hard part is holding back, not staying alive.
+- **Added after the predictions were written:** `thermo` (random flips, spent only while h < h*): **0.044 / 0.028**, already close to the target. Prediction 2 named `near`/`random` as the bar; I will report the player against `thermo` too, since that is the honest bar.
+- Prediction 3's guess (~30% of random flips next to live cells) was wrong: it is 79% at these densities.
+- Because the full budget is too easy, I also added `ETA` (only a share η of the erased bits is paid into the bank) and run the baselines at η = 0.5 / 0.25 / 0.1. The interesting quantity becomes the smallest share of the erased information a player needs to recycle to hold the target.
+- Started: `MODE=grad python demon.py train {0,1,2}` (h* = 0.6, η = 1, 600 iterations, batch 16, 24-round unrolls through the exact Life volume).
+
+## 2026-12-04 ~12:35 UTC: entropy player, first results
+
+**Trained players** (`MODE=grad python demon.py train {0,1,2}`, h* = 0.6, η = 1, ~8 min each), mean |h − h*| over rounds 50–300, 32 test soups:
+
+| player | 32×32 | 64×64 (unchanged) | mean h | flips per round (32×32) | flips next to life | flips that are births |
+|---|---|---|---|---|---|---|
+| vol seed 0 | 0.035 | 0.043 | 0.61 | **8** | 0.56 | 0.65 |
+| vol seed 1 | 0.041 | 0.035 | 0.63 | 149 | 0.92 | 0.88 |
+| vol seed 2 | 0.059 | 0.082 | 0.64 | 133 | 0.86 | 0.92 |
+| thermo (η = 1) | 0.044 | 0.028 | 0.64 | 19 | 0.54 | 0.84 |
+| random / none / near (η = 1) | 0.223 / 0.256 / 0.343 | 0.220 / 0.249 / 0.343 | | | | |
+
+- **Prediction 1 held** (none 0.256, random 0.223, both ≥ 0.15). **Prediction 2 held against the pre-named baselines** (random/near: 5–6× lower error, 3/3) **but not against `thermo`:** the players are about as good as a thermostat (0.035–0.059 vs 0.044), not better.
+- **Prediction 3 (≥ 70% of flips next to life): 2/3** (seeds 1, 2: 0.92, 0.86; seed 0: 0.56).
+- **Prediction 4 (64×64 within 1.5× of 32×32): 2/3** (seed 0: 1.23×, seed 1: 0.87×; seed 2: 1.38×, borderline pass, so 3/3 by the letter).
+- Training is noisy: seed 0 was at 0.35 error 50 iterations before the end.
+- **Two different strategies.** Seeds 1 and 2 stir hard: ~140 flips per round, mostly births next to live cells, keeping a busy soup that erases a lot (and so pays for itself). Seed 0 holds the same entropy with only **8 flips per round**, so Life erases only ~8 bits per round on its boards, less than half of what the thermostat's boards erase. It seems to keep entropy in structure that does not churn. To be checked with pictures.
+
+**Baselines at smaller budgets (η = share of erased bits paid back; error on 32×32 / 64×64):**
+
+| η | none | random | thermo |
+|---|---|---|---|
+| 1.0 | 0.256 / 0.249 | 0.223 / 0.220 (overshoots) | 0.044 / 0.028 |
+| 0.5 | 0.256 / 0.249 | 0.057 / 0.052 | **0.023 / 0.015** |
+| 0.25 | 0.256 / 0.249 | 0.153 / 0.178 | 0.150 / 0.175 |
+| 0.1 | 0.256 / 0.249 | 0.247 / 0.227 | 0.231 / 0.238 |
+
+- **A threshold:** random flips hold the target when ≥ 50% of the erased bits are recycled and fail at 25%. Somewhere in between, the loop "flips → churn → erasure → budget" stops paying for itself.
+
+## 2026-12-04 ~12:40 UTC: entropy player at a quarter budget: prediction first
+
+At η = 0.25 random flips and the thermostat both fail (0.15–0.18). **Run:** `ETA=0.25 MODE=grad python demon.py train {0,1,2}`, plus the three η = 1 players evaluated unchanged at η = 0.25 (`ETA=0.25 CKPT=... python demon.py eval vol`).
+
+**Prediction (written first):** a player trained at η = 0.25 holds the target (error ≤ 0.06 on 32×32) in ≥ 2 of 3 seeds, i.e. it finds cheaper ways to keep the board churning than random flips do; and the frugal η = 1 seed 0 does better than the thermostat at η = 0.25 without retraining.
+
+## 2026-12-04 ~13:10 UTC: entropy player at a quarter budget: results; pictures
+
+**η = 0.25 (only a quarter of the erased bits paid back), error over rounds 50–300, 32×32 / 64×64:**
+
+| player | error | mean h (32) | flips per round (32) |
+|---|---|---|---|
+| none | 0.256 / 0.249 | 0.35 | – |
+| random | 0.153 / 0.178 | 0.45 | 3.1 |
+| thermo | 0.150 / 0.175 | 0.45 | 3.0 |
+| trained at η = 0.25, seed 0 / 1 / 2 | 0.178 / 0.152 / **0.075** | 0.43 / 0.45 / 0.54 | 0.9 / 1.6 / 1.9 |
+| trained at η = 1, unchanged, seed 0 / 1 / 2 | 0.140 / 0.135 / 0.238 | 0.46 / 0.47 / 0.36 | ~1 |
+
+- **Prediction failed: 0 of 3 hold the target (≤ 0.06).** Seed 2 is the one clear gain: half the thermostat's error (0.075 vs 0.150; 64×64: 0.088 vs 0.175) on fewer flips (1.9 vs 3.0 per round), all of them births. Seeds 0 and 1 are no better than random.
+- The frugal η = 1 seed 0 did not carry over: 0.140 vs thermo 0.150 at η = 0.25 (prediction part 2 failed; the gap is within noise).
+- Training at η = 0.25 is noisy (seed 0's checkpoint error swung between 0.12 and 0.37).
+
+**Pictures** (`ca/results/demon/boards_eta1.0.png`, `boards_eta0.25.png`, GIFs `ca/results/demon/*_eta*.gif`, live cells black/white, the player's flips red; 64×64, round 300, same soup):
+- η = 1: the stirring players (seeds 1, 2) grow **dense blobs** (density 0.24–0.28): blob interiors die of overcrowding each step and are refilled, so entropy sits on the blob edges; only 15–20% of live cells are frozen, and 25–29% of all cells change every step. The frugal seed 0 keeps a **garden of small still lifes and blinkers** (61% of live cells frozen) with a little activity between them; the thermostat looks similar but busier.
+- Seed 0's low flip count follows: still lifes carry patch entropy but erase nothing, so the board keeps its h without paying for it.
+
+**Summary:**
+- With the full erased-bit budget the game is easy: a thermostat holds the target, and the trained players match it (0.035–0.059 vs 0.044), not beat it.
+- Between 25% and 50% recycling there is a threshold below which random flips cannot keep Life churning.
+- Below it, one of 3 trained players halves the error.
+- Two strategies appeared: churn (blobs that burn and are refilled) and storage (entropy parked in still lifes).
+
+Files: `ca/demon.py`, `ca/demon_pics.py`, `ca/results/demon/*.json`, `ca/runs/demon_grad_*.pt`.
+
+## 2026-12-04 ~12:35 UTC: harder demon, a map of calm and churning regions: plan and predictions (owner: "do 4 first")
+
+**Game (`ca/demon2.py`):** as `demon.py` (one global bank fed by the coarse entropy Life erases, η = 1; each flip costs 1 bit), but each cell belongs to a **calm** region (target 0.3 bits/cell, close to ash) or a **churning** one (target 0.75, a young soup). Region entropy = 2×2-patch entropy of the patches anchored in that region. Score = mean of the two regions' |h − target|, rounds 50–300, 32 test soups.
+- Train maps: random stripes (vertical or horizontal, width 4/8/16, random phase, random which band is calm). Test maps: `stripes8` (vertical, width 8, in the training family), and two held-out shapes: `checker` (8×8 squares) and `disk` (a calm disk of radius size/4 in a churning sea). Tested at 32×32 and 64×64.
+- Players: `none`; `thermo` (random births only in regions below target); `thermo2` (also random deaths in regions above target; budget split by how far off each region is); `vol` (tied volume, as before plus two inputs: the target map and its region's current error at each cell), trained 600 iterations through the exact Life volume (straight-through), seeds 0/1/2.
+- The hard part, by design: churn leaks across the border (growth, gliders), so the calm side must be actively cleaned, and a busy region pays for flips that may be needed elsewhere.
+
+**Predictions (written first):**
+1. `thermo` (births only) fails on the calm regions (calm error > 0.1 on every map), since it cannot remove leaked churn.
+2. `vol` beats the best baseline (`thermo2`) on mean error in ≥ 2 of 3 seeds on `stripes8` 32×32.
+3. On the held-out maps (`checker`, `disk`), `vol`'s error stays within 1.5× of its `stripes8` error in ≥ 2 of 3 seeds.
+4. It uses different moves by region: in calm regions most of its flips are deaths (birth share < 0.5), in churning ones most are births (> 0.5).
+
+## 2026-12-04 ~13:25 UTC: harder demon (calm/churn map): results
+
+**Run:** `cd ca; python demon2.py eval {none,thermo,thermo2}`; `python demon2.py train {0,1,2}` (~30 min each). Mean error (calm and churn regions averaged), rounds 50–300, 32 test soups. Results `ca/results/demon2/*.json`, pictures `ca/results/demon2/boards.png` + GIFs (`demon2_pics.py`).
+
+| player | stripes8 32 / 64 | checker 32 / 64 (held out) | disk 32 / 64 (held out) | calm error, stripes8 32 |
+|---|---|---|---|---|
+| none | 0.264 / 0.240 | 0.258 / 0.238 | 0.281 / 0.262 | 0.121 |
+| thermo (births only) | 0.166 / 0.151 | 0.206 / 0.194 | 0.162 / 0.112 | 0.278 |
+| thermo2 (births + deaths) | 0.118 / 0.122 | **0.093 / 0.094** | 0.144 / 0.150 | 0.161 |
+| vol seed 0 | 0.271 / 0.292 | 0.233 / 0.219 | 0.277 / 0.286 | 0.347 |
+| **vol seed 1** | **0.117 / 0.090** | 0.135 / 0.138 | **0.114 / 0.085** | 0.199 |
+| vol seed 2 | 0.257 / 0.273 | 0.322 / 0.325 | 0.256 / 0.226 | 0.330 |
+
+- **Prediction 1 held:** births-only `thermo` misses the calm regions everywhere (calm error 0.19–0.36). The leaked churn has to be removed.
+- **Prediction 2 failed:** only seed 1 matches `thermo2` on stripes8 32×32 (0.117 vs 0.118, a tie). Seeds 0 and 2 never learned the map: they churn everything (churn h 0.93–0.98, calm 0.6–0.7). Seed 1 does beat `thermo2` on 64×64 stripes (0.090 vs 0.122) and on the held-out disk (0.114/0.085 vs 0.144/0.150), and loses on the checkerboard (0.135 vs 0.093).
+- **Prediction 3 (held-out maps within 1.5×):** 3/3 by the letter, but only meaningful for seed 1 (checker 1.15×, disk 0.97×). Seeds 0 and 2 are equally bad on every map.
+- **Prediction 4 (deaths in calm, births in churn):** seed 1 partly: birth share in calm 0.35–0.64 depending on map, in churn 0.79–0.88. Seed 2 never flips in calm regions at all; seed 0 0.35–0.82.
+- **Calm is the hard side for everyone:** no player gets the calm regions below 0.12 error; churn from the border keeps leaking in.
+- **Pictures** (disk, 64×64): `thermo2` spends many of its flips inside the calm disk, killing cells. Seed 1 keeps the disk mostly empty and puts nearly all its flips in the sea, with debris only at the edge: it guards the calm region by not feeding churn near it, rather than by cleaning it.
+- Training is unreliable here: 1 of 3 seeds learned the map. More seeds or a longer run would be needed before claiming anything.
+
+## 2026-12-04 ~13:05 UTC: Brian's Brain, can a local rule invent a hidden state? Plan and predictions (owner: "let's do brian's brain first")
+
+**Rule:** off → on with exactly 2 'on' neighbours; on → dying; dying → off. The models see only v = (state is on) and predict the next v. A dying cell looks like an off cell, but it can't be born; one frame can't tell them apart. Every dying cell was on one frame earlier, so the hidden state is exactly memory of the previous frame.
+
+**Models (`ca/bb.py`):** the same tied local volume (8 layers, 3×3 links to own and adjacent layers, 5 settles per frame, 16×16 torus), trained with BCE on the next visible frame, sequences of 8 frames, 3,000 steps, batch 32, seeds 0/1/2:
+- `one`: sees v_t only, neurons reset each frame (floor);
+- `two`: sees v_t and v_{t−1} (ceiling: the hidden state is handed over);
+- `mem`: sees v_t only, but its neurons keep their values from frame to frame, so it must invent the memory.
+
+Measured: one-step cell error and board accuracy (teacher-forced, from frame 2 on), share of errors on the ambiguous cells (dying with exactly 2 on neighbours), closed-loop runs (own predictions fed back, 99 steps), each neuron's correlation with the true dying mask, and a linear probe for "dying" from the neurons (recall and precision).
+
+**Predictions (written first):**
+1. `one` is never exact (board accuracy < 0.5, 3/3), and most of its errors sit on the ambiguous cells.
+2. `two` is exact (board ≥ 0.99) in ≥ 2 of 3 seeds.
+3. `mem` is exact one-step (board ≥ 0.95) in ≥ 2 of 3 seeds, and in those seeds one neuron tracks "dying" (|r| ≥ 0.9 with the dying mask).
+4. Exact `mem` seeds also run closed-loop for 99 steps without a wrong cell on ≥ 50% of soups.
+
+## 2026-12-04 ~13:45 UTC: Brian's Brain, results (3 seeds per model)
+
+**Run:** `cd ca; STEPS=3000 python bb.py {one,two,mem} {0,1,2}` (~14 min each, 9 in parallel, below-normal priority). Results `ca/results/bb/bb_*.json`. Test: 256 sequences of 32 frames on 16×16.
+
+**The deciding cells:** dead-looking cells with exactly 2 on neighbours. Some are truly off (should be born, 4.4% of cells), some are dying (must stay off, 1.7%). From one frame they look identical. Per model:
+
+| model | seed | dying-with-2 kept off | true births predicted | other cells right | cell err | board ok | closed loop 99 steps exact |
+|---|---|---|---|---|---|---|---|
+| one | 0 / 1 / 2 | 0.26 / 0.62 / 0.55 | 0.76 / 0.38 / 0.51 | 0.997 | 0.026–0.036 | 0.17–0.20 | 5–11% |
+| two | 0 / 1 / 2 | 1.00 / 1.00 / 1.00 | 0.99 / 1.00 / 1.00 | 0.997 / 0.989 / 1.000 | 0.003 / 0.010 / 0.0001 | 0.62 / 0.51 / **0.98** | 31 / 27 / **67%** |
+| **mem** | **0** | **1.00** | **0.98** | 0.992 | 0.009 | 0.46 | 16% |
+| mem | 1 | 1.00 | 0.00 | 1.000 | 0.044 | 0.16 | 5% |
+| mem | 2 | 0.84 | 0.24 | 0.995 | 0.041 | 0.16 | 5% |
+
+- **`one` shows the floor clearly:** each seed trades one side for the other (keeping dying cells off and catching births add up to only ~1.0–1.2 of a possible 2.0).
+- **`mem` seed 0 invented the hidden state:** it keeps 99.8% of the dying-with-2 cells off and still catches 97.6% of true births, which is impossible from one frame. It sees one frame at a time, so the information must be carried in its own neurons from the frame before. Seeds 1 and 2 did not: seed 1 learned "nothing is ever born" (keeps all dying cells off trivially), seed 2 is partial.
+- **But no seed of any model is exact:** prediction 2 failed (0/3 `two` at board ≥ 0.99; seed 2 0.978) and prediction 3 failed (0/3 `mem` ≥ 0.95; seed 0 0.46). Prediction 1 held for "never exact" (board 0.17–0.20), but failed for "most errors on the ambiguous cells" (18–49%: the one-frame nets also make errors elsewhere). Prediction 4 failed (mem seed 0: 16% of closed-loop runs reach 99 steps).
+- The remaining errors of `mem` 0 and `two` 0/1 sit on "other cells", the plain birth rule (born at exactly 2 and not at 1 or 3): the same "exactly n" bump that made HighLife's "6 but not 7" hard this morning. Even with the hidden state given (`two`), only 1 of 3 seeds got the visible rule nearly exact.
+- **Where the memory lives:** no single neuron carries "dying" (best |r| 0.45 for mem 0); a linear probe from all 8 layers finds 48% of dying cells at 96% precision. The memory is spread over layers and partly nonlinear. Picture: `ca/results/bb/mem0_inside.png` (32×32, a size it never trained on: 1 wrong cell in the next frame).
+- 3 seeds per model, 1 of 3 `mem` seeds learned the memory. Next if wanted: more seeds, longer training, and an exact-counter school for the "born at exactly 2" part, as for HighLife.
+
+## 2026-12-04 ~14:15 UTC: self-designed school ("meta-cognition", owner's idea): plan and predictions
+
+**Question:** this morning only a hand-built school (planting dead cells with 6, then 5/6/7 neighbours) got HighLife learners out of the trap. Can the learner's own designer build that school, by hunting for boards the learner gets wrong?
+
+**Set-up (`ca/selfschool.py`):** same learner, steps, batch and eval as `hlschool.py` (tied volume, 594 weights, end to end, 4,000 steps, batch 64). Each batch is half normal soups, half "school" boards from:
+- `mine`: hard-example picking: draw 5 × 32 fresh soups, keep the 32 the learner does worst on (no designing).
+- `blind`: a pool of 64 boards edited by single-cell flips (5 proposals per board per step); a flip is kept if the learner's loss on that board (against the true HighLife step) does not fall. 2 pool boards reset to fresh soups per step.
+- `grad`: the same, but flips are sampled from the gradient of the learner's loss through the learner itself (designing backwards through the network).
+- Baselines reused from this morning: `hlschool_scratch_{0,1,2}` (trapped, born6 = 0 in 3/3) and `hlschool_school_{0,1,2}` (hand school; escaped 3/3, exact 0/3).
+- Tracked every 250 steps: the composition of the school boards (share of dead cells with n neighbours) against normal soups (dead-with-6: 1.7–2.0%, dead-with-7: 0.4%).
+
+**Predictions (written first):**
+1. `blind` and `grad` designers enrich their boards in dead-with-6 cells to ≥ 3× the soup share (≥ 6%) at some point in training, in ≥ 2 of 3 seeds each: they rediscover the school.
+2. Designed schools escape the trap (born6 ≥ 0.5 at the end) in ≥ 2 of 3 seeds, like the hand school.
+3. Exact HighLife (born6 ≥ 0.9, board ≥ 0.9) in 0 of 3, as for the hand school, unless the designer also enriches dead-with-7.
+4. `mine` also escapes in ≥ 2 of 3 (hard soups contain born-at-6 cells, and 75% of soups have one); whether designing beats picking is the open part.
+5. `grad` is no better than `blind` (as with still lifes this morning).
+
+## 2026-12-04 ~14:50 UTC: self-designed school: results (3 seeds per condition)
+
+**Run:** `cd ca; python selfschool.py {mine,blind,grad} {0,1,2}` (13–30 min each). Results `ca/results/selfschool/*.json`. Normal soups: dead-with-6 is 1.6% of cells, dead-with-7 0.4%.
+
+| cond | seed | peak dead-with-6 share in school boards | dead-with-7 (end) | born6 | born7 | board ok |
+|---|---|---|---|---|---|---|
+| blind | 0 | **9.5%** | 0.4% | 0.00 | 0.00 | 0.23 |
+| blind | 1 | **11.4%** | 2.6% | 0.09 | **1.00** | 0.24 |
+| blind | 2 | **10.7%** | 0.9% | 0.00 | 0.00 | 0.23 |
+| grad | 0 / 1 / 2 | 3.9% / 7.0% / 4.6% | 0.2–0.8% | 0.00 | 0.00 | 0.11 / 0.24 / 0.26 |
+| mine | 0 / 1 / 2 | 4.6% / 6.9% / 6.4% | 1.1–2.0% | 0.00 | 0.00 | 0.01 / 0.27 / 0.21 |
+| hand school (this morning) | 0 / 1 / 2 | 8.5% (planted) | | 0.90 / 0.99 / 0.71 | 0.00 / 0.56 / 0.20 | |
+| scratch (this morning) | 0 / 1 / 2 | 2.0% | | 0.00 | 0.00 | 0.25 |
+
+- **Prediction 1, partly held: the blind designer rediscovered the school's ingredient** in 3/3 seeds (dead-with-6 at 6–7× the soup share, slightly above the hand school's 8.5%). Nobody told it about 6; it found the boards the learner gets wrong. The grad designer did so in 1/3 (7.0%), only briefly.
+- **Prediction 2 failed: 0 of 9 escaped the trap** (born6 ≥ 0.5). The learner saw the right boards and stayed in plain Life anyway. Blind seed 1 moved, but the wrong way: it learned "born with 7 or 8" (1.00) and not 6 (0.09). Its designer then shifted toward dead-with-7 (0.1% → 3.2%), chasing the new error.
+- Prediction 3 (0 exact) held, trivially. Prediction 4 failed: picking hard soups never escaped (0/3). Prediction 5 held: designing through the gradient was worse than blind flips again (and 1.5× slower).
+- **Why the hand school worked and this didn't (my reading, not tested):** the hand school gave 100% enriched boards for the first 1,000 steps, before the learner had settled. The designer only builds its enriched boards by ~step 750–1,000, they are half of each batch, and by then the net has committed to plain Life. Timing matters, not just content.
+- **Next, if wanted (~20 min):** the same designer, but its boards fill the whole batch for the first 1,000 steps and then fade out, as in the hand school's schedule; or warm up the designer's pool on an untrained learner before training starts.
+
+## 2026-12-04 ~15:05 UTC: self-designed school with the hand school's timing: prediction first (owner approved 13:56)
+
+**Change:** `selfschool.py` env `SCHED=1`: the designer's boards fill the whole batch for steps 0–1,000, fade linearly to 0 by step 3,000, then normal soups only (the hand school's schedule). The designer works on the untrained learner from step 0. Run `SCHED=1 python selfschool.py blind {0,1,2}`, plus `SCHED=1 ... mine {0,1,2}` (hard soups on the same schedule) as the control.
+
+**Prediction (written first):** `blind_sched` escapes the trap (born6 ≥ 0.5) in ≥ 2 of 3 seeds; `mine_sched` in ≤ 1 of 3.
+
+## 2026-12-04 ~15:35 UTC: self-designed school with the hand school's timing: results (3 seeds each)
+
+**Run:** `cd ca; SCHED=1 python selfschool.py {blind,mine} {0,1,2}` (10–13 min each). Results `ca/results/selfschool/{blind,mine}_sched_*.json`.
+
+| cond | seed | born6 | born7 | board ok | cell err | what happened |
+|---|---|---|---|---|---|---|
+| blind_sched | 0 | 0.00 | 0.00 | 0.02 | 0.065 | Life damaged: survive with 3 at 0.72, with 1 at 0.33 |
+| **blind_sched** | **1** | **0.85** | **0.00** | **0.55** | **0.003** | **escaped cleanly**: born 3 and 6 only, survive 2–3 exact |
+| blind_sched | 2 | 0.00 | 0.00 | 0.03 | 0.126 | Life damaged: born with 4 at 0.46, survive with 2 at 0.70 |
+| mine_sched | 0 / 1 | 0.00 | 0.00 | 0.18 / 0.14 | 0.021 / 0.023 | trapped |
+| mine_sched | 2 | 0.80 | 0.82 | 0.01 | 0.118 | escaped into a blur: born with 4–8 at 0.70–0.82 |
+
+- **Prediction failed for the designer: 1 of 3 escaped** (needed 2). The control prediction held: hard-soup picking escaped in 1 of 3, and only as a blur.
+- **Timing mattered:** with the designer at half the batch from the start (previous run), 0/3 escaped. With designer boards filling the early batches, 1/3 did.
+- **Seed 1 is the cleanest escape of the day:** born with 6 at 0.85 and born with 7 at 0.00. Every hand-school run spilled from 6 into 7 (0.00 / 0.56 / 0.20), and so did the plain counter runs. The designer kept looking for the learner's current errors, so when the learner started being born at 7 by mistake, those boards would have been served next. One seed only.
+- **The cost:** in the other two seeds the early, all-adversarial batches broke the Life part itself (survival and birth-at-3 errors; board 0.02–0.03). A designer that chases errors with no normal boards in the batch can push the learner off the rule it already knows.
+- **Takeaway so far:** the designer finds the right boards by itself (3/3 earlier runs, 6/6 here enrich dead-with-6 to 4–10%). Whether the learner profits depends on timing and mixing: too late, and the learner is settled; too pure, and it forgets the base rule. A middle setting (e.g. 75% designer / 25% soups early) is the obvious next try.
