@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.environ.get
 NI, NO = 9, 5
 MASK = None   # set to a 0/1 tensor over units to silence some of them (lesion tests)
+TMAX = int(E('TMAX', '300'))
 NOMEM = int(E('NOMEM', '0'))   # 1 = control lobe (REVIEW 05:25): every unit is reset before each tick, so it cannot hold anything; same training otherwise
 DEV = 'cuda' if torch.cuda.is_available() and E('CPU', '') == '' else 'cpu'
 
@@ -111,13 +112,13 @@ def main_home():
     name = f"mem_home_{cell}_{seed}{'_nomem' if NOMEM else ''}{tag}"
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); np.random.seed(seed); lobe = Lobe(cell, n).to(DEV); opt = torch.optim.Adam(lobe.parameters(), lr=3e-3); T, streak, hist, t0 = 50, 0, [], time.time()
-    cfg = dict(school='home', cell=cell, seed=seed, n=n, ni=NI, no=NO, steps=steps, noise=noise, nomem=NOMEM, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
+    cfg = dict(school='home', cell=cell, seed=seed, n=n, tmax_s=TMAX / 10, ni=NI, no=NO, steps=steps, noise=noise, nomem=NOMEM, nparams=sum(p.numel() for p in lobe.parameters()), device=DEV); print(json.dumps(cfg), flush=True)
     for it in range(steps + 1):
         loss, ang, dis = home_episode(lobe, 128, T, noise)
         if it % 250 == 0: hist.append(dict(step=it, walk_s=T / 10, deg=ang, m=dis)); print(f'step {it:5d}  walks of {T / 10:4.1f} s  direction error {ang:5.1f} deg  distance error {dis:4.1f} m  {time.time() - t0:5.0f}s', flush=True)
         if it == steps: break
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(lobe.parameters(), 1.0); opt.step(); streak = streak + 1 if ang < 15 else 0
-        if streak >= 20 and T < 300: T = min(300, int(T * 1.5)); streak = 0
+        if streak >= 20 and T < TMAX: T = min(TMAX, int(T * 1.5)); streak = 0   # TMAX env (ticks of 0.1 s; default 300 = 30 s), LOG 2026-12-04 03:45
     out = dict(longest_trained_s=T / 10)
     with torch.no_grad():
         for mult in (1, 2, 4):

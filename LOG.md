@@ -2325,3 +2325,5 @@ Run: `N=48 TAG=_n48 SCHOOL=home CELL=gate SEED=1..3` and `NOISE=0 TAG=_nonoise S
 - No-noise seed 3 is the best lobe so far: 7 / 13 / 21° at 30 / 60 / 120 s.
 
 Next (not started): 48 units AND no noise; raise the 30 s cap; then a lesion map of the best way-home lobe.
+- **Code change** (`walk/memschool.py`): env `TMAX` (walk cap in 0.1 s ticks, default 300 = 30 s, unchanged behaviour); `tmax_s` added to the way-home config.
+- **Running** (GPU, one at a time): `N=48 NOISE=0 TMAX=600 TAG=_n48_nonoise_t60 SCHOOL=home CELL=gate SEED=1..3` → `results/mem_home_gate_<s>_n48_nonoise_t60.json`. Tests will be at 1/2/4× of up to 60 s.
