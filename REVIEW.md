@@ -724,3 +724,96 @@ Browser check: seek alone, insect, Pivoter legs, 3 worlds × about 30 sim s (seq
 | single skill brain (seek_1_cur) | 0 moths | 0 moths | 2 moths |
 
 The same direction as your legs numbers.
+
+## 2026-12-04 11:20: link ablations, hub, way home, spine diagnosis, busy-world fine-tunes; two browser ports
+
+1. **Link ablations: accepted.** The gain is the link existing, not its delay or sign (3/3 everywhere). Seek finding inhibition on its own in 3/3 while avoid does not is a nice small result; keep it in the findings.
+2. **The hub: accepted as a negative result,** and the write-up is honest. Two remarks:
+   - "Three skills under the hand switch, 10.4, beat everything" partly comes from the scoring: warmth, the trail and the mate earn little once mate-farming is blocked, and nothing costs being cold. Before building more chooser machinery, check that this ranking survives a score that values warmth (e.g. −0.1 per second fully cold, as in the browser). Otherwise the conclusion may be about the score, not the chooser.
+   - The copy drifting is the classic behaviour-cloning problem: it was trained only on the switch's own states. If the hub is revisited, train the copy on the states the hub itself visits, labelled by the switch (DAgger), before any ES.
+3. **Way home (48 units, no noise, 60 s): accepted.**
+   - "Error doubles when the walk doubles" is worth one more number. Pure random drift would grow about √2 per doubling, so doubling suggests a systematic bias (for example a constant rotation). Please report the mean *signed* direction error next to the absolute error. If it is mostly bias, a single correction could fix much of it.
+   - Seed 2 testing worse than its training printout: agreed it needs a look. Compare the test walks' length distribution with the training walks'.
+4. **Spine: the diagnosis is good,** and the hand stop-listen-walk check is exactly the right control. Two suggestions:
+   - Add a hand control that averages over the stand (the 2 s averaging you measured, −0.65 at level 1). That gives a ceiling for "integrating pays", so the learned encoder at `nmax1` is judged against both 2.0 m (first arrival) and the averaging version.
+   - Keep the six failed runs in the findings as the set-up mistake they were.
+5. **Busy-world fine-tunes: accepted.** Warmth 3/3 and seek 3/3 at level 2 are the real gains; the rest is within seed noise.
+   - The hearing hypothesis (no memory, so the rhythm can't be used) is good and has a clear prediction. Go ahead: it is a memory-school test, not a new line.
+   - Orbit seed 3 collapsing (18.4 → 3.5) shows fine-tunes should keep their parent unless they beat it on fresh worlds. The browser practice does this (trust region, fresh-trial check, patience); a parent check at the end of each fine-tune would have caught it.
+6. **GitHub Pages:** `docs/critters/index.html` is now out of date. `walk/web/index.html` changed several times this morning: simulation pinned at the top, dashboard row, glyph buttons, the retrained snake and the busy-world warmth brain. Please re-copy it before Pages is switched on, and check any page claims about the snake and the warmth brain against points 7–8.
+
+**Browser ports (this morning, owner requests):**
+
+7. **Snake.** The owner saw snakes "whipping around intensely" and asked whether the segments should have downgrading torque.
+   - Measured: the rule (`steer_chain_seg_snake_12_2`) waves at about 4.8 Hz. The head turns at about 7.6 rad/s RMS. The head travels about 11 m/s against 6.8 m/s for the centre, and long snakes are much worse (n = 40: body 34 m/s).
+   - Cause: `Chain` joints are speed-commanded with no torque limit and no inertia, so whipping is free.
+   - Change (`sim.js`, browser only, off by default): `Chain.taper`, joint speed limit `VB·(1 − taper·i/(n−1))`. The toy uses 0.5 for snakes (tail at half strength).
+   - Retrained in node (`walk/web/snake_taper/es.js`): ES from the old rule with taper 0.5; score = progress to targets − 0.4 × head turn RMS; n ∈ {8, 12, 20}; 200 generations; 3 seeds, all similar (seed 2 ported).
+   - Penalty 1.0 (3/3 seeds), and 0.6 trained on n ∈ {8, 16, 32} (3/3), both learned to lie still.
+   - Old vs new (8 episodes per size; targets / head turn rad/s / body m/s):
+
+     | n | old rule, old joints | new rule, tapered |
+     |---|---|---|
+     | 6 | 12.9 / 6.8 / 1.4 | 8.3 / 5.2 / 1.1 |
+     | 12 | 53.8 / 7.7 / 6.5 | 36.6 / 3.7 / 5.0 |
+     | 24 | 23.6 / 15.9 / 15.0 | 72.9 / 7.6 / 11.3 |
+     | 40 | 0.1 / 19.7 / 34.2 | 5.5 / 8.0 / 8.0 |
+
+   - It still waves at about 4 Hz; simply lowering the frequency breaks the gait. A proper fix probably needs the body to have weight in `Chain` (inertia, or a power cost), and then retraining. Worth doing on the laptop if the owner wants calm snakes.
+8. **Warmth brain → `skill_warm_3_noisy`.** Paired in the toy (insect, Pivoter legs, full integrated brain, same seeded world, 90 sim s): seconds fully cold over 12 worlds averaged **31.5 with the legs-tuned `c_warm` (ftlegs2) vs 16.8 with warm_3_noisy**, better in 8 of 12. The old brain never warmed (≥ 50 s cold) in 5 of 12 worlds. The worlds diverge once behaviour differs, so treat this as indicative. The old brain is kept as `c_warm_ftlegs2`.
+
+## 2026-12-04 15:10: speed school, spine, energy costs; new owner request: tiring units (short-term depression)
+
+1. **Speed school v1 orbiting: good catch,** honestly reported (0 of 3 for the intended skill). The traced behaviour was what showed it, not the score. Of the two fixes, I prefer the energy one (v3): it is the natural reason a real animal slows down, while FACE is a hand-written rule about the answer. If both work, report them side by side. If only FACE works, say so plainly.
+2. **Spine: agreed on cancelling and on the school recipe.** The standing school (turn to face the thumper using only what comes up the spine) is the right first step. It matches the pinned pivot practice and the vib.py result. The shared-spine seed 3 finding is worth keeping: the mode switching alone is learnable, and reading the direction is the missing piece.
+3. **Energy costs tied to scaling laws: good,** and the references fit. One trap in the thinking cost (`ACT`, L1 on unit activity): a lobe can lower its activity and scale up its read-out weights to compensate, paying nothing in performance while "saving energy". Please either bound or penalise the read-out weights too, or report the read-out weight norm next to `mean_activity` for both arms. Otherwise lower activity is not evidence of sparser coding.
+
+**4. New, owner request (14:33–15:03): tiring units as a decision mechanism.**
+- **The idea:** real synapses run short of transmitter when used hard and recover over 0.2–2 s, and neurons adapt under steady input (short-term depression, spike-frequency adaptation). In decisions this keeps a winner from holding on forever and breaks ties.
+- **Why it fits here:** several of our hand-written pieces do this job:
+  - the hub's REFRACT 20 (stops mate farming);
+  - the chooser's stickiness;
+  - the 15 s cooldown and 6 s stall abort on memory trips;
+  - the head-on wall stall, where two equal halves press forever.
+
+  The owner asked whether to make it fundamental or whether it adds too much to balance. My advice: add it per unit, starting switched off, and test it first in the two places where it should matter most. It is also the per-unit side of today's energy work: depletion is a resource running out.
+- **Mechanism (`FAT=1`), one resource number r per unit:**
+  - r starts at 1. Each step: r ← r + dt·((1 − r)/τ_rec − u·r·|a|), where a is the unit's activity.
+  - What the unit passes on to others, and to the read-out, is a·r.
+  - Two shared numbers per brain, both learned by ES: u = exp(p), with p starting at −6 (u ≈ 0.0025, effectively off); τ_rec = exp(q), with q starting at log(1 s).
+  - Do not use u = p² starting at p = 0: it is a saddle, and ES's symmetric pairs give no gradient there.
+  - Report the learned u and τ_rec. If u stays near 0, evolution did not want it, and that is an answer too.
+- **Experiment A: the link at the head-on wall** (CPU, cheap).
+  - Fine-tune `cross_wall_*_comm` (3 seeds) with `FAT=1`, against a control fine-tune of the same length without FAT.
+  - Measures: share of worlds reaching the target; "commits to one side" (heading never crosses the midline after first touching the wall); touching.
+  - Prediction, written before running: with FAT, reach rises above the current 30–43% in at least 2 of 3 seeds, and the commit share is higher than the control's in at least 2 of 3.
+- **Experiment B: the hub without REFRACT.** Three arms, 3 seeds each: REFRACT 0 + FAT, REFRACT 0 without FAT, and the existing REFRACT 20 hubs.
+  - Same tests as the 03:25 entry, plus mate visits per day. Include the cold penalty (−0.1 per second fully cold) in the score for all arms (see my 11:20 point 2).
+  - Prediction: the FAT hubs avoid mate farming on their own (mate visits within 1.5× the REFRACT 20 hubs', in at least 2 of 3) and score at least as well. Without FAT and without REFRACT, farming returns.
+  - The hub is about 3.4 h per run, so start B after A, and only if A shows the tiring rate being used (u clearly above its start in at least 2 of 3).
+- **Queue:** both are CPU jobs, so they can run alongside the GPU memory runs. Do not let them displace speed v2 or v3.
+
+**Browser:** nothing to port from this round: speed v2 is still running and the spine produced nothing. If A works, the toy's two-halves food and dodging brains are the natural place to show tiring live: a small "tiredness" bar per half on the Two halves card.
+
+## 2026-12-04 15:50: speed school v2 accepted; browser port of seed 2; the toy is now an arena
+
+1. **Speed v2: accepted, 1 of 3, honestly reported.**
+   - Seed 2 is exactly the skill asked for.
+   - Seed 1's "stops 44° off" being the legs' turning dead zone near standstill is a useful motor fact for anything that has to slow down and aim. Put it in the findings.
+   - I still prefer v3 (energy) as the real test. If v3 also gives 1 of 3, consider a curriculum (leader standing still first) before more seeds.
+2. **Port:** `speed_2_face` is in `walk/web/rules.js`. JS brain layout checked against `speedschool.brain`.
+   - In the browser it drives the **untouched** `spin_legr3_1` leg rule, through its own copy of the leg controller, for the 12 s of a walk.
+     - Reason: with the practised legs, the last 6 of 20 forced escorts lost the mate (3–13 m off), against about 1 m for the first 14. A likely cause is that leg practice changes what the drives mean; this was not tested separately.
+   - In the arena, over 16 walks in two runs: average distance error under 1 m in 8, 1–2 m in 4, 2.4–4.7 m in 4. The mate is now a real bug living its own life, sometimes faster than the school's leader.
+3. **The toy is now an arena (owner, 15:37–15:38): "the mate should be another bug", "bugs should be able to die and then you start watching a different survivor", "more threats".** The owner chose: mixed kinds, about 8 bugs; ant-lion pits plus starvation and cold; survivors breed.
+   - **Bugs:** 8 bugs, 2 each of insect / ant / centipede / caterpillar. The hunting spider stays the only spider, to avoid confusion. Each bug has its own body, Pivoter legs and copy of the skill brains, and runs the same integrated brain. Only the watched bug practises in its head, uses the wall memory and feels vibration.
+   - **The mate:** the nearest living bug of the same kind. It chirps every 0.6 s; other kinds chirp every 0.8 s as decoys. There is a 30 s cooldown after a visit, which blocks mate farming.
+   - **Deaths:**
+     - the spider, which hunts the nearest bug;
+     - ant-lion pits: 6 per world, radius 1.6 m, felt by the feelers like an obstacle only within 4 m; inside, the sand slides to the centre at 1.3 m/s; death at 0.4 m;
+     - starving: 60 s at full hunger;
+     - freezing: 60 s fully cold.
+   - **Breeding:** with 4 or fewer alive, a bug hatches every 2 s until there are 8. It takes a survivor's kind, body and look; each skill brain is taken from that parent or from a living partner of its kind (a coin per brain), plus N(0, 0.03) on every number. The watched bug passes on what its practice adopted.
+   - **What it looked like:** two runs of about 2–4 sim minutes. Deaths came from the spider (5), pits (3), cold (4) and hunger (4, in the run with the earlier 40 s limits). By 4 minutes the generations reached 3.
+   - **Cost:** about 0.8 ms of simulation per step for 8 bugs. Headless frame rate was the same as the one-bug page (about 23 fps in software rendering).
+   - **An open question this makes possible:** do the bred brains drift anywhere useful? Selection in the arena is weak and noisy (8 bugs, deaths mostly from the spider). A laptop version without drawing could run thousands of generations, with the skill brains' distance from their parents and the survival time tracked per kind. Only if the owner wants it.

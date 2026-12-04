@@ -188,12 +188,12 @@ def main():
         k = episode(lobe, school, 64, D, 0.0, sample=False, keep=True)[2]; H, side = k[0], k[1]; last = H[:, -1].numpy(); a, b = last[side.numpy() == 0], last[side.numpy() == 1]
         dp = np.abs(a.mean(0) - b.mean(0)) / (np.sqrt((a.var(0) + b.var(0)) / 2) + 1e-6); out['units_that_tell_the_sides_apart_at_the_end'] = int((dp > 2).sum()); out['unit_separation'] = np.sort(dp)[::-1].round(1).tolist()
         if cell != 'gate': out['leak'] = torch.sigmoid(lobe.leak).detach().cpu().numpy().round(3).tolist()
-        episode(lobe, school, 500, D, 0.0, sample=False); out['mean_activity'] = ENERGY_LAST[0]
+        episode(lobe, school, 500, D, 0.0, sample=False); out['mean_activity'] = ENERGY_LAST[0]; out['readout_weight_norm'] = float(lobe.out.weight[:2].norm())   # REVIEW 2026-12-04 15:10 #3: a lobe could fire less and scale up its read-out
         if cell == 'ring': out['lesion_by_position'] = lesion_by_position(lobe, school, D); out['harmless_positions'] = int(sum(a > 0.95 for a in out['lesion_by_position']))
     torch.save(dict(state=lobe.state_dict(), cfg=cfg, traces=H.numpy().astype(np.float32), sides=side.numpy()), f'{HERE}/runs/{name}.pt')
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f"--- {name}: trained up to {out['longest_trained_s']:.1f} s; right at 1x / 2x / 4x / 8x the silence: " + ' / '.join(f"{out[f'right_at_{m}x']:.0%}" for m in (1, 2, 4, 8))
-          + (f"; 16 choices {out['right_16_choices']:.0%}; by choice {out['right_by_choice']}" if school == 'bandit' else '') + f"; units telling the sides apart {out['units_that_tell_the_sides_apart_at_the_end']} of {n}; mean activity {out['mean_activity']:.3f}" + (f"; harmless lesion positions {out['harmless_positions']} of {n}" if cell == 'ring' else '') + f"; {time.time() - t0:.0f}s", flush=True)
+          + (f"; 16 choices {out['right_16_choices']:.0%}; by choice {out['right_by_choice']}" if school == 'bandit' else '') + f"; units telling the sides apart {out['units_that_tell_the_sides_apart_at_the_end']} of {n}; mean activity {out['mean_activity']:.3f}; read-out weight norm {out['readout_weight_norm']:.2f}" + (f"; harmless lesion positions {out['harmless_positions']} of {n}" if cell == 'ring' else '') + f"; {time.time() - t0:.0f}s", flush=True)
 
 
 if __name__ == '__main__':

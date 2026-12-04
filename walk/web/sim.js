@@ -283,7 +283,7 @@ class Chain {
   step(act) {
     const n = this.n, b2 = [], s2 = [];
     for (let i = 0; i < n; i++) {
-      b2.push(clip(this.b[i] + K.VB * clip(act[i][0], -1, 1) * C.DT, -K.BMAX, K.BMAX) * (this.bendMask ? this.bendMask[i] : this.bend));   // bendMask (browser only): e.g. a worm that can swing its head
+      b2.push(clip(this.b[i] + K.VB * (this.taper ? 1 - this.taper * i / Math.max(1, n - 1) : 1) * clip(act[i][0], -1, 1) * C.DT, -K.BMAX, K.BMAX) * (this.bendMask ? this.bendMask[i] : this.bend));   // bendMask (browser only): e.g. a worm that can swing its head
       s2.push(clip(this.s[i] + K.VS * clip(act[i][1], -1, 1) * C.DT, -K.SMAX, K.SMAX) * this.stretch);
     }
     b2[0] = 0;
