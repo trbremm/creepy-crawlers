@@ -2321,3 +2321,19 @@ Runs, starting when the grab schools finish: 3 seeds, 100 generations; control: 
 2. Share of contact on objects rather than the wall ≥ 70%, 3 of 3.
 3. With nothing present the arm moves less than with objects present, 3 of 3.
 4. With habituation, more of the objects present get touched than without (objects touched per world), 2 of 3 seed pairs.
+
+## 2026-12-04 ~18:40–21:45 local (UTC+1): grab schools (land, wrap, lift from any hold, then the post): land 2 of 3, wrap 0 of 3, lift-from-any-hold partly; school 4 stopped early (owner: "We need to break this down into simple schools again" / "just reward the brain that achieves each"; 21:43 "Worth to stop. Go to the ladder ones")
+
+**Code** (`walk/tentskill.py`): skills `land` (ball fixed in place; score = tip region touching it with a sucker on + touching), `wrap` (ball fixed; score = 2+ segments touching at once), `alift` (ball starts stuck at the tip or beside the last segment, bent pose, spread `ALS` = 0.12; a fixed "suckers on, curl" rule lifts only 18–20% here), mixes `s2` = land+wrap, `s3` = +alift, `s4` = +grab (one sub-lesson per episode, so each school keeps practising the earlier ones). `school_chain.sh` runs reach → land → s2 → s3 → s4 (60 generations each) per seed; control: the same reach cells straight to `s4` for 240 generations. All flat cells with muscle pairs (369 numbers), 3 seeds. New test metrics: tip attached (tip region on the ball with a sucker on, share of the last 3 s), two segments on the ball. Note: land and wrap use the same test worlds, so their metrics are the same numbers.
+
+| school (after it) | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| 1 land: tip on the ball with a sucker on | 2% | **88%** | **80%** |
+| 2 wrap: 2+ segments on the ball | 1% | 7% | 8% |
+| 3 lift from any hold: lifted ≥ 15 cm / dropped | 0 / 95% | **10** / 38% | 0 / **10%** (holds, does not raise) |
+| 4 (stopped at gen 20–30 of 60): grab lifted / dropped | 0 / 65% | 0 / 65% | 0 / 60% |
+| control, straight to s4 (stopped at gen 200–210 of 240): grab lifted / dropped; land; alift lifted | 0 / 48%; 60%; 12% | 0 / 55%; 61%; 0% | 0 / 90%; 0%; 0% |
+- **Land works** (2 of 3), and carries to 16 segments untrained (39–72%). **Wrap fails** (0 of 3): "two segments at once" is a goal with no signal leading to it, the silent plateau of the 20:35 "clap for trying" note.
+- **Grab from the post is still 0** for every cell (6 cells, 240 tests). The schools did not beat the plain mixed lesson: the control learned landing (2 of 3) and some lifting (1 of 3) just as well, in the same total time.
+- After school 4 (gen 20) seed 2 lifts 30% from any hold and lands 85%: the best combined cell so far, but it still knocks the posted ball off.
+- Stopped checkpoints tested: `results/tskill_s4_stopped.json`. Videos: `results/school1_land.gif`, `school2_wrap.gif`, `school3_alift.gif`.
