@@ -2395,3 +2395,25 @@ Reading:
 - **Baseline, fixed pace** (30 worlds): best constant drive 0.5 → distance error 3.6 m, 9% of the time too close.
 - **Prediction, written before running:** in at least 2 of 3 seeds the brain (a) keeps the distance error under 2 m on the changing-speed test, about half the fixed-pace error; (b) its own speed follows the leader's (correlation above 0.5); (c) stops within 2 m of the 5 m mark when the leader stops dead from 4 m/s; (d) transfers to the legs with less than 1 m extra error.
 - **Running:** `SEED=1..3 python speedschool.py` (150 gens, POP 64, K 4) → `results/speed_<seed>.json`, alongside the spine runs.
+
+## 2026-12-04 13:55 — Speed school v1: the brains learned to ORBIT, not to slow down (0 of 3); v2 with "keep it in front" started
+
+Run: `SEED=1..3 python speedschool.py` (150 gens, ~2 h each) → `results/speed_<s>.json`.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| changing speed: distance error (fixed pace 3.19 m) | 1.59 m | 1.55 m | 1.16 m |
+| own speed vs leader speed, r | +0.10 | +0.20 | +0.11 |
+| leader still: error | 0.99 | 0.91 | 0.62 |
+| leader at 4 m/s: error | 3.95 | 4.65 | 2.12 |
+| sudden stop: error / r | 1.19 / +0.54 | 1.23 / +0.77 | 0.66 / +0.69 |
+| own speed sense cut | 1.76 | 1.68 | 1.19 |
+| legs: changing / sudden stop | 1.85 / 0.92 | 1.59 / 1.49 | 1.43 / 0.80 |
+
+**But what they do** (traced, 20 worlds after the first 3 s): with the leader standing still, the leader is within 30° of straight ahead 0% of the time in all 3 seeds. Seeds 1 and 3 **orbit it** at 5 m (leader at the side 90% / 77% of the time, walking 2.8 / 2.0 m/s); seed 2 stands 61% of the time, but side-on or turned away. Each episode starts with a rush past the leader within ~1 m (the 6–8% "too close" in every condition). Keeping the distance can be scored without ever slowing down, so the school did not isolate the skill (the same lesson as mate farming).
+Prediction check: (a) error under 2 m — met, by orbiting; (b) r > 0.5 — failed (0.10–0.20); (c) stopping when the leader stops — not really (it swings round); (d) legs within 1 m — met. **The intended skill, deciding to slow down: 0 of 3.**
+
+**Fix (`walk/speedschool.py`):** `FACE` env: a cost of FACE × (1 − cos bearing) / 2 m per step for not having the leader in front (default 0 = v1 unchanged). New test measures: share of time with the leader in front (< 30°), beside (60–120°), standing (|speed| < 0.3 m/s), after the first 3 s.
+**Check before running (30 worlds, FACE = 5):** a hand follower (base drive 0.25 + k (d − 5), steer by the eye difference) scores −1.18 to −2.18 on changing speed, leader in front 100%, stands 100% of the time when the leader stands, speed follows the leader r = 0.56–0.81. The v1 orbiters score −3.96 / −4.10 under the new score. So the task is solvable and orbiting no longer pays.
+**Prediction for v2, written before running:** in at least 2 of 3 seeds: leader in front > 70% of the time on changing speed; standing > 50% when the leader stands; r > 0.5; distance error under 2 m.
+**Running:** `FACE=5 TAG=_face SEED=1..3 python speedschool.py` → `results/speed_<s>_face.json`.

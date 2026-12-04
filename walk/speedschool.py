@@ -25,6 +25,7 @@ import crawl
 from crawl_reverse import LegRev3
 E = os.environ.get
 DT, D0, TAU = crawl.DT, 5.0, 0.3
+FACE = float(E('FACE', '0'))   # LOG 2026-12-04 13:50: cost (in m) for not having the leader in front, FACE * (1 - cos bearing) / 2 per step; v1 runs had 0 and learned to orbit
 EYES = np.deg2rad([45.0, -45.0]); NI, H = 4, 6; NP = NI * H + H + 2 * H + 2
 GRID = np.array([-1.0, -0.5, 0.0, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0])
 MOTOR = f'{HERE}/runs/rev_legr3_6_1_ft_spin.npz'; TABLE = f'{HERE}/runs/legr3_drive_table.npz'
@@ -84,7 +85,7 @@ def run(theta, seed, body='dot', steps=600, stage=1.0, hold=None, stop=False, po
     a = th + rng.uniform(-0.3, 0.3); L = pos + D0 * np.array([np.cos(a), np.sin(a)]); lh = th + rng.uniform(-0.3, 0.3)
     ls = 4.0 if stop else (hold if hold is not None else rng.choice(SPEEDS)); nxt = rng.uniform(1.5, 4.0) * (1 if stage > 0.3 else 3)   # early stage: speed changes 3x rarer
     turn_amp = 0.6 * max(0.0, (stage - 0.3) / 0.7)
-    v, w, err, close, own, lead, tr = 0.0, 0.0, 0.0, 0, [], [], []
+    v, w, err, close, own, lead, tr = 0.0, 0.0, 0.0, 0, [], [], []; face_cost = front = side = standing = 0.0
     for t in range(steps):
         tt = t * DT
         if stop and tt >= 4.0: ls = 0.0
@@ -101,16 +102,18 @@ def run(theta, seed, body='dot', steps=600, stage=1.0, hold=None, stop=False, po
             p0 = env.pos.copy(); leg, bd, info = env.step(ctrl.act(leg, bd, 0.0, (float(dr[0]), float(dr[1])))); d = env.pos - p0
             v = float(d[0] * np.cos(env.th) + d[1] * np.sin(env.th)) / DT; pos, th = env.pos.copy(), float(env.th)
         dist = float(np.hypot(*(L - pos))); err += abs(dist - D0); close += dist < 2.0; own.append(v); lead.append(ls)
+        bb = abs(wrap(np.arctan2(L[1] - pos[1], L[0] - pos[0]) - th)); face_cost += FACE * (1 - np.cos(bb)) / 2
+        if t >= 150: front += bb < np.deg2rad(30); side += np.deg2rad(60) < bb < np.deg2rad(120); standing += abs(v) < 0.3
         if record: tr.append((pos.copy(), th, L.copy(), ls, v, dr.copy()))
     own, lead = np.array(own), np.array(lead); c = float(np.corrcoef(own, lead)[0, 1]) if own.std() > 1e-6 and lead.std() > 1e-6 else float('nan')
-    out = dict(score=-err / steps - 2.0 * close / steps, err=err / steps, close=close / steps, corr=c)
+    n2 = max(steps - 150, 1); out = dict(score=-(err + face_cost) / steps - 2.0 * close / steps, err=err / steps, close=close / steps, corr=c, front=front / n2, side=side / n2, standing=standing / n2)
     if record: out.update(trace=tr)
     return out
 
 
 def test(theta, seeds=range(200_000, 200_100), **kw):
     r = [run(theta, s, **kw) for s in seeds]; f = lambda k: float(np.nanmean([q[k] for q in r]))
-    return dict(score=f('score'), err=f('err'), close=f('close'), corr=f('corr'), n=len(r))
+    return dict(score=f('score'), err=f('err'), close=f('close'), corr=f('corr'), front=f('front'), side=f('side'), standing=f('standing'), n=len(r))
 
 
 def main():
@@ -119,7 +122,7 @@ def main():
     name = f'speed_{seed}' + E('TAG', '')
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     rng = np.random.default_rng(seed + 4100); theta = np.concatenate([rng.standard_normal(NI * H) * 0.5, np.zeros(H), rng.standard_normal(2 * H) * 0.5, [0.3, 0.3]]); sigma, lr = 0.1, 0.05
-    cfg = dict(seed=seed, gens=gens, pop=pop, K=K, curr=CURR, nparams=NP, d0=D0, speeds=SPEEDS.tolist(), motor=os.path.basename(MOTOR)); print(json.dumps(cfg), flush=True)
+    cfg = dict(face=FACE, seed=seed, gens=gens, pop=pop, K=K, curr=CURR, nparams=NP, d0=D0, speeds=SPEEDS.tolist(), motor=os.path.basename(MOTOR)); print(json.dumps(cfg), flush=True)
     stage_of = lambda g: 1.0 if not CURR else min(1.0, g / (0.6 * gens)); m, v, b1, b2, hist, t0 = np.zeros(NP), np.zeros(NP), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
         if gen % 10 == 0:
@@ -138,7 +141,7 @@ def main():
                legs=test(theta, seeds=range(200_000, 200_030), body='legs'), legs_sudden_stop=test(theta, seeds=range(200_000, 200_030), body='legs', stop=True))
     out['fixed_pace']['drive'] = cbest
     json.dump(dict(config=cfg, history=hist, test=out, seconds=round(time.time() - t0)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
-    for k, q in out.items(): print(f"--- {name} {k:20s} distance error {q['err']:5.2f} m  too close {q['close']:4.0%}  own speed follows leader r={q['corr']:+.2f}", flush=True)
+    for k, q in out.items(): print(f"--- {name} {k:20s} distance error {q['err']:5.2f} m  too close {q['close']:4.0%}  own speed follows leader r={q['corr']:+.2f}  leader in front {q['front']:4.0%} beside {q['side']:4.0%}  standing {q['standing']:4.0%}", flush=True)
 
 
 if __name__ == '__main__':
