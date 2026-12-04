@@ -7,7 +7,13 @@ brain to use them). Muscle pairs, segments do not see the target (EYE=1).
               drives the frozen body cell (BODY=runs/tbody_body_<seed>.npz) to the reach targets of tentskill (moving every 2 s).
               Score as tentskill reach.
 Test (reach): tip distance at the end of each 2 s, split by how far the target is from the base (near / far half, split at the
-median over all test targets), for this and for the single cells of tentskill."""
+median over all test targets), for this and for the single cells of tentskill.
+Revised 22:25 from the owner's laptop notes (a small run: the body learned shapes, but the same command landed the tip 27-29 cm apart
+depending on the previous shape, so every aimer failed): the body score counts only the last 1 s of each command (the held shape,
+whatever it came from); the body test adds the pass bar "same command from 3 different earlier shapes: tip spread < 10 cm" next to
+"mean joint error < 0.15 rad"; the aimer also sees its last command (7 inputs); and aiming trains and tests on targets sampled by
+radius (0.3-1.55 m) and angle (+-1.4 rad from straight down, kept 0.15 m below the ceiling), since tentskill's sampler gives almost
+only far targets. The radial test reports bins at 0.4 / 0.8 / 1.2 / 1.45 m."""
 import os, sys, json, time
 for _k, _v in dict(MUSC='1', EYE='1', H='12', HUB='0').items(): os.environ.setdefault(_k, _v)
 import numpy as np
@@ -18,8 +24,15 @@ import tentskill as ts
 E = os.environ.get
 L, DTT, SECS = tt.LENGTH, ts.DTT, 6.0
 CURLMAX, LEANMAX = 0.4, 0.5
-AI, AH, AO = 5, 8, 2
+AI, AH, AO = 7, 8, 2
 AN = AI * AH + AH + AH * AO + AO
+
+
+def radial_target(rng, n):
+    for _ in range(100):
+        r = rng.uniform(0.3, 1.55); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
+        if p[1] < tt.BASEZ - 0.15: return p
+    return np.array([0.0, tt.BASEZ - 1.0])
 
 
 def commanded(c, n):
@@ -40,7 +53,7 @@ def aim_act(a, x):
 class AimCtl:
     def __init__(self, aim, body, n): self.a = aim; self.b = BodyCtl(body, n)
     def __call__(self, W, own, nerve, loc, P, t):
-        self.b.cmd = aim_act(self.a, np.concatenate([nerve[:4], [1.0]])); return self.b(W, own, nerve, loc, P, t)
+        self.b.cmd = aim_act(self.a, np.concatenate([nerve[:4], self.b.cmd, [1.0]])); return self.b(W, own, nerve, loc, P, t)
 
 
 def body_episode(theta, seed, n=8, record=False):
@@ -50,8 +63,40 @@ def body_episode(theta, seed, n=8, record=False):
         ctl.cmd = cmds[min(2, t // per)]; own, nerve, loc, P = W.senses(W.target(t), 0.0); u, s = ctl(W, own, nerve, loc, P, t)
         T.step(u, s, ts.TICK); err[t] = np.abs(T.d.qpos[:n] - commanded(ctl.cmd, n)).mean(); e2 += np.mean(u ** 2)
         if record: tr.append((T.points().copy(), ctl.cmd.copy()))
-    out = dict(score=float(-err.mean() - 0.01 * e2 / nt), err=err)
+    held = np.concatenate([err[i * per + per // 2:(i + 1) * per] for i in range(3)])   # the last 1 s of each command
+    out = dict(score=float(-held.mean() - 0.01 * e2 / nt), err=err, held=held)
     if record: out['trace'] = tr
+    return out
+
+
+def body_spread(theta, n=8, ncmd=20, seed=600_000):
+    """the same command after 3 different earlier commands (and start poses): spread of the held tip (mean max pairwise distance, m)"""
+    rng = np.random.default_rng(seed); per = int(2.0 / DTT); sp = []
+    for i in range(ncmd):
+        c = rng.uniform(-1, 1, 2); tips = []
+        for h in range(3):
+            W = ts.World('reach', seed + 10 * i + h, n); T = W.T; ctl = BodyCtl(theta, n); prev = rng.uniform(-1, 1, 2)
+            for t in range(2 * per):
+                ctl.cmd = prev if t < per else c; own, nerve, loc, P = W.senses(W.target(0), 0.0); u, s = ctl(W, own, nerve, loc, P, t); T.step(u, s, ts.TICK)
+            tips.append(T.points()[-1])
+        tips = np.array(tips); sp.append(max(np.hypot(*(tips[a] - tips[b])) for a in range(3) for b in range(a + 1, 3)))
+    return float(np.mean(sp))
+
+
+def radial_test(mk, n=8, per_bin=30):
+    """tip distance at the end of 2 s for targets at fixed radii (random angle), from the tentskill reach start states"""
+    out = {}; rng = np.random.default_rng(700_000); per = int(2.0 / DTT)
+    for r in (0.4, 0.8, 1.2, 1.45):
+        D = []
+        for j in range(per_bin):
+            for _ in range(100):
+                a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
+                if p[1] < tt.BASEZ - 0.15: break
+            W = ts.World('reach', 700_000 + j, n); W.targets = [p, p, p]; T = W.T; c = mk(n); d = []
+            for t in range(per):
+                own, nerve, loc, P = W.senses(p, 0.0); u, s = c(W, own, nerve, loc, P, t); T.step(u, s, ts.TICK); d.append(np.hypot(*(T.points()[-1] - p)))
+            D.append(np.mean(d[-per // 4:]))
+        out[f'{r}m'] = dict(end_cm=float(100 * np.mean(D)), within_10cm=float((np.array(D) < 0.1).mean()))
     return out
 
 
@@ -98,15 +143,17 @@ def main():
         theta0 = ts.brain_init(np.random.default_rng(seed + 9200)); print(json.dumps(dict(skill=skill, seed=seed, gens=gens, nparams=len(theta0))), flush=True)
         theta, hist, sec = es(lambda th, sd: body_episode(th, sd)['score'], theta0, name, seed, gens)
         np.savez(f'{HERE}/runs/{name}.npz', theta=theta)
-        err = {nn: float(np.mean([body_episode(theta, 400_000 + s, nn)['err'].mean() for s in range(40)])) for nn in (8, 16)}
-        out = dict(mean_joint_error_rad_n8=err[8], mean_joint_error_rad_n16=err[16])
+        err = {nn: float(np.mean([body_episode(theta, 400_000 + s, nn)['held'].mean() for s in range(40)])) for nn in (8, 16)}
+        spread = body_spread(theta)
+        out = dict(held_joint_error_rad_n8=err[8], held_joint_error_rad_n16=err[16], tip_spread_same_command_cm=100 * spread,
+                   pass_bar=bool(err[8] < 0.15 and spread < 0.10))
     else:
         body = np.load(f'{HERE}/{E("BODY", f"runs/tbody_body_{seed}.npz")}')['theta']
         a0 = np.random.default_rng(seed + 9250).standard_normal(AN) * 0.3; print(json.dumps(dict(skill=skill, seed=seed, gens=gens, nparams=AN)), flush=True)
+        ts.sample_target = radial_target   # aiming trains on targets spread by radius
         theta, hist, sec = es(lambda a, sd: ts.episode('reach', AimCtl(a, body, 8), sd, 8)['score'], a0, name, seed, gens)
         np.savez(f'{HERE}/runs/{name}.npz', theta=theta)
-        D, R = reach_test(lambda n: AimCtl(theta, body, n)); D16, R16 = reach_test(lambda n: AimCtl(theta, body, n), n=16)
-        med = float(np.median(R)); out = dict(median_target_distance=med, n8=summary(D, R, med), n16=summary(D16, R16, med))
+        out = dict(radial_n8=radial_test(lambda n: AimCtl(theta, body, n)), radial_n16=radial_test(lambda n: AimCtl(theta, body, n), n=16))
     json.dump(dict(skill=skill, seed=seed, gens=gens, history=hist, test=out, seconds=round(sec)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f'--- {name}: ' + json.dumps(out), flush=True)
 
@@ -115,7 +162,7 @@ def single_cells():
     """near / far test of the earlier single cells (run with the matching env: EYE=0 H=12 for _musc, EYE=1 H=19 for _musc_h19_eye)"""
     out = {}
     for f in sys.argv[2:]:
-        th = np.load(f'{HERE}/{f}')['theta']; D, R = reach_test(lambda n: ts.CellCtl(th, n)); med = float(np.median(R)); out[f] = dict(median_target_distance=med, n8=summary(D, R, med))
+        th = np.load(f'{HERE}/{f}')['theta']; D, R = reach_test(lambda n: ts.CellCtl(th, n)); med = float(np.median(R)); out[f] = dict(median_target_distance=med, n8=summary(D, R, med), radial_n8=radial_test(lambda n: ts.CellCtl(th, n)))
         print(f, json.dumps(out[f]), flush=True)
     return out
 
