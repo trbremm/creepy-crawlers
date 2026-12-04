@@ -2261,3 +2261,21 @@ listen 21.6 / 10.0 / 1.6 / −0.4; orbit 16.5 / 8.3 / 5.5 / 1.7; warm 11.7 / 7.7
 **Rain in the spine world** (hand lag organ, standing, 30 worlds): correlation of one reading with the thumper's direction −1.00 / −0.27 / −0.13 / −0.08 at L = 0 / 1 / 2 / 3; averaged over 2 s −1.00 / −0.65 / −0.46 / −0.19. Listening longer pays up to about L = 2.
 
 **Queued** (after the link ablations): the ten skill brains fine-tuned in the busy world with the changing-level schedule, 60 generations, 3 seeds each, three skills at a time, the most affected first (listen, orbit, warm) → `results/skill_<skill>_<seed>_noisy.json`. The spine runs (after the hub) now train with rain.
+
+## 2026-12-04 03:05 — Link (commissure) ablations: no delay, inhibit-only (REVIEW 2026-12-03 23:45)
+
+Run: `COMM=1 CK=now|inhib SIGN=pos` crosswire.py, seek crossed and avoid uncrossed, seeds 1–3, 100 gens, POP 64, K 4 (12 runs). Tests: dot 100 worlds, legs set 1 30 worlds. Files `results/cross_<task>_<wire>_pos_<s>_comm_{now,inhib}.json`.
+
+| | no link | link, 1-step delay (first run) | link, no delay | link, inhibit-only (delay) |
+|---|---|---|---|---|
+| seek crossed, dot | 22.7 23.1 22.3 | 27.9 27.9 28.0 | 28.0 28.1 28.1 | 27.9 27.9 28.0 |
+| seek crossed, legs 1 | 18.0 19.9 18.4 | 25.0 25.1 25.1 | 25.1 25.2 25.1 | 24.7 25.1 24.9 |
+| avoid uncrossed, dot | 24.6 24.7 24.7 | 28.1 26.4 28.7 | 26.6 27.6 29.9 | 27.5 27.1 25.1 |
+| avoid uncrossed, legs 1 | 22.0 20.5 23.5 | 25.9 24.9 27.9 | 25.1 26.1 28.0 | 26.4 26.4 24.3 |
+| avoid touching (dot) | 6% 7% 6% | 3% 3% 1% | 3% 1% 2% | 1% 2% 5% |
+
+- The gain comes from the link existing, not from its delay or its sign. Seek: all three link forms give 27.9–28.1 (3/3 each). Avoid: all three are within the seed spread of each other (25.1–29.9), all above no link in 9/9.
+- So "the link has to inhibit" is not needed: an inhibit-only link does as well as a free one, and a free one does as well as an inhibit-only one. The delay is not what makes it work either.
+- Not yet checked: what sign the free link's weights actually took (whether it learned inhibition by itself). Cheap to read from the saved npz; next.
+
+Next: the noisy skill fine-tunes start now (queued job), the spine runs after the hub.
