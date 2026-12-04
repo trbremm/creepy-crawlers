@@ -43,8 +43,13 @@ HUB, SEG, HT, C, MH, HH = int(E('HUB', '0')), 4, 5, 4, 2, 8
 #   this segment' sockets are zeroed); the target is seen by the hubs (from their last segment) and the nerve. HUB=2 then keeps the
 #   hub's eye but zeroes the summary of its segments; a flat cell (HUB=0) gets only the nerve (the eye at the base).
 EYE = int(E('EYE', '0'))
-NI, NO = 6 + 2 * M + (C if HUB else 5) + 2 + 1, 2 + MUSC + 2 * M
-HI, HO = 6 + 2 + 2 * MH + 5 + 1, C + 2 * MH
+# RT=1 (owner 2026-12-04: "maybe a more sensitive and capable touch feedback?"): 6 more own senses per segment, from its contacts:
+#   ball push across the segment (signed: which side), ball push along it, where along the segment the ball touches (0 base .. 1 end),
+#   slip (ball sliding along the segment, signed), push from anything else (post, floor), ball contact (0/1). Old cells are padded
+#   with zero weights for the new sockets, so they start out behaving exactly as before.
+RT = int(E('RT', '0')); NOWN = 6 + 6 * RT
+NI, NO = NOWN + 2 * M + (C if HUB else 5) + 2 + 1, 2 + MUSC + 2 * M
+HI, HO = NOWN + 2 + 2 * MH + 5 + 1, C + 2 * MH
 L = tt.LENGTH
 DTT = TICK * 0.002
 
@@ -71,6 +76,15 @@ class Hub:
     def act(theta, X):
         i = HI * HH; W1 = theta[:i].reshape(HH, HI); b1 = theta[i:i + HH]; j = i + HH; W2 = theta[j:j + HO * HH].reshape(HO, HH); b2 = theta[j + HO * HH:]
         return np.tanh(np.tanh(X @ W1.T + b1) @ W2.T + b2)
+
+
+def pad_rt(theta):
+    """an RT=0 brain -> RT=1 sizes, zero weights from the 6 new own senses (cell, and hub if any)"""
+    ni0 = NI - 6; cn0 = ni0 * H + H + NO * H + NO; W1 = theta[:ni0 * H].reshape(H, ni0)
+    cell = np.concatenate([np.insert(W1, [6] * 6, 0.0, axis=1).ravel(), theta[ni0 * H:cn0]])
+    if not HUB: assert len(theta) == cn0; return cell
+    hi0 = HI - 6; hub = theta[cn0:]; V1 = hub[:hi0 * HH].reshape(HH, hi0)
+    return np.concatenate([cell, np.insert(V1, [6] * 6, 0.0, axis=1).ravel(), hub[hi0 * HH:]])
 
 
 def brain_init(rng): return np.concatenate([Cell.init(rng)] + ([Hub.init(rng)] if HUB else []))
@@ -118,10 +132,31 @@ class World:
         if self.ball: return self.T.d.xpos[self.bid][[0, 2]].copy()
         return self.targets[min(2, int(t * DTT // 2.0))]
 
+    def rich(self, P, a):
+        T, n = self.T, self.n; R = np.zeros((n, 6))
+        if T.d.ncon == 0: return R
+        u = np.stack([-np.sin(a), -np.cos(a)], 1); w = np.stack([np.cos(a), -np.sin(a)], 1); seg = np.hypot(*(P[1:] - P[:-1]).T)
+        c6 = np.zeros(6); vb = np.zeros(6); vs = np.zeros(6); fb = np.zeros((n, 2)); fo = np.zeros(n); pos = np.zeros(n); slip = np.zeros(n); hit = np.zeros(n)
+        bg = getattr(self, 'bg', -1)
+        for i in range(T.d.ncon):
+            c = T.d.contact[i]
+            for me, other, sg in ((c.geom1, c.geom2, -1.0), (c.geom2, c.geom1, 1.0)):
+                j = np.nonzero(T.gid == me)[0]
+                if not len(j): continue
+                k = j[0]; mujoco.mj_contactForce(T.m, T.d, i, c6); f = sg * (c.frame.reshape(3, 3).T @ c6[:3])[[0, 2]]   # force on this segment
+                if other == bg:
+                    fb[k] += [f @ u[k], f @ w[k]]; hit[k] = 1.0; pos[k] = np.clip((c.pos[[0, 2]] - P[k]) @ u[k] / seg[k], 0, 1)
+                    mujoco.mj_objectVelocity(T.m, T.d, mujoco.mjtObj.mjOBJ_BODY, self.bid, vb, 0); mujoco.mj_objectVelocity(T.m, T.d, mujoco.mjtObj.mjOBJ_BODY, T.bid[k], vs, 0)
+                    r = c.pos - T.d.xipos[T.bid[k]]; vp = vs[3:] + np.cross(vs[:3], r); slip[k] = np.tanh(((vb[3:] - vp)[[0, 2]] @ u[k]) / 0.2)
+                elif other not in T.gid: fo[k] += np.hypot(*f)
+        R[:, 0] = np.tanh(fb[:, 1] / 5); R[:, 1] = np.tanh(fb[:, 0] / 5); R[:, 2] = pos; R[:, 3] = slip; R[:, 4] = np.tanh(fo / 5); R[:, 5] = hit
+        return R
+
     def senses(self, tgt, g):
         T, n = self.T, self.n; q, v = T.d.qpos[:n], T.d.qvel[:n]; a = np.cumsum(q); P = T.points()
         touch = np.zeros(n) if T.d.ncon == 0 else np.tanh(T.touch() / 5); suck = (T.d.ctrl[T.na:T.na + n] > 0.5).astype(float)
         own = np.stack([q / tt.JMAX, np.tanh(v / 5), np.sin(a), np.cos(a), touch, suck], 1)
+        if RT: own = np.concatenate([own, self.rich(P, a)], 1)
         nerve = np.array([tgt[0] / L, (tgt[1] - tt.BASEZ) / L, (P[-1, 0] - tgt[0]) / L, (P[-1, 1] - tgt[1]) / L, g])
         d = tgt[None, :] - P[1:]; u = np.stack([-np.sin(a), -np.cos(a)], 1); w = np.stack([np.cos(a), -np.sin(a)], 1)
         loc = np.stack([(d * u).sum(1), (d * w).sum(1)], 1) / L
@@ -137,7 +172,7 @@ class CellCtl:
         n = self.n; above = np.zeros((n, M)); below = np.zeros((n, M)); above[1:] = self.down[:-1]; below[:-1] = self.up[1:]
         if HUB:
             if t % HT == 0:
-                nh = n // SEG; summ = own.reshape(nh, SEG, 6).mean(1); hloc = loc[SEG - 1::SEG]
+                nh = n // SEG; summ = own.reshape(nh, SEG, NOWN).mean(1); hloc = loc[SEG - 1::SEG]
                 if HUB == 2: summ = np.zeros_like(summ); hloc = hloc if EYE else np.zeros_like(hloc)
                 ha = np.zeros((nh, MH)); hb = np.zeros((nh, MH)); ha[1:] = self.hdown[:-1]; hb[:-1] = self.hup[1:]
                 ho = Hub.act(self.ht, np.concatenate([summ, hloc, ha, hb, np.repeat(nerve[None], nh, 0), np.ones((nh, 1))], 1))
@@ -224,11 +259,12 @@ def baselines(skills=('reach', 'grab'), out='tskill_baselines'):
 
 def main():
     skill, seed, gens, pop, K, n, tag = E('SKILL', 'reach'), int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')), int(E('N', '8')), E('TAG', '')
-    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{tag}'
+    name = f'tskill_{skill}_{seed}{"_musc" if MUSC else ""}{["", "_hub", "_hubblind"][HUB]}{f"_h{H}" if H != 12 else ""}{"_eye" if EYE else ""}{"_rt" if RT else ""}{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     sigma, lr = 0.1, 0.03; rng = np.random.default_rng(seed + 8100 + {'reach': 0, 'grab': 40, 'lift': 60, 'touch': 80, 'grabmix': 100}[skill] + (7 if tag else 0)); theta = brain_init(rng); nn = len(theta)
     if E('INIT', ''): theta = np.load(f"{HERE}/{E('INIT')}")['theta'].copy()
-    cfg = dict(eye=EYE, hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
+    if RT and len(theta) != nn: theta = pad_rt(theta)
+    cfg = dict(rt=RT, eye=EYE, hub=HUB, musc=MUSC, skill=skill, seed=seed, gens=gens, pop=pop, K=K, n=n, H=H, M=M, nparams=nn, init=E('INIT', '')); print(json.dumps(cfg), flush=True)
     mom, v, b1, b2, hist, t0 = np.zeros(nn), np.zeros(nn), 0.9, 0.999, [], time.time(); ck = f'{HERE}/runs/{name}_last.npz'; g0 = 0
     if os.path.exists(ck):
         z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
@@ -267,7 +303,7 @@ def anim(skill, runs, path, n=8, seed=400_003):
         lab, f = run[:2]; nn = run[2] if len(run) > 2 else n
         if len(run) > 3: globals()['MUSC'] = run[3]; globals()['NO'] = 2 + run[3] + 2 * M   # mix motor and muscle cells in one GIF
         if len(run) > 4:   # (..., hub 0/1/2, H): mix hub and flat cells in one GIF
-            g = globals(); g['HUB'], g['H'] = run[4], run[5]; g['NI'] = 6 + 2 * M + (C if run[4] else 5) + 2 + 1
+            g = globals(); g['HUB'], g['H'] = run[4], run[5]; g['NI'] = NOWN + 2 * M + (C if run[4] else 5) + 2 + 1
             Cell.n = g['NI'] * g['H'] + g['H'] + g['NO'] * g['H'] + g['NO']
         if f == 'passive': c = lambda W, *a, nn=nn: (np.zeros(nn), np.zeros(nn))
         elif f == 'hand': c = HandCtl(bl[f'{skill}_hand']['kp'], bl[f'{skill}_hand']['kd'], nn)

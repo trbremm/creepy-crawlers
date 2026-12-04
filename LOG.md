@@ -2293,3 +2293,21 @@ Next, not started: give the hubs something only a middle level can do: grab that
 
 Animations (`results/`): `tskill_eye_reach.gif` (hub eyes against the eye at the base, seed 3 each), `tskill_eye_lift.gif` (hub seed 2 on 8 and on 16 segments).
 Reading across the three hub entries: hubs pay off only where they hold information the segments lack (here, where the target is), and then modestly; grabbing a ball off the post fails in every brain tried (20 cells trained on grab or the mixed lesson; 1 lift in 800 grab tests), so the obstacle there is the lesson, not the wiring.
+
+## 2026-12-04 ~16:20–18:15 local (UTC+1): richer touch on grab: no change; the cells do not use it (owner: "maybe a more sensitive and capable touch feedback?")
+
+**Code:** `walk/tentskill.py` gains `RT=1`: 6 more own senses per segment from its contacts (MuJoCo contact forces turned into the segment's frame): ball push across the segment (signed, so which side; tanh(F/5)), ball push along it, where along the segment the ball touches (0 base … 1 end), slip (ball sliding along the segment relative to the contact point, signed, tanh(v/0.2)), push from anything else (post, floor), ball contact (0/1). Hubs see the mean of these too. `pad_rt()` gives an old cell zero weights for the new sockets, so it starts out identical: checked, same scores to every digit on 2 test worlds, and the same generation-0 scores as the plain-touch runs. Names `..._rt`. `walk/abl_rt.py`: test a cell on lift with the rich senses switched off.
+Runs: the combined grab lesson from the same reach cells and with the same seeds as the plain-touch runs of the hub entry (muscles, flat 579 numbers and hubs, 3 seeds each, 120 generations), so rich touch is the only difference.
+
+| | lift a stuck ball (lift alone), seeds 1 / 2 / 3 | grab from the post: touched / lifted | mixed lesson on 16 segments: lifted |
+|---|---|---|---|
+| flat, plain touch (hub entry) | 65 / 0 / 82% | 48 / 22 / 45%; 0 / 0 / 2% | 0 / 0 / 0% |
+| flat, rich touch | **100** / 0 / **100%** | 35 / 35 / 38%; 0 / 0 / 2% | 18 / 0 / 0% |
+| hubs, plain touch (hub entry) | 38 / 98 / 95% | 48 / 30 / 52%; 0 / 0 / 0% | 0 / 0 / 0% |
+| hubs, rich touch | 0 / 95 / 0% | 48 / 22 / 20%; 0 / 0 / 0% | 0 / 2 / 0% |
+- **Grab from the post: 1 of 240, the same as plain touch.** Hold and lift: 3 of 6 against 5 of 6 (flat cells cleaner, hubs worse); within the seed spread.
+- **The cells don't use the new touch.** Switching it off in the three lifting cells changes nothing (lift 100 → 100%, 100 → 100%, 95 → 98%). Lifting doesn't need it (the open-loop rule lifts 98%), and in grab nothing ever happens that the new senses could tell apart, because no cell ever gets under the ball. Rich touch only helps once a lucky cradle is followed by reward, and that never happens here.
+- GIF: the plain and rich flat cells (seed 3) on the same grab world: both press the ball from above, pixel for pixel nearly the same.
+- So after 4 brain changes (muscles, hubs, hub eyes, rich touch), grab from a post stays at about 0 (1 lift in 1,040 tests across 26 cells). The obstacle is the lesson: the reward gives no step between "touch the ball" and "lift it". Candidates: food that drifts or falls past (no post to press against; a curl at the right moment catches it), or a shaped reward for contact from below / the ball between two segments.
+
+Animation: `results/tskill_rt_grab.gif`.
