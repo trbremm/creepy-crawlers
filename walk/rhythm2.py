@@ -1,5 +1,5 @@
 """Rhythm school, part 2: does the ORIENTATION of a volume matter? (owner: "I wonder if volume orientation matter, if we need a mix (inspired
-by the inner ear)" -> "Yes", LOG 2026-12-05 06:10). Builds on rhythm.py (same school, data, gate, hook); rhythm.py itself is unchanged.
+by the inner ear)" -> "Yes", LOG 2026-12-05 05:21). Builds on rhythm.py (same school, data, gate, hook); rhythm.py itself is unchanged.
   python rhythm2.py data075             record the same busy-world ear streams with the mate chirping every 0.75 s -> runs/rhythm_data_p0.75.npz
   KIND=coch SEED=1 python rhythm2.py    train a lobe on the 0.6 s data (KIND: coch | mix)        -> runs/rhythm_<kind>_<seed>.pt
   python rhythm2.py transfer KIND SEED  "a different species": retrain ONLY the read-out on 0.75 s data, 300 steps (and, for reference, the whole
