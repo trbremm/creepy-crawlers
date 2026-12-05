@@ -161,6 +161,7 @@ EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear 
 def update(w, pos, hit, th=0.0, cdir=0.0):
     """Advance the world one step and keep the running pieces of the score. Returns True when the episode ends early."""
     s = w['skill']; w['n'] += 1; w['band'] += hit
+    pp = w.get('_pp'); w['self_v'] = 0.0 if pp is None else float((pos - pp[0]) @ np.array([np.cos(th), np.sin(th)]) / DT); w['self_w'] = 0.0 if pp is None else float(wrap(th - pp[1]) / DT); w['_pp'] = (np.array(pos, float).copy(), float(th))   # own motion (LOG 2026-12-05 10:45), read by rhythm3.py; no effect on behaviour
     if w.get('L', 0): env_step(w)
     w['touch'] = w['touch'] * (1 - DT / 0.5)
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
