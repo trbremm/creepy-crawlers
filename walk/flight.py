@@ -149,22 +149,9 @@ def show(out=f'{HERE}/results/flight_hover.gif', secs=6.0, every=80):
         ins.clear(); ins.set_facecolor(WOOD); ins.patch.set_alpha(0.95); ins.set_xlim(-2.4, 2.4); ins.set_ylim(-1.7, 2.6); ins.set_aspect('equal'); ins.set_xticks([]); ins.set_yticks([])
         for sp in ins.spines.values(): sp.set_color(SCORCH); sp.set_linewidth(1.2)
         roll, pitch, yaw = euler(Rm); pv = -pitch
-        base = np.array([0.1, 0.33]); plane = pv + np.pi / 2; amp = 0.5 * (u['phiL'] + u['phiR']) * 0.55; mid = plane - u['phi0'] * 1.2
-        for fr in np.linspace(0, 1, 9):                                                         # wings: soft burnt smudges fading along the sweep
-            ang = mid - amp / 2 + amp * fr; ctr = base + 0.75 * np.array([np.cos(ang), np.sin(ang)])
-            for sc, al in ((1.0, 0.07), (0.75, 0.09), (0.5, 0.12)):
-                ins.add_patch(Ellipse(ctr, 1.5 * sc, 0.55 * sc, angle=np.rad2deg(ang), facecolor=SCORCH, edgecolor='none', alpha=al * (0.4 + 0.6 * fr)))
-        ang = mid + amp / 2; ctr = base + 0.75 * np.array([np.cos(ang), np.sin(ang)])
-        ins.add_patch(Ellipse(ctr, 1.5, 0.5, angle=np.rad2deg(ang), facecolor='none', edgecolor=BURN, lw=0.9, alpha=0.7))   # leading wing outline
-        ins.add_patch(Ellipse((0, 0), 2.4, 0.78, angle=np.rad2deg(pv), facecolor=WOOD, edgecolor=BURN, lw=1.6))             # body outline
-        n = 140; a_, b_ = rg.random(n) * 2 * np.pi, np.sqrt(rg.random(n)); ex, ey = 1.15 * b_ * np.cos(a_), 0.36 * b_ * np.sin(a_)
-        keep = ey < -0.05 + 0.25 * rg.random(n)                                                  # stipple shading on the underside
-        R2d = np.array([[np.cos(pv), -np.sin(pv)], [np.sin(pv), np.cos(pv)]]); st = (R2d @ np.stack([ex[keep], ey[keep]])).T
-        ins.scatter(st[:, 0], st[:, 1], s=1.5, color=BURN, alpha=0.8, lw=0)
-        hx, hy = 1.3 * np.cos(pv), 1.3 * np.sin(pv) + 0.05; ins.add_patch(Ellipse((hx, hy), 0.62, 0.56, facecolor=BURN, edgecolor=BURN))   # head
-        for k in range(2): ins.scatter([hx + 0.12 + 0.1 * k], [hy + 0.08], s=6, color=WOOD, lw=0)                                   # eye glints
-        for lx in (-0.45, 0.0, 0.45):                                                            # legs as outlined tubes
-            for off in (-0.03, 0.03): ins.plot([lx + off, lx - 0.15 + off, lx - 0.32 + off], [-0.3, -0.75, -0.95], color=BURN, lw=0.8)
+        import moth_draw as MD                                                                   # the fly drawn after the owner's moth (docs/style/STYLE.md)
+        amp = 0.5 * (u['phiL'] + u['phiR']) * 0.55; mid = pv + np.pi / 2 - u['phi0'] * 1.2
+        MD.moth(ins, pv, mid, amp, np.random.default_rng(int(1000 * (pv + amp)) % 2**31))
         ins.text(-2.3, 2.5, 'close up', fontsize=8, color=BURN, va='top', family='serif', style='italic')
         ins.text(-2.3, -1.6, f"stroke L {np.rad2deg(u['phiL']):.0f}°  R {np.rad2deg(u['phiR']):.0f}°   pitch {np.rad2deg(pitch):+.0f}°", fontsize=6.5, color=BURN, family='serif')
     def draw(i):
