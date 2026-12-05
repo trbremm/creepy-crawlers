@@ -1394,3 +1394,129 @@ Scores (eaten − 2 × knocked away):
 - Publishing was refused by the safety check without the owner's explicit OK, so it is NOT published yet.
 
 **Two-arm code** (core2.js) still has no self-collision. To add before the collaboration test.
+
+## 2026-12-05 17:05: the tentacle in 3-D (owner: "Could we 2.5D this? So that the tentacle also moves in 3D?" → "Ok, and then proceed")
+
+**Model** (walk/tentacle_toy/core3.js):
+- Built from the 2-D redesigned-muscle XML. Every joint gets a second hinge at right angles (k<i>, axis x), and a second muscle pair (mF copies mR, mB copies mL).
+- Bug found while building: mB first copied mR, so both muscles pulled the same way and the arm curled upwards. Fixed.
+- Self-collision is set in the XML, so it is compiled in; the body-level bits are right.
+
+**Brain:** the same hand-written brain in 3-D: Jacobian from MuJoCo's joint axes and anchors (xaxis, xanchor), gravity comp, straighten 0.03.
+
+**Reach check** (30 targets around the arm, hold 3 s):
+- 8 segments: 27 of 30 within 10 cm (median 2.8–4.3 cm).
+- 16 segments: 16 of 30; far targets fail (median 57 cm at 1.2–1.5 m).
+
+**Feeding** (d3/feed3.mjs, 20 games, seeds 101–120; balls at depths ±0.8 m; predictions in d3/PREDICTIONS.md, all 3 held):
+
+| | eaten | knocked away | score | 2-D solid arm, same seeds |
+|---|---|---|---|---|
+| 8 segments, 3-D | 175 | 31 | 113 | 298 / 47 / 204 |
+| 16 segments, 3-D | 113 | 6 | 101 | 208 / 48 / 112 |
+
+- It catches a lot (777 on 8 segments) but only 23% of catches reach the mouth: holding is the bottleneck again.
+- Speed: 1–2 s of computer time per 60 s game.
+
+**Toy (published, public; owner OK):**
+- 3-D is the default, with a 2-D/3-D switch.
+- Angled room view: floor grid, roof outline, floor shadows, drop lines; drag to turn.
+- Checked: runs, no errors, 5 eaten in 25 s.
+
+## 2026-12-05 17:20: objects of different size and shape in the 3-D tentacle toy (owner: "Make the objects different size and shape")
+
+**Objects** (core3.js `KINDS3`): a pool of 3 of each kind, at most 3 in play, all floating.
+
+| kind | size | points |
+|---|---|---|
+| small ball | r 3 cm | 1 |
+| ball | r 5 cm | 1 |
+| big ball | r 12 cm, 0.6 kg | 3 |
+| rod | 50 cm × r 2.5 cm, lying across | 2 |
+| box | 12 cm | 2 |
+
+The mouth accepts an object whose centre comes within 0.2 m plus its radius.
+
+**Share eaten of what drifted by** (d3/shapes3.mjs, 20 games × 60 s, hand-written brain):
+
+| | small | ball | box | rod | big |
+|---|---|---|---|---|---|
+| 8 segments (164 eaten, 215 points) | 70% | 63% | 44% | 40% | 13% |
+| 16 segments (117 eaten, 149 points) | 58% | 54% | 33% | 24% | 10% |
+
+Big balls are the natural job for two arms.
+
+**Toy:** built and checked (runs, no errors). Publishing was refused by the safety check without the owner's explicit OK.
+
+## 2026-12-05 17:30: tentacle toy as a toy like the critters (owner: "Pin the simulation at the top, scroll just the settings ... 2D view by default. Use more of my hatching and stippling rendering style")
+
+**Layout:** as the critters page. The picture is pinned at the top, and only the settings and numbers below it scroll. It fits on a phone.
+
+**Default:** 2-D side view, 16 segments, solid arm. The objects of different size and shape are now in 2-D too (core.js `KINDS2`, `opts.shapes`; rods turned in the picture plane).
+- Check (shapes2.mjs, 20 games × 60 s), share eaten of what drifted by:
+
+  | | small | ball | box | rod | big |
+  |---|---|---|---|---|---|
+  | 8 segments (255 eaten, 370 points) | 81% | 69% | 53% | 55% | 26% |
+  | 16 segments (207 eaten, 308 points) | 76% | 55% | 42% | 48% | 31% |
+
+**Drawing** (walk/tentacle_toy/ink.js, following docs/style/STYLE.md), in both 2-D and 3-D:
+- pale wood with grain, darker towards the edges;
+- burnt lines with a slight wobble and darker dots at their ends;
+- the tentacle as an outlined tube, with knots at the joints, stippling on the side away from the light and a light hatch along it;
+- **muscle effort shown as hatching** on the pulling side;
+- suckers as small rings, burnt in when on;
+- objects stippled on their shadow side;
+- roof hatched, floor stippled;
+- in 3-D, floor and room edges as slightly sagging threads, and stippled shadows.
+
+Checked: runs with no errors in 2-D and 3-D, and on a phone-sized screen. Published (public).
+
+## 2026-12-05 17:45: water, with buoyancy and drag (owner: "Would buoyancy be possible to add?" → "Do it")
+
+**How it works** (core.js and core3.js `opts.water`):
+- MuJoCo's fluid option (density 1000, viscosity 0.0009) gives drag. It gave no buoyancy in a check (a 500 kg/m³ sphere sank).
+- So buoyancy is per-body gravity compensation = 1000 / object density.
+- The arm segments have the density of water, so they are neutral. The brain now cancels `qfrc_bias − qfrc_gravcomp`.
+- Drifting objects keep their sideways speed but may rise or sink.
+
+**Bug fixed on the way:** parked objects off-stage were buoyant too: floaters rose, sinkers lay on the endless floor plane, and a run hit the 2 GB limit. Parked objects are now neutral.
+
+**Results** (water/PREDICTIONS.md, 20 games, 2-D):
+
+| | 8 segments: eaten / knocked away | 16 segments: eaten / knocked away |
+|---|---|---|
+| air | 255 / 90 | 207 / 84 |
+| water, mild (920–1120 kg/m³) | 156 / 57 | 162 / 49 |
+| water, strong (600–1500 kg/m³) | 56 / 8 | 82 / 2 |
+| water, strong, no drag | 98 / 12 | 88 / 10 |
+
+- In 3-D, water (mild) eats 92 vs 164 in air.
+- Predictions: "water eats more" failed; "fewer knocked away" held; "sinkers suffer" held.
+- **The cost is the vertical drift, not the drag:** sinkers go below the tip's reach, and floaters rise to the roof next to the base.
+
+**Toy:** Air / Water switch (mild densities), faint currents and rising bubbles drawn in water. Checked in 2-D and 3-D, no errors. Published (public).
+
+## 2026-12-05 18:05–19:55: mirroring a learned skill along its eigenvector; mirror + combine; a floor arm in water (cloud; walk/tentacle_toy/mirror/, two/)
+
+Full predictions and tables: mirror/PREDICTIONS.md.
+
+**Cell.** A 196-number shared muscle cell for the 2-D 8-segment arm, redesigned muscles. Inputs: own angle and speed, the tip error in the segment's frame, place, and messages from both neighbours. Trained by evolution strategies, 600 generations, on curling to targets on the left only. Seeds 1–2 done; seed 3 stopped at generation 120 (state saved).
+
+**Eigen mirror** (the owner's idea, from the laptop session):
+- The curl direction is the top generalised eigenvector of the gradient of the bend command (aR − aL) against everything else the cell outputs. It carries 55–69% of the curl sensitivity.
+- The dial s: s = 0 removes the curl (arm straight); 0.5 curls less; 1.5 and 2 curl slightly more. A random direction at s = 0 changes nothing.
+- **s = −1 does not stretch.** It curls just as purposefully the other way: a left-right mirror, about 2 m errors.
+
+**Mirror + combine** (the original and the mirrored copy run side by side, mixed by w):
+- w = 0.5 cancels the curl (the arm straight), but it stops aiming. Far reach: better in 1 of 2 seeds.
+
+**Floor arm in water:**
+- The original cell, trained hanging in air, reaches on an arm standing on the floor in water about as well: 18–33 cm. It is better on its unpractised side (19–21 cm vs 30–54).
+- Reading: segment-frame inputs make the cell orientation-free, and water removes the gravity it fought.
+
+**Toy (published, public; owner chose "original + blend dial"):** Arms row "Two: roof + floor, learned cells, water" with a w slider for the floor arm.
+- 10-game check: the floor arm stops losses below (0 knocked away). Eaten: w = 0 50, w = 0.25 81, w = 0.5 38; the roof cell alone 68.
+- The arms touch each other a lot, sharing one vertical line. Next: imagination coordination for the cells.
+
+**MuJoCo note** (also in the knots entry): run-time collision bits that add bits need the body-level bits too.

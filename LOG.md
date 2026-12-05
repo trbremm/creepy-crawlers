@@ -4687,3 +4687,13 @@ Owner: "Yes! I was thinking of starting with long term short term memory. I hope
 - (d) **Extrapolation by change of units:** shrink the speed component into the practised range, then stretch the predicted displacement. First test on the existing extrap GRU runs.
 - (e) **Non-linear scaling by a small adapter volume** acting only on the eigen coordinates, with the lobe frozen. Prefer the least flexible warp that works (log-like; cf. the pitch result).
 - (f) **Catalog of units** (owner's wish).
+
+## 2026-12-05 19:49 (real clock): REVIEW read (tentacle 3-D, shapes, toy style, water, eigen mirror)
+
+- No open items addressed to this side.
+- The reviewer's 18:05–19:55 tentacle entry already tests owner ideas (b) and (c) from the 19:21 list, on a 196-number evolved muscle cell:
+  - **eigen mirror** (s = −1 along the curl eigenvector) gives a purposeful curl the other way;
+  - the **dial** works (s = 0 straight, 0.5 less, 1.5–2 slightly more);
+  - a random direction changes nothing.
+- So (b)/(c) here become: repeat on a walking lobe (ahead → back) and the speed school, where front/back asymmetry and gait order are the open part.
+- Mushroom-body memory runs (mb3) are still going; results to follow.
