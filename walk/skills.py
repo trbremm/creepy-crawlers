@@ -152,6 +152,8 @@ def sense(w, pos, th):
     return x
 
 
+SOUNDC = float(E('SOUNDC', '0'))   # speed of sound in m/s (LOG 2026-12-05 10:15, owner: "There should be doppler"): each chirp is heard as emitted d/c earlier
+# (retarded time), so moving toward a source shortens its rhythm at the ear (Doppler). 0 = instantaneous (all runs before this date); air = 343
 MATEP = float(E('MATEP', '0.6'))   # the mate's chirp period in s (LOG 2026-12-05 05:21: 'a different species' test in rhythm.py); default unchanged
 EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear passed on (rhythm.py)
 
@@ -163,11 +165,11 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     w['touch'] = w['touch'] * (1 - DT / 0.5)
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
-        d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % MATEP) < 0.15
+        d = w['S'] - pos; te = w['n'] * DT - (np.hypot(*d) / SOUNDC if SOUNDC else 0.0); on = ((te + w['phase']) % MATEP) < 0.15
         a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); a_mate = a.copy()
         if w.get('L', 0):
             for q, pp, ph in zip(w['chirp'], w['chirp_p'], w['chirp_ph']):
-                d2 = q - pos; on2 = ((w['n'] * DT + ph) % pp) < 0.15; a = np.maximum(a, on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))))
+                d2 = q - pos; on2 = ((w['n'] * DT - (np.hypot(*d2) / SOUNDC if SOUNDC else 0.0) + ph) % pp) < 0.15; a = np.maximum(a, on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))))
             if w['erng'].uniform() < 0.02 * w['L']: a = np.maximum(a, w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))))
         w['ear_raw'], w['ear_mate'] = a, a_mate
         if EAR_FILTER is not None: a = EAR_FILTER(w, a)   # LOG 2026-12-05 05:04: a lobe between the ears' raw loudness and the fading ear trace (rhythm.py); None = unchanged

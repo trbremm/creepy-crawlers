@@ -149,7 +149,7 @@ def test(bseed, kinds=('coch', 'mix')):
             S.EAR_FILTER = f; sc = [S.run(b, th, 'listen', w, noise=float(L))['score'] for w in range(200_000, 200_100)]; S.EAR_FILTER = None
             row[f'L{L}'] = dict(score=float(np.mean(sc)), sem=float(np.std(sc) / 10))
         out[arm] = row; print(f'brain {bseed} {arm:8s} ' + '  '.join(f"L{L}: {row[f'L{L}']['score']:5.1f}" for L in (0, 1, 2, 4)), flush=True)
-    json.dump(out, open(f'{HERE}/results/rhythm_test2_{bseed}.json', 'w'), indent=1)
+    json.dump(out, open(f'{HERE}/results/rhythm_test2_{bseed}' + (f'_c{S.SOUNDC:g}' if S.SOUNDC else '') + '.json', 'w'), indent=1)
 
 
 def data075(episodes=1500):
