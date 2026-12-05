@@ -2425,3 +2425,25 @@ No prediction was written before these runs (they were a first build, run while 
 - **Motors** are strong enough statically (99% with 1.5× margin). My simple test controller does poorly with them because pure torque has no stiffness.
 - **Not settled:** targets under 0.55 m. They can be held, but the simple controller rarely gets there (21% at best). Reaching them needs a coiling path, which is a control problem.
 - **Bug found and fixed while doing this:** `tt.xml`'s `gear` default is bound when the module is imported, so changing `tt.GEARK` later has no effect unless `gear` is passed explicitly. Earlier runs never changed it, so they are unaffected.
+
+## 2026-12-05 — More design: near targets and speed (owner chose "More design first")
+- **Correction to the entry above.** My simulation check compensated gravity for the target pose, not the current pose. That made near targets look unreachable, and I wrongly said they need a coiling path. With proper compensation (computed torque at the current pose plus joint feedback), a straight path works.
+- **Corrected, within 10 cm after 5 s, all 153 targets:**
+
+  | Design | Strength 1.5 (today) | Strength 3.0 |
+  |---|---|---|
+  | Today's muscles (set point 0.6) | 12% | 34% |
+  | Muscles, set point 1.2 | 35% | 90% |
+  | Proposed muscles, set point 2.4 | 86% | 100% |
+  | Set point 2.4, no spring | 97% | 100% |
+  | Motors | 99% | 99% |
+
+  Motors need a derivative gain of 0.1; at 0.5, the explicit feedback is unstable.
+- **Prediction check (written in the first entry):** "near targets need a coiling path". Wrong, because of the controller bug above.
+- **Speed (reference jumps in 0.2 s, strength 3.0):** median time until the tip stays within 10 cm, by distance bin:
+  - Proposed muscles: 1.4 / 1.4 / 1.9 / 2.1 s
+  - Motors: 1.3 / 1.6 / 3.0 / 3.5 s (far poses sway)
+
+  Peak joint speeds used: about 2 rad/s for muscles, about 4 rad/s for motors. The reach task gives 2 s per target, which is tight.
+- **Conclusion:** today's muscles (set point 0.6) were the body flaw. A set point of about twice the joint limit, plus double strength, makes every target reachable by a standard controller. Motors were already capable, so the earlier motor failures were the brains.
+- Files: `walk/DESIGN_tentacle.md`, `results/tentdesign.png`, `results/tentdesign_hold_*.json`.
