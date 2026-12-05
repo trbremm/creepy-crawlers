@@ -22,6 +22,10 @@ not an aerodynamics engine.
   3-D chart (`walk/results/flight_room_mockup.png`). The flier in ink; its path's faint shadows on the floor and both walls, and a drop line to the
   floor, so height, side-to-side and front-to-back can all be read from one view. Orthographic projection, light grid, paper colours as on the page.
 - Keep the motions simple at first (hover in place) even though the world is 3-D; roll, yaw and turning come with the later schools.
+- **Close-up inset** (owner, 2026-12-05): a small corner panel with a side view of a simple geometric fly (ellipse body, head, haltere, legs), mockup
+  `walk/results/flight_room_inset_mockup.png`. Wings drawn **stylised, as soft cute blurs** (owner: "just blurs or something cute"), whose spread and
+  tilt quietly show the brain's current settings (stroke width, angle of attack, stroke plane) and the body's pitch. Idealised from the settings,
+  since the physics averages over each wingbeat. Cheap: a few shapes per frame.
 - (Earlier draft: a 2-D side view first. Replaced by the owner's choice.)
 - Body: a rigid body with two wings. Wing settings per wing per beat: stroke amplitude, mean angle of attack, stroke-plane tilt, frequency.
   Steering = left/right asymmetry (as with the spinning legs).
