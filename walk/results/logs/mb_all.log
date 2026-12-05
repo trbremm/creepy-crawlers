@@ -1,0 +1,81 @@
+{"kind": "rule", "seed": 1, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 45%      0s
+step   500  right on no-feedback trials (K=4) 97%     12s
+step  1000  right on no-feedback trials (K=4) 100%     24s
+step  1500  right on no-feedback trials (K=4) 100%     42s
+step  2000  right on no-feedback trials (K=4) 100%     60s
+step  2500  right on no-feedback trials (K=4) 100%     77s
+step  3000  right on no-feedback trials (K=4) 100%     95s
+--- mb_rule_1 (59 numbers): trained_K4: acc 100%  K12: acc 97%  reversal_K4: acc 100%, acc_after_reversal 40%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 97%
+{"kind": "rule", "seed": 1, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 1}
+step     0  right on no-feedback trials (K=4) 45%      0s
+step   500  right on no-feedback trials (K=4) 97%     10s
+step  1000  right on no-feedback trials (K=4) 100%     23s
+step  1500  right on no-feedback trials (K=4) 100%     50s
+step  2000  right on no-feedback trials (K=4) 100%     77s
+step  2500  right on no-feedback trials (K=4) 100%    103s
+step  3000  right on no-feedback trials (K=4) 100%    129s
+--- mb_rule_rev_1 (59 numbers): trained_K4: acc 100%  K12: acc 99%  reversal_K4: acc 100%, acc_after_reversal 100%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 99%
+{"kind": "gru", "seed": 1, "steps": 3000, "nparams": 16769, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 50%      0s
+step   500  right on no-feedback trials (K=4) 74%      4s
+step  1000  right on no-feedback trials (K=4) 83%      8s
+step  1500  right on no-feedback trials (K=4) 88%     13s
+step  2000  right on no-feedback trials (K=4) 90%     18s
+step  2500  right on no-feedback trials (K=4) 92%     23s
+step  3000  right on no-feedback trials (K=4) 93%     27s
+--- mb_gru_1 (16769 numbers): trained_K4: acc 93%  K12: acc 70%  reversal_K4: acc 93%, acc_after_reversal 22%  long_gap_20: acc 88%  no_feedback_leak_check: acc 50%
+{"kind": "rule", "seed": 2, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 39%      0s
+step   500  right on no-feedback trials (K=4) 100%     10s
+step  1000  right on no-feedback trials (K=4) 100%     22s
+step  1500  right on no-feedback trials (K=4) 100%     39s
+step  2000  right on no-feedback trials (K=4) 100%     57s
+step  2500  right on no-feedback trials (K=4) 100%     77s
+step  3000  right on no-feedback trials (K=4) 100%     97s
+--- mb_rule_2 (59 numbers): trained_K4: acc 100%  K12: acc 97%  reversal_K4: acc 100%, acc_after_reversal 45%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 98%
+{"kind": "rule", "seed": 2, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 1}
+step     0  right on no-feedback trials (K=4) 39%      0s
+step   500  right on no-feedback trials (K=4) 100%     12s
+step  1000  right on no-feedback trials (K=4) 100%     29s
+step  1500  right on no-feedback trials (K=4) 100%     63s
+step  2000  right on no-feedback trials (K=4) 100%    102s
+step  2500  right on no-feedback trials (K=4) 100%    142s
+step  3000  right on no-feedback trials (K=4) 100%    180s
+--- mb_rule_rev_2 (59 numbers): trained_K4: acc 100%  K12: acc 99%  reversal_K4: acc 100%, acc_after_reversal 100%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 98%
+{"kind": "gru", "seed": 2, "steps": 3000, "nparams": 16769, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 50%      0s
+step   500  right on no-feedback trials (K=4) 73%      6s
+step  1000  right on no-feedback trials (K=4) 84%     12s
+step  1500  right on no-feedback trials (K=4) 91%     18s
+step  2000  right on no-feedback trials (K=4) 92%     24s
+step  2500  right on no-feedback trials (K=4) 93%     31s
+step  3000  right on no-feedback trials (K=4) 94%     37s
+--- mb_gru_2 (16769 numbers): trained_K4: acc 95%  K12: acc 71%  reversal_K4: acc 95%, acc_after_reversal 30%  long_gap_20: acc 85%  no_feedback_leak_check: acc 50%
+{"kind": "rule", "seed": 3, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 34%      0s
+step   500  right on no-feedback trials (K=4) 93%     16s
+step  1000  right on no-feedback trials (K=4) 100%     35s
+step  1500  right on no-feedback trials (K=4) 100%     65s
+step  2000  right on no-feedback trials (K=4) 100%     94s
+step  2500  right on no-feedback trials (K=4) 100%    123s
+step  3000  right on no-feedback trials (K=4) 100%    151s
+--- mb_rule_3 (59 numbers): trained_K4: acc 100%  K12: acc 96%  reversal_K4: acc 100%, acc_after_reversal 45%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 97%
+{"kind": "rule", "seed": 3, "steps": 3000, "nparams": 59, "device": "cuda", "rev": 1}
+step     0  right on no-feedback trials (K=4) 34%      0s
+step   500  right on no-feedback trials (K=4) 93%     16s
+step  1000  right on no-feedback trials (K=4) 100%     36s
+step  1500  right on no-feedback trials (K=4) 100%     72s
+step  2000  right on no-feedback trials (K=4) 100%    109s
+step  2500  right on no-feedback trials (K=4) 100%    146s
+step  3000  right on no-feedback trials (K=4) 100%    182s
+--- mb_rule_rev_3 (59 numbers): trained_K4: acc 100%  K12: acc 99%  reversal_K4: acc 100%, acc_after_reversal 100%  long_gap_20: acc 100%  no_feedback_leak_check: acc 50%  kenyon_400: acc 100%  kenyon_400_K12: acc 99%
+{"kind": "gru", "seed": 3, "steps": 3000, "nparams": 16769, "device": "cuda", "rev": 0}
+step     0  right on no-feedback trials (K=4) 50%      0s
+step   500  right on no-feedback trials (K=4) 74%      6s
+step  1000  right on no-feedback trials (K=4) 85%     12s
+step  1500  right on no-feedback trials (K=4) 91%     18s
+step  2000  right on no-feedback trials (K=4) 93%     24s
+step  2500  right on no-feedback trials (K=4) 94%     30s
+step  3000  right on no-feedback trials (K=4) 94%     37s
+--- mb_gru_3 (16769 numbers): trained_K4: acc 94%  K12: acc 70%  reversal_K4: acc 94%, acc_after_reversal 30%  long_gap_20: acc 85%  no_feedback_leak_check: acc 50%

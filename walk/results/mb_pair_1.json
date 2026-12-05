@@ -1,0 +1,82 @@
+{
+ "config": {
+  "kind": "pair",
+  "seed": 1,
+  "steps": 3000,
+  "nparams": 59,
+  "rev": 0
+ },
+ "history": [
+  {
+   "step": 0,
+   "acc": 0.16850000619888306,
+   "acc_after_reversal": 0.49400001764297485
+  },
+  {
+   "step": 500,
+   "acc": 1.0,
+   "acc_after_reversal": 0.3772500157356262
+  },
+  {
+   "step": 1000,
+   "acc": 0.999750018119812,
+   "acc_after_reversal": 0.4462500214576721
+  },
+  {
+   "step": 1500,
+   "acc": 1.0,
+   "acc_after_reversal": 0.39000001549720764
+  },
+  {
+   "step": 2000,
+   "acc": 1.0,
+   "acc_after_reversal": 0.3252500295639038
+  },
+  {
+   "step": 2500,
+   "acc": 0.999750018119812,
+   "acc_after_reversal": 0.46000000834465027
+  },
+  {
+   "step": 3000,
+   "acc": 1.0,
+   "acc_after_reversal": 0.4270000159740448
+  }
+ ],
+ "test": {
+  "trained_K4": {
+   "acc": 1.0
+  },
+  "K12": {
+   "acc": 0.9570624828338623
+  },
+  "reversal_K4": {
+   "acc": 1.0,
+   "acc_after_reversal": 0.4243750274181366
+  },
+  "reversal_K12": {
+   "acc": 0.9570624828338623,
+   "acc_after_reversal": 0.1823333352804184
+  },
+  "long_gap_20": {
+   "acc": 0.9999375343322754
+  },
+  "no_feedback_leak_check": {
+   "acc": 0.5
+  },
+  "kenyon_400_K12": {
+   "acc": 0.9704999923706055
+  }
+ },
+ "compartments": {
+  "dopamine_gates": [
+   1.0,
+   -1.0
+  ],
+  "readout": [
+   1.0,
+   -1.0
+  ]
+ },
+ "seconds": 149
+}

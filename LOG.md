@@ -4531,3 +4531,111 @@ Exams: as mbschool, plus reversal at K = 12 (never trained).
 8. With practice (REV=1), pair_rev and hour_rev after a reversal ≥ 90% at K = 4 in 3/3.
 9. Untrained combination (reversal at K = 12): pair_rev ≥ rule_rev (single output) in ≥ 2/3. rule_rev's K = 12 reversal will be measured from its saved runs.
 10. hour (3,000 steps) K12 ≥ 90% in ≥ 2/3. In hour_rev, the dopamine gates split into both signs (some compartments hear reward, others punishment) in 3/3.
+
+## 2026-12-05 18:04 (real clock): eigen-decomposition and a live-learning stream for the mushroom-body schools: predictions (before running)
+
+Owner: "The eigen decomposition could be useful here" and "I think they [compartments] will be good for live learning".
+
+**`walk/mb_eigen.py`** (analysis only, no training):
+- **Memory map.** When dopamine arrives, w → step(w). The eigenvalues of its Jacobian on the trained odour's synapses mean: 1 = kept and added to, 0 = overwritten, < 0 = flipped.
+  - Measured at learning a new odour (t = 1) and at the first reversal trial; 100 episodes; plus the size of the push along the dopamine sign.
+  - Speed fix: the Jacobian now covers only the active synapses, vectorised. The first version (full 1,600 × 1,600 for the hourglass) was stopped and left no files.
+- **Waist spectrum** (pair, hour): eigenvalues of the covariance of compartment outputs on test trials; participation ratio (how many directions are used).
+- **Peeks before these predictions**, on 2 seeds of rule and rule_rev with 30 episodes:
+  - rule and rule_rev both keep the old memory: smallest eigenvalue at reversal 0.86–0.97;
+  - they reverse by a push slightly larger than the old weight (rule +0.90 vs old −0.74; rule_rev +1.21–1.34 vs −0.96–0.99);
+  - hour_rev seed 1, 5 episodes: median eigenvalue 0.71 at reversal, smallest −0.24.
+
+**`walk/mb_live.py`** (no retraining; the episode-trained models run on one long stream, nothing resets):
+- 500 streams × 600 encounters, a pool of 8 odours.
+- At each encounter the odour's meaning flips unannounced with p = 0.02, and the odour is replaced by a fresh one with p = 0.005.
+- Tasted (dopamine) with p = 0.3, after the answer.
+- Scores:
+  - right on encounters whose current meaning has been tasted;
+  - "stale": after a flip, before any new taste;
+  - recovery: the 1st / 2nd / 3rd encounter after the new taste;
+  - right in the last 200 encounters.
+
+**Predictions:**
+- E1. The compartment models reverse differently from the single output. The smallest memory eigenvalue at reversal is ≤ 0.5 for pair_rev and hour_rev in ≥ 2/3 (they depress or erase), vs ≥ 0.8 for rule_rev in 3/3 (it outshouts).
+- E2. The hourglass waist collapses to about two directions (participation ratio ≤ 2.5) in ≥ 2/3, with gates of both signs.
+- L1. Reversal-trained models (rule_rev, pair_rev, hour_rev): recovery on the 1st encounter after a new taste ≥ 90% in 3/3. Models without reversal practice, and the hand rule: ≤ 60%.
+- L2. Owner's hypothesis: pair_rev and hour_rev beat rule_rev on overall "right" by ≥ 2 points in ≥ 2/3 seed pairs. (I'm unsure; all three are near ceiling in episodes.)
+- L3. No build-up over the stream: reversal-trained rules within 3 points between "right" and "right in the last 200".
+- L4. GRU overall right ≤ 70% (it trained on 12–36-trial episodes; this stream has 600 encounters).
+
+## 2026-12-05 18:10 (real clock): mushroom-body schools: results (episodes, compartments, eigen, live stream)
+
+**Runs** (3,000 steps, 3 seeds each, GPU):
+- `KIND=rule|gru [REV=1] python mbschool.py` and `KIND=pair|hour [REV=0|1] python mb2.py`;
+- `python mbschool.py hand`, then `mb_eigen.py`, `mb_live.py`, `mb_inspect.py`, `mb_fig.py`.
+
+Logs: `walk/results/logs/mb_all.log`, `mb2_all.log`, `mb_hand.log`, `mb_eigen.log`, `mb_live.log`.
+Results: `walk/results/mb_*.json`, `mb_eigen.json`, `mb_live.json`, `mb_rules.json` / `.png`, `mb_rule_reversal_K12.txt`, `mb_live_tradeoff.png`.
+
+**Episodes** (2,000 test episodes; ranges over 3 seeds):
+
+| model (numbers) | K4 | K12 | after a reversal K4 | after a reversal K12 | 400 Kenyon cells K12 | gap 20 | leak |
+|---|---|---|---|---|---|---|---|
+| hand rule | 100% | 96% | 50% | – | 96% | 100% | 50% |
+| no plasticity | 50% | 50% | 50% | – | 50% | 50% | 50% |
+| rule (59) | 100% | 96–97% | 40–45% | 19–30% | 97–98% | 100% | 50% |
+| rule_rev (59) | 100% | 99% | **100%** | **98.6–98.8%** | 98–99% | 100% | 50% |
+| pair (59) | 100% | 96–98% | 41–47% | 17–21% | 97% | 100% | 50% |
+| pair_rev (59) | 100% | 96–99% | **100%** | **96.5–99.2%** | 88–100% | 100% | 50% |
+| hour (75) | 100% | 96–99% | 33–57% | 22–34% | 96–99% | 100% | 50% |
+| hour_rev (75) | 100% | 97–99% | **100%** | **96.0–98.7%** | 94–99% | 100% | 50% |
+| gru (16,769) | 93–95% | 70–71% | 22–30% | – | – | 85–88% | 50% |
+
+**Predictions, episodes:**
+1. rule K4 ≥ 98% and K12 ≥ 90% (3/3); 400 Kenyon cells K12 ≥ 90%: **held**.
+2. rule after a reversal ≤ 60%: **held** (40–45%).
+3. rule_rev ≥ 90% after a reversal, K4/K12 within 3 points: **held**.
+4. GRU below rule by ≥ 10 points at K4: **failed** (5–7 points). At K12 by ≥ 15: **held** (26–27).
+5. Leak check 50%: **held** for all.
+6. Rule shape (`mb_inspect`): both rules are "add" (slope about 0.85–1.0, active synapse +0.76–0.78 for rule, +1.07–1.20 for rule_rev). Also, silent synapses move slightly the *opposite* way (−0.09 to −0.18): a mild contrast that wasn't designed in. The "overwrite" half of prediction 6 **failed**: rule_rev does not overwrite at the taste (see the forgetting result below).
+7. Untrained reversal ≤ 60% for pair / hour: **held** 6/6 (33–57%).
+8. Practised ≥ 90%: **held** 6/6 (100%).
+9. pair_rev ≥ rule_rev on reversal at K12 in ≥ 2/3: **failed** (pair_rev 99.2 / 96.5 / 99.0 vs rule_rev 98.8 / 98.6 / 98.7 → 2/3 as stated, but differences ≤ 2 points on 2,000 episodes; I call it a tie).
+10. hour K12 ≥ 90%: **held** (96–99%). Gates of both signs in hour_rev: **held** 3/3.
+
+**Eigen-decomposition** (`mb_eigen.py`, 100 episodes per model):
+- E1 **held**: the smallest memory eigenvalue at reversal.
+  - pair_rev −0.23 / −0.16 / +0.39; hour_rev −0.23 / +0.79 / +0.04; rule_rev +0.86 / +0.89 / +0.96.
+  - Compartment models have one direction (the odour's whole pattern, through the output-dependent term of the rule) where the old memory is erased or flipped. The single output never does; it outshouts (push 1.12–1.34 vs old 0.88–0.98).
+  - Caveat: some non-practised compartment models also have it (pair_3 +0.18, hour_1 +0.04, hour_3 −0.30), so the compartments *allow* it; practice doesn't create it.
+- E2 **held**: the hourglass waist collapses to 1–2 directions, participation ratio 1.11–1.91 in 6/6; gates of both signs in 6/6. The 8-compartment hourglass reinvents roughly one push-pull channel.
+- **Surprise, and what the eigen view missed: the main mechanism is forgetting between tastes.**
+  - The learned decay (applied at every encounter): 1.0–1.4% per encounter without reversal practice vs **6.7–13.5% with it**, in all 9 practised models. That is ~10× faster forgetting.
+  - At the taste itself the slope stays near 1, so the Jacobian *at the dopamine step* missed it.
+  - Lesson: measure the map over the whole time between lessons, not only at the lesson.
+
+**Live stream** (`mb_live.py`: 500 streams × 600 encounters, nothing resets; flips 2%, new odours 0.5%, tasting 30%):
+
+| model | right | right, last 200 | stale (after a flip, before a new taste) | recovery: 1st / 2nd / 3rd encounter after a new taste |
+|---|---|---|---|---|
+| hand | 80% | 73% | 21% | 57 / 59 / 60% |
+| rule | 64–87% | 54–85% | 15–38% | 59–63% / … |
+| pair | 67–74% | 56–66% | 26–33% | 57–59% / … |
+| hour | 73–90% | 64–88% | 11–27% | 59–61% / … |
+| rule_rev | 81–83% | 81–82% | 28–30% | 94 / 88–89 / 85–86% |
+| pair_rev | 78–85% | 78–84% | 26–32% | 94–96 / 86–91 / 82–88% |
+| hour_rev | 75–81% | 74–80% | 30–36% | 92–95 / 83–89 / 78–85% |
+| gru | 65–68% | 64–68% | 36–40% | 60–65% |
+
+**Predictions, eigen and live:**
+- L1: reversal-trained recovery on the 1st encounter ≥ 90%: **held** 9/9 (92–96%). Non-practised ≤ 60%: **mostly** (hand 57, pair 57–59, hour 59–61, rule 59–63%; 3 of 9 models over by 1–3 points).
+- L2 (owner's hypothesis, compartments better live): **failed**. pair_rev beat rule_rev by ≥ 2 points in 1/3 seed pairs, hour_rev in 0/3.
+- L3: no build-up for the practised rules: **held** (within 1 point). Non-practised rules do build up and degrade (e.g. rule_1 68 → 58%, pair_1 67 → 56%).
+- L4: GRU ≤ 70%: **held** (65–68%).
+
+**Reading:**
+- The live stream is a stability–flexibility trade-off set mostly by one number, the forgetting rate (`results/mb_live_tradeoff.png`).
+  - Slow forgetters keep memories well when nothing flips (hour_1 90% overall, rule_2 87%), but can't recover after a flip (~60%) and clog up over time.
+  - Fast forgetters recover at once (94%), but lose memories between tastes (94 → 85% within three encounters).
+- Shape (one output, hemispheres, hourglass) matters little, because the decay is **shared** by all compartments: every compartment must forget at the same speed.
+- The fly has fast-forgetting and slow-forgetting lobes side by side (short- and long-term memory compartments). That's the obvious next variant: **a per-compartment forgetting rate**, so the hourglass can keep a fast and a slow memory and read out both.
+
+**Proposed next (not started):**
+- (a) Hourglass with per-compartment forgetting, trained on live streams. Prediction to write before running: it beats every shared-decay model on live "right" while keeping recovery ≥ 90%.
+- (b) Owner's idea for later: evolve the rule and the shape with a genetic algorithm / ES on whole lives (fitness = food or right answers over a long stream). Genes: rule (59–75 numbers), number of compartments, gates, per-compartment forgetting. No backprop through long lives.
