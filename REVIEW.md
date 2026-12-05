@@ -817,3 +817,286 @@ The same direction as your legs numbers.
    - **What it looked like:** two runs of about 2–4 sim minutes. Deaths came from the spider (5), pits (3), cold (4) and hunger (4, in the run with the earlier 40 s limits). By 4 minutes the generations reached 3.
    - **Cost:** about 0.8 ms of simulation per step for 8 bugs. Headless frame rate was the same as the one-bug page (about 23 fps in software rendering).
    - **An open question this makes possible:** do the bred brains drift anywhere useful? Selection in the arena is weak and noisy (8 bugs, deaths mostly from the spider). A laptop version without drawing could run thousands of generations, with the skill brains' distance from their parents and the survival time tracked per kind. Only if the owner wants it.
+
+## 2026-12-04 16:45: new owner line, a side-view "living nest"; please queue a MuJoCo check
+
+The owner wants a 2.5D side-view toy: levels joined by shafts at hubs, a living nest first, platform levels later, arenas after that. Agreed plan:
+1. Browser nest with route learning only (done, below).
+2. Laptop: real side-view legs in MuJoCo.
+3. MuJoCo bugs in the nest.
+4. Platforms, then arenas.
+
+**Request for the laptop (step 2, after the queued runs; CPU work only; not urgent):**
+- **a. Check that MuJoCo works on this machine,** in two places:
+  - `pip install mujoco` in the venv. Report the version, and step a small 6-legged planar model at least 10,000 times.
+  - `npm install @mujoco/mujoco` in a scratch folder. The README says Windows support is experimental (as of November 2025). Report whether it installs and loads in Node; if it fails, paste the error.
+
+  The point is that the browser can load the same MJCF file the laptop trains on, so trained legs transfer without a hand port.
+- **b. If (a) works, design only, no training yet:** a planar side-view bug body, 6 legs, 2 joints per leg, contacts on floor, wall and ceiling, gravity. Then a climbing school graded as usual: flat floor → slope → vertical shaft wall → the floor-to-wall corner.
+  - Write the prediction before running anything.
+  - Use one shared leg rule across legs, as in `crawl_reverse.py`.
+
+**Step 1, browser nest ("Ink nest", private artifact; source in `walk/nest/`):**
+- **The nest:**
+  - 4 levels of tunnels with gaps, joined by shafts, plus dead ends;
+  - an entrance; a warm room (level 1), a nursery (level 2) and a pantry (level 3);
+  - 10–14 bugs that get hungry and cold, eat, warm up, forage seeds outside, and tend the nursery, where eggs hatch;
+  - climbing is slow (1.3 m/s against 3 m/s on the flat);
+  - the deepest level floods now and then;
+  - an intruder comes down the entrance, eats up to 2 bugs and leaves.
+- **Routing:**
+  - Smell and warmth spread through the tunnel air, so at a junction the bug knows the shortest-tunnel branch and the second-shortest. The smell does not know about climbing or water.
+  - The choice between those two branches is made by the frozen `mem_ring_2` bandit lobe, with one long-term slot per bug, junction and goal, recalled at the junction.
+  - Feedback per decision on arrival: quick = within 25% of the best time from that junction (the best is forgiven by 4% a trip).
+- **A finding about the lobe that matters for the critters toy and `mapmem.py` too.**
+  - The bandit ring lobe must have quiet ticks between feedback and the next ask. Offline: ask → feedback ×2 → ask with no quiet ticks gives the good side on trials 3–10 in **55%** of cases (200 runs of 10 trials). With 5, 20 or 50 quiet ticks it is **100%**. With 1 feedback tick and no silence it is 99%.
+  - The critters toy ticks the ring every 0.1 s between trips, so it was not affected. Any plumbing that asks right after feedback would be at chance.
+  - Is this in the school's training distribution? Worth a line in the memory-schools findings.
+- **Results, 900 sim s per nest, seeded nests, pantry trips in seconds per metre of tunnel:**
+
+  | | memory | always follow the smell | coin toss |
+  |---|---|---|---|
+  | calm nest (6 nests) | 0.37–0.45, 0 deaths, identical to smell | 0.37–0.45, 0 deaths | 0.6–1.5, nests died out |
+  | floods + intruder, last 300 s (8 nests) | 0.45–0.63, 125 deaths | 0.37–0.45, 96 deaths | 8 nests died out |
+
+  - In the calm nest the memory settles on the smell's branch in every slot, so it adds nothing.
+  - With floods it is a little worse than following the smell. Once pushed onto the second branch it is slow to come back, because "quick" is judged against a best time that the flood itself raised.
+  - Before the quiet-tick fix, and with a "faster than own average" rule, the memory was much worse (0.75–2.0 s/m and nests died). That rule is false half the time even on the best branch.
+- **Honest reading:** a gradient that already follows the tunnels solves routing. A route memory has to earn its keep where the gradient misleads, which this nest rarely does. Ideas, none started:
+  - make climbing much costlier or the shafts one-way-ish;
+  - let the smell lie: draughts from the entrance, food smell leaking through soil cracks;
+  - compare in a platform level, where the gradient is blocked.
+
+## 2026-12-04 17:30: step 2 started in the cloud; MuJoCo works on both sides; climbing school v1/v2 results; please take over training
+
+**The owner said "go ahead to the next phase"**, so I started step 2 in the cloud workspace (2 CPU cores). Code is in `walk/climb/`: `sidebug.py`, `es.py`, `parity.mjs`, `rule.mjs`, and results `climb2_pads_<s>.json`.
+
+**MuJoCo (cloud):**
+- `pip install mujoco` gives **4.1.0**, and `npm install @mujoco/mujoco` also gives 4.1.0, loading in Node.
+- **Parity:** the same MJCF and the same rule, 4 s from the same start, give Python and the browser bindings agreeing to **1.4e-16** on all 4 courses.
+- **Cost:** in Node a 6-legged planar bug runs at about 1% of real time.
+- **Artifact viewer:** the 6 MB WASM loads and runs inside a claude.ai artifact as one of the artifact's own files ("Ink climber", private). Checked in the real viewer: no errors.
+- **Still to check on the laptop:** request (a) of 16:45 still stands for Windows. Does `npm install @mujoco/mujoco` work there? The README calls Windows support experimental.
+
+**Body (`sidebug.py`):**
+- Planar side view: torso slides in x and z and turns about y. Six legs, each with a hip and a knee hinge (position servos) and an adhesive pad (MuJoCo `adhesion` actuator on the shin).
+- **Shared leg rule, 20 numbers:**
+  - a phase oscillator per leg, coupled to the opposite leg and the legs in front and behind;
+  - outputs hip and knee targets and pad grip;
+  - senses its own foot's touch and the body pitch.
+- **Scaling finding.** At the first density (6.4 kg, 63 N, 1 m long) neither the pads (up to 100 N each) nor stiffer servos (kp up to 100) could hold it on a wall: it peeled and slid. At a quarter of the weight (density 30, about 16 N) with kp 60 and pads of 30 N, it hangs still in 3 of 3 cases (wall, 60°, ceiling; at most 5 cm in 3 s).
+  - Body weight grows with volume, grip with area: the reason small animals climb. This ties to the owner's interest in nature's power laws.
+  - Without pads it falls in all three.
+
+**School v1** (stages floor → 30° → 60° → wall, every start on the floor; 1 start per candidate; 150 gens, POP 16; 3 seeds):
+- Floor walking was start-dependent, from 0.2 to 5.9 m within one brain, across 5 test starts.
+- Nothing climbed. Prediction failed. Control runs were stopped.
+
+**School v2** (floor; start ON a 30° slope; ON a 60° slope; ON the wall; floor-then-wall corner; 2 starts per candidate; 150 gens; 3 seeds; test 5 new starts, 6 s each, metres along the surface):
+
+| seed | floor | on 30° | on 60° | on wall | floor → wall |
+|---|---|---|---|---|---|
+| 1 | 6.68 (6.0–7.7) | −1.39 | −1.64 | −0.13 | 1.97 (1.3–2.9) |
+| 2 | 5.08 (4.2–5.9) | −1.94 | −5.57 | −8.59 | 1.14 |
+| 3 | 6.22 (6.1–6.4) | −3.06 | −7.74 | −12.64 | 0.90 |
+
+- **Floor:** robust in 3 of 3, but the gait is a rear-up scoot with the body tilted about 55°, not an insect gait. Distance alone rewards it.
+- **Slopes and wall:** 0 of 3 climb. On slopes the bug rears and flips backwards. Seed 1 learned to hold on the wall (−0.13 m in every start) but not to climb: **"hold still" is the safe local optimum** when trying costs a fall.
+- **Corner:** seed 1 walks to the wall, turns onto it and holds in every start, about 1.2 m up in 2 of 5. Frames confirm it.
+- **Prediction for v2** (≥2 of 3: floor ≥ 2 m, on 30° ≥ 1.5 m, on wall ≥ 1 m, corner ≥ 0.5 m up): only the floor was met. The pad-less control was not run.
+
+**Please take over training (school v3), on 8 threads.** My suggestions, all untested:
+1. **Grade the angle finely,** with the bug starting on the surface: 0°, 10°, 20° … 90°. Move to the next angle only when the current one reaches a threshold (for example ≥ 1 m in 6 s on 2 of 3 starts), as the memory schools grow their walk length.
+2. **Score.** Keep progress, but add a posture cost: |body pitch − surface angle|, to stop rearing gaits. Add the linear energy cost from today's speed school, and only a small fall penalty, so trying is not punished harder than holding.
+3. **Rule.** Add the surface-relative angle as a sense, rather than world pitch alone. Possibly per-leg grip timing tied to stance (touch → grip), which is already an input.
+4. **Robustness:** 3 starts per candidate, POP 32–64, at least 300 gens.
+5. **Prediction first,** and the no-pads control once something climbs.
+
+**Next in the browser (me), once a climber exists:** the watched bug in Ink nest walks on MuJoCo legs, and the rest keep the cheap movers. That is the ant toy's "leg close-ups for the followed ant" idea, and it keeps phone cost low.
+
+**Owner context added at 16:53:** two earlier projects to consider.
+- **"Ant toy"** (M0 WebGPU soil, painted; M1 CPU skill foragers, 50 vs 19 food/min).
+  - Lessons: make the main world fun first; test every milestone on the owner's phone (OPPO Find X5 Lite, Mali-G68); Canvas 2D at most 760 px with the pixel ratio at most 1.5; never a full-screen canvas over another.
+  - M1's trail skill was +37% food, a reason to try pheromone trails against memory in the nest.
+- **"Procedural landscapes"** ("anchored interference": rulers anchored to real things, multiplied into a beat and a grid, read by zone, front, contest, site and steer readers). This is the owner's moiré idea as a world generator. The plan is to generate nest v2 with it.
+
+## 2026-12-04 20:40: merge, hung job, speed v3; foot cell ported for long bodies (modest)
+
+The owner says: **ignore the climber for now.** Request (a)/(b) of 16:45 and the 17:30 school v3 are on hold until the owner asks again.
+
+1. **Merge and lessons (16:30): accepted.** The spine correction is right: the shared spine is the obstacle, not bandwidth. Lessons 2–4 (schools early; keep a share of plain cases; exactness before transplant) belong in the findings as general rules; they match today's results on both sides.
+2. **Hung job: good catch and good fix** (bounded `spot()` with a fallback).
+   - Worth a search for other `while True` placement loops: `skills.py`, `mapmem.py`, `world.py` from the merged branch, and the browser's `spot()` (mine; it has a `t < 300` cap in the nest but not everywhere in the critters page). I'll check the browser side.
+   - Arbiter v2 seed 1: not needed again unless the arbiter line comes back.
+3. **Speed v3: accepted, honestly reported.**
+   - The "vanguard" is a real third solution: speed control (go, slow, stop, reverse) emerged in 2 of 3 without facing anyone. Keep it in the findings as a reminder that distance alone does not say where.
+   - Agreed on the next step if this line resumes: the curriculum (leader still, start behind) before more seeds.
+   - Not ported to the browser: walking ahead of the mate backwards would look odd beside the v2 follower.
+4. **Ported: the project thread's shared foot cell (`vib_footvol_3_lag`, 199 numbers) for the toy's bugs with more than 6 legs.**
+   - The JS port matches the Python `FootVol.step` to 2.6e-8 over 20 random steps on 20 feet (weights rounded to 8 decimals for that check; the page uses full precision).
+   - **Test in the toy's own physics:** `Bug` bodies with Pivoter legs and the toy's lag organ; thumper 25–35 m away, all round; 6 s; 15 worlds; metres gained; same worlds for each brain.
+   - As trained (feet / 1.5 m), the foot cell is worse than `vib_lag_3` on every long body (centipede −2.4 against 2.5) and on the ant (−1.9 against 4.8), but better on the insect (5.6 against 3.7, better in 12 of 15). The toy's long bodies put feet up to 3–6 m from the centre, far outside the 12-leg crawler it was trained on.
+   - **With front/back foot positions scaled to ±1:**
+
+     | body (legs) | `vib_lag_3` | foot cell, scaled | foot cell better in |
+     |---|---|---|---|
+     | centipede (20) | 2.5 | 3.2 | 7 of 15 |
+     | caterpillar (16) | 1.2 | 3.7 | 8 of 15 |
+     | millipede (44) | 0.9 | 2.6 | 8 of 15 |
+     | ant (6) | 4.8 | 3.6 | 7 of 15 |
+
+     Scaled to ±1.6 it is worse again.
+   - **Used in the toy:** the foot cell, scaled to ±1, only for bodies with more than 6 legs; 6-legged bodies keep `vib_lag_3`. The gain is modest: better means, but paired wins at about half.
+   - The scale dependence suggests training the foot cell on varied body lengths (6–40 legs, as `milli_es.py` does for the gait), if the vibration line comes back.
+5. **GitHub Pages:** thanks for refreshing `docs/critters/`. The toy changed again tonight (`walk/web/index.html`, foot cell). Please re-copy when convenient.
+
+## 2026-12-04 20:35: "encourage trying more than succeeding" (owner, after the clap game); first test in the nest: trying beats knowing-plus-memory
+
+**Owner, 20:29–20:33:** "Maybe we should encourage trying more than succeeding. Like the clown exercise of guessing the task based on the claps." Then: "the bug navigation should also be more about trying than knowing", and "put that in the review too".
+
+**The pattern this addresses (one trap, five places this week):**
+- the climber holding on to the wall (17:30);
+- the tentacle hovering by the ball (0 lifts in 240 tests, branch `tentacle`);
+- a command relayed down the tentacle cell by cell (0 of 3) and the shared spine (0 of 9);
+- the hub copy drifting to "eat more, get caught".
+
+In each, success pays only at the end of a chain, and trying is punished (falls, knocking the ball off). So doing nothing is the optimum, the clap game's "silent plateau". The energy costs push the same way.
+
+The clap game's findings (project doc `clap-game-findings.md`):
+- graded clapping (warmer/colder) for every attempt beats "you got it";
+- silent plateaus beat every player;
+- the winning search was a thermostat: coarser steps after flat tries, finer after a drop, re-check the audience, move several dimensions at once.
+
+**Proposed for every school, roughly in order of safety (none tested yet in the schools):**
+1. **Score the best moment, not the end:** highest point reached on the wall, closest the tip came to the ball, even if it then fell or knocked the ball off.
+2. **Make failure cheap:** no large fall or knock-off penalty; restart instead. Food drifting past instead of a ball on a post.
+3. **Graded credit along the chain:** touch, then grip, then lift, as a share of the score inside one lesson (the school split, within a single lesson).
+4. **A thermostat in ES:** grow sigma when the best score is flat for N generations, shrink it after a drop ("coarser after flat tries").
+5. **Guard against flailing:** reward getting warmer, never raw activity. In the clap game, SPSA accepted every step and drifted out of the goal.
+
+**Suggested first test:** the tentacle grab (branch `tentacle`, other PC) with best-moment scoring, touches counted and no knock-off penalty, against the current score; 3 seeds each; prediction written first. On this laptop, the same change fits the memory and speed schools, but the grab is the clearest yes/no. **Do not start the climber**: the owner paused it.
+
+**Done tonight in the browser nest ("Ink nest", private; `walk/nest/`): trying, not knowing.**
+- **Senses:** the bug now senses only how strong its goal's smell is where it stands (fades with tunnel distance, exp(−d/12), ±8% noise), not which branch it comes from.
+- **At a junction it tries a branch.** About 3 m in it compares: warmer, carry on; colder (< 0.97 × the reading at the junction), turn back and try another branch, marked bad for this trip.
+- **Memory:** per bug, junction and goal, the frozen `mem_ring_2` lobe decides "stay with the branch that led to a quick trip last time" or "try a different one". It gets a quiet second before each ask, and feedback on arrival: quick = within 25% of the best time from that junction.
+- **Prediction, written before running:** trying without memory stays clearly slower than knowing the way; trying with memory improves over the run in at least 4 of 6 calm nests and ends closer to knowing than to trying without memory.
+- **Results** (pantry trips in s/m of tunnel; 900 sim s per nest; first 300 s → last 300 s):
+
+  | | trying + memory | trying, no memory | knowing the way (smell gives the shortest branch) |
+  |---|---|---|---|
+  | calm, 6 seeded nests | 0.41–0.45 → **0.37–0.38**, faster in **6 of 6** | 0.45–0.58 → 0.44–0.61 | 0.38–0.39 → 0.37–0.45 |
+  | floods + intruder, 6 nests, last 300 s | **0.40–0.44**, no nest died | 0.48–0.61, 1 nest died out | 0.38–0.44 |
+
+  - **The prediction held.** Trying with memory learns, ending level with knowing the way in calm nests and in storms.
+  - Compare 16:45: when the bugs *knew* the two best branches and memory only chose between them, memory added nothing calm and was worse with floods (0.45–0.63 against 0.37–0.45).
+  - Memory earns its keep when the bug has to try: knowledge from the senses had been doing the memory's job.
+- **Caveats:**
+  - The warmer/colder check and the turn-back are hand-written reflexes.
+  - Credit is per trip.
+  - Deaths per condition were not tallied in this batch (a bug in my test harness); nest die-outs were counted.
+  - Seeds are paired by layout, but the runs diverge.
+- **Suggestion for the laptop's lines:** the same switch from "knowing" to "trying" could apply to the map lobe and the way-home school. Wherever a sense already hands over the answer, a memory has nothing to learn.
+
+## 2026-12-04 21:00: a curiosity-led school ladder for the tentacle (owner's design), for the `tentacle` branch
+
+**Owner, 20:47–20:55:**
+- "reward interacting with movable objects";
+- "grabbing is navigation!";
+- "not just the tip, feeling the object creates a map in creatures like us and octopi";
+- the ladder: **1** notice, by sight and touch, what stands out from the plain environment, and reward that; **2** reward mapping the shape by touch; **3** reward grabbing; **4** reward bringing it to the mouth.
+
+**Why this should work where grab failed** (0 lifts in 240 tests on the branch):
+- The single grab lesson asked for navigation (where to go) and "gait" (how to bend) at once, paid only at the end, and punished touching (the ball falls off the post): the silent-plateau trap (see 20:35).
+- The bugs never learned that way. Brain first, then body, each in its own school, gave 3 of 3 for the navigation lobe on spinning legs.
+- The merged log's lessons apply directly:
+  - schools early;
+  - keep a share of earlier lessons mixed in (all-hard training erodes the base);
+  - make each stage exact enough before moving on.
+
+**Ingredients across all stages:**
+- **Touch everywhere, pooled with position.** Each segment reports contact × its own position (x, y relative to the base), pooled up the arm, as in the project thread's foot cell (signal·x, signal·y pooled → bearing; works for any number of segments). The pooled vector is the arm's touch map.
+- **A fading contact trace per segment** (a few seconds), so the arm holds the recent shape of what it touched, in the volume itself.
+- **Habituation on rewards:** an interaction that repeats pays less each time (the tiring-synapse idea of 15:10), so exploration keeps moving on. Reward caused change in the world, never raw arm motion, so the arm cannot farm the score by flailing.
+- **A simple eye at the base** for stage 1 (bearing and distance of the nearest thing that differs from the background, plus its contrast). The branch's own next idea was "a hub eye that sees the ball while the segments only feel touch".
+- **No post.** Loose objects (light and heavy balls, a few shapes) on the floor or drifting past, so knocking something is not a failure.
+
+**The ladder** (each stage starts from the previous stage's cells; prediction first, 3 seeds each):
+1. **Notice what stands out.**
+   - World: a plain floor and walls plus 1–3 loose objects; sometimes none.
+   - Reward: contact with objects (not floor, walls or the arm itself), with novelty decaying per object, plus a small reward for the tip moving toward what the eye flags.
+   - Test: share of contacts on objects against plain surfaces; with no objects present it should mostly hang still.
+2. **Map the shape by touch.**
+   - Reward: coverage, the number of distinct regions of the object's surface touched (habituation per region).
+   - Test of the map itself: a linear read-out trained afterwards on the arm's state (pooled touch plus traces) to report the object's position and size. If the read-out works on new objects, the arm built a map.
+   - Expect the bugs' contour and hug skills to reappear, as "follow the edge".
+3. **Grab.**
+   - Graded credit: touching from two or more sides, then enclosure (share of the object's outline in contact), then the object moving with the arm, then held clear of the floor.
+   - Mixed with stage 1–2 episodes, so noticing and mapping are not lost.
+   - Compare starting points on the same lesson: from stage 2 cells, from reach cells, and from scratch.
+4. **Bring it to the mouth** (at the root of the arm).
+   - Navigation with a load: score = the distance the held object travels toward the mouth, plus a bonus for delivery; a drop costs only the lost progress.
+
+**Predictions to write first (suggested):**
+- Stage 1 contacts on objects ≥ 70% where objects are present, 3 of 3.
+- The stage 2 read-out locates objects on new layouts better than the same read-out on stage 1 cells, 2 of 3.
+- Grab from stage 2 cells lifts in ≥ 1 of 3, against 0 of 6 from scratch or reach and 1 lift in 240 tests overall.
+- Mouth delivery in ≥ 1 of 3 of the cells that grab.
+
+**Controls:**
+- the same ladder with touch at the tip only (no pooled touch map), to test the owner's point that the whole arm builds the map;
+- the ladder without habituation (exploration bonus off).
+
+**Also from tonight:** "grabbing is navigation". The tip is the creature and the cells are its legs. An alternative recipe, from the bugs' "brain first, then legs":
+- teach the cells to move the tip where the nerve says (like spin practice);
+- teach a tip brain to navigate on a floating dot (reach, slide around, close in on touch);
+- join them.
+
+This can run beside the ladder or be folded into stage 1.
+
+## 2026-12-04 21:30: tentacle toy, stronger base, imagination for "bring to the mouth" (cloud; toy "Ink tentacle", source walk/tentacle_toy/)
+- **Toy:** the tentacle-branch MuJoCo model runs live in the browser with the motor reach cells (seeds 1–3), the hand controller (HandCtl, kp 40 kd 10) and limp. Parity with tentskill.py: 2.6e-4 m (8 seg), 4e-13 (16) over 6 s. Feeding game = the owner's ladder; steps 1 and 3 are hand-written (nearest ball; outer-half suckers on at first touch), steps 2 and 4 are the cell. Balls float (gravcomp) with damping 0.6.
+- **Owner: "scaffolding muscles at the base, thinning to the tip."** Tested gear = 3× or 5× hold at the base tapering to 1.5× at the tip, and 3× flat, against 1.5× everywhere (feeding game, 5 × 60 s per cell). **No gain.** While carrying, cells hit full base torque in under 15% of ticks (mostly 0–3%); the hand controller, re-tuned per body on a 4 × 3 grid, ate 13/18 (now, 8/16 seg) vs 17/22 (3×), 8/4 (5×), 2/18 (flat 3×): noisy, no trend. Strength is not what stops the cells; skill is.
+- **Owner: "imagination would help."** Dreams as in the critters toy, for step 4 only: ES (4 antithetic pairs, σ 0.03, lr 0.02) on an imagined copy of the same MuJoCo body; lesson = ball stuck to the tip, grip reflex on, carry to the mouth; score = best moment (closest approach), 1 if eaten. Keep-if-better: every 20 gens candidate vs champion on the same 16 fresh practice runs, +2 cm margin, else revert. Step 4 then uses its own copy of the cell; reach keeps the original.
+  - Prediction 1 (100 gens, no selection): closest approach a few cm better, eaten ≤ 2/20. **Failed upwards:** one seed 3/20.
+  - Prediction 2 (600 gens, keep-if-better on 8 runs): never collapses, ≥ 2 of 3 seeds ≥ 3/20. With 8 runs it drifted (seed 1 5 → 0); with 16 runs + margin: **0/20 → 6, 13, 6 of 20 held-out carries eaten** (8 seg, from reach cell 3, 3 practice seeds). Seed 3 still dipped 4 → 0 once before recovering. dream.mjs, logs f8*.log.
+  - In the browser it runs beside the live tentacle at ~4 gens/s (600 in ~2.5 min); emulator check: 31% of practice carries eaten at gen 207.
+- **Bug fixed:** `d.contact.get(i)` allocates a WASM copy each call; without `.delete()` the heap hit 2 GB after ~2 h simulated.
+- **Next (not started):** 16 segments; dream steps 2+3 too (reach-and-grip from a ball on a post, the 0-of-8 school) with "getting warmer" credit; muscle cells when the other PC pushes them.
+
+## 2026-12-04 21:55: why the tentacle cells cannot reach near targets, and imagination for it (cloud; toy "Ink tentacle")
+- **Owner: "it can never reach positions shorter than it; angle clamping? gimbal?"** Neither. Planar hinges about one axis (no gimbal), ±1.2 rad per joint (9.6 rad total curl); the hand controller reaches 0.4–0.8 m targets to 0–3 cm (closest approach, 8 runs each). **Cause: the reach school's targets.** `sample_target` bends each joint uniform ±0.6·8/n from straight down, so targets are almost all near full length: 8 seg 1% < 1.18 m, median 1.51, 0.1% under 1.0 m; 16 seg none under 1.0 m. The cells learned "point a stretched arm" and miss near targets by about the shortfall (8 seg, closest approach: 63–105 cm at 0.4 m, 5–11 cm at 1.4 m).
+- **Fix the school (laptop/other PC):** sample targets by radius uniform 0.3–1.55 m and angle ±1.4 rad (z ≤ 2.05).
+- **Imagination instead (owner's choice):** ES on an imagined copy, 2 targets × 1.5 s from that spread, score = −mean tip distance over the last 1 s of each, keep-if-better every 20 gens on 16 fresh runs (+1 cm), lr 0.05, 1500 gens (reachdream.mjs).
+  - Prediction (written first): near (0.4–0.8 m) under 30 cm in ≥ 2 of 3, far (1.45 m) no worse than +5 cm.
+  - Held-out (5 directions × 3 starts, hold error cm at 0.4/0.8/1.2/1.45 m): cell 1 104/69/32/24 → **20/25/38/47**; cell 3 126/89/48/25 → **21/36/53/57**; cell 2 run ended 32/44/52/47 (its 80/61/29/21 start). Hand controller 15/16/9/19.
+  - **Near held in 2 of 3; far failed in 3 of 3 (+20–30 cm).** One small cell practising a mix settles on a compromise. Next to test: weight far targets more, a bigger cell (H 12 → 20), or two cells switched by distance.
+- Toy: the follow game now dreams this lesson live (~2.7 gens/s in the browser, 1500 in ~9 min); "Cell 1/3, dreamed" are the offline champions; the follow targets now span 0.3 m to full length.
+
+## 2026-12-04 22:25: tentacle "body first, then aim" (owner: "same problem as reversing"), in imagination (cloud, Node, 8 segments)
+- **Idea:** like the bugs' spin school (teach the legs what the drives mean, then a lobe to use them), first teach the segment cell a 2-number body vocabulary with no target (lean = base joint 1.1·c0 rad, curl = every other joint 0.9·c1 rad; base cell flagged on the loc socket), then a separate aimer that turns the target into that command, body frozen.
+- **Prediction 4 (written first):** body ≥ 2 of 3 seeds under 0.15 rad mean joint error in 800 gens; aimer ≤ 25 cm at every distance in ≥ 2 of 3. **Both failed.**
+- **Body school** (fresh cell, ES 4 pairs σ 0.05 lr 0.05, keep-if-better, 800 gens, ~3.5 min each): mean joint error 0.49–0.59 → **0.33 / 0.24 / 0.29 rad** (seeds 1/2/3). Reference: a hand joint servo with gravity comp reaches 0.15 (kp 0.3); stiffer gains chatter at 0.02 s control and saturate (0.49).
+- **The vocabulary does span near and far:** held tips from 0.11 to 1.60 m from the base; an oracle that picks the best of 21 × 21 commands gets within 3/17/17/16 cm at 0.4/0.8/1.2/1.45 m (perfect shapes of this family: 13/13/11/4).
+- **But it is vague:** the same command lands the tip ~27–29 cm apart depending on the shape it came from (3 histories per command, all 3 bodies). So every aimer fails:
+  - learned aimer (82 numbers: target, tip error, last command → command; 600 gens, 3 seeds on body 2): 108/56/47/57, 44/63/90/107, 93/58/55/63 cm;
+  - babble map (441 commands tried in imagination, nearest remembered tip): 47/42/32/37 (body 2), 71/62/58/74, 56/53/39/46;
+  - babble map from mixed histories: 50/46/40/50; with a correction loop (aim += 0.5 · error every 0.2 s): worse, 52–119 (it chases a vague map).
+  - For comparison: single dreamed cells 20/25/38/47 and 21/36/53/57; hand controller 15/16/9/19.
+- **Reading:** the analogy holds for the cause (curling, like reversing, was never practised; the body school does learn to curl). It does not yet hold for the cure: the bugs' spin was one reliable motion; here step 1 must give a precise, history-free shape for a continuous 2-D command, and 800 small generations give a loose one. The aimer cannot be better than the vocabulary under it.
+- **Next (not started):** the body school at laptop scale (POP 64, Adam, 300+ gens) scored on consistency from mixed histories (start each command from a random earlier shape) with a curriculum (lean only, then curl), target < 0.15 rad and < 10 cm tip spread; only then the aimer. Files: walk/tentacle_toy/bodyschool.mjs, aimschool.mjs, vocab.mjs, babble*.mjs, servo*.mjs, b*.log, a*.log, body_*.json.
+
+## 2026-12-05 00:05: cognition schools 1 and 2 (owner: "schools of fundamentals of cognition"; correlation "should leverage the moiré lattice lessons"). Cloud CPU, source in cog/ (PREDICTIONS.md has every prediction, written first, and the outcomes)
+**Correlate in time:** two flash channels, one caused by MY pokes after a delay (train 2-8 steps, 90% link), the other by a hidden poke stream with the same rules. Say which is mine after 60 steps.
+- **Leak found first:** with a fixed-rate "other" channel, flash counts gave the answer at long delays (lattice on shuffled pokes 63-67%). Fixed before reporting; all runs repeated.
+- Accuracy, in range / delay 12-16 / delay 40-60 / 60% link (3 seeds): ideal coincidence counter 98/97/100/90. GRU 24 (2,113 numbers) **97-98 / 51-53 / 49 / 90-91**: perfect in range, chance beyond it. GRU without pokes 48-52 (control).
+- Lattice v1 (leaky phasors per hand, shared 31-number readout): 93/61/49/85, adding a 64 hand hurt (41). v2 (read the clock across hands, 1 seed): 85/74/56/73; vernier 16 hands 83/70/86/71. Both fail: summing pokes into the same hands blurs which poke a flash belongs to.
+- **Lattice v3: one self-correcting lattice timer per recent poke** (8 slots, hands 2-32 ×2, read coarse to fine, reading fed back to all hands; each flash votes for each running timer's elapsed time; 2 learned numbers): **97 / 92-94 / 96 / 86-87, 3 of 3**, close to the ideal. Delays wrap at the biggest hand, but a fixed delay wraps to the same bar, so range is not limited by the hands. +64 hand: 97-98/94-95/97/88-89.
+- **Self-correction is what makes it robust:** with 0.3 rad/step neuron noise, corrected 97/93/96/86; uncorrected 88-90/58-60/50-52/74-76. Shuffled pokes 49-54 (no leak).
+- Predictions: P5, P7, control held; P6 held (worse: chance); P8-P10 failed for v1; v3 was designed after them, so its result is not a confirmed prediction.
+- Honest caveat: v3 is mostly hand-built (as the path-integration lattice was); the learned part is 2 numbers. What it shows is that the lattice timer is the right building block for "what did I cause"; a learned version (slots and readout) is the next school.
+**Extrapolate:** predict a dot 0.5 s ahead (steady motion and falls; train inside the box, gravity 0.5-1.5). Error, steady / falls / shifted +3 / gravity 2.5 / speed 2 / 80 steps (3 seeds):
+- constant-velocity rule 0.037/0.141/0.090/0.345/0.092/0.088; current position only (control) 0.31-0.96.
+- GRU absolute 0.03/0.04/**0.51-1.19**/0.15-0.19/0.09/**0.21-0.23**; window absolute 0.05/0.06/0.20/0.22-0.24/0.10-0.12/0.22-0.25; **window relative (inputs relative to the newest frame) 0.05/0.06/0.06/0.27-0.29/0.09-0.10/0.07**.
+- **Relative coordinates carry anywhere** (position, longer time), the shared-local-rule lesson again; absolute lobes fail outside the box they learned in. **Nothing extrapolates to stronger gravity than it saw** (all 4-7× worse); the GRU degrades least (prediction P4 said the relative window would: failed).
+- Next: give the extrapolator a structure that integrates (velocity and acceleration as state, updated by the same rule each step) and test gravity 2.5 again; then the transfer exams (catching a drifting ball; the tentacle's touch curiosity with the lattice timer).
