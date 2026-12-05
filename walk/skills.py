@@ -157,6 +157,14 @@ SOUNDC = float(E('SOUNDC', '343'))   # speed of sound in m/s (LOG 2026-12-05 10:
 # default changed 2026-12-05 11:25). SOUNDC=0 = instantaneous sound, as in every run before 2026-12-05 10:15 (use it to reproduce those)
 MATEP = float(E('MATEP', '0.6'))   # the mate's chirp period in s (LOG 2026-12-05 05:21: 'a different species' test in rhythm.py); default unchanged
 EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear passed on (rhythm.py)
+PITCH = int(E('PITCH', '0'))   # LOG 2026-12-05 11:45 (owner: the pitch shift): 1 = every chirper has a pitch (mate 0, others U(-1, 1) octaves) and the ears also
+# report loudness in 12 log-spaced pitch bands (-1.2..+1.2 octaves); Doppler shifts each heard pitch by log2(1 - (rate of change of distance) / SOUNDC).
+# Off by default: no effect on anything else (pitches come from their own random stream).
+BANDS, BANDW = np.linspace(-1.2, 1.2, 12), 0.15
+
+
+def _bands(a, hp):   # loudness per ear (2,) at heard pitch hp (octaves) -> (2, 12)
+    return np.outer(a, np.exp(-0.5 * ((BANDS - hp) / BANDW) ** 2))
 
 
 def update(w, pos, hit, th=0.0, cdir=0.0):
@@ -169,10 +177,20 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     if w['S'] is not None:
         d = w['S'] - pos; te = w['n'] * DT - (np.hypot(*d) / SOUNDC if SOUNDC else 0.0); on = ((te + w['phase']) % MATEP) < 0.15
         a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); a_mate = a.copy()
+        if PITCH:   # heard pitch of each source: emitted pitch + Doppler (rate of change of its distance)
+            if 'chirp_f' not in w: w['chirp_f'] = np.random.default_rng(int(w['phase'] * 1e6) + 77).uniform(-1, 1, len(w.get('chirp', ())))
+            dist = [float(np.hypot(*d))] + [float(np.hypot(*(q - pos))) for q in w.get('chirp', ())] if w.get('L', 0) else [float(np.hypot(*d))]
+            prev = w.get('_dprev', dist); w['_dprev'] = dist
+            shift = [float(np.log2(max(1 - (x - y) / DT / SOUNDC, 0.2))) if SOUNDC else 0.0 for x, y in zip(dist, prev)]
+            bands = _bands(a, shift[0]); w['ear_bands_mate'] = bands.copy(); w['mate_shift'] = shift[0]
         if w.get('L', 0):
-            for q, pp, ph in zip(w['chirp'], w['chirp_p'], w['chirp_ph']):
-                d2 = q - pos; on2 = ((w['n'] * DT - (np.hypot(*d2) / SOUNDC if SOUNDC else 0.0) + ph) % pp) < 0.15; a = np.maximum(a, on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))))
-            if w['erng'].uniform() < 0.02 * w['L']: a = np.maximum(a, w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))))
+            for kq, (q, pp, ph) in enumerate(zip(w['chirp'], w['chirp_p'], w['chirp_ph'])):
+                d2 = q - pos; on2 = ((w['n'] * DT - (np.hypot(*d2) / SOUNDC if SOUNDC else 0.0) + ph) % pp) < 0.15; a2 = on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))); a = np.maximum(a, a2)
+                if PITCH: bands = np.maximum(bands, _bands(a2, w['chirp_f'][kq] + shift[kq + 1]))
+            if w['erng'].uniform() < 0.02 * w['L']:
+                ck = w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))); a = np.maximum(a, ck)
+                if PITCH: bands = np.maximum(bands, ck[:, None] * np.ones(len(BANDS)))   # wind clicks are broadband
+        if PITCH: w['ear_bands'] = bands
         w['ear_raw'], w['ear_mate'] = a, a_mate
         if EAR_FILTER is not None: a = EAR_FILTER(w, a)   # LOG 2026-12-05 05:04: a lobe between the ears' raw loudness and the fading ear trace (rhythm.py); None = unchanged
         w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
