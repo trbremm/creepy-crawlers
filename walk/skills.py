@@ -152,6 +152,9 @@ def sense(w, pos, th):
     return x
 
 
+EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear passed on (rhythm.py)
+
+
 def update(w, pos, hit, th=0.0, cdir=0.0):
     """Advance the world one step and keep the running pieces of the score. Returns True when the episode ends early."""
     s = w['skill']; w['n'] += 1; w['band'] += hit
@@ -160,11 +163,13 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
         d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
-        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS)))
+        a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); a_mate = a.copy()
         if w.get('L', 0):
             for q, pp, ph in zip(w['chirp'], w['chirp_p'], w['chirp_ph']):
                 d2 = q - pos; on2 = ((w['n'] * DT + ph) % pp) < 0.15; a = np.maximum(a, on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))))
             if w['erng'].uniform() < 0.02 * w['L']: a = np.maximum(a, w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))))
+        w['ear_raw'], w['ear_mate'] = a, a_mate
+        if EAR_FILTER is not None: a = EAR_FILTER(w, a)   # LOG 2026-12-05 05:40: a lobe between the ears' raw loudness and the fading ear trace (rhythm.py); None = unchanged
         w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
     if s == 'flee':
         e = pos - w['X']; d = float(np.hypot(*e)); w['X'] = w['X'] + e / max(d, 1e-9) * VP * DT; d = float(np.hypot(*(pos - w['X'])))
