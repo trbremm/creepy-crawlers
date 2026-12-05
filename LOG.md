@@ -2573,3 +2573,24 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   2. Shape rises by 5 points or more (from 69%), mostly on long objects.
   3. Force error stays about the same (around 10%), and where stays at 93% or more.
   4. Never-touched segments: shape stays about 20 points below trained segments, so the double press does not fix generalisation of "what".
+
+## 2026-12-05 — Touch school, double press: results (shared brain, 3 seeds, 30 epochs)
+
+| Test | Shape, double (single) | Segment exact | Size error | Force error | Outline IoU |
+|---|---|---|---|---|---|
+| Trained segments | **73–76%** (69%) | 91–92% (93) | 2.4–2.5 cm (2.5–2.6) | 8–13% (9–10) | 0.59–0.63 (0.60–0.62) |
+| Never-touched segments | 52–53% (48–50) | 55–60% (57–64) | 3.1–3.4 (3.0–3.4) | 28–37% | 0.46–0.51 (0.50) |
+| Bigger | 72–74% (68–70) | 76–77% | 7.7–8.3 (7.2–8.0) | 8–12% | 0.55–0.60 |
+| Firmer | 66–69% (61–66) | 96–97% | 2.5–2.6 | 17–28% | 0.54–0.56 |
+| 12 segments | 62–63% (56–63) | 79–80% | 3.1–3.2 | 10–15% | 0.55–0.56 |
+
+- **Shape by class, trained segments** (round / square / long):
+  - double press: 72–82 / 82–89 / 58–69%
+  - single press: 73–81 / 87–89 / 40–48%
+  - **The gain is all on long objects (+15 to +27 points).** Seeing the contact grow from light to firm tells a capsule's side from a cylinder.
+- **Size did not improve** (2.4–2.5 cm against a 3.0 cm guess). So my explanation, that depth and size are confounded on a single press, was wrong or not the main limit. Remaining suspects: pressure points 2.5 cm apart, and the readout.
+- **Predictions:**
+  1. Size at 1.8 cm or less: failed.
+  2. Shape up 5 points or more: held in 2 of 3 seeds (+6, +7; the third +4). It was mostly long objects, as predicted.
+  3. Force held. Where (93% or more) failed slightly (91–92%).
+  4. Held: unfelt segments still about 21 points lower on shape.
