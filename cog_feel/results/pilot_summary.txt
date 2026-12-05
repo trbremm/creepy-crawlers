@@ -1,0 +1,72 @@
+
+== feel seed 0 (405 s)
+  V8     restarts 0  noiseTV practised after 1000: 5% (chosen 5%)  mean learnable error 0.144  stalled False
+         practice share: A10% B20% C23% D17% E7% F23%
+         exams: A_steady 0.07 B_falls 0.09 C_anydir 0.09 D_strong 0.30 side 0.09 up 0.09 diag 0.10 g2.5 0.31
+  relwin restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.160  stalled False
+         practice share: A17% B20% C20% D20% E13% F10%
+         exams: A_steady 0.05 B_falls 0.09 C_anydir 0.13 D_strong 0.31 side 0.16 up 0.14 diag 0.11 g2.5 0.30
+  switch exam (after the switch): cv 0.217 V8 0.137 relwin 0.162 mix_avg 0.157 mix_feel 0.139 mix_comfort 0.138 mix_shuf 0.167
+
+== feel seed 0 (406 s)
+  V8     restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.179  stalled False
+         practice share: A10% B20% C23% D17% E13% F17%
+         exams: A_steady 0.05 B_falls 0.13 C_anydir 0.13 D_strong 0.36 side 0.13 up 0.13 diag 0.14 g2.5 0.36
+  relwin restarts 0  noiseTV practised after 1000: 20% (chosen 20%)  mean learnable error 0.543  stalled False
+         practice share: A20% B13% C33% D13% E17% F3%
+         exams: A_steady 0.25 B_falls 0.34 C_anydir 0.53 D_strong 0.75 side 0.58 up 0.68 diag 0.45 g2.5 0.76
+  switch exam (after the switch): cv 0.217 V8 0.142 relwin 0.539 mix_avg 0.267 mix_feel 0.162 mix_comfort 0.161 mix_shuf 0.300
+
+== rawcur seed 0 (417 s)
+  V8     restarts 0  noiseTV practised after 1000: 45% (chosen 45%)  mean learnable error 0.838  stalled False
+         practice share: A7% B10% C7% D20% E50% F7%
+         exams: A_steady 0.29 B_falls 0.65 C_anydir 0.66 D_strong 1.52 side 0.69 up 0.65 diag 0.70 g2.5 1.55
+  relwin restarts 0  noiseTV practised after 1000: 65% (chosen 65%)  mean learnable error 0.700  stalled False
+         practice share: A7% B10% C3% D7% E60% F13%
+         exams: A_steady 0.22 B_falls 0.51 C_anydir 0.57 D_strong 1.24 side 0.65 up 0.54 diag 0.60 g2.5 1.26
+  switch exam (after the switch): cv 0.217 V8 0.654 relwin 0.566 mix_avg 0.457 mix_feel 0.227 mix_comfort 0.227 mix_shuf 0.559
+
+== rr seed 0 (414 s)
+  V8     restarts 0  noiseTV practised after 1000: 20% (chosen 20%)  mean learnable error 0.737  stalled False
+         practice share: A17% B17% C17% D17% E17% F17%
+         exams: A_steady 0.29 B_falls 0.65 C_anydir 0.67 D_strong 1.11 side 0.69 up 0.65 diag 0.72 g2.5 1.12
+  relwin restarts 0  noiseTV practised after 1000: 20% (chosen 20%)  mean learnable error 0.146  stalled False
+         practice share: A17% B17% C17% D17% E17% F17%
+         exams: A_steady 0.12 B_falls 0.06 C_anydir 0.14 D_strong 0.21 side 0.18 up 0.13 diag 0.14 g2.5 0.20
+  switch exam (after the switch): cv 0.217 V8 0.646 relwin 0.172 mix_avg 0.289 mix_feel 0.176 mix_comfort 0.175 mix_shuf 0.301
+
+== shuf seed 0 (392 s)
+  V8     restarts 1  noiseTV practised after 1000: 5% (chosen 5%)  mean learnable error 0.145  stalled False
+         practice share: A17% B20% C17% D20% E10% F17%
+         exams: A_steady 0.10 B_falls 0.13 C_anydir 0.14 D_strong 0.19 side 0.13 up 0.13 diag 0.15 g2.5 0.18
+  relwin restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.197  stalled False
+         practice share: A13% B10% C13% D27% E17% F20%
+         exams: A_steady 0.02 B_falls 0.17 C_anydir 0.18 D_strong 0.32 side 0.22 up 0.17 diag 0.18 g2.5 0.31
+  switch exam (after the switch): cv 0.217 V8 0.167 relwin 0.191 mix_avg 0.169 mix_feel 0.162 mix_comfort 0.161 mix_shuf 0.181
+
+== shuf seed 0 (403 s)
+  V8     restarts 0  noiseTV practised after 1000: 30% (chosen 30%)  mean learnable error 0.248  stalled False
+         practice share: A20% B13% C13% D17% E30% F7%
+         exams: A_steady 0.14 B_falls 0.20 C_anydir 0.22 D_strong 0.40 side 0.20 up 0.20 diag 0.24 g2.5 0.40
+  relwin restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.246  stalled False
+         practice share: A10% B23% C13% D27% E10% F17%
+         exams: A_steady 0.08 B_falls 0.15 C_anydir 0.27 D_strong 0.30 side 0.33 up 0.30 diag 0.25 g2.5 0.29
+  switch exam (after the switch): cv 0.217 V8 0.225 relwin 0.257 mix_avg 0.210 mix_feel 0.200 mix_comfort 0.200 mix_shuf 0.218
+
+== feel seed 0 (405 s)
+  V8     restarts 0  noiseTV practised after 1000: 5% (chosen 5%)  mean learnable error 0.144  stalled False
+         practice share: A10% B20% C23% D17% E7% F23%
+         exams: A_steady 0.07 B_falls 0.09 C_anydir 0.09 D_strong 0.30 side 0.09 up 0.09 diag 0.10 g2.5 0.31
+  relwin restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.160  stalled False
+         practice share: A17% B20% C20% D20% E13% F10%
+         exams: A_steady 0.05 B_falls 0.09 C_anydir 0.13 D_strong 0.31 side 0.16 up 0.14 diag 0.11 g2.5 0.30
+  switch exam (after the switch): cv 0.217 V8 0.137 relwin 0.162 mix_avg 0.157 mix_feel 0.139 mix_comfort 0.138 mix_shuf 0.167
+
+== shuf seed 0 (392 s)
+  V8     restarts 1  noiseTV practised after 1000: 5% (chosen 5%)  mean learnable error 0.145  stalled False
+         practice share: A17% B20% C17% D20% E10% F17%
+         exams: A_steady 0.10 B_falls 0.13 C_anydir 0.14 D_strong 0.19 side 0.13 up 0.13 diag 0.15 g2.5 0.18
+  relwin restarts 0  noiseTV practised after 1000: 15% (chosen 15%)  mean learnable error 0.197  stalled False
+         practice share: A13% B10% C13% D27% E17% F20%
+         exams: A_steady 0.02 B_falls 0.17 C_anydir 0.18 D_strong 0.32 side 0.22 up 0.17 diag 0.18 g2.5 0.31
+  switch exam (after the switch): cv 0.217 V8 0.167 relwin 0.191 mix_avg 0.169 mix_feel 0.162 mix_comfort 0.161 mix_shuf 0.181
