@@ -4823,3 +4823,38 @@ The lab's surprise (blend 7.6 vs switch 5.2 points with the same four units) res
   - B1. Four units: blend ≥ switch in ≥ 2/3 of the designs (18 of 27).
   - B2. Sets with avoid or listen (four, fas, as): blend ≥ switch in ≥ 2/3 of designs each. Flee + seek only: switch ≥ blend in ≥ 2/3 (flee's moment is short and matters).
   - B3. Blend's advantage (four) grows with stones: mean difference at 24 stones > at 8.
+
+## 2026-12-05 21:54 (real clock): blend vs switch: results. A blend works only when every unit is quiet outside its moment
+
+Run: `node walk/web/lab_sweep.js docs/lab/index.html` (27 seconds per design … 1,620 s in all, CPU shared with mb4) → `walk/results/lab_sweep.json`, `lab_sweep_summary.txt`. Mechanism check: `walk/web/lab_quiet.js` → `walk/results/lab_quiet.txt` (default world, 30 days).
+
+**Sweep** (27 designs × 30 paired days; mean points over designs; blend − switch per design, paired by day):
+
+| set | switch | blend | blend better in | significant (> 2 SEM) |
+|---|---|---|---|---|
+| four (flee, avoid, listen, seek) | 5.1 | 6.9 | 26 / 27 | 16 |
+| fas (flee, avoid, seek) | 6.7 | 1.5 | **0 / 27** | 27 |
+| fs (flee, seek) | 11.3 | 1.3 | **0 / 27** | 27 |
+| as (avoid, seek) | 9.0 | 13.5 | **27 / 27** | 27 |
+
+**Predictions:**
+- B1 (four: blend ≥ switch in ≥ 18/27): **held** (26).
+- B2: held for four and as. **Failed** for fas (0/27). Held for fs (switch better 27/27).
+- B3 (four's gain grows with stones): weak. 24 stones +2.6 > 8 stones +1.7, but 14 stones +1.05, not monotonic.
+
+**Mechanism:**
+- Idle outputs (all senses zero) are small for flee (+0.06), avoid (+0.04) and listen (−0.15). So the cause is not a constant bias.
+- The cause is that flee and listen are **never idle**: their eyes see the spider at any distance, and their ears hear the chirping mate anywhere. In a switch they speak only at their moment; in a blend they speak all the time and fight seek. Avoid is silent when no stone is near.
+- **Test, "quiet" units** (senses zeroed outside the switch's own moment):
+
+| build | points |
+|---|---|
+| flee + seek: switch / blend / blend with quiet flee | 9.5 / 1.2 / **14.0** |
+| flee + avoid + seek: switch / blend / blend with quiet flee | 5.5 / 1.6 / **12.1** |
+| four: switch / blend / quiet flee only / both quiet | 5.2 / 5.9 / 2.9 / **6.8** |
+| seek alone | 14.7 |
+
+- The four-unit blend's first "win" was partly luck: the always-on flee (away from the spider) and the always-on listen (towards the mate) partly cancelled. Quieting only flee let listen dominate (2.9); quieting both is best (6.8).
+- **Lesson ("quiet when idle"):** units may share one output only if each is quiet outside its moment. A switch is one way to make units quiet; units that are quiet on their own need no switch.
+- Added to the catalog as a reaction ("Blend outputs", partly) and law 9. The lab's blend prediction text is updated.
+- **Caveat:** one creature, one body, these units. In this world, seek alone still scores highest (spider catches cost only 2 points).

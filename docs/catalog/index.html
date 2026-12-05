@@ -144,6 +144,7 @@ footer{margin-top:50px;font-size:13.5px;color:var(--mute)}
   <li><b>Bottleneck, not container</b>A direction whose removal breaks a skill is a gate the skill passes through, not where it is stored. Moving it moves nothing; flipping it can flip the behaviour.</li>
   <li><b>Stability wants symmetry, computation wants direction</b>Symmetric links settle downhill but cannot carry a result one way. Long addition: 0 of 10 with symmetric links.</li>
   <li><b>Pairs beat singles</b>Two opposing halves with a link beat one channel: commissure 6/6, canal pairs for every gravity direction, compartments that can erase on reversal.</li>
+  <li><b>Quiet when idle</b>A unit may share an output with others only if it is quiet outside its moment. Units whose senses never go silent spoil a blend; a switch is one way to make units quiet (brain lab, 27 worlds).</li>
   <li><b>Lessons decide memory (being tested)</b>When every lesson tells the truth, one memory speed is enough (99–100%). Slow and fast chambers should pay only when single lessons can lie.</li>
 </ol>
 <p class="honest"><b>How to read the numbers.</b> "3/3" means 3 of 3 independent runs (seeds). Ranges are over seeds. All runs, logs and predictions written before running are in the project's <a href="https://github.com/trbremm/creepy-crawlers">repository</a>, in <code>LOG.md</code>; each tile names the file it lives in.</p>
@@ -259,6 +260,7 @@ const R = [
  ['Learn A and B together', [['A lessons', 0], ['B lessons', 0]], '+', null, ['A and B'], 'works', 'Joint training fits two rules in one volume, even in a few spare directions.', 'Life kept perfectly (0.00–0.01%) while Seeds was learned, every arm, 3 seeds.'],
  ['Add a cost after the skill', [['skill', 0]], '−E', 'cost, ramped', ['same skill, cheaper'], 'works', 'A cost added after a skill exists trims it; from the start it prevents it.', 'Memory kept 27/27 with less firing; energy from step 0, tiring and short reach all blocked learning.'],
  ['Make links symmetric', [['volume', 0]], '⇌', null, ['settles, can\'t compute'], 'failed', 'Symmetric links guarantee settling but can\'t route a result one way.', 'Long addition: 0 of 10 symmetric runs, even at the trained 8 bits.'],
+ ['Blend outputs', [['unit 1', 1], ['unit 2', 1]], 'Σu', null, ['one turn'], 'partial', 'Add the units' commands all the time. Works only when every unit is quiet outside its moment.', 'Brain lab, 27 worlds × 30 days: avoid + seek blend better 27/27; flee + seek worse 27/27 (flee always sees the spider). A flee that is quiet outside its moment rescues it: 1.2 → 14.0 points (switch 9.5).'],
  ['Choose between units', [['skill 1', 1], ['skill 2', 1], ['skill 3', 1]], '?', 'chooser', ['one body'], 'partial', 'Skills compose when something chooses who drives; choosing well is hard.', 'Learned hub 6.8–9.9 vs hand switch 7.5; three skills with the hand switch 10.4.'],
 ];
 function fey(r) {

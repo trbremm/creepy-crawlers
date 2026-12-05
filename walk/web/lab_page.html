@@ -258,7 +258,7 @@ function predict() {
     if (fi > 0 && ai >= 0 && ai < fi) P.push(`${UNITS[L[ai].u].name} is above Flee and is "always": flee never gets its turn, so expect the spider to catch it.`);
     if (has('flee') === false) P.push('No flee: the spider will catch it now and then (−2 each).');
   }
-  if (build.op === 'blend' && L.length > 1) P.push('Blend adds every unit\'s turn command into one output, all the time. This reaction was never tested before this page: the nearest law (superposing two volumes in the same layers interferes) is about adding weights, not outputs, so it may not apply. Press Test and see.');
+  if (build.op === 'blend' && L.length > 1) P.push('Blend adds every unit\'s turn command into one output, all the time. Tested over 27 world designs: a blend works when every unit is quiet outside its moment. Avoid and seek blend well (blend better in 27 of 27 worlds); flee\'s eyes see the spider across the arena and listen\'s ears hear the mate everywhere, so they never go quiet and spoil a blend (flee + seek: blend worse in 27 of 27).');
   if (build.op === 'learned') { P.push('The learned chooser (trained in the creature runs) picks one of flee, avoid, listen, seek from what it senses and how hungry it is. In the hub tests learned choosers scored about the same as the hand switch.');
     if (L.some(l => ['orbit', 'hug'].includes(l.u))) P.push('It was never taught orbit or hug, so it ignores those lines.'); }
   for (const l of L) { const U = UNITS[l.u];
