@@ -31,7 +31,10 @@ import tentacle as tt
 E = os.environ.get
 K, DT, TICK = 8, 0.002, 10            # pressure points per side per segment (2.5 cm apart on 8 segments); physics step; a sense reading every 0.02 s
 T_APP, T_PRESS, T_HOLD = 0.4, 0.4, 0.4  # approach (from 8 cm away), press to depth, hold
-NT = int((T_APP + T_PRESS + T_HOLD) / (DT * TICK))
+PRESS = int(E('PRESS', '1'))            # 2 (owner 2026-12-05 "Do it"): light-then-firm double press: approach, squeeze 2-5 mm, hold, then firm
+T_LIGHT, T_LHOLD = 0.3, 0.3
+NT = int((T_APP + T_PRESS + T_HOLD + (T_LIGHT + T_LHOLD if PRESS == 2 else 0)) / (DT * TICK))
+DPRE = '' if PRESS == 1 else '2'        # data files runs/touch{DPRE}_*.npz
 SHAPES = ('round', 'square', 'long')
 G, GW = 24, 0.36                        # imagination grid: G x G cells over GW metres
 
@@ -74,10 +77,14 @@ def episode(n, shape, size, rot, seg, along, side, depth, rng=None):
             if sdf(sh, size, rot, side * mid, zc, side * rr, zz).min() > 0: hi = mid
             else: lo = mid
         return side * hi
-    x0 = touch_x(); skin = np.zeros((NT, n, 2 * K)); dts = DT * TICK
+    x0 = touch_x(); skin = np.zeros((NT, n, 2 * K)); dts = DT * TICK; light = min(rng.uniform(0.002, 0.005), 0.8 * depth)
     for i in range(NT):
         t = (i + 1) * dts
         if t < T_APP: xx = x0 + side * 0.08 * (1 - t / T_APP)
+        elif PRESS == 2 and t < T_APP + T_LIGHT: xx = x0 - side * light * (t - T_APP) / T_LIGHT
+        elif PRESS == 2 and t < T_APP + T_LIGHT + T_LHOLD: xx = x0 - side * light
+        elif PRESS == 2:
+            u = t - T_APP - T_LIGHT - T_LHOLD; xx = x0 - side * (light + (depth - light) * min(1.0, u / T_PRESS))
         elif t < T_APP + T_PRESS: xx = x0 - side * depth * (t - T_APP) / T_PRESS
         else: xx = x0 - side * depth
         pen = np.maximum(0, -sdf(sh, size, rot, xx, zc, Xs, Zs) - HS * 0)
@@ -129,7 +136,7 @@ def data():
     with Pool(int(E('PROCS', '4'))) as pool: out = pool.map(make, jobs)
     for nm, *_ in sets:
         S = np.concatenate([s for k, s, _ in out if k == nm]); L = sum([l for k, _, l in out if k == nm], [])
-        keys = L[0].keys(); np.savez_compressed(f'{HERE}/runs/touch_{nm}.npz', skin=S, **{k: np.array([l[k] for l in L]) for k in keys})
+        keys = L[0].keys(); np.savez_compressed(f'{HERE}/runs/touch{DPRE}_{nm}.npz', skin=S, **{k: np.array([l[k] for l in L]) for k in keys})
         print(nm, S.shape, f'{time.time() - t0:.0f}s', flush=True)
 
 
@@ -140,7 +147,7 @@ HID = int(E('HID', '48'))
 
 
 def load(name):
-    z = np.load(f'{HERE}/runs/touch_{name}.npz'); d = {k: z[k] for k in z.files}
+    z = np.load(f'{HERE}/runs/touch{DPRE}_{name}.npz'); d = {k: z[k] for k in z.files}
     d['grid'] = np.stack([outline(int(s), sz, r, sd, cx) for s, sz, r, sd, cx in zip(d['shape'], d['size'], d['rot'], d['side'], d['cx'])]).astype(np.float32)
     return d
 
@@ -200,7 +207,7 @@ def evaluate(net, d, bs=500):
 
 def train():
     seed, var = int(E('SEED', '1')), E('VAR', 'shared'); epochs = int(E('EPOCHS', '30')); torch.manual_seed(seed); rng = np.random.default_rng(seed)
-    torch.set_num_threads(int(E('THREADS', '1'))); name = f'ttouch_{var}_{seed}{E("TAG", "")}'
+    torch.set_num_threads(int(E('THREADS', '1'))); name = f'ttouch{DPRE}_{var}_{seed}{E("TAG", "")}'
     tr = load('train'); net = Brain(untied=var == 'untied'); opt = torch.optim.Adam(net.parameters(), lr=2e-3)
     shuf = rng.permutation(len(tr['seg'])) if var == 'shuffled' else None
     easy = np.nonzero((tr['size'] > 0.08) & (tr['depth'] > 0.012))[0]; ck = f'{HERE}/runs/{name}_last.pt'; ep0 = 0; hist = []

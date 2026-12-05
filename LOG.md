@@ -2564,3 +2564,12 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - Possible reasons: depth and size are confounded on a single press (a small object pressed hard looks like a big one pressed lightly), pressure points are 2.5 cm apart, and losses were still falling at epoch 30.
   - The drawings are blurry average blobs placed in the right spot.
 - Figure: `videos/touch_imagine.png`.
+
+## 2026-12-05 — Touch school, double press (owner: "Do it", the coordinator's suggestion)
+- **Change:** the object approaches, squeezes lightly (2–5 mm, never more than 80% of the final squeeze) over 0.3 s, holds 0.3 s, then presses on to the final squeeze and holds. 90 readings instead of 60. Everything else is unchanged: same sizes, shapes, segments and held-out sets (`PRESS=2`, files `touch2_*`, runs `ttouch2_*`).
+- **Arm:** shared brain, 3 seeds, 30 epochs, compared against the single-press results above.
+- **Predictions (before running):**
+  1. Size error on trained segments drops from 2.5 cm to 1.8 cm or less, in 3 of 3 seeds.
+  2. Shape rises by 5 points or more (from 69%), mostly on long objects.
+  3. Force error stays about the same (around 10%), and where stays at 93% or more.
+  4. Never-touched segments: shape stays about 20 points below trained segments, so the double press does not fix generalisation of "what".
