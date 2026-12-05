@@ -4667,7 +4667,7 @@ Owner: "Yes! I was thinking of starting with long term short term memory. I hope
 
 **Catalog of units:** noted as the owner's wish. A first catalog page (each unit's job, interface, training, transfer results) is proposed after this run.
 
-## 2026-12-05 19:27 (real clock): mb3 first launch stalled (GPU memory), relaunched
+## 2026-12-05 19:21 (real clock): mb3 first launch stalled (GPU memory), relaunched
 
 - The first launch (18:18) ran 3 seeds side by side on the GPU, starting with multi.
 - After an hour all three were still at step 0. The GPU's 4 GB was full (3.9 GB): each 8-compartment run keeps 150 steps of activity for backprop (≥ 1.2 GB). With three at once, Windows paged GPU memory to system RAM and everything crawled.
