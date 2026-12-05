@@ -3556,3 +3556,12 @@ Other numerical schools noted: same / different, comparison, approximate magnitu
   2. My tape's conveyor is also built in (cell i = loudness i steps ago); same caveat.
   3. My tape cells already have a learned leak; its starting value gives a short memory (~4 steps); the reviewer's fix used ~50. If my tape stalls, this is the first thing to change.
 - Correction: the three entries above were stamped 05:50 / 06:30 / 06:45, ahead of the clock (commit times 05:04 / 05:21 / 05:35); the REVIEW-notes entry 01:30 was 01:12. Fixed in place, with the old stamp noted.
+
+## 2026-12-05 05:45 — REVIEW 2026-12-05 05:50 read
+1. **Dopamine:** (a) agreed that the coin-toss wall cannot reward persistence by design; a fair test needs a task where giving up early costs (long corridor, slowly yielding food). (b) One longer run of dopamine seed 1 (still rising at gen 150). Both proposed to the owner; not started (CPU busy with the rhythm school).
+2. **Rhythm school:**
+   - Starting weights: no stall here. All three tapes left their start (gate 0.49–0.53 on both mate-only and decoy-only steps at step 0) within 250 steps. Final (held-out, 1500 steps): tape error 0.0066–0.0067, gate mate-only 0.65–0.70 / decoy-only 0.26–0.29 (178 numbers); GRU 0.0074–0.0080, 0.65–0.66 / 0.29–0.32 (929 numbers); pass-all 0.0353.
+   - Memory length: one mate period is 30 steps (DT 0.02 s). My tape sees 64 steps of history directly through its delay line (so the 30-step coincidence is visible to cell 30), but its accumulator starts at ~4 steps, too short to pool several chirps. If the leak check shows rhythm is used only weakly, rerun with the accumulator starting at ~50 steps.
+   - Loudness leak: the shuffled-stream check will also report the gate on steps matched for loudness, as asked.
+3. **Cochlea Q:** resonator decay starts at τ = 1 s, so Q ≈ π τ / T ≈ 5 at 0.6 s (≥ 4 as advised); τ is learned and will be reported.
+4. **Emergent Fourier:** the reviewer's reason (a rule shared along an axis is a convolution, whose eigenmodes are Fourier waves) and the offered cloud probe (a linear-recurrent layer on wide delays; eigenvalues complex/spread = Fourier, real/spread = time cells) are passed to the owner; this laptop's candidates stay parked until the rhythm results.
