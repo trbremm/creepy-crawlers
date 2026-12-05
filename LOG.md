@@ -4697,3 +4697,28 @@ Owner: "Yes! I was thinking of starting with long term short term memory. I hope
   - a random direction changes nothing.
 - So (b)/(c) here become: repeat on a walking lobe (ahead → back) and the speed school, where front/back asymmetry and gait order are the open part.
 - Mushroom-body memory runs (mb3) are still going; results to follow.
+
+## 2026-12-05 20:26 (real clock): catalog page, "a periodic table of volumes" (owner: "start creating the feyneman like catalog of our volumes and their known operations, similar to a table of elements and their combination as a webpage")
+
+New `docs/catalog/index.html`, linked from the project page (`docs/index.html`, second button). One static file, no libraries, the site's sepia palette (light and dark).
+
+- **Table:** 32 units in 7 groups (rules of a world, motor, navigate & choose, sense, compare & predict, memory & learning, tools & wiring), plus 4 dashed "gap" tiles for units we know are missing (velocity, grip, map, self-motion link), as in Mendeleev's table.
+  - Each tile shows its size (learned numbers, where known) and its status: exact / works / partly / failed / being tested / hand-built / gap. Status is shown by texture plus a symbol and a label, not by colour alone.
+  - Clicking a tile shows its job, takes → gives, how it was taught, evidence, limits and file.
+  - An "axis" filter highlights units that share one rule along the same axis (board, legs, segments, delay, frequency, log-pitch, channels, retina, synapses…). That axis is the table's real "period".
+- **Reactions:** 15 operations drawn as Feynman-style diagrams (solid = trained unit, dashed = frozen, wavy = training signal), each with a status and the evidence. Among them:
+  - copy along an axis;
+  - transplant (general sub-skill vs task-specific part);
+  - fine-tune; superpose; side by side;
+  - rebuild a whole from parts; cut a cluster;
+  - eigen dial; pair two halves;
+  - learn B after A / together;
+  - add a cost after the skill; make links symmetric;
+  - choose between units.
+- **Laws:** 8 rules every reaction has respected so far:
+  - sharing law; cheapest cue; pressure order; exact before transplant;
+  - bottleneck, not container; stability vs direction; pairs beat singles;
+  - lessons decide memory (marked as being tested).
+- **Sources:** facts copied from this log (entries 2026-12-01 to today) and `walk/lobes.py`. The reviewer's units (tentacle muscle cell, canal pairs, small-world links) are cited from REVIEW / `cog_*`.
+- **Checks:** rendered headless in Chrome. Label clipping and badge wrapping fixed; no script errors (all tiles and diagrams drawn). Tile clicks were not tested in the headless render.
+- **To keep in sync:** the Ch (memory chambers) tile changes when the mb3 runs finish.
