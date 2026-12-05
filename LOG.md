@@ -4824,9 +4824,9 @@ The lab's surprise (blend 7.6 vs switch 5.2 points with the same four units) res
   - B2. Sets with avoid or listen (four, fas, as): blend ≥ switch in ≥ 2/3 of designs each. Flee + seek only: switch ≥ blend in ≥ 2/3 (flee's moment is short and matters).
   - B3. Blend's advantage (four) grows with stones: mean difference at 24 stones > at 8.
 
-## 2026-12-05 21:54 (real clock): blend vs switch: results. A blend works only when every unit is quiet outside its moment
+## 2026-12-05 21:53 (real clock): blend vs switch: results. A blend works only when every unit is quiet outside its moment
 
-Run: `node walk/web/lab_sweep.js docs/lab/index.html` (27 seconds per design … 1,620 s in all, CPU shared with mb4) → `walk/results/lab_sweep.json`, `lab_sweep_summary.txt`. Mechanism check: `walk/web/lab_quiet.js` → `walk/results/lab_quiet.txt` (default world, 30 days).
+Run: `node walk/web/lab_sweep.js docs/lab/index.html` (1,620 s in all, about 60 s per design, CPU shared with mb4) → `walk/results/lab_sweep.json`, `lab_sweep_summary.txt`. Mechanism check: `walk/web/lab_quiet.js` → `walk/results/lab_quiet.txt` (default world, 30 days).
 
 **Sweep** (27 designs × 30 paired days; mean points over designs; blend − switch per design, paired by day):
 
