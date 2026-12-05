@@ -4,4 +4,7 @@ p = p.replace('/*SIM*/', open('sim.js').read()).replace('/*RULES*/', open('rules
 if '/*TAPE*/' in p:
     w = json.load(open('tape_lobe.json'))['W']
     p = p.replace('/*TAPE*/', open('tape.js').read() + '\nTAPE.load(' + json.dumps({k: (v if isinstance(v, list) else v) for k, v in w.items()}) + ');\n')
+if '/*RHY*/' in p:
+    w = json.load(open('rhythm_lobe.json'))['W']
+    p = p.replace('/*RHY*/', open('rhythm.js').read() + '\nRHY.load(' + json.dumps(w) + ');\n')
 open('out/index.html', 'w').write(p)

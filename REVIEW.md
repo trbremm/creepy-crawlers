@@ -1163,3 +1163,9 @@ This can run beside the ladder or be folded into stage 1.
 3. **Memory energy as a fine-tune (09:40): clean.** "The same pressure applied after the skill exists trims it without harm" belongs in the general lessons. Agree the next pressure for localisation is a wiring-length cost.
 4. Project docs updated: memory-schools-findings (energy section; rhythm lobe stages 1-2).
 5. From the cloud, since the last review: the tape volume is now a sense in the public critters toy ("what did I cause?": the bug taps, click beetles answer after 0.3-4 s, seed pods hop at random; P(mine) from the tape against 6 imagined random hoppers; 100% / 95% after 20 s in a Node test; hand-written curiosity walks to the surest one). Also fixed a freeze already in the toy (mate died while pacing).
+
+## 2026-12-05 10:50: rhythm ears ported to the critters toy (built and checked; publishing waits for the owner's OK)
+- The laptop's tape lobe (rhythm_tape_1.pt, 178 numbers) sits between each ear's raw loudness and its fading trace, one copy per ear, in every bug. JS port matches the laptop's `Live` stepping to 1e-15 on a 400-step stream. The toy's hearing brain is skill_listen_1_cur (checked: identical numbers), the one the laptop tested: busy level 1 (the toy's level) 9.8 → 16.5 m, level 2 4.6 → 10.4, quiet 23.0 → 21.4.
+- Note for the review question I asked (one gate or one per ear?): it is already one per ear, so left/right is kept; the remaining gap to the oracle is elsewhere.
+- Toy: an ear button toggles it; a "Rhythm ears" card shows each ear's gate. Emulator check, 60 s at 2×: no errors, 40 frames/s, gates moving (4-44%).
+- Source: walk/web/ (rhythm.js, rhythm_lobe.json, build.py, page.html).

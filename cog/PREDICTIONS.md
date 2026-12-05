@@ -161,3 +161,38 @@ Earlier task (count leak open): tape seeds 1-5 99-100 / 98-99 / 98, 100, 54, 99,
   to 12-16 (96-97) but not to 40-60 (52-64); the leaky ring inputs blur old pokes together.
 - One shared rule, 237 numbers, practised only on delays 2-8 in 60-step episodes, reaches 95-100% on delays 12-60 in episodes up to 160
   steps, near the ideal counter (97-100). The same cells with their own rules each (15,168 numbers) are at chance beyond the practised cells.
+
+## School 3a: train a conveyor (owner, 05:43) — written before running
+64 cells in a row, 4 numbers each; ONE shared rule (MLP on [own state, left neighbour's state] -> new state); cell 0's left neighbour is my
+poke. A shared read-out says, at every cell, "was there a poke i steps ago?". Trained with that answer given (a copy school), on a length
+curriculum (8 -> 16 -> 32 -> 64 cells). Arms: noise on every cell's state at every step during training (0.3) vs no noise. 3 seeds each.
+Measured: balanced accuracy (mean of hit rate and correct-rejection rate) at cells 8 / 32 / 64, and at cell 128 (a longer tape than
+trained), with test noise 0 / 0.1 / 0.3.
+- P25: noise-trained rules stay >= 95% at cell 64 under test noise 0.1, 3 of 3; and hold >= 90% at cell 128 (range by adding cells).
+- P26: noise-free rules pass at 8 hops (>= 95%) but fall below 80% at cell 64 under test noise 0.1 in at least 2 of 3.
+
+## School 3b: what code does a free memory choose? (rung 3) — written before running
+A free linear recurrent layer (32 units, h = A h + B poke) with a linear read-out per lag must report "was there a poke L steps ago" for
+lags sampled from NARROW (2-8) or WIDE (2-60). 3 seeds each. Then the eigenvalues of A: angle = frequency (waves), size = how slowly it fades.
+- P27: WIDE gives many complex eigenvalue pairs with spread frequencies (a Fourier-like bank) and sizes close to 1; NARROW gives mostly fast-
+  fading modes (sizes well below 1) with fewer distinct frequencies. WIDE recall at lags 40-60 well above chance; NARROW at chance there.
+- Added after the first 3b runs (before reading anything into frequencies): the orthogonal starting matrix already has spread rotations,
+  so "complex pairs with spread periods" cannot be credited to learning. Extra arm: start A with NO rotation (0.5 x identity + 0.01 noise),
+  WIDE and NARROW, 3 seeds. P27b: under WIDE, rotations (complex pairs) appear from a rotation-free start; under NARROW fewer.
+### Outcome 3a (conveyor, 3 seeds per arm, balanced accuracy at cells 8 / 32 / 64 / 128; trained up to 64)
+- noise-trained (0.3): 100 / 100 / 100 / 100 at test noise 0 and 0.1, 3 of 3; at test noise 0.3: 100 / 100 / 99.9-100 / 99.8-100.
+- noise-free: 100 everywhere at test noise 0 and 0.1, 3 of 3; at test noise 0.3: seed 1 88 / 65 / 54 / 50, seeds 2-3 99.9-100.
+- P25 held (and cell 128, twice the trained length, is perfect: range by adding cells). P26 failed: noise-free rules were robust at 0.1 too;
+  only 1 of 3 broke, and only under heavy noise (0.3). A shared tanh rule snaps signals back by itself (saturation regenerates); training
+  with noise made it reliable (3 of 3 at 0.3).
+### Outcome 3b (free linear memory, 32 units, 3 seeds; recall = balanced % with a fresh linear read-out at lags 4 / 20 / 40 / 60)
+- orthogonal start: NARROW 100 / 100 / 58-59 / 52-56, median |eigenvalue| 0.75-0.78, 1 slow mode (> 0.95);
+  WIDE 97-99 / 94-97 / 90-91 / 78-84, median 0.98-0.99, 32 of 32 slow modes. Periods spread in both (inherited from the start).
+- rotation-free start: NARROW 100 / 61-67 / 55-58 / 51-55, 9-11 rotating pairs, 0-1 slow modes, periods 2-7 steps plus fast-fading long ones;
+  WIDE 85-89 / 82-84 / 78-79 / 74-77, 11 rotating pairs, 12 slow modes, periods 9-85 steps spread across the lag range (3 of 3).
+- P27: held for decay (wide -> slow modes, narrow -> fast), frequencies not creditable from the orthogonal start. P27b: rotations DO emerge
+  from a rotation-free start (11 pairs, 3 of 3) — but under NARROW as well (9-11), so "fewer under narrow" failed; the difference is that
+  WIDE makes them long-lived and spreads their periods over the whole lag range (9-85 steps), NARROW keeps them short (2-7) or fading.
+- Reading: a free memory asked to recall over a wide range of delays builds a bank of slowly fading waves with spread periods (a
+  Fourier/Laplace mix, like the lattice hands, found by itself). Asked for short delays only, it builds fast-fading short waves and
+  forgets by lag 20-40.
