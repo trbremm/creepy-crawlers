@@ -1,0 +1,43 @@
+{
+ "phi_hover_deg": 142.5080071373709,
+ "lift_at_150deg_over_weight": 1.1079087297462662,
+ "CL_at_40deg": 1.7704732091594129,
+ "tests": {
+  "no_control_trimmed": {
+   "end": [
+    0.15,
+    0.15,
+    0.1
+   ]
+  },
+  "no_control_small_pitch_kick": {
+   "end": [
+    0.441,
+    0.15,
+    0.086
+   ],
+   "pitch_deg": 5.672282166068591
+  },
+  "hand_hover": {
+   "mean_cm": 0.4851115968250955,
+   "worst_max_cm": 0.49159241390747865
+  },
+  "hand_hover_gusts": {
+   "mean_cm": 6.116873659790686,
+   "worst_max_cm": 11.962541765225327
+  },
+  "hand_goto": {
+   "target": [
+    0.35,
+    0.3,
+    0.2
+   ],
+   "end": [
+    0.35,
+    0.3,
+    0.205
+   ],
+   "miss_cm": 0.48716459411948193
+  }
+ }
+}
