@@ -2500,3 +2500,34 @@ No prediction was written before these runs (they were a first build, run while 
   4. Failed: muscles and motors tie at 0%.
   5. Held.
 - Videos: `videos/final_m24_body3_cell1.gif` (body cell and single cell), `videos/final_m24_body1_aimer1.gif` (the aimer balls up).
+
+## 2026-12-05 — Touch-only school (owner: "the tentacle doesn't move, only feels and tries to imagine what it is touching")
+- **World** (`walk/tenttouch.py`): 8 segments hang still. An object is pressed in from one side at a chosen spot (segment, place along it, side): it approaches for 0.4 s, presses for 0.4 s and holds for 0.4 s.
+  - Shapes: round (cylinder), square (box, any rotation), long (capsule lying in the plane, any rotation). Size 3–15 cm. Squeeze 4–25 mm.
+- **Skin:** 16 pressure points per segment (8 along each side, 2.5 cm apart). Each reads how far the object squeezes a 1 cm elastic skin. I did not use MuJoCo contacts here: they give one point per touch, which hides the shape.
+- **Brain:**
+  - One shared cell per segment (a GRU, 48 units) reads its 16 points and messages from its two neighbours every 0.02 s. It never sees its own index.
+  - Readouts:
+    - where: which segment, where along it, which side;
+    - what: shape, size, pressing force;
+    - imagine: it draws the object's outline on a 24×24 grid (36 cm square) centred on the touch, in the arm's own frame.
+  - Easy first: the first 3 of 30 epochs use only big, firm touches.
+- **Training data:** 12,000 touches on segments 1–5 only.
+- **Tests:**
+  - new touches on segments 1–5;
+  - segments never touched in training (0, 6, 7);
+  - bigger objects (16–20 cm, never seen);
+  - firmer presses (30–40 mm, never seen);
+  - the same brain on a 12-segment tentacle.
+- **Controls:**
+  - untied: each segment has its own cell, so it knows where it is;
+  - shuffled: each skin is paired with another touch's answers.
+- **Runs:** 3 seeds each, 9 runs.
+- **Predictions (before running):**
+  1. Shared brain, new touches on trained segments: shape 85% or more (chance 33%), size within 1.5 cm, segment exact 90% or more, outline overlap (IoU) 0.6 or more, beating the "average outline" guess. In 3 of 3 seeds.
+  2. On segments never touched, the shared brain keeps shape and size within 5 points / 0.5 cm of its trained-segment scores. The untied brain drops to near chance on where (segment), and by 20 points or more on shape. In 3 of 3 seeds.
+  3. Bigger objects: shape holds within 10 points; size is underestimated (error above 2 cm), because answers saturate at the trained range.
+  4. Firmer presses: shape and where hold; force is underestimated.
+  5. 12 segments: where holds (over 80% within ±1 segment); shape drops by 10 points or more, because the spacing of pressure points changes.
+  6. Shuffled: shape about 33%, segment about 20% (1 in 5), outline no better than the average guess.
+- **Hardest part, as I expect it:** round vs long seen end-on look alike. With a single pressed point, curvature is the only cue.
