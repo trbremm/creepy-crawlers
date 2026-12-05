@@ -3984,3 +3984,11 @@ Code and write-up in `cog_feel/`: `PREDICTIONS.md` (written before any run, pilo
 - Note: `summarize.py` and `fig_hops.py` read V4/V6 from `cog_orient/results/`; unzip `cog_orient/runs_results_logs.zip` there first.
 - Next: NEAR + 2 long links (do they add?); V4 with R=40 settles (time to compute vs distance to travel); check where arena/tentacle volumes put their read-out.
 - Full write-up: `cog_smallworld/RESULTS.md`, figure `cog_smallworld/fig_hops.png`.
+
+## 2026-12-05 ~13:20 UTC: learned fold (cog_smallworld/fold.py), owner's DNA-looping / protein-folding idea
+- What: ordered sheet + soft trainable contact map (each cell picks one non-neighbour source, softmax temperature 1 -> 0.05, gate with L1 1e-3) = LF; then retrain from scratch with LF's top-2 (F2) / top-9 (F9) contacts as hard links. Seeds 0-2, 3000 steps, same recipe. Predictions first: `cog_smallworld/PREDICTIONS_fold.md`.
+- 9-exam mean (3-seed mean): F2 0.120 (0.119-0.122) vs random 2 links S1 0.134 (0.119-0.152); F9 0.122 vs random 9 links S5 0.136; LF soft 0.128; S20 (35 random) 0.125; V6 shuffled 0.118; NEAR 0.141; ordered 0.191.
+- Where contacts land: in all 3 seeds all top-9 contacts run from inputs (t 0-7) to the read-out end (t 13-17); the strongest two feed the read-out area from inputs t=4-5. No other loops. Figure `cog_smallworld/fig_fold.png`.
+- Predictions P-F1..P-F5 held (P-F4 only on the 3-seed mean: two seeds at 0.131 vs <= 0.13).
+- Odd: gates never opened (all 0.25-0.29), so the soft ranking is weak; the hard retrain is the clean test. NEAR has the same hops (3.0) but is worse than F2; guess: a labelled shortcut slot lets the rule treat far news differently (untested).
+- Next: NEAR with its nearby inputs routed through the shortcut slot (does the labelled channel matter?); try a learned fold on a tentacle/leg chain.
