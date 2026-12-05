@@ -58,9 +58,11 @@ class RBrain:
 
 def new_food(rng, pos, obs, k=1):
     out = []
-    while len(out) < k:
+    for _ in range(100_000 * k):   # was `while`: same risk as creature.spot (LOG 2026-12-04 17:20; REVIEW 20:40 #2), e.g. a non-finite position
+        if len(out) >= k: break
         a, d = rng.uniform(0, 2 * np.pi), R_WORLD * np.sqrt(rng.uniform()); p = pos * 0 + d * np.array([np.cos(a), np.sin(a)])
         if np.hypot(*(p - pos)) > 6 and (not len(obs) or (np.hypot(obs[:, 0] - p[0], obs[:, 1] - p[1]) > obs[:, 2] + 1.5).all()): out.append(p)
+    while len(out) < k: a = rng.uniform(0, 2 * np.pi); out.append(10.0 * np.array([np.cos(a), np.sin(a)]))   # fallback: 10 m from the world centre
     return np.array(out)
 
 
