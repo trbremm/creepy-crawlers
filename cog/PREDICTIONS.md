@@ -135,3 +135,29 @@ untied controls (1 seed each, mixed lengths) also at chance, so they say nothing
 - Far delays (40-60) fail through episode length (practised delays in 160 steps: 65%), not through cell position (30-40 in 100 steps: 90%).
 - P19 (rings) and P20 (untied, shuffled) not tested properly: rings not run; the controls only ran in the stalled mixed-length setting.
 - Training is the weak point: from 3e-3 to 1e-2 and soft maximum, 4 of 9 single-length runs still stalled at chance.
+
+## School 2f: tape v4 (owner, 04:57: "can we try that here?") — written before running
+Change: each cell's state is LEAKY (each step: state = 0.98 * state + 0.02 * rule output, a memory of about 50 steps), so it settles to
+a steady level whatever the episode length; no per-60 rescaling. Rings get the same leak on their inputs (old pokes fade, 0.98 per step).
+Trained on delays 2-8, 60-step episodes only; lr 1e-2 then 3e-3, soft maximum, clipping. 5 seeds for the main tape (no neighbour links).
+- P21: at least 3 of 5 seeds train (>= 90% in range); those reach >= 85% at 12-16 AND at 40-60 (160 steps).
+- P22: practised delays in a 160-step episode >= 90% (the length problem is gone).
+- P23: untied cells (own rule each; 3 seeds): <= 60% at 12-16 and 40-60, whatever they do in range. Shuffled pokes (2 seeds): 45-55%.
+- P24: rings (3 seeds): >= 85% at 12-16 and 40-60 when they train.
+- v4 changes made after seed 1 stalled (before any v4 result counted): starting weights larger (rule output and readout x1.0, the two channels
+  differed by 0.001 at the start and the gradient was noise), 1,500 steps instead of 600. Same for every v4 run.
+- Leak found in v4: the tape fed SHUFFLED pokes scored 61-76% (should be 45-55). Cause: the number of my pokes is kept by shuffling, and
+  my channel's flash count follows my poke count, while the other channel's follows the hidden stream's count. A volume that adds things
+  up can compare counts; the GRU control and the hand-built lattice could not. Fix (task v3): the hidden poke stream is my own poke train
+  shuffled in time, so both channels come from the same number of pokes. Re-run on the fixed task: tape seeds 1-2, shuffled control,
+  untied control. The earlier v4 numbers stay in the log but the verdict uses the fixed task.
+### Outcome 2f (v4 leaky tape), accuracy % in range / 12-16 / 40-60 (160 steps) / weak link / practised delays in 160 steps
+Fixed task (same poke count on both channels): tape seed 1 99 / 96 / 100 / 94 / 100; seed 2 99 / 95 / 100 / 94 / 100;
+  shuffled pokes 49-53 everywhere (no leak left); untied cells 96 / 42 / 45 / 86 / 100.
+Earlier task (count leak open): tape seeds 1-5 99-100 / 98-99 / 98, 100, 54, 99, 92 / 96-97; untied (2 seeds) 96-97 / 54-56 / 49-51;
+  rings (2 seeds) 99 / 96-97 / 52-64; shuffled 61-76 (the leak).
+- P21 held (5 of 5 trained after the init fix; 4 of 5 >= 85% at both new ranges; seed 3 failed long episodes: 54 at 40-60, 50 for practised
+  delays in 160 steps). P22 held in 4 of 5. P23 held (untied 42-56 beyond range; shuffled 49-53 on the fixed task). P24 failed: rings carry
+  to 12-16 (96-97) but not to 40-60 (52-64); the leaky ring inputs blur old pokes together.
+- One shared rule, 237 numbers, practised only on delays 2-8 in 60-step episodes, reaches 95-100% on delays 12-60 in episodes up to 160
+  steps, near the ideal counter (97-100). The same cells with their own rules each (15,168 numbers) are at chance beyond the practised cells.

@@ -3540,3 +3540,11 @@ Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=150 FAT=1 FATP=0 FATFIX=1 DA=1
 - Check: the step-by-step numpy versions (used inside the worlds) match the torch versions to 6e-8 (coch and mix).
 **Queued after stage 1:** record 0.75 s data (1500 episodes) → train coch and mix (3 seeds, 1500 steps) → transfer for tape / gru / coch / mix (3 seeds each) → hearing brains 1–3 with coch / mix lobes at levels 0/1/2/4 → `results/rhythm_{coch,mix}_<s>.json`, `results/rhythm_transfer_<kind>_<s>.json`, `results/rhythm_test2_<b>.json`.
 **Predictions (written before running):** (1) in the period transfer, after 50 read-out-only steps, coch recovers further (lower error relative to its own 0.6 s error) than tape and gru in at least 2 of 3 seeds, and read-out-only beats training the whole lobe from scratch for the same 300 steps for coch and tape, not for gru. (2) In the worlds at level 2, mix ≥ max(tape, coch) − 1 m for at least 2 of 3 brains. (3) tape is sharper than coch on onset timing: tape's decoy gate lower than coch's in at least 2 of 3 seeds.
+
+## 2026-12-05 06:45 — Proposed, not started (owner: "Let's wait for the results to decide carefully"): numerical cognition / emergent Fourier
+Owner asked whether to train numerical abilities such as a truncated Fourier transform. Answer given: not as a supervised target (a DFT is a fixed linear map; one layer learns it trivially), but as emergence: does a shared-rule volume become frequency-tuned, and ordered, when a task or an energy cost calls for it (cf. efficient-coding results: cochlea-like filters from natural sounds, Smith & Lewicki 2006; edge filters from natural images, Olshausen & Field 1996). Candidates, cheapest first, to be decided after the rhythm results:
+1. Probe the trained tape lobes for rhythm tuning (no training).
+2. Cochlea with emergent tuning: shared cell + a graded medium (2 learned numbers: the period at each end), as the basilar membrane's stiffness gradient sets its place-pitch map.
+3. A sound school (several pitches and rhythms, shared-rule volume, firing-energy cost): do tuned, ordered cells appear?
+4. Multi-period rings (grid-cell-like, the moiré lattice) for the way-home drift.
+Other numerical schools noted: same / different, comparison, approximate magnitude (Weber).

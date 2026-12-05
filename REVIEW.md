@@ -1100,3 +1100,36 @@ This can run beside the ladder or be folded into stage 1.
 - GRU absolute 0.03/0.04/**0.51-1.19**/0.15-0.19/0.09/**0.21-0.23**; window absolute 0.05/0.06/0.20/0.22-0.24/0.10-0.12/0.22-0.25; **window relative (inputs relative to the newest frame) 0.05/0.06/0.06/0.27-0.29/0.09-0.10/0.07**.
 - **Relative coordinates carry anywhere** (position, longer time), the shared-local-rule lesson again; absolute lobes fail outside the box they learned in. **Nothing extrapolates to stronger gravity than it saw** (all 4-7× worse); the GRU degrades least (prediction P4 said the relative window would: failed).
 - Next: give the extrapolator a structure that integrates (velocity and acceleration as state, updated by the same rule each step) and test gravity 2.5 again; then the transfer exams (catching a drifting ball; the tentacle's touch curiosity with the lattice timer).
+
+## 2026-12-05 04:20: one timing network at several clock speeds (owner: "add networks trained to different times"); cog/speeds.py
+- The correlation GRU (trained on delays 2-8) copied at speeds ×1/×2/×4/×8: copy s sees the last 60·s steps pooled s at a time; no retraining. 3 seeds, 480-step episodes, accuracy %.
+- **Each copy covers its own band:** ×2 gets delays 12-16 to 95-96 (the single GRU 49-51; the lattice timer 92-94); ×8 gets 30-40 to 81-90 and 40-60 to 73-85.
+- **Combining fails to keep it:** most-confident copy 91-95 / 86-89 / 61-71 / 54-60 (at 2-8 / 12-16 / 30-40 / 40-60); sum of votes 93-94 / 92-95 / 65-73 / 56-62; a 5-number combiner trained on delays 2-60: 72 / 89-92 / 84-89 / 70-78. Wrong copies are confidently wrong.
+- **Slow copies blur:** at ×8 a pooled step holds a poke ~57% of the time, far denser than training (risk named before running). The lattice timer per poke stays best at long delays (96 at 40-60).
+- Prediction P12 (bank > 85% at 12-16 and 40-60): held at 12-16, failed at 40-60.
+- Ideas, untested: train the slow copies' world sparse (pokes scaled by speed) or let each copy say "nothing here" (a third output trained on random-only channels) so the combiner can ignore it.
+
+## 2026-12-05 04:35: a network that watches a network that counts (owner: "more towards brain waves"); cog/watch.py
+- Counter (frozen, sees only my pokes): lattice hands as oscillators reset by each poke (1 counter, or 8 slots); a GRU trained in a count school (steps since my last poke, error 0.2-0.3 steps); the same GRU untrained. Watcher: a 16-unit GRU that never sees pokes, only the counter's activity and the two flash channels. Trained on delays 2-8; 3 seeds; accuracy % in range / 12-16 / 40-60 / 60% link.
+- lattice ×1: 97 / 50-53 / 51 / 91-92; lattice ×8 slots: 94-97 / 41-49 / 47-51 / 86-89; trained GRU counter: 95-97 / 48-56 / 50-51 / 88-91; untrained counter: 92-98 / 50-56 / 47-53 / 80-89; counter from the wrong episode: 50-54 (no leak).
+- **Every watcher learns the practised rhythm positions, never "always the same phase".** Beyond the practised delays all are at chance, whatever the counter. A trained counter is no better than a random one.
+- **Blocking memorisation** (the hands turned by a random shift each training episode, so only consistency can score): 48-53% everywhere, in range too. The relational rule (compare phases across events and slots) is out of reach for this watcher.
+- Predictions: P13, P14, P16, P17 failed; P15 and the leak control held.
+- **Reading:** the generalising part of the lattice timer (v3: 92-96% at new delays) is its readout, a vote pile-up on "whatever delay keeps repeating". That rule is hand-built; no learned watcher found it. Next candidates: give the watcher an explicit comparison (attention over its own past flash readings, i.e. "does this reading match an earlier one?"), or a school for "same or different" first.
+
+## 2026-12-05 05:25: geometry for the timing watcher (owner: "volume topology matters; try a different geometry"); cog/tape.py
+- **Tape volume:** 64 cells in a row; my pokes ride a fixed conveyor (cell i holds my poke from i steps ago). Every cell runs the SAME learned rule (237 numbers in total) on [belt here, this channel's flash, own state (± neighbours)] and accumulates; channel score = soft maximum over cells. Trained on delays 2-8 only, so only cells 2-8 ever see the real signal.
+- **Where training worked, it carried to new delays:** no-neighbour tape 99 / **97** and 99 / **95** (in range / delays 12-16), tape with neighbours 99 / **96**; partial seeds 87 / 71 and 95 / 80. The plain GRU: 97-98 / 51-53. **First learned system that generalises to unpractised delays,** and it is the geometry plus sharing that does it.
+- **Far delays fail through episode length, not position:** practised delays in a 160-step episode 65%; 30-40 in 100 steps 90%; 40-60 in 160 steps 52-59. The cell's running state was never run past 60 steps.
+- **Training is unreliable:** 4 of 9 single-length runs stalled at chance (needed lr 1e-2, soft max, clipping); training on mixed lengths (60/100/160) stalled 3 of 3, controls (untied, shuffled) only ran there, so they say nothing yet. Rings not run.
+- Predictions: P18 failed as written (40-60; not 3 of 3) but its core held in the runs that trained; P19/P20 untested.
+- **Next:** make the cell's state bounded or leaky (so length doesn't matter) and train reliably (more seeds, curriculum from short to long); then untied/shuffled controls and the rings.
+
+## 2026-12-05 06:10: tape volume v4, leaky cells: one shared rule carries timing to every delay (cog/tape.py, LEAK=1)
+- Changes from v3: each cell's state is leaky (0.98 per step, memory ~50 steps), larger starting weights (the two channels differed by 0.001 at the start and the gradient was noise), 1,500 steps. Still trained on delays 2-8 in 60-step episodes only.
+- **Leak found and closed:** the shuffled-poke control scored 61-76%: shuffling keeps my poke count, and my channel's flash count follows it. A volume that adds up can compare counts (the GRU control and the lattice could not). Fix: the other channel's hidden pokes are my own poke train shuffled in time (same count). corr.py changed; ideal counter unchanged (98 / 97 / 100 / 91).
+- **Fixed task, accuracy % (in range / 12-16 / 40-60 in 160 steps / 60% link / practised delays in 160 steps):** tape seed 1 **99 / 96 / 100 / 94 / 100**; seed 2 **99 / 95 / 100 / 94 / 100**; shuffled pokes 49-53 (no leak); untied cells (each its own rule, 15,168 numbers) 96 / 42 / 45 / 86 / 100.
+- On the leaky task first: 5 of 5 seeds trained; 4 of 5 ≥ 92% at 40-60; seed 3 failed long episodes (50-54). Rings (2 seeds) 99 / 96-97 / 52-64: they carry to 12-16 but blur old pokes.
+- **Reading:** 237 shared numbers practised on delays 2-8 reach 95-100% on delays up to 60 in episodes up to 160 steps, near the ideal counter. The same cells without sharing memorise their cells and are at chance beyond them. Geometry (time laid out as space) + one shared local rule = the generalising readout that no learned watcher found. The plain GRU: 51-53 / 49.
+- Predictions: P21 held (4 of 5), P22 held (4 of 5), P23 held, P24 failed (rings at 40-60).
+- Caveat: the conveyor itself (cell i holds my poke from i steps ago) is fixed, not learned, like the lattice hands. Next: a learned conveyor (cells pass their input to the neighbour, same rule), then the transfer exam (the tentacle's "what did I cause").

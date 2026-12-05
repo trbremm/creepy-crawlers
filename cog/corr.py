@@ -10,7 +10,7 @@ RATE, NOISE = 0.1, 0.02
 def batch(rng, B, T=60, dmin=2, dmax=8, link=0.9):
     poke = (rng.random((B, T)) < RATE).astype(np.float32)
     d = rng.integers(dmin, dmax + 1, B)
-    ghost = (rng.random((B, T)) < RATE).astype(np.float32)        # the other channel is caused by someone else's hidden pokes, same rules,
+    ghost = np.stack([rng.permutation(p) for p in poke])            # someone else's hidden pokes: my poke train shuffled in time (same count),
     mine = np.zeros((B, T), np.float32); other = np.zeros((B, T), np.float32)   # so counts and timing statistics match (no count shortcut)
     for b in range(B):
         for src, dst in ((poke, mine), (ghost, other)):
