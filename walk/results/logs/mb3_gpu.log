@@ -1,0 +1,54 @@
+{"kind": "multi", "seed": 1, "steps": 1500, "nparams": 82, "device": "cuda"}
+step     0  live right 43%  recovery 52%  forgetting 0.002-0.269      1s
+step   250  live right 99%  recovery 99%  forgetting 0.002-0.234    198s
+step   500  live right 100%  recovery 100%  forgetting 0.002-0.235    395s
+step   750  live right 99%  recovery 99%  forgetting 0.002-0.236    588s
+step  1000  live right 100%  recovery 100%  forgetting 0.002-0.236    780s
+step  1250  live right 100%  recovery 100%  forgetting 0.002-0.236    981s
+step  1500  live right 100%  recovery 100%  forgetting 0.002-0.235   1174s
+--- mb3_multi_1 (82 numbers): standard: right 100% last200 100% rec 100%/100% stale 0%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 99% rec 99%/99% stale 1%  forget 0.002 0.005 0.006 0.009 0.068 0.061 0.123 0.235
+{"kind": "multi", "seed": 2, "steps": 1500, "nparams": 82, "device": "cuda"}
+step     0  live right 55%  recovery 54%  forgetting 0.002-0.269      1s
+step   250  live right 100%  recovery 99%  forgetting 0.002-0.238    195s
+step   500  live right 100%  recovery 100%  forgetting 0.002-0.224    389s
+step   750  live right 100%  recovery 100%  forgetting 0.002-0.214    581s
+step  1000  live right 100%  recovery 100%  forgetting 0.002-0.204    775s
+step  1250  live right 100%  recovery 100%  forgetting 0.002-0.196    979s
+step  1500  live right 100%  recovery 100%  forgetting 0.002-0.187   1186s
+--- mb3_multi_2 (82 numbers): standard: right 100% last200 100% rec 100%/100% stale 0%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 99% rec 99%/99% stale 1%  forget 0.002 0.005 0.005 0.032 0.073 0.071 0.117 0.187
+{"kind": "multi", "seed": 3, "steps": 1500, "nparams": 82, "device": "cuda"}
+step     0  live right 45%  recovery 43%  forgetting 0.002-0.269      1s
+step   250  live right 98%  recovery 96%  forgetting 0.003-0.313    209s
+step   500  live right 99%  recovery 99%  forgetting 0.003-0.281    416s
+step   750  live right 100%  recovery 99%  forgetting 0.003-0.259    621s
+step  1000  live right 100%  recovery 99%  forgetting 0.003-0.235    825s
+step  1250  live right 100%  recovery 100%  forgetting 0.003-0.208   1040s
+step  1500  live right 100%  recovery 100%  forgetting 0.003-0.183   1258s
+--- mb3_multi_3 (82 numbers): standard: right 100% last200 99% rec 99%/99% stale 0%  calm: right 100% last200 100% rec 99%/99% stale 0%  volatile: right 99% last200 99% rec 98%/99% stale 1%  forget 0.003 0.006 0.007 0.014 0.013 0.071 0.141 0.183
+{"kind": "hour", "seed": 1, "steps": 1500, "nparams": 75, "device": "cuda"}
+step     0  live right 57%  recovery 56%  forgetting 0.018-0.018      1s
+step   250  live right 99%  recovery 99%  forgetting 0.014-0.014    232s
+step   500  live right 100%  recovery 100%  forgetting 0.012-0.012    453s
+step   750  live right 100%  recovery 99%  forgetting 0.011-0.011    681s
+step  1000  live right 100%  recovery 100%  forgetting 0.010-0.010    924s
+step  1250  live right 100%  recovery 100%  forgetting 0.009-0.009   1168s
+step  1500  live right 100%  recovery 100%  forgetting 0.008-0.008   1376s
+--- mb3_hour_1 (75 numbers): standard: right 100% last200 99% rec 99%/99% stale 1%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 98% rec 99%/99% stale 1%  forget 0.008 0.008 0.008 0.008 0.008 0.008 0.008 0.008
+{"kind": "hour", "seed": 2, "steps": 1500, "nparams": 75, "device": "cuda"}
+step     0  live right 55%  recovery 54%  forgetting 0.018-0.018      1s
+step   250  live right 100%  recovery 100%  forgetting 0.016-0.016    206s
+step   500  live right 100%  recovery 100%  forgetting 0.014-0.014    416s
+step   750  live right 100%  recovery 100%  forgetting 0.013-0.013    594s
+step  1000  live right 100%  recovery 100%  forgetting 0.012-0.012    739s
+step  1250  live right 100%  recovery 100%  forgetting 0.011-0.011    884s
+step  1500  live right 100%  recovery 100%  forgetting 0.010-0.010   1030s
+--- mb3_hour_2 (75 numbers): standard: right 100% last200 100% rec 100%/99% stale 0%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 99% rec 99%/99% stale 1%  forget 0.010 0.010 0.010 0.010 0.010 0.010 0.010 0.010
+{"kind": "hour", "seed": 3, "steps": 1500, "nparams": 75, "device": "cuda"}
+step     0  live right 38%  recovery 42%  forgetting 0.018-0.018      1s
+step   250  live right 99%  recovery 98%  forgetting 0.017-0.017    136s
+step   500  live right 100%  recovery 99%  forgetting 0.014-0.014    273s
+step   750  live right 100%  recovery 100%  forgetting 0.013-0.013    408s
+step  1000  live right 100%  recovery 99%  forgetting 0.011-0.011    543s
+step  1250  live right 100%  recovery 100%  forgetting 0.010-0.010    680s
+step  1500  live right 100%  recovery 99%  forgetting 0.010-0.010    838s
+--- mb3_hour_3 (75 numbers): standard: right 99% last200 98% rec 96%/97% stale 1%  calm: right 100% last200 99% rec 98%/98% stale 0%  volatile: right 98% last200 96% rec 94%/96% stale 2%  forget 0.010 0.010 0.010 0.010 0.010 0.010 0.010 0.010

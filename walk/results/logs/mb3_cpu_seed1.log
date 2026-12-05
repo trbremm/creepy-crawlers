@@ -1,0 +1,18 @@
+{"kind": "one", "seed": 1, "steps": 1500, "nparams": 59, "device": "cpu"}
+step     0  live right 35%  recovery 46%  forgetting 0.018-0.018      2s
+step   250  live right 96%  recovery 87%  forgetting 0.019-0.019    333s
+step   500  live right 99%  recovery 99%  forgetting 0.016-0.016    659s
+step   750  live right 100%  recovery 99%  forgetting 0.014-0.014    989s
+step  1000  live right 100%  recovery 100%  forgetting 0.013-0.013   1315s
+step  1250  live right 100%  recovery 100%  forgetting 0.012-0.012   1643s
+step  1500  live right 100%  recovery 100%  forgetting 0.011-0.011   1969s
+--- mb3_one_1 (59 numbers): standard: right 100% last200 100% rec 100%/99% stale 0%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 99% rec 99%/99% stale 1%  forget 0.011
+{"kind": "pair", "seed": 1, "steps": 1500, "nparams": 59, "device": "cpu"}
+step     0  live right 24%  recovery 29%  forgetting 0.018-0.018      4s
+step   250  live right 98%  recovery 98%  forgetting 0.013-0.013    570s
+step   500  live right 99%  recovery 99%  forgetting 0.011-0.011   1133s
+step   750  live right 99%  recovery 97%  forgetting 0.010-0.010   1717s
+step  1000  live right 100%  recovery 99%  forgetting 0.009-0.009   2330s
+step  1250  live right 100%  recovery 100%  forgetting 0.008-0.008   2962s
+step  1500  live right 100%  recovery 100%  forgetting 0.007-0.007   3527s
+--- mb3_pair_1 (59 numbers): standard: right 100% last200 100% rec 100%/99% stale 0%  calm: right 100% last200 100% rec 100%/100% stale 0%  volatile: right 99% last200 99% rec 99%/99% stale 1%  forget 0.007 0.007

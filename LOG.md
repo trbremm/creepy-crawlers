@@ -4763,3 +4763,43 @@ The scoring formula was not changed to favour any build.
 - Listen costs food (after each meal the bug courts for ~6 s).
 - Mirror ×−1 gives the opposite behaviour (0 food).
 - **Checks:** headless Chrome render (light and dark); an injected script switched the vertex and ran Test with no script errors, and the scoreboard filled.
+
+## 2026-12-05 21:19 (real clock): short/long-term memory (mb3) results; next: unreliable lessons × number of chambers (mb4), design and predictions
+
+**mb3 results** (live-trained, 1,500 steps, 3 seeds each; `walk/results/mb3_*.json`, logs `walk/results/logs/mb3_{gpu,cpu_seed*}.log`). Right / recovery on the 1st encounter after a new taste, 500 × 600-encounter streams:
+
+| model | standard (flips 2%) | calm (0.5%) | volatile (5%) | learned forgetting per encounter |
+|---|---|---|---|---|
+| one (59) | 99.7–99.8 / 99.3–99.6% | 99.9–100 / 99.8–99.9% | 99.0–99.3 / 97.8–98.8% | 0.9–1.1% |
+| pair (59) | 99.7 / 99.3–99.6% | 99.9 / 99.7–99.9% | 99.2–99.3 / 98.6–99.2% | 0.7–1.0% |
+| hour (75) | 99.1–99.7 / 96.3–99.6% | 99.7–99.9 / 98.0–99.9% | 97.9–99.3 / 93.9–99.1% | 0.8–1.0% |
+| multi (82) | 99.7–99.8 / 98.8–99.7% | 99.8–100 / 99.2–99.9% | 99.3–99.5 / 98.3–99.2% | 0.2–0.3% … 18–24% |
+
+- Leak check (mb3_one_1): dopamine removed → 50.0%; dopamine from another stream → 50.1%.
+- **Predictions:**
+  - M1 (multi beats the best shared by ≥ 2 points): **failed**, ceiling.
+  - M2 (multi's worst case higher): held in 2/3, but by ≤ 0.5 points; I call it a tie.
+  - M3 (spread ≥ 10×: 61–117×; both ends carry read-out weight ≥ 20% of the largest): **held** 3/3 for the spread, 2/3 for the weights (seed 3: slowest at 15%).
+  - M4 (shared models settle at 1.5–7% forgetting, recovery < 90%): **failed**. They settled *slower* (0.7–1.1%) and recover at 94–99%.
+  - M5 (live training → ≥ 85%): **held** (≥ 99.1%).
+- **Reading:** when every taste tells the truth, the best strategy is to believe the latest taste fully. One memory speed is enough, and every shape ties at the ceiling. The multi-chamber model still kept fast and slow chambers and uses both.
+
+**Next, mb4 (owner: "3 and 4" → unreliable lessons together with the number of chambers).**
+- **Code changes:**
+  - `walk/mb_live.py` `stream(..., ptrue=1.0)`: each taste tells the truth with probability ptrue, else the opposite. Extra random draws happen only when ptrue < 1. Checked: ptrue = 1 reproduces earlier streams exactly; ptrue = 0.75 lies on 25.0% of tastes.
+  - New `walk/mb4.py`: as mb3 with PTRUE (default 0.75), and kinds:
+    - one (59);
+    - hour (8 compartments, one shared forgetting rate);
+    - multi N (N compartments, each its own forgetting rate, started 0.25% → 27%), N = 2, 3, 4, 8.
+  - Exams: lessons true 90 / 75 / 60%, and all true (500 × 600, flips 2%).
+- **Smoke test:** 20 steps, deleted; runs, no learning yet.
+- **Runs:** 3 seeds each, 1,500 steps, trained at ptrue 0.75.
+  - GPU, one at a time: hour, multi8, multi4.
+  - CPU, one process per seed: one, multi2, multi3.
+
+**Predictions:**
+- U1. Unreliable lessons take every model off the ceiling: "one" right at true75 ≤ 95% in 3/3.
+- U2. Chambers pay: multi8 beats both one and hour by ≥ 2 points at true75 in ≥ 2/3 seeds.
+- U3. Diminishing returns in the number of chambers: multi2 captures ≥ 60% of multi8's gain over one (mean over seeds).
+- U4. multi keeps a forgetting spread ≥ 10× in 3/3 (N ≥ 2). The shared models settle slower than in mb3 (averaging over lies): forgetting below 0.9%.
+- U5. The chambers' advantage over one grows as lessons get less reliable: gain at true60 > gain at true90, in ≥ 2/3 seeds of multi8.

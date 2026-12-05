@@ -12,7 +12,9 @@ from mbschool import HERE, DEV, DIN, NOISE, kc_layer, Rule, GRU
 from mb_eigen import load
 
 
-def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55):
+def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55, ptrue=1.0):
+    """ptrue < 1: each taste tells the truth only with probability ptrue (else the opposite); extra random draws only then, so ptrue = 1
+    reproduces earlier streams exactly (mb3.py, LOG 2026-12-05 21:xx)."""
     g = np.random.default_rng(seed); od = g.standard_normal((B, P, DIN)); val = np.where(g.random((B, P)) < 0.5, -1.0, 1.0)
     known = np.zeros((B, P), bool); since = np.full((B, P), -1)                                      # since = encounters since the first new taste
     X = np.zeros((B, T, DIN)); D = np.zeros((B, T)); Y = np.zeros((B, T)); S = np.zeros((B, T), int); R = np.full((B, T), -1)
@@ -24,6 +26,7 @@ def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55):
         X[:, t] = od[b, i] + NOISE * g.standard_normal((B, DIN)); Y[:, t] = val[b, i]
         S[:, t] = np.where(known[b, i], 1, np.where(since[b, i] == -2, 2, 0)); R[:, t] = np.where(known[b, i], since[b, i], -1)
         tasted = g.random(B) < ptaste; D[:, t] = np.where(tasted, val[b, i], 0.0)
+        if ptrue < 1: lie = g.random(B) >= ptrue; D[:, t] = np.where(lie, -D[:, t], D[:, t])
         since[b, i] = np.where(known[b, i], since[b, i] + 1, since[b, i]); first = tasted & ~known[b, i]
         known[b[first], i[first]] = True; since[b[first], i[first]] = 0
     f = lambda a, dt=torch.float32: torch.tensor(a, dtype=dt, device=DEV); return f(X), f(D), f(Y), f(S, torch.long), f(R, torch.long)
