@@ -1,0 +1,9 @@
+{"kind": "gru", "seed": 3, "steps": 3000, "nparams": 74544, "device": "cuda"}
+step     0  error 25.45 cells (hidden 25.01)  found after cover 0%      1s
+step   500  error 0.82 cells (hidden 1.49)  found after cover 83%     50s
+step  1000  error 0.47 cells (hidden 1.01)  found after cover 92%     97s
+step  1500  error 0.28 cells (hidden 0.34)  found after cover 100%    137s
+step  2000  error 0.28 cells (hidden 0.31)  found after cover 100%    178s
+step  2500  error 0.27 cells (hidden 0.30)  found after cover 100%    229s
+step  3000  error 0.27 cells (hidden 0.31)  found after cover 100%    279s
+--- perm_gru_3 (74544 numbers): trained: err 0.27 hid 0.30 found 100%  right_half: err 26.05 hid 25.16 found 0%  cover_8: err 0.46 hid 0.74 found 99%  cover_12: err 2.80 hid 2.83 found 69%  faster_1_3_to_1_6: err 2.82 hid 2.76 found 32%  both_halves: err 12.92 hid 11.95 found 26%  right_half_cover_8: err 25.76 hid 24.77 found 0%

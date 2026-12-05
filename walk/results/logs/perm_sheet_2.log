@@ -1,0 +1,9 @@
+{"kind": "sheet", "seed": 2, "steps": 3000, "nparams": 234, "device": "cuda"}
+step     0  error 2.94 cells (hidden 4.55)  found after cover 18%      1s
+step   500  error 1.77 cells (hidden 3.90)  found after cover 65%    185s
+step  1000  error 1.56 cells (hidden 3.53)  found after cover 70%    371s
+step  1500  error 1.39 cells (hidden 2.60)  found after cover 73%    552s
+step  2000  error 1.34 cells (hidden 2.02)  found after cover 73%    729s
+step  2500  error 1.25 cells (hidden 1.52)  found after cover 83%    907s
+step  3000  error 1.22 cells (hidden 1.54)  found after cover 86%   1083s
+--- perm_sheet_2 (234 numbers): trained: err 1.23 hid 1.50 found 83%  right_half: err 1.48 hid 1.52 found 83%  cover_8: err 3.04 hid 6.56 found 83%  cover_12: err 5.36 hid 9.51 found 66%  faster_1_3_to_1_6: err 5.25 hid 5.10 found 26%  both_halves: err 0.84 hid 1.62 found 84%  right_half_cover_8: err 2.98 hid 5.81 found 82%

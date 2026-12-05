@@ -1,0 +1,9 @@
+{"kind": "untied", "seed": 3, "steps": 3000, "nparams": 11185, "device": "cuda"}
+step     0  error 4.62 cells (hidden 7.19)  found after cover 24%      2s
+step   500  error 1.35 cells (hidden 2.65)  found after cover 48%    584s
+step  1000  error 1.02 cells (hidden 2.56)  found after cover 54%   1099s
+step  1500  error 0.57 cells (hidden 1.10)  found after cover 94%   1528s
+step  2000  error 0.55 cells (hidden 0.89)  found after cover 93%   1919s
+step  2500  error 0.53 cells (hidden 0.98)  found after cover 95%   2298s
+step  3000  error 0.53 cells (hidden 0.92)  found after cover 96%   2661s
+--- perm_untied_3 (11185 numbers): trained: err 0.53 hid 0.81 found 96%  right_half: err 21.26 hid 21.23 found 0%  cover_8: err 1.13 hid 2.44 found 94%  cover_12: err 3.03 hid 4.90 found 94%  faster_1_3_to_1_6: err 4.43 hid 5.44 found 25%  both_halves: err 10.96 hid 10.03 found 30%  right_half_cover_8: err 21.26 hid 21.15 found 0%
