@@ -4722,3 +4722,44 @@ New `docs/catalog/index.html`, linked from the project page (`docs/index.html`, 
 - **Sources:** facts copied from this log (entries 2026-12-01 to today) and `walk/lobes.py`. The reviewer's units (tentacle muscle cell, canal pairs, small-world links) are cited from REVIEW / `cog_*`.
 - **Checks:** rendered headless in Chrome. Label clipping and badge wrapping fixed; no script errors (all tiles and diagrams drawn). Tile clicks were not tested in the headless render.
 - **To keep in sync:** the Ch (memory chambers) tile changes when the mb3 runs finish.
+
+## 2026-12-05 20:39 (real clock): "Make your own brain" toy on the project site (owner: "create a 'make your own brain' toy there letting people connect the diagrams and seeing what happens")
+
+New page `docs/lab/index.html`, built by `walk/web/build_lab.py` from `walk/web/lab_page.html`. The script inlines 9 trained weight sets from `rules.js`: c_seek, c_avoid, c_flee, c_listen, skill_orbit, skill_hug (152 numbers each), h_seek, h_avoid (two halves + link, 45), arb_v2_3 (learned chooser, 110). Linked from the main page and the catalog.
+
+- **Parts bin:** 8 frozen units (seek, avoid, flee, listen, orbit, hug, plus the two-halves seek and avoid).
+- **Wiring:** up to 4 lines into one vertex, drawn live as a Feynman-style diagram, with the driving line highlighted.
+  - Vertices: priority switch (each unit has "its moment", as creature.py's hand switch); blend (turn commands added); learned chooser.
+  - A dial per line (−1 to 2).
+  - A "what the laws predict" box updates with the build.
+- **World:** dot body with the trained turn/speed tables (brain.py: CMD/YAW/SPD, τ 0.3 s, DT 0.02); each unit sees only its own school's senses (as in the critters page).
+  - Arena r = 30 m with a rim of stones and 14 inner stones; 3 food seeds.
+  - Spider: wanders, chases at 3.6 m/s for ≤ 5 s when within 12 m, rests 4 s, naps 3 s after a catch.
+  - A chirping mate that wanders (hearing as in the critters page).
+- **Scoring:** points = food + mate visits − 2 × caught. "Test 10 days" scores the user's build and two references on the same days. The board is always drawn as pale wood with burnt ink.
+
+**World tuning before shipping (my design errors, fixed):**
+1. A spider that chased non-stop made flee drive all the time (hand switch 1.7 food vs seek alone 13.8). Changed to hunting in bouts.
+2. 24 stones + rim made avoid drive 80% of the time (food 4 / day). Changed to 14 stones, with food kept within 0.8 R of the centre.
+
+The scoring formula was not changed to favour any build.
+
+**Builds over 20 days** (`walk/web/lab_test.js` → `walk/results/lab_builds_20days.txt`; points / food / mates / caught):
+
+| build | points | food | mates | caught |
+|---|---|---|---|---|
+| seek alone | 14.1 | 16.6 | 0.5 | 1.5 |
+| seek ×2 / ×0.5 | 14.5 / 11.6 | 16.6 / 13.0 | – | – |
+| seek ×−1 (mirror) | −0.3 | 0.05 | – | – |
+| two-halves seek | 10.5 | 12.7 | – | – |
+| flee + seek | 10.4 | 11.3 | – | 0.75 |
+| hand switch (flee, avoid, listen, seek) | 5.2 | 3.9 | 1.8 | 0.25 |
+| learned chooser, same four | 5.1 | 2.8 | 3.7 | 0.7 |
+| **blend, same four** | **7.6** | 5.8 | 2.2 | 0.2 |
+| flee alone | 0.0 | 0.05 | – | 0.05 |
+
+**Notes:**
+- **Blend beats the switch** (7.6 vs 5.2) with the same units. It is a new reaction: adding outputs, not weights. The page now says the superposition law (about weights) may not apply here. Single 20-day sample, one world design; not yet a law.
+- Listen costs food (after each meal the bug courts for ~6 s).
+- Mirror ×−1 gives the opposite behaviour (0 food).
+- **Checks:** headless Chrome render (light and dark); an injected script switched the vertex and ran Test with no script errors, and the scoreboard filled.
