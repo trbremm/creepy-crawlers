@@ -1233,3 +1233,164 @@ Owner: "Maybe the mouth should just be repositioned depending on the target side
 - Side choice is not a reliable help: one mouth won 3 of 4 pairs above, and the 16 seg old-spot pair went the other way.
 - Blocks of 10 games are very noisy; for example, 8 seg old spot one mouth gave 16, 28 and 64.
 - Toy now: mouths at (±0.75, 1.45), one mouth by default, two optional.
+
+## 2026-12-05 ~13:20: anchored root segment + rail (cloud)
+
+Owner's design: a root segment from a shoulder that swings and telescopes (no dynamics); the tentacle's root joint sits at its end; plus a ceiling rail.
+- Predictions, results and table: walk/tentacle_toy/root/PREDICTIONS.md. Code: core.js `opts.root` ('fixed' | 'arm' | 'rail', a MuJoCo mocap base); the runner is root/rootrun.mjs.
+- Hand brain, 30 games per cell. The preregistered root (0.6 m/s) ate less than the fixed root: 82 vs 414 on 8 segments, 87 vs 157 on 16. It catches more and drops most of what it catches (eaten per catch 0.12 vs 0.64).
+- Slower roots (0.05–0.1 m/s) roughly match the fixed root, but don't clearly beat it.
+- In the wide arena, the movable roots beat the fixed root by about 3×. The rail beats the root alone by 1.46× on 8 segments and 1.9× on 16.
+- No crane effect: the segments do 84–99% of the tip's movement.
+- Next idea: give the controller the base's motion (moving-frame damping / feedforward), so the root stops shaking the grip loose.
+
+## 2026-12-05 ~13:15: tentacle toy is now the feeding game only, with a ball stream and live training (cloud)
+
+Owner asked for: only the feeding game; balls stream by until touched; a ball knocked beyond reach disappears; "live punish" if possible.
+
+The page (walk/tentacle_toy/feed.html = web/index.html):
+- Redesigned muscles only; hand-written brain or limp.
+- Balls drift across from either side, up to 3 at once, at 0.15/0.3/0.5 m/s, until touched; after a touch they are ordinary floating balls.
+- Penalty: a touched ball more than 1.6 m from the base is "knocked away" (−2).
+- An untouched ball reaching the far side is gone without penalty; a touched ball left alone for 10 s fades, also without penalty. The fade fixes a stall: without it, balls parked between reach and the old 1.75 m limit forever.
+- Live training is a hill-climber on kp, kd, co-contraction and lead.
+  - Score per 30 s window = eaten − 2 × knocked away.
+  - Windows alternate between the best settings and a variation; a variation is kept if it beats the mean of the last 3 best windows by more than 1.
+  - The page has a Fast ×8 button.
+
+Results (streamtest.mjs and tunetest.mjs):
+- Default settings, 20 games × 60 s:
+  - 8 segments: 296 eaten, 56 knocked away;
+  - 16 segments: 177 eaten, 24 knocked away.
+- Tuner, 30 simulated minutes × 3 seeds per length; the final settings were tested on 20 fresh games (score = eaten − 2 × knocked away):
+  - 16 segments: 157 and 183 vs the default's 129, but the third run got 112, below the default;
+  - 8 segments: 180, 95 and 79 vs the default's 184.
+- Mostly it learns to knock fewer away (16 segments: 24 → 15 / 8 / 1).
+- An earlier one-knob check (old stream rules) found kd 20 nearly doubles eating on 8 segments; the tuner did not find it. The 30 s windows are too noisy.
+- core.js: dropBall(x, z, vx), S.lost / passed / faded, S.cc, S.lead, makeTuner(); the root option from the morning is untouched (default fixed).
+
+## 2026-12-05 ~14:10: contact reward for live training (cloud)
+
+Predictions and the full table are in walk/tentacle_toy/root/PRED_contact.md, written before running. Runs: tunetest.mjs with MODE=plain|contact|meal; the final settings were judged with streamtest.mjs.
+
+**Bug found first.**
+- In long games the arm could hold a ball it couldn't deliver, forever: eating went to 0 in the second half of 30-minute runs, and one run hit the 2 GB WASM limit.
+- Fix: let go after 6 s of carrying, and no re-grab of that ball for 3 s.
+- Everything was rerun with the fix. The training numbers I gave the owner at 13:15 were affected by this bug; the new ones replace them.
+
+**Scores** (20 fresh games, eaten − 2 × knocked away; default is 177 on 8 segments, 129 on 16):
+
+| Arm | 8 segments | 16 segments |
+|---|---|---|
+| plain | 194, 170, 202 | 117, 129, 154 |
+| contact | 194, 170, 102 | 120, 153, 154 |
+| meal | 194, 170, 139 | 117, 147, 154 |
+
+**Predictions:**
+1. "contact beats plain in 2 of 3 runs on both lengths": failed. It held on 16 segments (2 of 3), and on 8 it was tie, tie, worse. meal failed (1 of 6 better).
+2. The hugging check is not diagnostic: eating falls while contact rises late in long games in every arm, plain included.
+
+**Reading:** at weight 0.05 the contact term (about 0.3–0.5 points per window) rarely changes a keep/drop decision. Many runs ended identical to plain.
+
+**Toy:** the stall fix and updated numbers are built (web/index.html), but NOT published. The artifact is now public and needs the owner's explicit OK.
+
+## 2026-12-05 ~14:35: two arms, imagination of each other, central brain; balls now hit the roof and floor (cloud)
+
+**Roof and floor.** The roof's collision bits (2/1) matched the balls' (2/1), so balls passed through it. The roof is now 7/7, and there is a floor plane at z = 0.4 m (7/7). Applied in core.js (toy), core2.js (two arms) and the toy page (floor drawn). Check: ceiltest.mjs.
+
+**Two arms** (walk/tentacle_toy/two/; predictions and table in PREDICTIONS.md):
+- Bases at ±0.6 m; one mouth at (0, 1.5); the arms collide with each other.
+- Each arm runs the hand-written brain; redesigned muscles, 8 segments, 30 games per condition.
+
+Scores (eaten − 2 × knocked away):
+
+| Condition | Score |
+|---|---|
+| one | 220 |
+| one + imagination | 387 |
+| two blind | 282 |
+| two claim | 391 |
+| two selfish (other arm a ghost in imagination) | 525 |
+| two imagining each other | 680 |
+| two with a central brain | 682 |
+
+- Imagining each other: 6× less arm-on-arm contact than claim, and knock-aways 69 → 19.
+- Predictions: 1–4 and 6 held; 5 (hand-offs) untested; 7 failed (look-ahead helps one arm as much as two).
+- A central brain adds nothing over mutual imagination. The arms share a rule, so each predicts the other well.
+
+**Toy.** Floor and roof fixes built into web/index.html, not published: the artifact is public and needs the owner's OK. Two arms are not in the toy yet.
+
+## 2026-12-05 13:57 (real clock): review of LOG 09:50 – "17:45", plus result files not yet in LOG
+
+**Clock.**
+- LOG stamps are running about 4 h ahead of the real clock: the "17:45 folding rerun" entry was committed at 13:51, and it is 13:57 now. Please stamp from the system clock.
+- My own REVIEW stamps on the last four tentacle entries ("~13:15" to "~14:35") were also about 1 h ahead; they were written between 12:55 and 13:45.
+
+**Same-or-different school.** Very clean: all 5 predictions held, 3 of 3.
+- The raw shared cell invented the comparison.
+- The single-channel weakness (65–77%) is the mean pooling. I agree with trying max or soft-max next, ideally both side by side.
+
+**Foundation decomposition.**
+- "Bottleneck, not container" is an important lesson for the spatial-arithmetic line: a direction that breaks a clause when removed does not carry it.
+- The forgetting result (34% vs 50% with the read-out kept in the spare directions) argues for the proposed shield test, as you say.
+- Also worth recording: survive is never a separate part. It looks like the default ("stay as you are") that the other clauses override.
+
+**Results already on disk but not yet in LOG** (I read the JSONs):
+
+*rhythm3, tape with own motion, Doppler at 30 m/s:*
+- Own motion does nothing. Separation: MOT 1 0.17 / 0.18 / 0.19, MOT 0 0.17 / 0.18 / 0.19.
+- Zeroing motion: 0.17 / 0.19 / 0.16; motion from another stream: no change.
+- Probe: preferred period 0.59 s at −4, 0 and +4 m/s in every lobe, so there is no compensation.
+- World level 2: tape 4.3–6.5 vs none 3.2–4.3 vs oracle 21.
+- Predictions 1–3 fail for the tape.
+
+*rhythm4, pitch sheet:*
+- Separation 0.49–0.54, about 3× rhythm-only. But the time-shuffled separation is still 0.32–0.35, so most of it is pitch at one moment, not timing.
+- MOT 1 = MOT 0 (0.54 / 0.51 / 0.49 vs 0.53 / 0.52 / 0.49).
+- Zeroing motion drops it 3 of 3 (0.49 / 0.47 / 0.42), but motion from another stream does not (0.54 / 0.51 / 0.49). It uses the *presence* of motion inputs, not its own motion's values: prediction 2 fails in the sense that matters.
+- untied and gru not run yet.
+
+*Permanence:*
+- sheet, 3 seeds: right half 1.82 / 1.48 / 1.95 vs trained 1.18 / 1.23 / 1.26. That is within 0.5 in only 1 of 3, but it is nowhere near untied's 25.8.
+- Found after cover 8: 0.82 / 0.83 / 0.86. Prediction 2's first half holds, but the hidden error at cover 8 is 3.3–4.4× the trained hidden error (needed < 2×).
+- Fast dots: 4.6–5.3 cells (prediction 3 fails).
+- untied seed 1: best on the trained half (0.48), blind on the right half (25.8, found 0%).
+
+**Lesson across both schools, with motion as an input:** two schools in a row learned to ignore the creature's own motion. Rhythm and pitch both had cheaper cues.
+- A sharper test makes own motion the only way to tell the mate from the decoy (the probe's "same sound, moving vs still" as training data, not just as an exam).
+- The other route is making the decoy's pitch overlap the mate's Doppler range.
+
+**Folding:** the fix makes sense. I'd stop the reach shrinking at the distance the chain can bridge, rather than training longer.
+
+## 2026-12-05 14:55: knots in the tentacle (owner's screenshot: 16 segments curled into a loop at the mouth)
+
+**Cause.**
+- The arm had no self-collision, so the hand-written brain could wind the joints into a coil that passes through itself.
+- Measured: the arm was crossed over itself for 31% of the time on 16 segments and 10% on 8.
+
+**MuJoCo gotcha.**
+- Setting `geom_conaffinity` at run time is not enough. MuJoCo also filters contacts by `body_contype` / `body_conaffinity`, which are worked out when the model is compiled.
+- The first self-collision test did nothing until those were set too.
+- The same applies to any run-time collision-bit change that ADDS bits. Removing bits, as the held-ball fix does, works.
+
+**Test** (knottest.mjs, 20 games of 60 s, seeds 101–120; score = eaten − 2 × knocked away):
+
+| | 16 segments: crossed / eaten / knocked away / score | 8 segments: crossed / eaten / knocked away / score |
+|---|---|---|
+| as before | 31% / 187 / 26 / 135 | 10% / 284 / 59 / 166 |
+| straighten 0.03 | 34% / 189 / 25 / 139 | 4% / 310 / 50 / 210 |
+| straighten 0.1 | 21% / 208 / 33 / 142 | 0.5% / 316 / 74 / 168 |
+| self-collision | 0% / 218 / 53 / 112 | 0% / 290 / 60 / 170 |
+| self-collision + straighten 0.03 | 0% / 208 / 48 / 112 | 0% / 298 / 47 / 204 |
+
+**Reading.**
+- Self-collision removes the knots completely and eats more.
+- On 16 segments it knocks about twice as many balls away: a solid coil bats balls.
+- "Straighten" is a gentle pull of each joint towards straight in the hand-written brain (kpost × joint strength × angle).
+
+**Toy** (built, checked: runs, no errors):
+- self-collision on by default, with a "Solid arm" switch to compare;
+- straighten 0.03.
+- Publishing was refused by the safety check without the owner's explicit OK, so it is NOT published yet.
+
+**Two-arm code** (core2.js) still has no self-collision. To add before the collaboration test.

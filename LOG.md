@@ -4458,3 +4458,53 @@ Runs: `KIND={motion,sheet,gru} SEED=1..3 python extrapschool.py` (3000 steps, GP
 - The products h·(h_right − h_left) changed nothing measurable (motion ≈ sheet in every exam, 3 seeds each). Capacity to transport in proportion to a carried quantity is not enough: the sheets never learned to carry a speed.
 - **Surprise:** inside its practised half the GRU extrapolates better (faster dots 1.8 cells, double acceleration 1.07, cover 12 2.4) than either sheet: its memory carries velocity; it still fails completely off its practised places.
 - **Reading and next step (proposed):** following the school recipe and "exactness before transplant", teach the sub-skill on its own first: a velocity school (a shared local unit, e.g. the now × then coincidence cell, i.e. a fly-style motion detector, trained to report the local speed exactly), then a transport rule that moves the bump by that measured speed.
+
+## 2026-12-05 17:05 (real clock): learning in the moment, a mushroom-body school: design and predictions (written before the real runs)
+
+Owner chose "Learning in the moment" as the next cognitive skill. Code: `walk/mbschool.py` (new).
+
+**Lesson under test:** can ONE shared local learning rule (each synapse changes from what it sees locally plus a dopamine pulse) learn new associations in one shot during an episode, and keep working with more odours, more Kenyon cells and situations it never trained on?
+
+**Episode:**
+- K fresh random odours (20 numbers, noise sd 0.15 at every presentation), each secretly good (+1) or bad (−1), new every episode.
+- Each odour is shown once WITH dopamine (its valence), then twice WITHOUT feedback, shuffled. Score = share right on the no-feedback trials (sign of the output). Ties (output exactly 0) count as half right.
+
+**Unit:**
+- odours → 200 Kenyon cells (fixed random wiring, top 10% active) → one output neuron;
+- plastic synapses start at 0 every episode;
+- after each dopamine trial every synapse changes by the same tiny rule net on [Kenyon activity, weight, dopamine, output, dopamine × activity] (59 numbers, including a learned decay).
+
+**Controls:** hand three-factor rule (Δw = activity × dopamine); no plasticity; GRU (64 units, sees odour + previous trial's dopamine; 16,769 numbers).
+
+**Training:** 3,000 steps, batch 128, K = 2 for the first 30%, then 4. `REV=1`: every other K = 4 batch also practises a reversal (each odour's meaning flips and is announced once by dopamine).
+
+**Exams** (2,000 episodes each):
+- trained K = 4 and K = 12;
+- 400 Kenyon cells, K = 4 and K = 12 (rules only);
+- reversal (untrained unless REV=1);
+- long gap (20 distractor odours between learning and testing);
+- no-feedback leak check (dopamine removed: must be 50%).
+
+**Smoke test** (100 steps, seed 9, deleted; hand results kept in `walk/results/mb_hand_smoketest2.json`):
+- hand: K4 100%, K12 96%, after reversal 50%, gap 100%, 400 Kenyon cells K12 96%, leak 50%; none: 50% everywhere;
+- rule: K4 100%, K12 91%, after reversal 30%, gap 100%, 400 K12 87%;
+- rule REV=1: after reversal 96%, K12 96%;
+- gru: K4 68%.
+
+Fix found by the smoke test: ties were scored as wrong, so "no plasticity" showed 0% instead of 50%; now half right (mbschool.py exam()).
+
+**Predictions** (written after the 100-step smoke test, before the 3,000-step runs; 3 seeds each):
+1. rule: K4 ≥ 98% and K12 ≥ 90% in 3/3; 400 Kenyon cells K12 ≥ 90% (more cells than trained, rule unchanged) in 3/3.
+2. rule without reversal practice: after a reversal ≤ 60% in 3/3 (it learned to add, not to overwrite).
+3. rule_rev: after a reversal ≥ 90% in 3/3, and K4 / K12 no worse than rule by more than 3 points.
+4. gru: K4 below rule by ≥ 10 points, and K12 below rule by ≥ 15 points, in 3/3.
+5. leak check = 50% ± 2 for every model.
+6. I'll inspect the learned rule (Δw as a function of activity, weight and dopamine): expect "Δw ≈ activity × dopamine" for rule, and "w → activity × dopamine (overwrite: decay or −w term on active synapses)" for rule_rev.
+
+**Runs:** `KIND=rule|gru SEED=1..3` and `KIND=rule REV=1 SEED=1..3` on the GPU, in the background.
+
+**REVIEW 13:57, noted:**
+- Clock: stamps now come from `date` (this one too).
+- "Survive is the default that other clauses override": recorded as a lesson for the foundation line.
+- Folding: agreed, stop the reach shrinking at the distance the chain can bridge; proposed, not started.
+- Two schools ignoring own motion: agreed. The sharper test (own motion as the only way to tell mate from decoy, or decoy pitch inside the mate's Doppler range) is on the proposed list.
