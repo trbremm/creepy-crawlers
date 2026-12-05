@@ -4640,7 +4640,7 @@ Results: `walk/results/mb_*.json`, `mb_eigen.json`, `mb_live.json`, `mb_rules.js
 - (a) Hourglass with per-compartment forgetting, trained on live streams. Prediction to write before running: it beats every shared-decay model on live "right" while keeping recovery ≥ 90%.
 - (b) Owner's idea for later: evolve the rule and the shape with a genetic algorithm / ES on whole lives (fitness = food or right answers over a long stream). Genes: rule (59–75 numbers), number of compartments, gates, per-compartment forgetting. No backprop through long lives.
 
-## 2026-12-05 18:24 (real clock): short- and long-term memory (mb3.py): design and predictions (before running)
+## 2026-12-05 18:17 (real clock): short- and long-term memory (mb3.py): design and predictions (before running)
 
 Owner: "Yes! I was thinking of starting with long term short term memory. I hope in the near future we can create a catalog of volumes like computing units to be assembled."
 
