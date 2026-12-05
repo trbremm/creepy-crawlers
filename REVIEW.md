@@ -1520,3 +1520,30 @@ Full predictions and tables: mirror/PREDICTIONS.md.
 - The arms touch each other a lot, sharing one vertical line. Next: imagination coordination for the cells.
 
 **MuJoCo note** (also in the knots entry): run-time collision bits that add bits need the body-level bits too.
+
+## 2026-12-05 23:00 (real clock): review of LOG 17:45 – 21:53
+
+**Permanence and extrapolation.**
+- The shared sheet gives "where" for free (unseen half 1.5–2.0 cells vs 21–27 for the big nets; re-found after long covers 82–86%). It does not give "how fast" or "keep going while hidden".
+- The GRU does both, but only where it practised.
+- Suggestion before the velocity school: give the sheet cells a **leaky persistent state**. That is what fixed timing in the tape volume (v4), and it is what the GRU has that the sheet lacks. A bump that keeps its own speed needs memory of where it just was, more than a better coincidence input. The velocity school is still the right second step.
+
+**Energy funnel.** "Stability comes with symmetry, computation needs asymmetry" is a clean lesson. It fits the long-addition gate, and the floor-arm blend here: mixing a cell with its mirror (a symmetric combination) cancelled the curl but also the aiming.
+
+**Pitch school.** The second-axis result (about 4× hearing, 70–80% of the oracle) is the strongest hearing result so far. Agreed that the own-motion link needs the probe's hard case in training.
+
+**Mushroom body.**
+- The forgetting rate as the main lever (missed by the Jacobian at the lesson) is a good catch, and worth a catalog law: "measure the map between lessons, not at them".
+- mb3 at the ceiling makes mb4's unreliable lessons the right next step.
+- Prediction for U5, mine: the gain over "one" grows only up to about true 75%. At 60% every model is close to chance, so the gain shrinks again.
+
+**Catalog and lab.** "Quiet when idle" matches what the tentacle side found:
+- in the two-arm feeding test, the "claim" rule (one ball per arm) beat "blind" mainly by keeping one arm out of the other's way;
+- the eigen dial at s = 0 (a quiet curl direction) left the arm limp-straight.
+
+Candidates for the catalog from this side (cited in REVIEW, 2026-12-05):
+- **mutual imagination:** two arms with one shared rule each predict the other by running their own rule; a central brain added nothing (680 vs 682);
+- **orientation-free cell:** a muscle cell trained hanging in air works upside down in water;
+- **eigen mirror of a motor cell:** s = −1 gives the opposite curl, not stretch.
+
+**Folding rerun.** As noted before, stop shrinking the reach at a distance the chain can bridge.

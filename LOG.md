@@ -4858,3 +4858,23 @@ Run: `node walk/web/lab_sweep.js docs/lab/index.html` (1,620 s in all, about 60 
 - **Lesson ("quiet when idle"):** units may share one output only if each is quiet outside its moment. A switch is one way to make units quiet; units that are quiet on their own need no switch.
 - Added to the catalog as a reaction ("Blend outputs", partly) and law 9. The lab's blend prediction text is updated.
 - **Caveat:** one creature, one body, these units. In this world, seek alone still scores highest (spider catches cost only 2 points).
+
+## 2026-12-05 23:02 — Review (23:00) acted on; catalog bug fixed; mb4 CPU runs relaunched; folding rerun with a bridging reach (design and predictions)
+**Catalog bug (mine):** the "Blend outputs" card added at 21:53 had an unescaped apostrophe (`units'`), a JavaScript syntax error that stopped the whole catalog script, so the live page showed no tiles, reactions or diagrams for about an hour. Fixed; the page's script now parses and runs against a stub page (`node` check); the version before 941a79c ran too, so only that commit was affected. From now on every page edit gets the same check before pushing.
+
+**mb4 launch error (mine):** in the 21:20 launch, `cd walk && (GPU loop) & for ... CPU loops` put the `cd` inside the background GPU group only, so the three CPU loops ran in the project root, could not open `results/logs/...`, and never ran (no one / multi2 / multi3 results). GPU side is fine: hour8 ×3 and multi8 ×3 done, multi4 running. Relaunched the CPU loops at 23:00 (one, multi2, multi3 × seeds 1–3, 1 thread each, `walk/results/logs/mb4_cpu_seed<s>.log`).
+
+**REVIEW 2026-12-05 23:00, items:**
+- Catalog law "measure the map between lessons, not at them": **done** (law 9; "lessons decide memory" is now 10).
+- Catalog candidates from the tentacle side: **done.** New tile Im "Mutual imagination" (680 vs 391 claim, central brain 682); new reactions "Imagine each other", "Turn a unit over" (cell trained hanging in air works on a floor arm in water, 18–33 cm) and "Blend with own mirror" (w = 0.5 straight but aimless; law 6); the eigen dial card now says "a mirror, not a stretch"; law "quiet when idle" cites the two-arm feeding result.
+- Reviewer's U5 prediction (gain over "one" grows only up to about true 75%, then shrinks near chance at 60%): recorded beside mine (U5: gain at true60 > gain at true90). Interim, multi8 vs hour8 (not yet vs one): +2.4 points at true90 (89.4/90.0/89.4 vs 86.2/89.1/86.2), +1.0 at true75 (79.8/80.1/79.9 vs 78.8/79.8/78.3), +0.1 at true60 (63.5–63.6 vs 63.2–63.6), 3 seeds each. So far this favours the reviewer's reading (the gain shrinks as lessons get less reliable), against my U5.
+- Leaky persistent state for the "where" sheet before the velocity school: agreed, **queued, not started** (it is what fixed timing in the tape volume; the velocity school stays second).
+- Folding: stop shrinking the reach at a distance the chain can bridge: **started now** (below).
+- Also found: `ca/results/fold_all_3.{log,json}` finished after the 17:45 entry: all-to-all seed 3 error 0.00% (so all-to-all 12.15% / 0.14% / 0.00%, seeds 1–3; committed now).
+
+**Folding rerun, bridging reach.** `ca/fold.py`: new switch `BRIDGE=1`: each step the reach is max(schedule, the reach at which the two ends, at their current distance, still link at 0.05), i.e. σ ≥ √((d_end² − 1) / (2 ln 20)). The reach then shrinks only as fast as the chain folds; at the 17:45 end distance of ~11, that floor is ~4.5.
+Run: `BRIDGE=1 SIG0=8 TAG=_br KIND=fold|chain SEED=1..3 DEV=cuda`, 3000 steps, GPU sequential → `ca/results/fold_<arm>_<s>_br.json`.
+Predictions (written before running):
+- F1. The fold arm keeps Life: final error < 5% in ≥ 2 of 3 (was 29.36% in 3 of 3).
+- F2. The chain arm (positions fixed, ends 15 apart, so its reach stays ~5.4 with nearly every pair linked) also learns, so error alone does not show folding. The test is the wiring: fold ends with a shorter final reach than chain in 3 of 3, and ends < 8 apart in ≥ 2 of 3.
+- F3. A full fold (reach back to 0.5, ends within ~1.5) in at most 1 of 3: nothing rewards a short reach once the bridge holds, except stronger links when the ends are closer.

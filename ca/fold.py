@@ -53,6 +53,9 @@ def main():
     print(json.dumps(dict(kind=kind, seed=seed, steps=steps, nparams=sum(p.numel() for p in m.parameters()))), flush=True)
     for it in range(steps + 1):
         S0 = float(E('SIG0', '2.0')); m.sigma = max(0.5, S0 - (S0 - 0.5) * it / (0.6 * steps))   # SIG0: starting reach (LOG 2026-12-05 16:45: 2.0 gave distant units no pull)
+        if E('BRIDGE'):   # reviewer 2026-12-05: never shrink below the reach at which the two ends still link at 0.05, so reach shrinks only as fast as the chain folds
+            with torch.no_grad(): dz2 = float(((m.z[0] - m.z[-1]) ** 2).sum())
+            m.sigma = max(m.sigma, float(np.sqrt(max(dz2 - 1, 0) / (2 * np.log(20)))))
         if it % 250 == 0:
             e = error(m); dz = float((m.z[0] - m.z[-1]).norm()); hist.append(dict(step=it, err=e, end_to_end=dz, sigma=m.sigma))
             print(f'step {it:5d}  error {e:6.2f}% (active cells, soups)  end-to-end distance {dz:5.2f}  reach {m.sigma:.2f}  {time.time() - t0:5.0f}s', flush=True)
