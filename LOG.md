@@ -4384,3 +4384,4 @@ Long addition (train 8 bits, test up to 128) worked in 1 of 5 runs, only with a 
 
 - Flight plan updated (owner: "a minimalist isometric 3D, imagine a diagonal view of a room. As if it is a 3D chart"): 3-D from the start, isometric room view with path shadows on floor and walls and a drop line; mockup `walk/results/flight_room_mockup.png`.
 - Flight plan: close-up side-view inset of a geometric fly with stylised wing blurs (owner); mockup `walk/results/flight_room_inset_mockup.png`.
+- Flight plan: wings as hand-animated cartoon trails (fading after-images along the sweep + arc speed strokes), owner.
