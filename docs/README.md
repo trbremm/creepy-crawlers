@@ -8,4 +8,4 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 
 ## License
 
-Copyright (C) 2026 trbremm. Free software under the GNU General Public License, version 3 or later (see `LICENSE` in the repository root): you may use, change and share it, and anything built from it must stay open under the same license. It comes with no warranty.
+Copyright (C) 2026 Thiago Bremm. Free software under the GNU General Public License, version 3 or later (see `LICENSE` in the repository root): you may use, change and share it, and anything built from it must stay open under the same license. It comes with no warranty.
