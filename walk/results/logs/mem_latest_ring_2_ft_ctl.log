@@ -1,0 +1,11 @@
+{"school": "latest", "cell": "ring", "seed": 2, "n": 24, "steps": 2000, "noise": 0.1, "nparams": 371, "device": "cuda", "ni": 9, "no": 5, "nomem": 0, "act": 0.0, "actramp": 500, "rbound": 1, "init": "_ctl"}
+step     0  silences up to 10.0 s  right 100%  activity 0.634  cost now 0.000      1s
+step   250  silences up to 10.0 s  right 100%  activity 0.703  cost now 0.000    381s
+step   500  silences up to 10.0 s  right 100%  activity 0.701  cost now 0.000    762s
+step   750  silences up to 10.0 s  right 100%  activity 0.737  cost now 0.000   1147s
+step  1000  silences up to 10.0 s  right 100%  activity 0.729  cost now 0.000   1528s
+step  1250  silences up to 10.0 s  right 100%  activity 0.743  cost now 0.000   1909s
+step  1500  silences up to 10.0 s  right 100%  activity 0.720  cost now 0.000   2293s
+step  1750  silences up to 10.0 s  right 100%  activity 0.735  cost now 0.000   2676s
+step  2000  silences up to 10.0 s  right 100%  activity 0.750  cost now 0.000   3057s
+--- mem_latest_ring_2_ft_ctl: trained up to 10.0 s; right at 1x / 2x / 4x / 8x the silence: 100% / 100% / 100% / 100%; units telling the sides apart 15 of 24; mean activity 0.759; read-out weight norm 3.53; harmless lesion positions 19 of 24; 3103s

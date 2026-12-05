@@ -3630,3 +3630,19 @@ Quiet-world cost: coch 1.5–2.9 m, mix 1.2–2.3 m, tape 1.6–2.5 m.
 - **The cochlea alone is weaker in the world** (5.0–9.1 at level 2) although its school separation is higher than the tape's. Not explained; a guess: with 4–5 s memories, the resonators need several chirps to build up and cannot follow the loudness changes of a turning, walking body within a 6 s episode. Testable (cochlea with its memory capped at ~1 s).
 - **Prediction 3 failed:** the tape's decoy gate is lower than the cochlea's in only 1 of 3 seeds (0.29 / 0.27 / 0.26 against 0.28 / 0.24 / 0.27).
 - **Reading:** orientation matters, for different things. Along frequency: the best re-tuning to a new rhythm (a different species) with only the read-out. Along time: the best hearing in a moving body. The mix combines the best school error with tape-level hearing, but no extra gain in the world. All lobes stay far below the oracle (~21 m).
+
+## 2026-12-05 09:40 — Memory energy test as a fine-tune (cost ramped in on trained lobes, read-out bounded): memory kept 27 of 27, firing down 23–55%, but not more compact
+Runs: `INIT=_ctl ACTRAMP=500 RBOUND=1` with `ACT=0.1 / 0.03 / 0` (control fine-tune), hold / latest / bandit × ring × seeds 1–3, 2000 steps, GPU → `results/mem_<school>_ring_<s>_ft_{act0.1,act0.03,ctl}.json`.
+
+| | control fine-tune: activity / harmless positions | ACT 0.03 | ACT 0.1 |
+|---|---|---|---|
+| hold 1 / 2 / 3 | 0.78, 0.76, 0.73 / 24, 23, 24 | 0.46, 0.43, 0.56 / 24, 24, 21 | 0.38, 0.41, 0.46 / 24, 24, 18 |
+| latest 1 / 2 / 3 | 0.80, 0.76, 0.76 / 24, 19, 19 | 0.49, 0.51, 0.43 / 21, 22, 13 | 0.37, 0.43, 0.36 / 24, 22, 16 |
+| bandit 1 / 2 / 3 | 0.89, 0.82, 0.77 / 22, 12, 20 | 0.57, 0.56, 0.59 / 12, 14, 24 | 0.42, 0.41, 0.35 / 15, 14, 20 |
+
+- **All 27 lobes stay 100% right at 1× and 8× the trained silence.** Read-out norms stayed at their starting values in every arm (bounded), so the lower firing is not paid for by a louder read-out.
+- **Firing falls 23–43% at ACT 0.03 and 40–55% at ACT 0.1**, against the control fine-tune.
+- Contrast with the same cost from step 0 (22:10 entry): 6 of 9 lobes never learned. **The same pressure, applied after the skill exists, trims it without harm**: the timing lesson in its cleanest form so far.
+- **But the memory does not pack into a narrower stretch.** Harmless lesion positions against the control fine-tune: ACT 0.03 higher in 4 of 9, lower in 4, equal in 1; ACT 0.1 higher in 3, lower in 4, equal in 2. Means: control 20.8, ACT 0.03 19.4, ACT 0.1 19.7 (of 24).
+- **Prediction (20:50 yesterday): part 1 held** (ACT 0.03: ≥ 95% right with activity ≥ 30% below control in 7 of 9; the two exceptions, hold 3 and bandit 3, are at 23%). **Part 2 failed** (harmless positions higher in ≥ 2 of 3 seeds per school: only bandit at ACT 0.03).
+- Reading: a firing-energy cost makes a ring memory cheaper, not more localised. If localisation is wanted, the natural next pressure is the reviewer's other one, a wiring cost proportional to connection length (not run).

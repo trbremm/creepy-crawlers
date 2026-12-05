@@ -1,0 +1,11 @@
+{"school": "bandit", "cell": "ring", "seed": 3, "n": 24, "steps": 2000, "noise": 0.1, "nparams": 371, "device": "cuda", "ni": 9, "no": 5, "nomem": 0, "act": 0.03, "actramp": 500, "rbound": 1, "init": "_ctl"}
+step     0  silences up to 10.0 s  right 100%  activity 0.687  cost now 0.000      1s
+step   250  silences up to 10.0 s  right 100%  activity 0.562  cost now 0.015    433s
+step   500  silences up to 10.0 s  right 100%  activity 0.478  cost now 0.030    864s
+step   750  silences up to 10.0 s  right 100%  activity 0.466  cost now 0.030   1302s
+step  1000  silences up to 10.0 s  right 100%  activity 0.455  cost now 0.030   1736s
+step  1250  silences up to 10.0 s  right 100%  activity 0.465  cost now 0.030   2171s
+step  1500  silences up to 10.0 s  right 100%  activity 0.406  cost now 0.030   2606s
+step  1750  silences up to 10.0 s  right 100%  activity 0.438  cost now 0.030   3046s
+step  2000  silences up to 10.0 s  right 100%  activity 0.586  cost now 0.030   3482s
+--- mem_bandit_ring_3_ft_act0.03: trained up to 10.0 s; right at 1x / 2x / 4x / 8x the silence: 100% / 100% / 100% / 100%; 16 choices 100%; by choice [0.504, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]; units telling the sides apart 24 of 24; mean activity 0.589; read-out weight norm 2.30; harmless lesion positions 24 of 24; 3528s
