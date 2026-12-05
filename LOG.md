@@ -4908,3 +4908,6 @@ Predictions (written before running):
 **Folding, bridging reach, interim (fold arm, 3 seeds; chain arm running):** error 1.24% / 0.02% / 29.36%; ends 15.02 / 12.91 / 14.72 apart; final reach 6.12 / 5.26 / 6.00. F1 (error < 5% in ≥ 2/3) holds, but **the chains did not fold**: the reach stayed long, which is close to all-to-all wiring. The wiring part of F2 (ends < 8) is failing 0/3 so far. Full entry when the chain arm is in.
 
 **Untracked files (not mine to judge, left alone):** `arith/runs/tied_two_*_fun_*.pt` (15), older `ca/runs`, `walk/runs`, `sprite/`, `walk/climb/`, `walk/nest/`. Weights are not committed by habit; the three folders may deserve a look.
+
+## 2026-12-05 23:19 — License: GNU GPL v3 or later (owner: "add open source gnu license (to keep it open source)")
+Added `LICENSE` (the unmodified GPL-3.0 text from gnu.org) and a License section in `docs/README.md`. Chose the GPL (copyleft: derived work must stay open) over the LGPL or AGPL as the plain reading of "keep it open source"; easy to change if the owner meant another one. Covers the code; the trained weights and pages are in the same repository and fall under it too.
