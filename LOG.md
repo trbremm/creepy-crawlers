@@ -3954,3 +3954,33 @@ Measured: one-step cell error and board accuracy (teacher-forced, from frame 2 o
 - Run: `RULE_INIT=1.0 python orient.py <lobe> <seed> --steps 3000 --tag _final`, seeds 0-2, lr 3e-3, cloud CPU. Pilots at rule init 0.1 and lr 1e-3 stalled (reported, not used).
 - Findings (3 seeds): canals at right angles sharing one rule learn "down" only (sideways/up 3-4x worse). Push-pull canal pairs (0/90/180/270, added after seed 0 with new predictions) handle every gravity direction equally (sideways 0.07-0.10 vs falls 0.07-0.10) in all 3 runs that trained, but 3 of 6 runs stalled. No volume extrapolates to gravity 2.5 (0.25-0.46; GRU 0.15). The time x order sheet equals one line and loses to its own shuffled wiring. Leak check held.
 - Predictions: P-O1, P-O2, P-O3, P-O5 failed; P-O4 mostly held; P-O6 held; P-O7 partly failed; leak held.
+
+## 2026-12-05 ~09:50–11:50 UTC: feelings school, feelings as the operators that choose practice, break schools down and pick whom to trust (owner: "I still want curiosity (and other basic feelings) as one of the main operators in cognitive integration"; chose "1-seed pilot first", then "Run 6 seeds with the fix")
+
+Code and write-up in `cog_feel/`: `PREDICTIONS.md` (written before any run, pilot change noted before the main run), `feel.py`, `score.py`, `RESULTS.md`, `results/main_score.txt`.
+- **Set-up:** the dot world from cog_orient, with 6 schools: steady, falls, any direction, strong gravity, a noise TV (random targets) and a steady copy. Two lobes: push-pull volume V8 and the relative window.
+- **Feelings:** one rule turns each lobe's relative error into curiosity, surprise, boredom, frustration and comfort.
+- **Conditions:** feelings; round robin; shuffled feelings; raw-error curiosity. 6 seeds, 3,000 steps per lobe.
+- **Results:**
+  - Feelings did not help learning. Median learnable error: shuffled 0.22, round robin 0.32, feelings 0.40, raw-error curiosity 0.58.
+  - Comfort as trust held in 24 of 24 runs: it ties the best lobe and beats the plain average. Surprise added nothing over comfort alone.
+  - The noise TV is poison: one block raises every other school's error, 0.06 → 0.73 for the volume.
+  - The feelings only learn about a school by practising it, so they kept returning to the TV: 15% of practice against 20% for round robin.
+  - **The push-pull stall has a cause:** starting on the noise TV or on strong gravity. Feelings seeds 4 and 5 fell into "predict nothing" for good, against 0 of 6 for round robin, which starts on steady motion with the same weights. The restart operator was too slow to fire.
+  - Predictions: P1 to P6 failed, apart from P2 (raw-error curiosity trapped, 4 of 6).
+- **Next (proposed):**
+  - feelings from watching (probes), not only from practising;
+  - a "regret" feeling: a school whose practice makes the others worse becomes aversive;
+  - novelty weighted by comfort, so easy things come first.
+
+## 2026-12-05 ~12:20 UTC: small-world shortcuts in the orientation-school sheet (cog_smallworld/)
+- Question: did the shuffled sheet (V6) beat the ordered sheet (V4) because shuffling shortens input -> read-out paths?
+- Code: `cog_smallworld/smallworld.py` (new; imports `cog_orient/orient.py`, unchanged). V4's sheet + one extra "shortcut" neighbour slot. Lobes S0 (slot empty), S1/S5/S20 (2/9/35 random long links), S20loc (35 local links), NEAR (no links, read-out moved to cell t=4, order=1, path-matched to V6).
+- Predictions written first: `cog_smallworld/PREDICTIONS.md`. Run: `python smallworld.py LOBE SEED`, RULE_INIT=1.0, lr 3e-3, 3000 steps, batch 128, seeds 0-2 (19 runs + V4 s0 repro), cloud CPU, ~15 min/run. V4/V6 reused from cog_orient (V4 s0 re-run matches to 3 decimals).
+- Share of V4 -> V6 gap closed (3-seed means), mean over 9 exams / falls: S0 +6%/+23%, S1 +80%/+80%, S5 +77%/+81%, S20 +91%/+100%, S20loc +58%/+44%, NEAR +70%/+100%.
+- Verdict: path length to the read-out explains most of it (NEAR closes the falls gap fully without any shortcut). 2 long links already give ~80%. But among long-link runs error barely tracks mean hops (Spearman 0.3), and 35 local links shorten paths as much yet help less, so long links do something beyond input -> read-out distance. No lobe extrapolates gravity 2.5 (0.25-0.49).
+- Predictions: P-SW0, 1, 2, 5 held; P-SW3 (local links < 25%) failed; P-SW4 held overall (rho 0.81) but failed in detail.
+- Odd: NEAR's mean9 varies more across seeds (0.12-0.15) than V6 or S20.
+- Note: `summarize.py` and `fig_hops.py` read V4/V6 from `cog_orient/results/`; unzip `cog_orient/runs_results_logs.zip` there first.
+- Next: NEAR + 2 long links (do they add?); V4 with R=40 settles (time to compute vs distance to travel); check where arena/tentacle volumes put their read-out.
+- Full write-up: `cog_smallworld/RESULTS.md`, figure `cog_smallworld/fig_hops.png`.

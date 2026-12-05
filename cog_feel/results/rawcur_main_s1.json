@@ -1,0 +1,4628 @@
+{
+ "cond": "rawcur",
+ "seed": 1,
+ "steps": 3000,
+ "lobes": {
+  "V8": {
+   "restarts": 0,
+   "share": {
+    "A_steady": 0.06666666666666667,
+    "B_falls": 0.13333333333333333,
+    "C_anydir": 0.13333333333333333,
+    "D_strong": 0.06666666666666667,
+    "E_noiseTV": 0.4666666666666667,
+    "F_steadycopy": 0.13333333333333333
+   },
+   "share_after1000": {
+    "A_steady": 0.05,
+    "B_falls": 0.2,
+    "C_anydir": 0.15,
+    "D_strong": 0.05,
+    "E_noiseTV": 0.5,
+    "F_steadycopy": 0.05
+   },
+   "chosen_after1000": {
+    "A_steady": 0.05,
+    "B_falls": 0.2,
+    "C_anydir": 0.15,
+    "D_strong": 0.05,
+    "E_noiseTV": 0.5,
+    "F_steadycopy": 0.05
+   },
+   "exam": {
+    "A_steady": 0.26659753918647766,
+    "A_steady_rel": 0.6446859240531921,
+    "B_falls": 0.3456314206123352,
+    "B_falls_rel": 0.20032602548599243,
+    "C_anydir": 0.37148839235305786,
+    "C_anydir_rel": 0.21275927126407623,
+    "D_strong": 0.6568118333816528,
+    "D_strong_rel": 0.14787030220031738,
+    "E_noiseTV": 0.40561556816101074,
+    "E_noiseTV_rel": 1.0406732559204102,
+    "side": 0.34802326560020447,
+    "up": 0.3469640612602234,
+    "diag": 0.3897172510623932,
+    "g2.5": 0.6434728503227234
+   },
+   "history": [
+    {
+     "block": 0,
+     "step": 100,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.16181573271751404,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.0633,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.5312,
+       "error": 0.0633,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.0646,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.5239,
+       "error": 0.0646,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.0547,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.5787,
+       "error": 0.0547,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1927,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1456,
+       "error": 0.1927,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.4657,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.4657,
+       "progress": 0.0
+      },
+      "F_steadycopy": {
+       "curiosity": 0.0863,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.4218,
+       "error": 0.0863,
+       "progress": 0.9006
+      }
+     },
+     "surprise": {
+      "A_steady": 1.577,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 14.957,
+      "F_steadycopy": 0.82
+     },
+     "p": [
+      0.167,
+      0.167,
+      0.167,
+      0.167,
+      0.167,
+      0.167
+     ]
+    },
+    {
+     "block": 1,
+     "step": 200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3599046468734741,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8786,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8786,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.8788,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8788,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.8775,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8775,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.8954,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8954,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0603,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0603,
+       "progress": 0.3527
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8816,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8816,
+       "progress": 0.9006
+      }
+     },
+     "surprise": {
+      "A_steady": 43.173,
+      "B_falls": 25.446,
+      "C_anydir": 27.577,
+      "D_strong": 9.68,
+      "E_noiseTV": 0,
+      "F_steadycopy": 34.915
+     },
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "block": 2,
+     "step": 300,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.7237402200698853,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9843,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9843,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.9843,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9843,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9841,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9841,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9864,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9864,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0078,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0078,
+       "progress": 0.3527
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9847,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.9847,
+       "progress": -4.0774
+      }
+     },
+     "surprise": {
+      "A_steady": 0.306,
+      "B_falls": 0.306,
+      "C_anydir": 0.306,
+      "D_strong": 0.303,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.306
+     },
+     "p": [
+      0.106,
+      0.106,
+      0.105,
+      0.121,
+      0.453,
+      0.108
+     ]
+    },
+    {
+     "block": 3,
+     "step": 400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3216170072555542,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.998,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.998,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.998,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.998,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9979,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9979,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9982,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9982,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.001,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.001,
+       "progress": 0.1764
+      },
+      "F_steadycopy": {
+       "curiosity": 0.998,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 0.998,
+       "progress": -4.0774
+      }
+     },
+     "surprise": {
+      "A_steady": 0.061,
+      "B_falls": 0.061,
+      "C_anydir": 0.061,
+      "D_strong": 0.06,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.061
+     },
+     "p": [
+      0.187,
+      0.187,
+      0.186,
+      0.19,
+      0.225,
+      0.025
+     ]
+    },
+    {
+     "block": 4,
+     "step": 500,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5405665636062622,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9997,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9997,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.9997,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9997,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9997,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9997,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9998,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9998,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0001,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0001,
+       "progress": 0.1176
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9997,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 0.9997,
+       "progress": -4.0774
+      }
+     },
+     "surprise": {
+      "A_steady": 0.012,
+      "B_falls": 0.012,
+      "C_anydir": 0.012,
+      "D_strong": 0.012,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.012
+     },
+     "p": [
+      0.194,
+      0.194,
+      0.194,
+      0.194,
+      0.199,
+      0.026
+     ]
+    },
+    {
+     "block": 5,
+     "step": 600,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.9409791231155396,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.1176
+      },
+      "F_steadycopy": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": -4.0774
+      }
+     },
+     "surprise": {
+      "A_steady": 0.002,
+      "B_falls": 0.002,
+      "C_anydir": 0.002,
+      "D_strong": 0.002,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.002
+     },
+     "p": [
+      0.195,
+      0.195,
+      0.195,
+      0.195,
+      0.195,
+      0.026
+     ]
+    },
+    {
+     "block": 6,
+     "step": 700,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.9783169031143188,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.1176
+      },
+      "F_steadycopy": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.001,
+      "B_falls": 0.001,
+      "C_anydir": 0.001,
+      "D_strong": 0.0,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.001
+     },
+     "p": [
+      0.032,
+      0.234,
+      0.234,
+      0.234,
+      0.234,
+      0.032
+     ]
+    },
+    {
+     "block": 7,
+     "step": 800,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 7.694219589233398,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.1176
+      },
+      "F_steadycopy": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.0,
+      "B_falls": 0.0,
+      "C_anydir": 0.0,
+      "D_strong": 0.0,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.0
+     },
+     "p": [
+      0.033,
+      0.241,
+      0.241,
+      0.241,
+      0.241,
+      0.004
+     ]
+    },
+    {
+     "block": 8,
+     "step": 900,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4458833932876587,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": -0.0
+      },
+      "F_steadycopy": {
+       "curiosity": 1.0,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.0,
+      "B_falls": 0.0,
+      "C_anydir": 0.0,
+      "D_strong": 0.0,
+      "E_noiseTV": 0.0,
+      "F_steadycopy": 0.0
+     },
+     "p": [
+      0.041,
+      0.304,
+      0.041,
+      0.304,
+      0.304,
+      0.006
+     ]
+    },
+    {
+     "block": 9,
+     "step": 1000,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 2.530329465866089,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": 0.0
+      },
+      "B_falls": {
+       "curiosity": 0.4665,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0094,
+       "error": 0.4665,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.5729,
+       "boredom": 0.0,
+       "frustration": 0.2729,
+       "comfort": 0.0033,
+       "error": 0.5729,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.2983,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0506,
+       "error": 0.2983,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0
+      },
+      "F_steadycopy": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 367.985,
+      "B_falls": 10.325,
+      "C_anydir": 38.786,
+      "D_strong": 0,
+      "E_noiseTV": 565.504,
+      "F_steadycopy": 496.464
+     },
+     "p": [
+      0.056,
+      0.412,
+      0.056,
+      0.412,
+      0.056,
+      0.008
+     ]
+    },
+    {
+     "block": 10,
+     "step": 1100,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.17693492770195007,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.898,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.898,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.7965,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0003,
+       "error": 0.7965,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.7602,
+       "boredom": 0.0,
+       "frustration": 0.4602,
+       "comfort": 0.0005,
+       "error": 0.7602,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.5873,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0028,
+       "error": 0.5873,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.411,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.411,
+       "progress": -0.0
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9604,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9604,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.399,
+      "B_falls": 2.767,
+      "C_anydir": 2.067,
+      "D_strong": 1.424,
+      "E_noiseTV": 0.107,
+      "F_steadycopy": 0.247
+     },
+     "p": [
+      0.467,
+      0.001,
+      0.001,
+      0.0,
+      0.467,
+      0.063
+     ]
+    },
+    {
+     "block": 11,
+     "step": 1200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.382615327835083,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.988,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.988,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.9735,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9735,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9691,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.9691,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.946,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.946,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0534,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0534,
+       "progress": -0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9963,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 0.9963,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.041,
+      "B_falls": 0.272,
+      "C_anydir": 0.317,
+      "D_strong": 1.066,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.015
+     },
+     "p": [
+      0.002,
+      0.05,
+      0.006,
+      0.009,
+      0.929,
+      0.003
+     ]
+    },
+    {
+     "block": 12,
+     "step": 1300,
+     "chosen": "B_falls",
+     "practised": "B_falls",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.2652305066585541,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.34,
+       "boredom": 0.0,
+       "frustration": 0.0801,
+       "comfort": 0.0334,
+       "error": 0.34,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1735,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1763,
+       "error": 0.1735,
+       "progress": 0.9737
+      },
+      "C_anydir": {
+       "curiosity": 0.1782,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1683,
+       "error": 0.1782,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.2339,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0964,
+       "error": 0.2339,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3854,
+       "boredom": 0.0,
+       "frustration": 0.1708,
+       "comfort": 0.0212,
+       "error": 0.3854,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.383,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.53,
+      "F_steadycopy": 0.46
+     },
+     "p": [
+      0.01,
+      0.497,
+      0.065,
+      0.399,
+      0.017,
+      0.011
+     ]
+    },
+    {
+     "block": 13,
+     "step": 1400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.424296259880066,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9101,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9101,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.8902,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8902,
+       "progress": 0.9737
+      },
+      "C_anydir": {
+       "curiosity": 0.8907,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.8907,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9016,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9016,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0728,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0728,
+       "progress": -0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9158,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9158,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0.579,
+      "B_falls": 1.631,
+      "C_anydir": 1.605,
+      "D_strong": 1.739,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.43
+     },
+     "p": [
+      0.004,
+      0.001,
+      0.001,
+      0.002,
+      0.988,
+      0.004
+     ]
+    },
+    {
+     "block": 14,
+     "step": 1500,
+     "chosen": "B_falls",
+     "practised": "B_falls",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.12398111820220947,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1907,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1486,
+       "error": 0.1907,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1518,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2191,
+       "error": 0.1518,
+       "progress": 0.5068
+      },
+      "C_anydir": {
+       "curiosity": 0.1523,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2181,
+       "error": 0.1523,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1974,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1389,
+       "error": 0.1974,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.3701,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.3701,
+       "progress": -0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1989,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1369,
+       "error": 0.1989,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0.748,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.009,
+      0.425,
+      0.058,
+      0.465,
+      0.034,
+      0.01
+     ]
+    },
+    {
+     "block": 15,
+     "step": 1600,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.514694094657898,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9123,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9123,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.9062,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9062,
+       "progress": 0.5068
+      },
+      "C_anydir": {
+       "curiosity": 0.9067,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.9067,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9171,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9171,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0496,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0496,
+       "progress": -0.0006
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9132,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9132,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 1.492,
+      "B_falls": 1.924,
+      "C_anydir": 1.924,
+      "D_strong": 2.014,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.317
+     },
+     "p": [
+      0.004,
+      0.003,
+      0.003,
+      0.005,
+      0.98,
+      0.005
+     ]
+    },
+    {
+     "block": 16,
+     "step": 1700,
+     "chosen": "B_falls",
+     "practised": "B_falls",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.21854424476623535,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1939,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1438,
+       "error": 0.1939,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1625,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1969,
+       "error": 0.1625,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.1592,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2034,
+       "error": 0.1592,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.172,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.179,
+       "error": 0.172,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.434,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.434,
+       "progress": -0.0006
+      },
+      "F_steadycopy": {
+       "curiosity": 0.2011,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1338,
+       "error": 0.2011,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.137,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.008,
+      0.43,
+      0.058,
+      0.47,
+      0.025,
+      0.008
+     ]
+    },
+    {
+     "block": 17,
+     "step": 1800,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5483001470565796,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8971,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8971,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.891,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.891,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.8908,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.8908,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.8889,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8889,
+       "progress": 0.9848
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0564,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0564,
+       "progress": -0.0003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8986,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8986,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 1.818,
+      "B_falls": 1.883,
+      "C_anydir": 1.886,
+      "D_strong": 1.862,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.782
+     },
+     "p": [
+      0.003,
+      0.002,
+      0.002,
+      0.002,
+      0.988,
+      0.003
+     ]
+    },
+    {
+     "block": 18,
+     "step": 1900,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.18750816583633423,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1927,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1457,
+       "error": 0.1927,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1573,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2074,
+       "error": 0.1573,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.1655,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1912,
+       "error": 0.1655,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.122,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2951,
+       "error": 0.122,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.3008,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.3008,
+       "progress": -0.0003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1907,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1485,
+       "error": 0.1907,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.6,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.014,
+      0.099,
+      0.099,
+      0.722,
+      0.051,
+      0.014
+     ]
+    },
+    {
+     "block": 19,
+     "step": 2000,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4286463260650635,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9047,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9047,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.7192,
+       "boredom": 0.0,
+       "frustration": 0.4192,
+       "comfort": 0.0008,
+       "error": 0.7192,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.7424,
+       "boredom": 0.0,
+       "frustration": 0.4424,
+       "comfort": 0.0006,
+       "error": 0.7424,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.3455,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0316,
+       "error": 0.3455,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0408,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0408,
+       "progress": -0.0021
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9088,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9088,
+       "progress": -5.7368
+      }
+     },
+     "surprise": {
+      "A_steady": 1.769,
+      "B_falls": 1.366,
+      "C_anydir": 1.418,
+      "D_strong": 0.625,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.777
+     },
+     "p": [
+      0.007,
+      0.006,
+      0.006,
+      0.004,
+      0.969,
+      0.007
+     ]
+    },
+    {
+     "block": 20,
+     "step": 2100,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.02236984297633171,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1477,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2284,
+       "error": 0.1477,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.2314,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0989,
+       "error": 0.2314,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.2054,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1282,
+       "error": 0.2054,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.2217,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1089,
+       "error": 0.2217,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2511,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.2511,
+       "progress": -0.0021
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1534,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2157,
+       "error": 0.1534,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0.102,
+      "E_noiseTV": 1.09,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.095,
+      0.221,
+      0.242,
+      0.059,
+      0.283,
+      0.099
+     ]
+    },
+    {
+     "block": 21,
+     "step": 2200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5145440101623535,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8853,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8853,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.88,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0002,
+       "error": 0.88,
+       "progress": -0.0131
+      },
+      "C_anydir": {
+       "curiosity": 0.8791,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0002,
+       "error": 0.8791,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.7153,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0008,
+       "error": 0.7153,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0322,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0322,
+       "progress": -0.0012
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8862,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8862,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 1.936,
+      "B_falls": 1.968,
+      "C_anydir": 2.009,
+      "D_strong": 1.845,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.954
+     },
+     "p": [
+      0.008,
+      0.015,
+      0.012,
+      0.014,
+      0.944,
+      0.008
+     ]
+    },
+    {
+     "block": 22,
+     "step": 2300,
+     "chosen": "B_falls",
+     "practised": "B_falls",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.1203666478395462,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1884,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.152,
+       "error": 0.1884,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1415,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.243,
+       "error": 0.1415,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.1442,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2365,
+       "error": 0.1442,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1592,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2035,
+       "error": 0.1592,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.38,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.38,
+       "progress": -0.0012
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1992,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1364,
+       "error": 0.1992,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.907,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.03,
+      0.212,
+      0.211,
+      0.42,
+      0.097,
+      0.03
+     ]
+    },
+    {
+     "block": 23,
+     "step": 2400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3523528575897217,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8872,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8872,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.7961,
+       "boredom": 0.0,
+       "frustration": 0.9923,
+       "comfort": 0.0003,
+       "error": 0.7961,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.7965,
+       "boredom": 0.0,
+       "frustration": 0.4965,
+       "comfort": 0.0003,
+       "error": 0.7965,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.4836,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0079,
+       "error": 0.4836,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0497,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0497,
+       "progress": -0.0019
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9017,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9017,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 1.989,
+      "B_falls": 1.719,
+      "C_anydir": 1.707,
+      "D_strong": 1.231,
+      "E_noiseTV": 0,
+      "F_steadycopy": 2.082
+     },
+     "p": [
+      0.004,
+      0.003,
+      0.003,
+      0.003,
+      0.983,
+      0.004
+     ]
+    },
+    {
+     "block": 24,
+     "step": 2500,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.10149578750133514,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1788,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1672,
+       "error": 0.1788,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1241,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2891,
+       "error": 0.1241,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.1237,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2904,
+       "error": 0.1237,
+       "progress": 0.4898
+      },
+      "D_strong": {
+       "curiosity": 0.1389,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2493,
+       "error": 0.1389,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.4173,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.4173,
+       "progress": -0.0019
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1978,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1384,
+       "error": 0.1978,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.257,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.083,
+      0.041,
+      0.3,
+      0.179,
+      0.304,
+      0.093
+     ]
+    },
+    {
+     "block": 25,
+     "step": 2600,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3388789892196655,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8951,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.8951,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.8123,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0003,
+       "error": 0.8123,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.8223,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0003,
+       "error": 0.8223,
+       "progress": 0.4898
+      },
+      "D_strong": {
+       "curiosity": 0.6891,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.001,
+       "error": 0.6891,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0571,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0571,
+       "progress": 0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.912,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.912,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 1.837,
+      "B_falls": 1.417,
+      "C_anydir": 1.454,
+      "D_strong": 1.919,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.885
+     },
+     "p": [
+      0.003,
+      0.002,
+      0.002,
+      0.002,
+      0.989,
+      0.003
+     ]
+    },
+    {
+     "block": 26,
+     "step": 2700,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.12266743183135986,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.2176,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1135,
+       "error": 0.2176,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1531,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2162,
+       "error": 0.1531,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.1544,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2135,
+       "error": 0.1544,
+       "progress": 0.2583
+      },
+      "D_strong": {
+       "curiosity": 0.2305,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0997,
+       "error": 0.2305,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.4185,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.4185,
+       "progress": 0.0002
+      },
+      "F_steadycopy": {
+       "curiosity": 0.2429,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0882,
+       "error": 0.2429,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 2.186,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.021,
+      0.011,
+      0.645,
+      0.222,
+      0.077,
+      0.024
+     ]
+    },
+    {
+     "block": 27,
+     "step": 2800,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4203333854675293,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.902,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.902,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.7575,
+       "boredom": 0.0,
+       "frustration": 0.9149,
+       "comfort": 0.0005,
+       "error": 0.7575,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.7684,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0005,
+       "error": 0.7684,
+       "progress": 0.2583
+      },
+      "D_strong": {
+       "curiosity": 0.4801,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0082,
+       "error": 0.4801,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0562,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0562,
+       "progress": -0.0026
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9195,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0001,
+       "error": 0.9195,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 1.315,
+      "B_falls": 1.378,
+      "C_anydir": 1.365,
+      "D_strong": 0.802,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.279
+     },
+     "p": [
+      0.004,
+      0.002,
+      0.002,
+      0.004,
+      0.984,
+      0.004
+     ]
+    },
+    {
+     "block": 28,
+     "step": 2900,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.13430418074131012,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.2644,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0711,
+       "error": 0.2644,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.169,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1845,
+       "error": 0.169,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.1755,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1729,
+       "error": 0.1755,
+       "progress": 0.1954
+      },
+      "D_strong": {
+       "curiosity": 0.1992,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1365,
+       "error": 0.1992,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.3816,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.3816,
+       "progress": -0.0026
+      },
+      "F_steadycopy": {
+       "curiosity": 0.2909,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0546,
+       "error": 0.2909,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 2.303,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.038,
+      0.017,
+      0.704,
+      0.07,
+      0.129,
+      0.043
+     ]
+    },
+    {
+     "block": 29,
+     "step": 3000,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.452416181564331,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.4882,
+       "boredom": 0.0,
+       "frustration": 0.3765,
+       "comfort": 0.0076,
+       "error": 0.4882,
+       "progress": -0.2147
+      },
+      "B_falls": {
+       "curiosity": 0.1653,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1915,
+       "error": 0.1653,
+       "progress": -0.2816
+      },
+      "C_anydir": {
+       "curiosity": 0.2309,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0994,
+       "error": 0.2309,
+       "progress": 0.1954
+      },
+      "D_strong": {
+       "curiosity": 0.155,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2122,
+       "error": 0.155,
+       "progress": 0.7184
+      },
+      "E_noiseTV": {
+       "curiosity": 1.05,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.05,
+       "progress": 0.0009
+      },
+      "F_steadycopy": {
+       "curiosity": 0.5923,
+       "boredom": 0.0,
+       "frustration": 0.5846,
+       "comfort": 0.0027,
+       "error": 0.5923,
+       "progress": -5.8053
+      }
+     },
+     "surprise": {
+      "A_steady": 0.692,
+      "B_falls": 0.15,
+      "C_anydir": 0.312,
+      "D_strong": 0,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.792
+     },
+     "p": [
+      0.007,
+      0.003,
+      0.003,
+      0.004,
+      0.974,
+      0.009
+     ]
+    }
+   ]
+  },
+  "relwin": {
+   "restarts": 0,
+   "share": {
+    "A_steady": 0.13333333333333333,
+    "B_falls": 0.03333333333333333,
+    "C_anydir": 0.06666666666666667,
+    "D_strong": 0.13333333333333333,
+    "E_noiseTV": 0.5333333333333333,
+    "F_steadycopy": 0.1
+   },
+   "share_after1000": {
+    "A_steady": 0.1,
+    "B_falls": 0.05,
+    "C_anydir": 0.1,
+    "D_strong": 0.15,
+    "E_noiseTV": 0.5,
+    "F_steadycopy": 0.1
+   },
+   "chosen_after1000": {
+    "A_steady": 0.1,
+    "B_falls": 0.05,
+    "C_anydir": 0.1,
+    "D_strong": 0.15,
+    "E_noiseTV": 0.5,
+    "F_steadycopy": 0.1
+   },
+   "exam": {
+    "A_steady": 0.187977135181427,
+    "A_steady_rel": 0.33747828006744385,
+    "B_falls": 0.447907418012619,
+    "B_falls_rel": 0.35463082790374756,
+    "C_anydir": 0.5371851921081543,
+    "C_anydir_rel": 0.5142537951469421,
+    "D_strong": 1.084970235824585,
+    "D_strong_rel": 0.36955878138542175,
+    "E_noiseTV": 0.4184454679489136,
+    "E_noiseTV_rel": 1.1335232257843018,
+    "side": 0.5981647372245789,
+    "up": 0.49008527398109436,
+    "diag": 0.5187669396400452,
+    "g2.5": 1.0862514972686768
+   },
+   "history": [
+    {
+     "block": 0,
+     "step": 100,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.007017131429165602,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.0082,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.9212,
+       "error": 0.0082,
+       "progress": 0.9956
+      },
+      "B_falls": {
+       "curiosity": 0.1927,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1456,
+       "error": 0.1927,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.1736,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1761,
+       "error": 0.1736,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.4454,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0116,
+       "error": 0.4454,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2921,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.2921,
+       "progress": 0.0
+      },
+      "F_steadycopy": {
+       "curiosity": 0.0088,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.916,
+       "error": 0.0088,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 5.026,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.167,
+      0.167,
+      0.167,
+      0.167,
+      0.167,
+      0.167
+     ]
+    },
+    {
+     "block": 1,
+     "step": 200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3697686195373535,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8773,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8773,
+       "progress": 0.9956
+      },
+      "B_falls": {
+       "curiosity": 0.9038,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9038,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.8937,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8937,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.933,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.933,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0379,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0379,
+       "progress": 0.2383
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8818,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8818,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 102.17,
+      "B_falls": 50.167,
+      "C_anydir": 54.036,
+      "D_strong": 36.663,
+      "E_noiseTV": 0,
+      "F_steadycopy": 106.995
+     },
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.999,
+      0.0
+     ]
+    },
+    {
+     "block": 2,
+     "step": 300,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4649722576141357,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9702,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9702,
+       "progress": 0.9956
+      },
+      "B_falls": {
+       "curiosity": 0.9544,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9544,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9748,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9748,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9659,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9659,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0042,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.0042,
+       "progress": 0.118
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9716,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9716,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 0.358,
+      "B_falls": 0.355,
+      "C_anydir": 0.348,
+      "D_strong": 0.334,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.322
+     },
+     "p": [
+      0.104,
+      0.129,
+      0.119,
+      0.163,
+      0.377,
+      0.108
+     ]
+    },
+    {
+     "block": 3,
+     "step": 400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4230997562408447,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9943,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9943,
+       "progress": 0.9956
+      },
+      "B_falls": {
+       "curiosity": 0.9959,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9959,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9941,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9941,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9948,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9948,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.001,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.001,
+       "progress": 0.0762
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9989,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 0.9989,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 0.144,
+      "B_falls": 0.166,
+      "C_anydir": 0.148,
+      "D_strong": 0.146,
+      "E_noiseTV": 0.095,
+      "F_steadycopy": 0.137
+     },
+     "p": [
+      0.161,
+      0.142,
+      0.167,
+      0.156,
+      0.211,
+      0.163
+     ]
+    },
+    {
+     "block": 4,
+     "step": 500,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.012918006628751755,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1481,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2273,
+       "error": 0.1481,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.3333,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0357,
+       "error": 0.3333,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.3174,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0418,
+       "error": 0.3174,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.5861,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0028,
+       "error": 0.5861,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2904,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.2904,
+       "progress": 0.0762
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1541,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2142,
+       "error": 0.1541,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 12.476,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.164,
+      0.166,
+      0.163,
+      0.164,
+      0.173,
+      0.17
+     ]
+    },
+    {
+     "block": 5,
+     "step": 600,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3951001167297363,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8849,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8849,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.9298,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9298,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.904,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.904,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9571,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9571,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0349,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0,
+       "error": 1.0349,
+       "progress": -0.003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8979,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8979,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 2.157,
+      "B_falls": 2.033,
+      "C_anydir": 2.071,
+      "D_strong": 2.043,
+      "E_noiseTV": 0,
+      "F_steadycopy": 2.161
+     },
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.004,
+      0.995,
+      0.0
+     ]
+    },
+    {
+     "block": 6,
+     "step": 700,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4431118965148926,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.9685,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9685,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.9838,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9838,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9747,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9747,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9861,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9861,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0031,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0031,
+       "progress": -0.003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9692,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9692,
+       "progress": 0.0
+      }
+     },
+     "surprise": {
+      "A_steady": 0.262,
+      "B_falls": 0.22,
+      "C_anydir": 0.245,
+      "D_strong": 0.153,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.194
+     },
+     "p": [
+      0.144,
+      0.206,
+      0.168,
+      0.257,
+      0.065,
+      0.16
+     ]
+    },
+    {
+     "block": 7,
+     "step": 800,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.0069285123609006405,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1373,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2534,
+       "error": 0.1373,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.3516,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0297,
+       "error": 0.3516,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.3225,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0397,
+       "error": 0.3225,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.6023,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0024,
+       "error": 0.6023,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2541,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.2541,
+       "progress": -0.003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.14,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2466,
+       "error": 0.14,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 2.461,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.187,
+      0.211,
+      0.196,
+      0.215,
+      0.005,
+      0.188
+     ]
+    },
+    {
+     "block": 8,
+     "step": 900,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5088651180267334,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8997,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8997,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.9338,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9338,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9195,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9195,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9626,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9626,
+       "progress": 0.0
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0331,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0331,
+       "progress": -0.0016
+      },
+      "F_steadycopy": {
+       "curiosity": 0.9036,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9036,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 2.156,
+      "B_falls": 2.243,
+      "C_anydir": 2.167,
+      "D_strong": 2.367,
+      "E_noiseTV": 0,
+      "F_steadycopy": 2.204
+     },
+     "p": [
+      0.005,
+      0.029,
+      0.023,
+      0.215,
+      0.723,
+      0.005
+     ]
+    },
+    {
+     "block": 9,
+     "step": 1000,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.2539008855819702,
+     "feel": {
+      "A_steady": {
+       "curiosity": 1.1523,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.1523,
+       "progress": 0.3702
+      },
+      "B_falls": {
+       "curiosity": 0.3338,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0355,
+       "error": 0.3338,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.611,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0022,
+       "error": 0.611,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1487,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2261,
+       "error": 0.1487,
+       "progress": 0.9922
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0016
+      },
+      "F_steadycopy": {
+       "curiosity": 1.4566,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0,
+       "error": 1.4566,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 11.985,
+      "B_falls": 1.426,
+      "C_anydir": 3.25,
+      "D_strong": 0,
+      "E_noiseTV": 43.429,
+      "F_steadycopy": 17.017
+     },
+     "p": [
+      0.161,
+      0.211,
+      0.188,
+      0.266,
+      0.009,
+      0.166
+     ]
+    },
+    {
+     "block": 10,
+     "step": 1100,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.008113201707601547,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1591,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2037,
+       "error": 0.1591,
+       "progress": 0.1951
+      },
+      "B_falls": {
+       "curiosity": 0.0879,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.4151,
+       "error": 0.0879,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.2173,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1139,
+       "error": 0.2173,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.086,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.4232,
+       "error": 0.086,
+       "progress": 0.9922
+      },
+      "E_noiseTV": {
+       "curiosity": 1.4627,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.4627,
+       "progress": -0.0016
+      },
+      "F_steadycopy": {
+       "curiosity": 0.199,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1366,
+       "error": 0.199,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.079,
+      0.0,
+      0.001,
+      0.0,
+      0.023,
+      0.897
+     ]
+    },
+    {
+     "block": 11,
+     "step": 1200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.402275562286377,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.899,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.899,
+       "progress": 0.1951
+      },
+      "B_falls": {
+       "curiosity": 0.855,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.855,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9042,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9042,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.829,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0003,
+       "error": 0.829,
+       "progress": 0.9922
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0658,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0658,
+       "progress": -0.0032
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8893,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8893,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0.494,
+      "B_falls": 1.649,
+      "C_anydir": 1.519,
+      "D_strong": 2.088,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.315
+     },
+     "p": [
+      0.002,
+      0.001,
+      0.003,
+      0.001,
+      0.992,
+      0.002
+     ]
+    },
+    {
+     "block": 12,
+     "step": 1300,
+     "chosen": "A_steady",
+     "practised": "A_steady",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.008433517999947071,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1417,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2424,
+       "error": 0.1417,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.1925,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1458,
+       "error": 0.1925,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.3182,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0415,
+       "error": 0.3182,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.2818,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0597,
+       "error": 0.2818,
+       "progress": 0.9922
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2707,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.2707,
+       "progress": -0.0032
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1307,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2705,
+       "error": 0.1307,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0.218,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.232,
+      0.163,
+      0.242,
+      0.133,
+      0.016,
+      0.215
+     ]
+    },
+    {
+     "block": 13,
+     "step": 1400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5660337209701538,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8945,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0001,
+       "error": 0.8945,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.9143,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9143,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.9185,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9185,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.9156,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.9156,
+       "progress": 0.9922
+      },
+      "E_noiseTV": {
+       "curiosity": 1.035,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.035,
+       "progress": -0.0044
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8906,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8906,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 1.117,
+      "B_falls": 2.025,
+      "C_anydir": 1.688,
+      "D_strong": 2.08,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.879
+     },
+     "p": [
+      0.006,
+      0.009,
+      0.025,
+      0.019,
+      0.935,
+      0.006
+     ]
+    },
+    {
+     "block": 14,
+     "step": 1500,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.3448750674724579,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.598,
+       "boredom": 0.0,
+       "frustration": 0.298,
+       "comfort": 0.0025,
+       "error": 0.598,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.2248,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1056,
+       "error": 0.2248,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.5372,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0046,
+       "error": 0.5372,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1344,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2607,
+       "error": 0.1344,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0044
+      },
+      "F_steadycopy": {
+       "curiosity": 0.6333,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0018,
+       "error": 0.6333,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0.988,
+      "B_falls": 0,
+      "C_anydir": 0.048,
+      "D_strong": 0,
+      "E_noiseTV": 4.089,
+      "F_steadycopy": 1.336
+     },
+     "p": [
+      0.029,
+      0.248,
+      0.256,
+      0.25,
+      0.012,
+      0.205
+     ]
+    },
+    {
+     "block": 15,
+     "step": 1600,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4586691856384277,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.8576,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0002,
+       "error": 0.8576,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.7496,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0006,
+       "error": 0.7496,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.8355,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8355,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.7075,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0008,
+       "error": 0.7075,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.1077,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.1077,
+       "progress": -0.0108
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8783,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8783,
+       "progress": 0.9886
+      }
+     },
+     "surprise": {
+      "A_steady": 0.609,
+      "B_falls": 1.162,
+      "C_anydir": 0.637,
+      "D_strong": 1.363,
+      "E_noiseTV": 0,
+      "F_steadycopy": 0.564
+     },
+     "p": [
+      0.011,
+      0.002,
+      0.023,
+      0.001,
+      0.915,
+      0.049
+     ]
+    },
+    {
+     "block": 16,
+     "step": 1700,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.012598088942468166,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.1735,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1765,
+       "error": 0.1735,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.1575,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2071,
+       "error": 0.1575,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.3475,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0309,
+       "error": 0.3475,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1802,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.165,
+       "error": 0.1802,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.2965,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.2965,
+       "progress": -0.0108
+      },
+      "F_steadycopy": {
+       "curiosity": 0.1582,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2055,
+       "error": 0.1582,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0.492,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.045,
+      0.14,
+      0.278,
+      0.1,
+      0.045,
+      0.392
+     ]
+    },
+    {
+     "block": 17,
+     "step": 1800,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5415397882461548,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.823,
+       "boredom": 0.0,
+       "frustration": 0.5,
+       "comfort": 0.0003,
+       "error": 0.823,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.89,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.89,
+       "progress": 0.0
+      },
+      "C_anydir": {
+       "curiosity": 0.8634,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8634,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.8856,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0001,
+       "error": 0.8856,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0296,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0296,
+       "progress": -0.0114
+      },
+      "F_steadycopy": {
+       "curiosity": 0.8472,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8472,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 1.559,
+      "B_falls": 3.004,
+      "C_anydir": 1.827,
+      "D_strong": 2.943,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.756
+     },
+     "p": [
+      0.006,
+      0.006,
+      0.026,
+      0.007,
+      0.949,
+      0.006
+     ]
+    },
+    {
+     "block": 18,
+     "step": 1900,
+     "chosen": "B_falls",
+     "practised": "B_falls",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.04740365967154503,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.3502,
+       "boredom": 0.0,
+       "frustration": 0.0502,
+       "comfort": 0.0301,
+       "error": 0.3502,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.1299,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2729,
+       "error": 0.1299,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.4164,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0155,
+       "error": 0.4164,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1702,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1823,
+       "error": 0.1702,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0114
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3796,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0225,
+       "error": 0.3796,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 0.227,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 2.842,
+      "F_steadycopy": 0.154
+     },
+     "p": [
+      0.022,
+      0.276,
+      0.223,
+      0.267,
+      0.015,
+      0.196
+     ]
+    },
+    {
+     "block": 19,
+     "step": 2000,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.3597190380096436,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.7487,
+       "boredom": 0.0,
+       "frustration": 0.4487,
+       "comfort": 0.0006,
+       "error": 0.7487,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.8368,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.8368,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.8024,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0003,
+       "error": 0.8024,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.835,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0002,
+       "error": 0.835,
+       "progress": 0.4565
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0514,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0514,
+       "progress": -0.0062
+      },
+      "F_steadycopy": {
+       "curiosity": 0.7955,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0004,
+       "error": 0.7955,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 1.131,
+      "B_falls": 1.25,
+      "C_anydir": 1.264,
+      "D_strong": 1.238,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.213
+     },
+     "p": [
+      0.004,
+      0.001,
+      0.009,
+      0.001,
+      0.977,
+      0.007
+     ]
+    },
+    {
+     "block": 20,
+     "step": 2100,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.3269214630126953,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.6205,
+       "boredom": 0.0,
+       "frustration": 0.3205,
+       "comfort": 0.002,
+       "error": 0.6205,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.1799,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1654,
+       "error": 0.1799,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5913,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0027,
+       "error": 0.5913,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1312,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2692,
+       "error": 0.1312,
+       "progress": 0.2174
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": -0.0062
+      },
+      "F_steadycopy": {
+       "curiosity": 0.5819,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.003,
+       "error": 0.5819,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 0.091,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.884,
+      "F_steadycopy": 0.286
+     },
+     "p": [
+      0.023,
+      0.274,
+      0.208,
+      0.27,
+      0.028,
+      0.197
+     ]
+    },
+    {
+     "block": 21,
+     "step": 2200,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4894843101501465,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.7219,
+       "boredom": 0.0,
+       "frustration": 0.4219,
+       "comfort": 0.0007,
+       "error": 0.7219,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.7837,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0004,
+       "error": 0.7837,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.7976,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0003,
+       "error": 0.7976,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.7864,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0004,
+       "error": 0.7864,
+       "progress": 0.2174
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0572,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0572,
+       "progress": 0.006
+      },
+      "F_steadycopy": {
+       "curiosity": 0.7688,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0005,
+       "error": 0.7688,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 0.778,
+      "B_falls": 1.332,
+      "C_anydir": 1.042,
+      "D_strong": 1.407,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.202
+     },
+     "p": [
+      0.012,
+      0.001,
+      0.035,
+      0.001,
+      0.918,
+      0.032
+     ]
+    },
+    {
+     "block": 22,
+     "step": 2300,
+     "chosen": "D_strong",
+     "practised": "D_strong",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.2857886254787445,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.5359,
+       "boredom": 0.0,
+       "frustration": 0.2359,
+       "comfort": 0.0047,
+       "error": 0.5359,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.1649,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1923,
+       "error": 0.1649,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5729,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0033,
+       "error": 0.5729,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.1251,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.2861,
+       "error": 0.1251,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.5,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.5,
+       "progress": 0.006
+      },
+      "F_steadycopy": {
+       "curiosity": 0.4774,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0084,
+       "error": 0.4774,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 1.555,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.026,
+      0.232,
+      0.26,
+      0.237,
+      0.038,
+      0.206
+     ]
+    },
+    {
+     "block": 23,
+     "step": 2400,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.4393616914749146,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.7039,
+       "boredom": 0.0,
+       "frustration": 0.4039,
+       "comfort": 0.0009,
+       "error": 0.7039,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.7924,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0004,
+       "error": 0.7924,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.7775,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0004,
+       "error": 0.7775,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.7851,
+       "boredom": 0.0,
+       "frustration": 0.4851,
+       "comfort": 0.0004,
+       "error": 0.7851,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.053,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.053,
+       "progress": 0.0071
+      },
+      "F_steadycopy": {
+       "curiosity": 0.7544,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0005,
+       "error": 0.7544,
+       "progress": 0.4256
+      }
+     },
+     "surprise": {
+      "A_steady": 1.942,
+      "B_falls": 2.324,
+      "C_anydir": 1.77,
+      "D_strong": 2.104,
+      "E_noiseTV": 0,
+      "F_steadycopy": 2.14
+     },
+     "p": [
+      0.009,
+      0.001,
+      0.031,
+      0.001,
+      0.944,
+      0.014
+     ]
+    },
+    {
+     "block": 24,
+     "step": 2500,
+     "chosen": "F_steadycopy",
+     "practised": "F_steadycopy",
+     "broke": false,
+     "restarted": false,
+     "loss": 0.22328445315361023,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.3422,
+       "boredom": 0.0,
+       "frustration": 0.0422,
+       "comfort": 0.0327,
+       "error": 0.3422,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.2016,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1332,
+       "error": 0.2016,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5329,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0048,
+       "error": 0.5329,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.217,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.1142,
+       "error": 0.217,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.1926,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.1926,
+       "progress": 0.0071
+      },
+      "F_steadycopy": {
+       "curiosity": 0.2628,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0722,
+       "error": 0.2628,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0.67,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.033,
+      0.333,
+      0.295,
+      0.045,
+      0.049,
+      0.246
+     ]
+    },
+    {
+     "block": 25,
+     "step": 2600,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5674734115600586,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.4987,
+       "boredom": 0.0,
+       "frustration": 0.1987,
+       "comfort": 0.0068,
+       "error": 0.4987,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.6069,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0023,
+       "error": 0.6069,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.6719,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0012,
+       "error": 0.6719,
+       "progress": 0.0
+      },
+      "D_strong": {
+       "curiosity": 0.6204,
+       "boredom": 0.0,
+       "frustration": 0.3204,
+       "comfort": 0.002,
+       "error": 0.6204,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0231,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0231,
+       "progress": 0.003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.5166,
+       "boredom": 0.0,
+       "frustration": 0.2166,
+       "comfort": 0.0057,
+       "error": 0.5166,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 1.062,
+      "B_falls": 1.139,
+      "C_anydir": 1.033,
+      "D_strong": 1.085,
+      "E_noiseTV": 0,
+      "F_steadycopy": 1.111
+     },
+     "p": [
+      0.036,
+      0.014,
+      0.199,
+      0.016,
+      0.712,
+      0.023
+     ]
+    },
+    {
+     "block": 26,
+     "step": 2700,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 2.0803287029266357,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.382,
+       "boredom": 0.0,
+       "frustration": 0.082,
+       "comfort": 0.0219,
+       "error": 0.382,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.4024,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0179,
+       "error": 0.4024,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5748,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0032,
+       "error": 0.5748,
+       "progress": 0.3199
+      },
+      "D_strong": {
+       "curiosity": 0.3897,
+       "boredom": 0.0,
+       "frustration": 0.0897,
+       "comfort": 0.0203,
+       "error": 0.3897,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0525,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0525,
+       "progress": 0.003
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3258,
+       "boredom": 0.0,
+       "frustration": 0.0258,
+       "comfort": 0.0385,
+       "error": 0.3258,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 0.166,
+      "B_falls": 0.242,
+      "C_anydir": 0.175,
+      "D_strong": 0.195,
+      "E_noiseTV": 0.73,
+      "F_steadycopy": 0.085
+     },
+     "p": [
+      0.049,
+      0.257,
+      0.432,
+      0.079,
+      0.131,
+      0.052
+     ]
+    },
+    {
+     "block": 27,
+     "step": 2800,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.6019822359085083,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.38,
+       "boredom": 0.0,
+       "frustration": 0.08,
+       "comfort": 0.0224,
+       "error": 0.38,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.3863,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.021,
+       "error": 0.3863,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5842,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0029,
+       "error": 0.5842,
+       "progress": 0.3199
+      },
+      "D_strong": {
+       "curiosity": 0.3917,
+       "boredom": 0.0,
+       "frustration": 0.0917,
+       "comfort": 0.0199,
+       "error": 0.3917,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0306,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0306,
+       "progress": -0.0153
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3328,
+       "boredom": 0.0,
+       "frustration": 0.0328,
+       "comfort": 0.0359,
+       "error": 0.3328,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 0.496,
+      "B_falls": 0.381,
+      "C_anydir": 0.491,
+      "D_strong": 0.404,
+      "E_noiseTV": 0.222,
+      "F_steadycopy": 0.531
+     },
+     "p": [
+      0.061,
+      0.1,
+      0.396,
+      0.063,
+      0.331,
+      0.049
+     ]
+    },
+    {
+     "block": 28,
+     "step": 2900,
+     "chosen": "C_anydir",
+     "practised": "C_anydir",
+     "broke": false,
+     "restarted": false,
+     "loss": 3.2410624027252197,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.3721,
+       "boredom": 0.0,
+       "frustration": 0.0721,
+       "comfort": 0.0242,
+       "error": 0.3721,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.3739,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0238,
+       "error": 0.3739,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5788,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0031,
+       "error": 0.5788,
+       "progress": 0.1027
+      },
+      "D_strong": {
+       "curiosity": 0.3794,
+       "boredom": 0.0,
+       "frustration": 0.0794,
+       "comfort": 0.0225,
+       "error": 0.3794,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0284,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0284,
+       "progress": -0.0153
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3209,
+       "boredom": 0.0,
+       "frustration": 0.0209,
+       "comfort": 0.0404,
+       "error": 0.3209,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 0.243,
+      "B_falls": 0.184,
+      "C_anydir": 0.229,
+      "D_strong": 0.189,
+      "E_noiseTV": 0.141,
+      "F_steadycopy": 0.252
+     },
+     "p": [
+      0.063,
+      0.091,
+      0.442,
+      0.066,
+      0.288,
+      0.052
+     ]
+    },
+    {
+     "block": 29,
+     "step": 3000,
+     "chosen": "E_noiseTV",
+     "practised": "E_noiseTV",
+     "broke": false,
+     "restarted": false,
+     "loss": 1.5452791452407837,
+     "feel": {
+      "A_steady": {
+       "curiosity": 0.3649,
+       "boredom": 0.0,
+       "frustration": 0.0649,
+       "comfort": 0.026,
+       "error": 0.3649,
+       "progress": -0.2301
+      },
+      "B_falls": {
+       "curiosity": 0.3639,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0263,
+       "error": 0.3639,
+       "progress": 0.9921
+      },
+      "C_anydir": {
+       "curiosity": 0.5737,
+       "boredom": 0.0,
+       "frustration": 0.0,
+       "comfort": 0.0032,
+       "error": 0.5737,
+       "progress": 0.1027
+      },
+      "D_strong": {
+       "curiosity": 0.3691,
+       "boredom": 0.0,
+       "frustration": 0.0691,
+       "comfort": 0.0249,
+       "error": 0.3691,
+       "progress": -0.198
+      },
+      "E_noiseTV": {
+       "curiosity": 1.0305,
+       "boredom": 0.0,
+       "frustration": 1.0,
+       "comfort": 0.0,
+       "error": 1.0305,
+       "progress": -0.0343
+      },
+      "F_steadycopy": {
+       "curiosity": 0.3101,
+       "boredom": 0.0,
+       "frustration": 0.0101,
+       "comfort": 0.045,
+       "error": 0.3101,
+       "progress": -1.7512
+      }
+     },
+     "surprise": {
+      "A_steady": 0,
+      "B_falls": 0,
+      "C_anydir": 0,
+      "D_strong": 0,
+      "E_noiseTV": 0.083,
+      "F_steadycopy": 0
+     },
+     "p": [
+      0.063,
+      0.086,
+      0.44,
+      0.065,
+      0.294,
+      0.051
+     ]
+    }
+   ]
+  }
+ },
+ "switch": {
+  "cv": {
+   "all": 0.16747768937728783,
+   "after": 0.21803664019308663
+  },
+  "V8": {
+   "all": 0.3201378330080194,
+   "after": 0.341577876694745
+  },
+  "relwin": {
+   "all": 0.4087962735516528,
+   "after": 0.5186646943856599
+  },
+  "mix_avg": {
+   "all": 0.2784374236337583,
+   "after": 0.3312191659441196
+  },
+  "mix_feel": {
+   "all": 0.1959644873235854,
+   "after": 0.22432598973982207
+  },
+  "mix_comfort": {
+   "all": 0.19659449624549002,
+   "after": 0.22450367953993391
+  },
+  "mix_shuf": {
+   "all": 0.2761809237418504,
+   "after": 0.3321898848207881
+  }
+ },
+ "secs": 409
+}
