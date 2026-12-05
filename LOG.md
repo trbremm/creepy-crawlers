@@ -4803,3 +4803,23 @@ The scoring formula was not changed to favour any build.
 - U3. Diminishing returns in the number of chambers: multi2 captures ≥ 60% of multi8's gain over one (mean over seeds).
 - U4. multi keeps a forgetting spread ≥ 10× in 3/3 (N ≥ 2). The shared models settle slower than in mb3 (averaging over lies): forgetting below 0.9%.
 - U5. The chambers' advantage over one grows as lessons get less reliable: gain at true60 > gain at true90, in ≥ 2/3 seeds of multi8.
+
+## 2026-12-05 21:21 (real clock): blend vs switch across world designs (owner chose "4"): design and predictions (before running)
+
+The lab's surprise (blend 7.6 vs switch 5.2 points with the same four units) rests on one arena and 20 days. Is it a law or a quirk?
+
+- **Code:**
+  - `walk/web/lab_page.html` world settings moved into `CFG` (stones, spider speed, chase radius, food). Defaults unchanged; checked: the rebuilt page reproduces `walk/results/lab_builds_20days.txt` exactly.
+  - New `walk/web/lab_sweep.js`.
+- **Sweep:**
+  - 27 designs: stones 8 / 14 / 24 × spider speed 3.0 / 3.6 / 4.2 m/s × food 2 / 3 / 5;
+  - 4 unit sets: four = flee, avoid, listen, seek; fas = flee, avoid, seek; fs = flee, seek; as = avoid, seek;
+  - each as switch and as blend;
+  - 30 days (seeds 2000–2029, the same days for every build). Paired by day for significance.
+- **Mechanism I suspect:**
+  - In the switch, avoid's and listen's "moments" hog the body (avoid drove 80% of the time in the crowded first arena), while blend lets seek always contribute.
+  - But in blend every unit also adds its output when it has nothing to sense (a constant bias), which could make the bug drift.
+- **Predictions:**
+  - B1. Four units: blend ≥ switch in ≥ 2/3 of the designs (18 of 27).
+  - B2. Sets with avoid or listen (four, fas, as): blend ≥ switch in ≥ 2/3 of designs each. Flee + seek only: switch ≥ blend in ≥ 2/3 (flee's moment is short and matters).
+  - B3. Blend's advantage (four) grows with stones: mean difference at 24 stones > at 8.

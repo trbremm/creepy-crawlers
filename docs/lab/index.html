@@ -177,13 +177,13 @@ function brainStep(b, x, S) {
 
 // ---------- world ----------
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const R0 = 30;
+const R0 = 30, CFG = {stones: 14, spiderV: 3.6, chaseR: 12, food: 3};   // world settings; the page uses these defaults (lab_sweep.js varies them)
 function newWorld(seed) {
   const r = rng(seed), U = (a, b) => a + (b - a) * r(), obs = [], food = [];
   for (let k = 0; k < 64; k++) { const a = k / 64 * 2 * Math.PI; obs.push([(R0 + 3) * Math.cos(a), (R0 + 3) * Math.sin(a), 1.6, 1]); }   // the rim
-  while (obs.length < 64 + 14) { const a = U(0, 2 * Math.PI), d = U(5, R0 - 3), rr = U(1, 2.3); const p = [d * Math.cos(a), d * Math.sin(a)]; if (obs.every(o => Math.hypot(o[0] - p[0], o[1] - p[1]) > o[2] + rr + 2.5)) obs.push([p[0], p[1], rr, 0]); }
+  while (obs.length < 64 + CFG.stones) { const a = U(0, 2 * Math.PI), d = U(5, R0 - 3), rr = U(1, 2.3); const p = [d * Math.cos(a), d * Math.sin(a)]; if (obs.every(o => Math.hypot(o[0] - p[0], o[1] - p[1]) > o[2] + rr + 2.5)) obs.push([p[0], p[1], rr, 0]); }
   const free = () => { for (;;) { const a = U(0, 2 * Math.PI), d = R0 * Math.sqrt(r()) * 0.8, p = [d * Math.cos(a), d * Math.sin(a)]; if (obs.every(o => Math.hypot(o[0] - p[0], o[1] - p[1]) > o[2] + 1.5)) return p; } };
-  for (let k = 0; k < 3; k++) food.push(free());
+  for (let k = 0; k < CFG.food; k++) food.push(free());
   const sa = U(0, 2 * Math.PI);
   return {r, U, free, obs, food, t: 0, pos: [0, 0], th: U(-Math.PI, Math.PI), c: 0, spider: [24 * Math.cos(sa), 24 * Math.sin(sa)], sleep: 2, chase: 0, rest: 0, sv: U(0, 6.3), mate: free(), mv: U(0, 6.3), phase: U(0, 0.6), ear: [0, 0],
     hunger: 0, eaten: 0, caught: 0, mates: 0, touchN: 0, n: 0, mateCool: 0, st: [[[0,0,0,0],[0,0,0,0]], [[0,0,0,0],[0,0,0,0]], [[0,0,0,0],[0,0,0,0]], [[0,0,0,0],[0,0,0,0]]], trail: [], drv: null, flash: 0};
@@ -204,8 +204,8 @@ function step(w, b) {
   // After a catch it naps 3 s on the far side. (The bug's top speed is 5.7 m/s, slower while turning.)
   const d = [w.pos[0] - w.spider[0], w.pos[1] - w.spider[1]], dd = Math.hypot(...d) || 1e-9;
   if (w.sleep > 0) w.sleep -= DT;
-  else if (w.chase > 0 || (w.rest <= 0 && dd < 12)) {
-    if (w.chase <= 0) w.chase = 5; w.chase -= DT; w.spider = [w.spider[0] + d[0] / dd * 3.6 * DT, w.spider[1] + d[1] / dd * 3.6 * DT];
+  else if (w.chase > 0 || (w.rest <= 0 && dd < CFG.chaseR)) {
+    if (w.chase <= 0) w.chase = 5; w.chase -= DT; w.spider = [w.spider[0] + d[0] / dd * CFG.spiderV * DT, w.spider[1] + d[1] / dd * CFG.spiderV * DT];
     if (w.chase <= 0) w.rest = 4;
     if (dd < 1.5) { w.caught++; const a = Math.atan2(w.pos[1], w.pos[0]) + Math.PI; w.spider = [24 * Math.cos(a), 24 * Math.sin(a)]; w.sleep = 3; w.chase = 0; w.rest = 0; w.flash = -0.6; }
   } else { w.rest -= DT; w.sv += (w.r() - 0.5) * 0.4; const sp = [w.spider[0] + Math.cos(w.sv) * DT, w.spider[1] + Math.sin(w.sv) * DT]; if (Math.hypot(...sp) < R0 - 2) w.spider = sp; else w.sv += Math.PI; }
