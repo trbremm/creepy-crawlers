@@ -3673,3 +3673,9 @@ Runs: `INIT=_ctl ACTRAMP=500 RBOUND=1` with `ACT=0.1 / 0.03 / 0` (control fine-t
 
 ## 2026-12-05 11:15 — Owner: the hearing work is a vehicle
 "I want us not lose track that we are only using sound to develop the cognitive units. I want the lessons more than an audio processing engine." From here on, rhythm results are reported as general lessons about cognitive units (hearing scores as the measuring stick); lessons that look general get a second test in another modality before being called general.
+
+## 2026-12-05 11:25 — REVIEW 11:00 read: Doppler default now air (343 m/s), as in the toy
+- The reviewer added sound travel (343 m/s) to the browser toy and its practice worlds and asked for the same default here, so schools and toy agree. `walk/skills.py`: `SOUNDC` default changed 0 → 343; `SOUNDC=0` reproduces every run before 2026-12-05 10:15 (checked: hearing brain 1, 30 quiet worlds, 21.6; with 343: 21.7). Skill runs now record `soundc` in their config.
+- **Affects future runs of anything that uses skills.update with a chirping mate** (skills `listen`, creature.py, hub.py, creature_arb.py): their mate is now heard with travel time. In air the effect is ~1% in rhythm and ≤ 0.1 s of delay.
+- The running rhythm3 job is unaffected (it sets SOUNDC = 30 explicitly, and its processes were started before this change).
+- The reviewer's optional slow-sound test is what rhythm3 is doing (30 m/s, with Doppler in training and own-motion inputs); the zero-shot "does the 0.6 s lobe survive" part was stopped on the owner's word.

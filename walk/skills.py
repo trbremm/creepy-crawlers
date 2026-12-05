@@ -152,8 +152,9 @@ def sense(w, pos, th):
     return x
 
 
-SOUNDC = float(E('SOUNDC', '0'))   # speed of sound in m/s (LOG 2026-12-05 10:15, owner: "There should be doppler"): each chirp is heard as emitted d/c earlier
-# (retarded time), so moving toward a source shortens its rhythm at the ear (Doppler). 0 = instantaneous (all runs before this date); air = 343
+SOUNDC = float(E('SOUNDC', '343'))   # speed of sound in m/s (LOG 2026-12-05 10:15, owner: "There should be doppler"): each chirp is heard as emitted d/c earlier
+# (retarded time), so moving toward a source shortens its rhythm at the ear (Doppler). Default air, 343 m/s, as in the browser toy (REVIEW 2026-12-05 11:00;
+# default changed 2026-12-05 11:25). SOUNDC=0 = instantaneous sound, as in every run before 2026-12-05 10:15 (use it to reproduce those)
 MATEP = float(E('MATEP', '0.6'))   # the mate's chirp period in s (LOG 2026-12-05 05:21: 'a different species' test in rhythm.py); default unchanged
 EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear passed on (rhythm.py)
 
@@ -286,7 +287,7 @@ def main():
     if FT: name = f"skill_{skill}_{seed}_ftlegs{FT}{tag}"
     if NCUR and not FT: name = f'skill_{skill}_{seed}_noisy{tag}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
-    cfg = dict(noise_kind='environment', noisecur=NCUR, noisemax=NMAX, ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
+    cfg = dict(soundc=SOUNDC, noise_kind='environment', noisecur=NCUR, noisemax=NMAX, ft=E('FT', ''), init=E('INIT', ''), curr=int(E('CURR', '0')), eard=EARD, skill=skill, seed=seed, gens=gens, pop=pop, K=K, H=H, steps=steps, nparams=n); print(json.dumps(cfg), flush=True)
     CURR = int(E('CURR', '0')); cone_of = lambda gen: np.pi if not CURR else np.deg2rad(min(180.0, 45 + 135 * gen / (0.6 * gens)))   # CURR=1: things first appear within 45 degrees of straight ahead, widening to all round by 60% of training (against the 'spin on the spot' trap)
     m, v, b1, b2, hist, t0 = np.zeros(n), np.zeros(n), 0.9, 0.999, [], time.time()
     for gen in range(gens + 1):
