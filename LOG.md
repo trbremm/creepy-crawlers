@@ -4397,3 +4397,9 @@ Results (`ca/results/fold_<arm>_<s>.json`, logs alongside; 3000 steps): all-to-a
 - **Honest difference from a real fly:** uncontrolled, the body does not tumble (rotation is damped, not unstable as in flies); a small pitch kick only drifts it 29 cm in 1.5 s. Pitch instability can be added later.
 - In manoeuvres the hand controller saturates one wing at 172° (aggressive roll); not a bug.
 **Animation** `results/flight_hover.gif` (take off, hover, cross, turn, land; hand controller): **rendered in the owner's own style**, from a photo of the owner's pyrography drawing (spider and moth on a wooden board), now in the repo at the owner's request with a style note (`docs/style/owner_pyrography_spider_and_moth.jpg`, `docs/style/STYLE.md`): wood ground with grain, hand-wobbled web-like threads for the room, burnt path with a soft halo, stippled shadows, close-up fly with stippled body and smudged wing trails.
+
+## 2026-12-05 17:45 — Folding volume rerun (starting reach 8): the chains begin to fold, but too slowly for the shrinking reach
+`SIG0=8 TAG=_s8`, fold and chain, seeds 1–3, 3000 steps (`ca/results/fold_<arm>_<s>_s8.json`, logs alongside).
+- **Fold: ends 14.97–15.02 → 10.77–11.16 apart in 3 of 3, links > 0.05 from 15 to 18–20**: the chains do start to fold. While the reach was long they learned Life (error at step 750: 25.7 / **1.34** / **4.97%**), but as the reach shrank (to 0.5 by step 1800) the ends were still ~11 apart, the input–output link fell to 0, and error returned to the baseline 29.36% (3 of 3).
+- Chain (same schedule): 29.36% ×3, ends unchanged (it also learned briefly while the reach was long, then lost it; not shown separately).
+- Prediction (2) failed again, but for a clear reason this time: the fold moves ~4 units while the reach shrinks from 8 to 0.5. Next if wanted: shrink the reach more slowly (or stop at a reach the folded chain can bridge), or train longer, and loosen the backbone stiffness.
