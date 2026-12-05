@@ -182,15 +182,15 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
             dist = [float(np.hypot(*d))] + [float(np.hypot(*(q - pos))) for q in w.get('chirp', ())] if w.get('L', 0) else [float(np.hypot(*d))]
             prev = w.get('_dprev', dist); w['_dprev'] = dist
             shift = [float(np.log2(max(1 - (x - y) / DT / SOUNDC, 0.2))) if SOUNDC else 0.0 for x, y in zip(dist, prev)]
-            bands = _bands(a, shift[0]); w['ear_bands_mate'] = bands.copy(); w['mate_shift'] = shift[0]
+            bands = _bands(a, shift[0]); w['ear_bands_mate'] = bands.copy(); w['mate_shift'] = shift[0]; srcs = [(shift[0], a.copy())]   # every source as (heard pitch, loudness per ear), mate first (rhythm5.py draws any band grid from these)
         if w.get('L', 0):
             for kq, (q, pp, ph) in enumerate(zip(w['chirp'], w['chirp_p'], w['chirp_ph'])):
                 d2 = q - pos; on2 = ((w['n'] * DT - (np.hypot(*d2) / SOUNDC if SOUNDC else 0.0) + ph) % pp) < 0.15; a2 = on2 / (1 + np.hypot(*d2) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d2[1], d2[0]) - th - EARS))); a = np.maximum(a, a2)
-                if PITCH: bands = np.maximum(bands, _bands(a2, w['chirp_f'][kq] + shift[kq + 1]))
+                if PITCH: bands = np.maximum(bands, _bands(a2, w['chirp_f'][kq] + shift[kq + 1])); srcs.append((w['chirp_f'][kq] + shift[kq + 1], a2.copy()))
             if w['erng'].uniform() < 0.02 * w['L']:
                 ck = w['erng'].uniform(0.1, 0.4) * (0.3 + 0.7 * np.maximum(0, np.cos(w['erng'].uniform(0, 2 * np.pi) - EARS))); a = np.maximum(a, ck)
-                if PITCH: bands = np.maximum(bands, ck[:, None] * np.ones(len(BANDS)))   # wind clicks are broadband
-        if PITCH: w['ear_bands'] = bands
+                if PITCH: bands = np.maximum(bands, ck[:, None] * np.ones(len(BANDS))); srcs.append((np.nan, ck.copy()))   # wind clicks are broadband (pitch nan)
+        if PITCH: w['ear_bands'] = bands; w['ear_srcs'] = srcs
         w['ear_raw'], w['ear_mate'] = a, a_mate
         if EAR_FILTER is not None: a = EAR_FILTER(w, a)   # LOG 2026-12-05 05:04: a lobe between the ears' raw loudness and the fading ear trace (rhythm.py); None = unchanged
         w['ear'] = np.maximum(w['ear'] * (1 - DT / 0.4), a)
