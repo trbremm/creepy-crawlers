@@ -4979,3 +4979,13 @@ Predictions: (C1) at 120 worlds live rule − hand and hungry − plain stay pos
 - `docs/tentacle/`: `index.html` and `tent.json` copied unchanged from the local `walk/tentacle_toy/web/` (the reviewer's toy, file dated 2026-12-05 19:25; it has the "Two: roof + floor, learned cells, water" row). The page imports `./mujoco.js`, which was not in that folder, so the unmodified single-thread browser build of MuJoCo 4.1.0 (`mujoco.js`, `mujoco.wasm` 5.9 MB, npm `@mujoco/mujoco`, Apache-2.0) is placed beside it, with `NOTICE.md`.
 - Check before pushing: in node, that build loads and compiles all 8 models in `tent.json`. Home page: new button "Open the ink tentacle".
 - Not checked by me: whether this copy is identical to the reviewer's latest published artifact (it may be older than 19:25+ cloud edits). The reviewer should confirm or send the newer file.
+
+## 2026-12-06 00:46 — Read the owner's earlier project moire-cells for reusable ideas (nothing built)
+Owner: "Anything we could use from a previous experiment: github.com/trbremm/moire-cells?" Cloned to the scratchpad (read only; ~6,800 files, a 1 MB README) and read the README's section list and the openings of steps Q1, T1b, G2, G3, C13, L1, P3. Candidates for the super bug, in my order of fit:
+1. **Q1 signal substance:** a transmitter with a FLAVOUR angle; cells have an emitted flavour, a preferred flavour and a tuning width; flavours add as vectors, spread and fade. For the bug: many transmitters without many separate channels (one substance, receptors tuned by angle), and local spread instead of a global broadcast.
+2. **T1b gene network:** 8 slow regulators per cell (tau 5 s), each relaxing to a sigmoid of up to 3 sources, turning existing genes up or down. Almost the same equation as the transmitters in `superbug.py`; its "cell types are stable states" idea = moods/modes for the bug.
+3. **G3 moire genome:** wiring derived from the beat between small lattices (angle, spacing, phase) instead of free weights; "addressing by tuning". For the bug: receptor rows derived from a few lattice numbers; the original moire idea of the project.
+4. **G2 gene duplication:** copy a unit into a silent slot, then let the copy drift to a new job. For the bug: grow new units from copies (links to the owner's "mirror as a new lobe").
+5. **P3 nose:** relative gradient (d log c), low-pass in time, soft steering: a fix for saturated, noisy smell; useful once the bug's smell has a gradient.
+6. **L1 tissue lab** (muscle, nerve, skin, pacemaker) and **C13 fields as guides**: later, for the grasshopper body and for laying units out in space.
+Not started; the owner chooses.
