@@ -4974,3 +4974,8 @@ Paired over the 30 shared worlds (mean difference ± SEM): live rule − hand +4
 
 **Follow-up, running now:** `THR` in `bugsmell.py` (worth a try if value ≥ THR). Two tables at 120 worlds: `NW=120 TAG=_n120` (THR 0, the table above with 4× the worlds) and `NW=120 THR=-0.25 TAG=_thr25` (a curiosity margin: a memory faded above −0.25 is tried again).
 Predictions: (C1) at 120 worlds live rule − hand and hungry − plain stay positive for 3 of 3 seeds and reach > 2 SEM in at least 2 of 3; (C2) with the margin, the fast-forgetting rule misses fewer flips than the slow live-trained rules (which forget 1% per encounter = about half in 140 s, too slow for 40-s flips) and scores above its own THR-0 score; (C3) the slow rules change little with the margin (missed flips within 10 points of THR 0); (C4) no plain bug with the margin beats the live-trained hungry bug.
+
+## 2026-12-06 00:37 — Tentacle toy on the project site (owner: "Put the tentacles toy in the github page")
+- `docs/tentacle/`: `index.html` and `tent.json` copied unchanged from the local `walk/tentacle_toy/web/` (the reviewer's toy, file dated 2026-12-05 19:25; it has the "Two: roof + floor, learned cells, water" row). The page imports `./mujoco.js`, which was not in that folder, so the unmodified single-thread browser build of MuJoCo 4.1.0 (`mujoco.js`, `mujoco.wasm` 5.9 MB, npm `@mujoco/mujoco`, Apache-2.0) is placed beside it, with `NOTICE.md`.
+- Check before pushing: in node, that build loads and compiles all 8 models in `tent.json`. Home page: new button "Open the ink tentacle".
+- Not checked by me: whether this copy is identical to the reviewer's latest published artifact (it may be older than 19:25+ cloud edits). The reviewer should confirm or send the newer file.
