@@ -2531,3 +2531,36 @@ No prediction was written before these runs (they were a first build, run while 
   5. 12 segments: where holds (over 80% within ±1 segment); shape drops by 10 points or more, because the spacing of pressure points changes.
   6. Shuffled: shape about 33%, segment about 20% (1 in 5), outline no better than the average guess.
 - **Hardest part, as I expect it:** round vs long seen end-on look alike. With a single pressed point, curvature is the only cue.
+
+## 2026-12-05 — Touch-only school: results (9 runs, 30 epochs, 3 seeds per variant)
+Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always answering the training median; outline "guess" means always drawing the average outline.
+
+| Test | Shape | Segment exact (±1) | Side | Size error | Force error | Outline IoU (guess) |
+|---|---|---|---|---|---|---|
+| Trained segments | 69% | 93% (98) | 98–99% | 2.5–2.6 cm (guess 3.0) | 9–10% | 0.60–0.62 (0.54) |
+| Never-touched segments 0, 6, 7 | 48–50% | 57–64% (97) | 97–98% | 3.0–3.4 (2.9) | 30–43% | 0.50 (0.52) |
+| Bigger (16–20 cm) | 68–70% | 74% (98) | 98% | 7.2–8.0 (9.0) | 9–11% | 0.59–0.63 (0.44) |
+| Firmer (30–40 mm) | 61–66% | 97% (100) | 100% | 2.5–2.6 (2.9) | 16–24% | 0.56–0.58 (0.48) |
+| 12-segment tentacle | 56–63% | 79–81% (98–99) | 99% | 3.0–3.3 (3.0) | 11–14% | 0.55–0.56 (0.54) |
+
+- **Shape by class, trained segments, seed 1:** round 81%, square 87%, long 42%. Long is mostly mistaken for round, as expected.
+- **Untied control** (each segment has its own cell):
+  - Trained segments: shape 65–66%, segment 92–93%. About the same as shared.
+  - Never-touched segments: segment exact 0%, ±1 56–62%, side 67–70%, shape 36–37% (chance), outline 0.44–0.45 (below the guess).
+- **Shuffled control:** shape 30–36%, outline equal to the guess. There is no leak.
+- **Predictions:**
+  1. Failed. Shape is 69% against a predicted 85% or more, and size error 2.5 cm against 1.5. Where (93%) and outline (0.60 vs 0.54 guess) passed.
+  2. Partly held:
+     - Where carried to never-touched segments: ±1 segment 97%, side 97–98%, against the untied brain's 56–62% / 67–70%.
+     - Shape did not carry: down 20 points to 48–50%. But it is still above the untied brain's chance level.
+     - Untied near chance on where: held for exact segment (0%).
+  3. Held: shape holds on bigger objects (68–70%), and size is underestimated (error 7–8 cm).
+  4. Held: firmer presses keep shape and where; force is underestimated (16–24%).
+  5. Held: 12 segments, ±1 segment 98–99%, shape down 6–13 points.
+  6. Held.
+- **Reading:**
+  - The shared local rule carries where things touch to parts of the arm and arm lengths it never trained on, which the untied brain cannot do.
+  - What the thing is (shape, size) is learned only weakly. Size barely beats guessing.
+  - Possible reasons: depth and size are confounded on a single press (a small object pressed hard looks like a big one pressed lightly), pressure points are 2.5 cm apart, and losses were still falling at epoch 30.
+  - The drawings are blurry average blobs placed in the right spot.
+- Figure: `videos/touch_imagine.png`.
