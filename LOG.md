@@ -4639,3 +4639,30 @@ Results: `walk/results/mb_*.json`, `mb_eigen.json`, `mb_live.json`, `mb_rules.js
 **Proposed next (not started):**
 - (a) Hourglass with per-compartment forgetting, trained on live streams. Prediction to write before running: it beats every shared-decay model on live "right" while keeping recovery ≥ 90%.
 - (b) Owner's idea for later: evolve the rule and the shape with a genetic algorithm / ES on whole lives (fitness = food or right answers over a long stream). Genes: rule (59–75 numbers), number of compartments, gates, per-compartment forgetting. No backprop through long lives.
+
+## 2026-12-05 18:24 (real clock): short- and long-term memory (mb3.py): design and predictions (before running)
+
+Owner: "Yes! I was thinking of starting with long term short term memory. I hope in the near future we can create a catalog of volumes like computing units to be assembled."
+
+**Code.** New `walk/mb3.py`. The shared 59-number synapse rule as before, but all models are now trained directly on live streams:
+- chunks of 150 encounters from zero weights, using `mb_live.stream` (flips 2%, new odours 0.5%, tasting 30%);
+- loss on encounters whose current meaning has been tasted;
+- 1,500 steps, batch 128, 3 seeds, GPU, about 0.5 s per step.
+
+**Models:**
+- **one**: single output.
+- **pair**: approach / avoid.
+- **hour**: 8 compartments.
+- These three each have ONE shared forgetting rate (learned).
+- **multi**: the 8-compartment hourglass where EACH compartment has its own learned forgetting rate, started spread from 0.25% to 27% per encounter (82 numbers).
+
+**Exams:** 500 streams × 600 encounters at three levels of volatility: standard (flips 2%), calm (0.5%), volatile (5%). Smoke test (30 steps, deleted): runs; no learning yet at 30 steps.
+
+**Predictions:**
+- M1. multi beats the best shared-forgetting model of the same seed on standard "right" by ≥ 2 points, in ≥ 2/3 seeds.
+- M2. multi's worst case over the three volatilities is higher than every shared model's worst case, in ≥ 2/3 seeds.
+- M3. multi keeps a spread: fastest/slowest forgetting ≥ 10× at the end in 3/3. Both the fastest and the slowest compartment carry read-out weight (|read-out| ≥ 20% of the largest) in ≥ 2/3.
+- M4. Shared models trained live settle on an intermediate forgetting rate (1.5–7% per encounter) in ≥ 2/3, with recovery on the 1st encounter < 90%.
+- M5. Training on live streams helps: the best shared model reaches ≥ 85% on standard "right" (episode-trained models got 64–90%, 81–85% for the reversal-practised ones).
+
+**Catalog of units:** noted as the owner's wish. A first catalog page (each unit's job, interface, training, transfer results) is proposed after this run.
