@@ -55,7 +55,7 @@ def xml(n=8, stiff=STIFFK, damp=DAMPK, gear=GEARK, adh=ADHK, food=None, floor=Tr
         # stiffness k * activation and damping c * activation. Torque = k MUSCTH (aR - aL) - k (aR + aL) q - c (aR + aL) qdot:
         # the difference bends, the sum stiffens (co-contraction). k MUSCTH = the motor's full torque; c = MUSCD * hold.
         # MUSCTH (0.6 rad) is where each muscle's pull would vanish, so one joint bends at most about 0.6 rad by its own muscles.
-        kk = gear * s / MUSCTH; cc = MUSCD * s
+        kk = float(os.environ.get('MUSCG', gear)) * s / MUSCTH; cc = MUSCD * s   # MUSCG (2026-12-05 design): muscle strength, x hold (3.0 = double)
         acts = ''.join(f'<general name="mR{k}" joint="j{k}" gear="1" gaintype="affine" gainprm="{kk[k] * MUSCTH:.6g} {-kk[k]:.6g} {-cc[k]:.6g}" biastype="none" ctrlrange="0 1" ctrllimited="true"/>' for k in range(n))
         acts += ''.join(f'<general name="mL{k}" joint="j{k}" gear="-1" gaintype="affine" gainprm="{kk[k] * MUSCTH:.6g} {-kk[k]:.6g} {-cc[k]:.6g}" biastype="none" ctrlrange="0 1" ctrllimited="true"/>' for k in range(n))
     else: acts = ''.join(f'<motor name="m{k}" joint="j{k}" gear="{gear * s[k]:.6g}" ctrlrange="-1 1" ctrllimited="true"/>' for k in range(n))

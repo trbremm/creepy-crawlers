@@ -2447,3 +2447,25 @@ No prediction was written before these runs (they were a first build, run while 
   Peak joint speeds used: about 2 rad/s for muscles, about 4 rad/s for motors. The reach task gives 2 s per target, which is tight.
 - **Conclusion:** today's muscles (set point 0.6) were the body flaw. A set point of about twice the joint limit, plus double strength, makes every target reachable by a standard controller. Motors were already capable, so the earlier motor failures were the brains.
 - Files: `walk/DESIGN_tentacle.md`, `results/tentdesign.png`, `results/tentdesign_hold_*.json`.
+
+## 2026-12-05 — Rerun of body-then-aim on the redesigned muscles (owner: "Yes" to the coordinator's plan)
+- **Body:**
+  - Muscles at set point 2.4 and strength 3.0 hold (env `MUSCTH=2.4 MUSCG=3.0`).
+  - Joint range ±1.2 and spring 0.3, unchanged.
+  - 3 s per reach target, and 3 s per command in the body school (`TPER=3`).
+- **Lesson from the cognition schools:** a shared rule in relative coordinates carries to new ranges.
+  - The nerve now carries only tip-minus-target (`NREL=1`). The aimer therefore sees the error and its own last command, which makes it a feedback rule.
+  - Practised distances are 0.55–1.3 m (`RMIN/RMAX`). The test also uses held-out bins 0.35 and 0.45 m (nearer than practised) and 1.45 and 1.55 m (farther).
+- **Arms, 3 seeds each:**
+  - body (12 units) + aimer
+  - body (20 units) + aimer
+  - single cell from scratch (eye at the base, same 400-generation budget)
+  - reference: today's motors, body 12 + aimer, same task
+
+  Commands go up to curl 1.2 and lean 1.2. Script: `walk/m24_queue.sh`. Names end in `_m24` / `_motor3s`. 12 runs on 4 cores, about 8–9 h.
+- **Predictions (before running):**
+  1. Muscle body cells pass the bars (held error < 0.15 rad, spread < 10 cm) in at least 2 of 3 seeds at 12 units. Motor body cells pass in at most 1 of 3, because they have no stiffness of their own.
+  2. At the practised bins (0.8 and 1.2 m), at least one muscle arm gets 50% or more within 10 cm in at least 2 of 3 seeds. Before, it was 0% at 0.8 m.
+  3. At the held-out bins, body + relative aimer keeps at least half of its practised-bin rate in 2 of 3 seeds. The single cell keeps less than half.
+  4. Body + aimer on muscles beats the motor reference at the practised bins.
+  5. No learned arm matches the design-phase controller (100% within 10 cm).

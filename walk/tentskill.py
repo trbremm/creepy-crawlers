@@ -30,7 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import tentacle as tt
 E = os.environ.get
-M, TICK, SECS = 3, 10, 6.0
+TPER = float(E('TPER', '2.0'))   # seconds per reach target (2026-12-05 design phase: 3.0)
+M, TICK, SECS = 3, 10, 3 * TPER
 H = int(E('H', '12'))
 MUSC = int(E('MUSC', '0'))       # 1: an antagonist muscle pair per joint (tentacle.xml muscles=True): the cell gives two activations, not one torque
 # HUB (owner 2026-12-04: "some layers of different scale of that control ... orchestration hubs along the tentacle"):
@@ -98,11 +99,13 @@ def sample_target(rng, n):
     return np.array([0.0, tt.BASEZ - L])
 
 
+RMIN, RMAX = float(E('RMIN', '0.3')), float(E('RMAX', '1.55'))   # practised distances (2026-12-05: 0.55-1.3, the rest held out)
+NREL = int(E('NREL', '0'))   # 1: the nerve carries only tip-minus-target (relative), not the target's position from the base
 RADIAL = int(E('RADIAL', '0'))   # owner 2026-12-04 22:37: control arm, the single cell on targets spread by radius (as tentbody.radial_target)
 if RADIAL:
     def sample_target(rng, n):
         for _ in range(100):
-            r = rng.uniform(0.3, 1.55); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
+            r = rng.uniform(RMIN, RMAX); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
             if p[1] < tt.BASEZ - 0.15: return p
         return np.array([0.0, tt.BASEZ - 1.0])
 
@@ -159,7 +162,7 @@ class World:
 
     def target(self, t):
         if self.ball: return self.T.d.xpos[self.bid][[0, 2]].copy()
-        return self.targets[min(2, int(t * DTT // 2.0))]
+        return self.targets[min(2, int(t * DTT // TPER))]
 
     def rich(self, P, a):
         T, n = self.T, self.n; R = np.zeros((n, 6))
@@ -187,6 +190,7 @@ class World:
         own = np.stack([q / tt.JMAX, np.tanh(v / 5), np.sin(a), np.cos(a), touch, suck], 1)
         if RT: own = np.concatenate([own, self.rich(P, a)], 1)
         nerve = np.array([tgt[0] / L, (tgt[1] - tt.BASEZ) / L, (P[-1, 0] - tgt[0]) / L, (P[-1, 1] - tgt[1]) / L, g])
+        if NREL: nerve[:2] = 0.0
         d = tgt[None, :] - P[1:]; u = np.stack([-np.sin(a), -np.cos(a)], 1); w = np.stack([np.cos(a), -np.sin(a)], 1)
         loc = np.stack([(d * u).sum(1), (d * w).sum(1)], 1) / L
         return own, nerve, loc, P
@@ -270,7 +274,7 @@ def episode(skill, ctl, seed, n=8, record=False):
 
 
 def tests(skill, mk, n=8, nep=40):
-    r = [episode(skill, mk(n), 400_000 + s, n) for s in range(nep)]; per = int(2.0 / DTT); out = dict(score=float(np.mean([q['score'] for q in r])), n=nep)
+    r = [episode(skill, mk(n), 400_000 + s, n) for s in range(nep)]; per = int(TPER / DTT); out = dict(score=float(np.mean([q['score'] for q in r])), n=nep)
     if skill == 'reach':
         D = np.array([q['dist'] for q in r]).reshape(nep, 3, per); end = D[:, :, -per // 4:].mean(2)
         out.update(end_dist_cm=float(100 * end.mean()), within_10cm=float((end < 0.10).mean()), within_5cm=float((end < 0.05).mean()),

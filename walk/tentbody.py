@@ -22,15 +22,16 @@ if HERE not in sys.path: sys.path.insert(0, HERE)
 import tentacle as tt
 import tentskill as ts
 E = os.environ.get
-L, DTT, SECS = tt.LENGTH, ts.DTT, 6.0
+L, DTT, SECS = tt.LENGTH, ts.DTT, 3 * ts.TPER
 CURLMAX, LEANMAX = float(E('CURLMAX', '0.4')), float(E('LEANMAX', '0.5'))   # 2026-12-05 rerun: 1.2, 1.2 (covers targets down to 0.4 m; checked on the shapes first)
 AI, AH, AO = 7, 8, 2
+RBINS = tuple(float(x) for x in E('RBINS', '0.4,0.8,1.2,1.45').split(','))   # 2026-12-05: 0.35,0.45,0.8,1.2,1.45,1.55 (practised 0.55-1.3)
 AN = AI * AH + AH + AH * AO + AO
 
 
 def radial_target(rng, n):
     for _ in range(100):
-        r = rng.uniform(0.3, 1.55); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
+        r = rng.uniform(ts.RMIN, ts.RMAX); a = rng.uniform(-1.4, 1.4); p = np.array([r * np.sin(a), tt.BASEZ - r * np.cos(a)])
         if p[1] < tt.BASEZ - 0.15: return p
     return np.array([0.0, tt.BASEZ - 1.0])
 
@@ -57,7 +58,7 @@ class AimCtl:
 
 
 def body_episode(theta, seed, n=8, record=False):
-    rng = np.random.default_rng(int(seed) + 77); W = ts.World('reach', seed, n); T = W.T; nt = int(SECS / DTT); per = int(2.0 / DTT)
+    rng = np.random.default_rng(int(seed) + 77); W = ts.World('reach', seed, n); T = W.T; nt = int(SECS / DTT); per = int(ts.TPER / DTT)
     ctl = BodyCtl(theta, n); err = np.zeros(nt); e2 = 0.0; cmds = rng.uniform(-1, 1, (3, 2)); tr = []
     for t in range(nt):
         ctl.cmd = cmds[min(2, t // per)]; own, nerve, loc, P = W.senses(W.target(t), 0.0); u, s = ctl(W, own, nerve, loc, P, t)
@@ -71,7 +72,7 @@ def body_episode(theta, seed, n=8, record=False):
 
 def body_spread(theta, n=8, ncmd=20, seed=600_000):
     """the same command after 3 different earlier commands (and start poses): spread of the held tip (mean max pairwise distance, m)"""
-    rng = np.random.default_rng(seed); per = int(2.0 / DTT); sp = []
+    rng = np.random.default_rng(seed); per = int(ts.TPER / DTT); sp = []   # a command lasts TPER s, as a reach target
     for i in range(ncmd):
         c = rng.uniform(-1, 1, 2); tips = []
         for h in range(3):
@@ -85,8 +86,8 @@ def body_spread(theta, n=8, ncmd=20, seed=600_000):
 
 def radial_test(mk, n=8, per_bin=30):
     """tip distance at the end of 2 s for targets at fixed radii (random angle), from the tentskill reach start states"""
-    out = {}; rng = np.random.default_rng(700_000); per = int(2.0 / DTT)
-    for r in (0.4, 0.8, 1.2, 1.45):
+    out = {}; rng = np.random.default_rng(700_000); per = int(ts.TPER / DTT)
+    for r in RBINS:
         D = []
         for j in range(per_bin):
             for _ in range(100):
@@ -102,7 +103,7 @@ def radial_test(mk, n=8, per_bin=30):
 
 def reach_test(mk, n=8, nep=40):
     """end distance per target, with the target's distance from the base, over the tentskill reach test worlds"""
-    per = int(2.0 / DTT); D, R = [], []
+    per = int(ts.TPER / DTT); D, R = [], []
     for s in range(nep):
         r = ts.episode('reach', mk(n), 400_000 + s, n); W = ts.World('reach', 400_000 + s, n)
         for i in range(3): D.append(r['dist'][i * per:(i + 1) * per][-per // 4:].mean()); R.append(np.hypot(*(W.targets[i] - np.array([0.0, tt.BASEZ]))))
