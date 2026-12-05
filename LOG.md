@@ -2876,6 +2876,563 @@ No code conflicts; this log was the only conflict.
   cell per foot, weighted by foot position, pooled into the 2 up numbers. It found the thumper in 2 of 3 with the lag
   organ and held up better on 12 legs. Not added to `spine.py` yet.
 
+## 2026-12-02 20:05 – 2026-12-03 ~01:50 UTC: spider arena, evolution with the top 3 as parents (owner: "an arena of spiders that need to eat each other ... top 3 get their genes mixed", "collect all training there, all of them should have live training", "their bodies could also vary")
+
+- **Code** (branch `arena`, local to the cloud session: main 4b0c292 merged into `combine/project-milli-vibe` 8aa08f8; LOG.md conflict resolved by keeping both sides). Copies are in this folder under `arena/`.
+  - `walk/arena.py`: the arena and the evolution loop (see its docstring).
+  - `walk/arena_anim.py`: GIF of one generation.
+  - `walk/arena_summary.py`: pooled table over blocks of generations.
+- **Reused training.**
+  - Body: `crawl.Crawler`, 8 legs, run as one batch for all spiders. It uses the whole-body support polygon, so every leg holds the whole body up; this fixes the old weak-spider problem.
+  - Batch check: same seeds and commands as the original Crawler + LegGain; maximum difference 2e-14 over 300 steps.
+  - Legs: main's `legg` rule, `target_legg_6_3`.
+  - Skills: 8 dot-trained skill brains, unchanged at the start. Each sees only the inputs it was trained on:
+    - `seek_3` aimed at food, and again (as hunt) at a weaker spider;
+    - `flee_2` from a stronger spider;
+    - `avoid_3`, `hug_2`;
+    - `listen_1_v2` on other spiders' footfall chirps;
+    - `warm_3` on food scent;
+    - `forage_1_drv`.
+  - A new gate (12 drives and senses → 8 tanh → 8 skill weights + bite) mixes the skills' turn commands.
+- **Live training.** The gate's output layer learns during life by reward-modulated node perturbation; the reward is the energy change. The learning rate eta and the noise are genes. Darwinian: children inherit genes, not what was learned. `PLAST=0` is the control.
+- **Bodies.** 7 genes, each clipped to ×0.61–1.65: size, body length, width, leg length per pair.
+  - Size² scales the energy store, bite strength and upkeep.
+  - Leg length adds upkeep.
+  - Flat-ground speed with the same gait: short legs 3.2 m/s, normal 5.3, long 8.7.
+- **World.** 70 × 70 m, walled; 25 boulders, 2 walls with an opening, 8 pits (fall in = die); 40 food items that regrow; corpses become food.
+- **Generation.** 30 spiders, 90 s. Fitness = seconds alive + 0.5 × energy gained. The top 3 are kept, and 27 children are made by block crossover of two of them plus mutation.
+- **Runs.** `SEED={1,2,3} PLAST=1` and `SEED=1 PLAST=0`, `GENS=1500`, cloud CPU, about 13 s per generation. A first launch without body genes was stopped at gen 40; its files are suffixed `_v1nobody`.
+- Results: `walk/results/arena/arena_legs_p{0,1}_<seed>.jsonl`, one line per generation. GIFs: `arena/results/*.gif`.
+
+**Final, 1500 generations each. Means over the last 100 generations; gate weights and bodies are for the top 3 of each generation.** One cloud restart at about gen 1300–1500; the runs resumed from their per-generation checkpoints. The resumed generations re-run with the same seeds, and the jsonl keeps the last line per generation.
+
+| run | main skill (gate weight) | kills / gen | food / gen | mean life | top-3 score |
+|---|---|---|---|---|---|
+| seed 1, learning | hunt 0.84 | 21.0 | 28 | 12.3 s | 443 |
+| seed 2, learning | hunt 0.91 | 23.0 | 26 | 14.0 s | 434 |
+| seed 3, learning | hunt 0.77 | 23.2 | 25 | 11.1 s | 470 |
+| seed 1, no lifetime learning | food 0.92 | 10.6 | 303 | 35.4 s | 693 |
+
+Figure: `results/arena/arena_history.png` (copied to `arena/results/`).
+
+- **All 3 learning runs ended as cannibal societies; the control stayed a society of foragers that bite opportunistically.**
+  - Takeover times: seed 1 about gen 300, seed 2 about gen 200, seed 3 about gen 450.
+  - Seed 3 first had a cannibal phase at gens 200–300, then foraged until about gen 450.
+  - In seed 3's cannibal phase from about gen 450 to 1300, the top spiders hunted **by ear** (listen 0.47–0.72, hunt under 0.05). They switched to hunting by sight (hunt 0.79) only after about gen 1300. Two different routes to the same predator.
+  - The control had 1 run only. Whether lifetime learning causes the cannibal takeover cannot be told from 3 vs 1 runs, because the takeover is a single event per run. Needed: more control seeds, and learning runs with eta frozen at 0 from mid-run.
+- **Cannibal societies score about 35% lower** (434–470 vs 693 for the top 3) and spiders live a third as long. Selection is relative within one arena, so a hunter beats its arena-mates even when the whole arena does worse.
+- **Lifetime learning was switched off by evolution.** Median eta went from 0.05 to 0.000–0.003 in all 3 learning runs (most of the fall by gen 500). With this reward (energy change) and this learner (node perturbation on the gate's output layer), learning during a 10–90 s life did not pay. A longer life or a denser reward may change that.
+- **Bodies:**
+  - **Size** went to the cap (1.65) in all 4 runs. **Body length** also went to the cap (3.96 m) in 3 of 4 runs; seed 3 ended at 3.64 m.
+  - **Leg lengths** ended at the extremes (0.61–0.71 or 1.52–1.65 m), never in between, and the pattern differs by run:
+    - seed 1: long, short, long, short (front to back);
+    - seed 2: short, long, long, long;
+    - seed 3: long, long, long, short;
+    - control: short, long, short, long.
+  - So the extremes are robust; the order is not. Width went to the minimum (0.36–0.39) in 3 runs and to the maximum (0.99) in seed 3.
+  - The size cost is too weak: the caps bind. Next time, size should also cost speed or turning.
+- **Biting is on whenever alive** in every run (bite seconds ≈ seconds alive). The bite cost (3/s) is too low to matter. Pits kill 5–11 per generation in every run; no run learned to avoid them well.
+- GIFs (`arena/results/`):
+  - generation 0: `arena_legs_p1_1_g0.gif`;
+  - first cannibals: `arena_legs_p1_3_g200.gif`;
+  - hunters vs foragers at about gen 500: `arena_legs_p1_1_g550.gif`, `arena_legs_p0_1_g500.gif`;
+  - final: `arena_legs_p1_2_g1499.gif`, `arena_legs_p0_1_g1499.gif`.
+- Next, if wanted:
+  - more seeds of the control (and of learning with eta frozen) to test the learning ↔ cannibalism link;
+  - a size cost on speed;
+  - a real bite cost;
+  - fitness measured against a fixed reference population, so restraint can pay.
+
+## 2026-12-03 ~05:30–08:00 UTC: scenario arenas with cross-pollination (owner 05:05: "arenas with different interesting scenarios, mazes, two sided worlds with narrow bridges, etc. Cross pollinate high scoring individuals")
+
+- **Code.** The arena commit was re-applied on top of `combine/project-milli-vibe` at 343be38, the latest; local branch `arena2`.
+  - `walk/arena.py`:
+    - `make_world(rng, scen)` with 4 scenarios (see docstring);
+    - island mode (`SCEN`, `ISLANDS`, `MIG`);
+    - a neighbour cache for boulders and antennae. It made the run about 2× faster; results are bit-identical, checked on the open and maze worlds with the same seed.
+  - `walk/arena_cross.py`: tests every final population in every world.
+  - `arena_plot.py islands`: the island figure.
+- **Scenarios:**
+  - **open:** the first arena.
+  - **forest:** 80 boulders of 0.5–1.4 m and 4 pits.
+  - **maze:** 7 × 7 rooms of 10 m with walls of boulders. Doorways are 4 m wide. The maze is perfect (depth-first) plus 15% extra doorways, and has 4 small pits.
+  - **bridges:** a chasm of pits (radius 3 m) down the middle, with 2 bridges 2 m wide at their narrowest. Spiders start on both sides; 75% of the food grows on one side, chosen per generation.
+- **Cross-pollination.** One process per world. Every 25 generations each world posts its top 3; the others wait for all posts. The next population in each world is:
+  - the local top 3;
+  - the best spider from each other world (3);
+  - 24 children of one local parent and one parent drawn from the local top 3 plus all 9 migrants.
+  - Other rules are as in the first arena, with lifetime learning on and fresh starting spiders.
+- **Run.** `SCEN={open,forest,maze,bridges} ISLANDS=open,forest,maze,bridges MIG=25 SEED=1 TAG=_x GENS=1000`, cloud CPU, about 10 s per generation. **1 run (1 seed).**
+- Results:
+  - per generation: `walk/results/arena/isl_<scen>_p1_1_x.jsonl` (migration events are separate lines);
+  - figure: `results/arena/islands/islands_history.png`;
+  - GIFs: `results/arena/islands/` (previews, g200, g999). All copied to `arena/` here.
+
+**Over the run (top 3, block means of generations 750–999):**
+
+| world | main skills | kills/gen | food/gen | pit deaths | starved | top-3 score |
+|---|---|---|---|---|---|---|
+| open | food 0.88 | 11 | 418 | 13.5 | 2.3 | 913 |
+| forest | food 0.93 | 15 | 515 | 7.9 | 2.4 | 1049 |
+| maze | food 0.52, avoid 0.36, hug 0.06 | 13 | 191 | 3.3 | 9.7 | 495 |
+| bridges | food 0.96 | 12 | 423 | 14.3 | 1.8 | 1000 |
+
+**Cross test (`arena_cross.py 1_x 999 5`).** Each world's final 30 spiders were run alone in 5 fresh worlds of each kind (seeds 900000–900004). Mean fitness per spider; rows are the source world, columns the test world:
+
+| from \ in | open | forest | maze | bridges |
+|---|---|---|---|---|
+| open | **379** | **439** | 125 | 347 |
+| forest | 323 | 380 | 140 | 305 |
+| maze | 339 | 428 | **169** | 342 |
+| bridges | 355 | 436 | 149 | **368** |
+
+- **No cannibal takeover in any of the 4 worlds over 1000 generations.** Kills stayed at 10–15 per generation and food-seeking dominated. In the first arena (no migration), all 3 learning runs went cannibal by gen 200–450. Possible reasons:
+  - migration keeps bringing in food-seekers;
+  - harder worlds favour foraging;
+  - chance (this is 1 run).
+  - A no-migration control of the same 4 worlds would separate these.
+- **The maze makes its own strategy:** obstacle avoidance and wall-hugging (avoid + hug 0.3–0.7 of the gate). Maze spiders are the best in the maze (169 vs 125–149), and still close to the best elsewhere. They are the most general population; forest spiders are the least.
+- **Outside the maze, the populations are nearly interchangeable** (within about 15% in each column). Migration every 25 generations seems to keep the gene pools mixed, so there is little specialisation except in the maze.
+- **Nobody learned to cross the bridges:** 0.4–1.2 crossings per 30 spiders per world, whatever the source world. The chasm kills about 14 per generation all run long. Fitness is relative within the arena, so staying on your own side is not punished.
+- **Lifetime learning went to near zero again** (median eta about 0.001 by the end). In maze and forest it rose to 0.03–0.06 mid-run (gens 450–620) before falling back.
+- **Bodies:** maximum size again, long bodies (3.5–3.9 m), most legs long.
+- Next, if wanted:
+  - a no-migration control on the same 4 worlds;
+  - a bridges world where all food is on the far side at the start, so crossing is required;
+  - fitness against a fixed reference population, to break the relative-fitness traps.
+
+## 2026-12-03 ~08:00–12:40 UTC: sweep arena, moving walls force a bridge crossing (owner: "flee a moving wall or something like that, to force crossing the bridge"; then "they should be pushed, not killed", "make the death by starvation a bit longer", "the wall should trigger fear like a predator", "inject more bridges, some a bit wider and make the gap a bit longer in some parts", "scramble the arena every time with the wall coming from a different direction")
+
+- **World `SCEN=sweep`** (`walk/arena.py`, `make_world`, `sweep_fronts`):
+  - a chasm of pits across the middle with 4 bridges, widths U(2, 4.5) m, at random heights at least 10 m apart; the pit segments have radii U(3, 5) m, so the gap is longer in some places;
+  - spiders start on one side (canonical x < −6);
+  - wall 1 sweeps from that edge to x = −3.5 between 10 and 40 s, holds until 50 s, then goes back by 60 s; wall 2 sweeps from the far edge to x = +3.5 between 50 and 80 s. So a spider must cross, then cross back;
+  - walls **push** (bodies are clipped to the free strip; `pushed_s` logs the seconds pushed). They do not kill; pits do;
+  - the wall counts as danger for the flee skill and the danger eyes. A fear trace (nearness max(0, 1 − d/15), fading over 3 s) feeds the gate. **This fear trace is now on in every world, which changes the other scenarios slightly;**
+  - in the sweep world bites do 0.25× damage (`SWEEP_BITE`) and energy drain is 0.5× (`SWEEP_DRAIN`, the "starvation a bit longer" request);
+  - fitness (`FITW=survive`) = seconds alive + 0.1 × energy gained + 60 if alive at 90 s;
+  - **v5, direction scramble:** each generation the whole world is rotated by a random multiple of 90° and mirrored at random (`Rw`, saved in `stats['R']`). Note: the spiders have no compass, since all senses are body-relative. So this removes layout regularity, not a compass bias.
+- **Earlier versions were stopped and their files kept with suffixes:**
+  - `_v1fit`: default fitness → cannibal massacre at the start;
+  - `_v2kill`: walls killed;
+  - `_v3push`: walls push;
+  - `_v4fixed`: more bridges, before the scramble.
+  - All are in `runs/arena`, `results/arena` and `results/arena/logs`.
+  - **Also changed:** the bridges world is now built by the same segment code (29 pits instead of 24), so the bridges scenario differs a little from the island run.
+- **Run.** `SCEN=sweep SEED={1,2,3} GENS=1000`, plus `SEED=4 TAG=_frombridges INIT=runs/arena/isl_bridges_p1_1_x_g999.npz`. No islands, 30 spiders, 90 s, lifetime learning on, cloud CPU at 7–9 s per generation. The cloud container restarted several times; runs resumed from `_last.npz` (a watchdog restarts dead runs). **4 runs.**
+- **Evaluation:** `sweep_eval.py <run> 3` runs every 50-generation checkpoint in 3 fresh scrambled worlds (seeds 950000–950002) and reports shares of the 30 spiders. "Crossed" means reached x > 3.5 alive; "back" means returned to x < −3.5 after crossing. Output: `results/arena/islands/sweep_eval_<run>.json`.
+  - **Fixed:** an `A = ...` line in `sweep_eval.py` had been commented out by mistake, and old suffixed checkpoints matched the glob.
+
+| run | crossed g0 → g500 → g750–999 | alive at 45 s (g750–999) | back | alive at 88 s | main cause of death | top-3 gate (g750–999) |
+|---|---|---|---|---|---|---|
+| seed 1 | 0.16 → 0.18 → **0.17–0.43** (mean 0.27) | 0.13–0.33 | 0.01–0.10 | 0.00–0.07 | pit 0.8–0.9 | food 0.56, avoid 0.29, flee 0.08 |
+| seed 2 | 0.13 → 0.00 → 0.00–0.03 | ≤0.01 | 0 | 0 | eaten 0.7–0.8 | hunt 0.92 |
+| seed 3 | 0.11 → 0.00 → 0.00–0.01 | ≤0.01 | 0 | 0 | eaten 0.7–0.8 | hunt 0.76, listen 0.21 |
+| from bridges | 0.20 → 0.16 → 0.08–0.14 | 0.04–0.13 | 0–0.02 | 0–0.03 | pit 0.6–0.9 | food 0.90 |
+
+- **Only seed 1 learned to cross (1 of 4 runs).** From about generation 550 it crosses 2–3× more often than at the start, and some spiders cross back before wall 2. In training (g750–999) 2.7 of 30 survive both walls per generation; the others manage 0.1–0.8.
+- **2 of 4 runs became hunter societies** (hunt 0.76–0.92 of the gate), even with bites at 0.25× damage. About 23 of 30 are eaten per generation, mostly before wall 1 arrives. With survive-fitness, eating a neighbour early still pays: energy, and fewer rivals in the gate area?
+- **Bridge champions stayed foragers** (food 0.9) and kept falling into the chasm. Pre-training on the static bridges world did not help.
+- **Bodies:** size at the cap in all runs. Body length 3.96 m (the cap) in the three runs that failed; **seed 1 has short bodies (1.46 m)**. Perhaps short bodies turn better on narrow bridges (1 run, untested).
+- Lifetime learning: median eta 0.000–0.03 by the end (near zero again).
+- GIFs (`results/arena/islands/`, copied to `arena/results/islands/`): `preview_sweep_v5_11.gif`, `preview_sweep_v5_12.gif`, `sweep_v5_s{1,2,4}_g200.gif`, `sweep_v5_s1_g999.gif`, `sweep_v5_s4_g999.gif`.
+- Possible next steps:
+  - more seeds;
+  - make the chasm edges visible to a sense (pits are currently seen only as danger nearby);
+  - reward crossing directly;
+  - test whether short bodies cross better.
+
+## 2026-12-03 ~10:05–14:10 UTC: no-migration control of the scenario arenas (owner 10:03: "Run the experiment")
+
+- **Question:** in the island run (entry above, 1 seed) no world went cannibal, while all 3 learning runs of the first arena did. Was it the migration?
+- **Run.** `SCEN={open,forest,maze,bridges} SEED=1 TAG=_nomig GENS=1000`, with no `ISLANDS`, so each world evolves alone. Otherwise as in the island run (30 spiders, 90 s, lifetime learning on).
+  - Logs: `results/arena/{arena_legs_p1_1_nomig,isl_<scen>_p1_1_nomig}.jsonl`.
+  - Comparison: `nomig_compare.py` → `results/arena/islands/nomig_compare.json`.
+  - **1 seed per world.** All 4 finished 1000 generations before the owner's stop at 14:09.
+  - Caveat: the code changed in between (fear trace in every world; the bridges chasm is built by the sweep segment code), so this is not an exact replay.
+- **Result: no cannibal takeover without migration either.** The top-3 gate weight on hunt stayed at 0.00–0.04 in all 4 worlds and all 250-generation blocks. Food-seeking skills (food + forage + smell) were 0.65–1.00.
+
+| world | kills/gen g750–999, islands vs alone | food/gen, islands vs alone | forage weight, islands vs alone |
+|---|---|---|---|
+| open | 11.2 vs 11.2 | 418 vs 378 | 0.97 vs 0.98 |
+| forest | 14.6 vs 15.0 | 515 vs 453 | 0.99 vs 1.00 |
+| maze | 12.9 vs 11.3 | 191 vs 113 | 0.57 vs 0.97 |
+| bridges | 11.5 vs 8.4 | 423 vs 566 | 0.99 vs 0.65 |
+
+- **So migration is not needed to prevent the takeover.** In the first arena, hunt passed 0.5 at generations 294, 218 and 177 (`arena_legs_p1_{1,2,3}`). The control open world (same scenario) never got there in 1000 generations.
+  - Differences from the first arena: the new fear trace; the island-era code (more food? check `make_world`); and chance (1 seed vs 3).
+  - The fear trace is the most likely cause to test next: `open` with fear off, several seeds.
+- **Note the sweep world (entry above):** with the same code, 2 of 4 sweep runs did go hunter. So cannibalism still evolves when a crowded start makes neighbours the easiest food.
+- **Maze alone** dropped the avoid and hug strategy the island maze had: forage 0.97 vs 0.57, and food fell to 113 per generation, with more starving (about 15 per generation). The island maze's avoid and hug mix may have come from migrants or from chance.
+- Stopped by the owner at 14:09 UTC (all runs had finished). Next was to have been the fear-off control.
+# Parallel line of work: Claude project thread "Plan lobe integration and tentacle creature" (branch `tentacle`, from main 0775fcb)
+
+## 2026-12-03 ~16:00–16:10 local (UTC+1): Stage 0 one-sidedness check of every skill brain; MuJoCo hanging tentacle built and checked (owner: "yes" to Stage 0 + tentacle physics; "tentacles fixed on a ceiling, side view, dangling to gravity ... grab food that passes beneath"; "leverage from simple physics engines")
+
+### One-sidedness check (`walk/sidecheck.py` → `walk/results/sidecheck.json`; no training; dot body; 200 test worlds, each run as is and mirrored left↔right)
+A left-right symmetric brain gives exactly the mirrored path in the mirrored world, so every difference within a pair comes from the brain.
+Columns: score; left/right = mean score with the thing starting on the left / right (± s.e. of the paired gap); drift = mean heading change over a pair (0 for a symmetric brain, + = left).
+Controls: the navigate brains made symmetric with main's `HEMI` formula give 0.0 on every measure (checked), so the test can see symmetry.
+
+| part (seeds 1/2/3) | score | left − right gap (m) | drift (deg) | reading |
+|---|---|---|---|---|
+| seek (`_cur`) | 27.0–27.4 | −0.8 / +1.2 / +0.2 (±0.2) | −17 / +33 / +17 | nearly symmetric in behaviour |
+| flee | 9.8–10.0 | +0.8 / −0.3 / +0.8 (±0.1) | −11 / −1 / −1 | symmetric enough |
+| listen (`_cur`) | 22.7–23.7 | −1.0 / −1.8 / +1.4 (±0.3–0.6) | −1 / +6 / +16 | small |
+| trail | 25.0–26.1 | +0.6 / +0.1 / +0.5 | −13 / −2 / −5 | symmetric enough |
+| climb | 10.7–11.0 | −1.1 / +0.9 / −0.7 (±0.2) | −41 / +34 / −23 | small gap, but each spirals one way |
+| navigate (brain.py, goal field) | 23.6–27.9 | −0.2 / −0.9 / +1.3 | −6 / +1 / +35 | small here; main's wall test is the sharper one |
+| avoid | 26.3–26.4 | (no single side) | **−42 / −16 / −50** | all three veer right through obstacle fields |
+| bump | 24.2–24.4 | (no single side) | −14 / −8 / −24 | all three veer right |
+| contour | 6.2–8.3 | **−5.4 / −3.0 / −4.0** (±0.3–0.5) | −94 / −130 / −89 | all three only do well with the hill on their right |
+| hug | 9.2–10.3 | **+6.8 / +7.5 / +6.4** (±0.5) | +178 to +221 | wall on the left scores twice the wall on the right; brains 1 and 3 always go round clockwise (100% of pairs), brain 2 mixed |
+| orbit | 17.9–18.8 | +2.5 / +2.6 / +1.5 (±0.2) | +81 to +102 | **always counter-clockwise, 3 of 3** (198 of 198 pairs) |
+| warm | 11.7–12.8 | **+5.0 / −3.9 / −9.2** (±0.3) | +162 / −148 / −200 | must be one-sided: one sensor with no direction, so it searches by circling one way |
+
+- **One-sided by construction or by habit: hug, orbit, contour, warm (all seeds), and avoid/bump drift (all seeds).** These are the parts that a tentacle (or any creature reaching both ways) would inherit as handedness. Seek, flee, listen and trail are close to symmetric in what they do.
+- Warm cannot be made symmetric as it stands (a feedforward brain with one directionless sensor must pick a side to search); a `HEMI` version would go straight. Orbit and hug with `HEMI` would have to pick the direction from the start geometry, which is the question main's two-hemisphere runs answer for navigate.
+- Main's `HEMI` formula applied afterwards to the navigate brains raises touching in obstacle fields from 2% to 4–13% (this test; main saw 8–18%), the same finding as main's: symmetry has to be trained in.
+- Not covered: forage, feel_thump (needs the lag organ mirrored foot by foot), face_and_go, the arena gates. Policy measure (|u(x)+u(mirror x)|/|u(x)|) is in the JSON but is hard to read for saturating brains; the behavioural columns above are the ones to use.
+
+### Hanging tentacle in MuJoCo (`walk/tentacle.py`; `python tentacle.py check` → `walk/results/tentacle_check.json`; `python tentacle.py show` → `walk/results/tentacle_show.gif`)
+- **Engine:** MuJoCo 4.1.0 (`pip install mujoco`, Windows wheels exist). Chosen over pymunk (no suckers, long chains stretch) and Box2D (awkward Python install on Windows). Nothing trained yet.
+- **Body:** 1.6 m tentacle hung from a ceiling at 2.2 m, side view (x–z plane), n segments of 1.6/n m (more segments = finer, not longer), radius tapering 5 → 1.8 cm, density of water (8.05 kg). Every joint, including the one at the ceiling, is a hinge across the plane, range ±1.2 rad. Per joint: a torque motor (ctrl −1..1), passive bending stiffness and damping. All three scale with the load the joint carries ("hold" = torque to hold everything below it out horizontally): motor 1.5 × hold, stiffness 0.3 × hold per rad, damping 0.25 × hold per rad/s, so the tip is weaker and softer than the base. Per segment a **sucker** (MuJoCo adhesion actuator, ctrl 0..1) of 3 × the weight hanging from that segment. Segments do not hit each other; they hit the ceiling, the floor, posts and food. Built by `xml(n)` for any n, so a shared segment cell can be tried on 8, 16, 32.
+- **Senses per segment (for the coming cell):** bend and bend speed of its joint, its angle from straight down (sin, cos), touch (contact force), sucker state.
+
+**Checks:**
+| check | result |
+|---|---|
+| one segment as a physical pendulum, small swing: period vs 2π√(I/mgd) | 0.81885 s vs 0.81872 s (0.016%) |
+| same at 60° amplitude vs the series formula | 0.87863 vs 0.87861 s (0.003%) |
+| energy, 8 segments, no damping, 10 s of chaotic swinging (energy released from the start pose: 18.6 J) | RK4 0.5 ms: drift 9e-7 J; RK4 2 ms: 7e-5 J; implicitfast 2 ms: 5.4 J (29%) |
+| training integrator (implicitfast 2 ms) vs RK4 0.2 ms, with damping: hanging release | tip within 3 mm at 1, 2, 3, 5, 10 s; hangs straight (tip z 0.6005 vs 0.6000) by 10 s |
+| same, random torques changing every 0.1 s for 5 s (tip travels 6.3 m) | tip error mean 3.5 mm, max 8.9 mm |
+| stability, random torques every 20 ms + random suckers, 10 s, 5 seeds | 0 of 5 unstable at n = 8, 12, 16, 24, 32, 48 (implicitfast 2 ms) |
+| ball (0.1 kg) on a post under the tip, slow curl from 1 s | sucker off: the tip leaves it, it falls off the post; **sucker on: carried up, 0.69 m at most** |
+| speed, one process | 8 segments: 320 simulated s per s; 16: 200; 24: 136; 32: 69 |
+
+- **Choice made on the way, stated plainly:** with this much damping, RK4 at 2 ms is NOT stable: it sat in a hidden high-frequency jitter (joint speeds 36 rad/s while the shape looked still) and blew up at 32+ segments of 0.2 m. implicitfast treats damping implicitly and is stable; it loses energy accuracy only when there is no damping (the 29% above), which never happens in training. So: RK4 for the conservation checks, implicitfast for everything else, with the agreement measured above.
+- Two of my bugs, caught by the checks: joint ranges were read as degrees (MuJoCo's default; the tentacle could bend only ±1.2°), fixed with `<compiler angle="radian"/>`; and the ball could not touch the floor (collision masks).
+- Equal torque on every joint mostly swings the tentacle from its base (the torques cancel along the chain); curling needs a gradient of torque along the tentacle, which is what a cell has to learn.
+
+**Next (not started):** the shared segment cell and its schools (hang still, curl / uncurl on command, point the tip at a spot below, grab and lift), then food passing beneath.
+
+## 2026-12-03 ~16:40–17:50 local (UTC+1): shared segment cell on the hanging tentacle: hangs still 6 of 6; curls on command only when every cell hears the command (3 of 3), not when the command must travel down cell by cell (0 of 3) (owner: "yes" to the cell's first two lessons)
+
+**Code:** `walk/tentcell.py` (new). One cell, the same 217 numbers in every segment (13 inputs × 10 + 10 + 7 × 10 + 7). Every 0.02 s each segment's cell sees its bend, bend speed, angle from straight down (sin, cos) and touch, plus 3 numbers from the segment above and 3 from the one below (sent on the last tick), and gives its joint torque and 3 numbers up and 3 down. Two ways the command reaches the tentacle: `VAR=bcast`, every cell hears it (like a hormone); `VAR=msg`, only the top cell hears it, as the first number of its "message from above", so it must be passed down. Suckers off in these lessons.
+**Lesson:** 6 s episodes from a random bent, moving pose; the command changes every 2 s: 0 (hang still) with probability 1/3, else uniform in [−1, 1]; target = uniform curl, every joint at c × 2.5 rad / n (the same shape for any n). Score = − mean |bend − target| − 0.02 × mean torque². Evolution as in `skills.py` (POP 64, K 4, 200 generations, about 55 min per run, 6 runs on the 4-core cloud machine). **Runs:** `SEED={1,2,3} VAR={msg,bcast} GENS=200 python tentcell.py` → `results/tcell_<var>_<seed>.json`, weights `runs/tcell_<var>_<seed>.npz`, logs `results/logs/tcell_*.log`. **Baselines:** `python tentcell.py baselines` → `results/tcell_baselines.json`: passive tentacle (no torque), and a hand PD controller per joint (knows its target angle; gains tuned on a 4 × 3 grid: kp 4, kd 0.1).
+Errors are mean |bend − target| in radians per joint (scaled to 8-segment units for n = 12, 16). Tests: 40 hang-still episodes from a bent pose, 10 episodes per held command, 40 with random commands, fixed seeds.
+
+| | hang still: error 1st s | time to error < 0.05 | hold c = −1 / −0.5 / +0.5 / +1 (last 2 s) | random commands | 12 segments, random | 16 segments, random |
+|---|---|---|---|---|---|---|
+| passive | 0.096 | 0.78 s | 0.31 / 0.16 / 0.16 / 0.31 | 0.121 | | |
+| hand PD | 0.070 | 0.22 s | 0.14 / 0.08 / 0.08 / 0.14 | 0.082 | 0.094 | 0.102 |
+| cell, command to all, seed 1 | 0.059 | 0.22 s | 0.15 / 0.08 / 0.07 / 0.13 | **0.070** | 0.084 | 0.111 (fails at ±1: 0.61–0.63) |
+| seed 2 | 0.057 | 0.19 s | 0.06 / 0.04 / 0.07 / 0.09 | **0.072** | 0.091 (fails at −1: 0.56) | 0.118 (fails at ±1) |
+| seed 3 | 0.057 | 0.22 s | 0.16 / 0.08 / 0.07 / 0.12 | **0.069** | **0.078** | **0.094** (holds ±1: 0.13–0.16) |
+| cell, command passed down, seeds 1/2/3 | 0.061 / 0.059 / 0.063 | 0.25 / 0.27 / 0.21 s | 0.31 / 0.15 / 0.16 / 0.32 (all three) | 0.116–0.117 | 0.116–0.118 | 0.118–0.119 |
+
+- **Hang still: 6 of 6.** Every trained cell damps the swing faster than the passive tentacle (0.19–0.27 s against 0.78 s to get under 0.05) and as fast as the hand PD; its error in the first second is lower than the PD's (0.057–0.063 against 0.070).
+- **Curl on command, command heard by every cell: 3 of 3.** Over random commands all three beat the tuned hand PD (0.069–0.072 against 0.082), which has no gravity compensation and sags short of a strong curl. Seed 2 holds strong curls best (0.06–0.09 at ±1). Some asymmetry: seeds 1 and 3 hold −1 worse than +1 by 0.015–0.04; seed 2 the other way. In the animation the cells bend more near the base than a uniform curl, and are slower than the PD to reach −0.6 in that one episode, so the shape is not the PD's.
+- **Command passed down cell by cell: 0 of 3 learned to curl.** The errors for held commands equal the passive tentacle's (0.31 at ±1): the tentacle ignores the command entirely; evolution found only "hang still". The plain reading: a command that reaches the 8th cell only after 7 learned relays gives no reward for any partial relay at the start, so there is nothing to climb. The same set-up with the command at every cell finds it in all three runs. Not yet tested: a curriculum (start with the command at every cell and fade it), or the command entering at the top AND the top cell's reward weighted more.
+- **More segments, untrained (the volume-scaling question):** seed 3 works on 12 and 16 segments with no retraining (0.078 and 0.094 against the PD's 0.094 and 0.102); seeds 1 and 2 keep working for half commands but fail to hold full curls on 16 segments (one fails on 12). So 1 of 3 scales cleanly to twice the segments.
+- Sizes: the cell has 217 numbers for any length; the PD needs to be told each joint's target, the cell is told only c.
+
+**Animations** (`results/`): `tcell_compare_n8.gif` (passive, hand PD, command-to-all seed 3, passed-down seed 1; same start, commands 0 → +1 → −0.6; dashed line = target shape); `tcell_bcast_3_n16.gif` (hand PD and seed 3 on 16 segments).
+**Next (not started):** fix the passed-down command (curriculum), then the tip-pointing and grab-and-lift lessons with the suckers.
+
+## 2026-12-03 23:35 – 2026-12-04 ~01:50 local (UTC+1): tentacle skills with a "nerve" to every cell: reach 3 of 3 (but worse than a hand controller); grab and lift 0 of 6 (owner: "we don't need too much passing down ... we can mimic an effective nerve system, let's go to skills")
+
+**Code:** `walk/tentskill.py` (new). One socket layout for every tentacle skill, so cells can be swapped and started from each other. Each segment's cell sees its own 6 senses (bend, bend speed, angle from straight down as sin/cos, touch, own sucker), 3 numbers from each neighbour, a **nerve** that is the same for every cell (target position from the base, tip minus target, grab command), and the target as seen from the end of its own segment (along / across). It gives the joint torque, its sucker (on/off) and 3 numbers each way. 356 numbers for any length. Evolution as before (POP 64, K 3, 150 generations; reach about 58 min per run, grab about 95 min, several in parallel on the 4-core cloud machine; one machine restart, runs resumed from their 10-generation checkpoints).
+**Baselines** (`python tentskill.py baselines` → `results/tskill_baselines.json`): passive; and a **hand controller that knows the physics**: gravity and stiffness compensation from MuJoCo + a spring from the tip to the target through the tip's Jacobian + tip damping (gains tuned on a 4 × 3 grid). For grab it turns all suckers on at the first touch and then aims 0.5 m above where the ball started.
+
+### Reach (target moves every 2 s; `SKILL=reach SEED={1,2,3}` → `results/tskill_reach_<seed>.json`; 40 test episodes = 120 targets)
+| | tip distance at the end of each 2 s (cm) | within 10 cm | within 5 cm | time to 10 cm | 16 segments untrained: distance / within 10 cm |
+|---|---|---|---|---|---|
+| passive | 78 | 8% | 1% | | |
+| hand controller (kp 40, kd 10) | **8** | **78%** | **55%** | 0.68 s | 54 cm / 3% (gains tuned for 8) |
+| cell seed 1 / 2 / 3 | 16.2 / 15.3 / 15.0 | 25 / 26 / 43% | 3 / 3 / 7% | 0.52 / 0.44 / 0.56 s | 17.8 / 16.3 / 15.8 cm, 10 / 11 / 21% |
+- **3 of 3 learned to point the tip** at a moving target (78 → 15–16 cm) and get there quickly, but **all three are about twice as far off as the hand controller** at the end, which knows the gravity load exactly. The cells hold a zig-zag posture (neighbouring joints bent opposite ways; see the GIF), and their suckers flicker, which costs nothing in this lesson.
+- **All three work on 16 segments untrained** at nearly the same accuracy (16–18 cm), where the hand controller with its 8-segment gains falls apart (54 cm). Same pattern as the curl lesson: the shared cell carries over to a finer tentacle.
+
+### Grab and lift (ball on a post at a random reachable place; `SKILL=grab SEED={1,2,3}`, and the same started from each reach cell: `INIT=runs/tskill_reach_<seed>.npz TAG=_fromreach`)
+| | touched the ball | lifted ≥ 15 cm | knocked it off the post | score |
+|---|---|---|---|---|
+| passive | 18% | 0% | 15% | −0.236 |
+| hand controller (kp 5, kd 10) | 38% | **10%** | 12% | −0.070 |
+| cell from scratch, seeds 1 / 2 / 3 | 20 / 43 / 13% | 0 / 0 / 0% | 18 / 35 / 13% | −0.17 / −0.28 / −0.14 |
+| cell from reach, seeds 1 / 2 / 3 | 18 / 38 / 25% | 0 / 0 / 0% | 18 / 20 / 25% | −0.20 / −0.17 / −0.22 |
+- **0 of 6 lift the ball.** The best cells score better than passive only by moving near the ball without knocking it off; in the animation they hover a few cm from it and never close in. Starting from a reach cell did not help (it lost most of its reach on the way).
+- The lesson is hard as posed: even the hand controller lifts in only 10% (it tends to push the ball off the post with the tip). Touching is risky (the ball falls and the score drops below zero), and the lift reward comes only after touching, sucking and curling all line up, so evolution sees no gradient towards it. The same kind of failure as the command passed down cell by cell.
+- Next, not started: split it into smaller schools, as main did for memory: (1) **hold and lift** — the ball starts stuck to the tip, the lesson is suckers on and curl up (the physics check showed it can be done); (2) **touch gently** — reach the ball and stop on contact without knocking it; then put them together. Or replace the post with food that drifts by slowly (the owner's eventual scene), where knocking it costs nothing.
+
+Animations (`results/`): `tskill_reach.gif` (passive, hand, cell seed 3 on 8 and on 16 segments; green × = target; purple segments = sucker on); `tskill_grab.gif` (passive, hand, grab cell from scratch seed 3, from reach seed 2; a world where the hand controller lifts the ball 21 cm).
+
+## 2026-12-04 ~02:00–09:45 local (UTC+1): grab split into smaller lessons (lift 1 of 3, touch 0 of 3, combined from the lifter keeps lifting but cannot grab); antagonist muscle pairs remove the zig-zag and make reach more accurate, 3 of 3 (owner: "Start" to the split; then "the zig zag ... must involve commands of relaxation paired with tension" and "Yes" to muscle pairs + retraining reach)
+
+**Code:** `walk/tentskill.py` gains `SKILL=lift` (ball starts stuck against the tip on its post), `SKILL=touch` (reach the ball and stay in contact without knocking it off: score = −0.5·mean surface distance/L + share of the last 3 s in contact − 2 if it fell), `SKILL=grabmix` (half lift starts, half grab starts), `MUSC=1` and `python tentskill.py baselines2`. `walk/tentacle.py` gains `muscles=True`: each joint gets two MuJoCo general actuators (gaintype affine), torque = k·0.6·(aR − aL) − k·(aR + aL)·q − c·(aR + aL)·q̇, activations in [0, 1]. The difference bends; the sum stiffens and damps (co-contraction). Check (`results/tentacle_muscle_check.json`): no activation leaves it straight; aR = 1, aL = 0 curls 1.78 rad; a 5 N tip push bends it 1.08 rad relaxed, 0.83 at half co-contraction, 0.66 at full; 5 random-activation runs finite with no warnings. `walk/zz.py` (new): zig-zag statistics over 20 reach episodes.
+
+### Lift (ball stuck to the tip; 40 test episodes)
+| | lifted ≥ 15 cm | dropped | rise at the end |
+|---|---|---|---|
+| passive | 0% | 73% | −36 cm |
+| hand controller (best of 12 gains) | 0% | 100% | −49 cm |
+| open-loop rule (all suckers on, equal curl torque rising to 0.4) | 98% (16 segments 100%) | 0% | +19 cm |
+| cell seeds 1 / 2 / 3 | 0 / **100** / 0% | 70 / 0 / 70% | −35 / **+34** / −35 cm |
+- **1 of 3 learned to hold and lift**; seed 2 lifts 34 cm in every test, 95% on 16 segments untrained, and 0% with its suckers switched off (it really holds). Seeds 1 and 3 stayed at passive. The hand controller fails because it aims the tip, not the ball's support.
+
+### Touch gently (started from the reach cells; 40 tests)
+- **0 of 3.** Touched 25 / 25 / 35% (passive 18%, hand 38%), stayed in contact over the last 3 s 0–3%, knocked the ball off 23–33%. Touching and staying is harder than it looks: the ball sits on a post and any push rolls it off.
+
+### Combined grab from the lifting cell (`SKILL=grabmix INIT=runs/tskill_lift_2.npz TAG=_fromlift2`, 2 ES seeds, 120 generations)
+| | on the mixed lesson: lifted / dropped | on grab alone: touched / lifted | on lift alone: lifted |
+|---|---|---|---|
+| ES seed 1 | 63% / 30% | 88% / **0%** | 100% |
+| ES seed 2 | 63% / 8% | 13% / **0%** | 100% |
+- Both keep lifting (100%); the 63% on the mixed lesson is the lift half plus a few grab starts where the ball was already close. In the animation it runs the lift routine (all suckers on, curl up) whether or not it holds the ball. **Neither ever grabs a ball it has to reach for** (0 of 80 grab tests). Grab from reach is still 0 of 8 cells in all.
+- Side note: both seeds logged exactly 0.086 at generation 30; they share the same evaluation worlds and the start, and the score is coarse (few lift/drop events), so this looks like a coincidence, not a bug (generations 10, 20, 40… differ).
+
+### Muscle pairs and the zig-zag (reach, 3 seeds, 150 generations, otherwise identical to the motor cells; `results/tskill_reach_<seed>_musc.json`, `results/zz_motor.json`, `results/zz_musc.json`)
+| | tip distance at end of each 2 s | within 10 cm | within 5 cm | 16 segments untrained: within 10 cm | neighbour joints bent opposite ways | total bend / net bend (rad) |
+|---|---|---|---|---|---|---|
+| hand controller | 8 cm | 78% | 55% | 3% | 12% | 1.68 / 1.19 |
+| motor cell seeds 1 / 2 / 3 | 16.2 / 15.3 / 15.0 | 25 / 26 / 43% | 3 / 3 / 7% | 10 / 11 / 21% | 77 / 66 / 88% | 4.6 / 4.2 / 4.0 vs 0.5 / 0.8 / 0.7 |
+| **muscle cell** seeds 1 / 2 / 3 | **12.7 / 14.1 / 14.0** | **60 / 62 / 58%** | 16 / 23 / 13% | 20 / **74** / 44% | **4 / 17 / 1%** | **0.9 / 1.4 / 0.9** vs 0.8 / 0.7 / 0.8 |
+- **The zig-zag is gone in 3 of 3.** Neighbouring joints bend opposite ways 1–17% of the time (motor cells 66–88%, hand 12%), and the tentacle no longer winds 4+ rad of bend to get 0.5–0.8 rad net: it bends about as much as it needs. Reach within 10 cm more than doubles on average (25–43% → 58–62%); still short of the hand controller (78%, 8 cm).
+- The cells keep the muscles about 65% co-contracted on average (mean (aR + aL)/2 = 0.63–0.69), so they hold the tentacle stiff and steer with the difference.
+- **Caveat on the cause:** the muscle actuator itself pulls each joint toward its own equilibrium and adds stiffness with activation, so a zig-zag now has to be commanded joint by joint against that pull, where a torque motor got it for free. So this supports "structure matters" (tension paired with relaxation, built into the actuator), not a claim about fibres in real tentacles. Not tested: the same stiffness without antagonism, which would separate "stiffer joints" from "paired muscles".
+
+Animations (`results/`): `tskill_reach_musc.gif` (hand controller, motor cell seed 1, muscle cell seed 1, same targets); `tskill_grabmix_grab.gif` (combined cell, seed 2, on a grab world: it switches all suckers on and curls up and away, the lift routine, without going to the ball).
+
+## 2026-12-04 ~10:10–12:40 local (UTC+1): orchestration hubs along the tentacle: no gain on reach or grab over a flat cell of the same size, 3 seeds each (owner: "Maybe we need some layers of different scale of that control. Maybe some orchestration hubs along the tentacle?"; chose "Start hubs vs flat, 3 seeds each")
+
+**Code:** `walk/tentskill.py` gains `HUB` and `H`. `HUB=1`: a hub every 4 segments, all hubs one shared net (18 in → 8 hidden → 8 out, 224 numbers), updated every 5 ticks (0.1 s, five times slower than the cells). It reads the mean senses of its 4 segments, the target seen from its last segment, 2 numbers from the hub above and 2 from below, and the nerve; it sends its 4 segments a 4-number command, which takes the nerve's place in their input (cells no longer hear the nerve directly; they still see the target from their own segment). 581 numbers in all. `HUB=2`: blind hubs, the same with the summary of their segments zeroed (control for "more numbers" against "local orchestration"). `H=19`: a flat cell grown to the same size (579 numbers). All with muscle pairs (`MUSC=1`). Run names `tskill_<skill>_<seed>_musc_{hub,hubblind,h19}[_fromreach]`. `anim()` takes (label, npz, n, musc, hub, H) to mix kinds in one GIF; balls are now drawn for every ball skill.
+
+### Reach (150 generations, POP 64, K 3; 40 test episodes = 120 targets)
+| | within 10 cm, seeds 1 / 2 / 3 | within 5 cm | tip distance (cm) | 16 segments untrained, within 10 cm | neighbours bent opposite ways |
+|---|---|---|---|---|---|
+| flat cell, 369 numbers (previous entry) | 60 / 62 / 58% | 16 / 23 / 13% | 12.7 / 14.1 / 14.0 | 20 / 74 / 44% | 4 / 17 / 1% |
+| flat cell, 579 numbers | 50 / 43 / 53% | 15 / 12 / 18% | 13.9 / 14.3 / 14.3 | 68 / 50 / 59% | 9 / 17 / 10% |
+| hubs | 39 / 61 / 62% | 5 / 26 / 32% | 15.2 / 14.1 / 12.0 | 54 / 7 / 80% | 5 / 4 / 5% |
+| blind hubs | 64 / 51 / 43% | 28 / 14 / 10% | 12.9 / 16.0 / 13.4 | 36 / 48 / 32% | |
+- **No clear difference.** The spread between seeds is larger than any gap between kinds. Blind hubs do as well as seeing hubs, so on reach the hubs add nothing that local orchestration explains. The hand controller is still best (78%). Hub tentacles bend the most evenly (4–5% of neighbours bent opposite ways in all 3), the only consistent difference, and a small one.
+- Probably reach is the wrong test for hubs: every segment already sees the target from where it is, so there is little for a middle level to coordinate.
+
+### Grab (combined lesson, half the episodes start with the ball stuck to the tip; started from each kind's reach cells; 120 generations)
+| | lift a stuck ball ≥ 15 cm (lift alone), seeds 1 / 2 / 3 | grab a ball on its post: touched / lifted | 16 segments, mixed lesson: lifted |
+|---|---|---|---|
+| flat cell, 579 numbers | 65 / 0 / 82% | 48 / 22 / 45% touched; **0 / 0 / 2%** lifted | 0 / 0 / 0% |
+| hubs | 38 / 98 / 95% | 48 / 30 / 52% touched; **0 / 0 / 0%** lifted | 0 / 0 / 0% |
+- **Hubs no better at grabbing.** Grab from the post: 1 lift in 240 tests across all 6 (the first non-zero ever, flat seed 3, 1 of 40). Hold-and-lift was learned by 5 of 6 (hubs 3 of 3, flat 2 of 3), and with suckers off all drop the ball, so they really hold it.
+- Compared with the motor cells of the previous entry (lift from scratch 1 of 3; grab cells that hovered or curled away), these muscle cells, started from reach, learn lifting more often and **now go to the ball and touch it** (22–52% against 13–43%) but sit on top of it and do not pick it off the post: the GIF shows the tip pressing the ball from above. Not separated: muscles against starting from reach against the mixed lesson.
+- **Nothing carries to 16 segments in grab** (0 of 6 lift), for hubs (4 hubs instead of 2) as for flat cells. In reach, 16 segments works for most cells.
+- The hub cell keeps the top segments' suckers off and the lower ones on (visible in the GIF), i.e. it does use its hubs to split the tentacle into regions, just not to better effect.
+
+Animations (`results/`): `tskill_hub_lift.gif`, `tskill_hub_grab.gif` (hub seed 2 against flat seed 3; purple = sucker on), `tskill_hub_reach_n16.gif` (hub seed 3 and flat seed 1, on 16 segments, untrained).
+Next, not started: give the hubs something only a middle level can do: grab that needs wrapping round the ball (food drifting by, no post), or one sense the cells lack (e.g. a hub "eye" that sees the ball while the segments only feel touch).
+
+## 2026-12-04 ~12:45–16:00 local (UTC+1): hubs as the tentacle's eyes: segments only feel, hubs see; small edge for hubs on reach (3 of 3 seed pairs), none on grab (owner: "Yes!" to a test only a hub can do)
+
+**Code:** `walk/tentskill.py` gains `EYE=1`: the cells' "target seen from this segment" sockets are zeroed, so segments feel only their own body, touch and suckers. Hubs (`HUB=1`) see the target from their last segment plus the nerve; `HUB=2` keeps the hub's eye but zeroes the summary of its segments; the flat cell (`HUB=0 H=19`, 579 numbers) gets only the nerve (an eye at the base). Muscle pairs on. Names `..._eye`.
+
+### Reach (150 generations, 3 seeds each; 40 tests = 120 targets)
+| | within 10 cm, seeds 1 / 2 / 3 | within 5 cm | tip distance (cm) | 16 segments, within 10 cm |
+|---|---|---|---|---|
+| flat, eye at the base | 43 / 48 / 58% | 17 / 18 / 18% | 15.5 / 15.7 / 13.5 | 33 / 23 / 31% |
+| hubs that see | **65 / 64 / 67%** | 25 / 23 / 22% | 13.1 / 13.6 / 12.3 | 32 / 11 / 12% |
+| hubs that see but don't feel their segments | 62 / 42 / 64% | 23 / 3 / 32% | 12.5 / 22.0 / 11.5 | 8 / 22 / 65% |
+- **Hubs ahead in all 3 seed pairs** (+7 to +22 points within 10 cm), and as good as the earlier cells where every segment saw the target (58–62%). Small sample: 3 against 3, but the first consistent hub effect.
+- Body-blind hubs do about as well on 2 of 3 seeds: what helps is **seeing from along the tentacle**, more than gathering what the segments feel.
+- Hub cells do not carry over to 16 segments (11–32%), unlike the earlier cells.
+
+### Grab (combined lesson from each reach cell, 120 generations; hubs against flat, 3 seeds each)
+| | lift a stuck ball (lift alone), seeds 1 / 2 / 3 | grab from the post: touched / lifted | mixed lesson on 16 segments: lifted |
+|---|---|---|---|
+| flat, eye at the base | 0 / 0 / 98% | 35 / 25 / 60% touched; 0 / 0 / 0% | 0 / 0 / 0% |
+| hubs that see | 0 / **98** / 78% | 12 / 22 / 20% touched; 0 / 0 / 0% | 0 / **45** / 0% |
+- **Grab from the post: 0 of 240 again.** Hold and lift: hubs 2 of 3, flat 1 of 3. Flat seed 1 learned to hold the ball without dropping it (0% dropped) but not to lift it.
+- Hub seed 2 is the first grab-lesson cell to work on 16 segments at all (45% lifted on the mixed lesson); in the GIF world it drops it.
+- Hub cells touch the ball less (12–22% against 25–60%).
+
+Animations (`results/`): `tskill_eye_reach.gif` (hub eyes against the eye at the base, seed 3 each), `tskill_eye_lift.gif` (hub seed 2 on 8 and on 16 segments).
+Reading across the three hub entries: hubs pay off only where they hold information the segments lack (here, where the target is), and then modestly; grabbing a ball off the post fails in every brain tried (20 cells trained on grab or the mixed lesson; 1 lift in 800 grab tests), so the obstacle there is the lesson, not the wiring.
+
+## 2026-12-04 ~16:20–18:15 local (UTC+1): richer touch on grab: no change; the cells do not use it (owner: "maybe a more sensitive and capable touch feedback?")
+
+**Code:** `walk/tentskill.py` gains `RT=1`: 6 more own senses per segment from its contacts (MuJoCo contact forces turned into the segment's frame): ball push across the segment (signed, so which side; tanh(F/5)), ball push along it, where along the segment the ball touches (0 base … 1 end), slip (ball sliding along the segment relative to the contact point, signed, tanh(v/0.2)), push from anything else (post, floor), ball contact (0/1). Hubs see the mean of these too. `pad_rt()` gives an old cell zero weights for the new sockets, so it starts out identical: checked, same scores to every digit on 2 test worlds, and the same generation-0 scores as the plain-touch runs. Names `..._rt`. `walk/abl_rt.py`: test a cell on lift with the rich senses switched off.
+Runs: the combined grab lesson from the same reach cells and with the same seeds as the plain-touch runs of the hub entry (muscles, flat 579 numbers and hubs, 3 seeds each, 120 generations), so rich touch is the only difference.
+
+| | lift a stuck ball (lift alone), seeds 1 / 2 / 3 | grab from the post: touched / lifted | mixed lesson on 16 segments: lifted |
+|---|---|---|---|
+| flat, plain touch (hub entry) | 65 / 0 / 82% | 48 / 22 / 45%; 0 / 0 / 2% | 0 / 0 / 0% |
+| flat, rich touch | **100** / 0 / **100%** | 35 / 35 / 38%; 0 / 0 / 2% | 18 / 0 / 0% |
+| hubs, plain touch (hub entry) | 38 / 98 / 95% | 48 / 30 / 52%; 0 / 0 / 0% | 0 / 0 / 0% |
+| hubs, rich touch | 0 / 95 / 0% | 48 / 22 / 20%; 0 / 0 / 0% | 0 / 2 / 0% |
+- **Grab from the post: 1 of 240, the same as plain touch.** Hold and lift: 3 of 6 against 5 of 6 (flat cells cleaner, hubs worse); within the seed spread.
+- **The cells don't use the new touch.** Switching it off in the three lifting cells changes nothing (lift 100 → 100%, 100 → 100%, 95 → 98%). Lifting doesn't need it (the open-loop rule lifts 98%), and in grab nothing ever happens that the new senses could tell apart, because no cell ever gets under the ball. Rich touch only helps once a lucky cradle is followed by reward, and that never happens here.
+- GIF: the plain and rich flat cells (seed 3) on the same grab world: both press the ball from above, pixel for pixel nearly the same.
+- So after 4 brain changes (muscles, hubs, hub eyes, rich touch), grab from a post stays at about 0 (2 lifts in 1,040 tests across 26 cells). The obstacle is the lesson: the reward gives no step between "touch the ball" and "lift it". Candidates: food that drifts or falls past (no post to press against; a curl at the right moment catches it), or a shaped reward for contact from below / the ball between two segments.
+
+Animation: `results/tskill_rt_grab.gif`.
+
+## 2026-12-04 21:10 local (UTC+1): PREDICTION, written before the runs: curiosity ladder stage 1, "notice" (owner's ladder, 20:47–21:00; chose "Ladder stage 1 first")
+
+Built `walk/tentlad.py` (see its docstring): 0–3 loose objects drift slowly past the arm (gravity-compensated, pushed but never dropped, light or heavy, 4–8 cm), a plain wall beside it in 60% of worlds, nothing in 20%. Reward = time in contact with an object, worn down per object by familiarity (novelty fades with a 1.5 s time constant while touched); wall and self pay nothing; small pull towards what the eye at the base flags; small effort cost. Each segment also gets a fading trace of object contact (2 s) and the whole arm's touch map (touch × position pooled over all segments). Starts from the eye-at-the-base reach cells, padded with zero weights. Before training (reach cell seed 1, 6 worlds): on objects 1–7% of the time.
+Runs, starting when the grab schools finish: 3 seeds, 100 generations; control: the same without habituation (`NOHAB=1`), 3 seeds.
+**Predictions:**
+1. Time on objects (worlds with objects) rises at least 3-fold over the start cell, 3 of 3.
+2. Share of contact on objects rather than the wall ≥ 70%, 3 of 3.
+3. With nothing present the arm moves less than with objects present, 3 of 3.
+4. With habituation, more of the objects present get touched than without (objects touched per world), 2 of 3 seed pairs.
+
+## 2026-12-04 ~18:40–21:45 local (UTC+1): grab schools (land, wrap, lift from any hold, then the post): land 2 of 3, wrap 0 of 3, lift-from-any-hold partly; school 4 stopped early (owner: "We need to break this down into simple schools again" / "just reward the brain that achieves each"; 21:43 "Worth to stop. Go to the ladder ones")
+
+**Code** (`walk/tentskill.py`): skills `land` (ball fixed in place; score = tip region touching it with a sucker on + touching), `wrap` (ball fixed; score = 2+ segments touching at once), `alift` (ball starts stuck at the tip or beside the last segment, bent pose, spread `ALS` = 0.12; a fixed "suckers on, curl" rule lifts only 18–20% here), mixes `s2` = land+wrap, `s3` = +alift, `s4` = +grab (one sub-lesson per episode, so each school keeps practising the earlier ones). `school_chain.sh` runs reach → land → s2 → s3 → s4 (60 generations each) per seed; control: the same reach cells straight to `s4` for 240 generations. All flat cells with muscle pairs (369 numbers), 3 seeds. New test metrics: tip attached (tip region on the ball with a sucker on, share of the last 3 s), two segments on the ball. Note: land and wrap use the same test worlds, so their metrics are the same numbers.
+
+| school (after it) | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| 1 land: tip on the ball with a sucker on | 2% | **88%** | **80%** |
+| 2 wrap: 2+ segments on the ball | 1% | 7% | 8% |
+| 3 lift from any hold: lifted ≥ 15 cm / dropped | 0 / 95% | **10** / 38% | 0 / **10%** (holds, does not raise) |
+| 4 (stopped at gen 20–30 of 60): grab lifted / dropped | 0 / 65% | 0 / 65% | 0 / 60% |
+| control, straight to s4 (stopped at gen 200–210 of 240): grab lifted / dropped; land; alift lifted | 0 / 48%; 60%; 12% | 0 / 55%; 61%; 0% | 0 / 90%; 0%; 0% |
+- **Land works** (2 of 3), and carries to 16 segments untrained (39–72%). **Wrap fails** (0 of 3): "two segments at once" is a goal with no signal leading to it, the silent plateau of the 20:35 "clap for trying" note.
+- **Grab from the post is still 0** for every cell (6 cells, 240 tests). The schools did not beat the plain mixed lesson: the control learned landing (2 of 3) and some lifting (1 of 3) just as well, in the same total time.
+- After school 4 (gen 20) seed 2 lifts 30% from any hold and lands 85%: the best combined cell so far, but it still knocks the posted ball off.
+- Stopped checkpoints tested: `results/tskill_s4_stopped.json`. Videos: `results/school1_land.gif`, `school2_wrap.gif`, `school3_alift.gif`.
+
+## 2026-12-04 22:05 local (UTC+1): PREDICTION, written before the runs: body first, then aiming (owner 21:59 "Yes" to the bugs' recipe)
+
+Built `walk/tentbody.py` (see its docstring). Body school: a fresh muscle-pair cell (369 numbers, segments blind to the target) turns a 2-number command (curl of every joint after the first, up to ±0.4 rad each; lean of the first joint, up to ±0.5 rad; new command every 2 s) into shapes, scored on joint-angle error, no target; 150 generations. Aiming school: a 66-number brain sees the target (from the base and from the tip) and outputs the command, body cell frozen; 100 generations. 3 seeds each, run after ladder stage 1. Compared on the tentskill reach test worlds with near / far targets (split at the median distance from the base) against the single cells: muscle cells that see the target at every segment (`tskill_reach_<s>_musc`) and eye-at-the-base cells (`..._h19_eye`).
+**Predictions:**
+1. The body cell follows commands to within 0.1 rad mean joint error, 3 of 3, and on 16 segments untrained to within 0.15, 2 of 3.
+2. Body + aiming reaches within 10 cm at least as often as the eye-at-the-base single cells, 2 of 3 seed pairs.
+3. The gain is on far targets (where the arm must curl or lean hard): far within-10-cm higher than the single cells' far, 2 of 3; near about the same.
+4. Body + aiming does not beat the hand controller (78% within 10 cm).
+
+**Revision, 22:25, before any run** (owner shared notes from a small laptop run: the body learned shapes but the same command landed the tip 27–29 cm apart depending on the previous shape, and every aimer failed). Changed: body score counts only the held last 1 s of each command; body runs 300 generations; body test adds the pass bar (held joint error < 0.15 rad and tip spread < 10 cm for the same command from 3 earlier shapes); the aimer also sees its last command; aiming trains and tests on targets spread by radius (0.3–1.55 m, angle ±1.4 rad), reported at 0.4 / 0.8 / 1.2 / 1.45 m, alongside the single cells and the hand controller on the same targets. Already measured on the old reach test (before these runs): the single muscle cells are bad near and good far (near half within 10 cm 22–37%, far half 62–93%), so prediction 3 above (gain on far targets) is likely wrong in direction: the room to gain is near. Added prediction 5: the body cell passes the bar in at least 1 of 3 (the laptop's cell did not).
+
+## 2026-12-04 ~21:45–23:05 local (UTC+1): ladder stage 1 "notice": learned 3 of 3; predictions 1 and 4 held, 2 and 3 held in 2 of 3
+
+Runs as in the 21:10 prediction (`walk/tentlad.py`, 100 generations, 3 seeds, and 3 without habituation). Tests: 60 worlds (0–3 objects, wall in 60%).
+
+| | objects touched (share of those present) | time on objects (worlds with objects) | contact on objects rather than wall | arm motion: objects / nothing |
+|---|---|---|---|---|
+| start cells (eye-at-base reach) | 41–82% | 3–7% | 26–43% | 0.27–0.65 / 1.1–1.9 |
+| passive | 35% | 4% | | 0.02 / 0.02 |
+| notice, seeds 1 / 2 / 3 | 71 / 85 / 86% | **50 / 64 / 52%** | 86 / 86 / 68% | 0.36 / 0.04; 0.33 / 0.84; 0.34 / 0.18 |
+| no habituation, seeds 1 / 2 / 3 | 62 / 61 / 71% | 66 / 77 / 60% | 96 / 90 / 75% | 0.17 / 0.11; 0.22 / 0.13; 0.50 / 0.18 |
+| notice on 16 segments, untrained | 88 / 88 / 88% | 32 / 39 / 27% | 77 / 75 / 56% | |
+- Prediction 1 (time on objects ≥ 3× the start cell, 3 of 3): **held**, 7–20×.
+- Prediction 2 (≥ 70% of contact on objects, 3 of 3): 2 of 3 (seed 3: 68%, it also leans on the wall).
+- Prediction 3 (moves less when nothing is there, 3 of 3): 2 of 3 (seed 2 keeps moving with nothing present).
+- Prediction 4 (habituation → more of the objects touched, 2 of 3): **held, 3 of 3** (71–86% against 61–71%). Without habituation the arm stays longer on one object (60–77% of the time on objects) and touches fewer of them: the habituation does what it was for.
+- Both kinds carry to 16 segments untrained (objects touched 74–88%).
+- In the GIF world (3 objects) the habituated cell still settles on one object for most of the episode (it turns pale: familiar); moving on to the next object is not yet strong.
+
+Videos: `results/ladder1_notice.gif` (start cell against notice seed 2), `results/ladder1_notice_nohab.gif` (no habituation, seed 2, same world).
+Next on the ladder (not started): stage 2, map the shape by touch (coverage reward, habituation per region, read-out test of the map).
+
+## 2026-12-04 ~23:30–00:15 local (UTC+1): learned imagination, stage 1 "my own body": predicts its own 8-segment arm 1 s ahead to 7–8 cm (3 of 3); one rule for other lengths only partly (owner 23:01: "a learned imagination ... predicts the next moment from this moment plus what I'm doing")
+
+No prediction was written before these runs (they were a first build, run while the reaching arms train). **Code:** `walk/tentimag.py` (new; PyTorch 2.15 CPU, installed in the venv). Data: motor babbling on the real tentacle with muscle pairs (each muscle's activation a slow random walk with held phases and jumps, varied co-contraction, suckers off, no objects), 300 episodes × 6 s = 90,000 ticks of (q, qd, aR, aL) → next (q, qd). Model: one shared segment rule (own angle, speed, absolute angle, its two activations, its radius; 3 rounds of 4-number messages each way along the chain; outputs its own change), 28k numbers; trained 3,000 batches on one-step changes, then 3,000 on 10-step roll-outs with its own predictions fed back. Test: 400 windows from 40 held-out babbling episodes per length; 1 s = 50 steps rolled out from one true state with the true muscle commands.
+
+| | 1 step: joint error | 1 s roll-out: joint error / tip error |
+|---|---|---|
+| "nothing changes" | 0.007 rad | 0.134 rad / 32 cm (n8); 0.13–0.14 / 39–40 cm (n12–24) |
+| "keeps its speed" | 0.0025 | 0.33–0.36 / 79–90 cm |
+| trained on 8 segments, seeds 1 / 2 / 3: on 8 | 0.001 | **0.012–0.015 / 7.2–8.3 cm** |
+| same, on 12 / 16 / 24 (untrained) | 0.0012–0.0018 | 0.05–0.11 / 26–70 cm; 0.11–0.35 / 57–105 cm; 0.32–0.78 / 83–127 cm |
+| trained on 8 and 16, on 8 / 12 / 16 / 24 | 0.0012–0.0017 | 0.021–0.024 / 12–15 cm; 0.022–0.027 / 18–24 cm; 0.029–0.045 / 23–43 cm; 0.11–0.12 / 54–81 cm |
+- **It learns its own body:** 1 s ahead the tip is off by 7–8 cm, a quarter of "nothing changes", 3 of 3 seeds. The one-step-only phase was not enough: before the roll-out training its 1 s roll-outs were worse than "nothing changes" (1.5–1.8 rad), so carrying the arm's state had to be trained explicitly, as the owner expected (the history problem).
+- **One local rule for any length: partly.** Trained on 8 only, it fails on other lengths. Trained on 8 and 16, it works in between (12 segments, untrained: 18–24 cm against 39 for "nothing changes") and on 16 (joint error a third of "nothing changes"), but not beyond (24 segments fails). Unlike the brains here, which carry over from 8 to 16 untrained.
+- Next stages, not started: things on their own (a drifting ball), touch (how a touched ball moves), then dreaming a skill in the learned head and testing it on the real arm.
+
+## 2026-12-04 23:05 – 2026-12-05 ~02:30 local (UTC+1): body first then aiming, against a single cell on spread-out targets: no arm reaches near targets; the body vocabulary and the muscles cannot make those shapes (owner: "Yes" to the bugs' recipe; 22:25 laptop notes; 22:37 control arm)
+
+**Body school (300 generations):** 12-unit cells pass both bars 3 of 3 (held joint error 0.063 / 0.064 / 0.068 rad; same command from 3 earlier shapes: tip spread 8.0 / 9.5 / 8.3 cm; 16 segments untrained 0.11–0.13 rad). 20-unit cells 1 of 3 (0.065–0.070 rad, spread 10.3 / 9.9 / 10.3 cm): **more capacity did not help** (owner's 22:25 question).
+**Within 10 cm / end distance, targets at 0.4 / 0.8 / 1.2 / 1.45 m from the base (30 each, 8 segments):**
+| arm | 0.4 m | 0.8 m | 1.2 m | 1.45 m |
+|---|---|---|---|---|
+| hand controller (motors) | 80% / 6 cm | 67% / 10 | 93% / 5 | 87% / 8 |
+| single muscle cells, old (far-only) targets | 0% / 121–125 | 0% / 80–83 | 0% / 39–43 | 17–37% / 15–16 |
+| single cell, spread-out targets, 400 gens (control) | 0% / 73–94 | 0% / 43–63 | 0–10% / 27–30 | 0–33% / 19–23 |
+| body 12 + aimer (100 gens) | 0% / 102–114 | 0% / 66–76 | 0% / 39–40 | 0–3% / 27–31 |
+| body 20 + aimer | 0% / 109–111 | 0% / 69–74 | 0% / 37–40 | 0–3% / 26–37 |
+- **No muscle arm reaches near targets, whatever the recipe.** Body + aimer is no better than the single cell (worse at 1.45 m); training the single cell on spread-out targets brought the tip closer to near targets (73–94 cm against 121–125) but not within reach.
+- **The cause is the body, not the brains, so this comparison does not test the recipe:**
+  - The body vocabulary I chose (curl up to 0.4 rad per joint, lean 0.5) cannot form any shape whose tip is nearer than about 1.1 m to the base (an arc turning 2.8 rad in all). The laptop run had 0.9 rad per joint. My error: the "best of all commands" check from the laptop notes should have come first.
+  - The muscle pairs bend each joint at most about 0.6 rad (MUSCTH) at zero load; fully curled under gravity the arm still ends 1.43 m from the base (motors with equal full torque: 1.51 m). The hand controller works with motors and the joint limit of 1.2 rad. So 0.4 m is out of reach for every muscle brain here.
+- Files: `results/tbody_*.json`, `tbody_single_*.json`, `tbody_hand_radial.json`, `tskill_reach_*_musc_eye_radial_scratch.json`.
+
+## 2026-12-05 — Fair rerun of body-then-aim, on the motor arm (started)
+- **Why not stronger muscles:** I checked first. With MUSCTH 1.2, a hand controller mapped onto the muscles still ends 61 / 32 / 21 / 16 cm from targets at 0.4 / 0.8 / 1.2 / 1.45 m (0 / 0 / 33 / 7 % within 10 cm, 15 per bin). Muscle pull fades as a joint nears its set point, so near targets stay out of reach. With motors the same hand controller gets 80 / 67 / 93 / 87 %.
+- **Setup:** motors (MUSC=0), body commands widened to curl 1.2 rad per joint and lean 1.2 (the shape check covers every bin to 3–6 cm). Same budgets as before: body 300 + aimer 100 generations (12 and 20 units), single-cell control 400 generations on spread-out targets. 3 seeds each, 9 runs, about 4–5 h. Script `walk/motor_queue.sh`, names end `_motor`.
+- **Predictions (written before the runs):**
+  1. Body cells pass the bars (held error < 0.15 rad, spread < 10 cm) in at least 2 of 3 seeds at 12 units. Holding a 1.2 rad curl with motors is harder than 0.4, so error will be higher than before (0.06).
+  2. Some arm now gets within 10 cm at 0.4 m and 0.8 m in at least 1 seed (none could before).
+  3. Body + aimer beats the single cell at 0.4 / 0.8 m in 2 of 3 seeds; at 1.45 m they tie. Low confidence: the aimer is a small net with 100 generations.
+  4. Nobody reaches the hand controller's 80 % at 0.4 m.
+
+## 2026-12-05 — Design phase: inverse kinematics for joints and muscles (owner: "correct the mechanical designs first")
+- **Motor-arm rerun paused** at generation 10 of 300/400; the checkpoints are kept. Training is on hold until the body is settled.
+- **Method:** 153 targets (0.3–1.55 m, ±1.4 rad). For each target and design, the least-strength pose (SLSQP, exact MuJoCo torques), then that pose driven in the full simulation with simple joint feedback. Full note: `walk/DESIGN_tentacle.md`, figure `results/tentdesign.png`.
+- **Joint range:** ±0.9 rad is the minimum; ±0.6 cannot reach anything nearer than about 0.55 m. ±1.2 is fine.
+- **Today's muscles (set point 0.6) are the flaw.**
+  - 29% of targets cannot be held at any strength.
+  - 16% can be held at today's strength, and none of those is nearer than 0.95 m.
+  - In simulation: 12% within 10 cm.
+- **Proposed muscles:** set point 2.4 (twice the joint limit), double strength (3.0), spring kept.
+  - Statically: 99% of targets held at today's strength.
+  - In simulation: 82% within 10 cm (by bin: 21 / 85 / 100 / 100%).
+- **Motors** are strong enough statically (99% with 1.5× margin). My simple test controller does poorly with them because pure torque has no stiffness.
+- **Not settled:** targets under 0.55 m. They can be held, but the simple controller rarely gets there (21% at best). Reaching them needs a coiling path, which is a control problem.
+- **Bug found and fixed while doing this:** `tt.xml`'s `gear` default is bound when the module is imported, so changing `tt.GEARK` later has no effect unless `gear` is passed explicitly. Earlier runs never changed it, so they are unaffected.
+
+## 2026-12-05 — More design: near targets and speed (owner chose "More design first")
+- **Correction to the entry above.** My simulation check compensated gravity for the target pose, not the current pose. That made near targets look unreachable, and I wrongly said they need a coiling path. With proper compensation (computed torque at the current pose plus joint feedback), a straight path works.
+- **Corrected, within 10 cm after 5 s, all 153 targets:**
+
+  | Design | Strength 1.5 (today) | Strength 3.0 |
+  |---|---|---|
+  | Today's muscles (set point 0.6) | 12% | 34% |
+  | Muscles, set point 1.2 | 35% | 90% |
+  | Proposed muscles, set point 2.4 | 86% | 100% |
+  | Set point 2.4, no spring | 97% | 100% |
+  | Motors | 99% | 99% |
+
+  Motors need a derivative gain of 0.1; at 0.5, the explicit feedback is unstable.
+- **Prediction check (written in the first entry):** "near targets need a coiling path". Wrong, because of the controller bug above.
+- **Speed (reference jumps in 0.2 s, strength 3.0):** median time until the tip stays within 10 cm, by distance bin:
+  - Proposed muscles: 1.4 / 1.4 / 1.9 / 2.1 s
+  - Motors: 1.3 / 1.6 / 3.0 / 3.5 s (far poses sway)
+
+  Peak joint speeds used: about 2 rad/s for muscles, about 4 rad/s for motors. The reach task gives 2 s per target, which is tight.
+- **Conclusion:** today's muscles (set point 0.6) were the body flaw. A set point of about twice the joint limit, plus double strength, makes every target reachable by a standard controller. Motors were already capable, so the earlier motor failures were the brains.
+- Files: `walk/DESIGN_tentacle.md`, `results/tentdesign.png`, `results/tentdesign_hold_*.json`.
+
+## 2026-12-05 — Rerun of body-then-aim on the redesigned muscles (owner: "Yes" to the coordinator's plan)
+- **Body:**
+  - Muscles at set point 2.4 and strength 3.0 hold (env `MUSCTH=2.4 MUSCG=3.0`).
+  - Joint range ±1.2 and spring 0.3, unchanged.
+  - 3 s per reach target, and 3 s per command in the body school (`TPER=3`).
+- **Lesson from the cognition schools:** a shared rule in relative coordinates carries to new ranges.
+  - The nerve now carries only tip-minus-target (`NREL=1`). The aimer therefore sees the error and its own last command, which makes it a feedback rule.
+  - Practised distances are 0.55–1.3 m (`RMIN/RMAX`). The test also uses held-out bins 0.35 and 0.45 m (nearer than practised) and 1.45 and 1.55 m (farther).
+- **Arms, 3 seeds each:**
+  - body (12 units) + aimer
+  - body (20 units) + aimer
+  - single cell from scratch (eye at the base, same 400-generation budget)
+  - reference: today's motors, body 12 + aimer, same task
+
+  Commands go up to curl 1.2 and lean 1.2. Script: `walk/m24_queue.sh`. Names end in `_m24` / `_motor3s`. 12 runs on 4 cores, about 8–9 h.
+- **Predictions (before running):**
+  1. Muscle body cells pass the bars (held error < 0.15 rad, spread < 10 cm) in at least 2 of 3 seeds at 12 units. Motor body cells pass in at most 1 of 3, because they have no stiffness of their own.
+  2. At the practised bins (0.8 and 1.2 m), at least one muscle arm gets 50% or more within 10 cm in at least 2 of 3 seeds. Before, it was 0% at 0.8 m.
+  3. At the held-out bins, body + relative aimer keeps at least half of its practised-bin rate in 2 of 3 seeds. The single cell keeps less than half.
+  4. Body + aimer on muscles beats the motor reference at the practised bins.
+  5. No learned arm matches the design-phase controller (100% within 10 cm).
+
 ## 2026-12-04 ~01:00 UTC: the foot cell as a spine encoder (`ENC=footvol`): not learned, 0 of 6; so far only the hand lag organ on the wide spine learns
 
 **Code** (`walk/spine.py`, combined branch): `ENC=footvol`, a third up-encoder at the legs. Every foot runs one shared cell
@@ -3770,3 +4327,42 @@ Not merged (branch 2 ahead, 38 behind; a merge commit would be needed; owner not
 1. **Push-pull pairs (inner ear), orientation school:** canals at right angles sharing one rule learned "down" only (sideways / up 3–4× worse); opposing pairs (0/90/180/270) handled every gravity direction equally, but 3 of 6 runs stalled. No volume extrapolated to stronger gravity (as in the reviewer's runs). **For us:** opposing pairs remove a built-in directional bias; our sheets get both directions through learned left/right weights, not by construction.
 2. **Feelings school (6 seeds): feelings as the operators that choose practice did not help** (median learnable error: shuffled feelings 0.22, round robin 0.32, feelings 0.40, raw-error curiosity 0.58). **Comfort as trust held 24 of 24**: weighting lobes by their own recent reliability ties the best lobe and beats the plain average. **A noise TV (unlearnable targets) poisons the other schools** (one block: 0.06 → 0.73), and practice-driven feelings keep returning to it. **The stalls have a cause: starting on the hardest school** (noise TV, strong gravity) → "predict nothing" for good (2 of 6 with feelings, 0 of 6 round robin that starts easy). **For us:** reliability-weighted trust for the rhythm `mix` lobe and the creature's chooser; drop unlearnable schools; easy-first ordering (our "schools early" rule) is what makes learning start.
 3. **Small-world shortcuts:** the ordered sheet lost to its shuffled wiring because of **path length from input to read-out** (a cell per settle); 2 random long links closed ~80% of the gap; a read-out moved next to the input closed it fully on falls; 35 local links helped less than long ones. **For us:** in local volumes, settle at least as many times as the distance information must travel, or add a few long-range links. Our permanence sheet reads out at every cell (distance 0), so it is not affected; the Life volumes read out from every layer.
+
+## 2026-12-05 Orientation school: mixed-orientation volumes on the extrapolation task
+- Owner: "does volume orientation matter, do we need a mix (inner ear)?" Code, predictions (written first) and full results in `cog_orient/` (`RESULTS.md`, `PREDICTIONS.md`, `orient.py`, `runs_results_logs.zip`). The original `cog/` code was not found, so the extrapolation task was rebuilt from the write-up; baselines reproduce its pattern.
+- Run: `RULE_INIT=1.0 python orient.py <lobe> <seed> --steps 3000 --tag _final`, seeds 0-2, lr 3e-3, cloud CPU. Pilots at rule init 0.1 and lr 1e-3 stalled (reported, not used).
+- Findings (3 seeds): canals at right angles sharing one rule learn "down" only (sideways/up 3-4x worse). Push-pull canal pairs (0/90/180/270, added after seed 0 with new predictions) handle every gravity direction equally (sideways 0.07-0.10 vs falls 0.07-0.10) in all 3 runs that trained, but 3 of 6 runs stalled. No volume extrapolates to gravity 2.5 (0.25-0.46; GRU 0.15). The time x order sheet equals one line and loses to its own shuffled wiring. Leak check held.
+- Predictions: P-O1, P-O2, P-O3, P-O5 failed; P-O4 mostly held; P-O6 held; P-O7 partly failed; leak held.
+
+## 2026-12-05 ~09:50–11:50 UTC: feelings school, feelings as the operators that choose practice, break schools down and pick whom to trust (owner: "I still want curiosity (and other basic feelings) as one of the main operators in cognitive integration"; chose "1-seed pilot first", then "Run 6 seeds with the fix")
+
+Code and write-up in `cog_feel/`: `PREDICTIONS.md` (written before any run, pilot change noted before the main run), `feel.py`, `score.py`, `RESULTS.md`, `results/main_score.txt`.
+- **Set-up:** the dot world from cog_orient, with 6 schools: steady, falls, any direction, strong gravity, a noise TV (random targets) and a steady copy. Two lobes: push-pull volume V8 and the relative window.
+- **Feelings:** one rule turns each lobe's relative error into curiosity, surprise, boredom, frustration and comfort.
+- **Conditions:** feelings; round robin; shuffled feelings; raw-error curiosity. 6 seeds, 3,000 steps per lobe.
+- **Results:**
+  - Feelings did not help learning. Median learnable error: shuffled 0.22, round robin 0.32, feelings 0.40, raw-error curiosity 0.58.
+  - Comfort as trust held in 24 of 24 runs: it ties the best lobe and beats the plain average. Surprise added nothing over comfort alone.
+  - The noise TV is poison: one block raises every other school's error, 0.06 → 0.73 for the volume.
+  - The feelings only learn about a school by practising it, so they kept returning to the TV: 15% of practice against 20% for round robin.
+  - **The push-pull stall has a cause:** starting on the noise TV or on strong gravity. Feelings seeds 4 and 5 fell into "predict nothing" for good, against 0 of 6 for round robin, which starts on steady motion with the same weights. The restart operator was too slow to fire.
+  - Predictions: P1 to P6 failed, apart from P2 (raw-error curiosity trapped, 4 of 6).
+- **Next (proposed):**
+  - feelings from watching (probes), not only from practising;
+  - a "regret" feeling: a school whose practice makes the others worse becomes aversive;
+  - novelty weighted by comfort, so easy things come first.
+
+## 2026-12-05 ~12:20 UTC: small-world shortcuts in the orientation-school sheet (cog_smallworld/)
+- Question: did the shuffled sheet (V6) beat the ordered sheet (V4) because shuffling shortens input -> read-out paths?
+- Code: `cog_smallworld/smallworld.py` (new; imports `cog_orient/orient.py`, unchanged). V4's sheet + one extra "shortcut" neighbour slot. Lobes S0 (slot empty), S1/S5/S20 (2/9/35 random long links), S20loc (35 local links), NEAR (no links, read-out moved to cell t=4, order=1, path-matched to V6).
+- Predictions written first: `cog_smallworld/PREDICTIONS.md`. Run: `python smallworld.py LOBE SEED`, RULE_INIT=1.0, lr 3e-3, 3000 steps, batch 128, seeds 0-2 (19 runs + V4 s0 repro), cloud CPU, ~15 min/run. V4/V6 reused from cog_orient (V4 s0 re-run matches to 3 decimals).
+- Share of V4 -> V6 gap closed (3-seed means), mean over 9 exams / falls: S0 +6%/+23%, S1 +80%/+80%, S5 +77%/+81%, S20 +91%/+100%, S20loc +58%/+44%, NEAR +70%/+100%.
+- Verdict: path length to the read-out explains most of it (NEAR closes the falls gap fully without any shortcut). 2 long links already give ~80%. But among long-link runs error barely tracks mean hops (Spearman 0.3), and 35 local links shorten paths as much yet help less, so long links do something beyond input -> read-out distance. No lobe extrapolates gravity 2.5 (0.25-0.49).
+- Predictions: P-SW0, 1, 2, 5 held; P-SW3 (local links < 25%) failed; P-SW4 held overall (rho 0.81) but failed in detail.
+- Odd: NEAR's mean9 varies more across seeds (0.12-0.15) than V6 or S20.
+- Note: `summarize.py` and `fig_hops.py` read V4/V6 from `cog_orient/results/`; unzip `cog_orient/runs_results_logs.zip` there first.
+- Next: NEAR + 2 long links (do they add?); V4 with R=40 settles (time to compute vs distance to travel); check where arena/tentacle volumes put their read-out.
+- Full write-up: `cog_smallworld/RESULTS.md`, figure `cog_smallworld/fig_hops.png`.
+
+## 2026-12-05 15:25 — `combine/project-milli-vibe` merged into main (owner: "Merge")
+Merge commit (the branch had diverged: 2 ahead, 38 behind). Brings `cog_orient/`, `cog_feel/`, `cog_smallworld/` and the branch's results (223 new files). LOG.md was the only shared file: their 557-line insertion in the parallel-line section merged cleanly; the both-appended tail was resolved by keeping both (ours first, then theirs; nothing dropped: 3,772 + 557 + 35 + 1 = 4,365 lines). No code files changed, so the running permanence and pitch schools are unaffected. Lessons in the 15:15 entry.
