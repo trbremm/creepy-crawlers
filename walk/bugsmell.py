@@ -26,6 +26,7 @@ from mbschool import kc_layer, DIN, NOISE
 E = os.environ.get
 DT, P, NF, SECS, FLIP, ENC = C.DT, int(E('P', '4')), 12, float(E('SECS', '180')), float(E('FLIP', '40')), float(E('ENC', '2'))
 J = kc_layer(200).cpu().numpy(); KTOP = 20
+THR = float(E('THR', '0'))   # an item is worth a try if its remembered value is >= THR; below 0 = a curiosity margin, so a faded bad memory is tried again
 
 
 def kenyon(x): a = J @ x; k = np.zeros(len(a)); k[np.argsort(a)[-KTOP:]] = 1.0; return k
@@ -67,7 +68,7 @@ def run(brain, seed, kind, hungry=False):
         hunger = min(1.0, hunger + DT / 20); n['hungry_s'] += DT * (hunger >= 1.0)
         if kind == 'none' or (hungry and hunger >= 1.0): ok = np.ones(NF, bool)
         elif kind == 'oracle': ok = val[typ] > 0
-        else: ok = K @ mem.w * mem.gain >= 0
+        else: ok = K @ mem.w * mem.gain >= THR
         d = np.hypot(food[:, 0] - pos[0], food[:, 1] - pos[1]); x = np.zeros(S.NI)
         if ok.any(): j = int(np.where(ok, d, np.inf).argmin()); x[0:3] = S.look(pos, th, food[j]); u = b.act(thb, x)[0]
         else: u = 0.0
@@ -89,7 +90,7 @@ def main():
         out[name] = dict(points=float(pts.mean()), sem=float(pts.std() / np.sqrt(NW)), good=float(np.mean([q['good'] for q in r])), poison=float(np.mean([q['poison'] for q in r])),
                          missed_share=sum(q['missed'] for q in r) / max(fl, 1), hungry_s=float(np.mean([q['hungry_s'] for q in r])), per_world=pts.tolist(), n=NW)
         q = out[name]; print(f"{name:22s} points {q['points']:6.1f} +-{q['sem']:.1f}  good {q['good']:5.1f}  poison {q['poison']:5.1f}  missed flips to good {q['missed_share']:4.0%}  starving {q['hungry_s']:5.1f}s  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(P=P, secs=SECS, flip=FLIP, enc=ENC, worlds=NW, foods=NF), results=out), open(f'{HERE}/results/bugsmell' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(P=P, secs=SECS, flip=FLIP, enc=ENC, thr=THR, worlds=NW, foods=NF), results=out), open(f'{HERE}/results/bugsmell' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

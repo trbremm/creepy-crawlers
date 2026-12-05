@@ -4949,3 +4949,28 @@ Predictions (before running):
 - B3. Forgetting is the cure: the fast-forgetting rule (`mb_rule_rev_1`, 13% per encounter) misses the fewest flips of all rules without needing hunger, but pays by re-tasting poison more often; I expect it to score above the slow rules in the plain variant.
 - B4. The learned rule beats the hand rule (which only adds, so an old lesson takes several opposite tastes to cancel, and it never forgets) in points, for all three live-trained rules.
 - B5. With `ENC=0` (no forgetting between tastes) every rule misses more flips than with `ENC=2`.
+
+## 2026-12-06 00:16 — Super bug step 2 results: the learning rule works in the body untrained; avoidance seals itself; my "forgetting cures it" test was broken by a threshold
+`python bugsmell.py` (ENC=2) and `ENC=0 TAG=_enc0` → `walk/results/bugsmell.json`, `bugsmell_enc0.json`; 30 worlds, 180 s days, points ± SEM over worlds.
+
+| bug | points | good | poison | flips to good never re-tasted | starving s |
+|---|---|---|---|---|---|
+| none (always nearest) | 3.2 ± 4.5 | 31.6 | 28.4 | 2% | 17 |
+| oracle | 24.1 ± 2.1 | 26.7 | 2.6 | 25% | 43 |
+| hand rule / hungry | 10.0 ± 2.6 / 10.4 ± 3.0 | 18.0 / 24.9 | 8.1 / 14.5 | 47% / 11% | 82 / 33 |
+| live-trained rule, seeds 1–3 | 14.3 / 13.8 / 13.2 (± 2.5–3.0) | 16.8–18.0 | 3.4–3.7 | 53–57% | 84–89 |
+| live-trained rule, hungry | 16.8 / 17.1 / 15.5 (± 2.9–3.3) | 25.0–26.5 | 9.3–9.7 | 20–23% | 37–39 |
+| episode rule (no reversal practice) / hungry | 5.7 ± 1.0 / 2.1 ± 2.6 | 7.5 / 14.2 | 1.7 / 12.2 | 65% / 20% | 122 / 62 |
+| reversal-practice rule (13% forgetting) / hungry | 11.8 ± 2.5 / 10.4 ± 3.3 | 16.2 / 23.6 | 4.3 / 13.1 | 58% / 22% | 88 / 44 |
+
+ENC=0 (forgetting only at tastes): live-trained 14.3 / 13.1 / 14.5, hungry 16.3 / 15.8 / 16.5, missed 54–56% and 22–23%: no different. Reversal-practice rule: 11.8 / 12.0 hungry, missed 29% / 9%.
+Paired over the 30 shared worlds (mean difference ± SEM): live rule − hand +4.4 ± 3.0, +3.8 ± 3.0, +3.2 ± 2.7 (better in 16–17 of 30 worlds); hungry − plain +2.4 ± 1.9, +3.4 ± 1.8, +2.3 ± 1.8; oracle − best bug +7.4 ± 3.5.
+- **B1 held:** the live-trained rule, plugged in with no training, reaches 55–71% of the oracle's points and eats 3.4–3.7 poison per day (oracle 2.6; no memory 28.4). 3 of 3 rule seeds.
+- **B2 held in direction, weak in size:** without hunger 53–57% of poison → good flips are never re-tasted (the oracle's own floor is 25%: late flips), and the bug starves for 84–89 of 180 s walking past food it wrongly avoids. Hunger cuts missed flips to 20–23% and adds 2.3–3.4 points in 3 of 3 seeds, but each difference is only 1.2–1.9 SEM, and hunger triples the poison eaten (3.5 → 9.5).
+- **B3 failed, and the test was broken:** the fast-forgetting rule missed as many flips (58%) and scored lower. Cause (mine): "worth a try" was value ≥ 0, and a fading memory shrinks towards 0 but **keeps its sign**, so a faded poison memory at −0.001 is still avoided forever. Forgetting cannot unseal anything with that threshold. B5 failed for the same reason (ENC made no difference).
+- **B4 held in direction, weak in size:** live rule > hand rule by 3.2–4.4 points in 3 of 3 seeds, each about 1.2–1.5 SEM.
+- The episode-trained rule without reversal practice is poor in the body (5.7, starving 122 s): once it has marked a smell bad it stays bad, as in the stream exam.
+- **Honest summary:** the transplant works and the sealing is real, but 30 worlds are too few for the finer comparisons (world-to-world spread is large: ± 2.5–4.5).
+
+**Follow-up, running now:** `THR` in `bugsmell.py` (worth a try if value ≥ THR). Two tables at 120 worlds: `NW=120 TAG=_n120` (THR 0, the table above with 4× the worlds) and `NW=120 THR=-0.25 TAG=_thr25` (a curiosity margin: a memory faded above −0.25 is tried again).
+Predictions: (C1) at 120 worlds live rule − hand and hungry − plain stay positive for 3 of 3 seeds and reach > 2 SEM in at least 2 of 3; (C2) with the margin, the fast-forgetting rule misses fewer flips than the slow live-trained rules (which forget 1% per encounter = about half in 140 s, too slow for 40-s flips) and scores above its own THR-0 score; (C3) the slow rules change little with the margin (missed flips within 10 points of THR 0); (C4) no plain bug with the margin beats the live-trained hungry bug.
