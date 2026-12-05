@@ -12,15 +12,17 @@ from mbschool import HERE, DEV, DIN, NOISE, kc_layer, Rule, GRU
 from mb_eigen import load
 
 
-def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55, ptrue=1.0):
+def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55, ptrue=1.0, full=False):
     """ptrue < 1: each taste tells the truth only with probability ptrue (else the opposite); extra random draws only then, so ptrue = 1
     reproduces earlier streams exactly (mb3.py, LOG 2026-12-05 21:xx)."""
     g = np.random.default_rng(seed); od = g.standard_normal((B, P, DIN)); val = np.where(g.random((B, P)) < 0.5, -1.0, 1.0)
     known = np.zeros((B, P), bool); since = np.full((B, P), -1)                                      # since = encounters since the first new taste
     X = np.zeros((B, T, DIN)); D = np.zeros((B, T)); Y = np.zeros((B, T)); S = np.zeros((B, T), int); R = np.full((B, T), -1)
+    I = np.zeros((B, T), int); N = np.zeros((B, T), bool)                                           # which pool odour was met; was it new (full=True only)
     for t in range(T):
         i = g.integers(0, P, B); b = np.arange(B)
-        new = g.random(B) < pnew; od[b[new], i[new]] = g.standard_normal((new.sum(), DIN)); val[b[new], i[new]] = np.where(g.random(new.sum()) < 0.5, -1.0, 1.0)
+        I[:, t] = i
+        new = g.random(B) < pnew; N[:, t] = new; od[b[new], i[new]] = g.standard_normal((new.sum(), DIN)); val[b[new], i[new]] = np.where(g.random(new.sum()) < 0.5, -1.0, 1.0)
         known[b[new], i[new]] = False; since[b[new], i[new]] = -1
         fl = (g.random(B) < pflip) & ~new; val[b[fl], i[fl]] *= -1; since[b[fl], i[fl]] = np.where(known[b[fl], i[fl]], -2, -1); known[b[fl], i[fl]] = False   # -2: flipped, not yet re-tasted
         X[:, t] = od[b, i] + NOISE * g.standard_normal((B, DIN)); Y[:, t] = val[b, i]
@@ -29,6 +31,7 @@ def stream(B=500, T=600, P=8, pflip=0.02, pnew=0.005, ptaste=0.3, seed=55, ptrue
         if ptrue < 1: lie = g.random(B) >= ptrue; D[:, t] = np.where(lie, -D[:, t], D[:, t])
         since[b, i] = np.where(known[b, i], since[b, i] + 1, since[b, i]); first = tasted & ~known[b, i]
         known[b[first], i[first]] = True; since[b[first], i[first]] = 0
+    if full: return D, Y, S, R, I, N                                                               # numpy, for mb_ideal.py
     f = lambda a, dt=torch.float32: torch.tensor(a, dtype=dt, device=DEV); return f(X), f(D), f(Y), f(S, torch.long), f(R, torch.long)
 
 

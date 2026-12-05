@@ -4856,7 +4856,7 @@ Run: `node walk/web/lab_sweep.js docs/lab/index.html` (1,620 s in all, about 60 
 
 - The four-unit blend's first "win" was partly luck: the always-on flee (away from the spider) and the always-on listen (towards the mate) partly cancelled. Quieting only flee let listen dominate (2.9); quieting both is best (6.8).
 - **Lesson ("quiet when idle"):** units may share one output only if each is quiet outside its moment. A switch is one way to make units quiet; units that are quiet on their own need no switch.
-- Added to the catalog as a reaction ("Blend outputs", partly) and law 9. The lab's blend prediction text is updated.
+- Added to the catalog as a reaction ("Blend outputs", partly) and law 8 (first written here as "law 9"; corrected 23:19). The lab's blend prediction text is updated.
 - **Caveat:** one creature, one body, these units. In this world, seek alone still scores highest (spider catches cost only 2 points).
 
 ## 2026-12-05 23:02 — Review (23:00) acted on; catalog bug fixed; mb4 CPU runs relaunched; folding rerun with a bridging reach (design and predictions)
@@ -4865,7 +4865,7 @@ Run: `node walk/web/lab_sweep.js docs/lab/index.html` (1,620 s in all, about 60 
 **mb4 launch error (mine):** in the 21:20 launch, `cd walk && (GPU loop) & for ... CPU loops` put the `cd` inside the background GPU group only, so the three CPU loops ran in the project root, could not open `results/logs/...`, and never ran (no one / multi2 / multi3 results). GPU side is fine: hour8 ×3 and multi8 ×3 done, multi4 running. Relaunched the CPU loops at 23:00 (one, multi2, multi3 × seeds 1–3, 1 thread each, `walk/results/logs/mb4_cpu_seed<s>.log`).
 
 **REVIEW 2026-12-05 23:00, items:**
-- Catalog law "measure the map between lessons, not at them": **done** (law 9; "lessons decide memory" is now 10).
+- Catalog law "measure the map between lessons, not at them": **done** (law 9; "quiet when idle" is 8, "lessons decide memory" is now 10).
 - Catalog candidates from the tentacle side: **done.** New tile Im "Mutual imagination" (680 vs 391 claim, central brain 682); new reactions "Imagine each other", "Turn a unit over" (cell trained hanging in air works on a floor arm in water, 18–33 cm) and "Blend with own mirror" (w = 0.5 straight but aimless; law 6); the eigen dial card now says "a mirror, not a stretch"; law "quiet when idle" cites the two-arm feeding result.
 - Reviewer's U5 prediction (gain over "one" grows only up to about true 75%, then shrinks near chance at 60%): recorded beside mine (U5: gain at true60 > gain at true90). Interim, multi8 vs hour8 (not yet vs one): +2.4 points at true90 (89.4/90.0/89.4 vs 86.2/89.1/86.2), +1.0 at true75 (79.8/80.1/79.9 vs 78.8/79.8/78.3), +0.1 at true60 (63.5–63.6 vs 63.2–63.6), 3 seeds each. So far this favours the reviewer's reading (the gain shrinks as lessons get less reliable), against my U5.
 - Leaky persistent state for the "where" sheet before the velocity school: agreed, **queued, not started** (it is what fixed timing in the tape volume; the velocity school stays second).
@@ -4878,3 +4878,33 @@ Predictions (written before running):
 - F1. The fold arm keeps Life: final error < 5% in ≥ 2 of 3 (was 29.36% in 3 of 3).
 - F2. The chain arm (positions fixed, ends 15 apart, so its reach stays ~5.4 with nearly every pair linked) also learns, so error alone does not show folding. The test is the wiring: fold ends with a shorter final reach than chain in 3 of 3, and ends < 8 apart in ≥ 2 of 3.
 - F3. A full fold (reach back to 0.5, ends within ~1.5) in at most 1 of 3: nothing rewards a short reach once the bridge holds, except stronger links when the ends are closer.
+
+## 2026-12-05 23:19 — General sanity review (owner: "a general review for sanity")
+**Checked and fine:**
+- Site: the live catalog now runs (downloaded and executed against a stub page; new tile present); home, lab and critters respond; lab and critters scripts parse.
+- Processes: 4 mb4 runs (3 CPU, 1 GPU) and 1 folding run; no orphans. Local main = origin/main.
+- Blend-vs-switch summary numbers re-read from the sweep output: 26/27, 0/27, 0/27, 27/27, as logged.
+
+**New sanity anchor: an ideal observer for the lying-lessons streams** (`walk/mb_ideal.py` → `walk/results/mb_ideal.json`; `mb_live.stream(full=True)` now also returns which odour was met; streams unchanged, checked). It knows the flip rate, the truth rate and which odour is which, and applies Bayes' rule. Same streams and score as mb4's exams.
+
+| lessons true | ideal | believe the last taste | hour8 (shared forgetting), 3 seeds | multi8 (own forgetting), 3 seeds |
+|---|---|---|---|---|
+| 90% | 92.4% | 89.8% | 86.2 / 89.1 / 86.2 | 89.4 / 90.0 / 89.4 |
+| 75% | 81.5% | 74.9% | 78.8 / 79.8 / 78.3 | 79.8 / 80.1 / 79.9 |
+| 60% | 64.6% | 60.0% | 63.5 / 63.6 / 63.2 | 63.5 / 63.6 / 63.6 |
+| 100% | 100% | 100% | 88.8 / 92.9 / 89.1 | 93.1 / 93.6 / 92.8 |
+
+- The models (59–82 numbers, no knowledge of odour identity) sit 1–5 points under the best possible. Good news about the learning rule.
+- **My predictions U2 and U5 were badly posed.** At true 75% the whole room between hour8 and the ideal is 2.5 points, so "multi8 wins by ≥ 2" asked for nearly all of it; at true 60% the room is about 1 point, so the gain *must* shrink there. The reviewer's U5 reading is right for a structural reason, not a subtle one.
+- Models trained with 75% truth are poor when every lesson is true (89–94% vs 99–100% in mb3): they learned to distrust single lessons. Expected, worth stating.
+
+**Caveats found (claims to soften):**
+1. mb4 "3 seeds" share one Kenyon-cell projection and one exam stream; seeds differ in the rule's start and the training streams only. And hour8 seed 2 (89.1 / 79.8) matches multi8, so part of the "+2.4 at true 90%" may be hour8 stalling in 2 of 3 runs, not chambers as such. Wait for one / multi2 / multi3 before any claim.
+2. "Quiet when idle": the quiet-unit test silenced a unit using the **switch's own trigger**, so a blend of quiet units is a soft switch. The law stands (always-on units spoil a blend, 27/27 worlds), but "quiet units need no switch" is shown only for avoid, which is quiet by its own senses. One creature, one body.
+3. In the lab world, seek alone (14.7) still beats every multi-unit brain; the world does not yet reward the extra units.
+4. Law numbering slip in this log (quiet when idle is law 8 in the catalog, not 9): corrected above. Commit 941a79c's message still says 9.
+5. Launch errors today (GPU overload, the `cd` scope, a detached run with no notice, the page apostrophe) are all process slips of mine, each logged; rule from now: every page edit is executed with node before pushing, every launch is checked for its first log line.
+
+**Folding, bridging reach, interim (fold arm, 3 seeds; chain arm running):** error 1.24% / 0.02% / 29.36%; ends 15.02 / 12.91 / 14.72 apart; final reach 6.12 / 5.26 / 6.00. F1 (error < 5% in ≥ 2/3) holds, but **the chains did not fold**: the reach stayed long, which is close to all-to-all wiring. The wiring part of F2 (ends < 8) is failing 0/3 so far. Full entry when the chain arm is in.
+
+**Untracked files (not mine to judge, left alone):** `arith/runs/tied_two_*_fun_*.pt` (15), older `ca/runs`, `walk/runs`, `sprite/`, `walk/climb/`, `walk/nest/`. Weights are not committed by habit; the three folders may deserve a look.
