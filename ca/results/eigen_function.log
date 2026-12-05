@@ -1,0 +1,46 @@
+soup volume 4: base error % birth 0.00 survive 0.00 die 0.00 stay_dead 0.00
+  k=1 birth     what it depends on removed: rise birth  +9.34 survive  +0.04 die  +0.00 stay_dead  +0.00   selective True
+  k=1 survive   what it depends on removed: rise birth  +0.03 survive  +0.00 die  +0.01 stay_dead  +0.00   selective False
+  k=1 die       what it depends on removed: rise birth  +0.67 survive  +0.00 die +34.37 stay_dead  +6.33   selective True
+  k=1 stay_dead what it depends on removed: rise birth  +0.00 survive  +0.00 die  +0.00 stay_dead  +0.19   selective False
+  k=2 birth     what it depends on removed: rise birth +12.05 survive  +3.26 die +12.84 stay_dead  +1.70   selective False
+  k=2 survive   what it depends on removed: rise birth  +0.73 survive  +0.09 die  +0.29 stay_dead  +0.58   selective False
+  k=2 die       what it depends on removed: rise birth +10.09 survive  +4.59 die +44.71 stay_dead +13.11   selective True
+  k=2 stay_dead what it depends on removed: rise birth  +0.01 survive  +0.00 die  +0.00 stay_dead +11.77   selective True
+  k=3 birth     what it depends on removed: rise birth  +9.02 survive +38.38 die +11.40 stay_dead +43.76   selective False
+  k=3 survive   what it depends on removed: rise birth  +0.04 survive  +0.07 die  +0.00 stay_dead  +0.32   selective False
+  k=3 die       what it depends on removed: rise birth +38.75 survive +74.84 die +16.28 stay_dead +18.54   selective False
+  k=3 stay_dead what it depends on removed: rise birth  +0.14 survive  +0.00 die  +4.23 stay_dead +10.29   selective True
+  spare room: the 4 least-used directions removed (0.39% of all sensitivity): rise birth  +0.97 survive  +0.03 die  +0.01 stay_dead  +0.00  | random: birth +69.3 survive +85.3 die  +8.4 stay_dead +14.6
+  spare room: the 8 least-used directions removed (2.39% of all sensitivity): rise birth +12.01 survive +13.33 die  +0.00 stay_dead  +0.29  | random: birth +88.7 survive +51.3 die +36.0 stay_dead  +8.2
+soup volume 14: base error % birth 0.00 survive 0.01 die 0.00 stay_dead 0.00
+  k=1 birth     what it depends on removed: rise birth +12.11 survive  +0.52 die  +4.64 stay_dead +30.17   selective False
+  k=1 survive   what it depends on removed: rise birth +99.84 survive +42.14 die +20.76 stay_dead  +0.05   selective False
+  k=1 die       what it depends on removed: rise birth +94.80 survive +65.69 die  +5.82 stay_dead  +0.00   selective False
+  k=1 stay_dead what it depends on removed: rise birth +29.19 survive +23.19 die  +2.58 stay_dead  +7.53   selective False
+  k=2 birth     what it depends on removed: rise birth +34.14 survive +33.44 die  +6.68 stay_dead +30.01   selective False
+  k=2 survive   what it depends on removed: rise birth +89.39 survive +47.41 die  +5.32 stay_dead  +3.19   selective False
+  k=2 die       what it depends on removed: rise birth +92.54 survive +22.44 die +26.11 stay_dead  -0.00   selective False
+  k=2 stay_dead what it depends on removed: rise birth +72.25 survive +20.90 die +14.61 stay_dead +39.45   selective False
+  k=3 birth     what it depends on removed: rise birth  +0.00 survive +28.25 die  +0.80 stay_dead +76.08   selective False
+  k=3 survive   what it depends on removed: rise birth +82.42 survive +97.43 die  +3.58 stay_dead +15.69   selective False
+  k=3 die       what it depends on removed: rise birth +89.52 survive +24.96 die +14.04 stay_dead  -0.00   selective False
+  k=3 stay_dead what it depends on removed: rise birth +95.14 survive +21.28 die +10.72 stay_dead  +5.46   selective False
+  spare room: the 4 least-used directions removed (0.29% of all sensitivity): rise birth +85.51 survive +38.14 die  +6.02 stay_dead  +2.71  | random: birth +64.2 survive +78.1 die +20.2 stay_dead +29.2
+  spare room: the 8 least-used directions removed (1.22% of all sensitivity): rise birth +59.55 survive +62.22 die  +7.91 stay_dead +27.95  | random: birth +68.1 survive +91.5 die  +4.6 stay_dead +24.1
+soup volume 24: base error % birth 0.00 survive 0.02 die 0.01 stay_dead 0.00
+  k=1 birth     what it depends on removed: rise birth +83.91 survive  +0.60 die  +2.48 stay_dead  +0.00   selective True
+  k=1 survive   what it depends on removed: rise birth +24.10 survive  +2.41 die +22.45 stay_dead  +0.31   selective False
+  k=1 die       what it depends on removed: rise birth +82.61 survive +89.49 die  -0.01 stay_dead  +0.18   selective False
+  k=1 stay_dead what it depends on removed: rise birth  +1.49 survive  -0.02 die  +6.06 stay_dead  +9.97   selective False
+  k=2 birth     what it depends on removed: rise birth +99.71 survive  +8.25 die  +5.34 stay_dead  +0.00   selective True
+  k=2 survive   what it depends on removed: rise birth +74.00 survive  +4.37 die +29.09 stay_dead  +0.86   selective False
+  k=2 die       what it depends on removed: rise birth +54.12 survive +78.48 die  -0.01 stay_dead  +1.42   selective False
+  k=2 stay_dead what it depends on removed: rise birth  +0.48 survive  -0.02 die +11.86 stay_dead +19.18   selective False
+  k=3 birth     what it depends on removed: rise birth +97.45 survive  +0.12 die +59.94 stay_dead  +0.06   selective False
+  k=3 survive   what it depends on removed: rise birth +68.06 survive  +6.49 die +28.79 stay_dead  +4.24   selective False
+  k=3 die       what it depends on removed: rise birth +39.36 survive +86.90 die  +0.02 stay_dead  +3.14   selective False
+  k=3 stay_dead what it depends on removed: rise birth  +0.97 survive  -0.01 die +18.37 stay_dead +31.74   selective False
+  spare room: the 4 least-used directions removed (2.27% of all sensitivity): rise birth  +0.91 survive  +0.31 die  +8.93 stay_dead +20.64  | random: birth +59.5 survive +86.1 die  +7.7 stay_dead +33.3
+  spare room: the 8 least-used directions removed (8.30% of all sensitivity): rise birth +100.00 survive +51.98 die +15.37 stay_dead  +0.00  | random: birth +82.9 survive +79.5 die +11.1 stay_dead  +5.3
+--- selective: birth 3/9, survive 0/9, die 2/9, stay_dead 2/9  (total 7 of 36)
