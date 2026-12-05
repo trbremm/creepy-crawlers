@@ -4508,3 +4508,26 @@ Fix found by the smoke test: ties were scored as wrong, so "no plasticity" showe
 - "Survive is the default that other clauses override": recorded as a lesson for the foundation line.
 - Folding: agreed, stop the reach shrinking at the distance the chain can bridge; proposed, not started.
 - Two schools ignoring own motion: agreed. The sharper test (own motion as the only way to tell mate from decoy, or decoy pitch inside the mate's Doppler range) is on the proposed list.
+
+## 2026-12-05 17:12 (real clock): mushroom body with compartments: two hemispheres and an hourglass (design and predictions, before running)
+
+Owner: "Two hemispheres could be good for reversing" → "Or a volume in shape of an hour glass". New file `walk/mb2.py` (imports episodes and exams from mbschool.py; the same shared 59-number synapse rule). Only the output side changes:
+- **pair** (two hemispheres): an approach and an avoid compartment. Each hears dopamine with its own sign (+d / −d); behaviour = approach − avoid. Push-pull, as with the canal pairs.
+- **hour** (hourglass, as the fly's mushroom body: wide calyx → narrow peduncle → lobes of ~15 compartments): 200 Kenyon cells → a waist of 8 compartments. Each compartment learns its own dopamine gate (strength and sign) and read-out weight. 75 numbers.
+
+Note: with a purely adding rule, two hemispheres alone cannot fix reversal ("good" raises approach, then "bad" raises avoid equally → a tie). It helps only if the rule also learns to undo the opposite side.
+
+Exams: as mbschool, plus reversal at K = 12 (never trained).
+
+**Smoke test** (100 steps, seed 9, deleted):
+
+| | K12 | after a reversal (untrained) | 400 Kenyon cells, K12 |
+|---|---|---|---|
+| pair | 95% | 23% | 85% |
+| hour | 76% | 23% | 61% |
+
+**Predictions** (3 seeds each, 3,000 steps; `KIND=pair|hour`, `REV=0|1`):
+7. Without reversal practice, pair and hour after a reversal ≤ 60% in 3/3: the shape alone doesn't give reversal when nothing asks for it.
+8. With practice (REV=1), pair_rev and hour_rev after a reversal ≥ 90% at K = 4 in 3/3.
+9. Untrained combination (reversal at K = 12): pair_rev ≥ rule_rev (single output) in ≥ 2/3. rule_rev's K = 12 reversal will be measured from its saved runs.
+10. hour (3,000 steps) K12 ≥ 90% in ≥ 2/3. In hour_rev, the dopamine gates split into both signs (some compartments hear reward, others punishment) in 3/3.
