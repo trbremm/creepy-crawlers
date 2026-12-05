@@ -3565,3 +3565,22 @@ Other numerical schools noted: same / different, comparison, approximate magnitu
    - Loudness leak: the shuffled-stream check will also report the gate on steps matched for loudness, as asked.
 3. **Cochlea Q:** resonator decay starts at τ = 1 s, so Q ≈ π τ / T ≈ 5 at 0.6 s (≥ 4 as advised); τ is learned and will be reported.
 4. **Emergent Fourier:** the reviewer's reason (a rule shared along an axis is a convolution, whose eigenmodes are Fourier waves) and the offered cloud probe (a linear-recurrent layer on wide delays; eigenvalues complex/spread = Fourier, real/spread = time cells) are passed to the owner; this laptop's candidates stay parked until the rhythm results.
+
+## 2026-12-05 06:20 — Rhythm school stage 1: a tape lobe in front of the ears triples hearing in the busy world; it really uses rhythm
+Runs: `python rhythm.py data` (1500 episodes → 3000 streams of 300 steps; the mate is the loudest sound on 41% of loud steps), `KIND={tape,gru} SEED=1..3 python rhythm.py` (1500 steps), `python rhythm.py test 1..3` (100 worlds per level) → `results/rhythm_{tape,gru}_<s>.json`, `results/rhythm_test_<b>.json`; leak check (below) → `results/rhythm_leakcheck.json`.
+
+Hearing brains `skill_listen_<b>_cur` (unchanged), metres gained, 100 worlds per cell:
+
+| level | raw ears (b1/b2/b3) | tape lobe, 3 seeds (per brain: range) | GRU lobe, 3 seeds | oracle (ears hear only the mate) |
+|---|---|---|---|---|
+| 0 (quiet) | 23.0 / 23.0 / 23.1 | 20.7–21.4 / 20.5–21.2 / 20.7–21.3 | 20.7–22.4 / 20.4–21.8 / 21.1–22.2 | 23.0 / 23.0 / 23.1 |
+| 1 | 9.8 / 10.1 / 9.7 | 16.0–16.6 / 14.6–15.7 / 15.4–16.0 | 13.3–14.1 / 11.9–13.2 / 13.0–13.2 | 21.4 / 20.9 / 21.2 |
+| 2 | 4.6 / 2.9 / 3.2 | **10.3–10.9 / 8.9–9.8 / 10.3–10.5** | 7.9–8.9 / 6.4–8.0 / 7.8–9.8 | 20.5 / 21.3 / 20.4 |
+| 4 | 2.2 / 2.0 / 2.1 | 5.5–6.8 / 4.4–5.3 / 4.7–5.6 | 2.6–3.7 / 1.1–2.3 / 2.7–3.8 | 17.4 / 18.7 / 16.7 |
+
+- **The tape lobe 2–3× the busy-world hearing** (level 2: 8.9–10.9 against 2.9–4.6; all 9 brain × lobe pairs), **ahead of the GRU at every busy level for every brain** (level 2: 6.4–9.8; level 4: tape 4.4–6.8, GRU 1.1–3.8) with a fifth of the numbers (178 against 929).
+- **Price in a quiet world:** tape 1.6–2.5 m, GRU 0.6–2.6 m (the gate also dims some of the mate's chirps).
+- **Still far from the oracle** (20.4–21.3 at level 2): half of the possible recovery is still missing.
+- **Leak check (held-out streams; gate on mate-only steps minus decoy-only steps):** intact tape +0.38 to +0.41, GRU +0.34 to +0.37; **time-shuffled (rhythm destroyed, loudness kept) tape +0.04, GRU +0.02 to +0.08**; matched for loudness (10 loudness bins) intact tape +0.37 to +0.40, GRU +0.33 to +0.36. So ~90% of the separation is rhythm and almost none is loudness. GRU seed 3 keeps a little more without rhythm (+0.08).
+- **Prediction (05:04):** "level 2 > 8 m for ≥ 2 of 3 lobe seeds of each kind" — tape: held for all three brains (9 of 9); GRU: held for brains 1 and 3, not brain 2 (6.4 / 8.0 / 7.8). "Quiet cost < 2 m" — failed for 4 of 9 tape pairs (up to 2.5 m). "Tape ≥ GRU with a fifth of the numbers" — held everywhere. "Neither reaches the oracle" — held.
+- Running next (queued, started): stage 2 (0.75 s data, cochlea and mix lobes, period transfer, hearing test).

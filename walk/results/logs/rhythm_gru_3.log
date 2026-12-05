@@ -1,0 +1,9 @@
+{"kind": "gru", "seed": 3, "steps": 1500, "nparams": 929, "streams": 3000}
+step     0  mse 0.0141 (pass-all 0.0353)  gate on mate-only steps 0.53  on decoy-only steps 0.53      0s
+step   250  mse 0.0124 (pass-all 0.0353)  gate on mate-only steps 0.53  on decoy-only steps 0.46    187s
+step   500  mse 0.0124 (pass-all 0.0353)  gate on mate-only steps 0.57  on decoy-only steps 0.48    345s
+step   750  mse 0.0118 (pass-all 0.0353)  gate on mate-only steps 0.55  on decoy-only steps 0.43    541s
+step  1000  mse 0.0098 (pass-all 0.0353)  gate on mate-only steps 0.58  on decoy-only steps 0.37    750s
+step  1250  mse 0.0077 (pass-all 0.0353)  gate on mate-only steps 0.66  on decoy-only steps 0.33    937s
+step  1500  mse 0.0080 (pass-all 0.0353)  gate on mate-only steps 0.66  on decoy-only steps 0.32   1102s
+--- rhythm_gru_3: mse 0.0080 (pass-all 0.0353); gate on mate-only steps 0.66, decoy-only 0.32; 929 numbers
