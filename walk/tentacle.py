@@ -23,7 +23,7 @@ SEGL = LENGTH / 8
 # motor gear = GEARK * hold, bending stiffness = STIFFK * hold per rad, damping = DAMPK * hold per rad/s. Sucker force = ADHK * the weight of
 # everything from that segment to the tip (so a sucker can carry about ADHK times what hangs from it).
 STIFFK, DAMPK, GEARK, ADHK, JMAX = 0.3, 0.25, 1.5, 3.0, 1.2
-MUSCTH = 0.6
+MUSCTH = float(os.environ.get('MUSCTH', '0.6'))   # 1.2 (2026-12-05): muscles that reach the joint limit, as the motors do
 MUSCD = 0.25       # muscle damping per unit activation, x hold (muscles=True)
 
 

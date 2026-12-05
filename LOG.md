@@ -2401,3 +2401,12 @@ No prediction was written before these runs (they were a first build, run while 
   - The body vocabulary I chose (curl up to 0.4 rad per joint, lean 0.5) cannot form any shape whose tip is nearer than about 1.1 m to the base (an arc turning 2.8 rad in all). The laptop run had 0.9 rad per joint. My error: the "best of all commands" check from the laptop notes should have come first.
   - The muscle pairs bend each joint at most about 0.6 rad (MUSCTH) at zero load; fully curled under gravity the arm still ends 1.43 m from the base (motors with equal full torque: 1.51 m). The hand controller works with motors and the joint limit of 1.2 rad. So 0.4 m is out of reach for every muscle brain here.
 - Files: `results/tbody_*.json`, `tbody_single_*.json`, `tbody_hand_radial.json`, `tskill_reach_*_musc_eye_radial_scratch.json`.
+
+## 2026-12-05 — Fair rerun of body-then-aim, on the motor arm (started)
+- **Why not stronger muscles:** I checked first. With MUSCTH 1.2, a hand controller mapped onto the muscles still ends 61 / 32 / 21 / 16 cm from targets at 0.4 / 0.8 / 1.2 / 1.45 m (0 / 0 / 33 / 7 % within 10 cm, 15 per bin). Muscle pull fades as a joint nears its set point, so near targets stay out of reach. With motors the same hand controller gets 80 / 67 / 93 / 87 %.
+- **Setup:** motors (MUSC=0), body commands widened to curl 1.2 rad per joint and lean 1.2 (the shape check covers every bin to 3–6 cm). Same budgets as before: body 300 + aimer 100 generations (12 and 20 units), single-cell control 400 generations on spread-out targets. 3 seeds each, 9 runs, about 4–5 h. Script `walk/motor_queue.sh`, names end `_motor`.
+- **Predictions (written before the runs):**
+  1. Body cells pass the bars (held error < 0.15 rad, spread < 10 cm) in at least 2 of 3 seeds at 12 units. Holding a 1.2 rad curl with motors is harder than 0.4, so error will be higher than before (0.06).
+  2. Some arm now gets within 10 cm at 0.4 m and 0.8 m in at least 1 seed (none could before).
+  3. Body + aimer beats the single cell at 0.4 / 0.8 m in 2 of 3 seeds; at 1.45 m they tie. Low confidence: the aimer is a small net with 100 generations.
+  4. Nobody reaches the hand controller's 80 % at 0.4 m.

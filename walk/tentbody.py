@@ -23,7 +23,7 @@ import tentacle as tt
 import tentskill as ts
 E = os.environ.get
 L, DTT, SECS = tt.LENGTH, ts.DTT, 6.0
-CURLMAX, LEANMAX = 0.4, 0.5
+CURLMAX, LEANMAX = float(E('CURLMAX', '0.4')), float(E('LEANMAX', '0.5'))   # 2026-12-05 rerun: 1.2, 1.2 (covers targets down to 0.4 m; checked on the shapes first)
 AI, AH, AO = 7, 8, 2
 AN = AI * AH + AH + AH * AO + AO
 
@@ -137,7 +137,7 @@ def es(f, theta, name, seed, gens, pop=64, K=3, sigma=0.1, lr=0.03):
 
 def main():
     skill, seed, gens = E('SKILL', 'body'), int(E('SEED', '1')), int(E('GENS', '150'))
-    hs = f'_h{ts.H}' if ts.H != 12 else ''; name = f'tbody_{skill}_{seed}{hs}'
+    hs = (f'_h{ts.H}' if ts.H != 12 else '') + E('TAGB', ''); name = f'tbody_{skill}_{seed}{hs}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
     if skill == 'body':
         theta0 = ts.brain_init(np.random.default_rng(seed + 9200)); print(json.dumps(dict(skill=skill, seed=seed, gens=gens, nparams=len(theta0))), flush=True)
