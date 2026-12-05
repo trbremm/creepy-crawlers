@@ -77,7 +77,7 @@ def episode(n, shape, size, rot, seg, along, side, depth, rng=None):
             if sdf(sh, size, rot, side * mid, zc, side * rr, zz).min() > 0: hi = mid
             else: lo = mid
         return side * hi
-    x0 = touch_x(); skin = np.zeros((NT, n, 2 * K)); dts = DT * TICK; light = min(rng.uniform(0.002, 0.005), 0.8 * depth)
+    x0 = touch_x(); skin = np.zeros((NT, n, 2 * K)); dts = DT * TICK; light = min(rng.uniform(0.002, 0.005), 0.8 * depth); xs = []
     for i in range(NT):
         t = (i + 1) * dts
         if t < T_APP: xx = x0 + side * 0.08 * (1 - t / T_APP)
@@ -87,11 +87,11 @@ def episode(n, shape, size, rot, seg, along, side, depth, rng=None):
             u = t - T_APP - T_LIGHT - T_LHOLD; xx = x0 - side * (light + (depth - light) * min(1.0, u / T_PRESS))
         elif t < T_APP + T_PRESS: xx = x0 - side * depth * (t - T_APP) / T_PRESS
         else: xx = x0 - side * depth
-        pen = np.maximum(0, -sdf(sh, size, rot, xx, zc, Xs, Zs) - HS * 0)
+        xs.append(xx); pen = np.maximum(0, -sdf(sh, size, rot, xx, zc, Xs, Zs))
         pen = np.maximum(0, pen + NOISE * rng.standard_normal(pen.shape) * (pen > 0))
         skin[i] = np.log1p(1000 * pen).reshape(n, 2 * K)
     force = float(KSKIN * np.maximum(0, -sdf(sh, size, rot, x0 - side * depth, zc, Xs, Zs)).sum())
-    return skin, dict(shape=sh, size=size, rot=rot, seg=seg, along=along, side=side, depth=depth, force=force, cx=float(abs(x0 - side * depth)))
+    return skin, dict(shape=sh, size=size, rot=rot, seg=seg, along=along, side=side, depth=depth, force=force, cx=float(abs(x0 - side * depth)), **({'xs': xs} if E('REC') else {}))
 
 
 def outline(shape, size, rot, side, depth_x):
