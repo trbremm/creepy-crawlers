@@ -3506,3 +3506,19 @@ Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=150 FAT=1 FATP=0 FATFIX=1 TAG=
 - REVIEW 20:40 #2 (other unbounded placement loops): `skills.py`, `mapmem.py` have none; `world.py` loops are bounded counters; `crawl_obst.field` places obstacles at episode start (no creature dependence). **`forage.new_food` had the same risk as `creature.spot`** (a non-finite position never satisfies the test): now capped with a fallback; tested (normal case and NaN position).
 - REVIEW 20:40 #5: `docs/critters/index.html` re-copied from `walk/web/index.html` (foot cell for long bodies); still self-contained.
 - Noted for later (owner's "trying more than succeeding", REVIEW 20:35): best-moment scoring, cheap failure, graded credit along a chain, a sigma thermostat in ES, and "trying instead of knowing" for the map lobe and way-home schools. Not started; to bring up with the owner when the running jobs end.
+
+## 2026-12-05 04:50 — Tiring + dopamine at the head-on wall (3 seeds): commitment partly restored, reach worse in 3 of 3
+Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=150 FAT=1 FATP=0 FATFIX=1 DA=1 DAK=2 TAG=_u1_da SEED=1..3` (~3.6 h each) → `results/cross_wall_cross_free_<s>_comm_fat_u1_da.json`. Dot 100 worlds; legs 30.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| tiring + dopamine: reached / commit / score / legs reached | 16% / 18% / 15.5 / 0% | 26% / 11% / 16.8 / 33% | 15% / 13% / 13.1 / 13% |
+| tiring only (`_u1`) | 42% / 1% / 17.2 / 27% | 43% / 0% / 17.8 / 37% | 29% / 12% / 17.0 / 30% |
+| plain (commit measured 2026-12-04 20:30 on the parents) | 38% / 11% / 17.1 / 33% | 43% / 46% / 16.9 / 37% | 30% / 17% / 15.3 / 20% |
+| evolved k (start 2) / mean dopamine / lowest resource | 4.21 / 0.53 / 0.51 | 2.46 / 0.46 / 0.52 | 0.70 / 0.21 / 0.50 |
+
+- **Prediction (22:45): reach above tiring-only in ≥ 2 of 3 — failed (0 of 3: 16 / 26 / 15% against 42 / 43 / 29%). Commit ≥ tiring-only in ≥ 2 of 3 — held (3 of 3: 18 / 11 / 13% against 1 / 0 / 12%). Evolved k > 1 in ≥ 2 of 3 — held (4.21, 2.46; seed 3 lowered it to 0.70).**
+- So evolution keeps the signal on, and it does what it was built for (more staying on one side once at the wall), but the brains get round the wall less often. Persisting on the side chosen first pays only when that side is the short one; here it is a coin toss, and the tired-and-switching brains seem to find the short end more often by trying both. Score differences are smaller than the reach differences (13–17 for all), because a brain that stays near the wall loses little.
+- The extra dynamics may also slow learning: seed 1's training score was still rising at gen 150 (−18.7 at gen 100, 12.5 at 150, 20 worlds). Same budget as the other arms; not run longer.
+- **Summary of the tiring line at the head-on wall (all 3 seeds each): tiring bolted onto trained brains wrecks them; evolution does not switch it on from "off"; grown in, it leaves reach unchanged and lowers commitment; dopamine restores some commitment and lowers reach.** No version helped the creature get round the wall. Per the plan, experiment B (the hub without REFRACT) is not started.
+- Reading in the light of the owner's "trying more than succeeding" (REVIEW 20:35): at this wall, switching sides is a form of trying, and it beats persisting. A memory of which side was short (the transplanted school lobe) remains the thing that helped here (9 of 9).
