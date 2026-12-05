@@ -1169,3 +1169,9 @@ This can run beside the ladder or be folded into stage 1.
 - Note for the review question I asked (one gate or one per ear?): it is already one per ear, so left/right is kept; the remaining gap to the oracle is elsewhere.
 - Toy: an ear button toggles it; a "Rhythm ears" card shows each ear's gate. Emulator check, 60 s at 2×: no errors, 40 frames/s, gates moving (4-44%).
 - Source: walk/web/ (rhythm.js, rhythm_lobe.json, build.py, page.html).
+
+## 2026-12-05 11:00: Doppler (owner: "we are not simulating Doppler. We should")
+- **Airborne sound was instantaneous** everywhere (skills.py `update`: `on = ((n*DT + phase) % MATEP) < 0.15` for the mate and every chirper; the toy the same). Ground thumps already travel (vib.py, 15 m/s), so they always had Doppler.
+- **Toy (built, not yet published):** sound now travels at 343 m/s: each source is heard as it was dist/343 s ago, so the beat heard is squeezed when the distance shrinks and stretched when it grows. Also in the toy's practice worlds.
+- **Size:** a bug at 3 m/s towards the mate hears 0.595 s instead of 0.6 (1%); a source 30 m away is 0.09 s late. Below one 0.02 s step of the rhythm lobe, so no change in behaviour is expected.
+- **Request to the laptop:** the same in skills.py, so schools and toy agree: in `update`, replace `w['n'] * DT + phase` by `w['n'] * DT + phase - dist / C_SOUND` for the mate and each chirper (C_SOUND = 343 default, env-overridable). Optional test that would make it matter: a slow-sound world (C_SOUND = 15-30 m/s, like the ground) where approaching squeezes the beat by 10-20%; does the rhythm lobe (trained at 0.6 s exact) survive, and does training with Doppler help? The 0.75 s "species" result suggests the cochlea would cope best.
