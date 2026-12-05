@@ -4911,3 +4911,29 @@ Predictions (written before running):
 
 ## 2026-12-05 23:19 — License: GNU GPL v3 or later (owner: "add open source gnu license (to keep it open source)")
 Added `LICENSE` (the unmodified GPL-3.0 text from gnu.org) and a License section in `docs/README.md`. Chose the GPL (copyleft: derived work must stay open) over the LGPL or AGPL as the plain reading of "keep it open source"; easy to change if the owner meant another one. Covers the code; the trained weights and pages are in the same repository and fall under it too.
+
+## 2026-12-05 23:38 — Folding with a bridging reach: results (keeps Life, does not fold; parked). Super bug step 1: transmitters (design and predictions)
+**Folding, `BRIDGE=1 SIG0=8`, 3000 steps, seeds 1–3** (`ca/results/fold_<arm>_<s>_br.json`):
+
+| arm | error (seeds 1 / 2 / 3) | ends apart | final reach |
+|---|---|---|---|
+| fold (positions learned) | 1.24% / 0.02% / 29.36% | 15.02 / 12.91 / 14.72 | 6.12 / 5.26 / 6.00 |
+| chain (positions fixed) | 0.70% / 11.03% / 0.02% | 14.97 / 14.94 / 15.02 | 6.10 / 6.09 / 6.12 |
+
+- F1 held (fold error < 5% in 2 of 3). F2 failed: fold's reach is shorter than chain's only in seed 2 (5.26 vs ~6.1), ends < 8 apart in 0 of 3. F3 held (no full fold, 0 of 3).
+- **Reading:** with the bridge, both arms are a long-reach, nearly all-to-all volume (118–120 of 120 links > 0.05), and that learns Life in 4 of 6 runs whether or not positions can move. Nothing pulls the chain together once the ends are linked, as predicted in F3. Folding as a wiring method is **not shown**; it would need a cost on reach (a "wiring cost") added after the skill exists (law 3). Parked unless the owner wants that.
+- Odd: fold seed 3 was at 0.09% at step 2000 and ended at 29.36% (a late collapse to "all dead"); chain seed 2 ended at 11.03%. Training at this reach is not stable; one more reason not to read much into small differences here.
+
+**Owner (23:25): "let's make a super bug, and work hard on the integration volumes and methods. We might need more neurotransmitters"; (23:35) "A grass hoper with leap and short flight later maybe"** (logged as a later body; not started).
+The fruit fly is the blueprint (walking, not flying). Integration is the weak part of the catalog (the hub and the chooser never beat the hand switch reliably; blends fail unless units are quiet).
+
+**Step 1, `walk/superbug.py`: integration by broadcast transmitters.** The six frozen skill brains of `creature.py` all run every step on their own senses (as in `hub.py`). Learned: K transmitters (one number each, broadcast; each moves towards sigmoid(W·drives + b) at its own learned speed) and one receptor row per skill unit that sets its gain; body command = clip(Σ gain × command, −1, 1). The 6 drives are those of the hub and the chooser. Arms: `k0` (six fixed gains, 6 numbers), `k1` / `k2` / `k4` (20 / 34 / 62 numbers), `direct` (each gain reads the drives itself, no shared transmitters, no memory, 42 numbers). For scale: learned chooser 110 numbers, hub 343.
+Training: copy the hand switch's choice (24 recorded days), then ES (POP 32, K 3 days of 30 s, GENS 40, σ 0.1, lr 0.05) on points-if-alive; REFRACT 20. Test: 60 worlds (300000..), 60 s, per-world scores kept; hand switch and seek + flee + avoid on the same worlds. Read-out: transmitter time constants, correlation with each drive, gains per situation. Seeds 1–3 per arm = 15 runs, 4 at a time on the CPU, about 2 h each (smoke test: ~1.6 s per 30-s day under load).
+Earlier references (30 worlds): hand switch 7.5 ± 1.0, seek + flee + avoid 10.4 ± 1.2, hub 6.8–9.9 (± 1.3–2.0), chooser 9.0. **Caveat written in advance:** with ± 1–2 per arm, only paired differences over the 60 shared worlds and agreement across seeds count; the hub's ES curves were flat within noise, and that may happen here too.
+Predictions:
+- S1. After copying only: k2, k4 and direct within 2 points of the hand switch; k0 (static blend) is the worst arm after training (below every other arm's mean).
+- S2. After ES: k4 beats the hand switch on the shared worlds (paired mean difference > 0) in ≥ 2 of 3 seeds.
+- S3. More transmitters help, with diminishing returns: mean score k1 < k2 ≤ k4, and k2 gets at least half of the k1 → k4 gain.
+- S4. The bottleneck costs nothing: k4 ≥ direct (mean over seeds), because transmitters have memory (learned speeds) and direct has none.
+- S5. Transmitters are readable: in every k4 bug at least one transmitter correlates |r| > 0.7 with a single drive (an "alarm" for the predator is my guess), and learned time constants spread ≥ 5× within a bug.
+- S6 (honest doubt). ES improves over copy-only by more than 1 point in at most half of the 12 trained transmitter/direct runs.
