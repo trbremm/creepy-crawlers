@@ -4378,3 +4378,6 @@ Long addition (train 8 bits, test up to 128) worked in 1 of 5 runs, only with a 
 **Code** (`arith/add.py`): `SYM=1` makes the tied kernels symmetric, K[d,e,k] = K[e,d,2−k] (checked), also for the gate kernel; `TAG` added to the saved file name (the earlier `runs/tied_two_0.pt` is not overwritten). Defaults unchanged.
 **Runs** (CPU): `tied two`, seeds 1–5, 3000 steps, NOISE 0.1 (the original run's noise level is not recorded in LOG; this baseline is a reconstruction of the recipe), arms: `GATE=1` (the recipe), `GATE=1 SYM=1`, `GATE=0 SYM=1` (pure downhill dynamics) → `arith/results/addfun_<arm>_<seed>.json`.
 **Prediction (written before running):** symmetric arms generalise to 128 bits (whole-number accuracy ≥ 0.9 on random numbers at T = 4W) in more seeds than the recipe arm (at least 3 of 5 vs at most 2 of 5).
+
+## 2026-12-05 16:20 — Flight: plan written for later (owner: "Yes but as a plan for later")
+`walk/PLAN_flight.md`: physics levels (start with stroke-averaged quasi-steady forces, robotic-fly coefficients; MuJoCo fluid model as an alternative; no CFD), 2-D side view then 3-D, halteres as push-pull rotation sensors, one shared wing rule in two mirror halves with a link, schools (hover → gusts → forward → turn → land → escape), checks before long runs (a hand controller must fly first), cost estimate, open questions. Nothing started.
