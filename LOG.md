@@ -4420,3 +4420,10 @@ Error on hidden steps, trained covers → cover 8: sheet 2.29→8.43 / 1.50→6.
 - **(3) Faster than practised: failed for every model** (sheet 4.6–5.3 cells; GRU 2.8–2.9). Speed does not transfer, although the sheet's two settles per step would allow it.
 - **(4) held:** GRU best on the trained half (0.27), worst off it.
 - Reading: sharing along space gives "where" for free; "how fast" and "keep going while unseen" are not given by the shared rule alone. A next step could give the sheet a velocity channel (a bump that carries its own speed, e.g. pairs of cells with a phase lag, or an explicit momentum state), and train on longer covers early (easy-first: covers growing slowly).
+
+## 2026-12-05 18:35 — Energy funnel for long addition: symmetric connections break it (0 of 10); the old recipe reproduces 1 of 5
+Runs (`arith/add.py tied two`, seeds 1–5, 3000 steps, NOISE 0.1) → `arith/results/addfun_{base,sym,symnogate}_<s>.json`. Whole-number accuracy on random numbers / long carry chains:
+- **Recipe (GATE=1): 1 of 5 perfect** (seed 4: 8, 32 and 128 bits at 100% / 100% for T ≥ 4W); the others 7–55% at 8 bits and 0–4% at 32–128 (seed 2: chains 80% at 128 but random numbers 0%). This reproduces the earlier "1 of 5".
+- **SYM=1 (with gate): 0 of 5; even the trained 8 bits fail (0–12%). SYM=1 without gate: 0 of 5 (8 bits 1–26%).**
+- **Prediction failed** (symmetric arms ≥ 3 of 5).
+- **Reading:** addition is directional (a carry must flow from low to high bits); symmetric connections (A acts on B as B on A) guarantee downhill settling but cannot route information one way. General lesson: stability comes with symmetry, computation needs asymmetry; the working recipe has a learned gate that decides when units update, which is one way to get directed computation that still comes to rest. The folding analogy fits settling, not directed computation.
