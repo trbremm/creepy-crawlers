@@ -1,0 +1,9 @@
+{"kind": "motion", "seed": 1, "steps": 3000, "nparams": 298, "device": "cuda", "settles": 3}
+step     0  error 14.12 (hidden 12.82, found 19%)      1s
+step   500  error 1.82 (hidden 3.17, found 64%)    210s
+step  1000  error 1.62 (hidden 3.44, found 77%)    434s
+step  1500  error 1.47 (hidden 3.41, found 82%)    655s
+step  2000  error 1.29 (hidden 2.88, found 89%)    876s
+step  2500  error 1.21 (hidden 2.53, found 89%)   1098s
+step  3000  error 1.25 (hidden 2.42, found 87%)   1318s
+--- extrap_motion_1 (298 numbers): trained: 1.29 hid 2.72 found 88%  faster: 4.31 hid 3.63 found 25%  accel_0_06: 2.23 hid 3.39 found 55%  cover_8: 3.66 hid 7.92 found 89%  cover_12: 5.62 hid 9.34 found 72%  right_half: 1.59 hid 3.95 found 86%  right_half_faster: 4.49 hid 3.76 found 25%

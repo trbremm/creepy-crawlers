@@ -4444,3 +4444,17 @@ World test (hearing brains 1–3 unchanged, Doppler 30 m/s, pitch on; level 2, 1
 - **Probe** (same raised call, approaching vs standing; lowered call, retreating vs standing): sheet MOT 1 raised +0.06 / +0.04 / +0.08 (3 of 3 in the physical direction), lowered −0.03 / +0.01 / −0.08 (no); MOT 0 exactly 0 (by construction); untied raised −0.04 to −0.07; gru mixed (−0.31, +0.17, +0.13).
 - **Predictions (11:00):** (1) sheet ≥ untied with a tenth of the numbers: roughly (separation 0.49–0.54 vs 0.62–0.63; world within 1–2 m) — partly; (2) uses own motion: no (other-stream motion works as well); (3) probe both directions in ≥ 2 of 3: failed (raised only); (4) world MOT 1 ≥ MOT 0: equal (no gain).
 - Reading: a second feature axis (pitch) is a far stronger lever than rhythm alone; the "my movement explains this shift" link appears only as a faint hint, as expected when cheaper cues already score (see 19:00). The probe's hard case must be in training for the link to pay.
+
+## 2026-12-05 19:40 — Extrapolation school results: the "motion" products did not help; speed, acceleration and hidden momentum not learned by the sheets
+Runs: `KIND={motion,sheet,gru} SEED=1..3 python extrapschool.py` (3000 steps, GPU) → `walk/results/extrap_<kind>_<s>.json`. Peak error (cells), hidden-step error, found-again:
+
+| | trained | faster 1.3–1.6 | accel 0.06 | cover 8 | cover 12 | right half | right half + faster |
+|---|---|---|---|---|---|---|---|
+| motion (298) | 1.29–1.36 (hid 2.7–3.4, 88–89%) | 4.31–4.54 | 2.23–2.32 | 3.66–4.17 (hid 7.8–9.2, 89%) | 5.62–6.39 | **1.55–1.71** (86–88%) | 4.49–4.73 |
+| sheet (234) | 1.20–1.33 (hid 2.1–3.1, 76–92%) | 3.95–4.60 | 2.20–2.39 | 3.61–4.30 (hid 7.7–9.6, 64–91%) | 6.02–6.54 | **1.54–1.97** (64–86%) | 4.95–5.43 |
+| gru (74,544) | 0.36 (hid 0.5, 100%) | **1.76–1.85** | 1.07 | 0.78–0.90 (hid 1.4–1.7, 99–100%) | 2.42–2.52 | 23.7–26.6 (0%) | 23.5–26.5 |
+
+- **Predictions:** (1) faster < 2.5 cells (motion): **failed** (4.3–4.5); (2) hidden-step error at cover 8 < 2× trained: **failed** (×2.6–2.9); (3) double acceleration < 1.5× trained: **failed** (×1.7); (4) right half: **held** (sheets within ≤ 0.8 cells of trained; gru 24–27).
+- The products h·(h_right − h_left) changed nothing measurable (motion ≈ sheet in every exam, 3 seeds each). Capacity to transport in proportion to a carried quantity is not enough: the sheets never learned to carry a speed.
+- **Surprise:** inside its practised half the GRU extrapolates better (faster dots 1.8 cells, double acceleration 1.07, cover 12 2.4) than either sheet: its memory carries velocity; it still fails completely off its practised places.
+- **Reading and next step (proposed):** following the school recipe and "exactness before transplant", teach the sub-skill on its own first: a velocity school (a shared local unit, e.g. the now × then coincidence cell, i.e. a fly-style motion detector, trained to report the local speed exactly), then a transport rule that moves the bump by that measured speed.

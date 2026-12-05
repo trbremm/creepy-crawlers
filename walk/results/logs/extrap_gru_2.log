@@ -1,0 +1,9 @@
+{"kind": "gru", "seed": 2, "steps": 3000, "nparams": 74544, "device": "cuda", "settles": 3}
+step     0  error 9.68 (hidden 12.05, found 14%)      0s
+step   500  error 1.21 (hidden 1.64, found 83%)     12s
+step  1000  error 0.63 (hidden 1.65, found 92%)     24s
+step  1500  error 0.45 (hidden 1.05, found 96%)     36s
+step  2000  error 0.38 (hidden 0.57, found 100%)     48s
+step  2500  error 0.36 (hidden 0.46, found 100%)     58s
+step  3000  error 0.35 (hidden 0.46, found 100%)     69s
+--- extrap_gru_2 (74544 numbers): trained: 0.36 hid 0.52 found 100%  faster: 1.85 hid 2.38 found 60%  accel_0_06: 1.07 hid 1.75 found 84%  cover_8: 0.78 hid 1.39 found 100%  cover_12: 2.50 hid 3.31 found 80%  right_half: 24.48 hid 23.32 found 0%  right_half_faster: 24.28 hid 23.52 found 0%

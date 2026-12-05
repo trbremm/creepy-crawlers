@@ -1,0 +1,9 @@
+{"kind": "sheet", "seed": 2, "steps": 3000, "nparams": 234, "device": "cuda", "settles": 3}
+step     0  error 2.88 (hidden 4.58, found 20%)      0s
+step   500  error 2.08 (hidden 4.24, found 67%)    166s
+step  1000  error 1.84 (hidden 5.67, found 77%)    329s
+step  1500  error 1.58 (hidden 3.60, found 81%)    493s
+step  2000  error 1.42 (hidden 2.85, found 84%)    657s
+step  2500  error 1.30 (hidden 1.88, found 87%)    822s
+step  3000  error 1.29 (hidden 1.92, found 90%)    986s
+--- extrap_sheet_2 (234 numbers): trained: 1.33 hid 2.14 found 86%  faster: 4.60 hid 4.00 found 24%  accel_0_06: 2.39 hid 3.03 found 56%  cover_8: 3.74 hid 7.65 found 86%  cover_12: 6.02 hid 9.77 found 64%  right_half: 1.80 hid 2.14 found 84%  right_half_faster: 5.43 hid 4.48 found 25%
