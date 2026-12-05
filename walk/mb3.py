@@ -44,6 +44,7 @@ def exams(m, J, B=500):
 def main():
     kind, seed, steps = E('KIND', 'multi'), int(E('SEED', '1')), int(E('STEPS', '1500')); name = f'mb3_{kind}_{seed}'
     if os.path.exists(f'{HERE}/results/{name}.json'): print('exists', name); return
+    if DEV == 'cpu': torch.set_num_threads(1)                                                    # several CPU runs side by side
     torch.manual_seed(seed); m = Unit(kind).to(DEV); n = sum(p.numel() for p in m.parameters()); opt = torch.optim.Adam(m.parameters(), 3e-3)
     J = kc_layer(200); t0 = time.time(); hist = []; rng = np.random.default_rng(seed)
     print(json.dumps(dict(kind=kind, seed=seed, steps=steps, nparams=n, device=DEV)), flush=True)

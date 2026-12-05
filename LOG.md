@@ -4666,3 +4666,24 @@ Owner: "Yes! I was thinking of starting with long term short term memory. I hope
 - M5. Training on live streams helps: the best shared model reaches ≥ 85% on standard "right" (episode-trained models got 64–90%, 81–85% for the reversal-practised ones).
 
 **Catalog of units:** noted as the owner's wish. A first catalog page (each unit's job, interface, training, transfer results) is proposed after this run.
+
+## 2026-12-05 19:27 (real clock): mb3 first launch stalled (GPU memory), relaunched
+
+- The first launch (18:18) ran 3 seeds side by side on the GPU, starting with multi.
+- After an hour all three were still at step 0. The GPU's 4 GB was full (3.9 GB): each 8-compartment run keeps 150 steps of activity for backprop (≥ 1.2 GB). With three at once, Windows paged GPU memory to system RAM and everything crawled.
+- My error: I timed one run alone, not three together.
+- All processes and their launch loops were stopped (none left). The stalled logs are kept in `walk/results/logs/mb3_failed_gpu_overload/`; no results or checkpoints were written.
+
+**Relaunch:**
+- multi, then hour (3 seeds each) one at a time on the GPU (~0.5 s/step);
+- one, then pair, on the CPU, one process per seed with 1 thread each (0.8 and 1.3 s/step).
+- Code: `mb3.py` sets 1 thread on the CPU.
+- Logs: `walk/results/logs/mb3_gpu.log`, `mb3_cpu_seed{1,2,3}.log`.
+
+**Owner ideas noted for later (not started):**
+- (a) **Multi-chamber hourglass:** vary the number of time scales (1, 2, 3, 4, 8). Then a flowing version where only the fastest chamber hears dopamine and each slower chamber learns from the one above (consolidation).
+- (b) **Mirror a directional behaviour as a new lobe**, reflected along its function eigenvector (Householder I − 2vvᵀ). Controls: spatial mirror, random-direction mirror.
+- (c) **Scale along eigenvectors** (×0.5, 1.5, 2 on the speed direction) as a dial.
+- (d) **Extrapolation by change of units:** shrink the speed component into the practised range, then stretch the predicted displacement. First test on the existing extrap GRU runs.
+- (e) **Non-linear scaling by a small adapter volume** acting only on the eigen coordinates, with the lobe frozen. Prefer the least flexible warp that works (log-like; cf. the pitch result).
+- (f) **Catalog of units** (owner's wish).
