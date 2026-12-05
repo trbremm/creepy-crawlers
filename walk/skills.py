@@ -152,6 +152,7 @@ def sense(w, pos, th):
     return x
 
 
+MATEP = float(E('MATEP', '0.6'))   # the mate's chirp period in s (LOG 2026-12-05 06:10: 'a different species' test in rhythm.py); default unchanged
 EAR_FILTER = None   # callable(world, raw loudness per ear) -> loudness per ear passed on (rhythm.py)
 
 
@@ -162,7 +163,7 @@ def update(w, pos, hit, th=0.0, cdir=0.0):
     w['touch'] = w['touch'] * (1 - DT / 0.5)
     if hit: w['touch'] = np.maximum(w['touch'], np.maximum(0, np.cos(cdir - th - PATCH)))
     if w['S'] is not None:
-        d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % 0.6) < 0.15
+        d = w['S'] - pos; on = ((w['n'] * DT + w['phase']) % MATEP) < 0.15
         a = on / (1 + np.hypot(*d) / EARD) * (0.3 + 0.7 * np.maximum(0, np.cos(np.arctan2(d[1], d[0]) - th - EARS))); a_mate = a.copy()
         if w.get('L', 0):
             for q, pp, ph in zip(w['chirp'], w['chirp_p'], w['chirp_ph']):
