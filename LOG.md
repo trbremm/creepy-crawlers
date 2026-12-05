@@ -3486,3 +3486,17 @@ Runs: `ACT=0.1 TAG=_act` and `ACT=0 TAG=_ctl`, hold / latest / bandit × ring ×
 - Checks on the trained seed-1 wall brain (30 worlds): plain 33% reached; tiring off + DA: 33%, mean m 0.41; u = 1 with k ≈ 0: 0% (as before, tiring bolted on wrecks it), mean m 0; u = 1, k = 2 / 10: 0%, mean m 0.20 / 0.33. When stuck, m falls to ~0 and tiring proceeds, as intended.
 - **Queued on the agreed terms:** launched only after the grow-up-with-tiring runs (`_u1`) report. If tiring helps commit but costs persistence (or reach), run `FAT=1 FATP=0 FATFIX=1 DA=1 DAK=2 GENS=150 TAG=_u1_da`, seeds 1–3, from scratch, compared with `_u1` (tiring only) and the plain brains. If tiring alone does nothing, rethink before adding dopamine.
 - **Prediction (written now, before any run):** with dopamine, reach is above the tiring-only brains of the same seed in at least 2 of 3, commit stays at least as high as tiring-only in at least 2 of 3, and the evolved k stays above 1 (used) in at least 2 of 3.
+
+## 2026-12-05 01:15 — Growing up with tiring (u = 1 fixed, from scratch, 150 gens, 3 seeds): reach unchanged, commit LOWER in 3 of 3; dopamine runs started
+Runs: `TASK=wall WIRE=cross SIGN=free COMM=1 GENS=150 FAT=1 FATP=0 FATFIX=1 TAG=_u1 SEED=1..3` (~3.4 h each) → `results/cross_wall_cross_free_<s>_comm_fat_u1.json`. Compared with the plain link brains of the same seeds (`cross_wall_cross_free_<s>_comm`, same budget). Dot 100 worlds; legs 30.
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| tiring from the start: reached / commit / score | 42% / 1% / 17.2 | 43% / 0% / 17.8 | 29% / 12% / 17.0 |
+| plain: reached / commit / score | 38% / 11% / 17.1 | 43% / 46% / 16.9 | 30% / 17% / 15.3 |
+| tiring: lowest resource / legs reached | 0.53 / 27% | 0.51 / 37% | 0.51 / 30% |
+| plain: legs reached | 33% | 37% | 20% |
+
+- **Reach: no change** (differences of −1 to +4 points; 100 worlds, so within noise). **Commit: lower in 3 of 3** (1 / 0 / 12% against 11 / 46 / 17%): with tired units the brains switch sides more after reaching the wall, as expected if tiring breaks persistence. The resource is really used (falls to ~0.5).
+- **Prediction (22:00: reach and commit above plain in ≥ 2 of 3): failed** on both.
+- On the agreed terms (22:45): tiring did not help commit, but it measurably costs persistence (3 of 3), which is the case the dopamine signal is for ("persist while progress surprises, give up when stuck"). Started: `FAT=1 FATP=0 FATFIX=1 DA=1 DAK=2 GENS=150 TAG=_u1_da SEED=1..3` → `results/cross_wall_cross_free_<s>_comm_fat_da_u1_da.json`. Prediction as written at 22:45 (reach above tiring-only in ≥ 2 of 3; commit ≥ tiring-only in ≥ 2 of 3; evolved k > 1 in ≥ 2 of 3).
