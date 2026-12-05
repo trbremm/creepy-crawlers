@@ -2410,3 +2410,18 @@ No prediction was written before these runs (they were a first build, run while 
   2. Some arm now gets within 10 cm at 0.4 m and 0.8 m in at least 1 seed (none could before).
   3. Body + aimer beats the single cell at 0.4 / 0.8 m in 2 of 3 seeds; at 1.45 m they tie. Low confidence: the aimer is a small net with 100 generations.
   4. Nobody reaches the hand controller's 80 % at 0.4 m.
+
+## 2026-12-05 — Design phase: inverse kinematics for joints and muscles (owner: "correct the mechanical designs first")
+- **Motor-arm rerun paused** at generation 10 of 300/400; the checkpoints are kept. Training is on hold until the body is settled.
+- **Method:** 153 targets (0.3–1.55 m, ±1.4 rad). For each target and design, the least-strength pose (SLSQP, exact MuJoCo torques), then that pose driven in the full simulation with simple joint feedback. Full note: `walk/DESIGN_tentacle.md`, figure `results/tentdesign.png`.
+- **Joint range:** ±0.9 rad is the minimum; ±0.6 cannot reach anything nearer than about 0.55 m. ±1.2 is fine.
+- **Today's muscles (set point 0.6) are the flaw.**
+  - 29% of targets cannot be held at any strength.
+  - 16% can be held at today's strength, and none of those is nearer than 0.95 m.
+  - In simulation: 12% within 10 cm.
+- **Proposed muscles:** set point 2.4 (twice the joint limit), double strength (3.0), spring kept.
+  - Statically: 99% of targets held at today's strength.
+  - In simulation: 82% within 10 cm (by bin: 21 / 85 / 100 / 100%).
+- **Motors** are strong enough statically (99% with 1.5× margin). My simple test controller does poorly with them because pure torque has no stiffness.
+- **Not settled:** targets under 0.55 m. They can be held, but the simple controller rarely gets there (21% at best). Reaching them needs a coiling path, which is a control problem.
+- **Bug found and fixed while doing this:** `tt.xml`'s `gear` default is bound when the module is imported, so changing `tt.GEARK` later has no effect unless `gear` is passed explicitly. Earlier runs never changed it, so they are unaffected.
