@@ -1189,3 +1189,47 @@ This can run beside the ladder or be folded into stage 1.
 - **Moiré sensors (12 broad channels in total):** two grids of 6 with spacings in ratio 1.1 against 12 evenly spaced broad and 12 sharp. Recognition / closing-speed error: noise 0.02 moiré 100% / 0.0065-0.0073, even broad 100% / 0.0057-0.0070, sharp 98% / 0.0065-0.0091; noise 0.1 moiré 95-96% / 0.021, even broad 96% / 0.020, sharp 87-88% / 0.016-0.017. **No gain and no loss against evenly spaced broad sensors** (prediction failed), the same verdict as the homing vernier. Sharp sensors with gaps lose recognition under noise.
 - **Geometry (dense 48-channel log-pitch cochlea, trained only on slides of ±0.08):** beyond (0.10-0.25) a plain MLP is confidently wrong (recognition 15-17%); one rule shared along log pitch keeps recognition at 75 / 90 / 95%. The closing-speed readout does not carry yet (error 4-24× its in-range error; 1 of 3 within 5×). B v1 had a too-small receptive field (17 channels for a 24-channel song) and reached only 71% even in range; fixed with a dilated layer before the verdict.
 - **Reading:** what helps with Doppler is the axis (log pitch) with a shared rule, the same lesson as the tape; the moiré offset of the sensors adds nothing measurable here. Next if wanted: fix the peak readout (a fixed position code instead of a learned reference), then the bat-like compensation school (own speed in, shift out).
+
+## 2026-12-05 12:20: the muscle bodies in the tentacle toy (owner: "I want them now")
+- "Ink tentacle" now has a Body choice: joint motors (the learned cells' body), old muscles (MUSCTH 0.6, gear 1.5) and redesigned muscles (MUSCTH 2.4, gear 3.0), from tentacle.py `muscles=True`. Rust strips along each side show how hard each muscle pulls.
+- No learned muscle cells yet (the m24 run is going), so muscle bodies run the hand-written brain: its wanted torque is turned into the pair's activations (difference bends, sum stiffens; co-contraction 0.2, raised when needed), using the muscle's own MuJoCo gain (G, -G/set point, -damping).
+- **Independent check of the design study** (my controller, not the worker's; 8 segments, 15 targets per distance, hold error over the last 1 s of 1.5 s; within 10 cm % · cm, kp 40 kd 10; kp 20/5 and 80/20 give the same picture):
+  - motors 93 / 93 / 100 / 60% (4 / 5 / 2 / 15 cm) at 0.4 / 0.8 / 1.2 / 1.45 m;
+  - old muscles 0 / 0 / 0 / 0% (106 / 68 / 48 / 17 cm) at every gain;
+  - redesigned muscles 100 / 100 / 80 / 100% (1 / 6 / 6 / 4 cm).
+  Agrees with the worker's 12% / 86-100% / 99%. Files: walk/tentacle_toy/ (core.js, page.html, bodytab.mjs, web/).
+
+## 2026-12-05: tentacle toy, redesigned muscles only + mouths (cloud)
+
+Owner: "Put a mouth on either side ... (or change the ball collision logic)" and "I only want the new muscles".
+- Toy now has only the redesigned muscles (MUSCTH 2.4, gear 3.0); Body row replaced by a Mouths switch (one / two, default two).
+- Two mouths: the nearer one is picked at the catch and kept until eaten.
+- Collision: a carried ball no longer collides with the outer half of the tentacle (outer segments contype 5, held ball contype 0 / conaffinity 4), so it can't wedge when the arm crosses over.
+- Hand brain, 10 games x 60 s (walk/tentacle_toy/crosstest.mjs), collision fix on in both:
+  - 8 segments: one mouth 18 eaten / 48 caught; two mouths 14 / 53.
+  - 16 segments: one mouth 28 / 93; two mouths 23 / 68.
+  - Two mouths did not help with the hand brain. The collision fix alone was neutral on 5 games (8 seg 9 -> 8, 16 seg 18 -> 17).
+- Files: walk/tentacle_toy/{core.js, page.html, web/index.html, crosstest.mjs}.
+
+## 2026-12-05: tentacle mouth position (cloud)
+
+Owner: "Maybe the mouth should just be repositioned depending on the target side?"
+- Tested side choice and distance from the base together.
+  - Hand brain, redesigned muscles, 30 games x 60 s per cell (3 blocks of 10 seeds).
+  - Balls are not spawned within 0.35 m of a mouth.
+  - Script: walk/tentacle_toy/mouthrule.mjs.
+- Balls eaten:
+
+  | mouth                         | 8 seg | 16 seg |
+  |-------------------------------|------:|-------:|
+  | (0.32, 1.88), one mouth       |   108 |     43 |
+  | (0.32, 1.88), two mouths      |    48 |     73 |
+  | (0.6, 1.6), one mouth         |   477 |     76 |
+  | (0.6, 1.6), two mouths        |   326 |     60 |
+  | (0.75, 1.45), one mouth       |   382 |    158 |
+  | (0.75, 1.45), two mouths      |   262 |    135 |
+
+- Distance is the effect. The old mouth sat 0.45 m from the base, which needs the curl-back move the arm does badly.
+- Side choice is not a reliable help: one mouth won 3 of 4 pairs above, and the 16 seg old-spot pair went the other way.
+- Blocks of 10 games are very noisy; for example, 8 seg old spot one mouth gave 16, 28 and 64.
+- Toy now: mouths at (±0.75, 1.45), one mouth by default, two optional.
