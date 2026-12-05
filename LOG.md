@@ -3740,3 +3740,21 @@ Runs: `KIND={comp,compraw,untied,gru} SEED=1..3 python sameschool.py` (3000 step
 - **Volume 24's spare room is partial** (4 least-used: birth +0.9 but stay dead +20.6).
 - Reading: some volumes organise their rule into cuttable parts, some do not; it depends on the seed (cf. ring memories: a cuttable place in 5 of 9). Survival is never a separate part: it looks like the default ("stay as you are") that the other clauses override. Birth, the "exactly 3" clause, is the most separable where it separates at all.
 - **Next (not started):** the combining test in volume 4's spare room (place a second volume's function in the 4 free directions; compare with the raw overlay that interfered); and a transplant: move volume 24's birth direction into a volume that lacks birth (e.g. a still-life volume, which never sees births).
+
+## 2026-12-05 14:40 — Foundation: transplant of the birth tool; a second rule in the spare room; forgetting (owner: "Do both")
+**Code:** `ca/eigen_combine.py`. Results `results/eigen_combine.json`, `results/eigen_combine_forget.json`, logs alongside.
+**1. Transplant** (volume 24's 2 birth directions, from the function-based decomposition, to a still-life volume; side by side, only a new per-site read-out trained, 400 steps on soups; error % on soups + mixed, by clause; still volumes 0 / 10 / 20):
+
+| arm | birth | survive | die | stay dead |
+|---|---|---|---|---|
+| still alone | 99.1 / 100.0 / 99.9 | 26.3 / 72.6 / 77.4 | 38.3 / 23.3 / 18.3 | 0.5 / 0.0 / 0.1 |
+| + 2 birth directions | 92.8 / 98.4 / 94.0 | 5.8 / 7.9 / 4.8 | 11.8 / 12.5 / 7.7 | 3.8 / 1.6 / 1.9 |
+| + 2 random directions | 42.0 / 81.3 / 81.8 | 28.0 / 43.7 / 20.3 | 26.9 / 20.3 / 12.8 | 2.2 / 0.8 / 3.4 |
+| + all but birth (14) | 0.04 / 0.05 / 0.04 | 0.04 / 0.04 / 0.04 | 0.02 / 0.04 / 0.04 | 0.0 |
+| + volume 24 in full | 0.03 / 0.01 / 0.01 | 0.02 | 0.01–0.02 | 0.0 |
+
+- **The birth directions do not carry birth** (92–98% birth errors), while everything EXCEPT them carries all of Life perfectly. **Lesson: a direction found by "what breaks the clause when removed" is a bottleneck in the computation, not a container of the result**; the settled result is spread redundantly over the other directions. (The 2 birth directions do carry survive/die information: errors 26–77 → 5–8 and 18–38 → 8–13.)
+**2. A second rule (Seeds) in Life volume 4, trained jointly with Life** (second read-out limited to 4 directions: spare room / random / most used / all 16; 1500 steps; 3 seeds each): **Life kept perfectly in every arm (0.00–0.01%)**; Seeds learned in all (active-cell error 0.00–0.02%; random 4 directions 0.38–0.52%). No interference to avoid, so the spare room cannot show an advantage here (cf. 2026-12-01: joint training of one volume on more tasks works).
+**3. Forgetting test** (the same, but Seeds learned AFTER Life with no Life rehearsal, 600 steps): **Life erased in every arm.** Mean Life clause error: spare room 34% (birth kept: 5–6%; survive 52–54, die 41–45, stay dead 35–37), most used 50%, random 50%, free 50% (3 of 3 seeds each). Seeds not learned through any 4-direction read-out in 600 steps (all-dead answer, 17.7%); the free read-out learned it partly (4.6–5.4%) and erased birth and survival completely.
+- Reading: one volume hosts two rules easily when they are learned together; learned one after the other, the second erases the first, and confining the new rule's read-out to the spare room softens the damage (34% vs 50%) without preventing it, because the volume's whole dynamics still change.
+- **Next (proposed, not started):** protect what the old skill depends on: while learning the new rule, keep the parameter updates from moving Life's sensitive directions (use the function-based decomposition as a shield), against the same unprotected baseline.
