@@ -11,6 +11,13 @@ A unit with gain 0 is quiet; this is "quiet when idle" (catalog law 8) made lear
 Arms (KIND):  k0  no transmitter, six fixed gains (a static blend), 6 numbers
               k1 / k2 / k4  1, 2 or 4 transmitters: 20 / 34 / 62 numbers        (K*6 + K + K + 6*K + 6)
               direct  each unit's gain reads the 6 drives itself, no shared transmitters and no memory: 42 numbers
+Flavour arms (owner, 2026-12-06: "Add your suggestion"; from moire-cells steps Q1 and G3): ONE transmitter substance with a flavour angle.
+Every drive releases the substance in its own learned flavour phi_j with a learned amount a_j (signed); one learned fading speed for all.
+              fv  flavours add as VECTORS (Q1): level c (2 numbers) moves towards sum_j a_j drive_j (cos phi_j, sin phi_j); unit i prefers
+                  the flavour theta_i and hears beta_i * c . (cos theta_i, sin theta_i); opposite flavours cancel. 31 numbers.
+              ft  addressing by TUNING (G3): each drive's release fades by itself (6 levels m_j); unit i hears flavour phi_j with the
+                  weight exp(-(1 - cos(theta_i - phi_j)) / width_i^2): only near-matching flavours are heard; a_j's sign makes a drive
+                  excite or quiet every unit tuned to it. 31 numbers.
 Training (the hub's recipe, shorter): 1 copy: fit the gains to the hand switch's choice (one unit on, the rest off) on 24 recorded days;
 2 better: evolution (ES, POP 32, K 3 days of 30 s, GENS 40) on the day's points if alive at the end, else 0. World: creature.py, REFRACT 20.
 Tests (60 s days, NW (60) worlds 300000.., the same for every arm, per-world scores kept for paired comparisons): bug; bug after copying only;
@@ -27,8 +34,15 @@ NS, ND = len(C.SK), 6
 sig = lambda z: 1 / (1 + np.exp(-z))
 
 
+def tuning(th, phi, w, xp=np):
+    """How strongly a unit preferring flavour th hears flavour phi (1 = the same flavour); width = 0.3 + |w|."""
+    return xp.exp(-(1 - xp.cos(th[:, None] - phi[None, :])) / (0.3 + abs(w[:, None])) ** 2)
+
+
 def shapes(kind):
     if kind == 'direct': return dict(R=(NS, ND), r=(NS,))
+    if kind == 'fv': return dict(phi=(ND,), a=(ND,), l=(1,), th=(NS,), beta=(NS,), r=(NS,))
+    if kind == 'ft': return dict(phi=(ND,), a=(ND,), l=(1,), th=(NS,), w=(NS,), r=(NS,))
     K = int(kind[1:]); return dict(r=(NS,)) if K == 0 else dict(W=(K, ND), b=(K,), l=(K,), R=(NS, K), r=(NS,))
 
 
@@ -44,11 +58,16 @@ def unpack(kind, th):
 class Bug:
     def __init__(self, kind, theta, rec=False): self.kind, self.p, self.rec = kind, unpack(kind, theta), rec; self.reset()
 
-    def reset(self): self.c = np.zeros(self.p['W'].shape[0]) if 'W' in self.p else None; self.tr = []
+    def reset(self): self.c = np.zeros(self.p['W'].shape[0]) if 'W' in self.p else np.zeros(2) if self.kind == 'fv' else np.zeros(ND) if self.kind == 'ft' else None; self.tr = []
 
     def __call__(self, x, hunger, cold, cmds):
         p = self.p; f = A.feats(x, hunger, cold)
         if self.kind == 'direct': g = sig(p['R'] @ f + p['r'])
+        elif self.kind == 'fv':
+            af = p['a'] * f; self.c = self.c + sig(p['l'][0]) * (np.array([af @ np.cos(p['phi']), af @ np.sin(p['phi'])]) - self.c)
+            g = sig(p['beta'] * (self.c[0] * np.cos(p['th']) + self.c[1] * np.sin(p['th'])) + p['r'])
+        elif self.kind == 'ft':
+            self.c = self.c + sig(p['l'][0]) * (f - self.c); g = sig(tuning(p['th'], p['phi'], p['w']) @ (p['a'] * self.c) + p['r'])
         elif self.c is None: g = sig(p['r'])
         else: self.c = self.c + sig(p['l']) * (sig(p['W'] @ f + p['b']) - self.c); g = sig(p['R'] @ self.c + p['r'])
         if self.rec: self.tr.append((f, None if self.c is None else self.c.copy(), g, C.SK.index(C.wanted(x, hunger, cold, C.SK)[0])))
@@ -73,12 +92,20 @@ def record_hand(B, seeds):
 def imitate(kind, F, Y, seed, steps=1500, win=200, nb=16):
     """Fit the gains to the hand switch's choice (chosen unit 1, the others 0)."""
     import torch, torch.nn.functional as Fn
-    torch.manual_seed(seed); rng = np.random.default_rng(seed); P = {k: torch.nn.Parameter(torch.randn(*s) * (0.5 if k in ('W', 'R') else 0.0) + (-1.0 if k == 'l' else 0.0)) for k, s in shapes(kind).items()}
+    torch.manual_seed(seed); rng = np.random.default_rng(seed); SC = dict(W=0.5, R=0.5, phi=2.0, th=2.0, a=1.0, beta=1.0, w=0.5); P = {k: torch.nn.Parameter(torch.randn(*s) * SC.get(k, 0.0) + (-1.0 if k == 'l' else 0.0)) for k, s in shapes(kind).items()}
     opt = torch.optim.Adam(P.values(), lr=1e-2); loss = torch.zeros(())
     for it in range(steps):
         idx = rng.integers(0, len(F), nb); t0 = [int(rng.integers(0, len(F[i]) - win)) for i in idx]
         X = torch.tensor(np.stack([F[i][t:t + win] for i, t in zip(idx, t0)]), dtype=torch.float32); T = Fn.one_hot(torch.tensor(np.stack([Y[i][t:t + win] for i, t in zip(idx, t0)])), NS).float()
         if kind == 'direct': G = X @ P['R'].T + P['r']
+        elif kind == 'fv':
+            E = torch.stack([P['a'] * torch.cos(P['phi']), P['a'] * torch.sin(P['phi'])], 1); H = torch.stack([torch.cos(P['th']), torch.sin(P['th'])], 1) * P['beta'][:, None]; c = torch.zeros(nb, 2); out = []
+            for t in range(win): c = c + torch.sigmoid(P['l']) * (X[:, t] @ E - c); out.append(c @ H.T + P['r'])
+            G = torch.stack(out, 1)
+        elif kind == 'ft':
+            Wt = tuning(P['th'], P['phi'], P['w'], torch) * P['a'][None, :]; c = torch.zeros(nb, ND); out = []
+            for t in range(win): c = c + torch.sigmoid(P['l']) * (X[:, t] - c); out.append(c @ Wt.T + P['r'])
+            G = torch.stack(out, 1)
         elif 'W' not in P: G = P['r'].expand(nb, win, NS)
         else:
             c = torch.zeros(nb, P['W'].shape[0]); out = []
@@ -104,6 +131,7 @@ def readout(B, kind, theta, seeds):
         for f, c, g, y in bug.tr: F.append(f); G.append(g); Y.append(y); Cs.append(c if c is not None else np.zeros(0))
     F, Cs, G, Y = np.array(F), np.array(Cs), np.array(G), np.array(Y); out = dict(drives=['predator', 'antenna', 'cold', 'scent', 'ear', 'hunger'], skills=list(C.SK))
     out['gain_when_switch_would_pick'] = {C.SK[y]: G[Y == y].mean(0).round(3).tolist() for y in range(NS) if (Y == y).any()}
+    out['params'] = {k: np.round(v, 3).tolist() for k, v in unpack(kind, theta).items()}
     if Cs.shape[1]:
         p = unpack(kind, theta); out['time_constant_s'] = (C.DT / sig(p['l'])).round(3).tolist()
         cc = lambda a, b: 0.0 if a.std() < 1e-9 or b.std() < 1e-9 else float(np.corrcoef(a, b)[0, 1])

@@ -4989,3 +4989,18 @@ Owner: "Anything we could use from a previous experiment: github.com/trbremm/moi
 5. **P3 nose:** relative gradient (d log c), low-pass in time, soft steering: a fix for saturated, noisy smell; useful once the bug's smell has a gradient.
 6. **L1 tissue lab** (muscle, nerve, skin, pacemaker) and **C13 fields as guides**: later, for the grasshopper body and for laying units out in space.
 Not started; the owner chooses.
+
+## 2026-12-06 00:56 — Super bug step 1b: flavoured transmitter arms (owner: "Add your suggestion"); design and predictions
+`walk/superbug.py`: two new arms built from moire-cells' signal substance (Q1) and moire genome (G3). ONE transmitter substance with a flavour angle; every drive releases it in its own learned flavour φ_j with a learned signed amount a_j; one learned fading speed.
+- `fv` (flavours add as vectors, Q1): the level is 2 numbers; unit i prefers flavour θ_i and hears β_i × (level · its direction); opposite flavours cancel. 31 numbers.
+- `ft` (addressing by tuning, G3): each drive's release fades by itself (6 levels); unit i hears flavour φ_j with weight exp(−(1 − cos(θ_i − φ_j)) / width_i²), so only near-matching flavours are heard; a_j's sign makes a drive excite or quiet every unit tuned to it. 31 numbers.
+- Existing arms unchanged (same random draws; parameter counts k0 6, k1 20, k2 34, k4 62, direct 42 re-checked). The read-out now also saves every learned number (`params`), so flavours can be drawn.
+- **Stated plainly:** `fv` is close to `k2` re-written (a 2-number bottleneck, but linear and with one shared speed instead of two). `ft` is the new one: a 6 × 6 table of who hears whom made from 12 angles and 6 widths instead of 36 free numbers.
+- Check: both arms copy the hand switch in a short fit (120 steps: chosen unit's gain 0.46 / 0.31 vs others 0.20 / 0.23) and run in the body; read-out works.
+Run: `KIND=fv|ft SEED=1..3`, same recipe and test worlds as step 1; queued 2 at a time beside the 15 runs of step 1 (the machine is over-full until the 120-world tables and mb4 finish, so these will be slow).
+Predictions (before running):
+- V1. After copying only, both flavour arms score within 2 points of k2's mean.
+- V2. After ES, fv and k2 differ by less than 1.5 points (mean over seeds): they are nearly the same thing.
+- V3. ft ≥ fv, and ft within 1.5 points of direct with 11 fewer numbers.
+- V4. Flavours are readable in ft: each unit's preferred flavour lies nearest its own drive's flavour (flee–predator, avoid–antenna, warm–cold, trail–scent, listen–ear) for at least 4 of the 5 pairs, in at least 2 of 3 seeds.
+- The noise caveat of step 1 applies: only paired differences over the 60 shared worlds that agree across seeds count.
