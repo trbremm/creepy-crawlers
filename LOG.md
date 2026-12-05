@@ -5004,3 +5004,26 @@ Predictions (before running):
 - V3. ft ≥ fv, and ft within 1.5 points of direct with 11 fewer numbers.
 - V4. Flavours are readable in ft: each unit's preferred flavour lies nearest its own drive's flavour (flee–predator, avoid–antenna, warm–cold, trail–scent, listen–ear) for at least 4 of the 5 pairs, in at least 2 of 3 seeds.
 - The noise caveat of step 1 applies: only paired differences over the 60 shared worlds that agree across seeds count.
+
+## 2026-12-06 00:58 — Super bug step 2 at 120 worlds, with and without a curiosity margin: fast forgetting plus a margin is the best bug; the 30-world scores were lucky
+`NW=120 TAG=_n120` (THR 0) and `NW=120 THR=-0.25 TAG=_thr25` → `walk/results/bugsmell_n120.json`, `bugsmell_thr25.json`. Points ± SEM over 120 worlds.
+
+| bug | THR 0: points / poison / missed | THR −0.25: points / poison / missed |
+|---|---|---|
+| none | 1.3 ± 2.1 / 29.8 / 4% | same |
+| oracle | 22.4 ± 1.2 / 2.2 / 20% | same |
+| hand rule (plain / hungry) | 7.5 ± 1.2 / 7.5 / 49%; 7.2 ± 1.5 / 15.3 / 17% | same |
+| live-trained rule, seeds 1–3, plain | 9.8, 9.8, 10.5 (± 1.2) / 3.0–3.5 / 61–62% | 10.2, 10.4, 11.9 / 3.4–3.7 / 59–61% |
+| live-trained rule, hungry | 11.1, 12.7, 11.2 (± 1.5) / 10.0–11.1 / 24–25% | 11.2, 13.0, 12.8 / 10.1–10.9 / 24–25% |
+| reversal-practice rule (fast forgetting), plain | 10.9 ± 1.2 / 4.3 / 56% | **13.8 ± 1.2 / 6.4 / 26%** |
+| reversal-practice rule, hungry | 11.6 ± 1.5 / 11.9 / 21% | 12.2 ± 1.6 / 12.3 / 18% |
+| episode rule, plain / hungry | 4.9 / 3.0 | 5.0 / 2.6 |
+
+Paired (mean ± SEM over the 120 shared worlds): live rule − hand +2.2 ± 1.2, +2.3 ± 1.1, +3.0 ± 1.1 (THR 0); hungry − plain +1.3 ± 1.0, +2.9 ± 1.0, +0.7 ± 0.9; with the margin: fast-forgetting rule − its THR-0 self +2.9 ± 0.7; − live rule seed 1 plain +3.6 ± 1.1; − live rule seed 1 hungry +2.6 ± 1.3; oracle − live hungry +11.2 ± 1.5.
+- **Correction to 00:16:** on 120 worlds the live-trained rule scores 9.8–10.5 (44–47% of the oracle), not 13.2–14.3 (55–71%). The first 30 worlds were kind. **B1's "at least half of the oracle" fails** for the plain live-trained rule; "far above no memory" and "poison near the oracle's" (3.0–3.5 vs 2.2) hold.
+- C1 partly failed: both differences are positive in 3 of 3 seeds, but only 1 of 3 (rule − hand: 1.9, 2.0, 2.7 SEM) and 1 of 3 (hungry − plain: 1.4, 2.9, 0.7 SEM) clearly exceed 2 SEM. The learned rule's edge over the hand rule is real but small (2–3 points); hunger's gain is small and costs 3× the poison.
+- **C2 held:** with the margin, the fast-forgetting rule misses 26% of flips to good (slow rules 59–61%; oracle floor 20%), gains +2.9 ± 0.7 over itself without the margin, and is the best bug: 13.8 = 62% of the oracle.
+- C3 held: the slow rules barely change (missed 59–61% vs 61–62%; +0.4 to +1.4 points).
+- **C4 failed (good news):** fast forgetting + margin, with no hunger, beats the best hungry bug of seed 1 by +2.6 ± 1.3 and eats about half the poison (6.4 vs 10–11).
+- **Lesson:** avoidance seals itself; the cure that works is *forgetting plus a little curiosity* (a faded bad memory is tried again), not desperation. Forgetting alone does nothing if "worth a try" is a hard zero (a fading memory keeps its sign). The rule that learned fast forgetting from reversal practice in the school is the one the body needs, although the live-stream exam had ranked slow and fast forgetting as a trade-off.
+- Caveats: one fast-forgetting rule seed (`mb_rule_rev_1`; seeds 2–3 exist and should be run); the margin −0.25 and the 2-s encounter are my choices, not tuned and not swept; the remaining gap to the oracle is large (8.6 points).
