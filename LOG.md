@@ -2384,3 +2384,20 @@ No prediction was written before these runs (they were a first build, run while 
 - **It learns its own body:** 1 s ahead the tip is off by 7–8 cm, a quarter of "nothing changes", 3 of 3 seeds. The one-step-only phase was not enough: before the roll-out training its 1 s roll-outs were worse than "nothing changes" (1.5–1.8 rad), so carrying the arm's state had to be trained explicitly, as the owner expected (the history problem).
 - **One local rule for any length: partly.** Trained on 8 only, it fails on other lengths. Trained on 8 and 16, it works in between (12 segments, untrained: 18–24 cm against 39 for "nothing changes") and on 16 (joint error a third of "nothing changes"), but not beyond (24 segments fails). Unlike the brains here, which carry over from 8 to 16 untrained.
 - Next stages, not started: things on their own (a drifting ball), touch (how a touched ball moves), then dreaming a skill in the learned head and testing it on the real arm.
+
+## 2026-12-04 23:05 – 2026-12-05 ~02:30 local (UTC+1): body first then aiming, against a single cell on spread-out targets: no arm reaches near targets; the body vocabulary and the muscles cannot make those shapes (owner: "Yes" to the bugs' recipe; 22:25 laptop notes; 22:37 control arm)
+
+**Body school (300 generations):** 12-unit cells pass both bars 3 of 3 (held joint error 0.063 / 0.064 / 0.068 rad; same command from 3 earlier shapes: tip spread 8.0 / 9.5 / 8.3 cm; 16 segments untrained 0.11–0.13 rad). 20-unit cells 1 of 3 (0.065–0.070 rad, spread 10.3 / 9.9 / 10.3 cm): **more capacity did not help** (owner's 22:25 question).
+**Within 10 cm / end distance, targets at 0.4 / 0.8 / 1.2 / 1.45 m from the base (30 each, 8 segments):**
+| arm | 0.4 m | 0.8 m | 1.2 m | 1.45 m |
+|---|---|---|---|---|
+| hand controller (motors) | 80% / 6 cm | 67% / 10 | 93% / 5 | 87% / 8 |
+| single muscle cells, old (far-only) targets | 0% / 121–125 | 0% / 80–83 | 0% / 39–43 | 17–37% / 15–16 |
+| single cell, spread-out targets, 400 gens (control) | 0% / 73–94 | 0% / 43–63 | 0–10% / 27–30 | 0–33% / 19–23 |
+| body 12 + aimer (100 gens) | 0% / 102–114 | 0% / 66–76 | 0% / 39–40 | 0–3% / 27–31 |
+| body 20 + aimer | 0% / 109–111 | 0% / 69–74 | 0% / 37–40 | 0–3% / 26–37 |
+- **No muscle arm reaches near targets, whatever the recipe.** Body + aimer is no better than the single cell (worse at 1.45 m); training the single cell on spread-out targets brought the tip closer to near targets (73–94 cm against 121–125) but not within reach.
+- **The cause is the body, not the brains, so this comparison does not test the recipe:**
+  - The body vocabulary I chose (curl up to 0.4 rad per joint, lean 0.5) cannot form any shape whose tip is nearer than about 1.1 m to the base (an arc turning 2.8 rad in all). The laptop run had 0.9 rad per joint. My error: the "best of all commands" check from the laptop notes should have come first.
+  - The muscle pairs bend each joint at most about 0.6 rad (MUSCTH) at zero load; fully curled under gravity the arm still ends 1.43 m from the base (motors with equal full torque: 1.51 m). The hand controller works with motors and the joint limit of 1.2 rad. So 0.4 m is out of reach for every muscle brain here.
+- Files: `results/tbody_*.json`, `tbody_single_*.json`, `tbody_hand_radial.json`, `tskill_reach_*_musc_eye_radial_scratch.json`.
