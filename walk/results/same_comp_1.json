@@ -1,0 +1,59 @@
+{
+ "config": {
+  "kind": "comp",
+  "seed": 1,
+  "steps": 3000,
+  "nparams": 61
+ },
+ "history": [
+  {
+   "step": 0,
+   "trained": 0.4520000219345093,
+   "novel": 0.3595000207424164
+  },
+  {
+   "step": 500,
+   "trained": 0.9935000538825989,
+   "novel": 0.999000072479248
+  },
+  {
+   "step": 1000,
+   "trained": 0.9965000748634338,
+   "novel": 0.999500036239624
+  },
+  {
+   "step": 1500,
+   "trained": 1.0,
+   "novel": 0.999500036239624
+  },
+  {
+   "step": 2000,
+   "trained": 1.0,
+   "novel": 1.0
+  },
+  {
+   "step": 2500,
+   "trained": 1.0,
+   "novel": 1.0
+  },
+  {
+   "step": 3000,
+   "trained": 1.0,
+   "novel": 1.0
+  }
+ ],
+ "test": {
+  "trained": 1.0,
+  "near_2_in_unpractised_channels": 0.999500036239624,
+  "near_1_in_unpractised_channel": 0.6665000319480896,
+  "novel_items": 0.999500036239624,
+  "delay_20": 1.0,
+  "delay_40": 0.999500036239624,
+  "novel_items_delay_40": 0.999000072479248,
+  "near_2_channels": 1.0,
+  "near_1_channel": 0.6630000472068787,
+  "no_information_control": 0.5075000524520874,
+  "wider_items_24ch": 0.9965000748634338
+ },
+ "seconds": 133
+}

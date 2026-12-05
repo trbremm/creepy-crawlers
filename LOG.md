@@ -3706,3 +3706,18 @@ Models: `comp` (every channel runs ONE shared rule: a memory that stores on the 
 Exams (2000 episodes): trained; novel items; delays 20 / 40; near decoys 2 / 1 channels; **near decoys only in the unpractised channels 12–15** (the axis lesson: does one shared rule compare where it never practised?); 24-channel items (comp, compraw); no-information control.
 Smoke test (60 steps, deleted): no-information 49–52%; unpractised-channel decoys: comp 71%, untied 50%.
 **Predictions (written before running):** (1) comp ≥ 90% on trained and novel items alike (within 3 points) in 3 of 3. (2) Unpractised channels: comp ≥ 85% on 2-channel decoys, untied ≤ 60%, in ≥ 2 of 3 seeds each. (3) 24-channel items: comp ≥ 85% in ≥ 2 of 3. (4) compraw invents the comparison: novel items ≥ 85% in ≥ 2 of 3. (5) gru: novel items ≥ 10 points below its trained items, and unpractised-channel decoys near chance.
+
+## 2026-12-05 12:45 — Same-or-different school: all five predictions held (3 of 3 seeds each)
+Runs: `KIND={comp,compraw,untied,gru} SEED=1..3 python sameschool.py` (3000 steps, GPU) → `results/same_<kind>_<s>.json`. Exams 2000 episodes each.
+
+| | trained | novel items | near decoys in unpractised channels (2 / 1 flipped) | near decoys, any channel (2 / 1) | delay 40 (novel items) | 24 channels | no-information control |
+|---|---|---|---|---|---|---|---|
+| comp (61 numbers) | 100% | **100%** | **100%** / 65–67% | 100% / 66–67% | 100% (100%) | **100%** | 49–53% |
+| compraw (61; only [x, m, probe]) | 100% | **100%** | **100%** / 66–77% | 100% / 68–77% | 100% (100%) | **97–98%** | 49–53% |
+| untied (916) | 100% | 85–90% | **49–51%** / 50–51% | 73–80% / 50–54% | 90–91% (84–88%) | – | 50–52% |
+| gru (16,193) | 99% | **56–61%** | 50–51% / 49–51% | 57–60% / 54–57% | 95–96% (53–56%) | – | 51–53% |
+
+- **(1) held:** comp 100% on trained and novel items. **(2) held:** decoys only in the never-practised channels: comp 100%, untied 49–51% (chance). **(3) held:** 24-channel items 100% (comp), 97–98% (compraw), with no retraining. **(4) held: the raw shared cell invented the comparison** (novel items 100% from [x, m] alone). **(5) held:** the plain network memorised its 50 items (99% trained, 56–61% novel) and is blind in unpractised channels.
+- **The axis lesson, a third time:** one rule shared along the item's channels with a pooled verdict compares things it never saw, in channels it never practised, at widths it never had (cf. timing along delay, pitch along log-frequency). The same cells untied learn only where they practised.
+- **The one weak spot, everywhere:** a decoy differing in a single channel of 16: 65–77% at best. The verdict is the MEAN over channels, which dilutes one disagreeing channel among 15 agreeing ones. Lesson: the pooling rule decides what "same" means (mean = "mostly the same", max = "the same everywhere"). Next tweak if wanted: max or soft-max pooling, or both side by side.
+- Controls at chance throughout, so no shortcut.
