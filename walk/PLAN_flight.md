@@ -17,9 +17,12 @@ not an aerodynamics engine.
 - Alternative: MuJoCo's built-in fluid model (ellipsoid drag, lift, added mass), if the browser and laptop should share one model.
 - Fly-like constants (body mass, wing length, wingbeat ~200 Hz). Stroke-averaging means the body simulates at a normal time step, not 1/20 of a wingbeat.
 
-## 2. World and body, staged
-- **Stage A, 2-D side view:** forward, up, pitch. Enough for hover, height holding, forward flight, landing.
-- **Stage B, 3-D:** adds roll and yaw, turning, obstacle avoidance; then the creature world (food, threats).
+## 2. World and body
+- **Owner's choice (2026-12-05): 3-D from the start, shown as a minimalist isometric "room"**: a diagonal view of a floor and two back walls, like a
+  3-D chart (`walk/results/flight_room_mockup.png`). The flier in ink; its path's faint shadows on the floor and both walls, and a drop line to the
+  floor, so height, side-to-side and front-to-back can all be read from one view. Orthographic projection, light grid, paper colours as on the page.
+- Keep the motions simple at first (hover in place) even though the world is 3-D; roll, yaw and turning come with the later schools.
+- (Earlier draft: a 2-D side view first. Replaced by the owner's choice.)
 - Body: a rigid body with two wings. Wing settings per wing per beat: stroke amplitude, mean angle of attack, stroke-plane tilt, frequency.
   Steering = left/right asymmetry (as with the spinning legs).
 - Gusts and wind (from the busy world) as disturbances.
@@ -52,6 +55,6 @@ Then transplant into the creature: walk, take off, fly, land.
 Stage A level 1: numpy/torch, cheap; ES runs of the usual size (3 seeds, ~1–2 h on the CPU). Stage B with vision: GPU worthwhile.
 
 ## Open questions for the owner when this starts
-- Side view first, or straight to 3-D?
+- ~~Side view first, or straight to 3-D?~~ 3-D, isometric room view (owner, 2026-12-05).
 - Fly-like scale and constants, or a larger, slower "dragonfly" for easier control?
 - Browser version from the start (MuJoCo shared model) or laptop first?

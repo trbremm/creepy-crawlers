@@ -4381,3 +4381,5 @@ Long addition (train 8 bits, test up to 128) worked in 1 of 5 runs, only with a 
 
 ## 2026-12-05 16:20 — Flight: plan written for later (owner: "Yes but as a plan for later")
 `walk/PLAN_flight.md`: physics levels (start with stroke-averaged quasi-steady forces, robotic-fly coefficients; MuJoCo fluid model as an alternative; no CFD), 2-D side view then 3-D, halteres as push-pull rotation sensors, one shared wing rule in two mirror halves with a link, schools (hover → gusts → forward → turn → land → escape), checks before long runs (a hand controller must fly first), cost estimate, open questions. Nothing started.
+
+- Flight plan updated (owner: "a minimalist isometric 3D, imagine a diagonal view of a room. As if it is a 3D chart"): 3-D from the start, isometric room view with path shadows on floor and walls and a drop line; mockup `walk/results/flight_room_mockup.png`.
