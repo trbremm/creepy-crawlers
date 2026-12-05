@@ -4688,7 +4688,7 @@ Owner: "Yes! I was thinking of starting with long term short term memory. I hope
 - (e) **Non-linear scaling by a small adapter volume** acting only on the eigen coordinates, with the lobe frozen. Prefer the least flexible warp that works (log-like; cf. the pitch result).
 - (f) **Catalog of units** (owner's wish).
 
-## 2026-12-05 19:49 (real clock): REVIEW read (tentacle 3-D, shapes, toy style, water, eigen mirror)
+## 2026-12-05 19:35 (real clock): REVIEW read (tentacle 3-D, shapes, toy style, water, eigen mirror)
 
 - No open items addressed to this side.
 - The reviewer's 18:05–19:55 tentacle entry already tests owner ideas (b) and (c) from the 19:21 list, on a 196-number evolved muscle cell:
