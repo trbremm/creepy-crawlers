@@ -9,6 +9,7 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as Fn
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 TRAIN_BITS = 8
 NOISE = float(os.environ.get('NOISE', '0'))
+SYM = os.environ.get('SYM', '0') == '1'   # LOG 2026-12-05 16:00 (folding funnel): symmetric connections, K[d,e,k] = K[e,d,2-k] (A acts on B as B on A), so the settling has an energy it can only run down
 
 
 class Vol1D(nn.Module):
@@ -35,14 +36,16 @@ class Vol1D(nn.Module):
         x = a.new_zeros(B, self.D, W); g = torch.sigmoid(self.leak)
         for _ in range(T):
             if self.kind == 'tied':
-                pre = Fn.conv1d(Fn.pad(x, (1, 1)), self.K * self.band) + self.b
+                K = 0.5 * (self.K + self.K.transpose(0, 1).flip(2)) if SYM else self.K
+                pre = Fn.conv1d(Fn.pad(x, (1, 1)), K * self.band) + self.b
             else:
                 xp = Fn.pad(x, (1, 1)).unfold(2, 3, 1)  # (B,D,W,3)
                 pre = torch.einsum('bewk,wdek->bdw', xp, self.K * self.band[None]) + self.b.T[None]
             pre = pre.clone(); pre[:, :2] += inp
             if self.training and NOISE > 0: x = x + NOISE * torch.randn_like(x)
             if self.gated:
-                gg = torch.sigmoid(Fn.conv1d(Fn.pad(x, (1, 1)), self.Kg * self.band) + self.bg)
+                Kg = 0.5 * (self.Kg + self.Kg.transpose(0, 1).flip(2)) if SYM else self.Kg
+                gg = torch.sigmoid(Fn.conv1d(Fn.pad(x, (1, 1)), Kg * self.band) + self.bg)
                 x = (1 - gg) * x + gg * torch.tanh(pre)
             else:
                 x = (1 - g) * x + g * torch.tanh(pre)
@@ -117,7 +120,7 @@ def test(m, n, T, seed=0):
 if __name__ == '__main__':
     kind, mode, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
     t0 = time.time(); m = train(kind, mode, seed, steps=int(os.environ.get('STEPS', '3000'))); m.eval()
-    res = dict(kind=kind, mode=mode, seed=seed, hard=os.environ.get('HARD', '0'), gate=os.environ.get('GATE', '0'), noise=NOISE, curr=os.environ.get('CURR', '0'), steps=int(os.environ.get('STEPS', '3000')), secs=None)
+    res = dict(sym=int(SYM), tag=os.environ.get('TAG', ''), kind=kind, mode=mode, seed=seed, hard=os.environ.get('HARD', '0'), gate=os.environ.get('GATE', '0'), noise=NOISE, curr=os.environ.get('CURR', '0'), steps=int(os.environ.get('STEPS', '3000')), secs=None)
     if kind == 'untied':
         res['n8'] = test(m, 8, 2 * 9)
     else:
@@ -125,5 +128,5 @@ if __name__ == '__main__':
             W = n + 1
             res[f'n{n}'] = {'T=fixed18': test(m, n, 18), 'T=2W': test(m, n, 2 * W), 'T=4W': test(m, n, 4 * W), 'T=8W': test(m, n, 8 * W)}
     res['secs'] = round(time.time() - t0)
-    os.makedirs('runs', exist_ok=True); torch.save(m.state_dict(), f'runs/{kind}_{mode}_{seed}.pt')
+    os.makedirs('runs', exist_ok=True); torch.save(m.state_dict(), f"runs/{kind}_{mode}_{seed}{os.environ.get('TAG', '')}.pt")
     print(json.dumps(res), flush=True)

@@ -4372,3 +4372,9 @@ Merge commit (the branch had diverged: 2 ahead, 38 behind). Brings `cog_orient/`
 **Checks before running:** first version (neighbour link 0.14): even all-to-all barely left the "predict nothing" baseline in 750 steps (29.4 → 27.0%); rescaled so a neighbour links at 1.0: all-to-all 52.6 → 1.26% in 750 steps, chain stays at the baseline 29.36% (it cannot carry the board 15 units in 5 settles). So folding has a real job.
 **Runs:** 3 arms × seeds 1–3, 3000 steps → `results/fold_<arm>_<s>.json` (final positions saved for pictures).
 **Predictions (written before running):** (1) chain stays above 20% error, 3 of 3. (2) fold folds: the ends come within 3 (from 15) with an input–output link > 0.05, and error < 5%, in ≥ 2 of 3. (3) all-to-all < 2%, 3 of 3.
+
+## 2026-12-05 16:05 — Side test: an energy funnel for long addition (symmetric connections)
+Long addition (train 8 bits, test up to 128) worked in 1 of 5 runs, only with a learned gate, scoring at two settle counts and neuron noise (project docs). Folding idea: proteins settle reliably because their dynamics run downhill on an energy landscape; a network with symmetric connections has such an energy.
+**Code** (`arith/add.py`): `SYM=1` makes the tied kernels symmetric, K[d,e,k] = K[e,d,2−k] (checked), also for the gate kernel; `TAG` added to the saved file name (the earlier `runs/tied_two_0.pt` is not overwritten). Defaults unchanged.
+**Runs** (CPU): `tied two`, seeds 1–5, 3000 steps, NOISE 0.1 (the original run's noise level is not recorded in LOG; this baseline is a reconstruction of the recipe), arms: `GATE=1` (the recipe), `GATE=1 SYM=1`, `GATE=0 SYM=1` (pure downhill dynamics) → `arith/results/addfun_<arm>_<seed>.json`.
+**Prediction (written before running):** symmetric arms generalise to 128 bits (whole-number accuracy ≥ 0.9 on random numbers at T = 4W) in more seeds than the recipe arm (at least 3 of 5 vs at most 2 of 5).
