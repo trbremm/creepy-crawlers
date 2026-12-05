@@ -47,12 +47,12 @@ def error(m):
 
 
 def main():
-    kind, seed, steps = E('KIND', 'fold'), int(E('SEED', '1')), int(E('STEPS', '3000')); name = f'fold_{kind}_{seed}'
+    kind, seed, steps = E('KIND', 'fold'), int(E('SEED', '1')), int(E('STEPS', '3000')); name = f'fold_{kind}_{seed}' + E('TAG', '')
     if os.path.exists(f'results/{name}.json'): print('exists', name); return
     torch.manual_seed(seed); m = Fold(kind, seed).to(S.DEV); opt = torch.optim.Adam(m.parameters(), 3e-3); rng = np.random.default_rng(seed); t0 = time.time(); hist = []
     print(json.dumps(dict(kind=kind, seed=seed, steps=steps, nparams=sum(p.numel() for p in m.parameters()))), flush=True)
     for it in range(steps + 1):
-        m.sigma = max(0.5, 2.0 - 1.5 * it / (0.6 * steps))
+        S0 = float(E('SIG0', '2.0')); m.sigma = max(0.5, S0 - (S0 - 0.5) * it / (0.6 * steps))   # SIG0: starting reach (LOG 2026-12-05 16:45: 2.0 gave distant units no pull)
         if it % 250 == 0:
             e = error(m); dz = float((m.z[0] - m.z[-1]).norm()); hist.append(dict(step=it, err=e, end_to_end=dz, sigma=m.sigma))
             print(f'step {it:5d}  error {e:6.2f}% (active cells, soups)  end-to-end distance {dz:5.2f}  reach {m.sigma:.2f}  {time.time() - t0:5.0f}s', flush=True)
