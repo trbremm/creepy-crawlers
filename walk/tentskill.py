@@ -325,8 +325,9 @@ def main():
                     stale += 1
                     if stale >= 2: sigma, stale = min(0.4, sigma * 1.5), 0
             if not hist or hist[-1]['gen'] != gen: hist.append(dict(gen=gen, score=s, sigma=sigma))
-            np.savez(ck, theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object), sigma=sigma)
+            np.savez(ck[:-4] + '_tmp.npz', theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object), sigma=sigma); os.replace(ck[:-4] + '_tmp.npz', ck)
             print(f'gen {gen:4d}  score {s:7.3f}  sigma {sigma:.3f}  {time.time() - t0:5.0f}s', flush=True)
+        elif gen % 10 != 0: np.savez(ck[:-4] + '_tmp.npz', theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object), sigma=sigma); os.replace(ck[:-4] + '_tmp.npz', ck)   # every generation (2026-12-05): runs survive being stopped
         if gen == gens: break
         eps = rng.standard_normal((pop // 2, nn)); cand = np.concatenate([theta + sigma * eps, theta - sigma * eps]); gseed = seed * 1_000_000 + gen * 10
         F = np.array([np.mean([episode(skill, CellCtl(th, n), gseed + j, n)['score'] for j in range(K)]) for th in cand])

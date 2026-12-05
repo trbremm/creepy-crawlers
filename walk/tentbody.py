@@ -122,8 +122,9 @@ def es(f, theta, name, seed, gens, pop=64, K=3, sigma=0.1, lr=0.03):
     if os.path.exists(ck):
         z = np.load(ck, allow_pickle=True); theta, mom, v, g0, hist = z['theta'], z['mom'], z['v'], int(z['gen']), list(z['hist']); rng.bit_generator.state = z['rng'].item(); print('resumed at', g0, flush=True)
     for gen in range(g0, gens + 1):
+        if gen % 10 != 0: np.savez(ck[:-4] + '_tmp.npz', theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object)); os.replace(ck[:-4] + '_tmp.npz', ck)   # every generation, written atomically: runs survive being stopped (2026-12-05)
         if gen % 10 == 0:
-            np.savez(ck, theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object))
+            np.savez(ck[:-4] + '_tmp.npz', theta=theta, mom=mom, v=v, gen=gen, hist=np.array(hist, dtype=object), rng=np.array(rng.bit_generator.state, dtype=object)); os.replace(ck[:-4] + '_tmp.npz', ck)
             s = float(np.mean([f(theta, 100_000 + j) for j in range(16)]))
             if not hist or hist[-1]['gen'] != gen: hist.append(dict(gen=gen, score=s))
             print(f'gen {gen:4d}  score {s:7.3f}  {time.time() - t0:5.0f}s', flush=True)

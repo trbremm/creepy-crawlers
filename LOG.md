@@ -2469,3 +2469,34 @@ No prediction was written before these runs (they were a first build, run while 
   3. At the held-out bins, body + relative aimer keeps at least half of its practised-bin rate in 2 of 3 seeds. The single cell keeps less than half.
   4. Body + aimer on muscles beats the motor reference at the practised bins.
   5. No learned arm matches the design-phase controller (100% within 10 cm).
+
+## 2026-12-05 — Results: body-then-aim on the redesigned muscles (12 runs, 3 seeds per arm)
+- **Infrastructure:** this machine stops background jobs when I go idle. Runs now save every generation (atomic) and were trained in 9-minute foreground chunks (`walk/chunk.sh`), 56 chunks in all.
+- **Body school** (held error / tip spread for the same command; bars are < 0.15 rad and < 10 cm):
+  - Muscle 12 units: 0.185 / 18.0, 0.133 / 17.0, 0.150 / 5.4 (that last seed misses the error bar by 0.0003).
+  - Muscle 20 units: 0.147 / 14.3, 0.181 / 19.0, 0.156 / 18.9.
+  - Motors: 0.201 / 27.8, 0.151 / 21.9, 0.211 / 26.8.
+  - 0 of 9 pass both bars. Muscles hold shapes better than motors.
+- **Reach test, % within 10 cm (mean end distance in cm), 30 targets per bin.** Bins: 0.35 and 0.45 m are held-out near, 0.8 and 1.2 m are practised, 1.45 and 1.55 m are held-out far.
+
+  | Arm | 0.35 | 0.45 | 0.8 | 1.2 | 1.45 | 1.55 |
+  |---|---|---|---|---|---|---|
+  | Single cell (control), seed 1 | 0 (17) | 30 (13) | **77 (8)** | 3 (19) | 3 (29) | 3 (34) |
+  | Single cell, seed 2 | 0 (23) | 13 (16) | **50 (13)** | 27 (18) | 7 (25) | 0 (30) |
+  | Single cell, seed 3 | 0 (16) | 23 (13) | **63 (10)** | 3 (19) | 0 (26) | 0 (32) |
+  | Body 12 + aimer, seeds 1–3 | 0–37 | 0–27 | 0 (50–65) | 0 (44–89) | 0 | 0 |
+  | Body 20 + aimer, seeds 1–3 | 0–30 | 0–23 | 0 (47–61) | 0 (67–88) | 0 | 0 |
+  | Motor body + aimer, seeds 1–3 | 0–20 | 0–43 | 0 (42–83) | 0 (65–81) | 0 | 0 |
+
+- **What happened:**
+  - **The single cell now reaches at 0.8 m:** 50–77% within 10 cm, 3 of 3 seeds. With the old muscles it was 0%. The redesign made the body capable.
+  - **Body + aimer failed in 9 of 9 runs.** The aimers learned to curl into a ball by the ceiling. That is why they "hit" some near held-out targets (0.35 / 0.45 m) and nothing else.
+  - **Cause: my command range.** Curl up to 1.2 rad per joint means any curl above about 0.4 asks for a tight ball (seen in the mid-run videos). So the body school practised mostly balls, and the aimer found no useful shapes. The range was meant to cover near targets but should have been about 0.4–0.5 for curl, with lean widened.
+  - **Relative inputs did not carry the single cell to held-out distances.** At 0.45 m it keeps 13–30% (under half of its 0.8 m rate in 3 of 3). At 0.35, 1.45 and 1.55 m it gets 0–7%. It is also weak at the practised 1.2 m (3–27%).
+- **Predictions:**
+  1. Failed for muscles (0 of 3 pass); held for motors (0 of 3).
+  2. Held: the single cell reaches 50% or more at 0.8 m in 3 of 3, though not at 1.2 m.
+  3. Body + aimer carrying to held-out distances: failed (0% even at the practised distances). The single cell keeping under half: held.
+  4. Failed: muscles and motors tie at 0%.
+  5. Held.
+- Videos: `videos/final_m24_body3_cell1.gif` (body cell and single cell), `videos/final_m24_body1_aimer1.gif` (the aimer balls up).
