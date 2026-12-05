@@ -196,3 +196,34 @@ lags sampled from NARROW (2-8) or WIDE (2-60). 3 seeds each. Then the eigenvalue
 - Reading: a free memory asked to recall over a wide range of delays builds a bank of slowly fading waves with spread periods (a
   Fourier/Laplace mix, like the lattice hands, found by itself). Asked for short delays only, it builds fast-fading short waves and
   forgets by lag 20-40.
+
+## School 4: Doppler and moiré ears (owner, 11:04: "could the moiré principle be used here? overlapping copies with slight shifts") — written before running
+Song = 3 partials (mate: 1, 2, 3 x f0; decoy: 1, 2.4, 3.3 x its own note 7% above f0), random loudness 0.3-1, ear noise added.
+Doppler multiplies every partial by exp(d): a rigid slide along log-pitch. Two tasks per sample: is it the mate or the decoy, and (mate)
+what is d (closing speed). 3 seeds each, gradient training.
+A. Sensor design, 12 broad channels in total (scarce sensors), readout = small MLP, trained and tested on d in +-0.25:
+   uniform 12 broad; uniform 12 sharp (narrow, gaps between them); MOIRE = two grids of 6 broad channels with spacings in ratio 1.1
+   (a vernier), interleaved over the same range. Noise 0.02 and 0.1.
+   - P28: moiré d-error <= 0.8 x sharp-uniform's and within 1.2 x broad-uniform's at noise 0.02; at noise 0.1 moiré loses more than
+     broad-uniform (ratio to broad-uniform grows). Recognition: all >= 95% at noise 0.02.
+B. Geometry: a dense log-pitch cochlea (48 channels), trained on d in +-0.08 only, tested at +-0.08 and +-0.25:
+   MLP readout vs SHARED-RULE readout (the same small rule at every channel position, a soft maximum over positions for recognition,
+   the position of the peak for d).
+   - P29: shared rule keeps recognition >= 90% and d-error within 1.5x of its in-range error at +-0.25; the MLP falls (recognition
+     <= 75% or d-error >= 3x in-range) at +-0.25.
+- Interim (A done; B v1 done, before B v2): the B v1 shared readout saw only 17 channels at a time (two kernel-9 layers), less than
+  the 24-channel gap between the 1st and 3rd partials, and reached only 71-72% even in range: a design error, not a test of P29.
+  B v2: the second layer dilated by 4 (sees 41 channels, the whole song). P29 judged on v2.
+### Outcome 4 (3 seeds)
+A (12 broad sensors, d in +-0.25; recognition % / closing-speed error in log-pitch):
+- noise 0.02: uniform broad 100 / 0.0057-0.0070; uniform sharp 98 / 0.0065-0.0091; moiré 100 / 0.0065-0.0073.
+- noise 0.1: uniform broad 96 / 0.0196-0.0203; uniform sharp 87-88 / 0.0162-0.0169; moiré 95-96 / 0.0205-0.0213.
+- P28 failed: moiré is not better than sharp (ratio 0.8-1.1 at noise 0.02) and is level with broad-uniform everywhere (within 0-28%;
+  not more fragile at noise 0.1 either). As in the homing vernier test: the offset grids neither gain nor lose against the same number
+  of evenly spaced broad sensors. Sharp sensors with gaps lose recognition under noise (87-88 vs 95-96).
+B v2 (dense 48-channel log-pitch cochlea, trained on d in +-0.08; in range / beyond 0.10-0.25):
+- MLP: 100 / 0.004-0.005 in range; beyond: recognition 15-17% (confidently wrong: below chance), error 0.13-0.15.
+- shared rule: 100 / 0.005-0.007 in range; beyond: recognition 75 / 90 / 95%, error 0.075 / 0.025 / 0.141.
+- P29 partly held: recognition carries to unseen shifts (2 of 3 >= 90%, the third 75%) where the MLP flips; the closing-speed readout does
+  not (error 4-24x its in-range error; only seed 2 within 5x). The "where is the peak" part needs work (the reference and soft peak were
+  learned only over the trained positions).
