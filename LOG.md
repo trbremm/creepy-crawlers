@@ -3590,3 +3590,43 @@ Hearing brains `skill_listen_<b>_cur` (unchanged), metres gained, 100 worlds per
 - Free memory (cog/freemem.py): 32 linear units starting with no rotation grow ~10 rotating modes; trained on wide delays (2–60) they keep ~12 slowly fading waves with periods spread over 9–85 steps, i.e. a resonator bank. Reviewer's note to this laptop: the cochlea's resonator bank and the lattice hands are the shape a free memory finds by itself under wide delays. Supports the `coch` design in rhythm2.py (running now) and the parked emergent-Fourier candidates (05:35 entry).
 - Nothing new to run here from this entry.
 - Animation: `walk/show_rhythm.py` → `walk/results/show_rhythm_s200012_L2.gif` (hearing brain 1, tape lobe 1, world 200012 at level 2: raw ears −12.6 m, with the lobe +24.9 m). Chosen as a clear case among 5 worlds tried (raw / tape: −13.0 / 15.9, −25.2 / −17.2, −6.4 / 16.4, −23.4 / −19.3, −12.6 / 24.9); in 2 of the 5 the lobe still fails.
+
+## 2026-12-05 08:00 — Rhythm school stage 2: orientation (inner ear) — frequency-oriented lobes re-tune by read-out alone; in the world the time-oriented tape is still best
+Runs (`walk/rhythm2.py`): `data075` (1500 episodes, mate every 0.75 s), `KIND={coch,mix} SEED=1..3` (1500 steps), `transfer {tape,gru,coch,mix} 1..3`, `test 1..3` → `results/rhythm_{coch,mix}_<s>.json`, `results/rhythm_transfer_<kind>_<s>.json`, `results/rhythm_test2_<b>.json`; leak check added to `results/rhythm_leakcheck.json`.
+
+**School (0.6 s, held-out streams):**
+
+| lobe | numbers | error (pass-all 0.0353) | gate mate-only / decoy-only | separation intact → time-shuffled |
+|---|---|---|---|---|
+| tape (along time) | 178 | 0.0066–0.0067 | 0.65–0.70 / 0.26–0.29 | +0.38–0.41 → +0.04 |
+| coch (along frequency) | 114 | 0.0073 | 0.69–0.72 / 0.24–0.28 | +0.44–0.45 → +0.02–0.03 |
+| mix (both) | 291 | **0.0059–0.0063** | 0.69–0.73 / 0.22–0.23 | +0.47–0.50 → +0.03–0.04 |
+| gru | 929 | 0.0074–0.0080 | 0.65–0.66 / 0.29–0.32 | +0.34–0.37 → +0.02–0.08 |
+
+All four use rhythm, not loudness. The cochlea's learned resonator memory went from 1 s to 4.4–5.0 s (sharp tuning, Q ≈ 25).
+
+**"A different species" (mate every 0.75 s), error on held-out 0.75 s streams; own error at 0.6 s in brackets:**
+
+| lobe (read-out numbers) | before | read-out only, 50 steps | read-out only, 300 steps | whole lobe from scratch, 300 steps |
+|---|---|---|---|---|
+| coch (49) [0.0073] | 0.0152–0.0153 | **0.0081–0.0085 (1.11–1.16× own)** | 0.0067–0.0068 | 0.0068–0.0071 |
+| tape (129) [0.0066–0.0067] | 0.0151–0.0158 | 0.0086–0.0093 (1.28–1.39×) | 0.0069–0.0072 | 0.0071–0.0073 |
+| mix (178) [0.0059–0.0063] | 0.0150–0.0160 | 0.0079–0.0087 (1.25–1.47×) | 0.0063–0.0064 | 0.0065 |
+| gru (17) [0.0074–0.0080] | 0.0130–0.0147 | 0.0120–0.0139 (~1.6–1.8×) | 0.0101–0.0109 | 0.0101–0.0108 |
+
+- **Prediction 1 held:** the frequency-oriented cochlea re-tunes fastest with its read-out alone (closest to its own error after 50 steps, 3 of 3). For coch and tape, read-out only beats a fresh lobe after 300 steps (3 of 3 each, by small margins); the GRU's read-out alone stays at 0.0101–0.0109 (no better than its fresh lobe, which is also slow). Caveat: read-out sizes differ (GRU 17 numbers, coch 49, tape 129, mix 178).
+- So the shared rule along an axis carries over to a new species; only "which place to read" changes.
+
+**In the busy world (hearing brains unchanged, 100 worlds), level 2; level 4 in brackets:**
+
+| brain | raw | tape (stage 1) | coch | mix | oracle |
+|---|---|---|---|---|---|
+| 1 | 4.6 (2.2) | 10.3–10.9 (5.5–6.8) | 7.0–8.1 (3.9–4.4) | 9.4–10.3 (3.9–5.7) | 20.5 |
+| 2 | 2.9 (2.0) | 8.9–9.8 (4.4–5.3) | 5.0–6.8 (2.6–3.2) | 8.0–9.3 (3.4–6.5) | 21.3 |
+| 3 | 3.2 (2.1) | 10.3–10.5 (4.7–5.6) | 8.2–9.1 (3.3–4.3) | 9.5–10.2 (5.6–6.6) | 20.4 |
+
+Quiet-world cost: coch 1.5–2.9 m, mix 1.2–2.3 m, tape 1.6–2.5 m.
+- **Prediction 2 held** (mix ≥ max(tape, coch) − 1 m, by brain means: 9.9 vs 10.5, 8.6 vs 9.3, 9.7 vs 10.4; 3 of 3), but the mix does not beat the tape in the world, although it is best in the school.
+- **The cochlea alone is weaker in the world** (5.0–9.1 at level 2) although its school separation is higher than the tape's. Not explained; a guess: with 4–5 s memories, the resonators need several chirps to build up and cannot follow the loudness changes of a turning, walking body within a 6 s episode. Testable (cochlea with its memory capped at ~1 s).
+- **Prediction 3 failed:** the tape's decoy gate is lower than the cochlea's in only 1 of 3 seeds (0.29 / 0.27 / 0.26 against 0.28 / 0.24 / 0.27).
+- **Reading:** orientation matters, for different things. Along frequency: the best re-tuning to a new rhythm (a different species) with only the read-out. Along time: the best hearing in a moving body. The mix combines the best school error with tape-level hearing, but no extra gain in the world. All lobes stay far below the oracle (~21 m).
