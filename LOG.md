@@ -5277,3 +5277,31 @@ Best minus each (paired): refill 10: +35.7 ± 5.7 (4%), +20.4 ± 4.5 (8%), +6.4 
 - **New and clear: at refill 60 s every memory bug eats less than the bug with no memory** (30.1–34.5 against 39.4, each beyond 5 SEM). Staying near the last meal is harmful when the food there will not be back for a minute. With refill 10 s the same memory multiplies food by 2.5 (163.7 against 64.3).
 - This supports the reviewer's reading: what this "map" does is hold the bug at the last meal. It is a good habit exactly when food returns quickly. The ars control (running) tests it directly.
 - Return meals at refill 60: 5.5 (13%) and 8.0 (18%) per day; the no-memory value for that world is not measured yet (the none run predates the counter).
+
+## 2026-12-06 06:18 — New world with topology: `walk/mazemem.py` (owner: "Let's make the environment more complex, and with more interesting topology")
+
+**World.** 4 × 4 rooms of 22 m, closed outside (the world finally has an edge). Walls between rooms; doors (8 m, mid-wall) form a random maze that reaches every room (one route between rooms, dead ends) plus 3 extra doors (loops). A walker that hits a wall is stopped and turned. 3 food patches (4 items) in different rooms; an eaten item is back after 60 s, so waiting does not pay (the refill sweep's lesson) and the bug must go round; every 150 s one patch moves to another room. Sight 6 m, own room only. `SHUT=<s>` (off for now) closes one door and opens another every so often: slow change of the topology itself.
+
+**Bugs** (full description in the file's docstring): none; ars (stay near the last meal 35 s); map (the open-field place-code map with the learned 13% rule and straight-line far look; knows nothing of walls); oracle (shortest route over rooms to the nearest patch with food); and **sheet**, HAND-BUILT, not trained:
+- a 16 × 16 sheet of place cells (5.5 m squares; the bug is told its cell);
+- **wiring learned by walking:** two neighbouring cells are linked when the bug walks from one into the other; a bump where a link would be marks it blocked;
+- a slow food memory per cell (1 at a meal, × 0.9 at a disappointment, fades 0.2% per 2 s) and a fast "empty for now" trace (1 at a disappointment, fades 4% per 2 s; while above 0.3, about 60 s, the cell's food memory is switched off);
+- curiosity: a cell with an untried side and never-visited ground behind it is worth 0.15;
+- **reading by settling:** activity spreads from cell to linked cell (× 0.9 per link, 40 rounds); the bug walks to the linked neighbour with the most activity.
+- Ablations: sheet_nocur (no curiosity), sheet_notrace (no fast trace), sheet_slowonly (neither).
+This is the two-memory idea again (slow "food grows here" + fast "empty now"), now on a sheet with learned neighbour links, which is what this project is about. It is the reviewer's touch-map from the toy in a simpler form (links instead of wall marks).
+
+**Honest notes on how it was built.**
+- **Tuned by hand on worlds 800000–800003** and on pictures of world 800000 (`results/mazemem_trails_v0/v1/v2.png`). Three changes after looking: curiosity only for unvisited ground (it was trying every side of every cell); the empty trace gates the food memory for about one refill instead of fading in 10 s (the bug hovered at one patch); disappointment erodes the slow memory by × 0.9 instead of × 0.7. The trace time (60 s) is set equal to the refill by me. The test below uses worlds 801000–801059, not seen.
+- **Flaw found in the open-field script, not yet fixed:** in `placemem.py` the bug's wander draws and the patch moves share one random stream, so "the same 60 worlds" were the same only until the bugs' paths diverged (same start, same statistics, not strictly the same moves). The paired differences reported for placemem are therefore looser than stated; means and SEMs stand. `mazemem.py` uses separate streams (world / bug / regrowth), checked in the picture: all bugs have the same doors and patches.
+- Interim from the open-field controls (run still going, full entry when it ends): ars 72.8 ± 1.0 against map_fast 76.0 on 60 worlds; return meals none 12.3, ars 0.9, map_slow 0.3. So the reviewer was right: the open field did not need a map. That is the reason for this world.
+
+**4-world smoke on the tuning worlds (800000–3):** none 20.8, ars 11.0, map 18.0, oracle 102.0 (return meals 9.8 / 2.0 / 2.0 / 32.8); after the fixes sheet 23.0 (7.0 return meals, 9.2 rooms), sheet_nocur 30.0 (10.0; 6.5 rooms), sheet_notrace 20.0 (2.0), sheet_slowonly 14.0 (2.0).
+
+**Predictions for 60 fresh worlds** (`python mazemem.py`, worlds 801000.., → `results/mazemem.json`):
+- T1. ars and map are no better than none (neither beats it by 2 SEM, paired): holding near the last meal does not pay here and straight lines hit walls.
+- T2. sheet makes at least twice the return meals of none, and more than ars, map and its own ablations.
+- T3. sheet eats more than none, but by less than 10 food (paired, beyond 2 SEM). (The smoke gives +2; I expect a real but small gain: it walks slowly from cell to cell.)
+- T4. Curiosity buys rooms: sheet enters ≥ 2 more rooms than sheet_nocur. The trace buys returns: sheet > sheet_notrace in return meals.
+- T5. sheet_nocur ≥ sheet in food (the smoke says so; curiosity costs time in a 600 s day).
+- T6. The best bug stays under 40% of the oracle.
