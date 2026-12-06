@@ -5446,3 +5446,33 @@ Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − no
 - C5 (margins within 1.5 points of each other): held for seeds 2 and 3 (0.4, 1.5), just missed for seed 1 (13.0 to 14.6 = 1.6). There is a small steady trend: a larger margin is a little better (−0.5 against −0.25: +0.8 ± 0.7, +0.3 ± 0.6, +0.5 ± 0.8). −0.25 is not special.
 
 **What this changes in what we claim:** the learning rule's worth stays where it was shown (the schools: learning from single lessons, reversal). In the body so far, the gains came from two dials a hand rule also has (forgetting speed, curiosity margin).
+
+## 2026-12-06 07:15 — Route school, first result (3 seeds): the learned rule equals the hand rule where it was trained, and loses its resting point beyond
+
+**Owner (07:13):** "I still want to replace all hand rules by learned rules eventually." Noted as a standing rule (memory): hand rules are probes and the bar for a school, not an end state. The 07:12 line "the learned rule is not needed" is to be read that way.
+
+**Run:** `SEED=1,2,3 python routeschool.py` (3000 steps, 8 × 8 mazes, K 16/24, GPU, about 32 min each) → `walk/results/route_<s>.json`, `runs/route_<s>.pt`. 1673 weights. Cells right / mazes exact / starts that arrive; hand rule in brackets (same test mazes).
+
+| test | seed 1 | seed 2 | seed 3 | hand rule |
+|---|---|---|---|---|
+| 8 × 8, K 24 | 99.8 / 96 / 99 | 99.8 / 96 / 99 | 99.7 / 96 / 99 | 99.8 / 96 / 99 |
+| 8 × 8, K 48 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
+| 16 × 16, K 48 | 99.2 / 89 / 98 | 99.2 / 89 / 98 | 99.2 / 87 / 98 | 99.2 / 89 / 98 |
+| 16 × 16, K 96 | 99.8 / 82 / 100 | 99.1 / 52 / 94 | 97.3 / 12 / 94 | 99.9 / 99 / 100 |
+| 32 × 32, K 96 | 98.9 / 27 / 98 | 94.7 / 7 / 60 | 91.7 / 0 / 71 | 99.4 / 90 / 99 |
+| 32 × 32, K 192 | 91.2 / 3 / 30 | 94.1 / 3 / 46 | 91.7 / 0 / 66 | 100 / 100 / 100 |
+
+- **Where trained, the learned rule is the hand rule:** 8 × 8 matches it to the digit in 3 of 3 seeds, including 100% of mazes exact at K 48 (twice the settling it was trained with); 16 × 16 at K 48 also matches (89 / 89 / 87% exact against 89%). It was reached by step 1000.
+- **Beyond, the answer does not rest:** on 16 × 16, doubling the settling takes exact mazes from 87–89% down to 82 / 52 / 12%; on 32 × 32 only 0–27% of mazes are exact and with K 192 only 30–66% of starts arrive. The hand rule only gets better with more rounds.
+- R1 (8 × 8 ≥ 99% right in ≥ 2 of 3): held, 3 of 3.
+- R2 (exact stays below the hand rule's 96%): **failed, pleasantly**: equal to it in 3 of 3.
+- R3 (16 × 16 ≥ 95% right: held 3 of 3; 32 × 32 at least 5 points lower): the drop is 0.3 / 4.5 / 7.5 points: held in 1 of 3.
+- R4 (more settling does not hurt): **failed** (holds on 8 × 8 only). Cells right fall by 1.9 (seed 3, 16 × 16) and 7.7 (seed 1, 32 × 32), and exactness falls in every seed.
+- R5 (arrive on 32 × 32 below 80% in 3 of 3): failed for seed 1 at K 96 (98%); 60 and 71% for the others.
+- Same lesson as long addition: a rule trained at two settle counts rests only near those counts. Here the gate, two counts and noise were enough for 2× the trained settling on the trained size, not for 4–8×.
+
+**Next (launched): route school v2**, `KS=16,24,48,64 NS=8,12 TAG=_v2` (settle counts over a 4× range, scaled with the sheet's side; 8 × 8 and 12 × 12 sheets in turn; K now drawn at random per step). Predictions:
+- V1. Resting point: on 16 × 16, exact at K 96 within 5 points of exact at K 48 in ≥ 2 of 3 seeds.
+- V2. 32 × 32 at K 96: ≥ 98% of cells right in ≥ 2 of 3 seeds, but exact mazes still below the hand rule's 90% in 3 of 3.
+- V3. Nothing is lost on 8 × 8 (still 100% exact at K 48 in 3 of 3).
+If far routes still fade, the owner's coarse chamber (a small sheet above the fine one) is the next thing to school.

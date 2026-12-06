@@ -18,6 +18,7 @@ E = os.environ.get
 torch.set_num_threads(1)
 DEV = 'cuda' if torch.cuda.is_available() and not E('CPU') else 'cpu'
 CH, HID = int(E('CH', '8')), int(E('HID', '16'))
+KS, NS = [int(x) for x in E('KS', '16,24').split(',')], [int(x) for x in E('NS', '8').split(',')]   # settle counts (for an 8 x 8 sheet; scaled with the sheet's side) and sheet sides used in training
 DX = ((1, 0), (-1, 0), (0, 1), (0, -1))          # sides: +x, -x, +y, -y (first array index is x)
 
 
@@ -126,14 +127,14 @@ def main():
             r = test(net) if it % 1000 == 0 or it == steps else None
             if r: hist.append(dict(step=it, **{k: v['net'] for k, v in r.items()})); print(f"step {it:5d}  " + '  '.join(f"{k} right {v['net']['right']:.3f} exact {v['net']['exact']:.2f} arrive {v['net']['arrive']:.2f}" for k, v in r.items() if 'K' in k and k in ('n8_K24', 'n16_K48', 'n32_K96')) + f"  {time.time() - t0:5.0f}s", flush=True)
         if it == steps: break
-        L, g, ok, d = batch(rng, 8, B); K = (16, 24)[it % 2]                                       # two settle counts, in turn: the answer must rest, not pass by
+        n = NS[it % len(NS)]; L, g, ok, d = batch(rng, n, B if n == 8 else B // 2); K = KS[int(rng.integers(len(KS)))] * n // 8                                       # two settle counts, in turn: the answer must rest, not pass by
         lp = F.log_softmax(net(L, g, K, noise=0.05), 1); todo = torch.tensor(d > 0, device=DEV)
         loss = -torch.logsumexp(lp.masked_fill(ok == 0, -1e9), 1)[todo].mean()
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if it == int(steps * 0.7):
             for q in opt.param_groups: q['lr'] = 1e-3
     r = test(net); torch.save(dict(state=net.state_dict(), ch=CH, hid=HID), f'{HERE}/runs/{name}.pt')
-    json.dump(dict(config=dict(seed=seed, steps=steps, ch=CH, hid=HID, nparams=npar), history=hist, test=r, seconds=time.time() - t0), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+    json.dump(dict(config=dict(seed=seed, steps=steps, ch=CH, hid=HID, nparams=npar, ks=KS, ns=NS), history=hist, test=r, seconds=time.time() - t0), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f"--- {name} ({npar} numbers): " + '  '.join(f"{k}: right {v['net']['right']:.1%} exact {v['net']['exact']:.0%} arrive {v['net']['arrive']:.0%} (hand {v['hand']['right']:.1%}/{v['hand']['exact']:.0%}/{v['hand']['arrive']:.0%})" for k, v in r.items()), flush=True)
 
 
