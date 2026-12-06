@@ -5675,3 +5675,22 @@ Paired: sheet − none +25.9 ± 3.6; sheet − sheet_nocur −0.2 ± 4.1; sheet 
 - Organic reading: the curious sheet has seen 14 of 16 rooms and goes back to known patches (29 return meals against 6 without the trace). The no-memory wanderer also gets 24 return meals by chance in a long day, so return meals alone do not show memory; the food does.
 
 **Follow-up launched:** `DAY=1800 TAG=_day1800_hc ONLY=sheet_hc` (the owner's curiosity inverse to hunger). Predictions: L1 sheet_hc is not below sheet (within 2 SEM or ahead); L2 its last quarter is at least sheet's 22.2.
+
+## 2026-12-06 08:38 — "Pure" scale dial (scale step minus practice step), 3 seeds: worse than the plain scale step
+
+**Run:** `PURE=1 SEED=1,2,3 python route_dial.py` → `walk/results/route_dial_<s>_pure.json`. Length of the pure direction 1.28 / 1.24 / 0.91 (scale step 2.25 / 2.12 / 1.78). (The first launch would have crashed on a missing key; stopped before any output, fixed, relaunched.)
+
+32 × 32 at K 96, cells right / gets there (%), seeds 1 | 2 | 3:
+
+| setting | pure direction | plain scale step at 1 |
+|---|---|---|
+| 0.5 | 98.4 / 93 | 96.4 / 76 | 94.4 / 49 | |
+| 1 | 95.8 / 88 | 98.1 / 97 | 94.3 / 47 | 99.3 / 99 | 98.5 / 97 | 96.8 / 76 |
+| 1.5 | 94.0 / 81 | 95.3 / 91 | 94.0 / 39 | |
+| 2 | 55.1 / 24 | 91.6 / 81 | 93.8 / 38 | |
+| 3 | 51.1 / 4 | 85.2 / 61 | 92.9 / 24 | |
+
+- P1 (pure at 1 at least as good as the scale step at 1, in ≥ 2 of 3): **failed** (equal in seed 2; worse in seeds 1 and 3; in seed 3 it is worse than the parent, 47% against 71% gets there, and it harms 16 × 16 too).
+- P2 (tolerates a longer push): **failed** (seed 1 breaks at 2; seed 2 loses 13 points by 3; only seed 3 is flat, at a poor level).
+- Reading: subtracting "more practice on 8 × 8" does not leave a clean scale direction. The two steps were found by separate short practice runs, so their difference also carries each run's noise, and the practice component seems to be needed alongside the scale component (it keeps the rule working at all).
+- **Where the dial stands:** a short walk along the plain scale step (to 1–1.5) helps unseen sizes in 3 of 3 seeds; no version extrapolates reliably beyond that. For far reach the better routes so far are (a) practising a range of settle counts (v2: steady 80–84% plain) and (b) the "been here" trace (98–100%). The route volume (running) is the third.
