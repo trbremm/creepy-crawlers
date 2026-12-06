@@ -1,0 +1,11 @@
+/root/work/tent/walk/tentcomb.py:122: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append(dict(iter=it, loss=float(loss), held_true=ev, episodes=sum(len(v) for v in data.values()))); print(json.dumps(hist[-1]), f'{time.time() - t0:.0f}s', flush=True)
+{"iter": 0, "loss": 0.001155525678768754, "held_true": {"8": 0.35, "12": 0.125}, "episodes": 80} 30s
+{"iter": 1, "loss": 0.002008394105359912, "held_true": {"8": 0.275, "12": 0.85}, "episodes": 160} 62s
+{"iter": 2, "loss": 0.00045227532973513007, "held_true": {"8": 0.55, "12": 0.75}, "episodes": 240} 98s
+{"iter": 3, "loss": 0.00047144765267148614, "held_true": {"8": 0.675, "12": 0.75}, "episodes": 320} 134s
+{"iter": 4, "loss": 0.00036000856198370457, "held_true": {"8": 0.675, "12": 0.8}, "episodes": 400} 176s
+{"iter": 5, "loss": 0.0004062328953295946, "held_true": {"8": 0.7, "12": 0.775}, "episodes": 480} 216s
+{"iter": 6, "loss": 0.0003182724758516997, "held_true": {"8": 0.675, "12": 0.75}, "episodes": 560} 255s
+{"iter": 7, "loss": 0.0002781315124593675, "held_true": {"8": 0.725, "12": 0.7}, "episodes": 640} 289s

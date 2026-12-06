@@ -5932,6 +5932,12 @@ Walker gets there, plain → with the "been here" trace (stretch with trace):
 - **Predictions (weak, after the peek):** R1 mild drift (1.5) costs the sheets under 3 food (inside the noise); R2 strong drift (5) puts both sheets at or below the no-memory bug (≤ 16.4 + 2), as it did to the toy's map; R3 the sheet with drift 5 makes more bumps than without (links learned in a smeared frame point through walls).
 - If R2 holds, "own position" is the next given thing that needs a learned sense (the way-home unit), or the links need to be re-anchored by what the bug feels (bumps correcting the reckoning).
 
+## 2026-12-06 11:25 — Tentacle "train small, combine, apply big" commit merged into `main` line (`tentacle_comb.bundle`)
+
+- The tentacle bundles were applied in order to a local `tentacle` branch: `tentacle_branch` (→ `dd9c3cf`), `tentacle_feel` (→ `9eb588f`), `tentacle_feel16` (→ `aadcb16`), `tentacle_comb` (→ `2475d85`). Everything up to `aadcb16` was already on `main` (merge `d685429`); the only new commit is **`2475d85` "Train small, combine, apply big"** (`walk/tentcomb.py`, results under `walk/results/feel/`, logs, six small weight files).
+- Merged it into a branch from `main` (`d004d97`). **One conflict, `LOG.md`:** resolved as at 10:18: `LOG.md` kept as on main, and the commit's 54 added log lines (a pure append) appended unchanged to **`LOG_tentacle.md`**.
+- `combine/project-milli-vibe` was not recreated: it was merged into main and removed at 10:21, so main is the working line.
+
 ## 2026-12-06 11:46 — Drift in the maze bug (60 worlds): strong drift wipes out the sheet's gain; mild drift already costs about half of it
 
 **Run:** `DRIFT=1.5` and `DRIFT=5`, `ONLY=sheet,sheet_hc` → `walk/results/mazemem_drift1.5.json`, `mazemem_drift5.json`. Same 60 worlds; without drift: none 16.4, sheet 22.2, sheet_hc 24.2.
@@ -5949,3 +5955,10 @@ Paired against no drift: sheet −2.4 ± 2.3 (1.5), −8.0 ± 1.8 (5); sheet_hc 
 - R3 (more bumps with drift): held, and already at mild drift (79 → 144, 97 → 146): links learned in a smeared frame send the bug into walls. Rooms entered fall from 9.5–10.2 to 7.4–7.9.
 - **So the reviewer's worry is right for the maze bug too: the wiring-by-walking map only works with a good sense of own position.** The bug walks about 3 km in a 600 s day, so drift 1.5 means roughly 8 m of error by the end, more than a cell (5.5 m), and drift 5 about 27 m, more than a room.
 - What this asks for (not started): a position sense that is corrected by what the bug feels (a bump at a known wall, a door passed, a remembered place reached), i.e. the way-home unit plus anchoring; or links tied to felt landmarks instead of reckoned cells. This is the next "given" to replace, and it belongs in the school plan beside wiring and food timing.
+
+## 2026-12-06 11:47 — Merged GitHub's main into the laptop's (pull request #1 from another Claude thread, merged by the owner at 11:28)
+
+- My push of the 11:46 entry was rejected: `origin/main` had three new commits (`2475d85` "Train small, combine, apply big: scale-free rule, bend school by copying, applied to 16 and 24 segments", its merge `d352dbb`, and the pull-request merge `eaa616c`): `walk/tentcomb.py`, results under `walk/results/feel/comb_*` and `tcomb_bend_*`, weights, 54 lines added to `LOG_tentacle.md`, 6 to `LOG.md`.
+- Merged into the laptop's main. One conflict: both sides had appended to the end of `LOG.md`; kept both entries, in clock order (11:25 theirs, 11:46 mine). Nothing else conflicted.
+- **Note for all sessions:** `main` now has two writers (this laptop and cloud threads through pull requests). I will fetch before every push from now on.
+- Not read yet: the "train small, combine, apply big" results.
