@@ -12,7 +12,8 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); E = os.environ.get
 from memschool import sched
 torch.set_num_threads(1)
-CH, HID, SIG, RMAX = int(E('CH', '8')), int(E('HID', '16')), 0.7, 1.6
+CH, HID, SIG, RMAX = int(E('CH', '8')), int(E('HID', '16')), float(E('SIG', '0.7')), float(E('RMAX', '1.6'))
+NN = int(E('NN', '0'))                                                                                   # 1: plain nearest neighbours: everything within distance 1 at strength 1, nothing else
 # DOT=1 (owner, 2026-12-06: "Not only nearness, let's use dot product of the positions too"; "So, projection along the volume axis"; "their eigen vectors
 # are the axis"): the volume's own axes are the eigenvectors of the spread of its neurons' positions (longest first). Besides the nearness sum a neuron hears
 # three more sums, one per axis, each neighbour weighted by nearness x (how far along that axis the neighbour lies from the listener). Which end of an axis
@@ -27,7 +28,7 @@ def geometry(kind, rng):
     if kind == 'jitter': p = p + rng.normal(0, 0.2, p.shape)
     d = p[None] - p[:, None]                                                                                # d[i, j]: from listener i to neighbour j
     if WRAP: d[..., 0] -= NX * np.round(d[..., 0] / NX); d[..., 1] -= NY * np.round(d[..., 1] / NY)
-    r = np.sqrt((d ** 2).sum(-1)); W = np.exp(-(r / SIG) ** 2) * (r < RMAX); np.fill_diagonal(W, 0); c = p - p.mean(0)
+    r = np.sqrt((d ** 2).sum(-1)); W = (r < 1.01).astype(float) if NN else np.exp(-(r / SIG) ** 2) * (r < RMAX); np.fill_diagonal(W, 0); c = p - p.mean(0)
     ev, ax = np.linalg.eigh(c.T @ c / len(c)); ax = ax[:, ::-1].T * rng.choice([-1.0, 1.0], (3, 1))             # rows: axes, longest first, random sign
     rad = np.sqrt((c ** 2).sum(1)); Ws = [W] + ([W * (d @ a) for a in ax] if DOT else [])
     return torch.tensor(np.stack(Ws), dtype=torch.float32), rad / rad.max(), ax

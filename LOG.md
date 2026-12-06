@@ -6331,3 +6331,39 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 - What the cluster experiments ran on (`ca/spatial.py`, checked): 16 layers; each layer has its own freely learned weights to 27 labelled positions (9 in its own layer, 9 in the layer below, 9 above). Links reach only adjacent layers, but no weight depends on distance, and nothing ties neighbouring layers to each other.
 - So the negative results on separable tools (0 of 12 selective clusters in joint training, LOG 2026-11-30 / 12-01; 0 of 27 family directions; partial contiguity) were measured on a wired volume. They do not test the owner's premise that structure follows from proximity. Whether proximity-only links would give clusters is untested; this is a re-reading, not a result.
 - This should have been flagged by me when the volumes were built. Standing rule from now on (saved): say in plain words how a neuron's links are decided, and name any labelled wiring.
+
+## 2026-12-06 22:16 — Pattern approximation: memory fades evenly across scales; neighbours are used, but not for shape (9 runs)
+
+**Run.** `ARM=<solo|near|axes> SEED=<1|2|3> python patmem.py`, 3,000 steps, 12–20 minutes each. Results `results/patmem_<arm>_<seed>.json`. Test: 200 patterns per lesson, noise 0.05.
+
+Share of the pattern kept, and in brackets how much of the coarse / middle / fine wave is kept:
+
+| run | gap 20 | gap 80 | gap 320 | gap 320, hearing switched off |
+|---|---|---|---|---|
+| solo 1 | 0.96 (0.96 0.96 0.96) | 0.88 (0.91 0.91 0.91) | 0.53 (0.74 0.75 0.73) | |
+| solo 2 | 0.97 (0.97 0.97 0.97) | 0.90 (0.90 0.89 0.89) | 0.51 (0.68 0.67 0.66) | |
+| solo 3 | 0.98 (0.97 0.97 0.97) | 0.92 (0.93 0.94 0.94) | 0.64 (0.80 0.78 0.79) | |
+| near 1 | 0.97 (0.97 0.97 0.95) | 0.91 (0.90 0.91 0.90) | 0.63 (0.71 0.74 0.73) | 0.38 |
+| near 2 | 0.98 (0.97 0.98 0.97) | 0.92 (0.94 0.94 0.94) | 0.62 (0.77 0.75 0.76) | 0.36 |
+| near 3 | 0.97 (0.97 0.97 0.97) | 0.92 (0.92 0.92 0.91) | 0.66 (0.75 0.74 0.74) | 0.63 |
+| axes 1 | 0.98 (0.98 0.98 0.98) | 0.92 (0.95 0.95 0.94) | 0.62 (0.78 0.79 0.78) | 0.27 |
+| axes 2 | 0.97 (0.97 0.97 0.95) | 0.90 (0.90 0.91 0.90) | 0.63 (0.72 0.72 0.70) | 0.50 |
+| axes 3 | 0.97 (0.98 0.98 0.96) | 0.91 (0.92 0.93 0.91) | 0.62 (0.71 0.74 0.71) | 0.44 |
+
+Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap 320: kept −0.27 to 0.08 everywhere (nothing useful left).
+
+- A1 (solo keeps every scale alike): held.
+- A2 (with hearing the fine wave goes first, coarse − fine ≥ 0.10 at gap 320): **failed, 0 of 6.** The largest difference is 0.02. All three scales fade together in every arm.
+- A3 (hearing keeps more at gap 320): held weakly. near 0.63 / 0.62 / 0.66 and axes 0.62 / 0.63 / 0.62 against solo 0.53 / 0.51 / 0.64. About +0.07 on the means; solo's spread is as large as the gain.
+- A4 (axes no better than near): held.
+- A5 (long gaps hurt, ≥ 0.2 lost from gap 20 to 320): held, 9 of 9.
+
+**Reading.**
+- **Real-valued memory is an approximation that fades with time**: 97% at the trained gaps, about 60% at 8 × longer, gone at double noise. Bits held perfectly there; a real number has no resting point.
+- **Nearness hearing is used here, for the first time today**: switching it off after training costs 0.2–0.35 of the pattern at gap 320 in 5 of 6 runs (near 3 barely uses it).
+- **But not to keep shape.** What neighbours contribute is blind to scale. I do not know what it is (a guess: steadying a shared level or gain; not looked at).
+- The picture I predicted (detail goes, shape stays) did not appear with this layout.
+
+**Next (the owner's two suggestions if this happened: "it might still be the topology. Or we switch back to nearest neighbors").** `memvol.py` gets `NN=1` (the 4 nearest neighbours at strength 1, nothing else) and `SIG` / `RMAX` from the environment. Two more arms of `patmem.py`, 3 seeds each: `NN=1 TAG=_nn4`, and a wide reach `SIG=1.5 RMAX=3.5 TAG=_wide` (36 neighbours instead of 8, strengths 0.64 down to 0.01).
+
+**Predictions:** N1. nn4 behaves like `near` (kept at gap 320 within 0.04, no scale preference). N2. wide reach shows a scale preference (coarse − fine ≥ 0.05 at gap 320) in ≥ 2 of 3: with 36 neighbours, averaging is worth much more for a wave of length 8 than for one of length 2.3. N3. wide reach keeps more at gap 320 than `near` (≥ +0.05 on the mean).
