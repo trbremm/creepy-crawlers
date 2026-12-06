@@ -5476,3 +5476,17 @@ Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − no
 - V2. 32 × 32 at K 96: ≥ 98% of cells right in ≥ 2 of 3 seeds, but exact mazes still below the hand rule's 90% in 3 of 3.
 - V3. Nothing is lost on 8 × 8 (still 100% exact at K 48 in 3 of 3).
 If far routes still fade, the owner's coarse chamber (a small sheet above the fine one) is the next thing to school.
+
+## 2026-12-06 07:19 — Owner: "The scale dial could be useful here? Pushing towards extrapolation" → scale dial on the route rule
+
+Earlier owner ideas this picks up (LOG 2026-12-05, noted for later): (c) scale along a function direction as a dial; (d) extrapolation by change of units (shrink into the practised range, then stretch).
+
+**Two ways to use it on the route rule (which is exact where practised and loses its resting point on bigger sheets):**
+1. **Dial in weight space (built now, `walk/route_dial.py`).** Parent = `route_<s>` (8 × 8). Child = the parent practised 500 more steps on 12 × 12 sheets. The step parent → child is taken as the scale direction; weights = parent + s × step, s = 0 (parent), 1 (child), 1.5, 2, 3, 4 (pushed on towards sizes never practised). Controls: `same` = 500 more steps on 8 × 8, dialled the same way (more practice without a change of scale); `random` = a random direction of the same length. Tests as in the route school.
+2. **Change of units (not built yet):** pool the big sheet 4 × 4 into a small sheet inside the practised range, let the same frozen rule solve it there, and hand the answer down as sub-goals to the fine sheet. This is the owner's chamber idea and the scale dial as one thing: the same rule at every scale. Risk: pooling a maze breaks its topology (a pooled cell may not be connected inside). To build after the dial result.
+
+**Predictions (dial, 3 seeds):**
+- S1. The child (s = 1) is better than the parent beyond its practice: on 16 × 16 at K 96, more mazes exact than the parent in ≥ 2 of 3 seeds.
+- S2. Pushing on helps a little, then breaks: on 32 × 32 at K 96, cells right at s = 2 ≥ at s = 1 in ≥ 2 of 3 seeds; s = 4 is worse than s = 1 in 3 of 3.
+- S3. It is about scale, not practice: the `same` direction at s = 2 does not raise 32 × 32 cells right above the parent by more than 1 point in ≥ 2 of 3 seeds; `random` does nothing or harm.
+- S4. No dial setting reaches the hand rule's 90% of 32 × 32 mazes exact.
