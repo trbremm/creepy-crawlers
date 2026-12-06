@@ -6446,3 +6446,15 @@ For comparison at gap 320 (22:16): hears nobody 0.53 / 0.51 / 0.64; nearness (4 
 - F3. With time the coarse wave lasts longest: at gap 320 coarse − middle ≥ 0.1 in ≥ 4 of 6 runs with 24 neurons.
 - F4. 96 neurons with axes keep ≥ 0.9 at gap 20 (like `patmem`), all scales alike.
 - F5. Hearing matters more with 24 neurons than it did with 96: switching it off costs ≥ 0.1 kept at gap 20 in ≥ 4 of 6.
+
+## 2026-12-06 23:08 — Life volume with every link decided by position (depth too): built; predictions
+
+- **New file `ca/proxdepth.py`.** The layered volume of `spatial.py` (16 × 16 board × 16 layers, each neuron linked to the 26 around it and itself, 5 settles) with no weight on any link. A link's strength = how strongly the sending neuron speaks × how much the receiving neuron listens at that distance (0, 1, 1.41, 1.73). Left / right / up / down / above / below are not told apart. What is learned belongs to neurons: per depth layer one speaking strength, four listening strengths, a bias, an input weight, a read-out weight (8 numbers per layer, 129 in all; `spatial.py` has 481). The board plane still shares one rule; layers differ, as before.
+- Smoke (600 of 2,500 steps, soup, 1 seed, not a result): 13.0% wrong on active cells, rule table forming (alive with 2 or 3 neighbours → 0.98, 0.92; dead with 3 → 0.32).
+- **Queued:** parents still / osc / ship / mixed / soup, seeds 10 r + 0..4 for r = 0, 1, 2 (as `sparith.py`), 2,500 steps; then `python proxdepth.py analyse`: parent scores, per-layer ablation profiles, k-means (k = 4) clusters along depth and their contiguity against random order, deleting each cluster of the mixed volume, and how alike neighbouring layers are; the same analysis on the wired parents `runs/sp_*.pt` side by side. Selective = target family rises ≥ 2 points and ≥ 2 × the largest other rise.
+
+**Predictions (low confidence; this volume has a quarter of the numbers):**
+- P1. The soup parent learns Life less exactly than the wired one (which reached 0.00%): ≤ 5% wrong on active cells in ≥ 2 of 3, not exact.
+- P2. Clusters along depth are more contiguous than in the wired volume: fewer runs than random order with p < 0.05 in ≥ 2 of 3 (wired: 8, 7, 10 runs against about 12 for random).
+- P3. Neighbouring layers do more similar things than distant ones (profile gap adjacent < other) in 3 of 3; in the wired volumes in fewer.
+- P4. At least one selective cluster in at least 1 of 3 mixed volumes (wired: 0 of 12).
