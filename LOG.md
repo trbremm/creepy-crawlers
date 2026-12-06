@@ -5185,3 +5185,34 @@ two − map_fast (both far): −23.2 ± 2.7, −14.4 ± 3.0, −22.0 ± 2.7.
 - G2. The best forgetting speed rises as the world gets faster: best f at MOVE 75 ≥ at 150 ≥ at 300, at least one step strict.
 - G3. At MOVE 300 the best f is ≤ 2%.
 - G4. At every MOVE the curve has a clear worst end at slow forgetting (0.5% loses ≥ 10 food to the best).
+
+## 2026-12-06 05:10 — Forgetting dial (60 worlds per cell, 1 rule seed): the best speed does NOT follow the world's speed
+
+**Run:** `MOVE=<75|150|300> NORM=1 FAR=1 FORGET=<f> ONLY=map_fast_1 python placemem.py` (rule `mb_rule_rev_1` with its forgetting overridden), plus none and oracle per MOVE. Results `walk/results/placemem_dial_m<MOVE>_f<f>.json`, `..._base.json`; logs `results/logs/placemem_dial_m<MOVE>.log`.
+
+Food per day (± SEM about 1–3):
+
+| forgetting per encounter | a patch moves every 75 s | 150 s | 300 s |
+|---|---|---|---|
+| 0.5% | 40.9 | 53.5 | 68.6 |
+| 1% | 41.1 | 54.1 | 66.5 |
+| 2% | 44.4 | 56.2 | 73.2 |
+| 4% | 49.4 | 66.1 | 71.7 |
+| 8% | 60.9 | 73.2 | 79.6 |
+| **13%** (the rule's own) | **68.1** | **77.0** | **81.9** |
+| 25% | 53.0 | 56.8 | 62.0 |
+| none / oracle | 50.9 / 201.5 | 53.4 / 199.8 | 50.9 / 196.8 |
+
+Best (13%) minus each, paired: MOVE 75: +27.3 ± 3.6 (0.5%), +7.3 ± 2.0 (8%), +15.1 ± 1.5 (25%); MOVE 150: +23.5 ± 3.5, +3.8 ± 1.6, +20.2 ± 2.1; MOVE 300: +13.3 ± 2.7, +2.2 ± 1.2, +19.9 ± 2.1. Share of day at left spots at 0.5%: 47 / 33 / 18%; at 13%: 11.8 / 5.2 / 1.3%.
+
+- G1 (best inside 2–8% at MOVE 150, beating 13% by ≥ 3): **failed**; 13% is best.
+- G2 (best speed rises as the world gets faster): **failed**; 13% is best at all three speeds.
+- G3 (best ≤ 2% at MOVE 300): **failed.**
+- G4 (slow end loses ≥ 10): held (27, 23.5, 13.3).
+- **What does follow the world:** the *cost* of forgetting too slowly: −27 at MOVE 75, −23.5 at 150, −13.3 at 300; and 8% against 13%: −7.3, −3.8, −2.2 (the last inside 2 SEM). In the fast world a slow map is worse than no memory (41 against 51).
+- **25% is bad at every speed** (53–62, near no memory): the memory is gone before it can be used.
+- **Reading (mine, untested):** the best speed here is set by something faster than the patch moves: an emptied patch refills in 25 s, and a 13% memory halves in about 10 s (5 encounters), so the bug is released from a just-eaten patch at about the pace it refills. A REGROW sweep would test this.
+- **Caveats:** one rule seed. The dial is confounded: this rule's lesson size was trained together with its 13% forgetting, so other speeds are run with a rule tuned for 13%; the grid is coarse between 8% and 25%.
+- The earlier line "what mattered was the forgetting speed fitting the world's speed" (03:25 entry) is not supported in this form: the speed mattered, but it did not track the slow change.
+
+**Next:** REGROW sweep (10, 25, 60 s) × forgetting (4, 8, 13, 18%) to test the reading; then the transmitter runs when they finish.
