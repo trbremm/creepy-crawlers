@@ -6240,3 +6240,16 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 - V3. `jitter` repairs less than `two`: the layout changes every batch, so the rule cannot rely on any fixed pattern of nearness.
 - V4. None reaches the labelled-sides result (97% in its best run).
 - V5. Hold, resist, overwrite stay ≥ 99% at gap 20 in 9 of 9.
+
+## 2026-12-06 21:16 — Owner: projections on the volume's own axes; predictions
+
+- Owner: "Not only nearnes, let's use dot product of the positions too"; then "So, projection along the volume axis"; "I. E, their eigen vectors are the axis".
+- **Code change, `walk/memvol.py` (`DOT=1`).** The volume's axes are the eigenvectors of the spread of its neurons' positions (longest first). Besides the nearness sum, a neuron hears three more sums, one per axis: each neighbour weighted by nearness × how far along that axis it lies from the listener (so a neighbour on one side counts plus, on the other side minus). Which end of an axis is plus is drawn at random for every training batch, so the rule gets no fixed compass. `WRAP=0`: the volume has edges (a wrapped volume has no shape, so no axes). `NX`, `NY`: lattice 8 × 5, so the two in-plane axes are distinct (in a square they are not). 2,121 numbers.
+- A first literal version (weight = nearness × p_i·p_j from the middle) was written and dropped before any run when the owner clarified.
+- **Queued behind the 15 runs still training:** `DOT=1 WRAP=0 NX=8 NY=5 TAG=_ax` and the control `DOT=0 WRAP=0 NX=8 NY=5 TAG=_edge` (nearness only, same edged volume), geometries square / two / jitter, 3 seeds each: 18 runs.
+
+**Predictions:**
+- E1. With the axis sums, silenced neurons come back ≥ 90% (25% damage, gap 20) in ≥ 2 of 3 runs in at least two of the three geometries; nearness only stays ≤ 85% everywhere.
+- E2. It works in the jittered volume too (new layout every batch, unseen layout at test): the projections mean the same thing in any layout. That would be the gain over labelled sides, which need a lattice.
+- E3. The trap stays: runs sit at the latch-only score for ≥ 1,000 steps, and at least 1 of 9 never leaves.
+- E4. The flat square gains nothing from the third axis (its sum is zero there); the two-lattice volume uses it.
