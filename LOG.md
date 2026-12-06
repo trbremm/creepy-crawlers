@@ -5490,3 +5490,17 @@ Earlier owner ideas this picks up (LOG 2026-12-05, noted for later): (c) scale a
 - S2. Pushing on helps a little, then breaks: on 32 × 32 at K 96, cells right at s = 2 ≥ at s = 1 in ≥ 2 of 3 seeds; s = 4 is worse than s = 1 in 3 of 3.
 - S3. It is about scale, not practice: the `same` direction at s = 2 does not raise 32 × 32 cells right above the parent by more than 1 point in ≥ 2 of 3 seeds; `random` does nothing or harm.
 - S4. No dial setting reaches the hand rule's 90% of 32 × 32 mazes exact.
+
+## 2026-12-06 07:29 — Owner: "The sheet might need a bit of volume if that happens" → route school with depth (`walk/routevol.py`)
+
+**Built.** The route sheet as a small volume: the fine sheet (N × N) at the bottom, above it smaller layers, each cell covering 2 × 2 cells of the layer below (N, N/2, N/4: the owner's chambers with fewer neurons, stacked). Wiring is local in all three directions: linked neighbours in the same layer, the one cell above, the four cells below (pooled by max and mean). **One rule for every cell of every layer**; a cell is not told which layer it is in. A coarse cell is linked sideways if any link crosses between the cells it and its neighbour cover (checked against a direct count: 0 mismatches). Goal shown and directions read at the bottom layer only. 3001 weights (flat sheet: 1673). Trained like route school v2's sizes (8 and 12) but with the v1 settle counts (16, 24, scaled with the side), 3 layers. Tests: as before, plus K = 24 for every size, plus a test with 5 layers (never practised) where the sheet allows.
+This is "change of units" inside one network: the same rule at every scale, and the scale direction is the depth axis.
+
+**Run:** `SEED=1,2,3 python routevol.py` → `results/routevol_<s>.json` (GPU shared with route v2 and the dial, so slow).
+
+**Predictions:**
+- W1. Nothing lost where practised: 8 × 8 at K 48, 100% of mazes exact in ≥ 2 of 3 seeds.
+- W2. The point of depth: with only 24 rounds on 32 × 32 the volume gets at least 5 points more cells right than the hand rule given 24 rounds (which cannot reach beyond 24 links), in ≥ 2 of 3 seeds.
+- W3. Depth alone does not give a resting point: on 16 × 16, exact mazes still fall by more than 5 points from K 48 to K 96 in ≥ 2 of 3 seeds (same settle counts as flat v1).
+- W4. Two extra layers never practised (5 instead of 3) hurt: cells right on 32 × 32 fall by more than 2 points in ≥ 2 of 3 seeds.
+- W5. The volume does not reach the hand rule's 90% of 32 × 32 mazes exact at K 96 in any seed (pooling a maze loses its inner walls).
