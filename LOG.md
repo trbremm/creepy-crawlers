@@ -5548,3 +5548,30 @@ Paired: hc − hcinv +5.2 ± 1.8; hc − sheet +2.0 ± 1.8; hc − sheet_nocur �
 - On sheets 4 × the practised side, with settling far outside what was practised, the walker with the trace gets there in 98–100% of starts, walking 1.0–1.45 × the shortest route on average. Trace strength 1 or 3 makes no real difference.
 - So a rough sense of direction (a small learned rule, wrong in up to 9% of cells) plus "don't go straight back where you just were" is enough. This is the same fast trace idea that failed to pay as "empty for now" for food; here, on places just walked, it pays a lot.
 - The trace is hand-written (two numbers): it joins the list of things to school. No predictions were written for this probe (it was a re-scoring of finished runs).
+
+## 2026-12-06 08:10 — Scale dial on the route rule (3 seeds): the scale direction is real; pushing past it is not reliable
+
+**Run:** `SEED=1,2,3 python route_dial.py` → `walk/results/route_dial_<s>.json`, logs `results/logs/route_dial_<s>.log`. Parent = `route_<s>` (8 × 8); scale step = parent → 500 more steps on 12 × 12; `same` = 500 more steps on 8 × 8; `random` = same length as the scale step. Step lengths: scale 2.25 / 2.12 / 1.78, same 1.60 / 1.46 / 1.29 (parent's weights: 15.6–16.8); cosine between the scale and same steps 0.83 / 0.82 / 0.87.
+
+32 × 32 at K 96, cells right / gets there (%), seeds 1 | 2 | 3:
+
+| dial s | scale direction | same direction (more 8 × 8 practice) |
+|---|---|---|
+| 0 (parent) | 98.9 / 98 | 94.7 / 60 | 91.7 / 71 | |
+| 0.5 | 99.2 / 99 | 95.4 / 66 | 94.0 / 69 | 96.6 / 73 | 93.9 / 59 | 87.5 / 70 |
+| 1 (the practised child) | 99.3 / 99 | 98.5 / 97 | 96.8 / 76 | 95.4 / 63 | 93.3 / 61 | 82.7 / 57 |
+| 1.5 | 99.3 / 99 | 98.4 / 91 | 98.4 / 94 | 94.7 / 57 | 93.2 / 64 | 80.4 / 38 |
+| 2 | 98.8 / 94 | 88.7 / 77 | 98.8 / 94 | 94.2 / 54 | 93.5 / 65 | 79.7 / 24 |
+| 3 | 54.2 / 18 | 60.2 / 27 | 97.0 / 91 | 92.8 / 46 | 93.4 / 39 | 82.2 / 16 |
+| 4 | 51.2 / 2 | 54.7 / 17 | 95.6 / 90 | 89.0 / 32 | 75.7 / 20 | 77.6 / 13 |
+
+Random direction at s = 1: 79.0 / 34 | 91.0 / 36 | 67.6 / 30 (harm). 8 × 8 stays 100% exact along the scale direction up to s = 2 (seed 2: 92% at s = 2).
+
+- S1 (the child is better beyond its practice; 16 × 16 at K 96 exact): **held 3 of 3** (82 → 99%, 52 → 74%, 12 → 46%). 500 steps on 12 × 12 fix much of the resting point at 16 × 16 and help at 32 × 32 (gets there 98 → 99, 60 → 97, 71 → 76%).
+- S2 (pushing to s = 2 helps on 32 × 32 in ≥ 2 of 3): **failed**: better in seed 3 only (96.8 → 98.8 cells right, gets there 76 → 94%); worse in seeds 1 and 2. s = 4 worse than s = 1 in 3 of 3: held. Seed 3 tolerates the push up to s = 3–4; seeds 1 and 2 break at s = 3.
+- S3 (about scale, not practice): **held, strongly.** More practice on 8 × 8 makes big sheets *worse* at every dial setting in all 3 seeds (gets there 98 → 63, 60 → 61, 71 → 57% at s = 1): the rule specialises to its practised size. Random harms.
+- S4 (no setting reaches the hand rule's 90% exact on 32 × 32): held (best 67%).
+- **Reading:** there is a direction in weight space that means "bigger sheet": a short walk along it (to 1–1.5) helps sizes never practised in all 3 seeds, and the same-length walk in the "more practice" direction hurts. As an extrapolating dial it is unreliable beyond 1.5 (1 of 3 seeds).
+- The scale and same steps are 0.82–0.87 alike, so most of the scale step is "more practice" (which hurts). What is left when that is taken out may be the cleaner dial.
+
+**Follow-up launched:** `PURE=1 python route_dial.py` → `route_dial_<s>_pure.json`: dial along (scale step − same step). Predictions: P1 the pure direction at s = 1 is at least as good as the scale step at s = 1 on 32 × 32 gets-there in ≥ 2 of 3 seeds; P2 it tolerates a longer push: at s = 3, 32 × 32 cells right stays within 2 points of its best setting in ≥ 2 of 3 seeds (the scale direction did so in 1 of 3).
