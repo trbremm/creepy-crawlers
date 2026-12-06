@@ -5592,3 +5592,41 @@ Random direction at s = 1: 79.0 / 34 | 91.0 / 36 | 67.6 / 30 (harm). 8 × 8 stay
 - V2 (32 × 32 ≥ 98% of cells right in ≥ 2 of 3): **failed** (94.3 / 93.4 / 91.7); exact below the hand rule: held.
 - V3 (8 × 8 still 100% exact at K 48 in 3 of 3): 100 / 100 / 99, held in 2.
 - Organic reading (the owner's yardstick): the plain walker now gets there in 80–84% of starts on sheets 4 × the practised side whatever the settling, in all 3 seeds (v1: 30–98%, depending on seed and rounds). Slightly less sharp where practised (16 × 16: 98.6 against 99.2% of cells), much steadier beyond. With the "been here" trace v1 already reached 98–100%; v2 with the trace not yet run.
+
+## 2026-12-06 08:21 — Super bug step 1 complete (21 runs): four transmitters replace the hand switch; they do not clearly beat a fixed three-unit set
+
+**Runs:** `KIND=<arm> SEED=1,2,3 python superbug.py` (copy the hand switch, then ES 40 generations; 1.6–2.2 h each, all 21 finished, no timeouts or tracebacks) → `walk/results/superbug_<arm>_<seed>.json`. Test: 60 worlds 300000.., the same for every bug. References on those worlds: hand switch 7.9 (food 4.3, cache 0.63, mate 0.82, cold 10 s, caught 13%); fixed seek + flee + avoid 11.1 (food 12.2, cache 0.18, mate 0.22, cold 16 s, caught 12%).
+
+| arm (numbers) | score, seeds 1 / 2 / 3 | copy-only | minus hand switch (paired) | minus seek+flee+avoid (paired) | caught |
+|---|---|---|---|---|---|
+| k0, fixed gains (6) | 4.6 / 6.7 / 3.8 | 3.9 / 2.8 / 4.3 | −3.3 ± 0.8, −1.2 ± 1.1, −4.1 ± 0.8 | −6.5, −4.5, −7.4 | 30–40% |
+| k1 (20) | 5.6 / 9.0 / 4.6 | 5.4 / 5.2 / 5.0 | −2.2 ± 1.0, +1.2 ± 1.1, −3.3 ± 0.8 | −5.5, −2.1, −6.5 | 22–45% |
+| k2 (34) | 11.1 / 7.2 / 5.3 | 6.8 / 5.1 / 3.8 | +3.2 ± 1.1, −0.7 ± 1.1, −2.6 ± 1.0 | −0.1, −4.0, −5.9 | 17–45% |
+| **k4 (62)** | **12.2 / 14.6 / 10.7** | 8.8 / 8.3 / 9.1 | **+4.3 ± 1.1, +6.7 ± 1.3, +2.8 ± 0.9** | +1.1 ± 1.2, +3.4 ± 1.2, −0.5 ± 1.0 | 8–10% |
+| direct, no transmitters (42) | 11.3 / 9.3 / 7.9 | 9.2 / 7.8 / 7.6 | +3.4 ± 1.2, +1.4 ± 1.1, +0.1 ± 0.9 | +0.2, −1.8, −3.2 | 13–17% |
+| fv, one flavoured substance (31) | 5.5 / 9.7 / 10.8 | 6.8 / 7.3 / 6.1 | −2.4 ± 0.8, +1.8 ± 1.3, +2.9 ± 1.0 | −5.7, −1.4, −0.4 | 17–40% |
+| ft, tuning (31) | 8.8 / 8.5 / 6.8 | 3.9 / 5.4 / 4.0 | +0.9 ± 1.2, +0.6 ± 1.1, −1.1 ± 0.8 | −2.3, −2.6, −4.3 | 18–42% |
+
+k4's scores are made of: food 5.2 / 10.3 / 6.4, cache 0.8 / 1.1 / 0.9, mate 1.6 / 0.3 / 0.8, cold 14–16 s.
+
+**Predictions (step 1):**
+- S1 (copy-only k2, k4, direct within 2 of the hand switch; k0 worst after training): k4 and direct yes (8.7, 8.2 against 7.9), k2 no (5.2); k0 is the worst arm (mean 5.0). Partly held.
+- S2 (k4 beats the hand switch in ≥ 2 of 3): **held, 3 of 3**, each beyond 2 SEM.
+- S3 (k1 < k2 ≤ k4, k2 gets half of the gain): order held (6.4 < 7.9 < 12.5); **k2 gets only a quarter** of the k1 → k4 gain. Failed in its second half: four transmitters are much better than two.
+- S4 (k4 ≥ direct "because transmitters have memory"): k4 is ahead (12.5 against 9.5 mean; 3 of 3 seeds higher), but **my reason was wrong**: the learned time constants are 0.02–0.035 s in 11 of 12 transmitters, i.e. no memory at all. Whatever the bottleneck gives, it is not memory.
+- S5 (readable transmitters): in every k4 bug one transmitter follows a single drive with |r| > 0.7 (antenna 0.78 and ear 0.74; antenna 0.89; cold −0.84): held. It is mostly the antenna (obstacle touch), not my guessed predator alarm (0.58–0.70). Time constants spread ≥ 5×: only seed 1 (0.02–0.2 s). Failed in 2 of 3.
+- S6 (my doubt: ES improves copy-only by > 1 point in at most half of the 12 k1/k2/k4/direct runs): **failed, pleasantly**: 9 of 12.
+
+**Predictions (step 1b, flavours from moire-cells):**
+- V1 (copy-only within 2 of k2's 5.2): held (fv 6.7, ft 4.4).
+- V2 (fv ≈ k2 after ES, within 1.5): held (8.7 against 7.9), both with a large spread over seeds.
+- V3 (ft ≥ fv, ft within 1.5 of direct): failed (8.0 against 8.7; direct 9.5).
+- V4 (each unit's preferred flavour nearest its own drive, ≥ 4 of 5 pairs in ≥ 2 of 3 seeds): **failed: 1, 0, 1 of 5.** The flavours are not readable that way.
+- Flavour arms: no gain over plain transmitters with similar numbers of weights. Not pursued further for now.
+
+**Against the reviewer's bar (REVIEW 05:35, item 4):** k4 minus the fixed seek + flee + avoid set: +1.1 ± 1.2, +3.4 ± 1.2, −0.5 ± 1.0: clearly ahead in 1 of 3 seeds, level in 2. No other arm is ahead of it. And as the reviewer said, the score does not charge for cold: k4 is colder than the hand switch (14–16 s against 10 s).
+
+**Verdict.**
+- The hand-written switch can be replaced by the four-transmitter bug (62 learned numbers): better score in 3 of 3 seeds, caught less (8–10% against 13%).
+- "Integration pays" is not shown: a fixed set of three units with no choosing does as well in 2 of 3 seeds. Until the world charges for cold (and rewards using warm / trail / listen), integration has little to show. Cheapest next step, as the reviewer suggests: a cold penalty in the score, then retrain k4 and compare against the fixed set again.
+- Catalog not yet updated with these (owed).

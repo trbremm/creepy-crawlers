@@ -1,0 +1,13 @@
+copying the hand switch: step 0  loss 0.814
+copying the hand switch: step 500  loss 0.275
+copying the hand switch: step 1000  loss 0.327
+{"kind": "fv", "seed": 1, "gens": 40, "pop": 32, "K": 3, "secs": 30.0, "nparams": 31, "refract": 20.0, "copy_loss": 0.26398196816444397, "score": "alive", "recorded_days": 24}
+gen    0  score   5.25  food  3.0 mate 0.31 caught  12%    332s
+gen   10  score   4.19  food  2.6 mate 0.00 caught   6%   2276s
+gen   20  score   5.94  food  2.8 mate 0.25 caught   6%   3950s
+gen   30  score   4.94  food  2.5 mate 0.19 caught   0%   5580s
+gen   40  score   5.25  food  2.4 mate 0.12 caught   6%   7175s
+--- superbug_fv_1 (31 numbers) bug              score    5.5 +-0.7  food  4.8 cache 0.42 mate 0.35 cold 15.0s caught  22% touching  2%
+--- superbug_fv_1 (31 numbers) bug_copy_only    score    6.8 +-0.8  food  4.8 cache 0.52 mate 0.35 cold 16.8s caught   3% touching  3%
+--- superbug_fv_1 (31 numbers) hand_switch      score    7.9 +-0.7  food  4.3 cache 0.63 mate 0.82 cold 10.2s caught  13% touching  3%
+--- superbug_fv_1 (31 numbers) seek_flee_avoid  score   11.1 +-0.8  food 12.2 cache 0.18 mate 0.22 cold 15.7s caught  12% touching  3%
