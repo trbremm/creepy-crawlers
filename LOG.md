@@ -6283,8 +6283,9 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 
 **So far, repair after damage (runs that repaired / runs):** labelled sides 2 / 3; direction-blind (max + mean) 0 / 3; unequal fixed strengths, one sum 0 / 6; nearness only in a volume 0 / 9; no neighbours 0 / 3. Only hearing each side separately has worked. Whether sums along the volume's own axes do is the queued test.
 
-## 2026-12-06 21:55 — Owner does not like the damaged-neuron lesson
+## 2026-12-06 21:50 — Owner does not like the damaged-neuron lesson
 
-- Owner: "I don't like the damaged neuron scdba3" (read as "scenario").
+- Owner: "I don't like the damaged neuron scdba3", then "Scenario", then: "We are not trying to create error correction in the encoding".
+- My mistake in framing: silencing neurons and asking the tissue to restore them is a lesson in redundancy (an error-correcting code), not in working memory. (Stamp corrected: first written as 21:55, the clock said 21:50.)
 - No further lessons will be built on silencing neurons. The 18 queued axis runs (`_ax`, `_edge`) use that lesson and are left to finish, since they are the only test of the eigen-axis hearing so far; their result will be read as a test of the axes, not as a memory result.
 - Alternatives put to the owner in the chat (nothing run): patterns too large for one neuron, several items stacked along depth, smooth patterns held by a population.
