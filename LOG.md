@@ -6372,3 +6372,11 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 
 - Owner: "I hope we can later explore how these neighborhoods operate, they might form bands, or we can average the farther ones, lots to explore at the foundational level".
 - Kept as the line of work after the current checks: how a neuron's surroundings are used as a function of distance. Ideas named by the owner: neighbours grouped in bands by distance (each band its own sum), and farther neighbours heard only as an average. Questions that follow: does the rule use near and far bands for different things (detail from near, shape from far); what reach is enough; do bands of use appear by themselves when the falloff is learned.
+
+## 2026-12-06 22:49 — Volume viewer (owner: "have the volumes rendered for me to see")
+
+- Owner: "I should have followed my early instinct to have the volumes rendered for me to see. But then I got excited with the very positive results".
+- **New: `docs/volume/index.html`** (will be at https://trbremm.github.io/creepy-crawlers/volume/) and `walk/volview_export.py`. The page draws a trained volume: every neuron as a dot at its place, every link as a line whose weight is its strength, turnable by dragging. A slider steps through one recorded memory episode (store, gap, a pattern to ignore, recall). Colour can show: what the neuron would answer if asked now, the error of that answer, what it is shown, each of its activity numbers, how loud its neighbours are. Two small flat maps show the pattern to remember and the current answer.
+- Recorded volumes (one seed each): `patmem` near / solo / axes seed 1 (96 neurons, real-valued pattern, gap 70) and `memvol` two-lattice seed 1 (72 neurons in two layers, on / off pattern). Export: `ARM=<arm> python volview_export.py pat <arm> 1`, `python volview_export.py bits two 1`.
+- **Checked:** the page's script run in node on the real recorded data with a stand-in canvas: all 4 volumes, every colour choice, first / middle / last step, dragging and play, no errors; every neuron drawn. **Not checked: how it looks.** The browser extension was not connected, so I have not seen the picture.
+- From now on a recording for this viewer goes with every new volume experiment.
