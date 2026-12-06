@@ -5896,3 +5896,30 @@ What it could give that separate chambers cannot: a door seen once fills only th
 - A1. Depth carries the reach: with the between-layer messages silenced, the volume's cells right at K 10 (16 × 16) and K 20 (32 × 32) fall to the flat sheet's level or below (within 1.5 points above it at most) in ≥ 2 of 3 seeds each.
 - A2. The volume's lead over the flat sheet holds on fresh mazes: ≥ 3 points of cells right at K 10 and at K 20, in ≥ 2 of 3 seeds each.
 - A3. With the trace on, the practical gap closes: at K 24 on 32 × 32 the volume, the flat sheet and the hand rule all get there in ≥ 90% of starts, within 5 points of each other; what remains is how roundabout the walk is (the volume's stretch is the lowest in ≥ 2 of 3 seeds).
+
+## 2026-12-06 11:20 — REVIEW items 1 and 2 done: depth does carry the reach; with the trace on, the practical gap is small
+
+**Run:** `python route_depth_check.py` → `walk/results/route_depth_check.json`. Fresh test mazes (seed 2024; 60 of 16 × 16, 30 of 32 × 32), rules `routevol_<s>_short` and `route_<s>_short`, seeds 1 / 2 / 3. "cut" = the same trained volume with the messages between its layers silenced.
+
+Cells right (plain read-out):
+
+| test | volume | volume, cut | flat | hand |
+|---|---|---|---|---|
+| 16 × 16, K 10 | 90.3 / 94.3 / 90.9 | 82.6 / 84.2 / 82.6 | 86.3 / 86.5 / 84.1 | 82.4 |
+| 16 × 16, K 24 | 98.2 / 98.4 / 98.2 | 97.2 / 97.6 / 88.7 | 97.3 / 97.6 / 97.6 | 97.4 |
+| 32 × 32, K 20 | 87.9 / 89.2 / 89.5 | 80.9 / 82.2 / 77.1 | 82.1 / 83.8 / 81.8 | 78.1 |
+| 32 × 32, K 24 | 89.6 / 91.0 / 91.4 | 85.3 / 86.4 / 76.1 | 85.3 / 86.7 / 85.9 | 82.9 |
+
+Walker gets there, plain → with the "been here" trace (stretch with trace):
+
+| test | volume | flat | hand |
+|---|---|---|---|
+| 16 × 16, K 10 | 75 → 93 (1.21), 87 → 98 (1.13), 75 → 93 (1.20) | 66 → 96 (1.49), 66 → 94 (1.42), 65 → 94 (1.50) | 67 → 97 (1.52) |
+| 32 × 32, K 20 | 61 → 92 (1.58), 67 → 99 (1.26), 66 → 96 (1.40) | 57 → 88 (1.67), 58 → 88 (1.51), 56 → 83 (1.59) | 55 → 90 (1.59) |
+| 32 × 32, K 24 | 67 → 96 (1.44), 72 → 100 (1.20), 72 → 96 (1.21) | 64 → 92 (1.51), 65 → 92 (1.44), 65 → 88 (1.40) | 64 → 94 (1.39) |
+
+- A1 (depth carries the reach): **held, 3 of 3 at both sizes.** Silencing the between-layer messages takes the volume to the flat sheet's level or below (16 × 16, K 10: 82.6 / 84.2 / 82.6 against flat 86.3 / 86.5 / 84.1). So the gain is depth, not the extra weights.
+- A2 (the lead holds on fresh mazes): **held, 3 of 3**: +4.0, +7.8, +6.8 points at K 10; +5.8, +5.4, +7.7 at K 20. (The K 10 / K 20 cells had been picked after looking; this is the confirmation the reviewer asked for.)
+- A3 (with the trace all three get there ≥ 90% at K 24 on 32 × 32, within 5 points; the volume walks the least roundabout in ≥ 2 of 3): **mostly, not exactly.** Volume 96 / 100 / 96%, hand 94%, flat 92 / 92 / 88% (one flat seed under 90; gaps up to 8 points). Stretch: the volume is lower than the flat sheet in 3 of 3 seeds and lower than the hand rule in 2 of 3.
+- **The reviewer's objection stands and is now measured here too:** with the trace, the hand rule given few rounds already gets there in 90–97%. The learned rules' advantage at few rounds is real in cells right (+5 to +12 points for the volume) but small in arrivals once the walker has the trace (0 to +9 points), and shows mainly as a more direct walk at the smallest round counts (16 × 16, K 10: 1.13–1.21 against 1.52).
+- Wording of the 09:35 entry corrected accordingly: "a bit of volume gives a quicker and somewhat more direct rough sense of direction"; whether the bug arrives is decided mostly by the trace.
