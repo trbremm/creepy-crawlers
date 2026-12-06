@@ -6052,3 +6052,7 @@ Food per minute alive, by kind (before → after): insect 3.7 → 4.5, ant 5.3 �
 **Honest limits:** collisions are hand-written; no brain was retrained, and the practice worlds in the bug's head still bump only the head, so dreams do not learn to keep the tail clear. Legs still pass through things (only bodies collide). Food per arena is down about 12% (1.7 combined standard errors), mostly caterpillars. Judged by eye in two scenes only (`walk/web/shots/collide_before_after_20261206.png`, made with `collide/shots.js`, which switches the new code on 1 s before the picture so the history is shared). Not checked on a phone; headless desktop frame rate was the same (15–16 fps in software rendering, both versions).
 
 **Next (if wanted):** let the tail bend around a stone instead of the whole body turning; or put full-body bumping into the dream worlds so the brains can learn to keep long bodies clear.
+
+## 2026-12-06 14:30 — Collision change approved by the owner: rebuilt, merged, published
+
+- Owner: "Approved". Merged GitHub's main into the branch first (LOG.md conflict only: both sides appended; kept both, in clock order). `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #3, and the "Ink critters toy" artifact republished with the same build.
