@@ -6643,3 +6643,17 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - M1. Loop and torus learn 8 bits (≥ 95% exact) in ≥ 2 of 3 seeds for each arm, and keep ≥ 90% at 128 bits in ≥ 2 of 3 with the axis term (as in plain addition).
 - M2. The open cylinder does worse on sums that need the wrap: at 8 bits, exact on wrap pairs ≥ 20 points below the loop's (mean of 3 seeds), and at 32+ bits near 0 on wrap pairs. Sending the carry back down the whole cylinder is a long-range job, and its length changes with n.
 - M3. Torus vs looping cylinder: within 5 points at 8 bits. At 128 bits the torus is worse, since its bend changes with length (low confidence).
+
+## 2026-12-06 23:58 — Spirals joined end to end (`ribbon/spiral2.py`); predictions
+
+- Owner (23:37): "I wanted the spirals connected end to end". My reading (told to the owner, not yet confirmed): one closed path. Strand A climbs the cylinder turning right-handed, runs on into strand B at the top, and B comes back down turning left-handed to where A started. The loop is the path itself. Joins and contacts happen only by nearness: at the two ends and wherever the strands cross.
+- The pattern (wave.py's three waves) is laid along the path. The first 6 units of path (bottom of A) are shown; the rest is answered. Train on a path of 16 (cylinder height 8), test 32, 64, 128. Per strand: bias, input gains, answer weights. Four numbers per point, distance-only rule as `wave2.py`. Positions fixed by the shape.
+- **Geometry fixed before any run:** radius 1 (the cylinder's own), reach 0.6, bands scaled to the shorter reach. Each point hears about 4–5 others, and the strands touch only near crossings: 56–74 pairs of points meet that are more than 1 apart along the path. My first setting (radius 0.6, reach 1.6) had the strands touching all along their length, a ladder rather than a path, so it was changed.
+- `PITCH`: same (1/4 and 1/4 turns per unit height) or moire (1/4 and 3/8, so the crossing angle drifts; whole turns, so the ends meet). `ENDS`: closed (the path is a ring), or open (B stops 2 units above the bottom). In open/moire the path's end is 0.98 from A, out of reach. In open/same it still touches A at path position 1.9, a crossing near the start.
+- **Run:** 2 pitches × 2 ends × 3 seeds (D = 4, distance only) = 12 runs, queued after the modular-addition runs.
+
+**Predictions:**
+- E1. Closed beats open on the last 4 units of path (right below the shown part when closed): share kept there ≥ 0.2 higher, mean of 3 seeds, at path 16 for both pitches. That is the loop doing its job: the pattern arrives from both sides.
+- E2. Share kept over the whole hidden path at 16: ≤ 0.5 everywhere. The crossings mix in values from far along the path.
+- E3. No extrapolation: ≤ 0.1 kept beyond 26 units along the path at 64 and 128.
+- E4. Moiré vs same pitch: within 0.05 (mean of 3).
