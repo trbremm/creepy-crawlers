@@ -5891,3 +5891,8 @@ What it could give that separate chambers cannot: a door seen once fills only th
 4. One `DRIFT` run in the maze bug (position is given exactly at present). *Queued.*
 5. Transmitters: an equal-size direct arm (62 numbers against k4's 62; `direct` has 42). *Queued (about 2 h × 3 seeds on the CPU).*
 6. Fix the shared random stream in `placemem.py` before any further paired claim from it. *Not needed until that script is used again; noted.*
+
+**Predictions for REVIEW items 1 and 2** (`walk/route_depth_check.py`, fresh test mazes seed 2024, written before running; `routevol.py` got a `cut` switch that silences the messages between layers at test time):
+- A1. Depth carries the reach: with the between-layer messages silenced, the volume's cells right at K 10 (16 × 16) and K 20 (32 × 32) fall to the flat sheet's level or below (within 1.5 points above it at most) in ≥ 2 of 3 seeds each.
+- A2. The volume's lead over the flat sheet holds on fresh mazes: ≥ 3 points of cells right at K 10 and at K 20, in ≥ 2 of 3 seeds each.
+- A3. With the trace on, the practical gap closes: at K 24 on 32 × 32 the volume, the flat sheet and the hand rule all get there in ≥ 90% of starts, within 5 points of each other; what remains is how roundabout the walk is (the volume's stretch is the lowest in ≥ 2 of 3 seeds).

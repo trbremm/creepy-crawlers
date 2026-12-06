@@ -31,7 +31,7 @@ class Volume(nn.Module):
         super().__init__(); c = lambda i, o: nn.Conv2d(i, o, 1); mlp = lambda i, o: nn.Sequential(c(i, HID), nn.Tanh(), c(HID, o))
         s.msg, s.msgu, s.msgd = mlp(CH, CH), mlp(CH, CH), mlp(CH, CH); s.upd, s.gate = mlp(6 * CH + 1, CH), mlp(6 * CH + 1, CH); s.out = mlp(2 * CH, 1)
 
-    def forward(s, L, g, K, noise=0.0, depth=None):
+    def forward(s, L, g, K, noise=0.0, depth=None, cut=False):                                          # cut: silence the messages between layers (test of what depth carries)
         B, _, n, _ = L.shape; D = depth or DEPTH
         while D > 1 and (n % (2 ** (D - 1)) or n // 2 ** (D - 1) < 2): D -= 1
         Ls = [L]
@@ -44,6 +44,7 @@ class Volume(nn.Module):
                 up = F.interpolate(s.msgu(hs[l + 1]), scale_factor=2, mode='nearest') if l + 1 < D else torch.zeros_like(h)                       # from the one cell above
                 if l > 0: md = s.msgd(hs[l - 1]); dn = torch.cat([F.max_pool2d(md, 2), F.avg_pool2d(md, 2)], 1)                                    # from the four cells below
                 else: dn = torch.zeros(B, 2 * CH, n, n, device=L.device)
+                if cut: up, dn = torch.zeros_like(up), torch.zeros_like(dn)
                 x = torch.cat([h, gs[l], ms.max(0).values, ms.sum(0) / Ls[l].sum(1, keepdim=True).clamp(min=1), up, dn], 1)
                 z = torch.sigmoid(s.gate(x)); h = (1 - z) * h + z * torch.tanh(s.upd(x))
                 new.append(h + noise * torch.randn_like(h) if noise else h)
