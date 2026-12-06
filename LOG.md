@@ -5306,9 +5306,9 @@ This is the two-memory idea again (slow "food grows here" + fast "empty now"), n
 - T5. sheet_nocur ≥ sheet in food (the smoke says so; curiosity costs time in a 600 s day).
 - T6. The best bug stays under 40% of the oracle.
 
-## 2026-12-06 07:05 — Plan agreed with the owner: replace the hand-written map by schools; route school built
+## 2026-12-06 06:41 — Plan agreed with the owner: replace the hand-written map by schools; route school built
 
-**Owner (06:5x):** "Let's focus on replacing the handwritten of the map. What schools can we devise, using my general approach for the things that worked so far" → plan below → "Agreed, make the follow up work be as that".
+**Owner (about 06:30):** "Let's focus on replacing the handwritten of the map. What schools can we devise, using my general approach for the things that worked so far" → plan below → "Agreed, make the follow up work be as that".
 
 **Plan (the hand-built sheet of `mazemem.py`, piece by piece):**
 1. **Route school** (`walk/routeschool.py`): replaces the hand spreading rule (activity = max(goal, 0.9 × best linked neighbour)). One shared local rule on every cell, settling; target = true shortest-route sides (breadth-first search), so exact or not, like Life. Uses a learned gate, two settle counts and state noise (long addition) and max + mean pooling (flocks). Train 8 × 8, test 16 × 16 and 32 × 32 unchanged.
