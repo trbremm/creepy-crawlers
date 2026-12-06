@@ -5962,3 +5962,22 @@ Paired against no drift: sheet −2.4 ± 2.3 (1.5), −8.0 ± 1.8 (5); sheet_hc 
 - Merged into the laptop's main. One conflict: both sides had appended to the end of `LOG.md`; kept both entries, in clock order (11:25 theirs, 11:46 mine). Nothing else conflicted.
 - **Note for all sessions:** `main` now has two writers (this laptop and cloud threads through pull requests). I will fetch before every push from now on.
 - Not read yet: the "train small, combine, apply big" results.
+
+## 2026-12-06 12:30 — Critters toy: species drawing pass (cloud thread, PR; drawing only, not published)
+
+**Owner's ask:** "improve the looks of some critter species in the main toy ... look more like their own species. Melding segments with visually fake joints, more organic shapes."
+
+**Changed:** `walk/web/page.html` only (drawing functions `segForms`, `drawBug`, `drawLeg3`, `crawlerProfile`, `drawCrawler`; new `chaikin`, `blurR`, `creaseAt`, `nearIdx`, `speciesEyes`, `stubLeg`, `spiderLeg`, `spiderDetails`). `sim.js`, the rules, the controllers, hips and feet positions used by the physics are untouched. `walk/web/index.html` and `docs/critters/index.html` are NOT rebuilt (they stay equal to the published 1796552091-f2b8); rebuild with `python build.py` (writes `out/index.html`) once the owner likes it.
+
+- All bodies: the spine is rounded off at each joint (Chaikin, 2 passes) so bends flow instead of kinking; legs now leave the body inside the drawn outline.
+- **Insect → ground beetle:** short head sunk into a wide shield (pronotum), oval wing cases reaching forward over the rear of the chest, seam, front rim, three grooves per case, beaded feelers, two compound eyes.
+- **Ant:** slim chest with a hump and saddle, thin stalk with a node, three bands across the rear, a seam across the chest, two compound eyes, slimmer legs.
+- **Centipede:** plates melded a little; the rear rim of each plate drawn over the next (shingles) as the fake joint; a faint midline; clusters of simple eyes; slimmer legs.
+- **Caterpillar:** segments melded into one plump tube (radius smoothed along the spine, fullest mid-body); creases at real joints plus two fainter rings per segment (fake joints), a breathing hole each side, a dashed line down the back, a back pattern from the look (saddles, chevrons, eye-spots or a side stripe); dark head capsule with a pale inverted-Y seam and six small eyes; the legs are drawn as short stubs under the body (pointed true legs, fat prolegs with hooks) that point at the simulated foot and lift when it lifts.
+- **Spider (chaser, and the Explorer page's spider):** a carapace narrower at the eyes, a thin waist, the abdomen behind; jaws with fangs, palps, a pit with grooves to the legs, a heart mark and chevrons on the abdomen; each leg gets a fake ankle so it rises to a high knee and arches down to the foot, with bristles.
+
+**Checked (headless Chromium):** all 9 body types in the builder plus the arena's four kinds and the chasing spider drawn, 0 script errors in 4 runs. Draw time per frame (paused, 40 frames × 3, one seed; scenes differ a little between builds): insect 7–8 ms → 7–8 ms, ant 2 → 2, centipede 8 → 6–7, caterpillar 9–12 → 12–14 at close zoom, spider 6–7 → 7–10 ms. Not measured on a phone.
+
+Before/after: `walk/web/shots/species_before_after_20261206.png`; every body type: `walk/web/shots/species_all_kinds_20261206.png`.
+
+**Honest limits:** the caterpillar is still as long as its physics body (about 13 widths), longer than a real one; its legs no longer reach the simulated foot (on purpose: they are stubs). The insect's look still varies by the random "look" (abdomen size), so some beetles are rounder than others. Judged by eye only.
