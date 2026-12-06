@@ -5630,3 +5630,25 @@ k4's scores are made of: food 5.2 / 10.3 / 6.4, cache 0.8 / 1.1 / 0.9, mate 1.6 
 - The hand-written switch can be replaced by the four-transmitter bug (62 learned numbers): better score in 3 of 3 seeds, caught less (8–10% against 13%).
 - "Integration pays" is not shown: a fixed set of three units with no choosing does as well in 2 of 3 seeds. Until the world charges for cold (and rewards using warm / trail / listen), integration has little to show. Cheapest next step, as the reviewer suggests: a cold penalty in the score, then retrain k4 and compare against the fixed set again.
 - Catalog not yet updated with these (owed).
+
+## 2026-12-06 08:22 — Chambers of different sizes in the maze bug (hand-built), 60 worlds: no gain, with compact or scattered food
+
+**Run:** `TAG=_ch4 ONLY=sheet_g97,sheet_g8,sheet2,sheet3` (compact food) and `PR=9 TAG=_ch9 ONLY=none,sheet,sheet_g97,sheet2,sheet3` (a patch fills its room) → `walk/results/mazemem_ch4.json`, `mazemem_ch9.json`.
+
+| bug | compact food: food / return meals / rooms | scattered food: food / return meals / rooms |
+|---|---|---|
+| none | 16.4 / 5.3 / 10.5 (06:50 run) | 16.5 ± 1.1 / 5.1 / 10.5 |
+| sheet (fine, 0.9 per link) | 22.2 / 6.4 / 10.2 (06:50 run) | 23.6 ± 1.4 / 4.2 / 9.1 |
+| sheet_g97 (fine, 0.97 per link) | 24.7 ± 1.6 / 8.3 / 9.1 | 24.5 ± 1.5 / 4.1 / 8.0 |
+| sheet_g8 (fine, curiosity per quarter room) | 26.4 ± 1.5 / 6.5 / 9.0 | not run |
+| sheet2 (16 + 256 cells) | 23.5 ± 1.5 / 3.5 / 8.3 | 24.6 ± 1.5 / 1.7 / 7.5 |
+| sheet3 (16 + 64 + 256 cells) | 21.1 ± 1.5 / 1.2 / 6.9 | 22.4 ± 1.6 / 1.5 / 6.7 |
+
+Paired: compact: sheet2 − sheet_g97 −1.2 ± 1.0; sheet3 − sheet2 −2.4 ± 1.8; sheet_g8 − sheet_g97 +1.7 ± 1.8. Scattered: sheet2 − sheet_g97 +0.2 ± 0.9; sheet3 − sheet2 −2.2 ± 1.6; sheet_g97 − none +8.0 ± 1.8.
+
+- K1 (compact food: the room chamber does not help): held (−1.2 ± 1.0).
+- K2 (scattered food: the room chamber helps beyond 2 SEM): **failed** (+0.2 ± 0.9). The case I built for it shows nothing.
+- K3 (three chambers below two): held in sign in both worlds (−2.4 ± 1.8, −2.2 ± 1.6), under 2 SEM.
+- K4 (curiosity per quarter room enters more rooms than per cell): **failed** (9.0 against 10.2 rooms); its food is the highest of the fine sheets (26.4) but not clearly (+1.7 ± 1.8).
+- Small chambers cut the return meals (8.3 → 3.5 → 1.2 with compact food): being disappointed at room scale switches whole rooms off.
+- **What this does and does not say.** My hand-joined chambers add nothing in this small world (16 rooms: the fine sheet already reaches everything in 40 rounds). It does not test the idea where it should matter (far goals, few rounds); the learned version of the same idea is the route volume (`routevol.py`, running), which is the test that counts. I am not tuning the hand-built join further.
