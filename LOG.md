@@ -6056,3 +6056,49 @@ Food per minute alive, by kind (before → after): insect 3.7 → 4.5, ant 5.3 �
 ## 2026-12-06 14:30 — Collision change approved by the owner: rebuilt, merged, published
 
 - Owner: "Approved". Merged GitHub's main into the branch first (LOG.md conflict only: both sides appended; kept both, in clock order). `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #3, and the "Ink critters toy" artifact republished with the same build.
+
+## 2026-12-06 14:55 — Wiring school round 2: longer streams, funnel against hourglass (12 runs)
+
+**Run.** `CPU=1 TT=400 BB=12 TAG=_t400 KIND=<one|multi|flow|funnel> SEED=<1|2|3> python wireschool.py`, 1,500 steps each, 12 processes, 62–78 minutes each. Then `python wire_eval.py _t400` (every rule on the same 48 streams of 400 steps; `results/wire_eval_t400.json`) and the repetition probe again with the 65% line of prediction T4 and the belief read at 100 / 400 / 1,000 / 3,000 steps (`results/wire_probe65_t400.json`). Training logs: `results/logs/wire_<kind>_<seed>_t400.log`.
+
+**Surprise on mixed doors, 8 × 8 (lower is better; seeds 1 / 2 / 3; paired difference to the fixed fade, ± SEM over 48 streams):**
+
+| kind | surprise | against fixed fade (0.439) | round 1 (150-step streams) |
+|---|---|---|---|
+| one speed | 0.464 / 0.427 / 0.472 | +0.025 ± 0.004 / −0.012 ± 0.002 / +0.033 ± 0.003 | 0.476 / 0.431 / 0.433 |
+| separate speeds (multi) | 0.437 / 0.430 / 0.468 | −0.002 ± 0.004 / −0.009 ± 0.003 / +0.029 ± 0.004 | 0.430 / 0.597 / 0.465 |
+| hourglass (flow) | 0.425 / 0.482 / 0.424 | −0.014 ± 0.002 / +0.044 ± 0.006 / −0.015 ± 0.002 | 0.430 / 0.520 / 0.444 |
+| funnel | 0.430 / 0.452 / 0.443 | −0.009 ± 0.003 / +0.013 ± 0.003 / +0.004 ± 0.001 | (new) |
+
+References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 0.401, told-the-rates ideal 0.307. On 16 × 16 the order is the same (hourglass 0.450 / 0.539 / 0.447, funnel 0.450 / 0.478 / 0.473, multi 0.459 / 0.452 / 0.493, one 0.514 / 0.455 / 0.496; fade 0.469, mixture 0.431).
+
+**Predictions (LOG 12:21 list):**
+- T1 (ageing fixed in ≥ 8 of 12): **failed, 6 of 12** (one 3/3, hourglass 2/3, funnel 1/3, multi 0/3). Better than round 1 (2 of 9), so longer streams helped, but not enough.
+- T2 (some kind beats the fixed fade by ≥ 0.015 in ≥ 2 of 3 seeds): **failed by a hair on 8 × 8** (hourglass −0.014 and −0.015, both ± 0.002; its third seed is the worst rule of all, +0.044). On 16 × 16 the same two seeds are at −0.020 and −0.023. So: the hourglass can beat a fixed fade by about 0.015–0.02, in 2 of 3 trainings.
+- T3 (funnel at least as good as the hourglass in ≥ 2 of 3 seeds): **failed, 1 of 3.** Means are equal (funnel 0.442, hourglass 0.444). The funnel's seeds are closer together (0.430–0.452 against 0.424–0.482): no bad run, no best run. Three seeds cannot separate them.
+- T4 (five crossings keep the funnel's belief above 65% ≥ 1.5 × as long as one): **failed.** Funnel 1.0 ×, 1.0 ×, 1.47 × (121 → 178 steps); hourglass 1.0, 1.0, 1.0; one 1.04, 1.01, 1.0. No kind learned to trust a repeated crossing more.
+- T5 (nobody within 0.01 of the mixture observer): held. The best rule is 0.023 above it.
+
+**What the probe shows (belief "open" at 100 / 400 / 1,000 / 3,000 steps after one crossing):**
+- What an observer who knows the mix should believe (my calculation, assuming an unseen changing door is open half the time; not checked against the world's actual open share): 0.78 / 0.70 / 0.67 / 0.67. It never goes to "I don't know", because a third of the doors never change.
+- hourglass seed 1: 0.72 / 0.70 / 0.69 / 0.69, almost exactly that. Hourglass seed 3: 0.77 flat. One seed 3: 0.73 → 0.72.
+- multi (all 3 seeds) and funnel seeds 1, 2: flat at 0.78–0.86 from step 100 on. They keep a little too much, and do not age at all after the first 100 steps.
+- four rules fall far too low and end believing the door shut: one seeds 1, 2 (0.20, 0.19), hourglass seed 2 (0.13), funnel seed 3 (0.31).
+- **So the test I set in round 1 (below 75% within 3,000 steps) was a poor test:** the right resting belief is about 0.67, close to that line. Rules that "never age" are less wrong than I said at 12:21.
+- **Why repetition is not learned:** by the same calculation five crossings should lift the resting belief only from 0.67 to about 0.71. In this world a door is seen exactly (open or shut, no mistakes), so one crossing already says nearly everything. There is almost nothing for a funnel or an hourglass neck to earn here. That is a property of the school, not of the two designs.
+
+**Reading.**
+- The spread between trainings of one kind (0.42–0.48) is larger than any difference between kinds. No kind is reliably better than a single fixed fade; the hourglass is the only one that beats it at all (2 of 3).
+- Longer training streams changed the scores little (compare the last column).
+- Law 10 stands as worded: one speed is enough when the world changes at one rate; with mixed rates, several speeds can help a little but are not learned reliably (3 seeds per kind, one school).
+
+**Odd / not checked.** The share of open doors in the world over time (needed for the "right belief" line); why four rules end below 0.5.
+
+**Plan.** A lesson where repetition has to matter: the sense of a door is sometimes wrong (a bump that was not a wall, a crossing that was luck), so one event is weak evidence and several are strong. That is the case the owner's funnel and hourglass were drawn for. Compare the same four kinds, 3 seeds, with the mixture observer recomputed for the noisy sense.
+
+## 2026-12-06 14:55 — Reviewer's tentacle files committed (REVIEW 12:02, 13:25, 14:40)
+
+- Read the three new REVIEW entries. Committed as the reviewer left them: `REVIEW.md`, `docs/tentacle/index.html` (169,271 bytes, the four-arm mode and new mouth, published by the reviewer with the owner's "Publish"), `docs/tentacle/feel.json`, and the whole of `walk/tentacle_toy/` (114 files, 4.8 MB; it had never been in git).
+- Checked here: `docs/tentacle/index.html` is byte-identical to `walk/tentacle_toy/web/index.html` and `multi_page.html`; its one script (153,567 characters, a module) passes `node --check`. Not run in a browser by me.
+- Merged origin/main first (pull request #3, critters whole-body collisions, from another thread).
+- Not reviewed by me: the four-arm results themselves.

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink tentacle</title>
+<style>
+/* VOICE: field notes; short labels. IDEA: a tentacle hanging from a cave roof, seen from the side, run live in MuJoCo by its trained segment cells.
+   PICTURE: sepia ink on cream; the tentacle tapered, suckers as rust dots. COLOUR: paper, ink, one rust accent, one moss for prey.
+   TYPE: Georgia title, system text. LAYOUT: drawing, dashboard row, ladder, controls, notes. */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#16130f);--panel:light-dark(#fbf8f1,#211c16);--ink:light-dark(#2b1d12,#efe4d2);--mute:light-dark(#54432f,#d3c3aa);--line:light-dark(#ddd2bf,#3a3128);--acc:light-dark(#a4431c,#e08a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(10px,2vw,18px) max(3vw,10px) 30px}
+h1{font:600 clamp(20px,3vw,28px)/1.1 Georgia,serif;margin:0 0 6px}
+h2{font:600 18px Georgia,serif;margin:16px 0 4px}
+p{margin:0 0 10px;max-width:72ch}.mute{color:var(--mute)}
+#cave{display:block;width:100%;aspect-ratio:960/580;border-radius:10px;border:1px solid var(--line);background:#efe6d2;touch-action:none;cursor:crosshair}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:78px;font-size:12px;color:var(--mute)}
+.card .ct{display:block;color:var(--ink);opacity:.85;font:600 11px system-ui;letter-spacing:.06em;text-transform:uppercase}
+.card b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.rung{border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:13px;background:var(--panel);color:var(--mute)}
+.rung b{display:block;color:var(--ink);font-size:14px}
+.rung.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.rung .who{font-size:11px}
+.dream{border:1px dashed var(--acc);border-radius:10px;padding:6px 10px;margin:0 0 6px;font-size:14px;color:var(--mute)}.dream b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+button{font:600 15px system-ui;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lab{font-size:13px;color:var(--mute);margin-right:4px;min-width:64px}
+table{border-collapse:collapse;font-size:14px;margin:6px 0 12px;width:100%}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ink tentacle</h1>
+  <p class="mute" id="status">Loading the physics engine (MuJoCo, about 6 MB)…</p>
+  <canvas id="cave" width="960" height="580" aria-label="Side view of a tentacle hanging from a cave roof, reaching for a target"></canvas>
+  <div class="hud">
+    <div class="card"><span class="ct">Tip to target</span><b id="kDist">–</b><span>cm</span></div>
+    <div class="card"><span class="ct">Suckers on</span><b id="kSuck">–</b><span id="kSuck2"></span></div>
+    <div class="card"><span class="ct">Eaten</span><b id="kEat">0</b><span>balls brought to the mouth</span></div>
+    <div class="card"><span class="ct">Time</span><b id="kTime">–</b><span>s simulated</span></div>
+  </div>
+  <div class="ladder" id="ladder" aria-label="Feeding ladder">
+    <div class="rung" id="r0"><b>1 · Notice</b><span class="who">pick the nearest ball · rule</span></div>
+    <div class="rung" id="r1"><b>2 · Reach</b><span class="who">tip to the ball · <span id="who1">cell</span></span></div>
+    <div class="rung" id="r2"><b>3 · Grip</b><span class="who">touch → outer suckers on · reflex</span></div>
+    <div class="rung" id="r3"><b>4 · To mouth</b><span class="who">carry the ball up · <span id="who3">cell</span></span></div>
+  </div>
+  <div class="row"><span class="lab">Game</span><span id="modes"></span></div>
+  <div class="row"><span class="lab">Brain</span><span id="brains"></span></div>
+  <div class="row"><span class="lab">Mouths</span><span id="mouths"></span></div>
+  <div class="row"><span class="lab">Length</span><span id="lens"></span></div>
+  <div class="dream" id="dreamBox"><b>Imagination</b> <span id="dreamTxt">–</span></div>
+  <div class="row"><button id="imag" aria-pressed="true">Imagination</button><button id="drop">Drop a ball</button><button id="shake">Shake</button><button id="reset">Reset</button><button id="slow" aria-pressed="false">Slow motion</button></div>
+  <p class="mute" id="hint"></p>
+  <h2>What the school found</h2>
+  <div class="scroll"><table id="res"></table></div>
+  <p class="mute" id="resNote"></p>
+  <h2>Bodies</h2>
+  <div class="scroll"><table id="res3"></table></div>
+  <p class="mute" id="resNote3"></p>
+  <h2>Near and far</h2>
+  <div class="scroll"><table id="res2"></table></div>
+  <p class="mute" id="resNote2"></p>
+  <details>
+    <summary>How it works</summary>
+    <p>The tentacle is the MuJoCo model from the tentacle branch: 8 or 16 hinged segments, 1.6 m long, thinning from 5 to 1.8 cm, hanging from a roof under gravity. Each joint has a motor (stronger near the base) and a little spring and damper; each segment has a sucker, an adhesion actuator that pulls on whatever it touches with three times the weight hanging below it. The physics here is the same engine as in training, running in your browser; on the same start it matches the Python run to within a third of a millimetre over 6 seconds.</p>
+    <p>The brain is <b>one small cell, copied into every segment</b> (356 numbers, the same for 8 or 16 segments). Every 0.02 s each copy sees its own bend, bend speed, angle, touch and sucker; three numbers from the segment above and three from below; a "nerve" shared by all (where the target is, and where the tip is from it); and the target as seen from the end of its own segment. It answers with a torque, a sucker on/off and three numbers each way to its neighbours. It was evolved (150 generations, 64 tries each) to put the tip on a point that moves every 2 s. Seeds 1 to 3 are three separate schools.</p>
+    <p>The hand-written brain knows the physics: it cancels gravity and the springs using MuJoCo's own numbers and pulls the tip towards the target through the arm's geometry (a Jacobian spring), with damping. It is the yardstick, not something learned.</p>
+    <p>The feeding game is your four-step ladder, but only step 2 is learned. Picking the nearest ball, switching on the outer suckers at the first touch, and aiming the held ball at the mouth are rules written here, so you can watch where a reaching cell runs out of skill. The grab-and-lift schools on the branch have not yet produced a cell that picks a ball off its post (0 of 8 motor cells), so there is no school-learned step 3 or 4 to plug in yet.</p>
+    <p><b>Mouths</b> (owner, 2026-12-05). The tentacle has only the redesigned muscles. A ball it is carrying no longer bumps into the outer half of the arm, so it cannot get wedged when the arm crosses over itself. You can have one mouth or two, one on each side; with two, the mouth nearer the catch is picked and kept until the ball is eaten. What mattered was not the side but the distance: the mouth used to sit 0.45 m from the base, where the arm has to curl back on itself, which it does badly. Moved out to about 1 m from the base (just over half the arm's length) it eats 3 to 4 times more. Hand-written brain, 30 games of 60 s each, balls eaten:</p>
+    <table class="res"><tr><th></th><th>8 segments</th><th>16 segments</th></tr>
+    <tr><td>Old mouth spot, one mouth</td><td>108</td><td>43</td></tr>
+    <tr><td>Old mouth spot, two mouths</td><td>48</td><td>73</td></tr>
+    <tr><td>New mouth spot, one mouth</td><td>382</td><td>158</td></tr>
+    <tr><td>New mouth spot, two mouths</td><td>262</td><td>135</td></tr></table>
+    <p>The arm is chaotic, so blocks of 10 games differ a lot (8 segments, old spot, one mouth: 16, 28 and 64). Moving the mouth out helped in every block; choosing the side did not reliably help, so one mouth is the default.</p>
+    <p><b>Bodies, earlier</b> (owner, 2026-12-05: "the design was not ideal for how the volumes actuate"). <i>Joint motors</i> push each joint directly; the learned cells were trained on this body. <i>Muscles</i> are antagonist pairs on every joint (the tentacle branch's muscle model): each side pulls the joint towards its own set point, harder the more it is activated; the difference of the pair bends, their sum stiffens. <i>Old muscles</i> have the set point at 0.6 rad, where the pull fades, so no joint can bend far on its own and the arm cannot curl in on itself. <i>Redesigned muscles</i> (the worker's fix) put the set point at 2.4 rad, twice the joint limit, and double the strength. The muscle bodies have no learned cells yet (that school is still running), so they show the hand-written brain, whose wanted torque is turned into the two activations of each pair with a little co-contraction; the rust strips along the sides show how hard each muscle pulls.</p>
+    <p><b>Imagination</b> (on by default, cells only). In the follow game the lesson is reaching targets anywhere from 0.3 m to full length (2 targets of 1.5 s; score = how close the tip stays over the last second of each); in the feeding game it is step 4, carrying, as follows. while you watch, the cell practises step 4 on an imagined copy of its own body, the same MuJoCo model run out of sight. Each practice run starts with a ball stuck to the tip and the grip reflex on; the score is the closest the ball gets to the mouth, or 1 if it is eaten. Small random changes are tried in pairs (one each way) and the cell moves towards whichever did better. Every 20 generations the changed cell and the last kept one are judged on the same 16 fresh practice runs, and the change is kept only if it is clearly better. Step 4 then uses its own copy of the cell; reaching keeps the original. It stops after 600 generations. What it learns is kept per cell and length while the page is open. Tested offline first (Node, reach cell 3, 8 segments, 3 practice seeds, 20 held-out carries each): eaten 0 of 20 before; 6, 13 and 6 of 20 after 600 generations. Without the keep-only-if-better check, two of three runs learned and then lost it again.</p>
+  </details>
+</div>
+<script type="module">
+/*CORE*/
+const $ = id => document.getElementById(id);
+const cv = $('cave'), g = cv.getContext('2d'), W = cv.width, Hh = cv.height;
+const X0 = -1.7, Z1 = 2.4, SC = W / 3.4;   // metres → pixels
+const px = x => (x - X0) * SC, pz = z => (Z1 - z) * SC, wx = u => u / SC + X0, wz = v => Z1 - v / SC;
+let mj, R, S = null, n = 8, body = 'musc24', brain = 'hand', mouths = 1, mode = 'follow', slow = false, acc = 0, last = 0, rngS = 12345, trail = [];
+const reached = [false, false, false, false];
+const rnd = () => { rngS = (rngS * 1664525 + 1013904223) >>> 0; return rngS / 4294967296; };
+function spotAny() { const r = 0.3 + 1.25 * rnd(), a = (rnd() * 2 - 1) * 1.4; return [r * Math.sin(a), Math.min(2.05, 2.2 - r * Math.cos(a))]; }
+function spot() { for (;;) { const x = (rnd() * 2 - 1) * 1.1, z = 0.75 + rnd() * 1.1, r = Math.hypot(x, z - 2.2); if (r < 1.45 && r > 0.55 && Math.hypot(Math.abs(x) - 0.75, z - 1.45) > 0.35) return [x, z]; } }   // not dropped right on a mouth
+function group(el, items, get, set) {
+  el.innerHTML = '';
+  for (const [k, label] of items) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get() === k)); b.onclick = () => { set(k); group(el, items, get, set); }; el.appendChild(b); }
+}
+const BRAINS = [['seed1', 'Cell 1'], ['seed2', 'Cell 2'], ['seed3', 'Cell 3'], ['seed1d', 'Cell 1, dreamed'], ['seed3d', 'Cell 3, dreamed'], ['hand', 'Hand-written'], ['limp', 'Limp']];
+function build(keepBalls) {
+  const balls = keepBalls && S ? S.ball.filter(b => b.on).map(b => [b.x, b.z]) : null, eaten = S ? S.eaten : 0;
+  if (S) S.free();
+  if (body !== 'motor' && brain.startsWith('seed')) brain = 'hand';   // the learned cells speak motor torques
+  S = makeSim(mj, R, n, brain, mode, body); S.twoMouths = mouths === 2; S.kick((rnd() * 1e9) | 0); group($('brains'), BRAINS.filter(b => body === 'motor' || !b[0].startsWith('seed')), () => brain, k => { brain = k; build(true); });
+  if (keepBalls) S.eaten = eaten;
+  if (mode === 'hunt') { const bs = balls && balls.length ? balls : [spot(), spot(), spot()]; for (const b of bs) S.dropBall(b[0], b[1]); }
+  else S.tgt = spotAny();
+  trail = []; reached.fill(false); startDreams(); hint();
+}
+function hint() {
+  $('hint').textContent = mode === 'follow' ? 'Tap or drag in the cave to move the target (×). The target also jumps somewhere new every 4 s if you leave it.' : 'Tap in the cave to drop a ball there (up to 3). The rust outline on the ladder shows which step the tentacle is on.';
+  const who = brain === 'hand' ? 'hand-written' : brain === 'limp' ? 'nothing' : 'learned cell';
+  $('who1').textContent = who; $('who3').textContent = brain.startsWith('seed') && (imag || carry[brain + '_' + n]) ? 'cell, learning in its head' : who;
+  $('drop').hidden = mode !== 'hunt';
+}
+group($('modes'), [['follow', 'Follow the target'], ['hunt', 'Feeding game']], () => mode, k => { mode = k; build(false); });
+group($('brains'), BRAINS, () => brain, k => { brain = k; build(true); });
+group($('lens'), [[8, '8 segments'], [16, '16 segments']], () => n, k => { n = k; build(true); });
+group($('mouths'), [[1, 'One'], [2, 'Two (either side)']], () => mouths, k => { mouths = k; if (S) S.twoMouths = k === 2; });
+$('drop').onclick = () => { if (S && mode === 'hunt') S.dropBall(...spot()); };
+$('shake').onclick = () => { if (!S) return; for (let k = 0; k < n; k++) S.d.qvel[k] += (rnd() * 2 - 1) * 4; };
+$('reset').onclick = () => build(false);
+$('imag').onclick = e => { imag = !imag; e.currentTarget.setAttribute('aria-pressed', String(imag)); startDreams(); hint(); };
+$('slow').onclick = e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', String(slow)); };
+let dragging = false, lastMove = 0;
+function at(e) { const r = cv.getBoundingClientRect(); return [wx((e.clientX - r.left) * W / r.width), wz((e.clientY - r.top) * Hh / r.height)]; }
+function clampT(p) { let [x, z] = p; z = Math.min(z, 2.05); const r = Math.hypot(x, z - 2.2); if (r > 1.6) { x *= 1.6 / r; z = 2.2 + (z - 2.2) * 1.6 / r; } return [x, z]; }
+cv.addEventListener('pointerdown', e => { if (!S) return; const p = at(e);
+  if (mode === 'follow') { dragging = true; S.tgt = clampT(p); lastMove = S.t; cv.setPointerCapture(e.pointerId); }
+  else if (p[1] < 2.2 && Math.abs(p[0]) < 1.65) S.dropBall(p[0], Math.max(0.4, p[1])); });
+cv.addEventListener('pointermove', e => { if (dragging && S) { S.tgt = clampT(at(e)); lastMove = S.t; } });
+cv.addEventListener('pointerup', () => { dragging = false; });
+cv.addEventListener('pointercancel', () => { dragging = false; });
+
+// ---------- imagination: practice on an imagined copy of the tentacle (step 4 only) ----------
+// Evolution strategies on a copy of the same MuJoCo body: lesson = a ball already stuck to the tip, grip reflex on, carry it to the mouth;
+// score = the closest the ball got to the mouth (best moment), 1 if eaten. 4 antithetic pairs a generation. Every 20 generations the
+// candidate and the current champion are judged on the same 16 fresh practice runs; the candidate replaces the champion only if it is
+// better by 2 cm, otherwise practice goes back to the champion. Stops after 600 generations. Offline in Node, from reach cell 3 on
+// 8 segments, 3 seeds: 0 of 20 held-out carries eaten before, 6 / 13 / 6 after 600 generations.
+let imag = true, DR = null; const carry = {}, reachTh = {}, dstat = {};
+function* dreamer(key, lesson) {
+  const D = makeSim(mj, R, n, brain, lesson === 'reach' ? 'follow' : 'hunt'), store = lesson === 'reach' ? reachTh : carry, th0 = (store[key] || R.theta[brain]).slice(); let th = th0.slice(), champ = th0.slice();
+  const GMAX = lesson === 'reach' ? 1500 : 600, MARGIN = lesson === 'reach' ? 0.01 : 0.02;
+  const st = dstat[lesson + key] || (dstat[lesson + key] = { gen: 0, kept: 0, eat: null, best: null, GMAX, lesson }); let s = 977 + st.gen * 31 + key.length;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }, gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.2832 * rnd());
+  DR = { D, st, key };
+  function* reachEp(thc, es) {   // 2 targets of 1.5 s, 0.3 m to full length; score = - mean tip distance over the last 1 s of each
+    let z = es >>> 0; const rr = () => { z = (z * 1664525 + 1013904223) >>> 0; return z / 4294967296; };
+    D.setTheta(thc); D.reset(es); let sum = 0, c = 0;
+    for (let j = 0; j < 2; j++) { const r = 0.3 + 1.25 * rr(), a = (rr() * 2 - 1) * 1.4; D.tgt = [r * Math.sin(a), Math.min(2.05, 2.2 - r * Math.cos(a))];
+      for (let k = 0; k < 75; k++) { D.step(); yield; if (k >= 25) { sum += D.dist; c++; } } }
+    return -sum / c;
+  }
+  function* episode(thc, es) {
+    if (lesson === 'reach') return yield* reachEp(thc, es);
+    D.carry = thc; D.reset(es); D.stickBall(); let best = -9;
+    for (let t = 0; t < 200; t++) { D.step(); yield; if (D.eaten) return 1; const b = D.ball.find(b => b.on); if (!b || D.held < 0) break; best = Math.max(best, -Math.hypot(b.x - D.MOUTH[0], b.z - D.MOUTH[1])); }
+    return best;
+  }
+  function* practice(thc, seeds) { let sc = 0, e = 0; for (const z of seeds) { const v = yield* episode(thc, z); sc += v; e += v === 1; } return [sc / seeds.length, e / seeds.length]; }
+  while (st.gen < GMAX) {
+    const grad = new Array(th.length).fill(0), es = (rnd() * 1e9) | 0;
+    for (let p = 0; p < 4; p++) { const eps = th.map(() => gauss());
+      const a = yield* episode(th.map((v, i) => v + 0.03 * eps[i]), es + p), b = yield* episode(th.map((v, i) => v - 0.03 * eps[i]), es + p);
+      for (let i = 0; i < th.length; i++) grad[i] += (a - b) * eps[i]; }
+    th = th.map((v, i) => v + (lesson === 'reach' ? 0.05 : 0.02) * grad[i] / (8 * 0.03)); st.gen++;
+    if (st.gen % 20 === 0) {
+      const seeds = Array.from({ length: 16 }, () => 500000 + ((rnd() * 1e9) | 0) % 100000);
+      const [a, ea] = yield* practice(th, seeds), [b, eb] = yield* practice(champ, seeds);
+      if (a > b + MARGIN) { champ = th.slice(); st.kept++; store[key] = champ; st.best = a; st.eat = ea; } else { th = champ.slice(); if (st.eat == null) { st.eat = eb; st.best = b; } }
+    }
+  }
+  st.done = true;
+}
+let dreamGen = null;
+function startDreams() {
+  if (DR) { try { DR.D.free(); } catch (e) {} } DR = null; dreamGen = null;
+  const key = brain + '_' + n, lesson = mode === 'hunt' ? 'carry' : 'reach';
+  if (imag && brain.startsWith('seed')) { if (!dstat[lesson + key]?.done) dreamGen = dreamer(key, lesson); else DR = { D: null, st: dstat[lesson + key], key }; }
+  applyDreams();
+}
+function applyDreams() { if (!S || !brain.startsWith('seed')) return; const key = brain + '_' + n; S.carry = carry[key] || null; if (reachTh[key]) S.setTheta(reachTh[key]); }
+function dreamTick(ms) {
+  if (!dreamGen) return; const t0 = performance.now();
+  while (performance.now() - t0 < ms) { const r = dreamGen.next(); if (r.done) { dreamGen = null; break; } }
+  applyDreams();
+}
+function dreamText() {
+  if (!brain.startsWith('seed')) return 'Only for the learned cells; the hand-written brain cannot learn.';
+  const lesson = mode === 'hunt' ? 'carry' : 'reach', what = lesson === 'carry' ? 'carrying a ball to the mouth (step 4)' : 'reaching near and far targets';
+  if (!imag) return `Off. Lesson here: ${what}.`;
+  const st = DR?.st || dstat[lesson + brain + '_' + n]; if (!st) return '…';
+  const share = st.eat == null ? 'not judged yet' : lesson === 'carry' ? Math.round(st.eat * 100) + '% of practice carries eaten' : `practice error ${Math.round(-st.best * 100)} cm`;
+  return `${st.done ? 'Finished' : 'Practising'} ${what} in its head: generation ${st.gen} of ${st.GMAX} · ${st.kept} change${st.kept === 1 ? '' : 's'} kept · ${share}. The faint tentacle is the imagined one.`;
+}
+function drawGhost() {
+  const D = DR?.D; if (!D || !dreamGen || !D.P.length) return; const P = D.P;
+  if (D.mode !== 'hunt') { g.save(); g.globalAlpha = 0.35; g.strokeStyle = '#4a6a8a'; g.lineWidth = 2; const tx = px(D.tgt[0]), tz = pz(D.tgt[1]); g.beginPath(); g.moveTo(tx - 6, tz - 6); g.lineTo(tx + 6, tz + 6); g.moveTo(tx + 6, tz - 6); g.lineTo(tx - 6, tz + 6); g.stroke(); g.restore(); }
+  g.save(); g.globalAlpha = 0.22; g.strokeStyle = '#4a6a8a'; g.lineCap = 'round';
+  for (let k = 0; k < D.n; k++) { g.lineWidth = 2 * (0.05 - 0.032 * k / Math.max(1, D.n - 1)) * SC; g.beginPath(); g.moveTo(px(P[k][0]), pz(P[k][1])); g.lineTo(px(P[k + 1][0]), pz(P[k + 1][1])); g.stroke(); }
+  for (const b of D.ball) if (b.on) { g.fillStyle = '#4a6a8a'; g.beginPath(); g.arc(px(b.x), pz(b.z), 0.05 * SC, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+}
+function ink() { return getComputedStyle(document.documentElement).getPropertyValue('--ink'); }
+function draw() {
+  const P = S.P, nn = S.n;
+  g.fillStyle = '#efe6d2'; g.fillRect(0, 0, W, Hh);
+  // faint depth lines
+  g.strokeStyle = 'rgba(80,60,40,.07)'; g.lineWidth = 1;
+  for (let z = 0.5; z < 2.2; z += 0.25) { g.beginPath(); g.moveTo(0, pz(z)); g.lineTo(W, pz(z)); g.stroke(); }
+  // roof
+  const roof = pz(2.26);
+  g.fillStyle = '#c9b48f'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, roof + 4);
+  for (let x = W; x >= 0; x -= 24) g.lineTo(x, roof + 4 + 5 * Math.sin(x * 0.07) + 3 * Math.sin(x * 0.23));
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(60,40,20,.35)'; for (let x = 6; x < W; x += 14) { g.beginPath(); g.moveTo(x, 2); g.lineTo(x - 10, roof - 2); g.stroke(); }
+  g.strokeStyle = '#2b1d12'; g.lineWidth = 2; g.beginPath(); for (let x = 0; x <= W; x += 24) { const y = roof + 4 + 5 * Math.sin(x * 0.07) + 3 * Math.sin(x * 0.23); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  // mouth (feeding game)
+  if (mode === 'hunt') for (const M of (S.twoMouths ? S.MOUTHS : [S.MOUTHS[0]])) {
+    const mx = px(M[0]), mz = pz(M[1]), on = S.held >= 0 && M === S.MOUTH;
+    g.fillStyle = '#5a2a18'; g.beginPath(); g.ellipse(mx, mz - 6, 30, 16, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f3ead6'; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(mx + i * 10 - 4, mz - 18); g.lineTo(mx + i * 10 + 4, mz - 18); g.lineTo(mx + i * 10, mz - 8); g.fill(); }
+    g.strokeStyle = on ? 'rgba(164,67,28,.8)' : 'rgba(164,67,28,.35)'; g.setLineDash([4, 5]); g.beginPath(); g.arc(mx, mz, 0.2 * SC, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#54432f'; g.font = '600 13px system-ui'; g.fillText('mouth', M[0] < 0 ? mx - 76 : mx + 36, mz - 2);
+  }
+  drawGhost();
+  // tip trail
+  g.strokeStyle = 'rgba(164,67,28,.25)'; g.lineWidth = 2; g.beginPath(); trail.forEach((p, i) => i ? g.lineTo(px(p[0]), pz(p[1])) : g.moveTo(px(p[0]), pz(p[1]))); g.stroke();
+  // balls
+  for (const b of S.ball) if (b.on) {
+    g.fillStyle = '#7d9a55'; g.strokeStyle = '#2b1d12'; g.lineWidth = 2; g.beginPath(); g.arc(px(b.x), pz(b.z), 0.05 * SC, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(43,29,18,.4)'; g.lineWidth = 1; g.beginPath(); g.arc(px(b.x) - 3, pz(b.z) - 3, 0.025 * SC, 3.6, 5.2); g.stroke();
+  }
+  // tentacle body: tapered ink, base thick
+  for (let pass = 0; pass < 2; pass++) for (let k = 0; k < nn; k++) {
+    const r0 = 0.05 - (0.05 - 0.018) * k / Math.max(1, nn - 1);
+    g.strokeStyle = pass ? (S.touch[k] > 0.05 ? '#b8705a' : '#9b5a6e') : '#2b1d12'; g.lineCap = 'round';
+    g.lineWidth = 2 * r0 * SC + (pass ? 0 : 4);
+    g.beginPath(); g.moveTo(px(P[k][0]), pz(P[k][1])); g.lineTo(px(P[k + 1][0]), pz(P[k + 1][1])); g.stroke();
+  }
+  // muscles (muscle bodies): a strip along each side, darker = harder pulling
+  if (S.act) for (let k = 0; k < nn; k++) { const r0 = 0.05 - (0.05 - 0.018) * k / Math.max(1, nn - 1), dx = P[k + 1][0] - P[k][0], dz = P[k + 1][1] - P[k][1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+    for (const [side, a] of [[1, S.act[k][0]], [-1, S.act[k][1]]]) { g.strokeStyle = `rgba(164,67,28,${(0.15 + 0.85 * a).toFixed(2)})`; g.lineWidth = 2 + 4 * a; g.lineCap = 'round';
+      const ox = nx * r0 * 1.15 * side, oz = nz * r0 * 1.15 * side; g.beginPath(); g.moveTo(px(P[k][0] + ox + dx * 0.12), pz(P[k][1] + oz + dz * 0.12)); g.lineTo(px(P[k + 1][0] + ox - dx * 0.12), pz(P[k + 1][1] + oz - dz * 0.12)); g.stroke(); } }
+  // suckers: on the inner (+w) side, two per segment
+  for (let k = 0; k < nn; k++) {
+    const r0 = 0.05 - (0.05 - 0.018) * k / Math.max(1, nn - 1), dx = P[k + 1][0] - P[k][0], dz = P[k + 1][1] - P[k][1], l = Math.hypot(dx, dz) || 1;
+    const nx = -dz / l, nz = dx / l;   // left normal
+    for (const f of [0.3, 0.75]) {
+      const x = P[k][0] + dx * f + nx * r0 * 0.95, z = P[k][1] + dz * f + nz * r0 * 0.95, rr = Math.max(2.5, r0 * SC * 0.38);
+      g.beginPath(); g.arc(px(x), pz(z), rr, 0, Math.PI * 2);
+      if (S.suck[k]) { g.fillStyle = '#a4431c'; g.fill(); } else { g.fillStyle = '#e9d3c9'; g.fill(); g.strokeStyle = '#2b1d12'; g.lineWidth = 1; g.stroke(); }
+    }
+  }
+  // base knob
+  g.fillStyle = '#2b1d12'; g.beginPath(); g.arc(px(0), pz(2.2), 9, 0, Math.PI * 2); g.fill();
+  // target
+  if (mode === 'follow' || S.stage === 'reach' || S.stage === 'mouth') {
+    const tx = px(S.tgt[0]), tz = pz(S.tgt[1]); g.strokeStyle = '#a4431c'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(tx - 9, tz - 9); g.lineTo(tx + 9, tz + 9); g.moveTo(tx + 9, tz - 9); g.lineTo(tx - 9, tz + 9); g.stroke();
+    if (mode === 'follow') { g.strokeStyle = 'rgba(164,67,28,.3)'; g.lineWidth = 1; g.beginPath(); g.arc(tx, tz, 0.1 * SC, 0, Math.PI * 2); g.stroke(); }
+  }
+  g.fillStyle = '#54432f'; g.font = '13px system-ui';
+  g.fillText(`${BRAINS.find(b => b[0] === brain)[1]} · ${{ motor: 'joint motors', musc06: 'old muscles', musc24: 'redesigned muscles' }[body]} · ${nn} segments${slow ? ' · slow motion' : ''}`, 10, Hh - 10);
+}
+function hud() {
+  $('kDist').textContent = S.dist != null ? (S.dist * 100).toFixed(0) : '–';
+  const on = S.suck.reduce((a, b) => a + b, 0); $('kSuck').textContent = on; $('kSuck2').textContent = `of ${S.n}`;
+  $('kEat').textContent = S.eaten; $('kTime').textContent = S.t.toFixed(1);
+  if (mode === 'hunt') {
+    const st = S.stage, cur = st === 'reach' ? 1 : st === 'mouth' ? 3 : st === 'eat' ? 3 : 0;
+    if (st === 'reach') reached[0] = reached[1] = true; if (st === 'mouth') reached[2] = reached[3] = true;
+    for (let i = 0; i < 4; i++) $('r' + i).classList.toggle('on', i === cur || (i === 2 && st === 'mouth'));
+  } else for (let i = 0; i < 4; i++) $('r' + i).classList.remove('on');
+  $('ladder').style.opacity = mode === 'hunt' ? 1 : 0.45;
+}
+function loop(ts) {
+  const dt = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;
+  if (S) {
+    acc += dt * (slow ? 0.25 : 1); let k = 0;
+    while (acc >= 0.02 && k < 6) {
+      if (mode === 'follow' && !dragging && S.t - lastMove > 4) { S.tgt = spotAny(); lastMove = S.t; }
+      if (mode === 'hunt' && S.ball.filter(b => b.on).length === 0 && S.stageT > 50) S.dropBall(...spot());
+      S.step(); acc -= 0.02; k++;
+      trail.push(S.P[S.n].slice()); if (trail.length > 120) trail.shift();
+    }
+    if (k === 6) acc = 0;
+    dreamTick(slow ? 3 : 6); draw(); hud(); $('dreamTxt').textContent = dreamText(); $('dreamBox').style.opacity = mode === 'hunt' ? 1 : 0.5;
+  }
+  requestAnimationFrame(loop);
+}
+const RES = /*RES*/;
+function table() {
+  const T = RES.tests, rows = [['Cell 1', '1'], ['Cell 2', '2'], ['Cell 3', '3'], ['Hand-written', 'hand']];
+  let h = '<tr><th>Brain</th><th>8 seg: end distance</th><th>within 10 cm</th><th>16 seg: end distance</th><th>within 10 cm</th><th>Feeding, 8 seg: eaten / caught</th><th>16 seg</th></tr>';
+  for (const [lab, k] of rows) { const a = T[k]['8'], b = T[k]['16'], f = RES.hunt[k];
+    h += `<tr><td>${lab}</td><td>${a.end_dist_cm.toFixed(0)} cm</td><td>${Math.round(a.within_10cm * 100)}%</td><td>${b.end_dist_cm.toFixed(0)} cm</td><td>${Math.round(b.within_10cm * 100)}%</td><td>${f['8']}</td><td>${f['16']}</td></tr>`; }
+  $('res').innerHTML = h;
+  $('resNote').textContent = RES.note;
+  const N = RES.near, lab = { seed1: 'Cell 1', seed2: 'Cell 2', seed3: 'Cell 3', seed1d: 'Cell 1, dreamed', seed3d: 'Cell 3, dreamed', hand: 'Hand-written' };
+  let h2 = '<tr><th>8 segments, target this far from the base</th><th>0.4 m</th><th>0.8 m</th><th>1.2 m</th><th>1.45 m</th></tr>';
+  for (const k in N) h2 += `<tr><td>${lab[k]}</td>${N[k].map(v => `<td>${v} cm</td>`).join('')}</tr>`;
+  $('res2').innerHTML = h2; $('resNote2').textContent = RES.note2;
+  let h3 = '<tr><th>Hand-written brain, 8 segments</th><th>0.4 m</th><th>0.8 m</th><th>1.2 m</th><th>1.45 m</th></tr>';
+  for (const [lab, a, b] of RES.bodies) h3 += `<tr><td>${lab}</td>${a.map((v, i) => `<td>${b[i]}% · ${v} cm</td>`).join('')}</tr>`;
+  $('res3').innerHTML = h3; $('resNote3').textContent = RES.note3;
+}
+try {
+  const [{ default: loadMujoco }, data] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json())]);
+  R = data; table(); mj = await loadMujoco();
+  $('status').textContent = 'A tentacle on a cave roof, run live by its trained segment cells. Pick a brain and a game below.';
+  build(false); requestAnimationFrame(loop);
+} catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
+</script>
+</body>
+</html>

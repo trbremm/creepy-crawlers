@@ -1954,3 +1954,98 @@ Numbers (each run: 5 islands × 10 simulated minutes; 3 runs per row):
 - Public toy is now version 1796552091-f2b8 (was 1796546928-1d8f). Contents: exactly the build of the 10:50 entry: `route_1_v2` on a 16 × 16 window of the bug's own map, the "been here" trace, the sheet drawn on the ground for the watched bug.
 - Written to the laptop: `walk/web/page.html` (source, 274,434 bytes), `walk/web/index.html` and `docs/critters/index.html` (the published build, 384,659 bytes each). **Please commit and push them** so the GitHub page matches.
 - Still hand-written in the toy's way-finding (candidates for schools): the marks and their wear and fading (the wiring school's job), the remembered places and when to forget them, finishing a begun trip, the "been here" trace, the back-off reflex, where the window sits and the far goal on its edge. The old hand search stays in the file, unused, only to measure against (`window.__F.hand` in the test harness).
+
+
+## 2026-12-06 12:02 (real clock): Ink tentacle republished: "feel, then grab" with the learned cells; the arm drawn as a curve
+
+Owner: "Let's add the tentacles toy to our page? With the updated code" → chose "Update the tentacle toy"; during the work: "We should render with curves instead of lines"; then approved the republish.
+
+- Public toy is now version 1796554881-316e (was 1796495080-769b). It has one more file, `feel.json` (1.06 MB: the 16-segment muscle model, the bend cell, the touch school).
+- **New game, the default:** feel, then grab, on 16 segments, from `walk/tentfeel.py`, `tenttouch.py`, `tentcomb.py` on main. The touch school is `ttouch2_n16_shared_3`; the bend cell is `tcomb_bend_3_8to16` (408 numbers). The feeding game is kept under "Game".
+- **Python reproduced without PyTorch** (numpy copies of both nets, MuJoCo 4.1.0): the 300 test touches of `comb_apply_8to16` give held true / guess 75.3 / 71.0, 69.3 / 66.3, 88.0 / 81.3 for seeds 1 / 2 / 3 (file: 75.3 / 71.0, 69.7 / 66.3, 88.0 / 81.3).
+- **JavaScript against Python** (`feelparity.mjs`, 6 reference episodes): touch-school outputs differ by at most 2e-5, the arm by 8e-5 m, the object by 8e-5 m; same verdict in 6 of 6.
+- **Held rate in JavaScript** (`feelrate.mjs`, the 300 test touches, its own skin noise): 81.0% with its own guess, 88.0% told the true touch, 0 of 100 with the touch sense off; same verdict as Python on 297 of 300; round / square / long 84 / 88 / 70%.
+- **In the page** (random touches, one session): 112 of 131 held with touch, 1 of 54 with the touch sense off. No script errors in the feel game, the 2-D and 3-D feeding games and the two-arm game.
+- **Shown:** the squeezed pressure points, a bracket on the guessed segment and side, and an inset of what the touch school imagines over what is there. Finding while building: the imagined picture is centred on the arm's axis at the touch height (the training target uses `cx`, the distance from the axis), not on the skin.
+- **Curves:** `tube()` now draws a Catmull-Rom curve through the joints in every mode. Drawing only; the physics has straight segments.
+- **Honest notes on the page:** seed 3 is the best of three bend cells (the others hold 71% and 66%); the cell copied a hand-written rule (77% with a guess); the hand, the skin model and the test "held" are hand-written; shape and size guesses are shown, not used.
+- Written to the laptop: `docs/tentacle/index.html`, `docs/tentacle/feel.json`; `walk/tentacle_toy/feel.js`, `feel_page.html` (the page's source), `feelparity.mjs`, `feelrate.mjs`, `web/index.html`, `web/feel.json`, and `feel_ref/` (the numpy reference and the script that makes the reference file). **Please commit and push** so the GitHub page matches. `docs/tentacle/NOTICE.md` still applies unchanged.
+
+
+## 2026-12-06 13:25 (real clock): tentacle toy, built but NOT yet published: four arms from holes, a full turn by operations, the new touch tried live
+
+Owner (12:00, 12:07): rework the multi-tentacle mode ("horrible as it is"): arms that "come out of holes in the back", one mouth in the centre between them, "able to 360 turn around their hole with a modified muscle (modified by operations, no full training)", no entangling; "also, try to integrate the new touch". Agreed set-up: four holes, water, each arm at its own depth.
+
+Cloud source: `multi/core4.js` (the world), `multi/turn.mjs`, `multi/run4.mjs`, `multi/early.mjs`, `multi/replay.mjs`, `multi_page.html` (the page). Nothing was trained.
+
+**The world.** Four 16-segment arms with the redesigned muscles, holes at (±0.95, 1.9) and (±0.95, 0.78), mouth at (0, 1.33), water. Arms do not collide with each other (separate depths), so they cannot knot; a carried object meets only its carrier. Every arm runs the mirror school's reach cell (196 numbers, seed 2, trained on 8 segments, hanging in air, curling one way).
+
+**Operation 1, reflect.** For a target on the other side of the root's heading the same numbers are used mirrored: angle, speed and sideways error negated, the two muscles swapped. (The eigen-mirror blend of the old floor arm does not aim; blending it by target side gave errors of about 2 m.)
+
+**Operation 2, re-anchor.** The root joint has no limit. The root muscle pair's rest angle creeps after the joint (2 per second), by rewriting the pair's two gain offsets and the joint's spring reference each tick; the cell is told its root angle from that rest.
+
+**Reaching alone** (one arm, 24 targets at 0.7 and 1.1 m all round the hole, 4 s each, three target orders, 8 segments; time to get within 30 cm, and targets never reached):
+
+| | time | never reached (of 24) | sides (90°, 270°) error |
+|---|---|---|---|
+| cell as trained | 1.88, 1.42, 2.22 s | 6, 4, 8 | 103, 45, 62 cm |
+| re-anchor | 2.06, 1.72, 1.90 s | 1, 2, 4 | 33, 32, 28 cm |
+| reflect | 0.84, 0.85, 0.91 s | 0, 0, 0 | 23, 26, 20 cm |
+| both | 0.85, 0.70, 0.93 s | 0, 0, 0 | 22, 24, 21 cm |
+
+- The final error stays at 21–26 cm in every row: that is the cell's own accuracy, not something the operations change.
+- The same cell runs on 16 segments unchanged (both: 19 cm, 0.83 s, none missed; one target order).
+- With re-anchoring the root winds on in one direction (hundreds of degrees over a run). It is not visible, but it is not a rest position either.
+
+**The game** (eaten per 60 s game; 3 runs of 6 games each, the page's stream):
+
+| | eaten per game |
+|---|---|
+| old two-arm mode (roof + floor, 8 segments) | 7.3, 7.7, 5.2 |
+| four arms, cell as trained | 5.7, 6.2, 5.0 |
+| reflect only | 5.0, 5.2, 4.7 |
+| re-anchor only | 6.0, 7.8, 4.3 |
+| both | 7.8, 7.3, 5.7 |
+| both + felt hook (the page's default) | 8.8, 8.0, 3.5 |
+| felt hook, no suckers | 0, 0, 0 |
+
+- The two operations together add about one ball a game. Reflect alone does not help in the game, though it is the big gain in the reach test.
+- **Four arms eat no more than two did.** They touch 65–80 objects a game and 55–66 slip off again at once. Holding on at first contact is the bottleneck, with any brain; suckers already on while reaching did not help (1 game).
+
+**The new touch, live**
+- **Read live it is too slow:** on the trained press the touch cells know the side in 51% after 3 readings, 63% after 20 and 100% only after 40 (0.8 s); the segment within one in 96% after 12.
+- **Operation 3, replay:** one skin reading is played to the touch cells as if it were a whole press (20 quiet readings, then that reading held 70 times). On the 300 test touches a reading taken 0.06 s after first contact then gives the side in 96% and the segment within one in 97%.
+- **In the game** (skin computed on the curved, moving arm; rods, boxes and big balls the school never met): side right 95–97%, segment within one 96–98%, of about 390 touches per run (3 runs); about 55 more per run had no skin reading and fell back to the contact sense.
+- **The grab does not carry over.** The bend cell does curl the right way in water at any heading (0.3–0.7 rad per joint below the touch), but the object is in contact for only 4–17% of the time the arm thinks it holds it. In training a hand held the object for a second while the hook closed; here the first touch knocks it away. Giving the hook up to 3 s to close did not help.
+- In the page the hook is added to the sucker reflex by default (no gain, no loss within the spread), with switches for reflex only and hook only, and for each of the two reach operations.
+
+**Honest limits**
+- Hand-written: which arm goes for which object (nearest free pair first), the sucker reflex, the waiting pose, the stream.
+- One reach cell (seed 2). Its 20 cm error limits everything.
+- The page keeps the old two-arm code as unreachable dead code.
+
+## 2026-12-06 14:40 (real clock): Ink tentacle republished: four arms from holes, the felt hook, a new mouth
+
+Owner (after the 13:25 entry): "Let's improve the mouth design and add a simple animation." Shown a picture, then (14:33): "Publish". The public "Ink tentacle" is now version 1796564026-0572 (was 1796554881-316e); only `index.html` changed (169,271 bytes), `feel.json`, `tent.json` and the MuJoCo files are as before.
+
+**What is new in the page**
+- The mode "Four arms from holes (learned cells)" of the 13:25 entry, unchanged since then: switches for the grip (sucker reflex + felt hook, reflex only, hook only), for the two reach operations, and for speed.
+- **The mouth** (drawing only, hand-written, nothing learned): a round maw in the wall with a lip, a dark throat and twelve teeth, long and short in turn. It breathes slowly, opens wide while an arm carries something, and when something is eaten it snaps shut in 0.1 s and springs open again with a wobble and a few crumbs. Used in the one-arm feeding game, the 3-D view and, larger, in the four-arm mode. The eating circle is still 20 cm, so scores are untouched.
+
+**Checked before publishing**
+- No script errors in one pass through each mode: feel-then-grab, feeding 2-D and 3-D, four arms with every switch. Bites were caught in still pictures (2 of 2 tries). Draw time of the new mouth not measured; not tried on a phone.
+- The laptop copies of the scripts were run once in a copy of the laptop's folder layout: the page builds byte-for-byte from `feel_ref/page_patch_multi.py`; `run4.mjs both` with the page's grip, 2 games, stream 1: 10.0 eaten per game, 67 catches, 54 slipped off (within the spread of the 13:25 table); `replay.mjs`: side 100%, segment within one 99% of 299 touches.
+
+**One correction to how the 13:25 reach table is reproduced.** `turn.mjs` had the side of the reflection as a switch (`SGN`) and the table was made with `SGN=-1`, which is what the game's code has built in. I have made −1 the default. With the sign the wrong way round the mirrored cell serves the wrong side and reaching is worse than with no reflection at all: 2.88 s to get within 30 cm and 5 of 24 targets never reached (1 target order), against 0.85 s and none. Re-run today with the default: 0.85, 0.70, 0.93 s, none missed (3 target orders), as in the table.
+
+**Files written to the laptop (please commit and push; I cannot)**
+- `docs/tentacle/index.html`, `walk/tentacle_toy/web/index.html`, `walk/tentacle_toy/multi_page.html`: the published page (three identical copies).
+- `walk/tentacle_toy/feel.js`: three helpers added (`skinOf`, `replay`, `bendStep`); the feel-then-grab code is otherwise unchanged.
+- `walk/tentacle_toy/multi/`: `core4.js`, `cell.json`, `turn.mjs`, `run4.mjs`, `early.mjs`, `replay.mjs`, `core2ref.js` (the old two-arm world, for the comparison row), `ops_runs.txt`, `final_runs.txt`, `README.md`.
+- `walk/tentacle_toy/feel_ref/page_patch_multi.py` (builds the page) and `feel_ref/ref16.json` (the 300 reference touches, 1.2 MB, needed by `replay.mjs` and `early.mjs`).
+
+**Still open** (as at 13:25): four arms eat no more than two did, because objects slip off at first contact (55–66 of 65–80 touches a game); the felt hook neither helps nor hurts within the spread; one reach cell (seed 2) with about 20 cm error; the old two-arm code is still in the page as dead code.
+
+**Seen in LOG 11:25–12:32, not reviewed in full**
+- Another thread redrew the critter species and republished the public critters toy (LOG 12:45), and main now holds a text-merge of that and the learned route rule, confirmed running by the owner (12:32). So my cloud copy of the critters source no longer matches main. Before I touch the critters toy again I will start from the laptop's `walk/web/page.html` and read the live version of the artifact, so the species drawing is not lost.
+- The drift result (11:46) and the wiring school round 1 (12:21) are not reviewed yet.
