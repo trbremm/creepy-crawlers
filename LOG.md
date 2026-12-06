@@ -5931,3 +5931,21 @@ Walker gets there, plain → with the "been here" trace (stretch with trace):
 - **Run:** `DRIFT=1.5` and `DRIFT=5`, `ONLY=sheet,sheet_hc`, the 60 test worlds, 600 s → `mazemem_drift1.5.json`, `mazemem_drift5.json`. Without drift: none 16.4, sheet 22.2, sheet_hc 24.2.
 - **Predictions (weak, after the peek):** R1 mild drift (1.5) costs the sheets under 3 food (inside the noise); R2 strong drift (5) puts both sheets at or below the no-memory bug (≤ 16.4 + 2), as it did to the toy's map; R3 the sheet with drift 5 makes more bumps than without (links learned in a smeared frame point through walls).
 - If R2 holds, "own position" is the next given thing that needs a learned sense (the way-home unit), or the links need to be re-anchored by what the bug feels (bumps correcting the reckoning).
+
+## 2026-12-06 11:46 — Drift in the maze bug (60 worlds): strong drift wipes out the sheet's gain; mild drift already costs about half of it
+
+**Run:** `DRIFT=1.5` and `DRIFT=5`, `ONLY=sheet,sheet_hc` → `walk/results/mazemem_drift1.5.json`, `mazemem_drift5.json`. Same 60 worlds; without drift: none 16.4, sheet 22.2, sheet_hc 24.2.
+
+| drift (m of error per 100 m walked) | sheet: food / rooms / bumps | sheet_hc: food / rooms / bumps |
+|---|---|---|
+| 0 | 22.2 / 10.2 / 79 | 24.2 / 9.5 / 97 |
+| 1.5 | 19.8 ± 1.6 / 7.4 / 144 | 19.7 ± 1.3 / 7.9 / 146 |
+| 5 | 14.2 ± 1.3 / 7.8 / 138 | 16.8 ± 1.2 / 7.8 / 164 |
+
+Paired against no drift: sheet −2.4 ± 2.3 (1.5), −8.0 ± 1.8 (5); sheet_hc −4.5 ± 1.0 (1.5), −7.4 ± 1.2 (5). Against no memory: +3.4 ± 1.9 and +3.3 ± 1.4 at drift 1.5; −2.2 ± 1.4 and +0.4 ± 1.2 at drift 5.
+
+- R1 (mild drift costs under 3 food): held for sheet (−2.4 ± 2.3), **failed for sheet_hc** (−4.5 ± 1.0). Both keep only about half their gain over no memory (+3.3 against +5.8 and +7.8).
+- R2 (strong drift puts both at or below no memory): **held** (14.2 and 16.8 against 16.4).
+- R3 (more bumps with drift): held, and already at mild drift (79 → 144, 97 → 146): links learned in a smeared frame send the bug into walls. Rooms entered fall from 9.5–10.2 to 7.4–7.9.
+- **So the reviewer's worry is right for the maze bug too: the wiring-by-walking map only works with a good sense of own position.** The bug walks about 3 km in a 600 s day, so drift 1.5 means roughly 8 m of error by the end, more than a cell (5.5 m), and drift 5 about 27 m, more than a room.
+- What this asks for (not started): a position sense that is corrected by what the bug feels (a bump at a known wall, a door passed, a remembered place reached), i.e. the way-home unit plus anchoring; or links tied to felt landmarks instead of reckoned cells. This is the next "given" to replace, and it belongs in the school plan beside wiring and food timing.
