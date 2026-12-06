@@ -5042,3 +5042,11 @@ Predictions:
 - N4. Two memories beat one map taught both ways (one_pm), 3 of 3: a disappointment should not erase "food grows here".
 - N5. (Written as my expectation before the smoke; the smoke points against it.) two ≥ map_fast in at least 2 of 3 seeds.
 - N6. The best memory bug stays below 60% of the oracle: steering by three imagined places is a weak way to read a map.
+
+## 2026-12-06 01:30 — Fast forgetting + curiosity margin holds for all 3 rule seeds (120 worlds each)
+`KINDS=mb_rule_rev_2,mb_rule_rev_3 NW=120`, THR −0.25 and THR 0 → `walk/results/bugsmell_thr25_rev23.json`, `bugsmell_n120_rev23.json` (same worlds as 00:58).
+- With the margin: 13.8 / 14.2 / 13.8 points (± 1.2), flips to good never re-tasted 26% / 24% / 29% (oracle floor 20%), poison 6.4 / 9.5 / 7.4. Without: 10.9 / 12.5 / 11.4, missed 56% / 40% / 52%.
+- Margin − no margin (paired): +2.9 ± 0.7, +1.8 ± 0.8, +2.4 ± 0.5: beyond 2 SEM in 3 of 3.
+- Fast + margin − slow rule plain (margin): +3.6 ± 1.1, +3.8 ± 1.2, +1.9 ± 1.1.
+- Fast + margin − slow rule hungry: +2.6 ± 1.3, +1.3 ± 1.4, +1.1 ± 1.3: positive in 3 of 3 but only seed 1 reaches 2 SEM. **Softened claim:** fast forgetting with a margin is at least as good as hunger in points (not clearly better), with less poison (6.4–9.5 vs 10.0–11.1).
+- Hunger on top of fast forgetting + margin does not help (12.2 / 12.7 / 12.6).
