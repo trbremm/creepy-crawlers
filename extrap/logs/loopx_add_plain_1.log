@@ -1,0 +1,35 @@
+/home/user/creepy-crawlers/extrap/loopx.py:165: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.append((it, round(float(loss), 4)))
+0 0.6892
+100 0.4668
+200 0.3551
+300 0.18
+400 0.0901
+500 0.0556
+600 0.0182
+700 0.0208
+800 0.0066
+900 0.0082
+1000 0.0083
+1100 0.0111
+1200 0.0044
+1300 0.0059
+1400 0.0027
+1500 0.0037
+1600 0.0021
+1700 0.003
+1800 0.0017
+1900 0.0117
+2000 0.0024
+2100 0.0019
+2200 0.0012
+2300 0.0018
+2400 0.0014
+2500 0.0027
+2600 0.0014
+2700 0.0014
+2800 0.0023
+2900 0.0016
+2999 0.0023
+{"n8": {"T=L": {"random": 1.0, "chain": 1.0}, "cyc T=4W": {"random": 1.0, "chain": 1.0}}, "n16": {"T=L": {"random": 0.9883, "chain": 0.5}, "cyc T=4W": {"random": 0.0234, "chain": 0.0}}, "n32": {"T=L": {"random": 0.9883, "chain": 0.5}, "cyc T=4W": {"random": 0.0, "chain": 0.0}}, "n64": {"T=L": {"random": 0.9453, "chain": 0.5}, "cyc T=4W": {"random": 0.0, "chain": 0.0}}, "n128": {"T=L": {"random": 0.8984, "chain": 0.5}, "cyc T=4W": {"random": 0.0, "chain": 0.0}}, "n256": {"T=L": {"random": 0.7734, "chain": 0.5}, "cyc T=4W": {"random": 0.0, "chain": 0.0}}}

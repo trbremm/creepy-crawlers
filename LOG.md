@@ -6260,3 +6260,19 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 - X6. Moving dot, plain: < 30% at |v| = 12 in 3 of 3, either code.
 - X7. Settling: in every looped run that extrapolates, accuracy at 8W settles is within 5 points of 4W (it comes to rest), unlike the ordered sheet in the topology test, where 40 settles were worse than 20.
 - X8. Eigen dial: in the runs that extrapolate, scaling the kernel by 0.9 or 1.1 costs > 30 points at 64 bits / |v| = 12 (the loop is tuned to the edge), but costs < 10 points at the trained size.
+
+## 2026-12-06 21:25 UTC — Extrapolation as looping, part 2 planned: teach the step, then loop it; predictions before running
+
+**Why.** The first 11 of the 27 `loopx.py` runs: every model gets the trained range (|v| ≤ 4, 8 bits) right and fails just beyond it (|v| = 6: 0–11%; the pyramid at 32 bits: 10%). Trained end to end, a looped rule is free to solve the trained sizes by recognising them whole (with 16+ settles it sees the whole training row), and that is what it learns. Looping only helps if the thing that is looped is a step that keeps working when repeated.
+
+**New `extrap/loopstep.py`.** The volume is taught ONE step of an iteration, and at test its own output is fed back as its input (hard 0/1 each step = a resting point between steps; also "soft", raw sigmoids fed back). Steps: addition `a' = a xor b, b' = (a and b) moved up one place` (repeat until b = 0); place-coded dot: move one cell, bar loses one cell (no bar: stay); rate-coded dot: move one cell toward sign v, carry (v − sign v)/4 (value snapped to the nearest quarter in the hard loop). Same training sizes and tests as part 1. K = 3 settles per step; `tied` (one rule) and `plain` (3 separate layers). 1,500 steps, seeds 1–3, 18 runs → `extrap/results/loopstep_<task>_<model>_<seed>.json`.
+
+**Predictions:**
+- S1. Addition and place-coded dot, hard loop: ≥ 99% at 256 bits and at |v| = 24 in ≥ 2 of 3 seeds for both tied and plain (the loop is outside, so tying inside the step should not matter much).
+- S2. Soft loop: worse than hard at the largest sizes in ≥ 2 of 3 (small errors add up over 250 steps without a resting point).
+- S3. Rate-coded dot: < 30% at |v| = 16 in 3 of 3 even with the step taught: the step itself must output 3.75, a value it never produced (tanh neurons saturate). A magnitude carried as a number does not loop.
+
+## 2026-12-06 21:55 UTC — Part 2 tuning before the real runs (dev runs kept in `extrap/results/dev/`, logs in `extrap/logs/dev/`)
+- **First try, addition: the taught step was 100% right on every first step, yet the loop gave 50%.** The top cell never held a 1 in training (numbers of up to 8 bits on 9 cells), but later steps of the loop put carries there, and the step had never seen that. Fix: half the training states fill all 9 cells. Then (seed 1, K = 3, 1,500 steps): **hard loop 100% random and 100% chains at 8, 16, 32, 64, 128 and 256 bits.** The step must have met every local situation the loop will create: extrapolation by looping needs coverage of the step's local cases, not of sizes.
+- **Moving dot, place code:** with K = 3 / 1,500 steps the step was not learned; with K = 4 / 3,000 steps it was right at every |v| from 2 to 24, but the **stop case** failed: a lone dot (no bar left) disappeared instead of staying (0% of 381 lone dots, also in training). The one-cell target drowned in the loss. Fix: the dot cell weighted ×3 (`PW`) and 5,000 steps. Seed 1 then: hard loop 100% at |v| = 4, 6, 8, 12, 16, 24 (86% at |v| = 1, 91% at 2); seed 2 failed (step right only at |v| = 4).
+- Settings fixed from here: K = 4, 5,000 steps, PW = 3, for all three tasks. Because seeds 1–2 were looked at while tuning, **seeds 4–6 are added as untouched seeds** for `tied`. Runs: tied seeds 1–6, plain seeds 1–3, three tasks, 27 runs (`runstep.sh`, after the part 1 runs end). Predictions S1–S3 unchanged.

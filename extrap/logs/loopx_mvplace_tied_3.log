@@ -1,0 +1,25 @@
+/home/user/creepy-crawlers/extrap/loopx.py:165: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.append((it, round(float(loss), 4)))
+0 2.7495
+100 2.2398
+200 1.9568
+300 1.7751
+400 1.6323
+500 1.2505
+600 1.2426
+700 1.2147
+800 1.0313
+900 1.0855
+1000 1.1006
+1100 1.1222
+1200 0.9553
+1300 1.0972
+1400 0.9543
+1500 0.9177
+1600 0.7521
+1700 0.7521
+1800 0.9235
+1900 0.7552
+2000 0.7125
+2100 0.7145
