@@ -1,0 +1,128 @@
+{
+ "config": {
+  "rt": 0,
+  "eye": 0,
+  "hub": 0,
+  "musc": 1,
+  "skill": "s2",
+  "seed": 3,
+  "gens": 60,
+  "pop": 64,
+  "K": 3,
+  "n": 8,
+  "H": 12,
+  "M": 3,
+  "nparams": 369,
+  "init": "runs/tskill_land_3_musc_school.npz"
+ },
+ "history": [
+  {
+   "gen": 0,
+   "score": 0.6458780952352009
+  },
+  {
+   "gen": 10,
+   "score": 0.5697033524489934
+  },
+  {
+   "gen": 20,
+   "score": 0.7899721817756962
+  },
+  {
+   "gen": 30,
+   "score": 0.9273366739040525
+  },
+  {
+   "gen": 40,
+   "score": 0.7801919719680978
+  },
+  {
+   "gen": 50,
+   "score": 0.8628899357426094
+  },
+  {
+   "gen": 60,
+   "score": 0.7084361710687993
+  }
+ ],
+ "test": {
+  "n8": {
+   "score": 0.6315579307996669,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.73475,
+   "tip_attached_last_3s": 0.737,
+   "two_segments_last_3s": 0.08416666666666667
+  },
+  "n16": {
+   "score": 0.6064807906158791,
+   "n": 40,
+   "touched": 1.0,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.64875,
+   "tip_attached_last_3s": 0.6456666666666667,
+   "two_segments_last_3s": 0.11066666666666666
+  },
+  "land_n8": {
+   "score": 1.0923357085774448,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.73475,
+   "tip_attached_last_3s": 0.737,
+   "two_segments_last_3s": 0.08416666666666667
+  },
+  "wrap_n8": {
+   "score": 0.2078634863552224,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.73475,
+   "tip_attached_last_3s": 0.737,
+   "two_segments_last_3s": 0.08416666666666667
+  },
+  "alift_n8": {
+   "score": -0.4578360252048947,
+   "n": 40,
+   "touched": 1.0,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": -0.5196735077968776,
+   "dropped": 0.85,
+   "contact_last_2s": 0.15725,
+   "tip_attached_last_3s": 0.18116666666666664,
+   "two_segments_last_3s": 0.0
+  },
+  "grab_n8": {
+   "score": -1.0103547600698461,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": -0.6424401397067135,
+   "dropped": 0.8,
+   "contact_last_2s": 0.113,
+   "tip_attached_last_3s": 0.12533333333333335,
+   "two_segments_last_3s": 0.06183333333333334
+  },
+  "n8_suckers_off": {
+   "score": 0.10336503071152547,
+   "n": 40,
+   "touched": 0.875,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.308,
+   "tip_attached_last_3s": 0.0,
+   "two_segments_last_3s": 0.03166666666666666
+  }
+ },
+ "seconds": 3382
+}

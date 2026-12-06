@@ -1,0 +1,128 @@
+{
+ "config": {
+  "rt": 0,
+  "eye": 0,
+  "hub": 0,
+  "musc": 1,
+  "skill": "land",
+  "seed": 1,
+  "gens": 60,
+  "pop": 64,
+  "K": 3,
+  "n": 8,
+  "H": 12,
+  "M": 3,
+  "nparams": 369,
+  "init": "runs/tskill_reach_1_musc.npz"
+ },
+ "history": [
+  {
+   "gen": 0,
+   "score": 0.1263739434780347
+  },
+  {
+   "gen": 10,
+   "score": 0.3627999403497316
+  },
+  {
+   "gen": 20,
+   "score": 0.42398280087017814
+  },
+  {
+   "gen": 30,
+   "score": 0.2743743155720691
+  },
+  {
+   "gen": 40,
+   "score": 0.4163523261728391
+  },
+  {
+   "gen": 50,
+   "score": 0.20237823471825656
+  },
+  {
+   "gen": 60,
+   "score": 0.38375544205688716
+  }
+ ],
+ "test": {
+  "n8": {
+   "score": 0.2710068392317807,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.519,
+   "tip_attached_last_3s": 0.025,
+   "two_segments_last_3s": 0.0155
+  },
+  "n16": {
+   "score": 0.20142662728730976,
+   "n": 40,
+   "touched": 1.0,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.45975,
+   "tip_attached_last_3s": 0.0,
+   "two_segments_last_3s": 0.012499999999999999
+  },
+  "land_n8": {
+   "score": 0.2710068392317807,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.519,
+   "tip_attached_last_3s": 0.025,
+   "two_segments_last_3s": 0.0155
+  },
+  "wrap_n8": {
+   "score": 0.08964572812066958,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.519,
+   "tip_attached_last_3s": 0.025,
+   "two_segments_last_3s": 0.0155
+  },
+  "alift_n8": {
+   "score": -0.490734311930862,
+   "n": 40,
+   "touched": 1.0,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": -0.6019409104804919,
+   "dropped": 0.975,
+   "contact_last_2s": 0.00425,
+   "tip_attached_last_3s": 0.0,
+   "two_segments_last_3s": 0.0
+  },
+  "grab_n8": {
+   "score": -1.1527440627303869,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": -0.739453061843928,
+   "dropped": 0.9,
+   "contact_last_2s": 0.0,
+   "tip_attached_last_3s": 0.0,
+   "two_segments_last_3s": 0.0
+  },
+  "n8_suckers_off": {
+   "score": 0.2458845265208845,
+   "n": 40,
+   "touched": 0.9,
+   "lifted_15cm": 0.0,
+   "mean_rise_end": 0.0,
+   "dropped": 0.0,
+   "contact_last_2s": 0.519,
+   "tip_attached_last_3s": 0.0,
+   "two_segments_last_3s": 0.0155
+  }
+ },
+ "seconds": 3155
+}

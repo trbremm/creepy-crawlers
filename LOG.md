@@ -5816,3 +5816,11 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
   - Learned cells (reach cell + 6 feel sockets, ES): true touch 78 / 73 / 78% (8 segments), 73 / 79 / 82% (16); with the school's guess 74 / 64 / 45% and 80 / 61 / 45%; no touch 43–58% and 25–36%. A catapult loophole in "held" was found and fixed by the reviewer.
   - Feeling *where* and *which side* is what a grab needs; shape and size barely enter.
 - Not done: catalog tile for this (owed); the tentacle toy page (`docs/tentacle/`) is unchanged, the bundles contain no new toy build.
+
+## 2026-12-06 10:18 — Branch `tentacle` merged into `main` (owner: "Combine back to main, let's keep one branch only")
+
+- Before merging, `main` (`c6acfaa`) and `tentacle` (`aadcb16`) were both on GitHub as they stood (owner: "Push before that"; checked with `git ls-remote`).
+- Merge of `tentacle` (36 commits ahead of main since they split at `0775fcb`, 2026-12-03; 470 new files): tentacle arm code, touch and grab schools, results, weights and videos now under `walk/` on main.
+- **One conflict, `LOG.md`.** Resolved by keeping main's log unchanged and saving the tentacle branch's 643 log lines, unchanged, as **`LOG_tentacle.md`** (they were a pure addition on that branch). Both logs are now on main; nothing was rewritten.
+- **Five files the branch had deleted are kept** on main (`walk/results/crawl_leg_6_0_smoke.json` and four `crawl_leg_6_0_smoke_*.gif`; deleted on the branch in `5df12e5`): we do not remove result files.
+- For the reviewer: from now on there is one branch. Bundles should be made against `main`.
