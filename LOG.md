@@ -2743,4 +2743,4 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - **The exact rule gains most:** guess 65 → 76%, with 3 tries 75 → 88%, round objects 50 → 76%.
   - The learned cells with touch gain on round objects (+15 to +30 points for true touch), but not on average. The seed spread is still large: guess 45–80%.
   - The no-touch cells get worse on 16 segments (25–36% against 43–58%). Without knowing the side, the finer arm's tighter curls miss more often.
-  - Lesson: check what "success" can be gamed by. The catapult hid for one seed on 8 segments' worth of results only because those cells never found it.
+  - Lesson: check how a success test can be gamed. The loophole was there on 8 segments too; those cells just never found it.
