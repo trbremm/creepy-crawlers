@@ -35,8 +35,8 @@ def main():
     par = R.Sheet().to(R.DEV); par.load_state_dict(torch.load(f'{HERE}/runs/route_{seed}.pt', map_location=R.DEV)['state']); p0 = vec(par)
     dirs = dict(scale=vec(practise(par, 12, ft, 7000 + seed)) - p0, same=vec(practise(par, 8, ft, 8000 + seed)) - p0)
     rnd = torch.randn_like(p0); dirs['random'] = rnd / rnd.norm() * dirs['scale'].norm()
-    if E('PURE'): dirs = dict(pure=dirs['scale'] - dirs['same'], scale=dirs['scale'])                # PURE=1: the scale step with the 'more practice' step taken out
     out = dict(config=dict(seed=seed, ft=ft, norm_parent=float(p0.norm()), norm_scale=float(dirs['scale'].norm()), norm_same=float(dirs['same'].norm()), norm_pure=float((dirs['scale'] - dirs['same']).norm()), cos_scale_same=float(F.cosine_similarity(dirs['scale'], dirs['same'], 0))), results={})
+    if E('PURE'): dirs = dict(pure=dirs['scale'] - dirs['same'], scale=dirs['scale'])                # PURE=1: the scale step with the 'more practice' step taken out
     net = R.Sheet().to(R.DEV)
     for name, dv in dirs.items():
         for s in ((0, 0.5, 1, 1.5, 2, 3, 4) if name != 'random' else (1, 2)):
