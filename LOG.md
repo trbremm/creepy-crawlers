@@ -6213,3 +6213,14 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 **Not checked.** Whether more training gets seed 2 out; how many neighbours hold a copy; whether a repaired cell passes the copy on (damage twice).
 
 **Plan.** (a) The trap: 5 seeds at 6,000 steps, and a version where damage is trained from the first step in every episode. (b) Then the second scale as the owner framed it: the links, with a full wipe of activity as the lesson, and the question whether activity and links share the work or one takes all (the smoke run suggested links take all).
+
+## 2026-12-06 20:59 — Owner: an uneven lattice instead of labelled sides; predictions
+
+- Owner, on "each cell hears its four neighbours separately": "Hm, a lattice that allows for cells to tell vicinity assimetricly?" My reading: the tissue itself should be uneven, so that a cell can tell who spoke without being handed four labelled wires (which amounts to giving every cell the same compass).
+- **Code change.** `memschool.py`: `DIR=2` and `DIR=3`. The cell hears ONE sum of its four neighbours' messages; the links carry no label, they differ in strength, the same way at every cell. `DIR=2`: one strength per side (1, 0.6, 0.35, 0.2). `DIR=3`: a fixed random strength (−1 to 1) per side and per message number. Both fixed, not learned. 1,353 numbers (fewer than the labelled version's 1,865).
+- **Run next:** `ARM=act DIR=<2|3> PATCH=0.25 TAG=_patch_lat<2|3>`, 3 seeds each, 3,000 steps.
+
+**Predictions:**
+- L1. `DIR=3` repairs (silenced cells ≥ 80% at 25% damage, gap 20) in ≥ 1 of 3: eight message numbers mixed with different strengths per side can be un-mixed.
+- L2. `DIR=2` repairs in fewer runs than `DIR=3`, possibly none: with one strength per side the four voices arrive as one blurred sum, and telling them apart needs a code the rule must invent.
+- L3. The trap stays: every run sits at 87.5% for at least 1,000 steps.

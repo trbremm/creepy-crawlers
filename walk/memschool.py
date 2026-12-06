@@ -33,7 +33,11 @@ def sched(rng, G, nd=0, ow=0, wipe=0, wipe_last=False, patch=0):
 class Mem(nn.Module):
     def __init__(s, fast, solo):
         super().__init__(); s.fast, s.solo = fast, solo; c = lambda i, o, b=True: nn.Conv2d(i, o, 1, bias=b); mlp = lambda i, o: nn.Sequential(c(i, HID), nn.Tanh(), c(HID, o))
-        nin = CH + 3 + (4 if DIR else 2) * CH + (CH if fast else 0); s.msg, s.upd, s.gate, s.out = mlp(CH, CH), mlp(nin, CH), mlp(nin, CH), mlp(CH, 1)
+        nin = CH + 3 + {0: 2, 1: 4, 2: 1, 3: 1}[DIR] * CH + (CH if fast else 0)
+        # DIR 2 / 3: an uneven lattice (owner, 2026-12-06). The cell hears ONE sum of its neighbours; the links are not labelled, they differ in strength.
+        # 2: one fixed strength per side (1, 0.6, 0.35, 0.2), same for every message number; 3: a fixed random strength per side and per message number
+        g = torch.tensor([1, 0.6, 0.35, 0.2])[:, None].expand(4, CH) if DIR == 2 else torch.tensor(np.random.default_rng(0).uniform(-1, 1, (4, CH)), dtype=torch.float32)
+        s.register_buffer('lat', g.reshape(4, 1, CH, 1, 1).clone()); s.msg, s.upd, s.gate, s.out = mlp(CH, CH), mlp(nin, CH), mlp(nin, CH), mlp(CH, 1)
         if fast: s.msgf, s.pre, s.post = mlp(CH, CH), c(CH, R, False), c(CH, R, False); s.lam = nn.Parameter(torch.tensor(-4.0)); s.eta = nn.Parameter(torch.tensor(0.0))
 
     def run(s, pats, steps, noise=0.0, cut=False, trace=False):
@@ -41,8 +45,8 @@ class Mem(nn.Module):
         B, n, _ = pats['A'].shape; h = torch.zeros(B, CH, n, n); w = torch.zeros(B, 5, n, n); z0 = torch.zeros(B, 1, n, n); outs = []; tr = []
         for kind in steps:
             x = pats[kind][:, None] if kind in pats and kind != 'P' else z0; sig = torch.cat([x, z0 + (kind in 'AB'), z0 + (kind == 'R')], 1)
-            if s.solo: nb = [torch.zeros_like(h)] * (4 if DIR else 2)
-            else: ms = torch.stack([torch.roll(s.msg(h), sh, (2, 3)) for sh in SH[1:]], 0); nb = list(ms) if DIR else [ms.max(0).values, ms.mean(0)]
+            if s.solo: nb = [torch.zeros_like(h)] * {0: 2, 1: 4, 2: 1, 3: 1}[DIR]
+            else: ms = torch.stack([torch.roll(s.msg(h), sh, (2, 3)) for sh in SH[1:]], 0); nb = list(ms) if DIR == 1 else [(ms * s.lat).sum(0)] if DIR > 1 else [ms.max(0).values, ms.mean(0)]
             inp = [h, sig] + nb
             if s.fast:
                 mf = s.msgf(h); ks = range(1) if s.solo else range(5)
