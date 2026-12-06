@@ -6477,3 +6477,29 @@ Share of the hidden pattern kept (1 = perfect, 0 = as good as answering zero, be
 - S2. The moiré pitches beat `same` by ≥ 0.05 share kept at 16 slices, mean of 3 seeds (low confidence): a drifting crossing gives points varied surroundings.
 - S3. Nothing extrapolates: ≤ 0.1 kept at 64 and 128 slices in 18 of 18.
 - S4. Loop no better than open (within 0.05, mean of 3 seeds) for each pitch.
+
+## 2026-12-06 23:48 — Two spirals: nothing is kept at any pitch (18 runs)
+
+**Run.** `PITCH=<same|moire|moire8> LOOP=<0|1> AXIS=0 SEED=<1|2|3> python spiral.py` (`ribbon/run_spiral.sh`), 4,000 steps, about 2 minutes each. Results `ribbon/results/spiral_*.json`.
+
+Share of the hidden pattern kept, seeds 1 / 2 / 3:
+
+| volume | 16 slices (trained) | 32 | 64 | 128 |
+|---|---|---|---|---|
+| same pitch, open | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 | 0 / 0 / 0 |
+| same pitch, loop | .04 / .04 / .04 | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 |
+| moiré (4 vs 3.2), open | .02 / .01 / .01 | .01 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| moiré (4 vs 3.2), loop | .03 / .03 / .02 | .02 / .02 / −.01 | .01 / .01 / −.05 | 0 / 0 / −.05 |
+| moiré8 (4 vs 2.67), open | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 | 0 / 0 / 0 |
+| moiré8 (4 vs 2.67), loop | .04 / .04 / .03 | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 |
+
+- Every run settles on answering almost zero everywhere. The seeds agree to the second decimal, so this is one outcome, not noise.
+- Picture of the volumes: `ribbon/results/geometry.png` (`plot_geometry.py`): two learned free clouds and the two spiral shapes.
+
+**Against the predictions:** S1 (spirals no better than the free cloud, distance only) **held, more strongly than expected**: the spirals are worse (0.01–0.04 against 0.06–0.23). S2 (moiré beats same pitch by ≥ 0.05) **failed**: no difference. S3 (nothing extrapolates) **held**, 18 of 18. S4 (loop no better than open) **held** (loop 0.02 higher at 16 slices, everywhere).
+
+**Reading, for the whole ribbon line (42 runs, 3 seeds per volume):**
+- **Addition (digital):** a looping or open point cloud with strengths from distance only learns 8-bit addition and runs it on 128 bits, in nearly every run. The loop does not help; with distance only it is worse than the open cylinder. The repeated slices make this easy, so it says little.
+- **Continuing smooth waves (analog):** not learned well by any version. Free cloud: best 0.57 at the training length, nothing beyond. Spirals: nothing.
+- **Loop against open:** no case where the loop helps by more than 0.02.
+- **What I cannot separate yet:** whether the waves fail because of the volume idea or because of my choices: one number per point, settling to a resting state (a resting state of a network with symmetric strengths smooths, it does not easily oscillate), 4,000 steps. Two cheap checks would settle it. (a) The same cloud with a few numbers per point. (b) Read the answer while the activity is still travelling instead of at rest. Spirals with learned positions are a third option. None run; for the owner to choose.
