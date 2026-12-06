@@ -5575,3 +5575,20 @@ Random direction at s = 1: 79.0 / 34 | 91.0 / 36 | 67.6 / 30 (harm). 8 × 8 stay
 - The scale and same steps are 0.82–0.87 alike, so most of the scale step is "more practice" (which hurts). What is left when that is taken out may be the cleaner dial.
 
 **Follow-up launched:** `PURE=1 python route_dial.py` → `route_dial_<s>_pure.json`: dial along (scale step − same step). Predictions: P1 the pure direction at s = 1 is at least as good as the scale step at s = 1 on 32 × 32 gets-there in ≥ 2 of 3 seeds; P2 it tolerates a longer push: at s = 3, 32 × 32 cells right stays within 2 points of its best setting in ≥ 2 of 3 seeds (the scale direction did so in 1 of 3).
+
+## 2026-12-06 08:19 — Route school v2 (settle counts over a 4× range, 8 × 8 and 12 × 12; 3 seeds): the answer now rests
+
+**Run:** `KS=16,24,48,64 NS=8,12 TAG=_v2 SEED=1,2,3 python routeschool.py` → `walk/results/route_<s>_v2.json`, `runs/route_<s>_v2.pt`. Cells right / mazes exact / arrives within twice the shortest route (%):
+
+| test | seed 1 | seed 2 | seed 3 | v1 for comparison (seeds 1 / 2 / 3) |
+|---|---|---|---|---|
+| 8 × 8, K 48 | 100 / 100 / 100 | 100 / 100 / 100 | 99.9 / 99 / 100 | 100 / 100 / 100 each |
+| 16 × 16, K 48 | 98.6 / 85 / 97 | 98.5 / 86 / 97 | 97.8 / 86 / 95 | 99.2 / 87–89 / 98 |
+| 16 × 16, K 96 | 98.9 / 86 / 98 | 98.6 / 86 / 97 | 97.9 / 87 / 96 | exact 82 / 52 / 12 |
+| 32 × 32, K 96 | 94.3 / 23 / 84 | 93.4 / 13 / 84 | 91.7 / 23 / 80 | 98.9 / 27 / 98, 94.7 / 7 / 60, 91.7 / 0 / 71 |
+| 32 × 32, K 192 | 94.3 / 23 / 84 | 93.4 / 10 / 84 | 91.7 / 23 / 80 | arrives 30 / 46 / 66 |
+
+- V1 (resting point: 16 × 16 exact at K 96 within 5 points of K 48): **held 3 of 3**; on 32 × 32 doubling the rounds changes nothing at all. Practising a 4× range of settle counts gave what two counts did not.
+- V2 (32 × 32 ≥ 98% of cells right in ≥ 2 of 3): **failed** (94.3 / 93.4 / 91.7); exact below the hand rule: held.
+- V3 (8 × 8 still 100% exact at K 48 in 3 of 3): 100 / 100 / 99, held in 2.
+- Organic reading (the owner's yardstick): the plain walker now gets there in 80–84% of starts on sheets 4 × the practised side whatever the settling, in all 3 seeds (v1: 30–98%, depending on seed and rounds). Slightly less sharp where practised (16 × 16: 98.6 against 99.2% of cells), much steadier beyond. With the "been here" trace v1 already reached 98–100%; v2 with the trace not yet run.
