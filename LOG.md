@@ -5985,3 +5985,28 @@ Before/after: `walk/web/shots/species_before_after_20261206.png`; every body typ
 ## 2026-12-06 12:45 — Species drawing pass approved by the owner: rebuilt, merged, published
 
 - Owner: "Approved". `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #2, and the public "Ink critters toy" artifact republished with the same build (was 1796552091-f2b8).
+
+## 2026-12-06 13:05 — Critters toy: whole bodies bump; bugs bump into and feel each other (cloud thread, PR; not published)
+
+**Owner's ask:** "We need to work on critter critter collision. Also on the tail of long ones clipping through obstacles", then "Critters should also identify each other as obstacles".
+
+**Changed:** `walk/web/page.html` only (new `bodyLocal`, `bodyWorld`, `nudgeW`, `nudge`, `bodyOffObstacles`, `bodiesApart`, `otherBodies`; small hooks in `lifeStep`, `arenaStep`, `senses`, `mapSee`, `makeAgent`, `build`; the "How it works" text). `sim.js`, the rules and every controller are untouched. Published copies (`walk/web/index.html`, `docs/critters/index.html`) NOT rebuilt; `python build.py` once the owner likes it.
+
+- Each body is a row of circles along its segments (radius = half the segment's width; caterpillars 1.4× that, because they are drawn as a plump tube). After each step every circle behind the head is pushed out of stones, wood, ponds and the shore. The push is a rigid nudge of the whole body (position-based dynamics: it moves the body and turns it about its middle by the lever of the circle that hit). Joint angles are not touched, so legs and follow-the-leader bending run as before. The head's old 1 m push-out is kept and runs last.
+- After all bugs have stepped, overlapping bugs are pushed apart the same way (each gives by its own weight), then pushed out of obstacles again. The chasing spider is not part of this (it still catches at 1.5 m).
+- Feelers: other bugs' circles go into the five feelers like stones, so the dodge brain sees them. Exception: the mate a fed bug is heading for (else it dodges it and never visits). Map marks use only the feelers' view of things that stay put (bugs move).
+
+**How it was checked:** new headless harness `walk/web/collide/eval.js` (Playwright, seeded `Math.random`, no animation loop, so runs repeat exactly; the arena is stepped directly). Metrics every 5 steps: "clip" = a bug with any circle behind the head more than 0.15 m inside an obstacle; "overlap" = bug pairs overlapping by more than 0.15 m (same circle sizes, W/2, for before and after); food, mate visits, deaths. **8 seeds × 300 simulated s each**, same seeds before and after (runs diverge at the first contact, so seeds are not paired step by step). Summary `walk/web/collide/results/summary.txt`, per-run JSON beside it (`collide/summarize.py` pools them). Mean ± standard error over 8:
+
+| | clip % of bug-time | overlapping pairs at a time | food per arena | mate visits | deaths |
+|---|---|---|---|---|---|
+| before | 4.84 ± 0.75 | 0.274 ± 0.038 | 178 ± 6 | 27.0 ± 3.2 | 6.5 ± 0.8 |
+| after (all on) | 0.17 ± 0.05 | 0.011 ± 0.009 | 157 ± 11 | 23.5 ± 3.5 | 7.3 ± 1.3 |
+
+Food per minute alive, by kind (before → after): insect 3.7 → 4.5, ant 5.3 → 4.6, centipede 6.4 → 6.5, **caterpillar 6.6 → 4.5**. Bugs that moved under 1 m in 5 s: 2.0% → 5.3%. Caterpillar speed 3.6 → 3.0 m/s; the others unchanged. So the food loss is mostly caterpillars, which used to slide through stones and wood and now get held up. With the off-switches set (`collideOn = feelOthers = false`), the new page gives the same positions as the old one to 6 decimals after 600 steps (seed 1), so the old behaviour is exactly recoverable.
+
+**Variants tried (8 seeds each, files kept):** obstacles only (`obst`: food 152, deaths 9.4); obstacles with translation only, no turning (`obstBT0`: food 149, spider deaths 5.1); caterpillar thin against obstacles (`obstThin`: food 152, caterpillars no better); a back-off spin when the body is bumped and not moving (`backoff`: food 158, deaths 9.1, stuck unchanged; reverted). None recovered the food, so the plain version stays.
+
+**Honest limits:** collisions are hand-written; no brain was retrained, and the practice worlds in the bug's head still bump only the head, so dreams do not learn to keep the tail clear. Legs still pass through things (only bodies collide). Food per arena is down about 12% (1.7 combined standard errors), mostly caterpillars. Judged by eye in two scenes only (`walk/web/shots/collide_before_after_20261206.png`, made with `collide/shots.js`, which switches the new code on 1 s before the picture so the history is shared). Not checked on a phone; headless desktop frame rate was the same (15–16 fps in software rendering, both versions).
+
+**Next (if wanted):** let the tail bend around a stone instead of the whole body turning; or put full-body bumping into the dream worlds so the brains can learn to keep long bodies clear.

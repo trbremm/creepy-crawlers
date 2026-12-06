@@ -1,0 +1,47 @@
+{
+ "steps": 15000,
+ "ms": 25850,
+ "msPerStep": 1.723,
+ "bugSteps": 20186,
+ "clipFrac": 0.0003,
+ "clipMeanDepth": 0.473,
+ "overlapPairsPerSample": 0.004,
+ "deepOverlapPairsPerSample": 0.002,
+ "aliveSecByKind": {
+  "insect": 47,
+  "ant": 165,
+  "centi": 829,
+  "cater": 975
+ },
+ "speedByKind": {
+  "insect": 3.298,
+  "ant": 3.81,
+  "centi": 3.754,
+  "cater": 3.49
+ },
+ "stuckFrac": 0.0334,
+ "eaten": 219,
+ "eatenByKind": {
+  "insect": 2,
+  "ant": 23,
+  "centi": 96,
+  "cater": 98
+ },
+ "mateVisits": 34,
+ "bugsSeen": 16,
+ "deaths": {
+  "spider": 2,
+  "pit": 7,
+  "hunger": 0,
+  "cold": 0
+ },
+ "births": 8,
+ "alive": 7,
+ "seed": 5,
+ "feel": true,
+ "noBugPush": false,
+ "bumpTurn": 1,
+ "thinObst": false,
+ "errors": [],
+ "page": "page.html"
+}
