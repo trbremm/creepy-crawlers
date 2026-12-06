@@ -5095,3 +5095,34 @@ Paired over the 60 worlds: map_fast − none +15.8 ± 2.3, +15.3 ± 2.2, +13.3 �
 - **Done:** `docs/critters/index.html` was noted as not updated; copied from `walk/web/index.html` (the script parses under node; the same stub error as the previous version, so no new error visible to my check).
 - Not touched: the open items there (pantry rarely found, looping trips, one kind takes over, no world edge, dead code).
 - Link to the navigation experiment above: the toy's map is hand-built and places are stored as positions; `placemem.py` asks whether the learned rule can hold a map. The toy's finding that drift ruins the map (strong drift = as bad as before) matters for the far read-out planned above, which also needs reckoning.
+
+## 2026-12-06 03:25 — mb4 complete (lying lessons, 18 runs): memory chambers do not pay
+
+**Runs:** `mb4.py`, kinds one, hour8, multi2/3/4/8 × seeds 1–3, trained at 75% true lessons, 1500 steps. Results `walk/results/mb4_<kind>_<seed>.json`. Ideal observer (`mb_ideal.json`): 92.4 / 81.5 / 64.6 / 100 at true90 / true75 / true60 / alltrue.
+
+| model | true90 (seeds 1 / 2 / 3) | true75 | true60 | all true | forgetting per encounter |
+|---|---|---|---|---|---|
+| one | 89.4 / 89.3 / 90.0 | 79.6 / 79.1 / 80.0 | 63.2 / 63.0 / 63.6 | 93.1 / 93.6 / 94.2 | 1.1–1.5% |
+| hour8 | 86.2 / 89.1 / 86.2 | 78.8 / 79.8 / 78.3 | 63.5 / 63.6 / 63.2 | 88.8 / 92.9 / 89.1 | 0.8–1.2% |
+| multi2 | 89.3 / 89.8 / 88.7 | 79.7 / 79.9 / 79.9 | 63.7 / 63.5 / 63.7 | 93.3 / 93.6 / 91.7 | 0.3% and 25–32% |
+| multi3 | 89.5 / 89.6 / 88.7 | 80.1 / 79.9 / 79.7 | 63.7 / 63.5 / 63.7 | 93.2 / 93.3 / 92.0 | 0.4%, 1%, 21–22% |
+| multi4 | 88.6 / 89.3 / **50.3** | 79.7 / 80.0 / **50.2** | 63.5 / 63.7 / **50.3** | 92.0 / 92.9 / **50.6** | 0.4% to 9–29% |
+| multi8 | 89.4 / 90.0 / 89.4 | 79.8 / 80.1 / 79.9 | 63.5 / 63.6 / 63.6 | 93.1 / 93.6 / 92.8 | 0.1% to 21–24% |
+
+multi8 − one, per seed: true90 +0.0 / +0.7 / −0.7; true75 +0.2 / +1.1 / −0.1; true60 +0.3 / +0.7 / −0.1; all true −0.0 / −0.1 / −1.4. hour8 − one: true90 −3.3 / −0.1 / −3.9.
+
+**Predictions:**
+- U1 (lying lessons take "one" off the ceiling, ≤ 95% at true75): held (79–80%), but trivially: the ideal is 81.5%.
+- U2 (multi8 beats one and hour by ≥ 2 points at true75 in ≥ 2 of 3): **failed.** +0.2 / +1.1 / −0.1 over one. As noted on 2026-12-05 the prediction was badly posed: one speed is only 1.5–2.4 points below the ideal, so 2 points were hardly available.
+- U3 (multi2 gets ≥ 60% of multi8's gain): moot, there is no gain.
+- U4: the spread of forgetting speeds ≥ 10× held in all 11 healthy multi runs (0.1–0.5% beside 9–32%); "shared models forget below 0.9%" failed for one (1.1–1.5%), held or near for hour8 (0.8 / 0.9 / 1.2%).
+- U5 (mine: gain grows as lessons get less reliable; reviewer's: grows to 75% then shrinks): neither can be judged, the gain is inside ± 1 point everywhere.
+
+**Reading.**
+- The chambers form every time (fast and slow speeds appear without being asked), but the single-speed rule does as well with 59 numbers. The earlier "multi8 beats hour8 by 2.4 points at true90" was the hourglass being worse (2 of 3 seeds at 86.2), not the chambers being better.
+- With all lessons true these models score 93–94%, below the 99–100% of the rules trained on true lessons: training on lies costs about 6 points when lessons are in fact true.
+- **mb4_multi4_3 collapsed to chance (50%)** in all four exams; 1 of 18 runs. Not rerun, cause not looked for.
+- Caveat as before: all seeds share one Kenyon projection and one exam stream.
+- **Decision:** the flowing multi-chamber hourglass is dropped (it was conditional on chambers paying). In the body (bugsmell, placemem) what mattered was the forgetting speed fitting the world's speed, which a single dial can do.
+
+**Catalog:** Ch tile set to "partly" with these numbers; law 10 rewritten as "One memory speed was enough". Script executed with node before pushing.
