@@ -5824,3 +5824,16 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - **One conflict, `LOG.md`.** Resolved by keeping main's log unchanged and saving the tentacle branch's 643 log lines, unchanged, as **`LOG_tentacle.md`** (they were a pure addition on that branch). Both logs are now on main; nothing was rewritten.
 - **Five files the branch had deleted are kept** on main (`walk/results/crawl_leg_6_0_smoke.json` and four `crawl_leg_6_0_smoke_*.gif`; deleted on the branch in `5df12e5`): we do not remove result files.
 - For the reviewer: from now on there is one branch. Bundles should be made against `main`.
+
+## 2026-12-06 10:19 — Branch `combine/project-milli-vibe` merged into `main` (its one unmerged commit, `c67fbfe` "Learned fold")
+
+- 26 files under `cog_smallworld/` (learned fold: code, predictions, results, figure). One conflict, `LOG.md`: main's log kept; the branch's 8 added lines are copied here unchanged:
+
+
+### (from the branch) 2026-12-05 ~13:20 UTC: learned fold (cog_smallworld/fold.py), owner's DNA-looping / protein-folding idea
+- What: ordered sheet + soft trainable contact map (each cell picks one non-neighbour source, softmax temperature 1 -> 0.05, gate with L1 1e-3) = LF; then retrain from scratch with LF's top-2 (F2) / top-9 (F9) contacts as hard links. Seeds 0-2, 3000 steps, same recipe. Predictions first: `cog_smallworld/PREDICTIONS_fold.md`.
+- 9-exam mean (3-seed mean): F2 0.120 (0.119-0.122) vs random 2 links S1 0.134 (0.119-0.152); F9 0.122 vs random 9 links S5 0.136; LF soft 0.128; S20 (35 random) 0.125; V6 shuffled 0.118; NEAR 0.141; ordered 0.191.
+- Where contacts land: in all 3 seeds all top-9 contacts run from inputs (t 0-7) to the read-out end (t 13-17); the strongest two feed the read-out area from inputs t=4-5. No other loops. Figure `cog_smallworld/fig_fold.png`.
+- Predictions P-F1..P-F5 held (P-F4 only on the 3-seed mean: two seeds at 0.131 vs <= 0.13).
+- Odd: gates never opened (all 0.25-0.29), so the soft ranking is weak; the hard retrain is the clean test. NEAR has the same hops (3.0) but is worse than F2; guess: a labelled shortcut slot lets the rule treat far news differently (untested).
+- Next: NEAR with its nearby inputs routed through the shortcut slot (does the labelled channel matter?); try a learned fold on a tentacle/leg chain.
