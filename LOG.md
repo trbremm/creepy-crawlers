@@ -6614,3 +6614,20 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - **Continuing smooth waves (analog):** not learned well by any version. Free cloud: best 0.57 at the training length, nothing beyond. Spirals: nothing.
 - **Loop against open:** no case where the loop helps by more than 0.02.
 - **What I cannot separate yet:** whether the waves fail because of the volume idea or because of my choices: one number per point, settling to a resting state (a resting state of a network with symmetric strengths smooths, it does not easily oscillate), 4,000 steps. Two cheap checks would settle it. (a) The same cloud with a few numbers per point. (b) Read the answer while the activity is still travelling instead of at rest. Spirals with learned positions are a third option. None run; for the owner to choose.
+
+## 2026-12-06 23:40 — Owner: "Yes. Or a torus" → four numbers per point, and a bent torus (`ribbon/wave2.py`); predictions
+
+- Owner answered my question (is the wave failure the volume idea or my choice of one number per point?) with "Yes. Or a torus".
+- **`ribbon/wave2.py`.** Each point now holds D numbers. Still no links: what point j sends to point i is a sum over the 4 distance bands of band(d) × a D × D matrix shared by the whole volume, plus the axis term if `AXIS=1`. The strength between two points is still a function of their separation only, just a small matrix instead of one number. Checked: D = 1 gives exactly the strengths of `ribbon.py` (largest difference 6e-8). Per point: position, bias, input gains, answer weights. D = 4: 401 numbers (distance only) or 465 (with axis).
+- **Geometries:**
+  - `cyl_loop` and `cyl_open`, as before.
+  - `torus`: the slices bent round a ring whose centre line is T slices long (major radius T / 2π), with plain straight-line distance. Topologically, the looping cylinder already was a solid torus; this one is also bent. A 16-slice ring is strongly bent: the inner side is 1.55 from the ring's centre and the outer side 3.55, so inner points sit closer together. At 128 slices it is nearly straight, so testing on longer rings also changes the bend.
+- Task, training and scoring as `wave.py` (100 test patterns per length).
+- **Run:** D = 4 × {cyl_loop, cyl_open, torus} × AXIS {0, 1} × 3 seeds, plus torus with D = 1 × AXIS {0, 1} × 3 seeds: 24 runs. Nothing seen before these predictions (a 20-step run only checked that the code runs).
+- Owner, 23:37: "I wanted the spirals connected end to end". My reading: one closed path, up one spiral and back down the other. Next build, after these runs.
+
+**Predictions:**
+- P1. Four numbers per point keep more at the training length than one: mean share kept at 16 slices ≥ 0.2 higher than the same geometry with one number (cylinder: compared with the `wave.py` runs), for each of cyl_loop and cyl_open, with both distance only and with the axis term.
+- P2. It still does not extrapolate: at 64 and 128 slices, share kept ≤ 0.2 in ≥ 5 of 6 runs per geometry (D = 4).
+- P3. Torus vs looping cylinder (D = 4): at 16 slices within 0.1. At 128 slices the torus is worse, because the bend it trained on is gone (low confidence).
+- P4. Loop vs open: still no difference beyond 0.05 at any length (means of 3).
