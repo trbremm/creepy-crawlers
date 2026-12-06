@@ -5373,3 +5373,17 @@ Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − no
 - The sheet is far from the oracle (26%), so the school plan is not replacing something good; the hand rule is the reference for the route school only.
 
 **Next (launched):** `DAY=1800 TAG=_day1800 ONLY=none,sheet,sheet_nocur,sheet_notrace,oracle` on the same 60 worlds. Predictions: D1 sheet's and sheet_nocur's food per quarter keeps rising (last quarter ≥ 1.3 × first) while none stays flat (within ± 15%); D2 over the long day sheet catches up with sheet_nocur (difference inside 2 SEM or sheet ahead), because exploring is paid once; D3 the best sheet still stays under 40% of the oracle.
+
+## 2026-12-06 06:55 — Owner's idea: curiosity inverse to hunger; built and launched
+
+**Owner:** "Maybe curiosity should be inverse to hunger."
+
+**Code (`walk/mazemem.py`):** hunger rises 0 → 1 in HT = 60 s after a meal (1 at the start of the day). `sheet_hc`: a frontier cell is worth CMAX × (1 − hunger), CMAX = 0.6 (the fixed curiosity was 0.15): just fed, the bug explores even past known food; hungry, it only goes to food it knows (or wanders if it knows none). `sheet_hc_notrace`: the same without the "empty for now" trace (does being sent exploring after a meal do the trace's job?). `sheet_hcinv`: control, the other way round (CMAX × hunger). CMAX and HT were picked once, not tuned. 2-world code check only (tuning worlds): sheet 28.0, sheet_hc 24.0, sheet_hcinv 19.5.
+
+**Run:** `TAG=_hc ONLY=sheet_hc,sheet_hc_notrace,sheet_hcinv python mazemem.py`, the same 60 worlds as the 06:50 entry (sheet 22.2, sheet_nocur 25.4, sheet_notrace 22.9, none 16.4).
+
+**Predictions:**
+- Q1. Direction matters: sheet_hc eats more than sheet_hcinv (paired, beyond 2 SEM).
+- Q2. sheet_hc beats the fixed-curiosity sheet (22.2) beyond 2 SEM, and enters at least as many rooms.
+- Q3. sheet_hc does not beat sheet_nocur (25.4) beyond 2 SEM: in a 600 s day exploring still costs. (The long-day run is where it should show.)
+- Q4. Hunger-set curiosity does the trace's job: sheet_hc_notrace within 2 SEM of sheet_hc in food, and its return meals well above sheet_notrace's 0.9 (≥ 3).

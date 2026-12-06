@@ -20,6 +20,8 @@ Bugs:
              Curiosity: a cell with an untried side that has never-visited ground behind it is worth CUR (0.15).
              Reading by settling: drive r = max(M where T < 0.3, curiosity); activity v <- max(r, 0.9 x best linked neighbour's v), 40 times;
                the bug walks to the linked neighbour with the highest activity (or pushes at an untried side).
+  sheet_hc      curiosity inverse to hunger (owner's idea): worth CMAX (0.6) x (1 - hunger); hunger rises 0 -> 1 in HT (60) s after a meal
+  sheet_hc_notrace  the same without the empty trace       sheet_hcinv  control, the other way round: CMAX x hunger
   sheet_nocur   sheet without curiosity          sheet_notrace  sheet without the fast empty trace          sheet_slowonly  neither
   oracle     knows walls, doors, patches and items: shortest route (over rooms) to the nearest patch that has food
 N (60) worlds, the same for every bug. Scores: food per day; return meals (eaten in a patch room the bug had been out of for over 60 s);
@@ -36,6 +38,7 @@ DT = C.DT
 L, G, DOOR, PR, NI_, SIGHT, ENC = 22.0, int(E('G', '4')), 8.0, 4.0, 4, 6.0, 2.0
 W, NCR = L * G, 4; CS = L / NCR; NC = G * NCR
 DAY, REGROW, MOVE, SHUT, NP, LOOPS = float(E('DAY', '600')), float(E('REGROW', '60')), float(E('MOVE', '150')), float(E('SHUT', '0')), int(E('NP', '3')), int(E('LOOPS', '3'))
+CMAX, HT = float(E('CMAX', '0.6')), float(E('HT', '60'))   # hunger-set curiosity: hunger rises 0 -> 1 in HT s after a meal
 FM, FT, CUR, GAM, TG = float(E('FM', '0.002')), float(E('FT', '0.04')), float(E('CUR', '0.15')), 0.9, 0.3
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -104,7 +107,7 @@ def run(brain, seed, bug, trail=None):
     pos, th, c, ur = rcen((G // 2, G // 2)) - 1.0, rb.uniform(0, 2 * np.pi), 0.0, 0.0
     steps = int(DAY / DT); eaten = np.zeros(4, int); bumps = 0; returns = 0; entered = {room(pos)}; nmove, nshut = MOVE, SHUT if SHUT > 0 else 1e18
     lastin = {}; gap = {}; rnow = room(pos); ate = False; pmeal, tmeal = np.zeros(2), -1e9; target = None; aligned = False
-    sheet = bug.startswith('sheet'); cur = sheet and bug not in ('sheet_nocur', 'sheet_slowonly'); trace = sheet and bug not in ('sheet_notrace', 'sheet_slowonly')
+    sheet = bug.startswith('sheet'); cur = sheet and bug not in ('sheet_nocur', 'sheet_slowonly'); trace = sheet and bug not in ('sheet_notrace', 'sheet_slowonly', 'sheet_hc_notrace')
     if sheet: link = np.zeros((NC, NC, 4)); tried = np.zeros((NC, NC, 4), bool); M = np.zeros((NC, NC)); T = np.zeros((NC, NC)); cprev = cell(pos); push = None; vis = np.zeros((NC + 2, NC + 2), bool); vis[cprev[0] + 1, cprev[1] + 1] = True   # vis: cells the bug has stood in (padded by one)
     if bug == 'map':
         import placemem as Pm, bugsmell as Bm
@@ -144,7 +147,8 @@ def run(brain, seed, bug, trail=None):
             if sheet:
                 cc = cell(pos); r = M * (T < TG) if trace else M.copy()
                 fr = ~tried & ~np.stack([vis[2:, 1:-1], vis[:-2, 1:-1], vis[1:-1, 2:], vis[1:-1, :-2]], 2)   # frontier: an untried side with ground behind it the bug has never stood on
-                if cur: r = np.maximum(r, CUR * fr.any(2))
+                hunger = min(1.0, (now - tmeal) / HT); cu = CMAX * (1 - hunger) if bug in ('sheet_hc', 'sheet_hc_notrace') else CMAX * hunger if bug == 'sheet_hcinv' else CUR
+                if cur: r = np.maximum(r, cu * fr.any(2))
                 v = r.copy()
                 for _ in range(40):                                                                # settle: activity spreads through the learned links
                     nb = np.zeros_like(v); nb[:-1] = np.maximum(nb[:-1], link[:-1, :, 0] * v[1:]); nb[1:] = np.maximum(nb[1:], link[1:, :, 1] * v[:-1]); nb[:, :-1] = np.maximum(nb[:, :-1], link[:, :-1, 2] * v[:, 1:]); nb[:, 1:] = np.maximum(nb[:, 1:], link[:, 1:, 3] * v[:, :-1])
@@ -155,7 +159,7 @@ def run(brain, seed, bug, trail=None):
                     if 0 <= q[0] < NC and 0 <= q[1] < NC and link[cc][k] > 0 and GAM * v[q] > best: best, bd = GAM * v[q], k
                 push = None
                 if best > max(r[cc], 0.05): target = ccen((cc[0] + DIRS[bd][0], cc[1] + DIRS[bd][1]))
-                elif cur and fr[cc].any() and r[cc] <= CUR + 1e-9:                             # nothing better known: push at an untried side of this cell
+                elif cur and cu > 0.05 and fr[cc].any() and r[cc] <= cu + 1e-9:                             # nothing better known: push at an untried side of this cell
                     ks = np.where(fr[cc])[0]; push = int(ks[int(rb.integers(len(ks)))]); target = ccen(cc) + np.array(DIRS[push]) * CS
         if goal is None and target is not None: goal = target
         if goal is not None: x[0:3] = S.look(pos, th, goal); u = b.act(thb, x)[0]
