@@ -5504,3 +5504,24 @@ This is "change of units" inside one network: the same rule at every scale, and 
 - W3. Depth alone does not give a resting point: on 16 × 16, exact mazes still fall by more than 5 points from K 48 to K 96 in ≥ 2 of 3 seeds (same settle counts as flat v1).
 - W4. Two extra layers never practised (5 instead of 3) hurt: cells right on 32 × 32 fall by more than 2 points in ≥ 2 of 3 seeds.
 - W5. The volume does not reach the hand rule's 90% of 32 × 32 mazes exact at K 96 in any seed (pooling a maze loses its inner walls).
+
+## 2026-12-06 07:30 — Curiosity inverse to hunger (owner's idea), 60 maze worlds: the direction is right; the gain over fixed curiosity is not clear
+
+**Run:** `TAG=_hc ONLY=sheet_hc,sheet_hc_notrace,sheet_hcinv python mazemem.py` → `walk/results/mazemem_hc.json`. Same worlds as 06:50.
+
+| bug | food per day | by quarter | return meals | rooms |
+|---|---|---|---|---|
+| none | 16.4 ± 1.2 | | 5.3 | 10.5 |
+| sheet (fixed curiosity 0.15) | 22.2 ± 1.5 | 3.9 6.1 6.1 6.1 | 6.4 | 10.2 |
+| sheet_nocur | 25.4 ± 1.5 | 5.3 5.9 6.9 7.3 | 6.3 | 8.1 |
+| **sheet_hc** (curiosity = 0.6 × (1 − hunger)) | 24.2 ± 1.5 | 4.9 5.7 6.6 7.1 | 7.4 | 9.5 |
+| sheet_hc_notrace | 21.7 ± 1.4 | 5.9 5.1 5.8 5.0 | 1.8 | 6.1 |
+| sheet_hcinv (curiosity = 0.6 × hunger) | 19.1 ± 1.1 | 3.6 4.5 5.3 5.8 | 5.3 | 12.3 |
+
+Paired: hc − hcinv +5.2 ± 1.8; hc − sheet +2.0 ± 1.8; hc − sheet_nocur −1.2 ± 0.9; hc − hc_notrace +2.5 ± 1.0; hcinv − sheet −3.1 ± 1.4.
+
+- Q1 (direction matters, hc > hcinv beyond 2 SEM): **held** (+5.2 ± 1.8). Exploring when hungry enters the most rooms (12.3) and eats the least of all sheets.
+- Q2 (hc beats fixed curiosity beyond 2 SEM): **not shown** (+2.0 ± 1.8), with slightly fewer rooms (9.5 against 10.2).
+- Q3 (hc does not beat no curiosity in a 600 s day): held (−1.2 ± 0.9). It closes most of the gap fixed curiosity had (−3.2 ± 1.8) while still entering more rooms than no curiosity (9.5 against 8.1), and it has the most return meals (7.4).
+- Q4 (hunger-set curiosity does the empty trace's job): **failed.** Without the trace it eats less (−2.5 ± 1.0) and makes 1.8 return meals.
+- The long-day run (still going) has no hc bug in it; an hc long day is the natural follow-up, since exploring should pay later.
