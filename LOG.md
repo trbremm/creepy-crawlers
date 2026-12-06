@@ -6185,3 +6185,31 @@ The same at 10% and 50% damage (silenced cells 47–53% everywhere). All other l
 - R1. Silenced cells ≥ 90% at 25% damage, gap 20, in ≥ 2 of 3. If it stays at chance, the wiring was not the cause and it is a trap.
 - R2. At 50% damage silenced cells fall below 85%.
 - R3. Plain lessons unharmed (≥ 99% at gap 20).
+
+## 2026-12-06 17:55 — Memory school, damage lesson with separate hearing: repair appears in 2 of 3, late (3 runs)
+
+**Run.** `ARM=act SEED=<1|2|3> DIR=1 PATCH=0.25 TAG=_patch_dir python memschool.py`, 3,000 steps, 20 minutes each. Results `results/mem_act_<seed>_patch_dir.json`.
+
+Bits right in silenced / spared cells:
+
+| seed | gap 20: 10% / 25% / 50% damaged | gap 320: 10% / 25% / 50% damaged | repair first seen at step |
+|---|---|---|---|
+| 1 | 99.7/100 · 96.9/100 · 88.4/100 | 88.9/97.8 · 84.9/95.9 · 73.9/92.2 | 1,500 |
+| 2 | 50.3/100 · 51.0/100 · 50.6/100 | 51.8/99.7 · 50.4/99.7 · 50.2/99.7 | never |
+| 3 | 95.8/100 · 86.8/100 · 75.9/100 | 92.0/96.1 · 84.6/93.1 · 72.1/85.4 | 2,500 (still rising at the end) |
+
+Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold a little worse (hold 98.8 and 97.4; spared cells after damage 95.9 and 93.1) than the non-repairing run (99.7).
+
+- R1 (silenced cells ≥ 90% at 25% damage in ≥ 2 of 3): **failed as written, 1 of 3** (96.9, 51.0, 86.8). But repair exists in 2 of 3, against 0 of 3 with direction-blind hearing and 0 of 3 without neighbours.
+- R2 (below 85% at 50% damage): 88.4 and 75.9: one each way.
+- R3 (plain lessons unharmed at gap 20): held.
+
+**Reading.**
+- **Both causes were real.** Direction-blind hearing made repair impossible (0 of 3 → 2 of 3 with the only change being separate hearing; 3 seeds each). And there is a trap as well: every run sits at 87.5% (the latch-only answer) for 1,000–2,000 steps, and one never leaves.
+- When repair is learned, a cell's bit is kept in its neighbours' activity too: memory spread through the tissue, the first thing in this school that a single neuron cannot do.
+- It costs something: the runs that keep copies drift more over long gaps (trained to 40 steps, tested at 320).
+- Repair degrades gracefully with more damage than trained (97 → 88% and 87 → 76% from 25% to 50% damaged).
+
+**Not checked.** Whether more training gets seed 2 out; how many neighbours hold a copy; whether a repaired cell passes the copy on (damage twice).
+
+**Plan.** (a) The trap: 5 seeds at 6,000 steps, and a version where damage is trained from the first step in every episode. (b) Then the second scale as the owner framed it: the links, with a full wipe of activity as the lesson, and the question whether activity and links share the work or one takes all (the smoke run suggested links take all).
