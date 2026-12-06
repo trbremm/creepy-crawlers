@@ -39,6 +39,14 @@ _g = np.random.default_rng(4242); _a = _g.uniform(0, 2 * np.pi, 20); _k = (2 * n
 def place(pos): return Bm.kenyon(np.sqrt(2) * np.cos(_k @ pos + _ph))
 
 
+_unit = {}
+def unit(kind):
+    """NORM=1: the remembered value right after one lesson on an empty memory; values are divided by it, so one lesson = 1 (the thresholds 0.1 / 0.3 were written for that scale)."""
+    if not E('NORM'): return 1.0
+    if kind not in _unit: m = Bm.Memory(kind); k = place(np.zeros(2)); m.learn(k, 1.0); _unit[kind] = m.value(k)
+    return _unit[kind]
+
+
 def centre(rng, others):
     for _ in range(1000):
         a, d = rng.uniform(0, 2 * np.pi), rng.uniform(0, 1) ** 0.5 * (RW - 8); p = d * np.array([np.cos(a), np.sin(a)])
@@ -55,9 +63,10 @@ def run(brain, seed, bug, rs=1):
     for _ in range(NP): cen.append(centre(rng, cen + [np.zeros(2)]))
     cen = np.array(cen); food = np.array([[in_patch(rng, cen[p]) for _ in range(NI_)] for p in range(NP)]); back = np.zeros((NP, NI_))   # back: time at which an eaten item is there again
     slow = Bm.Memory({'map_slow': f'mb3_one_{rs}', 'two': f'mb3_one_{rs}', 'one_pm': f'mb3_one_{rs}', 'map_fast': f'mb_rule_rev_{rs}', 'map_hand': 'hand'}.get(bug, 'hand'))
+    us, uf = unit(slow.kind), unit(f'mb_rule_rev_{rs}'); sval = lambda k: slow.value(k) / us
     fast = Bm.Memory(f'mb_rule_rev_{rs}'); mem = bug not in ('none', 'oracle'); left = []                                                    # left: spots a patch has moved away from
-    value = (lambda k: slow.value(k) - fast.value(k)) if bug == 'two' else slow.value
-    steps = int(DAY / DT); eaten = np.zeros(4, int); stale = 0; ate = False; nmove = MOVE; follow = 0
+    value = (lambda k: sval(k) - fast.value(k) / uf) if bug == 'two' else sval
+    steps = int(DAY / DT); eaten = np.zeros(4, int); stale = 0; nd = 0; nfol = 0; ndec = 0; ate = False; nmove = MOVE; follow = 0
     for t in range(steps):
         now = t * DT
         if now >= nmove:
@@ -65,7 +74,8 @@ def run(brain, seed, bug, rs=1):
         there = back <= now; d = np.where(there, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); seen = d.min() < SIGHT; out = np.hypot(*pos) > RW
         if t % int(ENC / DT) == 0 and mem:
             k0 = place(pos); slow.tick(); fast.tick()
-            if not seen and not ate and slow.value(k0) > 0.3:                                    # disappointment: the map says food, none is seen
+            if not seen and not ate and sval(k0) > 0.3:                                    # disappointment: the map says food, none is seen
+                nd += 1
                 if bug == 'two': fast.learn(k0, 1.0)
                 elif bug == 'one_pm': slow.learn(k0, -1.0)
             ate = False
@@ -78,9 +88,10 @@ def run(brain, seed, bug, rs=1):
         else:
             if t % 50 == 0:
                 ur = float(rng.uniform(-0.6, 0.6)); follow = 0
+                ndec += 1
                 if mem:
                     v = [value(place(pos + 5.0 * np.array([np.cos(th + a), np.sin(th + a)]))) for a in (0.87, 0.0, -0.87)]
-                    if max(v) > 0.1: ur = (0.6, 0.0, -0.6)[int(np.argmax(v))]; follow = 1
+                    if max(v) > 0.1: ur = (0.6, 0.0, -0.6)[int(np.argmax(v))]; follow = 1; nfol += 1
             u = ur
         c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; pos = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
         d = np.where(there, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); j = np.unravel_index(int(d.argmin()), d.shape)
@@ -88,17 +99,18 @@ def run(brain, seed, bug, rs=1):
             eaten[min(3, int(4 * now / DAY))] += 1; ate = True; back[j] = now + REGROW; p = j[0]; food[j] = in_patch(rng, cen[p])
             if mem: slow.learn(place(pos), 1.0)
         if left and min(np.hypot(*(pos - q)) for q in left) < 8 and np.hypot(cen[:, 0] - pos[0], cen[:, 1] - pos[1]).min() > 13: stale += 1
-    return dict(food=int(eaten.sum()), quarters=eaten.tolist(), stale=stale / steps)
+    return dict(food=int(eaten.sum()), quarters=eaten.tolist(), stale=stale / steps, disappointed=nd, followed=nfol / max(ndec, 1))
 
 
 def main():
     NW = int(E('NW', '60')); brain = C.load(1)['seek']; seeds = range(700_000, 700_000 + NW); t0 = time.time(); out = {}
     conds = [('none', 'none', 1), ('oracle', 'oracle', 1), ('map_hand', 'map_hand', 1)] + [(f'{b}_{s}', b, s) for b in ('map_slow', 'map_fast', 'two', 'one_pm') for s in (1, 2, 3)]
+    if E('ONLY'): conds = [c for c in conds if c[0] in E('ONLY').split(',')]
     for name, bug, rs in conds:
         r = [run(brain, s, bug, rs) for s in seeds]; f = np.array([q['food'] for q in r])
-        out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), per_world=f.tolist(), n=NW)
+        out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), disappointed=float(np.mean([q['disappointed'] for q in r])), followed=float(np.mean([q['followed'] for q in r])), per_world=f.tolist(), n=NW)
         q = out[name]; print(f"{name:12s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  at left spots {q['stale']:5.1%}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM'))), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

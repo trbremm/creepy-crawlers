@@ -1547,3 +1547,163 @@ Candidates for the catalog from this side (cited in REVIEW, 2026-12-05):
 - **eigen mirror of a motor cell:** s = −1 gives the opposite curl, not stretch.
 
 **Folding rerun.** As noted before, stop shrinking the reach at a distance the chain can bridge.
+
+## 2026-12-05 23:35 (real clock): sanity check of the critters toy (published version 1796464951-fa82; nothing changed yet)
+
+**How it was checked.**
+- The published page matches the cloud build (same length).
+- In the viewer: every button clicked once, canvas taps, 3 minutes at top speed, desktop and phone widths. No script errors, no memory growth (17–39 MB), 24–47 frames/s in a software-rendered browser.
+- Statistics from a test copy with a counting hook: 5 fresh arenas × 30,000 steps (10 simulated minutes each), default settings, practice-in-its-head off. A second set of 5 arenas for the per-life numbers.
+
+**Bugs.**
+1. **The spider cannot interrupt a trip round a wall.** In `steerCmd`, the line `if (w.length && chooser === 'hand') {...}` sits behind a `//` comment on the same line, so it never runs (present since 2026-12-04 09:39, page.bak15). The watched bug is on such trips 55–68% of the time. 17 of 51 watched lives ended by the spider during a trip.
+2. **"mate at undefined m/s"** under "Walking with the mate": the card reads `pace.s`, which does not exist.
+3. **Two visible `\'`** in the About text ("parent\'s", "skill\'s").
+
+**The arena does not behave as the page says** (238 lives, 5 arenas):
+4. **Monoculture:** after 10 minutes every arena had one kind left (5 of 5). A hatchling takes the kind of a random survivor, so the kinds drift to one.
+5. **Most deaths are deadlines:** hunger 65 and cold 64 of 238, at median ages 80.6 s and 100.0 s, the earliest possible. 28% of bugs never eat. About 4–5 deaths per simulated minute.
+6. **Dodging hogs the body:** unwatched bugs spend 42–57% of their time on "avoid" and 6–11% on "seek" (5 arenas). Pits within 4 m and blowing leaves count as obstacles. Same finding as the laptop's lab ("avoid drove 80%").
+7. **Trips round a wall fail half the time:** 53 arrived, 52 gave up after about 12 s, a median 36–39 m short. On a trip only the seek brain steers, with no dodging, so stones stop it.
+8. **No edge to the world:** bugs spend 1–27% of their time more than 10 m outside the 45 m world (furthest 83–202 m); 17 of 55 spider deaths happened beyond 55 m.
+9. **Born into danger:** 11 deaths under 10 s old (6 pit, 5 spider). Hatchlings may appear 1 m from a pit rim, and the spider respawns without checking for bugs.
+10. Unwatched bugs never take the wall routes (by design), so the walled warm spot and pantry are much harder for them.
+
+**Page.**
+11. Text out of date: "How it works" still describes world and mind switches and the learned chooser, which have no controls; the About text does not mention the three newest senses.
+12. On a phone the controls sit under five rows of cards; on desktop several card lines are cut off with "…".
+13. Dead code: `mazeFood`, `spawnPred`, `drawMate`, `drawMemRing`, the missing `abil` element (so `status()` does nothing), unused creature entries in `CRE`.
+
+**Not checked:** the effect of practice-in-its-head on survival (a 3-arena run was too slow and was stopped); the laptop's copies in `walk/web/` and `docs/critters/`.
+
+## 2026-12-06 00:15 (real clock): critters toy, "most bugs get stuck at the wall" (owner): cause and a tested fix (test copy only, nothing published)
+
+**Cause** (where the watched bug's failed trips ended, 52 give-ups in 5 arenas): none were at a stone, 3 near a pit; all were pressed against a wall, far from the corner they were heading for.
+- The hand-written route round a wall only knows its own wall's chosen end. It walks straight at the first waypoint, through the **other** wall or the **far arm of its own wall**.
+- Nothing dodges during a trip, and the spider line was dead (bug 1).
+- Unwatched bugs take no routes at all: they follow the warmth into the pocket wall and stay.
+
+**Fix tested** (flags in a test copy):
+1. the spider interrupts a trip again;
+2. a small route planner: the memory still picks the end; the path to that end's corner is the shortest one over points 3.2 m off every wall corner and arm tip, with every leg 1.6 m clear of every wall, replanned every 0.3 s;
+3. dodging is allowed on a trip when no wall is within 4.5 m;
+4. every bug takes the wall routes (unwatched bugs use the ring memory only; the long-term store stays with the watched bug).
+
+**Numbers** (5 fresh arenas × 10 simulated minutes per row; one run per row, the baseline three times):
+
+| | watched trips arrived / gave up | spider kills during a trip | starved + froze | pit | spider | lives |
+|---|---|---|---|---|---|---|
+| as published (3 runs) | 49–55 / 48–57 | 15–18 | 110–130 | 38–54 | 39–55 | 195–238 |
+| 1 + 2 | 78 / 16 | 0 | 119 | 29 | 30 | 178 |
+| 1 + 2 + 3 | 81 / 15 | 0 | 124 | 38 | 39 | 201 |
+| 1 + 2 + 3 + 4 | 95 / 11 | 0 | **33** | 65 | 47 | 145 |
+
+- Pits become the main killer once bugs stop starving at walls. Adding pits to the planner did not help (60 pit deaths): they fall in while seeking and dodging, not on trips.
+- Still open from the first check: one kind takes over, no world edge, hatching beside hazards.
+
+## 2026-12-06 00:45 Critters toy: the owner finds the planner "too directed"; touch-only wall following tried, does not work yet
+
+**Owner's comment:** the route planner feels too directed. Nothing was published.
+
+**Tried instead (test copy only):** no map, no waypoints. On a trip the bug walks at its goal with the seek skill; when its antennae touch something it turns to the side the memory chose, keeps the thing at antenna's length on its other side, turns into it when the side antenna loses touch (to wrap round ends), and leaves when the way to the goal feels free. Hand-set reflex, 3 numbers. Four variants:
+- v1: follow anything touched within 2.4 m.
+- "lean": the learned dodge skill plus a lean toward the wall.
+- v2–v4: narrow things are dodged with the learned dodge skill; a thing counts as a wall when three antennae touch it or dodging has not cleared it in 1.5 s; touch lost for 0.5 s sends the bug back to seeking; only things within about 3 m count as touch.
+
+**Numbers** (5 fresh arenas × 10 simulated minutes per run, all bugs take trips, same session):
+
+| | runs | watched trips arrived / gave up | starved + froze | pit | spider |
+|---|---|---|---|---|---|
+| as published | 1 | 59 / 49 | 106 | 64 | 47 |
+| planner (fixes 1–4) | 1 | 85 / 14 | 41 | 50 | 51 |
+| touch v1 | 1 | 22 / 47 | 120 | 22 | 44 |
+| touch "lean" | 1 | 22 / 54 | 147 | 44 | 37 |
+| touch v4 | 2 | 23 / 48 and 21 / 45 | 128 and 123 | 28 and 10 | 37 and 41 |
+
+- **Touch-only is no better than the published version.** About one trip in three arrives, and as many bugs starve or freeze as before.
+- **Why:** with 6 m antennae and stones every 8–10 m, there is almost always something to feel. The bug chains from stone to stone and walks 150–350 m for a 30–50 m trip. Rounding the tip of a wall arm loses the wall, and the wide turn back picks up a stone instead.
+- **One gain:** pit deaths fall (10–28 against 50–64), because a pit felt on a trip is walked round.
+- The planner number repeats the earlier run (85 / 14 and 41 starved or frozen, against 95 / 11 and 33).
+- Not tried: a wall-following skill trained in a school instead of a hand-set reflex; warmth and smell that flow round walls so the learned warm skill finds the way with no route code; scent trails left by bugs that arrived.
+
+## 2026-12-06 01:30 Critters toy: a map memory learned on the fly (owner: "the memory should be dynamic, learned on the fly")
+
+**Built in the test copy only; nothing published.**
+
+**The map lobe.** Each bug carries a sheet of 2 m cells that starts empty at hatching.
+- Whatever an antenna touches marks the cell it touched (walls, stones, pits, the maze).
+- An antenna that passes through a marked cell wears the mark down (×0.97 per pass); marks also fade with time (3 minutes).
+- To go to the warm spot or the pantry, activity spreads from the goal's cell through the sheet, cell to neighbouring cell, never through a marked cell and at 2.5× the cost beside one. The bug walks up it with the seek skill, re-spreading every 0.3 s.
+- Unmarked ground counts as open. So a new bug walks straight at its goal, feels the wall, and the route bends round what it has felt so far.
+- It learns all the time, not only on trips.
+- A trip once begun is finished before the other need can take over (without this, hungry bugs turned back for warmth half-way and starved: hunger deaths 72 and 90).
+
+**What the bug is still given:** where the warm spot and the pantry are, and its own position, both exact (as before). The spreading is a shortest-route search, but only over the bug's own marks. No wall positions from the world are used.
+
+**Numbers** (5 fresh arenas × 10 simulated minutes per run, same session):
+
+| | runs | starved + froze | pit | spider | watched trips arrived / gave up |
+|---|---|---|---|---|---|
+| as published | 2 | 106, 130 | 64, 33 | 47, 53 | 59 / 49, 63 / 48 |
+| planner (fixes 1–4) | 2 | 41, 44 | 50, 83 | 51, 42 | 85 / 14, 73 / 19 |
+| touch only (v4) | 2 | 128, 123 | 28, 10 | 37, 41 | 23 / 48, 21 / 45 |
+| **map memory** | 3 | **44, 60, 49** | 31, 32, 32 | 50, 51, 59 | 58 / 23, 37 / 24, 61 / 18 |
+
+- **Survival is close to the planner's** (44–60 starved or frozen against 41–44; published 106–130), with a memory that starts empty.
+- **Warm-spot trips: 99 of 113 arrive** (published 37 of 61 in one run).
+- **Pantry trips: 57 of 108 by the harness's count.** Many end within seconds, 40–58 m from the pantry. Not checked whether those bugs ate a moth on the way or stalled.
+- **Trip counts are not strictly comparable:** with the map every approach to the warm spot or pantry is a trip; before, only those starting on the centre side of the wall. Deaths are comparable.
+- **Tried and dropped:** letting the route squeeze through marked cells when there is no other way (cost ×300): 46, 69, 58 starved or frozen over 3 runs, no better.
+- **Known weakness:** some trips loop for over a minute (one traced trip: 166 s, 690 m walked). Cause not found; 2 m cells can close a gap that is really open.
+- **Changed role:** the trained left/right ring lobe is not asked in this version. The map decides the side.
+- Not built yet: drawing the watched bug's marks on the ground in the toy.
+
+## 2026-12-06 02:05 Critters toy: no positions given; places and own position learned on the fly (owner's request)
+
+**Test copy only; nothing published.** Same map lobe as the entry above, with nothing about positions handed over:
+
+- **Own position:** reckoned from the bug's own steps, with drift (a random walk growing with distance walked). The whole map lives in that drifting frame.
+- **Warm spot:** learned by being there (re-set on every visit, which corrects drift). Before the first visit the bug remembers the warmth it felt in each cell it stood in, aims 10 m in the direction that remembered warmth rises, and lets the map bend the route round what it has felt.
+- **Pantry:** learned by eating there, or by seeing it within 20 m with no wall between. Before that the bug hunts moths as usual.
+- **Unlearning:** standing at a remembered place for 3 s with the need still there forgets the place.
+- **Variant:** a hatchling starts with its parent's remembered places (optionally also its marks).
+
+**Numbers** (5 fresh arenas × 10 simulated minutes per run):
+
+| | runs | starved + froze | pantry trips begun |
+|---|---|---|---|
+| as published | 2 | 106, 130 | 50 (one run) |
+| map, places and position given | 5 | 38, 43, 44, 49, 60 | 28–42 |
+| places learned, own position exact | 2 | 74, 85 | 12, 15 |
+| + own position reckoned, mild drift (1.5 m per 100 m walked) | 2 | 88, 105 | 6, 12 |
+| + strong drift (5 m per 100 m walked) | 2 | 131, 142 | 4, 7 |
+| mild drift + hatchlings start with the parent's places | 2 | 55, 77 | 18, 20 |
+| same + the parent's marks | 2 | 57, 83 | 16, 16 |
+
+- **Learning the places costs about a doubling of starving and freezing** against being told (74–85 against 38–60), still better than published.
+- **Why:** median life is about 100 s, so most trips are a bug's first. The pantry is rarely found at all (12–15 pantry trips a run against 28–42).
+- **Mild drift costs a little more; strong drift is as bad as published.** Re-setting a place on each visit is not enough when the map itself smears.
+- **Passing remembered places to hatchlings recovers much of the loss** (55, 77). Passing the marks too adds nothing visible (57, 83). Two runs each, ranges wide.
+- Not diagnosed: how often the first warm trip (by remembered warmth) fails, and why.
+
+## 2026-12-06 02:40 Critters toy published: learned map, no positions given, drawing after the owner's board
+
+**Published** (public "Ink critters toy", version 1796516475-937f) at the owner's request. Source copied to `walk/web/page.html` and `walk/web/index.html`. `docs/critters/index.html` is **not** updated (still the previous version).
+
+**What changed in the page**
+- **Map lobe for every bug** (entry 02:05, the variant with mild drift and hatchlings starting with the parent's places). The ring lobe is no longer asked; its code is kept but unused. With the Memory skill off, bugs make no trips.
+- **The watched bug's memory is drawn:** its marks as burnt dots on the ground (they slide a little as its reckoning drifts), a small cross at each remembered place, and the Memory card shows its map 60 m across.
+- **Spider interrupt on a trip restored** (the commented-out line from the sanity check).
+- **Small bugs fixed:** the "undefined m/s" label; the stray `\'` in the About text; hatching keeps 3 m from pits and 12 m from the spider; the spider reappears at least 15 m from every bug.
+- **Texts updated:** About and "How it works" describe the map and say it is hand-built, not trained.
+- **Drawing (owner: "segments are too basic shapes", after `docs/style/STYLE.md`):**
+  - bodies: a smooth contour that wanders slightly (fixed per bug), a heavier line and deeper burn on the shadow side, stipple packed against the rim, short curved hatching on the shadow half, a fringe of short hairs on head and chest (all along on hairy looks); the "hatch" coat is now ribs that follow the body instead of straight diagonals;
+  - legs: tapered, slightly bowed tubes swollen at the joints, the shadow edge heavier, dark knots at the knee, down the shin and at the hip.
+
+**Check of the published build itself** (same harness, 5 fresh arenas × 10 simulated minutes per run, 3 runs): starved + froze **59, 79, 89**; pit 23–43; spider 28–42; no script errors. The test copy gave 55 and 77; published before was 106–130.
+
+**Not done / still open**
+- Pantry is rarely found (2–4 pantry arrivals a run). First warm trips by remembered warmth are not diagnosed.
+- Some trips loop for over a minute.
+- One kind takes over; no world edge; stale dead code; phone layout of the cards. Stones are still plain polygons.
+- Frame rate on the owner's phone not measured with the new drawing.

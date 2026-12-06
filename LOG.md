@@ -5050,3 +5050,48 @@ Predictions:
 - Fast + margin − slow rule plain (margin): +3.6 ± 1.1, +3.8 ± 1.2, +1.9 ± 1.1.
 - Fast + margin − slow rule hungry: +2.6 ± 1.3, +1.3 ± 1.4, +1.1 ± 1.3: positive in 3 of 3 but only seed 1 reaches 2 SEM. **Softened claim:** fast forgetting with a margin is at least as good as hunger in points (not clearly better), with less poison (6.4–9.5 vs 10.0–11.1).
 - Hunger on top of fast forgetting + margin does not help (12.2 / 12.7 / 12.6).
+
+## 2026-12-06 02:45 — Navigation memory, first result (60 worlds): a fast-forgetting map helps; my two-memory bug fails, and the failure is partly my set-up
+
+**Run:** `python placemem.py` (60 worlds 700000.., DAY 600 s, 3 patches, one moves every 150 s; rule seeds 1–3; nothing trained). Results `walk/results/placemem.json`, log `walk/results/logs/placemem.log`.
+
+| bug | food per day (± SEM over 60 worlds) | by quarter of the day | share of day at left spots |
+|---|---|---|---|
+| none | 53.4 ± 1.7 | 13.3 12.9 12.9 14.4 | 3.6% |
+| oracle | 199.8 ± 1.3 | 49.0 50.2 50.4 50.1 | 1.0% |
+| map_hand (never forgets) | 51.4 ± 3.1 | 18.5 13.1 10.5 9.3 | 26.8% |
+| map_slow, seeds 1 / 2 / 3 | 52.5 / 55.9 / 55.0 (± 3) | 18 → 10–13 | 26.6 / 20.2 / 27.4% |
+| **map_fast**, seeds 1 / 2 / 3 | **69.2 / 68.7 / 66.7** (± 1.6) | flat, 16–18 | 9.0 / 10.6 / 10.5% |
+| two (slow map − fast "empty"), 1 / 2 / 3 | 49.3 / 47.5 / 51.1 (± 1.4) | flat, 11–13 | 3.6 / 3.6 / 4.2% |
+| one_pm (one map, ±), 1 / 2 / 3 | 49.2 / 48.8 / 50.0 (± 1.4) | flat, 12–13 | 3.7 / 3.8 / 3.7% |
+
+Paired over the 60 worlds: map_fast − none +15.8 ± 2.3, +15.3 ± 2.2, +13.3 ± 2.0 (wins 46–47 of 60); map_fast − map_slow +16.6 ± 3.4, +12.8 ± 3.0, +11.7 ± 3.5; map_slow − none −0.8 ± 3.5, +2.5 ± 3.1, +1.6 ± 3.7 (nothing); two − none −4.1 ± 2.3, −5.8 ± 2.3, −2.3 ± 2.1; two − map_fast −19.9, −21.1, −15.6 (± 2.1); two − one_pm +0.1, −1.2, +1.1 (± 2).
+
+**Predictions:**
+- N1 (map_fast beats none, 3 of 3): **held.**
+- N2 (slow and never-forgetting maps get stuck at left spots, eat less late): **held** (20–27% of the day at left spots; first quarter 18, last 9–13; in the first quarter they are the best bugs). "map_hand is the worst" not shown (51.4 vs 52.5–55.9, inside the noise).
+- N3 (two > map_slow): **failed.** It does leave the left spots (3.6%) but eats less (−3 to −8).
+- N4 (two > one_pm): **failed**, they are equal.
+- N5 (two ≥ map_fast): **failed**, 16–21 below.
+- N6 (best memory bug < 60% of oracle): **held**, 35% (it closes 11% of the gap from no memory to the oracle).
+
+**Why the two-memory bug fails (diagnosis, 8 worlds, rule seed 1; counters added to `placemem.py`: `disappointed`, `followed`):**
+- **Scale mismatch (my set-up).** One lesson gives a remembered value of 10.7 with the slow rule and 41.3 with the fast rule; the slow rule saturates (4 lessons: 10.9), the fast one piles up (4 lessons: 142.6). So one "empty here" outweighs the whole map fourfold, and my thresholds (0.1 to follow, 0.3 for disappointment) were written for a scale of 1.
+- **Disappointment fires far too often:** 174 times a day for `two`, 105 for `one_pm` (the bug eats about 50 times). The map spreads about 10 m (value at 2 / 5 / 10 / 20 m from a lesson: 68 / 41 / 30 / −2% of the peak), further than the 6 m sight, so "map says food, none seen" is true on most of a full patch.
+- Result: `two` and `one_pm` follow memory at only 52–53% of wander decisions (map_slow 92%, map_fast 81%) and behave like no memory.
+- So the 60-world numbers for `two` and `one_pm` test my thresholds, not the idea of two chambers.
+
+**Fix tried:** `NORM=1` divides each memory's value by its one-lesson value (one lesson = 1). `ONLY=` picks conditions. 6-world smoke (rule seed 1): map_fast 69.5, map_slow 60.8, map_hand 54.0, one_pm 46.3, two 41.0. **Still bad after matching the scales.**
+
+**My reading (not yet tested):** in this world a patch refills in 25 s, so hanging about an emptied patch pays; being pushed away from it does not, because the map only reaches about 10 m and is read 5 m ahead, so it cannot pull the bug to another patch across the arena. The "go round between patches" behaviour needs a far read-out (a direction to a remembered place), not a second chamber. Fast forgetting already does the useful part: it drops spots a patch has left.
+
+**Running now:** `NORM=1 TAG=_norm` on the 60 worlds for map_hand and the 12 rule conditions → `placemem_norm.json`. Predictions, written after the 6-world smoke (so weak): P1 map_fast stays the best, 3 of 3; P2 two and one_pm stay below map_slow, 3 of 3; P3 map_slow and map_hand change little (thresholds are tiny against their values either way).
+
+**Next:** a far read-out: remember the place code of the last few meals and steer by path integration to the nearest remembered one that has not disappointed (the "way home" unit as a tool); and disappointment only at the map's peak (value > 0.8 after NORM), so it means "the patch is empty", not "I am at its edge".
+
+## 2026-12-06 02:45 — REVIEW entries 2026-12-05 23:35 to 2026-12-06 02:40 (critters toy) read
+
+- The reviewer and the owner rebuilt the toy's memory as a touch-learned map (marks on 2 m cells, route by spreading activity, own position reckoned with drift, places learned) and published it. Committing `REVIEW.md`, `walk/web/page.html` and `walk/web/index.html` as they left them.
+- **Done:** `docs/critters/index.html` was noted as not updated; copied from `walk/web/index.html` (the script parses under node; the same stub error as the previous version, so no new error visible to my check).
+- Not touched: the open items there (pantry rarely found, looping trips, one kind takes over, no world edge, dead code).
+- Link to the navigation experiment above: the toy's map is hand-built and places are stored as positions; `placemem.py` asks whether the learned rule can hold a map. The toy's finding that drift ruins the map (strong drift = as bad as before) matters for the far read-out planned above, which also needs reckoning.
