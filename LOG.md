@@ -5844,3 +5844,9 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - One conflict, `LOG.md`: main's log kept; the branch's 611 added log lines saved unchanged as **`LOG_arena.md`**.
 - With `tentacle` (10:18) and `combine/project-milli-vibe` (10:19) this puts every branch's work on `main`. The three other branches on GitHub are then removed (their commits are all reachable from main).
 - Logs: `LOG.md` (main line), `LOG_tentacle.md`, `LOG_arena.md`.
+
+## 2026-12-06 10:21 — One branch: `arena`, `combine/project-milli-vibe` and `tentacle` removed from GitHub
+
+- Done after checking that each was contained in the published `main` (`85082ab`). Their last commits, should any need to be recreated (`git branch <name> <commit>`): `arena` `4b27267`, `combine/project-milli-vibe` `c67fbfe`, `tentacle` `aadcb16`. Local branch `tentacle` deleted too. GitHub now has `main` only; the project site is served from `main` as before.
+- The three merge entries above were stamped 10:18–10:20 while I worked; the clock read 10:17:41 before the first and 10:20:23 after the last, so the stamps are within a minute.
+- Still uncommitted on purpose: the reviewer's `docs/style/STYLE.md` section about the three removed drawings.
