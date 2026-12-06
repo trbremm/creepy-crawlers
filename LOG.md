@@ -6367,3 +6367,8 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 **Next (the owner's two suggestions if this happened: "it might still be the topology. Or we switch back to nearest neighbors").** `memvol.py` gets `NN=1` (the 4 nearest neighbours at strength 1, nothing else) and `SIG` / `RMAX` from the environment. Two more arms of `patmem.py`, 3 seeds each: `NN=1 TAG=_nn4`, and a wide reach `SIG=1.5 RMAX=3.5 TAG=_wide` (36 neighbours instead of 8, strengths 0.64 down to 0.01).
 
 **Predictions:** N1. nn4 behaves like `near` (kept at gap 320 within 0.04, no scale preference). N2. wide reach shows a scale preference (coarse − fine ≥ 0.05 at gap 320) in ≥ 2 of 3: with 36 neighbours, averaging is worth much more for a wave of length 8 than for one of length 2.3. N3. wide reach keeps more at gap 320 than `near` (≥ +0.05 on the mean).
+
+## 2026-12-06 22:24 — Owner: explore how neighbourhoods operate (later)
+
+- Owner: "I hope we can later explore how these neighborhoods operate, they might form bands, or we can average the farther ones, lots to explore at the foundational level".
+- Kept as the line of work after the current checks: how a neuron's surroundings are used as a function of distance. Ideas named by the owner: neighbours grouped in bands by distance (each band its own sum), and farther neighbours heard only as an average. Questions that follow: does the rule use near and far bands for different things (detail from near, shape from far); what reach is enough; do bands of use appear by themselves when the falloff is learned.
