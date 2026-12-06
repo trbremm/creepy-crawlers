@@ -66,6 +66,7 @@ def run(brain, seed, bug, rs=1):
     for _ in range(NP): cen.append(centre(rng, cen + [np.zeros(2)]))
     cen = np.array(cen); food = np.array([[in_patch(rng, cen[p]) for _ in range(NI_)] for p in range(NP)]); back = np.zeros((NP, NI_))   # back: time at which an eaten item is there again
     slow = Bm.Memory({'map_slow': f'mb3_one_{rs}', 'two': f'mb3_one_{rs}', 'one_pm': f'mb3_one_{rs}', 'map_fast': f'mb_rule_rev_{rs}', 'map_hand': 'hand'}.get(bug, 'hand'))
+    if E('FORGET') and hasattr(slow, 'keep'): slow.keep = 1 - float(E('FORGET'))                 # FORGET: override the rule's forgetting per encounter (a dial)
     us, uf = unit(slow.kind), unit(f'mb_rule_rev_{rs}'); sval = lambda k: slow.value(k) / us
     fast = Bm.Memory(f'mb_rule_rev_{rs}'); mem = bug not in ('none', 'oracle'); left = []                                                    # left: spots a patch has moved away from
     value = (lambda k: sval(k) - fast.value(k) / uf) if bug == 'two' else sval
@@ -117,7 +118,7 @@ def main():
         r = [run(brain, s, bug, rs) for s in seeds]; f = np.array([q['food'] for q in r])
         out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), disappointed=float(np.mean([q['disappointed'] for q in r])), followed=float(np.mean([q['followed'] for q in r])), per_world=f.tolist(), n=NW)
         q = out[name]; print(f"{name:12s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  at left spots {q['stale']:5.1%}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM')), far=bool(E('FAR'))), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM')), far=bool(E('FAR')), forget=E('FORGET')), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

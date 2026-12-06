@@ -5156,3 +5156,32 @@ Paired: map_fast − none +17.1 ± 2.0, +20.1 ± 1.8, +13.6 ± 2.0; map_fast −
 - F3. The far look hurts map_slow (more time at left spots, less food) in ≥ 2 of 3: stale memories now pull from across the arena.
 - F4. `two` with far look still does not beat map_fast with far look in any seed (my earlier N5 the other way round has failed twice).
 - F5. Best bug still below 50% of the oracle.
+
+## 2026-12-06 04:10 — Far look (60 worlds, 3 rule seeds): helps the fast map a little, does not rescue two memories; forgetting dial started
+
+**Run:** `NORM=1 FAR=1 TAG=_far_<s> ONLY=map_slow_<s>,map_fast_<s>,two_<s>,one_pm_<s> python placemem.py` → `walk/results/placemem_far_<s>.json`, logs `results/logs/placemem_far_<s>.log`. Same 60 worlds (none 53.4, oracle 199.8).
+
+| bug, far look | food per day, seeds 1 / 2 / 3 | at left spots | far − near (paired) |
+|---|---|---|---|
+| **map_fast** | **76.0 / 77.4 / 75.7** (± 1.2) | 5.7 / 5.2 / 5.2% | +5.5 ± 1.9, +3.9 ± 1.7, +8.7 ± 1.7 |
+| map_slow | 54.2 / 54.0 / 53.1 (± 3.2) | 33.0 / 32.8 / 33.0% | −2.0 ± 3.5, −7.2 ± 3.9, −3.0 ± 3.7 |
+| two | 52.8 / 63.0 / 53.7 (± 2.7) | 7.0 / 7.5 / 5.1% | +2.3 ± 3.3, +7.8 ± 2.9, +1.1 ± 2.9 |
+| one_pm | 27.7 / 27.1 / 26.4 (± 1.1) | 2.1–2.7% | −18.4, −19.6, −24.3 (± 1.7) |
+
+two − map_fast (both far): −23.2 ± 2.7, −14.4 ± 3.0, −22.0 ± 2.7.
+
+- F1 (far look helps the fast map by < 10): held; the gain is real though (beyond 2 SEM in 3 of 3).
+- F2 (far look helps `two` by ≥ 8 in ≥ 2 of 3): **failed** (+2.3, +7.8, +1.1). So my reading "two memories only lacked a far read-out" is wrong, or at least not enough.
+- F3 (far look hurts map_slow): time at left spots rose to 33% in 3 of 3 (from 21 / 12 / 27%); food is lower in 3 of 3 but inside the noise.
+- F4 (`two` does not beat map_fast): held, 14–23 below.
+- F5 (best < 50% of oracle): held, 77.4 = 39%.
+- **Odd:** one_pm with the far look falls to 27, half of no memory, while following memory at 92–93% of decisions. Suspicion, not tested: a −1 lesson leaves positive ghost values some 20 m away (a +1 lesson reads −2% at 20 m), and the far look chases them.
+- **Where this leaves the two-chamber idea:** failed three times here (raw, matched scales, far look). With mb4 (chambers do not pay on lying lessons) that makes four tests in which one forgetting speed was as good or better.
+
+**Next test, running:** if one speed is enough, the speed should fit the world. `FORGET=<f>` overrides the rule's forgetting per encounter (rule `mb_rule_rev_1`, far look, NORM=1). Sweep f = 0.5, 1, 2, 4, 8, 13, 25% at MOVE = 75, 150, 300 s (a patch moves every MOVE s), 60 worlds each, plus none and oracle per MOVE. Results `placemem_dial_m<MOVE>_f<f>.json`, logs `results/logs/placemem_dial_m<MOVE>.log`. One rule seed only.
+
+**Predictions (written before any dial number):**
+- G1. At MOVE 150 the best forgetting lies inside the range (2–8%) and beats 13% by ≥ 3 food (paired, beyond 2 SEM).
+- G2. The best forgetting speed rises as the world gets faster: best f at MOVE 75 ≥ at 150 ≥ at 300, at least one step strict.
+- G3. At MOVE 300 the best f is ≤ 2%.
+- G4. At every MOVE the curve has a clear worst end at slow forgetting (0.5% loses ≥ 10 food to the best).
