@@ -6122,3 +6122,36 @@ References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 
 - M3. Neighbours do nothing: `act_solo` within 1 point of `act` on every lesson. Random bits give a cell no reason to listen. If so, this school only tests a latch in each neuron, and the next lesson must make cells need each other (fewer memory numbers than bits to hold, or damage to some cells).
 - M4. Wipe: 50 ± 3% in 6 of 6 (by construction; a check on the code).
 - M5. The 12 × 12 sheet scores the same as 6 × 6 (one rule everywhere).
+
+## 2026-12-06 17:10 — Memory school, activity only: solved by a latch in each neuron (6 runs)
+
+**Run.** `ARM=<act|act_solo> SEED=<1|2|3> python memschool.py`, 3,000 steps, about 23 minutes (act) and 11 minutes (act_solo) each. Results `results/mem_<arm>_<seed>.json`, logs `results/logs/mem_<arm>_<seed>.log`. Test: 200 patterns of 36 bits per lesson, noise 0.05.
+
+Bits right, at gaps 20 / 80 / 320 steps (trained on 8–40):
+
+| run | hold | resist 2 distractors | overwrite | wipe |
+|---|---|---|---|---|
+| act 1 | 100 / 100 / 98.8 | 100 / 100 / 98.2 | 100 / 100 / 99.9 | 50.3 / 50.6 / 49.8 |
+| act 2 | 100 / 100 / 99.7 | 100 / 100 / 99.6 | 100 / 99.9 / 99.8 | 49.7 / 49.9 / 50.2 |
+| act 3 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 50.1 / 49.8 / 49.8 |
+| act_solo 1 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 50.0 / 49.6 / 50.4 |
+| act_solo 2 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 49.7 / 49.9 / 50.2 |
+| act_solo 3 | 100 / 100 / 99.8 | 100 / 100 / 99.7 | 100 / 100 / 100 | 50.3 / 50.2 / 50.0 |
+
+12 × 12 sheet, hold at gap 20: 100.0% in 6 of 6.
+
+- M1 (hold and resist ≥ 99% at every gap, 6 of 6): **failed by one run** (act 1 at gap 320: 98.8 and 98.2); 5 of 6.
+- M2 (overwrite learned and carried to gap 320): held, 6 of 6, and better than I guessed (≥ 99.8% of bits). It was learned by step 500–1,000 in every run.
+- M3 (neighbours do nothing): held. Cells that cannot hear neighbours are as good, a little better at gap 320 (the two imperfect long holds are both in `act`), and train twice as fast.
+- M4 (wipe at chance) and M5 (12 × 12 the same): held.
+
+**Reading.** Holding a value in activity, protecting it from unmarked input, replacing it on a mark, and keeping it 8 × longer than trained are all easy for one neuron with 8 numbers and a gate. This is the resting-point lesson from the addition work again (noise during training). The school as built does not test a volume: nothing makes a cell need another cell.
+
+**Code change.** `memschool.py`: new lesson "damage" (`PATCH=0.25`): for 5 steps a random 25% of the cells have their activity forced to zero; the rest are untouched. A silenced cell can only get its bit back from neighbours that kept a copy. Tests at 10 / 25 / 50% silenced, gaps 20 and 320, scored separately for silenced and spared cells.
+
+**Predictions (act and act_solo with `PATCH=0.25 TAG=_patch`, 3 seeds each):**
+- D1. `act_solo`: silenced cells at 50 ± 3% (they cannot recover), spared cells ≥ 99%.
+- D2. `act`: silenced cells ≥ 90% at 25% damage, gap 20, in ≥ 2 of 3 runs (each cell would have to keep its 4 neighbours' bits beside its own: 5 bits in 8 numbers).
+- D3. Repair holds at gap 320 (within 5 points of gap 20) in those runs.
+- D4. At 50% damage (not trained) silenced cells fall below 80%: a cell with all the neighbours it copied to also silenced is lost.
+- D5. The cost: in `act`, spared cells and the plain lessons stay ≥ 99% (copies do not disturb the cell's own bit).

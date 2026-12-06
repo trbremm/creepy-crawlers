@@ -1,0 +1,142 @@
+{
+ "config": {
+  "arm": "act_solo",
+  "seed": 1,
+  "steps": 3000,
+  "ch": 8,
+  "hid": 16,
+  "nparams": 1609
+ },
+ "history": [
+  {
+   "step": 0,
+   "plain_g20": 0.5041666626930237,
+   "plain_g320": 0.5138888955116272,
+   "distract_g20": 0.4921296238899231,
+   "overwrite_g20": 0.5055555701255798,
+   "wipe_g20": 0.5069444179534912,
+   "wipe_g320": 0.5148147940635681
+  },
+  {
+   "step": 500,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.4939814805984497,
+   "wipe_g320": 0.4921296238899231
+  },
+  {
+   "step": 1000,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.5004629492759705,
+   "wipe_g320": 0.49351853132247925
+  },
+  {
+   "step": 1500,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.5060185194015503,
+   "wipe_g320": 0.4967592656612396
+  },
+  {
+   "step": 2000,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.5032407641410828,
+   "wipe_g320": 0.5060185194015503
+  },
+  {
+   "step": 2500,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.5087962746620178,
+   "wipe_g320": 0.5050926208496094
+  },
+  {
+   "step": 3000,
+   "plain_g20": 1.0,
+   "plain_g320": 1.0,
+   "distract_g20": 1.0,
+   "overwrite_g20": 1.0,
+   "wipe_g20": 0.49986112117767334,
+   "wipe_g320": 0.5038889050483704
+  }
+ ],
+ "test": {
+  "plain_g20": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "distract_g20": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "overwrite_g20": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "wipe_g20": {
+   "bits": 0.49986112117767334,
+   "exact": 0.0
+  },
+  "wipe_distract_g20": {
+   "bits": 0.49291667342185974,
+   "exact": 0.0
+  },
+  "plain_g80": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "distract_g80": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "overwrite_g80": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "wipe_g80": {
+   "bits": 0.496111124753952,
+   "exact": 0.0
+  },
+  "wipe_distract_g80": {
+   "bits": 0.5030555725097656,
+   "exact": 0.0
+  },
+  "plain_g320": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "distract_g320": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "overwrite_g320": {
+   "bits": 1.0,
+   "exact": 1.0
+  },
+  "wipe_g320": {
+   "bits": 0.5038889050483704,
+   "exact": 0.0
+  },
+  "wipe_distract_g320": {
+   "bits": 0.5001388788223267,
+   "exact": 0.0
+  },
+  "plain_g20_n12": {
+   "bits": 1.0,
+   "exact": 1.0
+  }
+ },
+ "seconds": 632.908607006073
+}
