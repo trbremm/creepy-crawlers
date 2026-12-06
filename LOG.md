@@ -5216,3 +5216,8 @@ Best (13%) minus each, paired: MOVE 75: +27.3 ± 3.6 (0.5%), +7.3 ± 2.0 (8%), +
 - The earlier line "what mattered was the forgetting speed fitting the world's speed" (03:25 entry) is not supported in this form: the speed mattered, but it did not track the slow change.
 
 **Next:** REGROW sweep (10, 25, 60 s) × forgetting (4, 8, 13, 18%) to test the reading; then the transmitter runs when they finish.
+
+**Launched 05:13 (predictions before any number):** `REGROW=<10|25|60> NORM=1 FAR=1 FORGET=<0.04|0.08|0.13|0.18> ONLY=map_fast_1`, plus none and oracle per REGROW, 60 worlds, MOVE 150, rule seed 1 → `placemem_regrow_g<REGROW>_f<f>.json`.
+- H1. The best forgetting speed falls as the refill gets slower: best f at REGROW 10 ≥ at 25 ≥ at 60, at least one step strict.
+- H2. At REGROW 60 the best f is 4% or 8%.
+- H3. If H1 fails as well, the 13% optimum is most likely the rule's own tuning (the confound above), not a property of the world.
