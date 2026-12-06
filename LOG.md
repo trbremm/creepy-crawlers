@@ -6123,6 +6123,97 @@ References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 
 - M4. Wipe: 50 ± 3% in 6 of 6 (by construction; a check on the code).
 - M5. The 12 × 12 sheet scores the same as 6 × 6 (one rule everywhere).
 
+## 2026-12-06 17:10 — Memory school, activity only: solved by a latch in each neuron (6 runs)
+
+**Run.** `ARM=<act|act_solo> SEED=<1|2|3> python memschool.py`, 3,000 steps, about 23 minutes (act) and 11 minutes (act_solo) each. Results `results/mem_<arm>_<seed>.json`, logs `results/logs/mem_<arm>_<seed>.log`. Test: 200 patterns of 36 bits per lesson, noise 0.05.
+
+Bits right, at gaps 20 / 80 / 320 steps (trained on 8–40):
+
+| run | hold | resist 2 distractors | overwrite | wipe |
+|---|---|---|---|---|
+| act 1 | 100 / 100 / 98.8 | 100 / 100 / 98.2 | 100 / 100 / 99.9 | 50.3 / 50.6 / 49.8 |
+| act 2 | 100 / 100 / 99.7 | 100 / 100 / 99.6 | 100 / 99.9 / 99.8 | 49.7 / 49.9 / 50.2 |
+| act 3 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 50.1 / 49.8 / 49.8 |
+| act_solo 1 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 50.0 / 49.6 / 50.4 |
+| act_solo 2 | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 | 49.7 / 49.9 / 50.2 |
+| act_solo 3 | 100 / 100 / 99.8 | 100 / 100 / 99.7 | 100 / 100 / 100 | 50.3 / 50.2 / 50.0 |
+
+12 × 12 sheet, hold at gap 20: 100.0% in 6 of 6.
+
+- M1 (hold and resist ≥ 99% at every gap, 6 of 6): **failed by one run** (act 1 at gap 320: 98.8 and 98.2); 5 of 6.
+- M2 (overwrite learned and carried to gap 320): held, 6 of 6, and better than I guessed (≥ 99.8% of bits). It was learned by step 500–1,000 in every run.
+- M3 (neighbours do nothing): held. Cells that cannot hear neighbours are as good, a little better at gap 320 (the two imperfect long holds are both in `act`), and train twice as fast.
+- M4 (wipe at chance) and M5 (12 × 12 the same): held.
+
+**Reading.** Holding a value in activity, protecting it from unmarked input, replacing it on a mark, and keeping it 8 × longer than trained are all easy for one neuron with 8 numbers and a gate. This is the resting-point lesson from the addition work again (noise during training). The school as built does not test a volume: nothing makes a cell need another cell.
+
+**Code change.** `memschool.py`: new lesson "damage" (`PATCH=0.25`): for 5 steps a random 25% of the cells have their activity forced to zero; the rest are untouched. A silenced cell can only get its bit back from neighbours that kept a copy. Tests at 10 / 25 / 50% silenced, gaps 20 and 320, scored separately for silenced and spared cells.
+
+**Predictions (act and act_solo with `PATCH=0.25 TAG=_patch`, 3 seeds each):**
+- D1. `act_solo`: silenced cells at 50 ± 3% (they cannot recover), spared cells ≥ 99%.
+- D2. `act`: silenced cells ≥ 90% at 25% damage, gap 20, in ≥ 2 of 3 runs (each cell would have to keep its 4 neighbours' bits beside its own: 5 bits in 8 numbers).
+- D3. Repair holds at gap 320 (within 5 points of gap 20) in those runs.
+- D4. At 50% damage (not trained) silenced cells fall below 80%: a cell with all the neighbours it copied to also silenced is lost.
+- D5. The cost: in `act`, spared cells and the plain lessons stay ≥ 99% (copies do not disturb the cell's own bit).
+
+## 2026-12-06 17:32 — Memory school, damage lesson: no repair at all, and the likely cause is my wiring (6 runs)
+
+**Run.** `ARM=<act|act_solo> SEED=<1|2|3> PATCH=0.25 TAG=_patch python memschool.py`, 3,000 steps. Results `results/mem_<arm>_<seed>_patch.json`.
+
+Bits right after 25% of the cells were silenced for 5 steps (silenced cells / spared cells), gap 20 and gap 320:
+
+| run | gap 20 | gap 320 |
+|---|---|---|
+| act 1 | 50.9 / 100 | 50.9 / 99.9 |
+| act 2 | 51.3 / 100 | 51.3 / 100 |
+| act 3 | 51.6 / 100 | 48.7 / 97.3 |
+| act_solo 1 | 49.5 / 100 | 51.5 / 100 |
+| act_solo 2 | 53.4 / 100 | 51.5 / 100 |
+| act_solo 3 | 50.5 / 100 | 50.3 / 99.8 |
+
+The same at 10% and 50% damage (silenced cells 47–53% everywhere). All other lessons as before (hold, resist, overwrite ≥ 97.5%; act 3 again the one run that slips at gap 320).
+
+- D1 (solo cannot repair): held.
+- D2 (with neighbours, silenced cells ≥ 90%): **failed, 0 of 3.** Silenced cells are at chance; the score sat at 87.5% (= every spared cell right, every silenced cell a coin) from step 500 to the end.
+- D3, D4: nothing to test. D5 (spared cells unharmed): held.
+
+**Likely cause: a flaw in my wiring, not a finding about memory.** A cell hears only the largest and the average of its four neighbours' messages, so it cannot tell who said what, and a neighbour sends the same message in all four directions. To give a silenced cell its bit back, the neighbour above would have to say "the cell below me was on" and the listener would have to know it is that cell below. With direction-blind hearing that cannot be expressed. (The route rule worked with the same hearing because "how far is the goal" needs no direction.) Not proven: it could also be a trap (the latch solution is found first and never left), as with HighLife.
+
+**Code change.** `memschool.py`: `DIR=1` lets a cell hear each of its four neighbours separately (1,865 numbers instead of 1,609).
+
+**Predictions (act with `DIR=1 PATCH=0.25 TAG=_patch_dir`, 3 seeds):**
+- R1. Silenced cells ≥ 90% at 25% damage, gap 20, in ≥ 2 of 3. If it stays at chance, the wiring was not the cause and it is a trap.
+- R2. At 50% damage silenced cells fall below 85%.
+- R3. Plain lessons unharmed (≥ 99% at gap 20).
+
+## 2026-12-06 17:55 — Memory school, damage lesson with separate hearing: repair appears in 2 of 3, late (3 runs)
+
+**Run.** `ARM=act SEED=<1|2|3> DIR=1 PATCH=0.25 TAG=_patch_dir python memschool.py`, 3,000 steps, 20 minutes each. Results `results/mem_act_<seed>_patch_dir.json`.
+
+Bits right in silenced / spared cells:
+
+| seed | gap 20: 10% / 25% / 50% damaged | gap 320: 10% / 25% / 50% damaged | repair first seen at step |
+|---|---|---|---|
+| 1 | 99.7/100 · 96.9/100 · 88.4/100 | 88.9/97.8 · 84.9/95.9 · 73.9/92.2 | 1,500 |
+| 2 | 50.3/100 · 51.0/100 · 50.6/100 | 51.8/99.7 · 50.4/99.7 · 50.2/99.7 | never |
+| 3 | 95.8/100 · 86.8/100 · 75.9/100 | 92.0/96.1 · 84.6/93.1 · 72.1/85.4 | 2,500 (still rising at the end) |
+
+Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold a little worse (hold 98.8 and 97.4; spared cells after damage 95.9 and 93.1) than the non-repairing run (99.7).
+
+- R1 (silenced cells ≥ 90% at 25% damage in ≥ 2 of 3): **failed as written, 1 of 3** (96.9, 51.0, 86.8). But repair exists in 2 of 3, against 0 of 3 with direction-blind hearing and 0 of 3 without neighbours.
+- R2 (below 85% at 50% damage): 88.4 and 75.9: one each way.
+- R3 (plain lessons unharmed at gap 20): held.
+
+**Reading.**
+- **Both causes were real.** Direction-blind hearing made repair impossible (0 of 3 → 2 of 3 with the only change being separate hearing; 3 seeds each). And there is a trap as well: every run sits at 87.5% (the latch-only answer) for 1,000–2,000 steps, and one never leaves.
+- When repair is learned, a cell's bit is kept in its neighbours' activity too: memory spread through the tissue, the first thing in this school that a single neuron cannot do.
+- It costs something: the runs that keep copies drift more over long gaps (trained to 40 steps, tested at 320).
+- Repair degrades gracefully with more damage than trained (97 → 88% and 87 → 76% from 25% to 50% damaged).
+
+**Not checked.** Whether more training gets seed 2 out; how many neighbours hold a copy; whether a repaired cell passes the copy on (damage twice).
+
+**Plan.** (a) The trap: 5 seeds at 6,000 steps, and a version where damage is trained from the first step in every episode. (b) Then the second scale as the owner framed it: the links, with a full wipe of activity as the lesson, and the question whether activity and links share the work or one takes all (the smoke run suggested links take all).
+
 ## 2026-12-06 ~18:00 UTC: topology test (owner picked it): sheet follow-ups + lesions of the reach-feel-grab arm (branch `claude/topology-test`)
 - Predictions first: `cog_smallworld/PREDICTIONS_topology.md`. Write-up: `cog_smallworld/RESULTS.md` parts 3 and 4. Cloud CPU.
 - **Sheet** (`cog_smallworld/smallworld.py`, new lobes NEARS1 and R40; same recipe, seeds 0-2): 9-exam mean NEARS1 (moved read-out + the same 2 random long links as S1) 0.131 / 0.122 / 0.108, mean 0.120 (NEAR alone 0.141, F2 0.120, V6 0.118); R40 (ordered sheet, 40 settles) 0.192 / 0.201 / 0.231, mean 0.208 (20 settles: 0.191), with a long early stall in every seed. Long links help beyond input -> read-out distance (they don't shorten NEAR's paths); more settles do not help. P-T1, P-T3 held; P-T2 failed.
