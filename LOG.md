@@ -6458,3 +6458,36 @@ For comparison at gap 320 (22:16): hears nobody 0.53 / 0.51 / 0.64; nearness (4 
 - P2. Clusters along depth are more contiguous than in the wired volume: fewer runs than random order with p < 0.05 in ≥ 2 of 3 (wired: 8, 7, 10 runs against about 12 for random).
 - P3. Neighbouring layers do more similar things than distant ones (profile gap adjacent < other) in 3 of 3; in the wired volumes in fewer.
 - P4. At least one selective cluster in at least 1 of 3 mixed volumes (wired: 0 of 12).
+
+## 2026-12-06 23:15 — Fewer neurons than points: an approximation ordered by scale (9 runs)
+
+**Run.** `ARM=<blur|axes> M=24 SEED=<s> python patfew.py` and `ARM=axes M=96`, 3 seeds each, 3,000 steps, 10–15 minutes each. Results `results/patfew_<arm>_m<M>_<seed>.json`.
+
+Share of the 96-point pattern kept (coarse / middle / fine wave kept):
+
+| run | gap 20 | gap 80 | gap 320 | gap 20, hearing off |
+|---|---|---|---|---|
+| 24 neurons, nearness, seed 1 | 0.50 (0.96 0.52 0.02) | 0.46 (0.90 0.51 0.02) | 0.25 (0.70 0.43 0.01) | 0.04 |
+| seed 2 | 0.50 (0.96 0.53 0.02) | 0.46 (0.83 0.51 0.01) | 0.24 (0.50 0.37 0.01) | 0.08 |
+| seed 3 | 0.50 (0.95 0.53 0.02) | 0.47 (0.84 0.51 0.02) | 0.30 (0.57 0.41 0.01) | 0.21 |
+| 24 neurons, nearness + axes, seed 1 | 0.53 (0.96 0.62 0.03) | 0.48 (0.87 0.59 0.03) | 0.27 (0.59 0.47 0.02) | 0.36 |
+| seed 2 | 0.53 (0.96 0.61 0.03) | 0.49 (0.86 0.58 0.03) | 0.31 (0.57 0.47 0.01) | 0.39 |
+| seed 3 | 0.56 (0.97 0.68 0.03) | 0.50 (0.86 0.62 0.03) | 0.30 (0.58 0.48 0.03) | 0.45 |
+| 96 neurons, nearness + axes, seed 1 | 0.92 (0.96 0.96 0.84) | 0.83 (0.86 0.88 0.79) | 0.47 (0.52 0.60 0.67) | 0.28 |
+| seed 2 | 0.93 (0.97 1.00 0.81) | 0.84 (0.85 0.89 0.76) | 0.47 (0.48 0.57 0.63) | 0.29 |
+| seed 3 | 0.93 (0.98 1.00 0.81) | 0.84 (0.90 0.94 0.73) | 0.52 (0.64 0.70 0.57) | −0.58 |
+
+Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons, 0.92–0.93 with 96).
+
+- F1 (24 neurons: coarse ≥ 0.8, fine ≤ 0.1 at gap 20): held, 6 of 6 (coarse 0.95–0.97, fine 0.02–0.03).
+- F2 (axes keep ≥ 0.2 more of the middle wave and ≥ 0.08 more of the whole): **failed in size.** The axes help in 3 of 3 seeds, but by +0.08 to +0.15 on the middle wave and +0.03 to +0.06 overall.
+- F3 (at gap 320 coarse − middle ≥ 0.1 in ≥ 4 of 6): held, 6 of 6 (0.10–0.27). But see below: the coarse wave is the one that loses most.
+- F4 (96 neurons ≥ 0.9 at gap 20, scales alike): half held: 0.92–0.93, but the fine wave is lower (0.81–0.84) because a neuron sees a nearness sum of several points, not its own point.
+- F5 (with 24 neurons, hearing off costs ≥ 0.1 at gap 20 in ≥ 4 of 6): held, 6 of 6 (costs 0.11–0.46).
+
+**Reading.**
+- **With fewer neurons than points the tissue keeps an approximation ordered by scale**: nearly all of the coarse wave, half to two thirds of the middle one (wavelength = two neurons), none of the fine one. Very consistent across seeds (kept 0.50, 0.50, 0.50 for nearness).
+- The axes (seeing and saying a slope) add a little, all of it on the middle wave.
+- **Over time the coarse wave fades fastest in absolute terms** (0.96 → 0.50–0.70 at gap 320; middle 0.52–0.68 → 0.37–0.48). I expected shape to be the most durable part. Not explained. With 96 neurons it is the same: at gap 320 the fine wave is the best kept (0.57–0.67 against coarse 0.48–0.64).
+- Hearing is used heavily by the small tissue (switching it off after training costs up to 0.46).
+- Not yet recorded for the viewer (the page draws one value per neuron; here the answer lives on the points). To do.
