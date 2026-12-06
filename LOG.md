@@ -5126,3 +5126,33 @@ multi8 − one, per seed: true90 +0.0 / +0.7 / −0.7; true75 +0.2 / +1.1 / −0
 - **Decision:** the flowing multi-chamber hourglass is dropped (it was conditional on chambers paying). In the body (bugsmell, placemem) what mattered was the forgetting speed fitting the world's speed, which a single dial can do.
 
 **Catalog:** Ch tile set to "partly" with these numbers; law 10 rewritten as "One memory speed was enough". Script executed with node before pushing.
+
+## 2026-12-06 03:45 — Navigation memory with matched scales (NORM=1, 60 worlds): same picture; far look added and running
+
+**Run:** `NORM=1 TAG=_norm ONLY=<map_hand + 12 rule conditions> python placemem.py` → `walk/results/placemem_norm.json`, log `results/logs/placemem_norm.log`. Same 60 worlds as the first run (none 53.4, oracle 199.8 from `placemem.json`).
+
+| bug | food per day, seeds 1 / 2 / 3 | at left spots | disappointments per day | follows memory (share of wander decisions) |
+|---|---|---|---|---|
+| map_hand | 51.3 ± 3.1 | 26.8% | (222, not used) | 95% |
+| map_slow | 56.2 / 61.2 / 56.1 (± 2.4) | 21.1 / 11.9 / 26.7% | (149–185, not used) | 81–93% |
+| **map_fast** | **70.5 / 73.5 / 67.0** (± 1.4) | 4.2 / 4.0 / 3.8% | (115–143, not used) | 70–83% |
+| two | 50.5 / 55.1 / 52.5 (± 1.8) | 4.2–5.2% | 98 / 72 / 147 | 77 / 51 / 77% |
+| one_pm | 46.1 / 46.7 / 50.7 (± 1.3) | 3.7–3.9% | 96 / 73 / 71 | 61 / 51 / 45% |
+
+Paired: map_fast − none +17.1 ± 2.0, +20.1 ± 1.8, +13.6 ± 2.0; map_fast − map_slow +14.3 ± 2.7, +12.3 ± 2.5, +10.8 ± 3.1; two − map_slow −5.7 ± 3.2, −6.1 ± 2.5, −3.5 ± 3.1; two − none −2.9, +1.7, −0.8 (± 2.4: nothing); two − one_pm +4.4 ± 2.1, +8.4 ± 2.2, +1.9 ± 2.1.
+
+- P1 (map_fast stays best, 3 of 3): held. P2 (two and one_pm stay below map_slow, 3 of 3): held in sign; two − map_slow is beyond 2 SEM only in seed 2. P3 (slow and hand maps change little): hand unchanged (51.3); map_slow rose by 1–5.
+- With matched scales N4 now leans the predicted way (two above one_pm in 3 of 3, beyond 2 SEM in 2), but both are no better than no memory, so it is not worth much.
+- Best bug: 73.5 = 37% of the oracle.
+- So the scale mismatch was not the main cause. The reading from the last entry stands as the candidate: being pushed off a patch does not pay while the map is read only 5 m ahead.
+
+**Code:** `placemem.py` `FAR=1`: at each wander decision the bug reads its map at 8 directions × 4 distances (5, 10, 20, 35 m; with plane waves any imagined place is a phase shift), counts a far place less (× exp(−dist / 30)), and turns towards the best if above 0.1. Still no stored positions: the map is the only memory.
+
+**6-world smoke (rule seed 1, NORM=1 FAR=1):** map_fast 72.5 (near look on the same 6 worlds: 69.5), two 59.5 (near: 41.0), map_slow 47.3 with 34% of the day at left spots (near: 60.8, 15%).
+
+**Predictions for the 60-world far run** (`TAG=_far_<s>`, running; written after the smoke, so F2 and F3 are weak):
+- F1. The far look helps the fast map by less than 10 food (paired, per seed, 3 of 3): its memories fade in seconds, so there is little to see far away.
+- F2. The far look helps `two` by ≥ 8 food in ≥ 2 of 3 seeds: once it can see the next patch on its map, being pushed off an empty one pays.
+- F3. The far look hurts map_slow (more time at left spots, less food) in ≥ 2 of 3: stale memories now pull from across the arena.
+- F4. `two` with far look still does not beat map_fast with far look in any seed (my earlier N5 the other way round has failed twice).
+- F5. Best bug still below 50% of the oracle.

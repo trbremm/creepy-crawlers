@@ -36,6 +36,9 @@ DAY, REGROW, MOVE, SIGHT, ENC, NP, PR, NI_ = float(E('DAY', '600')), float(E('RE
 _g = np.random.default_rng(4242); _a = _g.uniform(0, 2 * np.pi, 20); _k = (2 * np.pi / _g.uniform(15, 60, 20))[:, None] * np.stack([np.cos(_a), np.sin(_a)], 1); _ph = _g.uniform(0, 2 * np.pi, 20)
 
 
+FA = (0.0, 0.785, -0.785, 1.571, -1.571, 2.356, -2.356, 3.1416)
+
+
 def place(pos): return Bm.kenyon(np.sqrt(2) * np.cos(_k @ pos + _ph))
 
 
@@ -90,8 +93,12 @@ def run(brain, seed, bug, rs=1):
                 ur = float(rng.uniform(-0.6, 0.6)); follow = 0
                 ndec += 1
                 if mem:
-                    v = [value(place(pos + 5.0 * np.array([np.cos(th + a), np.sin(th + a)]))) for a in (0.87, 0.0, -0.87)]
-                    if max(v) > 0.1: ur = (0.6, 0.0, -0.6)[int(np.argmax(v))]; follow = 1; nfol += 1
+                    if E('FAR'):                                                                 # far look: imagine places in 8 directions x 4 distances; a far place counts less (x exp(-dist / 30))
+                        v = [(value(place(pos + r * np.array([np.cos(th + a), np.sin(th + a)]))) * np.exp(-r / 30), a) for a in FA for r in (5.0, 10.0, 20.0, 35.0)]; vb, ab = max(v)
+                        if vb > 0.1: ur = 0.0 if abs(ab) < 0.3 else 0.6 * np.sign(ab); follow = 1; nfol += 1
+                    else:
+                        v = [value(place(pos + 5.0 * np.array([np.cos(th + a), np.sin(th + a)]))) for a in (0.87, 0.0, -0.87)]
+                        if max(v) > 0.1: ur = (0.6, 0.0, -0.6)[int(np.argmax(v))]; follow = 1; nfol += 1
             u = ur
         c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; pos = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
         d = np.where(there, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); j = np.unravel_index(int(d.argmin()), d.shape)
@@ -110,7 +117,7 @@ def main():
         r = [run(brain, s, bug, rs) for s in seeds]; f = np.array([q['food'] for q in r])
         out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), disappointed=float(np.mean([q['disappointed'] for q in r])), followed=float(np.mean([q['followed'] for q in r])), per_world=f.tolist(), n=NW)
         q = out[name]; print(f"{name:12s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  at left spots {q['stale']:5.1%}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM'))), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM')), far=bool(E('FAR'))), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':
