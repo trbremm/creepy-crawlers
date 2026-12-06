@@ -698,3 +698,61 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - The cell copies a rule, so the rule is still its ceiling, except where it happens to do better (seed 3 on 24).
   - "Hold on" was not needed as a school: the copied rule keeps holding after let-go.
 - **Next ideas:** retries for the combined cell (the rule gained 12 points from them on 16 segments); and ES fine-tuning from the copied cell with the anti-fling score, to go past the rule.
+
+
+## 2026-12-06: reach, feel, grab as one arm (part 1: world, scaffold, predictions)
+
+Owner: "2, but I want the glue layer to also be trained (if we can stay away from the manual rules towards the end. Scaffolding is fine)"; "Use all of our learned lessons, eigen dials, scaling, layering etc"; "Volume topology too, a la fruit fly". Branch `claude/reach-feel-grab`.
+
+- **World** (`walk/tentrfg.py`): an object (round / square / long, 3–15 cm) sits 0.5–1.3 m from the base at up to ±1.2 rad from straight down, held in place until 5 s, then let go; the episode ends at 7 s. Held = the arm touches it in the last 0.2 s and it ends less than 10 cm below where it sat; launched = it went above the ceiling.
+- **Bug found and fixed (all earlier tentrfg numbers were wrong):** `tentrfg.py` imported `tentacle` before `tentfeel`, so `tentfeel`'s env defaults (MUSCTH 2.4, MUSCG 3.0, PRESS 2) came too late and the arm ran with the old weak muscles (MUSCTH 0.6; joints saturated near 0.45 rad under load). Check: the old bend experiment (scale-free rule, true touch, 16 segments, 40 touches) gives 7% held with the wrong import order and 80% with the right one, in both the old and the new world. Now `tentfeel` is imported first.
+- **Scaffold (hand-written, teacher only):** planned-pose reach (damped least squares on the planar chain: the point 0.6 m above the tip goes 15 cm above the object's centre on the base side, everything below hangs straight down; glide there over 2 s, then close in sideways 5 cm into the object over 1 s), latch on the first touch after 1 s of pressing, then a wrap reflex (every joint below the touched segment curls towards the touch at 2 rad/s until it or the next segment touches, then holds), with gravity compensation. Earlier tries that failed: Jacobian-transpose reach towards the centre (20–30% held, approaches from above), "hang beside" by online Jacobian steps (10–20%, does not converge), a kinematics helper with the wrong segment length (0–7%).
+- **Scaffold results**, 100 objects (seed 31000), school/bend seed 1 (`walk/results/feel/rfg_scaffold_v1.json`):
+
+  | Arm | Info at latch | Bend | Held | Caught | Touched |
+  |---|---|---|---|---|---|
+  | 12 segments | true contact | wrap reflex | 47% | 58% | 97% |
+  | **16 segments** | true contact | wrap reflex | **66%** | 66% | 97% |
+  | 24 segments | true contact | wrap reflex | 47% | 47% | 100% |
+  | 16 | touch school's guess | wrap reflex | 64% | 64% | 97% |
+  | 16 | true | scale-free rule (tentcomb) | 31% | 46% | 97% |
+  | 16 | true | trained bend cell (tcomb_bend_1_8to16) | 31% | 47% | 97% |
+  | 16 | reach only, no switch | | 0% | 0% | 97% |
+
+  The older bend skills (trained on a straight hanging arm) halve on a bent arm; the new wrap reflex, which waits for each segment's own touch, does not.
+- **Next: the trained volume** (`walk/tentglue.py`), no hand-written rule inside. One shared GRU cell per segment (H 32) with neighbour links (4 numbers up, 4 down), a hub per 4 segments (layering), 4 broadcast transmitters, long links only on every 4th segment to the segment half an arm away (fruit-fly small world, gate starts closed), and an eigen dial (one learned hidden direction scaled by 1 + tanh of transmitters and segment length). Inputs per cell: own joint 6, skin 16, object seen in its own frame 2, segment length / depth / distance to tip 3, clock 1. Copy the scaffold by behaviour cloning with DAgger (teacher acts in round 0, the student in rounds 1–3, the teacher labels in the shadow), on 12 and 16 segments; then ES on the glue only (hubs, transmitters, long links, dial) with the teacher gone, score held 1 + caught 0.5 + touching 0.2, launched −1. Test on 12, 16 and 24.
+- **Predictions (written before the runs), 3 seeds:**
+  1. The copied volume reaches at least 70% of the scaffold's held rate on 16 segments, 2 of 3 seeds.
+  2. On 24 segments (never trained) it keeps at least 60% of its own 16-segment rate, 2 of 3.
+  3. ES on the glue adds at least 5 points on 16 segments, 2 of 3 (I am unsure: ES on few parameters has been weak before).
+  4. Nobody launches the object (≤2%).
+
+
+## 2026-12-06: reach, feel, grab as one arm (part 2: the trained volume)
+
+- **Run:** `python walk/tentglue.py bc S` (S = 1, 2, 3; DSET=_n16 PER=60 ROUNDS=8 BCSTEPS=400): behaviour cloning of the scaffold with DAgger, 60 objects × (12 and 16 segments) per round, teacher acts in round 0, the student in rounds 1–7, the teacher labels in the shadow. Then `python walk/tentglue.py es S` (GENS=15 POP=8 K=6, sigma 0.03): ES on the 435 glue numbers only (hubs, transmitters, long links and their gate, dial), the teacher gone, score held 1 + caught 0.5 + touching 0.2 − launched 1. Test: 100 new objects (seed 31000), `tentglue.py eval S`.
+- **Code changes on the way:** a load sense per joint (the joint's gravity + spring load in muscle units, like a tendon organ) in the unused 6th own-sense slot; one output per segment (aR − aL, co-contraction sum 1, as the teacher). Without them the copy held 0–8% after 4 rounds (`glue_bc_1_v1noload.json`); with them 16% after 4 rounds (`glue_eval_1_r4.json`).
+- **Students during copying** (their own training objects, 12 + 16 mixed): rounds 1–7 rise from about 1% to 39–58%; the teacher holds 58–65% on the same objects (`glue_bc_{1,2,3}.json`). Still rising at round 7, so more rounds would probably help.
+- **Held on the 100 test objects** (`results/feel/glue_eval_{S}_r8.json`, `glue_eval_{S}_es.json`), seeds 1 / 2 / 3:
+
+  | Arm | Scaffold (hand-written, true touch) | Volume copied | Volume after ES on the glue |
+  |---|---|---|---|
+  | 12 segments (trained) | 47% | 31 / 36 / 15% | 45 / 35 / 20% |
+  | **16 segments (trained)** | **66%** | 55 / 57 / 52% | **60 / 61 / 54%** |
+  | 24 segments (never trained) | 47% | 31 / 45 / 26% | 37 / 37 / 24% |
+
+  Nothing was launched (0% everywhere). After ES the arm touches the object more often (12 segments: 65–79% → 94–96%).
+- **Predictions:**
+  1. Copy ≥70% of the scaffold on 16 segments, 2 of 3: **held**, 3 of 3 (83 / 86 / 79%; after ES 91 / 92 / 82%).
+  2. 24 segments keeps ≥60% of its own 16-segment rate, 2 of 3: **failed**, 1 of 3 (56 / 79 / 50%; after ES 62 / 61 / 44%, so 2 of 3 after ES). Against the scaffold on 24 the volumes reach 66 / 96 / 55%.
+  3. ES on the glue adds ≥5 points on 16 segments, 2 of 3: **failed** (+5, +4, +2). With 100 test objects one standard error is about 5 points, so this gain is not firm.
+  4. No launches: **held**.
+- **Reading:**
+  - The whole skill (find, reach, press, feel, wrap, hold) now runs in one volume of shared cells with no hand-written rule in it, at 82–92% of the hand-written scaffold on 16 segments.
+  - Copying needed many correction rounds: a student that copies the teacher's own runs perfectly (error 0.0002) still holds 1%, because small errors take it to poses the teacher never showed.
+  - ES on the glue alone helped a little and was cheap (15 generations, about 30 min for 3 seeds), but did not go past the scaffold.
+  - Scaling to 24 segments is weaker than with the earlier bend cell (trained on 8 + 12 + 16, 72–93%); here only 12 and 16 were trained, and the scaffold itself drops on 24 (47%).
+  - Not done or not separated: which topology part matters (no ablation of hubs / long links / dial yet); the volume reads raw skin, not the touch school's guess; the planned "single ES cell" comparison was not run.
+  - The reach still sees the object's position (the "eye" input), as the scaffold does.
+- **Animation:** `walk/results/feel/glue_anim_2.gif` (rows: 4 test objects; columns: scaffold 16, volume 16, volume 24, seed 2 after ES).
+- **Next ideas:** ablate hubs / long links / dial / transmitters to see what the topology does; more DAgger rounds; add 24 segments to training; ES on the whole volume rather than the glue only.
