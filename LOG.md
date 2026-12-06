@@ -6289,3 +6289,19 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 - My mistake in framing: silencing neurons and asking the tissue to restore them is a lesson in redundancy (an error-correcting code), not in working memory. (Stamp corrected: first written as 21:55, the clock said 21:50.)
 - No further lessons will be built on silencing neurons. The 18 queued axis runs (`_ax`, `_edge`) use that lesson and are left to finish, since they are the only test of the eigen-axis hearing so far; their result will be read as a test of the axes, not as a memory result.
 - Alternatives put to the owner in the chat (nothing run): patterns too large for one neuron, several items stacked along depth, smooth patterns held by a population.
+
+## 2026-12-06 21:55 — Owner: "We are trying to approximate patterns". Queue stopped; pattern-approximation school built; predictions
+
+- Owner: "We are not trying to create error correction in the encoding"; "We are trying to approximate patterns".
+- **Stopped the 18 queued axis runs** (they rested on the damage lesson). 9 had reached step 500 (all with silenced neurons at 49–51%, too early to mean anything); their partial logs were deleted, nothing else was written. No orphan processes left (checked).
+- **New file `walk/patmem.py`.** Flat 12 × 8 lattice of neurons with edges, wired by nearness (from `memvol.geometry`), one rule, 4 numbers of activity per neuron. The pattern is a field of real numbers: three waves laid over each other, coarse (wavelength 8), middle (4), fine (2.3), random direction and phase, equal strength. Each neuron is shown its own value for 3 steps with the store line; the recall line asks for it back. Lessons: hold, resist unmarked patterns, overwrite. **Nothing is silenced.** The memory can only be approximate because every neuron has its usual noise (0.05 per step) and a real number, unlike a bit, has no resting point to fall back to.
+- Arms: `solo` (hears nobody, 637 numbers), `near` (one nearness sum, 765), `axes` (plus three sums along the volume's eigen-axes, random sign per batch, 1,149).
+- Scores: share of the pattern kept (1 − squared error / variance) and how much of each scale is kept (best fit of the recalled field by the three true waves; 1 = all). Gaps 20, 80, 320 (trained 8–40); also at double noise.
+- Smoke (300 steps, 1 seed, not a result): `near` at gap 320 keeps coarse 0.76, middle 0.68, fine 0.58; the same rule with hearing off keeps all three alike (0.75, 0.74, 0.73).
+
+**Predictions (3 seeds per arm, 3,000 steps):**
+- A1. `solo` keeps every scale alike (coarse − fine within ± 0.05 at every gap): alone, a neuron has no way to prefer a scale.
+- A2. `near` and `axes` lose the fine wave first: coarse − fine ≥ 0.10 at gap 320 in ≥ 2 of 3 runs of each. This is the approximation the owner means: detail goes, shape stays.
+- A3. At gap 320 `near` and `axes` keep more of the whole pattern than `solo` in ≥ 2 of 3 (neighbours average each other's noise away for the coarse part). Low confidence: the smoke run was worse with hearing than without.
+- A4. `axes` no better than `near` (within 0.03 kept): smoothing needs only nearness.
+- A5. Long gaps hurt everywhere: kept at gap 320 is ≥ 0.2 below gap 20 in 9 of 9. Unlike bits, real values do not extend 8 × beyond training.
