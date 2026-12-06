@@ -6407,3 +6407,28 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 - **Direction needs something more than distance, and the axes supply it.** Copy-west is impossible with distance only and learned with the axis parts (signs fixed here; with random signs it could not be, since nothing would say which way is west).
 - **Oddities.** Seed 3 is poor on Life in all three arms and seed 1 in the axes arm, with fresh boards and with 100 boards alike (same starting weights per seed, so these are not independent). The axes arm being worse on Life than distance only is unexplained (more weights, harder search?). 3 seeds per cell; the Life rows differ more between seeds than between arms.
 - Still wired in this check: the links between depth layers (each pair of neighbouring layers has its own weights).
+
+## 2026-12-06 22:53 — Pattern approximation, topology checks: nearest neighbours and wide reach change nothing (6 runs)
+
+**Run.** `NN=1 ARM=near SEED=<s> TAG=_nn4 python patmem.py` and `SIG=1.5 RMAX=3.5 ARM=near SEED=<s> TAG=_wide python patmem.py`, 3 seeds each, 3,000 steps (about 33 minutes each on a crowded machine). Results `results/patmem_near_<s>_nn4.json`, `_wide.json`.
+
+| arm | kept at gap 20 | gap 80 | gap 320 (coarse / middle / fine) | gap 320, hearing off |
+|---|---|---|---|---|
+| nearest 4, seed 1 | 0.97 | 0.90 | 0.62 (0.70 0.72 0.69) | 0.02 |
+| nearest 4, seed 2 | 0.97 | 0.91 | 0.62 (0.70 0.70 0.70) | 0.42 |
+| nearest 4, seed 3 | 0.97 | 0.87 | 0.45 (0.66 0.63 0.59) | −0.16 |
+| wide reach, seed 1 | 0.97 | 0.90 | 0.61 (0.76 0.74 0.71) | 0.11 |
+| wide reach, seed 2 | 0.97 | 0.90 | 0.54 (0.70 0.70 0.71) | 0.25 |
+| wide reach, seed 3 | 0.95 | 0.84 | 0.49 (0.69 0.68 0.65) | 0.27 |
+
+For comparison at gap 320 (22:16): hears nobody 0.53 / 0.51 / 0.64; nearness (4 near + 4 faint diagonal) 0.63 / 0.62 / 0.66.
+
+- N1 (nearest 4 like the nearness arm, within 0.04 on the mean, no scale preference): failed on the mean (0.56 against 0.64, pulled down by seed 3); no scale preference in 2 of 3 (seed 3: coarse − fine 0.07).
+- N2 (wide reach prefers the coarse wave, ≥ 0.05 in ≥ 2 of 3): **failed** (0.05, −0.01, 0.04).
+- N3 (wide reach keeps more at gap 320): **failed** (mean 0.55 against 0.64; no better than neurons that hear nobody, 0.56).
+
+**Reading.**
+- Across 5 ways of hearing (nobody, nearness, nearness + axes, nearest 4, wide reach; 3 seeds each) the memory fades the same way: about 0.97 → 0.9 → 0.5–0.65, all three scales together. Differences between arms are no larger than between seeds. So this is not the topology, as far as these two checks go.
+- Rules that hear come to depend on hearing (switch it off and the memory collapses, to 0.02 in one run), yet they end no better than rules that hear nobody. Neighbours are woven into the mechanism without adding anything.
+- A faint coarse-over-fine tilt (0.04–0.07) shows in 3 of 6 of these runs. Not enough to claim.
+- **Why the predicted picture is absent (my reading):** every neuron is shown its own value and has room to hold it (4 numbers for 1), and every scale counts equally in the score. Nothing makes the tissue give up detail to save shape. An approximation in the owner's sense needs a tissue with less room than the pattern has detail: fewer neurons than points shown, or neurons that are shown only some points.
