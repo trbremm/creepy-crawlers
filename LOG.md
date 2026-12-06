@@ -6631,3 +6631,15 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - P2. It still does not extrapolate: at 64 and 128 slices, share kept ≤ 0.2 in ≥ 5 of 6 runs per geometry (D = 4).
 - P3. Torus vs looping cylinder (D = 4): at 16 slices within 0.1. At 128 slices the torus is worse, because the bend it trained on is gone (low confidence).
 - P4. Loop vs open: still no difference beyond 0.05 at any length (means of 3).
+
+## 2026-12-06 23:50 — Owner: "the torus could be for modular additions" → end-around-carry addition (`ribbon/modadd.py`); predictions
+
+- **Task.** Binary addition where the carry out of the top bit is fed back into the bottom bit (one's-complement addition, a + b modulo 2ⁿ − 1). One bit pair per slice, n bits on n slices, no padding. On a loop the top slice's neighbour is the bottom slice, so the wrap-round carry is one more local step. On the open cylinder it has to travel back down through all n slices. This is the first task here where the loop should matter. Checked: the targets equal (a + b) mod 255 on 500 random 8-bit pairs. When every bit pair is 0+1 or 1+0 there is no carry anywhere, and the target takes carry 0 (1 pair in 2ⁿ).
+- Volume `wave2.Vol` with one number per point (D = 1), geometries cyl_loop, cyl_open, torus, distance only or with the axis term. Train 8 bits (4,000 steps), test 8–128 bits, settle 3 steps per slice. Exact sums are split into pairs that need the wrap-round carry and pairs that don't (up to 32 bits).
+- Told the owner I would take this reading over "clock arithmetic" (numbers as positions round the ring), unless they say otherwise.
+- **Run:** 3 geometries × AXIS {0, 1} × 3 seeds = 18 runs, 2 at a time beside the wave2 runs.
+
+**Predictions:**
+- M1. Loop and torus learn 8 bits (≥ 95% exact) in ≥ 2 of 3 seeds for each arm, and keep ≥ 90% at 128 bits in ≥ 2 of 3 with the axis term (as in plain addition).
+- M2. The open cylinder does worse on sums that need the wrap: at 8 bits, exact on wrap pairs ≥ 20 points below the loop's (mean of 3 seeds), and at 32+ bits near 0 on wrap pairs. Sending the carry back down the whole cylinder is a long-range job, and its length changes with n.
+- M3. Torus vs looping cylinder: within 5 points at 8 bits. At 128 bits the torus is worse, since its bend changes with length (low confidence).
