@@ -5766,3 +5766,21 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - Extra: the volume keeps its resting point (gets there 81 / 86 / 83% at K 192); the flat sheet under this schedule loses it badly (8 / 18 / 2%).
 - Extra: even the flat learned rule beats the hand rule when rounds are short (+3.4 to +4.7 at 32 × 32, K 24): where the signal has not arrived yet the hand rule knows nothing, while the learned rule has a hunch (cells right 85% → 88–90%).
 - **Reading, in the owner's terms:** a bit of volume gives a quick rough sense of direction on a big sheet (about 90% of cells after a number of rounds below the sheet's side), which with a "been here" trace is all a way-finder needs. It took pressure (too few rounds for the flat route) to make the rule use the depth: the cheapest-cue law again. Not an exact planner, by design.
+
+## 2026-12-06 09:38 — Wiring school built (school 2 of the plan): `walk/wireschool.py`
+
+**Replaces** the hand rule "walking from one cell into the next links them; a bump blocks the link" of the place sheet.
+
+**School.** A sheet of cells with maze links; doors change: every step each link flips open ↔ shut with its own small chance q. A walker wanders. Each step one link gets evidence (crossed or bumped, seen from this side or the other); all others get nothing. Every link keeps S numbers and runs the same rule: state ← keep × state + f(state, what happened to me); a shared read-out gives the belief "I am open". This is the mushroom-body recipe (one small rule on every synapse, trained live on streams, fading at a learned speed) pointed at links.
+- `KIND=one`: S = 2, one learned forgetting speed (126 numbers). `KIND=multi`: S = 4, each number its own speed, started spread from 0.1% to 30% per step (chambers).
+- Regimes: calm (q = 0.0005), volatile (q = 0.01), **mixed (each link its own q: never, 0.002 or 0.02)**. Mixed rates are the case the reviewer named (REVIEW 05:35, item 1) where chambers could pay; training mixes all three.
+- Score at every step, over links that have had evidence: `surprise` (cross-entropy of the belief against the truth) and `right` (belief on the right side of 50%). Doors flip both ways equally, so the best guess is always the last thing seen and `right` cannot beat the hand latch; **what a good memory adds is knowing how sure to stay as evidence ages** (surprise). That is what a bug needs to decide when a door is worth checking again.
+- References on the same streams (smoke values, 8 × 8, surprise): ideal observer told each link's q: calm 0.141, volatile 0.541, mixed 0.313; one-speed fade (hand latch fading to 50% at q = 0.004): 0.299, 0.579, 0.450; hand latch (never forgets, scored as 98% sure): 0.163, 1.213, 0.666.
+- Tests: 8 × 8 and 16 × 16 (unchanged rule), 400 steps, 48 sheets, each regime. Training: 1500 steps, 8 × 8, 150-step streams.
+
+**Predictions** (`KIND=one|multi SEED=1,2,3`):
+- N1. The learned rule beats the hand latch in surprise in the volatile and mixed regimes in 3 of 3 seeds (both kinds), and is right as often as the latch (within 1 point).
+- N2. In the mixed regime the learned rule beats the one-speed fade (0.450 on 8 × 8) in ≥ 2 of 3 seeds: a link's own history tells how far to trust it ("a door that surprised me once is trusted less"), which no single speed can do.
+- N3. Chambers pay here: multi beats one in mixed-regime surprise by ≥ 3% in ≥ 2 of 3 seeds. (This is the test of the reviewer's point, and the first place I expect chambers to win.)
+- N4. It runs unchanged on 16 × 16: the gap to the ideal there is within 20% of the gap on 8 × 8.
+- N5. It does not reach the ideal in the mixed regime (gap > 0.02) in any run: the ideal is told each link's rate.
