@@ -6253,3 +6253,23 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 - E2. It works in the jittered volume too (new layout every batch, unseen layout at test): the projections mean the same thing in any layout. That would be the gain over labelled sides, which need a lattice.
 - E3. The trap stays: runs sit at the latch-only score for ≥ 1,000 steps, and at least 1 of 9 never leaves.
 - E4. The flat square gains nothing from the third axis (its sum is zero there); the two-lattice volume uses it.
+
+## 2026-12-06 21:35 — Memory volume, nearness only (wrapped): no repair in any geometry (9 runs)
+
+**Run.** `GEO=<square|two|jitter> SEED=<1|2|3> python memvol.py`, 3,000 steps, 17–27 minutes each (machine shared with 6 other runs). Results `results/memvol_<geo>_<seed>.json`.
+
+| geometry | hold, gap 20 / 320 | overwrite | silenced neurons after 25% damage (3 seeds) | spared |
+|---|---|---|---|---|
+| square | 100 / 99.9–100 | 100 | 48.5, 49.5, 51.9 | 100 |
+| two lattices with an offset | 100 / 99.8–99.9 | 100 | 48.8, 49.0, 51.1 | 100 |
+| jittered | 100 / 99.9 | 100 | 47.4, 48.7, 50.9 | 100 |
+
+Same at 10% and 50% damage and at gap 320; with hearing switched off after training nothing changes (silenced 47–52%, spared 100%), so these rules do not use their neighbours at all. The silenced score never moved from 50% during training in any run.
+
+- V1 (square ≤ 85%, at chance in at least 1): held, trivially: 3 of 3 at chance.
+- V2 (offset pair beats square), V3 (jitter below offset pair): **nothing to compare, no run repaired anything.** I expected the offset pair's one very near partner (0.27 against 0.13) to be used as a place for a copy. It was not, 0 of 3.
+- V4 (none reaches labelled sides), V5 (other lessons ≥ 99%): held.
+
+**Reading.** With nearness as the only wiring, 0 of 9 trainings found any repair, uneven geometry or not (and 0 of 3 on the wrapped sheet at 17:32). My estimate was that about 80% is reachable in a symmetric lattice; no rule found it. So either the estimate is wrong or the trap is complete here; not separated. The memory itself (hold, resist, overwrite, 16 × longer than trained) is perfect in 9 of 9 and lives inside each neuron.
+
+**Still running:** the 6 wiring-control runs (`_patch_lat2/3`); queued behind them the 18 axis runs (`_ax`, `_edge`).
