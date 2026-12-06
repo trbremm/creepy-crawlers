@@ -6102,3 +6102,9 @@ References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 
 - Checked here: `docs/tentacle/index.html` is byte-identical to `walk/tentacle_toy/web/index.html` and `multi_page.html`; its one script (153,567 characters, a module) passes `node --check`. Not run in a browser by me.
 - Merged origin/main first (pull request #3, critters whole-body collisions, from another thread).
 - Not reviewed by me: the four-arm results themselves.
+
+## 2026-12-06 16:31 — Owner: doors are the wrong level for memory
+
+- Owner, on the round 2 result: "I don't even think that the doors are a good abstraction for this. I think that looking at a passage and recognizing and memorizing it is too high level. I am trying to build more fundamental working memory."
+- **The noisy-door lesson planned at 14:55 is dropped.** The wiring school (rounds 1 and 2) stays as a record; no more door lessons for the memory question.
+- Next: a memory school on raw activity in a volume, with no named objects (proposal put to the owner in the chat; nothing run yet).
