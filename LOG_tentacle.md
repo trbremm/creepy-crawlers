@@ -726,3 +726,33 @@ Owner: "2, but I want the glue layer to also be trained (if we can stay away fro
   2. On 24 segments (never trained) it keeps at least 60% of its own 16-segment rate, 2 of 3.
   3. ES on the glue adds at least 5 points on 16 segments, 2 of 3 (I am unsure: ES on few parameters has been weak before).
   4. Nobody launches the object (≤2%).
+
+
+## 2026-12-06: reach, feel, grab as one arm (part 2: the trained volume)
+
+- **Run:** `python walk/tentglue.py bc S` (S = 1, 2, 3; DSET=_n16 PER=60 ROUNDS=8 BCSTEPS=400): behaviour cloning of the scaffold with DAgger, 60 objects × (12 and 16 segments) per round, teacher acts in round 0, the student in rounds 1–7, the teacher labels in the shadow. Then `python walk/tentglue.py es S` (GENS=15 POP=8 K=6, sigma 0.03): ES on the 435 glue numbers only (hubs, transmitters, long links and their gate, dial), the teacher gone, score held 1 + caught 0.5 + touching 0.2 − launched 1. Test: 100 new objects (seed 31000), `tentglue.py eval S`.
+- **Code changes on the way:** a load sense per joint (the joint's gravity + spring load in muscle units, like a tendon organ) in the unused 6th own-sense slot; one output per segment (aR − aL, co-contraction sum 1, as the teacher). Without them the copy held 0–8% after 4 rounds (`glue_bc_1_v1noload.json`); with them 16% after 4 rounds (`glue_eval_1_r4.json`).
+- **Students during copying** (their own training objects, 12 + 16 mixed): rounds 1–7 rise from about 1% to 39–58%; the teacher holds 58–65% on the same objects (`glue_bc_{1,2,3}.json`). Still rising at round 7, so more rounds would probably help.
+- **Held on the 100 test objects** (`results/feel/glue_eval_{S}_r8.json`, `glue_eval_{S}_es.json`), seeds 1 / 2 / 3:
+
+  | Arm | Scaffold (hand-written, true touch) | Volume copied | Volume after ES on the glue |
+  |---|---|---|---|
+  | 12 segments (trained) | 47% | 31 / 36 / 15% | 45 / 35 / 20% |
+  | **16 segments (trained)** | **66%** | 55 / 57 / 52% | **60 / 61 / 54%** |
+  | 24 segments (never trained) | 47% | 31 / 45 / 26% | 37 / 37 / 24% |
+
+  Nothing was launched (0% everywhere). After ES the arm touches the object more often (12 segments: 65–79% → 94–96%).
+- **Predictions:**
+  1. Copy ≥70% of the scaffold on 16 segments, 2 of 3: **held**, 3 of 3 (83 / 86 / 79%; after ES 91 / 92 / 82%).
+  2. 24 segments keeps ≥60% of its own 16-segment rate, 2 of 3: **failed**, 1 of 3 (56 / 79 / 50%; after ES 62 / 61 / 44%, so 2 of 3 after ES). Against the scaffold on 24 the volumes reach 66 / 96 / 55%.
+  3. ES on the glue adds ≥5 points on 16 segments, 2 of 3: **failed** (+5, +4, +2). With 100 test objects one standard error is about 5 points, so this gain is not firm.
+  4. No launches: **held**.
+- **Reading:**
+  - The whole skill (find, reach, press, feel, wrap, hold) now runs in one volume of shared cells with no hand-written rule in it, at 82–92% of the hand-written scaffold on 16 segments.
+  - Copying needed many correction rounds: a student that copies the teacher's own runs perfectly (error 0.0002) still holds 1%, because small errors take it to poses the teacher never showed.
+  - ES on the glue alone helped a little and was cheap (15 generations, about 30 min for 3 seeds), but did not go past the scaffold.
+  - Scaling to 24 segments is weaker than with the earlier bend cell (trained on 8 + 12 + 16, 72–93%); here only 12 and 16 were trained, and the scaffold itself drops on 24 (47%).
+  - Not done or not separated: which topology part matters (no ablation of hubs / long links / dial yet); the volume reads raw skin, not the touch school's guess; the planned "single ES cell" comparison was not run.
+  - The reach still sees the object's position (the "eye" input), as the scaffold does.
+- **Animation:** `walk/results/feel/glue_anim_2.gif` (rows: 4 test objects; columns: scaffold 16, volume 16, volume 24, seed 2 after ES).
+- **Next ideas:** ablate hubs / long links / dial / transmitters to see what the topology does; more DAgger rounds; add 24 segments to training; ES on the whole volume rather than the glue only.
