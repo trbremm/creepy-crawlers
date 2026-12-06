@@ -6108,3 +6108,17 @@ References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 
 - Owner, on the round 2 result: "I don't even think that the doors are a good abstraction for this. I think that looking at a passage and recognizing and memorizing it is too high level. I am trying to build more fundamental working memory."
 - **The noisy-door lesson planned at 14:55 is dropped.** The wiring school (rounds 1 and 2) stays as a record; no more door lessons for the memory question.
 - Next: a memory school on raw activity in a volume, with no named objects (proposal put to the owner in the chat; nothing run yet).
+
+## 2026-12-06 16:42 — Memory school on raw activity: built, predictions before the first run
+
+- Owner on where memory lives (activity, or briefly strengthened links): "I think those two could work as two different scales", and "But for the test, yes activity". So: two scales in the design, the first test on activity alone.
+- **New file `walk/memschool.py`.** A wrapped 6 × 6 sheet, 8 numbers of activity per cell, one rule for every cell (1,609 numbers). A random on / off pattern is pressed on the cells for 3 steps with a "store" line; a "recall" line later asks every cell for its bit. No objects. Lessons: hold through a gap; resist patterns pressed without the store line; overwrite (a later pattern with the store line replaces the first); wipe (activity forced to zero for 5 steps). Training gaps 8–40 steps, noise 0.05 on every neuron; tests at gaps 20, 80, 320 and on a 12 × 12 sheet.
+- Arms: `act` (activity only), `act_solo` (same, cells cannot hear neighbours), `fast`, `fast_solo` (plus one fading number per link, changed by co-activity). **Only the two activity arms run now.**
+- Smoke (300 steps, 1 seed each, not a result): `act` holds plain and distracted patterns 100% at every gap up to 320 already, overwrite 74%, wipe 50% (chance, as it must be). `fast_solo` passes the wipe 100%, but with its links cut every lesson falls to chance: in that one short run the links took all the memory and activity none.
+
+**Predictions (act and act_solo, 3 seeds each, 3,000 steps):**
+- M1. Hold and resist: ≥ 99% of bits at gaps 20, 80 and 320 in 6 of 6 runs. (The smoke says holding one bit per cell is easy.)
+- M2. Overwrite is the hard lesson: ≥ 95% of bits at gap 20 in ≥ 4 of 6 runs, and it carries to gap 320 (within 3 points of gap 20) in those runs.
+- M3. Neighbours do nothing: `act_solo` within 1 point of `act` on every lesson. Random bits give a cell no reason to listen. If so, this school only tests a latch in each neuron, and the next lesson must make cells need each other (fewer memory numbers than bits to hold, or damage to some cells).
+- M4. Wipe: 50 ± 3% in 6 of 6 (by construction; a check on the code).
+- M5. The 12 × 12 sheet scores the same as 6 × 6 (one rule everywhere).
