@@ -6499,3 +6499,17 @@ Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons,
 - This is not in the handoff notes or anywhere in this folder (searched the .md files); it comes from the earlier claude.ai thread, which I cannot see. The handoff kept clustering only as an analysis after training (k-means on layer profiles), not as the way neurons become different. Saved as a standing note.
 - **Written, not yet run in full:** `ca/proxfree.py`: the position-wired Life volume with nothing shared, each of the 4,096 neurons with its own 8 numbers (32,769 in all), and an optional pull that draws neighbouring neurons towards similar settings. Smoke (300 steps, soup, seed 4, no pull): 30.0% wrong on active cells; neighbours exactly as unlike as strangers (likeness ratio 1.00 on the board, 1.00 in depth).
 - My reading of "differentiation by passes of clustering" (to be confirmed by the owner): start with every neuron the same; train; then a pass groups neurons (by what they do and where they are) and lets each group take its own settings; train again; repeat, so kinds of neurons split step by step and regions form by themselves.
+
+## 2026-12-06 23:47 — Clustering passes that move neurons: first version built; predictions
+
+- Owner's answers on the pass: it clusters on "Position + one of those" (activity or weights), and "It repositions and thus recalibrates the weights".
+- **New file `ca/clusterpass.py`.** Life on the 16 × 16 board. A motif of 16 neurons above every cell, the same motif at every cell (the one sharing imposed). Each neuron has its own bias, speaking strength, listening strengths (three soft distance bands), read-out strength, and a **free position** (x, y, depth) relative to its cell. Every link follows from positions: neuron to neuron (speaking × listening at that distance, across neighbouring cells, reach 2.2), board cell to neuron (the cells are points at depth 0), neuron to the cell's answer (read-out strength × nearness). 193 numbers. Moving a neuron changes all its links.
+- Arms: `none` (positions stay as scattered), `cluster` (4 passes at steps 500 / 1000 / 1500 / 2000: k-means, k = 4, on position + tuning, where tuning = the neuron's mean activity for each of the 18 kinds of cell; then every neuron moves 30% of the way to its cluster centre), `random` (control: same moves in size, random direction), `posgrad` (reference: positions learned by gradient, no passes). Clustering on activity, not on weights, is my pick of "one of those".
+- Smoke (600 steps, seed 1, `cluster`, not a result): 28.7% wrong on active soup cells; the pass at step 500 raised the error from 24.2 to 29.3 at once.
+- **Queued behind the sheet-volume redo:** 4 arms × seeds 1–3, 2,500 steps. Each run writes positions before and after every pass to `results/clusterpass_<arm>_<seed>.json` for the viewer.
+
+**Predictions (low confidence; a new kind of model):**
+- K1. With scattered fixed positions the motif learns Life only roughly: 5–20% wrong on active soup cells in 3 of 3 (the sheet volume was at 13% a quarter of the way through).
+- K2. A pass costs error at once (≥ 2 points in ≥ 8 of 12 passes) and training wins it back within 500 steps.
+- K3. Final error with clustering passes is no better than with random moves of the same size (within the seed spread). If clustering passes end clearly better (≥ 3 points in ≥ 2 of 3 seeds), moving like-with-like does something a shake does not.
+- K4. `posgrad` is the best arm.
