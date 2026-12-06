@@ -1,6 +1,6 @@
 # Arena branch log
 
-Entries written on branch `arena` on 2026-12-03 (spider arena, arena scenarios, sweep arena), kept apart from `LOG.md` when the branch was merged into `main` on 2026-12-06. Unchanged text.
+Every line of branch `arena`'s `LOG.md` that was not in main's log at the point where that branch last merged main (`6bc2b3c`, 2026-12-03), kept apart from `LOG.md` when the branch was merged into `main` on 2026-12-06. Unchanged text; it includes that line of work's own entries from 2026-12-01 on (millipede thread, spider arena, arena scenarios, sweep arena), some of which may also appear in `LOG.md`.
 
 
 ---
