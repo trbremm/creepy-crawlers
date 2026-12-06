@@ -5652,3 +5652,26 @@ Paired: compact: sheet2 − sheet_g97 −1.2 ± 1.0; sheet3 − sheet2 −2.4 ±
 - K4 (curiosity per quarter room enters more rooms than per cell): **failed** (9.0 against 10.2 rooms); its food is the highest of the fine sheets (26.4) but not clearly (+1.7 ± 1.8).
 - Small chambers cut the return meals (8.3 → 3.5 → 1.2 with compact food): being disappointed at room scale switches whole rooms off.
 - **What this does and does not say.** My hand-joined chambers add nothing in this small world (16 rooms: the fine sheet already reaches everything in 40 rounds). It does not test the idea where it should matter (far goals, few rounds); the learned version of the same idea is the route volume (`routevol.py`, running), which is the test that counts. I am not tuning the hand-built join further.
+
+## 2026-12-06 08:26 — Maze, three-times longer day (1800 s, 60 worlds): curiosity pays for itself; the sheet keeps improving
+
+**Run:** `DAY=1800 TAG=_day1800_a ONLY=none,sheet,oracle`, `_day1800_b ONLY=sheet_nocur,sheet_notrace` → `walk/results/mazemem_day1800_a.json`, `_b.json`. Same 60 worlds as the 600 s test (their first 600 s are that test).
+
+| bug | food per day | by quarter (450 s each) | return meals | rooms |
+|---|---|---|---|---|
+| none | 50.8 ± 2.1 | 12.9 11.6 13.0 13.3 | 24.1 | 14.2 |
+| sheet | 76.8 ± 3.0 | 16.1 18.4 20.1 22.2 | 29.1 | 14.0 |
+| sheet_nocur | 77.0 ± 3.3 | 18.1 21.4 17.6 19.9 | 23.1 | 10.3 |
+| sheet_notrace | 71.2 ± 2.3 | 16.3 18.5 17.1 19.3 | 6.3 | 11.2 |
+| oracle | 288.5 ± 1.5 | 73.7 71.8 72.4 70.8 | 144.2 | 15.5 |
+
+Paired: sheet − none +25.9 ± 3.6; sheet − sheet_nocur −0.2 ± 4.1; sheet − sheet_notrace +5.6 ± 2.9; sheet_nocur − none +26.1 ± 3.5.
+
+- D1 (the sheets' food per quarter keeps rising, last ≥ 1.3 × first; none flat): held for sheet (16.1 → 22.2, × 1.38) and for none (flat); **not for sheet_nocur** (18.1 → 19.9, × 1.10; it peaks in the second quarter).
+- D2 (over the long day sheet catches up with sheet_nocur): **held** (−0.2 ± 4.1; it was −3.2 ± 1.8 at 600 s), and in the last quarter the curious sheet is ahead (22.2 against 19.9). Exploring is paid once and keeps paying.
+- D3 (best under 40% of the oracle): held (27%). Reference line only (owner 07:30).
+- The sheet's lead over no memory grows with the day: +35% at 600 s, +51% at 1800 s, +67% in the last quarter (22.2 against 13.3).
+- First sign that the "empty for now" trace pays in food: +5.6 ± 2.9 over the long day (it was −0.7 ± 1.2 at 600 s). Just under 2 SEM; not a claim yet.
+- Organic reading: the curious sheet has seen 14 of 16 rooms and goes back to known patches (29 return meals against 6 without the trace). The no-memory wanderer also gets 24 return meals by chance in a long day, so return meals alone do not show memory; the food does.
+
+**Follow-up launched:** `DAY=1800 TAG=_day1800_hc ONLY=sheet_hc` (the owner's curiosity inverse to hunger). Predictions: L1 sheet_hc is not below sheet (within 2 SEM or ahead); L2 its last quarter is at least sheet's 22.2.
