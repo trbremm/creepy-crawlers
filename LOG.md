@@ -6380,3 +6380,25 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 - Recorded volumes (one seed each): `patmem` near / solo / axes seed 1 (96 neurons, real-valued pattern, gap 70) and `memvol` two-lattice seed 1 (72 neurons in two layers, on / off pattern). Export: `ARM=<arm> python volview_export.py pat <arm> 1`, `python volview_export.py bits two 1`.
 - **Checked:** the page's script run in node on the real recorded data with a stand-in canvas: all 4 volumes, every colour choice, first / middle / last step, dragging and play, no errors; every neuron drawn. **Not checked: how it looks.** The browser extension was not connected, so I have not seen the picture.
 - From now on a recording for this viewer goes with every new volume experiment.
+
+## 2026-12-06 22:58 — Looping point-cloud ribbon: how I read the owner's volume; extrapolation test built; predictions
+
+- Why the last extrapolation test was stopped (owner, 22:44): "the volumes were never built like I envisioned. They are not point clouds trained by their proximity with patterns emerging from clustering." New ask: "an extrapolation experiment that lays neurons along a cylinder that loops at the end of the axis, kinda like an infinite ribbon"; "But with volume"; "They are not wired, their weights are from distance to nearest neighbors". Earlier (20:08): "I think extrapolation is something that can loop indefinitely towards its ends".
+- **How I read the vision (posted in the thread for the owner to correct):**
+  - A neuron is a point in space holding one number. There are no learned links. The strength between two neurons is a function of their separation only, through one curve shared by the whole volume (4 distance bands with learned heights, cut off beyond 1.6 slice lengths, so a neuron hears roughly its 30–50 nearest points).
+  - Training moves the points; the strengths follow from where they end up. Clusters, if any, should show up in the learned positions.
+  - Per point there is also a learned bias, how much it takes in of the input, and how much it adds to the answer (stated plainly: these are per-point numbers, not links).
+  - The points fill a solid cylinder (radius 1, all depths, not only the surface). The cylinder is cut into slices along its axis, one per bit; every slice holds copies of the same 16 points. So the volume can be made any length by adding slices.
+  - `LOOP=1`: the axis closes on itself (distance along the axis measured round the loop), so the volume has no ends. `LOOP=0`: same cloud, two open ends (control).
+- **Second arm, my addition:** distance is the same both ways, but a carry has to travel one way. `AXIS=1` adds a second shared curve times (separation along the axis / distance): a neighbour further up the axis counts with one sign, one further down with the other (the owner's "projection on the volume axis", 21:16). `AXIS=0` is distance only (symmetric strengths).
+- **New `ribbon/ribbon.py`.** Task: add two numbers, one bit pair per slice, lowest bit in slice 0. Train 8 bits on 10 slices (two zero slices on top so the last carry never wraps round the loop), 4,000 steps, batch 64, noise 0.05 on every neuron during training, settle 20–30 steps, scored at two settle counts (S and S+8). Test on volumes of n+2 slices of the same points, n = 8, 16, 32, 64, 128 bits, settle 3 × slices, also at +20 steps (is it resting?). Also: 32 bits placed from slice 8 of 48 (away from the open cylinder's end). 16 × 7 + 8 + 1 = 121 numbers.
+- **Seen before writing these predictions (one smoke run, not a result):** `LOOP=1 AXIS=1` seed 1, 250 steps: 99% exact at 8 bits and 100% exact at 16–128 bits. That was far easier than expected. Possible reasons: the repeated slices force a translation-invariant solution, and settle steps grow with length. A too-good result is a flag; the checks below are partly aimed at it.
+- **Run:** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python ribbon.py`, 12 runs.
+
+**Predictions:**
+- R1. `AXIS=1`, loop and open: exact ≥ 95% at 128 bits in ≥ 2 of 3 seeds each. The smoke run suggests that this happens.
+- R2. Loop vs open (AXIS=1): no difference in extrapolation beyond 5 points at 128 bits. With zero padding the open ends behave like an empty neighbour, so the loop adds little here. That would mean this task cannot show what the owner expects from the loop.
+- R3. Open cylinder with the number moved away from its end (shift32): same as unshifted, within 5 points.
+- R4. `AXIS=0` (distance only, symmetric): trains to ≤ 90% exact at 8 bits in ≥ 2 of 3 seeds, and extrapolates worse than `AXIS=1`. Symmetric strengths make an energy-descending network. That can in principle still settle to the right sum, but I expect training to find it rarely.
+- R5. Where it works, the answer is resting: exact at S and S+20 agree on ≥ 99% of numbers.
+- R6. Learned positions: points stay spread out; no clear clustering at 16 points per slice (low confidence).
