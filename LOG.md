@@ -6432,3 +6432,17 @@ For comparison at gap 320 (22:16): hears nobody 0.53 / 0.51 / 0.64; nearness (4 
 - Rules that hear come to depend on hearing (switch it off and the memory collapses, to 0.02 in one run), yet they end no better than rules that hear nobody. Neighbours are woven into the mechanism without adding anything.
 - A faint coarse-over-fine tilt (0.04–0.07) shows in 3 of 6 of these runs. Not enough to claim.
 - **Why the predicted picture is absent (my reading):** every neuron is shown its own value and has room to hold it (4 numbers for 1), and every scale counts equally in the score. Nothing makes the tissue give up detail to save shape. An approximation in the owner's sense needs a tissue with less room than the pattern has detail: fewer neurons than points shown, or neurons that are shown only some points.
+
+## 2026-12-06 23:00 — Owner: fewer neurons than points; depth by distance. Fewer-neurons school built; predictions
+
+- Owner, on (a) rebuilding the Life volume with depth wired by distance and repeating the clustering, and (b) a tissue with fewer neurons than the pattern has points: "Yes, and also yes for fewer neurons. Otherwise we are just approximating normal networks". (A message about "the loop" having thinner parts was withdrawn by the owner: "Ignore that".)
+- **New file `walk/patfew.py`.** The pattern lives on 96 points (12 × 8; waves of length 8, 4, 2.3). The tissue has M neurons over the same area: M=24 (one neuron per 2 × 2 points) or M=96 (reference). All links follow from positions: a neuron sees one nearness-weighted sum of the points around it; neurons hear each other by nearness; a point's value at recall is the nearness-weighted average of what the neurons around it say. Arm `axes`: a neuron also sees two sums along the volume's axes (the local slope) and also says a slope per axis, which each point applies to its own offset from the neuron; axis signs random per batch. Arm `blur`: nearness only. One rule, 4 numbers of activity per neuron. Lessons and scores as `patmem.py`, plus gap 0.
+- Smoke (300 steps, 1 seed, not a result): 24 neurons keep coarse 0.81, middle 0.23, fine 0.01 at gap 20, both arms.
+- **Run:** `ARM=<blur|axes> M=24`, and `ARM=axes M=96`, 3 seeds each, 3,000 steps.
+
+**Predictions:**
+- F1. 24 neurons give an approximation ordered by scale at gap 20: coarse ≥ 0.8, fine ≤ 0.1, in 6 of 6. (One neuron per 2 points cannot carry a wave of length 2.3.)
+- F2. The slopes matter for the middle wave (length 4 = two neurons): `axes` keeps ≥ 0.2 more of it than `blur`, in ≥ 2 of 3 seeds, and more of the whole pattern (≥ +0.08 kept).
+- F3. With time the coarse wave lasts longest: at gap 320 coarse − middle ≥ 0.1 in ≥ 4 of 6 runs with 24 neurons.
+- F4. 96 neurons with axes keep ≥ 0.9 at gap 20 (like `patmem`), all scales alike.
+- F5. Hearing matters more with 24 neurons than it did with 96: switching it off costs ≥ 0.1 kept at gap 20 in ≥ 4 of 6.
