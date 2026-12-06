@@ -5701,3 +5701,30 @@ Paired: sheet − none +25.9 ± 3.6; sheet − sheet_nocur −0.2 ± 4.1; sheet 
 - New reactions: "Broadcast instead of switch" (works), "Add a been-here trace" (works), "Turn the scale dial" (partly).
 - Gr "Map" gap tile: added the open-field finding (a place-code map added only 3–5 food over staying near the last meal).
 - The Python-in-heredoc apostrophe trap bit again (two `\'` lost); caught by executing the page script with node before committing, fixed with Edit. Script runs.
+
+## 2026-12-06 08:49 — Route volume (3 layers, one rule on every layer; 3 seeds): the steadiest plain walker on big sheets, but it does not carry far goals in few rounds
+
+**Run:** `SEED=1,2,3 python routevol.py` (3000 steps, sheets 8 and 12, K 16/24 scaled, 3 layers; 1.2–1.3 h each on the shared GPU) → `walk/results/routevol_<s>.json`, `runs/routevol_<s>.pt`. 3001 weights. Cells right / mazes exact / arrives within twice the shortest route (%). (These runs started before `gets_there` was added to the score.)
+
+| test | volume, seeds 1 / 2 / 3 | with extra layers (4 on 16 × 16, 5 on 32 × 32) | hand rule |
+|---|---|---|---|
+| 8 × 8, K 48 | 100/100/100, 99.9/98/100, 100/100/100 | same (only 3 layers fit) | 100/100/100 |
+| 16 × 16, K 24 | 96.8/67/93, 97.4/71/94, 95.9/63/92 | 96.9/67/93, 97.6/71/94, 96.2/65/92 | 96.6/71/93 |
+| 16 × 16, K 48 | 98.9/87/98, 99.2/62/98, 99.2/89/98 | 99.0/86/98, 99.1/63/98, **96.9/14/78** | 99.2/89/98 |
+| 16 × 16, K 96 | 99.6/89/99, 98.5/52/96, 99.9/86/100 | 99.5/92/99, 98.2/49/96, **82.6/0/25** | 99.9/99/100 |
+| 32 × 32, K 24 | 88.6/3/70, 88.2/0/68, 82.3/3/66 | 88.8/3/69, 89.6/0/69, 82.8/3/66 | 85.0/7/68 |
+| 32 × 32, K 96 | 97.7/63/95, 93.6/0/85, 98.8/53/94 | 97.3/67/94, 93.2/0/83, 98.8/50/93 | 99.4/90/99 |
+| 32 × 32, K 192 | 97.5/67/94, 91.8/0/84, 93.1/0/**25** | 97.3/67/94, 91.4/0/78, 95.6/3/47 | 100/100/100 |
+
+- W1 (nothing lost where practised): held (100 / 98 / 100% of 8 × 8 mazes exact).
+- W2 (the point of depth: with 24 rounds on 32 × 32, at least 5 points more cells right than the hand rule with 24 rounds): **failed.** +3.6, +3.2, −2.7 points; arrivals 70 / 68 / 66% against 68%. The upper layers are not carrying far goals.
+- W3 (depth alone does not give a resting point at 16 × 16): failed, pleasantly: exact mazes K 48 → K 96 go 87 → 89, 62 → 52, 89 → 86 (only seed 2 falls by more than 5).
+- W4 (extra layers never practised hurt on 32 × 32): **failed, pleasantly**: cells right change by −0.4, −0.4, 0.0 with 5 layers instead of 3. (On 16 × 16 a fourth layer breaks seed 3 only.)
+- W5 (does not reach the hand rule's 90% exact on 32 × 32): held (63 / 0 / 53%).
+- **Against the flat sheets on 32 × 32 at K 96 (plain walker arrives):** volume 95 / 85 / 94%; flat v2 84 / 84 / 80%; flat v1 98 / 60 / 71%. The volume is the best and steadiest of the three there, with the v1 settle counts. Seed 3 still loses its resting point at K 192 (25%).
+- **Why W2 failed (my reading): the cheapest cue.** In training (8 and 12 cells a side, 16–36 rounds) every goal can be reached through the bottom layer alone, so nothing made the rule use the layers above for reach. The law "a unit learns the cheapest thing that scores" predicts exactly this.
+
+**Next (launched): the volume under pressure for reach**, `KS=5,8,16 NS=8,16 TAG=_short`: sheets of 8 and 16, with as few as 5 rounds on 8 × 8 and 10 on 16 × 16, far fewer than the routes are long, so only the upper layers can carry a far goal in time. The flat sheet under the same schedule as control (`routeschool.py`, same KS / NS, `TAG=_short`). Predictions:
+- X1. Under pressure the volume beats the flat sheet where rounds are short: 16 × 16 at K 24 and 32 × 32 at K 24, by ≥ 3 points of cells right in ≥ 2 of 3 seeds each.
+- X2. And beats the hand rule given the same 24 rounds on 32 × 32 (85.0%) by ≥ 5 points in ≥ 2 of 3 seeds (W2 again, now with a reason to use depth).
+- X3. The price: with plenty of rounds (32 × 32, K 96) it is no better than today's volume (mean cells right ≤ 96.7).
