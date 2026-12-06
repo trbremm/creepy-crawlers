@@ -5981,3 +5981,7 @@ Paired against no drift: sheet −2.4 ± 2.3 (1.5), −8.0 ± 1.8 (5); sheet_hc 
 Before/after: `walk/web/shots/species_before_after_20261206.png`; every body type: `walk/web/shots/species_all_kinds_20261206.png`.
 
 **Honest limits:** the caterpillar is still as long as its physics body (about 13 widths), longer than a real one; its legs no longer reach the simulated foot (on purpose: they are stubs). The insect's look still varies by the random "look" (abdomen size), so some beetles are rounder than others. Judged by eye only.
+
+## 2026-12-06 12:45 — Species drawing pass approved by the owner: rebuilt, merged, published
+
+- Owner: "Approved". `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #2, and the public "Ink critters toy" artifact republished with the same build (was 1796552091-f2b8).
