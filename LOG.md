@@ -6024,3 +6024,7 @@ Mixed regime, paired against the fixed fade (± SEM over 48 streams): one +0.037
 - Merged. One conflict, the end of `LOG.md`: both kept. The other session's entries are stamped 12:30 and 12:45, ahead of this laptop's clock (12:23 now; their commits are 11:07 and 11:12 by git), so the order in the file is by commit time, not by stamp.
 - **To check:** the species pass was built at 11:07–11:12; the reviewer's learned-route build reached this laptop at 11:15 and I pushed it at 11:18. GitHub then merged the two versions of the built page as text. The result (404,431 bytes, both copies identical) parses under node and contains both the route rule (`route_1_v2`) and the drawing code, but nobody has yet confirmed in a browser that this merged build runs. The published toy on claude.ai is the reviewer's own build and is not affected.
 - From now on: fetch **and merge** before committing, not only before pushing.
+
+## 2026-12-06 12:32 — Merged critters build confirmed by the owner
+
+- The owner opened the GitHub page copy of the critters toy (the text-merged build with both the learned route rule and the species drawing pass, 404,431 bytes) and reports: "It works". The check asked for at 12:23 is closed.
