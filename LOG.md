@@ -5804,3 +5804,15 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - **Blocked.** The bundle is incremental: it requires commit `9eb588f` ("Touch then grab: exact rule, live retries and learned cells with the touch school's guess"). That commit is not in this repository, not on GitHub (`origin/tentacle` ends at `dd9c3cf` "Touch school video", 2026-12-05 16:12), and not in the earlier bundle `tentacle_since_main.bundle` (which also ends at `dd9c3cf`). `git bundle verify` refuses it; unpacking it in a scratch copy fails with 19 objects that depend on the missing ones. So there is at least one commit between `dd9c3cf` and `9eb588f` that never reached the laptop.
 - Nothing was changed in the project. Scratch copy removed.
 - **For the reviewer:** please make the bundle start from what is published, e.g. `git bundle create tentacle_from_pub.bundle dd9c3cf..tentacle` (or send the missing bundle that contains `9eb588f`). Then I will fetch it, push branch `tentacle`, and bring the toy into `walk/tentacle_toy/` and `docs/tentacle/`.
+
+## 2026-12-06 10:16 — Tentacle bundles integrated: branch `tentacle` updated and pushed (owner: "Integrate this into the tentacles"; "It's on the other branch" + second bundle)
+
+- The missing parent came in a second bundle, `tentacle_feel.bundle` (`dd9c3cf..9eb588f`); with it `tentacle_feel16.bundle` (`9eb588f..aadcb16`) verifies. Fetched both in order into local branch `tentacle` and **pushed `origin/tentacle`: `dd9c3cf` → `aadcb16`** (fast-forward, 4 commits, 120 files, 15.8 MB: `walk/tentfeel.py`, a 2-line change to `walk/tenttouch.py`, results under `walk/results/feel/`, logs, trained weights, `walk/videos/feel_grab.gif`, `feel_grab_n16.gif`, and that branch's own LOG entries). Scanned the added text for keys, emails and local paths before pushing: none.
+- **Not merged into `main`:** the tentacle work has always lived on its own branch (it split from main on 2026-12-03 and has its own LOG lineage; main holds none of the tentacle Python). Merging is a separate decision.
+- The request to the reviewer in the 10:13 entry is closed.
+- **What the branch adds (the reviewer's work; numbers from its LOG, 300 held-out touches, 3 seeds):** "touch then grab": the arm feels an object pressed against it, then must hold it by its shape, suckers off.
+  - Exact local rule (curl the joints below the touch towards the touched side): held 72% told the true touch, 65% with the touch school's guess, 33% with no touch sense. On a finer arm (16 segments of 10 cm): 78 / 76 / 35%.
+  - Live retries (try, feel whether it held, try the next most likely guess): 65 → 75% within 3 tries on 8 segments, 76 → 88% on 16.
+  - Learned cells (reach cell + 6 feel sockets, ES): true touch 78 / 73 / 78% (8 segments), 73 / 79 / 82% (16); with the school's guess 74 / 64 / 45% and 80 / 61 / 45%; no touch 43–58% and 25–36%. A catapult loophole in "held" was found and fixed by the reviewer.
+  - Feeling *where* and *which side* is what a grab needs; shape and size barely enter.
+- Not done: catalog tile for this (owed); the tentacle toy page (`docs/tentacle/`) is unchanged, the bundles contain no new toy build.
