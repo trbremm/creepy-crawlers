@@ -5525,3 +5525,26 @@ Paired: hc − hcinv +5.2 ± 1.8; hc − sheet +2.0 ± 1.8; hc − sheet_nocur �
 - Q3 (hc does not beat no curiosity in a 600 s day): held (−1.2 ± 0.9). It closes most of the gap fixed curiosity had (−3.2 ± 1.8) while still entering more rooms than no curiosity (9.5 against 8.1), and it has the most return meals (7.4).
 - Q4 (hunger-set curiosity does the empty trace's job): **failed.** Without the trace it eats less (−2.5 ± 1.0) and makes 1.8 return meals.
 - The long-day run (still going) has no hc bug in it; an hc long day is the natural follow-up, since exploring should pay later.
+
+## 2026-12-06 07:35 — Owner's steer: organic way-finding, not a route planner; re-scored the route rule that way
+
+**Owner (07:30):** "Remember that I am still aiming at an organic simple cognitive capability of navigating, not a true navigator (I don't want to replace a* for instance)." Saved as a standing rule (memory).
+
+**What changes.**
+- Shortest-route exactness ("mazes exact") and percent-of-oracle are reference lines from now on, not goals. Navigation is scored by: does it get there, how roundabout, does it come back to known places, does it cope when the world changes, how small and how few rounds.
+- The route school's target stays (shortest-route sides are a cheap teacher), but no further work goes into exactness on big mazes for its own sake. The running v2, dial and volume runs will be read by the organic scores.
+- `routeschool.py` `score()` now also returns `gets_there` (reaches a goal at all, cap 6 × the shortest route + 20 steps) and `stretch` (steps walked / shortest).
+
+**Finding 1: the plain read-out fails ungracefully.** Re-scoring `route_1..3`: every walk either arrives by a (near-)shortest route (stretch 1.00–1.05) or never arrives. A fixed "always the best side" walker circles for ever between cells that point at each other. That is the un-organic part, not the missing exactness.
+
+**Finding 2 (`walk/route_walk.py` → `results/route_walk.json`): a fading "been here" trace makes the imperfect rule a good way-finder.** Each visit lowers the score of stepping into that cell again (by 1 or 3 in units of the rule's score), fading 2% per step. 30 mazes of 32 × 32 (60 of 16 × 16), 20 starts each, 3 rule seeds:
+
+| sheet, rounds | rule seed | plain: gets there | with trace: gets there | stretch with trace (mean; 90th percentile) |
+|---|---|---|---|---|
+| 16 × 16, K 96 | 1 / 2 / 3 | 100 / 94 / 96% | 100 / 100 / 100% | 1.00 / 1.01 / 1.03; 1.00 |
+| 32 × 32, K 96 | 1 / 2 / 3 | 98 / 60 / 71% | 100 / 100 / 98% | 1.01 / 1.09 / 1.36; 1.00 / 1.22 / 2.26 |
+| 32 × 32, K 192 | 1 / 2 / 3 | 30 / 46 / 66% | 100 / 99 / 98% | 1.41 / 1.32 / 1.27; 2.19 / 1.94 / 1.67 |
+
+- On sheets 4 × the practised side, with settling far outside what was practised, the walker with the trace gets there in 98–100% of starts, walking 1.0–1.45 × the shortest route on average. Trace strength 1 or 3 makes no real difference.
+- So a rough sense of direction (a small learned rule, wrong in up to 9% of cells) plus "don't go straight back where you just were" is enough. This is the same fast trace idea that failed to pay as "empty for now" for food; here, on places just walked, it pays a lot.
+- The trace is hand-written (two numbers): it joins the list of things to school. No predictions were written for this probe (it was a re-scoring of finished runs).

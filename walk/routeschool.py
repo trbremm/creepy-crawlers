@@ -96,17 +96,17 @@ def hand(L, g, K, gam=0.9):
 def score(lg, L, ok, d, rng, starts=20):
     best = lg.argmax(1).cpu().numpy(); okn = ok.cpu().numpy(); L = L.cpu().numpy(); B, n = best.shape[0], best.shape[1]; todo = d > 0
     right = np.take_along_axis(okn, best[:, None], 1)[:, 0] > 0; cells = float(right[todo].mean()); exact = float(np.mean([right[b][todo[b]].all() for b in range(B)]))
-    arr = 0; tot = 0
+    arr = 0; tot = 0; got = 0; stretch = []
     for b in range(B):
         cs = np.argwhere(todo[b])
         for i in rng.permutation(len(cs))[:starts]:
-            a = tuple(cs[i]); tot += 1
-            for _ in range(2 * int(d[b][a]) + 9):                                                    # a walk of more than twice the shortest route counts as lost
-                if d[b][a] == 0: arr += 1; break
+            a = tuple(cs[i]); tot += 1; d0 = int(d[b][a])
+            for st in range(6 * d0 + 21):                                                            # 'arrive': within twice the shortest route (+ 8); 'gets_there': at all (cap: 6 x + 20)
+                if d[b][a] == 0: got += 1; arr += st <= 2 * d0 + 8; stretch.append(st / d0); break
                 k = best[b][a]
                 if not L[b, k][a]: break
                 a = (a[0] + DX[k][0], a[1] + DX[k][1])
-    return dict(right=cells, exact=exact, arrive=arr / max(tot, 1))
+    return dict(right=cells, exact=exact, arrive=arr / max(tot, 1), gets_there=got / max(tot, 1), stretch=float(np.mean(stretch)) if stretch else None)   # stretch: steps walked / shortest, for those that get there
 
 
 def test(net, seed=999):
