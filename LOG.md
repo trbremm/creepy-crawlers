@@ -6442,3 +6442,38 @@ The answers are resting: exact at S and at S+20 steps agree on ≥ 97% of number
 - W2. Where anything is kept, it is the coarse wave and the slices next to the shown part (1–4 slices: at least 0.1 above 5–10).
 - W3. The loop beats the open cylinder on the hidden slices just below the shown part (top of the hidden range), because there it hears the shown part from both sides. Not measurable if W1 holds.
 - W4. At 64 and 128 slices, share kept ≤ 0.05 beyond 26 slices in 12 of 12 runs.
+
+## 2026-12-06 23:27 — Ribbon analog task: the pattern is mostly not continued; nothing extrapolates (12 runs)
+
+**Run.** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python wave.py` (`ribbon/run_wave.sh`), 4,000 steps, about 2.3 minutes each. Results `ribbon/results/wave_*.json`.
+
+Share of the hidden pattern kept (1 = perfect, 0 = as good as answering zero, below 0 = worse), seeds 1 / 2 / 3:
+
+| volume | 16 slices (trained) | 32 | 64 | 128 |
+|---|---|---|---|---|
+| open, distance only | .06 / .19 / .15 | −.12 / .03 / .04 | −.34 / −.10 / −.17 | −.33 / −.24 / −.28 |
+| loop, distance only | .11 / .23 / .19 | −.12 / .03 / −.02 | −.35 / −.10 / −.05 | −.35 / −.04 / −.06 |
+| open, distance + axis | .24 / .57 / .44 | .18 / −.17 / .32 | .01 / −.24 / .20 | −.27 / −.18 / .11 |
+| loop, distance + axis | .05 / .33 / .48 | −.01 / .11 / .31 | −.01 / −.06 / .16 | −.01 / −.08 / .13 |
+
+- At the training length, the slices next to the shown part are kept only a little better than those further up (1–4 slices: 0.11–0.60; 5–10: 0.01–0.55).
+- The "scale kept" numbers (fitted wave strengths, median over 200 patterns) say the fine wave is often the one kept (0.47–1.01 in 7 runs), not the coarse one. This measure ignores phase, so it is weak evidence.
+- No run is still moving at the end of settling (change over the last 20 steps ≤ 6% of the pattern's variance).
+
+**Against the predictions:** W1 (≤ 0.3 at 16 slices in ≥ 10 of 12) **failed narrowly**: 9 of 12; the axis arm reached 0.33–0.57 in 4 runs. W2 (coarse wave and near slices first) **failed**: near slices only slightly ahead, and the fine wave rather than the coarse is kept. W3 (loop beats open near the top of the hidden part) **not measurable**: too little is kept. W4 (≤ 0.05 beyond 26 slices at 64/128) **held** in 12 of 12 for distance only; the axis arm's seed 3 keeps 0.11–0.20 (open and loop alike).
+
+**Reading.** With one number per point, strengths from distance only and 3 settle steps per slice, the volume does not learn to carry three waves along. The axis term helps at the training length (0.24–0.57 against 0.06–0.23, 3 seeds each); the loop does not help over the open cylinder. I have not checked whether this is the geometry or the training (for example too few settle steps or too little time). A quick control for that would be the same task with a few numbers per point. So this is the owner's "doesn't go well" case: next, the two-spiral volume.
+
+## 2026-12-06 23:30 — Two spirals of opposite handedness (`ribbon/spiral.py`), moiré pitches; predictions
+
+- Owner (23:03): "If the current test doesn't go well, let's try two spirals in opposite handiness connected (still a cilinder as the volume base shape)"; (23:04) "We can use lessons from moire to shape the spirals".
+- **How it is built.** Neurons sit on two helices of radius 0.6 round the axis of the same cylinder, strand A right-handed, B left-handed, 8 points per strand per slice. They are connected only by nearness: where the strands pass close, their points hear each other. No links. Strength = the shared distance curve of `ribbon.py` (4 bands, learned). The positions are fixed (the spiral is the design); what is learned is the curve and, per strand (not per point), a bias, an input gain and an answer weight: 17 numbers. Each point hears about 40 others within reach.
+- **Pitches** (turns per slice): `same` A 1/4, B 1/4 (crossings every 2 slices, always at the same angles). `moire` A 1/4, B 5/16 (crossings every 1.78 slices; the angle of the crossing drifts round, beat period 16 slices = the training length). `moire8` A 1/4, B 3/8 (beat period 8). Loop lengths 16–128 hold whole turns of both strands.
+- Task and scoring as `wave.py`. Distance only (`AXIS=0`), since the spirals are meant to give the geometry its own sense of direction.
+- **Run:** `PITCH=<same|moire|moire8> LOOP=<0|1> AXIS=0 SEED=<1|2|3> python spiral.py`, 4,000 steps, 18 runs. Nothing seen before these predictions (only a check of neighbour counts).
+
+**Predictions:**
+- S1. The spirals do no better than the free cloud with distance only (share kept at 16 slices within 0.1 of 0.06–0.23) in ≥ 2 of 3 seeds for each pitch. The spirals have far fewer numbers to learn (17 against 121), and continuing the waves does not need a direction (the waves can be carried both ways), so the spirals' handedness does not solve what failed.
+- S2. The moiré pitches beat `same` by ≥ 0.05 share kept at 16 slices, mean of 3 seeds (low confidence): a drifting crossing gives points varied surroundings.
+- S3. Nothing extrapolates: ≤ 0.1 kept at 64 and 128 slices in 18 of 18.
+- S4. Loop no better than open (within 0.05, mean of 3 seeds) for each pitch.
