@@ -5931,3 +5931,9 @@ Walker gets there, plain → with the "been here" trace (stretch with trace):
 - **Run:** `DRIFT=1.5` and `DRIFT=5`, `ONLY=sheet,sheet_hc`, the 60 test worlds, 600 s → `mazemem_drift1.5.json`, `mazemem_drift5.json`. Without drift: none 16.4, sheet 22.2, sheet_hc 24.2.
 - **Predictions (weak, after the peek):** R1 mild drift (1.5) costs the sheets under 3 food (inside the noise); R2 strong drift (5) puts both sheets at or below the no-memory bug (≤ 16.4 + 2), as it did to the toy's map; R3 the sheet with drift 5 makes more bumps than without (links learned in a smeared frame point through walls).
 - If R2 holds, "own position" is the next given thing that needs a learned sense (the way-home unit), or the links need to be re-anchored by what the bug feels (bumps correcting the reckoning).
+
+## 2026-12-06 11:25 — Tentacle "train small, combine, apply big" commit merged into `main` line (`tentacle_comb.bundle`)
+
+- The tentacle bundles were applied in order to a local `tentacle` branch: `tentacle_branch` (→ `dd9c3cf`), `tentacle_feel` (→ `9eb588f`), `tentacle_feel16` (→ `aadcb16`), `tentacle_comb` (→ `2475d85`). Everything up to `aadcb16` was already on `main` (merge `d685429`); the only new commit is **`2475d85` "Train small, combine, apply big"** (`walk/tentcomb.py`, results under `walk/results/feel/`, logs, six small weight files).
+- Merged it into a branch from `main` (`d004d97`). **One conflict, `LOG.md`:** resolved as at 10:18: `LOG.md` kept as on main, and the commit's 54 added log lines (a pure append) appended unchanged to **`LOG_tentacle.md`**.
+- `combine/project-milli-vibe` was not recreated: it was merged into main and removed at 10:21, so main is the working line.
