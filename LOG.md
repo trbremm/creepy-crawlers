@@ -5305,3 +5305,26 @@ This is the two-memory idea again (slow "food grows here" + fast "empty now"), n
 - T4. Curiosity buys rooms: sheet enters ≥ 2 more rooms than sheet_nocur. The trace buys returns: sheet > sheet_notrace in return meals.
 - T5. sheet_nocur ≥ sheet in food (the smoke says so; curiosity costs time in a 600 s day).
 - T6. The best bug stays under 40% of the oracle.
+
+## 2026-12-06 07:05 — Plan agreed with the owner: replace the hand-written map by schools; route school built
+
+**Owner (06:5x):** "Let's focus on replacing the handwritten of the map. What schools can we devise, using my general approach for the things that worked so far" → plan below → "Agreed, make the follow up work be as that".
+
+**Plan (the hand-built sheet of `mazemem.py`, piece by piece):**
+1. **Route school** (`walk/routeschool.py`): replaces the hand spreading rule (activity = max(goal, 0.9 × best linked neighbour)). One shared local rule on every cell, settling; target = true shortest-route sides (breadth-first search), so exact or not, like Life. Uses a learned gate, two settle counts and state noise (long addition) and max + mean pooling (flocks). Train 8 × 8, test 16 × 16 and 32 × 32 unchanged.
+2. **Wiring school:** replaces "walking links two cells, a bump blocks the link" by one learning rule on every link, trained live with doors that open and close; scored through the frozen route rule.
+3. **Food timing school:** replaces the slow food memory, the fast empty trace and the hand-set 60 s wait; patches with different refill times (the mixed-rate case the reviewer named, where chambers might pay).
+4. **Whole bug:** curiosity and the joining numbers tuned on whole days, parts frozen (exact before transplant).
+Still given: which cell the bug is in.
+
+**Route school as built:** 8 state numbers per cell, 1673 weights in all (message, update, gate, read-out nets, hidden 16). Mazes: random tree over the cells plus extra links (density 0 to 0.6, or fully open 20% of the time), 1–3 goals. Training 3000 steps, batch 48, K = 16 or 24 in turn, noise 0.05, on the GPU. Scores on fresh mazes: `right` (cells whose best side is on a shortest route), `exact` (mazes with every cell right), `arrive` (random starts that reach a goal within twice the shortest route + 8 steps), at K = 3N and 6N.
+- **Reference, the hand rule on the same tests** (30-step smoke): 8 × 8: 99.8% right / 96% exact at K 24, 100% / 100% at K 48; 16 × 16: 99.2% / 89% at K 48, 99.9% / 99% at K 96; 32 × 32: 99.4% / 90% at K 96, 100% / 100% at K 192. Its misses at K = 3N are routes longer than K links.
+- Smoke after 30 steps (not a result): 85.8% right on 8 × 8, 67% on 16 × 16, 61% on 32 × 32.
+- Process note: the first smoke hung for 10 minutes (scoring loop indexed torch tensors cell by cell; the machine was running 8 other processes). Stopped with TaskStop, no orphans. Scoring now in numpy with a walk cap.
+
+**Predictions** (`SEED=1,2,3 python routeschool.py` → `results/route_<s>.json`):
+- R1. 8 × 8 at K 24: ≥ 99% of cells right in ≥ 2 of 3 seeds.
+- R2. Exactness on 8 × 8 (every cell of a maze right) stays below the hand rule's 96% in 3 of 3 seeds, and below 80% in ≥ 2.
+- R3. Bigger sheets, unchanged: 16 × 16 at K 48 ≥ 95% right in ≥ 2 of 3; 32 × 32 at K 96 at least 5 points below 16 × 16 (the goal's signal fades over distances never met in training, as the carry did in long addition).
+- R4. More settling does not hurt: right at K = 6N ≥ right at K = 3N − 1 point, on every size, in ≥ 2 of 3 seeds (the gate and the two settle counts should give a resting point).
+- R5. `arrive` on 32 × 32 below 80% in 3 of 3.
