@@ -436,6 +436,7 @@ function build(keepLook) {
   const c = CRE[cur], n = +$('size').value;
   if (cur === 'build') Object.assign(c, ruleSel === 'prey' ? { rule: 'flee_legf_6_2_ft', type: 'legf' } : ruleSel === 'pivot' ? { rule: 'spin_legr3_1', type: 'legr3' } : { rule: 'target_legg_6_3', type: 'legg' });
   env = makeBody(c, n); env.reset(); ctlInfo = fullTheta(c, n); ctl = makeCtl(c, ctlInfo[0], ctlInfo); ctl.reset(env);
+  pace = null; paceDrive = null;      // a walk with the mate used a controller made for the old body (changing kind during a walk threw an error and froze the page)
   if (!keepLook || !look) newLook();
   if (!keepWorld) steps = 0; prints = []; prevGrip = []; hist = []; burst = []; antVals = [0, 0, 0, 0, 0];
   if (!keepWorld || !moths.length) newWorld(); else { env.pos = keepWorld[0].slice(); env.th = keepWorld[1]; } cam = env.pos.slice(); x0 = env.pos.slice();
@@ -746,15 +747,17 @@ function band(p, q, wm, id) {               // dark joint ring across a leg at p
 // ---------- scene pieces ----------
 function drawStone(s, k) {
   const [x0, y0, r, verts] = s, hz = 0.45 * Math.min(r, 2.2), foot = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x0 + r * v * Math.cos(t), y0 + r * v * Math.sin(t)]; });
-  g.beginPath(); foot.forEach((q, i) => { const p = [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8]; i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
-  const x = x0, y = y0 + hz * TT * 0.6, pts = foot.map(([a, b], i) => { const up = Math.max(0, Math.sin(i / verts.length * 2 * Math.PI + s[4])); return [a, b + hz * TT * (0.35 + 0.65 * up)]; }); pts.push(pts[0]);
-  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = PAPER2; g.fill();
+  const round = P => { const m = P.length, md = k => { const a = P[(k + m) % m], b = P[(k + 1) % m]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, s0 = md(-1); g.beginPath(); g.moveTo(s0[0], s0[1]); for (let k = 0; k < m; k++) { const q = md(k); g.quadraticCurveTo(P[k][0], P[k][1], q[0], q[1]); } g.closePath(); };   // a rounded stone through the corner points, not a polygon
+  round(foot.map(q => [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8])); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
+  const x = x0, y = y0 + hz * TT * 0.6, pts = foot.map(([a, b], i) => { const up = Math.max(0, Math.sin(i / verts.length * 2 * Math.PI + s[4])); return [a, b + hz * TT * (0.35 + 0.65 * up)]; });
+  round(pts); g.fillStyle = PAPER2; g.fill();
   const gr = g.createRadialGradient(x - 0.3 * r, y + 0.3 * r, 0, x, y, r * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(150,105,60,0.12)'); gr.addColorStop(1, 'rgba(120,80,40,0.5)'); g.fillStyle = gr; g.fill();
   g.save(); g.clip(); g.beginPath(); g.arc(x + 0.55 * r, y - 0.55 * r, r * 1.05, 0, 2 * Math.PI); g.clip();
   hatchIn(pts, 500 + k, 1.9); g.restore();
-  g.save(); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip(); g.beginPath(); g.arc(x + 0.8 * r, y - 0.8 * r, r * 0.95, 0, 2 * Math.PI); g.clip(); hatchIn(pts.map(([a, b]) => [a, b]).map(([a, b]) => [x + (a - x), y + (b - y)]), 520 + k, 2.6); g.restore();
+  g.save(); round(pts); g.clip(); g.beginPath(); g.arc(x + 0.8 * r, y - 0.8 * r, r * 0.95, 0, 2 * Math.PI); g.clip(); hatchIn(pts.map(([a, b]) => [a, b]).map(([a, b]) => [x + (a - x), y + (b - y)]), 520 + k, 2.6); g.restore();
   dots(Math.min(260, r * r * sc * sc / 22 | 0), (a, b) => { const t = a * 2 * Math.PI, rr = r * 0.88 * Math.pow(b, 0.25); return [x + rr * Math.cos(t), y + rr * Math.sin(t), 0.3 + 0.5 * Math.max(0, Math.cos(t + 0.8))]; }, 900 + k, ink(0.55), 1.7);
-  stroke(pts, 2.8, ink(0.92), 300 + k, 0.9); stroke(pts.map(([a, b]) => [a + 1.4 * px, b - 1.2 * px]), 1.1, ink(0.45), 310 + k, 1.4);
+  const jb = boil(); round(pts.map(([a, b], i) => [a + (hsh(300 + k, i, jb) - 0.5) * 1.6 * px, b + (hsh(301 + k, i, jb) - 0.5) * 1.6 * px])); g.lineWidth = 2.8 * px; g.strokeStyle = ink(0.92); g.lineJoin = 'round'; g.stroke();
+  round(pts.map(([a, b], i) => [a + (1.4 + hsh(310 + k, i)) * px, b - 1.2 * px])); g.lineWidth = 1.1 * px; g.strokeStyle = ink(0.45); g.stroke();
 }
 function drawMoth(f, id) {
   const [x, y] = f, fl = 0.75 + 0.25 * Math.sin(frame * 0.35), s = 0.62;
@@ -947,9 +950,10 @@ function crawlerProfile(n, alive) {                 // radius along the body axi
   const lobes = [];
   if (look.compact) lobes.push([0, 0.78, 0.52]);                     // spider plan: one round shell carries every leg
   else for (let k = 0; k < P; k++) { const live = (alive[2 * k] ? 1 : 0) + (alive[2 * k + 1] ? 1 : 0); lobes.push([front - 0.8 * k, 0.5, 0.26 + 0.03 * live]); }
-  lobes.push([front + 0.42, 0.3, 0.25]); lobes.push([abx, abrx, abry]);
+  lobes.push([front + 0.42, 0.3, 0.25]); lobes.push([abx, abrx, abry, look.compact ? 'pear' : 'tear']);
   const x0 = abx - abrx, x1 = front + 0.72, N = Math.max(40, Math.round((x1 - x0) * 22)), xs = [], rs = [];
-  for (let j = 0; j <= N; j++) { const x = x1 - (x1 - x0) * j / N; xs.push(x); rs.push(Math.max(0.012, softMax(lobes.map(([c, rx, ry]) => ry * Math.sqrt(Math.max(0, 1 - ((x - c) / rx) ** 2)))))); }
+  for (let j = 0; j <= N; j++) { const x = x1 - (x1 - x0) * j / N; xs.push(x); rs.push(Math.max(0.012, softMax(lobes.map(([c, rx, ry, form]) => { const t = (x - c) / rx; if (Math.abs(t) >= 1) return 0;
+      return form === 'pear' ? ry * (1 - 0.2 * t) * Math.sqrt(1 - Math.abs(t) ** 2.2) : form === 'tear' ? ry * (t > 0.3 ? Math.sqrt(1 - ((t - 0.3) / 0.7) ** 2) : (q => Math.pow(1 - q, 0.8) * (1 + 0.8 * q))((0.3 - t) / 1.3)) : ry * Math.sqrt(1 - t * t); })))); }
   return { xs, rs, front, abx, abrx, abry };
 }
 function drawCrawler() {
@@ -1037,13 +1041,34 @@ function drawMilli() {
   const e = Wd([0.5, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.22, 1320);
 }
 
+// Silhouettes (2026-12-06, owner: "improve shapes"). Each segment used to be an ellipse, so every body was a string of beads. Now each
+// segment gets a form from its role (head, neck, trunk, waist, abdomen) and the kind of bug: u runs from 1 at the segment's front end to
+// -1 at its rear end and the form gives the half-width there. Drawing only; the bodies' physics is unchanged.
+function segForms(segs, kind) {
+  const N = segs.length, sup = (u, e) => Math.abs(u) >= 1 ? 0 : Math.sqrt(1 - Math.abs(u) ** e);
+  const tear = (u, pk) => u >= 1 || u <= -1 ? 0 : u > pk ? Math.sqrt(1 - ((u - pk) / (1 - pk)) ** 2) : (t => Math.pow(1 - t, 0.8) * (1 + 0.8 * t))((pk - u) / (1 + pk));   // round in front, drawn out to a point behind
+  const big = look.abdomen * 0.8 + 0.2, lastAb = N > 1 && segs[N - 1].m === 0, plated = kind === 'centi' || kind === 'milli';
+  const F = segs.map((sg, k) => { const h = sg.W / 2, m = sg.m;
+    const role = k === 0 && m === 0 ? 'head' : k === N - 1 && m === 0 ? 'abdomen' : m === 0 && N <= 6 && k === N - 2 && lastAb ? 'waist' : m === 0 && N <= 6 && k === 1 ? 'neck' : 'trunk';
+    if (role === 'head') return kind === 'ant' ? u => h * 1.3 * (1 - 0.28 * u / 1.15) * sup(u / 1.15, 2.2)          // a big heart-shaped head, widest behind
+      : plated ? u => h * 1.12 * sup(u / 1.1, 2.6) : kind === 'cater' ? u => h * 0.9 * sup(u / 1.05, 2) : u => h * 1.05 * (1 - 0.18 * u / 1.1) * sup(u / 1.1, 2.3);
+    if (role === 'abdomen') { const e = big + 0.16;
+      return look.spider ? u => h * big * (1 - 0.2 * u / e) * sup(u / e, 2.2)                                     // the board's spider: a globe, fuller behind
+        : plated ? u => h * 0.8 * tear(u / 1.1, 0.5) : kind === 'cater' ? u => h * 1.05 * sup(u / 1.15, 2) : u => h * big * (kind === 'ant' ? 1.08 : 1) * tear(u / e, kind === 'ant' ? 0.2 : 0.35); }
+    if (role === 'waist') return u => h * 0.42 * sup(u / 0.75, 2);                                              // an ant's waist: a small knot on a stalk
+    if (role === 'neck') return u => h * 0.5 * (1 - 0.25 * u) * sup(u / 1.2, 2);        // a short neck, widening into the chest
+    return look.spider ? u => h * (1 - 0.2 * u) * sup(u / 1.06, 2.4) : plated ? u => h * (1 - 0.12 * u) * sup(u / 1.02, 8)   // back plates: squarish, a little wider behind
+      : kind === 'cater' ? u => h * 1.12 * sup(u / 1.3, 2.2) : m >= 2 ? u => h * (kind === 'ant' ? 0.92 : 1) * (1 + 0.1 * u) * sup(u / 1.06, 3) : u => h * sup(u / 1.08, 2.6); });
+  F.p = plated ? 14 : 7; return F;
+}
 function drawBug() {
   const [cc, psi] = env.shape(env.q), feet = env.feet(), hips = env.hips(), grip = env.grip(), segs = env.segs, Wd = q => env.world(q), zb = env.belly ? 0.18 : 0.3, N = segs.length;
   const dir = k => [Math.cos(psi[k]), Math.sin(psi[k])], end = (k, f) => [cc[k][0] + f * segs[k].L / 2 * dir(k)[0], cc[k][1] + f * segs[k].L / 2 * dir(k)[1]];
-  const pts = [Wd(end(0, 1.15))]; for (let k = 0; k < N; k++) { pts.push(Wd(cc[k])); pts.push(Wd(end(k, -1))); }
-  pts.push(Wd(end(N - 1, -1.2)));
+  const pts = [Wd(end(0, 1.2))]; for (let k = 0; k < N; k++) { pts.push(Wd(cc[k])); pts.push(Wd(end(k, -1))); }
+  pts.push(Wd(end(N - 1, -(N > 1 && segs[N - 1].m === 0 ? Math.max(1.2, look.abdomen * 0.8 + 0.42) : 1.2))));   // the spine runs as far as the abdomen's tip, so its form is not cut off
   const sp = resample(pts, 0.06), nrm = spineNormals(sp), cw = cc.map(Wd);
-  const rad = sp.map(p => Math.max(0.015, softMax(segs.map((s, k) => { const big = s.m === 0 && k > 0 ? look.abdomen * 0.8 + 0.2 : 1, rx = s.L / 2 * (s.m === 0 && k > 0 ? big : 1) + 0.06, ry = s.W / 2 * big; return ry * Math.sqrt(Math.max(0, 1 - (Math.hypot(p[0] - cw[k][0], p[1] - cw[k][1]) / rx) ** 2)); }), 7)));
+  const forms = segForms(segs, curType), dW = segs.map((sg, k) => [Math.cos(env.th + psi[k]), Math.sin(env.th + psi[k])]);
+  const rad = sp.map(p => Math.max(0.04, softMax(segs.map((sg, k) => forms[k](((p[0] - cw[k][0]) * dW[k][0] + (p[1] - cw[k][1]) * dW[k][1]) / (sg.L / 2))), forms.p)));
   shadowOf(sp, nrm, rad);
   const legs = [], midY = cw.reduce((a, q) => a + q[1], 0) / N;
   for (let i = 0; i < env.n; i++) { if (!env.alive[i]) continue; const hp = Wd(hips[i]), fp = Wd(feet[i]);
@@ -1054,8 +1079,19 @@ function drawBug() {
   segs.forEach((s, k) => { if (s.m === 0 && k > 0 && s.W > 0.8) { const [c2, s2] = [Math.cos(env.th + psi[k]), Math.sin(env.th + psi[k])]; abdomenMarks(p => { const q = [cw[k][0] + c2 * p[0] - s2 * p[1], cw[k][1] + s2 * p[0] + c2 * p[1]]; return P3(q[0], q[1], zb); }, 0, s.L / 2, s.W / 2); } });
   for (let i = 0; i < env.n; i++) if (!env.alive[i]) { const q = Wd(hips[i]); stroke([P3(q[0], q[1], zb), P3(q[0] + 0.1, q[1] + 0.1, zb)], 3.5, ink(0.9), 60 + i, 0.3); }
   for (const L of legs) if (L[2][1] <= L[3]) drawLeg3(L[0], L[1], L[2], 0.85 * env.lens[L[0]]);
-  const hf = end(0, 1);
-  if (!look.spider) for (const sd of [1, -1]) stroke([Wd([hf[0], sd * 0.08]), Wd([hf[0] + 0.35, sd * (0.3 + 0.06 * Math.sin(frame * 0.2 + sd))]), Wd([hf[0] + 0.7, sd * (0.4 + 0.08 * Math.cos(frame * 0.23))])].map(q => P3(q[0], q[1], zb)), 1.3, ink(0.85), 1310 + sd, 0.3);
+  const hf = end(0, 1), kd = curType, B3 = pts => pts.map(q => { const w = Wd(q); return P3(w[0], w[1], zb); }), wv = 0.06 * Math.sin(frame * 0.2), wv2 = 0.08 * Math.cos(frame * 0.23);
+  if (kd === 'insect' && N > 1 && segs[N - 1].m === 0) { const c = cc[N - 1], d = dir(N - 1), a = segs[N - 1].L / 2 * (look.abdomen * 0.8 + 0.36), at = (f, sdv) => [c[0] + d[0] * a * f - d[1] * sdv, c[1] + d[1] * a * f + d[0] * sdv];   // wing cases: a seam down the back and a small shield where they meet
+    stroke(B3([at(0.7, 0), at(0, 0.01), at(-0.8, 0)]), 1.3, ink(0.6), 1330, 0.4); stroke(B3([at(0.85, 0.13), at(0.62, 0), at(0.85, -0.13)]), 1.3, ink(0.6), 1331, 0.3); }
+  if (!look.spider) for (const sd of [1, -1]) {
+    const feel = kd === 'ant' ? [[hf[0], sd * 0.1], [hf[0] + 0.12, sd * 0.42], [hf[0] + 0.62, sd * (0.34 + wv * sd)]]                 // elbowed
+      : kd === 'centi' || kd === 'milli' ? [[hf[0], sd * 0.1], [hf[0] + 0.5, sd * (0.5 + wv * sd)], [hf[0] + 1.05, sd * (0.72 + wv2)]]   // long
+      : kd === 'cater' ? [[hf[0], sd * 0.1], [hf[0] + 0.12, sd * 0.14]] : [[hf[0], sd * 0.08], [hf[0] + 0.35, sd * (0.3 + wv * sd)], [hf[0] + 0.7, sd * (0.4 + wv2)]];
+    stroke(B3(feel), 1.3, ink(0.85), 1310 + sd, 0.3);
+    if (kd === 'insect' || kd === 'ant') stroke(B3([[hf[0] - 0.02, sd * 0.11], [hf[0] + 0.17, sd * 0.13], [hf[0] + 0.23, sd * 0.02]]), 2.1, ink(0.9), 1340 + sd, 0.2);    // jaws
+    if (kd === 'centi') stroke(B3([[hf[0] - 0.5, sd * 0.3], [hf[0] - 0.12, sd * 0.37], [hf[0] + 0.14, sd * 0.1]]), 2.4, ink(0.9), 1350 + sd, 0.2);                 // poison claws hugging the head
+    if (kd === 'centi' || kd === 'milli') { const te = end(N - 1, -1), d = dir(N - 1), q = (f, sdv) => [te[0] - d[0] * f - d[1] * sdv * sd, te[1] - d[1] * f + d[0] * sdv * sd]; stroke(B3([q(-0.1, 0.1), q(0.6, 0.34), q(1.15, 0.28 + wv)]), 1.7, ink(0.85), 1360 + sd, 0.3); }   // trailing last legs
+  }
+  if (kd === 'cater') { const c = cc[N - 1], d = dir(N - 1), a = Wd(c), b = Wd([c[0] - d[0] * 0.3, c[1] - d[1] * 0.3]); stroke([P3(a[0], a[1], zb + 0.12), P3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zb + 0.42), P3(b[0], b[1], zb + 0.5)], 2.2, ink(0.9), 1370, 0.2); }   // a tail horn
   if (have.has('avoid') && !look.spider) drawAntennae(Wd([hf[0] + 0.3, 0]));
   const e = Wd([hf[0] - 0.12, 0]); eyesAt(...P3(e[0], e[1], zb + 0.08), env.th, 0.2, 1320);
 }
@@ -1302,7 +1338,8 @@ function drawOthers() {           // every other bug (and fresh bodies), drawn w
 }
 let acc = 0, last = performance.now();
 const footW = q => env.world && (CRE[cur].kind === 'milli' || CRE[cur].kind === 'bug') ? env.world(q) : [env.pos[0] + Math.cos(env.th) * q[0] - Math.sin(env.th) * q[1], env.pos[1] + Math.sin(env.th) * q[0] + Math.cos(env.th) * q[1]];
-function tick(t) {
+function tick(t) { try { tick0(t); } catch (e) { console.error(e); } requestAnimationFrame(tick); }   // one bad frame must not stop the toy
+function tick0(t) {
   const dt = Math.min(0.1, (t - last) / 1000); last = t;
   if (!paused) {
     acc += dt * 50 * +$('spd').value;
@@ -1333,7 +1370,7 @@ function tick(t) {
   }
   if (dreaming && !paused && env) { if (!skillDreamer) nextSkillDreamer(); if (!skillDreamer.resting) { skillDreamer.work(3); if (skillDreamer.history.length > skillHist + 1 || skillDreamer.resting) nextSkillDreamer(); } }
   if (dreamer && !paused) { if (dreamer.work(4)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }
-  draw(); requestAnimationFrame(tick);
+  draw();
 }
 
 const ptrs = new Map(); let pinch0 = null, tapOK = false;

@@ -5248,3 +5248,8 @@ Best (13%) minus each, paired: MOVE 75: +27.3 ± 3.6 (0.5%), +7.3 ± 2.0 (8%), +
 - C3. Drift 5 m per 100 m costs map_fast less than 5 food (the reviewer's prediction; I agree) and map_slow less than 5 as well (it is already at no-memory level).
 - C4. hand13 with the margin scores ≥ 12.5 points (learned fast rule: 13.8 / 14.2 / 13.8), so the result is "forgetting plus curiosity" and the learned rule is not needed for it.
 - C5. The margin is not special: −0.1, −0.25 and −0.5 lie within 1.5 points of each other for each rule seed (a lesson is about 41, so these margins differ by only a few encounters of fading).
+
+## 2026-12-06 05:56 — REVIEW 2026-12-06 05:55 (critters toy republished: shapes per kind, rounded stones, freeze fixed)
+
+- **Done:** `docs/critters/index.html` copied from `walk/web/index.html` (298,058 bytes, the reviewer's version 1796532615-ba52). The script parses under node; my stub stops at the same runtime line as for the earlier versions, so this is a syntax check only, not a browser check.
+- `REVIEW.md`, `walk/web/page.html` and `walk/web/index.html` committed as the reviewer left them.

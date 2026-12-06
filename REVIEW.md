@@ -1751,3 +1751,19 @@ Candidates for the catalog from this side (cited in REVIEW, 2026-12-05):
 **Site and process**
 - The catalog apostrophe and the `cd` scope slips are logged with a rule to prevent them; nothing to add.
 - Critters toy open items (pantry rarely found, looping trips) remain with the reviewer.
+
+## 2026-12-06 05:55 (real clock): critters toy republished: body shapes per kind, rounded stones, a freeze fixed
+
+**Published** (public "Ink critters toy", version 1796532615-ba52) with the owner's OK. Source copied to `walk/web/page.html` and `walk/web/index.html`. `docs/critters/index.html` is now one version behind again.
+
+- **Shapes (owner: "I like it, but I also want to improve shapes").** Each segment used to be an ellipse, so bodies were strings of beads. `segForms()` now gives each segment a half-width form from its role (head, neck, trunk, waist, abdomen) and the kind:
+  - insect: shield-shaped chest, abdomen drawn to a point, wing-case seam, jaws;
+  - ant: heart-shaped head, slim neck, a knot for a waist, teardrop rear, elbowed feelers;
+  - centipede and millipede: squarish back plates, long feelers, trailing last legs (centipede: poison claws);
+  - caterpillar: plump folds, small head, tail horn;
+  - spider: globe abdomen fuller behind, chest narrowing to the front; the hunting spider's abdomen likewise (`crawlerProfile`).
+  - The spine now runs to the abdomen's tip; before, large abdomens were cut off flat.
+  - Stones are rounded curves through their corner points.
+  - Drawing only: `sim.js` and the bodies' physics are unchanged.
+- **Freeze fixed.** Changing the kind of bug during a walk with the mate threw in `LegRev3.act` (the walk's controller was made for the old body), and because the frame loop re-armed itself only at the end of `tick`, the page stopped. `build()` now clears the walk, and `tick` catches an error and carries on. Seen once in 6 runs of switching through all kinds; not confirmed in the earlier published version, but that code was the same.
+- **Checked:** all nine kinds drawn in the viewer, two further runs switching through every kind with no script error. Behaviour numbers not rerun (no change to the simulation apart from the walk reset).
