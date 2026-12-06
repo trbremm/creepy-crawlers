@@ -6305,3 +6305,22 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 - A3. At gap 320 `near` and `axes` keep more of the whole pattern than `solo` in ≥ 2 of 3 (neighbours average each other's noise away for the coarse part). Low confidence: the smoke run was worse with hearing than without.
 - A4. `axes` no better than `near` (within 0.03 kept): smoothing needs only nearness.
 - A5. Long gaps hurt everywhere: kept at gap 320 is ≥ 0.2 below gap 20 in 9 of 9. Unlike bits, real values do not extend 8 × beyond training.
+
+## 2026-12-06 22:08 — Audit: which volumes are wired by position; Life check built; predictions
+
+- Owner: "I em worried now. Are our other volumes also wired?" Checked in the code:
+  - `ca/ca.py`, `ca/counter.py`, `ca/spatial.py` (Life volumes): a learned weight per neighbour position (3 × 3 in the plane, separate weights to the layers above and below). **Wired by position**, with one sense of direction shared by all neurons.
+  - `arith/add.py`: learned weights for left, self, right. **Wired by position.**
+  - `walk/routeschool.py`, `routevol.py`: hearing is direction-blind (max and mean of linked neighbours), but the answer is read out per side and the messages between layers are separate up / down channels. **Partly.**
+  - `swarm/learn.py`: pooled over neighbours described relative to the agent's own heading. Geometry, not labelled wiring.
+  - So "one shared local rule" held everywhere, but "local" meant labelled positions. Nearness as the only wiring was first tried today (`memvol.py`, `patmem.py`).
+- Owner on the pattern runs: "If that happens it might still be the topology. Or we switch back to nearest neighbors". Noted as the two checks to run if neighbours do not help there (plain 4 nearest neighbours at equal strength; wrapped against edged, wider reach).
+- Owner: "Do it" (rerun Life with proximity-only links).
+- **New file `ca/prox.py`.** The `tied` Life volume of `ca.py`, unchanged except for the links in the board plane: `conv` (as before, 216 weights that can differ from zero), `iso` (a link's weight depends on distance alone: itself / distance 1 / distance 1.41; 84 weights), `axes` (iso plus a plus-on-one-side, minus-on-the-other part for each board axis, signs fixed; 172 weights). Links between layers stay as they were (each pair of neighbouring layers has its own weights). Rules: `life`, and `shift` (each cell copies its western neighbour) as a pure-direction control.
+- **Queued:** life × 3 arms × 3 seeds, with fresh boards and with 100 boards; shift × 3 arms × 3 seeds with fresh boards. 27 runs, 4,000 steps.
+
+**Predictions:**
+- C1. Life with distance-only links is learned exactly from fresh boards (every test board right, 16 × 16 and 64 × 64) in ≥ 2 of 3 seeds: Life's rule has no direction in it.
+- C2. From 100 boards, distance-only does at least as well as the original (fewer weights, the rule's own symmetry built in).
+- C3. Shift: distance-only cannot do it (cell error ≥ 0.3); `conv` and `axes` learn it exactly, 3 of 3 each.
+- C4. On Life, `axes` is no better than `iso`.
