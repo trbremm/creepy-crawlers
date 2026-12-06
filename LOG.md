@@ -5387,3 +5387,27 @@ Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − no
 - Q2. sheet_hc beats the fixed-curiosity sheet (22.2) beyond 2 SEM, and enters at least as many rooms.
 - Q3. sheet_hc does not beat sheet_nocur (25.4) beyond 2 SEM: in a 600 s day exploring still costs. (The long-day run is where it should show.)
 - Q4. Hunger-set curiosity does the trace's job: sheet_hc_notrace within 2 SEM of sheet_hc in food, and its return meals well above sheet_notrace's 0.9 (≥ 3).
+
+## 2026-12-06 07:11 — Owner's chamber idea added to navigation: chambers with different numbers of neurons (`mazemem.py`)
+
+**Owner:** "Add my suggestion about the chambers memory on navigation" (chambers should differ in number of neurons).
+
+**Built (hand-built, like the sheet):** besides the fine sheet (256 cells), smaller chambers with their own links learned by walking, their own slow food memory and empty trace:
+- 16 cells (one per room) and 64 cells (a quarter room, about what the bug sees).
+- A small chamber spreads a lesson over its whole cell and carries activity far in few links (it keeps 0.6 per link for rooms, 0.8 for quarter rooms; the fine sheet 0.97 in these bugs).
+- The coarsest settles first and hands its activity down (× 0.7) as drive to the next finer chamber; the bug walks by the fine sheet.
+- Each chamber is disappointed at its own scale: 20 s in its room (6 s in its quarter room) with no food seen and no meal.
+- Bugs: `sheet2` (16 + 256), `sheet3` (16 + 64 + 256, curiosity per quarter room). Controls: `sheet_g97` (fine only, 0.97 per link), `sheet_g8` (fine only, curiosity per quarter room).
+- New world setting `PR=9`: a patch fills its room (scattered food), so the exact spot of the last meal says little and "this room" says a lot: the case a coarse chamber is for.
+
+**First version was a null by construction (caught on 3 tuning worlds):** sheet2 gave the same numbers as sheet_g97 to the last digit. Cause: I had the small chambers disappointed whenever the fine sheet was, and every chamber was written at the same meals, so the coarse chamber never knew anything the fine one did not. Changed to disappointment at each chamber's own scale (above).
+
+**3-world check after the change (tuning worlds 800000–2; not a result):** compact food (PR 4): sheet_g97 32.0, sheet2 26.7, sheet3 15.7; scattered (PR 9): 30.0, 27.3, 19.3. sheet3 ate nothing in the last quarter in the compact case: possibly a stuck state I have not looked into.
+
+**Run (60 fresh worlds 801000..):** `TAG=_ch4 ONLY=sheet_g97,sheet_g8,sheet2,sheet3` and `PR=9 TAG=_ch9 ONLY=none,sheet,sheet_g97,sheet2,sheet3`.
+
+**Predictions (the smoke was seen, so K2 is my argument against the smoke):**
+- K1. Compact food: the room chamber does not help (sheet2 not ahead of sheet_g97 by 2 SEM).
+- K2. Scattered food: sheet2 beats sheet_g97 beyond 2 SEM. This is what the grain argument says; the 3-world smoke points the other way.
+- K3. sheet3 is below sheet2 in both worlds (probably a flaw in how I joined three chambers, not in the idea).
+- K4. Curiosity per quarter room enters more rooms than curiosity per cell (sheet_g8 against sheet's 10.2).

@@ -22,6 +22,13 @@ Bugs:
                the bug walks to the linked neighbour with the highest activity (or pushes at an untried side).
   sheet_hc      curiosity inverse to hunger (owner's idea): worth CMAX (0.6) x (1 - hunger); hunger rises 0 -> 1 in HT (60) s after a meal
   sheet_hc_notrace  the same without the empty trace       sheet_hcinv  control, the other way round: CMAX x hunger
+  CHAMBERS OF DIFFERENT SIZES (owner's idea, 2026-12-06): besides the fine sheet (256 cells) smaller chambers with their own learned
+  links, slow food memory and empty trace: 16 cells (one per room) and 64 cells (a quarter room, about what the bug can see).
+  A small chamber spreads a lesson over its whole cell and carries activity far in few links; it settles first and hands its activity
+  down (x 0.7) to the next finer chamber; the bug walks by the fine sheet. In these bugs the fine sheet keeps 0.97 per link.
+  sheet2        rooms (16) + fine (256)                       sheet3   rooms (16) + quarter rooms (64) + fine (256), curiosity per quarter room
+  sheet_g8      fine only, curiosity per quarter room (control for sheet3's curiosity grain)
+  sheet_g97     fine only, 0.97 per link (control for the changed spreading)
   sheet_nocur   sheet without curiosity          sheet_notrace  sheet without the fast empty trace          sheet_slowonly  neither
   oracle     knows walls, doors, patches and items: shortest route (over rooms) to the nearest patch that has food
 N (60) worlds, the same for every bug. Scores: food per day; return meals (eaten in a patch room the bug had been out of for over 60 s);
@@ -35,9 +42,10 @@ import creature as C, skills as S
 from brain import CMD, YAW, SPD, TAU
 E = os.environ.get
 DT = C.DT
-L, G, DOOR, PR, NI_, SIGHT, ENC = 22.0, int(E('G', '4')), 8.0, 4.0, 4, 6.0, 2.0
+L, G, DOOR, PR, NI_, SIGHT, ENC = 22.0, int(E('G', '4')), 8.0, float(E('PR', '4')), 4, 6.0, 2.0   # PR=9: a patch fills its room (scattered food)
 W, NCR = L * G, 4; CS = L / NCR; NC = G * NCR
 DAY, REGROW, MOVE, SHUT, NP, LOOPS = float(E('DAY', '600')), float(E('REGROW', '60')), float(E('MOVE', '150')), float(E('SHUT', '0')), int(E('NP', '3')), int(E('LOOPS', '3'))
+BETA = 0.7   # small chambers keep 0.6 (rooms) / 0.8 (quarter rooms) of the activity per link  # small chambers: activity kept per link (a room is a long step, so it costs more); BETA: weight of a coarser chamber's activity handed down
 CMAX, HT = float(E('CMAX', '0.6')), float(E('HT', '60'))   # hunger-set curiosity: hunger rises 0 -> 1 in HT s after a meal
 FM, FT, CUR, GAM, TG = float(E('FM', '0.002')), float(E('FT', '0.04')), float(E('CUR', '0.15')), 0.9, 0.3
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -69,6 +77,18 @@ def make_doors(rng):
 
 def room(p): return (int(p[0] // L), int(p[1] // L))
 def cell(p): return (min(NC - 1, max(0, int(p[0] // CS))), min(NC - 1, max(0, int(p[1] // CS))))
+def cellg(p, n): return (min(n - 1, max(0, int(p[0] // (W / n)))), min(n - 1, max(0, int(p[1] // (W / n)))))
+
+
+def settle(r, link, gam, rounds=40):
+    """activity spreads through the learned links: v <- max(r, gam x best linked neighbour's v)"""
+    v = r.copy()
+    for _ in range(rounds):
+        nb = np.zeros_like(v); nb[:-1] = np.maximum(nb[:-1], link[:-1, :, 0] * v[1:]); nb[1:] = np.maximum(nb[1:], link[1:, :, 1] * v[:-1]); nb[:, :-1] = np.maximum(nb[:, :-1], link[:, :-1, 2] * v[:, 1:]); nb[:, 1:] = np.maximum(nb[:, 1:], link[:, 1:, 3] * v[:, :-1])
+        v = np.maximum(r, gam * nb)
+    return v
+
+
 def ccen(c): return (np.array(c) + 0.5) * CS
 def rcen(r): return (np.array(r) + 0.5) * L
 
@@ -108,7 +128,11 @@ def run(brain, seed, bug, trail=None):
     steps = int(DAY / DT); eaten = np.zeros(4, int); bumps = 0; returns = 0; entered = {room(pos)}; nmove, nshut = MOVE, SHUT if SHUT > 0 else 1e18
     lastin = {}; gap = {}; rnow = room(pos); ate = False; pmeal, tmeal = np.zeros(2), -1e9; target = None; aligned = False
     sheet = bug.startswith('sheet'); cur = sheet and bug not in ('sheet_nocur', 'sheet_slowonly'); trace = sheet and bug not in ('sheet_notrace', 'sheet_slowonly', 'sheet_hc_notrace')
-    if sheet: link = np.zeros((NC, NC, 4)); tried = np.zeros((NC, NC, 4), bool); M = np.zeros((NC, NC)); T = np.zeros((NC, NC)); cprev = cell(pos); push = None; vis = np.zeros((NC + 2, NC + 2), bool); vis[cprev[0] + 1, cprev[1] + 1] = True   # vis: cells the bug has stood in (padded by one)
+    if sheet:
+        link = np.zeros((NC, NC, 4)); tried = np.zeros((NC, NC, 4), bool); M = np.zeros((NC, NC)); T = np.zeros((NC, NC)); cprev = cell(pos); push = None
+        gr = 2 * G if bug in ('sheet3', 'sheet_g8') else NC; visg = np.zeros((gr, gr), bool); visg[cellg(pos, gr)] = True      # curiosity grain: ground counts as visited per cell of a gr x gr sheet
+        lv = {'sheet3': (G, 2 * G), 'sheet2': (G,)}.get(bug, ()); gf = 0.97 if bug in ('sheet3', 'sheet2', 'sheet_g97') else GAM   # lv: the smaller chambers (cells per side), coarsest first
+        LK = {n: np.zeros((n, n, 4)) for n in lv}; MC = {n: np.zeros((n, n)) for n in lv}; TC = {n: np.zeros((n, n)) for n in lv}; pc = {n: cellg(pos, n) for n in lv}; tin = {n: 0.0 for n in lv}
     if bug == 'map':
         import placemem as Pm, bugsmell as Bm
         mem = Bm.Memory('mb_rule_rev_1'); k = Pm.place(np.zeros(2)); mem.learn(k, 1.0); unit = mem.value(k); mem = Bm.Memory('mb_rule_rev_1'); val = lambda p: mem.value(Pm.place(p - W / 2)) / unit
@@ -126,7 +150,11 @@ def run(brain, seed, bug, trail=None):
         if t % int(ENC / DT) == 0:
             if sheet:
                 M *= 1 - FM; T *= 1 - FT; cc = cell(pos)
-                if not seen and not ate and M[cc] > 0.05: M[cc] *= 0.9; T[cc] = 1.0
+                fired = not seen and not ate and M[cc] > 0.05
+                if fired: M[cc] *= 0.9; T[cc] = 1.0
+                for n in lv:                                                                       # a small chamber is disappointed at its own scale: 20 s in its room (6 s in its quarter room) with no food seen and no meal
+                    MC[n] *= 1 - FM; TC[n] *= 1 - FT; cn = cellg(pos, n)
+                    if not seen and not ate and MC[n][cn] > 0.05 and now - tin[n] > (20 if n == G else 6): MC[n][cn] *= 0.9; TC[n][cn] = 1.0; tin[n] = now
             if bug == 'map': mem.tick()
             ate = False
         x = np.zeros(S.NI); goal = None
@@ -146,20 +174,25 @@ def run(brain, seed, bug, trail=None):
                 if vb > 0.1: ur = 0.0 if abs(ab) < 0.3 else 0.6 * np.sign(ab)
             if sheet:
                 cc = cell(pos); r = M * (T < TG) if trace else M.copy()
+                vis = np.pad(np.kron(visg, np.ones((NC // gr, NC // gr), bool)), 1)
                 fr = ~tried & ~np.stack([vis[2:, 1:-1], vis[:-2, 1:-1], vis[1:-1, 2:], vis[1:-1, :-2]], 2)   # frontier: an untried side with ground behind it the bug has never stood on
+                inj, pn = None, None
+                for n in lv:                                                                       # chambers of different sizes: the coarse one settles first and hands its activity down
+                    rc = MC[n] * (TC[n] < TG) if trace else MC[n].copy()
+                    if inj is not None: rc = np.maximum(rc, BETA * np.kron(inj, np.ones((n // pn, n // pn))))
+                    inj, pn = settle(rc, LK[n], 0.6 if n == G else 0.8), n
+                if inj is not None: r = np.maximum(r, BETA * np.kron(inj, np.ones((NC // pn, NC // pn))))
+                r0 = r
                 hunger = min(1.0, (now - tmeal) / HT); cu = CMAX * (1 - hunger) if bug in ('sheet_hc', 'sheet_hc_notrace') else CMAX * hunger if bug == 'sheet_hcinv' else CUR
                 if cur: r = np.maximum(r, cu * fr.any(2))
-                v = r.copy()
-                for _ in range(40):                                                                # settle: activity spreads through the learned links
-                    nb = np.zeros_like(v); nb[:-1] = np.maximum(nb[:-1], link[:-1, :, 0] * v[1:]); nb[1:] = np.maximum(nb[1:], link[1:, :, 1] * v[:-1]); nb[:, :-1] = np.maximum(nb[:, :-1], link[:, :-1, 2] * v[:, 1:]); nb[:, 1:] = np.maximum(nb[:, 1:], link[:, 1:, 3] * v[:, :-1])
-                    v = np.maximum(r, GAM * nb)
+                v = settle(r, link, gf)
                 best, bd = 0.0, None
                 for k, dd in enumerate(DIRS):
                     q = (cc[0] + dd[0], cc[1] + dd[1])
-                    if 0 <= q[0] < NC and 0 <= q[1] < NC and link[cc][k] > 0 and GAM * v[q] > best: best, bd = GAM * v[q], k
+                    if 0 <= q[0] < NC and 0 <= q[1] < NC and link[cc][k] > 0 and gf * v[q] > best: best, bd = gf * v[q], k
                 push = None
                 if best > max(r[cc], 0.05): target = ccen((cc[0] + DIRS[bd][0], cc[1] + DIRS[bd][1]))
-                elif cur and cu > 0.05 and fr[cc].any() and r[cc] <= cu + 1e-9:                             # nothing better known: push at an untried side of this cell
+                elif cur and cu > 0.05 and fr[cc].any() and r0[cc] <= cu + 1e-9:                             # nothing better known: push at an untried side of this cell
                     ks = np.where(fr[cc])[0]; push = int(ks[int(rb.integers(len(ks)))]); target = ccen(cc) + np.array(DIRS[push]) * CS
         if goal is None and target is not None: goal = target
         if goal is not None: x[0:3] = S.look(pos, th, goal); u = b.act(thb, x)[0]
@@ -184,13 +217,22 @@ def run(brain, seed, bug, trail=None):
             if c2 != cprev:
                 dd = (c2[0] - cprev[0], c2[1] - cprev[1])
                 if dd in DIRS: k = DIRS.index(dd); link[cprev][k] = 1.0; tried[cprev][k] = True; k2 = DIRS.index((-dd[0], -dd[1])); link[c2][k2] = 1.0; tried[c2][k2] = True
-                cprev = c2; vis[c2[0] + 1, c2[1] + 1] = True
+                cprev = c2
+            visg[cellg(pos, gr)] = True
+            for n in lv:
+                cn = cellg(pos, n)
+                if cn != pc[n]:
+                    dd = (cn[0] - pc[n][0], cn[1] - pc[n][1])
+                    if dd in DIRS: LK[n][pc[n]][DIRS.index(dd)] = 1.0; LK[n][cn][DIRS.index((-dd[0], -dd[1]))] = 1.0
+                    pc[n] = cn; tin[n] = now
         inroom = np.array([pr[p] == rnow for p in range(NP)])[:, None] & there
         d = np.where(inroom, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); j = np.unravel_index(int(d.argmin()), d.shape)
         if d[j] < 1.5:
             eaten[min(3, int(4 * now / DAY))] += 1; ate = True; back[j] = now + REGROW; food[j] = item(cen[j[0]], ri); pmeal, tmeal = pos.copy(), now
             if gap.get(rnow, 0) > 60: returns += 1
-            if sheet: M[cell(pos)] = 1.0; T[cell(pos)] = 0.0
+            if sheet:
+                M[cell(pos)] = 1.0; T[cell(pos)] = 0.0
+                for n in lv: cn = cellg(pos, n); MC[n][cn] = 1.0; TC[n][cn] = 0.0; tin[n] = now
             if bug == 'map': mem.learn(Pm.place(pos - W / 2), 1.0)
         if trail is not None and t % 10 == 0: trail.append(pos.copy())
         if E('DBG') and sheet and t % 50 == 0 and now > 300 and now < 330: print(round(now), cell(pos), 'target', None if target is None else np.round(target, 1), 'push', push, 'seen', bool(seen), 'M', round(float(M[cell(pos)]), 2), 'T', round(float(T[cell(pos)]), 2), 'tried', tried[cell(pos)].astype(int), 'link', link[cell(pos)].astype(int), 'frontier', int((~tried).any(2).sum()))
@@ -229,7 +271,7 @@ def main():
         out[bug] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), returns=float(np.mean([q['returns'] for q in r])),
                         rooms=float(np.mean([q['rooms'] for q in r])), bumps=float(np.mean([q['bumps'] for q in r])), per_world=f.tolist(), returns_per_world=[q['returns'] for q in r], n=NW)
         q = out[bug]; print(f"{bug:15s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  return meals {q['returns']:5.1f}  rooms {q['rooms']:4.1f}  bumps {q['bumps']:6.0f}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, shut=SHUT, patches=NP, loops=LOOPS, G=G, L=L, door=DOOR, fm=FM, ft=FT, cur=CUR, worlds=NW), results=out), open(f'{HERE}/results/mazemem' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, shut=SHUT, pr=PR, patches=NP, loops=LOOPS, G=G, L=L, door=DOOR, fm=FM, ft=FT, cur=CUR, worlds=NW), results=out), open(f'{HERE}/results/mazemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':
