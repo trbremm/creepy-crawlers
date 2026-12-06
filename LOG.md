@@ -6122,3 +6122,9 @@ References on the same streams: latch 0.660, fixed fade 0.439, mixture observer 
 - M3. Neighbours do nothing: `act_solo` within 1 point of `act` on every lesson. Random bits give a cell no reason to listen. If so, this school only tests a latch in each neuron, and the next lesson must make cells need each other (fewer memory numbers than bits to hold, or damage to some cells).
 - M4. Wipe: 50 ± 3% in 6 of 6 (by construction; a check on the code).
 - M5. The 12 × 12 sheet scores the same as 6 × 6 (one rule everywhere).
+
+## 2026-12-06 ~18:00 UTC: topology test (owner picked it): sheet follow-ups + lesions of the reach-feel-grab arm (branch `claude/topology-test`)
+- Predictions first: `cog_smallworld/PREDICTIONS_topology.md`. Write-up: `cog_smallworld/RESULTS.md` parts 3 and 4. Cloud CPU.
+- **Sheet** (`cog_smallworld/smallworld.py`, new lobes NEARS1 and R40; same recipe, seeds 0-2): 9-exam mean NEARS1 (moved read-out + the same 2 random long links as S1) 0.131 / 0.122 / 0.108, mean 0.120 (NEAR alone 0.141, F2 0.120, V6 0.118); R40 (ordered sheet, 40 settles) 0.192 / 0.201 / 0.231, mean 0.208 (20 settles: 0.191), with a long early stall in every seed. Long links help beyond input -> read-out distance (they don't shorten NEAR's paths); more settles do not help. P-T1, P-T3 held; P-T2 failed.
+- **Arm** (`walk/tentablate.py`, `walk/tentdialprobe.py`, `ABL` env added to `walk/tentglue.py`, default off): see LOG_tentacle.md, same date.
+- Next: retrain-without-part ablations for the arm (costly); a dial fed only by size; a learned fold for the arm's long links.
