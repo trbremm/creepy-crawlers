@@ -5253,3 +5253,27 @@ Best (13%) minus each, paired: MOVE 75: +27.3 ± 3.6 (0.5%), +7.3 ± 2.0 (8%), +
 
 - **Done:** `docs/critters/index.html` copied from `walk/web/index.html` (298,058 bytes, the reviewer's version 1796532615-ba52). The script parses under node; my stub stops at the same runtime line as for the earlier versions, so this is a syntax check only, not a browser check.
 - `REVIEW.md`, `walk/web/page.html` and `walk/web/index.html` committed as the reviewer left them.
+
+## 2026-12-06 05:58 — Refill sweep (60 worlds per cell, 1 rule seed): the best forgetting follows the refill time, weakly; at slow refill every map is worse than no memory
+
+**Run:** `REGROW=<10|25|60> NORM=1 FAR=1 FORGET=<f> ONLY=map_fast_1`, MOVE 150 → `walk/results/placemem_regrow_g<REGROW>_f<f>.json`, logs `results/logs/placemem_regrow_g<REGROW>.log`. (The 13% and 18% cells ran after `placemem.py` gained the `returns` counter; worlds are unchanged, the 25 s / 13% cell repeats 77.0.)
+
+Food per day; hold time = seconds one lesson steers the bug:
+
+| forgetting (hold time) | refill 10 s | 25 s | 60 s |
+|---|---|---|---|
+| 4% (113 s) | 128.0 ± 5.1 | 66.1 ± 2.0 | 30.1 ± 0.8 |
+| 8% (55 s) | 143.3 ± 4.2 | 73.2 ± 1.4 | **34.5 ± 0.6** |
+| 13% (33 s) | 157.2 ± 2.9 | 77.0 ± 1.1 | 30.4 ± 0.6 |
+| 18% (23 s) | **163.7 ± 2.5** | **78.2 ± 0.9** | 33.5 ± 0.7 |
+| none / oracle | 64.3 / 247.9 | 53.4 / 199.8 | **39.4** / 111.1 |
+
+Best minus each (paired): refill 10: +35.7 ± 5.7 (4%), +20.4 ± 4.5 (8%), +6.4 ± 3.6 (13%); refill 25: +12.1 ± 2.1, +5.0 ± 1.7, +1.2 ± 1.4; refill 60 (best 8%): +4.4 ± 0.9 (4%), +4.1 ± 0.9 (13%), +1.0 ± 0.8 (18%).
+
+- H1 (best forgetting falls as the refill slows): holds in the letter (18%, 18%, 8%) but weakly: at 10 s, 18% over 13% is +6.4 ± 3.6 (under 2 SEM); at 25 s they tie; at 60 s the curve is not smooth (8% and 18% tie, 13% and 4% are worse).
+- H2 (4% or 8% best at refill 60): held (8%).
+- H3 not triggered: 13% is not best everywhere, so the optimum is not only the rule's own tuning. The confound remains for the exact values.
+- Reviewer's predictions: refill 10: 18% ≥ 13%, held. Refill 25: 13%, tied with 18%. Refill 60: 8% best held; "4% second" failed (worst); "18% near no memory" – it is 6 below no memory, like all of them.
+- **New and clear: at refill 60 s every memory bug eats less than the bug with no memory** (30.1–34.5 against 39.4, each beyond 5 SEM). Staying near the last meal is harmful when the food there will not be back for a minute. With refill 10 s the same memory multiplies food by 2.5 (163.7 against 64.3).
+- This supports the reviewer's reading: what this "map" does is hold the bug at the last meal. It is a good habit exactly when food returns quickly. The ars control (running) tests it directly.
+- Return meals at refill 60: 5.5 (13%) and 8.0 (18%) per day; the no-memory value for that world is not measured yet (the none run predates the counter).
