@@ -5850,3 +5850,25 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - Done after checking that each was contained in the published `main` (`85082ab`). Their last commits, should any need to be recreated (`git branch <name> <commit>`): `arena` `4b27267`, `combine/project-milli-vibe` `c67fbfe`, `tentacle` `aadcb16`. Local branch `tentacle` deleted too. GitHub now has `main` only; the project site is served from `main` as before.
 - The three merge entries above were stamped 10:18–10:20 while I worked; the clock read 10:17:41 before the first and 10:20:23 after the last, so the stamps are within a minute.
 - Still uncommitted on purpose: the reviewer's `docs/style/STYLE.md` section about the three removed drawings.
+
+## 2026-12-06 10:32 — Owner: "the layers should leak into each other like the hour glass concept" → `KIND=flow` in the wiring school
+
+**Intermediate look at the wiring school** (owner asked; `KIND=one`, step 1000 of 1500, 8 × 8, surprise, seeds 1 / 2 / 3): calm 0.241 / 0.197 / 0.278; volatile 0.621 / 0.714 / 0.613; mixed 0.430 / 0.447 / 0.442. References (smoke values): hand latch 0.163 / 1.213 / 0.666; one fixed fading speed 0.299 / 0.579 / 0.450; ideal 0.141 / 0.541 / 0.313. So far the one-speed rule has learned to forget (far better than the latch where doors change) but is no better than one fixed fading speed. Not converged; a snapshot only.
+
+**Owner's idea, on seeing that:** fixed fading suggests the chambers should leak into each other, as in the hourglass. (This is the flowing multi-chamber hourglass noted on 2026-12-05 and dropped at 03:25 today because chambers did not pay on single-rate smell streams. Mixed-rate doors are the right place to bring it back.)
+
+**Built (`walk/wireschool.py`, `KIND=flow`, 145 numbers):** four chambers per link in a chain.
+- Evidence is written into the top chamber only (a small net sees all four chambers and what happened, and writes one number).
+- Each chamber leaks into its neighbour, both ways, towards the emptier one, at a learned rate (started at 20%, 5%, 1.2% per step from top to bottom); a learned share of what leaves arrives, so deeper chambers can be "bigger" and slower.
+- Only the bottom chamber leaks away (started at 0.2% per step).
+- The belief is read from all four.
+What it could give that separate chambers cannot: a door seen once fills only the top and fades fast; a door confirmed again and again fills the deep chambers and is trusted for long. Trust that depends on a link's own history.
+`one` and `multi` are unchanged by the edit (checked: `multi` still starts; `one` was already loaded by the running processes).
+
+**Run:** `KIND=flow SEED=1,2,3` beside the running `one` → `multi` jobs.
+
+**Predictions (the N-predictions of 09:38 stand for one and multi):**
+- H1. flow beats one in mixed-regime surprise by ≥ 3% in ≥ 2 of 3 seeds.
+- H2. Leaking beats separate chambers: flow has lower mixed-regime surprise than multi in ≥ 2 of 3 seeds.
+- H3. Repetition builds trust (probe on one link after training: crossed once, against crossed 5 times 10 steps apart; then no evidence; count steps until the belief falls below 75%): for flow the 5-times memory lasts ≥ 1.5 × the once memory in ≥ 2 of 3 seeds; for one it lasts ≤ 1.3 × in ≥ 2 of 3.
+- H4. Nothing lost in the calm regime: flow within 0.03 surprise of one there.

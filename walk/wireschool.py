@@ -8,6 +8,9 @@ A read-out (shared) turns the state into a belief "I am open". Borrowed from the
 trained live on streams, memory fading between lessons at a learned speed.
   KIND=one    S = 2, one learned forgetting speed
   KIND=multi  S = 4, each number its own forgetting speed (started spread from 0.1% to 30% per step): chambers
+  KIND=flow   S = 4 as an hourglass (owner, 2026-12-06: "the layers should leak into each other like the hour glass concept"): evidence is
+              written into the top chamber only; each chamber leaks into its neighbour (both ways, towards the emptier one) at a learned
+              rate, a learned share of what leaves arrives (deeper chambers can be 'bigger', so slower); only the bottom chamber leaks away.
 Regimes: calm (q = 0.0005 per step), volatile (q = 0.01), mixed (each link its own q: never, 0.002 or 0.02, a third each). Training mixes all.
 Score, at every step, over links that have had evidence at least once: 'surprise' (cross-entropy of the belief against the truth, lower =
 better calibrated) and 'right' (belief on the right side of 50%). Because doors flip both ways equally, the best GUESS is always the last
@@ -41,12 +44,20 @@ def sym(L0, L2):
 
 class Rule(nn.Module):
     def __init__(s, kind):
-        super().__init__(); s.S = 2 if kind == 'one' else 4; s.net = nn.Sequential(nn.Linear(s.S + 5, 12), nn.Tanh(), nn.Linear(12, s.S)); s.read = nn.Linear(s.S, 1)
-        fr = torch.tensor([0.02] if kind == 'one' else [0.001, 0.007, 0.05, 0.3]); s.decay = nn.Parameter(torch.log(fr / (1 - fr)))
+        super().__init__(); s.kind = kind; s.S = 2 if kind == 'one' else 4; s.net = nn.Sequential(nn.Linear(s.S + 5, 12), nn.Tanh(), nn.Linear(12, 1 if kind == 'flow' else s.S)); s.read = nn.Linear(s.S, 1)
+        lg = lambda v: torch.log(torch.tensor(v) / (1 - torch.tensor(v)))
+        if kind == 'flow':                                                                         # hourglass: evidence enters the top chamber only; chambers leak into each other; the bottom one leaks away
+            s.g = nn.Parameter(lg([0.2, 0.05, 0.012])); s.a = nn.Parameter(lg([0.5, 0.5, 0.5])); s.decay = nn.Parameter(lg([0.002]))
+        else: s.decay = nn.Parameter(lg([0.02] if kind == 'one' else [0.001, 0.007, 0.05, 0.3]))
 
-    def forget(s): return torch.sigmoid(s.decay)                                                   # share lost per step
+    def forget(s):                                                                                 # share lost per step (flow: 3 flow rates between chambers, 3 shares that arrive, the bottom leak)
+        return torch.cat([torch.sigmoid(s.g), torch.sigmoid(s.a), torch.sigmoid(s.decay)]) if s.kind == 'flow' else torch.sigmoid(s.decay)
 
     def step(s, W, ev):
+        if s.kind == 'flow':
+            x = list(W.unbind(-1)); x[0] = x[0] + s.net(torch.cat([W, F.one_hot(ev, 5).float()], -1))[..., 0]; g, a = torch.sigmoid(s.g), torch.sigmoid(s.a)
+            for i in range(1, 4): flux = g[i - 1] * (x[i - 1] - x[i]); x[i - 1] = x[i - 1] - flux; x[i] = x[i] + a[i - 1] * flux      # sand runs towards the emptier neighbour, both ways
+            x[3] = (1 - torch.sigmoid(s.decay)[0]) * x[3]; return torch.stack(x, -1)
         keep = 1 - s.forget(); keep = keep.expand(s.S) if keep.numel() == 1 else keep
         return keep * W + s.net(torch.cat([W, F.one_hot(ev, 5).float()], -1))
 
