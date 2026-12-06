@@ -6240,3 +6240,23 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 - V3. `jitter` repairs less than `two`: the layout changes every batch, so the rule cannot rely on any fixed pattern of nearness.
 - V4. None reaches the labelled-sides result (97% in its best run).
 - V5. Hold, resist, overwrite stay ≥ 99% at gap 20 in 9 of 9.
+
+## 2026-12-06 20:30 UTC — Extrapolation as looping (owner: "1 and 2 and consider the topology. I think extrapolation is something that can loop indefinitely towards its ends"); predictions before running
+
+**How I read the owner's idea.** Extrapolation works when the extra size can be met by repeating one learned local step more times: the same rule looped in depth (settles) and tiled along space, "towards the ends" of the input, however far they are. So it should hold for any dimension that can be turned into repetitions, and fail for a dimension that cannot (a bigger number on one neuron).
+
+**New `extrap/loopx.py`** (cloud CPU, 1 thread per run). 1-D volume as `arith/add.py` (12 neurons per column, 3-wide links, band in depth, gated leaky tanh, neuron noise 0.1 in training, two settle counts scored for the looped models). REVIEW.md has no open items for this topic.
+- Models: `plain` = shared along the row, a separate rule per settle (stack of L = training settle count; 16,003 / 21,331 numbers); `tied` = one rule looped (907 numbers); `coarse` = tied plus a pyramid of half-size copies of the row (pool by 2, as many levels as the row needs), the same rule at every level, levels linked up and down (1,195 numbers). The pyramid is the "coarse layer that rescales inputs", and in topology terms it adds hubs and long links (a level-s link spans 2^s cells), with the number of levels growing with the input: looping in scale.
+- Tasks: `add` binary addition, trained on 1–8 bits, tested on 8–256 bits (random numbers, and carry chains that run through every bit); `mvplace` a dot moves by v cells, v given as a bar of |v| cells behind the dot (place code); `mvrate` the same with v given as a number v/4 on the dot (rate code). Training |v| ≤ 4 on a 16-cell row; tested |v| = 1–24 on rows of 3|v|+8.
+- Tests: looped models at T = 1, 2, 4, 8 (16) × row width; plain at its own depth L, and with its stack repeated ("cyc", never trained that way). Eigen dial probe: the recurrent kernel scaled by 0.8, 0.9, 1.1, 1.25 at test.
+- Runs: 3 models × 3 tasks × seeds 1–3, 3,000 steps → `extrap/results/loopx_<task>_<model>_<seed>.json`.
+
+**Predictions (written before any full run):**
+- X1. Addition, tied: ≥ 1 of 3 seeds reaches ≥ 90% whole numbers at 128 bits (T = 4W), random and chains. (Earlier recipe: 1 of 5.)
+- X2. Addition, plain: chains fail beyond 16 bits in 3 of 3 (a carry needs one settle per bit, it has 18). Random numbers may still pass at 128 bits, because their longest carry run is only ~7 bits; I expect that in ≥ 2 of 3 seeds that learn 8 bits. Repeating the stack (cyc) does not help (< 10% at 64 bits, 3 of 3).
+- X3. Addition, coarse: learns 8 bits at least as well as tied, but extrapolates worse (fewer seeds at ≥ 90% at 128 bits): the same rule must work at more levels than it ever met. Low confidence.
+- X4. Moving dot, place code, tied: ≥ 90% at |v| = 16 (4× training) in ≥ 2 of 3. Coarse: same or better.
+- X5. Moving dot, rate code: < 30% at |v| = 16 in 3 of 3 for every model; this is the "stronger gravity" case, a magnitude that is not a repetition.
+- X6. Moving dot, plain: < 30% at |v| = 12 in 3 of 3, either code.
+- X7. Settling: in every looped run that extrapolates, accuracy at 8W settles is within 5 points of 4W (it comes to rest), unlike the ordered sheet in the topology test, where 40 settles were worse than 20.
+- X8. Eigen dial: in the runs that extrapolate, scaling the kernel by 0.9 or 1.1 costs > 30 points at 64 bits / |v| = 12 (the loop is tuned to the edge), but costs < 10 points at the trained size.
