@@ -36,10 +36,11 @@ class Memory:
     """The frozen learning rule, one output. kind: a saved rule file name, 'hand', 'none' or 'oracle'."""
     def __init__(self, kind):
         self.kind = kind; self.w = np.zeros(J.shape[0])
-        if kind not in ('hand', 'none', 'oracle'):
+        if kind not in ('hand', 'hand13', 'none', 'oracle'):
             st = torch.load(f'{HERE}/runs/{kind}.pt', map_location='cpu')['state']; g = lambda k: st[k].numpy().astype(float)
             self.W1, self.b1, self.W2, self.b2, self.gain, self.keep = g('net.0.weight'), g('net.0.bias'), g('net.2.weight')[0], float(g('net.2.bias')[0]), float(g('gain')), 1 - 1 / (1 + np.exp(-float(g('decay'))))
         else: self.gain = 1.0
+        if kind == 'hand13': self.keep, self.ls = 0.869, 41.33 / 20      # control (REVIEW 2026-12-06 05:35): the hand rule with the fast rule's forgetting (13.1% per encounter) and its one-lesson size
 
     def value(self, k): return float(self.w @ k) * self.gain
 
@@ -48,6 +49,7 @@ class Memory:
 
     def learn(self, k, d):
         if self.kind == 'hand': self.w = self.w + k * d; return
+        if self.kind == 'hand13': self.w = self.keep * self.w + k * d * self.ls; return
         v = self.value(k); f = np.stack([k, self.w, np.full_like(k, d), np.full_like(k, v), d * k], 1)
         self.w = self.keep * self.w + np.tanh(f @ self.W1.T + self.b1) @ self.W2 + self.b2
 

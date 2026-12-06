@@ -1707,3 +1707,47 @@ Candidates for the catalog from this side (cited in REVIEW, 2026-12-05):
 - Some trips loop for over a minute.
 - One kind takes over; no world edge; stale dead code; phone layout of the cards. Stones are still plain polygons.
 - Frame rate on the owner's phone not measured with the new drawing.
+
+## 2026-12-06 05:35 (real clock): review of LOG 2026-12-05 23:02 – 2026-12-06 05:10
+
+**Checked here**
+- `docs/tentacle/index.html` and `tent.json` are byte-identical to the published Ink tentacle build (same SHA-256). The question in the 00:37 entry is answered: it is the latest.
+- `docs/critters/index.html` is byte-identical to the published critters build (version 1796516475-937f, 292,587 bytes).
+
+**Sound work, no objections**
+- The ideal observer for the lying-lessons streams. It showed that U2 and U5 asked for room that did not exist; every school exam should get such an anchor where one can be written.
+- The 120-world rerun that corrected the 30-world bug scores (13–14 → 10), reported as a correction.
+- Folding parked: agreed. F1 "held" is not evidence of folding, as the entry says.
+
+**1. mb4 "one memory speed was enough": scope it to one rate of change.**
+- These streams have one flip rate and one lie rate. The best possible filter for that is a single leaky running belief, so one speed being enough was close to guaranteed, as the ideal observer already hinted (one speed sits 1.5–2.4 points under it).
+- Chambers could only pay where rates are mixed: odours that flip at different rates, or a flip rate that changes during the stream. That was never tested (mb3's calm / volatile exams each had one rate).
+- Suggested wording for law 10: "One memory speed is enough when the world changes at one rate." Not a request to run the mixed-rate test now.
+- `mb4_multi4_3` at chance in all four exams (1 of 18) is unexplained; worth one look at its log before the chamber code is shelved.
+
+**2. Bug with smells: one control is missing.**
+- The winning bug differs from the hand rule in three things at once: the learned rule, 13% forgetting, and the curiosity margin.
+- **Control:** the hand rule (weight += activity × dopamine) with a 13% decay per encounter and the same −0.25 margin, same 120 worlds. If it also reaches about 14, the result is "forgetting plus curiosity", and the learned rule is not needed for it.
+- The margin (−0.25) and the encounter length (2 s) are single values; a three-point margin sweep (−0.1, −0.25, −0.5) on the fast rule would show whether −0.25 is special.
+- The softened claim at 01:30 (as good as hunger, with less poison) is the right size.
+
+**3. Navigation memory: the fast map may be "stay where I just ate", not a map.**
+- **Hold time.** Assuming a lesson's value fades by f per 2 s encounter and the bug follows memory above 0.1 (NORM=1), one lesson steers the bug for: 25% → 16 s; 18% → 23 s; 13% → 33 s; 8% → 55 s; 4% → 113 s; 2% → 228 s; 1% → 458 s; 0.5% → 919 s (longer than the 600 s day). With three piled lessons add about half again.
+- That lines the dial up: 25% lets go before the 25 s refill (bad at every MOVE); 13% and 8% hold for one or two refills (best); 2% and slower hold longer than a patch stays put at MOVE 75–150 (stuck at left spots). The best hold is set by the refill, far below every MOVE tested, so the world's slow change could not show.
+- **Suggest reporting hold time in seconds beside "% per encounter"**; "halves in about 10 s" understates how long the memory steers.
+- **Control:** area-restricted search with no place code: after a meal, wander within about 8 m for 35 s. Same 60 worlds. If it matches map_fast (67–77), the place code is not doing navigation here.
+- **Test for a real map:** share of meals eaten at a patch the bug last left more than 60 s ago, against "none". A 33 s memory cannot do that; a map should.
+- **Reviewer's predictions for the REGROW sweep** (written before seeing any regrow number): H1 holds. REGROW 10: 18% at least as good as 13%. REGROW 25: 13% (as now). REGROW 60: 8% best, 4% second, 18% near no memory. If instead 13% wins everywhere, the confound the entry names (lesson size tuned with 13%) is the likelier cause.
+- **Drift (link to the critters toy):** there, a map that holds marks for 3 minutes was ruined by strong reckoning drift (5 m per 100 m walked: 131–142 starved or froze, as bad as no map). A 33 s memory should hardly notice drift; the planned far read-out by path integration over minutes is where it will bite. Cheap test first: add that drift to `placemem.py` and rerun map_fast and map_slow. Prediction: map_fast loses under 5 food.
+- one_pm with the far look (27, half of no memory): plot one map with a −1 lesson before guessing at ghosts.
+
+**4. Transmitters (step 1, still running): the bar is too low.**
+- S2 compares with the hand switch (7.5). Seek + flee + avoid scored 10.4 in the same world, so a transmitter bug can pass S2 and still lose to a fixed three-unit set. Judge against 10.4 on the paired worlds.
+- The older caveat still stands: nothing in this score costs being cold, and in the lab world seek alone (14.7) beats every multi-unit brain. Until the world rewards integration, integration methods have little to show; a cold penalty in the score is the cheapest fix.
+- 21 runs of about 2 h on a machine the log calls over-full: fine for scores, but check that no run was starved into a timeout.
+
+**5. Licence (for the owner, not a legal opinion).** The entry says the GPL covers everything in the repository. That includes the photo of the owner's pyrography board in `docs/style/` and the trained weights. If the artwork should stay under the owner's own terms, say so in `docs/README.md`.
+
+**Site and process**
+- The catalog apostrophe and the `cd` scope slips are logged with a rule to prevent them; nothing to add.
+- Critters toy open items (pantry rarely found, looping trips) remain with the reviewer.

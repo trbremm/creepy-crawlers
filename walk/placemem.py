@@ -36,6 +36,7 @@ DAY, REGROW, MOVE, SIGHT, ENC, NP, PR, NI_ = float(E('DAY', '600')), float(E('RE
 _g = np.random.default_rng(4242); _a = _g.uniform(0, 2 * np.pi, 20); _k = (2 * np.pi / _g.uniform(15, 60, 20))[:, None] * np.stack([np.cos(_a), np.sin(_a)], 1); _ph = _g.uniform(0, 2 * np.pi, 20)
 
 
+HOLD, ARSR, DRIFT = float(E('HOLD', '35')), float(E('ARSR', '8')), float(E('DRIFT', '0'))   # ars: stay within ARSR m of the last meal for HOLD s; DRIFT: reckoning error in m per 100 m walked
 FA = (0.0, 0.785, -0.785, 1.571, -1.571, 2.356, -2.356, 3.1416)
 
 
@@ -68,16 +69,18 @@ def run(brain, seed, bug, rs=1):
     slow = Bm.Memory({'map_slow': f'mb3_one_{rs}', 'two': f'mb3_one_{rs}', 'one_pm': f'mb3_one_{rs}', 'map_fast': f'mb_rule_rev_{rs}', 'map_hand': 'hand'}.get(bug, 'hand'))
     if E('FORGET') and hasattr(slow, 'keep'): slow.keep = 1 - float(E('FORGET'))                 # FORGET: override the rule's forgetting per encounter (a dial)
     us, uf = unit(slow.kind), unit(f'mb_rule_rev_{rs}'); sval = lambda k: slow.value(k) / us
-    fast = Bm.Memory(f'mb_rule_rev_{rs}'); mem = bug not in ('none', 'oracle'); left = []                                                    # left: spots a patch has moved away from
+    fast = Bm.Memory(f'mb_rule_rev_{rs}'); mem = bug not in ('none', 'oracle', 'ars'); left = []                                                    # left: spots a patch has moved away from
     value = (lambda k: sval(k) - fast.value(k) / uf) if bug == 'two' else sval
+    pmeal, tmeal, off, rd = np.zeros(2), -1e9, np.zeros(2), np.random.default_rng(int(seed) + 5)      # last meal (for 'ars'); off: error of the bug's reckoned position (DRIFT)
+    lastnear, gap, wasnear, returns = np.full(NP, -1.0), np.zeros(NP), np.zeros(NP, bool), 0          # for 'returns': meals at a patch the bug had been away from (> 10 m) for over 60 s
     steps = int(DAY / DT); eaten = np.zeros(4, int); stale = 0; nd = 0; nfol = 0; ndec = 0; ate = False; nmove = MOVE; follow = 0
     for t in range(steps):
         now = t * DT
         if now >= nmove:
-            p = int(rng.integers(NP)); left.append(cen[p].copy()); cen[p] = centre(rng, [cen[q] for q in range(NP) if q != p] + left[-1:]); food[p] = [in_patch(rng, cen[p]) for _ in range(NI_)]; back[p] = now; nmove += MOVE
+            p = int(rng.integers(NP)); left.append(cen[p].copy()); cen[p] = centre(rng, [cen[q] for q in range(NP) if q != p] + left[-1:]); food[p] = [in_patch(rng, cen[p]) for _ in range(NI_)]; back[p] = now; nmove += MOVE; lastnear[p] = -1.0; gap[p] = 0.0; wasnear[p] = False
         there = back <= now; d = np.where(there, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); seen = d.min() < SIGHT; out = np.hypot(*pos) > RW
         if t % int(ENC / DT) == 0 and mem:
-            k0 = place(pos); slow.tick(); fast.tick()
+            k0 = place(pos + off); slow.tick(); fast.tick()
             if not seen and not ate and sval(k0) > 0.3:                                    # disappointment: the map says food, none is seen
                 nd += 1
                 if bug == 'two': fast.learn(k0, 1.0)
@@ -89,36 +92,44 @@ def run(brain, seed, bug, rs=1):
         elif bug == 'oracle':
             has = there.any(1); dc = np.hypot(cen[:, 0] - pos[0], cen[:, 1] - pos[1]); p = int(np.where(has, dc, np.inf).argmin()) if has.any() else int(dc.argmin())
             x[0:3] = S.look(pos, th, cen[p]); u = b.act(thb, x)[0]
+        elif bug == 'ars' and now - tmeal < HOLD and np.hypot(*(pos - pmeal)) > ARSR: x[0:3] = S.look(pos, th, pmeal); u = b.act(thb, x)[0]   # area-restricted search: stay near the last meal
         else:
             if t % 50 == 0:
                 ur = float(rng.uniform(-0.6, 0.6)); follow = 0
                 ndec += 1
                 if mem:
                     if E('FAR'):                                                                 # far look: imagine places in 8 directions x 4 distances; a far place counts less (x exp(-dist / 30))
-                        v = [(value(place(pos + r * np.array([np.cos(th + a), np.sin(th + a)]))) * np.exp(-r / 30), a) for a in FA for r in (5.0, 10.0, 20.0, 35.0)]; vb, ab = max(v)
+                        v = [(value(place(pos + off + r * np.array([np.cos(th + a), np.sin(th + a)]))) * np.exp(-r / 30), a) for a in FA for r in (5.0, 10.0, 20.0, 35.0)]; vb, ab = max(v)
                         if vb > 0.1: ur = 0.0 if abs(ab) < 0.3 else 0.6 * np.sign(ab); follow = 1; nfol += 1
                     else:
-                        v = [value(place(pos + 5.0 * np.array([np.cos(th + a), np.sin(th + a)]))) for a in (0.87, 0.0, -0.87)]
+                        v = [value(place(pos + off + 5.0 * np.array([np.cos(th + a), np.sin(th + a)]))) for a in (0.87, 0.0, -0.87)]
                         if max(v) > 0.1: ur = (0.6, 0.0, -0.6)[int(np.argmax(v))]; follow = 1; nfol += 1
             u = ur
         c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; pos = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
+        if DRIFT: off = off + rd.normal(0, DRIFT * np.sqrt(np.interp(ac, CMD, SPD) * DT / 100), 2)
+        nearnow = np.hypot(cen[:, 0] - pos[0], cen[:, 1] - pos[1]) < 10
+        for p in np.where(nearnow)[0]:
+            if not wasnear[p]: gap[p] = now - lastnear[p] if lastnear[p] >= 0 else 0.0
+            lastnear[p] = now
+        wasnear = nearnow
         d = np.where(there, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); j = np.unravel_index(int(d.argmin()), d.shape)
         if d[j] < 1.5:
             eaten[min(3, int(4 * now / DAY))] += 1; ate = True; back[j] = now + REGROW; p = j[0]; food[j] = in_patch(rng, cen[p])
-            if mem: slow.learn(place(pos), 1.0)
+            if mem: slow.learn(place(pos + off), 1.0)
+            pmeal, tmeal = pos.copy(), now; returns += gap[p] > 60
         if left and min(np.hypot(*(pos - q)) for q in left) < 8 and np.hypot(cen[:, 0] - pos[0], cen[:, 1] - pos[1]).min() > 13: stale += 1
-    return dict(food=int(eaten.sum()), quarters=eaten.tolist(), stale=stale / steps, disappointed=nd, followed=nfol / max(ndec, 1))
+    return dict(food=int(eaten.sum()), quarters=eaten.tolist(), stale=stale / steps, returns=int(returns), disappointed=nd, followed=nfol / max(ndec, 1))
 
 
 def main():
     NW = int(E('NW', '60')); brain = C.load(1)['seek']; seeds = range(700_000, 700_000 + NW); t0 = time.time(); out = {}
-    conds = [('none', 'none', 1), ('oracle', 'oracle', 1), ('map_hand', 'map_hand', 1)] + [(f'{b}_{s}', b, s) for b in ('map_slow', 'map_fast', 'two', 'one_pm') for s in (1, 2, 3)]
+    conds = [('none', 'none', 1), ('oracle', 'oracle', 1), ('map_hand', 'map_hand', 1), ('ars', 'ars', 1)] + [(f'{b}_{s}', b, s) for b in ('map_slow', 'map_fast', 'two', 'one_pm') for s in (1, 2, 3)]
     if E('ONLY'): conds = [c for c in conds if c[0] in E('ONLY').split(',')]
     for name, bug, rs in conds:
         r = [run(brain, s, bug, rs) for s in seeds]; f = np.array([q['food'] for q in r])
-        out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), disappointed=float(np.mean([q['disappointed'] for q in r])), followed=float(np.mean([q['followed'] for q in r])), per_world=f.tolist(), n=NW)
-        q = out[name]; print(f"{name:12s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  at left spots {q['stale']:5.1%}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM')), far=bool(E('FAR')), forget=E('FORGET')), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
+        out[name] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), stale=float(np.mean([q['stale'] for q in r])), returns=float(np.mean([q['returns'] for q in r])), disappointed=float(np.mean([q['disappointed'] for q in r])), followed=float(np.mean([q['followed'] for q in r])), per_world=f.tolist(), n=NW)
+        q = out[name]; print(f"{name:12s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  at left spots {q['stale']:5.1%}  return meals {q['returns']:4.1f}  {time.time() - t0:5.0f}s", flush=True)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, sight=SIGHT, enc=ENC, patches=NP, items=NI_, worlds=NW, norm=bool(E('NORM')), far=bool(E('FAR')), forget=E('FORGET'), hold=HOLD, arsr=ARSR, drift=DRIFT), results=out), open(f'{HERE}/results/placemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

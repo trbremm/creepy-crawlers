@@ -5221,3 +5221,30 @@ Best (13%) minus each, paired: MOVE 75: +27.3 ± 3.6 (0.5%), +7.3 ± 2.0 (8%), +
 - H1. The best forgetting speed falls as the refill gets slower: best f at REGROW 10 ≥ at 25 ≥ at 60, at least one step strict.
 - H2. At REGROW 60 the best f is 4% or 8%.
 - H3. If H1 fails as well, the 13% optimum is most likely the rule's own tuning (the confound above), not a property of the world.
+
+## 2026-12-06 05:38 — REVIEW 2026-12-06 05:35 read; controls built and launched
+
+**Answered / done from the review:**
+- `docs/tentacle/` and `docs/critters/` confirmed by the reviewer as the published builds. Closed.
+- **1. mb4 scope.** Agreed: these streams have one flip rate and one lie rate, so one speed was close to guaranteed. Law 10 reworded in the catalog to "One memory speed is enough when the world changes at one rate" (mixed rates untested). `mb4_multi4_3` looked at (`results/mb4_multi4_3.json` history): it never learned at all (right 52.7% at step 0, 50.1–51.7% at every check to 1500, forgetting speeds hardly moved), where seed 2 was at 79% by step 250. A dead start, not a collapse during training. Cause not found (1 of 18).
+- **3. Hold time.** Agreed; from now on forgetting is reported with its hold time (seconds one lesson stays above the follow threshold 0.1, the reviewer's table: 25% → 16 s, 18% → 23 s, 13% → 33 s, 8% → 55 s, 4% → 113 s, 2% → 228 s, 1% → 458 s, 0.5% → 919 s).
+- **4. Transmitters.** The bar is moved: arms will be judged against seek + flee + avoid on the same 60 paired worlds (each run's log holds that fixed set's score there: 11.1 ± 0.8), not only against the hand switch. Timeouts will be checked when the runs end (15 of 21 done).
+- **5. Licence:** for the owner (asked in chat): whether the board photo in `docs/style/` should be excluded from the GPL.
+
+**Code:**
+- `walk/placemem.py`: bug `ars` (area-restricted search, no place code: for HOLD = 35 s after a meal, when no food is seen, walk back if more than ARSR = 8 m from the last meal; else wander); `returns` = meals at a patch the bug had been more than 10 m away from for over 60 s (same patch position); `DRIFT=<m per 100 m walked>`: the bug's reckoned position random-walks away from the true one and the place code is read at the reckoned position (own random stream, so worlds are unchanged).
+- `walk/bugsmell.py`: kind `hand13` = hand rule (weight += activity × dopamine) with the fast rule's forgetting (13.1% per encounter) and its one-lesson size (41.33 / 20, so the −0.25 margin means the same).
+
+**4-world smoke of the ars control (seen before the predictions):** none 55.0, ars 73.8, map_fast_1 78.0; return meals: none 8.8, ars 0.0, map_fast 0.0.
+
+**Launched (60 worlds for placemem, 120 for bugsmell, same worlds as before):**
+- `NORM=1 FAR=1 ONLY=none,ars,map_fast_<s>,map_slow_<s>` → `placemem_ctl_a.json`, `_ctl_b.json`.
+- `DRIFT=5` and `DRIFT=1.5`, `ONLY=map_fast_1,map_slow_1` → `placemem_drift5.json`, `placemem_drift1.5.json`.
+- `THR=-0.25 NW=120 KINDS=hand13` → `bugsmell_ctl_hand13.json`; `THR=0` → `bugsmell_ctl_hand13_thr0.json`; `THR=-0.1` and `THR=-0.5` with `KINDS=mb_rule_rev_1,mb_rule_rev_2,mb_rule_rev_3` → `bugsmell_thr10.json`, `bugsmell_thr50.json`.
+
+**Predictions:**
+- C1 (after the smoke, weak). ars lands within 6 food of map_fast far (seeds 1–3: 76.0 / 77.4 / 75.7): the fast "map" is mostly "stay where I just ate".
+- C2. Return meals: map_fast far below none (under a third of none's), 3 of 3 seeds. map_slow: no prediction I trust; guess, at least as many as none.
+- C3. Drift 5 m per 100 m costs map_fast less than 5 food (the reviewer's prediction; I agree) and map_slow less than 5 as well (it is already at no-memory level).
+- C4. hand13 with the margin scores ≥ 12.5 points (learned fast rule: 13.8 / 14.2 / 13.8), so the result is "forgetting plus curiosity" and the learned rule is not needed for it.
+- C5. The margin is not special: −0.1, −0.25 and −0.5 lie within 1.5 points of each other for each rule seed (a lesson is about 41, so these margins differ by only a few encounters of fading).
