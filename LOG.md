@@ -6657,3 +6657,29 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - E2. Share kept over the whole hidden path at 16: ≤ 0.5 everywhere. The crossings mix in values from far along the path.
 - E3. No extrapolation: ≤ 0.1 kept beyond 26 units along the path at 64 and 128.
 - E4. Moiré vs same pitch: within 0.05 (mean of 3).
+
+## 2026-12-07 00:45 — Modular (end-around carry) addition: the loop is what makes it learnable; the bent torus learns it but does not extrapolate (18 runs)
+
+**Run.** `GEO=<cyl_loop|cyl_open|torus> D=1 AXIS=<0|1> SEED=<1|2|3> python modadd.py` (`ribbon/run_modadd.sh`), 4,000 steps, 3–10 minutes each (machine shared). Results `ribbon/results/modadd_*.json`.
+
+Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
+
+| volume | 8 bits (trained) | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| looping cylinder, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 |
+| looping cylinder, distance only | 1 / 1 / 1 | .98 / .98 / 1 | .96 / .94 / 1 | .83 / .98 / .99 | .76 / .93 / .98 |
+| bent torus, distance + axis | 1 / 1 / 1 | 1 / .86 / .31 | .46 / .05 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| bent torus, distance only | 1 / 1 / 1 | .97 / .05 / .44 | .89 / 0 / 0 | .82 / 0 / 0 | .58 / 0 / 0 |
+| open cylinder, distance + axis | .34 / .38 / .38 | .34 / .41 / .36 | .38 / .39 / .37 | .32 / .41 / .34 | .34 / .38 / .42 |
+| open cylinder, distance only | .44 / .37 / .42 | .41 / .40 / .42 | .43 / .45 / .43 | .41 / .44 / .34 | .52 / .46 / .41 |
+
+- Open cylinder: about 40% exact at every length, bits 87–99% right. The errors sit in a few bits, so it never learns the wrap at all; the length does not matter. It fails as often on pairs that need no wrap (31–55% exact at 8 bits) as on those that do (27–43%), because without the wrap it cannot tell which case it is in.
+- Loop and torus: 100% at 8 bits in 12 of 12, including the pairs that need the wrap.
+- Answers resting: exact at S and S+20 agree on ≥ 80% of pairs everywhere, ≥ 99% on the looping cylinder.
+
+**Against the predictions:**
+- M1 (loop and torus learn 8 bits in ≥ 2 of 3; ≥ 90% at 128 with the axis term): **held for the looping cylinder** (3 of 3 at 100%). **Failed for the torus**: it learns 8 bits but falls to 0 by 32–64 bits in 5 of 6 runs.
+- M2 (open cylinder worse on wrap pairs by ≥ 20 points at 8 bits): **held, more strongly**. The open cylinder does not learn the task at all (34–44% against 100%, 6 runs each side).
+- M3 (torus within 5 points of the loop at 8 bits, worse at 128): **held**. At 128 the torus is far worse: 0 in 5 of 6 runs against 76–100%.
+
+**Reading.** This is the first task in this line where the loop matters, and it matters completely: with the carry wrapping round, a volume with no ends learns it from 8 bits and runs it unchanged on 128; the same cloud with open ends never learns it (3 seeds each, both arms). The bent torus shows the other side: its rule is tied to the bend it trained on. A 16-slice ring is strongly curved, and lengthening the ring straightens it, which changes every distance and breaks the rule. A looping volume extrapolates when lengthening it leaves each point's surroundings unchanged.
