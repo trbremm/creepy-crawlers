@@ -6559,3 +6559,29 @@ The one selective cluster is a single layer (replicate 0, layer 7: oscillators +
 - Owner: "I am optimistic", then: "I don't mind imposing because ultimately I want to be able to design smart systems out of volume operations".
 - This changes how results are judged from here on. Not "did structure appear unaided" (my framing since 23:33), but "is the volume something one can operate on": does placing, moving, clustering, cutting, pasting or overlaying neurons change what the volume does in a way that can be predicted and used. Imposed structure (sheets, a repeated motif) is acceptable as long as it is named.
 - For the clustering-pass runs now training: the pass is an operation. The question to ask of it is what it does (does grouping like with like sharpen roles, make groups that can be cut or moved as units), and whether that beats a random move of the same size.
+
+## 2026-12-07 00:51 — Clustering passes that move neurons: better than no passes and than random moves; positions learned by gradient are best of all (12 runs)
+
+**Run.** `python clusterpass.py <none|cluster|random|posgrad> <1|2|3>`, 2,500 steps, soup boards. Lines in `ca/results/clusterpass_runs.jsonl`; positions before and after every pass in `ca/results/clusterpass_<arm>_<seed>.json`.
+
+Final % wrong on active soup cells (seeds 1 / 2 / 3; same starting positions and weights per seed in every arm):
+
+| arm | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| no passes (positions as scattered) | 10.2 | 8.5 | 17.9 |
+| clustering passes (4) | 7.7 | 0.18 | 14.0 |
+| random moves of the same size (4) | 18.1 | 9.0 | 13.0 |
+| positions learned by gradient, no passes | 0.00 | 0.00 | 0.06 |
+
+Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0→22.2, 10.2→14.4, 7.2→12.5; seed 2: 13.5→28.9, 7.2→5.9, 1.9→2.6, 0.6→1.2; seed 3: 21.4→20.3, 18.0→17.6, 15.5→15.5, 14.2→14.6. Random moves: seed 1: +3.9, +11.3, +8.1, +13.1; seed 2: +8.9, +8.2, +17.5, +12.0; seed 3: +2.0, +3.1, +0.3, +0.9.
+
+- K1 (scattered fixed positions learn Life roughly, 5–20%): held.
+- K2 (a pass costs ≥ 2 points at once in ≥ 8 of 12 passes): **failed for clustering passes, 5 of 12** (3 of the 12 even lower the error at once). Random moves cost ≥ 2 points in 9 of 12.
+- K3 (clustering passes end no better than random moves): **failed; they end better** by 10.4 and 8.9 points in seeds 1 and 2 and 1.0 worse in seed 3. Against no passes they are better in 3 of 3 (by 2.5, 8.3, 3.9).
+- K4 (positions by gradient is the best arm): held, by a wide margin: exact Life in 3 of 3, reached within 500–1,000 steps.
+
+**Reading.**
+- **Moving like towards like does work that a shake of the same size does not** (2 of 3 seeds clearly, 3 of 3 against no passes). A clustering pass is a gentler move than a random one (costs less at once) and leaves the tissue able to learn further. The owner's operation is a real operation.
+- **Position is a very strong thing to learn.** With positions learned by gradient the same 16-neuron motif learns Life exactly and fast. In this kind of volume, where a neuron sits is worth more than its other numbers.
+- **Control still missing:** a pass also pulls neurons closer together (cluster spread 0.08 against 0.26–0.36 without passes), which strengthens links whatever the grouping. To separate "like with like" from "closer together", a pass that contracts random groups of the same sizes is needed. 3 seeds; seed 3 is poor in every arm but the gradient one.
+- Not yet in the viewer (positions over time are saved for it).
