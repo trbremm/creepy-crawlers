@@ -6381,6 +6381,117 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 - **Checked:** the page's script run in node on the real recorded data with a stand-in canvas: all 4 volumes, every colour choice, first / middle / last step, dragging and play, no errors; every neuron drawn. **Not checked: how it looks.** The browser extension was not connected, so I have not seen the picture.
 - From now on a recording for this viewer goes with every new volume experiment.
 
+## 2026-12-06 22:52 — Life with distance-only links: as good as the wired volume (27 runs)
+
+**Run.** `python prox.py <conv|iso|axes> <life|shift> <1|2|3> <0|100>`, 4,000 steps, 5–13 minutes each (8 at a time). All lines in `ca/results/prox_runs.jsonl`. Test: 512 boards of 16 × 16 (share of boards with every cell right), 64 boards of 64 × 64, and for Life a 200-step roll-out from soup (share of 64 boards with no wrong cell in 200 steps).
+
+**Life, fresh boards every step** (seeds 1 / 2 / 3):
+
+| links in the board plane | weights | cell error % | 16 × 16 boards right | 64 × 64 boards right | 200 steps without a mistake |
+|---|---|---|---|---|---|
+| per position (as before) | 216 | 0.00 / 0.07 / 0.04 | 99.0 / 84.0 / 91.2 | 90.6 / 31.2 / 39.1 | 70 / 2 / 6 |
+| distance only | 84 | 0.00 / 0.00 / 0.29 | 99.8 / 99.0 / 57.4 | 98.4 / 85.9 / 4.7 | 91 / 92 / 0 |
+| distance + axes | 172 | 0.58 / 0.00 / 1.64 | 30.1 / 99.6 / 14.1 | 1.6 / 98.4 / 0.0 | 0 / 100 / 0 |
+
+**Life from 100 boards** (16 × 16 boards right): per position 97.9 / 99.0 / 47.3; distance only 100.0 / 96.7 / 60.5; distance + axes 30.3 / 99.2 / 17.6.
+
+**Shift (copy the western neighbour), fresh boards** (cell error %; 16 × 16 boards right): per position 0.01 / 0.00 / 0.00 (98.6 / 99.8 / 100); distance only 25.3 / 25.2 / 25.3 (0 / 0 / 0); distance + axes 0.02 / 0.00 / 0.01 (95.5 / 99.0 / 98.8).
+
+- C1 (distance-only Life exact in ≥ 2 of 3): held in substance, not to the letter: 2 of 3 runs get 99.8% and 99.0% of boards wholly right (not every board), and those two are the best Life runs of this batch on big boards and in the roll-out. One of 3 is poor (seed 3).
+- C2 (from 100 boards, distance only at least as good as per position): held (100 / 96.7 / 60.5 against 97.9 / 99.0 / 47.3; no real difference).
+- C3 (shift: distance only cannot; the other two can): held. Distance only sits at 25.3% error in 3 of 3 (I predicted ≥ 30%; 25% is what "no idea which side" gives). Per position and distance + axes both learn it, 3 of 3 each (≤ 0.02% cell error).
+- C4 (on Life, axes no better than distance only): held; it is worse in 2 of 3 seeds.
+
+**Reading.**
+- **Life never needed the labelled wiring.** With links that depend on distance alone the volume learns Life as well as before, with 84 weights instead of 216, and runs on a 64 × 64 world. Finding 1 of the handoff (one shared local rule) survives on the owner's terms, for this rule.
+- **Direction needs something more than distance, and the axes supply it.** Copy-west is impossible with distance only and learned with the axis parts (signs fixed here; with random signs it could not be, since nothing would say which way is west).
+- **Oddities.** Seed 3 is poor on Life in all three arms and seed 1 in the axes arm, with fresh boards and with 100 boards alike (same starting weights per seed, so these are not independent). The axes arm being worse on Life than distance only is unexplained (more weights, harder search?). 3 seeds per cell; the Life rows differ more between seeds than between arms.
+- Still wired in this check: the links between depth layers (each pair of neighbouring layers has its own weights).
+
+## 2026-12-06 22:53 — Pattern approximation, topology checks: nearest neighbours and wide reach change nothing (6 runs)
+
+**Run.** `NN=1 ARM=near SEED=<s> TAG=_nn4 python patmem.py` and `SIG=1.5 RMAX=3.5 ARM=near SEED=<s> TAG=_wide python patmem.py`, 3 seeds each, 3,000 steps (about 33 minutes each on a crowded machine). Results `results/patmem_near_<s>_nn4.json`, `_wide.json`.
+
+| arm | kept at gap 20 | gap 80 | gap 320 (coarse / middle / fine) | gap 320, hearing off |
+|---|---|---|---|---|
+| nearest 4, seed 1 | 0.97 | 0.90 | 0.62 (0.70 0.72 0.69) | 0.02 |
+| nearest 4, seed 2 | 0.97 | 0.91 | 0.62 (0.70 0.70 0.70) | 0.42 |
+| nearest 4, seed 3 | 0.97 | 0.87 | 0.45 (0.66 0.63 0.59) | −0.16 |
+| wide reach, seed 1 | 0.97 | 0.90 | 0.61 (0.76 0.74 0.71) | 0.11 |
+| wide reach, seed 2 | 0.97 | 0.90 | 0.54 (0.70 0.70 0.71) | 0.25 |
+| wide reach, seed 3 | 0.95 | 0.84 | 0.49 (0.69 0.68 0.65) | 0.27 |
+
+For comparison at gap 320 (22:16): hears nobody 0.53 / 0.51 / 0.64; nearness (4 near + 4 faint diagonal) 0.63 / 0.62 / 0.66.
+
+- N1 (nearest 4 like the nearness arm, within 0.04 on the mean, no scale preference): failed on the mean (0.56 against 0.64, pulled down by seed 3); no scale preference in 2 of 3 (seed 3: coarse − fine 0.07).
+- N2 (wide reach prefers the coarse wave, ≥ 0.05 in ≥ 2 of 3): **failed** (0.05, −0.01, 0.04).
+- N3 (wide reach keeps more at gap 320): **failed** (mean 0.55 against 0.64; no better than neurons that hear nobody, 0.56).
+
+**Reading.**
+- Across 5 ways of hearing (nobody, nearness, nearness + axes, nearest 4, wide reach; 3 seeds each) the memory fades the same way: about 0.97 → 0.9 → 0.5–0.65, all three scales together. Differences between arms are no larger than between seeds. So this is not the topology, as far as these two checks go.
+- Rules that hear come to depend on hearing (switch it off and the memory collapses, to 0.02 in one run), yet they end no better than rules that hear nobody. Neighbours are woven into the mechanism without adding anything.
+- A faint coarse-over-fine tilt (0.04–0.07) shows in 3 of 6 of these runs. Not enough to claim.
+- **Why the predicted picture is absent (my reading):** every neuron is shown its own value and has room to hold it (4 numbers for 1), and every scale counts equally in the score. Nothing makes the tissue give up detail to save shape. An approximation in the owner's sense needs a tissue with less room than the pattern has detail: fewer neurons than points shown, or neurons that are shown only some points.
+
+## 2026-12-06 23:00 — Owner: fewer neurons than points; depth by distance. Fewer-neurons school built; predictions
+
+- Owner, on (a) rebuilding the Life volume with depth wired by distance and repeating the clustering, and (b) a tissue with fewer neurons than the pattern has points: "Yes, and also yes for fewer neurons. Otherwise we are just approximating normal networks". (A message about "the loop" having thinner parts was withdrawn by the owner: "Ignore that".)
+- **New file `walk/patfew.py`.** The pattern lives on 96 points (12 × 8; waves of length 8, 4, 2.3). The tissue has M neurons over the same area: M=24 (one neuron per 2 × 2 points) or M=96 (reference). All links follow from positions: a neuron sees one nearness-weighted sum of the points around it; neurons hear each other by nearness; a point's value at recall is the nearness-weighted average of what the neurons around it say. Arm `axes`: a neuron also sees two sums along the volume's axes (the local slope) and also says a slope per axis, which each point applies to its own offset from the neuron; axis signs random per batch. Arm `blur`: nearness only. One rule, 4 numbers of activity per neuron. Lessons and scores as `patmem.py`, plus gap 0.
+- Smoke (300 steps, 1 seed, not a result): 24 neurons keep coarse 0.81, middle 0.23, fine 0.01 at gap 20, both arms.
+- **Run:** `ARM=<blur|axes> M=24`, and `ARM=axes M=96`, 3 seeds each, 3,000 steps.
+
+**Predictions:**
+- F1. 24 neurons give an approximation ordered by scale at gap 20: coarse ≥ 0.8, fine ≤ 0.1, in 6 of 6. (One neuron per 2 points cannot carry a wave of length 2.3.)
+- F2. The slopes matter for the middle wave (length 4 = two neurons): `axes` keeps ≥ 0.2 more of it than `blur`, in ≥ 2 of 3 seeds, and more of the whole pattern (≥ +0.08 kept).
+- F3. With time the coarse wave lasts longest: at gap 320 coarse − middle ≥ 0.1 in ≥ 4 of 6 runs with 24 neurons.
+- F4. 96 neurons with axes keep ≥ 0.9 at gap 20 (like `patmem`), all scales alike.
+- F5. Hearing matters more with 24 neurons than it did with 96: switching it off costs ≥ 0.1 kept at gap 20 in ≥ 4 of 6.
+
+## 2026-12-06 23:08 — Life volume with every link decided by position (depth too): built; predictions
+
+- **New file `ca/proxdepth.py`.** The layered volume of `spatial.py` (16 × 16 board × 16 layers, each neuron linked to the 26 around it and itself, 5 settles) with no weight on any link. A link's strength = how strongly the sending neuron speaks × how much the receiving neuron listens at that distance (0, 1, 1.41, 1.73). Left / right / up / down / above / below are not told apart. What is learned belongs to neurons: per depth layer one speaking strength, four listening strengths, a bias, an input weight, a read-out weight (8 numbers per layer, 129 in all; `spatial.py` has 481). The board plane still shares one rule; layers differ, as before.
+- Smoke (600 of 2,500 steps, soup, 1 seed, not a result): 13.0% wrong on active cells, rule table forming (alive with 2 or 3 neighbours → 0.98, 0.92; dead with 3 → 0.32).
+- **Queued:** parents still / osc / ship / mixed / soup, seeds 10 r + 0..4 for r = 0, 1, 2 (as `sparith.py`), 2,500 steps; then `python proxdepth.py analyse`: parent scores, per-layer ablation profiles, k-means (k = 4) clusters along depth and their contiguity against random order, deleting each cluster of the mixed volume, and how alike neighbouring layers are; the same analysis on the wired parents `runs/sp_*.pt` side by side. Selective = target family rises ≥ 2 points and ≥ 2 × the largest other rise.
+
+**Predictions (low confidence; this volume has a quarter of the numbers):**
+- P1. The soup parent learns Life less exactly than the wired one (which reached 0.00%): ≤ 5% wrong on active cells in ≥ 2 of 3, not exact.
+- P2. Clusters along depth are more contiguous than in the wired volume: fewer runs than random order with p < 0.05 in ≥ 2 of 3 (wired: 8, 7, 10 runs against about 12 for random).
+- P3. Neighbouring layers do more similar things than distant ones (profile gap adjacent < other) in 3 of 3; in the wired volumes in fewer.
+- P4. At least one selective cluster in at least 1 of 3 mixed volumes (wired: 0 of 12).
+
+## 2026-12-06 23:15 — Fewer neurons than points: an approximation ordered by scale (9 runs)
+
+**Run.** `ARM=<blur|axes> M=24 SEED=<s> python patfew.py` and `ARM=axes M=96`, 3 seeds each, 3,000 steps, 10–15 minutes each. Results `results/patfew_<arm>_m<M>_<seed>.json`.
+
+Share of the 96-point pattern kept (coarse / middle / fine wave kept):
+
+| run | gap 20 | gap 80 | gap 320 | gap 20, hearing off |
+|---|---|---|---|---|
+| 24 neurons, nearness, seed 1 | 0.50 (0.96 0.52 0.02) | 0.46 (0.90 0.51 0.02) | 0.25 (0.70 0.43 0.01) | 0.04 |
+| seed 2 | 0.50 (0.96 0.53 0.02) | 0.46 (0.83 0.51 0.01) | 0.24 (0.50 0.37 0.01) | 0.08 |
+| seed 3 | 0.50 (0.95 0.53 0.02) | 0.47 (0.84 0.51 0.02) | 0.30 (0.57 0.41 0.01) | 0.21 |
+| 24 neurons, nearness + axes, seed 1 | 0.53 (0.96 0.62 0.03) | 0.48 (0.87 0.59 0.03) | 0.27 (0.59 0.47 0.02) | 0.36 |
+| seed 2 | 0.53 (0.96 0.61 0.03) | 0.49 (0.86 0.58 0.03) | 0.31 (0.57 0.47 0.01) | 0.39 |
+| seed 3 | 0.56 (0.97 0.68 0.03) | 0.50 (0.86 0.62 0.03) | 0.30 (0.58 0.48 0.03) | 0.45 |
+| 96 neurons, nearness + axes, seed 1 | 0.92 (0.96 0.96 0.84) | 0.83 (0.86 0.88 0.79) | 0.47 (0.52 0.60 0.67) | 0.28 |
+| seed 2 | 0.93 (0.97 1.00 0.81) | 0.84 (0.85 0.89 0.76) | 0.47 (0.48 0.57 0.63) | 0.29 |
+| seed 3 | 0.93 (0.98 1.00 0.81) | 0.84 (0.90 0.94 0.73) | 0.52 (0.64 0.70 0.57) | −0.58 |
+
+Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons, 0.92–0.93 with 96).
+
+- F1 (24 neurons: coarse ≥ 0.8, fine ≤ 0.1 at gap 20): held, 6 of 6 (coarse 0.95–0.97, fine 0.02–0.03).
+- F2 (axes keep ≥ 0.2 more of the middle wave and ≥ 0.08 more of the whole): **failed in size.** The axes help in 3 of 3 seeds, but by +0.08 to +0.15 on the middle wave and +0.03 to +0.06 overall.
+- F3 (at gap 320 coarse − middle ≥ 0.1 in ≥ 4 of 6): held, 6 of 6 (0.10–0.27). But see below: the coarse wave is the one that loses most.
+- F4 (96 neurons ≥ 0.9 at gap 20, scales alike): half held: 0.92–0.93, but the fine wave is lower (0.81–0.84) because a neuron sees a nearness sum of several points, not its own point.
+- F5 (with 24 neurons, hearing off costs ≥ 0.1 at gap 20 in ≥ 4 of 6): held, 6 of 6 (costs 0.11–0.46).
+
+**Reading.**
+- **With fewer neurons than points the tissue keeps an approximation ordered by scale**: nearly all of the coarse wave, half to two thirds of the middle one (wavelength = two neurons), none of the fine one. Very consistent across seeds (kept 0.50, 0.50, 0.50 for nearness).
+- The axes (seeing and saying a slope) add a little, all of it on the middle wave.
+- **Over time the coarse wave fades fastest in absolute terms** (0.96 → 0.50–0.70 at gap 320; middle 0.52–0.68 → 0.37–0.48). I expected shape to be the most durable part. Not explained. With 96 neurons it is the same: at gap 320 the fine wave is the best kept (0.57–0.67 against coarse 0.48–0.64).
+- Hearing is used heavily by the small tissue (switching it off after training costs up to 0.46).
+- Not yet recorded for the viewer (the page draws one value per neuron; here the answer lives on the points). To do.
+
 ## 2026-12-06 22:58 — Looping point-cloud ribbon: how I read the owner's volume; extrapolation test built; predictions
 
 - Why the last extrapolation test was stopped (owner, 22:44): "the volumes were never built like I envisioned. They are not point clouds trained by their proximity with patterns emerging from clustering." New ask: "an extrapolation experiment that lays neurons along a cylinder that loops at the end of the axis, kinda like an infinite ribbon"; "But with volume"; "They are not wired, their weights are from distance to nearest neighbors". Earlier (20:08): "I think extrapolation is something that can loop indefinitely towards its ends".
