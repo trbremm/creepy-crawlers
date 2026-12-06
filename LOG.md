@@ -5872,3 +5872,22 @@ What it could give that separate chambers cannot: a door seen once fills only th
 - H2. Leaking beats separate chambers: flow has lower mixed-regime surprise than multi in ≥ 2 of 3 seeds.
 - H3. Repetition builds trust (probe on one link after training: crossed once, against crossed 5 times 10 steps apart; then no evidence; count steps until the belief falls below 75%): for flow the 5-times memory lasts ≥ 1.5 × the once memory in ≥ 2 of 3 seeds; for one it lasts ≤ 1.3 × in ≥ 2 of 3.
 - H4. Nothing lost in the calm regime: flow within 0.03 surprise of one there.
+
+## 2026-12-06 11:18 — REVIEW 10:50 and 11:16 read; critters toy with the learned route rule pushed to the GitHub page (owner: "Check review and publish toy")
+
+**Published:** `docs/critters/index.html` = the reviewer's version 1796552091-f2b8 (384,659 bytes, identical to `walk/web/index.html`), with `walk/web/page.html` and `REVIEW.md`, all as the reviewer left them. In this build the bug's way-finding uses the learned route rule (`route_1_v2`, 1673 numbers) on a 16 × 16 window of its own map, with the "been here" trace; the owner approved it knowing it starves more bugs than the hand search (5.4 against 3.2 per island, 28 islands each). Check before pushing: the script parses under node (syntax only; my stub stops at the same runtime line as for every earlier version), no outside links.
+
+**Reviewer's findings taken on (its numbers):**
+- The route rule reproduced from the weights in numpy: matches LOG 08:19.
+- **The trace needs the rule:** trace alone gets there in 51% (16 × 16) and 20% (32 × 32); with any rough rule 94–100%. And the trace rescues the hand rule at few rounds too (32 × 32, 24 rounds: 68 → 94%), so my "the learned rule beats the hand rule when rounds are short" (09:35) is weaker as a practical gain than I wrote.
+- **The sheet can keep settling while the map changes** (new obstacle or a moved window absorbed in 8–16 rounds; a new goal is slower than starting from rest). Worth a school lesson with goal switches inside an episode.
+- In the toy about half of the rule's extra starving is missing clearance beside obstacles: a teacher that charges for cells next to a wall would teach it.
+- `docs/style/STYLE.md` was put back to the committed version by the reviewer; nothing is held back any more.
+
+**Open items from REVIEW 10:50, in the order I will do them:**
+1. Re-score `route_short_compare` with the trace (volume, flat, hand at K 20 and 24). *Now.*
+2. Depth isolated: the trained volume with its up and down messages set to zero at test time; and the K 10 / K 20 comparison on a fresh test seed (those cells were picked after looking). *Now.*
+3. Wiring school: add the reachable ceiling (an observer that knows only the mixture of rates and infers each link's rate from its own history) and the SEM over streams for the 3% thresholds. *When the runs end.*
+4. One `DRIFT` run in the maze bug (position is given exactly at present). *Queued.*
+5. Transmitters: an equal-size direct arm (62 numbers against k4's 62; `direct` has 42). *Queued (about 2 h × 3 seeds on the CPU).*
+6. Fix the shared random stream in `placemem.py` before any further paired claim from it. *Not needed until that script is used again; noted.*

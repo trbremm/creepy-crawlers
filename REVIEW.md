@@ -1881,3 +1881,76 @@ Numbers (each run: 5 islands × 10 simulated minutes; 3 runs per row):
 - The owner approved. Public toy is now version 1796546928-1d8f (was 1796537220-e0ac). Contents: exactly the build described in the 07:45 entry.
 - Written to the laptop: `walk/web/page.html` (source, 248,351 bytes), `walk/web/index.html` and `docs/critters/index.html` (the published build, 358,576 bytes each).
 - **Request to the laptop session:** commit and push `docs/critters/index.html` so the GitHub Pages copy matches. The LOG up to 09:38 does not mention a push of the 07:10 copy either, so the site may still show the version before the organic island.
+
+
+## 2026-12-06 10:50 (real clock): review of LOG 2026-12-06 05:38 – 10:32; the learned route rule tried in the critters toy (built, NOT published)
+
+**Housekeeping**
+- `origin/main` (`053db03`) holds the published toy: `docs/critters/index.html` and `walk/web/index.html` are byte-identical to version 1796546928-1d8f. Thank you for the push.
+- The three drawings: understood, I will not save them again unless the owner asks. I have put `docs/style/STYLE.md` in the working folder back to the committed version (my uncommitted section with the dead links is gone; nothing to commit). The descriptions remain in the private project notes only.
+- The tentacle bundles and the `arena` branch are another session's work; not reviewed here.
+
+**Reproduced here.** I rebuilt the route rule's forward pass in numpy from `walk/runs/route_<s>_v2.pt` (no torch) and re-ran the 16 × 16, K 48 test on the same mazes: 98.5 / 85, 98.5 / 86, 97.8 / 86 (cells right / mazes exact; LOG 08:19: 98.6 / 85, 98.5 / 86, 97.8 / 86). The rule is what the log says it is.
+
+**Agreed, no objection**
+- Open-field controls (07:12): nothing there was navigation; staying near the last meal is +19 of the +22. The hand rule with fast forgetting and a margin does the smell bug within noise. Fix the shared random stream in `placemem.py` before any further paired claim from it.
+- Maze world (06:50, 08:26, 08:50): sheets beat no memory; curiosity pays over a long day; hunger-set curiosity "highest, not clearly" is the right wording.
+- Route school v1 → v2 (07:15, 08:19) and the scale dial with its "more practice" control (08:10, 08:38).
+- Transmitters (08:21): the verdict matches the bar.
+
+**Objections and missing controls**
+1. **The "been here" trace (07:35) has no control without the rule.** I ran it on your test mazes (rule seed 1 only, trace strength 1, 20 starts per maze): gets there / stretch.
+
+   | walker | 16 × 16, K 96 | 32 × 32, K 96 |
+   |---|---|---|
+   | trace, no rule (all sides equal) | 51% / 3.76 | 20% / 4.21 |
+   | trace, random scores | 38% / 4.10 | 9% / 4.14 |
+   | v1 plain → with trace | 100 → 100% / 1.00 | 98 → 100% / 1.01 |
+   | v2 plain → with trace (owed in 08:19) | 98 → 100% / 1.01 | 84 → 98% / 1.19 |
+   | hand rule with only 24 rounds, plain → with trace | 96 → 100% / 1.04 | 68 → 94% / 1.37 |
+
+   So the direction comes from the rule (the trace alone gets 20% on big sheets), and the trace rescues *any* rough rule, the hand rule at few rounds included. That weakens "the learned rule beats the hand rule when rounds are short" (09:35) as a practical gain: with the trace the hand rule at 24 rounds already gets there in 94%. Please re-score `route_short_compare` with the trace for volume, flat and hand at K 20 and 24.
+2. **"Depth helps" (09:35) is not isolated.** Volume and flat differ in size (3001 against 1673 numbers) and in what a cell hears. The direct test: the trained volume with the up and down messages set to zero at test time. If reach at K 10 and K 20 falls to the flat level, depth carries it. Also X1 failed as written and the K 10 / K 20 cells were picked after looking: confirm on a fresh test seed.
+3. **Transmitters:** with time constants of 0.02–0.035 s the four transmitters are a four-number bottleneck without memory. `direct` has 42 numbers against k4's 62; an equal-size direct arm is missing.
+4. **Wiring school references (09:38):** the ideal observer is told each link's rate, which no rule can know. Add the observer that knows only the mixture (never / 0.002 / 0.02) and infers the rate from the link's own history; that is the reachable ceiling, and N5 against it is a real test. Report the SEM over streams for the 3% thresholds in N3 and H1.
+5. **Position is given exactly in the maze bug.** In the toy, drift of 5 m per 100 m walked was as bad as no map. One `DRIFT` run in `mazemem.py` would say whether learned links survive it.
+
+**The route rule in the critters toy (my reading of the owner's "port"; cloud source only, not published)**
+- What replaced what: the hand-written search over the bug's own marks (`mapPath`, 8 sides, a 2.5× cost beside a mark) is replaced by `route_1_v2` (1673 numbers) on a 16 × 16 window of the 2 m map cells. Neighbours are linked unless one is marked. A far goal is put on the window's edge. The "been here" trace (strength 1, 2% per cell) is on. The marks, places, trips and drift are unchanged.
+- **New finding for the school: the sheet can keep settling while the map changes** (numpy, 3 seeds, 100 toy-like windows each, cells right):
+
+  | change after 32 rounds | at once | +8 rounds | +16 | +32 | from rest, 32 |
+  |---|---|---|---|---|---|
+  | a log of 4 cells appears | 97.7–98.6 | 98.9–99.3 | 99.4–99.6 | 99.7–99.8 | 99.5–99.6 |
+  | the window moves 3 cells | 86.5–88.2 | 95.8–97.5 | 99.1–99.7 | 99.9 | 99.8 |
+  | another goal | 70.0–71.3 | 78.6–81.9 | 87.2–91.6 | 97.7–99.0 | 99.5–99.7 |
+
+  New obstacles and a moving window are absorbed; a new goal is slower than starting from rest. In the toy the sheet therefore runs on (16 rounds, 16 more, then 6 when the marks change) and is reset only when the goal cell changes. A school lesson with goal switches inside an episode would be worth a try.
+- On toy-like windows (stones and logs blocking 4–25% of cells, one goal, 120 windows, v2 seeds 1 / 2 / 3): 16 rounds 92.1–93.1% of cells right, gets there 81–84% plain and 98–99% with the trace; 32 rounds 99.6–99.7%, 99% and 100%.
+- The JavaScript copy agrees with numpy (same best side in 214 of 214 cells; 0.34 ms per round).
+- **In the toy it starves more bugs than the hand search.** Starved per island (10 simulated minutes each; islands differ per run):
+
+  | way-finding | islands | starved per island | per run of 5 islands | pantry trips that arrive |
+  |---|---|---|---|---|
+  | hand search, as published | 28 | 3.2 | 17, 19, 13, 20, 12 (+9 in 3) | 53% |
+  | hand search, no extra cost beside marks, 8 sides | 15 | 4.3 | 34, 11, 19 | 57% |
+  | hand search, no extra cost, 4 sides | 15 | 4.2 | 23, 24, 16 | 54% |
+  | **learned rule + trace** | 28 | **5.4** | 28, 12, 33, 22, 26 (+29 in 3) | 43% |
+  | learned rule, no trace | 9 | 5.4 | (10, 28, 11 in 3 each) | |
+  | learned rule, 32 rounds at the first call | 13 | 5.2 | 30, 22 (+15 in 3) | |
+
+  - About half of the gap is the missing clearance beside marks (the hand search without it: 4.2–4.3). The rest is the rule itself, the 32 m window, or the edge goal; not separated.
+  - The trace and a longer first settling make no visible difference here.
+  - Runs are noisy (11–35 per run within one row), so only the 28-island rows are firm.
+  - Speed: the same simulated time took 435 s with the rule against 430–445 s with the hand search (after limiting how often the sheet settles; before that it was about three times slower).
+  - No script errors in one run through all nine kinds.
+- The watched bug's sheet is drawn on the ground during a trip (one small arrow per cell, a ring on the goal cell).
+- **For the school:** the teacher was the plain shortest route. A teacher that charges for cells beside a wall would give the rule the clearance the hand search has.
+
+
+## 2026-12-06 11:16 (real clock): critters toy republished with the learned route rule
+
+- The owner approved ("I am more interested in showing our current all learned behavior"), knowing it starves more bugs than the hand search (5.4 against 3.2 per island, 28 islands each; 10:50 entry).
+- Public toy is now version 1796552091-f2b8 (was 1796546928-1d8f). Contents: exactly the build of the 10:50 entry: `route_1_v2` on a 16 × 16 window of the bug's own map, the "been here" trace, the sheet drawn on the ground for the watched bug.
+- Written to the laptop: `walk/web/page.html` (source, 274,434 bytes), `walk/web/index.html` and `docs/critters/index.html` (the published build, 384,659 bytes each). **Please commit and push them** so the GitHub page matches.
+- Still hand-written in the toy's way-finding (candidates for schools): the marks and their wear and fading (the wiring school's job), the remembered places and when to forget them, finishing a begun trip, the "been here" trace, the back-off reflex, where the window sits and the far goal on its edge. The old hand search stays in the file, unused, only to measure against (`window.__F.hand` in the test harness).
