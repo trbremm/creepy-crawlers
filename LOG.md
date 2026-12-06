@@ -6554,7 +6554,7 @@ The one selective cluster is a single layer (replicate 0, layer 7: oscillators +
 - Order: 3, then 4, then 5; each against its wired original with 3 seeds; stop and report at the first that fails.
 - **Prediction for 3:** counter accuracy ≥ 97% in ≥ 2 of 3 (counting needs no direction; Life was exact); with the frozen counter the HighLife read-out gets born-with-6 right (board error clearly below the untrained-volume control) in ≥ 2 of 3.
 
-## 2026-12-07 00:33 — Owner: imposing is fine; the aim is designing systems out of volume operations
+## 2026-12-07 00:46 — Owner: imposing is fine; the aim is designing systems out of volume operations
 
 - Owner: "I am optimistic", then: "I don't mind imposing because ultimately I want to be able to design smart systems out of volume operations".
 - This changes how results are judged from here on. Not "did structure appear unaided" (my framing since 23:33), but "is the volume something one can operate on": does placing, moving, clustering, cutting, pasting or overlaying neurons change what the volume does in a way that can be predicted and used. Imposed structure (sheets, a repeated motif) is acceptable as long as it is named.
