@@ -6324,3 +6324,10 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 - C2. From 100 boards, distance-only does at least as well as the original (fewer weights, the rule's own symmetry built in).
 - C3. Shift: distance-only cannot do it (cell error ≥ 0.3); `conv` and `axes` learn it exactly, 3 of 3 each.
 - C4. On Life, `axes` is no better than `iso`.
+
+## 2026-12-06 22:12 — Owner: the clustering work assumed the volume was not wired
+
+- Owner: "Remember all my clustering attempts? I did them because I thought it was not wired".
+- What the cluster experiments ran on (`ca/spatial.py`, checked): 16 layers; each layer has its own freely learned weights to 27 labelled positions (9 in its own layer, 9 in the layer below, 9 above). Links reach only adjacent layers, but no weight depends on distance, and nothing ties neighbouring layers to each other.
+- So the negative results on separable tools (0 of 12 selective clusters in joint training, LOG 2026-11-30 / 12-01; 0 of 27 family directions; partial contiguity) were measured on a wired volume. They do not test the owner's premise that structure follows from proximity. Whether proximity-only links would give clusters is untested; this is a re-reading, not a result.
+- This should have been flagged by me when the volumes were built. Standing rule from now on (saved): say in plain words how a neuron's links are decided, and name any labelled wiring.
