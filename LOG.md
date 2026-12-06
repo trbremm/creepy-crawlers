@@ -2594,3 +2594,91 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   2. Shape up 5 points or more: held in 2 of 3 seeds (+6, +7; the third +4). It was mostly long objects, as predicted.
   3. Force held. Where (93% or more) failed slightly (91–92%).
   4. Held: unfelt segments still about 21 points lower on shape.
+
+## 2026-12-05 — Touch then grab (owner: "Let's do 5 then", the coordinator's suggestion 5)
+- **Question:** does the touch school's guess (where, side, shape, size) let the redesigned-muscle arm grab what it feels?
+- **World** (`walk/tentfeel.py`): the touch school's double press, unchanged (segments 1–5, round / square / long, 3–15 cm), on the arm with the redesigned muscles (set point 2.4, strength 3.0).
+  - The arm stays still while it feels (1.8 s). Then the hand keeps the object pressed 1 mm into the arm for 1 s while the arm acts.
+  - Then the hand lets go: 2 s free. **Held** means the object's centre ends less than 10 cm below where it was let go. Mass 0.1 kg.
+  - **Suckers are off.** With them on, one sucker on the touched segment holds 0.1 kg, and the plain contact sense already says which segment. So the arm must hold the object by its shape.
+- **The touch school's weights were not in the bundle**, so I retrained it here: same data seeds, `PRESS=2`, shared brain, 3 seeds, 30 epochs.
+  - Its own test: shape 73 / 75 / 76%, segment 91 / 92 / 91%, side 98%, size off by 2.45 / 2.44 / 2.38 cm. This matches the earlier runs.
+  - On this task's 300 test touches: segment 90–92%, side 98–99%, shape 68–70%, size off by 2.7–2.8 cm.
+- **Touch bank:** 2,000 touches for training and 300 for testing (new draws, seeds 77,000+), with each school seed's guesses (`runs/feel_bank.npz`, `runs/feel_guess_<s>.npz`).
+- **Exact local rule first** (no learning). Every joint below the touched segment curls towards the touched side to the joint limit (1.2 rad). Joints above it stay straight. Each muscle pair is co-contracted, with gravity compensation (the design phase's GCOMP).
+  - Settings were searched on 120 training touches told the true touch (`results/feel/feel_design.json`):
+    - without gravity compensation: 0% held in every setting;
+    - curling only 2–3 joints: 66% or less;
+    - starting below the object's lowest point instead of right below the touched segment: worse;
+    - straight arm: 0%;
+    - the chosen rule (68% held) curled the wrong way: 2%.
+  - A lean of the touched joint away from or towards the object, sized for small objects, did not help (ad hoc check on 150 touches, 33–75% against 77%).
+- **Rule results, 300 test touches** (`results/feel/feel_rule.json`):
+
+  | Rule fed with | Held | Round / square / long | Seg 1 / 2 / 3 / 4 / 5 |
+  |---|---|---|---|
+  | True touch | **72%** | 50 / 89 / 75 | 94 / 89 / 74 / 69 / 36 |
+  | Touch school's guess, seeds 1 / 2 / 3 | **65 / 65 / 65%** | 50 / 79–81 / 64–65 | 87–91 / 77 / 68 / 56–62 / 36 |
+  | No touch school (contact sense gives the segment, side a coin, median size) | **33%** | 29 / 42 / 29 | 38 / 37 / 41 / 33 / 17 |
+
+  - The guess loses 7 points against the truth. Almost all of the loss is the wrong segment: when the guessed segment is wrong (8–10% of touches), 24% are held, against 69% when it is right. The side is wrong on 1–2% of touches, and those are 0% held.
+  - **This rule uses only where and the side.** Shape and size do not enter it, and the one size-based variant I tried did not help.
+- **Learned arm, now running:**
+  - The m24 reach cell (`tskill_reach_<s>_musc_eye_radial_scratch_m24`) gets 6 new sockets with zero weights at the start: where the touch is relative to this segment, side, size, and shape (3).
+  - The nerve's tip-minus-target points at the object's estimated centre.
+  - Arms: `FEEL=guess`, `FEEL=true`, `FEEL=none` (sockets and target zero; the plain contact sense remains). 3 seeds each, ES with 200 generations, population 64, 4 touches per candidate.
+  - Score: minus the mean drop after letting go (/ 0.5 m), plus 0.2 × segments touching (up to 3) / 3.
+- **Predictions for the learned arm (written at generation 10, before any result):**
+  1. The guess cell beats the no-touch control by 15 points or more held, in 3 of 3 seeds.
+  2. The guess cell is within 10 points of the true-touch cell, in 2 of 3 seeds.
+  3. Taking the feel input away from a trained guess cell drops it to the control's level or below, in 3 of 3 seeds.
+  4. No learned cell beats the exact rule fed with the guess (65%); at most 1 of 3 seeds does.
+  5. The no-touch control stays at 40% or below, because it cannot tell the side.
+
+## 2026-12-06 — Touch then grab: results (rule, live retries, 9 learned cells)
+- **Live learning (owner 2026-12-05 23:53: "The main branch has used live learning successfully before, should we?").**
+  - The arm has no imagined copy of the object, so dreaming does not apply here. Instead: try, feel whether it held, and if not, rule out that guess and try the next most likely one.
+  - The hand presents the same object again at the same spot. `python tentfeel.py live` → `results/feel/feel_live.json`.
+  - guess: the touch school's top 3 (segment × side), ranked by P(segment) × P(side).
+  - none: the contact segment with a coin side, then the other side, then the segment below.
+
+  | Exact rule fed with | 1st try | by 2nd | by 3rd | Tries when held |
+  |---|---|---|---|---|
+  | Touch school's guess, seeds 1 / 2 / 3 | 65 / 65 / 65% | 73 / 73 / 73% | **76 / 75 / 75%** | 1.16–1.17 |
+  | No touch | 33% | 67% | **70%** | 1.57 |
+  | True touch, one try | 72% | | | |
+
+  - Retries fix most wrong-segment guesses. After 2–3 tries the guess beats one try with the true touch.
+  - Retries also close most of the no-touch gap, because its second try is just the other side. **Touch mainly buys getting it right the first time.**
+- **Learned cells:** the m24 reach cell plus 6 feel sockets, ES for 200 generations. Tested on the 300 held-out touches (`python tentfeel.py eval` → `results/feel/tfeel_eval.json`; per-run files `results/feel/tfeel_<feel>_<seed>.json`).
+  - **Held** means less than 10 cm below the release point.
+  - **Caught** means still touching the arm at the end and less than 50 cm down. Caught is checked on the last frame only, so a bounce can make it read lower than held.
+
+  | Cell | Held, seeds 1 / 2 / 3 | Caught | Feel input taken away | Fed the other source |
+  |---|---|---|---|---|
+  | No touch (control) | 44 / 47 / 61% | 40 / 43 / 45 | – | – |
+  | Touch school's guess | **75 / 64 / 45%** | 65 / 59 / 67 | 43 / 3 / 43 | true: 75 / 61 / 39 |
+  | True touch | **78 / 73 / 78%** | 72 / 69 / 82 | 19 / 3 / 1 | guess: 77 / 69 / 72 |
+  | Reach cell before training (any arm) | 0–13% | | | |
+
+  - By shape (round / square / long), true cells: 46–52 / 93–94 / 79–90%. Round objects are the hard case for both the rule and the cells.
+  - **The cells found a different grab from the rule** (`videos/feel_grab.gif`, 3 test touches × 5 arms). The touch cells push the lower arm out sideways into a flat shelf under the object. The no-touch cells (seeds 1 and 3 seen) curl into a ball high up near the ceiling.
+  - No-touch seed 3 is lopsided: 84% held when the object is on the + side, 40% on the − side. I have not checked how it does better than a coin.
+  - Guess seed 3 catches 67% but holds only 45%: the object drops more than 10 cm into its shelf. Its weakness is not the school's errors, since fed the true touch it holds 39%.
+  - True-touch cells lose only 1–6 points when fed the school's guess instead. **So the school's guess is nearly as good as the truth for the learned arm too.**
+- **Predictions:**
+  1. Guess beats the control by 15 points or more in 3 of 3: **failed**, 2 of 3 (+31, +17, −16; seed-matched).
+  2. Guess within 10 points of true in 2 of 3: **held** (−3, −9, −33).
+  3. Feel taken away drops the guess cell to the control's level or below in 3 of 3: **held** (43 vs 44, 3 vs 47, 43 vs 61).
+  4. At most 1 of 3 guess cells beats the rule with the guess (65%): **held** (only seed 1, 75%). Not predicted: all 3 true-touch cells beat the rule with the true touch (73–78% against 72%).
+  5. Control at 40% or below: **failed** (44 / 47 / 61%). Without being told, the learned cells beat the no-touch rule (33%) by 11–28 points.
+- **Reading:**
+  - Feeling where and which side is what a grab needs. Shape and size barely enter: the rule ignores them, and the school's size guess is poor anyway.
+  - The exact rule shows this cleanly: 72 / 65 / 33% for true / guess / none.
+  - The learned cells agree on average (true 76, guess 61, none 51), but with a large spread across seeds.
+  - Live retries on the rule are the strongest arm here: 75% with the guess within 3 tries, at 1.2 tries on average.
+- **Compute:** the cloud container (4 cores, no GPU), about 2 h for the 9 ES runs in parallel. The retrained touch-school weights are `walk/runs/ttouch2_shared_<s>.pt`.
+- **Next ideas, not started:**
+  - Give the learned cell retries (its own state carried over a drop).
+  - A hook shaped for round objects.
+  - Suckers back on with a heavier object, so that both shape and suckers are needed.
