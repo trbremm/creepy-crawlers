@@ -1,0 +1,311 @@
+{
+ "config": {
+  "seed": 3,
+  "steps": 3000,
+  "ch": 8,
+  "hid": 16,
+  "nparams": 1673,
+  "ks": [
+   5,
+   8,
+   16
+  ],
+  "ns": [
+   8,
+   16
+  ]
+ },
+ "history": [
+  {
+   "step": 0,
+   "n8_K24": {
+    "right": 0.5847034171502257,
+    "exact": 0.0,
+    "arrive": 0.001,
+    "gets_there": 0.001,
+    "stretch": 1.0
+   },
+   "n8_K48": {
+    "right": 0.596792392005158,
+    "exact": 0.0,
+    "arrive": 0.001,
+    "gets_there": 0.001,
+    "stretch": 1.0
+   },
+   "n16_K48": {
+    "right": 0.5438196056825784,
+    "exact": 0.0,
+    "arrive": 0.001,
+    "gets_there": 0.001,
+    "stretch": 1.0
+   },
+   "n16_K96": {
+    "right": 0.5440163708630121,
+    "exact": 0.0,
+    "arrive": 0.001,
+    "gets_there": 0.001,
+    "stretch": 1.0
+   },
+   "n32_K96": {
+    "right": 0.515884924000261,
+    "exact": 0.0,
+    "arrive": 0.0,
+    "gets_there": 0.0,
+    "stretch": null
+   },
+   "n32_K192": {
+    "right": 0.5159175419140192,
+    "exact": 0.0,
+    "arrive": 0.0,
+    "gets_there": 0.0,
+    "stretch": null
+   }
+  },
+  {
+   "step": 1000,
+   "n8_K24": {
+    "right": 0.994277885235332,
+    "exact": 0.925,
+    "arrive": 0.984,
+    "gets_there": 0.984,
+    "stretch": 1.0
+   },
+   "n8_K48": {
+    "right": 0.99822695035461,
+    "exact": 0.93,
+    "arrive": 0.99975,
+    "gets_there": 0.99975,
+    "stretch": 1.0009613514489732
+   },
+   "n16_K48": {
+    "right": 0.9868560859470308,
+    "exact": 0.88,
+    "arrive": 0.9745,
+    "gets_there": 0.9745,
+    "stretch": 1.0
+   },
+   "n16_K96": {
+    "right": 0.8345991893274566,
+    "exact": 0.05,
+    "arrive": 0.3675,
+    "gets_there": 0.3675,
+    "stretch": 1.0423257054561565
+   },
+   "n32_K96": {
+    "right": 0.8779437667166808,
+    "exact": 0.0,
+    "arrive": 0.22666666666666666,
+    "gets_there": 0.22666666666666666,
+    "stretch": 1.0196953781512603
+   },
+   "n32_K192": {
+    "right": 0.7318155130797834,
+    "exact": 0.0,
+    "arrive": 0.125,
+    "gets_there": 0.125,
+    "stretch": 1.018155002891845
+   }
+  },
+  {
+   "step": 2000,
+   "n8_K24": {
+    "right": 0.9972598323662153,
+    "exact": 0.965,
+    "arrive": 0.99375,
+    "gets_there": 0.99375,
+    "stretch": 1.0
+   },
+   "n8_K48": {
+    "right": 0.9996776273372018,
+    "exact": 0.995,
+    "arrive": 0.9995,
+    "gets_there": 0.9995,
+    "stretch": 1.0
+   },
+   "n16_K48": {
+    "right": 0.9868954389831176,
+    "exact": 0.88,
+    "arrive": 0.975,
+    "gets_there": 0.975,
+    "stretch": 1.0
+   },
+   "n16_K96": {
+    "right": 0.9612766124906537,
+    "exact": 0.17,
+    "arrive": 0.533,
+    "gets_there": 0.533,
+    "stretch": 1.0263054331432078
+   },
+   "n32_K96": {
+    "right": 0.9715897971165764,
+    "exact": 0.03333333333333333,
+    "arrive": 0.43666666666666665,
+    "gets_there": 0.43666666666666665,
+    "stretch": 1.0044983642311887
+   },
+   "n32_K192": {
+    "right": 0.746689281753539,
+    "exact": 0.0,
+    "arrive": 0.08833333333333333,
+    "gets_there": 0.08833333333333333,
+    "stretch": 1.0615089974573588
+   }
+  },
+  {
+   "step": 3000,
+   "n8_K24": {
+    "right": 0.9975822050290135,
+    "exact": 0.965,
+    "arrive": 0.9945,
+    "gets_there": 0.9945,
+    "stretch": 1.0
+   },
+   "n8_K48": {
+    "right": 0.9999194068343005,
+    "exact": 0.995,
+    "arrive": 1.0,
+    "gets_there": 1.0,
+    "stretch": 1.0000416666666667
+   },
+   "n16_K48": {
+    "right": 0.9925229231435205,
+    "exact": 0.9,
+    "arrive": 0.9825,
+    "gets_there": 0.9825,
+    "stretch": 1.0
+   },
+   "n16_K96": {
+    "right": 0.88914249734367,
+    "exact": 0.02,
+    "arrive": 0.3505,
+    "gets_there": 0.3505,
+    "stretch": 1.0587948194322923
+   },
+   "n32_K96": {
+    "right": 0.8905995172548764,
+    "exact": 0.0,
+    "arrive": 0.12833333333333333,
+    "gets_there": 0.12833333333333333,
+    "stretch": 1.004310815235185
+   },
+   "n32_K192": {
+    "right": 0.7102224541718312,
+    "exact": 0.0,
+    "arrive": 0.02,
+    "gets_there": 0.02,
+    "stretch": 1.0
+   }
+  }
+ ],
+ "test": {
+  "n8_K24": {
+   "net": {
+    "right": 0.9975822050290135,
+    "exact": 0.965,
+    "arrive": 0.9945,
+    "gets_there": 0.9945,
+    "stretch": 1.0
+   },
+   "hand": {
+    "right": 0.9977433913604127,
+    "exact": 0.965,
+    "arrive": 0.99475,
+    "gets_there": 0.99475,
+    "stretch": 1.0
+   },
+   "mean_dist": 5.958655705996131,
+   "max_dist": 48
+  },
+  "n8_K48": {
+   "net": {
+    "right": 0.9999194068343005,
+    "exact": 0.995,
+    "arrive": 1.0,
+    "gets_there": 1.0,
+    "stretch": 1.0000416666666667
+   },
+   "hand": {
+    "right": 1.0,
+    "exact": 1.0,
+    "arrive": 1.0,
+    "gets_there": 1.0,
+    "stretch": 1.0
+   },
+   "mean_dist": 5.958655705996131,
+   "max_dist": 48
+  },
+  "n16_K48": {
+   "net": {
+    "right": 0.9925229231435205,
+    "exact": 0.9,
+    "arrive": 0.9825,
+    "gets_there": 0.9825,
+    "stretch": 1.0
+   },
+   "hand": {
+    "right": 0.9922474518909133,
+    "exact": 0.89,
+    "arrive": 0.9845,
+    "gets_there": 0.9845,
+    "stretch": 1.0
+   },
+   "mean_dist": 12.901459997638819,
+   "max_dist": 112
+  },
+  "n16_K96": {
+   "net": {
+    "right": 0.88914249734367,
+    "exact": 0.02,
+    "arrive": 0.3505,
+    "gets_there": 0.3505,
+    "stretch": 1.0587948194322923
+   },
+   "hand": {
+    "right": 0.9994884105308725,
+    "exact": 0.99,
+    "arrive": 0.9995,
+    "gets_there": 0.9995,
+    "stretch": 1.0
+   },
+   "mean_dist": 12.901459997638819,
+   "max_dist": 112
+  },
+  "n32_K96": {
+   "net": {
+    "right": 0.8905995172548764,
+    "exact": 0.0,
+    "arrive": 0.12833333333333333,
+    "gets_there": 0.12833333333333333,
+    "stretch": 1.004310815235185
+   },
+   "hand": {
+    "right": 0.9938678322134517,
+    "exact": 0.9,
+    "arrive": 0.99,
+    "gets_there": 0.99,
+    "stretch": 1.0
+   },
+   "mean_dist": 23.723954595864047,
+   "max_dist": 169
+  },
+  "n32_K192": {
+   "net": {
+    "right": 0.7102224541718312,
+    "exact": 0.0,
+    "arrive": 0.02,
+    "gets_there": 0.02,
+    "stretch": 1.0
+   },
+   "hand": {
+    "right": 1.0,
+    "exact": 1.0,
+    "arrive": 1.0,
+    "gets_there": 1.0,
+    "stretch": 1.0
+   },
+   "mean_dist": 23.723954595864047,
+   "max_dist": 169
+  }
+ },
+ "seconds": 776.2675106525421
+}

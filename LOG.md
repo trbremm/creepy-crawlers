@@ -5745,3 +5745,24 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - L1 (not below the fixed-curiosity sheet): held (+3.9 ± 3.8).
 - L2 (last quarter at least sheet's 22.2): narrowly failed (21.8).
 - It has the highest food of the sheets in the long day and was second in the short one, with the early start of the incurious sheet (17.1, 21.2 in the first two quarters) and the late level of the curious one (21.8). Neither difference reaches 2 SEM, so: at least as good as either, on 60 worlds. With the reversed control clearly worse (short day, −5.2 ± 1.8), hunger-set curiosity is the version to carry forward and, later, to school.
+
+## 2026-12-06 09:35 — Volume and flat sheet trained under short settling (3 seeds each): with few rounds, depth helps
+
+**Run:** `KS=5,8,16 NS=8,16 TAG=_short SEED=1,2,3` for `routevol.py` and `routeschool.py` → `runs/routevol_<s>_short.pt`, `runs/route_<s>_short.pt`; both compared on the same mazes and settle counts → `walk/results/route_short_compare.json`. Cells right / gets there (plain walker, %), seeds 1 | 2 | 3:
+
+| test | volume | flat | hand rule |
+|---|---|---|---|
+| 8 × 8, K 5 | 90.1 / 80 | 91.3 / 81 | 90.0 / 80 | 87.3 / 74 | 87.6 / 75 | 87.0 / 73 | 86.6 / 74 |
+| 16 × 16, K 10 | 89.7 / 71 | 93.3 / 84 | 89.8 / 74 | 85.5 / 62 | 86.1 / 63 | 84.6 / 62 | 80.9 / 63 |
+| 16 × 16, K 24 | 97.7 / 94 | 98.1 / 95 | 97.7 / 94 | 96.8 / 93 | 97.2 / 94 | 97.3 / 94 | 96.6 / 93 |
+| 32 × 32, K 20 | 89.3 / 66 | 90.5 / 70 | 89.6 / 70 | 85.0 / 60 | 86.4 / 61 | 84.4 / 61 | 80.5 / 60 |
+| 32 × 32, K 24 | 91.2 / 72 | 92.3 / 75 | 91.6 / 76 | 88.4 / 67 | 89.7 / 69 | 88.4 / 68 | 85.0 / 68 |
+| 32 × 32, K 96 | 91.3 / 80 | 93.9 / 87 | 91.8 / 85 | 86.6 / 25 | 97.3 / 87 | 89.1 / 13 | 99.4 / 99 |
+| 32 × 32, K 192 | 91.7 / 81 | 94.1 / 86 | 90.9 / 83 | 69.6 / 8 | 84.1 / 18 | 71.0 / 2 | 100 / 100 |
+
+- X1 (volume beats flat by ≥ 3 points of cells right at K 24 on 16 × 16 and on 32 × 32, ≥ 2 of 3 each): **failed as written**: +0.9, +0.9, +0.4 on 16 × 16 (24 rounds are already plenty there); +2.8, +2.6, +3.2 on 32 × 32. At the shortest settling it is clear: 16 × 16 at K 10: +4.2, +7.2, +5.2 (gets there 71 / 84 / 74% against 62 / 63 / 62%); 32 × 32 at K 20: +4.3, +4.1, +5.2.
+- X2 (volume beats the hand rule given the same 24 rounds on 32 × 32 by ≥ 5 points): **held, 3 of 3** (+6.2, +7.3, +6.6). With a reason to use depth, W2 comes true.
+- X3 (the price: with plenty of rounds no better than the earlier volume, mean ≤ 96.7): held (92.3). Short-settling training costs accuracy when rounds are plentiful.
+- Extra: the volume keeps its resting point (gets there 81 / 86 / 83% at K 192); the flat sheet under this schedule loses it badly (8 / 18 / 2%).
+- Extra: even the flat learned rule beats the hand rule when rounds are short (+3.4 to +4.7 at 32 × 32, K 24): where the signal has not arrived yet the hand rule knows nothing, while the learned rule has a hunch (cells right 85% → 88–90%).
+- **Reading, in the owner's terms:** a bit of volume gives a quick rough sense of direction on a big sheet (about 90% of cells after a number of rounds below the sheet's side), which with a "been here" trace is all a way-finder needs. It took pressure (too few rounds for the flat route) to make the rule use the depth: the cheapest-cue law again. Not an exact planner, by design.
