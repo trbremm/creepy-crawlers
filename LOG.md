@@ -5344,3 +5344,32 @@ So size is a dial for *how far a lesson spreads*, where speed was a dial for *ho
 1. Smells: a rule with exceptions. Families of similar odours share a meaning, a few members are the opposite. Prediction to write when run: a coarse + fine pair beats one chamber of either size at equal total synapses.
 2. The map (fits the agreed school plan): a coarse sheet (one cell per room, 4 × 4) beside the fine sheet (16 × 16). Far routes settle in a few rounds on the coarse sheet; doors and patches need the fine one. The route school's prediction R3 (signal fades on 32 × 32) is exactly where a coarse chamber should pay. Decide after the route school reports.
 3. Same idea in the place code: the 20 plane waves already have wavelengths 15–60 m in one code; split by wavelength into chambers (the moiré modules).
+
+## 2026-12-06 06:50 — Maze world, first test (60 fresh worlds 801000..): the hand-built sheet helps a little; open-field bugs do not
+
+**Run:** `TAG=_a ONLY=none,ars,map,oracle` and `TAG=_b ONLY=sheet,sheet_nocur,sheet_notrace,sheet_slowonly python mazemem.py` → `walk/results/mazemem_a.json`, `mazemem_b.json`; logs `results/logs/mazemem_a.log`, `_b.log`. Worlds are strictly the same for every bug (separate random streams).
+
+| bug | food per day (± SEM) | by quarter | return meals | rooms entered (of 16) | bumps |
+|---|---|---|---|---|---|
+| none | 16.4 ± 1.2 | 4.2 3.8 4.9 3.5 | 5.3 | 10.5 | 170 |
+| ars (stay near last meal) | 17.6 ± 1.3 | 4.2 3.8 5.2 4.3 | 3.0 | 9.4 | 140 |
+| map (open-field place code) | 15.7 ± 1.0 | 4.1 3.7 4.1 3.9 | 3.9 | 9.0 | 124 |
+| sheet | 22.2 ± 1.5 | 3.9 6.1 6.1 6.1 | 6.4 | 10.2 | 79 |
+| **sheet_nocur** | **25.4 ± 1.5** | 5.3 5.9 6.9 7.3 | 6.3 | 8.1 | 106 |
+| sheet_notrace | 22.9 ± 1.4 | 5.3 5.1 5.8 6.6 | 0.9 | 7.1 | 56 |
+| sheet_slowonly | 21.9 ± 1.4 | 5.9 5.1 6.0 5.0 | 1.7 | 6.0 | 67 |
+| oracle | 97.4 ± 0.8 | 24.9 24.0 24.8 23.8 | 40.7 | 12.8 | 54 |
+
+Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − none +5.8 ± 1.7; sheet_nocur − none +9.0 ± 1.4; sheet_notrace − none +6.5 ± 1.6; sheet_slowonly − none +5.5 ± 1.5; sheet − sheet_nocur −3.2 ± 1.8; sheet − sheet_notrace −0.7 ± 1.2. Return meals: sheet − none +1.1 ± 1.0; sheet − sheet_notrace +5.6 ± 0.9; sheet − sheet_slowonly +4.7 ± 1.0.
+
+- T1 (ars and map no better than none): **held.** What won in the open field is worth nothing here.
+- T2 (sheet makes ≥ 2× the return meals of none, and more than its ablations): **failed.** 6.4 against 5.3 (the wanderer gets as many by chance) and equal to sheet_nocur (6.3).
+- T3 (sheet beats none, by < 10): held (+5.8 ± 1.7).
+- T4: curiosity buys rooms (10.2 against 8.1): held; the trace buys return meals (6.4 against 0.9): held.
+- T5 (sheet_nocur ≥ sheet in food): held in sign (+3.2 ± 1.8, under 2 SEM).
+- T6 (best under 40% of the oracle): held, 25.4 = 26%.
+- **Reading.** All four sheets beat no memory by 5.5–9, so the learned wiring + settling part helps whatever else is on. The "empty for now" trace changes *where* the meals come from (return meals 6.4 against 0.9) but not how many (22.2 against 22.9): the two-memory idea fails to pay for the fourth time, now with topology. Curiosity costs food within a 600 s day.
+- The sheets improve through the day (sheet_nocur 5.3 → 7.3 per quarter) while none does not; a 600 s day may be too short for a map to pay with patches moving every 150 s.
+- The sheet is far from the oracle (26%), so the school plan is not replacing something good; the hand rule is the reference for the route school only.
+
+**Next (launched):** `DAY=1800 TAG=_day1800 ONLY=none,sheet,sheet_nocur,sheet_notrace,oracle` on the same 60 worlds. Predictions: D1 sheet's and sheet_nocur's food per quarter keeps rising (last quarter ≥ 1.3 × first) while none stays flat (within ± 15%); D2 over the long day sheet catches up with sheet_nocur (difference inside 2 SEM or sheet ahead), because exploring is paid once; D3 the best sheet still stays under 40% of the oracle.
