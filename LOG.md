@@ -2715,3 +2715,32 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - **The guess is now within 1–2 points of the truth** (7 points on 8 segments). A wrong segment is now only 10 cm off: those grabs hold 53–60%, against 24% on 8 segments.
   - Touches on the lowest segment (11) are weakest (42%), because only 4 short segments are left below it.
 - **Learned cells on 16 segments:** the same 9 runs as before (none / guess / true × 3 seeds, the m24 reach cell plus 6 sockets, ES 200 generations), started 2026-12-06 ~05:10 UTC. Results to follow.
+
+## 2026-12-06 — Touch then grab on 16 segments: learned cells, and a loophole in "held" fixed
+- **Loophole.** Seed 2 of the 16-segment cells (all three arms) learned a catapult. During the hand-held second, the arm presses hard into the object; at let-go the object is flung up past the ceiling (up to 10 m). My first test of "held" only asked that the object end less than 10 cm *below* where it was let go, so a flung object counted as held. The 8-segment cells did not do this (above the ceiling in 0–1% of episodes).
+- **Fix** (`walk/tentfeel.py`):
+  - **held** now also needs the arm to touch the object in the last 0.2 s;
+  - **launched** = the object went above the ceiling;
+  - `SCORE2=1`: going up more than 50 cm costs like falling.
+  - The old result files are kept as `*_v1heldbelow.json`.
+- **Rechecked with the fixed test:**
+  - Every rule result is unchanged: 8 and 16 segments, one try and retries.
+  - The 8-segment cells move by 3 points or less (`tfeel_eval.json`): none 43 / 46 / 58%, guess 74 / 64 / 45%, true 78 / 73 / 78%. The earlier entry's numbers stand to within 3 points.
+- **Seed 2 on 16 segments** was retrained with `SCORE2=1` (`TAG=_score2`, 3 runs). Seeds 1 and 3 were trained with the first score but never launched (0%), so they are kept.
+
+| Learned cell, held, seeds 1 / 2 / 3 | 8 segments | 16 segments |
+|---|---|---|
+| No touch | 43 / 46 / 58% | 36 / 26* / 25% |
+| Touch school's guess | 74 / 64 / 45% | **80** / 61 / 45% |
+| True touch | 78 / 73 / 78% | 73 / **79 / 82%** |
+| Round objects, true touch | 46 / 43 / 52% | **58 / 73 / 63%** |
+| Round objects, guess | 45 / 34 / 22% | **61 / 49 / 33%** |
+
+  \* none seed 2 still flings 23% of objects over the ceiling, even with `SCORE2`.
+  - Feel taken away: the 16-segment guess and true cells drop to 0–4%. Fed the guess instead of the truth, true cells lose 1–2 points.
+  - **Video:** `videos/feel_grab_n16.gif`. The 16-segment cells wrap a real curl around the object; the first-score seed 2 shows the catapult.
+- **Reading, 8 → 16 segments:**
+  - **The exact rule gains most:** guess 65 → 76%, with 3 tries 75 → 88%, round objects 50 → 76%.
+  - The learned cells with touch gain on round objects (+15 to +30 points for true touch), but not on average. The seed spread is still large: guess 45–80%.
+  - The no-touch cells get worse on 16 segments (25–36% against 43–58%). Without knowing the side, the finer arm's tighter curls miss more often.
+  - Lesson: check what "success" can be gamed by. The catapult hid for one seed on 8 segments' worth of results only because those cells never found it.

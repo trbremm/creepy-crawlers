@@ -42,6 +42,7 @@ SEGS = tuple(k for k in range(N) if 0.2 - 1e-9 <= k * SL < 1.2 - 1e-9)   # the t
 TICK, DTT = 10, 0.02
 TA, TB = float(E('TA', '1.0')), float(E('TB', '2.0'))
 MASS = float(E('MASS', '0.1'))
+SCORE2 = int(E('SCORE2', '0'))   # 1 (2026-12-06): going more than 50 cm up costs like falling (no catapult)
 OUT = f'{HERE}/results/feel'
 NTRAIN, NTEST = 2000, 300
 MEDSIZE = 0.09
@@ -103,9 +104,14 @@ def episode(p, ctl, record=False):
         if t < na: W.held_by_hand()
         else: drop[t - na] = z0 - T.d.xpos[W.ob][2]; nseg[t - na] = len(W.contacts())
         if record: tr.append((T.points().copy(), T.d.xpos[W.ob][[0, 2]].copy(), T.d.xmat[W.ob].reshape(3, 3)[[0, 2]][:, [0, 2]].copy()))
-    held = bool(drop[-1] < 0.10); caught = bool(nseg[-1] > 0 and drop[-1] < 0.5)   # caught: still resting on the arm at the end, fallen less than 50 cm
-    score = -np.clip(drop, 0, 1).mean() / 0.5 + 0.2 * (np.minimum(nseg, 3) / 3).mean() - 0.01 * act / (na + nb)
-    out = dict(score=float(score), held=held, caught=caught, drop_end=float(drop[-1]), touching_end=bool(nseg[-1] > 0))
+    # 2026-12-06: held = the arm touches the object in the last 0.2 s and it ends less than 10 cm below where it was let go (lifting it
+    # is fine). The first version did not ask for the touch, and the 16-segment cells learned to fling the object over the ceiling (a
+    # catapult: the arm presses into the hand-held object, and the push is released at let-go); a flung object counted as "not below".
+    touch_end = bool(nseg[-10:].max() > 0); held = bool(drop[-1] < 0.10 and touch_end); caught = bool(nseg[-1] > 0 and drop[-1] < 0.5)
+    launched = bool(z0 - drop.min() > tt.BASEZ + 0.1)   # the object went above the ceiling: the arm cannot be holding it
+    dd = np.maximum(drop, 0) + (np.maximum(-drop - 0.5, 0) if SCORE2 else 0)   # SCORE2: going up more than 50 cm counts like falling
+    score = -np.clip(dd, 0, 1).mean() / 0.5 + 0.2 * (np.minimum(nseg, 3) / 3).mean() - 0.01 * act / (na + nb)
+    out = dict(score=float(score), held=held, caught=caught, launched=launched, drop_end=float(drop[-1]), touching_end=bool(nseg[-1] > 0))
     if record: out['trace'] = tr; out['world'] = W
     return out
 
@@ -205,7 +211,7 @@ def rule():
             r = [episode(true[i], Rule(info(i), **RULE)) for i in te]; h = np.array([q['held'] for q in r]); key = arm if arm == 'true' else f'{arm}_school{gs}'
             sh = np.array([true[i]['shape'] for i in te]); sz = np.array([true[i]['size'] for i in te]); sg = np.array([true[i]['seg'] for i in te])
             ok = np.array([guess[i]['side'] == true[i]['side'] for i in te]); oks = np.array([guess[i]['seg'] == true[i]['seg'] for i in te])
-            res[key] = dict(held=float(h.mean()), caught=float(np.mean([q['caught'] for q in r])), by_shape=[float(h[sh == c].mean()) for c in range(3)], small_lt9cm=float(h[sz < 0.09].mean()), big=float(h[sz >= 0.09].mean()),
+            res[key] = dict(held=float(h.mean()), caught=float(np.mean([q['caught'] for q in r])), launched=float(np.mean([q['launched'] for q in r])), by_shape=[float(h[sh == c].mean()) for c in range(3)], small_lt9cm=float(h[sz < 0.09].mean()), big=float(h[sz >= 0.09].mean()),
                             by_segment={int(k): float(h[sg == k].mean()) for k in SEGS})
             if arm == 'guess': res[key].update(held_when_side_right=float(h[ok].mean()), held_when_side_wrong=float(h[~ok].mean()) if (~ok).any() else None, side_right=float(ok.mean()),
                                                held_when_segment_right=float(h[oks].mean()), held_when_segment_wrong=float(h[~oks].mean()), segment_right=float(oks.mean()))
@@ -252,7 +258,7 @@ def info_for(feel, true, guess, i): return None if feel == 'none' else (true[i] 
 def test_cell(theta, feel, true, guess, idx):
     r = [episode(true[i], FeelCell(theta, info_for(feel, true, guess, i))) for i in idx]; h = np.array([q['held'] for q in r])
     sh = np.array([true[i]['shape'] for i in idx]); sz = np.array([true[i]['size'] for i in idx]); sd = np.array([true[i]['side'] for i in idx])
-    return dict(held=float(h.mean()), caught=float(np.mean([q['caught'] for q in r])), score=float(np.mean([q['score'] for q in r])), by_shape=[float(h[sh == c].mean()) for c in range(3)],
+    return dict(held=float(h.mean()), caught=float(np.mean([q['caught'] for q in r])), launched=float(np.mean([q['launched'] for q in r])), score=float(np.mean([q['score'] for q in r])), by_shape=[float(h[sh == c].mean()) for c in range(3)],
                 small_lt9cm=float(h[sz < 0.09].mean()), big=float(h[sz >= 0.09].mean()), side_plus=float(h[sd > 0].mean()), side_minus=float(h[sd < 0].mean()))
 
 
