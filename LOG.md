@@ -5694,3 +5694,10 @@ Paired: sheet − none +25.9 ± 3.6; sheet − sheet_nocur −0.2 ± 4.1; sheet 
 - P2 (tolerates a longer push): **failed** (seed 1 breaks at 2; seed 2 loses 13 points by 3; only seed 3 is flat, at a poor level).
 - Reading: subtracting "more practice on 8 × 8" does not leave a clean scale direction. The two steps were found by separate short practice runs, so their difference also carries each run's noise, and the practice component seems to be needed alongside the scale component (it keeps the rule working at all).
 - **Where the dial stands:** a short walk along the plain scale step (to 1–1.5) helps unseen sizes in 3 of 3 seeds; no version extrapolates reliably beyond that. For far reach the better routes so far are (a) practising a range of settle counts (v2: steady 80–84% plain) and (b) the "been here" trace (98–100%). The route volume (running) is the third.
+
+## 2026-12-06 08:39 — Catalog updated with today's results
+
+- New tiles: **Tx Transmitters** (works; 62 numbers; replaces the hand switch 3 of 3, not clearly better than the fixed three-skill set), **Rt Route rule** (works; equals the hand rule where practised; 80–84% gets there on sheets 4× the practised side), **Ps Place sheet** (hand-built probe).
+- New reactions: "Broadcast instead of switch" (works), "Add a been-here trace" (works), "Turn the scale dial" (partly).
+- Gr "Map" gap tile: added the open-field finding (a place-code map added only 3–5 food over staying near the last meal).
+- The Python-in-heredoc apostrophe trap bit again (two `\'` lost); caught by executing the page script with node before committing, fixed with Edit. Script runs.
