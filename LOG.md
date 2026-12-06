@@ -6541,3 +6541,15 @@ The one selective cluster is a single layer (replicate 0, layer 7: oscillators +
 - Finding 1 of the handoff now stands on the owner's terms: Life, exactly, with every link decided by distance and 129 numbers.
 - But deciding links by distance did not make the sheets organise themselves along depth. If anything the wired volume has more order there (its separate up and down links can pass things along a chain of layers; a distance-only link cannot tell up from down, so there is no chain direction). My guess at 22:12 that proximity would give the pressure for clusters was wrong for this sheet volume.
 - The sheets were my imposition (LOG 23:33). The owner's own mechanism for clusters, passes that move neurons, is the next run (`clusterpass.py`, started automatically after this).
+
+## 2026-12-07 00:26 — Owner: replace the other wired volumes too, if things remain positive
+
+- Owner: "If things remain positive. Create the other substitutions for the currently wired volumes".
+- Wired volumes and their state:
+  1. Life on the board (`ca.py`): replaced (`prox.py`, 22:52) and positive.
+  2. Layered Life volume (`spatial.py`): replaced (`proxdepth.py`, 00:25); Life exact, clusters not improved.
+  3. Neighbour counter / feature school (`counter.py`): **`ca/proxcounter.py` written now**, queued behind the clustering-pass runs: the counter school on `proxdepth.Prox`, seeds 0–2, then frozen with a new read-out per rule (life, highlife, daynight, seeds); control with an untrained volume. Earlier wired numbers for reference: counter accuracy 98.7–99.8% (16-layer tools, LOG line ~190) and 94–97% (8-layer, 2026-12-04); the frozen counter was the only thing that escaped the HighLife trap.
+  4. Long addition (`arith/add.py`): to do. It needs a direction (the carry travels one way), so distance alone cannot do it; the substitute is distance + the volume's long axis, as in the copy-west control.
+  5. Route rule and route volume (`walk/routeschool.py`, `routevol.py`): to do. Hearing is already direction-blind; what is labelled is the answer per side and the separate up / down messages between layers. Substitute: the answer as a projection on the axes; layers linked by distance.
+- Order: 3, then 4, then 5; each against its wired original with 3 seeds; stop and report at the first that fails.
+- **Prediction for 3:** counter accuracy ≥ 97% in ≥ 2 of 3 (counting needs no direction; Life was exact); with the frozen counter the HighLife read-out gets born-with-6 right (board error clearly below the untrained-volume control) in ≥ 2 of 3.
