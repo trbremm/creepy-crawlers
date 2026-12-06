@@ -8,6 +8,10 @@ A read-out (shared) turns the state into a belief "I am open". Borrowed from the
 trained live on streams, memory fading between lessons at a learned speed.
   KIND=one    S = 2, one learned forgetting speed
   KIND=multi  S = 4, each number its own forgetting speed (started spread from 0.1% to 30% per step): chambers
+  KIND=funnel S = 4 as a funnel (owner, 2026-12-06: "What about a funnel instead of an hourglass?"): evidence is written into the top
+              chamber; from each chamber some runs DOWN only, through a neck that lets only so much through per step (tanh), so a single
+              event mostly drains away at the top while repeated evidence gets through; every chamber leaks away at its own learned rate
+              (started fast at the top, 10% per step, to slow at the bottom, 0.2%).
   KIND=flow   S = 4 as an hourglass (owner, 2026-12-06: "the layers should leak into each other like the hour glass concept"): evidence is
               written into the top chamber only; each chamber leaks into its neighbour (both ways, towards the emptier one) at a learned
               rate, a learned share of what leaves arrives (deeper chambers can be 'bigger', so slower); only the bottom chamber leaks away.
@@ -44,13 +48,16 @@ def sym(L0, L2):
 
 class Rule(nn.Module):
     def __init__(s, kind):
-        super().__init__(); s.kind = kind; s.S = 2 if kind == 'one' else 4; s.net = nn.Sequential(nn.Linear(s.S + 5, 12), nn.Tanh(), nn.Linear(12, 1 if kind == 'flow' else s.S)); s.read = nn.Linear(s.S, 1)
+        super().__init__(); s.kind = kind; s.S = 2 if kind == 'one' else 4; s.net = nn.Sequential(nn.Linear(s.S + 5, 12), nn.Tanh(), nn.Linear(12, 1 if kind in ('flow', 'funnel') else s.S)); s.read = nn.Linear(s.S, 1)
         lg = lambda v: torch.log(torch.tensor(v) / (1 - torch.tensor(v)))
         if kind == 'flow':                                                                         # hourglass: evidence enters the top chamber only; chambers leak into each other; the bottom one leaks away
             s.g = nn.Parameter(lg([0.2, 0.05, 0.012])); s.a = nn.Parameter(lg([0.5, 0.5, 0.5])); s.decay = nn.Parameter(lg([0.002]))
+        elif kind == 'funnel':                                                                     # funnel: wide and fast at the top, narrow and slow below; one way down through a neck; every chamber leaks away
+            s.g = nn.Parameter(lg([0.1, 0.03, 0.01])); s.decay = nn.Parameter(lg([0.1, 0.03, 0.008, 0.002]))
         else: s.decay = nn.Parameter(lg([0.02] if kind == 'one' else [0.001, 0.007, 0.05, 0.3]))
 
     def forget(s):                                                                                 # share lost per step (flow: 3 flow rates between chambers, 3 shares that arrive, the bottom leak)
+        if s.kind == 'funnel': return torch.cat([torch.sigmoid(s.g), torch.sigmoid(s.decay)])
         return torch.cat([torch.sigmoid(s.g), torch.sigmoid(s.a), torch.sigmoid(s.decay)]) if s.kind == 'flow' else torch.sigmoid(s.decay)
 
     def step(s, W, ev):
@@ -58,6 +65,10 @@ class Rule(nn.Module):
             x = list(W.unbind(-1)); x[0] = x[0] + s.net(torch.cat([W, F.one_hot(ev, 5).float()], -1))[..., 0]; g, a = torch.sigmoid(s.g), torch.sigmoid(s.a)
             for i in range(1, 4): flux = g[i - 1] * (x[i - 1] - x[i]); x[i - 1] = x[i - 1] - flux; x[i] = x[i] + a[i - 1] * flux      # sand runs towards the emptier neighbour, both ways
             x[3] = (1 - torch.sigmoid(s.decay)[0]) * x[3]; return torch.stack(x, -1)
+        if s.kind == 'funnel':
+            x = list(W.unbind(-1)); x[0] = x[0] + s.net(torch.cat([W, F.one_hot(ev, 5).float()], -1))[..., 0]; g, lk = torch.sigmoid(s.g), torch.sigmoid(s.decay)
+            for i in range(1, 4): through = torch.tanh(g[i - 1] * x[i - 1]); x[i - 1] = x[i - 1] - through; x[i] = x[i] + through                # only so much fits through the neck per step
+            return torch.stack([(1 - lk[i]) * x[i] for i in range(4)], -1)
         keep = 1 - s.forget(); keep = keep.expand(s.S) if keep.numel() == 1 else keep
         return keep * W + s.net(torch.cat([W, F.one_hot(ev, 5).float()], -1))
 
@@ -105,7 +116,7 @@ def main():
             r = test(rule); hist.append(dict(step=it, forget=rule.forget().tolist(), **{k: v['rule'] for k, v in r.items()}))
             print(f"step {it:5d}  " + '  '.join(f"{k} {v['rule']['surprise']:.3f} (ideal {v['ideal']['surprise']:.3f})" for k, v in r.items()) + f"  forget {np.round(rule.forget().tolist(), 4).tolist()}  {time.time() - t0:5.0f}s", flush=True)
         if it == steps: break
-        loss, _ = stream(rule, rng, 8, 24, 150, 'all', train=True); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(rule.parameters(), 1.0); opt.step()
+        loss, _ = stream(rule, rng, 8, int(E('BB', '24')), int(E('TT', '150')), 'all', train=True); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(rule.parameters(), 1.0); opt.step()
     r = test(rule); torch.save(dict(state=rule.state_dict(), kind=kind), f'{HERE}/runs/{name}.pt')
     json.dump(dict(config=dict(kind=kind, seed=seed, steps=steps, nparams=npar), history=hist, test=r, forget=rule.forget().tolist(), seconds=time.time() - t0), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f"--- {name} ({npar} numbers), surprise rule / latch / one-speed fade / ideal; right rule / latch:  " + '  '.join(f"{k}: {v['rule']['surprise']:.3f} / {v['latch']['surprise']:.3f} / {v['fade']['surprise']:.3f} / {v['ideal']['surprise']:.3f}; {v['rule']['right']:.1%} / {v['latch']['right']:.1%}" for k, v in r.items()), flush=True)

@@ -5986,6 +5986,48 @@ Before/after: `walk/web/shots/species_before_after_20261206.png`; every body typ
 
 - Owner: "Approved". `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #2, and the public "Ink critters toy" artifact republished with the same build (was 1796552091-f2b8).
 
+## 2026-12-06 12:21 — Wiring school, round 1 (one, multi, flow × 3 seeds): the rules learn to doubt but not to beat one fixed fading speed; cause found; funnel added
+
+**Runs:** `KIND=one|multi|flow SEED=1,2,3 python wireschool.py` (1500 steps, 150-step training streams) → `walk/results/wire_<kind>_<s>.json`, `runs/wire_<kind>_<s>.pt`. All nine evaluated on the same streams by `walk/wire_eval.py` → `results/wire_eval.json` (48 streams of 400 steps per cell; paired differences with SEM over streams; REVIEW 10:50 item 4).
+
+Surprise (lower is better), 8 × 8, seeds 1 / 2 / 3:
+
+| regime | one | multi (separate chambers) | flow (hourglass) | hand latch | one fixed fade | mixture observer (reachable ceiling) | told each rate |
+|---|---|---|---|---|---|---|---|
+| calm | 0.252 / 0.199 / 0.208 | 0.201 / 0.544 / 0.167 | 0.207 / 0.434 / 0.182 | 0.161 | 0.291 | 0.219 | 0.141 |
+| volatile | 0.716 / 0.693 / 0.686 | 0.688 / 0.654 / 0.808 | 0.676 / 0.594 / 0.739 | 1.235 | 0.580 | 0.615 | 0.540 |
+| **mixed** | 0.476 / 0.431 / 0.433 | 0.430 / 0.597 / 0.465 | 0.430 / 0.520 / 0.444 | 0.660 | 0.439 | **0.401** | 0.307 |
+
+Mixed regime, paired against the fixed fade (± SEM over 48 streams): one +0.037 ± 0.005, −0.008 ± 0.003, −0.006 ± 0.003; multi −0.009 ± 0.003, +0.158 ± 0.010, +0.026 ± 0.005; flow −0.009 ± 0.003, +0.081 ± 0.003, +0.006 ± 0.004. Against the mixture observer every rule is behind by +0.029 to +0.196. 16 × 16 gives the same picture (rules 0.456–0.683, fade 0.469, mixture 0.431).
+
+- N1 (beats the hand latch where doors change, right as often): held for surprise in 9 of 9 runs; right as often as the latch in 7 of 9 (one seed 1 and multi seed 2 are 2–16 points below).
+- N2 (beats one fixed fade on mixed doors in ≥ 2 of 3): **failed.** The best runs are 2% better (−0.009 ± 0.003), most are level or worse.
+- N3 (chambers beat one speed by ≥ 3%): **failed** (0.430 / 0.597 / 0.465 against 0.476 / 0.431 / 0.433).
+- N4 (unchanged on 16 × 16): held (gaps to the references are alike).
+- N5 (does not reach the ceiling): held against both ceilings; the reachable one (mixture observer, 0.401) is 9% below the fixed fade, so the room is real.
+- H1 (hourglass beats one speed by ≥ 3% in ≥ 2 of 3): **failed** (better in seed 1 only). H2 (hourglass below separate chambers in ≥ 2 of 3): held (equal, −0.077, −0.021). H4 (nothing lost in calm): 2 of 3.
+- H3 (repetition builds trust): **failed, and it shows the cause.** Probe: a link crossed once, or five times, then left alone. In 7 of 9 rules the belief "open" never falls below 75% in 3000 steps, whether crossed once or five times; the other two (multi 2, flow 2) let go after 34–107 steps and are the worst runs. **The rules have not learned how certainty should age.** Training streams were 150 steps, tests are 400 and the probe 3000: beyond what they practised they simply stay sure.
+- The mixture observer's own curve says what should be learned: with this mix of door rates, belief in a door seen open should fall to about 0.68 by 400 steps and towards 0.56 in the long run (my estimate from the rates), so the probe's 75% line should be crossed within a few hundred steps.
+
+**Owner (12:10): "What about a funnel instead of an hourglass?"** Built as `KIND=funnel` (145 numbers): four chambers; evidence is written into the top one; from each chamber some runs **down only**, through a neck that lets only so much through per step, so a single event mostly drains away at the top while repeated evidence gets through; every chamber leaks away at its own learned rate (fast at the top, slow at the bottom). Against the hourglass: one-way instead of both ways, a neck instead of free flow, and leaks everywhere instead of only at the bottom.
+
+**Round 2 (launched):** all four kinds × 3 seeds with 400-step training streams (`TT=400 BB=12`, on the CPU, which is 1.9× faster than the GPU for these small tensors; `TAG=_t400`). Predictions:
+- T1. Longer streams fix the ageing: in ≥ 8 of 12 rules the probe's belief falls below 75% within 1000 steps after a single crossing.
+- T2. At least one kind beats the fixed fade on mixed doors by ≥ 0.015 (paired, beyond 2 SEM) in ≥ 2 of 3 seeds.
+- T3. Funnel against hourglass (the owner's question): my guess is the funnel is at least as good (lower mixed surprise in ≥ 2 of 3 seeds), because "a single event drains, repeated evidence gets through" is exactly what telling door rates apart needs. Low confidence.
+- T4. Repetition builds trust in the funnel: five crossings keep the belief above 65% for ≥ 1.5 × as long as one crossing, in ≥ 2 of 3 seeds; not in `one` (≤ 1.3 ×).
+- T5. No kind comes within 0.01 of the mixture observer (0.401).
+
+## 2026-12-06 12:23 — Merged GitHub's main again (pull request #2: critters species drawing pass); one thing to check in a browser
+
+- My push of the 12:21 entry was rejected: I had fetched but not merged before committing (my own new rule, broken at once). `origin/main` had `dabc8c2`, `91ca923` and the pull-request merge `6176b28` (merged by the owner at 12:12): a drawing-only pass on the critters toy (`docs/critters/index.html`, `walk/web/index.html`, `walk/web/page.html`, two screenshots) and two log entries.
+- Merged. One conflict, the end of `LOG.md`: both kept. The other session's entries are stamped 12:30 and 12:45, ahead of this laptop's clock (12:23 now; their commits are 11:07 and 11:12 by git), so the order in the file is by commit time, not by stamp.
+- **To check:** the species pass was built at 11:07–11:12; the reviewer's learned-route build reached this laptop at 11:15 and I pushed it at 11:18. GitHub then merged the two versions of the built page as text. The result (404,431 bytes, both copies identical) parses under node and contains both the route rule (`route_1_v2`) and the drawing code, but nobody has yet confirmed in a browser that this merged build runs. The published toy on claude.ai is the reviewer's own build and is not affected.
+- From now on: fetch **and merge** before committing, not only before pushing.
+
+## 2026-12-06 12:32 — Merged critters build confirmed by the owner
+
+- The owner opened the GitHub page copy of the critters toy (the text-merged build with both the learned route rule and the species drawing pass, 404,431 bytes) and reports: "It works". The check asked for at 12:23 is closed.
 ## 2026-12-06 13:05 — Critters toy: whole bodies bump; bugs bump into and feel each other (cloud thread, PR; not published)
 
 **Owner's ask:** "We need to work on critter critter collision. Also on the tail of long ones clipping through obstacles", then "Critters should also identify each other as obstacles".
