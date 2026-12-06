@@ -5963,6 +5963,29 @@ Paired against no drift: sheet −2.4 ± 2.3 (1.5), −8.0 ± 1.8 (5); sheet_hc 
 - **Note for all sessions:** `main` now has two writers (this laptop and cloud threads through pull requests). I will fetch before every push from now on.
 - Not read yet: the "train small, combine, apply big" results.
 
+## 2026-12-06 12:30 — Critters toy: species drawing pass (cloud thread, PR; drawing only, not published)
+
+**Owner's ask:** "improve the looks of some critter species in the main toy ... look more like their own species. Melding segments with visually fake joints, more organic shapes."
+
+**Changed:** `walk/web/page.html` only (drawing functions `segForms`, `drawBug`, `drawLeg3`, `crawlerProfile`, `drawCrawler`; new `chaikin`, `blurR`, `creaseAt`, `nearIdx`, `speciesEyes`, `stubLeg`, `spiderLeg`, `spiderDetails`). `sim.js`, the rules, the controllers, hips and feet positions used by the physics are untouched. `walk/web/index.html` and `docs/critters/index.html` are NOT rebuilt (they stay equal to the published 1796552091-f2b8); rebuild with `python build.py` (writes `out/index.html`) once the owner likes it.
+
+- All bodies: the spine is rounded off at each joint (Chaikin, 2 passes) so bends flow instead of kinking; legs now leave the body inside the drawn outline.
+- **Insect → ground beetle:** short head sunk into a wide shield (pronotum), oval wing cases reaching forward over the rear of the chest, seam, front rim, three grooves per case, beaded feelers, two compound eyes.
+- **Ant:** slim chest with a hump and saddle, thin stalk with a node, three bands across the rear, a seam across the chest, two compound eyes, slimmer legs.
+- **Centipede:** plates melded a little; the rear rim of each plate drawn over the next (shingles) as the fake joint; a faint midline; clusters of simple eyes; slimmer legs.
+- **Caterpillar:** segments melded into one plump tube (radius smoothed along the spine, fullest mid-body); creases at real joints plus two fainter rings per segment (fake joints), a breathing hole each side, a dashed line down the back, a back pattern from the look (saddles, chevrons, eye-spots or a side stripe); dark head capsule with a pale inverted-Y seam and six small eyes; the legs are drawn as short stubs under the body (pointed true legs, fat prolegs with hooks) that point at the simulated foot and lift when it lifts.
+- **Spider (chaser, and the Explorer page's spider):** a carapace narrower at the eyes, a thin waist, the abdomen behind; jaws with fangs, palps, a pit with grooves to the legs, a heart mark and chevrons on the abdomen; each leg gets a fake ankle so it rises to a high knee and arches down to the foot, with bristles.
+
+**Checked (headless Chromium):** all 9 body types in the builder plus the arena's four kinds and the chasing spider drawn, 0 script errors in 4 runs. Draw time per frame (paused, 40 frames × 3, one seed; scenes differ a little between builds): insect 7–8 ms → 7–8 ms, ant 2 → 2, centipede 8 → 6–7, caterpillar 9–12 → 12–14 at close zoom, spider 6–7 → 7–10 ms. Not measured on a phone.
+
+Before/after: `walk/web/shots/species_before_after_20261206.png`; every body type: `walk/web/shots/species_all_kinds_20261206.png`.
+
+**Honest limits:** the caterpillar is still as long as its physics body (about 13 widths), longer than a real one; its legs no longer reach the simulated foot (on purpose: they are stubs). The insect's look still varies by the random "look" (abdomen size), so some beetles are rounder than others. Judged by eye only.
+
+## 2026-12-06 12:45 — Species drawing pass approved by the owner: rebuilt, merged, published
+
+- Owner: "Approved". `walk/web/index.html` and `docs/critters/index.html` rebuilt from `page.html` (`python build.py`), merged to main through PR #2, and the public "Ink critters toy" artifact republished with the same build (was 1796552091-f2b8).
+
 ## 2026-12-06 12:21 — Wiring school, round 1 (one, multi, flow × 3 seeds): the rules learn to doubt but not to beat one fixed fading speed; cause found; funnel added
 
 **Runs:** `KIND=one|multi|flow SEED=1,2,3 python wireschool.py` (1500 steps, 150-step training streams) → `walk/results/wire_<kind>_<s>.json`, `runs/wire_<kind>_<s>.pt`. All nine evaluated on the same streams by `walk/wire_eval.py` → `results/wire_eval.json` (48 streams of 400 steps per cell; paired differences with SEM over streams; REVIEW 10:50 item 4).
@@ -5994,3 +6017,10 @@ Mixed regime, paired against the fixed fade (± SEM over 48 streams): one +0.037
 - T3. Funnel against hourglass (the owner's question): my guess is the funnel is at least as good (lower mixed surprise in ≥ 2 of 3 seeds), because "a single event drains, repeated evidence gets through" is exactly what telling door rates apart needs. Low confidence.
 - T4. Repetition builds trust in the funnel: five crossings keep the belief above 65% for ≥ 1.5 × as long as one crossing, in ≥ 2 of 3 seeds; not in `one` (≤ 1.3 ×).
 - T5. No kind comes within 0.01 of the mixture observer (0.401).
+
+## 2026-12-06 12:23 — Merged GitHub's main again (pull request #2: critters species drawing pass); one thing to check in a browser
+
+- My push of the 12:21 entry was rejected: I had fetched but not merged before committing (my own new rule, broken at once). `origin/main` had `dabc8c2`, `91ca923` and the pull-request merge `6176b28` (merged by the owner at 12:12): a drawing-only pass on the critters toy (`docs/critters/index.html`, `walk/web/index.html`, `walk/web/page.html`, two screenshots) and two log entries.
+- Merged. One conflict, the end of `LOG.md`: both kept. The other session's entries are stamped 12:30 and 12:45, ahead of this laptop's clock (12:23 now; their commits are 11:07 and 11:12 by git), so the order in the file is by commit time, not by stamp.
+- **To check:** the species pass was built at 11:07–11:12; the reviewer's learned-route build reached this laptop at 11:15 and I pushed it at 11:18. GitHub then merged the two versions of the built page as text. The result (404,431 bytes, both copies identical) parses under node and contains both the route rule (`route_1_v2`) and the drawing code, but nobody has yet confirmed in a browser that this merged build runs. The published toy on claude.ai is the reviewer's own build and is not affected.
+- From now on: fetch **and merge** before committing, not only before pushing.
