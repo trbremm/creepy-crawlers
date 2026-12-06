@@ -6513,3 +6513,31 @@ Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons,
 - K2. A pass costs error at once (≥ 2 points in ≥ 8 of 12 passes) and training wins it back within 500 steps.
 - K3. Final error with clustering passes is no better than with random moves of the same size (within the seed spread). If clustering passes end clearly better (≥ 3 points in ≥ 2 of 3 seeds), moving like-with-like does something a shake does not.
 - K4. `posgrad` is the best arm.
+
+## 2026-12-07 00:25 — Sheet volume with all links by position: learns Life exactly; clusters along depth are NOT more orderly than in the wired volume (15 runs + analysis)
+
+**Run.** `python proxdepth.py train <fam> <seed>` for still / osc / ship / mixed / soup, seeds 10 r + 0..4 (r = 0, 1, 2), 2,500 steps (about an hour for 8 at a time on a busy machine); then `python proxdepth.py analyse`. Files: `ca/results/proxdepth_parents.jsonl`, `proxdepth_analysis.txt` (full print-out), `proxdepth_analysis.json`. The same analysis was run on the wired parents `runs/sp_*.pt`.
+
+**Parents, % wrong on active cells:** soup parents 0.01 / 0.01 / 0.00 on soup, and 0.00 on every family, with the exact Life rule table in 3 of 3 (129 numbers; no direction told apart anywhere). Family parents: 0.00–0.07 on their own family, 25–43 on soup, as in the wired volume. Mixed parents: 2.44 / 0.78 / 1.96 on mixed scenes (wired: 0.55 / 0.30 / 1.30).
+
+**Mixed volume, structure along depth (3 replicates each):**
+
+| | by position (new) | wired (`spatial.py`) |
+|---|---|---|
+| runs of clusters along depth (k = 4), fewer = more contiguous | 11, 11, 12 | 8, 7, 10 |
+| the same for random layer order | 11.4, 12.5, 12.8 | 11.6, 12.2, 12.8 |
+| chance of so few runs at random | 0.52, 0.25, 0.40 | 0.023, 0.003, 0.081 |
+| unlikeness of neighbouring layers / of other pairs | 0.83, 0.87, 1.00 | 0.49, 0.52, 0.57 |
+| selective clusters (target ≥ 2 points and ≥ 2 × any other) | 1 of 12 | 0 of 12 |
+
+The one selective cluster is a single layer (replicate 0, layer 7: oscillators +6.3, ships −0.8, still lifes 0.0).
+
+- P1 (Life learned less exactly than wired): **wrong, it is exact** in 3 of 3.
+- P2 (clusters more contiguous than wired): **failed, the opposite.** In the position-wired volume the clusters lie along depth no more orderly than chance; in the wired one they are more orderly than chance in 2–3 of 3.
+- P3 (neighbouring layers more alike, 3 of 3; wired fewer): **failed, the opposite.** Wired neighbours are about twice as alike as other pairs; position-wired neighbours barely differ from other pairs.
+- P4 (at least one selective cluster in at least 1 of 3): held to the letter, 1 of 12, a single layer. Not a tool.
+
+**Reading.**
+- Finding 1 of the handoff now stands on the owner's terms: Life, exactly, with every link decided by distance and 129 numbers.
+- But deciding links by distance did not make the sheets organise themselves along depth. If anything the wired volume has more order there (its separate up and down links can pass things along a chain of layers; a distance-only link cannot tell up from down, so there is no chain direction). My guess at 22:12 that proximity would give the pressure for clusters was wrong for this sheet volume.
+- The sheets were my imposition (LOG 23:33). The owner's own mechanism for clusters, passes that move neurons, is the next run (`clusterpass.py`, started automatically after this).
