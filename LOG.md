@@ -6491,3 +6491,11 @@ Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons,
 - **Over time the coarse wave fades fastest in absolute terms** (0.96 → 0.50–0.70 at gap 320; middle 0.52–0.68 → 0.37–0.48). I expected shape to be the most durable part. Not explained. With 96 neurons it is the same: at gap 320 the fine wave is the best kept (0.57–0.67 against coarse 0.48–0.64).
 - Hearing is used heavily by the small tissue (switching it off after training costs up to 0.46).
 - Not yet recorded for the viewer (the page draws one value per neuron; here the answer lives on the points). To do.
+
+## 2026-12-06 23:33 — Owner's original picture: neurons differentiate by passes of clustering
+
+- Asked what my "choice of layers" in `proxdepth.py` meant, I explained: all neurons on one sheet are forced copies; only sheets differ; so clusters can only be groups of sheets, and the sheets are put there by me.
+- Owner: "Oh I thought those specializations would still emerge, because they would still accumulate weight and have a trigger function like artificial neurons". Then: "I wanted differentiation by passes of clustering in the beginning, remember?"
+- This is not in the handoff notes or anywhere in this folder (searched the .md files); it comes from the earlier claude.ai thread, which I cannot see. The handoff kept clustering only as an analysis after training (k-means on layer profiles), not as the way neurons become different. Saved as a standing note.
+- **Written, not yet run in full:** `ca/proxfree.py`: the position-wired Life volume with nothing shared, each of the 4,096 neurons with its own 8 numbers (32,769 in all), and an optional pull that draws neighbouring neurons towards similar settings. Smoke (300 steps, soup, seed 4, no pull): 30.0% wrong on active cells; neighbours exactly as unlike as strangers (likeness ratio 1.00 on the board, 1.00 in depth).
+- My reading of "differentiation by passes of clustering" (to be confirmed by the owner): start with every neuron the same; train; then a pass groups neurons (by what they do and where they are) and lets each group take its own settings; train again; repeat, so kinds of neurons split step by step and regions form by themselves.
