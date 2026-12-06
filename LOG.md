@@ -6282,3 +6282,9 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 - L1 (the per-number version repairs in ≥ 1 of 3): **failed, 0 of 3.** L2 (one strength per side does no better): held, trivially. L3 (trap stays): held.
 
 **So far, repair after damage (runs that repaired / runs):** labelled sides 2 / 3; direction-blind (max + mean) 0 / 3; unequal fixed strengths, one sum 0 / 6; nearness only in a volume 0 / 9; no neighbours 0 / 3. Only hearing each side separately has worked. Whether sums along the volume's own axes do is the queued test.
+
+## 2026-12-06 21:55 — Owner does not like the damaged-neuron lesson
+
+- Owner: "I don't like the damaged neuron scdba3" (read as "scenario").
+- No further lessons will be built on silencing neurons. The 18 queued axis runs (`_ax`, `_edge`) use that lesson and are left to finish, since they are the only test of the eigen-axis hearing so far; their result will be read as a test of the axes, not as a memory result.
+- Alternatives put to the owner in the chat (nothing run): patterns too large for one neuron, several items stacked along depth, smooth patterns held by a population.
