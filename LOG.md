@@ -5728,3 +5728,20 @@ Paired: sheet − none +25.9 ± 3.6; sheet − sheet_nocur −0.2 ± 4.1; sheet 
 - X1. Under pressure the volume beats the flat sheet where rounds are short: 16 × 16 at K 24 and 32 × 32 at K 24, by ≥ 3 points of cells right in ≥ 2 of 3 seeds each.
 - X2. And beats the hand rule given the same 24 rounds on 32 × 32 (85.0%) by ≥ 5 points in ≥ 2 of 3 seeds (W2 again, now with a reason to use depth).
 - X3. The price: with plenty of rounds (32 × 32, K 96) it is no better than today's volume (mean cells right ≤ 96.7).
+
+## 2026-12-06 08:50 — Curiosity inverse to hunger on the long day (1800 s, 60 worlds): the highest food of all sheets, not clearly
+
+**Run:** `DAY=1800 TAG=_day1800_hc ONLY=sheet_hc python mazemem.py` → `walk/results/mazemem_day1800_hc.json`.
+
+| bug | food per day | by quarter | return meals | rooms |
+|---|---|---|---|---|
+| none | 50.8 ± 2.1 | 12.9 11.6 13.0 13.3 | 24.1 | 14.2 |
+| sheet (fixed curiosity) | 76.8 ± 3.0 | 16.1 18.4 20.1 22.2 | 29.1 | 14.0 |
+| sheet_nocur | 77.0 ± 3.3 | 18.1 21.4 17.6 19.9 | 23.1 | 10.3 |
+| **sheet_hc** (curiosity inverse to hunger) | **80.6 ± 3.2** | 17.1 21.2 20.4 21.8 | 29.8 | 12.6 |
+
+Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +29.8 ± 3.6.
+
+- L1 (not below the fixed-curiosity sheet): held (+3.9 ± 3.8).
+- L2 (last quarter at least sheet's 22.2): narrowly failed (21.8).
+- It has the highest food of the sheets in the long day and was second in the short one, with the early start of the incurious sheet (17.1, 21.2 in the first two quarters) and the late level of the curious one (21.8). Neither difference reaches 2 SEM, so: at least as good as either, on 60 worlds. With the reversed control clearly worse (short day, −5.2 ± 1.8), hunger-set curiosity is the version to carry forward and, later, to school.
