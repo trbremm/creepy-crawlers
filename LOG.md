@@ -6224,3 +6224,19 @@ Plain lessons at gap 20: 100% in 3 of 3. At gap 320 the two repairing runs hold 
 - L1. `DIR=3` repairs (silenced cells ≥ 80% at 25% damage, gap 20) in ≥ 1 of 3: eight message numbers mixed with different strengths per side can be un-mixed.
 - L2. `DIR=2` repairs in fewer runs than `DIR=3`, possibly none: with one strength per side the four voices arrive as one blurred sum, and telling them apart needs a code the rule must invent.
 - L3. The trap stays: every run sits at 87.5% for at least 1,000 steps.
+
+## 2026-12-06 21:06 — Owner: volumes and proximity, not wiring. School rebuilt as a volume; predictions
+
+- Owner, on my two "uneven lattice" variants: "I thought we worked with volumes and neurons proximity, not wiring". Right: both variants (and the four labelled sides before them) are hand-set wiring. A link strength of 1 to the left and 0.35 to the right cannot even come from positions: nearness is mutual.
+- **The 6 runs started at 20:59 (`_patch_lat2`, `_patch_lat3`) are kept only as a wiring control,** not as the owner's idea.
+- **A point about geometry:** in a single regular lattice the neighbours on opposite sides are always equally far, so nearness alone can never tell them apart. Unevenness has to come from two lattices laid over each other with an offset, or from irregular positions.
+- **Correction to 17:32:** I wrote that repair "cannot be expressed" with direction-blind hearing. Too strong. If every neuron keeps the average of what its neighbours held and a silenced neuron averages those, its own bit comes back with weight 4 against a noise of about 4.5 from the other neurons: roughly 80% right, by my estimate. So the 0 of 3 there was at least partly the trap.
+- **New file `walk/memvol.py`.** Neurons at points in space. A neuron hears one sum of its neighbours' messages, each weighted by exp(−(distance / 0.7)²), nothing beyond 1.6; no labels, no sides, one rule, 1,353 numbers. Geometries: `square` (flat 6 × 6, spacing 1; each neuron hears 4 near neighbours at strength 0.13 and 4 diagonal ones at 0.017), `two` (two 6 × 6 lattices, the second shifted by (0.35, 0.15) and 0.7 above: 72 neurons, 15 neighbours each, strengths 0.27 to 0.01), `jitter` (6 × 6 with every neuron moved at random, sd 0.2 in all three directions; a new layout for every training batch, tested on a layout never seen). Same lessons, activity only; damage = 25% of neurons silenced for 5 steps. Test also with hearing switched off after training (`deaf`).
+- **Run next:** `GEO=<square|two|jitter> SEED=<1|2|3> python memvol.py`, 3,000 steps, 9 runs.
+
+**Predictions (low confidence throughout):**
+- V1. `square`: silenced neurons ≤ 85% in 3 of 3 (the symmetric ceiling of about 80%), and at chance in at least 1 (trap).
+- V2. `two` beats `square` on silenced neurons in the runs that leave the trap: the offset gives each neuron one clearly nearest partner (0.27 against 0.13), a natural place for a copy.
+- V3. `jitter` repairs less than `two`: the layout changes every batch, so the rule cannot rely on any fixed pattern of nearness.
+- V4. None reaches the labelled-sides result (97% in its best run).
+- V5. Hold, resist, overwrite stay ≥ 99% at gap 20 in 9 of 9.
