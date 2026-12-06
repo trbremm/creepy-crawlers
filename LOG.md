@@ -5837,3 +5837,10 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - Predictions P-F1..P-F5 held (P-F4 only on the 3-seed mean: two seeds at 0.131 vs <= 0.13).
 - Odd: gates never opened (all 0.25-0.29), so the soft ranking is weak; the hard retrain is the clean test. NEAR has the same hops (3.0) but is worse than F2; guess: a labelled shortcut slot lets the rule treat far news differently (untested).
 - Next: NEAR with its nearby inputs routed through the shortcut slot (does the labelled channel matter?); try a learned fold on a tentacle/leg chain.
+
+## 2026-12-06 10:20 — Branch `arena` merged into `main`; one branch from now on
+
+- `arena` had 5 commits not in main (spider arena with lifetime learning and evolving bodies; arena scenarios with island cross-pollination; sweep arena), 186 files, 76 MB, mostly under `walk/results/arena/` and `walk/runs/arena/`.
+- One conflict, `LOG.md`: main's log kept; the branch's 611 added log lines saved unchanged as **`LOG_arena.md`**.
+- With `tentacle` (10:18) and `combine/project-milli-vibe` (10:19) this puts every branch's work on `main`. The three other branches on GitHub are then removed (their commits are all reachable from main).
+- Logs: `LOG.md` (main line), `LOG_tentacle.md`, `LOG_arena.md`.
