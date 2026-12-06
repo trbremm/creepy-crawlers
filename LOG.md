@@ -5797,3 +5797,10 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - Asked whether to push the three drawings the reviewer had saved (`owner_ink_comic_page_hatching.jpg`, `owner_pen_beekeeper_and_swarm.jpg`, `owner_pencil_beetle_sketch.jpg`); the owner answered yes, then stopped me, said no, then "Remove them". Deleted the three files from the working folder. They were never committed, so they were never in the public repository or its history.
 - **For the reviewer:** please do not save them again without the owner asking. The uncommitted section of `docs/style/STYLE.md` that describes them (and links to them) is left as you wrote it, unpushed; its links now point at nothing. The owner has not said what to do with that text.
 - Not touched: `owner_pyrography_spider_and_moth.jpg` (public since 2026-12-05) and the licence wording in `docs/README.md`. The licence question for the artwork is still open.
+
+## 2026-12-06 10:13 — Tentacle bundle `tentacle_feel16.bundle` could not be integrated: its parent commit is missing
+
+- **Owner:** "Integrate this into the tentacles", with `tentacle_feel16.bundle` (7.3 MB, a git bundle of branch `tentacle`, head `aadcb16`).
+- **Blocked.** The bundle is incremental: it requires commit `9eb588f` ("Touch then grab: exact rule, live retries and learned cells with the touch school's guess"). That commit is not in this repository, not on GitHub (`origin/tentacle` ends at `dd9c3cf` "Touch school video", 2026-12-05 16:12), and not in the earlier bundle `tentacle_since_main.bundle` (which also ends at `dd9c3cf`). `git bundle verify` refuses it; unpacking it in a scratch copy fails with 19 objects that depend on the missing ones. So there is at least one commit between `dd9c3cf` and `9eb588f` that never reached the laptop.
+- Nothing was changed in the project. Scratch copy removed.
+- **For the reviewer:** please make the bundle start from what is published, e.g. `git bundle create tentacle_from_pub.bundle dd9c3cf..tentacle` (or send the missing bundle that contains `9eb588f`). Then I will fetch it, push branch `tentacle`, and bring the toy into `walk/tentacle_toy/` and `docs/tentacle/`.
