@@ -2744,3 +2744,57 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - The learned cells with touch gain on round objects (+15 to +30 points for true touch), but not on average. The seed spread is still large: guess 45–80%.
   - The no-touch cells get worse on 16 segments (25–36% against 43–58%). Without knowing the side, the finer arm's tighter curls miss more often.
   - Lesson: check how a success test can be gamed. The loophole was there on 8 segments too; those cells just never found it.
+
+## 2026-12-06 — Grab by feel: train small, combine, apply big (owner: "I would still prefer to do the method of train small, combine and apply big")
+- **Why:** the single learned cells swing from 45% to 80% across seeds, and the exact rule with retries beats them all.
+- **Exact local rule first, made scale-free** (`walk/tentcomb.py rule`): a joint within 0.4 m below the touched segment curls towards the touched side by 8 rad/m × its segment length (capped at the joint limit), with gravity compensation.
+  - True touch, 300 touches per arm (`results/feel/comb_rule.json`): **8 segments 68%, 12: 77%, 16: 83%, 24: 80%**; round objects 46 / 71 / 82 / 70%.
+  - One rule, set in metres, works at every resolution. This is the target the small schools copy.
+- **Small schools, trained on 8 and 12 segments only:**
+  - **feel:** the touch school (unchanged).
+  - **bend:** a fresh shared cell (16 units) copies the rule's muscle commands by gradient (behaviour cloning with DAgger, through its neighbour messages).
+    - Its touch sockets are in metres: where the touch ends relative to this joint (/ 0.4 m), side, and its own segment length.
+    - It must learn the gravity load from its own senses and messages; the rule reads it from MuJoCo.
+  - "Hold on" is left out for now: the rule already holds once the hook is made.
+- **Combine:** the touch school's guess goes into the bend cell's sockets, with no training together.
+- **Apply big:** 16 and 24 segments, never trained on. On 24 segments the 16-segment touch school is used unchanged (its pressure points are then 0.83 cm apart, never seen).
+- **Predictions (before the bend runs):**
+  1. The bend cell with the true touch reaches 80% or more of the rule's held rate on 8 and 12 segments, in 2 of 3 seeds.
+  2. On 16 and 24 segments, unchanged, it keeps 70% or more of the rule's held rate, in 2 of 3 seeds.
+  3. Combined with the touch school's guess on 16 segments, it comes within 10 points of itself with the true touch, in 2 of 3 seeds.
+  4. Without touch input it holds 10% or less.
+  5. The seed spread is under 15 points on 16 segments, against 35 points for the single ES cells.
+
+## 2026-12-06 — Train small, combine, apply big: results (bend school 3 seeds × 2 training sets; 300 test touches per arm size)
+- **Bend school:** 8 rounds of DAgger, 40 episodes per arm size per round, 300 gradient steps per round. About 5 minutes per seed on one core, against about 2.5 h for one ES cell.
+- **Trained on 8 and 12 segments** (`results/feel/comb_apply.json`), held, seeds 1 / 2 / 3:
+
+  | Segments | Bend + true touch | Bend + touch school's guess | Bend, no touch | Exact rule, true / guess |
+  |---|---|---|---|---|
+  | 8 (trained) | 61 / 63 / 61% | 56 / 58 / 54% | 0–3% | 63 / 58% |
+  | 12 (trained) | 75 / 81 / 81% | 68 / 76 / 73% | 0–2% | 80 / 71% |
+  | **16 (new)** | 63 / 75 / 76% | **61 / 72 / 73%** | 0–7% | 82 / 77% |
+  | **24 (new)** | 35 / 54 / 45% | 33 / 51 / 42% | 0–24% | 78 / 73% |
+
+- **Trained on 8, 12 and 16 segments** (`comb_apply_8to16.json`), held, seeds 1 / 2 / 3:
+
+  | Segments | Bend + true touch | Bend + guess | No touch | Rule, true / guess |
+  |---|---|---|---|---|
+  | 16 (trained) | 75 / 70 / 88% | 71 / 66 / 81% | 0% | 82 / 77% |
+  | **24 (new)** | 76 / 59 / **93%** | 72 / 55 / **87%** | 0% | 78 / 73% |
+
+- **Touch school on bigger arms:** the 16-segment school gets the side right 100% of the time on 24 segments (its pressure points closer than it ever felt), and the exact segment 75–77% (shorter segments).
+- **Predictions:**
+  1. At least 80% of the rule's rate on the trained sizes, 2 of 3: **held**, 3 of 3 (94–100%).
+  2. At least 70% of the rule on the new sizes, 2 of 3: **held for 16** (77 / 92 / 93%), **failed for 24** (44 / 69 / 57%) when trained on 8 + 12 only. Trained on 8 + 12 + 16, 24 segments gets 97 / 76 / 119%.
+  3. Guess within 10 points of true on 16, 2 of 3: **held** (−1, −3, −4).
+  4. No touch at 10% or less: **held**, except one 24-segment seed at 24%.
+  5. Seed spread under 15 points on 16: **held** (13 true, 12 guess; single ES cells: 35). On 24 the spread is large again (59–93).
+- **Reading:**
+  - Train small, combine, apply big works when "big" is up to about 1.5× the biggest trained size. From 12 to 16 segments the cell keeps 77–93% of the rule; from 12 to 24 it does not.
+  - Adding 16 to the training makes 24 work, and one seed beats the exact rule there (93% against 78%).
+  - The combination needs no joint training: the touch school's guess costs 3–6 points against the true touch.
+  - Compared with the single ES cells on 16 segments (guess 80 / 61 / 45%), the combination is steadier (61 / 72 / 73%, or 71 / 66 / 81% when also trained on 16) and costs about 30× less compute. But it has not beaten the exact rule on average.
+  - The cell copies a rule, so the rule is still its ceiling, except where it happens to do better (seed 3 on 24).
+  - "Hold on" was not needed as a school: the copied rule keeps holding after let-go.
+- **Next ideas:** retries for the combined cell (the rule gained 12 points from them on 16 segments); and ES fine-tuning from the copied cell with the anti-fling score, to go past the rule.
