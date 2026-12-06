@@ -6402,3 +6402,43 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 - R4. `AXIS=0` (distance only, symmetric): trains to ≤ 90% exact at 8 bits in ≥ 2 of 3 seeds, and extrapolates worse than `AXIS=1`. Symmetric strengths make an energy-descending network. That can in principle still settle to the right sum, but I expect training to find it rarely.
 - R5. Where it works, the answer is resting: exact at S and S+20 agree on ≥ 99% of numbers.
 - R6. Learned positions: points stay spread out; no clear clustering at 16 points per slice (low confidence).
+
+## 2026-12-06 23:08 — Ribbon addition: nearly everything extrapolates 8 → 128 bits; the open cylinder is as good as the loop or better (12 runs)
+
+**Run.** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python ribbon.py` via `ribbon/run_all.sh` (4 at a time on 4 cloud cores, about 1 minute each). Results `ribbon/results/ribbon_L*_A*_s*.json`, logs `ribbon/results/logs/`.
+
+Exact sums (200 test numbers per length), per seed 1 / 2 / 3:
+
+| volume | 8 bits | 16 | 32 | 64 | 128 | 32 placed from slice 8 |
+|---|---|---|---|---|---|---|
+| open, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 |
+| loop, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / .98 / 1 | 1 / .985 / 1 | 1 / .92 / 1 | 1 / .995 / 1 |
+| open, distance only | 1 / 1 / 1 | 1 / 1 / 1 | .995 / 1 / .99 | 1 / 1 / .98 | .96 / 1 / .92 | .995 / 1 / .98 |
+| loop, distance only | 1 / 1 / 1 | .975 / .975 / .98 | .915 / .955 / .945 | .74 / .975 / .82 | .44 / .895 / .635 | .85 / .955 / .92 |
+
+The answers are resting: exact at S and at S+20 steps agree on ≥ 97% of numbers in all 12 runs (≥ 99% in 10).
+
+**Against the predictions:**
+- R1 (axis arm ≥ 95% at 128 bits in ≥ 2 of 3, loop and open): **held** (open 3 of 3; loop 2 of 3, the third at 92%).
+- R2 (loop no different from open): **held for the axis arm, failed the other way for distance only.** There the loop is worse (44–90% at 128 bits against 92–100% open). I have no checked explanation. A guess: the open cylinder's bottom end gives every slice the same "which way is down" cue during training, and the loop has to get it from the irregular shape of the slice alone.
+- R3 (open cylinder, number moved away from its end): **held**, within 2 points.
+- R4 (distance only trains to ≤ 90% at 8 bits): **wrong.** All 6 runs reach 100% at 8 bits, and the open ones extrapolate nearly as well as with the axis. Symmetric strengths are enough. The direction comes from the cloud itself: the 16 points of a slice are not placed mirror-symmetrically, so a point's neighbours one slice up differ from its neighbours one slice down.
+- R5 (resting): held.
+- R6 (clusters): not analysed yet.
+
+**Reading.** The repeated slices make this easy: every slice runs the same small rule, so a rule that adds 8 bits adds 128. This test cannot show what the loop is for. The owner also pointed out (22:58) that a carry is digital, not the kind of pattern the volumes are meant for. **Addition is dropped for this question; next is an analog task (`ribbon/wave.py`).**
+
+## 2026-12-06 23:12 — Ribbon, analog task (`ribbon/wave.py`): continue a smooth pattern over the unseen part; predictions
+
+- Owner (22:58): "A carry is a digital issue". New task, same volume and arms as `ribbon.py` (no links; strength from separation only; points move; loop vs open; distance only vs distance + axis).
+- Pattern along the axis: three waves, wavelength 8, 4 and 2 slices, random strengths and phases. The first 6 slices are shown (each point gets the value at its own place). Every point in the other slices must answer the value at its own place. Train 16 slices (10 hidden); test 32, 64 and 128 slices (26, 58, 122 hidden), settling 3 steps per hidden slice. Score: share kept (1 − squared error / variance), binned by distance above the shown part. A sum of three waves follows a local rule (each value is a fixed mix of the ones just behind it), so local dynamics could in principle carry it on without end.
+- On the loop, the far end of the hidden part touches the shown part again from below. That is what the loop offers here, and why the bins are counted going up.
+- **Seen before these predictions (smokes, not results):** loop, seed 1, 2,000 steps: share kept 0.10 (distance only) and 0.04 (with axis) at the training length. Next to nothing.
+- Owner's fallback if this does not go well (23:03, 23:04): two spirals of opposite handedness, connected, inside the same cylinder, shaped with moiré lessons (pitches slightly mismatched, so the crossings beat slowly).
+- **Run:** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python wave.py`, 4,000 steps, 12 runs.
+
+**Predictions:**
+- W1. Share kept at the training length (16 slices) ≤ 0.3 in ≥ 10 of 12 runs. The smokes barely moved, and one number per neuron has to carry both the phase and the strength of three waves across 10 slices.
+- W2. Where anything is kept, it is the coarse wave and the slices next to the shown part (1–4 slices: at least 0.1 above 5–10).
+- W3. The loop beats the open cylinder on the hidden slices just below the shown part (top of the hidden range), because there it hears the shown part from both sides. Not measurable if W1 holds.
+- W4. At 64 and 128 slices, share kept ≤ 0.05 beyond 26 slices in 12 of 12 runs.
