@@ -6273,3 +6273,12 @@ Same at 10% and 50% damage and at gap 320; with hearing switched off after train
 **Reading.** With nearness as the only wiring, 0 of 9 trainings found any repair, uneven geometry or not (and 0 of 3 on the wrapped sheet at 17:32). My estimate was that about 80% is reachable in a symmetric lattice; no rule found it. So either the estimate is wrong or the trap is complete here; not separated. The memory itself (hold, resist, overwrite, 16 × longer than trained) is perfect in 9 of 9 and lives inside each neuron.
 
 **Still running:** the 6 wiring-control runs (`_patch_lat2/3`); queued behind them the 18 axis runs (`_ax`, `_edge`).
+
+## 2026-12-06 21:46 — Wiring control (unlabelled links of unequal strength): no repair (6 runs)
+
+**Run.** `ARM=act SEED=<1|2|3> DIR=<2|3> PATCH=0.25 TAG=_patch_lat<2|3> python memschool.py`, 3,000 steps (44 minutes each on a crowded machine). Results `results/mem_act_<seed>_patch_lat<2|3>.json`. Not the owner's idea (see 21:06); kept as a control.
+
+- Silenced cells after 25% damage, gap 20: one strength per side 49.2, 50.6, 50.3; a strength per side and per message number 49.2, 48.8, 50.8. Spared cells 100%. All runs sat at the latch-only score (86–88%) from step 500 to the end.
+- L1 (the per-number version repairs in ≥ 1 of 3): **failed, 0 of 3.** L2 (one strength per side does no better): held, trivially. L3 (trap stays): held.
+
+**So far, repair after damage (runs that repaired / runs):** labelled sides 2 / 3; direction-blind (max + mean) 0 / 3; unequal fixed strengths, one sum 0 / 6; nearness only in a volume 0 / 9; no neighbours 0 / 3. Only hearing each side separately has worked. Whether sums along the volume's own axes do is the queued test.
