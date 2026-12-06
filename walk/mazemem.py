@@ -46,6 +46,7 @@ L, G, DOOR, PR, NI_, SIGHT, ENC = 22.0, int(E('G', '4')), 8.0, float(E('PR', '4'
 W, NCR = L * G, 4; CS = L / NCR; NC = G * NCR
 DAY, REGROW, MOVE, SHUT, NP, LOOPS = float(E('DAY', '600')), float(E('REGROW', '60')), float(E('MOVE', '150')), float(E('SHUT', '0')), int(E('NP', '3')), int(E('LOOPS', '3'))
 BETA = 0.7   # small chambers keep 0.6 (rooms) / 0.8 (quarter rooms) of the activity per link  # small chambers: activity kept per link (a room is a long step, so it costs more); BETA: weight of a coarser chamber's activity handed down
+DRIFT = float(E('DRIFT', '0'))
 CMAX, HT = float(E('CMAX', '0.6')), float(E('HT', '60'))   # hunger-set curiosity: hunger rises 0 -> 1 in HT s after a meal
 FM, FT, CUR, GAM, TG = float(E('FM', '0.002')), float(E('FT', '0.04')), float(E('CUR', '0.15')), 0.9, 0.3
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -127,12 +128,13 @@ def run(brain, seed, bug, trail=None):
     pos, th, c, ur = rcen((G // 2, G // 2)) - 1.0, rb.uniform(0, 2 * np.pi), 0.0, 0.0
     steps = int(DAY / DT); eaten = np.zeros(4, int); bumps = 0; returns = 0; entered = {room(pos)}; nmove, nshut = MOVE, SHUT if SHUT > 0 else 1e18
     lastin = {}; gap = {}; rnow = room(pos); ate = False; pmeal, tmeal = np.zeros(2), -1e9; target = None; aligned = False
+    off, rd = np.zeros(2), np.random.default_rng(int(seed) + 34)                                    # off: error of the bug's reckoned position (DRIFT m per 100 m walked); the sheet lives in the reckoned frame
     sheet = bug.startswith('sheet'); cur = sheet and bug not in ('sheet_nocur', 'sheet_slowonly'); trace = sheet and bug not in ('sheet_notrace', 'sheet_slowonly', 'sheet_hc_notrace')
     if sheet:
-        link = np.zeros((NC, NC, 4)); tried = np.zeros((NC, NC, 4), bool); M = np.zeros((NC, NC)); T = np.zeros((NC, NC)); cprev = cell(pos); push = None
-        gr = 2 * G if bug in ('sheet3', 'sheet_g8') else NC; visg = np.zeros((gr, gr), bool); visg[cellg(pos, gr)] = True      # curiosity grain: ground counts as visited per cell of a gr x gr sheet
+        link = np.zeros((NC, NC, 4)); tried = np.zeros((NC, NC, 4), bool); M = np.zeros((NC, NC)); T = np.zeros((NC, NC)); cprev = cell(pos + off); push = None
+        gr = 2 * G if bug in ('sheet3', 'sheet_g8') else NC; visg = np.zeros((gr, gr), bool); visg[cellg(pos + off, gr)] = True      # curiosity grain: ground counts as visited per cell of a gr x gr sheet
         lv = {'sheet3': (G, 2 * G), 'sheet2': (G,)}.get(bug, ()); gf = 0.97 if bug in ('sheet3', 'sheet2', 'sheet_g97') else GAM   # lv: the smaller chambers (cells per side), coarsest first
-        LK = {n: np.zeros((n, n, 4)) for n in lv}; MC = {n: np.zeros((n, n)) for n in lv}; TC = {n: np.zeros((n, n)) for n in lv}; pc = {n: cellg(pos, n) for n in lv}; tin = {n: 0.0 for n in lv}
+        LK = {n: np.zeros((n, n, 4)) for n in lv}; MC = {n: np.zeros((n, n)) for n in lv}; TC = {n: np.zeros((n, n)) for n in lv}; pc = {n: cellg(pos + off, n) for n in lv}; tin = {n: 0.0 for n in lv}
     if bug == 'map':
         import placemem as Pm, bugsmell as Bm
         mem = Bm.Memory('mb_rule_rev_1'); k = Pm.place(np.zeros(2)); mem.learn(k, 1.0); unit = mem.value(k); mem = Bm.Memory('mb_rule_rev_1'); val = lambda p: mem.value(Pm.place(p - W / 2)) / unit
@@ -149,11 +151,11 @@ def run(brain, seed, bug, trail=None):
         d = np.where(inroom, np.hypot(food[..., 0] - pos[0], food[..., 1] - pos[1]), np.inf); seen = d.min() < SIGHT
         if t % int(ENC / DT) == 0:
             if sheet:
-                M *= 1 - FM; T *= 1 - FT; cc = cell(pos)
+                M *= 1 - FM; T *= 1 - FT; cc = cell(pos + off)
                 fired = not seen and not ate and M[cc] > 0.05
                 if fired: M[cc] *= 0.9; T[cc] = 1.0
                 for n in lv:                                                                       # a small chamber is disappointed at its own scale: 20 s in its room (6 s in its quarter room) with no food seen and no meal
-                    MC[n] *= 1 - FM; TC[n] *= 1 - FT; cn = cellg(pos, n)
+                    MC[n] *= 1 - FM; TC[n] *= 1 - FT; cn = cellg(pos + off, n)
                     if not seen and not ate and MC[n][cn] > 0.05 and now - tin[n] > (20 if n == G else 6): MC[n][cn] *= 0.9; TC[n][cn] = 1.0; tin[n] = now
             if bug == 'map': mem.tick()
             ate = False
@@ -173,7 +175,7 @@ def run(brain, seed, bug, trail=None):
                 v = [(val(pos + r * np.array([np.cos(th + a), np.sin(th + a)])) * np.exp(-r / 30), a) for a in (0.0, 0.785, -0.785, 1.571, -1.571, 2.356, -2.356, 3.1416) for r in (5.0, 10.0, 20.0, 35.0)]; vb, ab = max(v)
                 if vb > 0.1: ur = 0.0 if abs(ab) < 0.3 else 0.6 * np.sign(ab)
             if sheet:
-                cc = cell(pos); r = M * (T < TG) if trace else M.copy()
+                cc = cell(pos + off); r = M * (T < TG) if trace else M.copy()
                 vis = np.pad(np.kron(visg, np.ones((NC // gr, NC // gr), bool)), 1)
                 fr = ~tried & ~np.stack([vis[2:, 1:-1], vis[:-2, 1:-1], vis[1:-1, 2:], vis[1:-1, :-2]], 2)   # frontier: an untried side with ground behind it the bug has never stood on
                 inj, pn = None, None
@@ -191,36 +193,37 @@ def run(brain, seed, bug, trail=None):
                     q = (cc[0] + dd[0], cc[1] + dd[1])
                     if 0 <= q[0] < NC and 0 <= q[1] < NC and link[cc][k] > 0 and gf * v[q] > best: best, bd = gf * v[q], k
                 push = None
-                if best > max(r[cc], 0.05): target = ccen((cc[0] + DIRS[bd][0], cc[1] + DIRS[bd][1]))
+                if best > max(r[cc], 0.05): target = ccen((cc[0] + DIRS[bd][0], cc[1] + DIRS[bd][1])) - off
                 elif cur and cu > 0.05 and fr[cc].any() and r0[cc] <= cu + 1e-9:                             # nothing better known: push at an untried side of this cell
-                    ks = np.where(fr[cc])[0]; push = int(ks[int(rb.integers(len(ks)))]); target = ccen(cc) + np.array(DIRS[push]) * CS
+                    ks = np.where(fr[cc])[0]; push = int(ks[int(rb.integers(len(ks)))]); target = ccen(cc) + np.array(DIRS[push]) * CS - off
         if goal is None and target is not None: goal = target
         if goal is not None: x[0:3] = S.look(pos, th, goal); u = b.act(thb, x)[0]
         else: u = ur
         c += (u - c) * DT / TAU; ac = abs(c); th += np.sign(c) * np.interp(ac, CMD, YAW) * DT; new = pos + np.interp(ac, CMD, SPD) * DT * np.array([np.cos(th), np.sin(th)])
         old = pos; pos, bump = step(pos, new, doors)
+        if DRIFT and not bump: off = off + rd.normal(0, DRIFT * np.sqrt(np.hypot(*(pos - old)) / 100), 2)
         if bump:
             bumps += 1; th += rb.uniform(np.pi / 2, 3 * np.pi / 2); c = 0.0
             if sheet:                                                                              # which side of the cell was hit; believed a wall if hit in front of where a door could be, or the cell is beside the door span
-                c0, c1 = cell(old), cell(np.clip(new, 0.01, W - 0.01)); out = not (0 < new[0] < W and 0 < new[1] < W)
+                c0, c1 = cell(old + off), cell(np.clip(new + off, 0.01, W - 0.01)); out = not (0 < new[0] < W and 0 < new[1] < W)
                 k = None
                 if out: k = 0 if new[0] >= W else 1 if new[0] <= 0 else 2 if new[1] >= W else 3
                 elif c0 != c1 and (c0[0] == c1[0] or c0[1] == c1[1]): k = DIRS.index((c1[0] - c0[0], c1[1] - c0[1]))
                 if k is not None:
-                    ax = 1 if DIRS[k][0] else 0; lat = old[ax] % L; lc = (c0[ax] % NCR + 0.5) * CS
+                    ax = 1 if DIRS[k][0] else 0; lat = (old + off)[ax] % L; lc = (c0[ax] % NCR + 0.5) * CS
                     if out or abs(lat - L / 2) < DOOR / 2 - 0.5 or abs(lc - L / 2) > DOOR / 2: tried[c0][k] = True; link[c0][k] = 0.0
                 target = None
         r2 = room(pos)
         if r2 != rnow: lastin[rnow] = now; gap[r2] = now - lastin.get(r2, now); rnow = r2; entered.add(r2); aligned = False
         if sheet:
-            c2 = cell(pos)
+            c2 = cell(pos + off)
             if c2 != cprev:
                 dd = (c2[0] - cprev[0], c2[1] - cprev[1])
                 if dd in DIRS: k = DIRS.index(dd); link[cprev][k] = 1.0; tried[cprev][k] = True; k2 = DIRS.index((-dd[0], -dd[1])); link[c2][k2] = 1.0; tried[c2][k2] = True
                 cprev = c2
-            visg[cellg(pos, gr)] = True
+            visg[cellg(pos + off, gr)] = True
             for n in lv:
-                cn = cellg(pos, n)
+                cn = cellg(pos + off, n)
                 if cn != pc[n]:
                     dd = (cn[0] - pc[n][0], cn[1] - pc[n][1])
                     if dd in DIRS: LK[n][pc[n]][DIRS.index(dd)] = 1.0; LK[n][cn][DIRS.index((-dd[0], -dd[1]))] = 1.0
@@ -231,8 +234,8 @@ def run(brain, seed, bug, trail=None):
             eaten[min(3, int(4 * now / DAY))] += 1; ate = True; back[j] = now + REGROW; food[j] = item(cen[j[0]], ri); pmeal, tmeal = pos.copy(), now
             if gap.get(rnow, 0) > 60: returns += 1
             if sheet:
-                M[cell(pos)] = 1.0; T[cell(pos)] = 0.0
-                for n in lv: cn = cellg(pos, n); MC[n][cn] = 1.0; TC[n][cn] = 0.0; tin[n] = now
+                M[cell(pos + off)] = 1.0; T[cell(pos + off)] = 0.0
+                for n in lv: cn = cellg(pos + off, n); MC[n][cn] = 1.0; TC[n][cn] = 0.0; tin[n] = now
             if bug == 'map': mem.learn(Pm.place(pos - W / 2), 1.0)
         if trail is not None and t % 10 == 0: trail.append(pos.copy())
         if E('DBG') and sheet and t % 50 == 0 and now > 300 and now < 330: print(round(now), cell(pos), 'target', None if target is None else np.round(target, 1), 'push', push, 'seen', bool(seen), 'M', round(float(M[cell(pos)]), 2), 'T', round(float(T[cell(pos)]), 2), 'tried', tried[cell(pos)].astype(int), 'link', link[cell(pos)].astype(int), 'frontier', int((~tried).any(2).sum()))
@@ -271,7 +274,7 @@ def main():
         out[bug] = dict(food=float(f.mean()), sem=float(f.std() / np.sqrt(NW)), quarters=np.mean([q['quarters'] for q in r], 0).round(2).tolist(), returns=float(np.mean([q['returns'] for q in r])),
                         rooms=float(np.mean([q['rooms'] for q in r])), bumps=float(np.mean([q['bumps'] for q in r])), per_world=f.tolist(), returns_per_world=[q['returns'] for q in r], n=NW)
         q = out[bug]; print(f"{bug:15s} food {q['food']:6.1f} +-{q['sem']:.1f}  by quarter {' '.join(f'{x:5.1f}' for x in q['quarters'])}  return meals {q['returns']:5.1f}  rooms {q['rooms']:4.1f}  bumps {q['bumps']:6.0f}  {time.time() - t0:5.0f}s", flush=True)
-    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, shut=SHUT, pr=PR, patches=NP, loops=LOOPS, G=G, L=L, door=DOOR, fm=FM, ft=FT, cur=CUR, worlds=NW), results=out), open(f'{HERE}/results/mazemem' + E('TAG', '') + '.json', 'w'), indent=1)
+    json.dump(dict(config=dict(day=DAY, regrow=REGROW, move=MOVE, shut=SHUT, pr=PR, drift=DRIFT, patches=NP, loops=LOOPS, G=G, L=L, door=DOOR, fm=FM, ft=FT, cur=CUR, worlds=NW), results=out), open(f'{HERE}/results/mazemem' + E('TAG', '') + '.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

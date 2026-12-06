@@ -5923,3 +5923,11 @@ Walker gets there, plain → with the "been here" trace (stretch with trace):
 - A3 (with the trace all three get there ≥ 90% at K 24 on 32 × 32, within 5 points; the volume walks the least roundabout in ≥ 2 of 3): **mostly, not exactly.** Volume 96 / 100 / 96%, hand 94%, flat 92 / 92 / 88% (one flat seed under 90; gaps up to 8 points). Stretch: the volume is lower than the flat sheet in 3 of 3 seeds and lower than the hand rule in 2 of 3.
 - **The reviewer's objection stands and is now measured here too:** with the trace, the hand rule given few rounds already gets there in 90–97%. The learned rules' advantage at few rounds is real in cells right (+5 to +12 points for the volume) but small in arrivals once the walker has the trace (0 to +9 points), and shows mainly as a more direct walk at the smallest round counts (16 × 16, K 10: 1.13–1.21 against 1.52).
 - Wording of the 09:35 entry corrected accordingly: "a bit of volume gives a quicker and somewhat more direct rough sense of direction"; whether the bug arrives is decided mostly by the trace.
+
+## 2026-12-06 11:22 — REVIEW item 5: reckoning drift in the maze bug (`DRIFT` in `mazemem.py`), launched
+
+- **Code:** the bug's reckoned position random-walks away from the true one (DRIFT m of error per 100 m walked, own random stream); the whole sheet (cells, links, food memory, visited ground, targets) lives in the reckoned frame; bumps and sight stay real. With `DRIFT=0` the earlier numbers reproduce exactly (2 tuning worlds: sheet 28.0, as before).
+- **2-world peek (tuning worlds, seen before the predictions):** sheet with DRIFT=5: 10.0 food against 28.0 without.
+- **Run:** `DRIFT=1.5` and `DRIFT=5`, `ONLY=sheet,sheet_hc`, the 60 test worlds, 600 s → `mazemem_drift1.5.json`, `mazemem_drift5.json`. Without drift: none 16.4, sheet 22.2, sheet_hc 24.2.
+- **Predictions (weak, after the peek):** R1 mild drift (1.5) costs the sheets under 3 food (inside the noise); R2 strong drift (5) puts both sheets at or below the no-memory bug (≤ 16.4 + 2), as it did to the toy's map; R3 the sheet with drift 5 makes more bumps than without (links learned in a smeared frame point through walls).
+- If R2 holds, "own position" is the next given thing that needs a learned sense (the way-home unit), or the links need to be re-anchored by what the bug feels (bumps correcting the reckoning).
