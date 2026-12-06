@@ -5328,3 +5328,19 @@ Still given: which cell the bug is in.
 - R3. Bigger sheets, unchanged: 16 × 16 at K 48 ≥ 95% right in ≥ 2 of 3; 32 × 32 at K 96 at least 5 points below 16 × 16 (the goal's signal fades over distances never met in training, as the carry did in long addition).
 - R4. More settling does not hurt: right at K = 6N ≥ right at K = 3N − 1 point, on every size, in ≥ 2 of 3 seeds (the gate and the two settle counts should give a resting point).
 - R5. `arrive` on 32 × 32 below 80% in 3 of 3.
+
+## 2026-12-06 06:49 — Owner's idea: chambers that differ in number of neurons, not only in forgetting speed
+
+**Owner:** "Maybe my multi chamber memory has the abstraction on the wrong level. Maybe the number of neurons in them should vary."
+
+**Noted, not run yet.** In `mb3.py` / `mb4.py` every chamber reads the same 200 Kenyon cells with the same 20 active; chambers differed only in forgetting speed (and gates). So all chambers saw the world at one grain, and the tests had one rate and few, equally distinct odours: nothing a different grain could buy.
+
+**What a chamber's size would change (my reading):**
+- few neurons = coarse code: neighbouring things share cells, a lesson spreads widely, little can be kept apart, learning is quick;
+- many neurons = fine code: lessons stay specific, exceptions can be stored, learning is slower per thing.
+So size is a dial for *how far a lesson spreads*, where speed was a dial for *how long it lasts*.
+
+**Where it could be tested:**
+1. Smells: a rule with exceptions. Families of similar odours share a meaning, a few members are the opposite. Prediction to write when run: a coarse + fine pair beats one chamber of either size at equal total synapses.
+2. The map (fits the agreed school plan): a coarse sheet (one cell per room, 4 × 4) beside the fine sheet (16 × 16). Far routes settle in a few rounds on the coarse sheet; doors and patches need the fine one. The route school's prediction R3 (signal fades on 32 × 32) is exactly where a coarse chamber should pay. Decide after the route school reports.
+3. Same idea in the place code: the 20 plane waves already have wavelengths 15–60 m in one code; split by wavelength into chambers (the moiré modules).
