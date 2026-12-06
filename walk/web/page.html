@@ -101,6 +101,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
     <label class="sl" id="sizeL"><span id="sizeName">Segments</span><input id="size" type="range" min="4" max="40" step="1" value="12"><span id="sizeV">12</span></label>
   </div>
   <details class="small mute about"><summary>About this critter</summary>  <p>Little creatures that taught themselves to walk, and a handful of skills they learned one at a time. Pick a critter, shape its body, then watch its brain get it through a day.</p>
+<p>The arena is an island with water all round. The ground has height: gentle swells, hills, flat-topped rises and hollows, drawn with contour lines. Walking uphill is slower, and a steep bank cannot be climbed; each rise and hollow has one gentle side. Feelers feel a bank that rises ahead, a branch, a log, a pond and the shore. There are no walls and no maze any more: fallen trees, branches and logs lie where they fell, with one tangle of branches and loose twigs that are only drawn. The land changes from place to place without sharp edges: wet ground lies low, round the ponds and by the sea, and the wettest of it is mud that slows a bug down; stones gather in stone fields, big in the middle and small at the edge; grass, bushes and fallen wood stand where things grow. The marks on the ground show which is which (ripples for wet, pebbles for stony, blades for growth) and the soft colour shows warm (orange) and cold (blue). It is warmer where the ground tilts towards the light and on stony ground, cooler where it is wet and near the shore. A cold bug is a slow bug, and only the three small frosty places can freeze one. The dark holes are tunnel mouths: a bug that steps into one walks underground and comes out of its partner. There are more moths than before, and berry bushes whose berries grow back.</p>
 <p>An arena of eight bugs of four kinds (two insects, two ants, two centipedes, two caterpillars), each with its own body and its own copy of the brain. They can die: caught by the spider, sliding into an ant-lion pit (the feelers only notice the funnel when close), starving or freezing (60 s fully hungry or fully cold). When you lose the bug you watch, you follow another survivor, of its kind if one is left; tap any bug to watch it. When four or fewer are left, survivors breed: a new bug hatches every 2 s until there are eight again, with its parent's body and look, its parent's remembered places, and skill brains copied from its parent and a partner of its kind, each number nudged by a little noise, so the brains drift by selection over the generations. The mate is the nearest bug of the same kind; it chirps, and after a visit the two walk together for 12 s. Only the bug you watch practises in its head. Each bug has one brain, put together from parts the laptop trained separately, each in its own little world: finding food and dodging (each two mirror halves joined by a link), running from the spider, seeking warmth, following scent trails, hearing the mate chirp, feeling it drum through the feet, and a map of its own that starts empty. Nobody tells a bug where it is, where the walls are, or where the warm spot and the pantry are. It reckons its position from its own steps, and that reckoning drifts a little. Whatever its feelers touch leaves a mark on the map; marks fade in about three minutes. It learns the warm spot by getting there (until then it heads the way the warmth it remembers rises) and the pantry by seeing it or eating there, and it finds its way through its own marks. The dots burnt into the ground and the Memory card show the map of the bug you watch. This map is hand-built, not trained. A simple rule decides which part steers: spider close → run; something in front → dodge; cold → the warm spot, very hungry → the pantry if it knows one (each by its own map); scent → follow it; fed → go to the mate by ear or by feel, then walk with it for a while, keeping 5 m behind; otherwise → food. Bugs walk with the Pivoter's leg rule, which can spin on the spot. All the while it practises in its head, on imagined copies of its own body: walking, and in turn each skill in that skill's own little practice world. It keeps a change only if it clearly does better on fresh practice runs, never strays far from what it was taught (at most 12% change), and stops once practice no longer finds anything better. The world is busy, as real ones are: gusts of wind push it about, moth look-alikes flutter past, leaves blow against its feelers, another cricket chirps to its own rhythm, stray scents lead nowhere, warm and cool puffs drift by, and rain drops thump the ground.</p>
   <details class="small mute"><summary>How it works (the nerdy bit)</summary><ul id="how"></ul></details>
   </details>
@@ -174,15 +175,79 @@ function memArrive(which) {       // at the warm spot or the pantry: tell the lo
     if (have.has('mem')) { memTick(fb); memTick(fb); if (LTM_ON) { P.lt = mem.h.slice(); P.ltSide = memRead(P.lt); P.stored++; } } mem.last = quick; }
   if (mem.trip >= 0 && pockets[mem.trip].id === which) { mem.asked = false; mem.passed = false; mem.trip = -1; }
 }
+// ---------- wood (owner, 2026-12-06: "I want the actual shape to change. These are popsicle sticks. I want curved irregular branches and logs")
+// Every barrier is made of pieces of wood. A piece is a curved centre line with a thickness at each point; it tapers, wanders from side
+// to side, and carries side branches that are obstacles too. The posts that feelers and bodies meet lie along the centre lines, each as
+// thick as the wood there, so the shape that is drawn is the shape that blocks. A wall is one long wandering curve cut into overlapping
+// branches, so it is still closed.
+let pocketWood = [], mazeWood = [], logWood = [], woodN = 0;
+function spline(ctrl, step) {     // a smooth curve through the control points (Catmull-Rom), as points about `step` apart
+  const P = [ctrl[0], ...ctrl, ctrl[ctrl.length - 1]], out = [];
+  for (let i = 1; i < P.length - 2; i++) { const a = P[i - 1], b = P[i], c = P[i + 1], d = P[i + 2], n = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / step));
+    for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t, f = j => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3); out.push([f(0), f(1)]); } }
+  out.push(ctrl[ctrl.length - 1].slice()); return out;
+}
+function woodPiece(base, i0, i1, r0, r1, amp) {   // a piece along base[i0..i1], pushed sideways by a few slow waves that vanish at both ends (so neighbours still meet)
+  const n = i1 - i0, A = [1, 0.5, 0.3].map(k => (Math.random() - 0.5) * 2 * amp * k), p = [], w = [], burl = [Math.random(), Math.random()];
+  for (let k = 0; k <= n; k++) { const t = k / n, q = base[i0 + k], a = base[Math.max(0, i0 + k - 1)], b = base[Math.min(base.length - 1, i0 + k + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+    const d = A[0] * Math.sin(Math.PI * t) + A[1] * Math.sin(2 * Math.PI * t) + A[2] * Math.sin(3 * Math.PI * t); p.push([q[0] + nx * d, q[1] + ny * d]);
+    w.push((r0 + (r1 - r0) * t) * (1 + 0.22 * Math.exp(-(((t - burl[0]) / 0.06) ** 2)) + 0.16 * Math.exp(-(((t - burl[1]) / 0.05) ** 2))) * (0.94 + 0.12 * Math.random())); }
+  return { p, w, kids: [], id: ++woodN };
+}
+function sideBranch(Q, len, thick, keep) {      // a branch growing out of piece Q: starts at an angle, then wanders; stops short of the places in `keep` and of the water
+  const k = 2 + Math.floor(Math.random() * Math.max(1, Q.p.length - 4)), a = Q.p[Math.max(0, k - 1)], b = Q.p[Math.min(Q.p.length - 1, k + 1)], sd = Math.random() < 0.5 ? 1 : -1;
+  let h = Math.atan2(b[1] - a[1], b[0] - a[0]) + sd * (0.6 + 0.6 * Math.random()), q = Q.p[k].slice(), curl = 0; const r0 = Math.max(0.24, Q.w[k] * thick), n = Math.round(len / 0.5), p = [q.slice()], w = [r0];
+  for (let i = 1; i <= n; i++) { curl = 0.7 * curl + (Math.random() - 0.5) * 0.22; h += curl; q = [q[0] + 0.5 * Math.cos(h), q[1] + 0.5 * Math.sin(h)];
+    if (!onLand(q, 5) || (TER && TER.g && steepAt(q[0], q[1], 0.42)) || keep.some(T => T && Math.hypot(T[0] - q[0], T[1] - q[1]) < T[2])) break; p.push(q.slice()); w.push(r0 + (0.16 - r0) * i / n); }
+  if (p.length < 3) return null; const K = { p, w, kids: [], id: ++woodN }; Q.kids.push(K); return K;
+}
+function woodOut(Q, posts, segs) {              // the posts and the sight-blocking segments of a piece and its side branches
+  for (let k = 0; k < Q.p.length; k++) posts.push([Q.p[k][0], Q.p[k][1], Math.max(0.26, Q.w[k]), null, 0, true]);
+  if (segs) for (let k = 0; k + 1 < Q.p.length; k += 2) { const e = Math.min(Q.p.length - 1, k + 2); segs.push([Q.p[k][0], Q.p[k][1], Q.p[e][0], Q.p[e][1]]); }
+  for (const K of Q.kids) woodOut(K, posts, segs);
+}
+function drawWood(Q) {            // one piece of wood on the ground: a hatched shadow, a round body with a darker underside, bark strokes that follow its curve, burls, a ringed cut end, and a few thin twigs
+  if (!Q.g) {                     // its shapes never change, so they are worked out once and kept
+    const C = Q.p, N = C.length - 1, id = Q.id * 37, nr = C.map((q, k) => { const a = C[Math.max(0, k - 1)], b = C[Math.min(N, k + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; });
+    const Wd = Q.w.map((v, k) => v * (k === 0 ? 0.6 : k === N ? 0.4 : k === N - 1 ? 0.8 : 1)), zt = k => 0.08 + 0.75 * Wd[k];
+    const ring = (top, f, ox = 0, oy = 0) => { const A = [], B = []; for (let k = 0; k <= N; k++) { const z = top ? zt(k) : 0; A.push(P3(C[k][0] + nr[k][0] * Wd[k] * f + ox, C[k][1] + nr[k][1] * Wd[k] * f + oy, z)); B.push(P3(C[k][0] - nr[k][0] * Wd[k] * f + ox, C[k][1] - nr[k][1] * Wd[k] * f + oy, z)); } return A.concat(B.reverse()); };
+    const P2 = P => { const p = new Path2D(); P.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
+    const S = ring(false, 1, LIGHT[0] * 0.5, -LIGHT[1] * 0.5), G = Q.g = { S, sP: P2(S), lo: P2(ring(false, 1)), hi: P2(ring(true, 0.9)), bark: new Path2D(), tw1: new Path2D(), tw2: new Path2D(), face: null };
+    const rows = Q.w[0] > 0.42 ? 7 : Q.w[0] > 0.3 ? 5 : 3;
+    for (let r = 0; r < rows; r++) { const v = (r / (rows - 1) * 2 - 1) * 0.78; let k = WH(id + r, 4) * 1.5, on = false;
+      while (k < N) { const l = (0.6 + 2.2 * WH(id + r, (k * 13) | 0)), e = Math.min(N, k + l);                               // a bark stroke runs along the wood for a while, then breaks
+        for (let j = k; j <= e + 1e-6; j += 0.5) { const i = Math.min(N - 1, Math.floor(j)), f = Math.min(1, j - i), dk = -(nr[i][0] * 0.61 - nr[i][1] * 0.79) * v > 0, cx = C[i][0] + (C[i + 1][0] - C[i][0]) * f, cy = C[i][1] + (C[i + 1][1] - C[i][1]) * f, w = Wd[i] + (Wd[i + 1] - Wd[i]) * f, q = P3(cx + nr[i][0] * w * v, cy + nr[i][1] * w * v, zt(i));
+          if (!dk && WH(id + r + 7, i) < 0.45) { on = false; continue; } on ? G.bark.lineTo(q[0], q[1]) : G.bark.moveTo(q[0], q[1]); on = true; }
+        on = false; k = e + 0.4 + 1.6 * WH(id + r + 3, (k * 7) | 0); } }
+    if (Q.w[0] > 0.34) G.face = [P3(C[0][0], C[0][1], zt(0) * 0.6), Math.atan2(C[1][1] - C[0][1], C[1][0] - C[0][0]), Wd[0]];
+    for (let j = 0; j < 4; j++) if (WH(id + 9, j) < 0.6 && N > 3) { const k = 1 + Math.floor(WH(id + 10, j) * (N - 2)), sd = WH(id + 11, j) < 0.5 ? 1 : -1, an = (0.5 + 0.8 * WH(id + 12, j)) * (WH(id + 13, j) < 0.5 ? 1 : -1), ln = 0.35 + 0.8 * WH(id + 14, j) * Math.min(1, Wd[k] / 0.4);   // thin twigs: drawn only
+        const tx = -nr[k][1], ty = nr[k][0], dx = (nr[k][0] * Math.cos(an) + tx * Math.sin(an)) * sd, dy = (nr[k][1] * Math.cos(an) + ty * Math.sin(an)) * sd, b0 = [C[k][0] + nr[k][0] * Wd[k] * sd * 0.8, C[k][1] + nr[k][1] * Wd[k] * sd * 0.8], m = [b0[0] + dx * ln * 0.6 + dy * 0.06, b0[1] + dy * ln * 0.6 - dx * 0.06], e1 = [b0[0] + dx * ln - dy * 0.12, b0[1] + dy * ln + dx * 0.12];
+        const a0 = P3(b0[0], b0[1], zt(k) * 0.8), a1 = P3(m[0], m[1], zt(k) * 0.5), a2 = P3(e1[0], e1[1], 0.08), a3 = P3(m[0] + (dx * 0.5 + dy * 0.5) * ln * 0.45, m[1] + (dy * 0.5 - dx * 0.5) * ln * 0.45, 0.08);
+        G.tw1.moveTo(a0[0], a0[1]); G.tw1.quadraticCurveTo(a1[0], a1[1], a2[0], a2[1]); G.tw2.moveTo(a1[0], a1[1]); G.tw2.lineTo(a3[0], a3[1]); } }
+  const G = Q.g, DK = 'rgba(52,32,16,0.9)'; g.lineCap = 'round'; g.lineJoin = 'round';
+  burnShade(G.S, 1, G.sP);
+  g.fillStyle = 'rgb(196,170,132)'; g.fill(G.lo); g.lineWidth = 2.0 * px; g.strokeStyle = DK; g.stroke(G.lo); g.fillStyle = 'rgb(232,216,188)'; g.fill(G.hi);
+  if (sc >= 12) { g.save(); g.clip(G.hi); g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(60,36,16,0.55)'; g.stroke(G.bark); g.restore(); }
+  g.lineWidth = 1.8 * px; g.strokeStyle = DK; g.stroke(G.hi);
+  if (G.face) for (const f of [1, 0.6, 0.28]) { g.beginPath(); g.ellipse(G.face[0][0], G.face[0][1], G.face[2] * 0.42 * f, G.face[2] * 1.25 * f, G.face[1], 0, 6.283); if (f === 1) { g.fillStyle = 'rgb(222,202,168)'; g.fill(); } g.lineWidth = (f === 1 ? 1.6 : 1) * px; g.strokeStyle = f === 1 ? DK : 'rgba(52,32,16,0.6)'; g.stroke(); }
+  g.lineWidth = 2.0 * px; g.strokeStyle = DK; g.stroke(G.tw1); g.lineWidth = 1.4 * px; g.stroke(G.tw2);
+}
+function drawMaze() {             // all the wood, from the back; a side branch is drawn just before the piece it grows from
+  const vw = W / sc / 2 + 10, vh = H / sc / CT / 2 + 10, all = logWood, vis = [];
+  if (litter && sc >= 11) { g.lineCap = 'round'; g.lineWidth = 1.7 * px; g.strokeStyle = 'rgba(52,32,16,0.8)'; g.stroke(litter[0]); g.lineWidth = 1.2 * px; g.stroke(litter[1]); }
+  for (const Q of all) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const q of Q.p) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
+    if (x1 > cam[0] - vw && x0 < cam[0] + vw && y1 > cam[1] - vh && y0 < cam[1] + vh) vis.push([y1, Q]); }
+  vis.sort((a, b) => b[0] - a[0]);
+  const one = Q => { const m = Q.p[Q.p.length >> 1]; for (const K of Q.kids) one(K); lifted(m[0], m[1], () => drawWood(Q)); };
+  for (const [, Q] of vis) one(Q);
+}
 function makePocket(target, id, name) {   // maplobe.py's pocket wall, placed in front of a target as seen from the middle of the world
   const D = Math.hypot(...target), u = [target[0] / D, target[1] / D], l = [-u[1], u[0]], xw = D - 5, sh = 5 + 3 * Math.random(), lg = 22 + 4 * Math.random(), left = Math.random() < 0.5;
   const lo = left ? -lg : -sh, hi = left ? sh : lg, W = (x, y) => [x * u[0] + y * l[0], x * u[1] + y * l[1]];
-  const walls = [[...W(xw, lo), ...W(xw, hi)], [...W(xw, lo), ...W(xw - 6.6, lo)], [...W(xw, hi), ...W(xw - 6.6, hi)]];
-  for (const [x1, y1, x2, y2] of walls) { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.ceil(L / 0.5); for (let k = 0; k <= n; k++) pocketPosts.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, 0.4, null, 0, true]); }
-  pocketWalls.push(...walls); const P = { id, name, target, u, l, xw, lo, hi, short: hi < -lo ? 1 : -1, lt: null, ltSide: 0, stored: 0, picks: [] }; pockets.push(P); return P;
+  const P = { id, name, target, u, l, xw, lo, hi, short: hi < -lo ? 1 : -1, lt: null, ltSide: 0, stored: 0, picks: [] }; pockets.push(P); return P;
 }
 function makePockets() {
-  pockets = []; pocketWalls = []; pocketPosts = []; makePocket(warmSpot, 'warm', 'warm spot');
+  pockets = []; pocketWalls = []; pocketPosts = []; pocketWood = []; makePocket(warmSpot, 'warm', 'warm spot');
   if (pantry) makePocket(pantry, 'pantry', 'pantry'); pocket = pockets[0];
   mem = { h: new Array(24).fill(0), side: 0, o: [0, 0], asked: false, passed: false, t0: 0, last: null, picks: [], trip: -1 };
 }
@@ -267,32 +332,24 @@ function makeMaze() {
   const oi = Math.floor(Math.random() * N), side = Math.floor(Math.random() * 4);          // one opening in the outer wall
   mazeWalls = mazeWalls.filter(w => !((side === 0 && w[1] === -h && w[3] === -h && w[0] === oi * CS - h) || (side === 1 && w[0] === N * CS - h && w[2] === N * CS - h && w[1] === oi * CS - h)
     || (side === 2 && w[1] === N * CS - h && w[3] === N * CS - h && w[0] === oi * CS - h) || (side === 3 && w[0] === -h && w[2] === -h && w[1] === oi * CS - h)));
-  mazeWalls = mazeWalls.map(([a, b, c, d]) => [a + MZ.ox, b + MZ.oy, c + MZ.ox, d + MZ.oy]);
-  mazePosts = []; for (const [x1, y1, x2, y2] of mazeWalls) { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.ceil(L / 0.4); for (let k = 0; k <= n; k++) mazePosts.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, MZ.R, null, 0, true]); }
+  { const J = Array.from({ length: (N + 1) * (N + 1) }, () => [(Math.random() - 0.5) * 1.7, (Math.random() - 0.5) * 1.7]), jt = (x, y) => { const o = J[Math.round((x + h) / CS) + Math.round((y + h) / CS) * (N + 1)]; return [x + o[0] + MZ.ox, y + o[1] + MZ.oy]; };   // twigs, not a ruled grid: every corner is knocked up to 0.85 m out of line
+    mazeWalls = mazeWalls.map(([a, b, c, d]) => [...jt(a, b), ...jt(c, d)]); }
+  mazeWood = []; mazePosts = []; { const segs = [];                                           // each wall of the maze is a curved twig between two corners
+    for (const [x1, y1, x2, y2] of mazeWalls) { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.max(4, Math.round(L / 0.5)), base = []; for (let k = -1; k <= n + 1; k++) base.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n]);      // half a metre past each corner, so twigs cross where they meet
+      const r0 = 0.3 + 0.1 * Math.random(), fl = Math.random() < 0.5, Q = woodPiece(base, 0, n + 2, fl ? 0.24 : r0, fl ? r0 : 0.24, 0.9); if (fl) { Q.p.reverse(); Q.w.reverse(); } mazeWood.push(Q); woodOut(Q, mazePosts, segs); }
+    mazeWalls = segs; }
   mazeGoal = [MZ.ox + (N - 1) * CS, MZ.oy + (N - 1) * CS];
 }
 const inMaze = (q, m = 0) => mazeOn && q[0] > MZ.ox - MZ.CS / 2 - m && q[0] < MZ.ox + (MZ.N - 0.5) * MZ.CS + m && q[1] > MZ.oy - MZ.CS / 2 - m && q[1] < MZ.oy + (MZ.N - 0.5) * MZ.CS + m;
 function mazeFood() { const N = MZ.N; for (let t = 0; t < 50; t++) { const i = Math.floor(Math.random() * N), j = Math.floor(Math.random() * N), f = [i * MZ.CS, j * MZ.CS]; if (!env || Math.hypot(f[0] - env.pos[0], f[1] - env.pos[1]) > 2.5 * MZ.CS) return f; } return mazeGoal.slice(); }
-function drawMaze() {
-  const z = 0.55, w = 0.32, vis = Math.max(W, H) / sc / CT + 4;
-  const ws = mazeWalls.concat(pocketWalls).filter(([x1, y1, x2, y2]) => Math.min(Math.abs((x1 + x2) / 2 - cam[0]), 99) < vis && Math.abs((y1 + y2) / 2 - cam[1]) < vis).sort((a, b) => Math.max(b[1], b[3]) - Math.max(a[1], a[3]));
-  for (const [x1, y1, x2, y2] of ws) { const ux = (x2 - x1) / Math.hypot(x2 - x1, y2 - y1), uy = (y2 - y1) / Math.hypot(x2 - x1, y2 - y1), nx = -uy * w, ny = ux * w, ex = ux * w, ey = uy * w;
-    const A = [x1 - ex, y1 - ey], B = [x2 + ex, y2 + ey];
-    g.beginPath(); [[A[0] + nx, A[1] + ny], [B[0] + nx, B[1] + ny], [B[0] - nx, B[1] - ny], [A[0] - nx, A[1] - ny]].forEach((q, i) => { const s = P3(q[0] + LIGHT[0] * 0.5, q[1] - LIGHT[1] * 0.5, 0); i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); }); g.closePath(); g.fillStyle = 'rgba(90,60,30,0.14)'; g.fill();
-    const lo = ny < 0 ? -1 : 1, F = [P3(A[0] - lo * nx, A[1] - lo * ny, 0), P3(B[0] - lo * nx, B[1] - lo * ny, 0), P3(B[0] - lo * nx, B[1] - lo * ny, z), P3(A[0] - lo * nx, A[1] - lo * ny, z)];
-    const T = [P3(A[0] + nx, A[1] + ny, z), P3(B[0] + nx, B[1] + ny, z), P3(B[0] - nx, B[1] - ny, z), P3(A[0] - nx, A[1] - ny, z)];
-    for (const [poly, col] of [[F, 'rgb(214,192,156)'], [T, 'rgb(236,222,196)']]) { g.beginPath(); poly.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); g.closePath(); g.fillStyle = col; g.fill(); }
-    const id = (x1 * 7 + y1 * 13) | 0; hatchIn(F.concat([F[0]]), 700 + id, 2.2);
-    stroke(T.concat([T[0]]), 1.8, ink(0.85), 720 + id, 0.5); stroke([F[0], F[1]], 2.4, ink(0.9), 740 + id, 0.6); }
-}
 const STONE_CHUNK = 20; let stones = new Map(), placed = [], stoneSeed = 12345, clearPts = [[0, 0]];
 function chunkStones(cx, cy) {
   const key = cx + ',' + cy; if (stones.has(key)) return stones.get(key);
   const out = []; let s0 = (cx * 73856093 ^ cy * 19349663 ^ stoneSeed) >>> 0; const r = () => (s0 = (s0 * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const n = 2 + (r() * 2.4 | 0);
-  for (let i = 0; i < n; i++) {
-    const x = (cx + r()) * STONE_CHUNK, y = (cy + r()) * STONE_CHUNK, rad = 1 + 1.5 * r();
-    if (clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4) || inMaze([x, y], rad + 3) || pocketPosts.some(s => Math.hypot(s[0] - x, s[1] - y) < rad + 3)) continue;
+  for (let i = 0; i < 13; i++) {         // thirteen places a stone could lie; the rock field decides which hold one and how big it is
+    const x = (cx + r()) * STONE_CHUNK, y = (cy + r()) * STONE_CHUNK, u1 = r(), u2 = r(), rk = rockAt(x, y), rad = 0.4 + (0.4 + 2.4 * rk) * Math.pow(u2, 1.25);
+    if (u1 > sstep((rk - 0.22) / 0.6) || out.some(o => Math.hypot(o[0] - x, o[1] - y) < o[2] + rad + 0.35)) continue;
+    if (!onLand([x, y], rad + 3) || steepAt(x, y, 0.3) || woodHit(x, y, rad + 0.5) || clearPts.some(q => Math.hypot(x - q[0], y - q[1]) < rad + 4) || inMaze([x, y], rad + 3) || pocketPosts.some(s => Math.hypot(s[0] - x, s[1] - y) < rad + 3)) continue;
     const verts = []; let w0 = 0; for (let k = 0; k < 15; k++) { w0 = 0.6 * w0 + (r() - 0.5) * 0.22; verts.push(0.9 + w0); }
     out.push([x, y, rad, verts, r()]);
   }
@@ -302,6 +359,8 @@ function nearStones(p, R0) {
   const out = [];
   if (mazeOn) for (const s of mazePosts) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
   for (const s of pocketPosts) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
+  woodNear(p, R0, out);
+  shoreNear(p, R0, out);
   if (!stonesOn) return out;
   const c0 = Math.floor((p[0] - R0) / STONE_CHUNK), c1 = Math.floor((p[0] + R0) / STONE_CHUNK), d0 = Math.floor((p[1] - R0) / STONE_CHUNK), d1 = Math.floor((p[1] + R0) / STONE_CHUNK);
   for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const s of chunkStones(i, j)) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s);
@@ -444,9 +503,9 @@ function build(keepLook) {
   $('how').innerHTML = ''; $('blurb').textContent = c.blurb;
   [c.note,
    (c.taught ? 'This rule was only trained to walk (on the laptop). Its steering was taught afterwards by Claude in this browser simulation: evolution strategies, 300 generations, the same task as the laptop\'s steering runs (turn towards a target 40 m away; metres gained in 6 s). ' : '') + 'Rule size: ' + ctlInfo[0].length + ' numbers, shared by every leg or segment. World and mind switches work for every critter. A rule only does what it was trained for; missing inputs start at zero, so a walking-only rule ignores the moth and the spider until it has practised in dreams. Dreams run evolution on imagined copies of its current body and task, and only adopt a change that scores better; what it learns is remembered per body and task.',
-   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. Two walls stand in front of the warm spot and the pantry. Since 6 December 2026 every bug finds its way with a map of its own that starts empty (hand-built, not trained): it reckons its position from its own steps (drifting about 1.5 m per 100 m walked), marks the 2 m cell of whatever its feelers touch (marks fade over 3 minutes), learns the warm spot by getting there and the pantry by seeing it or eating there, and walks the shortest way through its own marks with the seek brain; unmarked ground counts as open. A hatchling starts with its parent\'s places. In a test copy (5 arenas of 10 simulated minutes per run, 2 runs) 55 and 77 bugs starved or froze, against 106 and 130 before; told the places and its exact position it was 38 to 60. The frozen `bandit` ring lobe that used to pick the side is no longer asked. With the memory skill off, bugs make no trips and have only their reflexes. The 24 dots in the top-right corner are its units. "Two mirror halves, linked" (laptop crosswire.py, the owner\'s idea): the food and dodging brains are two copies of one small net, one per side, each seeing only its own side; connections from the senses only excite, food-seeking is wired crossed (each half drives the opposite legs) and dodging uncrossed, and a 16-number link lets each half hear the other. 45 numbers each, the best seek and avoid scores so far on the laptop (27.9 m and 28.7 m, against 22–23 m and 24.7 m without the link). The bars under the canvas show the two halves\' drives. The busy world follows the laptop\'s skills.py busy world at level 1: gusts up to 0.3 m/s (new every 2 s); 2 look-alikes seen at 0.6 of a real moth by both kinds of eye; 4 leaves the feelers feel but the body walks through; 1 other chirper; 3 stray scent patches; 2 drifting warm or cool puffs; rain at 1.5 drops a second within 20 m, each sending its own thump through the ground. The senses themselves are exact. The warmth brain is the laptop\'s busy-world version (skills.py, 60 more generations in worlds whose busyness changes from run to run; seed 3; on the laptop it beat its parent at busy level 2 in 3 of 3 seeds). In this toy, over 12 paired worlds of 90 s, it left the insect fully cold for 16.8 s on average against 31.5 s for the earlier legs-tuned warmth brain (better in 8 of 12). The other brains were not trained for the busy world; the practice worlds in its head are still the clean ones. Feeling the ground on long bodies: bugs with more than 6 legs (centipedes, caterpillars) feel thumps through a different brain, the project thread\'s shared foot cell (vib.py footvol, seed 3, 199 numbers): every foot runs the same small cell on its own lag and position, the cells are pooled, and a central stage turns. The 6-legged brain listens only to a front, middle and back pair. In this toy\'s own bodies (thumper 25–35 m away, 15 worlds, 6 s, metres gained) the foot cell, with its front and back feet scaled to the range it was trained on, did better on average (centipede 3.2 against 2.5 m, caterpillar 3.7 against 1.2, millipede 2.6 against 0.9) but won only 7–8 of the 15 paired worlds, so it is a modest gain; on 6-legged bodies it was worse for the ant, so 6-legged bugs keep the old brain. Walking with the mate is the laptop\'s speed school (speedschool.py v2, seed 2 of 3): a 44-number brain that sees the mate with two eyes, how near it is and its own pace, and sets the left and right leg drives directly, so it can slow, stand and back up. In the school a leader changed speed among 0–4 m/s; seed 2 kept 5 m within 0.54 m on average, faced the leader 99% of the time and stood when it stood (95%); the other two seeds did not learn this (one stops a little off to the side, one circles), so this is 1 of 3. In the arena the mate is another bug of the same kind, living its own life: after a visit the visitor walks with it for 12 s, keeping 5 m behind; only the spider interrupts. The speed brain drives the untouched Pivoter leg rule it was trained with, so practice in its head cannot change what its signals mean. Over 16 walks in two arena runs in the browser, its average distance error was under 1 m in 8, 1–2 m in 4, and 2.4–4.7 m in 4 (the mate got away: here the mate walks on its own, sometimes faster than in the school). Only bugs, since the brain speaks the Pivoter\'s leg drives. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.', 'What did I cause? (cognition school, cloud, 2026-12-05): the watched bug taps the ground at random, about once a second. Click beetles hop a fixed while after a tap they felt (each its own delay, 0.3–4 s; within 18 m; 9 times in 10); seed pods hop at random at the same rate. For each thing the bug runs the tape volume from the cognition school: 64 cells in a row, cell i holding "did I tap i ticks ago" (0.1 s ticks), every cell running the same learned rule of 237 numbers on its own tap and the thing\'s hops, with a slowly leaking memory; the score is the strongest cell. It runs the same tape on 6 imagined random hoppers, and calls a thing "mine" when it beats the best imagined one by more than 1 (the card shows that certainty). In the school the tape was trained only on delays of 2–8 ticks and reached 95–100% on delays of 12–60 ticks (2 seeds, with shuffled-tap and untied controls at chance). In a test of this toy\'s own set-up (40 runs, Node), after 20 s beetles were called mine 100% of the time and pods called not mine 95% (99% after 40 s). Curiosity is hand-written: when not very hungry (hunger under 0.7) and warm, and nothing more urgent claims it, the bug walks (with its food brain) to the thing it is surest it can make hop; reaching a beetle is a find, reaching a pod a mistake. With the learned chooser curiosity is unused.', 'Rhythm ears (laptop rhythm.py, tape lobe seed 1, 178 numbers; on by default, the ear button toggles it): each ear has its own copy of a small lobe between its raw loudness and its fading trace. The lobe is a delay line of 64 cells (the last 1.28 s, two of the mate\'s 0.6 s beats); every cell runs the same tiny rule on now, that cell\'s moment and their product, into a slowly leaking store, and a read-out turns all cells into a gate from 0 to 1; the ear passes gate × loudness on. It was trained alone, on recorded ear streams from busy worlds, to pass exactly the mate\'s part. On the laptop, in front of this toy\'s hearing brain (skill_listen_1_cur, unchanged) in 100 busy worlds per level, metres gained went from 9.8 to 16.5 at busy level 1 (this toy\'s level), from 4.6 to 10.4 at level 2 and from 2.2 to 6.8 at level 4, at a cost of 1.6 m in a quiet world (23.0 to 21.4); ears that hear only the mate would reach 21.4 at level 1. Shuffling the sound in time (loudness kept, rhythm destroyed) removes almost all of its separation, so it listens to rhythm, not loudness. Every bug has it. Sound travels at 343 m/s here (owner, 2026-12-05: "we are not simulating Doppler"): each chirp is heard when it arrives, so a source 30 m away is heard 0.09 s late, and while the distance changes the beat heard is squeezed or stretched (a bug walking at 3 m/s towards the mate hears 0.595 s instead of 0.6 s, about 1%, less than one 0.02 s step of the rhythm lobe). Thumps through the ground already travelled (15 m/s), so they always had it. Pitch (owner: "I am more interested in the frequency shifts"; "what would happen in the toy without training"): every sound has a note, each kind of bug its own (insect 4.5 kHz, ant 6.0, centipede 3.2, caterpillar 3.8) and the stray cricket 4.8 kHz, 7% above the insects\'. Motion shifts the pitch heard: f\' = f × (c + listener speed towards the source) / (c + source speed away from the listener), higher when closing in. The "Pitch vs own note" card shows how far each heard sound is from the bug\'s own note (for the mate, which shares it, that is the Doppler shift), and with tuned ears on, the share that gets through. Two switches, both off by default, and nothing here is trained: Tuned ears passes each sound by how close its heard pitch is to the bug\'s own note (4% tuning width; the hearing brain and the rhythm ears are unchanged and get the filtered loudness), and Slow sound makes sound travel at 30 m/s instead of 343, so a bug walking at 3 m/s towards the mate hears it about 10% higher, out of its own tuned band. In this toy the other sounds are a stray cricket (every 0.45 s) and bugs of other kinds (every 0.8 s); in the school some decoys chirp close to 0.6 s and cannot be told apart by rhythm at all.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+   'Skills: six 152-number brains (22 senses, 6 hidden, 1 turn command) from the laptop\'s skill school, each trained alone on a dot creature and plugged in unchanged (trail and warm then fine-tuned for 30 generations on real legs, which made their steering calmer). The hand-written arbiter and the world (food, a scent trail with a cache at each end, a chirping mate, a warm spot, a spider that chases within 12 m, hunger over 20 s, cold over 40 s) follow the laptop\'s creature.py. As there, the chosen brain sees only its own senses. Score = food + 5 per cache + 3 per mate visit − 0.1 per second fully cold. The Pivoter\'s leg rule is the laptop\'s reversing rule (56 numbers, crawl_reverse.py legr3, trained to spin by reversing one side); a hand-written reflex turns any hard turn command (beyond ±0.8) into a spin on the spot. Feeling the drumming is the laptop\'s floor-vibration brain (vib.py with the hand-built lag organ, brain 3): the mate also thumps the ground every 0.5 s, the thump spreads at 15 m/s, and the order in which the feet feel it gives the direction; it takes over when fed and a thump was felt in the last 1.2 s (and hearing did not claim the body first). Only legged bodies have it. The learned chooser is creature_arb.py v2, seed 3: it started as a copy of the hand rule and was evolved on \'the day\'s points, but only if alive at the end\' (laptop: 16.9 against 8.8 for the hand rule, 30 worlds, dot; 12–18 on legs). It knows only the original six skills, so drumming is unused with it. Since 6 December 2026 the arena is an island about 62 m in radius (hand-built; no brain was retrained for it): a height field of swells, 2 or 3 hills, 2 flat-topped rises and 3 hollows, each rise and hollow with a steep bank and one gentle ramp. Slope changes each step (uphill shrinks by 0.9 times the slope, above a slope of 0.3 the bug also slides down, so nothing above about 0.68 can be climbed); feelers report a rise of more than 0.65 m in a metre; the shore, 4 logs and 2 ponds block; the wettest 3.5% of the land is mud and slows to 0.55 (no sharp edge); 2 pairs of tunnel mouths carry a bug underground at 6 m/s; 28 moths (20 before) and 36 berries that grow back after 25 s; the warmth now fades over 22 m (15 before). There are no walls and no maze: 3 fallen trees (a bent trunk with 4 to 6 branches), 4 thick logs, 16 single branches and a tangle of 9 more are scattered at random, thicker around three spots; the posts that feelers and bodies meet lie along the wood, as thick as it is there; 90 loose twigs are only drawn. Temperature is a field from 0 to 1 that follows the land (tilt to the light, hollows, shore) plus the stone field (warmer) and the wet field (cooler), with 3 warm patches and 3 cold pockets that lie in the 3 wettest places; body cold drifts to that of the place (about 40 s to cool, quicker in a cold pocket; 8 s to warm), slows the bug above 0.3 (down to 30% of its pace), and kills only after 30 s at 0.9 or more. Since 6 December 2026 every bug finds its way with a map of its own that starts empty (hand-built, not trained): it reckons its position from its own steps (drifting about 1.5 m per 100 m walked), marks the 2 m cell of whatever its feelers touch (marks fade over 3 minutes), learns the warm spot by getting there and the pantry by seeing it or eating there, and walks the shortest way through its own marks with the seek brain; unmarked ground counts as open. A hatchling starts with its parent\'s places. In a test copy (5 arenas of 10 simulated minutes per run, 2 runs) 55 and 77 bugs starved or froze, against 106 and 130 before; told the places and its exact position it was 38 to 60. The frozen `bandit` ring lobe that used to pick the side is no longer asked. With the memory skill off, bugs make no trips and have only their reflexes. The 24 dots in the top-right corner are its units. "Two mirror halves, linked" (laptop crosswire.py, the owner\'s idea): the food and dodging brains are two copies of one small net, one per side, each seeing only its own side; connections from the senses only excite, food-seeking is wired crossed (each half drives the opposite legs) and dodging uncrossed, and a 16-number link lets each half hear the other. 45 numbers each, the best seek and avoid scores so far on the laptop (27.9 m and 28.7 m, against 22–23 m and 24.7 m without the link). The bars under the canvas show the two halves\' drives. The busy world follows the laptop\'s skills.py busy world at level 1: gusts up to 0.3 m/s (new every 2 s); 2 look-alikes seen at 0.6 of a real moth by both kinds of eye; 4 leaves the feelers feel but the body walks through; 1 other chirper; 3 stray scent patches; 2 drifting warm or cool puffs; rain at 1.5 drops a second within 20 m, each sending its own thump through the ground. The senses themselves are exact. The warmth brain is the laptop\'s busy-world version (skills.py, 60 more generations in worlds whose busyness changes from run to run; seed 3; on the laptop it beat its parent at busy level 2 in 3 of 3 seeds). In this toy, over 12 paired worlds of 90 s, it left the insect fully cold for 16.8 s on average against 31.5 s for the earlier legs-tuned warmth brain (better in 8 of 12). The other brains were not trained for the busy world; the practice worlds in its head are still the clean ones. Feeling the ground on long bodies: bugs with more than 6 legs (centipedes, caterpillars) feel thumps through a different brain, the project thread\'s shared foot cell (vib.py footvol, seed 3, 199 numbers): every foot runs the same small cell on its own lag and position, the cells are pooled, and a central stage turns. The 6-legged brain listens only to a front, middle and back pair. In this toy\'s own bodies (thumper 25–35 m away, 15 worlds, 6 s, metres gained) the foot cell, with its front and back feet scaled to the range it was trained on, did better on average (centipede 3.2 against 2.5 m, caterpillar 3.7 against 1.2, millipede 2.6 against 0.9) but won only 7–8 of the 15 paired worlds, so it is a modest gain; on 6-legged bodies it was worse for the ant, so 6-legged bugs keep the old brain. Walking with the mate is the laptop\'s speed school (speedschool.py v2, seed 2 of 3): a 44-number brain that sees the mate with two eyes, how near it is and its own pace, and sets the left and right leg drives directly, so it can slow, stand and back up. In the school a leader changed speed among 0–4 m/s; seed 2 kept 5 m within 0.54 m on average, faced the leader 99% of the time and stood when it stood (95%); the other two seeds did not learn this (one stops a little off to the side, one circles), so this is 1 of 3. In the arena the mate is another bug of the same kind, living its own life: after a visit the visitor walks with it for 12 s, keeping 5 m behind; only the spider interrupts. The speed brain drives the untouched Pivoter leg rule it was trained with, so practice in its head cannot change what its signals mean. Over 16 walks in two arena runs in the browser, its average distance error was under 1 m in 8, 1–2 m in 4, and 2.4–4.7 m in 4 (the mate got away: here the mate walks on its own, sometimes faster than in the school). Only bugs, since the brain speaks the Pivoter\'s leg drives. The maze and the big boulder are extra: no skill was trained for them, and walls hide food from the eyes. "Learns while walking" = practice in dreams: evolution on imagined copies of the current body (walk to a goal, dodge a spider if it can flee); a change is adopted only if it scores better. Only the head bumps into things. The motion is the real simulation; the drawing is generated from the body.', 'What did I cause? (cognition school, cloud, 2026-12-05): the watched bug taps the ground at random, about once a second. Click beetles hop a fixed while after a tap they felt (each its own delay, 0.3–4 s; within 18 m; 9 times in 10); seed pods hop at random at the same rate. For each thing the bug runs the tape volume from the cognition school: 64 cells in a row, cell i holding "did I tap i ticks ago" (0.1 s ticks), every cell running the same learned rule of 237 numbers on its own tap and the thing\'s hops, with a slowly leaking memory; the score is the strongest cell. It runs the same tape on 6 imagined random hoppers, and calls a thing "mine" when it beats the best imagined one by more than 1 (the card shows that certainty). In the school the tape was trained only on delays of 2–8 ticks and reached 95–100% on delays of 12–60 ticks (2 seeds, with shuffled-tap and untied controls at chance). In a test of this toy\'s own set-up (40 runs, Node), after 20 s beetles were called mine 100% of the time and pods called not mine 95% (99% after 40 s). Curiosity is hand-written: when not very hungry (hunger under 0.7) and warm, and nothing more urgent claims it, the bug walks (with its food brain) to the thing it is surest it can make hop; reaching a beetle is a find, reaching a pod a mistake. With the learned chooser curiosity is unused.', 'Rhythm ears (laptop rhythm.py, tape lobe seed 1, 178 numbers; on by default, the ear button toggles it): each ear has its own copy of a small lobe between its raw loudness and its fading trace. The lobe is a delay line of 64 cells (the last 1.28 s, two of the mate\'s 0.6 s beats); every cell runs the same tiny rule on now, that cell\'s moment and their product, into a slowly leaking store, and a read-out turns all cells into a gate from 0 to 1; the ear passes gate × loudness on. It was trained alone, on recorded ear streams from busy worlds, to pass exactly the mate\'s part. On the laptop, in front of this toy\'s hearing brain (skill_listen_1_cur, unchanged) in 100 busy worlds per level, metres gained went from 9.8 to 16.5 at busy level 1 (this toy\'s level), from 4.6 to 10.4 at level 2 and from 2.2 to 6.8 at level 4, at a cost of 1.6 m in a quiet world (23.0 to 21.4); ears that hear only the mate would reach 21.4 at level 1. Shuffling the sound in time (loudness kept, rhythm destroyed) removes almost all of its separation, so it listens to rhythm, not loudness. Every bug has it. Sound travels at 343 m/s here (owner, 2026-12-05: "we are not simulating Doppler"): each chirp is heard when it arrives, so a source 30 m away is heard 0.09 s late, and while the distance changes the beat heard is squeezed or stretched (a bug walking at 3 m/s towards the mate hears 0.595 s instead of 0.6 s, about 1%, less than one 0.02 s step of the rhythm lobe). Thumps through the ground already travelled (15 m/s), so they always had it. Pitch (owner: "I am more interested in the frequency shifts"; "what would happen in the toy without training"): every sound has a note, each kind of bug its own (insect 4.5 kHz, ant 6.0, centipede 3.2, caterpillar 3.8) and the stray cricket 4.8 kHz, 7% above the insects\'. Motion shifts the pitch heard: f\' = f × (c + listener speed towards the source) / (c + source speed away from the listener), higher when closing in. The "Pitch vs own note" card shows how far each heard sound is from the bug\'s own note (for the mate, which shares it, that is the Doppler shift), and with tuned ears on, the share that gets through. Two switches, both off by default, and nothing here is trained: Tuned ears passes each sound by how close its heard pitch is to the bug\'s own note (4% tuning width; the hearing brain and the rhythm ears are unchanged and get the filtered loudness), and Slow sound makes sound travel at 30 m/s instead of 343, so a bug walking at 3 m/s towards the mate hears it about 10% higher, out of its own tuned band. In this toy the other sounds are a stray cricket (every 0.45 s) and bugs of other kinds (every 0.8 s); in the school some decoys chirp close to 0.6 s and cannot be told apart by rhythm at all.'].forEach(t => $('how').insertAdjacentHTML('beforeend', `<li>${t}</li>`));
 }
-function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; mazeOn = true; }
+function applyDefaults() { steer = 'skills'; mothsOn = true; stonesOn = true; spiderOn = true; }
 const TYPES = { insect: 'Three pairs of legs on the middle segment.', ant: 'A long-waisted insect: legs on the middle segment of five.', spider: 'Four pairs of legs on the front segment, longest at the front, and a big round abdomen.',
   centi: 'One pair of legs on every segment. Bends to turn.', milli: 'Two pairs of legs on every segment. Bends to turn.', cater: 'Three pairs of true legs up front, then stubby prolegs further back.', odd: 'Start from something odd and make it yours.',
   snake: 'Slithers with a wave from head to tail, and bends the wave to turn.', worm: 'Squeezes and stretches, and swings its head to turn. Slow to turn, especially when long.' };
@@ -467,20 +526,287 @@ function syncUI() {
 
 // ---------- the one big world (after the laptop's creature.py): 12 moths, stones, a big boulder, a small maze, a spider,
 // a chirping mate, a scent trail with a seed cache at each end, a warm spot ----------
-function freeAt(q, cl = 1.5) { return !inMaze(q, 2) && !pocketPosts.some(s => Math.hypot(s[0] - q[0], s[1] - q[1]) < 3) && nearStones(q, 8).every(s => Math.hypot(s[0] - q[0], s[1] - q[1]) > s[2] + cl); }
+function freeAt(q, cl = 1.5) { return onLand(q, 4) && !steepAt(q[0], q[1], 0.5) && mouths.every(M => Math.hypot(M[0] - q[0], M[1] - q[1]) > 2.5) && !inMaze(q, 2) && !pocketPosts.some(s => Math.hypot(s[0] - q[0], s[1] - q[1]) < 3) && nearStones(q, 8).every(s => Math.hypot(s[0] - q[0], s[1] - q[1]) > s[2] + cl); }
 function spot(dmin, dmax = RW) {
   const c = env ? env.pos : [0, 0];
   for (let t = 0; t < 200; t++) { const a = Math.random() * 2 * Math.PI, d = Math.sqrt(Math.random()) * RW, q = [d * Math.cos(a), d * Math.sin(a)], dd = Math.hypot(q[0] - c[0], q[1] - c[1]); if (dd > dmin && dd < dmax && freeAt(q)) return q; }
   return [c[0] + dmin + 1, c[1]];
 }
-function layTrail() {
+function layTrail() { let T = layTrail1(); for (let t = 0; t < 30 && T.some(q => !onLand(q, 5) || steepAt(q[0], q[1], 0.5)); t++) T = layTrail1(); return T; }   // the scent trail stays on land and off the banks
+function layTrail1() {
   let q = spot(8, 30), h = Math.random() * 2 * Math.PI, k = 0; const pts = [q.slice()];
   for (let i = 0; i < 80; i++) { k = 0.9 * k + (Math.random() + Math.random() + Math.random() - 1.5) * 0.06; h += k; q = [q[0] + 0.5 * Math.cos(h), q[1] + 0.5 * Math.sin(h)]; pts.push(q.slice()); }
   return pts;
 }
+// ---------- the island (2026-12-06; owner: "make it circular ... proper topology, slopes, holes, more varied obstacles, more food",
+// "a bit of a 2.5D look at a very soft angle"; chosen by the owner: slopes change movement, hollows + deadly pits + tunnels, water all round).
+// The arena is an island about 62 m in radius. The ground has a height: gentle swells, hills, flat-topped rises and hollows. A rise or
+// a hollow has a steep bank all round, drawn out to a gentle ramp on one side. Walking uphill is slower, downhill a little faster, and
+// above a slope of about 0.68 a bug slides back, so banks are obstacles. Feelers feel a bank that rises ahead (not a drop). The shore is
+// felt and blocks like a wall. Logs and ponds block; mud slows. Tunnel mouths come in pairs: a bug that steps into one walks underground
+// to the other. Berries grow back 25 s after being eaten. Hand-built world; none of the brains were retrained for it.
+const RI = 62, TG = { n: 149, o: -74 }, WREACH = 22;   // the warmth now carries further (it faded over 15 m before): the island is bigger than the old range
+let TER = null, logs = [], logPosts = [], mud = [], mouths = [], berries = [];
+const sstep = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const shoreR = a => TER ? RI + 1.6 * Math.sin(3 * a + TER.sp[0]) + 1.0 * Math.sin(7 * a + TER.sp[1]) + 0.6 * Math.sin(13 * a + TER.sp[2]) : RI;
+function hRaw(x, y) {
+  const T = TER; let h = 0.7;
+  for (const [kx, ky, ph, am] of T.waves) h += am * Math.sin(kx * x + ky * y + ph);
+  for (const [cx, cy, H, sg, q, a] of T.hills) { const ca = Math.cos(a), sa = Math.sin(a), u = (x - cx) * ca + (y - cy) * sa, v = (-(x - cx) * sa + (y - cy) * ca) * q; h += H * Math.exp(-(u * u + v * v) / (2 * sg * sg)); }   /* a long back, not a dome */
+  for (const [cx, cy, H, R0, w, a0, p2, p3] of T.tables) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy); if (d > R0 * 1.4 + w * 6.2) continue;
+    const th = Math.atan2(dy, dx), R = R0 * (1 + 0.2 * Math.sin(2 * th + p2) + 0.12 * Math.sin(3 * th + p3)), ww = w * (1 + 5 * sstep(Math.cos(th - a0) + 0.5)); /* a scoop: a steep bank round the back half, an open slope a bug can walk round the front half */ h += H * sstep((R + ww - d) / ww); }
+  return h * sstep((shoreR(Math.atan2(y, x)) - Math.hypot(x, y)) / 7);
+}
+function HT(x, y) { const T = TER; if (!T || !T.g) return 0; const n = TG.n, fx = Math.max(0, Math.min(n - 1.001, x - TG.o)), fy = Math.max(0, Math.min(n - 1.001, y - TG.o)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, G = T.g, k = i + j * n;
+  return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + n] * (1 - u) + G[k + n + 1] * u) * v; }
+const slopeAt = (x, y) => [HT(x + 0.5, y) - HT(x - 0.5, y), HT(x, y + 0.5) - HT(x, y - 0.5)];
+const steepAt = (x, y, lim) => { const [a, b] = slopeAt(x, y); return a * a + b * b > lim * lim; };
+const onLand = (q, m = 0) => Math.hypot(q[0], q[1]) < shoreR(Math.atan2(q[1], q[0])) - m;
+const shorePosts = new Map();
+function shoreNear(p, R0, out) {          // the shore as a row of posts just in the water, so feelers, collisions and the map lobe treat it like a wall
+  const r = Math.hypot(p[0], p[1]); if (r + R0 < RI - 4.5) return; const a = Math.atan2(p[1], p[0]), da = 1.4 / RI, span = Math.min(Math.PI, (R0 + 4) / Math.max(20, r));
+  for (let k = Math.ceil((a - span) / da); k <= (a + span) / da; k++) { const kk = ((k % 279) + 279) % 279; let s = shorePosts.get(kk);
+    if (!s) { const t = kk * (2 * Math.PI / 279), rr = shoreR(t) + 1.1; s = [rr * Math.cos(t), rr * Math.sin(t), 1.2, null, 0, true]; shorePosts.set(kk, s); }
+    if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s); }
+}
+// ---------- an organic island (owner, 2026-12-06: "They look too well positioned. They are more like maze walls. I want an organic environment")
+// No walls and no maze. Wood lies where it fell: a few fallen trees (a bent trunk with branches), single branches, thick logs, one
+// tangle where many branches lie across each other, and loose twigs that are only drawn. Places and directions are random, thicker in a
+// few spots than elsewhere. Nothing is put in a bug's way on purpose.
+let woodGrid = new Map(), litter = null;
+function woodNear(p, R0, out) { for (let i = Math.floor((p[0] - R0 - 1) / 8); i <= Math.floor((p[0] + R0 + 1) / 8); i++) for (let j = Math.floor((p[1] - R0 - 1) / 8); j <= Math.floor((p[1] + R0 + 1) / 8); j++) { const c = woodGrid.get(i * 1000 + j); if (c) for (const s of c) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s); } }
+function woodHit(x, y, r) { const out = []; woodNear([x, y], r + 1, out); return out.some(s => Math.hypot(s[0] - x, s[1] - y) < r + s[2]); }
+function scatterWood(keep) {
+  const rnd = (a, b) => a + (b - a) * Math.random(); logWood = []; logPosts = []; woodGrid = new Map(); const segs = [];
+  const okPt = q => onLand(q, 5.5) && !steepAt(q[0], q[1], 0.42) && keep.every(T => Math.abs(T[0] - q[0]) > T[2] || Math.abs(T[1] - q[1]) > T[2] || Math.hypot(T[0] - q[0], T[1] - q[1]) > T[2]);
+  const lay = (c, a, L, r0, r1, bend) => { const e = [Math.cos(a), Math.sin(a)], n = [-e[1], e[0]], m = Math.max(3, Math.round(L / 3)), ctrl = []; let off = 0, dr = rnd(-1, 1);   // a bent centre line: its sideways drift is itself drifting
+    for (let i = 0; i <= m; i++) { const t = (i / m - 0.5) * L; if (i) { dr = 0.6 * dr + rnd(-1, 1) * 0.8; off += dr * bend * L / m; } ctrl.push([c[0] + e[0] * t + n[0] * off, c[1] + e[1] * t + n[1] * off]); }
+    const base = spline(ctrl, 0.5); return base.every(okPt) ? woodPiece(base, 0, base.length - 1, r0, r1, 0.25) : null; };
+  const grows = q => Math.random() < 0.12 + 0.88 * coverAt(q[0], q[1]);                                   // wood lies where things grow: not in the stone fields, not in the wet
+  const hubs = [0, 1, 2].map(() => { let b = [0, 0], bs = -1; for (let t = 0; t < 14; t++) { const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * 44, q = [d * Math.cos(a), d * Math.sin(a)], v = coverAt(q[0], q[1]) + 0.3 * Math.random(); if (v > bs) { bs = v; b = q; } } return b; });
+  const where = () => { for (let t = 0; t < 10; t++) { const q = where1(); if (grows(q)) return q; } return where1(); };
+  const where1 = () => { if (Math.random() < 0.55) { const h = hubs[Math.floor(Math.random() * 3)], a = rnd(0, 6.283), d = 10 * Math.sqrt(-2 * Math.log(1 - Math.random() * 0.98)) * 0.7; return [h[0] + d * Math.cos(a), h[1] + d * Math.sin(a)]; } const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * 52; return [d * Math.cos(a), d * Math.sin(a)]; };
+  const grow = (Q, n, lo, hi, sub) => { for (let k = 0; k < n; k++) { const K = sideBranch(Q, rnd(lo, hi), 0.62, keep); if (K && Math.random() < sub) sideBranch(K, rnd(lo * 0.45, hi * 0.5), 0.7, keep); } };
+  const put = (make, count, at = where) => { for (let k = 0, t = 0; k < count && t < count * 40; t++) { const Q = make(at()); if (Q) { logWood.push(Q); k++; } } };
+  put(c => { const Q = lay(c, rnd(0, 6.283), rnd(10, 18), rnd(0.75, 0.95), rnd(0.35, 0.45), 0.28); if (Q) grow(Q, 4 + Math.floor(rnd(0, 3)), 3, 7, 0.6); return Q; }, 3);                    // fallen trees
+  put(c => { const Q = lay(c, rnd(0, 6.283), rnd(5, 10), rnd(0.7, 0.9), rnd(0.55, 0.65), 0.14); if (Q) grow(Q, Math.floor(rnd(0, 2.5)), 0.8, 1.6, 0); return Q; }, 4);                       // thick logs with broken stubs
+  put(c => { const Q = lay(c, rnd(0, 6.283), rnd(4, 9), rnd(0.38, 0.55), 0.24, 0.4); if (Q) grow(Q, 1 + Math.floor(rnd(0, 2.5)), 1.5, 3.5, 0.3); return Q; }, 16);                           // single branches
+  { const h = hubs[0]; put(c => { const Q = lay(c, rnd(0, 6.283), rnd(4, 8), rnd(0.34, 0.5), 0.24, 0.45); if (Q) grow(Q, 1 + Math.floor(rnd(0, 2)), 1.5, 3, 0.3); return Q; }, 9, () => { const a = rnd(0, 6.283), d = 9 * Math.sqrt(Math.random()); return [h[0] + d * Math.cos(a), h[1] + d * Math.sin(a)]; }); }   // the tangle
+  for (const Q of logWood) woodOut(Q, logPosts, segs);
+  for (const s of logPosts) { const k = Math.floor(s[0] / 8) * 1000 + Math.floor(s[1] / 8); let c = woodGrid.get(k); if (!c) woodGrid.set(k, c = []); c.push(s); }
+  pocketWalls = segs;
+  litter = [new Path2D(), new Path2D()];                                                                 // loose twigs: drawn, not felt; most lie near the wood
+  for (let k = 0, t = 0; k < 90 && t < 2000; t++) { let c; if (Math.random() < 0.65 && logPosts.length) { const s = logPosts[Math.floor(Math.random() * logPosts.length)], a = rnd(0, 6.283), d = rnd(0.8, 3); c = [s[0] + d * Math.cos(a), s[1] + d * Math.sin(a)]; } else { const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * 54; c = [d * Math.cos(a), d * Math.sin(a)]; }
+    if (!okPt(c) || woodHit(c[0], c[1], 0.3)) continue; k++; const a = rnd(0, 6.283), L = rnd(0.6, 1.7), bw = rnd(-0.25, 0.25) * L, z = HT(c[0], c[1]) * TT, e = [Math.cos(a), Math.sin(a)], p0 = [c[0] - e[0] * L / 2, c[1] - e[1] * L / 2 + z], p1 = [c[0] - e[1] * bw, c[1] + e[0] * bw + z], p2 = [c[0] + e[0] * L / 2, c[1] + e[1] * L / 2 + z];
+    litter[0].moveTo(p0[0], p0[1]); litter[0].quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]);
+    if (Math.random() < 0.7) { const f = rnd(0.3, 0.7), q = [p0[0] + (p2[0] - p0[0]) * f - e[1] * bw * 0.5, p0[1] + (p2[1] - p0[1]) * f + e[0] * bw * 0.5], b = a + (Math.random() < 0.5 ? 1 : -1) * rnd(0.5, 1), l2 = L * rnd(0.25, 0.45); litter[1].moveTo(q[0], q[1]); litter[1].lineTo(q[0] + l2 * Math.cos(b), q[1] + l2 * Math.sin(b)); } }
+}
+// ---------- warm and cold (owner, 2026-12-06: "Including how the warm and cold are set. And cold should slow them down. Only in a few
+// small areas it should be too cold"). The island has a temperature at every point, 0 (freezing) to 1 (warm), that follows the land:
+// slow changes from place to place, warmer on ground tilted towards the light and colder on ground tilted away, colder in the hollows
+// and near the shore, three warm patches (the old warm spot, the big boulder, one more) and three small cold pockets. A bug's body
+// drifts towards the cold of where it stands (slowly, over about 40 s, up to 4.5 times faster where it is very cold; it warms up in 8 s).
+// Above a body cold of 0.3 it slows, down to 30% of its pace when fully cold. So a bug that has basked is quick for a while. It freezes only after 30 s at a body cold of 0.9 or more, which only the cores of the cold pockets can cause.
+// ---------- one land, a few fields (owner, 2026-12-06: "it should more smoothly varying, the things on the map are too discrete now";
+// the lesson is from the owner's Procedural Landscapes project: the land is a few fields over the plan, every boundary has a reach and
+// a decay, and bodies are sited by a density rule that reads those fields). Three fields on the 1 m grid, each 0 to 1:
+//   wet    low ground, the reach of every pond and of the sea, and a slow drift from wet reaches to dry ones. Scoops drain (dry sand).
+//          The wettest few percent of the land is mud and slows a walker; wet ground is also cooler.
+//   rock   a slow drift plus high ground, less where it is wet, more round the big boulder. Stones are sited by it: many and large in
+//          its cores, few and small at its fringe, none in the meadows. Stony ground holds warmth.
+//   cover  growth: best on damp (not sodden) ground, less on rock, on banks and by the sea. Tufts, berry bushes and fallen wood follow it.
+// The drawing reads the same fields: a soft wash and small ground marks whose kind and density change from place to place.
+function FG(G, x, y) { const n = TG.n, fx = Math.max(0, Math.min(n - 1.001, x - TG.o)), fy = Math.max(0, Math.min(n - 1.001, y - TG.o)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = i + j * n;
+  return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + n] * (1 - u) + G[k + n + 1] * u) * v; }
+const wetAt = (x, y) => TER && TER.w ? FG(TER.w, x, y) : 0.4, rockAt = (x, y) => TER && TER.r ? FG(TER.r, x, y) : 0.5, coverAt = (x, y) => TER && TER.c ? FG(TER.c, x, y) : 0.4;
+const fsum = (ws, x, y) => { let v = 0; for (const [kx, ky, ph, am] of ws) v += am * Math.sin(kx * x + ky * y + ph); return v; };
+function makeFields() {
+  const T = TER, n = TG.n, G = T.g, Wt = new Float32Array(n * n), Rk = new Float32Array(n * n), Cv = new Float32Array(n * n), c01 = v => Math.max(0, Math.min(1, v));
+  const ponds = placed.filter(s => s[6] === 'pond'), hol = T.tables.filter(t => t[2] < 0), land = [];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = TG.o + i, y = TG.o + j, k = i + j * n, h = G[k], sh = shoreR(Math.atan2(y, x)) - Math.hypot(x, y);
+    let w = 0.4 + 0.36 * Math.max(-1, Math.min(0.7, (0.75 - h) / 0.9)) + 0.2 * fsum(T.fw, x, y) + 0.3 * Math.exp(-Math.max(0, sh) / 3);
+    for (const p of ponds) w += 0.65 * Math.exp(-Math.max(0, Math.hypot(x - p[0], y - p[1]) - p[2]) / 2.6);
+    for (const t of hol) w -= 0.32 * sstep(1 - (Math.hypot(x - t[0], y - t[1]) - t[3]) / 4);
+    Wt[k] = w = c01(w); if (sh > 1.5) land.push(w);
+    let r = 0.5 + 0.6 * fsum(T.fr, x, y) + 0.22 * Math.max(-1, Math.min(1, (h - 0.9) / 1.2)) - 0.8 * Math.max(0, w - 0.5);
+    if (boulder) r += 0.55 * Math.exp(-Math.max(0, Math.hypot(x - boulder[0], y - boulder[1]) - boulder[2]) / 6);
+    Rk[k] = c01(r); }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = TG.o + i, y = TG.o + j, k = i + j * n, sh = shoreR(Math.atan2(y, x)) - Math.hypot(x, y);
+    const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(n - 1, j + 1), sl = Math.hypot(G[i1 + j * n] - G[i0 + j * n], G[i + j1 * n] - G[i + j0 * n]) / 2;
+    const bell = Math.exp(-(((Wt[k] - 0.56) / 0.24) ** 2));
+    Cv[k] = c01((0.22 + 0.78 * bell) * (1 - 0.85 * Rk[k]) * (1 - sstep((sl - 0.25) / 0.35)) * sstep((sh - 1.5) / 5) + 0.3 * fsum(T.fc, x, y)); }
+  land.sort((a, b) => a - b); T.mud = Math.max(0.6, land[Math.floor(land.length * 0.965)] || 0.8);   // the mud line: the wettest 3.5% of the land
+  T.w = Wt; T.r = Rk; T.c = Cv;
+}
+function tRaw(x, y) { const T = TER, h = HT(x, y), [gx, gy] = slopeAt(x, y), sh = shoreR(Math.atan2(y, x)) - Math.hypot(x, y); let t = 0.58;
+  for (const [kx, ky, ph, am] of T.tw) t += am * Math.sin(kx * x + ky * y + ph);
+  const wv = wetAt(x, y); t += 0.25 * Math.max(-0.6, Math.min(0.6, gx * 0.61 - gy * 0.79)) - 0.07 * Math.max(0, Math.min(2, 0.3 - h)) - 0.16 * Math.max(0, Math.min(1, 1 - sh / 10)) + 0.14 * (rockAt(x, y) - 0.45) - 0.08 * sstep((wv - 0.55) / 0.35);
+  for (const [cx, cy, a, sg] of T.warm) t += a * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sg * sg));
+  for (const [cx, cy, a, sg] of T.coldP) { const d2 = (x - cx) ** 2 + (y - cy) ** 2; t -= (0.2 * Math.exp(-d2 / (2 * 49)) + a * Math.exp(-d2 / (2 * sg * sg))) * (0.35 + 0.65 * sstep((wv - 0.45) / 0.3)); }   /* the cold lies where the wet lies */
+  return Math.max(0, Math.min(1, t)); }
+function tempAt(x, y) { const T = TER; if (!T || !T.t) return 0.58; const n = TG.n, fx = Math.max(0, Math.min(n - 1.001, x - TG.o)), fy = Math.max(0, Math.min(n - 1.001, y - TG.o)), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, G = T.t, k = i + j * n;
+  return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + n] * (1 - u) + G[k + n + 1] * u) * v; }
+function makeIsland() {                   // called once the walls, the maze and the boulder stand
+  const rnd = (a, b) => a + (b - a) * Math.random(); shorePosts.clear(); logs = []; logPosts = []; logWood = []; woodGrid = new Map(); litter = null; mud = []; mouths = []; berries = [];
+  TER = { sp: [rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28)], waves: [], hills: [], tables: [], g: null, tiles: new Map(), waves2: [] };
+  for (let k = 0; k < 4; k++) { const a = rnd(0, 6.28), L = rnd(28, 55); TER.waves.push([2 * Math.PI / L * Math.cos(a), 2 * Math.PI / L * Math.sin(a), rnd(0, 6.28), rnd(0.2, 0.36)]); }
+  for (let k = 0; k < 3; k++) { const a = rnd(0, 6.28), L = rnd(11, 21); TER.waves.push([2 * Math.PI / L * Math.cos(a), 2 * Math.PI / L * Math.sin(a), rnd(0, 6.28), rnd(0.07, 0.13)]); }   // small swells, so no ground is quite flat
+  { const wave = (L0, L1, am) => { const a = rnd(0, 6.28), L = rnd(L0, L1); return [2 * Math.PI / L * Math.cos(a), 2 * Math.PI / L * Math.sin(a), rnd(0, 6.28), am]; };
+    TER.fw = [wave(38, 60, 0.6), wave(22, 34, 0.4)]; TER.fr = [wave(30, 48, 0.55), wave(16, 25, 0.3), wave(8, 12, 0.15)]; TER.fc = [wave(26, 40, 0.6), wave(12, 18, 0.4)]; }
+  const taken = [[0, 0, 7]]; if (boulder) taken.push([boulder[0], boulder[1], 9]); for (const T of [warmSpot, pantry]) if (T) taken.push([T[0], T[1], 8]);
+  const ok = (q, R) => onLand(q, 9 + R * 0.6) && !inMaze(q, R + 3) && taken.every(t => Math.hypot(t[0] - q[0], t[1] - q[1]) > t[2] + R) && pocketPosts.every(s => Math.abs(s[0] - q[0]) > R + 3 || Math.abs(s[1] - q[1]) > R + 3 || Math.hypot(s[0] - q[0], s[1] - q[1]) > R + 3);
+  const cand = (R, test) => { for (let t = 0; t < 400; t++) { const a = rnd(0, 6.28), d = Math.sqrt(Math.random()) * (RI - 9), q = [d * Math.cos(a), d * Math.sin(a)]; if (ok(q, R) && (!test || test(q))) return q; } return null; };
+  const place = (R, test) => { const q = cand(R, test); if (q) taken.push([q[0], q[1], R]); return q; };
+  const best = (R, test, score, m = 12) => { let b = null, bs = -1e9; for (let t = 0; t < m; t++) { const q = cand(R, test); if (!q) break; const v = score(q); if (v > bs) { bs = v; b = q; } } if (b) taken.push([b[0], b[1], R]); return b; };   // the best of a dozen places by what the land is like there
+  const table = (H, R, w) => { for (let t = 0; t < 60; t++) { const q = place(R + 2 * w); if (!q) return null; const a0 = rnd(0, 6.28), tip = [q[0] + (R + 5.5 * w) * Math.cos(a0), q[1] + (R + 5.5 * w) * Math.sin(a0)];
+      if (onLand(tip, 8) && !inMaze(tip, 2) && pocketPosts.every(s => Math.hypot(s[0] - tip[0], s[1] - tip[1]) > 4)) { taken.push([tip[0], tip[1], 3]); const T = [q[0], q[1], H, R, w, a0, rnd(0, 6.28), rnd(0, 6.28)]; TER.tables.push(T); return T; } taken.pop(); } return null; };
+  const rises = [table(rnd(2, 2.8), rnd(4.5, 6), 1.8), table(rnd(1.8, 2.4), rnd(4, 5), 1.8)].filter(Boolean);
+  const hollows = [table(-rnd(1.8, 2.4), rnd(3.5, 5), 1.8), table(-rnd(1.8, 2.4), rnd(3.5, 4.5), 1.8), table(-rnd(1.6, 2.2), rnd(3.5, 4.5), 1.8)].filter(Boolean);
+  for (let k = 0; k < 3; k++) { const sg = rnd(5, 8), q = place(1.6 * sg); if (q) TER.hills.push([q[0], q[1], rnd(2, 3.4), sg, rnd(1, 1.9), rnd(0, 3.14)]); }
+  const n = TG.n, G = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) G[i + j * n] = hRaw(TG.o + i, TG.o + j); TER.g = G;
+  const gentle = q => !steepAt(q[0], q[1], 0.22);
+  TER.tw = []; for (let k = 0; k < 3; k++) { const a = rnd(0, 6.28), L = rnd(22, 45); TER.tw.push([2 * Math.PI / L * Math.cos(a), 2 * Math.PI / L * Math.sin(a), rnd(0, 6.28), rnd(0.03, 0.06)]); }
+  TER.warm = [[warmSpot[0], warmSpot[1], 0.45, 5]]; if (boulder) TER.warm.push([boulder[0], boulder[1], 0.3, 7]); TER.coldP = []; TER.t = null;
+  for (let k = 0; k < 2; k++) { const R = rnd(3, 4.5), c = best(R + 2.5, gentle, q => -HT(q[0], q[1]) + 0.5 * fsum(TER.fw, q[0], q[1])); if (!c) continue;   /* a pond lies in low ground */ const verts = []; let w0 = 0; const p2 = rnd(0, 6.28), p3 = rnd(0, 6.28); for (let i = 0; i < 15; i++) { w0 = 0.6 * w0 + (Math.random() - 0.5) * 0.16; verts.push(0.86 + w0 + 0.13 * Math.sin(2 * i * 6.283 / 15 + p2) + 0.09 * Math.sin(3 * i * 6.283 / 15 + p3)); } placed.push([c[0], c[1], R, verts, Math.random(), false, 'pond']); }
+  makeFields();
+  const pair = (A, B) => { if (!A || !B) return; const i = mouths.length; mouths.push([A[0], A[1], i + 1], [B[0], B[1], i]); };
+  { const far = P => place(2.5, q => gentle(q) && (!P || Math.hypot(q[0] - P[0], q[1] - P[1]) > 38)); const h0 = hollows[0];
+    pair(h0 ? [h0[0] - 1.5 * Math.cos(h0[5]), h0[1] - 1.5 * Math.sin(h0[5])] : null, h0 ? far(h0) : null); const A = far(null); pair(A, A ? far(A) : null); }
+  const bush = c => { if (!c) return; const a = rnd(0, 6.28); for (let i = 0; i < 3; i++) berries.push([c[0] + 0.7 * Math.cos(a + i * 2.1), c[1] + 0.7 * Math.sin(a + i * 2.1), 0, c[0], c[1]]); };
+  for (const T of rises) { bush([T[0] + 1.6, T[1]]); bush([T[0] - 1.6, T[1] - 0.8]); } for (const T of hollows) bush([T[0] + 1.3 * Math.cos(T[5]), T[1] + 1.3 * Math.sin(T[5])]);
+  for (let k = 0; k < 5; k++) bush(best(2.5, gentle, q => coverAt(q[0], q[1]) + 0.2 * Math.random()));
+  for (const s of placed) if (s[6] === 'pond') for (let i = 0; i < 8; i++) clearPts.push([s[0] + s[2] * Math.cos(i * Math.PI / 4), s[1] + s[2] * Math.sin(i * Math.PI / 4)]);
+  for (const M of mouths) clearPts.push([M[0], M[1]]); for (const b of berries) clearPts.push([b[3], b[4]]);
+  { const keep = [[0, 0, 6]]; for (const T of [warmSpot, pantry]) if (T) keep.push([T[0], T[1], 5.5]); if (boulder) keep.push([boulder[0], boulder[1], boulder[2] + 1.5]);
+    for (const s2 of placed) if (s2[6] === 'pond') keep.push([s2[0], s2[1], s2[2] + 1.2]); for (const M of mouths) keep.push([M[0], M[1], 3.2]); for (const b of berries) keep.push([b[3], b[4], 2.2]); scatterWood(keep); }
+  { const w3 = best(4, gentle, q => { const [gx, gy] = slopeAt(q[0], q[1]); return rockAt(q[0], q[1]) + 2 * (gx * 0.61 - gy * 0.79); }); if (w3) TER.warm.push([w3[0], w3[1], 0.3, 4.5]);                                    // one more warm patch; then the cold pockets: beside a pond and two more on open ground (not in a hollow: a trap that also freezes is too much)
+    const far = q => q && TER.warm.every(wp => Math.hypot(wp[0] - q[0], wp[1] - q[1]) > 16) && (!pantry || Math.hypot(pantry[0] - q[0], pantry[1] - q[1]) > 12) && Math.hypot(q[0], q[1]) > 12 && TER.coldP.every(c => Math.hypot(c[0] - q[0], c[1] - q[1]) > 14);
+    const dry = q => placed.every(s2 => s2[6] !== 'pond' || Math.hypot(s2[0] - q[0], s2[1] - q[1]) > s2[2] + 1.5) && TER.tables.every(t => t[2] > 0 || Math.hypot(t[0] - q[0], t[1] - q[1]) > t[3] + 5);
+    for (let k = 0; k < 3; k++) { let b = null, bs = -1; for (let t = 0; t < 400; t++) { const a = rnd(0, 6.28), d = Math.sqrt(Math.random()) * 48, q = [d * Math.cos(a), d * Math.sin(a)]; if (!far(q) || !onLand(q, 8) || !dry(q)) continue; const v = wetAt(q[0], q[1]); if (v < TER.mud - 0.05 && v > bs) { bs = v; b = q; } }
+      if (b) TER.coldP.push([b[0], b[1], 0.55, rnd(2.1, 2.6)]); } }                                             // the three coldest places are the three wettest short of mud (apart from each other, the warm places and the scoops)
+  { const n = TG.n, G = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) G[i + j * n] = tRaw(TG.o + i, TG.o + j); TER.t = G; }
+  buildRelief();
+}
+function groundMove(p0, p1, pace = 1) {   // the step from p0 to p1, as the ground lets it happen: the body's own cold (pace), mud, slope, shore
+  let dx = (p1[0] - p0[0]) * pace, dy = (p1[1] - p0[1]) * pace; if (!TER) return p1;
+  if (TER.w) { const wv = FG(TER.w, p1[0], p1[1]); if (wv > TER.mud) { const k = 1 - 0.45 * sstep((wv - TER.mud) / 0.06); dx *= k; dy *= k; } }   // mud: the wettest ground, no sharp edge
+  const [gx, gy] = slopeAt(p0[0] + dx, p0[1] + dy), s = Math.hypot(gx, gy); let x = p0[0] + dx, y = p0[1] + dy;
+  if (s > 0.02) { const ux = gx / s, uy = gy / s, up = dx * ux + dy * uy, f = up > 0 ? Math.max(0.05, 1 - 0.9 * s) : 1 + 0.3 * Math.min(1, s), sl = Math.max(0, s - 0.3) * 4 * 0.02;
+    x += ((f - 1) * up - sl) * ux; y += ((f - 1) * up - sl) * uy; }
+  const r = Math.hypot(x, y), rs = shoreR(Math.atan2(y, x)) - 0.4; if (r > rs) { x *= rs / r; y *= rs / r; }
+  return [x, y];
+}
+function bankFeel(x) {                    // feelers feel a bank ahead, rising or dropping: more than 0.3 m in half a metre (a slope over 0.6). Ramps and hills are below that.
+  if (!TER) return; const DEG = [70, 25, 0, -25, -70];
+  for (let a = 0; a < 5; a++) { const t = env.th + DEG[a] * Math.PI / 180, ux = Math.cos(t), uy = Math.sin(t); let hp = HT(env.pos[0], env.pos[1]);
+    for (let d = 0.5; d <= 6; d += 0.5) { const hq = HT(env.pos[0] + d * ux, env.pos[1] + d * uy); if (Math.abs(hq - hp) > 0.3) { x[6 + a] = Math.max(x[6 + a], 1 - (d - 0.25) / 6); break; } hp = hq; } }
+}
+// ---------- drawing the island: soft relief ----------
+// Everything on the ground is drawn lifted by the height under it (the same soft tilt as before), the land carries contour lines every
+// 0.4 m and short downhill strokes on steep banks, and the sea is a darker ground with broken wave lines.
+const LZ = (x, y) => TER ? HT(x, y) * TT : 0, PH = (x, y, z) => [x, y + z * TT + LZ(x, y)];
+function lifted(x, y, fn) { const dz = LZ(x, y); if (!dz) return fn(); g.translate(0, dz); try { fn(); } finally { g.translate(0, -dz); } }
+function buildRelief() {
+  const n = TG.n, G = TER.g, raw = new Map(), at = (x, y) => { const k = Math.floor(x / 16) * 1000 + Math.floor(y / 16); let t = raw.get(k); if (!t) raw.set(k, t = { c0: [], c1: [], h0: [], h1: [] }); return t; };
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = G[i + j * n], b = G[i + 1 + j * n], c = G[i + 1 + (j + 1) * n], d = G[i + (j + 1) * n], mn = Math.min(a, b, c, d), mx = Math.max(a, b, c, d); if (mx - mn < 1e-6) continue;
+    const x = TG.o + i, y = TG.o + j;
+    for (let L = Math.ceil((mn - 0.2) / 0.4); 0.2 + L * 0.4 < mx; L++) { const lv = 0.2 + L * 0.4; if (lv <= mn) continue; const pts = [];
+      const e = (p, q, x1, y1, x2, y2) => { if ((p < lv) !== (q < lv)) { const t = (lv - p) / (q - p); pts.push(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + lv * TT); } };
+      e(a, b, x, y, x + 1, y); e(b, c, x + 1, y, x + 1, y + 1); e(c, d, x + 1, y + 1, x, y + 1); e(d, a, x, y + 1, x, y);
+      const dst = at(x, y)[(((L % 5) + 5) % 5) === 0 ? 'c1' : 'c0']; if (pts.length >= 4) dst.push(pts[0], pts[1], pts[2], pts[3]); if (pts.length === 8) dst.push(pts[4], pts[5], pts[6], pts[7]); } }
+  for (let j = 2; j < n - 2; j++) for (let i = 2; i < n - 2; i++) { const x = TG.o + i + (WH(i, j) - 0.5) * 0.8, y = TG.o + j + (WH(j + 7, i) - 0.5) * 0.8, [gx, gy] = slopeAt(x, y), s = Math.hypot(gx, gy); if (s < 0.42) continue;
+    const ux = gx / s, uy = gy / s, yl = y + HT(x, y) * TT; let dx = -ux, dy = -uy - s * TT; const dl = Math.hypot(dx, dy), len = Math.min(0.85, 0.3 * dl + 0.2) / (dl || 1); dx *= len; dy *= len;   // downhill, as seen: a steep face turned away from the eye is foreshortened
+    at(x, y)[-ux * 0.61 + uy * 0.79 > 0 ? 'h1' : 'h0'].push(x - dx / 2, yl - dy / 2, x + dx / 2, yl + dy / 2); }
+  TER.gm = new Map(); buildWash();
+  TER.tiles = new Map(); for (const [k, t] of raw) { const o = {}; for (const key of ['c0', 'c1', 'h0', 'h1']) { const p = new Path2D(), a = t[key]; for (let i = 0; i < a.length; i += 4) { p.moveTo(a[i], a[i + 1]); p.lineTo(a[i + 2], a[i + 3]); } o[key] = a.length ? p : null; } TER.tiles.set(k, o); }
+  TER.shore = []; for (let k = 0; k < 240; k++) { const a = k * Math.PI / 120, r = shoreR(a); TER.shore.push([r * Math.cos(a), r * Math.sin(a)]); }
+  TER.sea = []; for (const d of [1.3, 2.9, 5, 8, 12, 17, 23]) { const da = (3.2 + d * 0.3) / RI; for (let a = 0; a < 6.283; a += da) { if (WH(a * 1000, d * 10) > 0.62) continue; const a1 = a + (WH(a * 999, d) - 0.5) * da, half = (0.7 + 1.1 * WH(a * 77, d * 3)) / RI, r = shoreR(a1) + d;
+      TER.sea.push([r * Math.cos(a1 - half), r * Math.sin(a1 - half), (r + 0.25) * Math.cos(a1), (r + 0.25) * Math.sin(a1), r * Math.cos(a1 + half), r * Math.sin(a1 + half)]); } }
+}
+function drawSea() {
+  if (!TER || !TER.shore) return; const vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2; if (Math.hypot(cam[0], cam[1]) + Math.hypot(vw, vh) < RI - 6) return;
+  const trace = () => { TER.shore.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
+  g.beginPath(); g.rect(cam[0] - vw, cam[1] - vh, 2 * vw, 2 * vh); trace(); g.fillStyle = 'rgba(84,64,46,0.30)'; g.fill('evenodd');
+  g.beginPath(); for (const w of TER.sea) if (Math.abs(w[2] - cam[0]) < vw + 2 && Math.abs(w[3] - cam[1]) < vh + 2) { g.moveTo(w[0], w[1]); g.quadraticCurveTo(w[2], w[3], w[4], w[5]); }
+  g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,40,24,0.42)'; g.lineCap = 'round'; g.stroke();
+  g.beginPath(); trace(); g.lineWidth = 2.4 * px; g.strokeStyle = 'rgba(60,36,16,0.8)'; g.lineJoin = 'round'; g.stroke();
+}
+function drawTerrain() {
+  if (!TER || !TER.tiles) return; const vw = W / sc / 2 + 4, vh = H / sc / CT / 2 + 8, vis = [];
+  for (let i = Math.floor((cam[0] - vw) / 16); i <= Math.floor((cam[0] + vw) / 16); i++) for (let j = Math.floor((cam[1] - vh) / 16); j <= Math.floor((cam[1] + vh) / 16); j++) { const t = TER.tiles.get(i * 1000 + j); if (t) vis.push(t); }
+  g.lineCap = 'round';
+  for (const [key, wd, col] of [['c0', 0.9, 'rgba(96,66,36,0.26)'], ['c1', 1.3, 'rgba(96,66,36,0.42)'], ['h0', 1.0, 'rgba(80,52,26,0.34)'], ['h1', 1.15, 'rgba(60,36,16,0.6)']]) { if (key[0] === 'h' && sc < 9) continue; g.lineWidth = wd * px; g.strokeStyle = col; for (const t of vis) if (t[key]) g.stroke(t[key]); }
+}
+function buildWash() {           // the land's wash: one soft picture of the fields (growth, stone, wet, warm, cold), drawn under the lines
+  const T = TER, res = 2, x0 = TG.o, y0 = TG.o - 3, wM = TG.n - 1, hM = TG.n + 6, Wp = wM * res, Hp = hM * res;
+  const cv = document.createElement('canvas'); cv.width = Wp; cv.height = Hp; const c2 = cv.getContext('2d'), im = c2.createImageData(Wp, Hp), D = im.data;
+  for (let r = 0; r < Hp; r++) for (let q = 0; q < Wp; q++) { const x = x0 + (q + 0.5) / res, yl = y0 + (r + 0.5) / res; let y = yl; for (let k = 0; k < 4; k++) y = yl - HT(x, y) * TT;   /* the ground point drawn at this place (the land is drawn lifted by its height) */
+    const sh = shoreR(Math.atan2(y, x)) - Math.hypot(x, y); if (sh <= 0) continue;
+    const w = FG(T.w, x, y), rk = FG(T.r, x, y), c = FG(T.c, x, y), t = tempAt(x, y); let R = 0, G2 = 0, B = 0, A = 0;
+    for (const [r1, g1, b1, a1] of [[104, 104, 58, 0.15 * c], [124, 116, 112, 0.13 * sstep((rk - 0.45) / 0.5)], [70, 50, 34, 0.2 * sstep((w - 0.5) / 0.4)], [214, 120, 40, 0.3 * Math.max(0, Math.min(1, (t - 0.62) / 0.33)), 1], [70, 100, 150, 0.27 * Math.max(0, Math.min(1, (0.44 - t) / 0.42))]]) {
+      if (a1 <= 0) continue; const A2 = a1 + A * (1 - a1); R = (r1 * a1 + R * A * (1 - a1)) / A2; G2 = (g1 * a1 + G2 * A * (1 - a1)) / A2; B = (b1 * a1 + B * A * (1 - a1)) / A2; A = A2; }
+    const o = 4 * (q + r * Wp); D[o] = R; D[o + 1] = G2; D[o + 2] = B; D[o + 3] = 255 * A * sstep(sh / 1.5); }
+  c2.putImageData(im, 0, 0); T.wash = { cv, x0, y0, w: wM, h: hM };
+}
+function drawWash() { const w = TER && TER.wash; if (!w) return; g.imageSmoothingEnabled = true; g.drawImage(w.cv, w.x0, w.y0, w.w, w.h); }
+// Ground marks: at every place on a loose 0.8 m grid the fields claim the mark: ripples where it is wet (and dots in the mud), pebbles
+// where it is stony, grass blades where things grow, frost where it is very cold, a grain of sand now and then elsewhere. The chance of
+// each follows its field, so one kind of ground thins out into the next. Built per 16 m tile when first seen, then kept.
+function groundTile(ti, tj) {
+  const key = ti * 1000 + tj; let t = TER.gm.get(key); if (t !== undefined) return t;
+  const PP = [0, 1].map(() => ({ wet: new Path2D(), peb: new Path2D(), grass: new Path2D(), dot: new Path2D(), frost: new Path2D() })), S = 0.8, ponds = placed.filter(s => s[6] === 'pond'); let any = false;
+  for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) { const P = PP[(a + b) & 1], gi = ti * 20 + a, gj = tj * 20 + b, x = (gi + WH(gi, gj)) * S, y = (gj + WH(gj + 31, gi + 7)) * S;
+    if (!onLand([x, y], 0.5) || steepAt(x, y, 0.42) || ponds.some(p => Math.hypot(p[0] - x, p[1] - y) < p[2] * 0.97) || mouths.some(M => Math.hypot(M[0] - x, M[1] - y) < 1.2)) continue;
+    const u = WH(gi * 3 + 1, gj * 5 + 2), v = WH(gi + 11, gj * 7 + 3), w = wetAt(x, y), tm = tempAt(x, y), yl = y + HT(x, y) * TT;
+    let dW = 0.95 * sstep((w - 0.5) / 0.35), dR = 0.75 * sstep((rockAt(x, y) - 0.38) / 0.5), dC = 0.95 * Math.pow(coverAt(x, y), 1.5); const tot = dW + dR + dC; if (tot > 1) { dW /= tot; dR /= tot; dC /= tot; }
+    if (WH(gi * 7 + 5, gj * 3 + 9) < sstep((0.26 - tm) / 0.2)) { const sz = 0.08 + 0.1 * v; for (let m = 0; m < 3; m++) { const b2 = m * Math.PI / 3 + u * 3; P.frost.moveTo(x - sz * Math.cos(b2), yl - sz * Math.sin(b2)); P.frost.lineTo(x + sz * Math.cos(b2), yl + sz * Math.sin(b2)); } any = true; continue; }
+    if (u < dW) { const l = 0.14 + 0.3 * v; P.wet.moveTo(x - l, yl); P.wet.quadraticCurveTo(x, yl + 0.07, x + l, yl); if (w > TER.mud) for (let m = 0; m < 3; m++) P.dot.rect(x + (WH(gi + m, gj) - 0.5) * 0.7, yl + (WH(gj, gi + m) - 0.5) * 0.5, 0.05, 0.05); any = true; }
+    else if (u < dW + dR) { const r = 0.045 + 0.1 * v * v, a0 = v * 6.283; P.peb.moveTo(x + r * Math.cos(a0), yl + 0.75 * r * Math.sin(a0)); P.peb.ellipse(x, yl, r, 0.75 * r, 0, a0, a0 + 5.3); any = true; }
+    else if (u < dW + dR + dC) { const hgt = 0.16 + 0.22 * v, lean = (WH(gi, gj + 77) - 0.5) * 0.16; for (let m = -1; m <= 1; m++) { if (m && WH(gi + m, gj + 5) < 0.3) continue; P.grass.moveTo(x + m * 0.06, yl); P.grass.quadraticCurveTo(x + m * 0.09, yl + hgt * 0.6, x + m * 0.17 + lean, yl + hgt * (m ? 0.8 : 1)); } any = true; }
+    else if (v < 0.06) { P.dot.rect(x, yl, 0.045, 0.045); any = true; } }
+  t = any ? PP : null; TER.gm.set(key, t); return t;
+}
+function drawGroundMarks() {
+  if (!TER || !TER.gm || sc < 9) return; const vw = W / sc / 2 + 1, vh = H / sc / CT / 2 + 4, vis = [], near = sc >= 22;   // from far off, every other mark
+  for (let i = Math.floor((cam[0] - vw) / 16); i <= Math.floor((cam[0] + vw) / 16); i++) for (let j = Math.floor((cam[1] - vh) / 16); j <= Math.floor((cam[1] + vh) / 16); j++) { const t = groundTile(i, j); if (t) vis.push(t); }
+  g.lineCap = 'round';
+  for (const [key, wd, col] of [['wet', 1.05, 'rgba(70,44,22,0.5)'], ['peb', 1.0, 'rgba(66,48,34,0.6)'], ['grass', 1.0, 'rgba(74,58,22,0.62)'], ['frost', 1.0, 'rgba(60,85,125,0.62)']]) { g.lineWidth = wd * px; g.strokeStyle = col; for (const t of vis) { g.stroke(t[0][key]); if (near) g.stroke(t[1][key]); } }
+  if (sc >= 13) { g.fillStyle = 'rgba(70,44,22,0.5)'; for (const t of vis) { g.fill(t[0].dot); if (near) g.fill(t[1].dot); } }
+}
+function drawPond(s, id) {
+  const [x0, y0, r, verts] = s, n = verts.length, M = 44, P = [];
+  const rv = a => { const f = (((a - s[4]) / (2 * Math.PI)) % 1 + 1) % 1 * n, i = Math.floor(f) % n, t = (1 - Math.cos(Math.PI * (f - Math.floor(f)))) / 2; return verts[i] * (1 - t) + verts[(i + 1) % n] * t; };
+  for (let j = 0; j < M; j++) { const a = j / M * 2 * Math.PI + s[4], v = rv(a); P.push([x0 + r * v * Math.cos(a), y0 + r * v * Math.sin(a), a]); }
+  const trace = () => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
+  trace(); g.fillStyle = 'rgba(84,64,46,0.26)'; g.fill(); g.save(); g.clip();
+  g.beginPath(); P.forEach((q, i) => { const a = x0 + (q[0] - x0) * 0.88, b = y0 + (q[1] - y0) * 0.88; i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.closePath(); g.lineWidth = 1 * px; g.strokeStyle = 'rgba(60,40,24,0.35)'; g.stroke();
+  g.beginPath(); for (const q of P) if (-Math.cos(q[2]) * 0.61 + Math.sin(q[2]) * 0.79 > 0.2) { g.moveTo(q[0], q[1]); g.lineTo(q[0] + 0.61 * 0.7, q[1] - 0.79 * 0.7); }      // the bank's shadow on the water, on the side towards the light
+  g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,36,16,0.5)'; g.stroke();
+  g.beginPath(); for (let k = 0; k < 7; k++) { const t = WH(id, k) * 6.283, rr = r * 0.6 * Math.sqrt(WH(id + 1, k)), cx = x0 + rr * Math.cos(t), cy = y0 + rr * Math.sin(t), l = 0.4 + 0.6 * WH(id + 2, k); g.moveTo(cx - l, cy); g.quadraticCurveTo(cx, cy + 0.12, cx + l, cy); }
+  g.strokeStyle = 'rgba(60,40,24,0.45)'; g.stroke(); g.restore();
+  trace(); g.lineWidth = 1.5 * px; g.strokeStyle = 'rgba(60,36,16,0.75)'; g.lineJoin = 'round'; g.setLineDash([1.6 + WH(id, 3), 0.22]); g.stroke(); g.setLineDash([]);   // a broken water line, not a rim
+  for (let k = 0; k < 9; k++) { const q = P[Math.floor(WH(id + 5, k) * M)], sway = 0.05 * Math.sin(frame * 0.05 + k);       // reeds on the rim
+    for (let j = -1; j <= 1; j++) { const bx = q[0] + j * 0.14, top = P3(bx + 0.1 * j + sway, q[1], 0.7 + 0.25 * WH(id + 6, k * 3 + j)); stroke([P3(bx, q[1], 0), top], 1.2, 'rgba(70,45,22,0.8)', 4500 + k * 3 + j, 0.2); g.beginPath(); g.ellipse(top[0], top[1], 0.05, 0.13, 0, 0, 6.283); g.fillStyle = 'rgba(60,36,16,0.85)'; g.fill(); } }
+}
+function drawMouths() {
+  for (const M of mouths) if (Math.abs(M[0] - cam[0]) < W / sc / 2 + 3 && Math.abs(M[1] - cam[1]) < H / sc / CT / 2 + 3) lifted(M[0], M[1], () => { const [x, y] = M, id = (x * 7 + y * 3) | 0;
+    g.beginPath(); for (let k = 0; k < 16; k++) { const a = 0.25 + k * (Math.PI - 0.5) / 15, r0 = 1.0 + 0.1 * WH(id, k), r1 = r0 + 0.3 + 0.35 * WH(id + 1, k); g.moveTo(x + r0 * Math.cos(a), y + r0 * 0.85 * Math.sin(a)); g.lineTo(x + r1 * Math.cos(a), y + r1 * 0.85 * Math.sin(a)); }
+    g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,36,16,0.6)'; g.lineCap = 'round'; g.stroke();                                                    // the thrown-up earth behind the hole
+    g.beginPath(); g.ellipse(x, y, 0.95, 0.8, 0, 0, 6.283); g.fillStyle = 'rgba(38,22,10,0.93)'; g.fill();                                         // the hole itself: solid dark
+    g.beginPath(); g.ellipse(x, y, 0.95, 0.8, 0, 0, 6.283); g.lineWidth = 1.6 * px; g.strokeStyle = 'rgba(38,22,10,0.9)'; g.stroke(); });
+}
+function drawBerries() {
+  const seen = new Set();
+  for (const b of berries) { if (Math.abs(b[3] - cam[0]) > W / sc / 2 + 3 || Math.abs(b[4] - cam[1]) > H / sc / CT / 2 + 3) continue; const key = b[3] * 1000 + b[4];
+    if (!seen.has(key)) { seen.add(key); lifted(b[3], b[4], () => { const id = (b[3] * 13 + b[4] * 7) | 0; g.beginPath();
+        for (let k = 0; k < 26; k++) { const a = WH(id, k) * 6.283, d = 0.95 * Math.pow(WH(id + 1, k), 0.7), cx = b[3] + d * Math.cos(a), cy = b[4] + 0.15 + d * 0.8 * Math.sin(a), rr = 0.07 + 0.09 * WH(id + 2, k), a0 = WH(id + 3, k) * 6.283; g.moveTo(cx + rr * Math.cos(a0), cy + rr * Math.sin(a0)); g.arc(cx, cy, rr, a0, a0 + 4.2); }
+        g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(70,45,22,0.65)'; g.lineCap = 'round'; g.stroke(); }); }
+    lifted(b[0], b[1], () => { const ripe = steps >= b[2]; g.beginPath(); g.arc(b[0], b[1] + 0.2, ripe ? 0.19 : 0.09, 0, 6.283);
+      if (ripe) { g.fillStyle = 'rgba(164,67,28,0.92)'; g.fill(); g.lineWidth = 1 * px; g.strokeStyle = 'rgba(60,30,14,0.9)'; g.stroke(); } else { g.lineWidth = 1 * px; g.strokeStyle = 'rgba(70,45,22,0.7)'; g.stroke(); } }); }
+}
 function newWorld() {
-  stoneSeed = (Math.random() * 1e9) >>> 0; stones.clear(); placed = []; env.pos = [0, 0]; env.th = Math.random() * 2 * Math.PI;
-  const ma = Math.random() * 2 * Math.PI; MZ.ox = 52 * Math.cos(ma) - 12; MZ.oy = 52 * Math.sin(ma) - 12; makeMaze(); mazeOn = true;
+  stoneSeed = (Math.random() * 1e9) >>> 0; stones.clear(); placed = []; env.pos = [0, 0]; env.th = Math.random() * 2 * Math.PI; TER = null; logs = []; logPosts = []; logWood = []; woodGrid = new Map(); litter = null; mud = []; mouths = []; berries = []; RW = 52;
+  const ma = Math.random() * 2 * Math.PI; mazeOn = false; mazeWalls = []; mazePosts = []; mazeWood = [];   // no maze and no walls any more: the wood is scattered by scatterWood()
   clearPts = [[0, 0]]; boulder = null;
   for (let t = 0; t < 60; t++) {           // two walls that clear the maze and each other
     pocketPosts = []; pocketWalls = []; warmSpot = spot(24, 30); pantry = null;
@@ -492,9 +818,9 @@ function newWorld() {
     if (!inMaze(q, 10) && pocketPosts.every(s => Math.hypot(s[0] - q[0], s[1] - q[1]) > 11) && [warmSpot, pantry].every(T => !T || Math.hypot(T[0] - q[0], T[1] - q[1]) > 12)) { const verts = []; for (let k = 0; k < 15; k++) verts.push(0.96 + 0.06 * Math.random()); boulder = [q[0], q[1], 6, verts, 0.5]; }
   }
   if (boulder) { placed.push(boulder); for (let k = 0; k < 16; k++) clearPts.push([boulder[0] + 7 * Math.cos(k * Math.PI / 8), boulder[1] + 7 * Math.sin(k * Math.PI / 8)]); }
+  makeIsland();
   clearPts.push(warmSpot); if (pantry) clearPts.push(pantry); stones.clear();
-  pace = null; paceDrive = null; trail = layTrail(); mate = null; moths = []; for (let i = 0; i < 20; i++) moths.push(spot(6));
-  for (let i = 0; i < 2; i++) { const c = Math.floor(Math.random() * MZ.N), r = Math.floor(Math.random() * MZ.N); moths.push([MZ.ox + c * MZ.CS, MZ.oy + r * MZ.CS]); }
+  pace = null; paceDrive = null; trail = layTrail(); mate = null; moths = []; for (let i = 0; i < 28; i++) moths.push(spot(6));
   const X = spot(20, 35); pred = Object.assign(newSpider(X[0], X[1], Math.random() * 6.28), { catchT: -999, look: SPIDER_LOOK() }); predChase = false; predH = pred.e.th;
   vib = { h: new Array(VH).fill(0), lag: new Array(6).fill(0.5), t0: null, hits: null, last: -1e9, u: 0, ph: Math.random() * 0.5 };
   busyWorld();
@@ -549,6 +875,8 @@ function busyStep() {
 function senses() {                // the 22 senses of skills.py, for the whole world at once
   const x = S.skillSenses(env.pos, env.th, null, null, nearStones(env.pos, 9).concat(busy.leaves, pits.filter(P => Math.hypot(P[0] - env.pos[0], P[1] - env.pos[1]) < 4)), null);
   food = null; let bd = Infinity; for (const m of moths) { const d = Math.hypot(m[0] - env.pos[0], m[1] - env.pos[1]); if (d < bd) { bd = d; food = m; } }
+  for (const b of berries) if (steps >= b[2]) { const d = Math.hypot(b[0] - env.pos[0], b[1] - env.pos[1]); if (d < bd) { bd = d; food = b; } }   // ripe berries are food too
+  bankFeel(x);
   const F = seenFood(); if (F) look3(F, 0, x);
   if (pred) look3(pred.e.pos, 3, x);
   for (const f of busy.fakes) { const t = new Array(6).fill(0); look3(f, 0, t); look3(f, 3, t); for (let i = 0; i < 6; i++) x[i] = Math.max(x[i], 0.6 * t[i]); }   // look-alikes catch both kinds of eye
@@ -557,11 +885,16 @@ function senses() {                // the 22 senses of skills.py, for the whole 
     for (const P of busy.patches) for (const q of P) { const d = (q[0] - tx) ** 2 + (q[1] - ty) ** 2; if (d < dm) dm = d; } x[11 + k] = Math.exp(-dm / 8); }
   x[16] = ear[0]; x[17] = ear[1];
   for (let i = 0; i < 18; i++) if (NOISE[i]) x[i] = Math.max(0, Math.min(1, x[i] + NOISE[i] * gauss()));
-  const v = Math.max(0, Math.exp(-Math.hypot(warmSpot[0] - env.pos[0], warmSpot[1] - env.pos[1]) / 15) + busy.puffs.reduce((a, q) => a + q[2] * Math.exp(-((q[0] - env.pos[0]) ** 2 + (q[1] - env.pos[1]) ** 2) / 18), 0)); wslow = wslow == null ? v : wslow + (v - wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - wslow)));
+  const v = Math.max(0, Math.pow(tempAt(env.pos[0], env.pos[1]), 3) + busy.puffs.reduce((a, q) => a + q[2] * Math.exp(-((q[0] - env.pos[0]) ** 2 + (q[1] - env.pos[1]) ** 2) / 18), 0)); wslow = wslow == null ? v : wslow + (v - wslow) * 0.02; x[18] = v; x[19] = Math.max(-1, Math.min(1, 10 * (v - wslow)));
   return x;
 }
 function mask(x, k, eyes) { const xi = new Array(22).fill(0), [a, b] = MASK[k]; for (let i = a; i < b; i++) xi[i] = x[i]; if (eyes) look3(eyes, 0, xi); return xi; }
 let stall = { p: null, t: 0, until: 0 };
+function foodBlocked() {             // is the food it is after behind something it has felt? (its own marks along the straight line, up to 12 m) -> the food's place in its own reckoning
+  if (!food || hunger < 0.3 || !mem.map) return null; const dx = food[0] - env.pos[0], dy = food[1] - env.pos[1], d = Math.hypot(dx, dy); if (d < 2 || d > 25) return null;
+  const o = mapOff(), n = Math.min(12, Math.floor(d)); for (let k = 1; k <= n; k++) { const c = mem.map.get(mkey(Math.floor((env.pos[0] + o[0] + dx * k / d) / MCS), Math.floor((env.pos[1] + o[1] + dy * k / d) / MCS))); if (c && markNow(c) > 0.5) return [food[0] + o[0], food[1] + o[1]]; }
+  return null;
+}
 function detourStep(x) {          // the map lobe's plumbing; returns true while a trip by the bug's own map owns the body
   if (!pockets.length || !have.has('mem') || steps < stall.until) return false;
   if (active === 'detour') {        // stuck (under 1.5 m moved in 6 s): give up and let the other skills have 15 s
@@ -570,12 +903,13 @@ function detourStep(x) {          // the map lobe's plumbing; returns true while
   else stall.p = null;
   const need = cold > 0.6 ? 'warm' : hunger > 0.7 ? 'pantry' : null; let j = pockets.findIndex(P => P.id === need);
   if (mem.trip >= 0 && (pockets[mem.trip].id === 'warm' ? cold > 0.3 : hunger > 0.3)) j = mem.trip;       // a trip once begun is finished: no turning back half-way for the other need
-  if (j < 0) { mem.trip = -1; return false; }
+  if (j < 0) { mem.trip = -1; const fb = foodBlocked(); if (fb) { mem.known = true; detourGoal = fb; active = 'detour'; return true; } return false; }   // nothing pressing, but the food it wants is behind something it has felt: round it by the map
   const bp = bpos(), pl = mem.place || (mem.place = {}), id = pockets[j].id; let gb = pl[id]; const known = !!gb;
   if (!gb && id === 'warm') gb = warmGuess();                 // not been there yet: head the way the remembered warmth rises
   if (!gb) { mem.trip = -1; return false; }                    // no idea where: the ordinary skills (hunt moths, climb the warmth) carry on
   if (known && Math.hypot(gb[0] - bp[0], gb[1] - bp[1]) <= 2) {  // at the remembered place...
-    if ((mem.atG = (mem.atG || 0) + 1) > 150) { pl[id] = null; mem.atG = 0; }   // ...and the need is still there after 3 s: the place is wrong (the reckoning drifted), forget it
+    const basking = id === 'warm' && tempAt(env.pos[0], env.pos[1]) > 0.7;      // warming up takes a while: that is not a wrong place
+    if (!basking && (mem.atG = (mem.atG || 0) + 1) > 150) { pl[id] = null; mem.atG = 0; }   // ...and the need is still there after 3 s: the place is wrong (the reckoning drifted), forget it
     return false; }
   mem.atG = 0; mem.trip = j; mem.known = known; detourGoal = gb; active = 'detour'; return true;
 }
@@ -597,13 +931,14 @@ function mapSee(x) {
   const M = mem.map || (mem.map = new Map()), o = mapOff();
   if (mem.lp) { const ds = Math.min(1, Math.hypot(env.pos[0] - mem.lp[0], env.pos[1] - mem.lp[1])), k = 0.15 * Math.sqrt(ds); o[0] += k * gauss(); o[1] += k * gauss(); }
   mem.lp = env.pos.slice(); const bp = bpos();
+  if (TER && steepAt(env.pos[0], env.pos[1], 0.55)) { const k = mkey(Math.floor(bp[0] / MCS), Math.floor(bp[1] / MCS)), c = M.get(k); if (c) { c[0] = Math.min(1, markNow(c) + 0.6); c[1] = steps; } else M.set(k, [0.6, steps]); }   // ground too steep underfoot is marked too: it learns a bank by sliding on it
   for (let a = 0; a < 5; a++) { const v = x[6 + a], d = 6 * (1 - v), ux = Math.cos(env.th + MDEG[a]), uy = Math.sin(env.th + MDEG[a]);
     for (let r = 1.5; r < d - 3; r += 1.5) { const c = M.get(mkey(Math.floor((bp[0] + r * ux) / MCS), Math.floor((bp[1] + r * uy) / MCS))); if (c) { c[0] = markNow(c) * 0.97; c[1] = steps; } }
     if (v > 0.03) { const k = mkey(Math.floor((bp[0] + (d + 1) * ux) / MCS), Math.floor((bp[1] + (d + 1) * uy) / MCS)), c = M.get(k); if (c) { c[0] = Math.min(1, markNow(c) + 0.6); c[1] = steps; } else M.set(k, [0.6, steps]); } }
   if (M.size > 3000) for (const [k, c] of M) if (markNow(c) < 0.1) M.delete(k);
   const Wm = mem.wm || (mem.wm = new Map()), pl = mem.place || (mem.place = {}); Wm.set(mkey(Math.floor(bp[0] / MCS), Math.floor(bp[1] / MCS)), [x[18], steps]);   // the warmth felt in each cell it has stood in
   if (Wm.size > 1500) for (const [k, c] of Wm) if (steps - c[1] > 3000) Wm.delete(k);
-  if (Math.hypot(warmSpot[0] - env.pos[0], warmSpot[1] - env.pos[1]) < 3) pl.warm = [warmSpot[0] + o[0], warmSpot[1] + o[1]];
+  if (tempAt(env.pos[0], env.pos[1]) > 0.85) pl.warm = [env.pos[0] + o[0], env.pos[1] + o[1]];        // a warm place is wherever it last stood in real warmth
   if (pantry) { const d = Math.hypot(pantry[0] - env.pos[0], pantry[1] - env.pos[1]);
     if (d < 2.5) pl.pantry = [pantry[0] + o[0], pantry[1] + o[1]];
     else if (d < 20 && steps % 10 === 0) { const [ax, ay] = env.pos, [bx, by] = pantry, cr = (px, py, qx, qy, rx, ry) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
@@ -688,6 +1023,11 @@ function steerCmd() {
   paceDrive = null;
   if (pace && mate && wanted(x)[0] !== 'flee') { active = 'pace'; paceDrive = paceDrives(); return 0; }
   if (have.has('mem')) mapSee(x);       // every bug learns its map all the time, not only on trips
+  { // Backing off (2026-12-06, owner: "they get stuck in holes"): on a hollow's curved bank every feeler reads the same, the dodge brain's
+    // two halves cancel and the bug walks into the bank for ever. So: something within reach and under 0.8 m moved in 2.5 s -> spin away for 1.2 s.
+    const u = mem.un || (mem.un = { p: env.pos.slice(), t: steps, until: 0, dir: 1 });
+    if (steps < u.until) { active = 'avoid'; antVals = x.slice(6, 11); return u.dir; }
+    if (steps - u.t >= 125) { if (Math.hypot(env.pos[0] - u.p[0], env.pos[1] - u.p[1]) < 0.8 && Math.max(x[6], x[7], x[8], x[9], x[10]) > 0.5 && !pace) { u.until = steps + 60; u.dir = x[6] + x[7] > x[9] + x[10] ? -1 : x[6] + x[7] < x[9] + x[10] ? 1 : Math.random() < 0.5 ? 1 : -1; } u.p = env.pos.slice(); u.t = steps; } }
   if (detourStep(x)) {
     if (wanted(x)[0] === 'flee') { active = 'flee'; return S.skillAct(skillBrain('flee'), mask(x, 'flee')); }   // only the spider interrupts a trip
     return detourCmd();
@@ -746,18 +1086,26 @@ function band(p, q, wm, id) {               // dark joint ring across a leg at p
 
 // ---------- scene pieces ----------
 function drawStone(s, k) {
-  const [x0, y0, r, verts] = s, hz = 0.45 * Math.min(r, 2.2), foot = verts.map((v, i) => { const t = i / verts.length * 2 * Math.PI + s[4]; return [x0 + r * v * Math.cos(t), y0 + r * v * Math.sin(t)]; });
-  const round = P => { const m = P.length, md = k => { const a = P[(k + m) % m], b = P[(k + 1) % m]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, s0 = md(-1); g.beginPath(); g.moveTo(s0[0], s0[1]); for (let k = 0; k < m; k++) { const q = md(k); g.quadraticCurveTo(P[k][0], P[k][1], q[0], q[1]); } g.closePath(); };   // a rounded stone through the corner points, not a polygon
-  round(foot.map(q => [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8])); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
-  const x = x0, y = y0 + hz * TT * 0.6, pts = foot.map(([a, b], i) => { const up = Math.max(0, Math.sin(i / verts.length * 2 * Math.PI + s[4])); return [a, b + hz * TT * (0.35 + 0.65 * up)]; });
-  round(pts); g.fillStyle = PAPER2; g.fill();
+  // A pebble: a smooth outline through its corner points, a hatched shadow, and on its dark side hatching that follows the form
+  // (arcs along the rim, a few strokes across them), the way the owner hatches an egg or a branch.
+  const [x0, y0, r, verts] = s, n = verts.length, hz = 0.45 * Math.min(r, 2.2), M = Math.max(28, Math.min(72, Math.round(r * 14))), LX = 0.61, LY = -0.79;
+  const rv = a => { const f = (((a - s[4]) / (2 * Math.PI)) % 1 + 1) % 1 * n, i = Math.floor(f) % n, t = (1 - Math.cos(Math.PI * (f - Math.floor(f)))) / 2; return verts[i] * (1 - t) + verts[(i + 1) % n] * t; };
+  const foot = [], top = [], sh = [];
+  for (let j = 0; j < M; j++) { const a = j / M * 2 * Math.PI + s[4], v = rv(a), fx = x0 + r * v * Math.cos(a), fy = y0 + r * v * Math.sin(a); foot.push([fx, fy]); top.push([fx, fy + hz * TT * (0.35 + 0.65 * Math.max(0, Math.sin(a)))]); sh.push(Math.max(0, Math.cos(a) * LX + Math.sin(a) * LY)); }
+  const trace = P => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
+  const shP = foot.map(q => [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8]); trace(shP); burnShade(shP);
+  const x = x0, y = y0 + hz * TT * 0.6;
+  trace(top); g.fillStyle = PAPER2; g.fill();
   const gr = g.createRadialGradient(x - 0.3 * r, y + 0.3 * r, 0, x, y, r * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(150,105,60,0.12)'); gr.addColorStop(1, 'rgba(120,80,40,0.5)'); g.fillStyle = gr; g.fill();
-  g.save(); g.clip(); g.beginPath(); g.arc(x + 0.55 * r, y - 0.55 * r, r * 1.05, 0, 2 * Math.PI); g.clip();
-  hatchIn(pts, 500 + k, 1.9); g.restore();
-  g.save(); round(pts); g.clip(); g.beginPath(); g.arc(x + 0.8 * r, y - 0.8 * r, r * 0.95, 0, 2 * Math.PI); g.clip(); hatchIn(pts.map(([a, b]) => [a, b]).map(([a, b]) => [x + (a - x), y + (b - y)]), 520 + k, 2.6); g.restore();
+  if (sc > 8) { const at = (j, f) => { const q = top[(j + M) % M]; return [x + (q[0] - x) * (1 - f), y + (q[1] - y) * (1 - f)]; }; g.beginPath();
+    [[0.07, 0.05], [0.18, 0.22], [0.3, 0.42], [0.43, 0.6]].forEach(([f, thr], ring) => { let on = false;
+      for (let j = 0; j <= M; j++) { const jj = j % M, ok = sh[jj] > thr && WH(k * 7 + ring, jj) > 0.14, q = at(jj, f + (WH(k + ring, jj + 50) - 0.5) * 0.02); if (ok) { on ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); on = true; } else on = false; } });
+    for (let j = 0; j < M; j += 2) if (sh[j] > 0.5 && WH(k + 9, j) > 0.3) { const a = at(j, 0.02), b = at(j + 1, 0.1 + 0.14 * WH(k + 11, j)); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }   // strokes across the arcs where it is darkest
+    g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,36,16,0.5)'; g.lineCap = 'round'; g.stroke(); }
   dots(Math.min(260, r * r * sc * sc / 22 | 0), (a, b) => { const t = a * 2 * Math.PI, rr = r * 0.88 * Math.pow(b, 0.25); return [x + rr * Math.cos(t), y + rr * Math.sin(t), 0.3 + 0.5 * Math.max(0, Math.cos(t + 0.8))]; }, 900 + k, ink(0.55), 1.7);
-  const jb = boil(); round(pts.map(([a, b], i) => [a + (hsh(300 + k, i, jb) - 0.5) * 1.6 * px, b + (hsh(301 + k, i, jb) - 0.5) * 1.6 * px])); g.lineWidth = 2.8 * px; g.strokeStyle = ink(0.92); g.lineJoin = 'round'; g.stroke();
-  round(pts.map(([a, b], i) => [a + (1.4 + hsh(310 + k, i)) * px, b - 1.2 * px])); g.lineWidth = 1.1 * px; g.strokeStyle = ink(0.45); g.stroke();
+  const jb = boil(); trace(top.map(([a, b], i) => [a + (hsh(300 + k, i, jb) - 0.5) * 1.2 * px, b + (hsh(301 + k, i, jb) - 0.5) * 1.2 * px])); g.lineWidth = 2.4 * px; g.strokeStyle = ink(0.92); g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); { let on = false; for (let j = 0; j <= M; j++) { const jj = j % M, q = top[jj]; if (sh[jj] > 0.3) { on ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); on = true; } else on = false; } } g.lineWidth = 4 * px; g.strokeStyle = ink(0.9); g.lineCap = 'round'; g.stroke();   // heavier where it turns from the light
+  trace(top.map(([a, b], i) => [a + (1.4 + WH(310 + k, i)) * px, b - 1.2 * px])); g.lineWidth = 1.0 * px; g.strokeStyle = ink(0.4); g.stroke();
 }
 function drawMoth(f, id) {
   const [x, y] = f, fl = 0.75 + 0.25 * Math.sin(frame * 0.35), s = 0.62;
@@ -775,28 +1123,47 @@ function edgeArrow(q, a = 0.8) {
   g.moveTo(ex - ux * 16 * DPR, ey - uy * 16 * DPR); g.lineTo(ex, ey); g.moveTo(ex - ux * 7 * DPR - uy * 6 * DPR, ey - uy * 7 * DPR + ux * 6 * DPR); g.lineTo(ex, ey); g.lineTo(ex - ux * 7 * DPR + uy * 6 * DPR, ey - uy * 7 * DPR - ux * 6 * DPR); g.stroke(); g.restore();
 }
 function drawGround() {           // warm spot and scent trail lie on the ground, under everything else
-  if (warmSpot && onScreen(warmSpot, -6 * sc)[0]) { const [x, y] = warmSpot;
-    for (let k = 4; k >= 1; k--) { g.beginPath(); for (let j = 0; j <= 40; j++) { const t = j / 40 * 2 * Math.PI, r = k * 0.9 * (1 + 0.04 * Math.sin(5 * t + frame * 0.05 + k)); const q = P3(x + r * Math.cos(t), y + r * Math.sin(t), 0); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.fillStyle = `rgba(214,120,40,${0.06 + 0.03 * (4 - k)})`; g.fill(); }
-    for (let j = 0; j < 12; j++) { const t = j / 12 * 2 * Math.PI + 0.2, r1 = 3.9, r2 = 4.6 + 0.3 * Math.sin(frame * 0.07 + j); stroke([P3(x + r1 * Math.cos(t), y + r1 * Math.sin(t), 0), P3(x + r2 * Math.cos(t), y + r2 * Math.sin(t), 0)], 1.4, 'rgba(170,80,20,0.55)', 5000 + j, 0.4); }
-    stroke([P3(x - 0.5, y, 0), P3(x + 0.5, y, 0)], 1, 'rgba(0,0,0,0)', 1); }
+  for (const [x, y, am, sg] of (warmSpot ? [[warmSpot[0], warmSpot[1], 0.45, 5]] : []))   /* the home warm spot keeps its glow and rays; every other warm or cold place shows in the wash and the frost marks */ if (onScreen([x, y], -10 * sc)[0]) { const R = boulder && x === boulder[0] && y === boulder[1] ? 2 : sg / 5;   // every warm patch glows; the boulder's shows round its foot
+    for (let k = 4; k >= 1; k--) { g.beginPath(); for (let j = 0; j <= 40; j++) { const t = j / 40 * 2 * Math.PI, r = k * 0.9 * R * (1 + 0.04 * Math.sin(5 * t + frame * 0.05 + k)); const q = PH(x + r * Math.cos(t), y + r * Math.sin(t), 0); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.fillStyle = `rgba(214,120,40,${0.06 + 0.03 * (4 - k)})`; g.fill(); }
+    for (let j = 0; j < 12; j++) { const t = j / 12 * 2 * Math.PI + 0.2, r1 = 3.9 * R, r2 = (4.6 + 0.3 * Math.sin(frame * 0.07 + j)) * R; stroke([PH(x + r1 * Math.cos(t), y + r1 * Math.sin(t), 0), PH(x + r2 * Math.cos(t), y + r2 * Math.sin(t), 0)], 1.4, 'rgba(170,80,20,0.55)', 5000 + j, 0.4); }
+    stroke([PH(x - 0.5, y, 0), PH(x + 0.5, y, 0)], 1, 'rgba(0,0,0,0)', 1); }
   if (trail.length) { g.fillStyle = 'rgba(110,70,120,0.45)';
-    for (let i = 0; i < trail.length; i += 2) { const q = P3(trail[i][0] + 0.3 * Math.sin(i * 1.7), trail[i][1] + 0.3 * Math.cos(i * 2.3), 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(q[0] - d / 2, q[1] - d / 2, d, d); }
-    for (const e of [trail[0], trail[trail.length - 1]]) for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 0.15 + 0.12 * (k % 3); oval(e[0] + r * Math.cos(a), e[1] + 0.1 + r * Math.sin(a), 0.16, 0.1, a, 5100 + k, { fill: 'rgb(214,186,130)', maxDots: 3, w: 1.4 }); } }
+    for (let i = 0; i < trail.length; i += 2) { const q = PH(trail[i][0] + 0.3 * Math.sin(i * 1.7), trail[i][1] + 0.3 * Math.cos(i * 2.3), 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(q[0] - d / 2, q[1] - d / 2, d, d); }
+    for (const e of [trail[0], trail[trail.length - 1]]) for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 0.15 + 0.12 * (k % 3); oval(e[0] + r * Math.cos(a), e[1] + LZ(e[0], e[1]) + 0.1 + r * Math.sin(a), 0.16, 0.1, a, 5100 + k, { fill: 'rgb(214,186,130)', maxDots: 3, w: 1.4 }); } }
+}
+// Scribble clumps (2026-12-06): low growth on the ground drawn as the owner draws foliage, a mass of small loops, thicker on the side
+// away from the light. Decoration only: bugs walk over them. One clump at most per 6 m tile, likelier and larger where the cover field is high, fixed by the tile, kept clear of stones and walls.
+let tufts = new Map(), tuftsFor = null;
+function drawTufts() {
+  if (sc < 10) return; if (tuftsFor !== pocketWalls) { tufts = new Map(); tuftsFor = pocketWalls; }
+  const T = 6, vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2;
+  for (let i = Math.floor((cam[0] - vw) / T); i <= Math.floor((cam[0] + vw) / T); i++) for (let j = Math.floor((cam[1] - vh) / T); j <= Math.floor((cam[1] + vh) / T); j++) {
+    const key = i * 100003 + j; let tf = tufts.get(key);
+    if (tf === undefined) { tf = null;
+      { const c = [(i + 0.15 + 0.7 * WH(i, j)) * T, (j + 0.15 + 0.7 * WH(j + 9, i)) * T], cv = coverAt(c[0], c[1]), R = 0.3 + 0.75 * WH(i + 3, j + 8) * Math.min(1, 0.35 + cv);   /* clumps stand where things grow, and grow larger there */
+        if (WH(i * 31 + 5, j * 17 + 3) < 1.3 * cv - 0.1 && freeAt(c, R + 0.6) && (!warmSpot || Math.hypot(c[0] - warmSpot[0], c[1] - warmSpot[1]) > 6) && (!pantry || Math.hypot(c[0] - pantry[0], c[1] - pantry[1]) > 5)) { const N = Math.round(26 + 44 * R); tf = []; tf.c = c;
+          for (let q = 0; q < N * 2 && tf.length < N; q++) { const a = WH(key + q, 1) * 6.283, d = R * Math.pow(WH(key + q, 2), 0.7), dx = d * Math.cos(a), dy = d * Math.sin(a) * 0.8, dk = Math.max(0, (dx * 0.61 - dy * 0.79) / R);
+            if (WH(key + q, 3) < 0.4 + 0.6 * dk) tf.push([c[0] + dx, c[1] + dy, 0.045 + 0.075 * WH(key + q, 4), WH(key + q, 5) * 6.283, 3.6 + 2.4 * WH(key + q, 6)]); } } }
+      tufts.set(key, tf); }
+    if (!tf) continue; const dzF = LZ(tf.c[0], tf.c[1]); g.translate(0, dzF); g.beginPath();
+    for (const [x, y, r, a0, sw] of tf) { g.moveTo(x + r * Math.cos(a0), y + r * Math.sin(a0)); g.arc(x, y, r, a0, a0 + sw); }
+    g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(70,45,22,0.6)'; g.lineCap = 'round'; g.stroke(); g.translate(0, -dzF); }
 }
 function drawBusy() {
-  for (const P of busy.patches) { g.fillStyle = 'rgba(110,70,120,0.45)'; P.forEach((q, i) => { if (i % 2) return; const s = P3(q[0], q[1], 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(s[0] - d / 2, s[1] - d / 2, d, d); }); }
-  for (const q of busy.puffs) if (onScreen(q, -6 * sc)[0]) for (let k = 3; k >= 1; k--) { g.beginPath(); for (let j = 0; j <= 30; j++) { const t = j / 30 * 2 * Math.PI, r = k * 1.3 * (1 + 0.06 * Math.sin(4 * t + frame * 0.04)); const s = P3(q[0] + r * Math.cos(t), q[1] + r * Math.sin(t), 0); j ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); } g.fillStyle = q[2] > 0 ? 'rgba(214,120,40,0.05)' : 'rgba(70,110,170,0.06)'; g.fill(); }
-  const t = steps * 0.02; for (const d of busy.drops) { const r = (t - d[2]) * 3; if (r > 0 && r < 2.5) { const pts = []; for (let j = 0; j <= 20; j++) pts.push(P3(d[0] + r * Math.cos(j * Math.PI / 10), d[1] + r * Math.sin(j * Math.PI / 10), 0)); stroke(pts, 1, `rgba(60,70,90,${0.35 * (1 - r / 2.5)})`, 5400 + (d[2] * 50 | 0) % 40, 0.2); } }
+  for (const P of busy.patches) { g.fillStyle = 'rgba(110,70,120,0.45)'; P.forEach((q, i) => { if (i % 2) return; const s = PH(q[0], q[1], 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(s[0] - d / 2, s[1] - d / 2, d, d); }); }
+  for (const q of busy.puffs) if (onScreen(q, -6 * sc)[0]) for (let k = 3; k >= 1; k--) { g.beginPath(); for (let j = 0; j <= 30; j++) { const t = j / 30 * 2 * Math.PI, r = k * 1.3 * (1 + 0.06 * Math.sin(4 * t + frame * 0.04)); const s = PH(q[0] + r * Math.cos(t), q[1] + r * Math.sin(t), 0); j ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); } g.fillStyle = q[2] > 0 ? 'rgba(214,120,40,0.05)' : 'rgba(70,110,170,0.06)'; g.fill(); }
+  const t = steps * 0.02; for (const d of busy.drops) { const r = (t - d[2]) * 3; if (r > 0 && r < 2.5) { const pts = []; for (let j = 0; j <= 20; j++) pts.push(PH(d[0] + r * Math.cos(j * Math.PI / 10), d[1] + r * Math.sin(j * Math.PI / 10), 0)); stroke(pts, 1, `rgba(60,70,90,${0.35 * (1 - r / 2.5)})`, 5400 + (d[2] * 50 | 0) % 40, 0.2); } }
 }
 function drawBusyAbove() {
-  for (const f of busy.fakes) if (onScreen(f)[0]) { const [x, y] = f, fl = Math.sin(frame * 0.6 + x) * 0.25; for (const s of [1, -1]) stroke([P3(x, y, 0.9), P3(x - 0.2, y + s * (0.5 + fl), 1.0), P3(x - 0.5, y + s * 0.3, 0.9)], 1.2, 'rgba(90,90,90,0.6)', 5500 + s, 0.4); }
-  for (const l of busy.leaves) if (onScreen(l)[0]) { const a = frame * 0.03 + l[0]; stroke([P3(l[0] - 0.3 * Math.cos(a), l[1] - 0.3 * Math.sin(a), 0.1), P3(l[0] + 0.1 * Math.sin(a), l[1] - 0.1 * Math.cos(a), 0.15), P3(l[0] + 0.3 * Math.cos(a), l[1] + 0.3 * Math.sin(a), 0.1)], 2.2, 'rgba(120,100,50,0.7)', 5510 + (l[0] | 0), 0.4); }
-  if (busy.chirper && onScreen(busy.chirper)[0]) { const [x, y] = busy.chirper; oval(...P3(x, y, 0.12), 0.4, 0.16, 0, 5520, { fill: 'rgb(170,160,130)', maxDots: 20, w: 1.6 });
-    const ph = ((chirpT + busy.cph) % 0.45) / 0.45; if (ph < 0.4) for (let k = 0; k < 2; k++) { const rr = 0.6 + ph * 2 + k * 0.4, pts = []; for (let j = -5; j <= 5; j++) pts.push(P3(x + rr * Math.cos(j * Math.PI / 12 + Math.PI / 2), y + rr * Math.sin(j * Math.PI / 12 + Math.PI / 2) * 0.8, 0.3)); stroke(pts, 1, ink(0.35 * (1 - 2 * ph)), 5530 + k, 0.2); } }
+  for (const f of busy.fakes) if (onScreen(f)[0]) { const [x, y] = f, fl = Math.sin(frame * 0.6 + x) * 0.25; for (const s of [1, -1]) stroke([PH(x, y, 0.9), PH(x - 0.2, y + s * (0.5 + fl), 1.0), PH(x - 0.5, y + s * 0.3, 0.9)], 1.2, 'rgba(90,90,90,0.6)', 5500 + s, 0.4); }
+  for (const l of busy.leaves) if (onScreen(l)[0]) { const a = frame * 0.03 + l[0]; stroke([PH(l[0] - 0.3 * Math.cos(a), l[1] - 0.3 * Math.sin(a), 0.1), PH(l[0] + 0.1 * Math.sin(a), l[1] - 0.1 * Math.cos(a), 0.15), PH(l[0] + 0.3 * Math.cos(a), l[1] + 0.3 * Math.sin(a), 0.1)], 2.2, 'rgba(120,100,50,0.7)', 5510 + (l[0] | 0), 0.4); }
+  if (busy.chirper && onScreen(busy.chirper)[0]) { const [x, y] = busy.chirper; oval(...PH(x, y, 0.12), 0.4, 0.16, 0, 5520, { fill: 'rgb(170,160,130)', maxDots: 20, w: 1.6 });
+    const ph = ((chirpT + busy.cph) % 0.45) / 0.45; if (ph < 0.4) for (let k = 0; k < 2; k++) { const rr = 0.6 + ph * 2 + k * 0.4, pts = []; for (let j = -5; j <= 5; j++) pts.push(PH(x + rr * Math.cos(j * Math.PI / 12 + Math.PI / 2), y + rr * Math.sin(j * Math.PI / 12 + Math.PI / 2) * 0.8, 0.3)); stroke(pts, 1, ink(0.35 * (1 - 2 * ph)), 5530 + k, 0.2); } }
 }
 function drawPantry() {
-  if (!pantry || !onScreen(pantry, -4 * sc)[0]) return; const [x, y] = pantry;
+  if (!pantry || !onScreen(pantry, -4 * sc)[0]) return; const [x, y] = pantry, dzP = LZ(x, y); g.translate(0, dzP);
   for (let k = 0; k < 26; k++) { const a = k * 2.39996, r = 0.25 * Math.sqrt(k + 1); oval(x + r * Math.cos(a), y + 0.1 + r * Math.sin(a), 0.2, 0.12, a, 5300 + k, { fill: k % 3 ? 'rgb(214,186,130)' : 'rgb(190,150,90)', maxDots: 3, w: 1.4 }); }
+  g.translate(0, -dzP);
 }
 function drawMate() {
   if (!mate) return; const [ok] = onScreen(mate); if (!ok) return; const [x, y] = mate, z = 0.15, wig = Math.sin(frame * 0.4) * 0.05;
@@ -816,8 +1183,8 @@ function drawMemCard() {          // the watched bug's own map: 60 m across, its
 function drawMarks() {            // the watched bug's marks, burnt into the ground where it believes they are (they slide a little as its reckoning drifts)
   if (!mem.map || !have.has('mem')) return; const o = mapOff(), vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2;
   for (const [key, cl] of mem.map) { const v = markNow(cl); if (v < 0.2) continue; const x = (Math.floor(key / 4096) - 2048 + 0.5) * MCS - o[0], y = (key % 4096 - 2048 + 0.5) * MCS - o[1]; if (Math.abs(x - cam[0]) > vw || Math.abs(y - cam[1]) > vh) continue;
-    dots(Math.round(3 + 6 * v), (a, b, s2) => [x + (a - 0.5) * MCS * 1.1, y + (b - 0.5) * MCS * 1.1, s2], key % 100003, `rgba(95,58,28,${(0.18 + 0.4 * Math.min(1, v)).toFixed(2)})`, 1.7); }
-  const pl = mem.place || {}; for (const id of ['warm', 'pantry']) if (pl[id]) { const x = pl[id][0] - o[0], y = pl[id][1] - o[1]; for (const [dx, dy] of [[1, 1], [1, -1]]) stroke([[x - 0.45 * dx, y - 0.45 * dy], [x + 0.45 * dx, y + 0.45 * dy]], 1.6, ink(0.55), 7700 + dx + 3 * dy + (id === 'warm' ? 0 : 9), 0.5); }
+    const dzM = LZ(x, y); dots(Math.round(3 + 6 * v), (a, b, s2) => [x + (a - 0.5) * MCS * 1.1, y + dzM + (b - 0.5) * MCS * 1.1, s2], key % 100003, `rgba(95,58,28,${(0.18 + 0.4 * Math.min(1, v)).toFixed(2)})`, 1.7); }
+  const pl = mem.place || {}; for (const id of ['warm', 'pantry']) if (pl[id]) { const x = pl[id][0] - o[0], y = pl[id][1] - o[1] + LZ(pl[id][0] - o[0], pl[id][1] - o[1]); for (const [dx, dy] of [[1, 1], [1, -1]]) stroke([[x - 0.45 * dx, y - 0.45 * dy], [x + 0.45 * dx, y + 0.45 * dy]], 1.6, ink(0.55), 7700 + dx + 3 * dy + (id === 'warm' ? 0 : 9), 0.5); }
 }
 function drawMemRing() {          // the 24 ring units of the memory lobe, drawn in the corner (ink = active, colour = sign)
   if (!have.has('mem') || !pockets.length) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const R0 = 26 * DPR, cx = W - R0 - 14 * DPR, cy = R0 + 14 * DPR;
@@ -827,7 +1194,7 @@ function drawMemRing() {          // the 24 ring units of the memory lobe, drawn
   pockets.forEach((P, j) => { g.fillText(`long-term · ${P.name}: ${P.lt ? (P.ltSide > 0 ? 'left' : 'right') : '–'}`, xr, cy + R0 + (36 + 13 * j) * DPR); }); g.restore();
 }
 function drawFood() {
-  for (const m of moths) if (onScreen(m)[0]) drawMoth([m[0], m[1] + 0.3 * TT], 4000 + ((m[0] * 7) | 0));
+  for (const m of moths) if (onScreen(m)[0]) drawMoth([m[0], m[1] + 0.3 * TT + LZ(m[0], m[1])], 4000 + ((m[0] * 7) | 0));
   if (food) edgeArrow(food);
 }
 function drawPred() {                              // draw the chasing spider with the same structure-driven drawing as any crawler
@@ -836,8 +1203,10 @@ function drawPred() {                              // draw the chasing spider wi
 }
 function drawBurst() {
   burst = burst.filter(b => steps - b[2] < 30);
-  for (const b of burst) { const t = steps - b[2], r0 = 0.3 + t * 0.03, r1 = r0 + 0.25;
-    for (let k = 0; k < 9; k++) { const a = k * 2 * Math.PI / 9 + b[3]; stroke([[b[0] + r0 * Math.cos(a), b[1] + r0 * Math.sin(a)], [b[0] + r1 * Math.cos(a), b[1] + r1 * Math.sin(a)]], 1.3, ink(1 - t / 30), 7000 + k, 0.3); } }
+  for (const b0 of burst) { const b = [b0[0], b0[1] + LZ(b0[0], b0[1]), b0[2], b0[3]], t = steps - b[2], r0 = 0.3 + t * 0.03, r1 = r0 + 0.25;
+    g.fillStyle = `rgba(50,30,14,${(0.75 * (1 - t / 30)).toFixed(2)})`; g.beginPath();        // a fan of dark rays widening outwards, as on the owner's ink page
+    for (let k = 0; k < 11; k++) { const a = k * 2 * Math.PI / 11 + b[3], ra = r0 * 0.8, rb = r1 + 0.35, w = 0.1; g.moveTo(b[0] + ra * Math.cos(a), b[1] + ra * Math.sin(a)); g.lineTo(b[0] + rb * Math.cos(a - w), b[1] + rb * Math.sin(a - w)); g.lineTo(b[0] + rb * Math.cos(a + w), b[1] + rb * Math.sin(a + w)); g.closePath(); }
+    g.fill(); }
 }
 function eyesAt(cx, cy, rot, size, id) {
   const c = Math.cos(rot), s = Math.sin(rot), T = (u, v) => [cx + c * u - s * v, cy + s * u + c * v], n = look.eyes;
@@ -860,9 +1229,25 @@ function outline(spine, nrm, rad, z) {            // closed outline from a spine
   for (let i = 0; i < spine.length; i++) { const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i]; L.push(P3(x + nx * r, y + ny * r, z)); Rr.push(P3(x - nx * r, y - ny * r, z)); }
   return L.concat(Rr.reverse());
 }
+// Darks (2026-12-06, after the owner's ink pages and pen drawings): a shadow is a light wash hatched densely along the light, not a pale
+// smudge. The hatching is anchored to the ground, so a moving shadow reveals it instead of dragging it along.
+const WH = (a, b) => { let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };   // a hash that does not depend on the watched bug's look
+function burnShade(P, dark = 1, path = null) {    // P: the shadow's outline, already the current path (or given as a kept path)
+  if (sc < 14) { g.fillStyle = `rgba(60,38,18,${0.3 * dark})`; path ? g.fill(path) : g.fill(); return; }     // from far away: a flat dark, no hatching (detail by level)
+  g.fillStyle = `rgba(70,44,22,${0.12 * dark})`; path ? g.fill(path) : g.fill();
+  const L = Math.hypot(LIGHT[0], LIGHT[1]), ux = LIGHT[0] / L, uy = -LIGHT[1] / L, nx = -uy, ny = ux; let t0 = Infinity, t1 = -Infinity, s0 = Infinity, s1 = -Infinity;
+  for (const [x, y] of P) { const t = x * nx + y * ny, q = x * ux + y * uy; t0 = Math.min(t0, t); t1 = Math.max(t1, t); s0 = Math.min(s0, q); s1 = Math.max(s1, q); }
+  const gap = Math.max(3.2 * px, 0.045); if ((t1 - t0) / gap > 400) return;
+  g.save(); path ? g.clip(path) : g.clip(); g.beginPath();
+  for (let k = Math.ceil(t0 / gap); k * gap <= t1; k++) { const t = k * gap, j = (WH(k, 7) - 0.5) * gap * 0.5, a0 = s0 + WH(k, 1) * 0.3, cut = WH(k, 3) < 0.35 ? s0 + (s1 - s0) * WH(k, 5) : null;   // each line a little off true, some lifted once
+    g.moveTo((t + j) * nx + a0 * ux, (t + j) * ny + a0 * uy);
+    if (cut !== null) { g.lineTo((t + j) * nx + cut * ux, (t + j) * ny + cut * uy); g.moveTo((t + j) * nx + (cut + 0.12) * ux, (t + j) * ny + (cut + 0.12) * uy); }
+    g.lineTo((t - j) * nx + s1 * ux, (t - j) * ny + s1 * uy); }
+  g.lineWidth = 1.05 * px; g.strokeStyle = `rgba(60,36,16,${0.4 * dark})`; g.lineCap = 'round'; g.stroke(); g.restore();
+}
 function shadowOf(spine, nrm, rad) {
-  const poly = []; const L = [], Rr = []; for (let i = 0; i < spine.length; i++) { const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i] * 1.05; L.push([x + nx * r + LIGHT[0], y + ny * r - LIGHT[1]]); Rr.push([x - nx * r + LIGHT[0], y - ny * r - LIGHT[1]]); }
-  const p = L.concat(Rr.reverse()); g.beginPath(); p.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.fillStyle = 'rgba(90,60,30,0.13)'; g.fill();
+  const L = [], Rr = []; for (let i = 0; i < spine.length; i++) { const [x, y] = spine[i], [nx, ny] = nrm[i], r = rad[i] * 1.05; L.push([x + nx * r + LIGHT[0], y + ny * r - LIGHT[1]]); Rr.push([x - nx * r + LIGHT[0], y - ny * r - LIGHT[1]]); }
+  const p = L.concat(Rr.reverse()); g.beginPath(); p.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); burnShade(p);
 }
 function inkBody(poly0, id, spineFlat, rad, opt = {}) {
   // Drawn after the owner's pyrography board (docs/style/STYLE.md): a contour that wanders a little like a hand-held burner (fixed per
@@ -883,11 +1268,11 @@ function inkBody(poly0, id, spineFlat, rad, opt = {}) {
   g.strokeStyle = 'rgba(110,70,35,0.30)'; g.lineWidth = rmax * 0.32; g.stroke();
   runs(k => shade[k] > 0.2, rmax * 1.1, 'rgba(110,70,35,0.20)');                                               // deeper burn on the shadow side
   const step = 3;
-  for (let i = 0; i < n; i += step) {                                                                    // stipple packed against the rim, thinning inwards, heavier on the shadow side
+  if (sc >= 16) for (let i = 0; i < n; i += step) {     // detail by level: from far away a body is contour and shadow only                                                                    // stipple packed against the rim, thinning inwards, heavier on the shadow side
     const [x, y] = spineFlat[i], r = rad[i], nd = Math.min(34, Math.round(r * sc * 1.15));
     dots(nd, (u, v, w) => { const t = u * 2 * Math.PI, sh = Math.max(0, Math.cos(t) * LX + Math.sin(t) * LY), rr = r * (1 - (0.2 + 0.4 * sh) * v * v); return w < 0.16 + 0.84 * sh ? [x + rr * Math.cos(t), y + rr * Math.sin(t), 0.3 + 0.7 * sh] : [-1e9, -1e9, 0]; }, id * 131 + i, ink(0.62), 1.8);
   }
-  if (sc > 12) { g.beginPath();                                                                           // short curved hatching across the shadow half
+  if (sc >= 16) { g.beginPath();                                                                          // short curved hatching across the shadow half
     for (let i = 2; i < n - 2; i += 2) { const r = rad[i]; if (r * sc < 5) continue; const a = spineFlat[i - 1], b = spineFlat[i + 1], c = spineFlat[i]; let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
       let nx = -ty, ny = tx, d = nx * LX + ny * LY; if (d < 0) { nx = -nx; ny = -ny; d = -d; } if (d < 0.25) continue;
       const len = r * (0.22 + 0.3 * hsh(id + 5, i)) * d, bow = r * 0.1 * (hsh(id + 6, i) - 0.3), j = (hsh(id + 7, i) - 0.5) * 0.05;
@@ -902,7 +1287,7 @@ function inkBody(poly0, id, spineFlat, rad, opt = {}) {
   { const jb = boil(), J = poly.map(([x, y], k) => [x + (hsh(id, k, jb) - 0.5) * 1.2 * px, y + (hsh(id + 7, k, jb) - 0.5) * 1.2 * px]); curve(J); g.lineWidth = 2.0 * px; g.strokeStyle = ink(0.9); g.lineJoin = 'round'; g.stroke(); }
   runs(k => shade[k] > 0.3, 3.4 * px, ink(0.9));                                                              // the line thickens where the burner lingered: the shadow side
   if (sc > 25) { curve(poly.map(([x, y], k) => [x + (1.1 + 0.8 * hsh(id + 3, k)) * px, y - 0.9 * px])); g.lineWidth = 0.9 * px; g.strokeStyle = ink(0.36); g.stroke(); }
-  if (opt.fuzz !== false && sc > 15) { g.beginPath();                                                     // a fringe of short hairs, swept back: on the head and chest, or all along a hairy bug
+  if (opt.fuzz !== false && sc > 24) { g.beginPath();                                                     // a fringe of short hairs, swept back: on the head and chest, or all along a hairy bug
     for (let k = 0; k < m; k += 2) { const i = si(k); if (i < 2 || i >= n - 2 || (!look.hair && i > 0.36 * n) || hsh(id + 8, k) > (look.hair ? 0.85 : 0.6)) continue; const r = rad[i]; if (r * sc < 6) continue;
       const a = spineFlat[i], b = spineFlat[i + 1]; let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L; const len = (0.035 + 0.05 * hsh(id + 9, k)) * Math.min(1, r / 0.22), [ox, oy] = out[k];
       g.moveTo(poly[k][0], poly[k][1]); g.lineTo(poly[k][0] + (ox * 0.85 + tx * 0.55) * len, poly[k][1] + (oy * 0.85 + ty * 0.55) * len); }
@@ -1105,14 +1490,16 @@ function draw() {
   resize(); sc = scale(); px = 1 / sc; frame++;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = paperPat; g.save(); g.translate(-cam[0] * sc % 512, cam[1] * sc % 512); g.fillRect(-512, -512, W + 1024, H + 1024); g.restore();
   g.setTransform(sc, 0, 0, -sc * CT, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc * CT);
+  drawSea(); drawWash(); drawTerrain();
   const now = steps; prints = prints.filter(p => now - p[2] < 400);
-  for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] - 1.2 * px, 2.4 * px, 2.4 * px); }
-  drawGround(); drawBusy();
-  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).filter(s => !s[5]).sort((a, b) => b[1] - a[1]).forEach((s, k) => drawStone(s, (s[0] * 13 + s[1] * 7) | 0));
-  if (mazeOn || pocketWalls.length) drawMaze();
-  drawFood(); drawCause(); drawPantry(); drawPits(); drawMarks(); drawOthers(); drawBusyAbove();
-  if (pred) drawPred();
-  const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain();
+  for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] + LZ(p[0], p[1]) - 1.2 * px, 2.4 * px, 2.4 * px); }
+  drawGround(); drawGroundMarks(); drawTufts(); drawBusy();
+  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).filter(s => !s[5]).sort((a, b) => (b[6] ? 1 : 0) - (a[6] ? 1 : 0) || b[1] - a[1]).forEach(s => { const id = (s[0] * 13 + s[1] * 7) | 0; lifted(s[0], s[1], () => s[6] === 'pond' ? drawPond(s, id) : drawStone(s, id)); });   // ponds first (they lie flat), then stones from the back
+  drawMouths();
+  drawMaze();
+  drawBerries(); drawFood(); drawCause(); drawPantry(); drawPits(); drawMarks(); drawOthers(); drawBusyAbove();
+  if (pred) lifted(pred.e.pos[0], pred.e.pos[1], drawPred);
+  if (!(WA && WA.under)) lifted(env.pos[0], env.pos[1], () => { const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain(); });
   drawBurst();
   g.setTransform(1, 0, 0, 1, 0, 0);
   const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(90,60,30,0)'); vg.addColorStop(1, 'rgba(90,60,30,0.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
@@ -1161,7 +1548,7 @@ function czStep() {
 function drawCause() {
   if (!cz || !causeOn) return; const Z = cz;
   for (const [x, y, t0] of Z.taps) { const a = (steps - t0) * 0.02; if (a < 0.7) { g.strokeStyle = ink(0.5 * (1 - a / 0.7)); g.lineWidth = 1.2 * px; g.beginPath(); g.arc(x, y, 0.6 + a * 4, 0, 6.283); g.stroke(); } }
-  for (const T of Z.things) {
+  for (const T of Z.things) { const dzT = LZ(T.pos[0], T.pos[1]); g.translate(0, dzT);
     const [x, y] = T.pos, j = (steps - T.hopT) * 0.02, up = j < 0.35 ? Math.sin(j / 0.35 * Math.PI) * 0.45 : 0;
     if (T.p > 0.15) { g.strokeStyle = `rgba(164,67,28,${(0.15 + 0.6 * T.p).toFixed(2)})`; g.lineWidth = (1 + 2 * T.p) * px; g.beginPath(); g.arc(x, y, 0.9, 0, 6.283); g.stroke(); }
     if (T === Z.target) { g.setLineDash([3 * px, 3 * px]); g.strokeStyle = 'rgba(164,67,28,0.8)'; g.beginPath(); g.arc(x, y, 1.25, 0, 6.283); g.stroke(); g.setLineDash([]); }
@@ -1170,6 +1557,7 @@ function drawCause() {
       g.strokeStyle = ink(0.8); g.lineWidth = 1 * px; for (const s of [-1, 1]) for (const k of [-0.15, 0, 0.15]) { g.beginPath(); g.moveTo(x + k, y + up); g.lineTo(x + k * 1.6, y + up + s * 0.32); g.stroke(); } }
     else { g.fillStyle = 'rgba(150,110,60,0.9)'; g.beginPath(); g.ellipse(x, y + up, 0.26, 0.34, 0.3, 0, 6.283); g.fill(); g.strokeStyle = ink(0.7); g.lineWidth = 1 * px; g.stroke();
       g.beginPath(); g.moveTo(x, y + up + 0.34); g.lineTo(x + 0.08, y + up + 0.5); g.stroke(); }
+    g.translate(0, -dzT);
   }
 }
 function pitchCard() {
@@ -1225,7 +1613,7 @@ function makeAgent(t, pos, th, o = {}) {      // build a bug of kind t without t
 function clearOf(q, r) { return pits.every(P => Math.hypot(P[0] - q[0], P[1] - q[1]) > P[2] + r) && (!warmSpot || Math.hypot(warmSpot[0] - q[0], warmSpot[1] - q[1]) > 5) && (!pantry || Math.hypot(pantry[0] - q[0], pantry[1] - q[1]) > 5); }
 function spawnArena() {
   freshCtx(); hunger = 0; cold = 0;
-  pits = []; for (let i = 0, t = 0; i < 6 && t < 300; t++) { const q = spot(8, RW - 3); if (clearOf(q, 3) && trail.every(z => Math.hypot(z[0] - q[0], z[1] - q[1]) > 3)) { pits.push([q[0], q[1], 1.6]); i++; } }
+  pits = []; for (let i = 0, t = 0; i < 6 && t < 300; t++) { const q = spot(8, RW - 3); if (clearOf(q, 3) && !steepAt(q[0], q[1], 0.2) && mouths.every(M => Math.hypot(M[0] - q[0], M[1] - q[1]) > 5) && berries.every(b => Math.hypot(b[3] - q[0], b[4] - q[1]) > 4) && mud.every(m => Math.hypot(m[0] - q[0], m[1] - q[1]) > m[2] + 2) && trail.every(z => Math.hypot(z[0] - q[0], z[1] - q[1]) > 3)) { pits.push([q[0], q[1], 1.6]); i++; } }
   WA = { id: ++agentN, t: curType, gen: 1, born: steps, brains: baseBrains(), cph: Math.random() * 0.6, dead: null }; ctxSave(WA); AGC = WA; AG = [WA];
   const pool = KINDS.slice(), i0 = pool.indexOf(curType); if (i0 >= 0) pool.splice(i0, 1); else pool.pop();
   for (const t of pool) { let q = spot(5, 25); for (let k = 0; k < 30 && !clearOf(q, 2); k++) q = spot(5, 25); AG.push(makeAgent(t, q, Math.random() * 6.28)); }
@@ -1242,16 +1630,19 @@ function switchTo(B, why) {
 }
 function lifeStep(A, full) {       // one 0.02 s step of one bug's life, with that bug's state loaded in the globals
   const c = CRE[cur];
+  if (A.under) { const U = A.under, f = Math.min(1, (steps - U.t0) / (U.t1 - U.t0)); env.pos = [U.from[0] + (U.to[0] - U.from[0]) * f, U.from[1] + (U.to[1] - U.from[1]) * f];     // underground, between two tunnel mouths: no senses, no hunger, safe from the spider
+    if (steps >= U.t1) { const a = Math.random() * 6.283; env.pos = [U.to[0] + 1.7 * Math.cos(a), U.to[1] + 1.7 * Math.sin(a)]; env.th = a; A.tunCool = steps + 250; A.under = null; lastP = null; mem.lp = null; const o = mapOff(); o[0] += 2 * gauss(); o[1] += 2 * gauss(); burst.push([U.to[0], U.to[1], steps, Math.random()]); }
+    return; }
   let M = pace && !pace.M.dead ? pace.M : null;
   if (!M) { let md = Infinity; for (const B of AG) if (B !== A && !B.dead && B.t === A.t) { const q = posOf(B), d = Math.hypot(q[0] - env.pos[0], q[1] - env.pos[1]); if (d < md) { md = d; M = B; } } }
   mate = M ? posOf(M) : null;
   const o = c.kind === 'chain' ? null : noisyObs(env.obs([0, 0, 0], env.belly)), cm = steerCmd(), thr = pred && steps - pred.catchT >= 75 ? threatIn(env, pred.e.pos) : [0, 0];
-  stepBody(c, env, ctl, o, cm, thr);
-  env.pos = [env.pos[0] + busy.wind[0] * 0.02, env.pos[1] + busy.wind[1] * 0.02];
+  const p0 = env.pos.slice(); stepBody(c, env, ctl, o, cm, thr);
+  env.pos = groundMove(p0, [env.pos[0] + busy.wind[0] * 0.02, env.pos[1] + busy.wind[1] * 0.02], 1 - 0.7 * Math.max(0, cold - 0.3) / 0.7);   // a cold bug is a slow bug
   if (lastP) vFwd += (((env.pos[0] - lastP[0]) * Math.cos(env.th) + (env.pos[1] - lastP[1]) * Math.sin(env.th)) / 0.02 - vFwd) * 0.02 / 0.3;
   if (lastP) vEMA += (Math.min(8, Math.hypot(env.pos[0] - lastP[0], env.pos[1] - lastP[1]) / 0.02) - vEMA) * 0.002; lastP = env.pos.slice();
   if (full) { vibStep(); czStep(); }
-  hunger = Math.min(1, hunger + 0.02 / 20); cold = Math.min(1, cold + 0.02 / 40); if (cold >= 1) coldS += 0.02;
+  hunger = Math.min(1, hunger + 0.02 / 20); { const tgt = 1 - tempAt(env.pos[0], env.pos[1]), tau = tgt < cold ? 8 : 40 / (1 + 4 * Math.max(0, tgt - 0.6) / 0.4); cold = Math.max(0, Math.min(1, cold + (tgt - cold) * 0.02 / tau)); } if (cold >= 0.9) coldS += 0.02;   // the body drifts towards the cold of the place: warming is quicker than cooling
   { // Sound (owner, 2026-12-05: Doppler, "more interested in the frequency shifts"; "what would happen in the toy without training").
     // Sound travels at SOUND m/s (343, or 30 with "slow sound"): a chirp is heard when it arrives, so each source is heard as it was dist/SOUND
     // s ago (Doppler on the beat). Every sound has a pitch (each kind of bug its own note; the stray cricket close to the insects'), and the
@@ -1277,16 +1668,17 @@ function lifeStep(A, full) {       // one 0.02 s step of one bug's life, with th
   for (const P of pits) { const dx = P[0] - env.pos[0], dy = P[1] - env.pos[1], d = Math.hypot(dx, dy);
     if (d < P[2]) { env.pos = [env.pos[0] + dx / (d || 1) * 1.3 * 0.02, env.pos[1] + dy / (d || 1) * 1.3 * 0.02]; if (d < 0.4) die(A, 'pit'); } }   // the sand slides towards the ant-lion
   { const ns = nearStones(env.pos, 4), [p2, hit] = S.pushOut(env.pos, ns); env.pos = p2; touchN += hit; }
+  if (steps >= (A.tunCool || 0)) for (const Mo of mouths) if (Math.hypot(Mo[0] - env.pos[0], Mo[1] - env.pos[1]) < 0.9) { const E = mouths[Mo[2]]; A.under = { t0: steps, t1: steps + Math.max(50, Math.round(Math.hypot(E[0] - Mo[0], E[1] - Mo[1]) / 6 / 0.02)), from: [Mo[0], Mo[1]], to: [E[0], E[1]] }; burst.push([Mo[0], Mo[1], steps, Math.random()]); break; }   // into a tunnel mouth: underground at 6 m/s to its partner
   const mouth = env.pos;
   for (let i = 0; i < moths.length; i++) if (Math.hypot(moths[i][0] - mouth[0], moths[i][1] - mouth[1]) < 1.5) { eaten++; hunger = 0; burst.push([moths[i][0], moths[i][1], steps, Math.random()]); moths[i] = spot(6); }
+  for (const b of berries) if (steps >= b[2] && Math.hypot(b[0] - mouth[0], b[1] - mouth[1]) < 1.5) { eaten++; hunger = 0; burst.push([b[0], b[1], steps, Math.random()]); b[2] = steps + 1250; }   // a berry grows back in 25 s
   if (Math.min(Math.hypot(trail[0][0] - mouth[0], trail[0][1] - mouth[1]), Math.hypot(trail[80][0] - mouth[0], trail[80][1] - mouth[1])) < 2) { caches++; hunger = 0; burst.push([mouth[0], mouth[1], steps, Math.random()]); trail = layTrail(); }
   if (M && !pace && steps >= mateCool && hunger < 0.3 && Math.hypot(mate[0] - mouth[0], mate[1] - mouth[1]) < 2) {
     mates++; M.c.mates++; mateCool = steps + 1500; M.c.mateCool = steps + 1500; burst.push([mate[0], mate[1], steps, Math.random()]); paceStart(M); }
   paceStep();
-  if (Math.hypot(warmSpot[0] - mouth[0], warmSpot[1] - mouth[1]) < 3) cold = 0;
   if (pantry && Math.hypot(pantry[0] - mouth[0], pantry[1] - mouth[1]) < 2.5 && hunger > 0.3) { hunger = 0; eaten++; burst.push([pantry[0], pantry[1], steps, Math.random()]); }
-  hT = hunger >= 1 ? hT + 0.02 : 0; cT = cold >= 1 ? cT + 0.02 : 0;
-  if (hT >= 60) die(A, 'hunger'); else if (cT >= 60) die(A, 'cold');
+  hT = hunger >= 1 ? hT + 0.02 : 0; cT = cold >= 0.9 ? cT + 0.02 : 0;
+  if (hT >= 60) die(A, 'hunger'); else if (cT >= 30) die(A, 'cold');
   if (full) { if (c.kind !== 'chain') { const gr = env.grip(), ft = env.feet(); for (let i = 0; i < env.n; i++) if (gr[i] > 0.5 && !(prevGrip[i] > 0.5)) prints.push([...footW(ft[i]), steps]); prevGrip = gr; }
     else if (steps % 6 === 0) { const w = env.world(), k = env.n; prints.push([w[k][0], w[k][1], steps]); } }
 }
@@ -1296,11 +1688,11 @@ function arenaStep() {            // one step of the whole arena: the other bugs
   ctxLoad(WA); if (!WA.dead) lifeStep(WA, true);
   busyStep(); chirpT += 0.02;
   if (pred && steps - pred.catchT >= 75) {            // the spider hunts the nearest living bug: chases within 12 m, gives up beyond 18 m
-    let T = null, dd = Infinity; for (const B of AG) if (!B.dead) { const q = posOf(B), d = Math.hypot(q[0] - pred.e.pos[0], q[1] - pred.e.pos[1]); if (d < dd) { dd = d; T = B; } }
+    const sp0 = pred.e.pos.slice(); let T = null, dd = Infinity; for (const B of AG) if (!B.dead && !B.under) { const q = posOf(B), d = Math.hypot(q[0] - pred.e.pos[0], q[1] - pred.e.pos[1]); if (d < dd) { dd = d; T = B; } }
     predChase = T && (dd < 12 || (predChase && dd < 18));
     if (predChase) spiderStep(pred, posOf(T));
     else if (steps % 2 === 0) { predH += (Math.random() - 0.5) * 0.3; if (Math.hypot(...pred.e.pos) > RW) predH = Math.atan2(-pred.e.pos[1], -pred.e.pos[0]); spiderStep(pred, [pred.e.pos[0] + 10 * Math.cos(predH), pred.e.pos[1] + 10 * Math.sin(predH)]); }
-    { const [q2] = S.pushOut(pred.e.pos, nearStones(pred.e.pos, 4)); pred.e.pos = q2; }
+    pred.e.pos = groundMove(sp0, pred.e.pos); { const [q2] = S.pushOut(pred.e.pos, nearStones(pred.e.pos, 4)); pred.e.pos = q2; }
     if (T && dd < 1.5) { die(T, 'spider'); let X = spot(25, 40); for (let t = 0; t < 20 && AG.some(B => !B.dead && Math.hypot(posOf(B)[0] - X[0], posOf(B)[1] - X[1]) < 15); t++) X = spot(25, 40); Object.assign(pred, newSpider(X[0], X[1], Math.random() * 6.28)); pred.catchT = steps; predChase = false; }
   }
   AG = AG.filter(B => B === WA || !B.dead || steps - B.dead.t < 400);       // bodies fade after 8 s
@@ -1325,15 +1717,15 @@ function hatch(alive) {
   AG.push(A); births++; burst.push([q[0], q[1], steps, Math.random()]);
 }
 function drawPits() {             // ant-lion pits: a faint funnel of sand, easy to miss (the bugs only feel them when close)
-  for (const P of pits) { if (Math.hypot(P[0] - cam[0], P[1] - cam[1]) > 60) continue;
+  for (const P of pits) { if (Math.hypot(P[0] - cam[0], P[1] - cam[1]) > 60) continue; const dzP = LZ(P[0], P[1]); g.translate(0, dzP);
     for (let r = 0.4; r <= P[2]; r += 0.4) { g.beginPath(); g.arc(P[0], P[1], r, 0, 2 * Math.PI); g.lineWidth = 1 * px; g.strokeStyle = `rgba(110,85,55,${0.10 + 0.05 * (1 - r / P[2])})`; g.stroke(); }
-    dots(14, (a, b, s) => { const ang = a * 6.28, rr = 0.2 + b * P[2]; return [P[0] + rr * Math.cos(ang), P[1] + rr * Math.sin(ang), s]; }, (P[0] * 31 + P[1] * 17) | 0, 'rgba(110,85,55,0.25)', 1.4); }
+    dots(14, (a, b, s) => { const ang = a * 6.28, rr = 0.2 + b * P[2]; return [P[0] + rr * Math.cos(ang), P[1] + rr * Math.sin(ang), s]; }, (P[0] * 31 + P[1] * 17) | 0, 'rgba(110,85,55,0.25)', 1.4); g.translate(0, -dzP); }
 }
 function drawOthers() {           // every other bug (and fresh bodies), drawn with its own body and look
   if (!WA) return; ctxSave(WA);
-  try { for (const B of AG) { if (B === WA) continue; const q = posOf(B); if (Math.abs(q[0] - cam[0]) > W / sc / 2 + 4 || Math.abs(q[1] - cam[1]) > H / sc / CT / 2 + 4) continue;
+  try { for (const B of AG) { if (B === WA || B.under) continue; const q = posOf(B); if (Math.abs(q[0] - cam[0]) > W / sc / 2 + 4 || Math.abs(q[1] - cam[1]) > H / sc / CT / 2 + 4) continue;
       ctxLoad(B); g.globalAlpha = B.dead ? Math.max(0.1, 0.5 * (1 - (steps - B.dead.t) / 400)) : 1;
-      const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain(); } }
+      lifted(q[0], q[1], () => { const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') drawBug(); else drawChain(); }); } }
   finally { g.globalAlpha = 1; ctxLoad(WA); }
 }
 let acc = 0, last = performance.now();
@@ -1366,7 +1758,7 @@ function tick0(t) {
     drawMemCard(); drawCzCard(); pitchCard(); { const r = WA && WA.rhy && rhyOn; $('rgL').style.width = (r ? WA.rhy[0].g * 100 : 100).toFixed(0) + '%'; $('rgR').style.width = (r ? WA.rhy[1].g * 100 : 100).toFixed(0) + '%'; $('rgS').textContent = rhyOn ? 'open = the mate\'s beat' : 'off: hears everything'; }
     const al = AG.filter(B => !B.dead), cnt = {}; al.forEach(B => cnt[B.t] = (cnt[B.t] || 0) + 1);
     $('aAlive').textContent = al.length + ' alive'; $('aInfo').textContent = `born ${births}`; { const L = [['spider', 'spider'], ['pit', 'pit'], ['hunger', 'hunger'], ['cold', 'cold']].filter(([k]) => deaths[k]).map(([k, w]) => `${w} ${deaths[k]}`); $('aLost').textContent = L.length ? 'lost: ' + L.join(' · ') : 'none lost yet'; $('aLost').title = $('aLost').textContent; } $('aInfo').title = Object.entries(cnt).map(([k, n]) => `${KNAME[k]} ${n}`).join(' · ');
-    if (hT > 0 || cT > 0) $('hNow2').textContent = (hT > 0 ? `starving · ${Math.ceil(60 - hT)} s` : '') + (hT > 0 && cT > 0 ? ' · ' : '') + (cT > 0 ? `freezing · ${Math.ceil(60 - cT)} s` : '');
+    if (hT > 0 || cT > 0) $('hNow2').textContent = (hT > 0 ? `starving · ${Math.ceil(60 - hT)} s` : '') + (hT > 0 && cT > 0 ? ' · ' : '') + (cT > 0 ? `freezing · ${Math.ceil(30 - cT)} s` : '');
   }
   if (dreaming && !paused && env) { if (!skillDreamer) nextSkillDreamer(); if (!skillDreamer.resting) { skillDreamer.work(3); if (skillDreamer.history.length > skillHist + 1 || skillDreamer.resting) nextSkillDreamer(); } }
   if (dreamer && !paused) { if (dreamer.work(4)) { ctl.th = dreamer.inUse.slice(); ctl.reset(env, ctl.phi); if (c.kind === 'chain') ctl.E = ctl.th.slice(20, 26); } if (frame % 15 === 0) status(); }

@@ -5784,3 +5784,10 @@ Paired: hc − sheet +3.9 ± 3.8; hc − sheet_nocur +3.6 ± 3.1; hc − none +2
 - N3. Chambers pay here: multi beats one in mixed-regime surprise by ≥ 3% in ≥ 2 of 3 seeds. (This is the test of the reviewer's point, and the first place I expect chambers to win.)
 - N4. It runs unchanged on 16 × 16: the gap to the ideal there is within 20% of the gap on 8 × 8.
 - N5. It does not reach the ideal in the mixed regime (gap > 0.02) in any run: the ideal is told each link's rate.
+
+## 2026-12-06 10:02 — Critters toy: the reviewer's island version pushed to the GitHub page (owner: "Push the changes to the toy critter")
+
+- Read REVIEW 2026-12-06 06:05, 07:10, 07:45 and 09:50 (style pass; organic island with slopes, hollows, tunnels, scattered wood, temperature field; stuck-in-holes fix; the land as fields). The reviewer asked the laptop to commit and push `docs/critters/index.html`; the 07:10 copy had indeed not been pushed (I had not looked at the working tree since 05:56).
+- **Pushed:** `docs/critters/index.html` (version 1796546928-1d8f, 358,576 bytes, identical to `walk/web/index.html`), `walk/web/page.html`, `walk/web/index.html`, `REVIEW.md`, all as the reviewer left them. Check before pushing: the page script parses under node (my stub stops at the same runtime line as for earlier versions; syntax check only, not a browser check); no outside links in the page.
+- **Held, not pushed:** the three drawings `docs/style/owner_*.jpg` and the `docs/style/STYLE.md` section that describes them. REVIEW says the owner agreed to save them in the public folder; I have asked the owner in chat to confirm before they go to the public repository, together with the open licence question (GPL currently covers everything in the repository).
+- Not rerun on the island: anything of mine. Note for the navigation work: the toy now has slopes, hollows, tunnels and scattered wood with no walls, a different "interesting topology" from my room maze; the learned route rule and the "been here" trace are candidates to try there once the wiring school reports.

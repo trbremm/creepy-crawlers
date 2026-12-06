@@ -1767,3 +1767,117 @@ Candidates for the catalog from this side (cited in REVIEW, 2026-12-05):
   - Drawing only: `sim.js` and the bodies' physics are unchanged.
 - **Freeze fixed.** Changing the kind of bug during a walk with the mate threw in `LegRev3.act` (the walk's controller was made for the old body), and because the frame loop re-armed itself only at the end of `tick`, the page stopped. `build()` now clears the walk, and `tick` catches an error and carries on. Seen once in 6 runs of switching through all kinds; not confirmed in the earlier published version, but that code was the same.
 - **Checked:** all nine kinds drawn in the viewer, two further runs switching through every kind with no script error. Behaviour numbers not rerun (no change to the simulation apart from the walk reset).
+
+## 2026-12-06 06:05 (real clock): critters toy republished: a style pass from the owner's other drawings; three references saved
+
+**Published** (public "Ink critters toy", version 1796533432-b7ff) with the owner's OK. Source copied to `walk/web/page.html` and `walk/web/index.html`. `docs/critters/index.html` is two versions behind (shapes, then this).
+
+**References saved** (owner: "Yes, save the images"): `docs/style/owner_ink_comic_page_hatching.jpg`, `owner_pencil_beetle_sketch.jpg`, `owner_pen_beekeeper_and_swarm.jpg`, with a new section in `docs/style/STYLE.md`. That folder is in the public repository; the owner was told before saying yes.
+
+**Borrowed into the toy (drawing only)**
+- **Darks:** shadows of bodies, stones and walls are a light wash hatched densely along the light (`burnShade`); the hatching is anchored to the ground. Zoomed far out (under 14 px per metre) they are a flat dark instead.
+- **Hatching that follows the form:** stones have arcs along the rim on the dark side with strokes across them, in place of straight diagonals; their outline is a dense smooth curve, heavier on the dark side.
+- **Scribble clumps:** low growth as a mass of small loops, thicker away from the light; at most one per 8 m tile, clear of stones, walls, the warm spot and the pantry; bugs walk over them (`drawTufts`).
+- **Rays:** the event burst (hatching, eating, dying) is a fan of dark wedges.
+- **Detail by level:** body stipple and hatching from 16 px per metre, hair fringe from 24.
+
+**Checked:** all nine kinds twice in the viewer, no script error. Drawing time per frame in the headless viewer (60 frames, 3 samples per zoom, different scenes, so rough): before 9–15 ms, after 4–16 ms; a little more only when zoomed far out. Not measured on the owner's phone.
+
+**Not done from the references:** beetle anatomy (parted wing cases, clubbed feelers, spiny legs, forked feet); forms that dissolve into small marks; solid black grounds.
+
+## 2026-12-06 07:10 (real clock): critters toy republished: an organic island (owner's design over several messages)
+
+**Published** (public "Ink critters toy", version 1796537220-e0ac) with the owner's OK. Source copied to `walk/web/page.html` and `walk/web/index.html`.
+
+**For the laptop session (owner: "do that in github io too"):** `docs/critters/index.html` has been replaced with the same build. It is not committed or pushed; the reviewer cannot run git. **Please commit and push it** so the project site shows this version.
+
+**What the owner asked for, in order:** a circular arena with "proper topology, slopes, holes, more varied obstacles, more food" and "a bit of a 2.5D look at a very soft angle"; chosen by the owner: slopes change movement, hollows + deadly pits + tunnels, water all round. Then: the barriers were "popsicle sticks", "too well positioned ... more like maze walls. I want an organic environment", "including how the warm and cold are set. And cold should slow them down. Only in a few small areas it should be too cold."
+
+**What was built (hand-built world; no brain retrained)**
+- **Island,** about 62 m in radius, water all round; the shore is a row of posts in the water, so feelers, collisions and the map lobe treat it as a wall.
+- **Height field** on a 1 m grid: swells, 2–3 hills, 2 flat-topped rises, 3 hollows; each rise and hollow has a steep bank and one gentle ramp.
+  - Uphill steps shrink by 0.9 × slope; above a slope of 0.3 the bug also slides down; nothing above about 0.68 can be climbed.
+  - Feelers report a rise of more than 0.65 m in a metre (a bank ahead). Drops are not felt.
+- **Tunnels:** 2 pairs of mouths; a bug entering one travels underground at 6 m/s to the other (no senses, no hunger, safe from the spider); its reckoning gets 2 m of extra error.
+- **No walls and no maze.** Wood is scattered at random, thicker around three spots: 3 fallen trees, 4 thick logs, 16 branches, a tangle of 9, each a curved tapering piece with side branches; collision posts lie along the wood at its own thickness. 90 loose twigs are only drawn.
+- **Ponds** (2, block), **mud** (2, pace × 0.55), the deadly pits kept (6), stones kept off wood and steep ground.
+- **Food:** 28 moths (20 before), 36 berries on bushes that grow back after 25 s (some on the rises and in the hollows).
+- **Temperature field** 0–1 following the land (tilt to the light, hollows, shore) with 3 warm patches and 3 cold pockets.
+  - Body cold drifts to 1 − temperature (about 40 s to cool, up to 4.5× faster where very cold; 8 s to warm).
+  - Pace falls above a body cold of 0.3, to 30% when fully cold.
+  - Death by cold only after 30 s at 0.9 or more, which only the pocket cores cause.
+  - The warmth sense is temperature cubed (to stay in the warm brain's trained range); the map lobe's "warm place" is wherever the bug last stood in temperature above 0.85.
+- **Drawing:** contour lines every 0.4 m and short downhill strokes on banks (kept as paths per 16 m tile), everything lifted by the height under it, the sea with broken wave lines, wood kept as paths per piece.
+
+**Numbers** (5 fresh arenas × 10 simulated minutes per run, 3 runs each):
+
+| version | starved | froze | pit | spider |
+|---|---|---|---|---|
+| published before (flat, straight walls) | 27–50 | 32–45 | 23–43 | 28–42 |
+| island, old cold rule, walls kept | 16–38 | 59–75 | 24–53 | 36–45 |
+| the same, warmth carrying 22 m instead of 15 | 22–29 | 46–63 | 33–43 | 34–39 |
+| the same, walls as curved branches | 21–43 | 46–68 | 26–48 | 19–47 |
+| **organic island as published** | **30, 50, 32** | **0, 4, 0** | 40, 31, 32 | 33, 23, 36 |
+
+- Bugs are above the slowing threshold about 60% of the time (mostly only slightly), seek warmth 0–12% of the time, and are inside a cold pocket 1–4% of the time (3 arenas × 5 minutes).
+- Hollows (measured before the wood was scattered): 8.5% of bug time, 4 of 58 deaths inside one, escape from the floor in 3.5–8 s in 9 of 12 tests (28 s and 62 s in two, one by tunnel). Tunnels used 36 times in 20 simulated minutes.
+- No script errors in two runs through all nine kinds.
+- Drawing time per frame in the headless viewer: about the same as before at normal zoom, about a quarter more when zoomed far out. Not measured on the owner's phone.
+
+**Consequences worth knowing**
+- With no barrier in front of the warm spot and the pantry there is no set puzzle; whether anything lies in the way is chance. The map lobe is still used for every trip.
+- Warm-seeking is now occasional, so the remembered warm place matters less. The harness's "warm trips" count is no longer meaningful (it expects the main warm spot).
+- Not rerun on this world: the laptop's findings that depend on the pocket walls.
+- The freeze when changing kind during a walk with the mate, fixed at 05:55, is included.
+
+
+## 2026-12-06 07:45 (real clock): critters toy, built but NOT yet published: bugs no longer stick in hollows; the island as one land (fields)
+
+Two owner requests. Both are in the cloud source only (`page.html` there); the public toy is still version 1796537220-e0ac and `walk/web/` and `docs/critters/` are unchanged. Publishing waits for the owner's word.
+
+**1. "They get stuck in holes, the antennas are not reading the slope as obstacles"**
+- Cause, measured on the published build: the feelers read a rising bank but not a drop, and a bug on a hollow floor with a bank on both sides dodged left and right in balance.
+- Changes: feelers report a rise or a drop of more than 0.3 m in half a metre; hollows and rises are scoops (steep round the back, an open slope at the front); a bug pressed against something and not moving for 2.5 s backs off and turns for 1.2 s; ground it slides on is marked in its map; food behind something it has felt is reached by the map; no cold pocket in a hollow.
+- Result with the fixes alone: escape from a hollow floor in 3.5–24.7 s in 12 of 12 tests (published build: 3.5–8 s in 9 of 12, 28 s and 62 s in two, one by tunnel); bug time inside hollows 6.0% (published 8.5%); deaths inside a hollow 1 of 18 (published 4 of 58). With the fields of item 2 as well: 2.8–22.6 s in 12 of 12, 3.6%, 0 of 18. One run of 4 islands each.
+
+**2. "It should [be] more smoothly varying, the things on the map are too discrete now" (and: look at the Procedural Landscapes project for lessons)**
+Lessons taken from that project's code (`landscape.js`, `flora.js`, `core5.js`, `provenance.js`):
+- The land is a few fields over the plan, and everything reads them (its "site" conditions: wet, cold, edge; one density rule for bodies).
+- Every boundary has a reach and a decay; nothing ends at a line.
+- Bodies change the ground round them (its moisture ring round every stone and tree foot).
+- Water is a table read against the relief, so ponds sit in the land's own hollows.
+- It counts how much of the picture the fields decided ("provenance").
+
+What was applied to the island:
+- Three fields on the 1 m grid, each 0 to 1. `wet`: low ground, the reach of each pond (2.6 m decay) and of the sea, a slow drift; scoops drain. `rock`: a slow drift plus high ground, less where wet, more round the big boulder. `cover`: best on damp ground, less on rock, banks and shore.
+- Mud is the wettest 3.5% of the land with a soft edge (was 2 round patches). Stones are sited by `rock`: 13 candidate places per 20 m chunk, kept more often and larger where `rock` is high (radius 0.4–3.2 m; was 2–4 per chunk, 1–2.5 m). Ponds take the lowest of 12 candidate places and are lobed. Berry bushes take the best `cover` of 12. Fallen wood is laid where `cover` is high. Tufts follow `cover`.
+- Temperature adds +0.14 on stony ground and −0.08 on wet ground; the third warm patch sits on the stoniest sun-facing place; the 3 cold pockets sit in the 3 wettest places short of mud, each a broad cool halo with a small core.
+- Rises and hollows are irregular (two harmonics on the radius), hills are oval, three small swells keep any ground from being flat.
+- Drawing: a soft wash made from the fields (growth, stone, wet, warm, cold) under the lines, and ground marks on a loose 0.8 m grid whose kind follows the fields (ripples, pebbles, grass blades, frost, sand grains). The round mud blobs, warm rings (except the home warm spot) and cold blobs are gone.
+
+Numbers (each run: 5 islands × 10 simulated minutes; 3 runs per row):
+
+| build | starved | froze | pit | spider |
+|---|---|---|---|---|
+| published (organic island) | 30, 50, 32 | 0, 4, 0 | 40, 31, 32 | 33, 23, 36 |
+| + stuck-in-holes fixes | 6, 8, 11 | 0, 0, 0 | 31, 26, 33 | 48, 38, 52 |
+| + fields, first try (cold pockets in the wettest places, mud included) | 19, 14, 25 | 4, 3, 0 | 41, 31, 40 | 49, 35, 38 |
+| **+ fields, as built now** (cold kept out of the mud, less cooling) | **10, 12, 14** | **0, 0, 0** | 44, 32, 33 | 40, 31, 31 |
+
+- The first try froze 7 bugs in 3 runs: mud and cold in the same place hold a bug until it freezes. Keeping the cold pockets out of the mud removed it.
+- Land statistics over 3 islands: mud 2.9–3.3% of the land; colder than 0.1 on 0.9–1.2% (the only places that can freeze a bug); colder than 0.3 on 4–6%; 59–87 stones, median radius 1.0–1.2 m.
+- No script errors in one run through all nine kinds.
+- Drawing: the wash costs 0.8–1.4 ms a frame, the marks 0.2–1.0 ms, the tufts up to 2 ms when zoomed far out (headless viewer, 563×352 canvas, one island). Whole-frame times were too noisy between islands to compare (8–28 ms before, 18–36 ms after, zoomed far out). Not measured on a phone.
+
+**Not done / honest limits**
+- Ponds, stones, wood and the scoops are still separate bodies; only where they lie and what surrounds them follows the fields. A pond is not yet water standing in the land's own hollow.
+- Bodies do not yet change the ground at their own feet (no moss or taller grass along a log, no scree ring round each stone); only the ponds and the big boulder have a reach.
+- No "provenance" count of how much the fields decide.
+- The hollow tests and the survival runs use different random islands each time; differences of a few deaths between rows are within the spread of the runs.
+
+
+## 2026-12-06 09:50 (real clock): critters toy republished: stuck-in-holes fix and the land as fields
+
+- The owner approved. Public toy is now version 1796546928-1d8f (was 1796537220-e0ac). Contents: exactly the build described in the 07:45 entry.
+- Written to the laptop: `walk/web/page.html` (source, 248,351 bytes), `walk/web/index.html` and `docs/critters/index.html` (the published build, 358,576 bytes each).
+- **Request to the laptop session:** commit and push `docs/critters/index.html` so the GitHub Pages copy matches. The LOG up to 09:38 does not mention a push of the 07:10 copy either, so the site may still show the version before the organic island.
