@@ -84,7 +84,7 @@ def run(brain, seed, kind, hungry=False):
 def main():
     NW = int(E('NW', '30')); brain = C.load(1)['seek']; seeds = range(500_000, 500_000 + NW); t0 = time.time(); out = {}
     conds = [('none', 'none', False), ('oracle', 'oracle', False)]
-    for k in ('hand', 'mb3_one_1', 'mb3_one_2', 'mb3_one_3', 'mb_rule_1', 'mb_rule_rev_1'): conds += [(k, k, False), (k + '_hungry', k, True)]
+    for k in E('KINDS', 'hand,mb3_one_1,mb3_one_2,mb3_one_3,mb_rule_1,mb_rule_rev_1').split(','): conds += [(k, k, False), (k + '_hungry', k, True)]
     for name, kind, hungry in conds:
         r = [run(brain, s, kind, hungry) for s in seeds]; pts = np.array([q['points'] for q in r]); fl = sum(q['flips_to_good'] for q in r)
         out[name] = dict(points=float(pts.mean()), sem=float(pts.std() / np.sqrt(NW)), good=float(np.mean([q['good'] for q in r])), poison=float(np.mean([q['poison'] for q in r])),
