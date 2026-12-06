@@ -16,6 +16,7 @@ import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 HERE = os.path.dirname(os.path.abspath(__file__)); E = os.environ.get
 torch.set_num_threads(1)
 CH, HID, R = int(E('CH', '8')), int(E('HID', '16')), 2
+DIR = int(E('DIR', '0'))                                                                                                 # 1: a cell hears each of its 4 neighbours separately (default: only the max and the mean of the four)
 SH = [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)]
 
 
@@ -32,7 +33,7 @@ def sched(rng, G, nd=0, ow=0, wipe=0, wipe_last=False, patch=0):
 class Mem(nn.Module):
     def __init__(s, fast, solo):
         super().__init__(); s.fast, s.solo = fast, solo; c = lambda i, o, b=True: nn.Conv2d(i, o, 1, bias=b); mlp = lambda i, o: nn.Sequential(c(i, HID), nn.Tanh(), c(HID, o))
-        nin = CH + 3 + 2 * CH + (CH if fast else 0); s.msg, s.upd, s.gate, s.out = mlp(CH, CH), mlp(nin, CH), mlp(nin, CH), mlp(CH, 1)
+        nin = CH + 3 + (4 if DIR else 2) * CH + (CH if fast else 0); s.msg, s.upd, s.gate, s.out = mlp(CH, CH), mlp(nin, CH), mlp(nin, CH), mlp(CH, 1)
         if fast: s.msgf, s.pre, s.post = mlp(CH, CH), c(CH, R, False), c(CH, R, False); s.lam = nn.Parameter(torch.tensor(-4.0)); s.eta = nn.Parameter(torch.tensor(0.0))
 
     def run(s, pats, steps, noise=0.0, cut=False, trace=False):
@@ -40,9 +41,9 @@ class Mem(nn.Module):
         B, n, _ = pats['A'].shape; h = torch.zeros(B, CH, n, n); w = torch.zeros(B, 5, n, n); z0 = torch.zeros(B, 1, n, n); outs = []; tr = []
         for kind in steps:
             x = pats[kind][:, None] if kind in pats and kind != 'P' else z0; sig = torch.cat([x, z0 + (kind in 'AB'), z0 + (kind == 'R')], 1)
-            if s.solo: mx = mn = torch.zeros_like(h)
-            else: ms = torch.stack([torch.roll(s.msg(h), sh, (2, 3)) for sh in SH[1:]], 0); mx, mn = ms.max(0).values, ms.mean(0)
-            inp = [h, sig, mx, mn]
+            if s.solo: nb = [torch.zeros_like(h)] * (4 if DIR else 2)
+            else: ms = torch.stack([torch.roll(s.msg(h), sh, (2, 3)) for sh in SH[1:]], 0); nb = list(ms) if DIR else [ms.max(0).values, ms.mean(0)]
+            inp = [h, sig] + nb
             if s.fast:
                 mf = s.msgf(h); ks = range(1) if s.solo else range(5)
                 inp.append(sum(w[:, k:k + 1] * torch.roll(mf, SH[k], (2, 3)) for k in ks) if not cut else torch.zeros_like(h))
@@ -97,7 +98,7 @@ def main():
         opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if it == int(T * 0.7):
             for q in opt.param_groups: q['lr'] = 1e-3
-    torch.save(dict(state=net.state_dict(), arm=arm, ch=CH, hid=HID), f'{HERE}/runs/{name}.pt')
+    torch.save(dict(state=net.state_dict(), arm=arm, ch=CH, hid=HID, dir=DIR), f'{HERE}/runs/{name}.pt')
     json.dump(dict(config=dict(arm=arm, seed=seed, steps=T, ch=CH, hid=HID, nparams=npar), history=hist, test=r, seconds=time.time() - t0), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
     print(f"--- {name} ({npar} numbers), bits right / whole pattern right: " + '  '.join(f"{k}: {v['bits']:.1%}/{v['exact']:.0%}" for k, v in r.items()), flush=True)
 

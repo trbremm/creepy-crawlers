@@ -6155,3 +6155,33 @@ Bits right, at gaps 20 / 80 / 320 steps (trained on 8–40):
 - D3. Repair holds at gap 320 (within 5 points of gap 20) in those runs.
 - D4. At 50% damage (not trained) silenced cells fall below 80%: a cell with all the neighbours it copied to also silenced is lost.
 - D5. The cost: in `act`, spared cells and the plain lessons stay ≥ 99% (copies do not disturb the cell's own bit).
+
+## 2026-12-06 17:32 — Memory school, damage lesson: no repair at all, and the likely cause is my wiring (6 runs)
+
+**Run.** `ARM=<act|act_solo> SEED=<1|2|3> PATCH=0.25 TAG=_patch python memschool.py`, 3,000 steps. Results `results/mem_<arm>_<seed>_patch.json`.
+
+Bits right after 25% of the cells were silenced for 5 steps (silenced cells / spared cells), gap 20 and gap 320:
+
+| run | gap 20 | gap 320 |
+|---|---|---|
+| act 1 | 50.9 / 100 | 50.9 / 99.9 |
+| act 2 | 51.3 / 100 | 51.3 / 100 |
+| act 3 | 51.6 / 100 | 48.7 / 97.3 |
+| act_solo 1 | 49.5 / 100 | 51.5 / 100 |
+| act_solo 2 | 53.4 / 100 | 51.5 / 100 |
+| act_solo 3 | 50.5 / 100 | 50.3 / 99.8 |
+
+The same at 10% and 50% damage (silenced cells 47–53% everywhere). All other lessons as before (hold, resist, overwrite ≥ 97.5%; act 3 again the one run that slips at gap 320).
+
+- D1 (solo cannot repair): held.
+- D2 (with neighbours, silenced cells ≥ 90%): **failed, 0 of 3.** Silenced cells are at chance; the score sat at 87.5% (= every spared cell right, every silenced cell a coin) from step 500 to the end.
+- D3, D4: nothing to test. D5 (spared cells unharmed): held.
+
+**Likely cause: a flaw in my wiring, not a finding about memory.** A cell hears only the largest and the average of its four neighbours' messages, so it cannot tell who said what, and a neighbour sends the same message in all four directions. To give a silenced cell its bit back, the neighbour above would have to say "the cell below me was on" and the listener would have to know it is that cell below. With direction-blind hearing that cannot be expressed. (The route rule worked with the same hearing because "how far is the goal" needs no direction.) Not proven: it could also be a trap (the latch solution is found first and never left), as with HighLife.
+
+**Code change.** `memschool.py`: `DIR=1` lets a cell hear each of its four neighbours separately (1,865 numbers instead of 1,609).
+
+**Predictions (act with `DIR=1 PATCH=0.25 TAG=_patch_dir`, 3 seeds):**
+- R1. Silenced cells ≥ 90% at 25% damage, gap 20, in ≥ 2 of 3. If it stays at chance, the wiring was not the cause and it is a trap.
+- R2. At 50% damage silenced cells fall below 85%.
+- R3. Plain lessons unharmed (≥ 99% at gap 20).
