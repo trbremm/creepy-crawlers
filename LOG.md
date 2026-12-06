@@ -5411,3 +5411,38 @@ Paired, food: ars − none +1.2 ± 1.4; map − none −0.7 ± 1.2; sheet − no
 - K2. Scattered food: sheet2 beats sheet_g97 beyond 2 SEM. This is what the grain argument says; the 3-world smoke points the other way.
 - K3. sheet3 is below sheet2 in both worlds (probably a flaw in how I joined three chambers, not in the idea).
 - K4. Curiosity per quarter room enters more rooms than curiosity per cell (sheet_g8 against sheet's 10.2).
+
+## 2026-12-06 07:12 — Controls from REVIEW 05:35 are in: the reviewer was right on both counts
+
+**Open field (`placemem.py`, NORM=1 FAR=1, 60 worlds):** `placemem_ctl_a.json`, `_ctl_b.json`, `placemem_drift5.json`, `placemem_drift1.5.json`.
+
+| bug | food per day | return meals | at left spots |
+|---|---|---|---|
+| none | 53.4 ± 1.7 | 12.3 | 3.6% |
+| **ars** (no place code: stay within 8 m of the last meal for 35 s) | **72.8 ± 1.0** | 0.9 | 3.3% |
+| map_fast, seeds 1 / 2 / 3 | 76.0 / 77.4 / 75.7 | 0.0 / 1.0 / 1.3 | 5.2–5.7% |
+| map_slow, seeds 1 / 2 / 3 | 54.2 / 54.0 / 53.1 | 0.3 / 0.1 / 0.0 | 33% |
+| map_fast_1, drift 1.5 / 5 m per 100 m | 74.4 / 70.6 | 0.9 / 0.5 | |
+| map_slow_1, drift 1.5 / 5 | 57.5 / 42.8 | 0.1 / 0.7 | |
+
+- map_fast − ars: +3.2 ± 1.5, +4.6 ± 1.3, +2.9 ± 1.4 (loosely paired, see the random-stream flaw in the 06:18 entry).
+- C1 (ars within 6 of map_fast): **held.** Of the fast map's +22 over no memory, about +19 is "stay where I just ate"; the place code adds 3–5.
+- C2 (map_fast makes under a third of none's return meals): **held** (0–1.3 against 12.3). No memory bug here ever goes back to a patch after a minute; the wanderer does so by chance. My guess for map_slow (at least as many as none) failed: 0–0.3.
+- C3 (drift 5 costs each map under 5 food): **failed for both, narrowly for the fast map** (−5.4 ± 1.7) and clearly for the slow map (−11.4 ± 3.6). Mild drift (1.5): −1.6 ± 1.7 and +3.3 ± 4.4, nothing. As the reviewer expected, the slow map is the one drift bites.
+- **Conclusion for the open field:** nothing there was navigation. The dial and refill sweeps measured how long to stay at the last meal.
+
+**Smell bug (`bugsmell.py`, 120 worlds):** `bugsmell_ctl_hand13.json`, `_ctl_hand13_thr0.json`, `bugsmell_thr10.json`, `bugsmell_thr50.json`.
+
+| | points | poison per day | flips to good never re-tasted |
+|---|---|---|---|
+| hand rule + 13% forgetting + margin −0.25 (`hand13`) | 13.0 ± 1.2 | 8.9 | 25% |
+| hand13 without the margin | 10.2 ± 1.3 | 6.2 | 52% |
+| learned fast rule, margin −0.25, seeds 1 / 2 / 3 (earlier) | 13.8 / 14.2 / 13.8 | 6.4 / 9.5 / 7.4 | 26 / 24 / 29% |
+| learned fast rule, margin −0.1 | 13.0 / 14.2 / 12.8 | 5.7 / 9.0 / 6.9 | 33 / 25 / 35% |
+| learned fast rule, margin −0.5 | 14.6 / 14.6 / 14.3 | 6.9 / 9.9 / 8.2 | 24 / 21 / 26% |
+
+- hand13 − learned rule (paired): −0.8 ± 1.4, −1.3 ± 1.3, −0.8 ± 1.5. hand13 margin − no margin: +2.8 ± 0.8.
+- C4 (hand13 with margin ≥ 12.5): **held.** The result is "fast forgetting plus a curiosity margin"; **the learned rule is not needed for it.** A two-line hand rule with a decay does the same within the noise.
+- C5 (margins within 1.5 points of each other): held for seeds 2 and 3 (0.4, 1.5), just missed for seed 1 (13.0 to 14.6 = 1.6). There is a small steady trend: a larger margin is a little better (−0.5 against −0.25: +0.8 ± 0.7, +0.3 ± 0.6, +0.5 ± 0.8). −0.25 is not special.
+
+**What this changes in what we claim:** the learning rule's worth stays where it was shown (the schools: learning from single lessons, reversal). In the body so far, the gains came from two dials a hand rule also has (forgetting speed, curiosity margin).
