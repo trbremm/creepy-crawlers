@@ -6380,3 +6380,30 @@ Resist and overwrite at gap 20: kept 0.96–0.98 in 9 of 9. At double noise, gap
 - Recorded volumes (one seed each): `patmem` near / solo / axes seed 1 (96 neurons, real-valued pattern, gap 70) and `memvol` two-lattice seed 1 (72 neurons in two layers, on / off pattern). Export: `ARM=<arm> python volview_export.py pat <arm> 1`, `python volview_export.py bits two 1`.
 - **Checked:** the page's script run in node on the real recorded data with a stand-in canvas: all 4 volumes, every colour choice, first / middle / last step, dragging and play, no errors; every neuron drawn. **Not checked: how it looks.** The browser extension was not connected, so I have not seen the picture.
 - From now on a recording for this viewer goes with every new volume experiment.
+
+## 2026-12-06 22:52 — Life with distance-only links: as good as the wired volume (27 runs)
+
+**Run.** `python prox.py <conv|iso|axes> <life|shift> <1|2|3> <0|100>`, 4,000 steps, 5–13 minutes each (8 at a time). All lines in `ca/results/prox_runs.jsonl`. Test: 512 boards of 16 × 16 (share of boards with every cell right), 64 boards of 64 × 64, and for Life a 200-step roll-out from soup (share of 64 boards with no wrong cell in 200 steps).
+
+**Life, fresh boards every step** (seeds 1 / 2 / 3):
+
+| links in the board plane | weights | cell error % | 16 × 16 boards right | 64 × 64 boards right | 200 steps without a mistake |
+|---|---|---|---|---|---|
+| per position (as before) | 216 | 0.00 / 0.07 / 0.04 | 99.0 / 84.0 / 91.2 | 90.6 / 31.2 / 39.1 | 70 / 2 / 6 |
+| distance only | 84 | 0.00 / 0.00 / 0.29 | 99.8 / 99.0 / 57.4 | 98.4 / 85.9 / 4.7 | 91 / 92 / 0 |
+| distance + axes | 172 | 0.58 / 0.00 / 1.64 | 30.1 / 99.6 / 14.1 | 1.6 / 98.4 / 0.0 | 0 / 100 / 0 |
+
+**Life from 100 boards** (16 × 16 boards right): per position 97.9 / 99.0 / 47.3; distance only 100.0 / 96.7 / 60.5; distance + axes 30.3 / 99.2 / 17.6.
+
+**Shift (copy the western neighbour), fresh boards** (cell error %; 16 × 16 boards right): per position 0.01 / 0.00 / 0.00 (98.6 / 99.8 / 100); distance only 25.3 / 25.2 / 25.3 (0 / 0 / 0); distance + axes 0.02 / 0.00 / 0.01 (95.5 / 99.0 / 98.8).
+
+- C1 (distance-only Life exact in ≥ 2 of 3): held in substance, not to the letter: 2 of 3 runs get 99.8% and 99.0% of boards wholly right (not every board), and those two are the best Life runs of this batch on big boards and in the roll-out. One of 3 is poor (seed 3).
+- C2 (from 100 boards, distance only at least as good as per position): held (100 / 96.7 / 60.5 against 97.9 / 99.0 / 47.3; no real difference).
+- C3 (shift: distance only cannot; the other two can): held. Distance only sits at 25.3% error in 3 of 3 (I predicted ≥ 30%; 25% is what "no idea which side" gives). Per position and distance + axes both learn it, 3 of 3 each (≤ 0.02% cell error).
+- C4 (on Life, axes no better than distance only): held; it is worse in 2 of 3 seeds.
+
+**Reading.**
+- **Life never needed the labelled wiring.** With links that depend on distance alone the volume learns Life as well as before, with 84 weights instead of 216, and runs on a 64 × 64 world. Finding 1 of the handoff (one shared local rule) survives on the owner's terms, for this rule.
+- **Direction needs something more than distance, and the axes supply it.** Copy-west is impossible with distance only and learned with the axis parts (signs fixed here; with random signs it could not be, since nothing would say which way is west).
+- **Oddities.** Seed 3 is poor on Life in all three arms and seed 1 in the axes arm, with fresh boards and with 100 boards alike (same starting weights per seed, so these are not independent). The axes arm being worse on Life than distance only is unexplained (more weights, harder search?). 3 seeds per cell; the Life rows differ more between seeds than between arms.
+- Still wired in this check: the links between depth layers (each pair of neighbouring layers has its own weights).
