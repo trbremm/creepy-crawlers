@@ -36,7 +36,9 @@ if HERE not in sys.path: sys.path.insert(0, HERE)
 import tentacle as tt
 import tenttouch as tc
 E = os.environ.get
-N, SL, L = 8, tt.LENGTH / 8, tt.LENGTH
+N = int(E('NSEG', '8')); SL, L = tt.LENGTH / N, tt.LENGTH   # NSEG=16 (owner 2026-12-06: "More and shorter segments")
+SUF = '' if N == 8 else f'_n{N}'
+SEGS = tuple(k for k in range(N) if 0.2 - 1e-9 <= k * SL < 1.2 - 1e-9)   # the touched stretch, 0.2-1.2 m below the ceiling (segments 1-5 of 8)
 TICK, DTT = 10, 0.02
 TA, TB = float(E('TA', '1.0')), float(E('TB', '2.0'))
 MASS = float(E('MASS', '0.1'))
@@ -112,7 +114,7 @@ def episode(p, ctl, record=False):
 def _make(args):
     lo, hi, seed = args; rng = np.random.default_rng(seed); S, Pp = [], []
     for _ in range(lo, hi):
-        p = tc.sample(rng, N, (1, 2, 3, 4, 5)); sk, lab = tc.episode(**p, rng=rng); S.append(sk.astype(np.float32))
+        p = tc.sample(rng, N, SEGS); sk, lab = tc.episode(**p, rng=rng); S.append(sk.astype(np.float32))
         Pp.append(dict(shape=lab['shape'], size=p['size'], rot=p['rot'], seg=p['seg'], along=p['along'], side=p['side'], depth=p['depth']))
     return np.array(S), Pp
 
@@ -122,22 +124,22 @@ def bank():
     tot = NTRAIN + NTEST; jobs = [(i, min(i + 250, tot), 77_000 + i) for i in range(0, tot, 250)]
     with Pool(4) as pool: out = pool.map(_make, jobs)
     S = np.concatenate([s for s, _ in out]); Pp = sum([p for _, p in out], [])
-    np.savez_compressed(f'{HERE}/runs/feel_bank.npz', skin=S, **{k: np.array([q[k] for q in Pp]) for k in Pp[0]}); print('bank', S.shape, flush=True)
+    np.savez_compressed(f'{HERE}/runs/feel_bank{SUF}.npz', skin=S, **{k: np.array([q[k] for q in Pp]) for k in Pp[0]}); print('bank', S.shape, flush=True)
     import torch; torch.set_num_threads(4)
     for s in (1, 2, 3):
-        net = tc.Brain(); net.load_state_dict(torch.load(f'{HERE}/runs/ttouch2_shared_{s}.pt')); net.eval(); G = {k: [] for k in ('seg', 'along', 'side', 'shape', 'pshape', 'size')}
+        net = tc.Brain(); net.load_state_dict(torch.load(f'{HERE}/runs/ttouch2{SUF}_shared_{s}.pt')); net.eval(); G = {k: [] for k in ('seg', 'along', 'side', 'shape', 'pshape', 'size')}
         with torch.no_grad():
             for i in range(0, len(S), 500):
                 w, att, what, img = net(torch.from_numpy(S[i:i + 500])); ps = w[..., 0].argmax(1); ar = torch.arange(len(ps))
                 G['seg'] += ps.tolist(); G['along'] += torch.sigmoid(w[ar, ps, 1]).tolist(); G['side'] += torch.where(w[ar, ps, 2] > 0, 1, -1).tolist()
                 G['pshape'] += torch.softmax(what[:, :3], 1).tolist(); G['shape'] += what[:, :3].argmax(1).tolist(); G['size'] += torch.exp(what[:, 3]).tolist()
-        G = {k: np.array(v) for k, v in G.items()}; np.savez(f'{HERE}/runs/feel_guess_{s}.npz', **G); te = slice(NTRAIN, None); b = np.load(f'{HERE}/runs/feel_bank.npz')
+        G = {k: np.array(v) for k, v in G.items()}; np.savez(f'{HERE}/runs/feel_guess{SUF}_{s}.npz', **G); te = slice(NTRAIN, None); b = np.load(f'{HERE}/runs/feel_bank{SUF}.npz')
         print(f'touch school seed {s} on the test touches: segment {np.mean(G["seg"][te] == b["seg"][te]):.3f} side {np.mean(G["side"][te] == b["side"][te]):.3f} '
               f'shape {np.mean(G["shape"][te] == b["shape"][te]):.3f} size err {100 * np.mean(np.abs(G["size"][te] - b["size"][te])):.2f} cm', flush=True)
 
 
 def load_bank(gseed):
-    b = np.load(f'{HERE}/runs/feel_bank.npz'); g = np.load(f'{HERE}/runs/feel_guess_{gseed}.npz')
+    b = np.load(f'{HERE}/runs/feel_bank{SUF}.npz'); g = np.load(f'{HERE}/runs/feel_guess{SUF}_{gseed}.npz')
     true = [dict(shape=int(b['shape'][i]), size=float(b['size'][i]), rot=float(b['rot'][i]), seg=int(b['seg'][i]), along=float(b['along'][i]), side=int(b['side'][i])) for i in range(len(b['seg']))]
     guess = [dict(seg=int(g['seg'][i]), along=float(g['along'][i]), side=int(g['side'][i]), size=float(g['size'][i]), pshape=g['pshape'][i]) for i in range(len(b['seg']))]
     for q in true: q['pshape'] = np.eye(3)[q['shape']]
@@ -146,7 +148,7 @@ def load_bank(gseed):
 
 def none_info(W):
     """no touch school: which segment feels force (the plain contact sense), side a coin, size the median, shape unknown"""
-    f = W.T.touch(); k = int(np.argmax(f)) if f.max() > 0 else 3
+    f = W.T.touch(); k = int(np.argmax(f)) if f.max() > 0 else N // 2 - 1
     return dict(seg=k, along=0.5, side=int(np.random.default_rng(int(1e6 * W.p['rot'])).choice([-1, 1])), size=MEDSIZE, pshape=np.full(3, 1 / 3))
 
 
@@ -178,18 +180,19 @@ class Rule:
 def design():
     """the rule's settings on 120 true touches from the training part of the bank (the test touches are kept for the comparison)"""
     os.makedirs(OUT, exist_ok=True); true, _ = load_bank(1); idx = range(0, 120); res = {}
-    for gc in (0, 1):
-        for m in (2, 3, 8):
-            for phi in (0.8, 1.2):
+    for gc in ((0, 1) if N == 8 else (1,)):
+        for m in sorted({max(1, N // 4), 3 * N // 8, N}):
+            for phi in ((0.8, 1.2) if N == 8 else (0.4, 0.6, 0.8, 1.2)):
                 for bottom, ext in ((0, 1.0), (1, 1.0), (1, 0.5)):
                     r = [episode(true[i], Rule(true[i], phi, bottom, ext, m, gc)) for i in idx]; key = f'gcomp{gc}_joints{m}_phi{phi}_bottom{bottom}_ext{ext}'
                     res[key] = float(np.mean([q['held'] for q in r])); print(key, res[key], flush=True)
     res['straight'] = float(np.mean([episode(true[i], lambda W, o, P, t: acts_for(np.zeros(N), W))['held'] for i in idx]))
     res['wrong_side'] = float(np.mean([episode(true[i], Rule(dict(true[i], side=-true[i]['side']), 1.2, 0, 1.0, 8, 1))['held'] for i in idx]))
-    print('straight', res['straight'], 'wrong side', res['wrong_side'], flush=True); json.dump(res, open(f'{OUT}/feel_design.json', 'w'), indent=1)
+    print('straight', res['straight'], 'wrong side', res['wrong_side'], flush=True); json.dump(res, open(f'{OUT}/feel_design{SUF}.json', 'w'), indent=1)
 
 
 RULE = dict(phi=1.2, bottom=0, extent=1.0, m=8, gc=1)   # chosen by `design` (2026-12-05)
+if N != 8: RULE = json.loads(E('RULE16', 'null')) or RULE   # set from feel_design_n16.json
 
 
 def rule():
@@ -203,11 +206,11 @@ def rule():
             sh = np.array([true[i]['shape'] for i in te]); sz = np.array([true[i]['size'] for i in te]); sg = np.array([true[i]['seg'] for i in te])
             ok = np.array([guess[i]['side'] == true[i]['side'] for i in te]); oks = np.array([guess[i]['seg'] == true[i]['seg'] for i in te])
             res[key] = dict(held=float(h.mean()), caught=float(np.mean([q['caught'] for q in r])), by_shape=[float(h[sh == c].mean()) for c in range(3)], small_lt9cm=float(h[sz < 0.09].mean()), big=float(h[sz >= 0.09].mean()),
-                            by_segment={int(k): float(h[sg == k].mean()) for k in range(1, 6)})
+                            by_segment={int(k): float(h[sg == k].mean()) for k in SEGS})
             if arm == 'guess': res[key].update(held_when_side_right=float(h[ok].mean()), held_when_side_wrong=float(h[~ok].mean()) if (~ok).any() else None, side_right=float(ok.mean()),
                                                held_when_segment_right=float(h[oks].mean()), held_when_segment_wrong=float(h[~oks].mean()), segment_right=float(oks.mean()))
             print(key, json.dumps(res[key]), flush=True)
-    json.dump(res, open(f'{OUT}/feel_rule.json', 'w'), indent=1)
+    json.dump(res, open(f'{OUT}/feel_rule{SUF}.json', 'w'), indent=1)
 
 
 # ---------------------------------------------------------------- the learned cell: the reach cell plus 6 feel sockets
@@ -224,7 +227,7 @@ def pad(theta0):
 def feel_inputs(I):
     """(n, 6) feel sockets and the nerve's tip-minus-target target (the object's estimated centre), from a touch (true or guessed)"""
     if I is None: return np.zeros((N, NF)), None
-    z = (I['seg'] + I['along']) * SL; rel = np.clip((z / SL - (np.arange(N) + 0.5)) / 2, -2, 2)
+    z = (I['seg'] + I['along']) * SL; rel = np.clip((z - (np.arange(N) + 0.5) * SL) / 0.4, -2, 2)   # in units of 0.4 m (2 segments of 8), the same for any N
     F_ = np.zeros((N, NF)); F_[:, 0] = rel; F_[:, 1] = I['side']; F_[:, 2] = (np.log(I['size']) - np.log(MEDSIZE)) / 0.6; F_[:, 3:] = np.asarray(I['pshape']) - 1 / 3
     tgt = np.array([I['side'] * (tt.radii(N)[I['seg']] + I['size']), tt.BASEZ - z]); return F_, tgt
 
@@ -254,7 +257,7 @@ def test_cell(theta, feel, true, guess, idx):
 
 
 def train():
-    seed, gens, pop, K = int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')); feel = FEEL; name = f'tfeel_{feel}_{seed}{E("TAG", "")}'
+    seed, gens, pop, K = int(E('SEED', '1')), int(E('GENS', '200')), int(E('POP', '64')), int(E('K', '4')); feel = FEEL; name = f'tfeel_{feel}_{seed}{SUF}{E("TAG", "")}'
     os.makedirs(OUT, exist_ok=True)
     if os.path.exists(f'{OUT}/{name}.json'): print('exists', name); return
     true, guess = load_bank(seed); rng = np.random.default_rng(seed + 9300 + {'none': 0, 'guess': 10, 'true': 20}[feel])
@@ -299,7 +302,7 @@ def obj_outline(p, c, R):
 def hypotheses(gseed, idx):
     """the touch school's ranked guesses (segment, side) for each touch: P(segment) from its 'centred on me' softmax times P(side) from
     that segment's side readout; top 3"""
-    import torch; b = np.load(f'{HERE}/runs/feel_bank.npz'); net = tc.Brain(); net.load_state_dict(torch.load(f'{HERE}/runs/ttouch2_shared_{gseed}.pt')); net.eval()
+    import torch; b = np.load(f'{HERE}/runs/feel_bank{SUF}.npz'); net = tc.Brain(); net.load_state_dict(torch.load(f'{HERE}/runs/ttouch2{SUF}_shared_{gseed}.pt')); net.eval()
     with torch.no_grad(): w, att, what, img = net(torch.from_numpy(b['skin'][list(idx)]))
     ps = att.numpy(); pside = torch.sigmoid(w[..., 2]).numpy(); out = []
     for i in range(len(ps)):
@@ -326,11 +329,11 @@ def live(tries=3):
             key = f'{arm}_school{gs}'; res[key] = dict(held_by_try=[float(got[:, :a + 1].any(1).mean()) for a in range(tries)], caught_by_try=[float(gotc[:, :a + 1].any(1).mean()) for a in range(tries)],
                                                        mean_tries_when_held=float(np.mean([np.argmax(g) + 1 for g in got if g.any()])))
             print(key, json.dumps(res[key]), flush=True)
-    json.dump(res, open(f'{OUT}/feel_live.json', 'w'), indent=1)
+    json.dump(res, open(f'{OUT}/feel_live{SUF}.json', 'w'), indent=1)
 
 
 def _evalone(args):
-    feel, seed = args; true, guess = load_bank(seed); te = range(NTRAIN, NTRAIN + NTEST); th = np.load(f'{HERE}/runs/tfeel_{feel}_{seed}.npz')['theta']
+    feel, seed = args; true, guess = load_bank(seed); te = range(NTRAIN, NTRAIN + NTEST); th = np.load(f'{HERE}/runs/tfeel_{feel}_{seed}{SUF}.npz')['theta']
     out = {'own': test_cell(th, feel, true, guess, te)}
     if feel != 'none': out['feel_off'] = test_cell(th, 'none', true, guess, te); other = 'true' if feel == 'guess' else 'guess'; out[f'with_{other}'] = test_cell(th, other, true, guess, te)
     return f'{feel}_{seed}', out
@@ -341,7 +344,7 @@ def evalcells():
     from multiprocessing import Pool
     with Pool(int(E('PROCS', '4'))) as pool: res = dict(pool.map(_evalone, [(f, s) for f in ('none', 'guess', 'true') for s in (1, 2, 3)]))
     for k, v in res.items(): print(k, {a: (round(b['held'], 3), round(b['caught'], 3)) for a, b in v.items()}, flush=True)
-    json.dump(res, open(f'{OUT}/tfeel_eval.json', 'w'), indent=1)
+    json.dump(res, open(f'{OUT}/tfeel_eval{SUF}.json', 'w'), indent=1)
 
 
 def anim(path, arms, items, gseed=1):

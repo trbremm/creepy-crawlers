@@ -34,7 +34,7 @@ T_APP, T_PRESS, T_HOLD = 0.4, 0.4, 0.4  # approach (from 8 cm away), press to de
 PRESS = int(E('PRESS', '1'))            # 2 (owner 2026-12-05 "Do it"): light-then-firm double press: approach, squeeze 2-5 mm, hold, then firm
 T_LIGHT, T_LHOLD = 0.3, 0.3
 NT = int((T_APP + T_PRESS + T_HOLD + (T_LIGHT + T_LHOLD if PRESS == 2 else 0)) / (DT * TICK))
-DPRE = '' if PRESS == 1 else '2'        # data files runs/touch{DPRE}_*.npz
+DPRE = ('' if PRESS == 1 else '2') + E('DSET', '')   # data files runs/touch{DPRE}_*.npz; DSET=_n16 (2026-12-06): the 16-segment arm
 SHAPES = ('round', 'square', 'long')
 G, GW = 24, 0.36                        # imagination grid: G x G cells over GW metres
 

@@ -1,0 +1,43 @@
+ep 0 seg 2.142 along 0.401 side 0.603 shape 1.095 size 1.357 force 2.753 imag 0.326  18s
+ep 1 seg 0.993 along 0.361 side 0.284 shape 0.930 size 0.039 force 0.105 imag 0.169  33s
+ep 2 seg 0.809 along 0.333 side 0.060 shape 0.820 size 0.034 force 0.042 imag 0.161  49s
+ep 3 seg 0.709 along 0.296 side 0.056 shape 0.963 size 0.202 force 0.055 imag 0.179  93s
+ep 4 seg 0.668 along 0.284 side 0.020 shape 0.795 size 0.180 force 0.029 imag 0.171  138s
+ep 5 seg 0.649 along 0.277 side 0.014 shape 0.744 size 0.175 force 0.026 imag 0.170  183s
+ep 6 seg 0.629 along 0.274 side 0.013 shape 0.707 size 0.174 force 0.029 imag 0.168  228s
+ep 7 seg 0.610 along 0.269 side 0.010 shape 0.681 size 0.171 force 0.029 imag 0.167  272s
+ep 8 seg 0.588 along 0.268 side 0.010 shape 0.640 size 0.169 force 0.027 imag 0.165  317s
+ep 9 seg 0.566 along 0.263 side 0.012 shape 0.615 size 0.167 force 0.026 imag 0.162  360s
+ep 10 seg 0.547 along 0.259 side 0.009 shape 0.575 size 0.163 force 0.024 imag 0.159  404s
+ep 11 seg 0.530 along 0.256 side 0.009 shape 0.550 size 0.157 force 0.021 imag 0.156  449s
+ep 12 seg 0.523 along 0.251 side 0.008 shape 0.521 size 0.153 force 0.021 imag 0.153  494s
+ep 13 seg 0.514 along 0.248 side 0.008 shape 0.507 size 0.149 force 0.019 imag 0.150  539s
+ep 14 seg 0.497 along 0.245 side 0.009 shape 0.481 size 0.145 force 0.019 imag 0.147  583s
+ep 15 seg 0.498 along 0.241 side 0.008 shape 0.472 size 0.146 force 0.021 imag 0.147  628s
+ep 16 seg 0.488 along 0.239 side 0.007 shape 0.451 size 0.142 force 0.017 imag 0.144  672s
+ep 17 seg 0.479 along 0.236 side 0.007 shape 0.442 size 0.141 force 0.018 imag 0.143  717s
+ep 18 seg 0.467 along 0.231 side 0.007 shape 0.427 size 0.140 force 0.018 imag 0.142  762s
+ep 19 seg 0.463 along 0.229 side 0.006 shape 0.414 size 0.137 force 0.017 imag 0.140  807s
+ep 20 seg 0.462 along 0.228 side 0.006 shape 0.409 size 0.135 force 0.016 imag 0.139  852s
+ep 21 seg 0.455 along 0.225 side 0.006 shape 0.403 size 0.134 force 0.017 imag 0.138  896s
+ep 22 seg 0.449 along 0.224 side 0.006 shape 0.395 size 0.131 force 0.015 imag 0.137  941s
+ep 23 seg 0.449 along 0.222 side 0.007 shape 0.383 size 0.134 force 0.016 imag 0.137  985s
+ep 24 seg 0.437 along 0.221 side 0.006 shape 0.379 size 0.131 force 0.015 imag 0.136  1030s
+ep 25 seg 0.439 along 0.220 side 0.006 shape 0.380 size 0.129 force 0.014 imag 0.135  1075s
+ep 26 seg 0.433 along 0.218 side 0.005 shape 0.365 size 0.127 force 0.014 imag 0.133  1121s
+ep 27 seg 0.430 along 0.217 side 0.005 shape 0.356 size 0.128 force 0.015 imag 0.133  1166s
+ep 28 seg 0.422 along 0.214 side 0.006 shape 0.360 size 0.129 force 0.014 imag 0.133  1210s
+ep 29 seg 0.422 along 0.216 side 0.005 shape 0.355 size 0.125 force 0.014 imag 0.132  1255s
+test_in {"seg": 0.8253333333333334, "seg1": 0.994, "along_cm": 2.3937006556193032, "side": 0.9986666666666667, "shape": 0.816, "size_cm": 2.4159094199736915, "force_rel": 0.07904389500617981, "iou": 0.6364318740020196, "shape_by_class": [0.6915322580645161, 0.9600798403193613, 0.7952286282306164], "iou_mean_guess": 0.5431902306949931, "size_cm_median_guess": 3.003073591101786}
+Traceback (most recent call last):
+  File "/root/work/tent/walk/tenttouch.py", line 237, in <module>
+    elif sys.argv[1] == 'train': train()
+                                 ~~~~~^^
+  File "/root/work/tent/walk/tenttouch.py", line 229, in train
+    d = load(ts_); res[ts_] = evaluate(net, d)
+  File "/root/work/tent/walk/tenttouch.py", line 150, in load
+    z = np.load(f'{HERE}/runs/touch{DPRE}_{name}.npz'); d = {k: z[k] for k in z.files}
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/work/tent/walk/runs/touch2_n16_test_newseg.npz'

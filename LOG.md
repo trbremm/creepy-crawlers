@@ -2682,3 +2682,36 @@ Shared brain, range over 3 seeds. Shape chance is 33%. Size "guess" means always
   - Give the learned cell retries (its own state carried over a drop).
   - A hook shaped for round objects.
   - Suckers back on with a heavier object, so that both shape and suckers are needed.
+
+## 2026-12-06 — Touch then grab on a finer arm: 16 segments of 10 cm (owner: "Would it be too expensive to increase the resolution of the tentacles? More and shorter segments" → "Yes")
+- **Same arm length (1.6 m), same muscle rule.** Muscle strength and stiffness scale with each joint's load, as always (`tentacle.xml(n)`). Touches land on the same stretch of arm, 0.2–1.2 m below the ceiling (segments 2–11 of 16).
+- **Code:** `walk/tentfeel.py` takes `NSEG=16`; files carry `_n16`. `walk/tenttouch.py` takes `DSET=_n16` for its data files (data made with `n=16`, segments 2–11, same sizes, presses and seeds).
+- **Cost** (cloud CPU, one process, no other load):
+  - physics: 102,700 steps/s for 8 segments, 69,900 for 16 (1.5× slower, still 140× real time);
+  - one 3 s grab episode with the rule: 52 ms vs 65 ms (1.25×);
+  - touch-school training: 30 epochs took about 1,250 s against about 800 s (1.6×; 3 seeds in parallel each time).
+- **Touch school on 16 segments** (3 seeds; 8 pressure points per side per segment, so 1.25 cm apart instead of 2.5; brain unchanged):
+  - shape **80–82%** (8 segments: 73–76%); place along the arm off by **2.4 cm** (3.3–3.8);
+  - side 99.9% (98%); size off by 2.3–2.5 cm (2.4, unchanged);
+  - segment exact 82–83%, but the segments are half as long; within ±1 segment 99.4–99.6%.
+  - On this task's 300 test touches: segment 85–86%, side 100%, shape 79–81%, size off by 2.4 cm.
+- **Rule re-tuned** on 120 true training touches (`results/feel/feel_design_n16.json`):
+  - The 8-segment rule (every joint below the touch to 1.2 rad) holds only 48% here. Every 10 cm segment turning 1.2 rad coils too tight.
+  - Best: **the 4 joints below the touched segment curl 0.8 rad each** (73%). All joints at 0.8 gives 70%; 6 joints at 0.8 gives 68%.
+  - Straight arm: 0%. The chosen rule curled the wrong way: 4%.
+- **Rule on the 300 test touches** (`feel_rule_n16.json`, `feel_live_n16.json`; the runs with all joints at 0.8 are kept as `*_n16_m16.json`):
+
+  | | 8 segments | 16 segments |
+  |---|---|---|
+  | True touch | 72% | **78%** |
+  | Touch school's guess, seeds 1 / 2 / 3 | 65 / 65 / 65% | **76 / 76 / 76%** |
+  | No touch (coin side) | 33% | 35% |
+  | Guess, up to 3 tries (by try 1 / 2 / 3) | 65 → 73 → 75% | **76 → 85 → 88%** (1.16–1.18 tries) |
+  | No touch, up to 3 tries | 33 → 67 → 70% | 35 → 73 → 78% (1.63 tries) |
+  | Round / square / long, true touch | 50 / 89 / 75% | **76** / 79 / 79% |
+  | Small (under 9 cm) / big, true touch | 58 / 86% | **83** / 73% |
+
+  - **Round and small objects improve most** (+26 and +25 points). The shorter segments make a tighter hook. Big objects lose 13 points, because the 4-joint hook is only 40 cm long.
+  - **The guess is now within 1–2 points of the truth** (7 points on 8 segments). A wrong segment is now only 10 cm off: those grabs hold 53–60%, against 24% on 8 segments.
+  - Touches on the lowest segment (11) are weakest (42%), because only 4 short segments are left below it.
+- **Learned cells on 16 segments:** the same 9 runs as before (none / guess / true × 3 seeds, the m24 reach cell plus 6 sockets, ES 200 generations), started 2026-12-06 ~05:10 UTC. Results to follow.
