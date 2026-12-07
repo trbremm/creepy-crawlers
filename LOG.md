@@ -7098,3 +7098,13 @@ portref count (ring socket slice): 1.24 / 1.25 / 1.36% at 8 / 16 / 32.
 - K1. Track schools learn their task (Life, fromcount ≤ 0.5% wrong at 16 / 24) in ≥ 5 of 6, and the late test is ≤ 1% at k = 2, 4, 8 in ≥ 5 of 6.
 - K2. T1 zero-glue join of track parts within 1 point of hand-off in ≥ 2 of 3 seeds. This is the test of the method.
 - K3. T2 join within 2 points of its hand-off in ≥ 2 of 3 (hand-off limited by the counter).
+
+## 2026-12-07 20:55 — Owner: "We can build a delay layer". Tested on the stage-3 parts: a delay alone does not fix the join; delay + no cross-talk does (exact). New arm `gap`; predictions
+
+- Test (no training; T1 = Life → Life and T2 = count → fromcount, shared curve, the stage-3 parts; % wrong at 16 / 32 settles after the delay). Delay = B's points held silent for k settles while A settles, then released:
+  - T1 seeds 1 / 2 / 3, k = 0: 36.1 / 64.8 / 20.7; k = 8: 36.3 / 60.2 / 45.1; k = 16: 35.9 / 61.8 / 45.7. T2 k = 16: 23.1 / 28.5 / 16.8. **A delay alone does not help (0 of 6).**
+  - T1 seed 1, k = 16, all three: full join 35.9; A deaf to B: 39.3; **A deaf to B and B hearing nothing of A but the port: 0.02 / 0.03** (k = 0 in the same setting: 71.0).
+- **Reading.** Two separate causes, both needed for the join to fail, both needed to remove: (1) B latches on its first input (fixed by a delay, or by `track` training); (2) cross-talk: B's points hear A's interior points (and A hears B) because they lie within reach of each other (B's lowest free points 1.4–1.7 deep, A's highest 0.9–1.05; reach 1.8). With both removed the join is exact with no training at all.
+- **Code, `ca/compose.py`:** every composition now also reports `merge_delay` (B silent for 16 settles) and `merge_delay_portonly` (delay, and B hears only A's ports). `ZV` (socket spacing) and `GAP` (free points kept ≥ GAP from both socket planes) are settable; defaults reproduce the old volumes exactly (checked: T1 seed 1 merge 33.8 as before).
+- **New arm `gap` (`ca/run_compose_gap.sh`):** `track` training (late / changing input) **plus geometric insulation**: sockets 2.4 apart, free points ≥ 0.95 from both socket planes, so the free points of two joined parts are ≥ 1.9 apart (checked: 2.09 > reach 1.8) and touch only through the socket. Queued on the PC after `track`.
+- **Predictions:** G1. Gap schools learn (Life, fromcount ≤ 0.5% at 16 / 24) in ≥ 5 of 6 (they hear the board from ≥ 0.95 away: some risk). G2. T1 zero-glue join of gap parts within 1 point of hand-off in ≥ 2 of 3, with no delay. G3. In `track` (no insulation), `merge` stays far from hand-off (≥ 3 points) in ≥ 2 of 3 while `merge_delay_portonly` is within 1 point: tracking removes latching but not cross-talk.

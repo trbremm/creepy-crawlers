@@ -35,7 +35,8 @@ from ca import boards, ca_step
 from counter import counts
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 
-H, R, ZV, REACH, BW, NOISE = 16, 2, 1.2, 1.8, 0.3, 0.05
+H, R, REACH, BW, NOISE = 16, 2, 1.8, 0.3, 0.05
+ZV = float(os.environ.get('ZV', '1.2')); GAP = float(os.environ.get('GAP', '0.1'))   # socket depth; free points keep >= GAP from both socket planes
 ALPHA = float(os.environ.get('ALPHA', '0.5')); LISTEN = int(os.environ.get('LISTEN', '1')); PERPT = int(os.environ.get('PERPT', '1')); LOSS = os.environ.get('LOSS', 'bce')
 NB = int(os.environ.get('NB', '4')); CB = torch.linspace(0, 1.35 * (NB - 1) / 3 if NB == 4 else 1.6, NB); BW = 0.3 if NB == 4 else 1.6 / (NB - 1)
 K = int(os.environ.get('K', '16')); STEPS = int(os.environ.get('STEPS', '2500')); GSTEPS = int(os.environ.get('GSTEPS', '600'))
@@ -61,7 +62,7 @@ def kernel(P, s, C, link=None, l=None):
     return W if link is None else W * link[:, :, None, None]
 
 
-def settle(ps, inp, Ts, noise=0.0, link=None, before=None, k=0):
+def settle(ps, inp, Ts, noise=0.0, link=None, before=None, k=0, hold=None, hk=0):
     """ps: point set dict (P, s, b, C, clamp bool [N]); inp [B, Nin, H, H] values of the clamped points (in order) -> {T: x}
     before, k: the clamped points hold `before` for the first k settles and `inp` after (late or changing input)"""
     Wk = kernel(ps['P'], ps['s'], ps['C'], link, ps.get('l')); cl = ps['clamp']; N = len(cl); B = inp.shape[0]
@@ -73,6 +74,7 @@ def settle(ps, inp, Ts, noise=0.0, link=None, before=None, k=0):
         xn = (1 - ALPHA) * x + ALPHA * torch.tanh(pre)
         if noise: xn = xn + noise * torch.randn_like(xn)
         x = free * xn + (1 - free) * x
+        if hold is not None and t <= hk: x = x * (~hold).float().view(1, N, 1, 1)   # delay: the held points stay silent for hk settles
         if t in Ts: out[t] = x
     return out
 
@@ -109,7 +111,7 @@ class School(nn.Module):
         self.s = nn.Parameter(torch.randn(k, generator=g) * float(os.environ.get('SINIT', '0.3'))); self.b = nn.Parameter(torch.randn(k, generator=g) * 0.1); self.pb = nn.Parameter(torch.zeros(self.npt))
         self.l = nn.Parameter(torch.ones(k)); self.pl = nn.Parameter(torch.ones(self.npt))   # listening gain per point (LISTEN=1) - a property of the point, not of a link
         if not LISTEN: self.l.requires_grad_(False); self.pl.requires_grad_(False)
-        if mode in ('shared', 'std', 'stdref', 'track'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
+        if mode in ('shared', 'std', 'stdref', 'track', 'gap'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
         else: self.curve = nn.Parameter(CURVE0.clone())
         self.perpt = PERPT
         if PERPT: self.dc = nn.Parameter(torch.randn(k + self.npt, NB, generator=g) * 0.3)   # each point's own listening profile = curve + its own offsets
@@ -119,7 +121,7 @@ class School(nn.Module):
             if len(ports) == len(ins): self.sb = self.st = Slice(7)               # same socket at both ends: one slice, used twice
             else: self.sb, self.st = load_slice(ins), Slice(7)
 
-    def free_pos(self): return torch.cat([self.xy, (0.1 + (self.zhi - 0.2) * torch.sigmoid(self.zr))[:, None]], 1)
+    def free_pos(self): return torch.cat([self.xy, (GAP + (self.zhi - 2 * GAP) * torch.sigmoid(self.zr))[:, None]], 1)
 
     def points(self, dz=0.0, with_inputs=True):
         """inputs (clamped), [bottom slice], free points, [top slice], ports; z shifted by dz. Without inputs the bottom slice goes too
@@ -197,9 +199,16 @@ def merged(A, B, extra=None, oneway=False):
     return ps, link
 
 
-def merged_fn(A, B, extra_fn=None, oneway=False):
+def merged_fn(A, B, extra_fn=None, oneway=False, delay=0, only_port=False):
+    """delay: B's points (and the membrane) are held silent for `delay` settles (a delay layer / clock); only_port: B hears nothing of A
+    but A's ports (diagnostic: no cross-talk). Settle counts are shifted by the delay."""
     def fn(X, train):
-        ps, link = merged(A, B, extra_fn() if extra_fn else None, oneway); o = settle(ps, X, TM if train else TM + (REST_M,), NOISE if train else 0.0, link)
+        ps, link = merged(A, B, extra_fn() if extra_fn else None, oneway or only_port); na = len(A.points()['s']); N = len(ps['s'])
+        if only_port: link[na:, :na] = 0; link[na:, na - A.npt:na] = 1
+        hold = None
+        if delay: hold = torch.zeros(N, dtype=torch.bool); hold[na:] = True
+        Ts = tuple(t + delay for t in (TM if train else TM + (REST_M,)))
+        o = settle(ps, X, Ts, NOISE if train else 0.0, link, hold=hold, hk=delay); o = {t - delay: x for t, x in o.items()}
         na = len(A.points()['s']); nb = len(B.points(with_inputs=False)['s']); return {t: x[:, na + nb - B.npt: na + nb] for t, x in o.items()}
     return fn
 
@@ -244,7 +253,7 @@ def main():
         return
     if cmd == 'school':
         kind, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed); m = School(kind, mode, seed)
-        if mode == 'track':   # TRACK (2026-12-07 20:30): the input arrives late or changes: for the first k settles (k = 0..8, random per
+        if mode in ('track', 'gap'):   # TRACK (2026-12-07 20:30): the input arrives late or changes: for the first k settles (k = 0..8, random per
             # batch) the input points hold zeros or another board, so the volume must follow its current input, not latch on what it saw first
             def tfn(X, tr):
                 if not tr: return m(X, TS)
@@ -269,6 +278,8 @@ def main():
     r['handoff'] = evaluate(handoff_fn(A, B), task, TM)
     TMR = TM + (REST_M,); r['merge'] = evaluate(merged_fn(A, B), task, TMR)                    # experiment 1: zero-shot, no glue
     r['merge_oneway'] = evaluate(merged_fn(A, B, oneway=True), task, TMR)
+    r['merge_delay'] = evaluate(merged_fn(A, B, delay=16), task, TMR)                            # the owner's delay layer: B silent for 16 settles
+    r['merge_delay_portonly'] = evaluate(merged_fn(A, B, delay=16, only_port=True), task, TMR)   # diagnostic: delay and no cross-talk
     # experiment 2: membrane of M new points per cell; only their positions are trained
     M = int(os.environ.get('M', '4')); gm = torch.Generator().manual_seed(seed)
     mxy = nn.Parameter(torch.rand(M, 2, generator=gm) - 0.5); mz = nn.Parameter(torch.randn(M, generator=gm) * 0.5)
