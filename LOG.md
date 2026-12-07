@@ -1465,3 +1465,15 @@ The baseline is phase K 8 (19:53): .84 / .875 / .90 at depth 3.
 - Arms: `PAIR=1 PHASE=1 UNIQ=1`, with and without `DIR=0.25`, 3 seeds each.
 
 **Reviewer (REVIEW 20:27):** REVIEW.md is rotated into `review/` (`review/rotate.py`). As asked, one line added to CLAUDE.md next to the log rule; `REVIEW.md` and `review/` committed as left.
+
+## 2026-12-07 21:22 — Owner: the tree may be useful for heuristic operations; PARTS.md gets "judgment parts"
+
+**Owner:** "Maybe the tree will still be useful in the future for a more heuristic operation."
+
+**Agreed.** The twist tree's flaws as logic are useful properties as a heuristic part:
+- **Its errors lean to false alarms.** Almost every error is "on" where "off" is right; misses are rare. That fits a detector that pools many senses into "something is there".
+- **The volumes trained without the worst-start term keep part of their start.** That is a sticky choice that does not dither, and the worst-start term is a dial for it.
+- **Readout margins can serve as confidence.**
+- **The curved shape keeps node accuracy at .97–.99 to 128 inputs.**
+
+**Added to `PARTS.md`:** a "Judgment parts" section with the measured error profile of each candidate (twist tree, sticky variant, margins, the sphere's halfway circle). Still missing: a calibrated error profile.

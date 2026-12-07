@@ -47,3 +47,16 @@ The sphere showed that these can differ a lot.
 
 1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random.
 2. **Mixed shapes:** sphere "halfway circle" → a converter (is this point lit?) → a bit at a tree leaf; the tree does logic on several such answers.
+
+## Judgment parts (heuristic use; owner 2026-12-07 21:22: "maybe the tree will still be useful in the future for a more heuristic operation")
+
+Exact parts are for things that must be right. Judgment parts pool, detect and commit, and their datasheet says **how they err**: which way, how often, how sticky, how sure.
+
+| Part | Heuristic use | How it errs (measured) |
+|---|---|---|
+| **OR + twist tree** (`twisttree.py`) | pooling many senses into "something is there", e.g. danger | leans to **false alarms**: almost every error is "on" where "off" is right (root both-off error .26–.86 by arm; misses ≤ .17); node accuracy .97–.99 up to 128 inputs (curved; flat .51–.80) (LOG 12-07 17:56–21:16) |
+| same, trained **without** the worst-start term | a **sticky choice**: keeps part of its earlier state, so it does not dither | started in the wrong phase, about 20% of nodes keep the start; trained **with** `UNIQ=1` it answers fresh (LOG 12-07 21:16). Stickiness is a dial set by training, not a fixed flaw. |
+| readout margin (any tree) | **confidence**: how sure, not just on/off | margins shrink with height where "off" fades (LOG 12-07 19:08); not yet calibrated |
+| **sphere halfway circle** | coarse "is this point between A and B" | finds the whole circle (recall .95–.99) but twice too thick (REVIEW 12-07 20:55) |
+
+Not yet done for any of them: a calibrated error profile (false-alarm and miss rates against input density, stickiness against how long the previous state lasted).
