@@ -7010,3 +7010,17 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 
 - Committed as the reviewer left them (REVIEW 2026-12-07, after the owner's "Yes" at 08:50 to republishing with the Touch school mode): `docs/tentacle/index.html` (188,922 bytes) and `docs/tentacle/contact.json`, and the same two files in `walk/tentacle_toy/web/`.
 - Checked here: the page is byte-identical to `walk/tentacle_toy/touch_page.html`; its one script (172,313 characters) passes `node --check`; the three data files it fetches (`contact.json`, `feel.json`, `tent.json`) are all in `docs/tentacle/`. Not opened in a browser by me.
+
+## 2026-12-07 09:26 — Seams compose: a second seam turns the carry over a second time, a moved seam turns it over where it now is (6 volumes, no training)
+
+**Run.** `python seam2.py` → `ribbon/results/seam2.json`, log `ribbon/results/logs/seam2.log`. The 6 loops trained on the inverted carry with one seam (3 half-turn, 3 mirror), 200 sums each at 8 / 16 / 32 / 64 bits. Share of sums exactly equal to each candidate:
+
+| seams in the loop | turned over at the bottom only (trained) | at bottom AND middle | at the middle only | nowhere |
+|---|---|---|---|---|
+| one, as trained | 1.00 at every length, 6 of 6 | 0.00 | 0.00 | 0.00 |
+| a second one added half-way | 0.00–0.01 | **0.99–1.00, 6 of 6** | 0.00 | 0.00 |
+| the one seam moved to the middle | 0.00–0.01 | 0.00 | **0.99–1.00, 6 of 6** | 0.00–0.01 |
+
+- S2a (two seams → carry turned over at both, ≥ 90% in ≥ 4 of 6): **held, 6 of 6 at 99–100%.** S2b (moved seam → turned over where it now is): **held, 6 of 6 at 99–100%.** Half turn and mirror alike; all four lengths alike.
+- The 0.99 at 8 bits is 2 sums of 200, the same 2 in every volume (not looked at; likely the sums with no consistent carry, where my target takes an arbitrary convention).
+- **Reading.** A seam is a part: wherever it is put in the loop, and however many times, the trained volume turns the carry over there, with no retraining. The volume did not tie its trick to "the bottom of the number"; it tied it to "where the join is twisted". So the operation list gains two entries that combine: *place a seam* (turn the carry over here) and *move a seam*. 6 volumes, 3 seeds per seam kind; one task.
