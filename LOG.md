@@ -6855,3 +6855,21 @@ Cell error with the counter: ≤ 0.10% for every rule and seed (untrained: 0.4�
 - **New file `walk/routevol_pos.py`.** One message function for every neighbour in another layer. A cell hears from other layers two sums: the plain sum (cell above + average of the four below) and the sum along the depth axis (above counts plus, below minus). Everything else as `routevol.py`. 2,465 numbers (labelled: 3,001).
 - **Run:** `KS=5,8,16 NS=8,16 TAG=_short_pos SEED=<1|2|3> python routevol_pos.py` (the short-settling schedule under which depth carried far goals), then `python routevol_pos.py compare`: both volumes on the same fresh mazes (seed 2024), cells right and gets-there with a plain walker, also with the layers cut.
 - **Predictions:** RP1. By position does as well as labelled on 16 × 16 at 10 rounds (cells right within 2 points, mean of 3 seeds; labelled was 89.7 / 93.3 / 89.8 on the earlier mazes). RP2. Depth still carries it: cutting the layers costs ≥ 3 points of cells right at 16 × 16, 10 rounds, in 3 of 3. Low confidence on RP1: one shared message has to serve both directions.
+
+## 2026-12-07 03:28 — Route volume with layers linked by position: as good as the labelled one (3 runs + comparison)
+
+**Run.** `KS=5,8,16 NS=8,16 TAG=_short_pos SEED=<1|2|3> python routevol_pos.py` (3,000 steps, about 30 minutes each), then `python routevol_pos.py compare` → `walk/results/routevol_pos_compare.json` and `.txt`. Fresh mazes (seed 2024; 100 of 8 × 8, 60 of 16 × 16, 30 of 32 × 32), plain walker. Labelled = `runs/routevol_<s>_short.pt`.
+
+Cells pointing the right way, % (gets there, %), seeds 1 / 2 / 3:
+
+| maze, settle rounds | labelled layers | layers by position | by position, layers cut | hand rule |
+|---|---|---|---|---|
+| 16 × 16, 10 rounds | 90.3 / 94.3 / 90.9 (75 / 87 / 75) | 92.4 / 89.8 / 90.0 (81 / 72 / 73) | 83.3 / 83.0 / 84.8 | 82.4 (67) |
+| 16 × 16, 20 rounds | 97.3 / 97.9 / 97.5 (93 / 95 / 94) | 97.7 / 97.3 / 97.2 (95 / 93 / 93) | 95.3 / 96.1 / 89.2 | 95.7 (92) |
+| 32 × 32, 20 rounds | 87.9 / 89.2 / 89.5 (61 / 67 / 66) | 89.2 / 86.6 / 87.4 (71 / 59 / 61) | 80.2 / 82.4 / 77.5 | 78.1 (55) |
+| 32 × 32, 96 rounds | 89.8 / 93.6 / 90.2 (74 / 84 / 79) | 98.3 / 95.4 / 94.8 (89 / 84 / 87) | | 100 (100) |
+
+- RP1 (by position within 2 points of labelled at 16 × 16, 10 rounds, mean of 3): **held** (90.7 against 91.8). Seeds differ more than the two versions do.
+- RP2 (depth still carries it: cutting the layers costs ≥ 3 points there, 3 of 3): **held** (9.1, 6.8, 5.2 points).
+- Not predicted: with long settling on 32 × 32 (96 rounds) the position version rests better (94.8–98.3 against 89.8–93.6 cells right), with 2,465 numbers against 3,001.
+- **Substitution plan status:** Life board, layered Life, counter, route volume all positive on 3 seeds each; the flat route rule needed none; addition is covered in `ribbon/`. Nothing in the lattice volumes now depends on labelled wiring that has not been replaced and tested. Not done: re-running the downstream experiments (overlay, cut and paste, the bug's place sheet) on the substitutes.
