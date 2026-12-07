@@ -6597,3 +6597,201 @@ Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0
 
 - **New: `docs/volume/passes.html`** (https://trbremm.github.io/creepy-crawlers/volume/passes.html, linked from the volume viewer) and `ca/passes_export.py` (writes `docs/volume/passes_data.js` from `ca/results/clusterpass_*.json`). It draws the 16 neurons above the middle board cell (and, faintly, the same 16 above the 8 neighbouring cells), each with a thin line down to the board, turnable by dragging. A slider or Play runs through training: between passes the neurons stand still (or drift, in the gradient arm), at a pass they glide to their new places. Colour: group A–D (letter in the dot) or speaking strength (exciting / quieting). Below: the error over training with the passes marked. 12 runs listed (clustering, random moves, no passes, gradient; seeds 1–3); the shuffled-group control will be added when it finishes.
 - Checked: the page's script run in node on the real data with a stand-in canvas: all 12 runs, both colourings, 21 slider positions each, dragging and play, no errors, all 144 dots drawn every time. **Not checked: how it looks** (no browser available to me).
+
+## 2026-12-06 22:58 — Looping point-cloud ribbon: how I read the owner's volume; extrapolation test built; predictions
+
+- Why the last extrapolation test was stopped (owner, 22:44): "the volumes were never built like I envisioned. They are not point clouds trained by their proximity with patterns emerging from clustering." New ask: "an extrapolation experiment that lays neurons along a cylinder that loops at the end of the axis, kinda like an infinite ribbon"; "But with volume"; "They are not wired, their weights are from distance to nearest neighbors". Earlier (20:08): "I think extrapolation is something that can loop indefinitely towards its ends".
+- **How I read the vision (posted in the thread for the owner to correct):**
+  - A neuron is a point in space holding one number. There are no learned links. The strength between two neurons is a function of their separation only, through one curve shared by the whole volume (4 distance bands with learned heights, cut off beyond 1.6 slice lengths, so a neuron hears roughly its 30–50 nearest points).
+  - Training moves the points; the strengths follow from where they end up. Clusters, if any, should show up in the learned positions.
+  - Per point there is also a learned bias, how much it takes in of the input, and how much it adds to the answer (stated plainly: these are per-point numbers, not links).
+  - The points fill a solid cylinder (radius 1, all depths, not only the surface). The cylinder is cut into slices along its axis, one per bit; every slice holds copies of the same 16 points. So the volume can be made any length by adding slices.
+  - `LOOP=1`: the axis closes on itself (distance along the axis measured round the loop), so the volume has no ends. `LOOP=0`: same cloud, two open ends (control).
+- **Second arm, my addition:** distance is the same both ways, but a carry has to travel one way. `AXIS=1` adds a second shared curve times (separation along the axis / distance): a neighbour further up the axis counts with one sign, one further down with the other (the owner's "projection on the volume axis", 21:16). `AXIS=0` is distance only (symmetric strengths).
+- **New `ribbon/ribbon.py`.** Task: add two numbers, one bit pair per slice, lowest bit in slice 0. Train 8 bits on 10 slices (two zero slices on top so the last carry never wraps round the loop), 4,000 steps, batch 64, noise 0.05 on every neuron during training, settle 20–30 steps, scored at two settle counts (S and S+8). Test on volumes of n+2 slices of the same points, n = 8, 16, 32, 64, 128 bits, settle 3 × slices, also at +20 steps (is it resting?). Also: 32 bits placed from slice 8 of 48 (away from the open cylinder's end). 16 × 7 + 8 + 1 = 121 numbers.
+- **Seen before writing these predictions (one smoke run, not a result):** `LOOP=1 AXIS=1` seed 1, 250 steps: 99% exact at 8 bits and 100% exact at 16–128 bits. That was far easier than expected. Possible reasons: the repeated slices force a translation-invariant solution, and settle steps grow with length. A too-good result is a flag; the checks below are partly aimed at it.
+- **Run:** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python ribbon.py`, 12 runs.
+
+**Predictions:**
+- R1. `AXIS=1`, loop and open: exact ≥ 95% at 128 bits in ≥ 2 of 3 seeds each. The smoke run suggests that this happens.
+- R2. Loop vs open (AXIS=1): no difference in extrapolation beyond 5 points at 128 bits. With zero padding the open ends behave like an empty neighbour, so the loop adds little here. That would mean this task cannot show what the owner expects from the loop.
+- R3. Open cylinder with the number moved away from its end (shift32): same as unshifted, within 5 points.
+- R4. `AXIS=0` (distance only, symmetric): trains to ≤ 90% exact at 8 bits in ≥ 2 of 3 seeds, and extrapolates worse than `AXIS=1`. Symmetric strengths make an energy-descending network. That can in principle still settle to the right sum, but I expect training to find it rarely.
+- R5. Where it works, the answer is resting: exact at S and S+20 agree on ≥ 99% of numbers.
+- R6. Learned positions: points stay spread out; no clear clustering at 16 points per slice (low confidence).
+
+## 2026-12-06 23:08 — Ribbon addition: nearly everything extrapolates 8 → 128 bits; the open cylinder is as good as the loop or better (12 runs)
+
+**Run.** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python ribbon.py` via `ribbon/run_all.sh` (4 at a time on 4 cloud cores, about 1 minute each). Results `ribbon/results/ribbon_L*_A*_s*.json`, logs `ribbon/results/logs/`.
+
+Exact sums (200 test numbers per length), per seed 1 / 2 / 3:
+
+| volume | 8 bits | 16 | 32 | 64 | 128 | 32 placed from slice 8 |
+|---|---|---|---|---|---|---|
+| open, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 |
+| loop, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / .98 / 1 | 1 / .985 / 1 | 1 / .92 / 1 | 1 / .995 / 1 |
+| open, distance only | 1 / 1 / 1 | 1 / 1 / 1 | .995 / 1 / .99 | 1 / 1 / .98 | .96 / 1 / .92 | .995 / 1 / .98 |
+| loop, distance only | 1 / 1 / 1 | .975 / .975 / .98 | .915 / .955 / .945 | .74 / .975 / .82 | .44 / .895 / .635 | .85 / .955 / .92 |
+
+The answers are resting: exact at S and at S+20 steps agree on ≥ 97% of numbers in all 12 runs (≥ 99% in 10).
+
+**Against the predictions:**
+- R1 (axis arm ≥ 95% at 128 bits in ≥ 2 of 3, loop and open): **held** (open 3 of 3; loop 2 of 3, the third at 92%).
+- R2 (loop no different from open): **held for the axis arm, failed the other way for distance only.** There the loop is worse (44–90% at 128 bits against 92–100% open). I have no checked explanation. A guess: the open cylinder's bottom end gives every slice the same "which way is down" cue during training, and the loop has to get it from the irregular shape of the slice alone.
+- R3 (open cylinder, number moved away from its end): **held**, within 2 points.
+- R4 (distance only trains to ≤ 90% at 8 bits): **wrong.** All 6 runs reach 100% at 8 bits, and the open ones extrapolate nearly as well as with the axis. Symmetric strengths are enough. The direction comes from the cloud itself: the 16 points of a slice are not placed mirror-symmetrically, so a point's neighbours one slice up differ from its neighbours one slice down.
+- R5 (resting): held.
+- R6 (clusters): not analysed yet.
+
+**Reading.** The repeated slices make this easy: every slice runs the same small rule, so a rule that adds 8 bits adds 128. This test cannot show what the loop is for. The owner also pointed out (22:58) that a carry is digital, not the kind of pattern the volumes are meant for. **Addition is dropped for this question; next is an analog task (`ribbon/wave.py`).**
+
+## 2026-12-06 23:12 — Ribbon, analog task (`ribbon/wave.py`): continue a smooth pattern over the unseen part; predictions
+
+- Owner (22:58): "A carry is a digital issue". New task, same volume and arms as `ribbon.py` (no links; strength from separation only; points move; loop vs open; distance only vs distance + axis).
+- Pattern along the axis: three waves, wavelength 8, 4 and 2 slices, random strengths and phases. The first 6 slices are shown (each point gets the value at its own place). Every point in the other slices must answer the value at its own place. Train 16 slices (10 hidden); test 32, 64 and 128 slices (26, 58, 122 hidden), settling 3 steps per hidden slice. Score: share kept (1 − squared error / variance), binned by distance above the shown part. A sum of three waves follows a local rule (each value is a fixed mix of the ones just behind it), so local dynamics could in principle carry it on without end.
+- On the loop, the far end of the hidden part touches the shown part again from below. That is what the loop offers here, and why the bins are counted going up.
+- **Seen before these predictions (smokes, not results):** loop, seed 1, 2,000 steps: share kept 0.10 (distance only) and 0.04 (with axis) at the training length. Next to nothing.
+- Owner's fallback if this does not go well (23:03, 23:04): two spirals of opposite handedness, connected, inside the same cylinder, shaped with moiré lessons (pitches slightly mismatched, so the crossings beat slowly).
+- **Run:** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python wave.py`, 4,000 steps, 12 runs.
+
+**Predictions:**
+- W1. Share kept at the training length (16 slices) ≤ 0.3 in ≥ 10 of 12 runs. The smokes barely moved, and one number per neuron has to carry both the phase and the strength of three waves across 10 slices.
+- W2. Where anything is kept, it is the coarse wave and the slices next to the shown part (1–4 slices: at least 0.1 above 5–10).
+- W3. The loop beats the open cylinder on the hidden slices just below the shown part (top of the hidden range), because there it hears the shown part from both sides. Not measurable if W1 holds.
+- W4. At 64 and 128 slices, share kept ≤ 0.05 beyond 26 slices in 12 of 12 runs.
+
+## 2026-12-06 23:27 — Ribbon analog task: the pattern is mostly not continued; nothing extrapolates (12 runs)
+
+**Run.** `LOOP=<0|1> AXIS=<0|1> SEED=<1|2|3> python wave.py` (`ribbon/run_wave.sh`), 4,000 steps, about 2.3 minutes each. Results `ribbon/results/wave_*.json`.
+
+Share of the hidden pattern kept (1 = perfect, 0 = as good as answering zero, below 0 = worse), seeds 1 / 2 / 3:
+
+| volume | 16 slices (trained) | 32 | 64 | 128 |
+|---|---|---|---|---|
+| open, distance only | .06 / .19 / .15 | −.12 / .03 / .04 | −.34 / −.10 / −.17 | −.33 / −.24 / −.28 |
+| loop, distance only | .11 / .23 / .19 | −.12 / .03 / −.02 | −.35 / −.10 / −.05 | −.35 / −.04 / −.06 |
+| open, distance + axis | .24 / .57 / .44 | .18 / −.17 / .32 | .01 / −.24 / .20 | −.27 / −.18 / .11 |
+| loop, distance + axis | .05 / .33 / .48 | −.01 / .11 / .31 | −.01 / −.06 / .16 | −.01 / −.08 / .13 |
+
+- At the training length, the slices next to the shown part are kept only a little better than those further up (1–4 slices: 0.11–0.60; 5–10: 0.01–0.55).
+- The "scale kept" numbers (fitted wave strengths, median over 200 patterns) say the fine wave is often the one kept (0.47–1.01 in 7 runs), not the coarse one. This measure ignores phase, so it is weak evidence.
+- No run is still moving at the end of settling (change over the last 20 steps ≤ 6% of the pattern's variance).
+
+**Against the predictions:** W1 (≤ 0.3 at 16 slices in ≥ 10 of 12) **failed narrowly**: 9 of 12; the axis arm reached 0.33–0.57 in 4 runs. W2 (coarse wave and near slices first) **failed**: near slices only slightly ahead, and the fine wave rather than the coarse is kept. W3 (loop beats open near the top of the hidden part) **not measurable**: too little is kept. W4 (≤ 0.05 beyond 26 slices at 64/128) **held** in 12 of 12 for distance only; the axis arm's seed 3 keeps 0.11–0.20 (open and loop alike).
+
+**Reading.** With one number per point, strengths from distance only and 3 settle steps per slice, the volume does not learn to carry three waves along. The axis term helps at the training length (0.24–0.57 against 0.06–0.23, 3 seeds each); the loop does not help over the open cylinder. I have not checked whether this is the geometry or the training (for example too few settle steps or too little time). A quick control for that would be the same task with a few numbers per point. So this is the owner's "doesn't go well" case: next, the two-spiral volume.
+
+## 2026-12-06 23:30 — Two spirals of opposite handedness (`ribbon/spiral.py`), moiré pitches; predictions
+
+- Owner (23:03): "If the current test doesn't go well, let's try two spirals in opposite handiness connected (still a cilinder as the volume base shape)"; (23:04) "We can use lessons from moire to shape the spirals".
+- **How it is built.** Neurons sit on two helices of radius 0.6 round the axis of the same cylinder, strand A right-handed, B left-handed, 8 points per strand per slice. They are connected only by nearness: where the strands pass close, their points hear each other. No links. Strength = the shared distance curve of `ribbon.py` (4 bands, learned). The positions are fixed (the spiral is the design); what is learned is the curve and, per strand (not per point), a bias, an input gain and an answer weight: 17 numbers. Each point hears about 40 others within reach.
+- **Pitches** (turns per slice): `same` A 1/4, B 1/4 (crossings every 2 slices, always at the same angles). `moire` A 1/4, B 5/16 (crossings every 1.78 slices; the angle of the crossing drifts round, beat period 16 slices = the training length). `moire8` A 1/4, B 3/8 (beat period 8). Loop lengths 16–128 hold whole turns of both strands.
+- Task and scoring as `wave.py`. Distance only (`AXIS=0`), since the spirals are meant to give the geometry its own sense of direction.
+- **Run:** `PITCH=<same|moire|moire8> LOOP=<0|1> AXIS=0 SEED=<1|2|3> python spiral.py`, 4,000 steps, 18 runs. Nothing seen before these predictions (only a check of neighbour counts).
+
+**Predictions:**
+- S1. The spirals do no better than the free cloud with distance only (share kept at 16 slices within 0.1 of 0.06–0.23) in ≥ 2 of 3 seeds for each pitch. The spirals have far fewer numbers to learn (17 against 121), and continuing the waves does not need a direction (the waves can be carried both ways), so the spirals' handedness does not solve what failed.
+- S2. The moiré pitches beat `same` by ≥ 0.05 share kept at 16 slices, mean of 3 seeds (low confidence): a drifting crossing gives points varied surroundings.
+- S3. Nothing extrapolates: ≤ 0.1 kept at 64 and 128 slices in 18 of 18.
+- S4. Loop no better than open (within 0.05, mean of 3 seeds) for each pitch.
+
+## 2026-12-06 23:48 — Two spirals: nothing is kept at any pitch (18 runs)
+
+**Run.** `PITCH=<same|moire|moire8> LOOP=<0|1> AXIS=0 SEED=<1|2|3> python spiral.py` (`ribbon/run_spiral.sh`), 4,000 steps, about 2 minutes each. Results `ribbon/results/spiral_*.json`.
+
+Share of the hidden pattern kept, seeds 1 / 2 / 3:
+
+| volume | 16 slices (trained) | 32 | 64 | 128 |
+|---|---|---|---|---|
+| same pitch, open | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 | 0 / 0 / 0 |
+| same pitch, loop | .04 / .04 / .04 | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 |
+| moiré (4 vs 3.2), open | .02 / .01 / .01 | .01 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| moiré (4 vs 3.2), loop | .03 / .03 / .02 | .02 / .02 / −.01 | .01 / .01 / −.05 | 0 / 0 / −.05 |
+| moiré8 (4 vs 2.67), open | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 | 0 / 0 / 0 |
+| moiré8 (4 vs 2.67), loop | .04 / .04 / .03 | .02 / .02 / .02 | .01 / .01 / .01 | 0 / 0 / 0 |
+
+- Every run settles on answering almost zero everywhere. The seeds agree to the second decimal, so this is one outcome, not noise.
+- Picture of the volumes: `ribbon/results/geometry.png` (`plot_geometry.py`): two learned free clouds and the two spiral shapes.
+
+**Against the predictions:** S1 (spirals no better than the free cloud, distance only) **held, more strongly than expected**: the spirals are worse (0.01–0.04 against 0.06–0.23). S2 (moiré beats same pitch by ≥ 0.05) **failed**: no difference. S3 (nothing extrapolates) **held**, 18 of 18. S4 (loop no better than open) **held** (loop 0.02 higher at 16 slices, everywhere).
+
+**Reading, for the whole ribbon line (42 runs, 3 seeds per volume):**
+- **Addition (digital):** a looping or open point cloud with strengths from distance only learns 8-bit addition and runs it on 128 bits, in nearly every run. The loop does not help; with distance only it is worse than the open cylinder. The repeated slices make this easy, so it says little.
+- **Continuing smooth waves (analog):** not learned well by any version. Free cloud: best 0.57 at the training length, nothing beyond. Spirals: nothing.
+- **Loop against open:** no case where the loop helps by more than 0.02.
+- **What I cannot separate yet:** whether the waves fail because of the volume idea or because of my choices: one number per point, settling to a resting state (a resting state of a network with symmetric strengths smooths, it does not easily oscillate), 4,000 steps. Two cheap checks would settle it. (a) The same cloud with a few numbers per point. (b) Read the answer while the activity is still travelling instead of at rest. Spirals with learned positions are a third option. None run; for the owner to choose.
+
+## 2026-12-06 23:40 — Owner: "Yes. Or a torus" → four numbers per point, and a bent torus (`ribbon/wave2.py`); predictions
+
+- Owner answered my question (is the wave failure the volume idea or my choice of one number per point?) with "Yes. Or a torus".
+- **`ribbon/wave2.py`.** Each point now holds D numbers. Still no links: what point j sends to point i is a sum over the 4 distance bands of band(d) × a D × D matrix shared by the whole volume, plus the axis term if `AXIS=1`. The strength between two points is still a function of their separation only, just a small matrix instead of one number. Checked: D = 1 gives exactly the strengths of `ribbon.py` (largest difference 6e-8). Per point: position, bias, input gains, answer weights. D = 4: 401 numbers (distance only) or 465 (with axis).
+- **Geometries:**
+  - `cyl_loop` and `cyl_open`, as before.
+  - `torus`: the slices bent round a ring whose centre line is T slices long (major radius T / 2π), with plain straight-line distance. Topologically, the looping cylinder already was a solid torus; this one is also bent. A 16-slice ring is strongly bent: the inner side is 1.55 from the ring's centre and the outer side 3.55, so inner points sit closer together. At 128 slices it is nearly straight, so testing on longer rings also changes the bend.
+- Task, training and scoring as `wave.py` (100 test patterns per length).
+- **Run:** D = 4 × {cyl_loop, cyl_open, torus} × AXIS {0, 1} × 3 seeds, plus torus with D = 1 × AXIS {0, 1} × 3 seeds: 24 runs. Nothing seen before these predictions (a 20-step run only checked that the code runs).
+- Owner, 23:37: "I wanted the spirals connected end to end". My reading: one closed path, up one spiral and back down the other. Next build, after these runs.
+
+**Predictions:**
+- P1. Four numbers per point keep more at the training length than one: mean share kept at 16 slices ≥ 0.2 higher than the same geometry with one number (cylinder: compared with the `wave.py` runs), for each of cyl_loop and cyl_open, with both distance only and with the axis term.
+- P2. It still does not extrapolate: at 64 and 128 slices, share kept ≤ 0.2 in ≥ 5 of 6 runs per geometry (D = 4).
+- P3. Torus vs looping cylinder (D = 4): at 16 slices within 0.1. At 128 slices the torus is worse, because the bend it trained on is gone (low confidence).
+- P4. Loop vs open: still no difference beyond 0.05 at any length (means of 3).
+
+## 2026-12-06 23:50 — Owner: "the torus could be for modular additions" → end-around-carry addition (`ribbon/modadd.py`); predictions
+
+- **Task.** Binary addition where the carry out of the top bit is fed back into the bottom bit (one's-complement addition, a + b modulo 2ⁿ − 1). One bit pair per slice, n bits on n slices, no padding. On a loop the top slice's neighbour is the bottom slice, so the wrap-round carry is one more local step. On the open cylinder it has to travel back down through all n slices. This is the first task here where the loop should matter. Checked: the targets equal (a + b) mod 255 on 500 random 8-bit pairs. When every bit pair is 0+1 or 1+0 there is no carry anywhere, and the target takes carry 0 (1 pair in 2ⁿ).
+- Volume `wave2.Vol` with one number per point (D = 1), geometries cyl_loop, cyl_open, torus, distance only or with the axis term. Train 8 bits (4,000 steps), test 8–128 bits, settle 3 steps per slice. Exact sums are split into pairs that need the wrap-round carry and pairs that don't (up to 32 bits).
+- Told the owner I would take this reading over "clock arithmetic" (numbers as positions round the ring), unless they say otherwise.
+- **Run:** 3 geometries × AXIS {0, 1} × 3 seeds = 18 runs, 2 at a time beside the wave2 runs.
+
+**Predictions:**
+- M1. Loop and torus learn 8 bits (≥ 95% exact) in ≥ 2 of 3 seeds for each arm, and keep ≥ 90% at 128 bits in ≥ 2 of 3 with the axis term (as in plain addition).
+- M2. The open cylinder does worse on sums that need the wrap: at 8 bits, exact on wrap pairs ≥ 20 points below the loop's (mean of 3 seeds), and at 32+ bits near 0 on wrap pairs. Sending the carry back down the whole cylinder is a long-range job, and its length changes with n.
+- M3. Torus vs looping cylinder: within 5 points at 8 bits. At 128 bits the torus is worse, since its bend changes with length (low confidence).
+
+## 2026-12-06 23:58 — Spirals joined end to end (`ribbon/spiral2.py`); predictions
+
+- Owner (23:37): "I wanted the spirals connected end to end". My reading (told to the owner, not yet confirmed): one closed path. Strand A climbs the cylinder turning right-handed, runs on into strand B at the top, and B comes back down turning left-handed to where A started. The loop is the path itself. Joins and contacts happen only by nearness: at the two ends and wherever the strands cross.
+- The pattern (wave.py's three waves) is laid along the path. The first 6 units of path (bottom of A) are shown; the rest is answered. Train on a path of 16 (cylinder height 8), test 32, 64, 128. Per strand: bias, input gains, answer weights. Four numbers per point, distance-only rule as `wave2.py`. Positions fixed by the shape.
+- **Geometry fixed before any run:** radius 1 (the cylinder's own), reach 0.6, bands scaled to the shorter reach. Each point hears about 4–5 others, and the strands touch only near crossings: 56–74 pairs of points meet that are more than 1 apart along the path. My first setting (radius 0.6, reach 1.6) had the strands touching all along their length, a ladder rather than a path, so it was changed.
+- `PITCH`: same (1/4 and 1/4 turns per unit height) or moire (1/4 and 3/8, so the crossing angle drifts; whole turns, so the ends meet). `ENDS`: closed (the path is a ring), or open (B stops 2 units above the bottom). In open/moire the path's end is 0.98 from A, out of reach. In open/same it still touches A at path position 1.9, a crossing near the start.
+- **Run:** 2 pitches × 2 ends × 3 seeds (D = 4, distance only) = 12 runs, queued after the modular-addition runs.
+
+**Predictions:**
+- E1. Closed beats open on the last 4 units of path (right below the shown part when closed): share kept there ≥ 0.2 higher, mean of 3 seeds, at path 16 for both pitches. That is the loop doing its job: the pattern arrives from both sides.
+- E2. Share kept over the whole hidden path at 16: ≤ 0.5 everywhere. The crossings mix in values from far along the path.
+- E3. No extrapolation: ≤ 0.1 kept beyond 26 units along the path at 64 and 128.
+- E4. Moiré vs same pitch: within 0.05 (mean of 3).
+
+## 2026-12-07 00:45 — Modular (end-around carry) addition: the loop is what makes it learnable; the bent torus learns it but does not extrapolate (18 runs)
+
+**Run.** `GEO=<cyl_loop|cyl_open|torus> D=1 AXIS=<0|1> SEED=<1|2|3> python modadd.py` (`ribbon/run_modadd.sh`), 4,000 steps, 3–10 minutes each (machine shared). Results `ribbon/results/modadd_*.json`.
+
+Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
+
+| volume | 8 bits (trained) | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| looping cylinder, distance + axis | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 |
+| looping cylinder, distance only | 1 / 1 / 1 | .98 / .98 / 1 | .96 / .94 / 1 | .83 / .98 / .99 | .76 / .93 / .98 |
+| bent torus, distance + axis | 1 / 1 / 1 | 1 / .86 / .31 | .46 / .05 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| bent torus, distance only | 1 / 1 / 1 | .97 / .05 / .44 | .89 / 0 / 0 | .82 / 0 / 0 | .58 / 0 / 0 |
+| open cylinder, distance + axis | .34 / .38 / .38 | .34 / .41 / .36 | .38 / .39 / .37 | .32 / .41 / .34 | .34 / .38 / .42 |
+| open cylinder, distance only | .44 / .37 / .42 | .41 / .40 / .42 | .43 / .45 / .43 | .41 / .44 / .34 | .52 / .46 / .41 |
+
+- Open cylinder: about 40% exact at every length, bits 87–99% right. The errors sit in a few bits, so it never learns the wrap at all; the length does not matter. It fails as often on pairs that need no wrap (31–55% exact at 8 bits) as on those that do (27–43%), because without the wrap it cannot tell which case it is in.
+- Loop and torus: 100% at 8 bits in 12 of 12, including the pairs that need the wrap.
+- Answers resting: exact at S and S+20 agree on ≥ 80% of pairs everywhere, ≥ 99% on the looping cylinder.
+
+**Against the predictions:**
+- M1 (loop and torus learn 8 bits in ≥ 2 of 3; ≥ 90% at 128 with the axis term): **held for the looping cylinder** (3 of 3 at 100%). **Failed for the torus**: it learns 8 bits but falls to 0 by 32–64 bits in 5 of 6 runs.
+- M2 (open cylinder worse on wrap pairs by ≥ 20 points at 8 bits): **held, more strongly**. The open cylinder does not learn the task at all (34–44% against 100%, 6 runs each side).
+- M3 (torus within 5 points of the loop at 8 bits, worse at 128): **held**. At 128 the torus is far worse: 0 in 5 of 6 runs against 76–100%.
+
+**Reading.** This is the first task in this line where the loop matters, and it matters completely: with the carry wrapping round, a volume with no ends learns it from 8 bits and runs it unchanged on 128; the same cloud with open ends never learns it (3 seeds each, both arms). The bent torus shows the other side: its rule is tied to the bend it trained on. A 16-slice ring is strongly curved, and lengthening the ring straightens it, which changes every distance and breaks the rule. A looping volume extrapolates when lengthening it leaves each point's surroundings unchanged.
+
+## 2026-12-07 01:10 — Owner: "This is excellent! You can publish the findings"; "I approve your pr"
+
+- Field-notes page: new chapter 11, "A volume with no ends" (`docs/index.html`, nav entry added; later chapters renumbered). It covers the modular-addition result (18 runs), plain addition being too easy, and in a "not working yet" box the wave and side-by-side spiral failures.
+- Figure `docs/media/ribbon_modadd.png` (`ribbon/plot_modadd.py`; also `ribbon/results/modadd.png`).
+- PR #6 merged on the owner's approval. The wave runs with 4 numbers per point and the end-to-end spiral runs are still going; they will come in a new PR.
