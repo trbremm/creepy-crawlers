@@ -7224,7 +7224,7 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - Candidate connections between two position-linked volumes (each changes who hears whom): end to end (queued), side by side along the surface (only outer neurons touch: where the owner's surface intuition would bite), overlay / interpenetration (point clouds in the same space), nesting (core in a sleeve), branching (Y join), and a trained adapter stretch with both volumes frozen (a learned stitch; ties to the owner's "better seam stitching", 11:00).
 - Which to try depends on the end-to-end hybrid result: same-layout joins clean and others not → the mismatch is shape, explore geometric connections; nothing joins → the mismatch is in the learned rules, try the adapter. Nothing run.
 
-## 2026-12-07 11:57 — Owner: "something akin to spin arithmetics will either be needed or emerge"
+## 2026-12-07 11:55 — Owner: "something akin to spin arithmetics will either be needed or emerge"
 
 - What has emerged already: seams obey a sign rule (once round a plain loop ×(+1), once round with a seam ×(−1); any arrangement multiplies out, kit 09:49): a Z2, spin-like arithmetic from training a one-bit carry across a twisted join.
 - What cannot emerge in the current volumes: links depend only on distances, and a full turn changes no distance, so 0° and 360° are the same to the volume (the gradual full twist was invisible, 04:29). Anything finer than ±1 (quarter turns, or a spinor-like "two full turns to come back") needs it built in.
