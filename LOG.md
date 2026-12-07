@@ -7024,3 +7024,13 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - S2a (two seams → carry turned over at both, ≥ 90% in ≥ 4 of 6): **held, 6 of 6 at 99–100%.** S2b (moved seam → turned over where it now is): **held, 6 of 6 at 99–100%.** Half turn and mirror alike; all four lengths alike.
 - The 0.99 at 8 bits is 2 sums of 200, the same 2 in every volume (not looked at; likely the sums with no consistent carry, where my target takes an arbitrary convention).
 - **Reading.** A seam is a part: wherever it is put in the loop, and however many times, the trained volume turns the carry over there, with no retraining. The volume did not tie its trick to "the bottom of the number"; it tied it to "where the join is twisted". So the operation list gains two entries that combine: *place a seam* (turn the carry over here) and *move a seam*. 6 volumes, 3 seeds per seam kind; one task.
+
+## 2026-12-07 09:34 — Using the kit: seam arrangements the volumes never saw, against one design rule; predictions
+
+- Owner asked which of "more parts" and "use the kit" is faster: using the kit (no training). Started.
+- **New file `ribbon/kit.py`** (no training). The 6 loops trained with one seam at the bottom join get: no seam, one seam at a random join, two side by side (joins 5 and 6), three and four at random joins, one at every second join; each also with the other kind of seam than they were trained with. 16 and 32 bits, 200 sums. Design rule: the carry is turned over at every seam and nowhere else; a sum counts as right if it equals the rule's sum for a carry that is consistent round the loop (some arrangements allow two consistent carries, some sums none; both are counted separately).
+- **Predictions:**
+  - U1. One, three and four seams: as designed ≥ 95% (of sums that have a consistent carry) in ≥ 5 of 6 volumes. Follows from 09:26.
+  - U2. No seam: the volume does the plain wrap (≥ 95%) in ≥ 5 of 6. A seam can be taken out.
+  - U3. Two seams side by side: worse (< 90% in ≥ 3 of 6). The joins are one slice apart and a neuron reaches two slices, so the two seams overlap in what each neuron sees. Same for a seam at every second join.
+  - U4. Swapping the seam kind: fails (< 50% as designed in ≥ 4 of 6). The volume learned what its own kind of seam looks like from a neuron's place; the other kind looks different.
