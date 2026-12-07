@@ -7238,6 +7238,51 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
   2. oscillating dynamics in settling time, with the carry held as a phase and a half-turn seam acting as a half-period delay (today every volume settles to rest; the axis term makes links up/down-asymmetric, which oscillation needs, but nothing has been trained to oscillate);
   3. links that keep the identity of the neuron they join (belt trick: a 360° turn leaves a trace only while the tethers are kept). Distance-only links forget identity, so they erase a full turn; identity-keeping links are a form of wiring. A trade-off between clean operations (proximity) and memory of turning (identity).
 
+## 2026-12-07 12:14 — Train along one direction, then turn it (owner: "maybe if one dimension is trained, and then rotated" → "do that"); predictions
+
+- **New file `ribbon/sheet.py`.** A flat sheet of cells, 8 points per cell at learned places (x, y in the cell, height in a slab of thickness 1), the same in every cell. No links: strength = distance bands × B + distance bands × G × (displacement · u) / distance, with u a direction in the sheet. One number per point. Task: plain addition (a + b mod 2ⁿ), one bit pair per cell, several numbers side by side on parallel lines. Trained with u = x (4 rows of 8 bits, 4,000 steps). Tests, no training, 8–64 bits: rows with u = x (as trained); **columns with u turned to y and the points left where they are (the test)**; columns with u = y and the points also turned (control; checked equal to the trained case to 5e-6, after a fix: a quarter turn also reverses the order of the parallel lines); columns with u still x (reference); and on a square sheet, rows with u = x while a second term u = y is on and a second set of numbers is fed in along the columns through the same input gains (crosstalk; with one number per point both answers cannot be read).
+- Owner, while this was being built: "I think that will end up only being useful for phenomena that are not linearly independent".
+- **Predictions:** R1. Trained case learns and extrapolates (≥ 95% exact at 64 bits) in ≥ 2 of 3 seeds. R2. Turning only u gives clearly less than the trained case (the layout leans towards x): columns at 16 bits ≤ 80% in ≥ 2 of 3; but above the wrong-direction reference. R3. A second direction term alone (no second numbers) costs little (≤ 10 points); feeding second numbers through the same neurons destroys the rows (≤ 20% exact).
+
+## 2026-12-07 12:25 — Turning a trained direction: turning the direction alone fails completely; turning the neurons with it works exactly; a second direction in the same neurons breaks the first (3 runs)
+
+**Run.** `SEED=<1|2|3> python sheet.py`, 4,000 steps, 11 minutes each. Results `ribbon/results/sheet_s<seed>.json`, logs beside them. Exact numbers (100 per length; per square sheet 60 × n rows), seeds 1 / 2 / 3, at 8 / 16 / 32 / 64 bits:
+
+| test | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| rows, direction x (as trained) | 1.00 ×4 | 1.00 ×4 | 1.00 ×4 |
+| columns, direction turned to y, neurons where they learned | .02 .00 .00 .00 | .01 .00 .00 .00 | .13 .01 .00 .00 |
+| columns, direction and neurons both turned (control) | 1.00 ×4 | 1.00 ×4 | 1.00 ×4 |
+| columns, direction left at x (wrong-direction reference) | .03 .00 .00 .00 | .03 .00 .00 .00 | .03 .00 .00 .00 |
+| square sheet, rows alone (8 / 16 / 32) | 1.00 ×3 | 1.00 ×3 | 1.00 ×3 |
+| square, rows + a second direction term (y), no second numbers | .75 .57 .27 | .71 .50 .25 | .21 .04 .00 |
+| square, rows + y term + second numbers along columns | .01 .00 .00 | .01 .00 .00 | .01 .00 .00 |
+
+- R1 (trained direction learns and extrapolates): held, 3 of 3 exact to 64 bits.
+- R2 (turning only the direction is clearly worse): held, more strongly than predicted: it is no better than leaving the direction pointing the wrong way (0–13%).
+- R3: second numbers through the same neurons destroy the rows (held, 0–1%); but the second direction term ALONE already costs 25–100 points (predicted ≤ 10): **failed.**
+- **Reading.**
+  - The direction is learned into the layout, not only into the direction term: the 8 points of a cell took places that make sense for carrying along x. The direction term cannot be re-pointed on its own.
+  - Turning the whole cell (neurons and direction together) works exactly with no training (a check by symmetry, not a finding in itself). So rotation is an operation on a volume only if the neurons turn too: train once, then lay turned copies wherever a computation must run another way.
+  - Two directions in the same neurons collide, even when the second one carries no numbers. This is the owner's point made concrete ("only useful for phenomena that are not linearly independent"): independent computations cannot share these neurons. Coupled ones were not tested.
+
+## 2026-12-07 12:39 — More kinds of seam: every mark learns "block" and "force" exactly; gap and shift compose perfectly; plain loops ignore seams (18 runs + 12 kit tests)
+
+**Run.** `MARK=<half|gap|shift> FUN=<zero|one> SEED=<1|2|3> python seamfun.py` (4,000 steps, about 45 minutes each, 7 at a time) and `KIT=plain python seamfun.py`. Results `ribbon/results/seamfun_*.json`, logs beside them.
+
+**Learning a seam meaning** (one mark at join 0; exact sums at 8 / 16 / 32 / 64 / 128 bits): all 18 runs 100% at 8, 16 and 32 bits. At 128 bits ≥ 0.98 in 15 of 18; gap/block seed 1 0.80, half-turn/force seed 3 0.92, shift/force seed 2 0.98.
+
+**Kit** (marks of the volume's own kind at 0–4 joins and two side by side; share as designed, 16 and 32 bits):
+- gap (block and force) and shift (block and force): ≥ 0.98 in every arrangement, 12 of 12 volumes.
+- half turn, seeds 2 and 3: ≥ 0.91 everywhere (4 volumes). Half turn, seed 1: 0.68–0.93 wherever two marks are NEXT TO EACH OTHER (joins 9 and 10, 13–14–15, 5 and 6), 1.00 where they are apart; for both meanings.
+- **Why (my reading):** a neuron's links cross two neighbouring half-turn joins as one full turn, which looks like no mark at all. That suits "turn over" (turning over twice IS doing nothing: the kit worked side by side at 09:49) but not "block" or "force" (blocking twice is still blocking). Two neighbouring gaps or shifts add up to a bigger gap or shift, which still reads as a mark. **The geometry's own way of combining has to match the meaning's way of combining.** Seeds 2 and 3 of the half turn apparently read the mark more locally.
+
+**Plain loops that never saw a seam** (rule "turn over"; 12 volume × mark cases, 16 bits): one seam is read as designed in 0 of 12 at ≥ 0.90 (best 0.56). 7 of 12 ignore it (still the plain loop: 0.93–1.00), 5 go part-way. So the meaning of a seam is learned, not given by the geometry (as at 04:29).
+
+**Against the predictions:** Q1 (plain loops follow "not" in ≤ 2 of 12): held, 0 of 12. Q2 (every mark learns block and force in ≥ 2 of 3): held, 18 of 18. Q3 (gap learns block best, ≥ 0.90 at 128 bits in 3 of 3): **failed**: gap/block seed 1 is the worst run (0.80); all marks learned both meanings about equally. Q4 (kit works for block/force): held for gap and shift (6 of 6 each), held for half turn in 2 of 3 seeds. Q5 (shift is the weakest mark): **failed**; it is among the best.
+
+**The parts so far** (each on 3 seeds): join kinds plain / half turn / mirror / gap / shift; meanings pass / turn over / block / force. Every mark tried could learn every meaning tried, and the meaning is set by training. Composition works when the mark and the meaning combine the same way.
+
 ## 2026-12-07 11:15 — Page: how seams work, in animated steps (owner: "can you explain to me with simple animations how we are building seams that work so far?" → "Yes, that is lovely!")
 
 - New `docs/volume/seams.html` (linked from `index.html` and `ribbon.html` in `docs/volume/`). 9 steps: points with no wires, strength from distance, addition one bit per slice, the plain loop (2ⁿ − 1), gradual twist, the seam, the seam turning the carry over (2ⁿ + 1), seams as placeable parts, memory. Plus a playground: toggle seams on any join of the 6 seamed loops (or the 3 plain wrap loops, axis term) and test 100 random sums against the rule "the carry is turned over at every seam".
