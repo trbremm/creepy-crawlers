@@ -6890,3 +6890,20 @@ Cells pointing the right way, % (gets there, %), seeds 1 / 2 / 3:
 - TA2. Both seamed loops learn it (≥ 95% exact at 8 bits) in ≥ 2 of 3 seeds each, and those keep ≥ 90% at 128 bits.
 - TA3. The open cylinder does not learn it (≤ 50%), as it did not learn the plain wrap.
 - If TA1 and TA2 hold: a plain loop does the arithmetic of 2ⁿ − 1 and a seamed loop that of 2ⁿ + 1, and the seam is an operation in the owner's sense (a geometric change that selects what the volume computes).
+
+## 2026-12-07 04:29 — Twist applied to trained loops: complete (6 volumes, no training)
+
+**Run.** `AXIS=<0|1> python twist.py` → `ribbon/results/twist_A<0|1>.json`, logs `ribbon/results/logs/twist_A<0|1>.log`. Share of 200 sums equal to the trained wrap-round addition (in brackets: equal to the inverted-carry arithmetic), at 8 / 16 / 32 / 64 / 128 bits:
+
+| volume | as trained | half turn at one seam | mirror at one seam | gradual half twist | gradual whole twist |
+|---|---|---|---|---|---|
+| distance only, seed 1 | 1.00 .98 .95 .81 .70 | .99 .98 .94 .81 .69 | 1.00 .98 .94 .81 .71 | .91 .99 .93 .81 .71 | .60 .76 .81 .80 .70 |
+| distance only, seed 2 | 1.00 .97 .98 .96 .91 | .10 .11 .10 .12 .12 (.52 .53 .59 .50 .49) | .34 .41 .39 .37 .33 (.31 .24 .28 .26 .28) | .17 .98 .97 .95 .92 | .04 .07 .96 .95 .91 |
+| distance only, seed 3 | 1.00 1.00 .99 .97 .96 | .89 .94 .91 .91 .91 | .91 .94 .91 .90 .90 | .99 1.00 .99 .98 .96 | .85 .98 .99 .97 .96 |
+| with axis, seed 1 | 1.00 ×5 | .98 1.00 1.00 .99 .98 | 1.00 1.00 1.00 .99 1.00 | 1.00 ×5 | .92 .97 1.00 1.00 1.00 |
+| with axis, seed 2 | 1.00 ×5 | .36 .33 .38 .26 .32 (.43 .50 .42 .54 .48) | .98 .98 .99 .99 .97 | .89 1.00 1.00 1.00 1.00 | .13 .80 1.00 1.00 1.00 |
+| with axis, seed 3 | 1.00 ×5 | .39 .46 .48 .44 .41 (.52 .46 .43 .46 .53) | .66 .65 .66 .68 .60 (.21 .17 .17 .17 .15) | .74 1.00 1.00 1.00 1.00 | .08 .42 1.00 1.00 1.00 |
+
+- T1 (gradual twists invisible on long loops, breaking short ones): held. From 32 bits up every volume is at its untwisted level under both gradual twists (6 of 6); at 8 bits the whole twist breaks 4 of 6 (4–60%) and the half twist 2 of 6.
+- T2 (seam operations break exactness without giving a clean other function; no candidate ≥ 80% in ≥ 4 of 6): held to the letter (no candidate reaches 80% in any volume where the trained function is lost). But the picture is not what I expected: in 3 of 6 volumes the seams change nothing at all (≥ 89% of the untwisted level), and in the other 3 a **half turn at one seam moves about half of the sums to the inverted-carry arithmetic** (42–59%), at every length alike. A mirror does less (15–31% inverted in 2 of 6).
+- **Reading.** A gradual twist cannot be felt by the volume. A twist at one place can: in half of the trained volumes it turns the wrap-round carry over for about half of the sums. Not a clean operation on a volume that was trained without it; whether a seam built in from the start selects the inverted arithmetic is the test now running (`twistadd.py`, 12 runs).
