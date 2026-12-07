@@ -1326,3 +1326,55 @@ No consistent side. The weakness follows height above the leaves, not being the 
 - (a) **Geometric hand build at 8 inputs:** place motif points and choose the 4 band weights so the point volume realizes those links. It shows whether distance-only links between points can carry the twist's sign and the bias point. If yes, start training from it, as the reviewer suggested for the sphere.
 - (b) **A direction term for the tree volume** (towards the root, like the ribbon's axis term): needed only for growth, which is now a bonus.
 - **Recommendation:** (a) first. It targets "exact at the trained size, every seed".
+
+## 2026-12-07 20:35 — Direction from the tree's own eigenvector (owner: option B, "using eigen decomposition to realign or rebalance it"): design and predictions (before running)
+
+**New `ribbon/tree/handtree_eig.py`.**
+- **The direction:** φ is the leading eigenvector of the tree's link matrix: parent–child and sibling links, unsigned, the same links the hand-built rule uses. "Up" is where φ increases.
+- **First check:** does φ rise from every child to its parent at depths 3–7?
+- **Then:** the hand-built tree (20:32), with the feedback link, which runs downhill in φ, scaled by (1 − g), for g in 0, .25, .5, .75, .9, 1.
+  - g = 0 is `exact` (symmetric); g = 1 is `directed`.
+  - Gain 1 and 2, settling 30× depth, 200 trees per depth, the same test trees.
+- **The other reading of the owner's idea** (rebalancing the strength of each eigen-mode) is not tested here. The wrong answers are resting states locked in by feedback, which need not line up with single modes.
+
+**Predictions:**
+- **E1.** φ rises from every child to its parent at every depth. Risk: with sibling links the root has fewer neighbours (2) than inner nodes (4), so φ may peak one level below the root.
+- **E2.** g ≥ .5 is enough for every node right ≥ .99 at all depths at gain 1. Feedback at half strength can no longer cancel a child's own gate field (strength 2 against at most 4 × .5).
+- **E3.** Every node right rises steadily with g (no dip).
+
+## 2026-12-07 20:36 — Direction from the shape's eigenvector: with the leaves clamped (drum mode), a mild one-way bias makes the hand tree exact at every size
+
+**Run.** `MODE=<perron|drum> python ribbon/tree/handtree_eig.py` → `ribbon/tree/results/handtree_eig.json` (perron) and `handtree_eig_drum.json`. About 1 minute each; the same 200 test trees per depth as 20:32.
+
+**Perron (the leading eigenvector of the link matrix):** E1 **FAILED**, the logged risk.
+- φ peaks below the root: depth 3, level values .259 .413 .323 .147; depth 7, .103 .187 .196 …
+- Without sibling links it is the same (root .161 < level 1 .214 at depth 7).
+- So near the top, "up" points away from the root. With downhill links scaled by ×.75 … ×0:
+  - depths 3–5: 1.00;
+  - depths 6–7: stuck at .835–.885, because the top links stay symmetric.
+
+**Drum mode (the first mode of the link Laplacian with the leaves, where the inputs enter, clamped at 0):**
+- φ rises from every child to its parent at every depth 3–7. Depth 7, by level: .371 .313 .234 .159 .096 .049 .018 0.
+- Every node right at depths 3–7:
+
+| Downhill links | Gain 1 | Gain 2 |
+|---|---|---|
+| ×1 (symmetric) | 1.00 .915 .73 .575 .315 | 1.00 .915 .725 .55 .28 |
+| ×.75 | 1.00 at every depth | 1.00 at every depth |
+| ×.5, ×.25, ×.1, ×0 | 1.00 at every depth | 1.00 at every depth |
+
+**Predictions:**
+- E1 (perron rises child → parent): **FAILED**. The drum mode does rise.
+- E2 (g ≥ .5 enough): **HELD** for the drum mode, and more strongly than predicted: g = .25 is enough.
+- E3 (rises steadily with g): **HELD** (a jump, then flat).
+
+**Reading.**
+- The owner's eigen idea works when the eigenvector also knows where the inputs enter. Clamping the leaves, like a drum held at its rim, gives a coordinate that peaks at the root and falls level by level. It comes from the links alone, with no labels.
+- A mild bias, with links running down that coordinate at three quarters of their strength, removes every locked-in wrong state up to 128 inputs.
+- The same recipe needs nothing tree-specific: any volume has a link matrix and a set of input points. Candidates are the sphere (inputs are the lit spots) and the tentacle (inputs at the skin).
+
+**Next, not started.** Bring it into the point volume:
+- compute φ from the volume's own distance links, with the leaf points clamped;
+- scale each link j → i by (1 − g) when φ_j > φ_i, with g = .25 as a fixed shape term (like the ribbon's axis term);
+- train the OR + twist tree with it (phase code on and off, 3 seeds).
+- Bar: exact at 8 inputs in every seed; size is a bonus.
