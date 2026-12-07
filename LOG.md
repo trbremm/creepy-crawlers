@@ -7092,6 +7092,69 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
   - Q4. Where learned, the kit works for `zero` and `one` too: ≥ 90% as designed for one to four marks in ≥ 2 of 3 seeds per combination. Side by side for `zero`/`one` is trivially easy (two cuts in a row are one cut) so it is not a strong test there.
   - Q5 (low confidence). `shift` is the weakest mark: a sideways move of 0.6 changes distances less than a half turn does.
 
+## 2026-12-07 08:58 UTC — Memory retested on the looping point cloud, with seams: test built, pilots, predictions (cloud thread)
+
+- Owner: "The memory topology retested maybe?" → "Yes" to two tests: (1) memory that circulates round a seamed loop like a delay line, tested at 8 × the trained wait; (2) one seam per scale, against the open puzzle that the coarse wave fades fastest. 3 seeds.
+- **Why it is a fresh test:** the earlier pattern-memory runs (`walk/patmem.py`, `patfew.py`, LOG 2026-12-06 22:16, 22:53, 23:15) used a flat lattice and an MLP rule per neuron. This one is the owner's point cloud (`ribbon/wave2.Vol`): no links, strength from separation only through 4 shared distance bands plus the signed axis term, points moved by training, 4 numbers per point.
+- **New file `ribbon/loopmem.py`.** 16 points × 16 slices closed into a loop (256 neurons). Pattern: three waves along the loop, wavelengths 8, 4, 2 slices (2, 4, 8 whole waves round the loop; the earlier runs used 8, 4, 2.3), random phases, equal strength. Store 3 steps (each point shown its own value), wait G steps with no input, recall signal for 4 steps, answer read per point on the last 2. Noise 0.05 on every number at every step, in training and test. 3,000 steps, batch 32.
+  - `MODE=hold`: answer the pattern where it was stored. `MODE=travel`: answer it moved along the loop by 0.5 slice per step since storing (at G = 320 it has gone round 10 times, through every seam 10 times).
+  - Seam sets (`SEAMS`), any join, any kind, composed through every join between two points (checked equal to `seam2.py`'s geometry for one, two and moved seams; strengths symmetric): `none`; `one` (half turn at join 0, as in the seam runs); `coarse` (half turns at joins 0, 8: spacing 8 = coarse wavelength); `ruler` (half turns at 0, 8; mirrors at 4, 12; quarter turns at 2, 6, 10, 14: one seam kind per scale, like the ticks on a ruler); `random` (the same 8 seams at 8 joins drawn once at random: joins 0, 1, 3, 4, 5, 6, 7, 15; as many marks, tuned to nothing).
+  - Scores at G = 0, 20, 80, 320: kept (1 − squared error / variance), per scale the least-squares weight on the true (moved) wave, and per scale the wave's size in the answer wherever it sits (`amp`: shows a wave that is kept but has slipped). Also hearing switched off after training.
+- **Pilots (1 seed each, not results; files `results/loopmem_*_pilot*.json`):**
+  - hold, plain loop, 500 steps: kept 0.93 / 0.90 / 0.87 at G = 20 / 80 / 320; hearing off: −0.09 (the memory lives between the points, not in each one).
+  - travel, one seam, trained waits 8–40 (as the earlier runs): **not learned** at 0.5 slice/step (answers stuck at 0) and at 0.125 and 1.0 (800 steps); at 0.25 only the fine wave travels. With trained waits 0–40 (`GMIN=0`) it is learned: 0.5 slice/step kept 0.85 / 0.83 / 0.81 at G = 20 / 80 / 320; 0.25 slice/step 0.97 at G = 20 but −0.42 at G = 320 (it slips).
+  - So the main runs use `GMIN=0` (waits 0–40) for every arm and 0.5 slice/step. 320 is still 8 × the longest trained wait.
+- **Run:** `ribbon/run_loopmem.sh` (24 runs: hold × none / one / coarse / ruler / random, travel × none / one / ruler, seeds 1–3), on the cloud container, 4 at a time.
+
+**Predictions (written before the main runs):**
+- M1. On this volume holding in place beats the earlier lattice: kept at G = 320 ≥ 0.75 in ≥ 2 of 3 (plain loop; earlier 0.45–0.66 over 5 hearings × 3 seeds). Informed by the pilot.
+- M2. One seam changes holding by less than 0.03 at every gap (2 of 3 seeds): holding needs no place.
+- M3. Travelling is learned (G = 20 kept ≥ 0.7) in ≥ 2 of 3 runs both with and without a seam, and it fades less from G = 20 to 320 than holding does (drop smaller in ≥ 2 of 3 seed pairs). Low confidence: one pilot.
+- M4. The seam does not help travel: the loop is already translation-symmetric, so a moving pattern needs no landmark.
+- M5. Coarse-fades-fastest: on the plain loop with holding, coarse loses more from G = 20 to 320 than fine in ≥ 2 of 3 (the pilot showed it weakly).
+- M6. Seams tuned to scale (`coarse`, `ruler`) do not fix it, and `ruler` and `random` give the same within 0.05 kept at G = 320: marks matter, their spacing does not. (The owner's hope is the opposite; I put my guess against it.)
+
+## 2026-12-07 10:10 UTC — Memory on the looping point cloud: holding barely fades at 8 × the wait; seams change nothing for holding; travelling round the loop works in 5 of 9 runs and is no better (24 runs + probe; cloud thread)
+
+**Run.** `ribbon/run_loopmem.sh` → `GMIN=0 MODE=<hold|travel> SEAMS=<…> SEED=<1|2|3> python loopmem.py`, 3,000 steps, about 7 minutes each, 4 at a time on the cloud container. Results `ribbon/results/loopmem_<mode>_<seams>_s<seed>.json`, logs in `ribbon/results/logs/`, weights `ribbon/runs/`. Pooled: `python summarize_loopmem.py` → `ribbon/results/loopmem_summary.md`. Probe (below): `python loopmem_probe.py` → `ribbon/results/loopmem_probe.json`. 200 test patterns per gap, noise 0.05.
+
+Share of the pattern kept at waits 20 / 80 / 320 (trained waits 0–40), seeds 1 / 2 / 3:
+
+| volume | wait 20 | wait 320 | coarse / middle / fine kept at 320 | hearing off, 320 |
+|---|---|---|---|---|
+| hold, plain loop | .97 .96 .96 | **.95 .96 .94** | .92–.96 / .92–.95 / .97–.98 | −.09 −.05 −.04 |
+| hold, one seam (half turn) | .96 .97 .96 | .95 .97 **.66** | seed 3: coarse 1.22 (grows), middle .82 | |
+| hold, two seams at spacing 8 (`coarse`) | .97 .96 .96 | .96 .96 **.65** | seed 3: middle .77 | |
+| hold, one seam kind per scale (`ruler`) | .95 .97 .95 | .94 .97 .95 | .95–.98 / .92–.95 / .89–.97 | |
+| hold, 8 seams at random joins | .95 .97 .95 | .95 .97 .93 | .94–.95 / .93–.97 / .91–.96 | |
+| travel 0.5 slice/step, plain loop | .66 **.00** .89 | .59 .00 .88 | seed 1: fine wave not carried (.04) | |
+| travel, one seam | .84 **.00** .89 | .81 .00 .80 | | |
+| travel, `ruler` seams | **.00 .00** .90 | .00 .00 .80 | | |
+
+The earlier baselines (lattice, MLP rule per neuron, LOG 2026-12-06 22:16 / 22:53): .96–.98 at wait 20, **.45–.66 at wait 320**, over 5 kinds of hearing × 3 seeds. Fewer neurons than points (23:15): coarse .96 → .50–.70.
+
+**Probe: is it general, or tuned to the three trained waves?** Same volumes, patterns never seen (kept at wait 20 → 320; hold arms, the 13 runs without the seed-3 failure):
+- the trained waves with random sizes: .80–.93 → .75–.92;
+- four other waves (1, 3, 5, 7 whole waves round the loop): .87–.96 → .80–.95;
+- a random smooth loop pattern (all 8 waves, random sizes): .81–.94 → .76–.93;
+- every point its own random value: **−.15 to .17 at wait 20, −.44 to .18 at 320: nothing kept.**
+- Travel arms that learned: trained waves .57–.89 at 320, but other waves −.50 to .72, a random smooth pattern −.39 to .69: travelling is tied to the trained waves.
+
+**Predictions:**
+- M1 (holding at wait 320 ≥ .75 in ≥ 2 of 3, plain loop): held, 3 of 3 (.94–.96).
+- M2 (one seam changes holding by < .03 at every gap in 2 of 3): held, 2 of 3. Seed 3 breaks at long waits (.66 against .94 without the seam); so does seed 3 with two half-turn seams (.65). Same starting weights, same seam at join 0; the `ruler` and random sets with seed 3 are fine. Not understood.
+- M3 (travel learned in ≥ 2 of 3 with and without seam; fades less than holding): first half held (2 of 3 each); second half **failed**: there is nothing to beat, holding already loses only .00–.02 from wait 20 to 320. Travel loses .00–.10.
+- M4 (the seam does not help travel): held (2 of 3 with and without; 1 of 3 with the `ruler` set).
+- M5 (coarse fades fastest when holding on the plain loop, ≥ 2 of 3): **failed.** Coarse loses .00 / .00 / .03 from wait 20 to 320, fine .00 / .00 / −.01. On the loop no scale fades.
+- M6 (tuned seams fix nothing; `ruler` = random within .05): held (mean .95 both). Nothing to fix.
+
+**Reading.**
+- **On the looping point cloud a stored pattern barely fades: .96 at the trained wait, .95 at 8 × the trained wait, 3 of 3 seeds.** On the earlier flat lattice it fell to about .6. The memory lives between the points: switch hearing off and nothing is left (−.04 to −.09).
+- **It is a memory of shape, not of detail.** Any smooth pattern round the loop is kept, including waves it never saw; a pattern where every point has its own random value is not kept at all. This is the "approximation" the owner was after in the fewer-neurons runs, here without fewer neurons. My guess at why (not tested): the loop looks the same from every slice, so each wave round it is its own mode of the volume's dynamics, and training can make the smooth ones last while noise in everything else dies away. The flat lattice with edges and waves in random directions has no such modes.
+- **The coarse-fades-fastest puzzle does not appear here,** so the seams had nothing to fix. Seams tuned to scale (`coarse`, `ruler`) and seams at random joins all hold like the plain loop; two of six half-turn-seamed runs (same seed) go unstable at long waits.
+- **Circulating memory works but buys nothing.** Moving the pattern at half a slice per step, through the seam 10 times by wait 320: learned in 5 of 9 runs (the other 4 stay at answering zero for the whole training, all or nothing). Where learned, .80–.89 at wait 320 in 4 of 5 (.59 in the fifth, which never carried the fine wave), a little below holding, and narrower: it carries only the trained waves. A seam neither helps nor is needed.
+- **Caveats.** Trained waits 0–40 here (the earlier runs used 8–40; with 8–40 travel is not learned at all, pilots). Holding with 8–40 was only piloted (1 seed, 500 steps: .87 at wait 320). Wavelengths 8, 4, 2 here against 8, 4, 2.3 earlier, and here they fit the loop exactly. One loop length (16 slices); patterns of fixed size in training. 3 seeds per arm.
+- **Next, if wanted:** (1) the same volume as an open cylinder or with a different loop length at test, to see whether the loop itself is what stops the fading; (2) memory as a part beside the counter (the coordinator's step 3), now that holding works; (3) the seed-3 seam instability.
 ## 2026-12-07 11:21 — Owner sees "complementary quadrants" in a seamed volume: a side-split of the input gains; real in seed 1 only, and there training moved the neurons to make it
 
 - Owner, looking at `ribbon.html` (inverted carry, half-turn seam, seed 1, coloured by gain for bit b): "Interesting complementary quadrants there". In the cross-section, neurons taking in bit b positively sit on one side, negatively on the other.
