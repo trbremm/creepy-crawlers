@@ -6907,3 +6907,22 @@ Cells pointing the right way, % (gets there, %), seeds 1 / 2 / 3:
 - T1 (gradual twists invisible on long loops, breaking short ones): held. From 32 bits up every volume is at its untwisted level under both gradual twists (6 of 6); at 8 bits the whole twist breaks 4 of 6 (4–60%) and the half twist 2 of 6.
 - T2 (seam operations break exactness without giving a clean other function; no candidate ≥ 80% in ≥ 4 of 6): held to the letter (no candidate reaches 80% in any volume where the trained function is lost). But the picture is not what I expected: in 3 of 6 volumes the seams change nothing at all (≥ 89% of the untwisted level), and in the other 3 a **half turn at one seam moves about half of the sums to the inverted-carry arithmetic** (42–59%), at every length alike. A mirror does less (15–31% inverted in 2 of 6).
 - **Reading.** A gradual twist cannot be felt by the volume. A twist at one place can: in half of the trained volumes it turns the wrap-round carry over for about half of the sums. Not a clean operation on a volume that was trained without it; whether a seam built in from the start selects the inverted arithmetic is the test now running (`twistadd.py`, 12 runs).
+
+## 2026-12-07 04:53 — A seam built into the loop selects the arithmetic: seamed loops learn the inverted carry exactly and carry it to 128 bits; the plain loop cannot (12 runs)
+
+**Run.** `SEAM=<none|seam_half|seam_mirror|open> SEED=<1|2|3> python twistadd.py` (task `inv`, axis term on, 4,000 steps at 8 bits, about 30 minutes each). Results `ribbon/results/twistadd_inv_<seam>_s<seed>.json`, logs beside them.
+
+Exact sums on the inverted end-around carry (200 test sums per length), at 8 / 16 / 32 / 64 / 128 bits:
+
+| geometry | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| plain loop | .01 .03 .01 .01 .00 | .04 .03 .02 .01 .00 | .07 .03 .01 .01 .00 |
+| loop with a half-turn seam | 1.00 ×5 | 1.00 ×5 | 1.00 ×5 |
+| loop with a mirror seam | 1.00 ×5 | 1.00 ×5 | 1.00 ×5 |
+| open cylinder | .40 .37 .40 .36 .39 | .34 .30 .36 .34 .37 | .32 .34 .30 .23 .24 |
+
+- The plain loop, trained on the inverted carry, ends up doing mostly the PLAIN wrap instead (89 / 59 / 52% of its 8-bit answers equal the 2ⁿ − 1 sum): it cannot turn the carry over anywhere, so it falls back on the arithmetic its shape allows. Bits right 76–77%.
+- Seamed loops: answers resting (same 20 steps later) in 100% of sums at 128 bits.
+- TA1 (plain loop ≤ 50% at 8 bits, 3 of 3): held (1–7%). TA2 (seamed loops ≥ 95% at 8 bits in ≥ 2 of 3 each, ≥ 90% at 128): held, 6 of 6 at 100% at every length. TA3 (open cylinder ≤ 50%): held (23–40%).
+- **Reading.** Together with the other clone's result (plain loop: wrap-round addition exact, 8 → 128 bits): **the geometry selects the arithmetic.** A loop with no special place does the arithmetic of 2ⁿ − 1 and cannot do that of 2ⁿ + 1; put one twisted join in it and it learns 2ⁿ + 1, exactly, and extrapolates 16-fold. The half turn and the mirror work equally well: what matters is that one place differs from all the others, and the volume learns to turn the carry over there. The twist is a design element.
+- **Too clean, so what it rests on:** 3 seeds per geometry, one task size in training, 200 sums per length, axis term on (distance-only not run). Not run: seamed loops on the plain wrap task (can a seam also be ignored?), and whether ANY marked place would do (for example one slice with a different spacing) or it has to be a twist. Without that last control I cannot say the twist as such matters, only that a geometric mark does.
