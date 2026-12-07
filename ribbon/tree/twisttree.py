@@ -20,7 +20,7 @@ REACH, BW, A_UPD, NOISE, LR, CEN = TV.REACH, TV.BW, TV.A_UPD, TV.NOISE, TV.LR, T
 PAT, PER = 8, 8                                   # training batch: 8 twist patterns x 8 inputs
 BAL = int(os.environ.get('BAL', '0'))             # 1: training trees built top-down so every node is off as often as on (LOG 18:33); tests stay random
 PHASE = float(os.environ.get('PHASE', '0'))       # > 0: phase standard (LOG 19:32), weight of the loss pulling every node's K activities to +P (on) / -P (off)
-NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '') + (f'_phase{PHASE:g}' if PHASE else '')
+NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '') + (f'_phase{PHASE:g}' if PHASE else '') + ('' if K == 8 else f'_K{K}')
 
 
 def frames(depth, flip):

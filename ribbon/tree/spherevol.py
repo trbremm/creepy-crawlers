@@ -20,8 +20,9 @@ torch.set_num_threads(1); torch.set_default_dtype(torch.float64)
 E = lambda k, d: type(d)(os.environ.get(k, d))
 GEO, SEED, C, STEPS, GATE, FLASH = E('GEO', 'sphere'), E('SEED', 1), E('C', 6), E('STEPS', 1500), E('GATE', 1), E('FLASH', 600); BUMP = E('BUMP', 1)
 SPACING, REACH, BW, A_UPD, NOISE, BATCH, LR, HIT = 0.5, 1.6, 0.3, 0.5, 0.03, 16, 0.003, 0.6
-CEN = torch.tensor([0.0, 0.4, 0.8, 1.2]); NAME = f'sphere_{GEO}_s{SEED}' + ('' if C == 6 else f'_C{C}')
-TRAIN_R, TEST_R = (2.0, 2.5), (2.0, 3.0, 4.0, 6.0)
+CEN = torch.tensor([0.0, 0.4, 0.8, 1.2]); TASK = os.environ.get('TASK', 'anti'); NAME = f'sphere_{GEO}_s{SEED}' + ('' if C == 6 else f'_C{C}') + ('' if TASK == 'anti' else f'_{TASK}')
+TRAIN_R, TEST_R = (2.0, 2.5), ((2.0, 3.0, 4.0, 6.0) if TASK == 'anti' else (2.0, 2.5, 3.0))   # meet: the owner (19:23) no longer minds large sizes; test at the trained radii (+3 for information)
+BAND = 0.35   # meet: a point is on the meeting circle when its distances to the two spots differ by less than this
 
 
 def settle(R): return int(round(8 * R + 10))          # steps given to a sphere of radius R (a wave must travel pi*R)
@@ -39,7 +40,7 @@ class Shape:
             rd = 2 * R; k = np.arange(n) + 0.5; rr = rd * np.sqrt(k / n); th = math.pi * (1 + 5 ** 0.5) * k  # disc of the same area
             X = np.stack([rr * np.cos(th), rr * np.sin(th)], 1); D = np.linalg.norm(X[:, None] - X[None], axis=-1)
             M = np.linalg.norm(-X[:, None] - X[None], axis=-1); self.opp = np.argmin(M, 1); T = M                  # mirrored through the centre
-        self.n = n; self.T = torch.tensor(T)                                                                     # T[i, j] = distance of j from i's target
+        self.n = n; self.T = torch.tensor(T); self.D = torch.tensor(D)                                                                     # T[i, j] = distance of j from i's target
         I, J = np.nonzero((D < REACH) & ~np.eye(n, dtype=bool)); self.I, self.J = torch.tensor(I), torch.tensor(J); d = torch.tensor(D[I, J]); self.d = d
         win = torch.clamp(1 - (d / REACH) ** 2, min=0) ** 2; w = win[:, None] * torch.exp(-((d[:, None] - CEN) / BW) ** 2)   # (pairs, 4)
         k = torch.exp(-d ** 2 / 0.5); self.K = torch.sparse_coo_tensor(torch.stack([self.I, self.J]), k, (n, n)).coalesce(); self.deg = torch.zeros(n).index_add_(0, self.I, k)
@@ -54,7 +55,7 @@ class Vol(torch.nn.Module):
         self.G = r(C, C, sc=0.3 / math.sqrt(C)); self.bg = torch.nn.Parameter(torch.full((C,), 1.0)); self.ro = r(C, sc=0.5); self.c = torch.nn.Parameter(torch.tensor([-2.0]))
 
     def run(self, sh, src, steps, noise=0.0):
-        Bn = len(src); h = torch.zeros(Bn, sh.n, C); x = bump(sh, src) if BUMP else torch.zeros(Bn, sh.n).index_put_((torch.arange(Bn), src), torch.tensor(1.0)); outs = {}
+        Bn = len(src); h = torch.zeros(Bn, sh.n, C); x = bump(sh, src) if BUMP or src.dim() == 2 else torch.zeros(Bn, sh.n).index_put_((torch.arange(Bn), src), torch.tensor(1.0)); outs = {}
         for st in range(1, max(steps) + 1):
             hf = h.permute(1, 0, 2).reshape(sh.n, Bn * C)
             msg = sum((Wb @ hf).reshape(sh.n, Bn, C).permute(1, 0, 2) @ self.M[b].T for b, Wb in enumerate(sh.W))
@@ -69,14 +70,27 @@ class Vol(torch.nn.Module):
         return [outs[s] for s in steps]
 
 
+def draw(sh, B, rng):
+    """anti: one spot per example, (B,). meet: two spots at least 2 apart, (B, 2)"""
+    if TASK == 'anti': return torch.tensor(rng.integers(0, sh.n, B))
+    out = []
+    while len(out) < B:
+        a, b = rng.integers(0, sh.n, 2)
+        if sh.D[a, b] >= 2.0: out.append((a, b))
+    return torch.tensor(out)
+
+
 def bump(sh, src):
+    if src.dim() == 2: return torch.clamp(bump(sh, src[:, 0]) + bump(sh, src[:, 1]), max=1.0)
     """the input: a smooth spot of width ~1 round the source (a one-point kick is mostly short waves, which a grid slows down and keeps near the source)"""
     u = torch.zeros(sh.n, len(src)); u[src, torch.arange(len(src))] = 1.0
     for _ in range(4): u = (torch.sparse.mm(sh.K, u) + u) / (sh.deg[:, None] + 1)
     return (u / u.max(0).values).T
 
 
-def target(sh, src): return (sh.T[src] < HIT).double()   # (B, n): 1 near the point opposite the source
+def target(sh, src):
+    if src.dim() == 2: return ((sh.D[src[:, 0]] - sh.D[src[:, 1]]).abs() < BAND).double()   # (B, n): 1 on the circle (line, on the disc) halfway between the two spots
+    return (sh.T[src] < HIT).double()   # (B, n): 1 near the point opposite the source
 
 
 def loss_fn(l, y): return 0.5 * (torch.nn.functional.binary_cross_entropy_with_logits(l, y, reduction='none') * y).sum() / y.sum() + \
@@ -85,6 +99,13 @@ def loss_fn(l, y): return 0.5 * (torch.nn.functional.binary_cross_entropy_with_l
 
 @torch.no_grad()
 def score(sh, src, l):
+    if src.dim() == 2:    # meet: recall = share of the circle that is on; precision = share of the on points that lie on the circle; ok = both >= 0.8
+        y = target(sh, src) > 0; on = l > 0; tp = (on & y).sum(1).double(); rec = tp / y.sum(1).clamp(min=1); pre = tp / on.sum(1).clamp(min=1)
+        return rec >= 0.8, pre >= 0.8, (rec >= 0.8) & (pre >= 0.8)
+    return score_anti(sh, src, l)
+
+
+def score_anti(sh, src, l):
     """hit: the strongest point is within HIT of the target; clean: nothing beyond 2*HIT of the target is on; ok: both"""
     T = sh.T[src]; best = l.argmax(1); hit = T[torch.arange(len(src)), best] < HIT; clean = ~((l > 0) & (T >= 2 * HIT)).any(1); on = ((l > 0) & (T < HIT)).any(1)
     return hit, clean & on, hit & clean & on
@@ -94,7 +115,7 @@ def score(sh, src, l):
 def evaluate(net, rng, B=60):
     res = {}
     for R in TEST_R:
-        sh = Shape(R); src = torch.tensor(rng.integers(0, sh.n, B)); S = settle(R); l1, l2, l3 = net.run(sh, src, [S, S + 12, 2 * S])
+        sh = Shape(R); src = draw(sh, B, rng); S = settle(R); l1, l2, l3 = net.run(sh, src, [S, S + 12, 2 * S])
         out = {}
         for nm, l in (('S', l1), ('S+12', l2)):
             h, c, ok = score(sh, src, l); out[nm] = dict(hit=float(h.double().mean()), clean_on=float(c.double().mean()), ok=float(ok.double().mean()))
@@ -108,7 +129,7 @@ if __name__ == '__main__':
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 100); net = Vol(SEED); opt = torch.optim.Adam(net.parameters(), lr=LR)
     shapes = [Shape(R) for R in TRAIN_R]; hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
-        sh = shapes[step % 2]; src = torch.tensor(rng.integers(0, sh.n, BATCH)); S = settle(sh.R) + int(rng.integers(-4, 5)); y = target(sh, src)
+        sh = shapes[step % 2]; src = draw(sh, BATCH, rng); S = settle(sh.R) + int(rng.integers(-4, 5)); y = target(sh, src)
         l1, l2 = net.run(sh, src, [S, S + 12], noise=NOISE); loss = loss_fn(net.peak, y) if step <= FLASH else (loss_fn(net.peak, y) + loss_fn(l1, y) + loss_fn(l2, y)) / 3
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if step % 250 == 0 or step == 1:

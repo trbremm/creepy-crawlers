@@ -422,7 +422,7 @@ h  = h + sigmoid(leak) * (np.tanh(W @ x + b + r) - h)</code></pre>
 (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, st[1]), half(theta, x[RIGHT], pos, st[0])
 if wire == 'cross': dl, dr = dr, dl
 turn = np.clip(dr - dl, -1, 1)</code></pre>
-<p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code>; the walking work is in <code>walk/</code>.</p>
+<p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code> (today; earlier days in <code>log/</code>); the walking work is in <code>walk/</code>.</p>
 </section>
 
 <footer>

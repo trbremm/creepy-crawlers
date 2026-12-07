@@ -2546,3 +2546,24 @@ Next candidates: start the volume from the hand-built wave and train only the re
 3. **Parts from different shapes joined through the port**, e.g. a sphere direction part feeding a tree logic part: the first board of matched shapes.
 
 **Proposed next (not started):** sphere meeting point at a fixed radius, 3 seeds, predictions first.
+
+## 2026-12-07 20:55 — Sphere meeting point: the circle is found in every seed, but drawn twice too thick
+
+Owner (19:34): "Try the sphere suggestion now". Files: `ribbon/tree/` spherevol.py (TASK=meet), meet_detail.py, PREDICTIONS.md (M1–M3 written first), results/sphere_*_meet*.json, runs/sphere_*_meet.pt, logs/m_*.txt.
+
+Task: two smooth spots lit together (at least 2 apart); only the points equally far from both must end up on (|d_a − d_b| < 0.35: a circle on the sphere, a line on the disc). Same volume and recipe as the opposite-point task; train radii 2 and 2.5; 3 seeds per shape. Fixed size, per the owner's 19:23 direction.
+
+Radius 2, held answer at S steps (60 examples each):
+
+| | recall (share of circle on) | precision (share of on points on the circle) | precision, 2× tolerance | ok, 2× tolerance |
+|---|---|---|---|---|
+| sphere s1 / s2 / s3 | .99 / .95 / .99 | .61 / .50 / .53 | .98 / .67 / .93 | 1.00 / .08 / .98 |
+| flat s1 / s2 / s3 | .90 / .80 / .34 | .44 / .26 / .16 | .80 / .49 / .31 | .52 / 0 / 0 |
+
+- M1 (sphere ok ≥ .8 with strict precision) FAILED: 0 in 3 of 3. The sphere lights the whole circle in every seed but draws it about twice as thick as asked.
+- With 2× tolerance (chosen after seeing results; the opposite-point task's "clean" also used 2×): sphere near exact in 2 of 3, flat in none. M2 (flat worse by ≥ .2) holds on that score in 2 of 3; flat precision is lower in 3 of 3.
+- Radius 2.5 (also trained), 2× tolerance: 1.00 → .90, .08 → 0, .98 → .33.
+
+Plainly: one sphere, same recipe, does a second operation: "halfway between two directions". It finds the right circle every time; the line is blurred, and one seed in three is sloppy. The flat disc finds its line less well and lights more wrong points.
+
+Possible fixes, not started: a thinner target with a stronger penalty off the circle; or the hand-built wave as the starting volume.

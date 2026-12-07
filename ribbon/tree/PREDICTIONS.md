@@ -32,3 +32,17 @@ S1 HELD: sphere held answer at radius 2 = 0.98 / 1.00 / 1.00 at S steps (0.97 / 
 S2 HELD with one blemish: flat disc ok <= 0.12 everywhere except seed 1 at radius 2, S+12 steps: 0.27.
 S3 HELD, more strongly than guessed: radius 3 fails (0 / 0 / 0 at S; seed 2 recovers to 0.93-1.00 with 2-4x the steps), radius 4 and 6 fail in all 3 (seed 1 at radius 4 points at the
    right spot, hit 0.97, but other spots are on too). The hand-built wave gets better with size, the trained volume does not: it learned its trained sphere, not the wave.
+
+# Sphere, meeting point (19:45, before running). TASK=meet: two smooth spots at once (at least 2 apart); only the points equally far from both
+# (|d_a - d_b| < 0.35: a circle on the sphere, a line on the disc) must end up on. Scored per example: recall and precision of the on points, ok = both >= 0.8.
+# Train radii 2 and 2.5, test 2, 2.5 (and 3 for information). 3 seeds per shape. Same volume and recipe as TASK=anti.
+M1. Sphere learns it: ok >= 0.8 at radius 2 in >= 2 of 3 (held answer, S steps).
+M2. The flat disc learns it too (two colliding waves meet halfway in flat space as well), but worse: >= 0.2 below the sphere at radius 2 in >= 2 of 3,
+    because waves bouncing off the disc's edge meet in false places.
+M3. Radius 2.5 (also trained) within 0.1 of radius 2 for the sphere.
+Result (20:55), 3 seeds each, radius 2, held answer at S steps:
+M1 FAILED as written: ok (recall and precision >= 0.8) = 0.00 / 0.00 / 0.00. The sphere finds the whole halfway circle (recall .95-.99) but draws it about twice as thick (precision .50-.61).
+   With 2x tolerance on precision (chosen AFTER seeing the results, as the opposite-point task's 'clean' used 2x): sphere 1.00 / 0.08 / 0.98.
+M2: strict ok is 0 for both shapes, so not decidable as written. On the 2x-tolerance score: sphere above flat by >= 0.2 in 2 of 3 (1.00 vs .52, .98 vs 0; seed 2 .08 vs 0).
+   Flat precision is lower in 3 of 3 (.16-.44 vs .50-.61); flat seed 3 misses most of the line (recall .34).
+M3 (2x tolerance): radius 2.5 within 0.1 of radius 2 in 2 of 3 (1.00/.90, .08/.00; seed 3 .98/.33).
