@@ -39,13 +39,14 @@ H, R, ZV, REACH, BW, NOISE = 16, 2, 1.2, 1.8, 0.3, 0.05
 ALPHA = float(os.environ.get('ALPHA', '1')); LISTEN = int(os.environ.get('LISTEN', '1')); PERPT = int(os.environ.get('PERPT', '1')); LOSS = os.environ.get('LOSS', 'bce')
 NB = int(os.environ.get('NB', '4')); CB = torch.linspace(0, 1.35 * (NB - 1) / 3 if NB == 4 else 1.6, NB); BW = 0.3 if NB == 4 else 1.6 / (NB - 1)
 K = int(os.environ.get('K', '16')); STEPS = int(os.environ.get('STEPS', '2500')); GSTEPS = int(os.environ.get('GSTEPS', '600'))
-TS = tuple(int(x) for x in os.environ.get('TS', '5,8').split(',')); TM = tuple(int(x) for x in os.environ.get('TM', '12,16').split(','))                       # settle counts scored: a school; a merged pair
+TS = tuple(int(x) for x in os.environ.get('TS', '8,16').split(',')); TM = tuple(int(x) for x in os.environ.get('TM', '24,32').split(','))                       # settle counts scored: a school; a merged pair
 g_ = torch.arange(-R, R + 1).float(); OFF = torch.stack([g_[None].expand(2 * R + 1, -1), g_[:, None].expand(-1, 2 * R + 1), torch.zeros(2 * R + 1, 2 * R + 1)], -1)
-RING = [(0.0, 0.0)] + [(0.3 * math.cos(2 * math.pi * k / 8), 0.3 * math.sin(2 * math.pi * k / 8)) for k in range(8)]
+RING = [(0.0, 0.0)] + [(0.4 * math.cos(2 * math.pi * k / 8), 0.4 * math.sin(2 * math.pi * k / 8)) for k in range(8)]
 LAYOUT = {'life': ([(0.0, 0.0)], [(0.0, 0.0)]), 'count': ([(0.0, 0.0)], RING), 'fromcount': (RING, [(0.0, 0.0)])}   # (inputs, ports)
 CURVE0 = torch.randn(NB, generator=torch.Generator().manual_seed(12345)) * 0.5      # same starting curve for every school
 tt = lambda a: torch.tensor(a, dtype=torch.float32)
 OUT = 'results/compose_runs.jsonl'
+REST_S, REST_M = 32, 48            # extra settle counts reported (not trained): does it rest?
 
 
 def bands(d): return torch.exp(-((d[..., None] - CB) / BW) ** 2) * (d[..., None] < REACH)[..., :1].float()
@@ -140,6 +141,7 @@ def loss_of(outs, Y):
 
 
 def fit(params, fn, task, steps, seed, lr=float(os.environ.get('LR', '3e-3'))):
+    params = list(params)
     opt = torch.optim.Adam(params, lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); rng = np.random.default_rng(seed)
     for it in range(steps):
         X, Y = batch(task, rng); l = loss_of(fn(X, True), Y); opt.zero_grad(); l.backward(); torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); sch.step()
@@ -162,7 +164,7 @@ def merged(A, B, extra=None, oneway=False):
 
 def merged_fn(A, B, extra_fn=None, oneway=False):
     def fn(X, train):
-        ps, link = merged(A, B, extra_fn() if extra_fn else None, oneway); o = settle(ps, X, TM, NOISE if train else 0.0, link)
+        ps, link = merged(A, B, extra_fn() if extra_fn else None, oneway); o = settle(ps, X, TM if train else TM + (REST_M,), NOISE if train else 0.0, link)
         nb = len(B.s) + B.npt; na = len(A.s) + A.npt + A.nin; return {t: x[:, na + len(B.s): na + nb] for t, x in o.items()}
     return fn
 
@@ -189,38 +191,38 @@ def main():
     cmd = sys.argv[1]; t0 = time.time()
     if cmd == 'curve':
         torch.manual_seed(0); m = School('life', 'own', 0); fit(m.parameters(), lambda X, tr: m(X, TS, NOISE if tr else 0), 'life', STEPS, 0)
-        torch.save(m.curve.detach().clone(), 'runs/cmp_curve.pt'); emit(dict(cmd='curve', curve=m.curve.tolist(), life=evaluate(lambda X, tr: m(X, TS), 'life', TS), sec=round(time.time() - t0)))
+        torch.save(m.curve.detach().clone(), 'runs/cmp_curve.pt'); emit(dict(cmd='curve', curve=m.curve.tolist(), life=evaluate(lambda X, tr: m(X, TS + (REST_S,)), 'life', TS + (REST_S,)), sec=round(time.time() - t0)))
         return
     if cmd == 'school':
         kind, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed); m = School(kind, mode, seed)
         fit([p for p in m.parameters() if p.requires_grad], lambda X, tr: m(X, TS, NOISE if tr else 0), kind, STEPS, seed)
         torch.save(m.state_dict(), f'runs/cmp_{kind}_{mode}_{seed}.pt'); z = m.free_pos()[:, 2].detach()
-        emit(dict(cmd='school', kind=kind, mode=mode, seed=seed, steps=STEPS, score=evaluate(lambda X, tr: m(X, TS), kind, TS), curve=m.curve.tolist(),
+        emit(dict(cmd='school', kind=kind, mode=mode, seed=seed, steps=STEPS, score=evaluate(lambda X, tr: m(X, TS + (REST_S,)), kind, TS + (REST_S,)), curve=m.curve.tolist(),
                   z_sorted=sorted(round(v, 2) for v in z.tolist()), sec=round(time.time() - t0)))
         return
     task, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed)
     if cmd == 'scratch':
         target = 'T1' if task == 'T1' else 'T2'; m = School('life', mode, 100 + seed, k=2 * K, zhi=2 * ZV); st = int(os.environ.get('SSTEPS', str(2 * STEPS)))
         fit([p for p in m.parameters() if p.requires_grad], lambda X, tr: m(X, TM, NOISE if tr else 0), target, st, 100 + seed)
-        emit(dict(cmd='scratch', task=task, mode=mode, seed=seed, steps=st, score=evaluate(lambda X, tr: m(X, TM), target, TM), sec=round(time.time() - t0))); return
+        emit(dict(cmd='scratch', task=task, mode=mode, seed=seed, steps=st, score=evaluate(lambda X, tr: m(X, TM + (REST_M,)), target, TM + (REST_M,)), sec=round(time.time() - t0))); return
     # compose
     if task == 'T1': A, B = load_school('life', mode, seed), load_school('life', mode, seed % 3 + 1)
     else: A, B = load_school('count', mode, seed), load_school('fromcount', mode, seed)
     r = dict(cmd='compose', task=task, mode=mode, seed=seed)
-    r['parentA'] = evaluate(lambda X, tr: A(X, TS), A.kind, TS); r['parentB'] = evaluate(lambda X, tr: B(X, TS), B.kind, TS)
+    TR = TS + (REST_S,); r['parentA'] = evaluate(lambda X, tr: A(X, TR), A.kind, TR); r['parentB'] = evaluate(lambda X, tr: B(X, TR), B.kind, TR)
     r['handoff'] = evaluate(handoff_fn(A, B), task, TM)
-    r['merge'] = evaluate(merged_fn(A, B), task, TM)                    # experiment 1: zero-shot, no glue
-    r['merge_oneway'] = evaluate(merged_fn(A, B, oneway=True), task, TM)
+    TMR = TM + (REST_M,); r['merge'] = evaluate(merged_fn(A, B), task, TMR)                    # experiment 1: zero-shot, no glue
+    r['merge_oneway'] = evaluate(merged_fn(A, B, oneway=True), task, TMR)
     # experiment 2: membrane of M new points per cell; only their positions are trained
     M = int(os.environ.get('M', '4')); gm = torch.Generator().manual_seed(seed)
     mxy = nn.Parameter(torch.rand(M, 2, generator=gm) - 0.5); mz = nn.Parameter(torch.randn(M, generator=gm) * 0.5)
     msp = torch.tensor([1.0, -1.0] * (M // 2)); C = A.curve
     mem = lambda: dict(P=torch.cat([mxy, (A.zhi + 0.6 * torch.tanh(mz))[:, None]], 1), s=msp, b=torch.zeros(M), C=C[None].expand(M, -1), clamp=torch.zeros(M, dtype=torch.bool))
-    mf = merged_fn(A, B, mem); r['membrane_start'] = evaluate(mf, task, TM); fit([mxy, mz], mf, task, GSTEPS, 500 + seed); r['membrane'] = evaluate(mf, task, TM)
+    mf = merged_fn(A, B, mem); r['membrane_start'] = evaluate(mf, task, TMR); fit([mxy, mz], mf, task, GSTEPS, 500 + seed, lr=1e-2); r['membrane'] = evaluate(mf, task, TMR)
     r['membrane_pos'] = np.round(mem()['P'].detach().numpy(), 3).tolist(); r['membrane_numbers'] = 3 * M
     # baseline: glue layer from A's whole column (free points + ports) to B's inputs, A and B frozen, no geometric contact
     nA = len(A.s) + A.npt; gw = nn.Parameter(torch.randn(B.nin, nA, 1, 1, generator=gm) * 0.1); gb = nn.Parameter(torch.zeros(B.nin))
-    gf = handoff_fn(A, B, (gw, gb)); fit([gw, gb], gf, task, GSTEPS, 600 + seed); r['glue'] = evaluate(gf, task, TM); r['glue_numbers'] = gw.numel() + gb.numel()
+    gf = handoff_fn(A, B, (gw, gb)); fit([gw, gb], gf, task, GSTEPS, 600 + seed, lr=3e-2); r['glue'] = evaluate(gf, task, TM); r['glue_numbers'] = gw.numel() + gb.numel()
     r['sec'] = round(time.time() - t0); emit(r)
 
 

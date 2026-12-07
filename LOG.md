@@ -7032,3 +7032,15 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - C6. Membrane (12 numbers, positions only) recovers at least half of the gap between merge and hand-off in ≥ 2 of 3 seeds per task. Low confidence.
 - C7. Glue reaches hand-off level or better (≤ 2% wrong) in ≥ 2 of 3.
 - C8. Scratch (5,000 steps): T2 (one Life step) ≤ 1% in ≥ 2 of 3; T1 (two steps) harder, worse than hand-off in ≥ 2 of 3.
+
+## 2026-12-07 11:55 — Composition, first round: the trained volumes do not rest, so nothing can be stacked; rerun with resting enforced
+
+**Run (round 1, settings of 09:50 with settles scored at 5 and 8, merges at 12 and 16):** curve school + 18 schools + the first 6 compositions, then stopped. Lines kept in `ca/results/compose_runs_v1_notresting.jsonl`, logs in `ca/results/logs/compose_v1_notresting/`, weights in `ca/runs/compose_v1_notresting/`.
+
+- Schools (worse of settles 5 / 8, % wrong cells): Life own 0.00 / 0.00 / 16.1, shared 0.82 / 0.01 / 3.7; fromcount 0.00–0.01 in 6 of 6; count 1.4–7.5 in 6 of 6 (per port: the thresholds "count ≥ 2..4" are the weak ones, up to 30% wrong).
+- T1 (Life → Life), own curve, seed 1, both parents exact: **hand-off 0.01% wrong, zero-shot merge 20.5% (= "all dead"), one-way merge 20.8%, glue 22.9%.** Seeds 2, 3 (one weak parent): hand-off 14.5–14.7%, merge 79.5%.
+- **Why (diagnosed on seed 1):** Life volume A alone is right at 5 and 8 settles and then flips every cell back and forth: 22.1 / 78.1 / 21.8 / 78.3% wrong at 12 / 16 / 24 / 40 settles. It found a passing pattern, not a resting point, so its port never holds an answer for B to read. Even with B hearing nothing of A but the ports and A deaf to B, the merge stays at 20.6–21.6%. B alone rests better (0.2–0.7% at 12–40).
+- So this round tested nothing about seams. It repeats the addition lesson (2026-11): settling must reach a resting point; two settle counts 3 apart were not enough to force it.
+- Glue and membrane were also capped by their learning rate (at 3e-3 for 600 steps a glue weight can move at most about 1.8).
+
+**Changes in `ca/compose.py` (round 2):** schools scored at 8 and 16 settles (merges at 24 and 32), and every score also reported at a settle count never trained (32 for schools, 48 for merges) to show whether the answer rests; glue learning rate 3e-2, membrane 1e-2; the count ports' ring widened from radius 0.3 to 0.4; `fit` now clips gradients in the curve school too (it got a generator, so clipping was silently off). Predictions of 09:50 stand for round 2.
