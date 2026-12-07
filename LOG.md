@@ -7355,3 +7355,40 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - Owner: "I dont think this is doing what I envisioned. I was thinking more of a join than a split and merge. I dont know why I would split and merge", then: "the goal is to be able to design a brain like one would design a circuit board".
 - My framing at 14:12/14:17 was poor: since every volume is one slice repeated, the `half` arrangement is two whole volumes joined end to end (closed into a loop); only `alt` is a split and merge. Read that way, 14:17 says: **two separately trained parts joined end to end each work, and the signal handed across the join is unreadable, because each part writes "carry" in its own private code.**
 - For a circuit-board design, that is the missing piece: a board works because every part speaks the same signal standard at its pins. Proposed next (not started, waiting for the owner): a **standard port**, a frozen slice shared by every part, placed at the part's ends; each part is trained with the port in place, so it must read and write the signal through it; then parts trained separately (including different functions) are joined port to port with no training. Prediction to be written before running.
+
+## 2026-12-07 14:29 — Standard port (owner: "yes I like that a lot"); design, checks, predictions
+
+- **New `ribbon/board.py`.** Parts are open chains of slices (one slice repeated, 16 points, one number per point, positions learned, distance bands plus axis term) that do one job on a 1-bit chain signal running from the low bit up: `add` (binary addition) or `sub` (binary subtraction; the signal is the borrow). The **port** is two copies of one frozen slice: a slice of the trained wrap-around adder `modadd_cyl_loop_D1_A1_s1`, fed the fixed bits 1 and 0 (an adder slice fed 1 and 0 passes the chain signal on unchanged), so it relays the signal in one fixed code. Two slices thick, so that the parts on either side are out of each other's reach (≥ 2 apart; reach 1.6) and can only talk through it. Links as `hybrid.py` (listener's curves).
+- **Training** (`FUNC=add|sub PORTS=1|0 SEED=1..3`): 8 data bits; ported parts have 1 or 2 ports at random inner places in every batch, bare parts never see one. 4,000 steps, noise 0.05, two settle counts (20–28 and +8). 12 runs.
+- **Boards** (`BOARD=1`, no training): 40 random boards per condition of 4-bit segments, each segment a part drawn from the pool (add/sub × 3 seeds, at least two different parts), joined through ports or directly; designed answer = the chain run through each segment's own rule. 16 and 32 bits, 200 sums each.
+- **Checks:** a board made only of reference slices gives the same exact share with ports as without (0.455 / 0.485 / 0.455 at 8 / 16 / 32 bits both ways): the port relays the reference's own code unchanged. (The low share itself is the loop-trained reference at an open end; it does not concern the parts.) Timing: about 0.1 s per step.
+- **Predictions:**
+  - B1. Every part learns its job (≥ 95% exact at 8 bits) in ≥ 5 of 6 per kind (ported, bare); ported parts also work alone without ports (≥ 90%) in ≥ 4 of 6.
+  - B2. **Boards of ported parts joined through ports: ≥ 90% exact in at least 3/4 of boards** at 16 bits, and nearly as many at 32.
+  - B3. Bare parts, joined directly or through ports: ≥ 90% in ≤ 10% of boards (as 14:17).
+  - B4. Ported parts joined directly (no port between them): mostly fail (≤ 25% of boards at ≥ 90%); the port is what carries the standard.
+  - B5. Mixed add/sub boards are no harder than boards of one job with different seeds (a part only has to agree on the signal, not on the job).
+
+## 2026-12-07 14:52 — Standard port: parts learn it, but split into two conventions (which port state means 1); boards of one convention work exactly at 16, 32 and 64 bits (12 parts, 40 boards per test)
+
+- **Parts** (`board.py`, 12 runs; logs `ribbon/results/logs/board_*.log`): all 12 learned their job exactly (100% at 8 and 16 bits; bare add s2 99% at 32). Ported parts with a port every 4 bits: 6 of 6 exact at 8–32 bits. Bare parts with ports (never trained with one): 3 of 6 exact (add s1, sub s1, sub s2), the rest 0–48%.
+- **Random boards** (`BOARD=1` -> `results/board_boards.json`), share of 40 boards at ≥ 90% exact:
+
+| parts | joined | 16 bits | 32 bits |
+|---|---|---|---|
+| ported | through ports | 11 (median 0.00) | 1 |
+| ported | directly | 4 | 0 |
+| bare | through ports | 0 | 0 |
+| bare | directly | 0 | 0 |
+
+- **Why (`board_diag.py` -> `results/board_diag.json`).** Port activity (32 neurons) at the end of settling, chain signal 0 vs 1, compared with the reference's own two port states (8.40 apart). Two families:
+  - **normal**, writing the reference's states (distance from them 0.05–0.14 of the gap): add ported s1, add bare s1, sub ported s2, sub bare s2;
+  - **inverted**, writing the same two states with the meanings swapped (distance 0.94–1.01 of the gap, i.e. their 0 is the reference's 1): add ported s2 and s3, sub ported s1 and s3, sub bare s1;
+  - not speaking the port (own states only 0.39–0.51 of the gap apart): add bare s2 and s3, sub bare s3.
+  - Pair table [X × 8][port][Y × 8], 16 bits: **within a family every pair 1.00 (0.99–1.00), adders with subtractors and across seeds; between families 0.00–0.04.**
+- **Boards from one family only** (`board_family.py` -> `results/board_family.json`): normal 40/40 boards ≥ 90% at 16, 32 and 64 bits (lowest 0.99, 1.00, 1.00); inverted 40/40 at 16, 32 and 64 (lowest 0.97, 0.96, 0.96). These are random mixes of separately trained adders and subtractors, never trained together, at up to 8 × the trained length.
+- **Predictions (14:29):** B1 held (12/12; ported alone 6/6). B2 **failed as stated** (11/40, not 30/40), for the reason above. B3 held (0/40 everywhere). B4 held (4/40, 0/40). B5 held within a family (adders and subtractors mix freely).
+- **Reading.** The port fixed the *form* of the signal (two states) but not its *meaning*: each part chose for itself which of the two states means 1, as with active-high and active-low logic. The port is never read out, so nothing in training told a part which way round. Bare add s1 is in the normal family probably because it shares the reference's starting weights (seed 1); bare sub s1 shares them too and is inverted, so not only that.
+- **Owner (meanwhile):** "even if we cannot easily make circuit boards, designing a brain by any means is still relevant, it's the intentionallity that I am after". Sorting parts by convention before joining them is such a design rule (a datasheet).
+- **Next, launched now: a labelled port.** `LABEL=1`: during training each port slice is also read out with the reference's own answer weights and must answer "not c" (what a frozen adder slice fed 1, 0 answers; checked on the reference: 98.8% and 99.5% on the two port slices). This fixes which state means 1. 6 runs (add, sub × seeds 1–3), then random boards from the 6 labelled parts.
+- **Predictions:** L1 6 of 6 labelled parts learn the job exactly and all 6 land in the normal family (port states within 0.3 of the gap of the reference's). L2 random boards of labelled parts: ≥ 90% exact on ≥ 36 of 40 boards at 16 and 32 bits.

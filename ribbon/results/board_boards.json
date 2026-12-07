@@ -1,0 +1,5386 @@
+[
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 0,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add1",
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 0,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add1",
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 1,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.995,
+  "bits": 0.9996875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 1,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.945,
+  "bits": 0.9965625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 2,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "add2",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7696875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 2,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "add2",
+   "add3"
+  ],
+  "exact": 0.03,
+  "bits": 0.795625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 3,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.868125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 3,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.09,
+  "bits": 0.848125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 4,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.88875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 4,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.275,
+  "bits": 0.9046875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 5,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.77375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 5,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7828125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 6,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.985,
+  "bits": 0.9990625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 6,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.805,
+  "bits": 0.9796875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 7,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7784375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 7,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.01,
+  "bits": 0.78125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 8,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add3",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8771875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 8,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add3",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.175,
+  "bits": 0.87125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 9,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub2",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.661875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 9,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub2",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.6653125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 10,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 10,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.48,
+  "bits": 0.953125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 11,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8821875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 11,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.175,
+  "bits": 0.8909375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 12,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.748125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 12,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.015,
+  "bits": 0.76625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 13,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add2",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.995,
+  "bits": 0.9996875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 13,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add2",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.525,
+  "bits": 0.9625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 14,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8821875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 14,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.19,
+  "bits": 0.8934375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 15,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub2",
+   "sub2",
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 15,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub2",
+   "sub2",
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 16,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub1",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8646875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 16,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub1",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.01,
+  "bits": 0.84
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 17,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "add2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 17,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.885,
+  "bits": 0.991875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 18,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7671875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 18,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.005,
+  "bits": 0.7809375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 19,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7659375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 19,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.01,
+  "bits": 0.788125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 20,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add3",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.88625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 20,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add3",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.015,
+  "bits": 0.8471875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 21,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.670625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 21,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.700625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 22,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.875625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 22,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.01,
+  "bits": 0.87625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 23,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 23,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.46,
+  "bits": 0.9525
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 24,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.876875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 24,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.135,
+  "bits": 0.8775
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 25,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.76875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 25,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.025,
+  "bits": 0.7946875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 26,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add3",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 26,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add3",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.97,
+  "bits": 0.998125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 27,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8825
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 27,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.06,
+  "bits": 0.8778125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 28,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7809375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 28,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.795
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 29,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.6803125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 29,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.6953125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 30,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7665625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 30,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7378125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 31,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.99,
+  "bits": 0.999375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 31,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.845,
+  "bits": 0.99
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 32,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add1",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.88125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 32,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add1",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.035,
+  "bits": 0.8846875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 33,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add3"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 33,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.395,
+  "bits": 0.9478125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 34,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.745
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 34,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.02,
+  "bits": 0.7665625
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 35,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8671875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 35,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.155,
+  "bits": 0.8853125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 36,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8796875
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 36,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.12,
+  "bits": 0.8834375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 37,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub1",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8703125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 37,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub1",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.025,
+  "bits": 0.858125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 38,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub3",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7528125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 38,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub3",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7628125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 39,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8778125
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": 39,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.05,
+  "bits": 0.8809375
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same add1",
+  "join": "port",
+  "pick": [
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same add2",
+  "join": "port",
+  "pick": [
+   "add2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same add3",
+  "join": "port",
+  "pick": [
+   "add3"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same sub1",
+  "join": "port",
+  "pick": [
+   "sub1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same sub2",
+  "join": "port",
+  "pick": [
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 16,
+  "board": "same sub3",
+  "join": "port",
+  "pick": [
+   "sub3"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 0,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add3",
+   "sub3",
+   "sub3",
+   "add3",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.88359375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 0,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add3",
+   "sub3",
+   "sub3",
+   "add3",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8846875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 1,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add3",
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8890625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 1,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add3",
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.86125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 2,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "sub1",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.93390625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 2,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "sub1",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.07,
+  "bits": 0.92515625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 3,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub1",
+   "add2",
+   "add2",
+   "sub3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.995,
+  "bits": 0.99984375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 3,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub1",
+   "add2",
+   "add2",
+   "sub3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.38,
+  "bits": 0.970625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 4,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add1",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.88140625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 4,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add1",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.025,
+  "bits": 0.8959375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 5,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub2",
+   "sub1",
+   "add1",
+   "add2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.76328125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 5,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub2",
+   "sub1",
+   "add1",
+   "add2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.7696875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 6,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "add3",
+   "sub1",
+   "sub1",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.939375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 6,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "add3",
+   "sub1",
+   "sub1",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.919375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 7,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub3",
+   "sub2",
+   "add2",
+   "add3",
+   "add3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8253125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 7,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub3",
+   "sub2",
+   "add2",
+   "add3",
+   "add3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.83859375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 8,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.045,
+  "bits": 0.93984375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 8,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.03,
+  "bits": 0.9259375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 9,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add3",
+   "add3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.93671875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 9,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add3",
+   "add3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.13,
+  "bits": 0.93953125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 10,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add3",
+   "add1",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8825
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 10,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add3",
+   "add1",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8696875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 11,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub2",
+   "sub1",
+   "sub1",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.82359375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 11,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub2",
+   "sub1",
+   "sub1",
+   "add2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.806875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 12,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add3",
+   "add1",
+   "sub2",
+   "add1",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8778125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 12,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add3",
+   "add1",
+   "sub2",
+   "add1",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.890625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 13,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "add2",
+   "add2",
+   "add1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.88265625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 13,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "add2",
+   "add2",
+   "add1",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.025,
+  "bits": 0.88890625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 14,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "add1",
+   "sub3",
+   "sub2",
+   "add3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7740625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 14,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "add1",
+   "sub3",
+   "sub2",
+   "add3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7934375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 15,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "sub2",
+   "add1",
+   "sub2",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 15,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "sub2",
+   "add1",
+   "sub2",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.81859375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 16,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add3",
+   "sub3",
+   "sub2",
+   "add1",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8153125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 16,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add3",
+   "sub3",
+   "sub2",
+   "add1",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.005,
+  "bits": 0.83578125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 17,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add2",
+   "sub2",
+   "sub3",
+   "add1",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.70984375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 17,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add2",
+   "sub2",
+   "sub3",
+   "add1",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.70265625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 18,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81953125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 18,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81640625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 19,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add1",
+   "sub3",
+   "sub1",
+   "add3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.82171875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 19,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add1",
+   "sub3",
+   "sub1",
+   "add3",
+   "add3",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8271875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 20,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "sub1",
+   "add3",
+   "add3",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8809375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 20,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "sub1",
+   "add3",
+   "add3",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.87203125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 21,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub2",
+   "sub1",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.771875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 21,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub2",
+   "sub1",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7559375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 22,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub1",
+   "sub3",
+   "add2",
+   "add3",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.94296875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 22,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub1",
+   "sub3",
+   "add2",
+   "add3",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.01,
+  "bits": 0.90609375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 23,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add2",
+   "add1",
+   "sub3",
+   "sub1",
+   "sub2",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7090625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 23,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add2",
+   "add1",
+   "sub3",
+   "sub1",
+   "sub2",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.73109375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 24,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add2",
+   "sub3",
+   "add3",
+   "add3",
+   "add2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8803125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 24,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add2",
+   "sub3",
+   "add3",
+   "add3",
+   "add2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.87390625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 25,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "add1",
+   "add2",
+   "add2",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81484375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 25,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "add1",
+   "add2",
+   "add2",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8303125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 26,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add3",
+   "add2",
+   "add1",
+   "add1",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.76171875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 26,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add3",
+   "add2",
+   "add1",
+   "add1",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.77875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 27,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub2",
+   "add3",
+   "sub1",
+   "add1",
+   "sub1",
+   "add2",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.775625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 27,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub2",
+   "add3",
+   "sub1",
+   "add1",
+   "sub1",
+   "add2",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7753125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 28,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add2",
+   "add3",
+   "add3",
+   "add1",
+   "sub3",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.82359375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 28,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add2",
+   "add3",
+   "add3",
+   "add1",
+   "sub3",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.83234375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 29,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add3",
+   "add2",
+   "add3",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7690625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 29,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add3",
+   "add2",
+   "add3",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7825
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 30,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "sub3",
+   "add3",
+   "add3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.88203125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 30,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "sub3",
+   "add3",
+   "add3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.868125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 31,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add1",
+   "add1",
+   "add2",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.72125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 31,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add1",
+   "add1",
+   "add2",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.73671875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 32,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub1",
+   "add1",
+   "sub3",
+   "add3",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.77
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 32,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub1",
+   "add1",
+   "sub3",
+   "add3",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.78125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 33,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub3",
+   "sub3",
+   "add3",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8859375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 33,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub3",
+   "sub3",
+   "add3",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.025,
+  "bits": 0.8771875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 34,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub2",
+   "add2",
+   "add2",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.824375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 34,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub2",
+   "add2",
+   "add2",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.005,
+  "bits": 0.8403125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 35,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub1",
+   "add1",
+   "add2",
+   "sub2",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7128125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 35,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub1",
+   "add1",
+   "add2",
+   "sub2",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.72046875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 36,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "add3",
+   "add2",
+   "sub3",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.81953125
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 36,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add2",
+   "add3",
+   "add2",
+   "sub3",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.01,
+  "bits": 0.83671875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 37,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub3",
+   "sub1",
+   "add3",
+   "sub2",
+   "add3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.82265625
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 37,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub3",
+   "sub1",
+   "add3",
+   "sub2",
+   "add3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.82109375
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 38,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add2",
+   "sub3",
+   "add2",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.88421875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 38,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add2",
+   "sub3",
+   "add2",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.005,
+  "bits": 0.8825
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 39,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "add3",
+   "add2",
+   "add1",
+   "sub3",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.705
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": 39,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "add3",
+   "add2",
+   "add1",
+   "sub3",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.72171875
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same add1",
+  "join": "port",
+  "pick": [
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same add2",
+  "join": "port",
+  "pick": [
+   "add2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same add3",
+  "join": "port",
+  "pick": [
+   "add3"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same sub1",
+  "join": "port",
+  "pick": [
+   "sub1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same sub2",
+  "join": "port",
+  "pick": [
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "ported",
+  "n": 32,
+  "board": "same sub3",
+  "join": "port",
+  "pick": [
+   "sub3"
+  ],
+  "exact": 0.995,
+  "bits": 0.99984375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 0,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.025,
+  "bits": 0.7409375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 0,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.05,
+  "bits": 0.814375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 1,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.03,
+  "bits": 0.784375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 1,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.115,
+  "bits": 0.83125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 2,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.215,
+  "bits": 0.8940625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 2,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.115,
+  "bits": 0.853125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 3,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub3",
+   "add1"
+  ],
+  "exact": 0.14,
+  "bits": 0.8459375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 3,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub3",
+   "add1"
+  ],
+  "exact": 0.075,
+  "bits": 0.8409375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 4,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.085,
+  "bits": 0.83
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 4,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.465,
+  "bits": 0.925625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 5,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.16,
+  "bits": 0.904375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 5,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.13,
+  "bits": 0.883125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 6,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add3",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.025,
+  "bits": 0.7696875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 6,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add3",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.11,
+  "bits": 0.8584375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 7,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.04,
+  "bits": 0.7278125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 7,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add1",
+   "sub3"
+  ],
+  "exact": 0.045,
+  "bits": 0.780625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 8,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add1",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.02,
+  "bits": 0.756875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 8,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add1",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.05,
+  "bits": 0.786875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 9,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.145,
+  "bits": 0.838125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 9,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.09,
+  "bits": 0.7984375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 10,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub2"
+  ],
+  "exact": 0.255,
+  "bits": 0.9075
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 10,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub2"
+  ],
+  "exact": 0.485,
+  "bits": 0.92625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 11,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.205,
+  "bits": 0.84875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 11,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.355,
+  "bits": 0.9021875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 12,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add3",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.06,
+  "bits": 0.8371875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 12,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add3",
+   "sub2",
+   "add3"
+  ],
+  "exact": 0.055,
+  "bits": 0.830625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 13,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub3",
+   "sub2"
+  ],
+  "exact": 0.045,
+  "bits": 0.78
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 13,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub3",
+   "sub2"
+  ],
+  "exact": 0.015,
+  "bits": 0.7803125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 14,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add3",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.135,
+  "bits": 0.8303125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 14,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add3",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.11,
+  "bits": 0.85625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 15,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add1",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7209375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 15,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add1",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.79625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 16,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.79375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 16,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub3",
+   "sub2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.776875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 17,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.16,
+  "bits": 0.8640625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 17,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.035,
+  "bits": 0.815
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 18,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8484375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 18,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8328125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 19,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.04,
+  "bits": 0.790625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 19,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.055,
+  "bits": 0.831875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 20,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.145,
+  "bits": 0.8475
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 20,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.115,
+  "bits": 0.8365625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 21,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.734375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 21,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub3",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.085,
+  "bits": 0.8078125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 22,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7178125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 22,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.775
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 23,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.05,
+  "bits": 0.764375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 23,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.16,
+  "bits": 0.86
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 24,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8121875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 24,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub2",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.8003125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 25,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add2",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.035,
+  "bits": 0.809375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 25,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add2",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.03,
+  "bits": 0.816875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 26,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.02,
+  "bits": 0.745625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 26,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.03,
+  "bits": 0.7509375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 27,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.185,
+  "bits": 0.89125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 27,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.485,
+  "bits": 0.92
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 28,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub3",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.12,
+  "bits": 0.841875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 28,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub3",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.12,
+  "bits": 0.8084375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 29,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub2",
+   "add2",
+   "add2"
+  ],
+  "exact": 0.105,
+  "bits": 0.8796875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 29,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub2",
+   "add2",
+   "add2"
+  ],
+  "exact": 0.29,
+  "bits": 0.9328125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 30,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.834375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 30,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub1",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.8246875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 31,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.095,
+  "bits": 0.8303125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 31,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.225,
+  "bits": 0.8665625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 32,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.7690625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 32,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.773125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 33,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.005,
+  "bits": 0.73875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 33,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.075,
+  "bits": 0.7765625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 34,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.035,
+  "bits": 0.783125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 34,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.25,
+  "bits": 0.8503125
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 35,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.77625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 35,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.7725
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 36,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add1",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.755
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 36,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add1",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.71
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 37,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.77
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 37,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.07,
+  "bits": 0.8015625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 38,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.11,
+  "bits": 0.8759375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 38,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.005,
+  "bits": 0.7909375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 39,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.39,
+  "bits": 0.9034375
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": 39,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.65,
+  "bits": 0.960625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same add1",
+  "join": "port",
+  "pick": [
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same add2",
+  "join": "port",
+  "pick": [
+   "add2"
+  ],
+  "exact": 0.105,
+  "bits": 0.7965625
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same add3",
+  "join": "port",
+  "pick": [
+   "add3"
+  ],
+  "exact": 0.115,
+  "bits": 0.7996875
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same sub1",
+  "join": "port",
+  "pick": [
+   "sub1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same sub2",
+  "join": "port",
+  "pick": [
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 16,
+  "board": "same sub3",
+  "join": "port",
+  "pick": [
+   "sub3"
+  ],
+  "exact": 0.12,
+  "bits": 0.8296875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 0,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub2",
+   "sub3",
+   "add2",
+   "add3",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.75421875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 0,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add2",
+   "sub2",
+   "sub3",
+   "add2",
+   "add3",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.015,
+  "bits": 0.8121875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 1,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add2",
+   "sub1",
+   "sub2",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.76796875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 1,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "add2",
+   "sub1",
+   "sub2",
+   "sub3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.79796875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 2,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.79734375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 2,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7865625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 3,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub1",
+   "sub1",
+   "add2",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.77640625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 3,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add3",
+   "add1",
+   "sub1",
+   "sub1",
+   "add2",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.79671875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 4,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub1",
+   "add3",
+   "add1",
+   "add2",
+   "sub1",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.74265625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 4,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub1",
+   "add3",
+   "add1",
+   "add2",
+   "sub1",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.78171875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 5,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add2",
+   "sub3",
+   "sub3",
+   "add3",
+   "sub1",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.01,
+  "bits": 0.7878125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 5,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add2",
+   "sub3",
+   "sub3",
+   "add3",
+   "sub1",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.03,
+  "bits": 0.8690625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 6,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub2",
+   "sub3",
+   "add3",
+   "sub3",
+   "sub3",
+   "sub2"
+  ],
+  "exact": 0.02,
+  "bits": 0.843125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 6,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub2",
+   "sub3",
+   "add3",
+   "sub3",
+   "sub3",
+   "sub2"
+  ],
+  "exact": 0.01,
+  "bits": 0.84484375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 7,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add2",
+   "sub1",
+   "sub1",
+   "add3",
+   "sub1",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81765625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 7,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add2",
+   "sub1",
+   "sub1",
+   "add3",
+   "sub1",
+   "add3",
+   "add1"
+  ],
+  "exact": 0.015,
+  "bits": 0.865625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 8,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub3",
+   "sub1",
+   "add1",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.685625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 8,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub3",
+   "sub1",
+   "add1",
+   "sub1",
+   "add3",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.73
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 9,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub3",
+   "add2",
+   "sub1",
+   "sub3",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.84859375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 9,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub3",
+   "add2",
+   "sub1",
+   "sub3",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.005,
+  "bits": 0.83109375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 10,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add2",
+   "sub1",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.86609375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 10,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add2",
+   "sub1",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.85109375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 11,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add1",
+   "sub1",
+   "add2",
+   "add3",
+   "add2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.75859375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 11,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add1",
+   "sub1",
+   "add2",
+   "add3",
+   "add2",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.78921875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 12,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub3",
+   "add2",
+   "sub3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.78375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 12,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub2",
+   "sub2",
+   "sub3",
+   "add2",
+   "sub3",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.015,
+  "bits": 0.83140625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 13,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add1",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub1",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.025,
+  "bits": 0.82828125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 13,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add1",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub1",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.045,
+  "bits": 0.869375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 14,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub3",
+   "sub2",
+   "add3",
+   "sub3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.82015625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 14,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub2",
+   "sub3",
+   "sub2",
+   "add3",
+   "sub3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8084375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 15,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add2",
+   "sub1",
+   "sub3",
+   "add3",
+   "sub3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.86734375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 15,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add2",
+   "sub1",
+   "sub3",
+   "add3",
+   "sub3",
+   "add1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81546875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 16,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add2",
+   "add2",
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.01,
+  "bits": 0.8453125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 16,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add2",
+   "add2",
+   "sub1",
+   "sub3",
+   "sub2",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.005,
+  "bits": 0.84921875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 17,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add1",
+   "sub3",
+   "add2",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.005,
+  "bits": 0.83078125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 17,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add1",
+   "sub3",
+   "add2",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.015,
+  "bits": 0.851875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 18,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub3",
+   "sub1",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7534375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 18,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "sub2",
+   "sub2",
+   "sub1",
+   "sub3",
+   "sub1",
+   "add1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.733125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 19,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub1",
+   "add2",
+   "sub1",
+   "add1",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.74140625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 19,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub1",
+   "add2",
+   "sub1",
+   "add1",
+   "sub3",
+   "sub2",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.72875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 20,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add1",
+   "sub2",
+   "add3",
+   "sub1",
+   "add2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.81953125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 20,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add1",
+   "sub2",
+   "add3",
+   "sub1",
+   "add2",
+   "sub1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.81421875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 21,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add2",
+   "add2",
+   "sub2",
+   "sub3",
+   "sub2",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.6978125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 21,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add2",
+   "add2",
+   "sub2",
+   "sub3",
+   "sub2",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.73078125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 22,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add2",
+   "add1",
+   "add2",
+   "add2",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.74609375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 22,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub3",
+   "add2",
+   "add1",
+   "add2",
+   "add2",
+   "add3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.84703125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 23,
+  "join": "port",
+  "pick": [
+   "add3",
+   "add3",
+   "add3",
+   "add2",
+   "sub1",
+   "sub2",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.75515625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 23,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "add3",
+   "add3",
+   "add2",
+   "sub1",
+   "sub2",
+   "sub1",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.8071875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 24,
+  "join": "port",
+  "pick": [
+   "add1",
+   "add2",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.81140625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 24,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "add2",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "add2",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.80953125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 25,
+  "join": "port",
+  "pick": [
+   "add1",
+   "sub3",
+   "add2",
+   "sub3",
+   "sub1",
+   "sub3",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.80328125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 25,
+  "join": "direct",
+  "pick": [
+   "add1",
+   "sub3",
+   "add2",
+   "sub3",
+   "sub1",
+   "sub3",
+   "add1",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.81578125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 26,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add2",
+   "add3",
+   "sub3",
+   "add3",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.01,
+  "bits": 0.8453125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 26,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "sub2",
+   "add2",
+   "add3",
+   "sub3",
+   "add3",
+   "sub2",
+   "add1"
+  ],
+  "exact": 0.03,
+  "bits": 0.83796875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 27,
+  "join": "port",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "sub2",
+   "add2",
+   "add2",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.76734375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 27,
+  "join": "direct",
+  "pick": [
+   "sub2",
+   "add1",
+   "sub1",
+   "sub2",
+   "add2",
+   "add2",
+   "add2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.83765625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 28,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub1",
+   "sub1",
+   "sub3",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.02,
+  "bits": 0.8571875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 28,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "sub1",
+   "sub3",
+   "sub1",
+   "sub1",
+   "sub3",
+   "add3",
+   "add2"
+  ],
+  "exact": 0.015,
+  "bits": 0.7915625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 29,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add1",
+   "add3",
+   "add2",
+   "add1",
+   "add3",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.73421875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 29,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add1",
+   "add3",
+   "add2",
+   "add1",
+   "add3",
+   "sub1",
+   "add1"
+  ],
+  "exact": 0.0,
+  "bits": 0.7346875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 30,
+  "join": "port",
+  "pick": [
+   "sub1",
+   "add2",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.0,
+  "bits": 0.79390625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 30,
+  "join": "direct",
+  "pick": [
+   "sub1",
+   "add2",
+   "add1",
+   "sub2",
+   "add3",
+   "add3",
+   "sub3",
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.80078125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 31,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "sub1",
+   "add2",
+   "sub3",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.015,
+  "bits": 0.84859375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 31,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add2",
+   "sub1",
+   "sub1",
+   "add2",
+   "sub3",
+   "sub3",
+   "add2"
+  ],
+  "exact": 0.06,
+  "bits": 0.8915625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 32,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub3",
+   "add1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.015,
+  "bits": 0.84359375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 32,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub3",
+   "add1",
+   "sub2",
+   "add2",
+   "sub1",
+   "add3",
+   "sub1"
+  ],
+  "exact": 0.015,
+  "bits": 0.835625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 33,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub1",
+   "add1",
+   "sub2",
+   "sub1",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.79015625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 33,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub1",
+   "add1",
+   "sub2",
+   "sub1",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.79671875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 34,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add2",
+   "add3",
+   "sub3",
+   "add3",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.78171875
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 34,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add2",
+   "add3",
+   "sub3",
+   "add3",
+   "add3",
+   "sub3"
+  ],
+  "exact": 0.015,
+  "bits": 0.798125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 35,
+  "join": "port",
+  "pick": [
+   "add2",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "sub3",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.01,
+  "bits": 0.84265625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 35,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "add1",
+   "add1",
+   "add2",
+   "sub1",
+   "sub3",
+   "sub3",
+   "sub1"
+  ],
+  "exact": 0.005,
+  "bits": 0.85328125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 36,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.7975
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 36,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub2",
+   "add3",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub1",
+   "sub1"
+  ],
+  "exact": 0.0,
+  "bits": 0.78828125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 37,
+  "join": "port",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub3",
+   "add3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.748125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 37,
+  "join": "direct",
+  "pick": [
+   "add2",
+   "sub1",
+   "sub2",
+   "add1",
+   "sub3",
+   "add3",
+   "sub2",
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.7740625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 38,
+  "join": "port",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "add1",
+   "sub3",
+   "add1",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.7803125
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 38,
+  "join": "direct",
+  "pick": [
+   "sub3",
+   "add1",
+   "sub1",
+   "add1",
+   "sub3",
+   "add1",
+   "add1",
+   "sub2"
+  ],
+  "exact": 0.0,
+  "bits": 0.784375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 39,
+  "join": "port",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add1",
+   "add3",
+   "sub3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.0,
+  "bits": 0.79
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": 39,
+  "join": "direct",
+  "pick": [
+   "add3",
+   "sub3",
+   "add2",
+   "add1",
+   "add3",
+   "sub3",
+   "sub1",
+   "add2"
+  ],
+  "exact": 0.01,
+  "bits": 0.76765625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same add1",
+  "join": "port",
+  "pick": [
+   "add1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same add2",
+  "join": "port",
+  "pick": [
+   "add2"
+  ],
+  "exact": 0.005,
+  "bits": 0.76515625
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same add3",
+  "join": "port",
+  "pick": [
+   "add3"
+  ],
+  "exact": 0.005,
+  "bits": 0.74734375
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same sub1",
+  "join": "port",
+  "pick": [
+   "sub1"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same sub2",
+  "join": "port",
+  "pick": [
+   "sub2"
+  ],
+  "exact": 1.0,
+  "bits": 1.0
+ },
+ {
+  "parts": "bare",
+  "n": 32,
+  "board": "same sub3",
+  "join": "port",
+  "pick": [
+   "sub3"
+  ],
+  "exact": 0.0,
+  "bits": 0.78515625
+ }
+]
