@@ -6873,3 +6873,20 @@ Cells pointing the right way, % (gets there, %), seeds 1 / 2 / 3:
 - RP2 (depth still carries it: cutting the layers costs ≥ 3 points there, 3 of 3): **held** (9.1, 6.8, 5.2 points).
 - Not predicted: with long settling on 32 × 32 (96 rounds) the position version rests better (94.8–98.3 against 89.8–93.6 cells right), with 2,465 numbers against 3,001.
 - **Substitution plan status:** Life board, layered Life, counter, route volume all positive on 3 seeds each; the flat route rule needed none; addition is covered in `ribbon/`. Nothing in the lattice volumes now depends on labelled wiring that has not been replaced and tested. Not done: re-running the downstream experiments (overlay, cut and paste, the bug's place sheet) on the substitutes.
+
+## 2026-12-07 03:51 — Twist on the trained loops: mostly no change, one hint; the seam as a design element: test built, predictions
+
+**Twist applied to trained loops (`ribbon/twist.py`; 5 of 6 volumes scored, the last still running; full table follows when done).** Share of 200 sums still equal to the trained wrap-round addition, at 8 / 16 / 32 / 64 / 128 bits:
+- Gradual twists, half or whole turn: from 32 bits up the same as untwisted in all 5 volumes (T1 held); at 8–16 bits some break (seed 2: 4–17% at 8 bits).
+- Seam operations, seeds 1 and 3: unchanged (89–100% of the untwisted level) for both half turn and mirror.
+- Seam operations, seed 2: half turn → trained addition 10–12% (distance only) and 26–38% (axis term), with 49–59% and 42–54% of sums equal to the inverted-carry arithmetic; mirror → 33–41% trained / 24–31% inverted (distance only), unchanged with the axis term. No candidate reaches 80% anywhere, so T2 (no clean other function) held; the lean towards the inverted carry in one seed is the hint.
+
+**New file `ribbon/twistadd.py`** (and `twist.py` keeps the untouched geometry as `ORIG`). Trains `wave2.Vol` (D = 1, axis term) from scratch on the inverted end-around carry (the opposite of the top carry enters at the bottom; arithmetic of 2ⁿ + 1), 8 bits, tested 8–128, on four geometries: plain loop, loop with a half-turn seam, loop with a mirror seam, open cylinder. 3 seeds each, 12 runs.
+
+**Why:** in a plain loop every slice has the same surroundings, so no place can know it is where the carry must be turned over. A seam is such a place, made by geometry alone.
+
+**Predictions:**
+- TA1. The plain loop does not learn the inverted carry: ≤ 50% exact at 8 bits in 3 of 3.
+- TA2. Both seamed loops learn it (≥ 95% exact at 8 bits) in ≥ 2 of 3 seeds each, and those keep ≥ 90% at 128 bits.
+- TA3. The open cylinder does not learn it (≤ 50%), as it did not learn the plain wrap.
+- If TA1 and TA2 hold: a plain loop does the arithmetic of 2ⁿ − 1 and a seamed loop that of 2ⁿ + 1, and the seam is an operation in the owner's sense (a geometric change that selects what the volume computes).

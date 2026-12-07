@@ -34,6 +34,7 @@ def bands(self, T):
     return I, J, win[:, None] * torch.exp(-((d[:, None] - W2.CENTRES) / W2.BW) ** 2), dz / d, N
 
 
+ORIG = W2.Vol.bands                                                                                      # the untouched geometry (needed for the open cylinder)
 W2.Vol.bands = bands
 
 
