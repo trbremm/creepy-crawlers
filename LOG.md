@@ -7409,3 +7409,103 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - **Reading.** A standard needs both a fixed form (the port's two states) and a fixed meaning (which state is 1). With both, parts trained in separate runs, by different seeds, for different jobs, join into boards that work at up to 8 × the trained length, and they also join with parts from the earlier run that happened to share the convention. The labelled boards are slightly weaker at 64 bits (median 0.95 against 1.00 for the sorted normal family); the weakest part is sub s2 (0.905 with ports at 32 bits). The cost: 2 of 6 seeds failed with the extra port term, against 0 of 12 without it; one seed only (seed 1), so a lead.
 - **Code:** `board_diag.py` now has a main guard (importing it from `board_labelled.py` reran its pair table and rewrote `board_diag.json` with identical numbers, fixed random seeds).
 - **Next options:** a board viewer scene (parts coloured by job, ports, the chain signal travelling); a third job that uses the chain differently (e.g. a comparator or a part that only passes the signal), to see whether "one convention" holds beyond add and sub; the brain-like alternative (no standard; a thin receiving layer learns at each join), to compare effort.
+
+## 2026-12-07 17:29 — NOT by a twist on the saddle tree: design and predictions (written before running)
+
+**Owner (on the reviewer's AND/OR tree):** "I feel like we can create a NOT with what we know so far ... just a twisted cylinder."
+
+**Committed first:** the reviewer's AND/OR tree files, as they were left (REVIEW 15:20; `ribbon/tree/`).
+
+**Design (`ribbon/tree/twisttree.py`).** This carries the ribbon seam over to the tree.
+- **The ribbon seam:** a half turn about the chain's own length, which turns the carry over wherever it is placed (from 04:29).
+- **The tree twist:** turn one branch over about its own length. The child and its whole subtree become their mirror image: in hyperbolic space, every motif point z becomes conj z in the child's frame, and its children swap sides.
+- **What the geometry check showed:** in both curved and flat space,
+  - the node centres are the same set as in the untwisted tree;
+  - distances inside the twisted subtree are unchanged (to 1e-14);
+  - everything outside the join is identical;
+  - only the links across the twisted edge change.
+- **Task:**
+  - every node is OR, with **no gate label** (the reviewer's AND/OR task told each node its gate);
+  - a twisted edge means the parent reads NOT(child);
+  - OR plus NOT on any edge covers every tree-shaped AND/OR/NOT formula (NOT a OR NOT b = NAND), so the circuit is pure shape.
+- **Training:**
+  - edges twisted at random with probability 1/2, leaf edges included;
+  - otherwise treevol.py's recipe: K 8, 4,000 steps, depth 3, settle S in 12–18 and S+8, noise .05;
+  - each batch is 8 twist patterns × 8 inputs.
+- **Scores at depths 3–7:** 20 patterns × 10 inputs each, so 200 trees per depth.
+  - `twisted`: the test.
+  - `blind`: the same volume with the twists left out of its shape, same targets. It shows whether the volume reads the twist.
+  - `plain`: no twists, the plain OR task.
+  - `one_edit`: flip one edge's twist in a tree the volume gets fully right; share where the volume changes exactly the nodes the formula says change. This is the design test: change the shape, predict the behaviour.
+- **Arms:** curved α .7 and flat α .7, 3 seeds each.
+
+**Predictions:**
+- **N1.** Curved learns depth 3 (every node right ≥ .95) in ≥ 2 of 3 seeds.
+- **N2.** The twist is read. In those seeds, `blind` every-node-right at depth 3 is < .10. A random tree has about 14 twisted edges, nearly all of which matter for some node.
+- **N3.** Scaling is like the reviewer's AND/OR tree, not like their OR tree, because a NOT stops a flood of activity from doing the job.
+  - Curved every-node-right at depth 7 is between .05 and .9 in ≥ 2 of 3.
+  - Node share is ≥ .95.
+  - Errors sit at the top levels.
+- **N4.** Flat learns depth 3 in ≥ 2 of 3 seeds and is < .5 every-node-right by depth 5 (crowding, as with AND/OR).
+- **N5.** `one_edit` follows ≥ .95 at depth 3–4 wherever N1 holds.
+- **Risk:** the motif must be mirror-asymmetric for the twist to be visible. A volume that keeps a nearly symmetric motif cannot learn the task at all, and would show twisted ≈ blind.
+
+## 2026-12-07 17:56 — NOT by a twist: results (6 runs, 4,000 steps) and longer training launched
+
+**Run.** `GEO=<hyp|flat> SEED=<1|2|3> python twisttree.py` (ribbon/tree). Each run took about 15 minutes (6 in parallel).
+- Results: `ribbon/tree/results/twist_<geo>_a0.7_s<s>.json`.
+- Logs: `ribbon/tree/logs/twist_<geo>_<s>.txt`.
+- Each depth is scored on 200 trees.
+
+**Every node right, curved α .7, at depths 3 / 4 / 5 / 6 / 7 (8 to 128 inputs):**
+- s1: .97 .75 .52 .19 .03 (node share .998 → .986)
+- s2: .80 .67 .36 .11 .015 (.986 → .981)
+- s3: .885 .67 .385 .11 .005 (.992 → .972)
+
+**Flat α .7:**
+- s1: .58 .15 0 0 0 (node share .965 → .74)
+- s2: .785 .12 0 0 0 (.98 → .51)
+- s3: .84 .235 .005 0 0 (.99 → .80)
+
+**Controls:**
+- **Blind** (the same volume with the twists left out of its shape, same targets): .085 at depth 3 and 0 deeper, in all 6. The volume reads the twist.
+- **Plain** (no twists, plain OR targets) is easier than twisted for the curved volumes. Curved depth 7: .69 / .17 / .75 (depth 3: 1.00 / .88 / .905).
+
+**One edit** (flip one twist in a tree the volume gets fully right; the volume must change exactly the nodes the formula says):
+- Curved, depths 3–5: .99 .87 .87 (s1), .88 .85 .85 (s2), .89 .90 .81 (s3).
+- Flat, depth 3: .71 .84 .84.
+- Caveats:
+  - The base count shrinks with depth (curved depth 7: 6, 3 and 1 trees), so depth 6–7 edit scores are noise.
+  - A single edit changes only 0.8–1.2 nodes on average, because an OR whose other input is on absorbs the change.
+
+**Predictions:**
+- N1 (curved learns depth 3, ≥ .95): **FAILED**, 1 of 3 (s1 .97; s2 .80, s3 .885).
+- N2 (blind < .10): **HELD**, 3 of 3.
+- N3 (curved depth 7 between .05 and .9, node share ≥ .95, errors at the top): node share and error position **HELD**; every-node-right **FAILED**, below .05 in 3 of 3.
+- N4 (flat learns depth 3 in ≥ 2 of 3, below .5 by depth 5): the depth-3 part **FAILED** (.58–.84); the depth-5 part **HELD**.
+- N5 (one edit ≥ .95 at depths 3–4): **FAILED**, except s1 at depth 3 (.99).
+
+**Where the errors are** (`results/twist_settle_hyp.json`; breakdown run inline, 64 patterns × 20 inputs).
+- **Longer settling is not the cure.** At 2× and 4× the settling, every-node-right moves by at most +.06 (s1 depth 4: .74 → .80); the root moves by a few points.
+- **Root errors sit in one case: both inputs to the root are off**, so the root should say 0. Error in that case:
+  - s1 .003
+  - s2 .51
+  - s3 .21
+
+  The other three cases have errors ≤ .09.
+- An OR is off only when both inputs are off, so a weak volume leans toward "on": a leftover flood. Root errors are also higher when the left branch is twisted (s2 .23 / .16 against .05 / .04).
+- Training loss was still falling at step 4,000 for s1 and s3 (s1 .026 → .017 → .015).
+
+**Reading.**
+- **The twist works as a NOT.** A circuit made only of OR nodes and twisted branches, with no labels, is read from its shape: blind .085 against twisted .80–.97 at depth 3.
+- **Curved space carries it further than flat.** At 16 inputs, every node is right in .67–.75 of trees (flat .12–.24). Node share stays ≥ .97 to 128 inputs (flat .51–.80).
+- **Not exact.** Only s1 is near exact at 8 inputs. The weak case is the root's "everything off" answer.
+
+**Code change.** `twisttree.py`: the run name gets `_st<steps>` when STEPS ≠ 4000, so longer runs do not overwrite these files.
+
+**Next, launched now.** Curved α .7 at 12,000 steps, seeds 1–3: `STEPS=12000 GEO=hyp SEED=<s> python twisttree.py`.
+- Prediction:
+  - every-node-right at depth 3 ≥ .95 in ≥ 2 of 3;
+  - the root's both-off error ≤ .05 in those seeds;
+  - depth 5 ≥ .5 in ≥ 2 of 3.
+- If training length is not the problem, a remedy to try next: balance the training trees so that each node's "off" answer is as common as "on".

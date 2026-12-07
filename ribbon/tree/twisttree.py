@@ -1,0 +1,131 @@
+"""NOT by a twist (owner, 2026-12-07: "I feel like we can create a NOT with what we know so far, just a twisted cylinder").
+In the ribbon a half turn at one join turned the carry over (LOG 2026-12-07 04:29 onward). The tree analogue: turn one branch over about its own
+length, i.e. the child and its whole subtree become their mirror image (z -> conj z in the child's frame). Distances inside the subtree are
+unchanged, so it computes as before; only the join to its parent is different. Every node is the SAME gate, OR, with no gate label; a twisted
+edge means the parent reads NOT(child). OR + NOT on any edge expresses every tree-shaped AND/OR/NOT formula (NAND = OR of NOTs), so the
+circuit is pure shape. Volume, motif, links and training recipe are treevol.py's (imported); only the geometry and the task are new.
+   GEO=<hyp|flat> ALPHA=0.7 SEED=1 python twisttree.py   -> results/twist_<geo>_a<alpha>_s<seed>.json, runs/...pt
+Scores at depths 3-7 on random trees (random bits, each edge twisted with prob 1/2):
+   twisted   : volume with the twists in its shape, targets with NOTs (the test)
+   blind     : same trained volume, twists left out of the shape, same targets (does the volume read the twist?)
+   plain     : no twists at all, OR targets (the old OR task as a special case)
+   one_edit  : take a tree, flip one random edge's twist; share of trees whose predicted change (exactly the nodes on the path up from that
+               edge whose value changes) is what the volume shows (the design test: change the shape, predict the behaviour)"""
+import os, sys, json, time, math
+import numpy as np, torch
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import treevol as TV, geom as G
+GEO, ALPHA, ELL, SEED, K, STEPS = TV.GEO, TV.ALPHA, TV.ELL, TV.SEED, TV.K, TV.STEPS
+REACH, BW, A_UPD, NOISE, LR, CEN = TV.REACH, TV.BW, TV.A_UPD, TV.NOISE, TV.LR, TV.CEN
+PAT, PER = 8, 8                                   # training batch: 8 twist patterns x 8 inputs
+NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}')
+
+
+def frames(depth, flip):
+    """flip: (n,) 0/1, twist on the edge INTO node i (root 0). Returns frames and mirror parity per node.
+    Mirrored subtree frame = F o C (C = conj); C o rot(a) o fwd(l) = rot(-a) o fwd(l) o C, so a node of odd parity builds its children with
+    the sides swapped and its motif conjugated."""
+    n = 2 ** (depth + 1) - 1; par = np.zeros(n, int); par[0] = flip[0]
+    if GEO == 'hyp':
+        R = [G.hyp_rot(ALPHA) @ G.hyp_fwd(ELL), G.hyp_rot(-ALPHA) @ G.hyp_fwd(ELL)]; F = [np.eye(2, dtype=complex)]
+    else: F = [(0j, 0.0)]
+    for i in range(n):
+        for k in (0, 1):
+            c = 2 * i + 1 + k
+            if c >= n: continue
+            side = k ^ par[i]
+            if GEO == 'hyp': F.append(F[i] @ R[side])
+            else: p, h = F[i]; hh = h + (1 if side == 0 else -1) * ALPHA; F.append((p + ELL * np.exp(1j * hh), hh))
+            par[c] = par[i] ^ flip[c]
+    return F, par
+
+
+class Shape:
+    """geometry of one twisted tree"""
+    def __init__(self, depth, flip):
+        F, par = frames(depth, flip); self.n = len(F); self.par = torch.tensor(par, dtype=torch.bool)
+        if GEO == 'hyp': self.M = torch.tensor(np.stack(F))
+        else: self.p = torch.tensor(np.array([f[0] for f in F])); self.h = torch.tensor(np.array([f[1] for f in F]))
+
+    def W(self, net):
+        loc = net.local(); L = torch.where(self.par[:, None], loc.conj()[None], loc[None])            # (n, K)
+        if GEO == 'hyp':
+            a, b, c, d = (self.M[:, i, j, None] for i, j in ((0, 0), (0, 1), (1, 0), (1, 1))); P = ((a * L + b) / (c * L + d)).reshape(-1)
+            D = 2 * torch.atanh(torch.clamp((P[:, None] - P[None]).abs() / (1 - P[:, None].conj() * P[None]).abs(), max=1 - 1e-12))
+        else:
+            P = (self.p[:, None] + L * torch.exp(1j * self.h[:, None])).reshape(-1); D = (P[:, None] - P[None]).abs()
+        win = torch.clamp(1 - (D / REACH) ** 2, min=0) ** 2 * (1 - torch.eye(len(P)))
+        return (win[..., None] * torch.exp(-((D[..., None] - CEN) / BW) ** 2) * net.B).sum(-1)       # W[i, j]: what j sends to i
+
+
+def run(net, Ws, bits, depth, steps, noise=0.0):
+    """Ws: (Pn, N, N); bits: (Pn, b, 2^depth). Returns read-outs (Pn, b, n) at the given settle counts."""
+    n = 2 ** (depth + 1) - 1; leaf = torch.zeros(n, dtype=torch.bool); leaf[2 ** depth - 1:] = True
+    Pn, b = bits.shape[:2]; x = torch.zeros(Pn, b, n); x[:, :, leaf] = 2 * bits - 1
+    drive = (x[..., None] * net.gin + (~leaf).double()[None, None, :, None] * net.gfree + net.bias).reshape(Pn, b, n * K)
+    h = torch.zeros_like(drive); outs = {}
+    for st in range(1, max(steps) + 1):
+        h = (1 - A_UPD) * h + A_UPD * torch.tanh(net.A * h + torch.einsum('pbj,pij->pbi', h, Ws) + drive)
+        if noise: h = h + noise * torch.randn_like(h)
+        if st in steps: outs[st] = (h.reshape(Pn, b, n, K) * net.ro).sum(-1) + net.c
+    return [outs[s] for s in steps]
+
+
+def targets(bits, flip, depth):
+    """bits (Pn, b, L), flip (Pn, n) -> node values (Pn, b, n): leaf = bit; node = OR over children of (child XOR twist on its edge)"""
+    n = 2 ** (depth + 1) - 1; Pn, b = bits.shape[:2]; v = torch.zeros(Pn, b, n); v[:, :, 2 ** depth - 1:] = bits; f = flip[:, None, :].double()
+    for i in range(2 ** depth - 2, -1, -1):
+        c1, c2 = 2 * i + 1, 2 * i + 2; v[:, :, i] = torch.maximum((v[:, :, c1] - f[..., c1]).abs(), (v[:, :, c2] - f[..., c2]).abs())
+    return v
+
+
+def flips(rng, Pn, depth):
+    n = 2 ** (depth + 1) - 1; f = rng.integers(0, 2, (Pn, n)); f[:, 0] = 0; return torch.tensor(f)
+
+
+def run_shapes(net, fl, bits, depth, steps):
+    """run pattern by pattern in chunks (depth 7: one W is 2040 x 2040)"""
+    out = [[] for _ in steps]
+    for p0 in range(0, len(fl), 4):
+        Ws = torch.stack([Shape(depth, fl[p].numpy()).W(net) for p in range(p0, min(p0 + 4, len(fl)))])
+        for k, o in enumerate(run(net, Ws, bits[p0:p0 + 4], depth, steps)): out[k].append(o)
+    return [torch.cat(o) for o in out]
+
+
+@torch.no_grad()
+def evaluate(net, rng, Pn=20, b=10):
+    res = {}
+    for depth in (3, 4, 5, 6, 7):
+        n = 2 ** (depth + 1) - 1; S = 6 * depth; lev = torch.tensor([int(math.floor(math.log2(i + 1))) for i in range(n)])
+        f = flips(rng, Pn, depth); bits = torch.tensor(rng.integers(0, 2, (Pn, b, 2 ** depth)), dtype=torch.float64); y = targets(bits, f, depth)
+        zero = torch.zeros_like(f); r = {}
+        for key, fl, yy in (('twisted', f, y), ('blind', zero, y), ('plain', zero, targets(bits, zero, depth))):
+            l1, l2 = run_shapes(net, fl, bits, depth, [S, S + 20]); p = (l1 > 0).double()
+            r[key] = dict(all_nodes=float((p == yy).all(-1).double().mean()), node=float((p == yy).double().mean()), root=float((p[..., 0] == yy[..., 0]).double().mean()),
+                          by_level=[float((p[..., lev == lv] == yy[..., lev == lv]).double().mean()) for lv in range(depth + 1)], stable=float(((l1 > 0) == (l2 > 0)).all(-1).double().mean()))
+            if key == 'twisted': p_t = p
+        # one edit: flip one random edge per pattern; the volume's change must equal the predicted change
+        e = torch.tensor(rng.integers(1, n, Pn)); f2 = f.clone(); f2[torch.arange(Pn), e] ^= 1; y2 = targets(bits, f2, depth)
+        p2 = (run_shapes(net, f2, bits, depth, [S])[0] > 0).double()
+        ok = ((p2 != p_t) == (y2 != y)).all(-1) & (p_t == y).all(-1); base = (p_t == y).all(-1)
+        r['one_edit'] = dict(follows=float(ok.double().sum() / max(base.double().sum(), 1)), changed_nodes=float((y2 != y).double().sum(-1).mean()))
+        res[depth] = r
+        print(f"{NAME} depth {depth} ({2 ** depth} bits): twisted all {r['twisted']['all_nodes']:.3f} nodes {r['twisted']['node']:.3f} root {r['twisted']['root']:.3f} | "
+              f"blind all {r['blind']['all_nodes']:.3f} nodes {r['blind']['node']:.3f} | plain all {r['plain']['all_nodes']:.3f} | one edit follows {r['one_edit']['follows']:.2f} "
+              f"| by level " + ' '.join(f'{v:.2f}' for v in r['twisted']['by_level']), flush=True)
+    return res
+
+
+if __name__ == '__main__':
+    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 200); net = TV.Vol(SEED); opt = torch.optim.Adam(net.parameters(), lr=LR); D = 3; hist = []; t0 = time.time()
+    for step in range(1, STEPS + 1):
+        f = flips(rng, PAT, D); bits = torch.tensor(rng.integers(0, 2, (PAT, PER, 2 ** D)), dtype=torch.float64); y = targets(bits, f, D); S = int(rng.integers(4 * D, 6 * D + 1))
+        Ws = torch.stack([Shape(D, f[p].numpy()).W(net) for p in range(PAT)])
+        l1, l2 = run(net, Ws, bits, D, [S, S + 8], noise=NOISE); loss = sum(torch.nn.functional.binary_cross_entropy_with_logits(l, y) for l in (l1, l2)) / 2
+        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        if step % 250 == 0 or step == 1:
+            acc = float(((l1 > 0).double() == y).all(-1).double().mean()); hist.append(dict(step=step, loss=loss.item(), exact=acc))
+            print(f'{NAME} step {step} loss {loss.item():.4f} all nodes {acc:.2f} {time.time() - t0:.0f}s', flush=True)
+    ev = evaluate(net, np.random.default_rng(999))
+    json.dump(dict(name=NAME, geo=GEO, alpha=ALPHA, seed=SEED, steps=STEPS, K=K, hist=hist, test=ev, minutes=(time.time() - t0) / 60), open(f'{HERE}/results/{NAME}.json', 'w'), indent=1)
+    torch.save(dict(state=net.state_dict()), f'{HERE}/runs/{NAME}.pt')
