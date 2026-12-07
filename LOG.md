@@ -7000,3 +7000,8 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - Fits tonight's results here: the fewer-neurons and pattern runs also found that real-valued patterns do not extend in time or length the way bits do (22:16, 23:15).
 - Committed the reviewer's contact-school files as left (REVIEW 2026-12-07 02:05: correction, schools 1 and 2, toy mode built but not published). Left alone, not mine and not in the reviewer's list: untracked `sprite/`, `walk/climb/`, `walk/nest/`.
 - Still running here: `ribbon/seam2.py` (do seams compose).
+
+## 2026-12-07 08:55 — Owner: "Commit and push our current new successes"
+
+- All of tonight's code, results, logs and the two viewer pages were already committed and pushed as they came in (last push f8ce664). What was still only on the laptop: 51 trained weight files from tonight's runs (memory school, pattern schools, proximity volumes, clustering-pass control). Added now, so every result can be re-analysed and recorded for the viewer from the repository.
+- Not committed: `ribbon/results/logs/seam2.log` (run still going); `docs/tentacle/index.html` (changed on the laptop by the reviewer, who wrote that nothing there was published; left for the reviewer / owner); untracked `sprite/`, `walk/climb/`, `walk/nest/` (not mine).
