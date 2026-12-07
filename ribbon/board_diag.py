@@ -12,8 +12,8 @@ for f in ('add', 'sub'):
     for k in ('ported', 'bare'):
         for s in (1, 2, 3):
             net = W2.Vol(s); net.load_state_dict(torch.load(f'{HERE}/runs/board_{f}_{k}_s{s}.pt')['state']); parts[f'{f}_{k}_{s}'] = (f, BD.params(net, True))
-names = list(parts); out = dict(pairs={}, port={})
-for x in names:
+names = list(parts); out = dict(pairs={}, port={}); MAIN = __name__ == '__main__'   # imported (board_labelled.py): only port_states is wanted
+for x in (names if MAIN else []):
     for y in names:
         fx, px = parts[x]; fy, py = parts[y]
         e, b = BD.exact([P0, px, py], [(1, 8), (2, 8)], [fx] * 8 + [fy] * 8, True, 16, np.random.default_rng(3)); out['pairs'][f'{x}|{y}'] = e
@@ -35,12 +35,13 @@ def port_states(Ps, f):
     for _ in range(3 * T): h = (1 - W2.ALPHA) * h + W2.ALPHA * torch.tanh(A * h + h @ W.T + drive)
     ports = (o == 0).numpy(); H = h.numpy()[:, ports]
     return H[c == 0].mean(0), H[c == 1].mean(0), H[c == 0].std(0).mean(), H[c == 1].std(0).mean()
-r0, r1, _, _ = port_states([P0, P0], 'add'); ref_sep = float(np.linalg.norm(r1 - r0)); print(f'reference: port states for signal 0 and 1 are {ref_sep:.2f} apart (32 neurons)')
-for x in names:
-    f, p = parts[x]; m0, m1, s0, s1 = port_states([P0, p], f)
-    out['port'][x] = dict(sep=float(np.linalg.norm(m1 - m0)) / ref_sep, d0=float(np.linalg.norm(m0 - r0)) / ref_sep, d1=float(np.linalg.norm(m1 - r1)) / ref_sep, spread=float((s0 + s1) / 2))
-    row = [out['pairs'][f'{x}|{y}'] for y in names]
-    print(f"{x:16s} port: own 0/1 states {out['port'][x]['sep']:.2f} x ref apart; from ref state 0 {out['port'][x]['d0']:.2f}, state 1 {out['port'][x]['d1']:.2f}   pairs as sender (>= .9): {sum(v >= .9 for v in row)}/12")
-print('pair table (rows send, columns receive), exact at 16 bits:'); print(' ' * 17 + ' '.join(f'{n.replace("ported","P").replace("bare","B"):>9s}' for n in names))
-for x in names: print(f'{x:16s} ' + ' '.join(f'{out["pairs"][f"{x}|{y}"]:9.2f}' for y in names))
-json.dump(out, open(f'{HERE}/results/board_diag.json', 'w'), indent=1)
+if MAIN:
+    r0, r1, _, _ = port_states([P0, P0], 'add'); ref_sep = float(np.linalg.norm(r1 - r0)); print(f'reference: port states for signal 0 and 1 are {ref_sep:.2f} apart (32 neurons)')
+    for x in names:
+        f, p = parts[x]; m0, m1, s0, s1 = port_states([P0, p], f)
+        out['port'][x] = dict(sep=float(np.linalg.norm(m1 - m0)) / ref_sep, d0=float(np.linalg.norm(m0 - r0)) / ref_sep, d1=float(np.linalg.norm(m1 - r1)) / ref_sep, spread=float((s0 + s1) / 2))
+        row = [out['pairs'][f'{x}|{y}'] for y in names]
+        print(f"{x:16s} port: own 0/1 states {out['port'][x]['sep']:.2f} x ref apart; from ref state 0 {out['port'][x]['d0']:.2f}, state 1 {out['port'][x]['d1']:.2f}   pairs as sender (>= .9): {sum(v >= .9 for v in row)}/12")
+    print('pair table (rows send, columns receive), exact at 16 bits:'); print(' ' * 17 + ' '.join(f'{n.replace("ported","P").replace("bare","B"):>9s}' for n in names))
+    for x in names: print(f'{x:16s} ' + ' '.join(f'{out["pairs"][f"{x}|{y}"]:9.2f}' for y in names))
+    json.dump(out, open(f'{HERE}/results/board_diag.json', 'w'), indent=1)

@@ -7392,3 +7392,20 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - **Owner (meanwhile):** "even if we cannot easily make circuit boards, designing a brain by any means is still relevant, it's the intentionallity that I am after". Sorting parts by convention before joining them is such a design rule (a datasheet).
 - **Next, launched now: a labelled port.** `LABEL=1`: during training each port slice is also read out with the reference's own answer weights and must answer "not c" (what a frozen adder slice fed 1, 0 answers; checked on the reference: 98.8% and 99.5% on the two port slices). This fixes which state means 1. 6 runs (add, sub × seeds 1–3), then random boards from the 6 labelled parts.
 - **Predictions:** L1 6 of 6 labelled parts learn the job exactly and all 6 land in the normal family (port states within 0.3 of the gap of the reference's). L2 random boards of labelled parts: ≥ 90% exact on ≥ 36 of 40 boards at 16 and 32 bits.
+
+## 2026-12-07 15:08 — Labelled port: every part that uses the port now writes one convention; random boards of separately trained adders and subtractors work at 16–64 bits without sorting (6 runs, 40 boards per test)
+
+- **Run:** `FUNC=add|sub LABEL=1 SEED=1..3 python board.py` (6 runs; the port slices are also read out with the reference's own answer weights and must answer "not c"). Then `python board_labelled.py` -> `ribbon/results/board_labelled.json`.
+- **Parts:** 4 of 6 learned the job exactly (add s2, s3; sub s2, s3: 100% at 8–32 bits alone; with a port every 4 bits 0.905–1.00). **Seed 1 failed both:** add s1 never learned (0.00; its port states collapsed to one, 0.0 of the reference's gap apart); sub s1 stuck at about 50% exact from step 1,000 (a trap: loss flat at 0.16–0.21).
+- **Convention:** all 5 parts that use the port write the reference's convention (port states within 0.05–0.18 of the gap of the reference's, own states 0.95–1.04 of the gap apart), including the failed sub s1. Unlabelled run for comparison: 4 normal, 5 inverted.
+- **Random boards** (≥ 2 different parts, 4-bit segments, through ports), share of 40 at ≥ 90% exact:
+
+| pool | 16 bits | 32 bits | 64 bits |
+|---|---|---|---|
+| the 4 labelled parts | 40 (lowest 0.98) | 40 (median 0.98, lowest 0.94) | 39 (median 0.95, lowest 0.90) |
+| labelled + the unlabelled normal family (add ported s1, sub ported s2) | 40 (lowest 0.97) | 40 (lowest 0.94) | 40 (median 0.98, lowest 0.92) |
+
+- **Predictions (14:52):** L1 (6 of 6 learn, all normal): **failed in part**: 4 of 6 learned, but the convention held in 5 of 5 that use the port. L2 (≥ 36 of 40 boards at 16 and 32): **held** (40, 40; and 39 at 64).
+- **Reading.** A standard needs both a fixed form (the port's two states) and a fixed meaning (which state is 1). With both, parts trained in separate runs, by different seeds, for different jobs, join into boards that work at up to 8 × the trained length, and they also join with parts from the earlier run that happened to share the convention. The labelled boards are slightly weaker at 64 bits (median 0.95 against 1.00 for the sorted normal family); the weakest part is sub s2 (0.905 with ports at 32 bits). The cost: 2 of 6 seeds failed with the extra port term, against 0 of 12 without it; one seed only (seed 1), so a lead.
+- **Code:** `board_diag.py` now has a main guard (importing it from `board_labelled.py` reran its pair table and rewrote `board_diag.json` with identical numbers, fixed random seeds).
+- **Next options:** a board viewer scene (parts coloured by job, ports, the chain signal travelling); a third job that uses the chain differently (e.g. a comparator or a part that only passes the signal), to see whether "one convention" holds beyond add and sub; the brain-like alternative (no standard; a thin receiving layer learns at each join), to compare effort.
