@@ -6597,3 +6597,8 @@ Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0
 
 - **New: `docs/volume/passes.html`** (https://trbremm.github.io/creepy-crawlers/volume/passes.html, linked from the volume viewer) and `ca/passes_export.py` (writes `docs/volume/passes_data.js` from `ca/results/clusterpass_*.json`). It draws the 16 neurons above the middle board cell (and, faintly, the same 16 above the 8 neighbouring cells), each with a thin line down to the board, turnable by dragging. A slider or Play runs through training: between passes the neurons stand still (or drift, in the gradient arm), at a pass they glide to their new places. Colour: group A–D (letter in the dot) or speaking strength (exciting / quieting). Below: the error over training with the passes marked. 12 runs listed (clustering, random moves, no passes, gradient; seeds 1–3); the shuffled-group control will be added when it finishes.
 - Checked: the page's script run in node on the real data with a stand-in canvas: all 12 runs, both colourings, 21 slider positions each, dragging and play, no errors, all 144 dots drawn every time. **Not checked: how it looks** (no browser available to me).
+
+## 2026-12-07 01:05 — Owner: extrapolation is being worked on in another clone (Möbius volume, modular addition)
+
+- Owner: "Btw, I am figuring out extrapolation in another clone of the repo. A moubius volume can do modular addition very well". Nothing of it is on origin/main yet (fetched).
+- Consequence for the substitution plan of 00:26: item 4 (long addition by position) is **held** here so the two lines do not duplicate each other; the order is now counter, then routes. When the Möbius work lands on main I will read it before touching addition.
