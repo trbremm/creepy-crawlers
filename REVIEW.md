@@ -2416,3 +2416,33 @@ Random sums almost never contain a long carry, and published length-generalising
 - Suggested: (1) a task whose message is more than one bit (a base-3 or base-4 carry), to see whether a seam can still turn it over or does something richer; (2) a seam trained to do something other than "not" (the kind of join decides what happens to what crosses it); (3) the kit on the plain-loop volumes that never saw a seam (04:29 says no, 3 of 6 ignore it: worth one line in the field notes, since it shows the seam's meaning is learned, not given); (4) 128 bits with a carry all the way round, at 3 and 6 steps per slice.
 
 Files written to the laptop: `ribbon/review_check.py`, `ribbon/review_long.py`, and in `ribbon/results/`: `review_seam_check.json`, `review_long_plain_32.json`, `review_long_seam_half_32.json`, `review_long_seam_mirror_32.json`, `review_long32.log`, `review_long64_partial.log`. Please commit and push.
+
+## 2026-12-07 11:25 (real clock): modes of the trained loops and bent rings at five lengths: why the bent ring does not grow
+
+Owner (10:41–11:04): looking for a new front; "maybe we should focus on fixing this volume scaling issue"; "would eigen decomposition on stable clusters help us find a way in this?"; on the fixes I listed: (1) measure distance along the shape "is fundamental indeed, it is how I intuitively thought about it"; (2) grow by adding pieces of fixed curvature "sounds good, if the gains pay off the growth cost"; "let's test the decomposition first, then we decide on training". Also, on method (10:53): stay with visual intuition and shapes that share the problem's intrinsic pattern; a search over arrangements comes later, to dissect what does the job.
+
+**What was done** (`ribbon/review_spectra.py`, no training). The 12 one-number-per-point volumes trained on wrap-round addition (looping cylinder and bent ring, with and without the axis term, 3 seeds) at 8, 16, 32, 64 and 128 slices. The update was linearised around its settled state. With the same bit pair in every slice (00, 01 or 11) the settled state is the same in every slice and the volume's modes are waves round the loop; for each wave (how far it turns per slice) the 16 × 16 block gives 16 mode strengths. Strength near 1 = a slow mode (activity that persists); above 1 = the state is unstable to that wave. The curve of strengths against wave is the volume's fingerprint. Also the full linearisation at the state reached on 3 random sums per length (up to 64).
+
+**Results** (slowest mode, over all waves and the three inputs; exact = the thread's test score):
+
+| volume | 8 slices (trained) | 16 | 128 | exact at 16 / 128 |
+|---|---|---|---|---|
+| looping cylinder, all 6 | identical curve at every length (to rounding) | same | same | .98–1.00 / .76–1.00 |
+| bent ring, A0 s1 | 0.98 at a 3-slice wave | 0.56 | 0.77 | .97 / .58 |
+| bent ring, A0 s2 | 0.82 | 1.00 | 0.93 | .05 / 0 |
+| bent ring, A0 s3 | 0.99 at a 4-slice wave | 0.85 | 0.87 | .44 / 0 |
+| bent ring, A1 s1 | 0.88 | **1.24 (unstable)** | **1.18** | 1.00 / 0 |
+| bent ring, A1 s2 | 1.02 | 0.94 | **1.07** | .86 / 0 |
+| bent ring, A1 s3 | 0.87 | **1.05** | 0.94 | .31 / 0 |
+
+- **The loop's fingerprint does not change with length**, as it must when every neighbourhood stays the same (a check of the code as much as a finding). Its slowest mode is mostly the uniform one and always below 1.
+- **The bent ring's fingerprint changes as soon as it grows, and does not come back.** On average the 16 strengths move 0.009–0.084 per wave and the slowest mode up to 0.31, most of it between 8 and 16 slices; beyond 32 the ring is nearly straight and the curve settles on the straight ring's curve, which is not the one it was trained on. Two of the trained 8-slice rings had learned a slow mode at a particular wavelength (3–4 slices) that exists only at that curvature and is gone at 16. In 3 of 6, larger rings have modes above 1: the resting state is unstable and the ring makes patterns of its own. That fits the other clone's note that the torus "answers confidently and wrongly" when lengthened.
+- **What it does not do:** it does not predict which ring survives at 16 slices. A1 s1 has an unstable mode at 16 and is still exact there; A0 s2 moves little and fails. The uniform-input state is not the state during a real sum, and this is a linear view of a non-linear rule. The real-sum spectra (slow modes per slice) showed no clear pattern.
+- **Reading.** The bent ring's rule is tuned to modes that only exist at its trained curvature; growing it moves them. A shape scales when its fingerprint does not change with size. That is a test any candidate geometry can be given cheaply.
+
+**Consequences for the fixes (my recommendation to the owner)**
+- Fix 1 (distance measured along the shape) keeps every neighbourhood and so the fingerprint identical by construction, like the loop; it will pass this test, and the open question is only whether it keeps anything the curvature was good for.
+- Fix 2 (grow by adding pieces of fixed curvature, a coil wound round the ring) can be screened before training: measure how much each point's neighbour distances change between sizes (zero = fingerprint unchanged). Only shapes that pass need training.
+- A training term "keep the fingerprint the same at two sizes" is possible but not proposed yet.
+
+Files written to the laptop: `ribbon/review_spectra.py`, `ribbon/results/review_spectra_{cyl_loop,torus}_A{0,1}.json`, `ribbon/results/review_spectra.log`. Please commit and push. 12 volumes, 3 seeds per arm; one task.

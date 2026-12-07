@@ -7155,6 +7155,18 @@ The earlier baselines (lattice, MLP rule per neuron, LOG 2026-12-06 22:16 / 22:5
 - **Circulating memory works but buys nothing.** Moving the pattern at half a slice per step, through the seam 10 times by wait 320: learned in 5 of 9 runs (the other 4 stay at answering zero for the whole training, all or nothing). Where learned, .80–.89 at wait 320 in 4 of 5 (.59 in the fifth, which never carried the fine wave), a little below holding, and narrower: it carries only the trained waves. A seam neither helps nor is needed.
 - **Caveats.** Trained waits 0–40 here (the earlier runs used 8–40; with 8–40 travel is not learned at all, pilots). Holding with 8–40 was only piloted (1 seed, 500 steps: .87 at wait 320). Wavelengths 8, 4, 2 here against 8, 4, 2.3 earlier, and here they fit the loop exactly. One loop length (16 slices); patterns of fixed size in training. 3 seeds per arm.
 - **Next, if wanted:** (1) the same volume as an open cylinder or with a different loop length at test, to see whether the loop itself is what stops the fading; (2) memory as a part beside the counter (the coordinator's step 3), now that holding works; (3) the seed-3 seam instability.
+## 2026-12-07 11:21 — Owner sees "complementary quadrants" in a seamed volume: a side-split of the input gains; real in seed 1 only, and there training moved the neurons to make it
+
+- Owner, looking at `ribbon.html` (inverted carry, half-turn seam, seed 1, coloured by gain for bit b): "Interesting complementary quadrants there". In the cross-section, neurons taking in bit b positively sit on one side, negatively on the other.
+- **Why it would matter:** a half turn swaps the two sides, so across the seam each neuron faces neighbours of the opposite sign: a way to turn the carry over. A mirror across the x axis swaps sides only if the split runs along y (direction near 90° or 270°).
+- **Measured on all 30 volumes:** split strength = |Σ gᵢ rᵢ e^{iθᵢ}| / Σ |gᵢ| rᵢ (0 = none, 1 = perfect), against 2,000 shuffles of the gains:
+  - seam volumes, seed 1: half turn: gain a 0.57 (p 0.014), gain b 0.62 (p 0.003); mirror: gain a 0.54 (p 0.020, direction 260°), gain b 0.63 (p 0.019, direction 293°): **both near the y axis, as a mirror seam needs.**
+  - seam volumes, seeds 2 and 3: 0.09–0.44, none below p 0.1.
+  - the 24 volumes without a seam: one of 72 tests below p 0.05 (open cylinder seed 2, gain a, p 0.021), as chance gives. Answer weights: no split anywhere.
+- **Did the neurons move to make it?** Same trained gains, placed at the STARTING positions: half seed 1: 0.27 → 0.57 (a), 0.42 → 0.62 (b); mirror seed 1: 0.31 → 0.54 (a), 0.55 → 0.63 (b), and the split's direction turned from 313° to 260° (a) and 354° to 293° (b), towards the y axis. Seed 1's seam volumes are also the ones that moved most (median 0.45 and 0.36; earlier entry). In seeds 2 and 3 training did not strengthen a split.
+- **Reading.** One mechanism for the seam, found by the owner by eye: arrange the input gains into two opposite sides so that the seam's turn (or mirror) maps each side onto the other. Seed 1 built it by moving neurons, and in the mirror volume oriented it to fit the mirror. Seeds 2 and 3 learned the same seam just as exactly without it, so there is at least one other way. 1 of 3 seeds per seam kind; many tests (90), but the two seed-1 volumes and the mirror's direction agree.
+- Next: what seeds 2 and 3 do instead (activity across the seam, slice by slice).
+
 
 ## 2026-12-07 10:40 UTC — Memory on the open cylinder: the loop is not what stops the fading (3 runs + 6 volumes reshaped, no training; cloud thread)
 
