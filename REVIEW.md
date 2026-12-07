@@ -2049,3 +2049,246 @@ Owner (after the 13:25 entry): "Let's improve the mouth design and add a simple 
 **Seen in LOG 11:25–12:32, not reviewed in full**
 - Another thread redrew the critter species and republished the public critters toy (LOG 12:45), and main now holds a text-merge of that and the learned route rule, confirmed running by the owner (12:32). So my cloud copy of the critters source no longer matches main. Before I touch the critters toy again I will start from the laptop's `walk/web/page.html` and read the live version of the artifact, so the species drawing is not lost.
 - The drift result (11:46) and the wiring school round 1 (12:21) are not reviewed yet.
+
+## 2026-12-06 17:10 (real clock): check of main after pull request #4 (reach, feel, grab as one trained volume); two tests of what the skill rests on
+
+Owner (16:45–16:50), about the tentacle training: "I think we need to abstract the tentacle training even more"; "in additive steps. But I still feel like something is missing"; then "Check the main branch again". Main is at `cac047b` (pull request #4, `walk/tentrfg.py`, `walk/tentglue.py`, LOG_tentacle.md parts 1 and 2).
+
+**What I checked**
+- The numbers in LOG_tentacle.md match the result files (`rfg_scaffold_v1.json`, the six `glue_eval_*` files).
+- Re-run here on the 100 test objects, 16 segments: scaffold 66% (same); the three volumes after ES 61 / 62 / 55% (the log has 60 / 61 / 54; one object each, probably float differences between machines).
+- Read the code for what the volume is given. Four things matter for the owner's question:
+  1. **The object is pinned in space until 5 s** (`World.hold` resets its position every tick; the code note says a free object rolled off before the arm arrived). It cannot be pushed, turned or knocked away while the arm reaches, presses and wraps.
+  2. **A clock input** that ramps from 0 to 1 over the first 3 s, the same 3 s the scaffold spends gliding (2 s) and closing in (1 s).
+  3. **An eye:** every cell is told where the object is, in its own frame.
+  4. **The teacher** plans the whole reach pose by inverse kinematics; the volume copies it. The ES gain on the glue (+5, +4, +2) is inside one standard error (about 5 points), as the log says.
+
+**Two tests** (`walk/tentglue_check.py`, results in `walk/results/feel/glue_check_reviewer.jsonl`; 16 segments, the same 100 test objects, one run per cell; one standard error is about 5 points). Nothing was retrained.
+
+Test 1: the post lets go sooner. Held is judged 2 s after letting go, as in the original.
+
+| the post lets go | scaffold | volume after ES, seeds 1 / 2 / 3 |
+|---|---|---|
+| at 5 s (as trained) | 66% | 61 / 62 / 55% |
+| 2 s after the first touch | 57% | 49 / 48 / 45% |
+| 1 s after the first touch | 0% | 17 / 1 / 6% |
+| at the first touch | 0% | 4 / 0 / 0% |
+
+Test 2: the clock input held at one value for the whole episode (volume only).
+
+| clock | held, seeds 1 / 2 / 3 | touched the object at all |
+|---|---|---|
+| as trained (ramp) | 61 / 62 / 55% | 94 / 100 / 94% |
+| fixed at 0 | 1 / 0 / 2% | 68 / 84 / 61% |
+| fixed at 0.5 | 20 / 9 / 10% | 95 / 100 / 94% |
+| fixed at 1 | 16 / 40 / 15% | 87 / 100 / 76% |
+
+**Reading**
+- **The grab needs the world to hold still for about 2 s after the first touch.** Let go after 1 s and the scaffold holds nothing (it only latches after 1 s of pressing) and the volumes 1–17%. Letting go at the very first touch is a harsh test in air (the object falls at once), so the 1 s and 2 s rows are the fair ones.
+- **The volume keeps time by the clock, not by what it feels.** Without the ramp it loses most of the skill (0–2% at 0; 9–40% at the other fixed values), though the skin and the eye are unchanged. The seed that suffers least is seed 2 at clock 1 (40%).
+- So the result of part 2 stands as stated (one volume of shared cells does the scripted task at 82–92% of its teacher), but what was learned is close to **a script for one scene**, not yet reach, feel and grab as abilities. This is the same thing that showed in the four-arm toy (REVIEW 13:25): the touch carries over, the grab does not, because free objects move at the first touch.
+- This fits the owner's feeling that the training is not abstract enough. Each of the four givens above is a place where the lesson hands over an answer.
+
+**Suggested next checks for the tentacle thread (cheap, no training)**
+- The same two tests on 12 and 24 segments, and the clock test on the copied volumes before ES.
+- Eye switched off after the first touch: does the wrap run on feel alone?
+- Then, for training: drop the clock; let the post let go at a random time after the first touch (or support the object on something it can be pushed off); vary the start time. These are small changes to the same school and would show whether a volume can learn to act on touch.
+
+**Discussed with the owner, not built** (ideas only): lessons with no named objects or phases, scored in the arm's own senses, in additive steps; and three candidates for what is still missing: (1) one question at every step, "what will I feel next if I do this?"; (2) a short memory of a touch; (3) steps in scale as well as in skill.
+
+**Also on main, seen but not reviewed:** critters whole-body collisions (pull request #3, published by the other thread), wiring school round 2, the memory school on raw activity (16:42), drift in the maze bug (11:46).
+
+Files written to the laptop: `walk/tentglue_check.py`, `walk/results/feel/glue_check_reviewer.jsonl`. Please commit and push.
+
+## 2026-12-06 17:50 (real clock): owner: "Maybe the rigid collisions are too much of an issue". Tested: in the four-arm game, yes
+
+Test: the four-arm game exactly as published (both reach operations, the page's grip, the same streams), with only the contact settings of the arm and the objects changed. No brain was changed or trained. Script `walk/tentacle_toy/multi/softrun.mjs`, runs in `multi/soft_runs.txt`. Eaten per 60 s game, 3 runs of 6 games each; the stream supplies at most about 30 objects a game.
+
+| contact between arm and objects | eaten per game | slipped off, of touches, per game |
+|---|---|---|
+| as published (hard, friction 1) | 8.8, 8.0, 3.5 | 54–62 of 64–66 |
+| objects stopped sooner by the water (drag × 5) | 5.8, 6.2, 4.0 | 56–61 of 63–69 |
+| rolling and twisting friction added, nothing else | 4.0, 3.0, 3.5 | 53–64 of 58–70 |
+| slower contact only (time constant 0.08 s instead of 0.02 s) | 13.2, 11.7, 12.0 | 47–53 of 59–66 |
+| slower and softer contact | 24.3, 24.5, 19.7 | 21–32 of 46–53 |
+| a 3 cm soft skin (the force starts before the shapes meet) | 27.0, 26.0, 23.5 | 24–25 of 50–52 |
+| sliding friction 3 instead of 1, nothing else | 26.2, 22.8, 23.5 | 11–12 of 37–39 |
+| soft skin + friction 3 + rolling friction | 25.3, 26.8, 26.8 | 7–8 of 35–37 |
+
+- **The owner is right for the game: contact was the bottleneck, not the brains.** A softer skin or a grippier one triples what the four arms eat (from 4–9 to 20–27 a game), and with both the game is close to what the stream supplies. The "holding at first contact" problem of the 13:25 entry was mostly this.
+- **It is not hardness alone.** A grippier skin with the same hardness does as much as a soft one. Slower contact alone gives a third of the gain. More drag on the objects and rolling friction alone do nothing.
+- **Why friction matters this much I have not looked at** (no single touches examined). The numbers above are outcomes, not a mechanism.
+- The felt hook still adds nothing firm: sucker reflex alone, 1 run of 6 games per setting: 7.8 (published), 23.0 (soft), 25.0 (soft skin), 23.5 (grippy), 28.5 (soft skin + grippy), against 8.8, 24.3, 27.0, 24.3, 25.3 with the hook on the same stream.
+- Honest limits: the soft and grippy values are my guesses, not measured from anything real; friction 3 is high for a bare surface (it stands in for a skin with suckers). While carried, objects sit about 4–5 cm inside the arm's outline in every setting that carries (also with the published hardness): the suckers pull that hard. That is old, but it will show more now that more is carried.
+
+**The same change in the tentacle thread's school does not help** (`walk/tentglue_check.py` with `SOFT=`; scaffold only, 16 segments, 100 test objects, one run per cell; results in `results/feel/glue_check_reviewer_contact.jsonl`). That school has air, no suckers, and the object must rest in a hook.
+
+| contact | held, post lets go at 5 s | post lets go 1 s after the first touch |
+|---|---|---|
+| as trained | 66% | 0% |
+| friction 3 | 55% | 0% |
+| slower and softer | 28% | 0% |
+| both | 0% | 0% |
+
+- The teacher was tuned on hard contact, so this says the teacher would have to be redone for a soft arm; it does not say soft is worse there. The early let-go test stays at 0%: in the school the limit is the script (17:10 entry), not the contact.
+
+**So two different things were in the way:** in the game, the contact; in the school, the scripted scene. Not done: the soft, grippy skin is not in the published toy (owner's decision), and no volume was retrained with it.
+
+Files written to the laptop: `walk/tentacle_toy/multi/softrun.mjs`, `multi/soft_runs.txt`, `walk/tentglue_check.py` (updated), `walk/results/feel/glue_check_reviewer_contact.jsonl`. Please commit and push.
+
+## 2026-12-06 21:00 (real clock): owner's direction for the tentacle training: the hook is not a foundation
+
+Owner (20:56): "We shouldn't be teaching the hook as a foundation, just touch that receives the objective. The hook is a strategy for later."
+
+Earlier today (16:45–17:19), same subject: "I think we need to abstract the tentacle training even more"; "in additive steps. But I still feel like something is missing"; "Maybe the rigid collisions are too much of an issue".
+
+**For the tentacle thread, as I read it (the owner has not yet confirmed the wording of the lesson):**
+- The foundation is the touch sense, and the objective is handed to the touch. Hooking, wrapping and carrying are strategies to be built on top later; they should not be what the first cells are taught or scored on.
+- This fits today's numbers. The touch carried over to the four-arm game (side right 95–97% of about 390 touches a run, 3 runs). The learned hook added nothing firm in any contact setting (17:50 entry), its teacher is a hand-written rule, and the reach-feel-grab volume learned a script for one scene (17:10 entry).
+- My proposal to the owner for what "touch that receives the objective" means as a lesson, not built: the segment cell feels its skin and is given, on the same skin, what should be felt there; it is scored on how close the felt comes to the wanted, in its own senses. Objectives added one at a time: keep this touch, get more skin on it, slide it along the arm, let go. No named objects, no phases, no clock, no hand-written teacher.
+
+Nothing was built or published for this entry. The soft, grippy skin of the 17:50 entry is still not in the public toy (question to the owner open).
+
+## 2026-12-06 22:30 (real clock): contact school, pilot. Touch rewarded for contact time gives pushing; mirrored it pulls; the per-segment rule adds a little
+
+Owner (21:00–21:56): the objective is "touch enough with enough contact permanence", rewarding contact time; "Pushing is fine, it makes sense"; "We can always try the mirror to see if they pull"; "individual segments must want to maximize touch if they are close enough to the object"; "Maybe arm self touch should inhibit", "To avoid full curling"; "Also the sense of touch could propagate to the vicinity"; "Go".
+
+Code `walk/tentcontact.py` (numpy + MuJoCo, no PyTorch), pictures by `walk/tentcontact_strip.py`, weights `walk/runs/tcontact_*.npz`, results `walk/results/contact/`. Built and run in the cloud by the reviewer; about 90 minutes in all.
+
+**The world.** The muscle arm hanging in water. One free object (round, square or long, 3–12 cm) is carried into the arm by a stream until the first touch, then it is free. No eye, no clock, no place on the arm, no suckers, no teacher, no named phases. One shared cell per segment (209 numbers in lesson 1) feels its joint angle and speed, the pressure on its two sides, and two message channels to and from each neighbour. It is used twice per segment, once mirrored, so left and right are the same numbers. Training: evolution on 8 segments, 5 fresh objects per generation, best kept on 24 fixed check objects. Tests: 100 new objects.
+
+**Lesson 1: contact time** (half: share of time in touch; half: longest unbroken touch). 3 runs, 300 / 300 / 450 generations.
+
+| 100 new objects | in touch, 8 segments (trained) | 16 segments | 24 segments | object moved |
+|---|---|---|---|---|
+| limp arm | 2% | 0% | 0% | 1 cm |
+| hand-written curl towards the touch (reference only, nothing copies it) | 63% | 87% | 90% | 0 cm |
+| learned, runs 1 / 2 / 3 | 97 / 94 / 46% | 71 / 94 / 17% | 58 / 88 / 1% | 78 / 73 / 1 cm |
+
+- **Two of three runs learn to keep touching, and they do it by pushing:** after the first touch the arm swings after the object and shoves it ahead (picture `results/contact/step1_push.png`). Only one segment touches. The owner: pushing is fine.
+- Run 3 is slower and different: at 450 generations it rests against the object without moving it (46%), and does not carry over to longer arms.
+- Run 2 carries over to 16 and 24 segments almost unchanged; run 1 loses a third.
+- **First try, discarded (2 runs, 70 generations):** without the left-right symmetry the score sat flat at 0.35 and 0.41 from the start. An untrained cell already leans to one side and pushes whatever comes from there (in touch 100% for objects from one side, 1% from the other). The symmetric cell removes that trap.
+
+**Mirror test, no training** (runs 1 and 2, 8 segments, 100 objects each; picture `mirror_pull.png`). "Touch mirrored" = the cell is told the touch is on the other side; everything else unchanged.
+
+| same cell | in touch | object moved |
+|---|---|---|
+| as learned | 97 / 94% | 78 / 73 cm away (pushed) |
+| as learned, suckers on | 100 / 100% | 70 / 75 cm away |
+| touch mirrored, no suckers | 3 / 0% | 5 / 1 cm |
+| touch mirrored, suckers on | 100 / 100% | 83 / 79 cm the other way (pulled) |
+| muscles swapped, suckers on | 100 / 100% | 48 / 58 cm the other way |
+| limp arm, suckers on (control) | 100% | 1 cm |
+
+- **The owner's guess holds: mirroring the pushing cell gives pulling, but only with suckers.** Without them the arm backs away from what it touched. Suckers alone hold the object and do not move it.
+
+**Lesson 3: the per-segment rule** (lesson 2 was my arm-wide "enough skin" rule, dropped when the owner gave this one). Added to lesson 1's score: every segment's own touch time on the object, minus its time touching its own arm. Added to the cell: a touch felt faintly by nearby segments (halving every 20 cm along the arm) and a sense of touching its own arm; the arm is now solid to itself. The lesson-1 numbers are kept and the new inputs start at zero weight. Runs 1 and 2: 300 more generations; run 3: 150.
+
+| 100 new objects | in touch | segments touching at once | of the segments within 10 cm, share touching | time touching its own arm |
+|---|---|---|---|---|
+| 8 segments: before, runs 1 / 2 / 3 | 97 / 94 / 46% | 0.99 / 1.00 / 0.46 | 38 / 37 / 16% | 0% |
+| 8 segments: after | 97 / 99 / 61% | 1.13 / 1.18 / 0.61 | 41 / 42 / 22% | 0% |
+| 16 segments: before | 71 / 94 / 17% | 0.77 / 1.10 / 0.17 | 19 / 25 / 4% | 0% |
+| 16 segments: after | 88 / 97 / 22% | 1.15 / 1.26 / 0.22 | 28 / 26 / 5% | 0% |
+| 24 segments: before | 58 / 88 / 1% | 0.69 / 1.11 / 0.01 | 12 / 18 / 0% | 0% |
+| 24 segments: after | 80 / 94 / 9% | 1.14 / 1.35 / 0.09 | 21 / 20 / 2% | 0% |
+| hand-written curl, 8 / 16 / 24 segments | 63 / 87 / 90% | 0.97 / 2.55 / 3.34 | 25 / 34 / 30% | 24 / 22 / 38% |
+
+- **A small gain in every run and size, no wrapping.** About 0.15 more segments touching, and run 1 now carries over to longer arms much better (71 → 88%, 58 → 80%). It still pushes (picture `per_segment.png`).
+- **The self-touch rule has had nothing to do yet:** no learned cell ever touches its own arm. The hand-written curl does, a quarter to a third of the time.
+- Not separated: which of the three additions (per-segment score, touch spreading, self-touch) gave the gain. One training per run, all three together.
+- My dropped arm-wide rule, for the record (150 generations, runs 1 and 2, check objects): two patches at once rose from 1–5% to 8–22% of the time.
+
+**Honest limits**
+- A pilot: 3 runs, one of which is slow; 8-segment training only; 4 s episodes; planar; the skin here is two pressure numbers per segment, not the 16-point skin of the touch school.
+- Hard, slippery contact as published (friction 1). The soft, grippy skin of the 17:50 entry was not tried here.
+- Mistake caught and fixed during the work: I first made the arm solid to itself for every pair of segments but direct neighbours; on 24 segments near segments overlap at rest, so the arm "touched itself" all the time. Segments within 20 cm of each other along the arm are now exempt. All numbers above are from after the fix.
+- The object turns with the push and the stream is switched off at the first touch; both are my choices.
+
+**What I would do next** (not started): more generations and more runs; the same lesson with suckers as something the cell controls; the same lesson on the soft, grippy skin; then see whether mirror-with-suckers is enough for "bring it to the mouth" without a new lesson.
+
+Files written to the laptop: `walk/tentcontact.py`, `walk/tentcontact_strip.py`, `walk/runs/tcontact_hard_{1,2,3}.npz`, `walk/runs/tcontact_hard_s3_{1,2,3}.npz`, `walk/results/contact/` (training logs, test results, three pictures, the discarded first try). Please commit and push.
+
+## 2026-12-06 23:25 (real clock): contact school, part 2. A touch-through layer round the object gives wrapping with no teacher
+
+Owner (22:41–22:48): "Maybe we need to resort to an equivalent of inverse kinematics. Teaching by showing what to do, while still having the same principles of time touch, area covered etc."; "We could make the objects a bit amorphous for the early training"; "Maybe we don't even need the teacher if we just use an object with a field of proximity that we reward"; "That would still cause pressure. It's like an object that you can touch through".
+
+Same code (`walk/tentcontact.py`, now with `STEP=5`), same world and cell as the 22:30 entry. New weights `walk/runs/tcontact_hard_s5_{1,2}.npz` and `tcontact_hard_s5w_{1,2}.npz`; results and pictures in `walk/results/contact/`.
+
+**The lesson (STEP=5).** Round the solid object lies a layer 10 cm deep that the skin can feel through: a segment inside it feels pressure, 0 at the layer's edge and 1 at the surface, on the side the object is on. The same quantity is the reward: every segment's depth in the layer, minus its time touching its own arm, added to lesson 1's contact-time score. No teacher, no eye, no clock. Start: the pushing cells of runs 1 and 2 (run 3 never learned to push and was left out). Taught on 16 segments, because an 8-segment arm cannot wrap these objects (20 cm segments, joints bend 1.2 rad at most). 150 generations, about 16 minutes per run on one core.
+
+| 100 new objects, runs 1 / 2 | in touch | segments touching at once | two or more patches | touching its own arm |
+|---|---|---|---|---|
+| 16 segments: pushing cells before | 87 / 93% | 0.97 / 1.03 | 10 / 9% | 0% |
+| 16 segments: after the lesson | 96 / 85% | 3.96 / 2.51 | 81 / 72% | 37 / 41% |
+| 16 segments: then self-touch costing 4× (100 more generations) | 95 / 85% | 2.48 / 1.85 | 65 / 50% | 7 / 8% |
+| 24 segments (never trained): before | 68 / 95% | 0.90 / 1.13 | 18 / 17% | 0% |
+| 24 segments: after | 97 / 88% | 6.01 / 3.08 | 89 / 77% | 47 / 50% |
+| 24 segments: self-touch costing 4× | 97 / 84% | 4.05 / 3.07 | 80 / 68% | 9 / 19% |
+| 8 segments (never in this lesson): after | 78 / 86% | 1.25 / 1.12 | 27 / 18% | 3 / 2% |
+| hand-written curl, 16 / 24 segments | 87 / 90% | 2.55 / 3.34 | 71 / 78% | 22 / 38% |
+| limp arm, 16 segments | 0% | 0.00 | 0% | 0% |
+
+- **The owner's idea works: the arm learns to wrap, with no teacher** (picture `touch_through.png`). Trial and error on hard touch alone had added 0.15 segments in 300 generations (22:30 entry); the layer gives 2.5–4 segments in 150. The smooth "getting warmer" slope is what was missing.
+- **It carries to a longer arm it never saw** (24 segments: 3–6 segments touching).
+- **It coils, as the owner predicted** (touching its own arm 37–41% of the time), about as much as the hand-written curl. With self-touch costing four times as much, 100 more generations bring that to 7–8% while keeping 1.9–2.5 segments on the object (picture `self_touch_cost.png`). So the inhibition can be learned from the score; a weight of 1 was simply too low.
+- Honest limits: 2 runs only; the second is weaker than the first throughout; in touch drops a little for run 2 (93 → 85%); a limp arm already collects a layer score of 1.3 (against 1.6 for pushing and 2.4 for the curl), because the object stops beside it, so the layer reward alone would also pay for just staying near. "Segments touching" above counts real contact with the solid core, not the layer.
+
+**The teacher, checked and not used.** I built a teacher as agreed at 22:42: every tick it solves the joint angles that lay the arm round the object from the touch point on (tangent segments, at most 250° round). Before teaching anything I played its movement and scored it on the owner's principles, 16 segments, 100 objects (`results/contact/teacher_check.txt`):
+- as first written: in touch 28% and 43% (2 pushing cells), 0.4–0.5 segments. It lays the arm round the object loosely and the object floats inside the curl, untouched;
+- aiming inside the surface so that it presses: 52–61%, 0.5–0.6 segments;
+- for comparison, the pushing cells alone: 87–93%.
+So my teacher was worse than what the cells already did, and I would have taught a worse movement. The owner's proximity idea arrived at that moment and made the teacher unnecessary. The teacher code is still in the file (`STEP=4`), unused.
+
+**Amorphous objects** (blobs: a small core with six soft beads on springs) are in the code (`BLOB=1`) and were only measured, not trained on: on blobs the unchanged pushing cell of run 2 already has 1.58 segments touching and two patches 58% of the time (against 1.03 and 9% on rigid shapes), with nothing learned. So softness of the object alone gives much of the "more skin".
+
+**Interruptions.** The owner stopped my runs several times to add the next idea; the mirror test and one teacher check were cut off and re-run in full afterwards. All tables are from complete runs.
+
+**Next (not started):** a third run from scratch (push and layer together); the layer made thinner step by step until only real touch is left; blobs first, then rigid; suckers the cell controls; and the mirror test on the wrapping cells.
+
+Files written to the laptop: `walk/tentcontact.py` and `walk/tentcontact_strip.py` (updated), four weight files, and in `walk/results/contact/`: `train_hard_s5_{1,2}.json`, `train_hard_s5w_{1,2}.json`, `eval_hard_s5.jsonl`, `eval_hard_s5w.jsonl`, `teacher_check.txt`, `touch_through.png`, `self_touch_cost.png`. Please commit and push.
+
+## 2026-12-06 23:50 (real clock): contact school, part 3. Thinning the touch-through layer to nothing: the wrap survives in 1 of 2 runs
+
+Owner (23:26): "Yes" to my proposal to thin the layer bit by bit until only real touch is left, to see whether the wrap survives without it.
+
+**Quick check first: the layer switched off outright** on the wrapping cells (self-touch costing 4×; 16 segments, 100 new objects, nothing retrained).
+
+| layer | in touch, runs 1 / 2 | segments touching at once |
+|---|---|---|
+| 10 cm, as trained | 95 / 85% | 2.48 / 1.85 |
+| 3 cm, never trained for it | 91 / 82% | 1.84 / 1.35 |
+| none | 3 / 28% | 0.03 / 0.28 |
+
+Switched off at once, everything is lost, the push included: the cells had come to rely on feeling the layer.
+
+**Thinning in steps.** From those cells: 7, 5, 3, 1.5, 0.7 and 0 cm, 30 generations each (180 in all, about 18 minutes per run), self-touch still costing 4×, 16 segments. With no layer the skin feels only real touch (plus the touch spread to neighbours and the messages), and the score counts only real touch. On the 24 check objects, at the end of each step:
+
+| layer | run 1: in touch / segments touching | run 2 |
+|---|---|---|
+| 7 cm | 99% / 3.43 | 94% / 2.18 |
+| 5 cm | 97% / 3.65 | 85% / 1.61 |
+| 3 cm | 99% / 3.32 | 82% / 1.47 |
+| 1.5 cm | 96% / 2.89 | 74% / 1.45 |
+| 0.7 cm | 98% / 2.35 | 75% / 1.25 |
+| none, at the switch | 86% / 1.15 | 34% / 0.35 |
+| none, 30 generations later | 96% / 2.54 | 69% / 0.70 |
+
+**Test of the final cells with no layer at all** (100 new objects):
+
+| | in touch, runs 1 / 2 | segments touching at once | two or more patches | touching its own arm |
+|---|---|---|---|---|
+| 16 segments | 85 / 68% | 2.38 / 0.69 | 54 / 1% | 4 / 0% |
+| 24 segments (never trained) | 78 / 61% | 2.33 / 0.62 | 49 / 1% | 19 / 0% |
+| 8 segments (never in these lessons) | 75 / 78% | 0.93 / 0.79 | 16 / 1% | 0 / 0% |
+| for reference, 16 segments: pushing cells / hand-written curl | 87–93% / 87% | 1.0 / 2.55 | 9–10% / 71% | 0% / 22% |
+
+- **Run 1 keeps the wrap with nothing but real touch:** 2.4 segments on the object at once, as many as the hand-written curl and with a fifth of its self-touch (picture `results/contact/no_layer.png`). The layer was a scaffold that could be taken away.
+- **Run 2 loses it** and ends below where the pushing cells started (in touch 68% against 93%). The last step is the cliff in both runs (0.7 cm → none: 2.35 → 1.15 and 1.25 → 0.35 segments); run 1 climbed back within 30 generations, run 2 did not.
+- So: **1 of 2.** Not yet a reliable recipe. Run 2 was the weaker wrapper at every thickness, so "wrap well before the layer goes" may be the condition; that is a guess from two runs.
+- Run 1 with no layer is in touch a little less than the pushing cells (85% against 87–93%) and loses more on 24 segments (78%, self-touch 19%).
+
+**Not done:** more runs; more generations at the last step for run 2; a gentler last step (0.3 cm, or fading the felt pressure and the reward separately); the mirror test on the wrapping cell.
+
+Files written to the laptop: `walk/tentcontact.py` (updated: `HALOS`, `STAGE`, `HALO=0`), `walk/runs/tcontact_hard_s5t_{1,2}.npz`, and in `walk/results/contact/`: `train_hard_s5t_{1,2}.json`, `eval_hard_s5t.jsonl`, `no_layer.png`. Please commit and push.
