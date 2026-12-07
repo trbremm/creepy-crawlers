@@ -7212,7 +7212,7 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
   - L3. Swap test: the two-sided split of input gains (strength ≥ 0.5) goes with seed 1's LAYOUT, not its weights: it forms in ≥ 2 of the 3 runs on seed 1's layout and in ≤ 1 of the 2 runs with seed 1's weights on other layouts.
   - L4. `spread` and `clusters` form the split more often than `surface` (evenly spread points can be divided into two halves by gains; a ring at the wall can too, but its 4 inner points cannot be).
 
-## 2026-12-07 11:47 — Owner's hypothesis: shape matters more for combining volumes than for learning; test planned
+## 2026-12-07 11:51 — Owner's hypothesis: shape matters more for combining volumes than for learning; test planned
 
 - Owner: "I have the feeling that shapes will matter for combining volumes more than for the learning itself".
 - Consistent so far: every seed learned the seam exactly whatever its random layout (6 of 6), but the layouts differ in how they did it (the side-split in seed 1 only, 11:21).
