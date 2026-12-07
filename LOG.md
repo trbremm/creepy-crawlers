@@ -7211,3 +7211,10 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
   - L2. With a designed layout, the three weight seeds agree more with each other (exact at 128 bits, kit) than random-layout seeds did. Low confidence: seeds 2 and 3 of the random runs were already exact.
   - L3. Swap test: the two-sided split of input gains (strength ≥ 0.5) goes with seed 1's LAYOUT, not its weights: it forms in ≥ 2 of the 3 runs on seed 1's layout and in ≤ 1 of the 2 runs with seed 1's weights on other layouts.
   - L4. `spread` and `clusters` form the split more often than `surface` (evenly spread points can be divided into two halves by gains; a ring at the wall can too, but its 4 inner points cannot be).
+
+## 2026-12-07 11:47 — Owner's hypothesis: shape matters more for combining volumes than for learning; test planned
+
+- Owner: "I have the feeling that shapes will matter for combining volumes more than for the learning itself".
+- Consistent so far: every seed learned the seam exactly whatever its random layout (6 of 6), but the layouts differ in how they did it (the side-split in seed 1 only, 11:21).
+- **Test planned (no training), once `layout.py` has run:** hybrid loops built from two trained volumes, slices of A for half the loop and slices of B for the rest (also alternating slices). Each neuron keeps its own volume's place, gains and answer weight; what a neuron hears is computed with the listener's own distance curve. Score: exact inverted-carry sums at 16 and 32 bits. Pairs: same layout, different weights (the designed-layout runs give 3 per layout); different layouts, same weight seed; the swap-test pairs; and each volume with itself (must be exact: a check of the code).
+- **Prediction (owner's hypothesis made concrete):** hybrids of volumes that share a layout work (≥ 90% exact) far more often than hybrids of different layouts, even with different weights; volumes that share weights but not layout combine badly.
