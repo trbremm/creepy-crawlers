@@ -6993,3 +6993,10 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - Doubling the length still works in part with the axis term (0.60–0.81 on either cylinder). Beyond that nothing holds, and the loop gives no advantage for this task.
 - The bent torus repeats the modular-addition lesson: its rule fits the bend it trained on.
 - So the loop helped where the task itself wraps round (the carry). It did not help where the task has a start and runs away from it (continuing a pattern).
+
+## 2026-12-07 08:50 — Remote checked (owner: "The remote has updated, check it")
+
+- Merged origin/main (pull request #7 from the other clone; fast-forward, nothing of mine was unpushed). New there: spirals joined end to end (12 runs: closing the path changes nothing; 0.19–0.40 kept at the trained length, nothing beyond; the moiré pitch is worse than equal pitch), and the wave task with four numbers per point and on the bent torus (24 runs: four numbers lift the trained length from 0.06–0.57 to 0.61–0.95; doubling the length works in part with the axis term; nothing holds beyond; the torus answers confidently and wrongly when lengthened). Its closing reading: the loop helped where the task itself wraps round (the carry), not where the task has a start and runs away from it. Field notes page updated by that clone.
+- Fits tonight's results here: the fewer-neurons and pattern runs also found that real-valued patterns do not extend in time or length the way bits do (22:16, 23:15).
+- Committed the reviewer's contact-school files as left (REVIEW 2026-12-07 02:05: correction, schools 1 and 2, toy mode built but not published). Left alone, not mine and not in the reviewer's list: untracked `sprite/`, `walk/climb/`, `walk/nest/`.
+- Still running here: `ribbon/seam2.py` (do seams compose).

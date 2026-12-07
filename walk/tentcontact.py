@@ -12,7 +12,7 @@ Score of an episode (in the arm's own senses): from the moment the object would 
 
   python tentcontact.py train <seed>        ES on N_TRAIN segments  -> runs/tcontact_<tag>_<seed>.npz, results/contact/train_<tag>_<seed>.json
   python tentcontact.py eval  <seed|limp|stiff|reflex|random> [n]    100 test objects
-env: HALOS / STAGE (thin the layer in stages), HALO=0 (no layer), SELFW, STEP=5 (no teacher: a proximity field round the object, HALO), STEP=4 (lesson 3 + the teacher's showing, LAM0 / FADE0 / FADE1), STEP (1; 2 = arm-wide enough skin, dropped; 3 = per-segment touch, vicinity, own-arm touch), DIAG=1, USE=<tag>, FROM=<tag> (start from that lesson's cell), MORE=1 (carry on an earlier run of this seed for GENS more), N_TRAIN (8), GENS (150), PAIRS (8), OBJ (5), GRIP (0; 1 = sliding friction 3), SUCK (0; 1 = the cell also sets its sucker), TAG, PROCS (2)
+env: STEP=7 (school 2: a target, bring the object close and let go), STEP=6 (school 1: suckers the cell sets, a tug; TUG, SUCKCOST, NOSUCK, ZEROSUCK, FROMKEY / USEKEY), HINT=1, HALOS / STAGE (thin the layer in stages), HALO=0 (no layer), SELFW, STEP=5 (no teacher: a proximity field round the object, HALO), STEP=4 (lesson 3 + the teacher's showing, LAM0 / FADE0 / FADE1), STEP (1; 2 = arm-wide enough skin, dropped; 3 = per-segment touch, vicinity, own-arm touch), DIAG=1, USE=<tag>, FROM=<tag> (start from that lesson's cell), MORE=1 (carry on an earlier run of this seed for GENS more), N_TRAIN (8), GENS (150), PAIRS (8), OBJ (5), GRIP (0; 1 = sliding friction 3), SUCK (0; 1 = the cell also sets its sucker), TAG, PROCS (2)
 """
 import os, sys, re, json, time
 os.environ.setdefault('MUSCTH', '2.4'); os.environ.setdefault('MUSCG', '3.0'); os.environ.setdefault('OMP_NUM_THREADS', '1')
@@ -20,17 +20,22 @@ HERE = os.path.dirname(os.path.abspath(__file__)); WALK = os.environ.get('WALK',
 import numpy as np, mujoco
 import tentacle as tt
 E = os.environ.get
-N_TRAIN, GENS, PAIRS, OBJ, GRIP, SUCK = int(E('N_TRAIN', '8')), int(E('GENS', '150')), int(E('PAIRS', '8')), int(E('OBJ', '5')), E('GRIP', '0') == '1', E('SUCK', '0') == '1'
+N_TRAIN, GENS, PAIRS, OBJ, GRIP, SUCK = int(E('N_TRAIN', '8')), int(E('GENS', '150')), int(E('PAIRS', '8')), int(E('OBJ', '5')), E('GRIP', '0') == '1', (E('SUCK', '0') == '1' or int(E('STEP', '1')) >= 6)
 SELFW = float(E('SELFW', '1'))      # lesson 5: how much a segment touching its own arm costs, against 1 for a segment at touch
-HALO = float(E('HALO', '0.10')); FIELD = E('FIELD', '1' if int(E('STEP', '1')) == 5 else '0') == '1' and HALO > 0      # lesson 5 (STEP=5, owner 22:47-22:48): round the solid object a touch-through layer HALO m deep, felt as pressure (FIELD) and rewarded
+HALO = float(E('HALO', '0.10')); FIELD = E('FIELD', '1' if int(E('STEP', '1')) >= 5 else '0') == '1' and HALO > 0      # lesson 5 (STEP=5, owner 22:47-22:48): round the solid object a touch-through layer HALO m deep, felt as pressure (FIELD) and rewarded
 LAM0, FADE0, FADE1 = float(E('LAM0', '1.0')), int(E('FADE0', '80')), int(E('FADE1', '160'))      # lesson 4 (STEP=4): score + LAM0 x closeness to the shown angles, fading
 DIAG = E('DIAG', '0') == '1'      # eval only: also measure, of the segments within 10 cm of the object, the share that touches it
 MIRROR, SUCKON = E('MIRROR', ''), E('SUCKON', '0') == '1'     # tests without training: MIRROR=touch|muscle, SUCKON=1 (every sucker on all the time; a sucker only acts where something touches)
 STEP = int(E('STEP', '1'))        # 3 (owner, 2026-12-06 21:52-21:55): every segment wants its own touch; touch spreads to the vicinity; touching its own arm counts against a segment        # 2: the second lesson, added to the first: half the score is the same measure counted only while enough skin touches
 TAG = E('TAG', ('grip' if GRIP else 'hard') + ('_suck' if SUCK else '') + ('' if STEP == 1 else f'_s{STEP}'))
-DTT, SUB, T_END, ENOUGH = 0.02, 10, 4.0, 2
-NEW = int(os.environ.get('STEP', '1')) >= 3
-NIN, HID, NOUT = (15 if NEW else 11), 12, 5          # (+ lesson 3: 2 vicinity touch, 2 own-arm touch, appended after the 1) in: q, v, p this side, p other side, 2 from above, 2 from below, 2 own, 1 | out (one side): muscle, 1 up, 1 down, 1 own, sucker
+DTT, SUB, ENOUGH = 0.02, 10, 2
+T_END = {6: 5.0, 7: 6.0}.get(int(E('STEP', '1')), 4.0)
+# school 1 (STEP=6, owner 2026-12-07 00:18-00:20: "teach it to trigger the grab", "let the arm decide"): the cell sets its own suckers; from TUG_AFTER s after the
+# first touch a stream tugs the object away with tug_f newtons; the score is still skin on the object over time, minus a small cost for sucking
+TUGX = float(E('TUGX', '1'))      # the tug is TUGX x (0.3 to 0.6 N)
+TUG, TUG_AFTER, SUCKCOST, NOSUCK = E('TUG', '1' if int(E('STEP', '1')) == 6 else '0') == '1', 1.0, float(E('SUCKCOST', '0.02')), E('NOSUCK', '0') == '1'
+NEW = int(os.environ.get('STEP', '1')) >= 3; AIM = int(os.environ.get('STEP', '1')) >= 7      # AIM (school 2): every segment is told where the target lies from the object, in its own frame (2 numbers, appended last)
+NIN, HID, NOUT = (17 if AIM else 15 if NEW else 11), 12, 5          # (+ lesson 3: 2 vicinity touch, 2 own-arm touch, appended after the 1) in: q, v, p this side, p other side, 2 from above, 2 from below, 2 own, 1 | out (one side): muscle, 1 up, 1 down, 1 own, sucker
 DIM = NIN * HID + HID + HID * NOUT + NOUT
 
 
@@ -42,11 +47,11 @@ def obj_geom(p, fr):
 
 
 def sample_objects(count, seed):
-    rng = np.random.default_rng(seed); out = []
+    rng = np.random.default_rng(seed); out = []; r2 = np.random.default_rng(seed + 9_000_000)      # r2: later additions, so the earlier objects stay the same
     for _ in range(count):
         side = 1 if rng.random() < 0.5 else -1; d0 = float(rng.uniform(0.25, 0.4)); v = float(rng.uniform(0.3, 0.5))
         out.append(dict(shape=int(rng.integers(3)), size=float(rng.uniform(0.03, 0.12)), rot=float(rng.uniform(0, np.pi)), side=side, d0=d0, v=v,
-                        u=float(rng.uniform(0.3, 0.95)), vz=float(rng.uniform(-0.1, 0.1))))
+                        u=float(rng.uniform(0.3, 0.95)), vz=float(rng.uniform(-0.1, 0.1)), tug_f=float(r2.uniform(0.3, 0.6)), tug_a=float(r2.uniform(-1.0, 1.0)), tgt_r=float(r2.uniform(0.5, 1.2)), tgt_a=float(r2.uniform(-1.2, 1.2))))
     return out
 
 
@@ -79,12 +84,15 @@ class World:
         self.ob = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, 'obj'); self.og = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'obj')
         self.ogs = {self.og} | ({mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f'ob{i}') for i in range(NB)} if blob else set())
         self.beads = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f'bead{i}') for i in range(NB)] if blob else []
-        j = m.body_jntadr[self.ob]; self.qa, self.va = m.jnt_qposadr[j], m.jnt_dofadr[j]; self.touched = False; self.c6 = np.zeros(6); self.selfp = np.zeros((n, 2)); self.vic = np.zeros((n, 2)); self.nself = 0; self.tsegs = []; self.k0 = None; self.field = np.zeros((n, 2))
+        j = m.body_jntadr[self.ob]; self.qa, self.va = m.jnt_qposadr[j], m.jnt_dofadr[j]; self.touched = False; self.c6 = np.zeros(6); self.selfp = np.zeros((n, 2)); self.vic = np.zeros((n, 2)); self.nself = 0; self.tsegs = []; self.k0 = None; self.field = np.zeros((n, 2)); self.tick = 0; self.t_touch = None; self.tgt = np.array([p.get('tgt_r', 1.0) * np.sin(p.get('tgt_a', 0.0)), tt.BASEZ - p.get('tgt_r', 1.0) * np.cos(p.get('tgt_a', 0.0))]); self.aim = np.zeros((n, 2)); self.suck = np.zeros(n); self.tug_on = False; self.x_tug = None
         k = np.arange(n); self.V = 0.5 ** (np.abs(k[:, None] - k[None, :]) * (tt.LENGTH / n) / 0.2); np.fill_diagonal(self.V, 0.0)      # touch spreads along the arm, halving every 20 cm
         self.vel = np.array([-p['side'] * p['v'], 0.0, p['vz']]); self.t_arr = int(round((p['d0'] - 0.05) / p['v'] / DTT)); mujoco.mj_forward(m, d)
 
     def step(self, aR, aL, suck=None):
-        m, d, n = self.m, self.d, self.n; d.ctrl[:n] = aR; d.ctrl[n:2 * n] = aL; d.ctrl[2 * n:3 * n] = 0 if suck is None else suck
+        m, d, n = self.m, self.d, self.n; d.ctrl[:n] = aR; d.ctrl[n:2 * n] = aL; d.ctrl[2 * n:3 * n] = 0 if suck is None else suck; self.suck = np.zeros(n) if suck is None else np.asarray(suck, float); self.tick += 1
+        if TUG and self.t_touch is not None and self.tick - self.t_touch >= int(TUG_AFTER / DTT):      # the stream tugs the object back the way it came, give or take tug_a
+            p = self.p; d.xfrc_applied[self.ob, :3] = TUGX * p.get('tug_f', 0.0) * np.array([p['side'] * np.cos(p.get('tug_a', 0.0)), 0.0, np.sin(p.get('tug_a', 0.0))])
+            if not self.tug_on: self.tug_on = True; self.x_tug = d.xpos[self.ob].copy()
         for _ in range(SUB):
             if not self.touched: d.qvel[self.va:self.va + 3] = self.vel       # the stream carries it until the first touch
             d.qpos[self.qa + 1] = 0.0; d.qvel[self.va + 1] = 0.0; d.qvel[self.va + 3] = 0.0; d.qvel[self.va + 5] = 0.0   # the object stays in the arm's plane
@@ -98,7 +106,11 @@ class World:
                     mujoco.mj_contactForce(m, d, i, self.c6)
                     if other in self.ogs: pres[k, s] += abs(self.c6[0]); patches.add((k, s))
                     else: selfp[k, s] += abs(self.c6[0]); selfs.add(k)
-        if patches: self.touched = True
+        if patches:
+            self.touched = True
+            if self.t_touch is None: self.t_touch = self.tick
+        if AIM:      # target minus object, turned into every segment's own frame: (towards side 0, along the segment), squashed at half a metre
+            dv = self.tgt - d.xpos[self.ob][[0, 2]]; R = d.xmat[self.bid].reshape(n, 3, 3); self.aim = np.tanh(np.stack([R[:, 0, 0] * dv[0] + R[:, 2, 0] * dv[1], R[:, 0, 2] * dv[0] + R[:, 2, 2] * dv[1]], 1) / 0.5)
         self.field = self.halo(HALO) if FIELD else np.zeros((n, 2))      # the touch-through layer: felt as pressure, 0 at its edge, 1 at the surface
         self.selfp = selfp; self.vic = np.tanh(self.V @ np.maximum(np.tanh(pres / 2), self.field)); self.nself = len(selfs); self.tsegs = sorted({k for k, _ in patches}); self.nseg = len(self.tsegs)
         return pres, len(patches)
@@ -147,14 +159,14 @@ class Cell:
         if MIRROR == 'touch': p = p[:, ::-1]; vic = vic[:, ::-1]          # operation: the touch is reported on the other side (the response to a touch is mirrored, the rest of the cell is untouched)
         _ = 0; ab = np.concatenate([z, self.down[:-1]]); be = np.concatenate([self.up[1:], z]); one = np.ones((n, 1))
         # side 0 of a segment is its local +x; a positive joint angle bends the part below towards -x, so muscle L (gear -1) curls towards side 0
-        xa = np.concatenate([(-q / tt.JMAX)[:, None], -np.tanh(v / 5)[:, None], p, ab, be, self.own, one] + ([vic, sf] if NEW else []), 1)                       # as seen from side 0
-        xb = np.concatenate([(q / tt.JMAX)[:, None], np.tanh(v / 5)[:, None], p[:, ::-1], ab[:, ::-1], be[:, ::-1], self.own[:, ::-1], one] + ([vic[:, ::-1], sf[:, ::-1]] if NEW else []), 1)   # mirrored
+        xa = np.concatenate([(-q / tt.JMAX)[:, None], -np.tanh(v / 5)[:, None], p, ab, be, self.own, one] + ([vic, sf] if NEW else []) + ([W.aim] if AIM else []), 1)                       # as seen from side 0
+        xb = np.concatenate([(q / tt.JMAX)[:, None], np.tanh(v / 5)[:, None], p[:, ::-1], ab[:, ::-1], be[:, ::-1], self.own[:, ::-1], one] + ([vic[:, ::-1], sf[:, ::-1]] if NEW else []) + ([W.aim * np.array([-1.0, 1.0])] if AIM else []), 1)   # mirrored
         oa = np.tanh(xa @ self.W1.T + self.b1) @ self.W2.T + self.b2; ob = np.tanh(xb @ self.W1.T + self.b1) @ self.W2.T + self.b2
         self.up = np.tanh(np.stack([oa[:, 1], ob[:, 1]], 1)); self.down = np.tanh(np.stack([oa[:, 2], ob[:, 2]], 1)); self.own = np.tanh(np.stack([oa[:, 3], ob[:, 3]], 1))
         sg = lambda u: 1 / (1 + np.exp(-(u - 2.0)))                                                                                   # muscles start nearly relaxed
         aR, aL = sg(ob[:, 0]), sg(oa[:, 0])
         if MIRROR == 'muscle': aR, aL = aL, aR      # operation: the two muscles swapped
-        return aR, aL, (sg(0.5 * (oa[:, 4] + ob[:, 4])) if SUCK else (np.ones(n) if SUCKON else None))                                         # aR, aL (aL = the pass seen from side 0), sucker
+        return aR, aL, (np.ones(n) if SUCKON else np.maximum(0.0, np.tanh(0.5 * (oa[:, 4] + ob[:, 4]))) if (SUCK and not NOSUCK) else None)      # the sucker is off until its numbers say otherwise                                         # aR, aL (aL = the pass seen from side 0), sucker
 
 
 LATCH, IK_FROM, IK_UP, SQ = E('LATCH', '1') == '1', int(E('IK_FROM', '1')), E('IK_UP', 'cell'), float(E('SQ', '1.0'))      # teacher variants
@@ -205,11 +217,19 @@ class Fixed:   # references: limp, stiff, and a hand-written curl towards the to
 
 def episode(n, p, ctl, trace=False, lam=0.0):
     W = World(n, p); nt = int(T_END / DTT); c = np.zeros(nt); pres = np.zeros((n, 2)); tr = []
-    x1 = None; sg = np.zeros(nt); sl = np.zeros(nt); nr = [0, 0]; pm = [0.0, 0]; hl = np.zeros(nt)
+    x1 = None; sg = np.zeros(nt); sl = np.zeros(nt); nr = [0, 0]; pm = [0.0, 0]; hl = np.zeros(nt); sk_all = 0.0; sk_t = [0.0, 0]; sk_n = [0.0, 0]; tg = [0, 0]; dT = np.full(nt, np.nan); D0 = None
     for t in range(nt):
         aR, aL, sk = ctl(W, pres, t); pres, k = W.step(aR, aL, sk); c[t] = k; sg[t] = W.nseg; sl[t] = W.nself
+        if SUCK or SUCKON:
+            sk_all += float(W.suck.mean()); on_ = np.zeros(n, bool); on_[W.tsegs] = True
+            if on_.any(): sk_t[0] += float(W.suck[on_].mean()); sk_t[1] += 1
+            if (~on_).any(): sk_n[0] += float(W.suck[~on_].mean()); sk_n[1] += 1
+        if W.tug_on: tg[0] += int(k > 0); tg[1] += 1
+        if STEP == 7:
+            dT[t] = float(np.linalg.norm(W.d.xpos[W.ob][[0, 2]] - W.tgt))
+            if D0 is None and W.touched: D0 = max(0.05, dT[t])
         if DIAG and t % 5 == 0 and t >= W.t_arr: a_, b_ = W.near(); nr[0] += a_; nr[1] += b_
-        if STEP == 5 and t >= W.t_arr: hl[t] = W.field.sum() if FIELD else W.nseg      # with no layer left, a segment counts when it really touches
+        if STEP >= 5 and t >= W.t_arr: hl[t] = W.field.sum() if FIELD else W.nseg      # with no layer left, a segment counts when it really touches
         if lam > 0 or DIAG:
             T = shown(W)
             if T is not None and T[1].any(): pm[0] += float(np.minimum(1, np.abs(W.d.qpos[:n] - T[0])[T[1]] / tt.JMAX).mean()); pm[1] += 1
@@ -224,8 +244,17 @@ def episode(n, p, ctl, trace=False, lam=0.0):
     s3 = float((sg[a:] - sl[a:]).mean()) / 2      # lesson 3: every segment's own touch time on the object, minus its time touching its own arm (2 segments touching = 1)
     s5 = float((hl[a:] - SELFW * sl[a:]).mean()) / 2      # lesson 5 (owner, 22:47): every segment's depth in the object's halo (1 at touch), minus its time touching its own arm (2 segments at touch = 1)
     match = 1 - pm[0] / pm[1] if pm[1] else 0.0      # how close the joints below the touch are to the shown angles (1 = the same)
-    pr = s1 if STEP == 1 else 0.5 * s1 + 0.5 * (s2 if STEP == 2 else s5 if STEP == 5 else s3)
-    out = dict(score=pr + lam * match, principles=pr, match=match, halo=s5, step1=s1, step2=s2, step3=s3, segs=float(sg[a:].mean()), selftouch=float((sl[a:] > 0).mean()), near_share=(nr[1] / nr[0] if nr[0] else 0.0), near_n=nr[0] / max(1, len(range(a, nt, 5))), touch=float(on.mean()), enough=float((seg >= ENOUGH).mean()), longest=float(max((len(r) for r in ''.join('1' if o else '0' for o in on).split('0')), default=0)) * DTT, end=float(on[-25:].mean()),
+    pr = s1 if STEP == 1 else 0.5 * s1 + 0.5 * (s2 if STEP == 2 else s5 if STEP >= 5 else s3)
+    if STEP == 6: pr -= SUCKCOST * sk_all / nt
+    aim = {}
+    if STEP == 7:      # school 2 (owner): "move as close as possible to the target and let go"
+        if D0 is None: pr = 0.0; aim = dict(d0=float(dT[a]), d_end=float(dT[-1]), d_best=float(np.nanmin(dT)), released=0.0, close_end=0.0)
+        else:
+            t1 = int(np.argmax(~np.isnan(dT) & (np.arange(nt) >= (W.t_touch or 0)))); cl = 1 - np.minimum(1, dT[t1:] / D0); rel = float(1 - on[-25:].mean())
+            pr = 0.25 * float(cl.mean()) + 0.25 * float(cl.max()) + 0.25 * float(cl[-1]) + 0.25 * float(cl[-1]) * rel - 0.1 * float((sl[a:] > 0).mean()) - SUCKCOST * sk_all / nt
+            aim = dict(d0=D0, d_end=float(dT[-1]), d_best=float(np.nanmin(dT[t1:])), released=rel, close_end=float(cl[-1]))
+    out = dict(score=pr + lam * match, principles=pr, match=match, halo=s5, **aim, suck_touching=(sk_t[0] / sk_t[1] if sk_t[1] else 0.0), suck_free=(sk_n[0] / sk_n[1] if sk_n[1] else 0.0),
+               tug_touch=(tg[0] / tg[1] if tg[1] else 0.0), tugged=float(tg[1] > 0), tug_dist=(float(np.linalg.norm(W.d.xpos[W.ob] - W.x_tug)) if W.x_tug is not None else 0.0), step1=s1, step2=s2, step3=s3, segs=float(sg[a:].mean()), selftouch=float((sl[a:] > 0).mean()), near_share=(nr[1] / nr[0] if nr[0] else 0.0), near_n=nr[0] / max(1, len(range(a, nt, 5))), touch=float(on.mean()), enough=float((seg >= ENOUGH).mean()), longest=float(max((len(r) for r in ''.join('1' if o else '0' for o in on).split('0')), default=0)) * DTT, end=float(on[-25:].mean()),
                moved=0.0 if x1 is None else p['side'] * (float(W.d.xpos[W.ob][0]) - x1))     # + = pushed back the way it came, - = pulled through to the arm's other side
     return (out, tr) if trace else out
 
@@ -233,7 +262,7 @@ def episode(n, p, ctl, trace=False, lam=0.0):
 def set_halo(h):
     """the depth of the touch-through layer (m); 0 = no layer, only real touch is felt and counted"""
     global HALO, FIELD
-    HALO = float(h); FIELD = STEP == 5 and HALO > 0
+    HALO = float(h); FIELD = STEP >= 5 and HALO > 0
 
 
 def make(who, n):
@@ -262,7 +291,10 @@ def train(seed):
     from multiprocessing import get_context
     rng = np.random.default_rng(seed); th = 0.1 * rng.standard_normal(DIM); sig, lr = 0.08, 0.03; m1 = np.zeros(DIM); m2 = np.zeros(DIM)
     val = sample_objects(24, 77_000); best = (-1, th.copy()); log = []; t0 = time.time(); g0 = 0
-    if E('FROM'): th = widen(np.load(f"{HERE}/runs/tcontact_{E('FROM')}_{seed}.npz")['theta']); best = (-1, th.copy())      # start from another lesson's cell (additive steps)
+    if E('FROM'):
+        th = widen(np.load(f"{HERE}/runs/tcontact_{E('FROM')}_{seed}.npz")[E('FROMKEY', 'theta')])
+        if E('ZEROSUCK') == '1': W2 = th[NIN * HID + HID:NIN * HID + HID + HID * NOUT].reshape(NOUT, HID); W2[4] = 0.0; th[-1] = 0.0      # the sucker output starts silent
+        best = (-1, th.copy())      # start from another lesson's cell (additive steps)
     if E('MORE') == '1':     # carry on from the last weights of an earlier run of this seed (same check objects, so the best is comparable)
         z = np.load(f'{HERE}/runs/tcontact_{TAG}_{seed}.npz'); J = json.load(open(f'{HERE}/results/contact/train_{TAG}_{seed}.json')); th = z['last'].copy(); best = (J['best_val'], z['theta'].copy()); log = J['log']; g0 = J['gens']
         rng = np.random.default_rng(seed + 1000 * g0)
@@ -277,7 +309,7 @@ def train(seed):
                 print(f"seed {seed} gen {g0 + g}: score {v['score']:.3f} segs {v.get('segs', 0):.2f} self {v.get('selftouch', 0):.2f} touch {v['touch']:.2f} enough {v['enough']:.2f} longest {v['longest']:.2f} s  ({time.time() - t0:.0f} s)", flush=True)
             if g == GENS: break
             objs = sample_objects(OBJ, 1_000_000 * seed + g0 + g); eps = rng.standard_normal((PAIRS, DIM))
-            lam = 0.0 if STEP < 4 else LAM0 * min(1.0, max(0.0, (FADE1 - (g0 + g)) / max(1, FADE1 - FADE0)))      # lesson 4: the showing counts fully until FADE0, fades to nothing by FADE1
+            lam = 0.0 if not (STEP == 4 or E('HINT') == '1') else LAM0 * min(1.0, max(0.0, (FADE1 - (g0 + g)) / max(1, FADE1 - FADE0)))      # lesson 4 only (or HINT=1): the showing counts fully until FADE0, fades to nothing by FADE1. NOTE 2026-12-07: until this fix the hint was also on, by mistake, in every STEP=5 run (tags hard_s5, hard_s5w, hard_s5t)
             f = np.array(pool.map(_fit, [(th + s * sig * e, N_TRAIN, objs, lam) + (() if h is None else (h,)) for e in eps for s in (1, -1)])).reshape(PAIRS, 2)
             r = np.argsort(np.argsort(f.ravel())).reshape(PAIRS, 2) / (2 * PAIRS - 1) - 0.5; grad = ((r[:, 0] - r[:, 1])[:, None] * eps).sum(0) / (PAIRS * sig)
             m1 = 0.9 * m1 + 0.1 * grad; m2 = 0.999 * m2 + 0.001 * grad ** 2; th = th + lr * (m1 / (1 - 0.9 ** (g + 1))) / (np.sqrt(m2 / (1 - 0.999 ** (g + 1))) + 1e-8)
@@ -288,14 +320,15 @@ def train(seed):
 def widen(th):
     """a cell of an earlier lesson (11 inputs) as a cell of lesson 3 (15): the same numbers, the new inputs start with zero weight"""
     if len(th) == DIM: return th.copy()
-    W1 = th[:11 * HID].reshape(HID, 11); return np.concatenate([np.concatenate([W1, np.zeros((HID, NIN - 11))], 1).ravel(), th[11 * HID:]])
+    k = (len(th) - HID - HID * NOUT - NOUT) // HID      # how many inputs the older cell has (11, 15 or 17)
+    W1 = th[:k * HID].reshape(HID, k); return np.concatenate([np.concatenate([W1, np.zeros((HID, NIN - k))], 1).ravel(), th[k * HID:]])
 
 
 def load(who):
     if who in ('limp', 'stiff', 'reflex', 'reflex-'): return who
     if who == 'random': return 0.1 * np.random.default_rng(999).standard_normal(DIM)
     if who.startswith('shown'): return ('shown', widen(np.load(f"{HERE}/runs/tcontact_hard_{who[5:]}.npz")['theta']))      # shown<seed>: the teacher played on that seed's pushing cell
-    return widen(np.load(f"{HERE}/runs/tcontact_{E('USE', TAG)}_{who}.npz")['theta'])      # USE=<tag>: test another lesson's cell in this lesson's world
+    return widen(np.load(f"{HERE}/runs/tcontact_{E('USE', TAG)}_{who}.npz")[E('USEKEY', 'theta')])      # USE=<tag>: test another lesson's cell in this lesson's world
 
 
 if __name__ == '__main__':

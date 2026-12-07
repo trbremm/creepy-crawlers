@@ -6,7 +6,7 @@ import tentcontact as C, tentacle as tt
 out, n, oi, whos = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]
 p = C.sample_objects(100, 31_000)[oi]
 if os.environ.get('BLOB') == '1': p = dict(p, blob=True)
-times = [0.4, 1.0, 1.6, 2.4, 3.9]; names = dict(limp='limp arm', reflex='hand-written curl (reference)', stiff='stiff arm')
+times = [0.4, 1.0, 1.6, 2.4, 3.9] if C.T_END <= 4 else [0.5, 1.5, 2.5, 4.0, C.T_END - 0.1]; names = dict(limp='limp arm', reflex='hand-written curl (reference)', stiff='stiff arm')
 fig, ax = plt.subplots(len(whos), len(times), figsize=(2.6 * len(times), 2.75 * len(whos)), squeeze=False)
 def shape(a, c, rot, col):
     s = p['size']
@@ -22,6 +22,7 @@ for r, who in enumerate(whos):
         rad = tt.radii(n)
         for j in range(n): a.plot(P[j:j + 2, 0], P[j:j + 2, 1], color='#8a3b5c', lw=max(1.5, rad[j] * 2 * 72 * 2.6 / 2.0), solid_capstyle='round')
         col = '#f2b84b' if k > 0 else '#9fd39f'
+        if os.environ.get('STEP') == '7': a.plot([p['tgt_r'] * np.sin(p['tgt_a'])], [tt.BASEZ - p['tgt_r'] * np.cos(p['tgt_a'])], marker='x', color='k', ms=9, mew=2)      # the target
         if os.environ.get('HALO_DRAW') == '1': a.add_patch(Circle(oc, (1.0, 1.41, 1.5)[p['shape']] * p['size'] + 0.10, fc='#f6e7b0', ec='#c9a94a', lw=0.6, ls='--', alpha=0.45))      # the touch-through layer, drawn as a circle (roughly)
         if beads:
             for bxy in beads: a.add_patch(Circle(bxy, 0.45 * p['size'], fc=col, ec='k', lw=0.5, alpha=0.85))

@@ -2292,3 +2292,68 @@ Switched off at once, everything is lost, the push included: the cells had come 
 **Not done:** more runs; more generations at the last step for run 2; a gentler last step (0.3 cm, or fading the felt pressure and the reward separately); the mirror test on the wrapping cell.
 
 Files written to the laptop: `walk/tentcontact.py` (updated: `HALOS`, `STAGE`, `HALO=0`), `walk/runs/tcontact_hard_s5t_{1,2}.npz`, and in `walk/results/contact/`: `train_hard_s5t_{1,2}.json`, `eval_hard_s5t.jsonl`, `no_layer.png`. Please commit and push.
+
+## 2026-12-07 02:05 (real clock): a correction, its control, school 1 (grab), school 2 (deliver and let go), and the toy mode (built, not published)
+
+Owner (00:18–00:25): "Now we should teach it to trigger the grab and then a similar school to teach it to move as close as possible to the target and let go"; "Let's leverage from the learned contact, let the arm decide"; "If it goes well, integrate into the toy".
+
+### A correction to the 23:25 and 23:50 entries
+- **My mistake.** In every touch-through run of those entries (tags `hard_s5`, `hard_s5w`, `hard_s5t`) the teacher's hint was still on in the training score: for the first 80 generations "how close the joints below the touch are to the teacher's angles" counted with weight 1, fading out by generation 160. I had written the switch as "lesson 4 and later" where it should have been "lesson 4 only". So "wrapping with no teacher" was not shown by those runs. The tests were not affected (no teacher in testing, and the kept cells were chosen on the owner's principles alone).
+- **The control** (tag `hard_s5n`): the same lesson, same starting cells and settings, hint truly off, 150 generations, 2 runs; 100 new objects.
+
+| 16 segments, runs 1 / 2 | in touch | segments touching at once | touching its own arm |
+|---|---|---|---|
+| with the stray hint (23:25 entry) | 96 / 85% | 3.96 / 2.51 | 37 / 41% |
+| hint off (control) | 95 / 93% | 3.73 / 2.17 | 24 / 21% |
+| 24 segments, hint off | 95 / 94% | 5.42 / 3.06 | 53 / 49% |
+
+- **The conclusion stands: the wrap comes from the touch-through layer, with no teacher.** The hint made no visible difference.
+- Still unverified without the hint: the "self-touch costing 4×" result and the thinning result (1 of 2 runs keeps the wrap with no layer). They came from the hinted lineage and I have not re-run them. School 1 below does use the 4× cost on the clean cells and self-touch falls there too (27 / 19% → 18 / 8%).
+
+### School 1: the grab (STEP=6, tag `hard_s6`)
+The cell sets its own suckers (output starts silent). One second after the first touch a stream tugs the object back the way it came. The score is unchanged (skin on the object over time, self-touch costing 4×) minus a small cost for sucking. No "hold" wire: the arm decides. From the clean wrapping cells, 16 segments, 120 generations, 2 runs.
+
+**Before any training: the wrap is already a grab.** Wrapping cells, suckers off, 100 new objects, in touch during the tug (runs 1 / 2): tug 0.3–0.6 N 96 / 95%; tug 2.4–4.8 N 90 / 81%; a limp arm 0%. So school 1 was trained with the strong tug.
+
+| 100 new objects, tug 2.4–4.8 N, runs 1 / 2 | in touch during the tug | in touch at the end | touching its own arm | sucker on touching / on free segments |
+|---|---|---|---|---|
+| wrap alone | 90 / 81% | 84 / 73% | 27 / 19% | – |
+| after school 1 | 92 / 97% | 89 / 96% | 18 / 8% | 0.32 / 0.36 and 0.79 / 0.42 |
+| after school 1, 24 segments (never trained) | 92 / 97% | 90 / 94% | 38 / 30% | |
+
+- Run 2 learned it (81 → 97%) and uses its suckers mostly where it touches. Run 1 gained little (90 → 92%) and runs its suckers at a third everywhere, touching or not: not a trigger.
+
+### School 2: bring it to a target and let go (STEP=7, tag `hard_s7`)
+Every segment is told where the target lies from the object, in its own frame (2 numbers, new inputs start at zero weight). No tug. Score: closeness of the object to the target (average, best moment and end), plus the end closeness again if the arm is no longer touching. The skin-on-object reward is gone, so holding is only worth what it does for delivery. From school 1's cells, 16 segments, 300 generations, 2 runs.
+
+| 100 new objects | distance to the target: start → end | let go at the end | within 15 cm and let go | within 30 cm |
+|---|---|---|---|---|
+| limp arm | 68 → 68 cm | – | 3% | 14% |
+| run 1 | 63 → 25 cm | 93% | 57% | 76% |
+| run 2 | 70 → 18 cm | 69% | 37% | 87% |
+| run 1 / 2 on 24 segments (never trained) | 64 → 30 / 69 → 35 cm | 93 / 92% | 48 / 34% | 69 / 61% |
+
+- **Both runs learned to deliver and to take the arm away** (picture `results/contact/school2_deliver.png`). Run 1 lets go almost always and is in touch only 24% of the episode: it moves the object with short pushes and scoops more than by carrying it. Run 2 carries more and lets go less.
+- About a quarter of objects are still left more than 30 cm away (run 1).
+- Honest limits: 2 runs; 6 s episodes; one object; the target direction is given to the arm (it has no eye); "let go" is judged over the last half second only.
+
+### The toy (built and checked, not published; the owner said he wants it integrated if it goes well, and republishing the public page needs his go)
+- New mode "Touch school" in the Ink tentacle page, first in the Game list: lessons Push, Wrap, Grab, Deliver; switches "Mirror the touch" and "Suckers on" (push becomes pull with both); speed. The arm comes out of a hole in the back wall; rust dots show what each segment feels; a pale ring shows the touch-through layer; an arrow shows the tug; a cross the target. Shown: push run 2, wrap run 1 (hint off), grab run 2, deliver run 1.
+- `walk/tentacle_toy/contact/contact.js` is the school's world and cell on the browser's physics. **Against Python:** positions agree to under 0.001 mm on 16 reference episodes (4 per lesson), and school 2 gives the same verdict on 100 of 100 test objects (`parity.mjs`, `deliver_stats.mjs`).
+- In the real viewer, one pass through all four lessons and the switches: no script errors. One session there: push in touch 87% over 35 objects, wrap 93% over 31, grab 100% over 25.
+- A slip on the way: with weights rounded to 6 decimals an earlier deliver cell drifted apart from Python after about 2 s; the page now carries the weights in full.
+
+### Files written to the laptop (please commit and push)
+- `walk/tentcontact.py` (updated), `walk/tentcontact_strip.py`, `walk/tentcontact_export_js.py`, `walk/tentcontact_ev7.py`, `walk/tentcontact_ref_js.py`
+- `walk/runs/tcontact_hard_{s5n,s6,s7}_{1,2}.npz`; `walk/results/contact/`: `train_hard_{s5n,s6,s7}_{1,2}.json`, `eval_hard_{s5n,s6,s7}.jsonl`, `school2_deliver.png`, `toy_touch_school.png`
+- `walk/tentacle_toy/touch_page.html`, `walk/tentacle_toy/contact/` (`contact.js`, `cells.json`, `parity.mjs`, `deliver_stats.mjs`, five reference files), `walk/tentacle_toy/feel_ref/page_patch_touch.py`
+- Not written: `docs/tentacle/` (it is the copy of the published page, and nothing was published).
+
+## 2026-12-07 08:55 (real clock): Ink tentacle republished with the Touch school mode
+
+Owner (08:50): "Yes" to republishing the public page with the Touch school mode and writing the published copy to `docs/tentacle/`.
+
+- The public "Ink tentacle" is now version 1796629829-07e4 (was 1796564026-0572). Changed: `index.html` (188,922 bytes) and a new file `contact.json` (55,988 bytes: the arm's model and the four cells). `feel.json`, `tent.json` and the MuJoCo files are unchanged.
+- It is the page described in the 02:05 entry, with nothing changed since: mode "Touch school" first in the Game list (Push, Wrap, Grab, Deliver; "Mirror the touch", "Suckers on"); the other three modes as before. Checked before publishing that the live version and its files were still the ones I built on.
+- Written to the laptop: `docs/tentacle/index.html`, `docs/tentacle/contact.json`, `walk/tentacle_toy/web/index.html`, `walk/tentacle_toy/web/contact.json` (the same two files twice). `walk/tentacle_toy/touch_page.html` from the 02:05 entry is the same page.
+- Please commit and push, so the GitHub page copy matches the published toy. The site's `docs/tentacle/` needs both files; without `contact.json` the page still loads but the Touch school mode does not appear.
