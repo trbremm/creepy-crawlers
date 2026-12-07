@@ -16,3 +16,19 @@ Every internal node is told its gate (AND or OR, chosen at random per node and p
 # AND/OR, follow-up (14:55, after the first runs, before these): train at depth 4 instead of 3 (curved 0.7, 3 seeds)
 The curved volume's errors at depth 7 sit at the top levels and do not go away with 4x longer settling: a small per-level error compounds. Guess: training on longer chains (depth 4) reduces it; every node right at depth 7 >= 0.7 in >= 2 of 3 (it was 0.04, 0.64, 0.34).
 Result: every node right at depth 7 = 0.03 / 0.94 / 0.73 (was 0.04 / 0.64 / 0.34). Held in 2 of 3. Seed 1 stays stuck: depth of training is not its problem.
+
+# Sphere (17:30, written before any run). spherevol.py: light one spot, only the opposite spot must end up on. Train radii 2 and 2.5, test 2, 3, 4, 6.
+S1. The sphere learns it at the trained radii: ok >= 0.8 at R2 in >= 2 of 3 seeds.
+S2. The flat disc (task: the spot mirrored through the centre) does not: ok < 0.2 at every radius, 3 of 3.
+S3. Growing the sphere hurts, because it gets flatter (a sphere has one size per curvature, unlike the tree): ok at R6 at most half of ok at R2.
+    If S3 fails (it holds up at R6), then the rule found is "where fronts close in from all sides", which does not care about curvature.
+(17:55, before the real runs) Setup change: training the held answer from scratch stalled (loss 0.693 in 2 tries). Added a learned gate and a first phase that trains only the
+"flash" (strongest each point has been). Predictions S1-S3 now apply to both the flash and the held answer; I expect the flash to be the easier one.
+(18:35) Screen with no training (sphere_screen.py, hand-built wave, 40 sources per shape): with a smooth input spot, the opposite point is the brightest place
+in 40/40 sources at every radius 2-8 on the sphere, and the focusing gets stronger as the sphere grows (target / median peak 2.4 -> 8.2). Flat disc: 20-42%.
+(A one-point kick failed everywhere: short waves stay near the source.) The trained volume now gets the same smooth spot as input (BUMP=1). Predictions S1-S3 unchanged.
+Result (19:30), 3 seeds each:
+S1 HELD: sphere held answer at radius 2 = 0.98 / 1.00 / 1.00 at S steps (0.97 / 0.90 / 0.95 at S+12).
+S2 HELD with one blemish: flat disc ok <= 0.12 everywhere except seed 1 at radius 2, S+12 steps: 0.27.
+S3 HELD, more strongly than guessed: radius 3 fails (0 / 0 / 0 at S; seed 2 recovers to 0.93-1.00 with 2-4x the steps), radius 4 and 6 fail in all 3 (seed 1 at radius 4 points at the
+   right spot, hit 0.97, but other spots are on too). The hand-built wave gets better with size, the trained volume does not: it learned its trained sphere, not the wave.

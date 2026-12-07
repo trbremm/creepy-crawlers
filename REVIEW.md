@@ -2513,3 +2513,20 @@ Where the curved errors sit: at the top levels (root ~0.73–0.91), leaves and l
 Follow-up, train at depth 4 instead of 3 (curved α0.7, 3 seeds; prediction written first: ≥0.7 at depth 7 in ≥2 of 3): every node right at depth 7 = 0.03 / 0.94 / 0.73 (was 0.04 / 0.64 / 0.34). HELD 2 of 3. Seed 1 stays stuck, so its problem is not training depth.
 
 Plainly: the curved tree volume computes AND/OR, it does not just flood; flat space cannot past depth 3. It is not yet exact at 128 leaves in every run.
+
+## 2026-12-07 19:35 — Sphere volume: the shape focuses, the trained rule does not keep it
+
+Files: `ribbon/tree/` spherevol.py, sphere_screen.py, sphere_longer.py, PREDICTIONS.md (S1–S3 written first), results/sphere_*.json, runs/sphere_*.pt, logs/s_*.txt.
+
+Why a sphere, which task: a sphere's own pattern is focusing. A wave started anywhere spreads and closes in again on the opposite point (antipode). Task: light a spot; only the opposite spot must end up on. Every point runs the same rule and sees only distances along the surface (reach 1.6, spacing 0.5). Control: flat disc of the same area, target = the spot mirrored through the centre.
+
+Screen, no training (hand-built wave, 40 sources per shape): with a smooth input spot (width ~1) the opposite point is the brightest place in 40/40 at every radius 2, 3, 4, 6, 8 (232–3,715 points), and focusing grows with size (target peak / median 2.4 → 8.2). Flat disc: 20–42% (edge reflections focus a little). A one-point kick fails everywhere: its short ripples are slowed by the grid and stay at the source. Owner found that catch good (18:27).
+
+Trained volume (6 numbers per point, learned gate as add.py; train radii 2 and 2.5; first 600 steps train only the "flash", then flash + held answer at two settle counts; 3 seeds):
+- Held answer right at radius 2: 0.98 / 1.00 / 1.00. Flat disc: ≤ 0.12, except one seed at one count (0.27).
+- Bigger spheres: radius 3 fails in all 3 at the trained step count; seed 2 recovers to 0.93–1.00 with 2–4× the steps. Radius 4 and 6 fail in all 3 (seed 1 at radius 4 points at the right spot, 0.97, but other spots are on too).
+- The held answer also fades at radius 2 with 4× the steps in 2 of 3 (0.50, 0.65).
+
+Plainly: the sphere does the work for a plain wave, and that gets better with size. The trained rule learned its own sphere (timing and loudness at radius 2–2.5), not the wave, so it does not grow. Setbacks on the way: training on a one-point kick stalled at chance in 5 tries (loss 0.693); fixed by the smooth spot, which the screen explained.
+
+Next candidates: start the volume from the hand-built wave and train only the read-out and latch; or train on more radii (2–4).
