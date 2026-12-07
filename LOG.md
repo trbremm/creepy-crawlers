@@ -7005,3 +7005,8 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 
 - All of tonight's code, results, logs and the two viewer pages were already committed and pushed as they came in (last push f8ce664). What was still only on the laptop: 51 trained weight files from tonight's runs (memory school, pattern schools, proximity volumes, clustering-pass control). Added now, so every result can be re-analysed and recorded for the viewer from the repository.
 - Not committed: `ribbon/results/logs/seam2.log` (run still going); `docs/tentacle/index.html` (changed on the laptop by the reviewer, who wrote that nothing there was published; left for the reviewer / owner); untracked `sprite/`, `walk/climb/`, `walk/nest/` (not mine).
+
+## 2026-12-07 08:58 — Tentacle page committed (owner: "Commit the page and push")
+
+- Committed as the reviewer left them (REVIEW 2026-12-07, after the owner's "Yes" at 08:50 to republishing with the Touch school mode): `docs/tentacle/index.html` (188,922 bytes) and `docs/tentacle/contact.json`, and the same two files in `walk/tentacle_toy/web/`.
+- Checked here: the page is byte-identical to `walk/tentacle_toy/touch_page.html`; its one script (172,313 characters) passes `node --check`; the three data files it fetches (`contact.json`, `feel.json`, `tent.json`) are all in `docs/tentacle/`. Not opened in a browser by me.
