@@ -6823,3 +6823,11 @@ Error just before → just after each pass, random groups: seed 1: 20.6→29.3, 
 - **Correction to 00:51:** the gain of the clustering passes over no passes comes mostly from neurons ending up closer together, not from like being grouped with like. What grouping like with like does add: the pass is much gentler. A random-group pass throws the error up by 2–27 points every time (11 of 12 passes ≥ 2 points; mean +14); a clustering pass by ≥ 2 points in 5 of 12 (mean +4). The tissue then has to relearn less.
 - So, as an operation: "pull neurons together" improves this tissue; "pull like together" does it without breaking what is already learned. 3 seeds.
 - Viewer: the 3 control runs added to `docs/volume/passes.html` (`passes_data.js` rebuilt, 15 runs).
+
+## 2026-12-07 02:13 — Independent re-run of the other clone's modular addition: reproduces (2 runs)
+
+- `GEO=<cyl_loop|cyl_open> D=1 AXIS=1 SEED=1 TAG=_recheck python modadd.py` on this laptop (the originals ran on cloud cores). Results `ribbon/results/modadd_cyl_*_D1_A1_s1_recheck.json`, logs beside them.
+- Looping cylinder: 100% exact at 8, 16, 32, 64 and 128 bits, resting (same answer 20 steps later), wrap and no-wrap sums alike. Original: 100% everywhere.
+- Open cylinder: 27.5 / 25.5 / 27.0 / 26.5 / 30.5% exact, bits 88–99% right. Original seed 1: 34 / 34 / 38 / 32 / 34%. Same outcome (never learns the wrap), a few points lower here.
+- So the headline (a loop makes wrap-round addition learnable and it extrapolates 8 → 128 bits; open ends never learn it) reproduces on a second machine for seed 1. Not re-run: seeds 2, 3, the distance-only arm, the torus.
+- The twist test (`ribbon/twist.py`) is still running (slow: an hour for one of six volumes, the machine is shared with the counter runs).
