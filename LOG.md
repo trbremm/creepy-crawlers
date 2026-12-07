@@ -7064,7 +7064,7 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - Checked: the page's script in node on the real data with a stand-in canvas: 30 volumes × 5 colourings × 2 lengths, dragging, the start option; no errors, no invalid numbers, every neuron drawn. **Not looked at in a browser by me.**
 - **Seen in the numbers while exporting:** training moved the neurons only modestly (median 0.16–0.54 of a slice length; slice radius 1), so each volume keeps much of its seed's random starting layout. The same seed has a similar layout in every task (e.g. seed 3 has more neurons near the axis everywhere). Positions are mostly inherited, not formed; whatever the volumes do is done with a layout close to random. Not yet compared: whether the small moves have a common direction (towards the wall, towards each other).
 
-## 2026-12-07 10:16 — Owner's reading of the page, checked: no drift to the surface; but the inner neurons do have a different role
+## 2026-12-07 10:13 — Owner's reading of the page, checked: no drift to the surface; but the inner neurons do have a different role
 
 - Owner, looking at `docs/volume/ribbon.html`: "Omg I think I see it ... They gravitate towards the surface of the volume, with some incursions inside probably acting like regulators or local multi scale."
 - **Checked on all 30 volumes (480 neurons), radius in the cross-section (wall = 1):**
