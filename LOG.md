@@ -6831,3 +6831,20 @@ Error just before → just after each pass, random groups: seed 1: 20.6→29.3, 
 - Open cylinder: 27.5 / 25.5 / 27.0 / 26.5 / 30.5% exact, bits 88–99% right. Original seed 1: 34 / 34 / 38 / 32 / 34%. Same outcome (never learns the wrap), a few points lower here.
 - So the headline (a loop makes wrap-round addition learnable and it extrapolates 8 → 128 bits; open ends never learn it) reproduces on a second machine for seed 1. Not re-run: seeds 2, 3, the distance-only arm, the torus.
 - The twist test (`ribbon/twist.py`) is still running (slow: an hour for one of six volumes, the machine is shared with the counter runs).
+
+## 2026-12-07 02:47 — Neighbour counter on the position-wired volume: works, and its frozen features serve every rule (6 runs)
+
+**Run.** `python proxcounter.py <counter|random> <0|1|2>`: counter school 4,000 steps on `proxdepth.Prox` (128 numbers, no direction told apart), then frozen, read-out (16 → 32 → 1) trained 3,000 steps per rule, 2 read-out seeds. Lines in `ca/results/proxcounter_runs.jsonl`.
+
+| volume | 18-class accuracy | Life: boards right | HighLife | Day & Night | Seeds |
+|---|---|---|---|---|---|
+| counter seed 0 | 99.87% | 99.8 / 99.8 | 99.2 / 99.2 | 96.5 / 96.5 | 99.8 / 99.8 |
+| counter seed 1 | 99.86% | 97.3 / 98.2 | 95.1 / 95.5 | 95.3 / 95.3 | 100 / 100 |
+| counter seed 2 | 99.40% | 95.7 / 95.1 | 80.1 / 80.1 | 91.2 / 90.6 | 99.4 / 99.2 |
+| untrained volume, seeds 0 / 1 / 2 (first read-out seed) | | 4.7 / 27.7 / 3.1 | 5.9 / 9.4 / 1.8 | 10.0 / 16.8 / 8.0 | 16.4 / 44.5 / 4.3 |
+
+Cell error with the counter: ≤ 0.10% for every rule and seed (untrained: 0.4–8.5%). Rare classes missed by the counter: dead with 8 neighbours (seeds 1, 2), alive with 8 (seeds 0, 2), alive with 7 in seed 2 (76%): these are the classes soups almost never show, and seed 2's weaker HighLife (80% of boards) goes with them.
+
+- Prediction (counter ≥ 97% in ≥ 2 of 3; HighLife read-out clearly better than the untrained control in ≥ 2 of 3): **held, 3 of 3** on both. Wired reference: 98.7–99.8% (16-layer), 94–97% (8-layer).
+- **Reading.** The general sub-skill that escaped the HighLife trap survives the substitution: counting needs no direction, and a volume whose links follow only from distance learns it and then serves four rules with a new read-out. Third substitution positive (Life board, layered Life, counter).
+- **Next in the substitution plan:** the route rule and route volume. (Addition is covered by the other clone's `ribbon/` line: distance-only clouds add 8 → 128 bits there.)
