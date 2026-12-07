@@ -6784,3 +6784,9 @@ Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
 - M3 (torus within 5 points of the loop at 8 bits, worse at 128): **held**. At 128 the torus is far worse: 0 in 5 of 6 runs against 76–100%.
 
 **Reading.** This is the first task in this line where the loop matters, and it matters completely: with the carry wrapping round, a volume with no ends learns it from 8 bits and runs it unchanged on 128; the same cloud with open ends never learns it (3 seeds each, both arms). The bent torus shows the other side: its rule is tied to the bend it trained on. A 16-slice ring is strongly curved, and lengthening the ring straightens it, which changes every distance and breaks the rule. A looping volume extrapolates when lengthening it leaves each point's surroundings unchanged.
+
+## 2026-12-07 01:10 — Owner: "This is excellent! You can publish the findings"; "I approve your pr"
+
+- Field-notes page: new chapter 11, "A volume with no ends" (`docs/index.html`, nav entry added; later chapters renumbered). It covers the modular-addition result (18 runs), plain addition being too easy, and in a "not working yet" box the wave and side-by-side spiral failures.
+- Figure `docs/media/ribbon_modadd.png` (`ribbon/plot_modadd.py`; also `ribbon/results/modadd.png`).
+- PR #6 merged on the owner's approval. The wave runs with 4 numbers per point and the end-to-end spiral runs are still going; they will come in a new PR.
