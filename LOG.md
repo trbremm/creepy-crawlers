@@ -6812,3 +6812,39 @@ Share of the hidden pattern kept along the path, seeds 1 / 2 / 3:
 **Against the predictions:** E1 (closed beats open on the last 4 units by ≥ 0.2) **failed**: no difference (0.49 against 0.47, and 0.32 against 0.34, means). E2 (≤ 0.5 kept at path 16) **held** (0.19–0.40). E3 (no extrapolation) **held**: 12 of 12 are at or below 0 from path 64. E4 (moiré within 0.05 of same pitch) **failed**: moiré is worse, 0.24 against 0.38 (means of 3).
 
 **Reading.** With four numbers per point the joined spirals learn something (0.19–0.40, against 0.01–0.04 for side-by-side spirals with one number; the two changes are confounded). Joining the ends does not help, and the mismatched moiré pitch hurts. Like the bent torus in modular addition, a longer path changes the surroundings: more turns and more crossings at new places. Not checked: whether the strands carry opposite flows.
+
+## 2026-12-07 03:20 — Wave task with four numbers per point and on the bent torus: learned at the trained length, partly carried to double length, never further (24 runs)
+
+**Run.** `ribbon/run_wave2.sh`: `GEO=<cyl_loop|cyl_open|torus> D=4 AXIS=<0|1> SEED=<1|2|3> python wave2.py`, plus torus with D = 1; 4,000 steps, 25–60 minutes each (machine shared). Results `ribbon/results/wave2_*.json`. The one-number cylinder rows are the `wave.py` runs (22:58 entry).
+
+Share of the hidden pattern kept, seeds 1 / 2 / 3:
+
+| volume | numbers per point | arm | 16 (trained) | 32 | 64 | 128 |
+|---|---|---|---|---|---|---|
+| looping cylinder | 4 | + axis | .92 / .95 / .85 | .67 / .78 / .60 | .06 / .37 / .24 | −.37 / −.02 / −.02 |
+| open cylinder | 4 | + axis | .71 / .91 / .91 | .37 / .76 / .81 | .15 / .13 / .52 | −.05 / −.56 / .26 |
+| bent torus | 4 | + axis | .91 / .88 / .92 | −.72 / −1.28 / −.43 | below −.7 | below −.7 |
+| looping cylinder | 4 | distance | .89 / .71 / .91 | −.02 / −.07 / .76 | −.61 / −.53 / −.39 | about −1 |
+| open cylinder | 4 | distance | .70 / .61 / .74 | .54 / .02 / .22 | .10 / −.14 / −.81 | −.20 / −.58 / −.82 |
+| bent torus | 4 | distance | .93 / .80 / .84 | −.43 / −1.37 / −2.68 | below −.2 | below −.1 |
+| looping cylinder | 1 | + axis | .05 / .48 / .33 | −.01 / .31 / .11 | −.01 / .16 / −.06 | −.01 / .13 / −.08 |
+| open cylinder | 1 | + axis | .24 / .57 / .44 | .18 / −.17 / .32 | .01 / −.24 / .20 | −.27 / −.18 / .11 |
+| bent torus | 1 | + axis | .54 / .54 / .65 | −1.23 / −.75 / −.02 | below −.1 | below −.1 |
+| looping cylinder | 1 | distance | .23 / .11 / .19 | .03 / −.12 / −.02 | −.10 / −.35 / −.05 | −.04 / −.35 / −.06 |
+| open cylinder | 1 | distance | .15 / .06 / .19 | .04 / −.12 / .03 | −.17 / −.34 / −.10 | −.28 / −.33 / −.24 |
+| bent torus | 1 | distance | .19 / .31 / .25 | −.66 / −.06 / −.04 | below −.06 | below −.08 |
+
+- On the long open cylinders the slices next to the shown part are still kept (128 slices, 1–4 slices from the shown part: 0.48–0.92 with four numbers). The loss is further along. On the looping cylinder with distance only, even the near slices fail at 128 (−0.67 to 0.06).
+- Below 0 means worse than answering zero. The torus at longer lengths is far below 0: it answers confidently and wrongly.
+
+**Against the predictions:**
+- P1 (four numbers ≥ 0.2 better at the trained length, each cylinder and arm): **held** in all 4 (means 0.84 vs 0.18, 0.68 vs 0.13, 0.91 vs 0.29, 0.84 vs 0.42).
+- P2 (≤ 0.2 at 64 and 128 in ≥ 5 of 6 per geometry): **held** for the open cylinder (5 of 6) and the torus (6 of 6). **Failed narrowly for the looping cylinder** (4 of 6; with the axis term seeds 2 and 3 keep 0.37 and 0.24 at 64).
+- P3 (torus within 0.1 of the loop at 16; worse at 128): **held** (0.86 vs 0.84, 0.90 vs 0.91; at 128 far worse).
+- P4 (loop vs open within 0.05 everywhere): **failed both ways.** At the trained length, distance only, the loop is better (0.84 vs 0.68). At 128 the open cylinder is better (−0.53 vs −1.06; with the axis term −0.12 vs −0.14, a tie).
+
+**Reading.**
+- One number per point was most of the wave failure: four numbers lift the trained length from 0.06–0.57 to 0.61–0.95 (9 runs each side).
+- Doubling the length still works in part with the axis term (0.60–0.81 on either cylinder). Beyond that nothing holds, and the loop gives no advantage for this task.
+- The bent torus repeats the modular-addition lesson: its rule fits the bend it trained on.
+- So the loop helped where the task itself wraps round (the carry). It did not help where the task has a start and runs away from it (continuing a pattern).
