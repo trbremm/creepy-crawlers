@@ -7091,3 +7091,15 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
   - Q3. `gap` learns `zero` best (a gap is the geometric picture of a cut), with ≥ 90% at 128 bits in 3 of 3.
   - Q4. Where learned, the kit works for `zero` and `one` too: ≥ 90% as designed for one to four marks in ≥ 2 of 3 seeds per combination. Side by side for `zero`/`one` is trivially easy (two cuts in a row are one cut) so it is not a strong test there.
   - Q5 (low confidence). `shift` is the weakest mark: a sideways move of 0.6 changes distances less than a half turn does.
+
+## 2026-12-07 11:21 — Owner sees "complementary quadrants" in a seamed volume: a side-split of the input gains; real in seed 1 only, and there training moved the neurons to make it
+
+- Owner, looking at `ribbon.html` (inverted carry, half-turn seam, seed 1, coloured by gain for bit b): "Interesting complementary quadrants there". In the cross-section, neurons taking in bit b positively sit on one side, negatively on the other.
+- **Why it would matter:** a half turn swaps the two sides, so across the seam each neuron faces neighbours of the opposite sign: a way to turn the carry over. A mirror across the x axis swaps sides only if the split runs along y (direction near 90° or 270°).
+- **Measured on all 30 volumes:** split strength = |Σ gᵢ rᵢ e^{iθᵢ}| / Σ |gᵢ| rᵢ (0 = none, 1 = perfect), against 2,000 shuffles of the gains:
+  - seam volumes, seed 1: half turn: gain a 0.57 (p 0.014), gain b 0.62 (p 0.003); mirror: gain a 0.54 (p 0.020, direction 260°), gain b 0.63 (p 0.019, direction 293°): **both near the y axis, as a mirror seam needs.**
+  - seam volumes, seeds 2 and 3: 0.09–0.44, none below p 0.1.
+  - the 24 volumes without a seam: one of 72 tests below p 0.05 (open cylinder seed 2, gain a, p 0.021), as chance gives. Answer weights: no split anywhere.
+- **Did the neurons move to make it?** Same trained gains, placed at the STARTING positions: half seed 1: 0.27 → 0.57 (a), 0.42 → 0.62 (b); mirror seed 1: 0.31 → 0.54 (a), 0.55 → 0.63 (b), and the split's direction turned from 313° to 260° (a) and 354° to 293° (b), towards the y axis. Seed 1's seam volumes are also the ones that moved most (median 0.45 and 0.36; earlier entry). In seeds 2 and 3 training did not strengthen a split.
+- **Reading.** One mechanism for the seam, found by the owner by eye: arrange the input gains into two opposite sides so that the seam's turn (or mirror) maps each side onto the other. Seed 1 built it by moving neurons, and in the mirror volume oriented it to fit the mirror. Seeds 2 and 3 learned the same seam just as exactly without it, so there is at least one other way. 1 of 3 seeds per seam kind; many tests (90), but the two seed-1 volumes and the mirror's direction agree.
+- Next: what seeds 2 and 3 do instead (activity across the seam, slice by slice).
