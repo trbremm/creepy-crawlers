@@ -1378,3 +1378,72 @@ No consistent side. The weakness follows height above the leaves, not being the 
 - scale each link j → i by (1 − g) when φ_j > φ_i, with g = .25 as a fixed shape term (like the ribbon's axis term);
 - train the OR + twist tree with it (phase code on and off, 3 seeds).
 - Bar: exact at 8 inputs in every seed; size is a bonus.
+
+## 2026-12-07 20:45 — Shape-made direction in the point volume, plus a worst-start term: design and predictions (before running)
+
+**Owner** asked whether the eigen direction could also be used while training, to reduce error. My suggestion, approved ("Your suggestion"):
+1. Recompute the direction from the volume's own links at every step, since it moves as the points move.
+2. Add a term that stops lock-in.
+
+**Correction to (2), before building.** I had proposed keeping the largest eigenvalue of the settled state's Jacobian below 1. That cannot work: a wrong locked-in state is itself stable, so local stability cannot tell it from a right one. Forcing a contraction everywhere would also squash the gain that a crisp OR needs. Replaced by a **worst-start term**: also settle each training tree from every node in the *wrong* phase, and score that answer too. If the right answer is reached even from there, no wrong resting state is left to fall into. The owner was told in chat.
+
+**Changes (`twisttree.py`):**
+- **`DIR=g`.** For each shape, φ is the drum mode of the volume's own distance window between points (links unsigned), with the leaf nodes' points clamped at 0, recomputed every time the shape is built (the gradient does not pass through φ). Each link j → i is scaled by 1 − g · sigmoid((φ_j − φ_i)/.02), so links running downhill are weakened by g.
+  - Check on the starting volume: the node-mean φ rises from child to parent on every link, 14/14 at depth 3 and 254/254 at depth 7. Level means at depth 7: .97 .81 .61 .41 .24 .12 .04 0.
+- **`UNIQ=λ`.** Settle from h0 = −(2y−1) · P (every node in the wrong phase) for S+8 steps, plus λ × BCE of that answer. Needs PHASE.
+- **The evaluation** now also reports **worst start**, every node right from that start after S+20 steps, when PHASE is on. It runs after the other scores, so the test trees are unchanged.
+- Run names end in `_dir<g>` and `_uniq<λ>`. Smoke tests: 30 steps, files deleted.
+
+**Arms** (curved α .7, phase code on, K 8, 4,000 steps, seeds 1–3):
+- A: `PHASE=1 DIR=0.25`
+- B: `PHASE=1 DIR=0.25 UNIQ=1`
+
+The baseline is phase K 8 (19:53): .84 / .875 / .90 at depth 3.
+
+**Predictions:**
+- **D1.** A: every node right at depth 3 ≥ .95 in ≥ 2 of 3; root both-off error ≤ .10 in ≥ 2 of 3 (baseline .26–.38).
+- **D2.** B ≥ A at depth 3 in ≥ 2 of 3 seed pairs. Worst start ≥ .9 at depth 3 in ≥ 2 of 3 for B.
+- **D3 (bonus).** A or B ≥ .5 at depth 7 in ≥ 2 of 3 (baseline .005 / .015 / 0). The hand tree was exact there with this direction.
+- **Risk:** the direction weakens what the root hears from above (nothing) and what children hear from the root. If the volume had been using feedback to help the lower levels, those could get worse.
+
+## 2026-12-07 21:16 — Shape-made direction and worst-start term: the worst-start term removes the volumes' memory of their start; one seed is the best twist tree yet; not exact in every seed
+
+**Run.** `PHASE=1 DIR=0.25 [UNIQ=1] GEO=hyp SEED=<1|2|3> python ribbon/tree/twisttree.py`, 6 runs in parallel, 16–21 minutes of training each.
+- Results: `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1_dir0.25[_uniq1].json`.
+- Logs: `ribbon/tree/logs/twist_hyp_<s>_phase1_dir[_uniq].txt`.
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7** (phase K 8 baseline at depth 3, 19:53: .84 / .875 / .90):
+- **A (direction only):**
+  - s1: .74 .445 .25 .005 0
+  - s2: .905 .80 .62 .285 .025
+  - s3: .925 .725 .47 .165 .025
+- **B (direction + worst start):**
+  - s1: **.99 .94 .81 .65 .36**
+  - s2: .86 .675 .43 .13 .015
+  - s3: .84 .61 .315 .115 0
+- Blind: .085 / 0 in all six.
+
+**Every node right from the worst start** (every node starting in the wrong phase), depths 3 / 4 / 7:
+- A: .000 / .000 / .000 (s1), .010 / 0 / 0 (s2), .005 / 0 / 0 (s3). Node share .72–.84.
+- B: .99 / .925 / .215 (s1), .89 / .695 / .015 (s2), .825 / .60 / 0 (s3). Node share ≥ .97.
+
+**One edit at depth 3:** A .86 / .90 / .91; B .99 / .90 / .87.
+
+**Predictions:**
+- D1 (A depth 3 ≥ .95 in ≥ 2 of 3): **FAILED**, 0 of 3. Root both-off error not measured; A is no better than the baseline overall.
+- D2 (B ≥ A in ≥ 2 of 3 seed pairs; B worst start ≥ .9 at depth 3 in ≥ 2 of 3): **FAILED**. B beats A in 1 pair (s1); worst start ≥ .9 in 1 of 3 (s1 .99; s2 .89, s3 .825).
+- D3 (≥ .5 at depth 7 in ≥ 2 of 3): **FAILED** (best: B s1 .36).
+
+**Reading.**
+1. **New finding: without the worst-start term, the volumes remember how they started.**
+   - Started in the wrong phase, the direction-only volumes (A) almost never reach a fully right tree (0–1%). They hold the start in about 20% of nodes.
+   - So they are not pure functions of their inputs: they have many resting states, and from 0 they happen to land in the right one 74–93% of the time.
+   - The worst-start term removes most of this. B's answers from the worst start are almost the same as from 0.
+   - This is the lock-in the hand build predicted for symmetric links. In the trained volumes it is far stronger than the eigen direction at g = .25 can remove.
+2. **One seed (B s1) is the best twist tree so far:** .99 at 8 inputs, .94 at 16, .36 at 128, the same from the worst start, and one edit .99. The other two seeds of B are worse than A at 8 inputs. B's training loss was still high at step 4,000 (s2 .17, s3 .15 against s1 .09), so the extra goal may need more steps.
+3. **The direction term alone did not help** at g = .25. The hand tree needed only g = .25, but the trained volumes lock in much harder than the hand tree.
+
+**Next, not started:**
+- B at 12,000 steps (does s2/s3 reach s1?);
+- B with a stronger direction (g = .5);
+- check B s1 as a candidate part: more test trees, and other settle counts.
