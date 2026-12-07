@@ -26,7 +26,8 @@ import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import wave2 as W2
 E = os.environ.get
-K, D = W2.K, W2.D; T = 16; LAM = torch.tensor([8.0, 4.0, 2.0])
+K, D = W2.K, W2.D; T = int(E('T', '16')); OPEN = int(E('OPEN', '0'));  # OPEN=1: the loop cut at join 0 (open cylinder)
+LAM = torch.tensor([8.0, 4.0, 2.0])
 MODE, SEAMS, SEED, STEPS, V = E('MODE', 'hold'), E('SEAMS', 'none'), int(E('SEED', '1')), int(E('STEPS', '3000')), float(E('V', '0.5'))
 NAME = f'loopmem_{MODE}_{SEAMS}_s{SEED}' + E('TAG', '')
 GMIN = int(E('GMIN', '8'))          # shortest trained gap
@@ -53,7 +54,9 @@ def bands(net, seams=None):
     si = torch.arange(N) // K; off = torch.arange(-2, 3); sj = (si[:, None] + off[None]) % T
     I = torch.arange(N)[:, None, None].expand(N, 5, K); J = (sj[:, :, None] * K + torch.arange(K)).expand(N, 5, K)
     u = torch.unique(I.reshape(-1) * N + J.reshape(-1)); I, J = u // N, u % N; m = I != J; I, J = I[m], J[m]
-    raw = s[J] - s[I]; dz = raw - T * torch.round(raw / T)
+    raw = s[J] - s[I]
+    if OPEN: m = torch.round(raw / T) == 0; I, J, raw = I[m], J[m], raw[m]          # no pairs across the cut
+    dz = raw - T * torch.round(raw / T)
     so = si[J] - si[I]; so = so - T * torch.round(so.float() / T).long(); up = so > 0
     sg = torch.ones(len(I)); c = torch.zeros(len(I))
     for k in range(2):

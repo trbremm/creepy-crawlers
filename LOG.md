@@ -7155,3 +7155,26 @@ The earlier baselines (lattice, MLP rule per neuron, LOG 2026-12-06 22:16 / 22:5
 - **Circulating memory works but buys nothing.** Moving the pattern at half a slice per step, through the seam 10 times by wait 320: learned in 5 of 9 runs (the other 4 stay at answering zero for the whole training, all or nothing). Where learned, .80–.89 at wait 320 in 4 of 5 (.59 in the fifth, which never carried the fine wave), a little below holding, and narrower: it carries only the trained waves. A seam neither helps nor is needed.
 - **Caveats.** Trained waits 0–40 here (the earlier runs used 8–40; with 8–40 travel is not learned at all, pilots). Holding with 8–40 was only piloted (1 seed, 500 steps: .87 at wait 320). Wavelengths 8, 4, 2 here against 8, 4, 2.3 earlier, and here they fit the loop exactly. One loop length (16 slices); patterns of fixed size in training. 3 seeds per arm.
 - **Next, if wanted:** (1) the same volume as an open cylinder or with a different loop length at test, to see whether the loop itself is what stops the fading; (2) memory as a part beside the counter (the coordinator's step 3), now that holding works; (3) the seed-3 seam instability.
+
+## 2026-12-07 10:40 UTC — Memory on the open cylinder: the loop is not what stops the fading (3 runs + 6 volumes reshaped, no training; cloud thread)
+
+- Owner: "approved. And test the cylinder". PR 8 merged (two LOG.md conflicts with main resolved first, both sets of entries kept).
+- **Code:** `ribbon/loopmem.py` gets `T` (slices) and `OPEN=1` (the loop cut at join 0: no point hears across it; checked: 20,224 → 18,688 pairs, none more than 2 slices apart) from the environment. New `ribbon/loopmem_cyl.py` (no training): the holding volumes are tested on other shapes made of the same points.
+- **Run:** `OPEN=1 GMIN=0 MODE=hold SEAMS=none SEED=<1|2|3> TAG=_open python loopmem.py` (3,000 steps, as the loop runs) → `ribbon/results/loopmem_hold_none_s<seed>_open.json`; then `python loopmem_cyl.py` → `ribbon/results/loopmem_cyl.json`, log `ribbon/results/logs/loopmem_cyl.log`. 200 patterns, noise 0.05.
+
+**Trained on the open cylinder** (kept at waits 0 / 20 / 80 / 320, seeds 1 / 2 / 3): .96 .95 .95 **.95**; .96 .94 .94 **.94**; .97 .96 .91 **.67**. On the loop (10:10 entry): .95 / .96 / .94 at 320. Hearing off: −.03, .01, −.05.
+
+**Reshaped without training** (kept at wait 320, seeds 1 / 2 / 3; trained waves; for open shapes, the 2 end slices on each side / the rest):
+
+| trained on → tested as | loop 16 | cut open (16) | loop 8 | loop 32 | loop 64 | open 64 |
+|---|---|---|---|---|---|---|
+| loop | .95 .96 .94 | .87 .93 .90 (ends .65 .83 .79, inside .94 .96 .94) | .95 .96 .94 | .95 .96 .94 | .95 .96 .94 | .93 .95 .93 |
+| open cylinder | .96 .95 .68 | .95 .94 .67 | .96 .95 .69 | .96 .95 .68 | .96 .95 .67 | .96 .95 .67 |
+
+Random smooth patterns (every wave that fits, random sizes) give the same picture about .05 lower (loop-trained cut open: inside .77–.91, ends .53–.83).
+
+**Reading.**
+- **The loop is not what stops the fading.** Trained as an open cylinder, the volume holds just as well (.95, .94 at 8 × the trained wait) in 2 of 3 seeds. My guess in the 10:10 entry (each wave round the loop is a mode the volume keeps alive) is not needed: the open cylinder has no such clean modes and holds anyway.
+- **It is local.** A loop-trained volume cut open loses only at the cut (the 2 slices each side: .65–.84) and holds inside (.94–.96). Making the loop 8, 32 or 64 slices long changes nothing to two decimals; an open cylinder trained at 16 slices works the same at 64. The holding is a property of the shared rule between nearby points, not of the whole shape.
+- **Seed 3 again.** The open cylinder's seed 3 fades at long waits (.67), like seed 3 with one and two half-turn seams (.66, .65). All arms of a seed start from the same weights; 3 of 6 seed-3 holding arms fail this way, 0 of 12 of seeds 1–2. A starting-point effect rather than geometry, as far as 3 seeds can say.
+- **So why did the flat lattice fade (to about .6)?** Not answered. What still differs: the earlier tissue was an MLP rule per neuron on a 2-D grid with waves in any direction, trained on waits 8–40; here it is the point cloud with distance bands, patterns along one axis, waits 0–40. The cheapest next check is this volume with waits 8–40 (piloted once at .87).
