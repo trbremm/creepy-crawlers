@@ -6790,11 +6790,47 @@ Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
 
 **Reading.** This is the first task in this line where the loop matters, and it matters completely: with the carry wrapping round, a volume with no ends learns it from 8 bits and runs it unchanged on 128; the same cloud with open ends never learns it (3 seeds each, both arms). The bent torus shows the other side: its rule is tied to the bend it trained on. A 16-slice ring is strongly curved, and lengthening the ring straightens it, which changes every distance and breaks the rule. A looping volume extrapolates when lengthening it leaves each point's surroundings unchanged.
 
+## 2026-12-07 01:03 — Owner: extrapolation is being worked on in another clone (Möbius volume, modular addition)
+
+- Owner: "Btw, I am figuring out extrapolation in another clone of the repo. A moubius volume can do modular addition very well". Nothing of it was on origin/main when I fetched; it arrived minutes later as pull request #6 (`ribbon/`, entries 2026-12-06 22:58 to 2026-12-07 01:10 above and below), merged here with both sets of log entries kept.
+- Consequence for the substitution plan of 00:26: item 4 (long addition by position) is **held** here so the two lines do not duplicate each other; the order is now counter, then routes. When the Möbius work lands on main I will read it before touching addition.
+
 ## 2026-12-07 01:10 — Owner: "This is excellent! You can publish the findings"; "I approve your pr"
 
 - Field-notes page: new chapter 11, "A volume with no ends" (`docs/index.html`, nav entry added; later chapters renumbered). It covers the modular-addition result (18 runs), plain addition being too easy, and in a "not working yet" box the wave and side-by-side spiral failures.
 - Figure `docs/media/ribbon_modadd.png` (`ribbon/plot_modadd.py`; also `ribbon/results/modadd.png`).
 - PR #6 merged on the owner's approval. The wave runs with 4 numbers per point and the end-to-end spiral runs are still going; they will come in a new PR.
+
+## 2026-12-07 01:10 — Owner: could a Möbius twist be an operation? Test on the trained loops; predictions
+
+- Owner: "Oh moubius was my mistake here. But now I wonder if it could be an operation".
+- Also done since 01:03: merged origin/main (pull request #6, the other clone's `ribbon/` line), committed the reviewer's contact-school files as left (REVIEW 2026-12-06 17:10–23:50), and started an independent re-run of two of the other clone's modular-addition runs here (`TAG=_recheck`, looping and open cylinder, axis term, seed 1).
+- **New file `ribbon/twist.py`** (uses the other clone's `wave2.Vol` and `modadd.run` unchanged, replaces only the geometry). Nothing is trained. The 6 looping cylinders trained on end-around-carry addition (`runs/modadd_cyl_loop_D1_A<0|1>_s<1|2|3>.pt`) are loaded, their geometry is changed by an operation, and the output is compared with four candidate functions on 200 sums at 8–128 bits: `wrap` (as trained, a + b mod 2ⁿ − 1), `wrap_inv` (the opposite of the top carry enters at the bottom: the arithmetic of 2ⁿ + 1), `carry0` (nothing enters: plain addition), `carry1` (a carry always enters).
+- Operations: `twist_half` (every slice turned a little further than the last, half a turn in total), `twist_full` (a whole turn; control), `seam_half` (at one place the next slice is seen turned by half a turn), `seam_mirror` (at one place the next slice is seen mirrored: the true Möbius join; a solid cylinder turned by half a turn is not mirrored, only a flat band is).
+- **Predictions (low confidence):**
+  - T1. Gradual twists are invisible on long loops: with the axis term, `twist_half` and `twist_full` still give `wrap` ≥ 90% at 64 and 128 bits in ≥ 2 of 3; at 8 bits (22° or 45° per slice) they break it (< 50%). Reason: every point turns with its slice, so each point's surroundings are nearly unchanged, and nothing in the volume can tell how far it has been turned in total.
+  - T2. The seam operations change one place only. They break exactness (`wrap` < 50%) but do not give a clean other function: no candidate reaches 80% in ≥ 4 of 6 volumes. If instead `wrap_inv` or `carry0` reaches ≥ 80%, the twist is an operation that changes which arithmetic the volume does.
+
+## 2026-12-07 01:29 — Clustering-pass control: pulling RANDOM groups together ends about as well (3 runs)
+
+**Run.** `python clusterpass.py shuffle <1|2|3>`. Results `ca/results/clusterpass_shuffle_<seed>.json`. (The three runs appended to `clusterpass_runs.jsonl` at the same moment and their lines are interleaved there; the per-run files are the record.)
+
+Final % wrong on active soup cells, seeds 1 / 2 / 3: no passes 10.2 / 8.5 / 17.9; clustering passes 7.7 / 0.18 / 14.0; **random groups pulled together 7.2 / 2.5 / 13.8**; random moves 18.1 / 9.0 / 13.0; positions by gradient 0.00 / 0.00 / 0.06.
+
+Error just before → just after each pass, random groups: seed 1: 20.6→29.3, 15.1→29.1, 6.9→33.4, 6.2→23.3; seed 2: 13.5→20.8, 6.1→16.9, 0.9→12.4, 1.1→27.8; seed 3: 21.4→20.5, 17.2→21.0, 15.2→17.6, 13.6→19.1.
+
+- Prediction (random groups end worse than clustering passes by ≥ 3 points in ≥ 2 of 3): **failed.** They end within 0.5 points in seeds 1 and 3 and 2.3 worse in seed 2.
+- **Correction to 00:51:** the gain of the clustering passes over no passes comes mostly from neurons ending up closer together, not from like being grouped with like. What grouping like with like does add: the pass is much gentler. A random-group pass throws the error up by 2–27 points every time (11 of 12 passes ≥ 2 points; mean +14); a clustering pass by ≥ 2 points in 5 of 12 (mean +4). The tissue then has to relearn less.
+- So, as an operation: "pull neurons together" improves this tissue; "pull like together" does it without breaking what is already learned. 3 seeds.
+- Viewer: the 3 control runs added to `docs/volume/passes.html` (`passes_data.js` rebuilt, 15 runs).
+
+## 2026-12-07 02:13 — Independent re-run of the other clone's modular addition: reproduces (2 runs)
+
+- `GEO=<cyl_loop|cyl_open> D=1 AXIS=1 SEED=1 TAG=_recheck python modadd.py` on this laptop (the originals ran on cloud cores). Results `ribbon/results/modadd_cyl_*_D1_A1_s1_recheck.json`, logs beside them.
+- Looping cylinder: 100% exact at 8, 16, 32, 64 and 128 bits, resting (same answer 20 steps later), wrap and no-wrap sums alike. Original: 100% everywhere.
+- Open cylinder: 27.5 / 25.5 / 27.0 / 26.5 / 30.5% exact, bits 88–99% right. Original seed 1: 34 / 34 / 38 / 32 / 34%. Same outcome (never learns the wrap), a few points lower here.
+- So the headline (a loop makes wrap-round addition learnable and it extrapolates 8 → 128 bits; open ends never learn it) reproduces on a second machine for seed 1. Not re-run: seeds 2, 3, the distance-only arm, the torus.
+- The twist test (`ribbon/twist.py`) is still running (slow: an hour for one of six volumes, the machine is shared with the counter runs).
 
 ## 2026-12-07 02:05 — Spirals joined end to end: closing the path changes nothing; the pattern is partly kept at the trained length, nothing beyond (12 runs)
 
