@@ -7318,3 +7318,34 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - **Inner role** (inner points tell a from b more strongly): Spearman mean −0.09, negative in 15 of 19 (with the 3 random). Same direction as 10:13, weaker.
 - **Reading.** For learning, the start layout matters only at the extreme (everything near the axis, where the seam is nearly invisible); otherwise random starts were at least as reliable. This agrees with the owner's hunch (11:51) that shape matters less for learning; the combining half is the hybrid test, next.
 - **Next:** the hybrid-join test as planned at 11:51 (pairs: same layout / different weights, same weights / different layout, swap pairs, self).
+
+## 2026-12-07 14:12 — Hybrid loops from two trained volumes (planned 11:51); code checked; predictions
+
+- **New `ribbon/hybrid.py`.** A loop whose slices belong to volume A or B (no training). Each point takes its place, bias, input gains and answer weight from its own slice's owner; what j sends to i uses the listener's distance and axis curves and self term; each slice's answer uses its owner's offset. Half-turn seam at join 0. Arrangements: `half` (A owns slices n/4 to 3n/4 − 1, so two A/B boundaries and the seam inside B) and `alt` (slices alternate). Score: exact as designed at 16 and 32 bits (200 sums, settled 3n), plus bits right on A's and on B's slices; and the layout gap after training (mean distance between best-matched points of a slice).
+- **Code check (`CHECK=1`):** each volume combined with itself equals the volume alone (largest output difference 4e-6 to 7e-5, 14 of 14).
+- **Volumes:** the 14 inverted-carry half-seam volumes at ≥ 95% at 32 bits (random starts 1–3, the 3 swap runs that learned, spread 1–3, ring 2–3, groups 2–3, axis 3). All 196 ordered pairs: self 14, same start 16 (ordered), same weights 52, both differ 114.
+- **Predictions:**
+  - H1 (owner's hypothesis as written at 11:51): same-start hybrids reach ≥ 90% far more often than both-differ hybrids; same-weights hybrids with different starts combine badly.
+  - H2 (my competing guess): almost every hybrid of two separately trained volumes fails (each volume invents its own code for the carry, sign included): ≥ 90% in under a quarter of non-self pairs of every kind. If one kind does better, it is same weights (same starting weights and same training examples), not same start.
+  - H3: `alt` (a boundary at every slice) is worse than `half` (two boundaries) in every kind.
+  - H4: within a kind, pairs with a smaller layout gap do better.
+
+## 2026-12-07 14:17 — Hybrid loops: shared start layout does not make volumes combine; each half computes perfectly and only the carry handed across the boundary fails (196 ordered pairs, no training)
+
+- **Run:** `python ribbon/hybrid.py` -> `ribbon/results/hybrid.json`, log `results/logs/hybrid.log` (about 3 minutes). Follow-ups: `hybrid_profile.py` (where the errors sit, 40 random non-self pairs) -> `results/hybrid_profile.json`; `hybrid_neg.py` (negated twin, below) -> `results/hybrid_neg.json`.
+- **Exact as designed, `half` arrangement, 32 bits** (16 bits within ±0.01 of this):
+
+| kind | pairs | ≥ 90% | ≥ 50% | median |
+|---|---|---|---|---|
+| self (code check) | 14 | 14 | 14 | 1.00 |
+| same start layout, different weights | 16 | 0 | 2 | 0.04 |
+| same weights, different start | 52 | 0 | 14 | 0.13 |
+| both differ | 114 | 2 | 16 | 0.12 |
+
+  `alt` (a boundary at every slice): ≥ 90% in 0 non-self pairs, median 0.00 in every kind. Best pairs: random start 3 with seed 1's start and weights 2 (0.94 / 0.955 in either order: both differ), groups 2 with spread 3 (0.88 / 0.85), spread 2 with spread 3 (0.87 / 0.83, same start). A + B and B + A agree closely (median difference 0.015, largest 0.09).
+- **Predictions:** H1 (same start combines far more often): **failed**; same start is the lowest kind. H2 (almost every hybrid fails, under a quarter at ≥ 90%): **held** (0/16, 0/52, 2/114); its side guess that same weights would do best: not supported (medians 0.13 against 0.12). H3 (`alt` worse than `half`): held. H4 (smaller layout gap does better): **failed** (Spearman −0.02 over all non-self pairs; −0.04, −0.25, +0.03 within kinds).
+- **Where it fails (`hybrid_profile.py`).** Bits right on A's and on B's slices: 0.93–0.94 in every kind. Per slice, averaged over 40 pairs (A owns 8–23): error 0.00–0.006 everywhere except the first slice after each boundary (0.49 at slice 8, 0.53 at slice 24), then 0.24, 0.12, 0.07, 0.04 ... (half each slice, as a wrong carry dies out along random bits). **Each volume runs its own half perfectly; the carry handed across a boundary is read at chance.**
+- **How it is misread** (80 boundaries): right 6, cleanly inverted 12 (wrong ≥ 85% whatever the true carry), stuck at 0 or 1: 0, mixed 62 (wrong at about the same rate for carry 0 and 1, so the receiver's reading depends on something other than the carry, probably the sender's own bits).
+- **Negated twin (`hybrid_neg.py`), an operation:** negating a volume's bias, input gains and answer weights gives a volume that computes the same sums with every activity flipped in sign (checked: twins alone exact, 3 of 3; A with its own twin 0.00, 14 of 14, as it must). A + twin of B beats A + B in 96 of 182 pairs (as a coin toss gives) and turns some failures into successes (0.00 → 0.93, 0.915, 0.915, 0.91). Better of the two ≥ 90% in 6 of 182 non-self pairs, ≥ 50% in 60, median 0.36 (plain 0.11). So sign accounts for part of the mismatch; most pairs differ in more than sign.
+- **Reading.** Every volume invents a private code for "carry" in its activity, and starting from the same layout does not make two volumes invent the same one (nor do the same starting weights and examples). Layout seems to matter neither for learning (14:09) nor, at this level, for combining. The owner's hunch (11:51) is not supported in this form. What decides combining is the code at the join, and that is exactly where a connection could do work: the owner's "other forms of connection" (11:54) start here. Rests on 14 volumes, one task, one seam kind, no training.
+- **Options (not started):** (a) a thin learned adapter at each join (train only the gains of the 1–2 slices next to a boundary, everything else frozen), like the "healing" of the old overlays; (b) a shared code by construction: train each new volume against a frozen reference neighbour slice, so all volumes learn to read and write one carry code, then test hybrids again; (c) negated twin plus seam kinds as a small toolbox: does a half-turn mark at the boundary act like the twin?
