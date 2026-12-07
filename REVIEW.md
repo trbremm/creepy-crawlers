@@ -2530,3 +2530,19 @@ Trained volume (6 numbers per point, learned gate as add.py; train radii 2 and 2
 Plainly: the sphere does the work for a plain wave, and that gets better with size. The trained rule learned its own sphere (timing and loudness at radius 2–2.5), not the wave, so it does not grow. Setbacks on the way: training on a one-point kick stalled at chance in 5 tries (loss 0.693); fixed by the smooth spot, which the screen explained.
 
 Next candidates: start the volume from the hand-built wave and train only the read-out and latch; or train on more radii (2–4).
+
+## 2026-12-07 19:25 — Owner: size no longer matters; aim for small exact parts joined by the port
+
+**Owner (19:23):** "I honestly don't mind large sizes now. Our training was so small." Asked for this to go in the review.
+
+**Why it is fair.** Training was 8 inputs, testing up to 128 (16×). Up to about 2× the results are good:
+- OR tree: 1.00 at every size, 3 of 3.
+- AND/OR tree at 16 inputs: every node right in .93–.99 of trees.
+- Sphere: .98–1.00 at its trained radius.
+
+**What this changes.** Big systems come from wiring many small exact parts together through the standard port (laptop 14:52, 15:08), not from stretching one part. The goal moves from "graceful at 16×" to:
+1. **Exact at the trained size, in every seed.** Today only some seeds are exact even at their own size (e.g. twist tree at 8 inputs: .97 / .80 / .885).
+2. **More operations per shape, at a fixed size.** First candidate: the sphere's meeting point of two directions (light two spots; where their waves meet at the same time is the circle halfway between them), or several spots at once.
+3. **Parts from different shapes joined through the port**, e.g. a sphere direction part feeding a tree logic part: the first board of matched shapes.
+
+**Proposed next (not started):** sphere meeting point at a fixed radius, 3 seeds, predictions first.
