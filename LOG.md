@@ -7550,3 +7550,79 @@ The other three cases have errors ≤ .10. This is the same weak case as at 4,00
 **Next, not started:**
 1. Balanced trees: choose twists and inputs so that every node's answer is "off" as often as "on". With random inputs, an OR is off in only 1/4 of cases, and at the root of a twisted tree that rate is uneven.
 2. A per-node loss weight for "off" answers, as a cheaper version of 1.
+
+## 2026-12-07 18:46 — Reviewer's sphere committed; twist tree with balanced training: design and predictions (before running)
+
+**Committed as left:** the reviewer's sphere volume (REVIEW 19:35; `ribbon/tree/spherevol.py`, screen, longer, results, runs, logs).
+
+**Owner:** "Yes", to the balanced-training remedy from 18:33.
+
+**Change (`twisttree.py`, `BAL=1`).** Training trees are built from the top down:
+- the root's value is chosen 50/50;
+- an off node gets both effective inputs off;
+- an on node gets (1,0), (0,1) or (1,1) at equal odds;
+- a child's value is its effective input XOR its twist.
+
+Checked on 10,000 trees: every node is on in .48–.53 of them (random inputs: .74–.76 for inner nodes), and the root's both-off case is .50 of trees (random: about .25). Tests are unchanged: fully random trees, the same 200 per depth as at 17:56. Names end in `_bal`. Same seeds and 4,000 steps, for a direct comparison with 17:56.
+
+**Arms:** curved α .7 and flat α .7, 3 seeds each.
+
+**Predictions:**
+- **B1.** Curved: every node right at depth 3 ≥ .95 in ≥ 2 of 3 (17:56: 1 of 3).
+- **B2.** Curved: root error in the both-off case ≤ .05 in ≥ 2 of 3 (17:56: .003 / .51 / .21).
+- **B3.** Curved: depth 5 ≥ .5 in ≥ 2 of 3 (17:56: .52 / .36 / .385).
+- **B4.** Flat also improves at depth 3 (≥ .9 in ≥ 2 of 3) but stays below .5 by depth 5: balance cannot fix crowding.
+- **Risk:** test trees are on 75% of the time at inner nodes. A volume trained on 50/50 may now lean "off" on them, and the errors would move to the on-cases.
+
+## 2026-12-07 19:08 — Balanced twist trees: no better; the weakness is that "off" fades with height
+
+**Run.** `BAL=1 GEO=<hyp|flat> SEED=<1|2|3> python twisttree.py`, 4,000 steps, 6 in parallel.
+- Results: `ribbon/tree/results/twist_<geo>_a0.7_s<s>_bal.json`.
+- Logs: `ribbon/tree/logs/twist_<geo>_<s>_bal.txt`.
+- Tests are the same random trees as 17:56.
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7; in brackets the unbalanced runs of 17:56:**
+- **Curved:**
+  - s1: .80 .54 .345 .035 0 (.97 .75 .52 .19 .03)
+  - s2: .795 .47 .195 .03 0 (.80 .67 .36 .11 .015)
+  - s3: .945 .735 .575 .225 .06 (.885 .67 .385 .11 .005)
+- **Flat:**
+  - s1: .865 .02 0 0 0 (.58 .15 0 …)
+  - s2: .50 .04 0 0 0 (.785 .12 0 …)
+  - s3: .245 .005 0 0 0 (.84 .235 .005 …)
+- **Blind:** .04–.085 at depth 3, 0 deeper.
+
+**Predictions:**
+- B1 (curved depth 3 ≥ .95 in ≥ 2 of 3): **FAILED**, 0 of 3 (best s3 .945).
+- B2 (curved root both-off error ≤ .05 in ≥ 2 of 3): **HELD**, 2 of 3 (.013 / .157 / .016). But see the next point.
+- B3 (curved depth 5 ≥ .5 in ≥ 2 of 3): **FAILED**, 1 of 3 (s3 .575).
+- B4 (flat ≥ .9 at depth 3 in ≥ 2 of 3, below .5 by depth 5): first part **FAILED** (.865 / .50 / .245), second part **HELD**.
+
+**Where the root errors went** (64 patterns × 20 inputs, depth 3): to the cases with exactly one input on, as the logged risk said, and on one side.
+- s1: only the right input on, .461 wrong.
+- s2: .171 and .290.
+- s3: only the left input on, .153 wrong.
+
+Levels below the root are ≤ .05 wrong.
+
+**Is it the missing parent?** The root is the only inner node with no parent. Rejected: a subtree with 8 inputs is right about as often when it is the root (depth 3) as when it has a parent (level 1 of depth 4). The scores, as root / with a parent:
+- 4,000 steps: .975 / .93, .83 / .93, .91 / .89.
+- 12,000 steps: .98 / .94, .85 / .95, .94 / .89.
+- Balanced: .80 / .84, .875 / .855, .965 / .93.
+
+No consistent side. The weakness follows height above the leaves, not being the root.
+
+**Readout margins by height** (signed logit, right > 0; median over 16 patterns × 10 inputs at depth 5; heights 0 (leaves) to 5; inline check):
+- **The "on" margin holds**: 3.5–9 at every height in 5 of 6 volumes.
+- **The "off" margin shrinks with height** in 5 of 6. For example, 4,000-step s1 goes 9.5 5.2 5.6 5.5 0.1 −1.5, and s3 goes 14.2 7.7 5.2 2.2 1.6 2.1.
+- **One volume holds both flat:** balanced s3, with off 10.6 9.8 8.2 7.6 7.6 8.0 and on ≥ 6.3 at every height. It is also the best at depth 5 (.575). Its errors are tails, not a drifting median.
+
+**Reading.**
+- Each OR node passes a slightly weaker "off" upward than it received. After 3–5 levels, "off" is no longer told apart from "on". It is like logic gates that do not restore their output levels: fine for a few stages, then the signal drifts.
+- Balancing the training trees did not teach restoration. It moved the errors and lost about as much as it gained.
+- This is the same lesson as the port (14:52): a part must output a fixed form at each join. Here every node is a join.
+
+**Next, not started; options for the owner:**
+1. Train on deeper trees (depth 4). The reviewer's AND/OR follow-up gained from this (every node right at depth 7: .03 / .94 / .73, against .04 / .64 / .34).
+2. Ask for restoration directly: an extra loss pulling every node's readout margin toward the same size at every height, like the labelled port's "fixed meaning".
+3. Start from balanced s3, the one volume that restores, and check that its 8-input tree is exact in more patterns.

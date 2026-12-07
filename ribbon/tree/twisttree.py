@@ -18,7 +18,8 @@ import treevol as TV, geom as G
 GEO, ALPHA, ELL, SEED, K, STEPS = TV.GEO, TV.ALPHA, TV.ELL, TV.SEED, TV.K, TV.STEPS
 REACH, BW, A_UPD, NOISE, LR, CEN = TV.REACH, TV.BW, TV.A_UPD, TV.NOISE, TV.LR, TV.CEN
 PAT, PER = 8, 8                                   # training batch: 8 twist patterns x 8 inputs
-NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}')
+BAL = int(os.environ.get('BAL', '0'))             # 1: training trees built top-down so every node is off as often as on (LOG 18:33); tests stay random
+NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '')
 
 
 def frames(depth, flip):
@@ -83,6 +84,17 @@ def flips(rng, Pn, depth):
     n = 2 ** (depth + 1) - 1; f = rng.integers(0, 2, (Pn, n)); f[:, 0] = 0; return torch.tensor(f)
 
 
+def balanced(rng, f, b, depth):
+    """top-down inputs for twist patterns f (Pn, n): root value 50/50; an off node gets both effective inputs off, an on node one of
+    (1,0), (0,1), (1,1) at equal odds; child value = effective input XOR its twist. With random twists every node is on half the time."""
+    n = 2 ** (depth + 1) - 1; Pn = f.shape[0]; v = np.zeros((Pn, b, n), int); v[:, :, 0] = rng.integers(0, 2, (Pn, b)); fn = f.numpy()
+    combos = np.array([[1, 0], [0, 1], [1, 1]])
+    for i in range(2 ** depth - 1):
+        e = combos[rng.integers(0, 3, (Pn, b))] * v[:, :, i, None]          # (Pn, b, 2): effective inputs, all 0 if the node is off
+        v[:, :, 2 * i + 1] = e[..., 0] ^ fn[:, None, 2 * i + 1]; v[:, :, 2 * i + 2] = e[..., 1] ^ fn[:, None, 2 * i + 2]
+    return torch.tensor(v[:, :, 2 ** depth - 1:], dtype=torch.float64)
+
+
 def run_shapes(net, fl, bits, depth, steps):
     """run pattern by pattern in chunks (depth 7: one W is 2040 x 2040)"""
     out = [[] for _ in steps]
@@ -119,7 +131,8 @@ def evaluate(net, rng, Pn=20, b=10):
 if __name__ == '__main__':
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 200); net = TV.Vol(SEED); opt = torch.optim.Adam(net.parameters(), lr=LR); D = 3; hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
-        f = flips(rng, PAT, D); bits = torch.tensor(rng.integers(0, 2, (PAT, PER, 2 ** D)), dtype=torch.float64); y = targets(bits, f, D); S = int(rng.integers(4 * D, 6 * D + 1))
+        f = flips(rng, PAT, D); bits = balanced(rng, f, PER, D) if BAL else torch.tensor(rng.integers(0, 2, (PAT, PER, 2 ** D)), dtype=torch.float64)
+        y = targets(bits, f, D); S = int(rng.integers(4 * D, 6 * D + 1))
         Ws = torch.stack([Shape(D, f[p].numpy()).W(net) for p in range(PAT)])
         l1, l2 = run(net, Ws, bits, D, [S, S + 8], noise=NOISE); loss = sum(torch.nn.functional.binary_cross_entropy_with_logits(l, y) for l in (l1, l2)) / 2
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
