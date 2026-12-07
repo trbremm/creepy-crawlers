@@ -7509,3 +7509,44 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
   - the root's both-off error ≤ .05 in those seeds;
   - depth 5 ≥ .5 in ≥ 2 of 3.
 - If training length is not the problem, a remedy to try next: balance the training trees so that each node's "off" answer is as common as "on".
+
+## 2026-12-07 18:33 — NOT by a twist, 12,000 training steps: small gain; training length is not the cure
+
+**Run.** `STEPS=12000 GEO=hyp SEED=<1|2|3> python twisttree.py`. 32 minutes each, 3 in parallel.
+- Results: `ribbon/tree/results/twist_hyp_a0.7_s<s>_st12000.json`.
+- Logs: `ribbon/tree/logs/twist_hyp_<s>_st12000.txt`.
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7; in brackets the 4,000-step runs (17:56):**
+- s1: .98 .835 .38 .085 .005 (.97 .75 .52 .19 .03)
+- s2: .82 .76 .53 .245 .105 (.80 .67 .36 .11 .015)
+- s3: .93 .71 .42 .135 .02 (.885 .67 .385 .11 .005)
+
+**Controls and edits:**
+- Blind: .085 / 0, as before.
+- One edit, depths 3–4:
+  - s1: .99 / .94
+  - s2: .85 / .84
+  - s3: .95 / .88
+
+**Training never settled.** Training every-node-right hovered between steps 4,000 and 12,000:
+- s1: .95 → .95 → .91
+- s2: .66 → .64 → .73
+- s3: .94 → .95 → .89
+
+**Root error when both of its inputs are off** (64 patterns × 20 inputs, settle 18):
+- s1 .042
+- s2 .545
+- s3 .205
+
+The other three cases have errors ≤ .10. This is the same weak case as at 4,000 steps.
+
+**Prediction:**
+- Depth 3 ≥ .95 in ≥ 2 of 3: **FAILED**, 1 of 3 (s1 .98; s3 .93, s2 .82).
+- Root both-off error ≤ .05 in those: held for s1 only.
+- Depth 5 ≥ .5 in ≥ 2 of 3: **FAILED**, 1 of 3 (s2 .53).
+
+**Reading.** Three times the training moves every-node-right by a few points, mostly at 16–64 inputs, and does not fix the weak case. Each seed keeps its own level: s2 is stuck saying "on" at the root half the time when it should say "off". The limit is the training data or the recipe, not the training time.
+
+**Next, not started:**
+1. Balanced trees: choose twists and inputs so that every node's answer is "off" as often as "on". With random inputs, an OR is off in only 1/4 of cases, and at the root of a twisted tree that rate is uneven.
+2. A per-node loss weight for "off" answers, as a cheaper version of 1.
