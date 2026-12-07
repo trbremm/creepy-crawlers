@@ -6810,3 +6810,16 @@ Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
 - **Predictions (low confidence):**
   - T1. Gradual twists are invisible on long loops: with the axis term, `twist_half` and `twist_full` still give `wrap` ≥ 90% at 64 and 128 bits in ≥ 2 of 3; at 8 bits (22° or 45° per slice) they break it (< 50%). Reason: every point turns with its slice, so each point's surroundings are nearly unchanged, and nothing in the volume can tell how far it has been turned in total.
   - T2. The seam operations change one place only. They break exactness (`wrap` < 50%) but do not give a clean other function: no candidate reaches 80% in ≥ 4 of 6 volumes. If instead `wrap_inv` or `carry0` reaches ≥ 80%, the twist is an operation that changes which arithmetic the volume does.
+
+## 2026-12-07 01:29 — Clustering-pass control: pulling RANDOM groups together ends about as well (3 runs)
+
+**Run.** `python clusterpass.py shuffle <1|2|3>`. Results `ca/results/clusterpass_shuffle_<seed>.json`. (The three runs appended to `clusterpass_runs.jsonl` at the same moment and their lines are interleaved there; the per-run files are the record.)
+
+Final % wrong on active soup cells, seeds 1 / 2 / 3: no passes 10.2 / 8.5 / 17.9; clustering passes 7.7 / 0.18 / 14.0; **random groups pulled together 7.2 / 2.5 / 13.8**; random moves 18.1 / 9.0 / 13.0; positions by gradient 0.00 / 0.00 / 0.06.
+
+Error just before → just after each pass, random groups: seed 1: 20.6→29.3, 15.1→29.1, 6.9→33.4, 6.2→23.3; seed 2: 13.5→20.8, 6.1→16.9, 0.9→12.4, 1.1→27.8; seed 3: 21.4→20.5, 17.2→21.0, 15.2→17.6, 13.6→19.1.
+
+- Prediction (random groups end worse than clustering passes by ≥ 3 points in ≥ 2 of 3): **failed.** They end within 0.5 points in seeds 1 and 3 and 2.3 worse in seed 2.
+- **Correction to 00:51:** the gain of the clustering passes over no passes comes mostly from neurons ending up closer together, not from like being grouped with like. What grouping like with like does add: the pass is much gentler. A random-group pass throws the error up by 2–27 points every time (11 of 12 passes ≥ 2 points; mean +14); a clustering pass by ≥ 2 points in 5 of 12 (mean +4). The tissue then has to relearn less.
+- So, as an operation: "pull neurons together" improves this tissue; "pull like together" does it without breaking what is already learned. 3 seeds.
+- Viewer: the 3 control runs added to `docs/volume/passes.html` (`passes_data.js` rebuilt, 15 runs).
