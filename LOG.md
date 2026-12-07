@@ -7283,6 +7283,12 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 
 **The parts so far** (each on 3 seeds): join kinds plain / half turn / mirror / gap / shift; meanings pass / turn over / block / force. Every mark tried could learn every meaning tried, and the meaning is set by training. Composition works when the mark and the meaning combine the same way.
 
+## 2026-12-07 11:15 — Page: how seams work, in animated steps (owner: "can you explain to me with simple animations how we are building seams that work so far?" → "Yes, that is lovely!")
+
+- New `docs/volume/seams.html` (linked from `index.html` and `ribbon.html` in `docs/volume/`). 9 steps: points with no wires, strength from distance, addition one bit per slice, the plain loop (2ⁿ − 1), gradual twist, the seam, the seam turning the carry over (2ⁿ + 1), seams as placeable parts, memory. Plus a playground: toggle seams on any join of the 6 seamed loops (or the 3 plain wrap loops, axis term) and test 100 random sums against the rule "the carry is turned over at every seam".
+- Uses the trained weights already exported in `ribbon_data.js` (9 volumes copied inline) and runs `modadd.run` ported to JavaScript. The export has no read-out constant `c`; run without it. Check (node, 200 sums at 8 bits per case): seamed volumes as designed 98.5–100% for one seam, two seams (joins 0, 4) and a moved seam (join 4), no seam → plain wrap 99–100%; plain loops with a seam added 0.5–49%. Matches the 09:26 and 04:29 entries; the 0.99s are the sums with no consistent carry noted at 09:26.
+- The memory step is a schematic coloured from the 10:10 / 10:40 UTC numbers, not a simulation (those weights are not exported); the page says so.
+
 ## 2026-12-07 14:09 — Designed starting layouts: no better than random; all points near the axis fails (2 of 3); the side-split follows layouts weakly; seed-1 weights carry the close-marks weakness (16 runs)
 
 - **Run:** `LAYOUT=<spread|surface|clusters|axis> SEED=1..3 python layout.py` (12 runs) and the swap test `LAYOUT=seed1 SEED=2,3`, `LAYOUT=seed2|seed3 SEED=1` (4 runs). Inverted carry with one half-turn seam, 8 bits, 4,000 steps, then the kit test (`seamfun.kit`, half turns, rule `not`). Note: SEED also fixes the order of training examples, so "weights seed" below means starting weights plus data order.
