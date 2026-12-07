@@ -1447,3 +1447,21 @@ The baseline is phase K 8 (19:53): .84 / .875 / .90 at depth 3.
 - B at 12,000 steps (does s2/s3 reach s1?);
 - B with a stronger direction (g = .5);
 - check B s1 as a candidate part: more test trees, and other settle counts.
+
+## 2026-12-07 21:20 — Handoff: plan for the next session; reviewer's rotation committed
+
+**Owner:** "write a plan, I will retire you for a new session".
+
+**New `ribbon/tree/PLAN_twist.md`.** It covers:
+- where the project stands (the circuit-board goal; the bar "exact at the trained size in every seed");
+- the twist-tree table (seven arms, 17:56–21:16);
+- what we learned (hand build exact at 8 inputs; the drum-mode direction; the trained volumes remember their start);
+- the next experiment, with code steps and predictions;
+- other open threads;
+- the working rules.
+
+**Next experiment (not started):** the **mirror-paired motif**, a shape change discussed with the owner at 21:18.
+- Each node's points come in mirror pairs, so a twist moves every point exactly onto its partner's spot: a clean swap of roles, as the ribbon's half-turn seam is.
+- Arms: `PAIR=1 PHASE=1 UNIQ=1`, with and without `DIR=0.25`, 3 seeds each.
+
+**Reviewer (REVIEW 20:27):** REVIEW.md is rotated into `review/` (`review/rotate.py`). As asked, one line added to CLAUDE.md next to the log rule; `REVIEW.md` and `review/` committed as left.
