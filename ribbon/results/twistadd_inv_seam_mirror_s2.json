@@ -1,0 +1,102 @@
+{
+ "name": "twistadd_inv_seam_mirror_s2",
+ "seam": "seam_mirror",
+ "task": "inv",
+ "seed": 2,
+ "steps": 4000,
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.9456139206886292,
+   "exact": 0.015625
+  },
+  {
+   "step": 500,
+   "loss": 0.006862585432827473,
+   "exact": 1.0
+  },
+  {
+   "step": 1000,
+   "loss": 0.0040665483102202415,
+   "exact": 0.984375
+  },
+  {
+   "step": 1500,
+   "loss": 0.0018032843945547938,
+   "exact": 1.0
+  },
+  {
+   "step": 2000,
+   "loss": 0.003673204919323325,
+   "exact": 0.96875
+  },
+  {
+   "step": 2500,
+   "loss": 0.0003399125416763127,
+   "exact": 1.0
+  },
+  {
+   "step": 3000,
+   "loss": 0.0003371569328010082,
+   "exact": 1.0
+  },
+  {
+   "step": 3500,
+   "loss": 0.00026892381720244884,
+   "exact": 1.0
+  },
+  {
+   "step": 4000,
+   "loss": 0.0001565519196446985,
+   "exact": 1.0
+  }
+ ],
+ "test": {
+  "8": {
+   "exact": 1.0,
+   "bit": 1.0,
+   "stable": 1.0,
+   "as_wrap": 0.0,
+   "as_carry0": 0.46,
+   "as_carry1": 0.54,
+   "as_wrap_inv": 1.0
+  },
+  "16": {
+   "exact": 1.0,
+   "bit": 1.0,
+   "stable": 1.0,
+   "as_wrap": 0.0,
+   "as_carry0": 0.53,
+   "as_carry1": 0.47,
+   "as_wrap_inv": 1.0
+  },
+  "32": {
+   "exact": 1.0,
+   "bit": 1.0,
+   "stable": 1.0,
+   "as_wrap": 0.0,
+   "as_carry0": 0.5,
+   "as_carry1": 0.5,
+   "as_wrap_inv": 1.0
+  },
+  "64": {
+   "exact": 1.0,
+   "bit": 1.0,
+   "stable": 1.0,
+   "as_wrap": 0.0,
+   "as_carry0": 0.495,
+   "as_carry1": 0.505,
+   "as_wrap_inv": 1.0
+  },
+  "128": {
+   "exact": 1.0,
+   "bit": 1.0,
+   "stable": 1.0,
+   "as_wrap": 0.0,
+   "as_carry0": 0.515,
+   "as_carry1": 0.485,
+   "as_wrap_inv": 1.0
+  }
+ },
+ "minutes": 29.822708050409954
+}

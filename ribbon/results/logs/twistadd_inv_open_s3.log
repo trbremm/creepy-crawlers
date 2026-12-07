@@ -1,0 +1,14 @@
+twistadd_inv_open_s3 step 1 loss 0.7476 exact 0.00 1s
+twistadd_inv_open_s3 step 500 loss 0.1888 exact 0.33 135s
+twistadd_inv_open_s3 step 1000 loss 0.1831 exact 0.30 269s
+twistadd_inv_open_s3 step 1500 loss 0.1679 exact 0.39 400s
+twistadd_inv_open_s3 step 2000 loss 0.1763 exact 0.28 521s
+twistadd_inv_open_s3 step 2500 loss 0.1712 exact 0.27 643s
+twistadd_inv_open_s3 step 3000 loss 0.1919 exact 0.27 766s
+twistadd_inv_open_s3 step 3500 loss 0.1461 exact 0.47 888s
+twistadd_inv_open_s3 step 4000 loss 0.1812 exact 0.39 1010s
+twistadd_inv_open_s3 test 8: exact 0.315 bit 0.869 stable 0.95 | as wrap 0.34 inv 0.32 carry0 0.43 carry1 0.21
+twistadd_inv_open_s3 test 16: exact 0.335 bit 0.941 stable 0.99 | as wrap 0.30 inv 0.34 carry0 0.43 carry1 0.20
+twistadd_inv_open_s3 test 32: exact 0.305 bit 0.966 stable 0.97 | as wrap 0.34 inv 0.30 carry0 0.47 carry1 0.17
+twistadd_inv_open_s3 test 64: exact 0.235 bit 0.982 stable 1.00 | as wrap 0.33 inv 0.23 carry0 0.34 carry1 0.23
+twistadd_inv_open_s3 test 128: exact 0.245 bit 0.990 stable 0.94 | as wrap 0.20 inv 0.24 carry0 0.30 carry1 0.14

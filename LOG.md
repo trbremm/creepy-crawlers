@@ -6832,6 +6832,115 @@ Error just before → just after each pass, random groups: seed 1: 20.6→29.3, 
 - So the headline (a loop makes wrap-round addition learnable and it extrapolates 8 → 128 bits; open ends never learn it) reproduces on a second machine for seed 1. Not re-run: seeds 2, 3, the distance-only arm, the torus.
 - The twist test (`ribbon/twist.py`) is still running (slow: an hour for one of six volumes, the machine is shared with the counter runs).
 
+## 2026-12-07 02:47 — Neighbour counter on the position-wired volume: works, and its frozen features serve every rule (6 runs)
+
+**Run.** `python proxcounter.py <counter|random> <0|1|2>`: counter school 4,000 steps on `proxdepth.Prox` (128 numbers, no direction told apart), then frozen, read-out (16 → 32 → 1) trained 3,000 steps per rule, 2 read-out seeds. Lines in `ca/results/proxcounter_runs.jsonl`.
+
+| volume | 18-class accuracy | Life: boards right | HighLife | Day & Night | Seeds |
+|---|---|---|---|---|---|
+| counter seed 0 | 99.87% | 99.8 / 99.8 | 99.2 / 99.2 | 96.5 / 96.5 | 99.8 / 99.8 |
+| counter seed 1 | 99.86% | 97.3 / 98.2 | 95.1 / 95.5 | 95.3 / 95.3 | 100 / 100 |
+| counter seed 2 | 99.40% | 95.7 / 95.1 | 80.1 / 80.1 | 91.2 / 90.6 | 99.4 / 99.2 |
+| untrained volume, seeds 0 / 1 / 2 (first read-out seed) | | 4.7 / 27.7 / 3.1 | 5.9 / 9.4 / 1.8 | 10.0 / 16.8 / 8.0 | 16.4 / 44.5 / 4.3 |
+
+Cell error with the counter: ≤ 0.10% for every rule and seed (untrained: 0.4–8.5%). Rare classes missed by the counter: dead with 8 neighbours (seeds 1, 2), alive with 8 (seeds 0, 2), alive with 7 in seed 2 (76%): these are the classes soups almost never show, and seed 2's weaker HighLife (80% of boards) goes with them.
+
+- Prediction (counter ≥ 97% in ≥ 2 of 3; HighLife read-out clearly better than the untrained control in ≥ 2 of 3): **held, 3 of 3** on both. Wired reference: 98.7–99.8% (16-layer), 94–97% (8-layer).
+- **Reading.** The general sub-skill that escaped the HighLife trap survives the substitution: counting needs no direction, and a volume whose links follow only from distance learns it and then serves four rules with a new read-out. Third substitution positive (Life board, layered Life, counter).
+- **Next in the substitution plan:** the route rule and route volume. (Addition is covered by the other clone's `ribbon/` line: distance-only clouds add 8 → 128 bits there.)
+
+## 2026-12-07 02:51 — Route volume with layers linked by position: built; predictions
+
+- **Looking at the route code again:** the flat route rule (`routeschool.py`) never used a labelled direction. Its hearing is the largest and the average of the linked neighbours, and its answer is a choice among neighbours, each scored by one shared function of (itself, that neighbour). So it needs no substitute; my "partly" at 22:08 was too harsh for it. What was labelled is in `routevol.py` only: separate learned message functions for the own layer, the cell above and the four cells below.
+- **New file `walk/routevol_pos.py`.** One message function for every neighbour in another layer. A cell hears from other layers two sums: the plain sum (cell above + average of the four below) and the sum along the depth axis (above counts plus, below minus). Everything else as `routevol.py`. 2,465 numbers (labelled: 3,001).
+- **Run:** `KS=5,8,16 NS=8,16 TAG=_short_pos SEED=<1|2|3> python routevol_pos.py` (the short-settling schedule under which depth carried far goals), then `python routevol_pos.py compare`: both volumes on the same fresh mazes (seed 2024), cells right and gets-there with a plain walker, also with the layers cut.
+- **Predictions:** RP1. By position does as well as labelled on 16 × 16 at 10 rounds (cells right within 2 points, mean of 3 seeds; labelled was 89.7 / 93.3 / 89.8 on the earlier mazes). RP2. Depth still carries it: cutting the layers costs ≥ 3 points of cells right at 16 × 16, 10 rounds, in 3 of 3. Low confidence on RP1: one shared message has to serve both directions.
+
+## 2026-12-07 03:28 — Route volume with layers linked by position: as good as the labelled one (3 runs + comparison)
+
+**Run.** `KS=5,8,16 NS=8,16 TAG=_short_pos SEED=<1|2|3> python routevol_pos.py` (3,000 steps, about 30 minutes each), then `python routevol_pos.py compare` → `walk/results/routevol_pos_compare.json` and `.txt`. Fresh mazes (seed 2024; 100 of 8 × 8, 60 of 16 × 16, 30 of 32 × 32), plain walker. Labelled = `runs/routevol_<s>_short.pt`.
+
+Cells pointing the right way, % (gets there, %), seeds 1 / 2 / 3:
+
+| maze, settle rounds | labelled layers | layers by position | by position, layers cut | hand rule |
+|---|---|---|---|---|
+| 16 × 16, 10 rounds | 90.3 / 94.3 / 90.9 (75 / 87 / 75) | 92.4 / 89.8 / 90.0 (81 / 72 / 73) | 83.3 / 83.0 / 84.8 | 82.4 (67) |
+| 16 × 16, 20 rounds | 97.3 / 97.9 / 97.5 (93 / 95 / 94) | 97.7 / 97.3 / 97.2 (95 / 93 / 93) | 95.3 / 96.1 / 89.2 | 95.7 (92) |
+| 32 × 32, 20 rounds | 87.9 / 89.2 / 89.5 (61 / 67 / 66) | 89.2 / 86.6 / 87.4 (71 / 59 / 61) | 80.2 / 82.4 / 77.5 | 78.1 (55) |
+| 32 × 32, 96 rounds | 89.8 / 93.6 / 90.2 (74 / 84 / 79) | 98.3 / 95.4 / 94.8 (89 / 84 / 87) | | 100 (100) |
+
+- RP1 (by position within 2 points of labelled at 16 × 16, 10 rounds, mean of 3): **held** (90.7 against 91.8). Seeds differ more than the two versions do.
+- RP2 (depth still carries it: cutting the layers costs ≥ 3 points there, 3 of 3): **held** (9.1, 6.8, 5.2 points).
+- Not predicted: with long settling on 32 × 32 (96 rounds) the position version rests better (94.8–98.3 against 89.8–93.6 cells right), with 2,465 numbers against 3,001.
+- **Substitution plan status:** Life board, layered Life, counter, route volume all positive on 3 seeds each; the flat route rule needed none; addition is covered in `ribbon/`. Nothing in the lattice volumes now depends on labelled wiring that has not been replaced and tested. Not done: re-running the downstream experiments (overlay, cut and paste, the bug's place sheet) on the substitutes.
+
+## 2026-12-07 03:51 — Twist on the trained loops: mostly no change, one hint; the seam as a design element: test built, predictions
+
+**Twist applied to trained loops (`ribbon/twist.py`; 5 of 6 volumes scored, the last still running; full table follows when done).** Share of 200 sums still equal to the trained wrap-round addition, at 8 / 16 / 32 / 64 / 128 bits:
+- Gradual twists, half or whole turn: from 32 bits up the same as untwisted in all 5 volumes (T1 held); at 8–16 bits some break (seed 2: 4–17% at 8 bits).
+- Seam operations, seeds 1 and 3: unchanged (89–100% of the untwisted level) for both half turn and mirror.
+- Seam operations, seed 2: half turn → trained addition 10–12% (distance only) and 26–38% (axis term), with 49–59% and 42–54% of sums equal to the inverted-carry arithmetic; mirror → 33–41% trained / 24–31% inverted (distance only), unchanged with the axis term. No candidate reaches 80% anywhere, so T2 (no clean other function) held; the lean towards the inverted carry in one seed is the hint.
+
+**New file `ribbon/twistadd.py`** (and `twist.py` keeps the untouched geometry as `ORIG`). Trains `wave2.Vol` (D = 1, axis term) from scratch on the inverted end-around carry (the opposite of the top carry enters at the bottom; arithmetic of 2ⁿ + 1), 8 bits, tested 8–128, on four geometries: plain loop, loop with a half-turn seam, loop with a mirror seam, open cylinder. 3 seeds each, 12 runs.
+
+**Why:** in a plain loop every slice has the same surroundings, so no place can know it is where the carry must be turned over. A seam is such a place, made by geometry alone.
+
+**Predictions:**
+- TA1. The plain loop does not learn the inverted carry: ≤ 50% exact at 8 bits in 3 of 3.
+- TA2. Both seamed loops learn it (≥ 95% exact at 8 bits) in ≥ 2 of 3 seeds each, and those keep ≥ 90% at 128 bits.
+- TA3. The open cylinder does not learn it (≤ 50%), as it did not learn the plain wrap.
+- If TA1 and TA2 hold: a plain loop does the arithmetic of 2ⁿ − 1 and a seamed loop that of 2ⁿ + 1, and the seam is an operation in the owner's sense (a geometric change that selects what the volume computes).
+
+## 2026-12-07 04:29 — Twist applied to trained loops: complete (6 volumes, no training)
+
+**Run.** `AXIS=<0|1> python twist.py` → `ribbon/results/twist_A<0|1>.json`, logs `ribbon/results/logs/twist_A<0|1>.log`. Share of 200 sums equal to the trained wrap-round addition (in brackets: equal to the inverted-carry arithmetic), at 8 / 16 / 32 / 64 / 128 bits:
+
+| volume | as trained | half turn at one seam | mirror at one seam | gradual half twist | gradual whole twist |
+|---|---|---|---|---|---|
+| distance only, seed 1 | 1.00 .98 .95 .81 .70 | .99 .98 .94 .81 .69 | 1.00 .98 .94 .81 .71 | .91 .99 .93 .81 .71 | .60 .76 .81 .80 .70 |
+| distance only, seed 2 | 1.00 .97 .98 .96 .91 | .10 .11 .10 .12 .12 (.52 .53 .59 .50 .49) | .34 .41 .39 .37 .33 (.31 .24 .28 .26 .28) | .17 .98 .97 .95 .92 | .04 .07 .96 .95 .91 |
+| distance only, seed 3 | 1.00 1.00 .99 .97 .96 | .89 .94 .91 .91 .91 | .91 .94 .91 .90 .90 | .99 1.00 .99 .98 .96 | .85 .98 .99 .97 .96 |
+| with axis, seed 1 | 1.00 ×5 | .98 1.00 1.00 .99 .98 | 1.00 1.00 1.00 .99 1.00 | 1.00 ×5 | .92 .97 1.00 1.00 1.00 |
+| with axis, seed 2 | 1.00 ×5 | .36 .33 .38 .26 .32 (.43 .50 .42 .54 .48) | .98 .98 .99 .99 .97 | .89 1.00 1.00 1.00 1.00 | .13 .80 1.00 1.00 1.00 |
+| with axis, seed 3 | 1.00 ×5 | .39 .46 .48 .44 .41 (.52 .46 .43 .46 .53) | .66 .65 .66 .68 .60 (.21 .17 .17 .17 .15) | .74 1.00 1.00 1.00 1.00 | .08 .42 1.00 1.00 1.00 |
+
+- T1 (gradual twists invisible on long loops, breaking short ones): held. From 32 bits up every volume is at its untwisted level under both gradual twists (6 of 6); at 8 bits the whole twist breaks 4 of 6 (4–60%) and the half twist 2 of 6.
+- T2 (seam operations break exactness without giving a clean other function; no candidate ≥ 80% in ≥ 4 of 6): held to the letter (no candidate reaches 80% in any volume where the trained function is lost). But the picture is not what I expected: in 3 of 6 volumes the seams change nothing at all (≥ 89% of the untwisted level), and in the other 3 a **half turn at one seam moves about half of the sums to the inverted-carry arithmetic** (42–59%), at every length alike. A mirror does less (15–31% inverted in 2 of 6).
+- **Reading.** A gradual twist cannot be felt by the volume. A twist at one place can: in half of the trained volumes it turns the wrap-round carry over for about half of the sums. Not a clean operation on a volume that was trained without it; whether a seam built in from the start selects the inverted arithmetic is the test now running (`twistadd.py`, 12 runs).
+
+## 2026-12-07 04:53 — A seam built into the loop selects the arithmetic: seamed loops learn the inverted carry exactly and carry it to 128 bits; the plain loop cannot (12 runs)
+
+**Run.** `SEAM=<none|seam_half|seam_mirror|open> SEED=<1|2|3> python twistadd.py` (task `inv`, axis term on, 4,000 steps at 8 bits, about 30 minutes each). Results `ribbon/results/twistadd_inv_<seam>_s<seed>.json`, logs beside them.
+
+Exact sums on the inverted end-around carry (200 test sums per length), at 8 / 16 / 32 / 64 / 128 bits:
+
+| geometry | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| plain loop | .01 .03 .01 .01 .00 | .04 .03 .02 .01 .00 | .07 .03 .01 .01 .00 |
+| loop with a half-turn seam | 1.00 ×5 | 1.00 ×5 | 1.00 ×5 |
+| loop with a mirror seam | 1.00 ×5 | 1.00 ×5 | 1.00 ×5 |
+| open cylinder | .40 .37 .40 .36 .39 | .34 .30 .36 .34 .37 | .32 .34 .30 .23 .24 |
+
+- The plain loop, trained on the inverted carry, ends up doing mostly the PLAIN wrap instead (89 / 59 / 52% of its 8-bit answers equal the 2ⁿ − 1 sum): it cannot turn the carry over anywhere, so it falls back on the arithmetic its shape allows. Bits right 76–77%.
+- Seamed loops: answers resting (same 20 steps later) in 100% of sums at 128 bits.
+- TA1 (plain loop ≤ 50% at 8 bits, 3 of 3): held (1–7%). TA2 (seamed loops ≥ 95% at 8 bits in ≥ 2 of 3 each, ≥ 90% at 128): held, 6 of 6 at 100% at every length. TA3 (open cylinder ≤ 50%): held (23–40%).
+- **Reading.** Together with the other clone's result (plain loop: wrap-round addition exact, 8 → 128 bits): **the geometry selects the arithmetic.** A loop with no special place does the arithmetic of 2ⁿ − 1 and cannot do that of 2ⁿ + 1; put one twisted join in it and it learns 2ⁿ + 1, exactly, and extrapolates 16-fold. The half turn and the mirror work equally well: what matters is that one place differs from all the others, and the volume learns to turn the carry over there. The twist is a design element.
+- **Too clean, so what it rests on:** 3 seeds per geometry, one task size in training, 200 sums per length, axis term on (distance-only not run). Not run: seamed loops on the plain wrap task (can a seam also be ignored?), and whether ANY marked place would do (for example one slice with a different spacing) or it has to be a twist. Without that last control I cannot say the twist as such matters, only that a geometric mark does.
+
+## 2026-12-07 08:47 — Owner: finding operations is the prize. Next: do seams compose? Predictions
+
+- Owner on the seam result: "I don't mind if it's the twist itself, a big part is just to explore to find such operations, that is still gold for me. I am impressed with the results". The mark-versus-twist control is therefore not run now; saved as a standing note.
+- **Operations found so far in the position-linked volumes (each on 3 seeds unless said):**
+  1. Close the volume into a loop → wrap-round carry becomes learnable and extrapolates 8 → 128 bits (other clone, 6 runs each side; re-run here for seed 1).
+  2. Put one seam (half turn or mirror) in the loop → the arithmetic changes from 2ⁿ − 1 to 2ⁿ + 1 (04:53).
+  3. Lengthen a loop by adding slices → the same rule on longer numbers; bend it into a ring instead and lengthening breaks it (other clone).
+  4. Pull neurons together → the tissue learns Life better; pull like together → the same, without breaking what is learned (00:51, 01:29).
+  5. Let positions be learned → exact Life from a 16-neuron motif (00:51).
+  6. Give the tissue fewer neurons than points → an approximation ordered by scale (23:15).
+  7. Add sums along the volume's axes → direction becomes available (copy-west, 22:52); cut the links between layers → far goals are lost (03:28).
+- **New file `ribbon/seam2.py`** (no training): the 6 loops trained with one seam get a second seam of the same kind half-way round (`two`), or have their seam moved to the middle (`moved`). Candidates: carry turned over at the bottom only (`inv`), at both joins (`inv2`), nowhere (`wrap`), at the middle only (`mid`). 8–64 bits, 200 sums.
+- **Predictions:** S2a. With two seams the volume turns the carry over at both (`inv2` ≥ 90% at 16–64 bits) in ≥ 4 of 6: a seam is a part that can be placed more than once. S2b. With the seam moved it turns the carry over where the seam now is (`mid` ≥ 90%) in ≥ 4 of 6. Low confidence: the volume may have tied its trick to the bottom slice's input in some other way.
+
 ## 2026-12-07 02:05 — Spirals joined end to end: closing the path changes nothing; the pattern is partly kept at the trained length, nothing beyond (12 runs)
 
 **Run.** `PITCH=<same|moire> ENDS=<closed|open> D=4 AXIS=0 SEED=<1|2|3> python spiral2.py` (`ribbon/run_spiral2.sh`), 4,000 steps, 25–40 minutes each (machine shared). Results `ribbon/results/spiral2_*.json`.
