@@ -1,0 +1,49 @@
+# Parts list (datasheets)
+
+Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
+the way one designs a circuit board: parts with a known job, joined at standard interfaces. Each entry says what the part takes in, what
+it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`LOG.md` today, `log/<day>.md` earlier) and
+REVIEW.md; the date in brackets is the entry to read. A part is **ready** when it is exact at its trained size in every seed.
+
+**Two kinds of entry:**
+- **Shape:** the geometry does the job, checked by hand with no training.
+- **Trained:** a volume learned the job.
+
+The sphere showed that these can differ a lot.
+
+## Standards (interfaces)
+
+| Interface | Form | Meaning | Status |
+|---|---|---|---|
+| **Labelled port** (`ribbon/board.py`, LABEL=1) | two frozen slices of the reference wrap adder fed a = 1, b = 0; a one-bit chain signal, two active states | fixed by an extra loss: the port read-out must say "NOT chain bit" with the reference's answer weights | works: all 5 parts that learned with it share the convention; random boards ≥ .9 exact in 40/40 (16 bits), 40/40 (32), 39/40 (64). Costs: 2 of 6 parts failed to learn with the extra loss (seed 1 only). (12-07 15:08) |
+| **Unlabelled port** (same, LABEL=0) | two states | not fixed: parts split 4 / 5 into two opposite conventions | joins only within a convention (40/40 inside a family, 0 across). Superseded by the labelled port. (12-07 14:52) |
+| **Phase code** (`ribbon/tree/twisttree.py`, PHASE=1) | every node's K activities are +P (on) or −P (off), P shared | the sign | adopted (match .91–.99), keeps "off" from fading; on plain OR trees, every node right .94 at 128 inputs in 3/3. Not yet shown at a join between two parts. (12-07 19:53) |
+| **Sphere input** (reviewer) | smooth spots about 1 wide | where the spot is | required: a one-point kick fails, because the point grid slows short waves. (REVIEW 12-07 19:35) |
+
+## Operations (applied to a part, no retraining)
+
+| Operation | What it does | Rests on |
+|---|---|---|
+| **Seam, half turn** (ribbon loops) | turns the chain signal over where it is placed; several seams multiply out (+1 per plain join, −1 per seam) | volumes trained with a seam: 6 volumes, 3 seeds per seam kind, any position and number of seams. Volumes trained without seams ignore them in about half the cases. (log/2026-12-07: 04:29 onward, 09:49 kit) |
+| **Twist** (tree branch turned over, a mirror of the subtree) | NOT on that edge | read in 6/6 volumes (with the twists hidden: .085). Exact only as far as the tree part is. (12-07 17:56) |
+| **Negated twin** (negate bias, input gains and answer weights) | same function with every activity sign-flipped | exact 3/3. Fixes some cross-part joins, not most (best of the two ≥ .9 in 6/182 pairs). (12-07 14:17 area) |
+| **Reflect** (tentacle reach cell: angles negated, muscles swapped) | the same skill for the other side | used in the tentacle toy (`docs/tentacle/`). A mirror, like the twist. |
+
+## Parts
+
+| Part | In | Out | Exact at | Status |
+|---|---|---|---|---|
+| **Adder, open chain** (`board_add_*`, D = 1 point cloud) | bits a, b per slice | sum bit per slice; carry along the chain | 8 bits trained; in boards to 64 | ready with the labelled port (seeds 2, 3); seed 1 failed with the label term |
+| **Subtractor, open chain** (`board_sub_*`) | bits a, b | difference bit; borrow along the chain | as the adder | as the adder |
+| **Wrap adder / seamed loop** (`modadd_cyl_*`, `twistadd_*`) | bits on a loop | sum mod 2ⁿ − 1, or 2ⁿ + 1 with a seam | 8 trained, 128 tested | ready (3/3 per geometry) |
+| **OR tree, curved** (reviewer, `ribbon/tree/treevol.py` TASK=or) | bits at 8 leaves | every node: OR of its leaves | 8 trained, 128 tested, 3/3 | ready (a flood of activity can do OR, so it is the easy case) |
+| **AND/OR tree, labelled gates** (reviewer, TASK=andor) | bits at leaves + a gate label (AND/OR) per node | every node: its gate on its children | every node right at 8 inputs in 3/3; .93–.99 at 16 | near ready; not exact at 128 (.04 / .64 / .34) |
+| **OR + twist tree** (`twisttree.py`) | bits at leaves; the circuit is the shape (twisted edges = NOT) | every node's value | not exact: best every-node-right at 8 inputs .97 (1 seed); others .80–.90 | **not ready.** The root misses its "off" answer; tried, none exact: 3× training, balanced trees, phase code, 12 points per node (12-07 20:27). Next: a hand-built tree to see whether the shape can do it at all. |
+| **Sphere, opposite point** (reviewer, `spherevol.py` TASK=anti) | one smooth spot | only the opposite spot on, held | shape: 40/40 at radius 2–8 (gets better with size). Trained: .98 / 1.00 / 1.00 at radius 2 | trained part ready at radius 2 only; fails at radius 3+ |
+| **Sphere, halfway circle** (reviewer, TASK=meet) | two smooth spots | the circle equally far from both | trained: finds the whole circle (recall .95–.99) but twice too thick; with 2× tolerance 1.00 / .08 / .98 | not ready (precision, 1 seed sloppy) |
+| **Tentacle cells** (`walk/`, toy in `docs/tentacle/`) | segment senses + neighbour messages | touch guess; bend and reach muscles | see `LOG_tentacle.md` | joined by hand-written glue today; candidates for a port (touch → bend) |
+
+## First boards to try
+
+1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random.
+2. **Mixed shapes:** sphere "halfway circle" → a converter (is this point lit?) → a bit at a tree leaf; the tree does logic on several such answers.

@@ -1234,3 +1234,36 @@ No consistent side. The weakness follows height above the leaves, not being the 
 **Not touched:** REVIEW.md (2,590 lines) is the reviewer's file. Rotating it is theirs to decide.
 
 **Also committed as left:** the reviewer's sphere meeting-point work (REVIEW 20:55; `ribbon/tree/` spherevol.py TASK=meet, meet_detail.py, PREDICTIONS.md, results, runs, logs).
+
+## 2026-12-07 20:27 — 12 points per node (phase code): no better; capacity is not the limit. Parts list started.
+
+**Run.** `K=12 PHASE=1 GEO=hyp SEED=<1|2|3> python twisttree.py`, 4,000 steps, about 20 minutes of training plus slow depth-7 scoring.
+- Results: `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1_K12.json`.
+- Logs: `ribbon/tree/logs/twist_hyp_<s>_phase1_K12.txt`.
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7; in brackets K 8 with the phase code (19:53):**
+- s1: .845 .725 .40 .125 .03 (.84 .675 .405 .08 .005)
+- s2: .86 .555 .40 .08 0 (.875 .72 .485 .18 .015)
+- s3: .62 .36 .215 .005 0 (.90 .655 .385 .085 0)
+
+**Controls:** blind .085 / 0; plain OR at depth 7 .925–.94.
+
+**Root error by inputs at depth 3** (64 patterns × 20 inputs):
+- both off: .478 / .506 / .862
+- one on: ≤ .17
+- both on: ≤ .006
+
+**Predictions:**
+- C1 (depth 3 ≥ .95 in ≥ 2 of 3): **FAILED**, 0 of 3.
+- C2 (root both-off error ≤ .10 in ≥ 2 of 3): **FAILED**, and worse than K 8 (.26–.38).
+
+**Reading.** Four remedies have now failed to make the OR + twist tree exact at 8 inputs: 3× training, balanced trees, the phase code, 1.5× the points. Each time the root misses "off when both inputs are off".
+
+**Agreed next step** (owner "Agreed with both"): check the shape by hand before more training, as the reviewer's sphere screen did.
+- Planned hand-built design, **dual rail**:
+  - two points per node, "true" and "false", on opposite sides of the branch line;
+  - the mirror twist swaps them, an exact NOT;
+  - OR is two thresholds: true if either child's true rail is on; false only if both children's false rails are on.
+- Known difficulty: links here depend only on distance, so they are symmetric. A parent drives its children as strongly as they drive it. The check shows whether shape plus thresholds can keep the flow upward, or whether a direction term (like the ribbon's axis term) is needed.
+
+**New `PARTS.md`** (owner "Agreed"): a datasheet per part, with interfaces (labelled port, phase code, sphere input), operations (seam, twist, negated twin, reflect), parts (adder, subtractor, wrap loops, OR / AND-OR / twist trees, sphere opposite point and halfway circle, tentacle cells) and the first boards to try. Each entry gives input, output, where it is exact, and what that rests on.
