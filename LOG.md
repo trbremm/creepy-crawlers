@@ -7167,6 +7167,17 @@ The earlier baselines (lattice, MLP rule per neuron, LOG 2026-12-06 22:16 / 22:5
 - **Reading.** One mechanism for the seam, found by the owner by eye: arrange the input gains into two opposite sides so that the seam's turn (or mirror) maps each side onto the other. Seed 1 built it by moving neurons, and in the mirror volume oriented it to fit the mirror. Seeds 2 and 3 learned the same seam just as exactly without it, so there is at least one other way. 1 of 3 seeds per seam kind; many tests (90), but the two seed-1 volumes and the mirror's direction agree.
 - Next: what seeds 2 and 3 do instead (activity across the seam, slice by slice).
 
+## 2026-12-07 11:28 — Owner: "a very interesting asymmetry, like a lopsided yin-yang" (wrap loop, seed 1, gain for bit a); checked
+
+- In that volume 13 of 16 neurons take bit a in negatively and 3 positively, and the 3 sit somewhat nearer the axis (radius 0.21 less than the rest; p 0.10 against shuffles, one-sided).
+- **Across all 30 volumes:** a lopsided sign balance is common (minority sign: 2–8 of 16 neurons; 3 or fewer in 4 volumes for bit a, 5 for bit b). But the minority does not sit nearer the axis in general: bit a, minority further in, in 13 of 30 volumes, mean radius difference +0.01, none at p < 0.05; bit b, 9 of 30, +0.07, none. Neurons taking a and b with opposite signs: no radial pattern either (17 of 30, −0.02).
+- **Reading.** The lopsided balance is real and frequent; the minority-inside picture is a feature of this one volume (not significant even there), not a rule. The inner-neuron finding of 10:13 stands (inner neurons tell a from b more strongly), but it is about the size of the difference between their two gains, not about which sign is in the minority. 30 volumes, 3 seeds per geometry.
+
+## 2026-12-07 11:33 — Owner's challenge on "neurons near the surface"; left open by the owner's choice
+
+- Owner: "I want to challenge this. It is the nature of information theory that the volumes will tend to project on their surfaces." My answer: the measurement stands (no outward drift in training: mean radius 0.647 → 0.651), but these volumes cannot settle the question: (1) they are thinner than a neuron's reach (radius 1, reach 1.6), so there is no interior; (2) the radius is stored through a sigmoid, so movement near the wall has a weak gradient: my test leaned against the owner's claim; (3) "information on the surface" is about where the computation lives, not where neurons sit.
+- A test that could decide it (wide volume, radius ≥ 2 × reach, unsquashed positions with a hard wall, shell-by-shell silencing) was costed: hours per run at full size; about two hours in all reduced. Owner: "no, I think I prefer to pursue the other investigations for now. This goes in too deep just to settle a hunch based debate." **Open, not run.** If positions are learned again in later volumes, store them without the sigmoid squash at the wall.
+
 
 ## 2026-12-07 10:40 UTC — Memory on the open cylinder: the loop is not what stops the fading (3 runs + 6 volumes reshaped, no training; cloud thread)
 
