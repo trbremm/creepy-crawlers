@@ -1267,3 +1267,62 @@ No consistent side. The weakness follows height above the leaves, not being the 
 - Known difficulty: links here depend only on distance, so they are symmetric. A parent drives its children as strongly as they drive it. The check shows whether shape plus thresholds can keep the flow upward, or whether a direction term (like the ribbon's axis term) is needed.
 
 **New `PARTS.md`** (owner "Agreed"): a datasheet per part, with interfaces (labelled port, phase code, sphere input), operations (seam, twist, negated twin, reflect), parts (adder, subtractor, wrap loops, OR / AND-OR / twist trees, sphere opposite point and halfway circle, tentacle cells) and the first boards to try. Each entry gives input, output, where it is exact, and what that rests on.
+
+## 2026-12-07 20:31 — Hand-built twist tree at the level of its links: design and predictions (before running)
+
+**Owner:** "Yes", to the hand check.
+
+**New `ribbon/tree/handtree.py`.** One unit per node, ±1 activity (the phase code). A twist flips the sign of every link across it. Links are symmetric, every node runs the same rule, leaves are clamped, and the network settles from 0 with h ← .5 h + .5 tanh(gain · field).
+- **The rule:** z = OR(a, b) is exactly the lowest point of a pairwise energy. With 0/1 values, H = a + b + z + ab − 2az − 2bz: zero only when z = a OR b, at least 1 otherwise. In ±1 spins, 4H = 3 + a + b − 2z + ab − 2az − 2bz.
+- So with the leaves clamped, the right answer is the network's unique lowest-energy state. Symmetric links can do it **in principle**. The open question is whether settling from 0 finds it.
+- **Fields:**
+  - own gate: 2 + 2a' + 2b';
+  - feedback from the parent's gate: σ (−1 − b' + 2 s_parent), where b' is the sibling as the parent reads it.
+  - The root has no feedback term, which is what a shared local rule gives it.
+- **Variants:**
+  - `directed`: no feedback; a sanity check.
+  - `exact`: both terms.
+  - `nosib`: feedback without the sibling term (siblings may be out of reach in the point volume).
+- **Settings:** gain .5, 1, 2, 4; settling 6× and 30× depth. Every node right on 200 random twisted trees per depth, 3–7.
+
+**Predictions:**
+- **H1.** Directed: 1.00 at every depth (gain ≥ 1, 6× depth).
+- **H2.** Exact: every node right ≥ .99 at depth 3 at gain 1–2, and ≥ .9 at depth 7 with 30× settling. The energy has a unique minimum, but the parent's pull on a child can exactly cancel the child's own gate, so some stalls are possible.
+- **H3.** Nosib below exact by ≥ .1 at depth 3: without the sibling term, a parent that is on pulls an off child toward on. Low confidence.
+- **What it decides:**
+  - If exact holds, the shape can do it with symmetric links. Then the trained volumes' trouble is in finding these couplings in point geometry (child–parent sign through the twist, a sibling link, a parent bias), and the next step is a geometric hand build.
+  - If only directed works, the volumes need a direction term.
+
+## 2026-12-07 20:32 — Hand-built twist tree: exact at the trained size with symmetric links; one-way links needed for size
+
+**Run.** `python ribbon/tree/handtree.py` → `ribbon/tree/results/handtree.json`. About 1 minute, no training, 200 random twisted trees per depth, the same test trees as twisttree.py (seed 999).
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7 (8 to 128 inputs):**
+
+| Variant | Gain .5 | Gain 1 | Gain 2 | Gain 4 |
+|---|---|---|---|---|
+| directed, 6× | 1.00 .96 .925 .855 .655 | 1.00 at every depth | 1.00 at every depth | 1.00 at every depth |
+| exact, 30× | 1.00 .99 .94 .82 .64 | 1.00 .915 .73 .575 .315 | 1.00 .915 .725 .55 .28 | 1.00 .915 .73 .565 .28 |
+| nosib, 30× | 1.00 .91 .67 .385 .115 | 1.00 .95 .875 .73 .53 | 1.00 .95 .855 .695 .455 | 1.00 .955 .855 .685 .465 |
+
+- **Settling time:** 6× and 30× depth give the same numbers at gain ≥ 1.
+- **Wrong, not undecided:** at depth 7, |h| < .5 in ≤ .4% of nodes at gain ≥ 1. The symmetric networks come to rest in wrong states.
+- **Root:** right in all trees at depth 3; .885–.91 at depth 7 for exact and nosib.
+
+**Predictions:**
+- H1 (directed 1.00 at gain ≥ 1): **HELD**.
+- H2 (exact ≥ .99 at depth 3; ≥ .9 at depth 7 with 30×): depth 3 **HELD** (1.00); depth 7 **FAILED** (.28–.64).
+- H3 (nosib ≥ .1 below exact at depth 3): **FAILED**, both 1.00. At depth 7 with gain ≥ 1, nosib is *better* than exact (.45–.53 against .28–.315).
+
+**Reading.**
+1. **The shape can do it at the trained size.** One shared rule, symmetric links and twists as sign flips are exact at 8 inputs, even without sibling links. The trained volumes' .80–.97 at 8 inputs (four remedies, 17:56–20:27) is therefore not a limit of the shape. Training does not find the couplings. The links that are needed:
+   - child → parent at strength 2, with the twist's sign;
+   - parent → child at strength 2 (feedback);
+   - a constant pull of −1 from the parent's side (a "bias point" in the parent's motif, whose sign also flips through a twist);
+   - a node bias of +2.
+2. **Symmetric links cost size.** Feedback from above locks wrong values into resting states, more often in bigger trees: every node right .28–.64 at 128 inputs, with the right answer as the unique lowest-energy state. Links that only go up are exact at every size. This matches the trained trees, which degrade at the top as they grow, and it fits the ribbon, where the axis term gave the volume a direction.
+
+**Next, for the owner to pick:**
+- (a) **Geometric hand build at 8 inputs:** place motif points and choose the 4 band weights so the point volume realizes those links. It shows whether distance-only links between points can carry the twist's sign and the bias point. If yes, start training from it, as the reviewer suggested for the sphere.
+- (b) **A direction term for the tree volume** (towards the root, like the ribbon's axis term): needed only for growth, which is now a bonus.
+- **Recommendation:** (a) first. It targets "exact at the trained size, every seed".
