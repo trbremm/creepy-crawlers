@@ -7646,3 +7646,61 @@ No consistent side. The weakness follows height above the leaves, not being the 
 1. Baseline, as now.
 2. **Phase standard**: an extra loss asking every node's K-point activity to be ±P (one learned P shared by all nodes); OR read as "is the result in the + phase?".
 3. **Plain restoration**: an extra loss asking every node's readout margin to be the same size at every height, with no shared pattern.
+
+## 2026-12-07 19:37 — Phase standard on the twist tree: design and predictions (before running)
+
+**Owner:** "Ok, do mine" (the phase code of 19:32). The plain-restoration control arm was not asked for and is not run. The baseline is the 17:56 runs: same seeds, steps and tests.
+
+**Change (`twisttree.py`, `PHASE=<weight>`):**
+- **Shared pattern:** P, K numbers with rms .7, each within ±.95, made from a learned raw vector through tanh and rescaling. It is shared by every node, leaves included.
+- **Extra loss:** PHASE × mean (h_node − s·P)², where s = +1 if the node's value is on and −1 if off, at both settle counts.
+- **Tied readout:** the answer weights are β · P/|P| (β learned, starting at 2). A node's answer is how far it sits in the + phase.
+- **Smoke test:** 40 steps, files deleted.
+- **Run:** `PHASE=1 GEO=hyp SEED=<1|2|3> python twisttree.py`, 4,000 steps, names ending in `_phase1`.
+
+**Predictions:**
+- **P1.** Every node right at depth 3 (8 inputs) ≥ .95 in 3 of 3 (baseline 1 of 3: .97 / .80 / .885).
+- **P2.** "Off" no longer fades. In depth-5 trees, the median off-margin at height 5 is > 0 and ≥ half the height-1 off-margin, in ≥ 2 of 3. Baseline 0 of 3: −1.5 / 5.2, 1.0 / 4.6, 2.1 / 7.7 (19:08 check).
+- **P3.** The NOT is exact: one-edit follows ≥ .95 at depth 3 in ≥ 2 of 3 (baseline .99 / .88 / .89).
+- **Bonus, not a bar:** depth 4 ≥ .9 in ≥ 2 of 3.
+- **Risk:** OR is lopsided in a sign code. The output must be + if either input is +, which needs a steady offset at each node. If the volume cannot hold it, P1 fails below the baseline.
+
+## 2026-12-07 19:53 — Phase standard: the code is adopted and plain OR scales, but twisted trees are not exact; the root's off-decision stays weak
+
+**Bundle check (owner).** `tentacle_since_main_1.bundle` (branch `tentacle`, tip `dd9c3cf`, 2026-12-05) was already in main and origin/main, so nothing needed merging. The temporary ref was deleted. The tentacle toy (`docs/tentacle/`) already uses the double-press touch school: `feel.json` names `ttouch2_n16_shared_3`. The bundle's last commit (`touchvid.py`) is an offline video recorder, not a page feature.
+
+**Owner's question:** can the tentacle mini-schools be joined with our operations later?
+- The arm is a chain of identical segment cells, so its signals are chain signals like the carry.
+- The toy's "reflect" (mirrored numbers for the other side) is the twist's mirror.
+- The hand-written handoffs (touch → bend, the decisions) are where ports and logic parts would go.
+- Caveat: the tentacle cells are small recurrent nets, not point clouds. The port standard applies at the join, not inside the cells.
+- Logged as a candidate first real board once a part is exact; not started.
+
+**Run.** `PHASE=1 GEO=hyp SEED=<1|2|3> python twisttree.py`, 4,000 steps, about 11 minutes each, 3 in parallel.
+- Results: `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1.json`.
+- Logs: `ribbon/tree/logs/twist_hyp_<s>_phase1.txt`.
+
+**Every node right at depths 3 / 4 / 5 / 6 / 7; in brackets the 17:56 baseline:**
+- s1: .84 .675 .405 .08 .005 (.97 .75 .52 .19 .03)
+- s2: .875 .72 .485 .18 .015 (.80 .67 .36 .11 .015)
+- s3: .90 .655 .385 .085 0 (.885 .67 .385 .11 .005)
+
+**Controls and side results:**
+- Blind: .085 / 0.
+- **Plain OR, no twists:** .94 at depth 7 in 3 of 3 (baseline .69 / .17 / .75), and .88–1.00 at depth 3. The phase code makes the untwisted OR robust at size.
+
+**Predictions:**
+- P1 (depth 3 ≥ .95 in 3 of 3): **FAILED**, 0 of 3. The seeds are closer together (.84–.90 against .80–.97).
+- P2 (off-margin at height 5 > 0 and ≥ half the height-1 off-margin, in ≥ 2 of 3): **HELD**, 2 of 3. Root-level off-margins are 4.0 / 4.5 / 4.9 against height 1 8.2 / 6.7 / 8.1; s1 misses half by .1. But the median off-margin dips at heights 3–4 (s1: 0.3, −0.4; s3: 1.9 at height 4).
+- P3 (one edit ≥ .95 at depth 3 in ≥ 2 of 3): **FAILED** (.88 / .91 / .89).
+- Bonus (depth 4 ≥ .9): no (.655–.72).
+
+**Inline checks** (depth-5 trees, 16 patterns × 10 inputs; root breakdown at depth 3, 64–128 patterns × 20 inputs):
+- **The phase code is adopted.** Median signed cosine of node activity to ±P is .91–.99 at heights 0–4 and .80–.90 at the root; |h|/|P| is about 1.1.
+- **The root's error is back in the both-off case:** .384 / .296 / .263. The other cases are ≤ .13. This is the logged risk (OR is lopsided in a sign code).
+- **Leak from grandchildren? Rejected.** In the both-off case the root's error does not rise with the number of on grandchildren: flat in 5 of 6 volumes (baseline and phase); only baseline s3 rises (.14 → .31).
+
+**Reading.**
+- Asking for a phase code gets one, and it fixes the level problem where it was clearest: plain OR at 128 inputs goes from .17–.75 to .94 in every seed.
+- It does not make the twisted tree exact at 8 inputs. The remaining error is the root failing to say "off" when both its inputs are off. A 2-input OR in a sign code is a threshold (on unless both are −), and the root does not hold that threshold. Nodes lower down mostly do.
+- Three remedies (more training, balance, phase) have each moved this error around without removing it, so it is likely a limit of the node itself (K = 8 points, one shared rule). The next test is a capacity check: K = 12 with the phase code.

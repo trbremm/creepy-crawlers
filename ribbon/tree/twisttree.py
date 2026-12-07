@@ -19,7 +19,8 @@ GEO, ALPHA, ELL, SEED, K, STEPS = TV.GEO, TV.ALPHA, TV.ELL, TV.SEED, TV.K, TV.ST
 REACH, BW, A_UPD, NOISE, LR, CEN = TV.REACH, TV.BW, TV.A_UPD, TV.NOISE, TV.LR, TV.CEN
 PAT, PER = 8, 8                                   # training batch: 8 twist patterns x 8 inputs
 BAL = int(os.environ.get('BAL', '0'))             # 1: training trees built top-down so every node is off as often as on (LOG 18:33); tests stay random
-NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '')
+PHASE = float(os.environ.get('PHASE', '0'))       # > 0: phase standard (LOG 19:32), weight of the loss pulling every node's K activities to +P (on) / -P (off)
+NAME = f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '') + (f'_phase{PHASE:g}' if PHASE else '')
 
 
 def frames(depth, flip):
@@ -59,7 +60,7 @@ class Shape:
         return (win[..., None] * torch.exp(-((D[..., None] - CEN) / BW) ** 2) * net.B).sum(-1)       # W[i, j]: what j sends to i
 
 
-def run(net, Ws, bits, depth, steps, noise=0.0):
+def run(net, Ws, bits, depth, steps, noise=0.0, keep_h=None):
     """Ws: (Pn, N, N); bits: (Pn, b, 2^depth). Returns read-outs (Pn, b, n) at the given settle counts."""
     n = 2 ** (depth + 1) - 1; leaf = torch.zeros(n, dtype=torch.bool); leaf[2 ** depth - 1:] = True
     Pn, b = bits.shape[:2]; x = torch.zeros(Pn, b, n); x[:, :, leaf] = 2 * bits - 1
@@ -68,8 +69,25 @@ def run(net, Ws, bits, depth, steps, noise=0.0):
     for st in range(1, max(steps) + 1):
         h = (1 - A_UPD) * h + A_UPD * torch.tanh(net.A * h + torch.einsum('pbj,pij->pbi', h, Ws) + drive)
         if noise: h = h + noise * torch.randn_like(h)
-        if st in steps: outs[st] = (h.reshape(Pn, b, n, K) * net.ro).sum(-1) + net.c
+        if st in steps:
+            outs[st] = (h.reshape(Pn, b, n, K) * readw(net)).sum(-1) + net.c
+            if keep_h is not None: keep_h.append(h.reshape(Pn, b, n, K))
     return [outs[s] for s in steps]
+
+
+def phase_P(net):
+    """the shared phase pattern: K numbers with rms 0.7, each within +-0.95 (owner 19:32: carry the bit as a phase, +P on / -P off)"""
+    t = torch.tanh(net.p_raw); return torch.clamp(0.7 * t / t.pow(2).mean().sqrt().clamp(min=1e-6), -0.95, 0.95)
+
+
+def add_phase(net, seed):
+    g = torch.Generator().manual_seed(seed + 50)
+    net.p_raw = torch.nn.Parameter(torch.randn(K, generator=g)); net.beta = torch.nn.Parameter(torch.tensor([2.0]))
+
+
+def readw(net):
+    if not PHASE: return net.ro
+    P = phase_P(net); return net.beta.abs() * P / P.norm()     # answer = how far the node is in the + phase
 
 
 def targets(bits, flip, depth):
@@ -129,12 +147,17 @@ def evaluate(net, rng, Pn=20, b=10):
 
 
 if __name__ == '__main__':
-    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 200); net = TV.Vol(SEED); opt = torch.optim.Adam(net.parameters(), lr=LR); D = 3; hist = []; t0 = time.time()
+    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 200); net = TV.Vol(SEED); D = 3; hist = []; t0 = time.time()
+    if PHASE: add_phase(net, SEED)
+    opt = torch.optim.Adam(net.parameters(), lr=LR)
     for step in range(1, STEPS + 1):
         f = flips(rng, PAT, D); bits = balanced(rng, f, PER, D) if BAL else torch.tensor(rng.integers(0, 2, (PAT, PER, 2 ** D)), dtype=torch.float64)
         y = targets(bits, f, D); S = int(rng.integers(4 * D, 6 * D + 1))
         Ws = torch.stack([Shape(D, f[p].numpy()).W(net) for p in range(PAT)])
-        l1, l2 = run(net, Ws, bits, D, [S, S + 8], noise=NOISE); loss = sum(torch.nn.functional.binary_cross_entropy_with_logits(l, y) for l in (l1, l2)) / 2
+        hs = [] if PHASE else None
+        l1, l2 = run(net, Ws, bits, D, [S, S + 8], noise=NOISE, keep_h=hs); loss = sum(torch.nn.functional.binary_cross_entropy_with_logits(l, y) for l in (l1, l2)) / 2
+        if PHASE:     # every node (leaves too) at both settle counts: activity = +P if its value is on, -P if off
+            tgt = (2 * y - 1)[..., None] * phase_P(net); loss = loss + PHASE * sum(((h - tgt) ** 2).mean() for h in hs) / 2
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if step % 250 == 0 or step == 1:
             acc = float(((l1 > 0).double() == y).all(-1).double().mean()); hist.append(dict(step=step, loss=loss.item(), exact=acc))
