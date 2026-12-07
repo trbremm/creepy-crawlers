@@ -1,0 +1,22 @@
+layout_clusters_s1 step 1 loss 1.1778 exact 0.00 1s
+layout_clusters_s1 step 500 loss 0.1947 exact 0.66 139s
+layout_clusters_s1 step 1000 loss 0.0728 exact 0.89 275s
+layout_clusters_s1 step 1500 loss 0.0745 exact 0.83 413s
+layout_clusters_s1 step 2000 loss 0.0720 exact 0.84 552s
+layout_clusters_s1 step 2500 loss 0.0895 exact 0.89 689s
+layout_clusters_s1 step 3000 loss 0.0579 exact 0.88 826s
+layout_clusters_s1 step 3500 loss 0.0608 exact 0.77 962s
+layout_clusters_s1 step 4000 loss 0.0385 exact 0.94 1099s
+layout_clusters_s1 one seam at join 0, exact at 8/16/32/64/128 bits: 0.970 0.980 0.935 0.930 0.960
+layout_clusters_s1 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+layout_clusters_s1 half   rule 'not' 16 bits one          joins [15]               as designed 0.965  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.66  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.75  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.48  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.71  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+layout_clusters_s1 half   rule 'not' 32 bits one          joins [5]                as designed 0.965  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.905  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.615  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.68  (consistent 200, two answers 0)  as plain loop 0.00
+layout_clusters_s1 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.625  (consistent 200, two answers 0)  as plain loop 0.00

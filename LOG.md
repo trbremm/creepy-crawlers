@@ -7282,3 +7282,33 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 **Against the predictions:** Q1 (plain loops follow "not" in ≤ 2 of 12): held, 0 of 12. Q2 (every mark learns block and force in ≥ 2 of 3): held, 18 of 18. Q3 (gap learns block best, ≥ 0.90 at 128 bits in 3 of 3): **failed**: gap/block seed 1 is the worst run (0.80); all marks learned both meanings about equally. Q4 (kit works for block/force): held for gap and shift (6 of 6 each), held for half turn in 2 of 3 seeds. Q5 (shift is the weakest mark): **failed**; it is among the best.
 
 **The parts so far** (each on 3 seeds): join kinds plain / half turn / mirror / gap / shift; meanings pass / turn over / block / force. Every mark tried could learn every meaning tried, and the meaning is set by training. Composition works when the mark and the meaning combine the same way.
+
+## 2026-12-07 14:09 — Designed starting layouts: no better than random; all points near the axis fails (2 of 3); the side-split follows layouts weakly; seed-1 weights carry the close-marks weakness (16 runs)
+
+- **Run:** `LAYOUT=<spread|surface|clusters|axis> SEED=1..3 python layout.py` (12 runs) and the swap test `LAYOUT=seed1 SEED=2,3`, `LAYOUT=seed2|seed3 SEED=1` (4 runs). Inverted carry with one half-turn seam, 8 bits, 4,000 steps, then the kit test (`seamfun.kit`, half turns, rule `not`). Note: SEED also fixes the order of training examples, so "weights seed" below means starting weights plus data order.
+- **New `ribbon/layout_summary.py`** -> `results/layout_summary.json`: exactness, kit (mean and lowest over the 10 arrangements with marks), split strength of the input gains with a 2,000-shuffle p (as 11:21), median movement, and inner role (Spearman of radius against |gain a − gain b|). Baseline: the random-layout seam volumes `twistadd_inv_seam_half_s1-3` (kit from `results/kit.json`, other random joins).
+- **`ribbon/volumes_export.py`** now also exports the 16 layout volumes with their designed start positions (`docs/volume/ribbon.html`: 46 volumes; titles name the start layout).
+
+| start layout | weights 1 | weights 2 | weights 3 |
+|---|---|---|---|
+| random (own seed, earlier) | 1.00 / 1.00, kit min .94 | 1.00 / 1.00, kit 1.00 | 1.00 / 1.00, kit 1.00 |
+| spread (sunflower) | .99 / 1.00, kit min .87 | 1.00 / .85, kit .98 | 1.00 / 1.00, kit 1.00 |
+| ring at .9 + 4 inside | **.88 / .07**, kit .41 | 1.00 / 1.00, kit 1.00 | 1.00 / 1.00, kit 1.00 |
+| 4 groups of 4 | .97 / .96, **kit .48** | 1.00 / 1.00, kit 1.00 | 1.00 / 1.00, kit .99 |
+| all near the axis | **.01 / .00** | **.01 / .00** | 1.00 / 1.00, **kit .56** |
+| seed 1's random start | (= random 1) | 1.00 / 1.00, kit 1.00 | **.73 / .01**, kit .32 |
+| seed 2's / 3's random start | 1.00 / .99, **kit .41** (seed 2's) · 1.00 / 1.00, kit .84 (seed 3's) | | |
+
+(cells: exact at 8 / 128 bits, lowest kit share as designed.)
+
+- **Predictions:**
+  - L1 (each designed layout learns in ≥ 2 of 3, axis in ≤ 1 of 3): **held.** Spread 3/3, rings 2/3, groups 3/3, axis 1/3.
+  - L2 (designed layouts make the seeds agree more): **failed.** 4 of 16 designed or swapped runs did not learn it fully (axis 1, axis 2, ring 1, seed-1 start with weights 3), against 0 of 3 random starts here and 6 of 6 random starts (half and mirror) earlier.
+  - L3 (the split goes with seed 1's layout): **held on the letter, weakly.** Strength ≥ 0.5 on seed 1's layout in 2 of 3 (its own weights: .57/.62, p .015/.004; weights 3: .57, p .018; weights 2: .46/.42, no). Seed 1's weights on other layouts: 1 of 2 by strength (seed 3's start: .57/.51), but p .52/.87, i.e. no stronger than shuffled gains on that layout; 0 of 2 by p. Significant splits (p < .05) in 6 of 38 tests overall (about 2 by chance): seed 1's start 3, groups 2, spread 1, ring 0, axis 0.
+  - L4 (spread and groups split more often than the ring): held in direction, small numbers (p < .05: spread 1/3, groups 2/3, ring 0/3).
+- **All near the axis (radius ≤ 0.3).** 2 of 3 fail completely, and in those the answer weights collapse (|weight| > 0.3 for 2 and 0 of 16 points, against 13–16 elsewhere): the volume gives up. A half turn moves such a point by at most 0.6, so the seam is a small change in what anyone hears. The one that learned moved out (mean radius 0.20 → 0.30), but so did one that failed (0.20 → 0.32).
+- **Weakness at close marks follows the weights seed more than the layout.** In the kit, every drop below 0.9 is at arrangements with two marks within 2 slices (links reach 2 slices): `two` [9,10], `three` [8,11,13], `four` [3,13,14,15], side by side [5,6]; single or spread-out marks stay ≥ .97. Among runs that learned the seam: weights 1 drop on 2 of 4 layouts (groups .48, seed 2's start .41) and slightly on 2 more (spread .87, seed 3's start .84); weights 2 on 0 of 4; weights 3 on 1 of 4 (axis .56). This matches the seed-1 half-turn drop in `seamfun` (12:39). One weights seed against two, so a lead, not a finding.
+- **Movement and radius.** Median movement 0.04–0.43, like the random starts (0.25–0.45). Mean radius change over training: +0.05 on average, 10 of 16 outward (up to +0.15: spread s3, seed 2's start with weights 1), the ring start not at all (−0.01 to +0.02; its points start at 0.9, where the sigmoid slows them). The 30 random-start volumes moved +0.004 on average (10:13). A small outward drift here, from layouts that started further in; not a test of the owner's surface idea (11:33 reasons stand).
+- **Inner role** (inner points tell a from b more strongly): Spearman mean −0.09, negative in 15 of 19 (with the 3 random). Same direction as 10:13, weaker.
+- **Reading.** For learning, the start layout matters only at the extreme (everything near the axis, where the seam is nearly invisible); otherwise random starts were at least as reliable. This agrees with the owner's hunch (11:51) that shape matters less for learning; the combining half is the hybrid test, next.
+- **Next:** the hybrid-join test as planned at 11:51 (pairs: same layout / different weights, same weights / different layout, swap pairs, self).

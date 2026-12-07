@@ -2446,3 +2446,51 @@ Owner (10:41–11:04): looking for a new front; "maybe we should focus on fixing
 - A training term "keep the fingerprint the same at two sizes" is possible but not proposed yet.
 
 Files written to the laptop: `ribbon/review_spectra.py`, `ribbon/results/review_spectra_{cyl_loop,torus}_A{0,1}.json`, `ribbon/results/review_spectra.log`. Please commit and push. 12 volumes, 3 seeds per arm; one task.
+
+## 2026-12-07 11:55 (real clock): shape screen: coils fail; "distance along the shape" is the loop we already have. Only topology and intrinsic curvature survive growth
+
+Owner (11:36): "yes" to screening coil shapes before training, then training.
+
+**Screen** (`ribbon/review_shape_screen.py`, results `ribbon/results/review_shape_screen.json`; no training). A 16-point motif in a cross-section of radius 1, placed along a closed centre line of length T (one slice per unit), carried by the curve's own frame; every partner within reach (1.6) of the points of one slice. Change of distance between length T and length 128 (mean over partners; largest), and partners that are more than 2 slices away along the shape but within reach through space:
+
+| shape | T = 8 | T = 16 | T = 32 | T = 64 |
+|---|---|---|---|---|
+| straight loop (distance round the loop) | 0 | 0 | 0 | 0 |
+| bent ring (the trained torus) | 0.24, largest 0.99; 201 far partners | 0.09; 2 | 0.04; 0 | 0.01; 0 |
+| coils (centre line wound round the ring; radius 0.5–2, ⅛–½ turn per slice; 9 shapes) | 0.24–0.64 | 0.13–0.61 | 0.07–0.55 | 0.03–0.40 |
+
+- **Every coil is as bad as the bent ring or worse.** Neighbouring turns of the coil come within reach of each other (up to thousands of far partners), and the ring the coil winds round still bends less as it grows. My fix 2 fails its own screen; nothing was trained on it.
+- **Why, in one line:** a closed shape only 8 slices long, with a cross-section of radius 1 and a reach of 1.6, cannot be bent in ordinary space without some points seeing across the bend, and that seeing changes as it grows. Constant bending at every size needs room that a short closed volume does not have.
+- **And fix 1 is already done.** Measuring distance along a bent ring, through a flat cross-section, gives exactly the looping cylinder: the loop *is* the bent ring with distance measured along the shape. It extrapolates 8 → 128 (other clone, 6 of 6 with the axis term). So the owner's principle was tested before it was named.
+
+**Reading (for the owner's shapes programme).** In these volumes, what survives growth is topology and marks at single places (the loop, the seam: a gradual twist was invisible on long loops, LOG 04:29), not bending in space. Curvature can only scale if it is intrinsic, built into the distances themselves rather than into how the volume sits in space: a hyperbolic volume (the saddle in its ruffled, saddle-everywhere form) or a spherical one has the same neighbourhood at every point and every size, and so passes the screen by construction.
+
+**Proposed next, waiting for the owner's choice** (nothing started): (a) train the bent ring at several sizes at once (8, 12, 16) to see whether a rule can be made indifferent to bending (cheap, 3 seeds, about 1.5 hours); (b) a first volume with intrinsic negative curvature (points on a hyperbolic tiling, distance measured in the hyperbolic plane), on a task with a branching structure, against a flat volume.
+
+Files written to the laptop: `ribbon/review_shape_screen.py`, `ribbon/results/review_shape_screen.json`. Please commit and push.
+
+## 2026-12-07 12:45 (real clock): a tree-shaped volume in curved space runs an OR tree 8 → 128 leaves exactly; the same tree in flat space crowds and fails. Parity was not learned by either
+
+Owner (11:42): "ob", read as option (b) of the 11:55 entry: a first volume with built-in (intrinsic) negative curvature, on a task with a branching structure, against a flat volume. Built and run in the cloud by the reviewer; about 25 minutes of training in all. Code and results in `ribbon/tree/` (`geom.py`, `treevol.py`, `screen.py`, `draw.py`, `PREDICTIONS.md`, `results/`, `logs/`, `runs/`).
+
+**The volume.** A binary tree. Every node carries the same motif of 8 points (positions in the node's own frame learned, as in `wave2.py`: no wires; what point j sends to point i is a sum of 4 distance bands times learned weights, cut at 1.6). Every child's frame is its parent's frame turned by ±0.7 rad and moved forward by 1. In the hyperbolic plane (Poincaré disk; distance = hyperbolic distance) that makes every node's surroundings an exact copy of every other's at every depth. In the flat plane the same construction runs out of room: 2^depth nodes on a perimeter that grows only linearly.
+- **Screen first (no training, `screen.py`):** node pairs that are not parent, child, sibling or grandparent but come within reach. Hyperbolic, angle 0.7: 0 at every depth 3–7. Hyperbolic, angle 1.2: 0, 0, 3, 25, 97. Flat, angle 0.7: 8, 41, 170, 629, 2,191 (crowded already at the trained depth).
+- Leaves get the bits (±1) as input; every node answers about the leaves below it; read out at every node. Trained at depth 3 (8 leaves, 15 nodes), 4,000 steps; tested at depths 3–7 (8 to 128 leaves, up to 255 nodes), 200 trees per depth, after 6 settling steps per level.
+
+**OR tree** (every node: is any leaf below me on?). Share of trees with every node right, at depths 3 / 4 / 5 / 6 / 7:
+
+| volume | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| curved, angle 0.7 | 1.00 ×5 | 1.00 ×5 | 1.00 ×5 |
+| flat, angle 0.7 | 1.00 .29 0 0 0 | 1.00 .18 0 0 0 | 1.00 .14 0 0 0 |
+
+- Nodes right (flat): 1.00, 0.93–0.96, 0.87–0.91, 0.79–0.85, 0.74–0.80. The flat root is still right (nearly always 1 at these sizes, so it says little); the errors are where branches overlap: nodes say "on" because a crowded neighbouring branch is on (picture `ribbon/tree/results/tree_or_depth5.png`: 0 of 63 nodes wrong in the curved volume, 7 of 63 in the flat one, all where branches meet).
+- **The matched shape extrapolates 16-fold exactly (3 of 3); the mismatched one learns the trained size exactly and fails as soon as it grows (3 of 3).** It is the loop result again, for a branching problem: when the volume's shape matches the problem's, every neighbourhood stays the same as it grows. Here the matching shape needs curvature, and curvature built into the distances works where curvature in space did not (11:55).
+
+**Parity tree** (every node: XOR of the leaves below): **not learned by either**, so it says nothing about scaling. At the trained depth the root was right 52–67% (curved, angle 0.7), 54–58% (curved, 1.2), 49–74% (flat); chance 50%. Nodes one and two levels above the leaves are learned (94–100%); the failure is at depth. 16 points per node and 8,000 steps (1 run): same picture (root 59%, the two lowest levels 99–100%). **H1–H3 of `PREDICTIONS.md` cannot be judged; the risk written there before running came true.** Likely cause: one number per point and a symmetric distance rule; XOR of XORs through settling is harder than a carry. Not investigated further.
+
+**Majority tree** (one run each; not a fair task, noted after running: the majority below a node is not decided by its children's majorities, so no local rule can be exact): all nodes right at depths 3–7: curved 1.00, .64, .11, .03, 0 (nodes 0.95–1.00); flat .80, .02, 0, 0, 0 (nodes 0.98 → 0.45). The curved volume degrades far more gently.
+
+**Rests on:** OR, 3 seeds per geometry, one angle, one motif size; the hyperbolic-angle-1.2 arm was run only on parity. The OR rule is the simplest tree task there is (a node is on if a child is); a flood of activity can do it, which is why the flat root is fine. Not yet run: OR with the curved angle 1.2 (crowding from depth 5: does it fail exactly there?), AND/OR alternating levels, parity with more numbers per point.
+
+Files written to the laptop: `ribbon/tree/` (6 files), `ribbon/tree/results/` (18 result files, picture), `ribbon/tree/logs/`, `ribbon/tree/runs/` (18 trained volumes, 420 KB in all). Please commit and push.

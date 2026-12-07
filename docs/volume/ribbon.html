@@ -82,7 +82,7 @@
   function band(d, k) { var w = Math.max(0, 1 - (d / C.REACH) * (d / C.REACH)); w *= w; var q = (d - C.CENTRES[k]) / C.BW; return w * Math.exp(-q * q); }
   function curveB(v, d) { var s = 0; for (var k = 0; k < 4; k++) s += v.B[k] * band(d, k); return s; }
   function curveG(v, d) { var s = 0; for (var k = 0; k < 4; k++) s += v.G[k] * band(d, k); return s; }
-  function title(v) { return (v.task === "wrap" ? "Wrap-around addition" : "Inverted carry") + ", " + GEO[v.geo] + SEAM[v.seam] + (v.axis ? "" : ", distance only") + ", seed " + v.seed; }
+  function title(v) { return (v.task === "wrap" ? "Wrap-around addition" : "Inverted carry") + ", " + GEO[v.geo] + SEAM[v.seam] + (v.axis ? "" : ", distance only") + (v.label ? ", " + v.label : ", seed " + v.seed); }
   function pts(v, n, start) {             // all neurons of n slices; slices after the seam (between slice 1 and 2) drawn turned or mirrored
     var out = [], seamAt = v.seam === "none" ? 99 : Math.floor(n / 2);
     for (var t = 0; t < n; t++) for (var i = 0; i < C.K; i++) {
