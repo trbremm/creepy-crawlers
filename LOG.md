@@ -7035,6 +7035,51 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
   - U3. Two seams side by side: worse (< 90% in ≥ 3 of 6). The joins are one slice apart and a neuron reaches two slices, so the two seams overlap in what each neuron sees. Same for a seam at every second join.
   - U4. Swapping the seam kind: fails (< 50% as designed in ≥ 4 of 6). The volume learned what its own kind of seam looks like from a neuron's place; the other kind looks different.
 
+## 2026-12-07 09:49 — Using the kit: every arrangement of the volume's own kind of seam does what the design rule says (6 volumes, no training)
+
+**Run.** `python kit.py` → `ribbon/results/kit.json`, log `ribbon/results/logs/kit.log`. Share of 200 sums exactly as the design rule predicts ("the carry is turned over at every seam and nowhere else"); volumes: half-turn seeds 1 / 2 / 3, then mirror seeds 1 / 2 / 3. Every sum had exactly one consistent carry in every arrangement.
+
+| arrangement (joins at 16 bits; at 32 bits) | own kind of seam, 16 bits | own kind, 32 bits | other kind of seam, 16 bits | other kind, 32 bits |
+|---|---|---|---|---|
+| no seam | 1.00 ×6 | 1.00 ×6 | (same) | (same) |
+| one, random join (15; 1) | 1.00 ×6 | 1.00 ×6 | .00 .35 1.00 · .94 .96 .85 | .00 .42 1.00 · .86 .96 .89 |
+| two side by side (5, 6) | .97 1.00 1.00 · 1.00 ×3 | .97 1.00 1.00 · 1.00 ×3 | .00 .29 1.00 · .88 .91 .83 | .00 .24 1.00 · .91 .90 .76 |
+| three, random (8, 10, 14; 4, 14, 25) | 1.00 ×6 | 1.00 ×6 | .00 .04 1.00 · .77 .94 .66 | .00 .06 1.00 · .72 .96 .65 |
+| four, random (0, 3, 4, 10; 9, 10, 13, 24) | .97 1.00 1.00 · 1.00 ×3 | .94 1.00 1.00 · 1.00 ×3 | .00 .03 1.00 · .77 .82 .55 | .00 .04 1.00 · .72 .88 .59 |
+| one at every second join (8 seams; 16 seams) | 1.00 1.00 1.00 · 1.00 .98 1.00 | .96 1.00 1.00 · .87 .96 1.00 | .00 .00 1.00 · .55 .79 .36 | .00 .00 1.00 · .23 .63 .13 |
+
+- U1 (one, three, four seams as designed ≥ 95% in ≥ 5 of 6): **held** (6 of 6 at 16 bits; at 32 bits one volume at 94% for four seams).
+- U2 (no seam → plain wrap, ≥ 95% in ≥ 5 of 6): **held, 6 of 6 at 100%.** A seam can be taken out: the same trained volume does the arithmetic of 2ⁿ − 1 without it and 2ⁿ + 1 with it.
+- U3 (seams side by side or at every second join work worse, < 90% in ≥ 3 of 6): **failed; they work.** Side by side 97–100% in 6 of 6; a seam at every second join 96–100% at 16 bits and 87–100% at 32 bits (1 of 6 below 90%). Overlapping seams do not confuse the volume.
+- U4 (the other kind of seam fails, < 50% in ≥ 4 of 6): **failed; it depends on the volume.** One swapped seam is read correctly by 4 of 6 volumes (85–100%), partly by one (35–42%) and not at all by one (0%). The mirror-trained volumes read half-turn seams fairly well (one seam 85–96%), falling as seams are added (16 seams: 13–63%). Of the half-turn-trained volumes, seed 3 reads mirror seams perfectly in every arrangement, seed 1 never.
+- **Reading.** The design rule holds for every arrangement tried with the volume's own kind of seam: 0 to 16 seams, apart or touching, with no retraining (36 arrangement × volume cases at each length; the worst is 87%). One trained volume plus a choice of where to put seams gives a family of different, predictable computations. The two kinds of seam are not reliably interchangeable.
+- Rests on: 6 volumes (3 seeds per kind), one base task, 200 sums per case, the random joins drawn once per length.
+
+## 2026-12-07 10:06 — Page: the trained looping volumes, to look at the neurons (owner: "I want to see the trained volumes. Maybe I will have some intuition about the clusters and neurons distribution")
+
+- (A first page that would run the seamed loops interactively was started and dropped at the owner's word; its data file was deleted, `ribbon/kit_export.py` is kept, unused.)
+- **New: `docs/volume/ribbon.html`** (https://trbremm.github.io/creepy-crawlers/volume/ribbon.html, linked from the volume viewer), data `docs/volume/ribbon_data.js` from `ribbon/volumes_export.py`. All 30 one-number-per-point ribbon volumes: wrap-around addition (other clone: looping / open cylinder, bent torus, with and without the axis term) and inverted carry (this laptop: plain loop, half-turn seam, mirror seam, open cylinder); 3 seeds each.
+  - 3-D stretch of 3–6 slices, turnable; slices after a seam drawn turned or mirrored, which is how neurons on either side see each other. Links drawn from the stored distance curve (red excites, blue quietens). Colour: what a neuron adds to the answer, what it takes in of bit a or b, its bias, or how strongly its neighbours act on it. Option: where each neuron started.
+  - One slice seen along the axis, with lines from start to trained place; the strength-against-distance curve; a gallery of all 30 cross-sections side by side.
+- Checked: the page's script in node on the real data with a stand-in canvas: 30 volumes × 5 colourings × 2 lengths, dragging, the start option; no errors, no invalid numbers, every neuron drawn. **Not looked at in a browser by me.**
+- **Seen in the numbers while exporting:** training moved the neurons only modestly (median 0.16–0.54 of a slice length; slice radius 1), so each volume keeps much of its seed's random starting layout. The same seed has a similar layout in every task (e.g. seed 3 has more neurons near the axis everywhere). Positions are mostly inherited, not formed; whatever the volumes do is done with a layout close to random. Not yet compared: whether the small moves have a common direction (towards the wall, towards each other).
+
+## 2026-12-07 10:13 — Owner's reading of the page, checked: no drift to the surface; but the inner neurons do have a different role
+
+- Owner, looking at `docs/volume/ribbon.html`: "Omg I think I see it ... They gravitate towards the surface of the volume, with some incursions inside probably acting like regulators or local multi scale."
+- **Checked on all 30 volumes (480 neurons), radius in the cross-section (wall = 1):**
+  - The crowding near the surface is already in the starting layout: points were placed evenly over the cross-section's area, which puts half of them beyond 0.71. Start → trained: mean radius 0.647 → 0.651; share beyond 0.8: 0.33 → 0.31; share inside 0.5: 0.25 → 0.25; moved out 212, moved in 202, about the same 66.
+  - Control: moves of the same sizes in random directions would change the mean radius by +0.009 (sd 0.043). Actual +0.004. **No net drift outward.** Single volumes vary both ways (seam_half seed 1: 0.73 → 0.84, 8 → 12 neurons beyond 0.8; loop distance-only seed 3: 0.56 → 0.50).
+  - **But the neurons that sit inside (r < 0.5, 118 of 480) differ in role**, compared within each volume and tested against shuffled radii (2,000 shuffles): larger answer weight (+0.40, p = 0.004) and much more asymmetric input, taking in bit a and bit b differently (|gain a − gain b| +0.47, p < 0.001); no difference in how much they take in of both alike (p = 0.59). Grouping by START radius gives the same (+0.53, +0.46), so it is not that these neurons moved inside: whichever neurons happen to be placed inside become the ones that tell a from b and speak loudly to the answer.
+- **Reading.** Not gravitation, but differentiation by place: position assigns the role. A neuron near the axis is within reach of more of its slice (and of the slices on either side) than one at the wall, so it is a natural place for a hub. That partly fits the owner's "incursions inside acting like regulators". 30 volumes, 3 seeds per geometry.
+- Not tested: whether a volume that starts with neurons bunched in the middle, or with a stronger push on positions, would move them out; what the inner neurons do over the settling steps (activity, not weights).
+
+## 2026-12-07 10:33 — Reviewer's check of the loop and seam results committed (REVIEW 10:15)
+
+- Committed as left: `REVIEW.md`, `ribbon/review_check.py`, `ribbon/review_long.py`, `ribbon/results/review_*`.
+- Summary of what the reviewer found (its own arithmetic, geometry code and test sums; my trained weights): the kit reproduces (300/300 in every arrangement and volume except side-by-side seams in one volume, 97–98%, as in `kit.py`). The plain loop computes a + b mod 2ⁿ − 1 and the seamed loop (a+1) + (b+1) mod 2ⁿ + 1 written as "result + 1" (the "diminished-one" form), on all 65,280 eight-bit pairs with a consistent carry: once round the plain loop multiplies by +1, once round the seamed loop by −1, which is what a Möbius join is. "The seam moved" and "the plain loop cannot do it" are forced by symmetry, not findings; the findings are the exact 8 → 128-bit rule and seams placed side by side or at every second join. Long structured carries: no wrong rule; a carry across 62 of 64 slices needs 6 settle steps per slice instead of 3.
+- Reviewer's suggested next checks (not started): a carry of more than one bit (base 3 or 4); a seam trained to do something other than "not"; the kit on plain loops that never saw a seam; 128 bits with a carry all the way round at 3 and 6 steps per slice.
+
 ## 2026-12-07 08:58 UTC — Memory retested on the looping point cloud, with seams: test built, pilots, predictions (cloud thread)
 
 - Owner: "The memory topology retested maybe?" → "Yes" to two tests: (1) memory that circulates round a seamed loop like a delay line, tested at 8 × the trained wait; (2) one seam per scale, against the open puzzle that the coarse wave fades fastest. 3 seeds.
