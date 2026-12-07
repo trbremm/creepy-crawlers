@@ -2357,3 +2357,62 @@ Owner (08:50): "Yes" to republishing the public page with the Touch school mode 
 - It is the page described in the 02:05 entry, with nothing changed since: mode "Touch school" first in the Game list (Push, Wrap, Grab, Deliver; "Mirror the touch", "Suckers on"); the other three modes as before. Checked before publishing that the live version and its files were still the ones I built on.
 - Written to the laptop: `docs/tentacle/index.html`, `docs/tentacle/contact.json`, `walk/tentacle_toy/web/index.html`, `walk/tentacle_toy/web/contact.json` (the same two files twice). `walk/tentacle_toy/touch_page.html` from the 02:05 entry is the same page.
 - Please commit and push, so the GitHub page copy matches the published toy. The site's `docs/tentacle/` needs both files; without `contact.json` the page still loads but the Touch school mode does not appear.
+
+## 2026-12-07 10:15 (real clock): review of the loop and seam results (LOG 2026-12-06 23:50 to 2026-12-07 09:49). They hold
+
+Owner (09:44): "Wait, I had a ground breaking discovery about this project, check the logs". Read: modular addition on the loop (00:45, re-run 02:13), twist on trained loops (04:29), the seam built in (04:53), seams compose (09:26), the kit (09:49). The tentacle rotate school is paused (it saves its progress; nothing lost).
+
+### Independent check (`ribbon/review_check.py`, results `ribbon/results/review_seam_check.json`)
+Mine: the arithmetic (a ring of bits, the carry turned over at any set of joins, the self-consistent carry found by trying both), the seam geometry (seams at any joins; a link that crosses two seams sees no turn), and the test sums (300 per length, a seed the thread never used). Theirs: the trained weights and the volume's own update code, as committed. The 6 loops trained on the inverted carry with one seam; nothing trained. Sums exactly as designed, the six volumes in the order half-turn seeds 1, 2, 3, mirror seeds 1, 2, 3:
+
+| arrangement | 16 bits | 32 bits |
+|---|---|---|
+| one seam where the loop closes (as trained) | 300/300 ×6 | 300/300 ×6 |
+| the seam moved to join 3 | 300/300 ×6 | 300/300 ×6 |
+| two seams (joins 0 and half-way; joins 2 and 7) | 300/300 ×6, both | 300/300 ×6, both |
+| three seams (1, 6, 11) | 300/300 ×6 | 300/300 ×6 |
+| four seams (0, 4, 9, 13) | 300/300 ×6 | 300/300 ×6 |
+| two seams side by side (5 and 6) | 294, then 300 ×5 | 290, then 300 ×5 |
+| no seam | 300/300 ×6 | 300/300 ×6 |
+
+- **The result reproduces with independent arithmetic, geometry code and sums.** The one imperfect case (side by side, half-turn seed 1: 97–98%) is the same volume and the same level as in the thread's `kit.py` (97%).
+- Every sum here had exactly one self-consistent carry.
+
+### What the two arithmetics are (all 65,536 pairs of 8-bit numbers, `review_check.py`)
+- Plain ring: equal to a + b modulo 2ⁿ − 1 for all 65,280 pairs that have one consistent carry (the other 256 are the pairs where every position passes the carry on).
+- Ring with one turn-over: equal to (a + 1) + (b + 1) modulo 2ⁿ + 1, with the result written as "result + 1", for all 65,280 such pairs. So the log's "arithmetic of 2ⁿ + 1" is right, with numbers stored one less than their value. In adder design this is known: the end-around carry for 2ⁿ − 1 and the inverted end-around carry for 2ⁿ + 1 on "diminished-one" numbers.
+- In one line: going once round the plain loop is multiplying by 2ⁿ = +1; going once round the seamed loop is multiplying by 2ⁿ = −1. A join that hands things back turned over is what a Möbius twist is. The owner's "Möbius" was not a mistake.
+
+### What had to be so, and what was found
+- **Had to be so (symmetry):**
+  - A plain loop cannot do the inverted carry: every slice has the same surroundings, so turning the two numbers round the loop must turn the answer round the same way, and the inverted carry does not behave like that. The 1–7% of 04:53 is forced.
+  - "The seam moved": a loop with its seam somewhere else is the same loop with its slices renamed, so it must turn the carry over there. The 6 of 6 at 09:26 (and my join 3) is a check that the code is right, not a finding.
+- **Found (not forced):**
+  - That training on 8 bits gives a rule exact enough to run on 128.
+  - That the seam-trained volume's rule is local enough for seams to be added, taken out and multiplied. Links reach two slices, and training showed the volume every local situation that seams far apart produce (an ordinary join, a join with a seam). Given an exact local rule, arrangements of well-separated seams follow. The table says the rule is that exact.
+  - The real extrapolations are the local situations never seen in training: seams side by side, a seam at every second join. They work in 5 of 6 volumes fully and at 87–98% in the rest (mine and `kit.py`).
+- So the careful statement is: **one trained volume plus a choice of where the seams go is a family of predictable computations**, because what was learned is one local rule and one local exception. That is the owner's "operations", demonstrated cleanly.
+
+### Long carries (`ribbon/review_long.py`)
+Random sums almost never contain a long carry, and published length-generalising adders are known to fail on exactly such structured inputs. Sums built with one carry that travels L positions (starting at a random place, so it often crosses the closing join and the seam); 100 sums per cell, 3 seeds each; exact after the usual 3 settling steps per slice / after 6:
+
+| volume | 32 bits, carry of 0, 4 or 8, 16 | 32 bits, carry of 30 | 64 bits, carry up to 32 | 64 bits, carry of 62 |
+|---|---|---|---|---|
+| plain loop | 100/100 ×3 each | not run | 100/100 (seed 1) | 99/100, and 100/100 with 6 steps per slice (seed 1) |
+| half-turn seam | 100/100 ×3 each | not run | not finished | not finished |
+| mirror seam | 100/100 ×3 each | 100/100 ×3 | not run | not run |
+
+- No wrong rule anywhere. The one miss (a carry across 62 of 64 slices) is settling time: right when given twice as long. Worth knowing: 3 steps per slice is only just enough for a carry that goes almost all the way round.
+- Not finished when written: 64 bits for the seamed volumes and seeds 2, 3.
+
+### Where this sits (two lookups, not a literature search)
+- Networks with one shared local rule that learn addition on short numbers and run it on much longer ones are known (the "Neural GPU", 2015: trained to 20 bits, tested to 2,000), and so is their weakness on structured inputs (2016). The adders themselves are textbook.
+- What I have not seen, and what is this project's own: the *geometry* of a trained volume used as the selector, and seams as parts that can be placed, moved and removed after training with the function following a design rule. I cannot say it is new to the field; I can say it is real, it is explained, and it is exactly the kind of operation the owner has been looking for.
+
+### Limits and next checks
+- One task family (a one-bit carry), one number per point, 3 seeds per seam kind, training at 8 bits only.
+- The two seam kinds are not interchangeable (LOG 09:49: a swapped seam is read by 4 of 6 volumes). Useful: it shows the kit test can fail.
+- "Any mark or only a twist" is still open (the owner set it aside at 08:47).
+- Suggested: (1) a task whose message is more than one bit (a base-3 or base-4 carry), to see whether a seam can still turn it over or does something richer; (2) a seam trained to do something other than "not" (the kind of join decides what happens to what crosses it); (3) the kit on the plain-loop volumes that never saw a seam (04:29 says no, 3 of 6 ignore it: worth one line in the field notes, since it shows the seam's meaning is learned, not given); (4) 128 bits with a carry all the way round, at 3 and 6 steps per slice.
+
+Files written to the laptop: `ribbon/review_check.py`, `ribbon/review_long.py`, and in `ribbon/results/`: `review_seam_check.json`, `review_long_plain_32.json`, `review_long_seam_half_32.json`, `review_long_seam_mirror_32.json`, `review_long32.log`, `review_long64_partial.log`. Please commit and push.
