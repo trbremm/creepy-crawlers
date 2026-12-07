@@ -7044,3 +7044,18 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - Glue and membrane were also capped by their learning rate (at 3e-3 for 600 steps a glue weight can move at most about 1.8).
 
 **Changes in `ca/compose.py` (round 2):** schools scored at 8 and 16 settles (merges at 24 and 32), and every score also reported at a settle count never trained (32 for schools, 48 for merges) to show whether the answer rests; glue learning rate 3e-2, membrane 1e-2; the count ports' ring widened from radius 0.3 to 0.4; `fit` now clips gradients in the curve school too (it got a generator, so clipping was silently off). Predictions of 09:50 stand for round 2.
+
+## 2026-12-07 13:25 — Composition round 2 stopped (asked to rest, Life no longer learned); settling pilot; round 3 started
+
+- Round 2 (scored at 8 and 16 settles, full update, Adam 3e-3): Life own seed 1: 22.4% wrong (= all dead); curve school 5.9 / 8.7 / 13.2% at 8 / 16 / 32; count 5.9–7.6%; fromcount 0.10 / 0.17 / 0.37%. Stopped after these 4. Kept in `ca/results/compose_runs_v2_stopped.jsonl`, `ca/results/logs/compose_v2_stopped/`.
+- **Pilot, Life school seed 1, 1,200 steps, one run each** (% wrong at the trained settle counts / at 32 and 33, never trained):
+
+| settling | trained counts | at 32 / 33 |
+|---|---|---|
+| half step (x ← ½x + ½ tanh), Adam 3e-3 | 0.55 / 1.08 | 2.48 / 2.70 |
+| **half step, Adam 1e-2** | **0.009 / 0.027** | **0.45 / 0.48** |
+| 0.3 step, Adam 3e-3 | 0.09 / 0.47 | 2.41 / 2.48 |
+| full step, scored at 8 and 9 (rules out a 2-cycle) | 0.95 / 0.82 | 12.1 / 10.5 |
+
+- Half steps with a faster rate give a volume that is right and nearly at rest (drifts by 0.4 points by 32 settles). Chosen for round 3: `ALPHA=0.5`, Adam 1e-2 for schools and scratch (membrane 1e-2, glue 3e-2 as before), scored at 8 and 16; merges at 24 and 32, checked at 48.
+- **Round 3:** `ca/run_compose.sh` (curve, schools, then compositions: shared curve first, then own); `ca/run_compose_scratch.sh` (6 scratch volumes, 32 points, 2,500 steps, own curve). Predictions of 09:50 stand; C8's scratch now has 2,500 steps (one parent's budget), not 5,000, to fit the time.

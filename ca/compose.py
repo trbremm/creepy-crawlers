@@ -36,7 +36,7 @@ from counter import counts
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 
 H, R, ZV, REACH, BW, NOISE = 16, 2, 1.2, 1.8, 0.3, 0.05
-ALPHA = float(os.environ.get('ALPHA', '1')); LISTEN = int(os.environ.get('LISTEN', '1')); PERPT = int(os.environ.get('PERPT', '1')); LOSS = os.environ.get('LOSS', 'bce')
+ALPHA = float(os.environ.get('ALPHA', '0.5')); LISTEN = int(os.environ.get('LISTEN', '1')); PERPT = int(os.environ.get('PERPT', '1')); LOSS = os.environ.get('LOSS', 'bce')
 NB = int(os.environ.get('NB', '4')); CB = torch.linspace(0, 1.35 * (NB - 1) / 3 if NB == 4 else 1.6, NB); BW = 0.3 if NB == 4 else 1.6 / (NB - 1)
 K = int(os.environ.get('K', '16')); STEPS = int(os.environ.get('STEPS', '2500')); GSTEPS = int(os.environ.get('GSTEPS', '600'))
 TS = tuple(int(x) for x in os.environ.get('TS', '8,16').split(',')); TM = tuple(int(x) for x in os.environ.get('TM', '24,32').split(','))                       # settle counts scored: a school; a merged pair
@@ -140,7 +140,7 @@ def loss_of(outs, Y):
     return sum(-torch.log(((1 + Y * o.clamp(-1, 1)) / 2).clamp_min(1e-4)).mean() for o in outs.values())   # cross-entropy on (x + 1) / 2
 
 
-def fit(params, fn, task, steps, seed, lr=float(os.environ.get('LR', '3e-3'))):
+def fit(params, fn, task, steps, seed, lr=float(os.environ.get('LR', '1e-2'))):
     params = list(params)
     opt = torch.optim.Adam(params, lr); sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps); rng = np.random.default_rng(seed)
     for it in range(steps):
