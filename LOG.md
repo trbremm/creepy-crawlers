@@ -7074,7 +7074,7 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
 - **Reading.** Not gravitation, but differentiation by place: position assigns the role. A neuron near the axis is within reach of more of its slice (and of the slices on either side) than one at the wall, so it is a natural place for a hub. That partly fits the owner's "incursions inside acting like regulators". 30 volumes, 3 seeds per geometry.
 - Not tested: whether a volume that starts with neurons bunched in the middle, or with a stronger push on positions, would move them out; what the inner neurons do over the settling steps (activity, not weights).
 
-## 2026-12-07 10:20 — Reviewer's check of the loop and seam results committed (REVIEW 10:15)
+## 2026-12-07 10:33 — Reviewer's check of the loop and seam results committed (REVIEW 10:15)
 
 - Committed as left: `REVIEW.md`, `ribbon/review_check.py`, `ribbon/review_long.py`, `ribbon/results/review_*`.
 - Summary of what the reviewer found (its own arithmetic, geometry code and test sums; my trained weights): the kit reproduces (300/300 in every arrangement and volume except side-by-side seams in one volume, 97–98%, as in `kit.py`). The plain loop computes a + b mod 2ⁿ − 1 and the seamed loop (a+1) + (b+1) mod 2ⁿ + 1 written as "result + 1" (the "diminished-one" form), on all 65,280 eight-bit pairs with a consistent carry: once round the plain loop multiplies by +1, once round the seamed loop by −1, which is what a Möbius join is. "The seam moved" and "the plain loop cannot do it" are forced by symmetry, not findings; the findings are the exact 8 → 128-bit rule and seams placed side by side or at every second join. Long structured carries: no wrong rule; a carry across 62 of 64 slices needs 6 settle steps per slice instead of 3.
