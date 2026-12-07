@@ -6795,3 +6795,20 @@ Exact sums (200 test pairs per length), seeds 1 / 2 / 3:
 - Field-notes page: new chapter 11, "A volume with no ends" (`docs/index.html`, nav entry added; later chapters renumbered). It covers the modular-addition result (18 runs), plain addition being too easy, and in a "not working yet" box the wave and side-by-side spiral failures.
 - Figure `docs/media/ribbon_modadd.png` (`ribbon/plot_modadd.py`; also `ribbon/results/modadd.png`).
 - PR #6 merged on the owner's approval. The wave runs with 4 numbers per point and the end-to-end spiral runs are still going; they will come in a new PR.
+
+## 2026-12-07 02:05 — Spirals joined end to end: closing the path changes nothing; the pattern is partly kept at the trained length, nothing beyond (12 runs)
+
+**Run.** `PITCH=<same|moire> ENDS=<closed|open> D=4 AXIS=0 SEED=<1|2|3> python spiral2.py` (`ribbon/run_spiral2.sh`), 4,000 steps, 25–40 minutes each (machine shared). Results `ribbon/results/spiral2_*.json`.
+
+Share of the hidden pattern kept along the path, seeds 1 / 2 / 3:
+
+| spirals | path 16 (trained) | last 4 units of path | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| same pitch, closed | .38 / .38 / .40 | .49 / .49 / .50 | 0 / .03 / −.10 | −.16 / −.15 / −.12 | −.30 / −.26 / −.14 |
+| same pitch, open | .36 / .39 / .33 | .45 / .52 / .44 | −.13 / .09 / −.06 | −.20 / −.02 / −.22 | −.36 / −.06 / −.23 |
+| moiré, closed | .26 / .24 / .23 | .35 / .32 / .30 | −.05 / −.03 / −.15 | −.18 / −.13 / −.34 | −.28 / −.19 / −.40 |
+| moiré, open | .26 / .19 / .27 | .37 / .27 / .37 | −.01 / −.01 / −.17 | −.18 / −.04 / −.25 | −.22 / −.17 / −.34 |
+
+**Against the predictions:** E1 (closed beats open on the last 4 units by ≥ 0.2) **failed**: no difference (0.49 against 0.47, and 0.32 against 0.34, means). E2 (≤ 0.5 kept at path 16) **held** (0.19–0.40). E3 (no extrapolation) **held**: 12 of 12 are at or below 0 from path 64. E4 (moiré within 0.05 of same pitch) **failed**: moiré is worse, 0.24 against 0.38 (means of 3).
+
+**Reading.** With four numbers per point the joined spirals learn something (0.19–0.40, against 0.01–0.04 for side-by-side spirals with one number; the two changes are confounded). Joining the ends does not help, and the mismatched moiré pitch hurts. Like the bent torus in modular addition, a longer path changes the surroundings: more turns and more crossings at new places. Not checked: whether the strands carry opposite flows.
