@@ -6492,6 +6492,107 @@ Overwrite at gap 20 equals plain hold in every run (0.50–0.56 with 24 neurons,
 - Hearing is used heavily by the small tissue (switching it off after training costs up to 0.46).
 - Not yet recorded for the viewer (the page draws one value per neuron; here the answer lives on the points). To do.
 
+## 2026-12-06 23:33 — Owner's original picture: neurons differentiate by passes of clustering
+
+- Asked what my "choice of layers" in `proxdepth.py` meant, I explained: all neurons on one sheet are forced copies; only sheets differ; so clusters can only be groups of sheets, and the sheets are put there by me.
+- Owner: "Oh I thought those specializations would still emerge, because they would still accumulate weight and have a trigger function like artificial neurons". Then: "I wanted differentiation by passes of clustering in the beginning, remember?"
+- This is not in the handoff notes or anywhere in this folder (searched the .md files); it comes from the earlier claude.ai thread, which I cannot see. The handoff kept clustering only as an analysis after training (k-means on layer profiles), not as the way neurons become different. Saved as a standing note.
+- **Written, not yet run in full:** `ca/proxfree.py`: the position-wired Life volume with nothing shared, each of the 4,096 neurons with its own 8 numbers (32,769 in all), and an optional pull that draws neighbouring neurons towards similar settings. Smoke (300 steps, soup, seed 4, no pull): 30.0% wrong on active cells; neighbours exactly as unlike as strangers (likeness ratio 1.00 on the board, 1.00 in depth).
+- My reading of "differentiation by passes of clustering" (to be confirmed by the owner): start with every neuron the same; train; then a pass groups neurons (by what they do and where they are) and lets each group take its own settings; train again; repeat, so kinds of neurons split step by step and regions form by themselves.
+
+## 2026-12-06 23:47 — Clustering passes that move neurons: first version built; predictions
+
+- Owner's answers on the pass: it clusters on "Position + one of those" (activity or weights), and "It repositions and thus recalibrates the weights".
+- **New file `ca/clusterpass.py`.** Life on the 16 × 16 board. A motif of 16 neurons above every cell, the same motif at every cell (the one sharing imposed). Each neuron has its own bias, speaking strength, listening strengths (three soft distance bands), read-out strength, and a **free position** (x, y, depth) relative to its cell. Every link follows from positions: neuron to neuron (speaking × listening at that distance, across neighbouring cells, reach 2.2), board cell to neuron (the cells are points at depth 0), neuron to the cell's answer (read-out strength × nearness). 193 numbers. Moving a neuron changes all its links.
+- Arms: `none` (positions stay as scattered), `cluster` (4 passes at steps 500 / 1000 / 1500 / 2000: k-means, k = 4, on position + tuning, where tuning = the neuron's mean activity for each of the 18 kinds of cell; then every neuron moves 30% of the way to its cluster centre), `random` (control: same moves in size, random direction), `posgrad` (reference: positions learned by gradient, no passes). Clustering on activity, not on weights, is my pick of "one of those".
+- Smoke (600 steps, seed 1, `cluster`, not a result): 28.7% wrong on active soup cells; the pass at step 500 raised the error from 24.2 to 29.3 at once.
+- **Queued behind the sheet-volume redo:** 4 arms × seeds 1–3, 2,500 steps. Each run writes positions before and after every pass to `results/clusterpass_<arm>_<seed>.json` for the viewer.
+
+**Predictions (low confidence; a new kind of model):**
+- K1. With scattered fixed positions the motif learns Life only roughly: 5–20% wrong on active soup cells in 3 of 3 (the sheet volume was at 13% a quarter of the way through).
+- K2. A pass costs error at once (≥ 2 points in ≥ 8 of 12 passes) and training wins it back within 500 steps.
+- K3. Final error with clustering passes is no better than with random moves of the same size (within the seed spread). If clustering passes end clearly better (≥ 3 points in ≥ 2 of 3 seeds), moving like-with-like does something a shake does not.
+- K4. `posgrad` is the best arm.
+
+## 2026-12-07 00:25 — Sheet volume with all links by position: learns Life exactly; clusters along depth are NOT more orderly than in the wired volume (15 runs + analysis)
+
+**Run.** `python proxdepth.py train <fam> <seed>` for still / osc / ship / mixed / soup, seeds 10 r + 0..4 (r = 0, 1, 2), 2,500 steps (about an hour for 8 at a time on a busy machine); then `python proxdepth.py analyse`. Files: `ca/results/proxdepth_parents.jsonl`, `proxdepth_analysis.txt` (full print-out), `proxdepth_analysis.json`. The same analysis was run on the wired parents `runs/sp_*.pt`.
+
+**Parents, % wrong on active cells:** soup parents 0.01 / 0.01 / 0.00 on soup, and 0.00 on every family, with the exact Life rule table in 3 of 3 (129 numbers; no direction told apart anywhere). Family parents: 0.00–0.07 on their own family, 25–43 on soup, as in the wired volume. Mixed parents: 2.44 / 0.78 / 1.96 on mixed scenes (wired: 0.55 / 0.30 / 1.30).
+
+**Mixed volume, structure along depth (3 replicates each):**
+
+| | by position (new) | wired (`spatial.py`) |
+|---|---|---|
+| runs of clusters along depth (k = 4), fewer = more contiguous | 11, 11, 12 | 8, 7, 10 |
+| the same for random layer order | 11.4, 12.5, 12.8 | 11.6, 12.2, 12.8 |
+| chance of so few runs at random | 0.52, 0.25, 0.40 | 0.023, 0.003, 0.081 |
+| unlikeness of neighbouring layers / of other pairs | 0.83, 0.87, 1.00 | 0.49, 0.52, 0.57 |
+| selective clusters (target ≥ 2 points and ≥ 2 × any other) | 1 of 12 | 0 of 12 |
+
+The one selective cluster is a single layer (replicate 0, layer 7: oscillators +6.3, ships −0.8, still lifes 0.0).
+
+- P1 (Life learned less exactly than wired): **wrong, it is exact** in 3 of 3.
+- P2 (clusters more contiguous than wired): **failed, the opposite.** In the position-wired volume the clusters lie along depth no more orderly than chance; in the wired one they are more orderly than chance in 2–3 of 3.
+- P3 (neighbouring layers more alike, 3 of 3; wired fewer): **failed, the opposite.** Wired neighbours are about twice as alike as other pairs; position-wired neighbours barely differ from other pairs.
+- P4 (at least one selective cluster in at least 1 of 3): held to the letter, 1 of 12, a single layer. Not a tool.
+
+**Reading.**
+- Finding 1 of the handoff now stands on the owner's terms: Life, exactly, with every link decided by distance and 129 numbers.
+- But deciding links by distance did not make the sheets organise themselves along depth. If anything the wired volume has more order there (its separate up and down links can pass things along a chain of layers; a distance-only link cannot tell up from down, so there is no chain direction). My guess at 22:12 that proximity would give the pressure for clusters was wrong for this sheet volume.
+- The sheets were my imposition (LOG 23:33). The owner's own mechanism for clusters, passes that move neurons, is the next run (`clusterpass.py`, started automatically after this).
+
+## 2026-12-07 00:26 — Owner: replace the other wired volumes too, if things remain positive
+
+- Owner: "If things remain positive. Create the other substitutions for the currently wired volumes".
+- Wired volumes and their state:
+  1. Life on the board (`ca.py`): replaced (`prox.py`, 22:52) and positive.
+  2. Layered Life volume (`spatial.py`): replaced (`proxdepth.py`, 00:25); Life exact, clusters not improved.
+  3. Neighbour counter / feature school (`counter.py`): **`ca/proxcounter.py` written now**, queued behind the clustering-pass runs: the counter school on `proxdepth.Prox`, seeds 0–2, then frozen with a new read-out per rule (life, highlife, daynight, seeds); control with an untrained volume. Earlier wired numbers for reference: counter accuracy 98.7–99.8% (16-layer tools, LOG line ~190) and 94–97% (8-layer, 2026-12-04); the frozen counter was the only thing that escaped the HighLife trap.
+  4. Long addition (`arith/add.py`): to do. It needs a direction (the carry travels one way), so distance alone cannot do it; the substitute is distance + the volume's long axis, as in the copy-west control.
+  5. Route rule and route volume (`walk/routeschool.py`, `routevol.py`): to do. Hearing is already direction-blind; what is labelled is the answer per side and the separate up / down messages between layers. Substitute: the answer as a projection on the axes; layers linked by distance.
+- Order: 3, then 4, then 5; each against its wired original with 3 seeds; stop and report at the first that fails.
+- **Prediction for 3:** counter accuracy ≥ 97% in ≥ 2 of 3 (counting needs no direction; Life was exact); with the frozen counter the HighLife read-out gets born-with-6 right (board error clearly below the untrained-volume control) in ≥ 2 of 3.
+
+## 2026-12-07 00:46 — Owner: imposing is fine; the aim is designing systems out of volume operations
+
+- Owner: "I am optimistic", then: "I don't mind imposing because ultimately I want to be able to design smart systems out of volume operations".
+- This changes how results are judged from here on. Not "did structure appear unaided" (my framing since 23:33), but "is the volume something one can operate on": does placing, moving, clustering, cutting, pasting or overlaying neurons change what the volume does in a way that can be predicted and used. Imposed structure (sheets, a repeated motif) is acceptable as long as it is named.
+- For the clustering-pass runs now training: the pass is an operation. The question to ask of it is what it does (does grouping like with like sharpen roles, make groups that can be cut or moved as units), and whether that beats a random move of the same size.
+
+## 2026-12-07 00:51 — Clustering passes that move neurons: better than no passes and than random moves; positions learned by gradient are best of all (12 runs)
+
+**Run.** `python clusterpass.py <none|cluster|random|posgrad> <1|2|3>`, 2,500 steps, soup boards. Lines in `ca/results/clusterpass_runs.jsonl`; positions before and after every pass in `ca/results/clusterpass_<arm>_<seed>.json`.
+
+Final % wrong on active soup cells (seeds 1 / 2 / 3; same starting positions and weights per seed in every arm):
+
+| arm | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| no passes (positions as scattered) | 10.2 | 8.5 | 17.9 |
+| clustering passes (4) | 7.7 | 0.18 | 14.0 |
+| random moves of the same size (4) | 18.1 | 9.0 | 13.0 |
+| positions learned by gradient, no passes | 0.00 | 0.00 | 0.06 |
+
+Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0→22.2, 10.2→14.4, 7.2→12.5; seed 2: 13.5→28.9, 7.2→5.9, 1.9→2.6, 0.6→1.2; seed 3: 21.4→20.3, 18.0→17.6, 15.5→15.5, 14.2→14.6. Random moves: seed 1: +3.9, +11.3, +8.1, +13.1; seed 2: +8.9, +8.2, +17.5, +12.0; seed 3: +2.0, +3.1, +0.3, +0.9.
+
+- K1 (scattered fixed positions learn Life roughly, 5–20%): held.
+- K2 (a pass costs ≥ 2 points at once in ≥ 8 of 12 passes): **failed for clustering passes, 5 of 12** (3 of the 12 even lower the error at once). Random moves cost ≥ 2 points in 9 of 12.
+- K3 (clustering passes end no better than random moves): **failed; they end better** by 10.4 and 8.9 points in seeds 1 and 2 and 1.0 worse in seed 3. Against no passes they are better in 3 of 3 (by 2.5, 8.3, 3.9).
+- K4 (positions by gradient is the best arm): held, by a wide margin: exact Life in 3 of 3, reached within 500–1,000 steps.
+
+**Reading.**
+- **Moving like towards like does work that a shake of the same size does not** (2 of 3 seeds clearly, 3 of 3 against no passes). A clustering pass is a gentler move than a random one (costs less at once) and leaves the tissue able to learn further. The owner's operation is a real operation.
+- **Position is a very strong thing to learn.** With positions learned by gradient the same 16-neuron motif learns Life exactly and fast. In this kind of volume, where a neuron sits is worth more than its other numbers.
+- **Control still missing:** a pass also pulls neurons closer together (cluster spread 0.08 against 0.26–0.36 without passes), which strengthens links whatever the grouping. To separate "like with like" from "closer together", a pass that contracts random groups of the same sizes is needed. 3 seeds; seed 3 is poor in every arm but the gradient one.
+- Not yet in the viewer (positions over time are saved for it).
+
+## 2026-12-07 01:00 — Control for the clustering pass: pull random groups together; prediction
+
+- Owner on the clustering-pass result: "I am finding this excellent".
+- **Code change, `ca/clusterpass.py`:** arm `shuffle`: the same pass (k-means, k = 4, move 30% towards the group centre), but group membership is shuffled, so neurons are pulled together without being alike (its own random stream, so the training boards are the same as in the `cluster` arm; the `random` arm of 00:51 drew its directions from the board stream, so its boards differ after the first pass: a flaw of that control, noted).
+- Run: `python clusterpass.py shuffle <1|2|3>`.
+- **Prediction:** pulling random groups together ends worse than clustering passes in ≥ 2 of 3 seeds (by ≥ 3 points) and about like no passes. If it ends as good as the clustering passes, the gain at 00:51 came from neurons being closer, not from like being with like.
+
 ## 2026-12-06 22:58 — Looping point-cloud ribbon: how I read the owner's volume; extrapolation test built; predictions
 
 - Why the last extrapolation test was stopped (owner, 22:44): "the volumes were never built like I envisioned. They are not point clouds trained by their proximity with patterns emerging from clustering." New ask: "an extrapolation experiment that lays neurons along a cylinder that loops at the end of the axis, kinda like an infinite ribbon"; "But with volume"; "They are not wired, their weights are from distance to nearest neighbors". Earlier (20:08): "I think extrapolation is something that can loop indefinitely towards its ends".
