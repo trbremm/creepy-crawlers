@@ -1,0 +1,12 @@
+loopmem_travel_none_s1 step 0 g20 kept -0.064 (c -0.00 m -0.00 f -0.00)  g320 kept -0.062 (c -0.00 m -0.00 f -0.00) 1s
+loopmem_travel_none_s1 step 500 g20 kept -0.001 (c 0.00 m -0.00 f 0.00)  g320 kept -0.002 (c 0.00 m -0.00 f 0.00) 65s
+loopmem_travel_none_s1 step 1000 g20 kept 0.354 (c 0.14 m 1.00 f 0.01)  g320 kept 0.253 (c 0.13 m 0.86 f 0.00) 128s
+loopmem_travel_none_s1 step 1500 g20 kept 0.636 (c 0.90 m 0.93 f 0.02)  g320 kept 0.413 (c 0.65 m 0.82 f 0.01) 195s
+loopmem_travel_none_s1 step 2000 g20 kept 0.623 (c 0.95 m 0.91 f 0.02)  g320 kept -0.611 (c 0.84 m -0.85 f 0.01) 260s
+loopmem_travel_none_s1 step 2500 g20 kept 0.653 (c 0.96 m 0.97 f 0.03)  g320 kept 0.610 (c 0.95 m 0.90 f 0.02) 323s
+loopmem_travel_none_s1 step 3000 g0 kept 0.663 (c 0.95 m 0.89 f 0.08)  g20 kept 0.658 (c 0.96 m 0.96 f 0.04)  g80 kept 0.646 (c 0.96 m 0.94 f 0.04)  g320 kept 0.586 (c 0.96 m 0.84 f 0.04) 390s
+loopmem_travel_none_s1 test g0: kept 0.663 coarse 0.952 middle 0.887 fine 0.083 amp_coarse 0.956 amp_middle 0.894 amp_fine 0.165
+loopmem_travel_none_s1 test g20: kept 0.658 coarse 0.960 middle 0.965 fine 0.042 amp_coarse 0.965 amp_middle 0.971 amp_fine 0.106
+loopmem_travel_none_s1 test g80: kept 0.646 coarse 0.960 middle 0.937 fine 0.036 amp_coarse 0.965 amp_middle 0.952 amp_fine 0.103
+loopmem_travel_none_s1 test g320: kept 0.586 coarse 0.956 middle 0.836 fine 0.037 amp_coarse 0.963 amp_middle 0.927 amp_fine 0.104
+loopmem_travel_none_s1 hearing off: g20 kept -0.125  g320 kept -0.124
