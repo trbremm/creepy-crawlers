@@ -7626,3 +7626,23 @@ No consistent side. The weakness follows height above the leaves, not being the 
 1. Train on deeper trees (depth 4). The reviewer's AND/OR follow-up gained from this (every node right at depth 7: .03 / .94 / .73, against .04 / .64 / .34).
 2. Ask for restoration directly: an extra loss pulling every node's readout margin toward the same size at every height, like the labelled port's "fixed meaning".
 3. Start from balanced s3, the one volume that restores, and check that its 8-input tree is exact in more patterns.
+
+## 2026-12-07 19:32 — Owner's idea: moiré against the fading "off"; plan for the twist tree under the new goal (not started)
+
+**New goal (REVIEW 19:25, owner 19:23).** "I honestly don't mind large sizes now. Our training was so small." Parts are judged by being exact at their trained size in every seed. Growth is a bonus. For the twist tree, the bar is every node right at 8 inputs in 3 of 3 seeds (now .97 / .80 / .885 at 4,000 steps).
+
+**Owner:** "could moire interference be used to attenuation of the error?"
+
+**My reading:**
+- Geometric moiré (two point rings with slightly different spacing beating) would magnify the twist. But reading the twist is not the bottleneck: blind scores .085.
+- The part of moiré that fits is **information carried as a phase**, read against a reference.
+- The error (19:08) is a level code leaking: "off" is roughly quiet and fades toward "on" with height.
+- **A phase code** has two active states: +P for on and −P for off, where P is one shared activity pattern. It has no quiet state to leak. Fading changes size, not sign, and each node snaps to the nearer phase, which is restoration.
+- In a phase code, a half-turn twist is exactly a sign flip, so a NOT is exact by construction (as with the ribbon seam and the negated twin). It is the port lesson in phase form: two active states with a fixed meaning.
+
+**Owner asked which is better, the phase code or my restoration term.** My answer: the phase code. It removes the cause, and it is a standard reusable across parts. My term (equal margins at every height) treats the symptom, so it serves as the control. Risk: OR is lopsided in a sign code; it needs a steady offset at each node.
+
+**Planned test (waiting for the owner's go).** Three arms on the curved tree, 3 seeds each, 8 inputs, judged by exactness in every seed (16 inputs a bonus):
+1. Baseline, as now.
+2. **Phase standard**: an extra loss asking every node's K-point activity to be ±P (one learned P shared by all nodes); OR read as "is the result in the + phase?".
+3. **Plain restoration**: an extra loss asking every node's readout margin to be the same size at every height, with no shared pattern.
