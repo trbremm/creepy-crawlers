@@ -6926,3 +6926,17 @@ Exact sums on the inverted end-around carry (200 test sums per length), at 8 / 1
 - TA1 (plain loop ≤ 50% at 8 bits, 3 of 3): held (1–7%). TA2 (seamed loops ≥ 95% at 8 bits in ≥ 2 of 3 each, ≥ 90% at 128): held, 6 of 6 at 100% at every length. TA3 (open cylinder ≤ 50%): held (23–40%).
 - **Reading.** Together with the other clone's result (plain loop: wrap-round addition exact, 8 → 128 bits): **the geometry selects the arithmetic.** A loop with no special place does the arithmetic of 2ⁿ − 1 and cannot do that of 2ⁿ + 1; put one twisted join in it and it learns 2ⁿ + 1, exactly, and extrapolates 16-fold. The half turn and the mirror work equally well: what matters is that one place differs from all the others, and the volume learns to turn the carry over there. The twist is a design element.
 - **Too clean, so what it rests on:** 3 seeds per geometry, one task size in training, 200 sums per length, axis term on (distance-only not run). Not run: seamed loops on the plain wrap task (can a seam also be ignored?), and whether ANY marked place would do (for example one slice with a different spacing) or it has to be a twist. Without that last control I cannot say the twist as such matters, only that a geometric mark does.
+
+## 2026-12-07 08:47 — Owner: finding operations is the prize. Next: do seams compose? Predictions
+
+- Owner on the seam result: "I don't mind if it's the twist itself, a big part is just to explore to find such operations, that is still gold for me. I am impressed with the results". The mark-versus-twist control is therefore not run now; saved as a standing note.
+- **Operations found so far in the position-linked volumes (each on 3 seeds unless said):**
+  1. Close the volume into a loop → wrap-round carry becomes learnable and extrapolates 8 → 128 bits (other clone, 6 runs each side; re-run here for seed 1).
+  2. Put one seam (half turn or mirror) in the loop → the arithmetic changes from 2ⁿ − 1 to 2ⁿ + 1 (04:53).
+  3. Lengthen a loop by adding slices → the same rule on longer numbers; bend it into a ring instead and lengthening breaks it (other clone).
+  4. Pull neurons together → the tissue learns Life better; pull like together → the same, without breaking what is learned (00:51, 01:29).
+  5. Let positions be learned → exact Life from a 16-neuron motif (00:51).
+  6. Give the tissue fewer neurons than points → an approximation ordered by scale (23:15).
+  7. Add sums along the volume's axes → direction becomes available (copy-west, 22:52); cut the links between layers → far goals are lost (03:28).
+- **New file `ribbon/seam2.py`** (no training): the 6 loops trained with one seam get a second seam of the same kind half-way round (`two`), or have their seam moved to the middle (`moved`). Candidates: carry turned over at the bottom only (`inv`), at both joins (`inv2`), nowhere (`wrap`), at the middle only (`mid`). 8–64 bits, 200 sums.
+- **Predictions:** S2a. With two seams the volume turns the carry over at both (`inv2` ≥ 90% at 16–64 bits) in ≥ 4 of 6: a seam is a part that can be placed more than once. S2b. With the seam moved it turns the carry over where the seam now is (`mid` ≥ 90%) in ≥ 4 of 6. Low confidence: the volume may have tied its trick to the bottom slice's input in some other way.
