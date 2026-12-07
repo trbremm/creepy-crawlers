@@ -7034,3 +7034,23 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
   - U2. No seam: the volume does the plain wrap (≥ 95%) in ≥ 5 of 6. A seam can be taken out.
   - U3. Two seams side by side: worse (< 90% in ≥ 3 of 6). The joins are one slice apart and a neuron reaches two slices, so the two seams overlap in what each neuron sees. Same for a seam at every second join.
   - U4. Swapping the seam kind: fails (< 50% as designed in ≥ 4 of 6). The volume learned what its own kind of seam looks like from a neuron's place; the other kind looks different.
+
+## 2026-12-07 09:49 — Using the kit: every arrangement of the volume's own kind of seam does what the design rule says (6 volumes, no training)
+
+**Run.** `python kit.py` → `ribbon/results/kit.json`, log `ribbon/results/logs/kit.log`. Share of 200 sums exactly as the design rule predicts ("the carry is turned over at every seam and nowhere else"); volumes: half-turn seeds 1 / 2 / 3, then mirror seeds 1 / 2 / 3. Every sum had exactly one consistent carry in every arrangement.
+
+| arrangement (joins at 16 bits; at 32 bits) | own kind of seam, 16 bits | own kind, 32 bits | other kind of seam, 16 bits | other kind, 32 bits |
+|---|---|---|---|---|
+| no seam | 1.00 ×6 | 1.00 ×6 | (same) | (same) |
+| one, random join (15; 1) | 1.00 ×6 | 1.00 ×6 | .00 .35 1.00 · .94 .96 .85 | .00 .42 1.00 · .86 .96 .89 |
+| two side by side (5, 6) | .97 1.00 1.00 · 1.00 ×3 | .97 1.00 1.00 · 1.00 ×3 | .00 .29 1.00 · .88 .91 .83 | .00 .24 1.00 · .91 .90 .76 |
+| three, random (8, 10, 14; 4, 14, 25) | 1.00 ×6 | 1.00 ×6 | .00 .04 1.00 · .77 .94 .66 | .00 .06 1.00 · .72 .96 .65 |
+| four, random (0, 3, 4, 10; 9, 10, 13, 24) | .97 1.00 1.00 · 1.00 ×3 | .94 1.00 1.00 · 1.00 ×3 | .00 .03 1.00 · .77 .82 .55 | .00 .04 1.00 · .72 .88 .59 |
+| one at every second join (8 seams; 16 seams) | 1.00 1.00 1.00 · 1.00 .98 1.00 | .96 1.00 1.00 · .87 .96 1.00 | .00 .00 1.00 · .55 .79 .36 | .00 .00 1.00 · .23 .63 .13 |
+
+- U1 (one, three, four seams as designed ≥ 95% in ≥ 5 of 6): **held** (6 of 6 at 16 bits; at 32 bits one volume at 94% for four seams).
+- U2 (no seam → plain wrap, ≥ 95% in ≥ 5 of 6): **held, 6 of 6 at 100%.** A seam can be taken out: the same trained volume does the arithmetic of 2ⁿ − 1 without it and 2ⁿ + 1 with it.
+- U3 (seams side by side or at every second join work worse, < 90% in ≥ 3 of 6): **failed; they work.** Side by side 97–100% in 6 of 6; a seam at every second join 96–100% at 16 bits and 87–100% at 32 bits (1 of 6 below 90%). Overlapping seams do not confuse the volume.
+- U4 (the other kind of seam fails, < 50% in ≥ 4 of 6): **failed; it depends on the volume.** One swapped seam is read correctly by 4 of 6 volumes (85–100%), partly by one (35–42%) and not at all by one (0%). The mirror-trained volumes read half-turn seams fairly well (one seam 85–96%), falling as seams are added (16 seams: 13–63%). Of the half-turn-trained volumes, seed 3 reads mirror seams perfectly in every arrangement, seed 1 never.
+- **Reading.** The design rule holds for every arrangement tried with the volume's own kind of seam: 0 to 16 seams, apart or touching, with no retraining (36 arrangement × volume cases at each length; the worst is 87%). One trained volume plus a choice of where to put seams gives a family of different, predictable computations. The two kinds of seam are not reliably interchangeable.
+- Rests on: 6 volumes (3 seeds per kind), one base task, 200 sums per case, the random joins drawn once per length.
