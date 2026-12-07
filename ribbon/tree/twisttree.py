@@ -22,9 +22,21 @@ BAL = int(os.environ.get('BAL', '0'))             # 1: training trees built top-
 PHASE = float(os.environ.get('PHASE', '0'))       # > 0: phase standard (LOG 19:32), weight of the loss pulling every node's K activities to +P (on) / -P (off)
 DIR = float(os.environ.get('DIR', '0'))           # > 0: direction from the shape (LOG 20:36): links running downhill in the drum mode are scaled by (1 - DIR)
 UNIQ = float(os.environ.get('UNIQ', '0'))         # > 0: also settle from the worst start (every node in the wrong phase) and score that answer (needs PHASE)
+PAIR = int(os.environ.get('PAIR', '0'))           # 1: mirror-paired motif (PLAN_twist.md section 3): points M..K-1 sit at the mirror images of points 0..M-1
 TAU = 0.02                                        # softness of 'downhill' (drum mode scaled to max 1)
 NAME = (f'twist_{GEO}_a{ALPHA}_s{SEED}' + ('' if STEPS == 4000 else f'_st{STEPS}') + ('_bal' if BAL else '') + (f'_phase{PHASE:g}' if PHASE else '')
-        + ('' if K == 8 else f'_K{K}') + (f'_dir{DIR:g}' if DIR else '') + (f'_uniq{UNIQ:g}' if UNIQ else ''))
+        + ('' if K == 8 else f'_K{K}') + (f'_dir{DIR:g}' if DIR else '') + (f'_uniq{UNIQ:g}' if UNIQ else '') + ('_pair' if PAIR else ''))
+
+
+def make_paired(net):
+    """mirror-paired motif: M = K/2 learned positions z_m plus conj(z_m) in the node's frame (real axis = the branch line to the parent).
+    A twisted node conjugates its motif, conj([z, conj z]) = [conj z, z]: every point lands exactly on its partner's spot, so a twist is an
+    exact swap of roles and the geometry is unchanged. Each point keeps its own bias, gains, read-out and phase entry. rho/phi[M:] are unused."""
+    M = K // 2
+    def local():
+        r = 0.6 * torch.sigmoid(net.rho[:M]); rad = torch.tanh(r / 2) if GEO == 'hyp' else r; z = rad * torch.exp(1j * net.phi[:M])
+        return torch.cat([z, z.conj()])
+    net.local = local
 
 
 def frames(depth, flip):
@@ -169,6 +181,7 @@ def evaluate(net, rng, Pn=20, b=10):
 if __name__ == '__main__':
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 200); net = TV.Vol(SEED); D = 3; hist = []; t0 = time.time()
     if PHASE: add_phase(net, SEED)
+    if PAIR: make_paired(net)
     opt = torch.optim.Adam(net.parameters(), lr=LR)
     for step in range(1, STEPS + 1):
         f = flips(rng, PAT, D); bits = balanced(rng, f, PER, D) if BAL else torch.tensor(rng.integers(0, 2, (PAT, PER, 2 ** D)), dtype=torch.float64)

@@ -1477,3 +1477,58 @@ The baseline is phase K 8 (19:53): .84 / .875 / .90 at depth 3.
 - **The curved shape keeps node accuracy at .97–.99 to 128 inputs.**
 
 **Added to `PARTS.md`:** a "Judgment parts" section with the measured error profile of each candidate (twist tree, sticky variant, margins, the sphere's halfway circle). Still missing: a calibrated error profile.
+
+## 2026-12-07 21:24 — Mirror-paired motif on the twist tree: design, geometry check and predictions (before running)
+
+Following `ribbon/tree/PLAN_twist.md` section 3 (agreed in direction by the owner at 21:18).
+
+**Change (`ribbon/tree/twisttree.py`, env `PAIR=1`, run names end in `_pair`).** Each node's 8 points are 4 learned positions z_m plus their mirror images conj(z_m) in the node's own frame (the real axis is the branch line to the parent). A twisted node conjugates its motif, so every point lands exactly on its partner's spot: the twist becomes a swap of roles, not a new geometry. Each of the 8 points keeps its own bias, input gain, free gain, read-out and phase entry. `rho`/`phi` of points 5–8 are unused.
+
+**Geometry check (no training; scratch script, starting volume of seed 1, 3 random twist patterns at depths 3, 5, 7):** points of the twisted tree matched one to one to points of the untwisted tree with position gap 0; link matrix equal after that relabelling (largest difference 0); in every mirrored node, point m sits on its partner's spot (100%). So a twisted tree and a plain tree now differ only in which point plays which role. (A first, naive check by node index showed a difference of .30: that check forgot that a mirrored node also swaps its left and right children.)
+
+**Arms** (curved α .7, K 8, 4,000 steps, `GEO=hyp`, seeds 1–3, 6 runs in parallel):
+- C: `PAIR=1 PHASE=1 UNIQ=1`
+- D: `PAIR=1 PHASE=1 UNIQ=1 DIR=0.25`
+
+Compare with B (phase + direction + worst start, 21:16): every node right at depth 3 .99 / .86 / .84.
+
+**Predictions (from the plan):**
+- **P1.** C or D: every node right at depth 3 ≥ .95 in ≥ 2 of 3 seeds, and the spread between seeds ≤ .05 (B's spread: .15).
+- **P2.** Worst start within .03 of the plain-start score at depth 3 (per run).
+- **Risk:** the motif now has only 4 free positions; mirror pairs on the real axis sit on top of each other (a strong partner link). If the read-out is what limits the root's "off", pairing does not touch that.
+
+## 2026-12-07 21:57 — Mirror-paired motif: every volume learns dual rail (the twist is now a clean NOT in the code), and one seed is the best twist tree yet; but 2 of 3 seeds cannot say "off" two levels up. Not exact in every seed
+
+**Run.** `PAIR=1 PHASE=1 UNIQ=1 [DIR=0.25] GEO=hyp SEED=<1|2|3> python ribbon/tree/twisttree.py`, 6 in parallel, 29–31 minutes each with testing.
+- Results: `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1[_dir0.25]_uniq1_pair.json`; logs `ribbon/tree/logs/twist_hyp_<s>_phase1[_dir]_uniq_pair.txt`.
+- Analyses (scripts in `ribbon/tree/analysis/`: `paircheck.py` is the 21:24 geometry check, `pair_plain.py`, `pair_combo.py`): `results/twist_pair_plain_errors.json`, `results/twist_pair_combos.json`.
+
+**Every node right, depths 3 / 4 / 5 / 6 / 7** (200 random trees per depth, same test trees as every earlier arm):
+
+| arm | s1 | s2 | s3 |
+|---|---|---|---|
+| C pair + phase + worst start | .79 .515 .175 .065 0 | .96 .77 .46 .21 .02 | .76 .46 .17 .01 0 |
+| D = C + direction g .25 | .735 .465 .185 .005 0 | **.995 .97 .86 .755 .535** | .815 .52 .245 .03 0 |
+| B (21:16, no pairing) | .99 .94 .81 .65 .36 | .86 .675 .43 .13 .015 | .84 .61 .315 .115 0 |
+
+- From the worst start, depth 3: C .755 / .965 / .73, D .72 / .99 / .815 (depth 7: D s2 .10, B s1 .215).
+- Plain trees (no twist at all), depths 3–7: D s2 1.00 at every depth; C s3, D s1, D s3 **exactly .880 .770 .625 .330 .170** (all three the same); C s1 1.00 .80 .635 .335 .17; C s2 1.00 .90 .805 .75 .63. (B: ≥ .995 at depth 3.)
+- One edit at depth 3: C .82 / .96 / .80, D .82 / .99 / .83. Blind .085 in all six.
+- Training loss at step 4,000: C .26 / .17 / .22, D .26 / .125 / .20. Seed 3 went backwards between steps 2,000 and 3,000 in both arms (77 → 62%, 78 → 59% on training trees).
+
+**Predictions:**
+- P1 (C or D: ≥ .95 at depth 3 in ≥ 2 of 3, seed spread ≤ .05): **FAILED** in both arms. 1 of 3 each (s2); spread .20 (C) and .26 (D), wider than B's .15.
+- P2 (worst start within .03 of the plain start at depth 3): **held in 5 of 6** (C s1 misses by .005: .755 against .79). With the worst-start term, the volumes no longer remember their start, as with B.
+
+**What the analysis shows:**
+1. **Pairing gives dual rail in every volume.** The learned phase pattern of each point is the opposite of its partner's: cos(P[1–4], P[5–8]) = −1.00, −.98, −.87 (C) and −.98, −.99, −.91 (D). So a plain "off" and a twisted "on" look the same to the parent: the NOT is exact in the code, as intended. A point that sits on the branch line is its own partner and its phase goes to 0 (s2, point 3: P −.03 / −.02), as it must.
+2. **The seed picks the solution; the direction term barely changes it.** C and D with the same seed end with nearly the same phase pattern and positions (s2: P +.33 −.95 −.03 −.95 | −.44 +.71 −.02 +.70 against +.36 −.95 −.01 −.95 | −.43 +.79 −.03 +.79). Three seeds, three motifs.
+3. **The remaining failure is OR's "off" above the lowest level, not the twist.** In plain trees, all 256 inputs at depth 3 and 2,000 at depth 4: the four weak runs call **every** node "off" with 4 or more leaves below "on" (100% wrong, in C s3, D s1, D s3 from 4 leaves; in C s1, C s2 from 8 leaves). Every "on" is right, and every node just above the leaves is right. That is exactly where .880 = (15/16)² comes from. D s2 makes no error there. In twisted trees the weak seeds also err most at "off" nodes (root with one plain-off and one twisted-on child: 109–153 of 153 wrong in C s1, C s3, D s1, D s3), with fewer errors on "on" nodes.
+4. So the twist problem of 17:29–21:16 is solved at the level of the code in every seed, and what is left is the old weakness of 19:08: "off" fades with height, and in this shape it fades completely in 2 of 3 seeds.
+
+**Plainly:** pairing did what it was designed to do (a twist is a clean swap; every volume learned partner = opposite). One volume, D s2, is the best twist tree so far at every depth (.995 at 8 inputs, .97 at 16, .535 at 128, plain OR exact at every depth). But the bar is every seed, and 2 of 3 are not close (.735–.815), because they never learned to pass "off" up more than one level. 6 runs, 3 seeds per arm.
+
+**Next (for the owner to choose; not started):**
+- More seeds of D (4–9, about 30 minutes for 6) to see how often the good motif appears; if it is common, a fixed starting motif or a seed screen at step 1,000–2,000 is a fair recipe for a part.
+- Attack the "off" directly: the hand tree (20:32) carried "off" through a bias that the plain OR tree in `treevol.py` also found (exact 3 of 3 without the phase code); a training term on "off" nodes above height 1, or balanced trees (19:08) together with pairing.
+- The plan's other fallback: the tree of tubes (the twist as a ring half-turn seam).
