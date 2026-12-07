@@ -7265,3 +7265,20 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
   - The direction is learned into the layout, not only into the direction term: the 8 points of a cell took places that make sense for carrying along x. The direction term cannot be re-pointed on its own.
   - Turning the whole cell (neurons and direction together) works exactly with no training (a check by symmetry, not a finding in itself). So rotation is an operation on a volume only if the neurons turn too: train once, then lay turned copies wherever a computation must run another way.
   - Two directions in the same neurons collide, even when the second one carries no numbers. This is the owner's point made concrete ("only useful for phenomena that are not linearly independent"): independent computations cannot share these neurons. Coupled ones were not tested.
+
+## 2026-12-07 12:39 — More kinds of seam: every mark learns "block" and "force" exactly; gap and shift compose perfectly; plain loops ignore seams (18 runs + 12 kit tests)
+
+**Run.** `MARK=<half|gap|shift> FUN=<zero|one> SEED=<1|2|3> python seamfun.py` (4,000 steps, about 45 minutes each, 7 at a time) and `KIT=plain python seamfun.py`. Results `ribbon/results/seamfun_*.json`, logs beside them.
+
+**Learning a seam meaning** (one mark at join 0; exact sums at 8 / 16 / 32 / 64 / 128 bits): all 18 runs 100% at 8, 16 and 32 bits. At 128 bits ≥ 0.98 in 15 of 18; gap/block seed 1 0.80, half-turn/force seed 3 0.92, shift/force seed 2 0.98.
+
+**Kit** (marks of the volume's own kind at 0–4 joins and two side by side; share as designed, 16 and 32 bits):
+- gap (block and force) and shift (block and force): ≥ 0.98 in every arrangement, 12 of 12 volumes.
+- half turn, seeds 2 and 3: ≥ 0.91 everywhere (4 volumes). Half turn, seed 1: 0.68–0.93 wherever two marks are NEXT TO EACH OTHER (joins 9 and 10, 13–14–15, 5 and 6), 1.00 where they are apart; for both meanings.
+- **Why (my reading):** a neuron's links cross two neighbouring half-turn joins as one full turn, which looks like no mark at all. That suits "turn over" (turning over twice IS doing nothing: the kit worked side by side at 09:49) but not "block" or "force" (blocking twice is still blocking). Two neighbouring gaps or shifts add up to a bigger gap or shift, which still reads as a mark. **The geometry's own way of combining has to match the meaning's way of combining.** Seeds 2 and 3 of the half turn apparently read the mark more locally.
+
+**Plain loops that never saw a seam** (rule "turn over"; 12 volume × mark cases, 16 bits): one seam is read as designed in 0 of 12 at ≥ 0.90 (best 0.56). 7 of 12 ignore it (still the plain loop: 0.93–1.00), 5 go part-way. So the meaning of a seam is learned, not given by the geometry (as at 04:29).
+
+**Against the predictions:** Q1 (plain loops follow "not" in ≤ 2 of 12): held, 0 of 12. Q2 (every mark learns block and force in ≥ 2 of 3): held, 18 of 18. Q3 (gap learns block best, ≥ 0.90 at 128 bits in 3 of 3): **failed**: gap/block seed 1 is the worst run (0.80); all marks learned both meanings about equally. Q4 (kit works for block/force): held for gap and shift (6 of 6 each), held for half turn in 2 of 3 seeds. Q5 (shift is the weakest mark): **failed**; it is among the best.
+
+**The parts so far** (each on 3 seeds): join kinds plain / half turn / mirror / gap / shift; meanings pass / turn over / block / force. Every mark tried could learn every meaning tried, and the meaning is set by training. Composition works when the mark and the meaning combine the same way.

@@ -1,0 +1,22 @@
+seamfun_half_zero_s1 step 1 loss 1.2119 exact 0.02 1s
+seamfun_half_zero_s1 step 500 loss 0.0121 exact 1.00 155s
+seamfun_half_zero_s1 step 1000 loss 0.0022 exact 1.00 299s
+seamfun_half_zero_s1 step 1500 loss 0.0067 exact 0.98 435s
+seamfun_half_zero_s1 step 2000 loss 0.0006 exact 1.00 585s
+seamfun_half_zero_s1 step 2500 loss 0.0005 exact 1.00 733s
+seamfun_half_zero_s1 step 3000 loss 0.0002 exact 1.00 901s
+seamfun_half_zero_s1 step 3500 loss 0.0002 exact 1.00 1060s
+seamfun_half_zero_s1 step 4000 loss 0.0003 exact 1.00 1201s
+seamfun_half_zero_s1 one mark at join 0, exact at 8/16/32/64/128 bits: 1.000 1.000 1.000 1.000 1.000
+seamfun_half_zero_s1 half   rule 'zero' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+seamfun_half_zero_s1 half   rule 'zero' 16 bits one          joins [15]               as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.49
+seamfun_half_zero_s1 half   rule 'zero' 16 bits two          joins [9, 10]            as designed 0.915  (consistent 200, two answers 0)  as plain loop 0.37
+seamfun_half_zero_s1 half   rule 'zero' 16 bits three        joins [8, 11, 13]        as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.15
+seamfun_half_zero_s1 half   rule 'zero' 16 bits four         joins [3, 13, 14, 15]    as designed 0.845  (consistent 200, two answers 0)  as plain loop 0.10
+seamfun_half_zero_s1 half   rule 'zero' 16 bits side_by_side joins [5, 6]             as designed 0.915  (consistent 200, two answers 0)  as plain loop 0.38
+seamfun_half_zero_s1 half   rule 'zero' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+seamfun_half_zero_s1 half   rule 'zero' 32 bits one          joins [5]                as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.56
+seamfun_half_zero_s1 half   rule 'zero' 32 bits two          joins [3, 24]            as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.21
+seamfun_half_zero_s1 half   rule 'zero' 32 bits three        joins [9, 10, 24]        as designed 0.875  (consistent 200, two answers 0)  as plain loop 0.14
+seamfun_half_zero_s1 half   rule 'zero' 32 bits four         joins [7, 13, 15, 29]    as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.07
+seamfun_half_zero_s1 half   rule 'zero' 32 bits side_by_side joins [5, 6]             as designed 0.93  (consistent 200, two answers 0)  as plain loop 0.43
