@@ -7,3 +7,4 @@ q(){ xargs -P $P -I{} bash -c 'job {}'; }
 { echo curve; for s in 1 2 3; do echo school life own $s; done; } | q
 { for s in 1 2 3; do for k in life count fromcount; do echo school $k shared $s; done; done; for s in 1 2 3; do for k in count fromcount; do echo school $k own $s; done; done; } | q
 { for m in shared own; do for t in T1 T2; do for s in 1 2 3; do echo compose $t $m $s; done; done; done; } | q
+{ for t in T1 T2; do for s in 1 2 3; do echo scratch $t own $s; done; done; } | SSTEPS=2500 q

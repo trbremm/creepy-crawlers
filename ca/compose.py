@@ -74,6 +74,29 @@ def settle(ps, inp, Ts, noise=0.0, link=None):
     return out
 
 
+MS = int(os.environ.get('MS', '4'))      # points per cell in a standard port slice
+
+
+class Slice(nn.Module):
+    """STANDARD PORT (owner, 2026-12-07 "yes" to a frozen shared slice): MS points per cell around a socket, at depth offsets within
+    +-0.35 of it, with their own speaking strength, bias, listening gain and listening offsets. Learned once by a reference school
+    ('portref'), then frozen and placed at the ends of every part that uses that socket."""
+    def __init__(self, seed, m=MS):
+        super().__init__(); g = torch.Generator().manual_seed(seed)
+        self.xy = nn.Parameter(torch.rand(m, 2, generator=g) - 0.5); self.zo = nn.Parameter(torch.randn(m, generator=g) * 0.5)
+        self.s = nn.Parameter(torch.randn(m, generator=g) * 0.3); self.b = nn.Parameter(torch.randn(m, generator=g) * 0.1)
+        self.l = nn.Parameter(torch.ones(m)); self.dc = nn.Parameter(torch.randn(m, NB, generator=g) * 0.3)
+
+    def pts(self, z0): return torch.cat([self.xy, (z0 + 0.35 * torch.tanh(self.zo))[:, None]], 1)
+
+
+PORTFILE = lambda layout: f"runs/cmp_port_{'life' if len(layout) == 1 else 'ring'}.pt"
+
+
+def load_slice(layout, seed=0):
+    sl = Slice(seed); sl.load_state_dict(torch.load(PORTFILE(layout))); [p.requires_grad_(False) for p in sl.parameters()]; return sl
+
+
 class School(nn.Module):
     def __init__(self, kind, mode, seed, k=K, zhi=ZV):
         super().__init__(); g = torch.Generator().manual_seed(seed); self.kind, self.mode, self.zhi = kind, mode, zhi
@@ -83,22 +106,31 @@ class School(nn.Module):
         self.s = nn.Parameter(torch.randn(k, generator=g) * float(os.environ.get('SINIT', '0.3'))); self.b = nn.Parameter(torch.randn(k, generator=g) * 0.1); self.pb = nn.Parameter(torch.zeros(self.npt))
         self.l = nn.Parameter(torch.ones(k)); self.pl = nn.Parameter(torch.ones(self.npt))   # listening gain per point (LISTEN=1) - a property of the point, not of a link
         if not LISTEN: self.l.requires_grad_(False); self.pl.requires_grad_(False)
-        if mode == 'shared': self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
+        if mode in ('shared', 'std', 'stdref'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
         else: self.curve = nn.Parameter(CURVE0.clone())
         self.perpt = PERPT
         if PERPT: self.dc = nn.Parameter(torch.randn(k + self.npt, NB, generator=g) * 0.3)   # each point's own listening profile = curve + its own offsets
+        self.sb = self.st = None                                                   # standard port slices at the bottom (inputs) and top (ports)
+        if mode == 'std': self.sb, self.st = load_slice(ins), load_slice(ports)
+        if mode == 'stdref':                                                       # reference school that learns a standard slice
+            if len(ports) == len(ins): self.sb = self.st = Slice(7)               # same socket at both ends: one slice, used twice
+            else: self.sb, self.st = load_slice(ins), Slice(7)
 
     def free_pos(self): return torch.cat([self.xy, (0.1 + (self.zhi - 0.2) * torch.sigmoid(self.zr))[:, None]], 1)
 
     def points(self, dz=0.0, with_inputs=True):
-        """inputs (clamped), free points, ports; z shifted by dz"""
-        k = len(self.s); parts = ([self.pin] if with_inputs else []) + [self.free_pos(), self.ppt]
-        P = torch.cat(parts) + torch.tensor([0, 0, dz]); one = torch.ones
-        s = torch.cat(([one(self.nin)] if with_inputs else []) + [self.s, one(self.npt)]); b = torch.cat(([torch.zeros(self.nin)] if with_inputs else []) + [self.b, self.pb])
-        clamp = torch.cat(([one(self.nin, dtype=torch.bool)] if with_inputs else []) + [torch.zeros(k + self.npt, dtype=torch.bool)])
-        l = torch.cat(([one(self.nin)] if with_inputs else []) + [self.l, self.pl]); C = self.curve[None].expand(len(P), -1)
-        if self.perpt: C = C + torch.cat(([torch.zeros(self.nin, NB)] if with_inputs else []) + [self.dc])
-        return dict(P=P, s=s, b=b, l=l, C=C, clamp=clamp)
+        """inputs (clamped), [bottom slice], free points, [top slice], ports; z shifted by dz. Without inputs the bottom slice goes too
+        (in a merge it coincides with the top slice of the volume below)."""
+        k = len(self.s); one = torch.ones; z0 = lambda n: torch.zeros(n)
+        G = []   # groups: (P, s, b, l, dc, clamp)
+        if with_inputs:
+            G.append((self.pin, one(self.nin), z0(self.nin), one(self.nin), torch.zeros(self.nin, NB), one(self.nin, dtype=torch.bool)))
+            if self.sb is not None: sl = self.sb; G.append((sl.pts(0.0), sl.s, sl.b, sl.l, sl.dc, torch.zeros(len(sl.s), dtype=torch.bool)))
+        G.append((self.free_pos(), self.s, self.b, self.l, self.dc[:k] if self.perpt else torch.zeros(k, NB), torch.zeros(k, dtype=torch.bool)))
+        if self.st is not None: sl = self.st; G.append((sl.pts(self.zhi), sl.s, sl.b, sl.l, sl.dc, torch.zeros(len(sl.s), dtype=torch.bool)))
+        G.append((self.ppt, one(self.npt), self.pb, self.pl, self.dc[k:] if self.perpt else torch.zeros(self.npt, NB), torch.zeros(self.npt, dtype=torch.bool)))
+        P, s, b, l, dc, clamp = (torch.cat(x) for x in zip(*G)); P = P + torch.tensor([0, 0, dz])
+        return dict(P=P, s=s, b=b, l=l, C=self.curve[None] + dc, clamp=clamp)
 
     def forward(self, inp, Ts=TS, noise=0.0):
         o = settle(self.points(), inp, Ts, noise); return {t: x[:, -self.npt:] for t, x in o.items()}
@@ -165,7 +197,7 @@ def merged(A, B, extra=None, oneway=False):
 def merged_fn(A, B, extra_fn=None, oneway=False):
     def fn(X, train):
         ps, link = merged(A, B, extra_fn() if extra_fn else None, oneway); o = settle(ps, X, TM if train else TM + (REST_M,), NOISE if train else 0.0, link)
-        nb = len(B.s) + B.npt; na = len(A.s) + A.npt + A.nin; return {t: x[:, na + len(B.s): na + nb] for t, x in o.items()}
+        na = len(A.points()['s']); nb = len(B.points(with_inputs=False)['s']); return {t: x[:, na + nb - B.npt: na + nb] for t, x in o.items()}
     return fn
 
 
@@ -192,6 +224,12 @@ def main():
     if cmd == 'curve':
         torch.manual_seed(0); m = School('life', 'own', 0); fit(m.parameters(), lambda X, tr: m(X, TS, NOISE if tr else 0), 'life', STEPS, 0)
         torch.save(m.curve.detach().clone(), 'runs/cmp_curve.pt'); emit(dict(cmd='curve', curve=m.curve.tolist(), life=evaluate(lambda X, tr: m(X, TS + (REST_S,)), 'life', TS + (REST_S,)), sec=round(time.time() - t0)))
+        return
+    if cmd == 'portref':   # python compose.py portref <life|count>: learn a standard port slice (seed 0, shared curve), save it
+        kind = sys.argv[2]; torch.manual_seed(0); m = School(kind, 'stdref', 0)
+        fit([p for p in m.parameters() if p.requires_grad], lambda X, tr: m(X, TS, NOISE if tr else 0), kind, STEPS, 0)
+        ins, ports = LAYOUT[kind]; torch.save(m.st.state_dict(), PORTFILE(ports))
+        emit(dict(cmd='portref', kind=kind, score=evaluate(lambda X, tr: m(X, TS + (REST_S,)), kind, TS + (REST_S,)), slice_pos=np.round(m.st.pts(m.zhi).detach().numpy(), 3).tolist(), sec=round(time.time() - t0)))
         return
     if cmd == 'school':
         kind, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed); m = School(kind, mode, seed)
@@ -221,7 +259,7 @@ def main():
     mf = merged_fn(A, B, mem); r['membrane_start'] = evaluate(mf, task, TMR); fit([mxy, mz], mf, task, GSTEPS, 500 + seed, lr=1e-2); r['membrane'] = evaluate(mf, task, TMR)
     r['membrane_pos'] = np.round(mem()['P'].detach().numpy(), 3).tolist(); r['membrane_numbers'] = 3 * M
     # baseline: glue layer from A's whole column (free points + ports) to B's inputs, A and B frozen, no geometric contact
-    nA = len(A.s) + A.npt; gw = nn.Parameter(torch.randn(B.nin, nA, 1, 1, generator=gm) * 0.1); gb = nn.Parameter(torch.zeros(B.nin))
+    nA = len(A.points()['s']) - A.nin; gw = nn.Parameter(torch.randn(B.nin, nA, 1, 1, generator=gm) * 0.1); gb = nn.Parameter(torch.zeros(B.nin))
     gf = handoff_fn(A, B, (gw, gb)); fit([gw, gb], gf, task, GSTEPS, 600 + seed, lr=3e-2); r['glue'] = evaluate(gf, task, TM); r['glue_numbers'] = gw.numel() + gb.numel()
     r['sec'] = round(time.time() - t0); emit(r)
 
