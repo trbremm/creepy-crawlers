@@ -6593,6 +6593,11 @@ Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0
 - Run: `python clusterpass.py shuffle <1|2|3>`.
 - **Prediction:** pulling random groups together ends worse than clustering passes in ≥ 2 of 3 seeds (by ≥ 3 points) and about like no passes. If it ends as good as the clustering passes, the gain at 00:51 came from neurons being closer, not from like being with like.
 
+## 2026-12-07 01:02 — Viewer page for the clustering passes
+
+- **New: `docs/volume/passes.html`** (https://trbremm.github.io/creepy-crawlers/volume/passes.html, linked from the volume viewer) and `ca/passes_export.py` (writes `docs/volume/passes_data.js` from `ca/results/clusterpass_*.json`). It draws the 16 neurons above the middle board cell (and, faintly, the same 16 above the 8 neighbouring cells), each with a thin line down to the board, turnable by dragging. A slider or Play runs through training: between passes the neurons stand still (or drift, in the gradient arm), at a pass they glide to their new places. Colour: group A–D (letter in the dot) or speaking strength (exciting / quieting). Below: the error over training with the passes marked. 12 runs listed (clustering, random moves, no passes, gradient; seeds 1–3); the shuffled-group control will be added when it finishes.
+- Checked: the page's script run in node on the real data with a stand-in canvas: all 12 runs, both colourings, 21 slider positions each, dragging and play, no errors, all 144 dots drawn every time. **Not checked: how it looks** (no browser available to me).
+
 ## 2026-12-06 22:58 — Looping point-cloud ribbon: how I read the owner's volume; extrapolation test built; predictions
 
 - Why the last extrapolation test was stopped (owner, 22:44): "the volumes were never built like I envisioned. They are not point clouds trained by their proximity with patterns emerging from clustering." New ask: "an extrapolation experiment that lays neurons along a cylinder that loops at the end of the axis, kinda like an infinite ribbon"; "But with volume"; "They are not wired, their weights are from distance to nearest neighbors". Earlier (20:08): "I think extrapolation is something that can loop indefinitely towards its ends".
