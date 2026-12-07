@@ -6585,3 +6585,10 @@ Error just before → just after each pass: clustering seed 1: 20.6→30.2, 17.0
 - **Position is a very strong thing to learn.** With positions learned by gradient the same 16-neuron motif learns Life exactly and fast. In this kind of volume, where a neuron sits is worth more than its other numbers.
 - **Control still missing:** a pass also pulls neurons closer together (cluster spread 0.08 against 0.26–0.36 without passes), which strengthens links whatever the grouping. To separate "like with like" from "closer together", a pass that contracts random groups of the same sizes is needed. 3 seeds; seed 3 is poor in every arm but the gradient one.
 - Not yet in the viewer (positions over time are saved for it).
+
+## 2026-12-07 01:00 — Control for the clustering pass: pull random groups together; prediction
+
+- Owner on the clustering-pass result: "I am finding this excellent".
+- **Code change, `ca/clusterpass.py`:** arm `shuffle`: the same pass (k-means, k = 4, move 30% towards the group centre), but group membership is shuffled, so neurons are pulled together without being alike (its own random stream, so the training boards are the same as in the `cluster` arm; the `random` arm of 00:51 drew its directions from the board stream, so its boards differ after the first pass: a flaw of that control, noted).
+- Run: `python clusterpass.py shuffle <1|2|3>`.
+- **Prediction:** pulling random groups together ends worse than clustering passes in ≥ 2 of 3 seeds (by ≥ 3 points) and about like no passes. If it ends as good as the clustering passes, the gain at 00:51 came from neurons being closer, not from like being with like.

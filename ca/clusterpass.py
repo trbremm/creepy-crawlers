@@ -1,7 +1,7 @@
 """Differentiation by passes of clustering (owner's original design, restated 2026-12-06): neurons are ordinary units (own bias, own
 strengths, a trigger function) placed in space; links follow from positions; a clustering pass groups neurons by position + what they do,
 "repositions and thus recalibrates the weights".
-  python clusterpass.py <none|cluster|random|posgrad> <seed>  -> one JSON line; results/clusterpass_<arm>_<seed>.json (positions over time, for the viewer)
+  python clusterpass.py <none|cluster|random|posgrad|shuffle> <seed>  -> one JSON line; results/clusterpass_<arm>_<seed>.json (positions over time, for the viewer)
 The world: Life on a 16 x 16 wrapped board. The tissue: a motif of D = 16 neurons above every board cell (the same motif at every cell: one rule
 everywhere; that sharing is the only thing imposed). Each neuron has a free position (x, y, depth) relative to its cell. Nothing is wired by hand:
   neuron <- neuron : strength = sender's speaking strength x receiver's listening at that distance (three soft distance bands around 0, 0.7, 1.4);
@@ -13,7 +13,8 @@ Arms: none    - positions stay where they were scattered at the start;
       cluster - 4 passes (steps 500, 1000, 1500, 2000): k-means (k = 4) on position + tuning (the neuron's mean activity for each of the 18
                 kinds of cell: dead / alive x 0..8 live neighbours); every neuron then moves 30% of the way to its cluster's centre;
       random  - control: at the same steps every neuron moves the same distance as it would have, in a random direction;
-      posgrad - reference: positions are learned by gradient like the other numbers, no passes."""
+      posgrad - reference: positions are learned by gradient like the other numbers, no passes;
+      shuffle - control: the same pass, but the groups have random members (same sizes): neurons are pulled together without being alike."""
 import sys, json, os
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as Fn
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
@@ -68,8 +69,10 @@ def main():
     snap = lambda step, note, lab=None: hist.append(dict(step=step, note=note, pos=np.round(v.pos.detach().numpy(), 3).tolist(), speak=np.round(v.speak.detach().numpy(), 3).tolist(), clusters=None if lab is None else [int(l) for l in lab], soup_act=S.score(v, 'act')['soup']))
     snap(0, 'start')
     for it in range(steps):
-        if it in PASSES and arm in ('cluster', 'random'):
-            F, _ = features(v); lab = kmeans(F, KC, seed=seed); P = v.pos.detach().numpy(); cen = np.stack([P[lab == j].mean(0) for j in range(KC)]); move = ETA * (cen[lab] - P)
+        if it in PASSES and arm in ('cluster', 'random', 'shuffle'):
+            F, _ = features(v); lab = kmeans(F, KC, seed=seed); P = v.pos.detach().numpy()
+            if arm == 'shuffle': lab = np.random.default_rng(1000 * seed + it).permutation(lab)                                                     # same group sizes, random membership
+            cen = np.stack([P[lab == j].mean(0) for j in range(KC)]); move = ETA * (cen[lab] - P)
             if arm == 'random': d = rng.normal(size=P.shape); move = d / np.linalg.norm(d, axis=1, keepdims=True) * np.linalg.norm(move, axis=1, keepdims=True)
             snap(it, 'before pass', lab)
             with torch.no_grad(): v.pos += torch.tensor(move, dtype=torch.float32)
