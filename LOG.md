@@ -7077,3 +7077,24 @@ Share of the hidden pattern kept, seeds 1 / 2 / 3:
   - Curve school (seed 0): 22.3% at every count (failed). Yet Life schools listening with that frozen curve (plus their own offsets) learn: 0.000 / 0.003 / 0.104; 0.000 / 0.006 / 0.015; 0.000 / 0.002 / 0.009 (3 of 3).
   - Standard Life port slice (portref life): 0.000 / 0.000 / 0.075.
   - fromcount: shared 3 of 3 and own seed 1 exact (≤ 0.009). count (the weak school): shared 2.75 / 0.52 / 1.70 (worst count), own seed 1: 7.10.
+
+## 2026-12-07 20:35 — Stage 3: joining with no glue fails in 6 of 6 because a trained part latches; new arm `track`; predictions
+
+**Stage 3 (owner's PC, pushed 354a909):** compositions, shared curve, % wrong cells at 24 settles, seeds 1 / 2 / 3 ("all dead" ≈ 20–22%):
+
+| | hand-off | zero-glue join | one-way join | membrane (12 numbers) | glue |
+|---|---|---|---|---|---|
+| T1 Life → Life (parents exact 3 of 3) | 0.01 / 0.03 / 0.003 | 33.8 / 65.0 / 20.8 | 72.6 / 70.3 / 20.9 | 37.2 / 24.0 / 27.6 | 8.9 / 20.5 / 20.0 (18 numbers) |
+| T2 count → fromcount | 10.5 / 0.30 / 3.9 | 24.0 / 22.4 / 20.6 | 26.9 / 22.4 / 17.3 | 24.5 / 19.1 / 26.3 | 10.2 / 22.3 / 4.6 (234 numbers) |
+
+portref count (ring socket slice): 1.24 / 1.25 / 1.36% at 8 / 16 / 32.
+- Predictions of 09:50: C2 (hand-off ≤ 2% in ≥ 2 of 3) held for T1 (3 of 3), failed for T2 (1 of 3: the counter is weak); C3 (join ≥ 3 points worse than hand-off) **held, 6 of 6**; C4 (one-way close to hand-off) **failed, 0 of 6**; C6 (membrane recovers half the gap) **failed, 0 of 6**; C7 (glue at hand-off level) **failed** (0 of 3 for T1).
+- **Diagnosis (T1, seed 1, B = Life school shared seed 2, no training):** A's port is saturated (mean |x| = 0.9997), and B on `sign(port)` or `tanh(3 × port)` is right (0.00–0.01%); yet B hearing *only* A's port, with A deaf to B, is 70.6% wrong. Then B alone, true board held back for k settles (zeros or −1 before it), scored at 16 / 24 / 40: k = 0: 0.01 / 0.02 / 0.02; **k = 2: 31.2 / 31.2 / 31.2**; k = 4: 31.4; k = 8: 68.7 / 65.0 / 62.6 (with −1 before: 22.8 at every k ≥ 2). `late_test` on the same volume: 31.2 / 31.4 / 64.9% for k = 2 / 4 / 8.
+- **Reading.** A trained part rests, but *where* it rests depends on what it saw first, not only on its present input: it latches. In a join A needs a few settles before its answer is there, so B always latches on the empty early input and never lets go. This is why the join, the one-way join, the membrane and the glue (all of which hand B a late input) fail, and why hand-off (B starts with its input already in place) works. It is a property of the part, not of the seam. **Condition for seamless composition: a part must follow its present input (one resting state per input, no memory of the start).**
+
+**New arm `track` (`ca/compose.py`, `ca/run_compose_track.sh`):** shared curve; each school is trained with its input arriving late or changing: for the first k settles (k = 0–8, random per batch) the input points hold zeros or another board; scored at 16 and 24 settles. Everything else as `shared`. Every school line now carries `late` (k = 2, 4, 8) and every composition `late_parentB`. 9 schools + 6 compositions, queued on the PC after stage 5.
+
+**Predictions:**
+- K1. Track schools learn their task (Life, fromcount ≤ 0.5% wrong at 16 / 24) in ≥ 5 of 6, and the late test is ≤ 1% at k = 2, 4, 8 in ≥ 5 of 6.
+- K2. T1 zero-glue join of track parts within 1 point of hand-off in ≥ 2 of 3 seeds. This is the test of the method.
+- K3. T2 join within 2 points of its hand-off in ≥ 2 of 3 (hand-off limited by the counter).

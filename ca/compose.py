@@ -61,11 +61,14 @@ def kernel(P, s, C, link=None, l=None):
     return W if link is None else W * link[:, :, None, None]
 
 
-def settle(ps, inp, Ts, noise=0.0, link=None):
-    """ps: point set dict (P, s, b, C, clamp bool [N]); inp [B, Nin, H, H] values of the clamped points (in order) -> {T: x}"""
+def settle(ps, inp, Ts, noise=0.0, link=None, before=None, k=0):
+    """ps: point set dict (P, s, b, C, clamp bool [N]); inp [B, Nin, H, H] values of the clamped points (in order) -> {T: x}
+    before, k: the clamped points hold `before` for the first k settles and `inp` after (late or changing input)"""
     Wk = kernel(ps['P'], ps['s'], ps['C'], link, ps.get('l')); cl = ps['clamp']; N = len(cl); B = inp.shape[0]
     x = inp.new_zeros(B, N, H, H); x[:, cl] = inp; bias = ps['b'].view(1, N, 1, 1); free = (~cl).float().view(1, N, 1, 1); out = {}
+    if k: x[:, cl] = before
     for t in range(1, max(Ts) + 1):
+        if k and t == k + 1: x[:, cl] = inp
         pre = Fn.conv2d(Fn.pad(x, (R, R, R, R), mode='circular'), Wk) + bias
         xn = (1 - ALPHA) * x + ALPHA * torch.tanh(pre)
         if noise: xn = xn + noise * torch.randn_like(xn)
@@ -106,7 +109,7 @@ class School(nn.Module):
         self.s = nn.Parameter(torch.randn(k, generator=g) * float(os.environ.get('SINIT', '0.3'))); self.b = nn.Parameter(torch.randn(k, generator=g) * 0.1); self.pb = nn.Parameter(torch.zeros(self.npt))
         self.l = nn.Parameter(torch.ones(k)); self.pl = nn.Parameter(torch.ones(self.npt))   # listening gain per point (LISTEN=1) - a property of the point, not of a link
         if not LISTEN: self.l.requires_grad_(False); self.pl.requires_grad_(False)
-        if mode in ('shared', 'std', 'stdref'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
+        if mode in ('shared', 'std', 'stdref', 'track'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
         else: self.curve = nn.Parameter(CURVE0.clone())
         self.perpt = PERPT
         if PERPT: self.dc = nn.Parameter(torch.randn(k + self.npt, NB, generator=g) * 0.3)   # each point's own listening profile = curve + its own offsets
@@ -132,8 +135,8 @@ class School(nn.Module):
         P, s, b, l, dc, clamp = (torch.cat(x) for x in zip(*G)); P = P + torch.tensor([0, 0, dz])
         return dict(P=P, s=s, b=b, l=l, C=self.curve[None] + dc, clamp=clamp)
 
-    def forward(self, inp, Ts=TS, noise=0.0):
-        o = settle(self.points(), inp, Ts, noise); return {t: x[:, -self.npt:] for t, x in o.items()}
+    def forward(self, inp, Ts=TS, noise=0.0, before=None, k=0):
+        o = settle(self.points(), inp, Ts, noise, before=before, k=k); return {t: x[:, -self.npt:] for t, x in o.items()}
 
 
 def cat_ps(*ps):
@@ -211,6 +214,14 @@ def handoff_fn(A, B, glue=None):
     return fn
 
 
+def late_test(m):
+    """% wrong when the true input arrives after k settles of zeros (k = 2, 4, 8), scored k + 16 settles in (does the volume latch?)"""
+    X, Y = TEST[m.kind]; X, Y = X[:128], Y[:128]; out = {}
+    with torch.no_grad():
+        for k in (2, 4, 8): o = m(X, (k + 16,), before=torch.zeros_like(X), k=k)[k + 16]; out[str(k)] = score(o, Y)
+    return out
+
+
 def load_school(kind, mode, seed):
     m = School(kind, mode, seed); m.load_state_dict(torch.load(f'runs/cmp_{kind}_{mode}_{seed}.pt')); [p.requires_grad_(False) for p in m.parameters()]; return m
 
@@ -233,10 +244,17 @@ def main():
         return
     if cmd == 'school':
         kind, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed); m = School(kind, mode, seed)
-        fit([p for p in m.parameters() if p.requires_grad], lambda X, tr: m(X, TS, NOISE if tr else 0), kind, STEPS, seed)
+        if mode == 'track':   # TRACK (2026-12-07 20:30): the input arrives late or changes: for the first k settles (k = 0..8, random per
+            # batch) the input points hold zeros or another board, so the volume must follow its current input, not latch on what it saw first
+            def tfn(X, tr):
+                if not tr: return m(X, TS)
+                k = int(np.random.randint(0, 9)); bef = torch.zeros_like(X) if np.random.rand() < 0.5 else X[torch.randperm(X.shape[0])]
+                return m(X, TS, NOISE, before=bef, k=k)
+            np.random.seed(seed); fit([p for p in m.parameters() if p.requires_grad], tfn, kind, STEPS, seed)
+        else: fit([p for p in m.parameters() if p.requires_grad], lambda X, tr: m(X, TS, NOISE if tr else 0), kind, STEPS, seed)
         torch.save(m.state_dict(), f'runs/cmp_{kind}_{mode}_{seed}.pt'); z = m.free_pos()[:, 2].detach()
         emit(dict(cmd='school', kind=kind, mode=mode, seed=seed, steps=STEPS, score=evaluate(lambda X, tr: m(X, TS + (REST_S,)), kind, TS + (REST_S,)), curve=m.curve.tolist(),
-                  z_sorted=sorted(round(v, 2) for v in z.tolist()), sec=round(time.time() - t0)))
+                  late=late_test(m), z_sorted=sorted(round(v, 2) for v in z.tolist()), sec=round(time.time() - t0)))
         return
     task, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed)
     if cmd == 'scratch':
@@ -247,7 +265,7 @@ def main():
     if task == 'T1': A, B = load_school('life', mode, seed), load_school('life', mode, seed % 3 + 1)
     else: A, B = load_school('count', mode, seed), load_school('fromcount', mode, seed)
     r = dict(cmd='compose', task=task, mode=mode, seed=seed)
-    TR = TS + (REST_S,); r['parentA'] = evaluate(lambda X, tr: A(X, TR), A.kind, TR); r['parentB'] = evaluate(lambda X, tr: B(X, TR), B.kind, TR)
+    TR = TS + (REST_S,); r['late_parentB'] = late_test(B); r['parentA'] = evaluate(lambda X, tr: A(X, TR), A.kind, TR); r['parentB'] = evaluate(lambda X, tr: B(X, TR), B.kind, TR)
     r['handoff'] = evaluate(handoff_fn(A, B), task, TM)
     TMR = TM + (REST_M,); r['merge'] = evaluate(merged_fn(A, B), task, TMR)                    # experiment 1: zero-shot, no glue
     r['merge_oneway'] = evaluate(merged_fn(A, B, oneway=True), task, TMR)
