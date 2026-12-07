@@ -2494,3 +2494,22 @@ Owner (11:42): "ob", read as option (b) of the 11:55 entry: a first volume with 
 **Rests on:** OR, 3 seeds per geometry, one angle, one motif size; the hyperbolic-angle-1.2 arm was run only on parity. The OR rule is the simplest tree task there is (a node is on if a child is); a flood of activity can do it, which is why the flat root is fine. Not yet run: OR with the curved angle 1.2 (crowding from depth 5: does it fail exactly there?), AND/OR alternating levels, parity with more numbers per point.
 
 Files written to the laptop: `ribbon/tree/` (6 files), `ribbon/tree/results/` (18 result files, picture), `ribbon/tree/logs/`, `ribbon/tree/runs/` (18 trained volumes, 420 KB in all). Please commit and push.
+
+## 2026-12-07 15:20 — AND/OR on tree volumes (curved vs flat): results
+
+Files: `ribbon/tree/` (treevol.py with TASK=andor and DTRAIN, longer.py, PREDICTIONS.md, results/*andor*.json, runs/*andor*.pt, logs/).
+
+Task: every internal node gets a random AND or OR gate as input; every node must show the right value. Train on depth 3 (8 leaves), test on depths 3–7 (up to 128 leaves). 3 seeds per setup. "Flood" baseline (answer "something below is on"): 0.82 of nodes right at depth 7.
+
+Every node right, depths 3/4/5/6/7 (nodes right at depth 7 in brackets):
+- Curved α0.7: s1 1.00 .93 .60 .32 .04 (.976); s2 1.00 .99 .94 .83 .64 (.995); s3 1.00 .97 .89 .72 .34 (.993).
+- Flat α0.7: s1 1.00 .23 0 0 0 (.654); s2 1.00 .33 0 0 0 (.620); s3 1.00 .13 0 0 0 (.717).
+- Curved α1.2: s1 .99 .92 .45 .02 .00 (.897); s2 1.00 1.00 .96 .58 .01 (.974); s3 1.00 .96 .78 .17 .00 (.948).
+
+Predictions (written before): A1 (curved ≥0.9 every-node-right at depth 7) FAILED. A2 (flat learns depth 3, below 0.5 by depth 5) HELD 3/3. A3 (α1.2 matches 0.7 at depth 4, worse at 6–7) HELD: degradation follows where crowding appears.
+
+Where the curved errors sit: at the top levels (root ~0.73–0.91), leaves and low levels ~1.00. A small per-level error compounds up the tree. Settling 4x longer (42→168 steps, no retraining) does not change it (longer_settling.json).
+
+Follow-up, train at depth 4 instead of 3 (curved α0.7, 3 seeds; prediction written first: ≥0.7 at depth 7 in ≥2 of 3): every node right at depth 7 = 0.03 / 0.94 / 0.73 (was 0.04 / 0.64 / 0.34). HELD 2 of 3. Seed 1 stays stuck, so its problem is not training depth.
+
+Plainly: the curved tree volume computes AND/OR, it does not just flood; flat space cannot past depth 3. It is not yet exact at 128 leaves in every run.
