@@ -7229,3 +7229,11 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - What has emerged already: seams obey a sign rule (once round a plain loop ×(+1), once round with a seam ×(−1); any arrangement multiplies out, kit 09:49): a Z2, spin-like arithmetic from training a one-bit carry across a twisted join.
 - What cannot emerge in the current volumes: links depend only on distances, and a full turn changes no distance, so 0° and 360° are the same to the volume (the gradual full twist was invisible, 04:29). Anything finer than ±1 (quarter turns, or a spinor-like "two full turns to come back") needs it built in.
 - **Idea, not run:** give each neuron two numbers treated as a small arrow, and let a seam rotate the arrow by its angle as it is passed on. Then a half-turn seam is −1, a quarter-turn seam acts like multiplying by i, and four quarter seams come back to the start. Pair with a base-4 carry (the reviewer's suggestion 1): does a volume with quarter-turn seams learn to count in fours, with seams adding like rotations?
+
+## 2026-12-07 11:56 — Owner: "real spinors also have time as a dimension, or hidden spatial dimensions"
+
+- Our volumes have both: hidden dimensions (the numbers inside each neuron, which the geometry does not see) and time (the settling steps).
+- Three routes to anything spinor-like, noted, none run:
+  1. internal dimensions rotated at seams (the rotating-arrow idea, 11:55): cheapest, fits the current code;
+  2. oscillating dynamics in settling time, with the carry held as a phase and a half-turn seam acting as a half-period delay (today every volume settles to rest; the axis term makes links up/down-asymmetric, which oscillation needs, but nothing has been trained to oscillate);
+  3. links that keep the identity of the neuron they join (belt trick: a 360° turn leaves a trace only while the tethers are kept). Distance-only links forget identity, so they erase a full turn; identity-keeping links are a form of wiring. A trade-off between clean operations (proximity) and memory of turning (identity).
