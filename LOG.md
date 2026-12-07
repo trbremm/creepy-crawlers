@@ -7243,3 +7243,25 @@ Random smooth patterns (every wave that fits, random sizes) give the same pictur
 - **New file `ribbon/sheet.py`.** A flat sheet of cells, 8 points per cell at learned places (x, y in the cell, height in a slab of thickness 1), the same in every cell. No links: strength = distance bands × B + distance bands × G × (displacement · u) / distance, with u a direction in the sheet. One number per point. Task: plain addition (a + b mod 2ⁿ), one bit pair per cell, several numbers side by side on parallel lines. Trained with u = x (4 rows of 8 bits, 4,000 steps). Tests, no training, 8–64 bits: rows with u = x (as trained); **columns with u turned to y and the points left where they are (the test)**; columns with u = y and the points also turned (control; checked equal to the trained case to 5e-6, after a fix: a quarter turn also reverses the order of the parallel lines); columns with u still x (reference); and on a square sheet, rows with u = x while a second term u = y is on and a second set of numbers is fed in along the columns through the same input gains (crosstalk; with one number per point both answers cannot be read).
 - Owner, while this was being built: "I think that will end up only being useful for phenomena that are not linearly independent".
 - **Predictions:** R1. Trained case learns and extrapolates (≥ 95% exact at 64 bits) in ≥ 2 of 3 seeds. R2. Turning only u gives clearly less than the trained case (the layout leans towards x): columns at 16 bits ≤ 80% in ≥ 2 of 3; but above the wrong-direction reference. R3. A second direction term alone (no second numbers) costs little (≤ 10 points); feeding second numbers through the same neurons destroys the rows (≤ 20% exact).
+
+## 2026-12-07 12:25 — Turning a trained direction: turning the direction alone fails completely; turning the neurons with it works exactly; a second direction in the same neurons breaks the first (3 runs)
+
+**Run.** `SEED=<1|2|3> python sheet.py`, 4,000 steps, 11 minutes each. Results `ribbon/results/sheet_s<seed>.json`, logs beside them. Exact numbers (100 per length; per square sheet 60 × n rows), seeds 1 / 2 / 3, at 8 / 16 / 32 / 64 bits:
+
+| test | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| rows, direction x (as trained) | 1.00 ×4 | 1.00 ×4 | 1.00 ×4 |
+| columns, direction turned to y, neurons where they learned | .02 .00 .00 .00 | .01 .00 .00 .00 | .13 .01 .00 .00 |
+| columns, direction and neurons both turned (control) | 1.00 ×4 | 1.00 ×4 | 1.00 ×4 |
+| columns, direction left at x (wrong-direction reference) | .03 .00 .00 .00 | .03 .00 .00 .00 | .03 .00 .00 .00 |
+| square sheet, rows alone (8 / 16 / 32) | 1.00 ×3 | 1.00 ×3 | 1.00 ×3 |
+| square, rows + a second direction term (y), no second numbers | .75 .57 .27 | .71 .50 .25 | .21 .04 .00 |
+| square, rows + y term + second numbers along columns | .01 .00 .00 | .01 .00 .00 | .01 .00 .00 |
+
+- R1 (trained direction learns and extrapolates): held, 3 of 3 exact to 64 bits.
+- R2 (turning only the direction is clearly worse): held, more strongly than predicted: it is no better than leaving the direction pointing the wrong way (0–13%).
+- R3: second numbers through the same neurons destroy the rows (held, 0–1%); but the second direction term ALONE already costs 25–100 points (predicted ≤ 10): **failed.**
+- **Reading.**
+  - The direction is learned into the layout, not only into the direction term: the 8 points of a cell took places that make sense for carrying along x. The direction term cannot be re-pointed on its own.
+  - Turning the whole cell (neurons and direction together) works exactly with no training (a check by symmetry, not a finding in itself). So rotation is an operation on a volume only if the neurons turn too: train once, then lay turned copies wherever a computation must run another way.
+  - Two directions in the same neurons collide, even when the second one carries no numbers. This is the owner's point made concrete ("only useful for phenomena that are not linearly independent"): independent computations cannot share these neurons. Coupled ones were not tested.
