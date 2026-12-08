@@ -1,0 +1,46 @@
+{
+ "name": "keep_c13_avg_s1",
+ "kind": "cell",
+ "job": "keep",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(side feeler, front-right feeler), touch = 1 - distance / 1.2 m"
+  ],
+  "outputs": [
+   "steer (s > 0 = left, away from the thread)"
+  ]
+ },
+ "school": {
+  "script": "spider/keep_school.py",
+  "env": {
+   "SEED": 1,
+   "VER": "",
+   "AVG": "1",
+   "LAYV": "",
+   "MSV": "1,2,3",
+   "CURR": 1500,
+   "STEPS": 3000,
+   "ROUNDS": 3
+  },
+  "steps": 3000,
+  "rounds": 3,
+  "teacher": "spider/web.py keep_teacher one tick late; DAgger on spiral laps"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "rmse_late1": 0.189134418964386
+ },
+ "ready": null,
+ "bar": "closed loop: builds the capture spiral on 10 fresh frames with no crossings and spacing within 20% of the hand rule (spider/keep_eval.py)",
+ "log": "LOG 2026-12-08 23:39",
+ "minutes": 8.9
+}
