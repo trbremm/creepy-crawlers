@@ -1,4 +1,4 @@
-# Plan for later: flight (not started)
+# Plan: flight (started 12-05; fruit fly flying 12-09, see `fly/` and log 2026-12-09 00:03)
 
 Owner, 2026-12-05: "Now on flying: how far could we go in simulating aerodynamics without it becoming too much?" → "Yes but as a plan for later".
 Context: the "towards a fruit fly" idea (LOG 2026-12-05). The aim is the lessons (cognitive and motor units that are shared, local, visible),

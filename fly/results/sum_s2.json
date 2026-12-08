@@ -1,0 +1,114 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.18507
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.00673
+  },
+  {
+   "step": 500,
+   "m": 2.0,
+   "loss": 0.00948
+  },
+  {
+   "step": 750,
+   "m": 3.0,
+   "loss": 0.00447
+  },
+  {
+   "step": 1000,
+   "m": 2.0,
+   "loss": 0.00355
+  },
+  {
+   "step": 1250,
+   "m": 2.0,
+   "loss": 0.00271
+  },
+  {
+   "step": 1500,
+   "m": 2.0,
+   "loss": 0.00431
+  },
+  {
+   "step": 1750,
+   "m": 0.5,
+   "loss": 0.01203
+  },
+  {
+   "step": 2000,
+   "m": 1.0,
+   "loss": 0.00182
+  },
+  {
+   "step": 2250,
+   "m": 1.0,
+   "loss": 0.00149
+  },
+  {
+   "step": 2500,
+   "m": 0.5,
+   "loss": 0.01672
+  },
+  {
+   "step": 2750,
+   "m": 0.75,
+   "loss": 0.00671
+  },
+  {
+   "step": 3000,
+   "m": 0.75,
+   "loss": 0.01241
+  }
+ ],
+ "kind": "cell",
+ "job": "sum",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow",
+  "fields": [
+   "arrow a",
+   "arrow b (half-turn seam: -b)"
+  ],
+  "outputs": [
+   "a + b (or a - b)"
+  ]
+ },
+ "school": {
+  "script": "fly/sumcell.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "a + b (and a - b through a half-turn seam), one tick late; arrows |.| <= 0.5, any direction"
+ },
+ "scores": {
+  "m0.5_sum": 0.1566,
+  "m0.5_diff": 0.0902,
+  "m1_sum": 0.0254,
+  "m1_diff": 0.0259,
+  "m2_sum": 0.0433,
+  "m2_diff": 0.0502,
+  "m3_sum": 0.049,
+  "m3_diff": 0.0448
+ },
+ "ready": true,
+ "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
+ "minutes": 1.7,
+ "log": "log/2026-12-08/2332 (design)"
+}

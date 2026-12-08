@@ -125,32 +125,35 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </ul>
   <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Drum skin: <code>walk/tentskin_drum.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 to 17:41</a>.</p>
 </div></section>
+<script src="../style/pyro.js"></script>
 <script>
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let D=null,S='0.025',N=24;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),PK=Pyro.kit(ctx);   // drawn in the owner's pyrography style (docs/style/pyro.js)
+let D=null,S='0.025',N=24;
 const probe=document.createElement('i');probe.hidden=true;document.body.appendChild(probe);const css=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color;};
 fetch('skin.json').then(r=>r.json()).then(j=>{D=j;draw();});
 function interp(x,xs,ys){if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i]){const t=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+t*(ys[i]-ys[i-1]);}return ys[ys.length-1];}
 function draw(){
   if(!D)return;const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;ctx.setTransform(dp,0,0,dp,0,0);
   const w=r.width,h=r.height,L=D.L,m=28,X=z=>m+(w-2*m)*z/L,ink=css('--ink'),dim=css('--dim'),em=css('--ember'),line=css('--line');
-  ctx.clearRect(0,0,w,h);const i=+document.getElementById('zt').value,zt=D.zt[i],sp=D.spacings[S],fx=sp.fx[i].map(v=>v/100),pr=sp.press[i];
+  ctx.clearRect(0,0,w,h);PK.ground(w,h,7);const i=+document.getElementById('zt').value,zt=D.zt[i],sp=D.spacings[S],fx=sp.fx[i].map(v=>v/100),pr=sp.press[i];
   document.getElementById('ztv').textContent=(zt*100).toFixed(0)+' cm from the top';
   const yA=h*0.42,R0=0.05,R1=0.018,sc=(h*0.09)/R0,rad=z=>(R0+(R1-R0)*z/L)*sc;
   // arm
-  ctx.beginPath();ctx.moveTo(X(0),yA-rad(0));ctx.lineTo(X(L),yA-rad(L));ctx.lineTo(X(L),yA+rad(L));ctx.lineTo(X(0),yA+rad(0));ctx.closePath();ctx.fillStyle=line;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();
-  ctx.fillStyle=dim;ctx.font='13px "Alegreya Sans",sans-serif';ctx.fillText('top (ceiling)',X(0),h-8);ctx.textAlign='right';ctx.fillText('tip, 1.6 m',X(L),h-8);ctx.textAlign='left';
+  {const n=12,P=[],RR=[];for(let j=0;j<=n;j++){const z=L*j/n;P.push([X(z),yA]);RR.push(rad(z));}PK.tube(P,RR,{seed:21,cap:false});}   // the arm: an outlined tube, knots at the joints, stippled below
+  PK.hatch(X(0)-m,yA-rad(0)-14,m-2,2*rad(0)+28,{gap:4,a:0.5});PK.seg(X(0)-2,yA-rad(0)-14,X(0)-2,yA+rad(0)+14,{w:2,seed:3,ends:false});   // the ceiling
+  PK.label('top (ceiling)',X(0),h-8,{a:0.7});PK.label('tip, 1.6 m',X(L),h-8,{a:0.7,align:'right'});
   // object
-  const ro=0.08*sc*0.9;ctx.beginPath();ctx.arc(X(zt),yA-rad(zt)-ro+0.015*sc,ro,0,7);ctx.strokeStyle=em;ctx.lineWidth=2;ctx.stroke();
+  const ro=0.08*sc*0.9;PK.ball(X(zt),yA-rad(zt)-ro+0.015*sc,ro,{seed:9,wash:Pyro.tint('ember',0.3)});
   // skin arrows
   const top=yA-rad(0)-4,amp=h*0.26;
-  sp.zc.forEach((z,k)=>{const x=X(z),y0=yA-rad(z),p=pr[k];if(p>0){ctx.fillStyle=em;ctx.globalAlpha=Math.min(1,p/60);ctx.beginPath();ctx.arc(x,y0,2.5,0,7);ctx.fill();ctx.globalAlpha=1;}
-    const v=fx[k];ctx.strokeStyle=em;ctx.lineWidth=Math.max(1,Math.min(3,(w-2*m)/sp.zc.length*0.5));ctx.beginPath();ctx.moveTo(x,y0-2);ctx.lineTo(x,y0-2-v*amp);ctx.stroke();});
+  sp.zc.forEach((z,k)=>{const x=X(z),y0=yA-rad(z),p=pr[k];if(p>0){PK.smudge(x,y0,5,5,{tint:'ember',a:0.5*Math.min(1,p/60)});PK.knot(x,y0,1.8,Math.min(1,p/60));}
+    const v=fx[k];if(Math.abs(v*amp)>1)PK.line([[x,y0-2],[x,y0-2-v*amp]],{w:Math.max(1,Math.min(3,(w-2*m)/sp.zc.length*0.5)),col:Pyro.tint('ember',0.85),seed:k,ends:false});});
   // segments
   const yS=h*0.62,bh=h*0.25,sl=L/N;let err=0,phantom=0,pk=0,pkv=-9;
-  ctx.setLineDash([4,4]);ctx.strokeStyle=dim;ctx.lineWidth=1.3;ctx.beginPath();for(let x=0;x<=200;x++){const z=L*x/200,g=Math.exp(-0.5*((z-zt)/D.W)**2);const y=yS+bh-g*bh*0.9;x?ctx.lineTo(X(z),y):ctx.moveTo(X(z),y);}ctx.stroke();ctx.setLineDash([]);
+  {const Q=[];for(let x=0;x<=100;x++){const z=L*x/100,g=Math.exp(-0.5*((z-zt)/D.W)**2);Q.push([X(z),yS+bh-g*bh*0.9]);}ctx.setLineDash([4,4]);PK.line(Q,{w:1.3,a:0.5,seed:5,ends:false});ctx.setLineDash([]);}
   for(let k=0;k<N;k++){const zc=(k+0.5)*sl,v=interp(zc,sp.zc,fx),g=Math.exp(-0.5*((zc-zt)/D.W)**2);if(v>pkv){pkv=v;pk=zc;}if(g<0.05)phantom=Math.max(phantom,Math.abs(v));
-    ctx.strokeStyle=line;ctx.lineWidth=1;ctx.strokeRect(X(k*sl)+1,yS,X(sl)-X(0)-2,bh);ctx.fillStyle=ink;const hh=Math.max(-bh*0.2,Math.min(bh,v*bh*0.9));ctx.fillRect(X(zc)-Math.max(2,(X(sl)-X(0))*0.18),yS+bh-hh,Math.max(4,(X(sl)-X(0))*0.36),hh);}
-  ctx.fillStyle=dim;ctx.fillText(sp.zc.length+' skin cells',X(0),top-amp*0.85);ctx.fillText(N+' muscle segments: each reads the skin at its centre',X(0),yS-6);
+    const x0=X(k*sl)+1,ww=X(sl)-X(0)-2;PK.line([[x0,yS],[x0+ww,yS],[x0+ww,yS+bh],[x0,yS+bh]],{close:true,w:0.9,a:0.3,seed:k+30});const hh=Math.max(-bh*0.2,Math.min(bh,v*bh*0.9)),bw=Math.max(4,(X(sl)-X(0))*0.36),bx0=X(zc)-bw/2;if(Math.abs(hh)>0.5){ctx.fillStyle=Pyro.ink(0.78);ctx.fillRect(bx0,Math.min(yS+bh,yS+bh-hh),bw,Math.abs(hh));PK.line([[bx0,yS+bh],[bx0,yS+bh-hh],[bx0+bw,yS+bh-hh],[bx0+bw,yS+bh]],{w:1,a:0.95,seed:k+60,ends:false});}}
+  PK.label(sp.zc.length+' skin cells',X(0),top-amp*0.85,{a:0.7});PK.label(N+' muscle segments: each reads the skin at its centre',X(0),yS-6,{a:0.7});
   document.getElementById('r1').textContent='Strongest segment: '+Math.round(Math.abs(pk-zt)*100)+' cm from the touch';
   document.getElementById('r2').textContent='Largest false arrow on segments far from the touch: '+phantom.toFixed(2)+' (the peak is about 0.9).';
 }

@@ -13,6 +13,8 @@ Site version, with an animated diagram: `docs/schools/`. Datasheets of finished 
 - **Computers:** Roland and FP-WORKSTN-007 are both free for runs (owner, 22:32).
 - **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
   machine) or a new one, checked against Python. Keep the site and journal up to date as you go.
+- **Toys are drawn in the owner's style** (owner, 2026-12-09): pale wood, burnt sepia lines, outlined tubes with knotted joints,
+  stippling. Use the shared kit `docs/style/pyro.js` (`Pyro.kit(ctx)`; see `docs/style/STYLE.md`), never a new palette.
 
 ## The idea in one paragraph
 
@@ -149,7 +151,20 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   those seeds leaves 5 of the 6 that pass the screen exact (LOG 12-08 05:45).
 - **Lesson:** a cheap check early in training is a fair recipe, if you report how many starts it threw away.
 
-### 10. Older schools (before the shelf)
+### 10. Arrow adder: one tiny generic school, five copies make a fruit fly
+- **School** (`fly/sumcell.py`): cell [F(a), P, F(b)], target a + b one tick late, whole 2-D arrows; every second batch the second join is a
+  half-turn seam, so the same part also does a − b. Averaged links, density ½×–3× per batch from step 300, 3,000 steps, 2 min per seed.
+  RMSE .025–.045 at 1×, ≤ .066 at 3×; 2 of 3 seeds under the .06 bar (log 2026-12-09 00:03).
+- **Compounding:** nothing about flight is in the part. The flight controller is a chain of differences (want − have), so the fly's
+  brain is 5 copies with seams: lean = adder(eye, seam(flow)), level = adder(lean, seam(tilt)), steady = adder(level, seam(halteres)), climb,
+  turn. With the shelf's bearing eye it eats 18.7–21.2 fruit per 20 s against the hand controller's 23.7, 3/3 seeds, 0 crashes at 1×–3×.
+- **Before any learning, the checks found two world bugs:** the hand controller's gains chattered at a 1 ms delay (the wings have huge
+  authority over a 1 mg body), and a ring of single facets missed fruit above it. Fly the board with exact sums and a perfect eye first:
+  it splits the loss into part precision (small: 92–104% of exact adders) and the eye (14–17%).
+- **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
+  that, not the controller.
+
+### 11. Older schools (before the shelf)
 - 10 of 11 creature skills learned in 3/3 seeds, each in its own world (isolate, grade easy to hard, transplant frozen); 27/27 memory lobes;
   a steering brain schooled on a **dot** that only imitates a legged body drove real legs in 9/9 pairs (`docs/method/#school`).
 - The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
@@ -178,5 +193,5 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Predictions logged before running; ≥ 3 seeds; early screen written down
 - [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
-- [ ] Journal line and page update on the site; the part in a toy
+- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
