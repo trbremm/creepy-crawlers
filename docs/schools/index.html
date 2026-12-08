@@ -75,6 +75,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li><b>Each school is cheap.</b> A part has a few hundred numbers and trains in minutes on one CPU thread.</li>
 <li><b>Failure is local.</b> With every library part except the legs the bug ate 15.6 food a minute, above the hand-made bug (13.8). With the library legs too, 7.1. Swapping one part at a time pointed at the leg school in one afternoon (8 seed mixes × 10 worlds).</li>
 <li><b>Each pass makes the next school smaller.</b> The medulla did not have to learn what change is; the lamina below it already gives it. The tentacle's bend cell did not have to learn to feel; the skin gives it a clean field.</li>
+<li><b>One generic school can carry a creature.</b> The <a href="../fly/">fruit fly</a> flies on five copies of one arrow adder (a + b, or a − b through a seam), a two-minute school with nothing about flight in it, plus the shelf's bearing eye: 18.7–21.2 fruit per 20 s against 23.7 for the hand controller, 3 of 3 seeds, no crashes at 1×–3× density.</li>
 </ul>
 </section>
 
@@ -185,11 +186,13 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </footer>
 </div>
 
+<script src="../style/pyro.js"></script>
 <script>
 (function(){
-const PAL={bg:['#f3efe6','#16130f'],panel:['#fbf8f1','#211c16'],ink:['#2b1d12','#efe4d2'],mute:['#6b5a49','#b3a28c'],line:['#ddd2bf','#3a3128'],acc:['#7a3b1e','#d9925f'],bad:['#a3361f','#e8795f'],ok:['#3b6ea5','#7fa8d6']};
+const PAL={bg:['#efdcb2','#16130f'],panel:['#f4e4c4','#211c16'],ink:['#3a2210','#efe4d2'],mute:['#6b4c33','#b3a28c'],line:['rgba(58,34,16,.3)','#3a3128'],acc:['#7a3b1e','#d9925f'],bad:['#a3361f','#e8795f'],ok:['#3b6ea5','#7fa8d6']};
 const dark=matchMedia('(prefers-color-scheme: dark)');
-const C=n=>PAL[n][dark.matches?1:0];
+const C=n=>PAL[n][0];   // the canvas is the wood board in burnt ink (owner's pyrography style, docs/style/pyro.js), in light and dark mode
+const PK=Pyro.kit(document.getElementById('cv').getContext('2d'));
 
 // kind: hand | school | op | creature ; lvl 0..4 ; x 0..1
 const N=[
@@ -285,7 +288,7 @@ function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x
 function drawTree(g){
   const acc=C('acc'),ink=C('ink'),mute=C('mute'),line=C('line'),panel=C('panel'),bad=C('bad');
   // level labels
-  ctx.font='11px system-ui,sans-serif';ctx.fillStyle=mute;ctx.textAlign='left';
+  ctx.font='11px Alegreya,Georgia,serif';ctx.fillStyle=mute;ctx.textAlign='left';
   // edges
   N.forEach(n=>{(n.deps||[]).forEach((d,k)=>{
     const m=byId[d]; if(!built.has(n.id)||!built.has(m.id))return;
@@ -310,20 +313,20 @@ function drawTree(g){
     ctx.setLineDash(n.kind==='op'?[4,3]:n.kind==='hand'?[3,3]:[]);
     ctx.strokeStyle=n.kind==='hand'?mute:acc;
     ctx.fillStyle=n.kind==='creature'?acc:panel;
-    ctx.beginPath();ctx.arc(x,y,r*(0.6+0.4*age),0,7);ctx.fill();ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(x,y,r*(0.6+0.4*age),0,7);ctx.fill();ctx.stroke();ctx.setLineDash([]);if(n.kind!=='creature')PK.stipple(x,y,r*(0.6+0.4*age)*0.92,{seed:x|0,n:Math.round(10+r*2),a:0.5});
     // inner ring of points for trained parts
     if(n.kind==='school'){ctx.fillStyle=acc;for(let k=0;k<8;k++){const a=k/8*6.283+tt*0.3;ctx.beginPath();ctx.arc(x+Math.cos(a)*r*0.55,y+Math.sin(a)*r*0.55,1.3,0,7);ctx.fill();}}
     if(n.kind==='op'){ctx.strokeStyle=acc;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,r*0.45,tt,tt+4.5);ctx.stroke();}
     if(n.warn){ctx.fillStyle=bad;ctx.beginPath();ctx.arc(x+r*0.8,y-r*0.8,4,0,7);ctx.fill();}
     // label
-    ctx.fillStyle=ink;ctx.font=(on?'600 ':'')+Math.max(10,Math.min(12.5,W/60))+'px system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillStyle=ink;ctx.font=(on?'600 ':'')+Math.max(10,Math.min(12.5,W/60))+'px Alegreya,Georgia,serif';ctx.textAlign='center';
     const ly=y+r+12; const words=n.name.split(' ');
     ctx.lineWidth=3;ctx.strokeStyle=panel;ctx.lineJoin='round';const lab=(s2,yy)=>{ctx.strokeText(s2,x,yy);ctx.fillText(s2,x,yy);};
     if(W<620&&words.length>1){lab(words[0],ly);lab(words.slice(1).join(' '),ly+12);}else lab(n.name,ly);
     ctx.globalAlpha=1;
   });
   // legend for levels
-  ctx.fillStyle=mute;ctx.font='10.5px system-ui,sans-serif';ctx.textAlign='left';
+  ctx.fillStyle=mute;ctx.font='10.5px Alegreya,Georgia,serif';ctx.textAlign='left';
   ctx.globalAlpha=.8;ctx.fillText('shelf grows upward: each school stands on frozen parts below it',8,12);ctx.globalAlpha=1;
 }
 function bez(x0,y0,x1,y1,x2,y2,x3,y3,u){const v=1-u;return [v*v*v*x0+3*v*v*u*x1+3*v*u*u*x2+u*u*u*x3, v*v*v*y0+3*v*v*u*y1+3*v*u*u*y2+u*u*u*y3];}
@@ -340,7 +343,7 @@ function drawSchool(g){
   const T=9, ph=(tt%T)/T; // phase within one school run
   const curr=(n.id==='medulla'||mode==='curriculum');
   const failing=(mode==='fail'||n.warn);
-  ctx.fillStyle=ink;ctx.font='600 13px system-ui,sans-serif';ctx.textAlign='left';
+  ctx.fillStyle=ink;ctx.font='600 13px Alegreya,Georgia,serif';ctx.textAlign='left';
   const title=n.kind==='op'?'Operation: '+n.name+' (no school)':n.kind==='hand'?n.name+' (hand-written)':n.kind==='creature'?'Creature: '+n.name+' (a spec of shelf parts)':'School: '+n.name;
   ctx.fillText(title,12,y0+17);
   // ring of points
@@ -369,11 +372,11 @@ function drawSchool(g){
     const an=Math.atan2(ay,ax);ctx.beginPath();ctx.moveTo(cx+ax,cy+ay);ctx.lineTo(cx+ax-7*Math.cos(an-.4),cy+ay-7*Math.sin(an-.4));ctx.lineTo(cx+ax-7*Math.cos(an+.4),cy+ay-7*Math.sin(an+.4));ctx.closePath();ctx.fillStyle=ink;ctx.fill();}
   if(frozen&&n.kind==='school'){ // lock
     ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx+R+4,cy-R+2,5,3.14,0);ctx.stroke();ctx.fillStyle=ink;ctx.fillRect(cx+R-3,cy-R+2,14,10);}
-  ctx.fillStyle=mute;ctx.font='11.5px system-ui,sans-serif';ctx.textAlign='center';
+  ctx.fillStyle=mute;ctx.font='11.5px Alegreya,Georgia,serif';ctx.textAlign='center';
   if(n.kind==='school')ctx.fillText((stage==='frozen'?'frozen at 1×':'density '+(m===0.5?'½':m===0.75?'¾':m)+'×, links ÷ density'),cx,y0+h-4);
   // right: loss curve / text
   const lx=cx+R+30, lw=W-lx-14, sy=y0+30, ly=y0+30+54, lh=Math.max(30,h-54-48);
-  ctx.textAlign='left';ctx.font='12px system-ui,sans-serif';
+  ctx.textAlign='left';ctx.font='12px Alegreya,Georgia,serif';
   if(n.kind==='school'){
     ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx,ly+lh);ctx.lineTo(lx+lw,ly+lh);ctx.stroke();
     ctx.fillStyle=mute;ctx.fillText('loss',lx+4,ly+10);
@@ -400,7 +403,7 @@ function drawSchool(g){
 function frame(now){
   const dt=Math.min(0.05,(now-t0)/1000);t0=now;
   if(playing){tt+=dt; if(growing){growT+=dt;ORDER.forEach((id,i)=>{if(growT>=i*STEP)built.add(id);}); if(growT>ORDER.length*STEP+0.6)growing=false;}}
-  ctx.clearRect(0,0,W,H);
+  ctx.clearRect(0,0,W,H);PK.ground(W,H,11);
   const g=geo();drawTree(g);drawSchool(g);
   requestAnimationFrame(frame);
 }

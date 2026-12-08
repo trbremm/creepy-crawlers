@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fruit fly from one small part</title>
+<meta name="description" content="A flying fruit fly whose brain is five copies of one trained part, the arrow adder, joined at the field port, with compound eyes and halteres. It runs live in the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:8px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:160px}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:30px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#board{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>A fruit fly from one small part</h1>
+  <p class="lede">A 1 mg fly with two wings, two compound-eye rings, halteres and ocelli, chasing fruit round a half-metre room. Its whole brain is <b>five copies of one trained part</b>, the arrow adder, joined at the field port. Where the fly needs a difference, the join has a half-turn seam. Everything below runs live in your browser from the trained numbers: one brain tick per millisecond.</p>
+  <div class="stage">
+    <div class="fig"><canvas id="cv" aria-label="Isometric room with the flying fly, its path, its shadow and the fruit. Click the floor to drop a fruit."></canvas></div>
+    <div class="side">
+      <div class="row"><span>Adders</span><button data-a="part" class="on">trained</button><button data-a="exact">exact (a + b)</button></div>
+      <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
+      <div class="row"><span>Point density</span><button data-m="1" class="on">1×</button><button data-m="2">2×</button></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.2">⅕ slow</button></div>
+      <div class="row"><button id="puff">Knock it (spin)</button><label for="hz">Fruit height</label><input type="range" id="hz" min="8" max="40" value="20"><span id="hzv"></span></div>
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <canvas id="board" width="520" height="330" aria-label="The board: eye rings and the five adders with their live arrows"></canvas>
+      <p class="note">Click the floor of the room to drop a fruit there (at the height on the slider). The board shows each adder's two inputs (thin) and its output (thick); a red bar marks a half-turn seam, the join that turns an arrow round so the adder subtracts.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>How the brain is wired</h2>
+  <p>Flight is a chain of differences. Lean toward the fruit, minus how fast you already go: that is the tilt you want. The tilt you want, minus the tilt you have: that is the tilt error. The tilt error, minus how fast you are already turning: that is the torque to make. Written in the fly's own frame, each term is an arrow in the horizontal plane, and an arrow is exactly what the field port carries. So one generic part does every step:</p>
+  <ul>
+    <li><b>lean</b> = adder(eye arrow, seam(flow)) : the wanted tilt</li>
+    <li><b>level</b> = adder(lean, seam(tilt from the ocelli))</li>
+    <li><b>steady</b> = adder(level, seam(halteres)) → wing hinge (pitch: where the stroke sits; roll: left/right stroke amplitude)</li>
+    <li><b>climb</b> = adder(up/down of the second eye ring, seam(climb rate)) → stroke amplitude</li>
+    <li><b>turn</b> = adder(left/right of the eye, seam(yaw rate)) → yaw</li>
+  </ul>
+  <p>The halteres join last, one tick from the wings, and the eyes first, three ticks away: the same order as in a real fly, where the halteres drive the steering muscles almost directly. The eye is the shelf's mirror-paired bearing eye from the vision schools, run on two rings of 12 columns: one round the head, one in the up-down plane.</p>
+  <h2>The schools</h2>
+  <p><b>School 1, the arrow adder</b> (<code>fly/sumcell.py</code>): a cell of three slices, inputs in the two end slices, output the arrow of the middle slice, a + b one tick late. Links averaged over neighbours and the point density changed every batch (½× to 3×), as every new part must be. Nothing about flight is in it. 3 seeds, 3,000 steps, 2 minutes each.</p>
+  <div class="scroll"><table>
+    <tr><th>Seed</th><th>½×</th><th>1×</th><th>2×</th><th>3×</th><th>Ready (≤ 0.06 at 1×–3×)</th></tr>
+    <tr><td>1</td><td class="n">0.16</td><td class="n">0.03</td><td class="n">0.05–0.06</td><td class="n">0.05</td><td>yes</td></tr>
+    <tr><td>2</td><td class="n">0.09–0.16</td><td class="n">0.03</td><td class="n">0.04–0.05</td><td class="n">0.04–0.05</td><td>yes</td></tr>
+    <tr><td>3</td><td class="n">0.16–0.19</td><td class="n">0.04</td><td class="n">0.06</td><td class="n">0.06–0.07</td><td>just misses at 3×</td></tr>
+  </table></div>
+  <p class="note">Error = length of the arrow error, sums and differences (through the seam), 128 × 300-tick tests, 2 jitter draws. Arrows up to 0.5 long.</p>
+  <h2>Does it fly?</h2>
+  <p>Fruit eaten in 20 s, 10 worlds each (the same starts and fruit for every brain). "Density" packs every part, adders and eye rings, with ½× to 3× as many points.</p>
+  <div class="scroll"><table>
+    <tr><th>Brain</th><th>1×</th><th>2×</th><th>3×</th><th>½×</th></tr>
+    <tr><td>Hand controller, perfect senses</td><td class="n">23.7</td><td></td><td></td><td></td></tr>
+    <tr><td>The board with exact adders and a perfect eye</td><td class="n">25.1</td><td></td><td></td><td></td></tr>
+    <tr><td>Exact adders, trained eye (3 seeds)</td><td class="n">19.6–20.4</td><td></td><td></td><td></td></tr>
+    <tr><td><b>Trained adders and trained eye</b>, seeds 1 / 2 / 3</td><td class="n"><b>18.7 / 21.2 / 21.2</b></td><td class="n">18.8 / 18.3 / 18.4</td><td class="n">19.1 / 19.6 / 17.3</td><td class="n">12.2 / 6.0 / 8.8</td></tr>
+  </table></div>
+  <p>No crashes at 1×–3× (90 worlds). At ½×, which no part is trained to hold, the fly eats half or less and crashes in 2 of 3 seeds (5 and 20 crashes). The trained adders cost little: 92–104% of exact adders with the same eye. The eye costs more: its arrow comes out about 0.8 long instead of 1, so the fly cruises a fifth slower.</p>
+  <h2>Halteres, and a windy room</h2>
+  <p><b>Take the halteres off</b> (the fast rate path into the last adder) and the fly tumbles: 121–150 crashes in 5 worlds with trained parts (3 seeds), 68 even with exact adders. Real flies cannot fly without them either.</p>
+  <p><b>Gusts</b> of 0.3 × body weight, a new one every 0.3 s on average, are hard for every brain: the hand controller eats 5.4 and crashes 8 times in 5 worlds; the trained fly eats 6.4 / 12.0 / 10.2 with 11 / 1 / 6 crashes. Use the Knock button to spin the fly and watch the halteres catch it.</p>
+  <h2>What is hand-written</h2>
+  <div class="honest">The senses (what each eye column sees, the tilt, the haltere rates, the optic flow) and the wing hinge (arrow → stroke settings) are written by hand, as the bug's eyes and joints are. So are the eight wiring gains between parts. They were taken from the hand controller, with one change the fly forced: the wings have enormous authority over a 1 mg body, so the old hand controller's gains made the attitude chatter at any 1 ms delay. The hinge gains are about 30 times smaller now. The flight physics averages over each wingbeat; the wings on screen are drawn from the current stroke settings, not simulated.</div>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="fly_parts.js"></script>
+<script>
+'use strict';
+const P = window.FLY_PARTS, C = P.consts, W = P.W;
+const NOM = C.NOM, ROOM = C.ROOM, DT = C.DT, AL = C.ALPHA;
+// ---------------------------------------------------------------- physics (walk/flight.py)
+const deg = Math.PI / 180, CLa = 0.225 + 1.58 * Math.sin((2.13 * C.AOA / deg - 7.2) * deg);
+const lift = phi => 0.5 * C.RHO * C.S * CLa * Math.pow(C.R2 * C.R * Math.PI * C.F * phi, 2) / 2;
+const CROT = C.I.map(v => v / 0.05);
+const mv = (R, v) => [R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2], R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2], R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]];
+const mtv = (R, v) => [R[0][0]*v[0]+R[1][0]*v[1]+R[2][0]*v[2], R[0][1]*v[0]+R[1][1]*v[1]+R[2][1]*v[2], R[0][2]*v[0]+R[1][2]*v[1]+R[2][2]*v[2]];
+function rot(a) {
+  const th = Math.hypot(a[0], a[1], a[2]); if (th < 1e-12) return [[1,0,0],[0,1,0],[0,0,1]];
+  const k = a.map(x => x / th), s = Math.sin(th), c = 1 - Math.cos(th);
+  const K = [[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]], R = [[1,0,0],[0,1,0],[0,0,1]];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let kk = 0; for (let l = 0; l < 3; l++) kk += K[i][l] * K[l][j]; R[i][j] += s * K[i][j] + c * kk; }
+  return R;
+}
+const mm = (A, B) => A.map((r, i) => [0,1,2].map(j => A[i][0]*B[0][j] + A[i][1]*B[1][j] + A[i][2]*B[2][j]));
+function ortho(R) {  // Gram-Schmidt on the columns
+  let x = [R[0][0],R[1][0],R[2][0]], y = [R[0][1],R[1][1],R[2][1]];
+  const n = v => { const l = Math.hypot(...v); return v.map(a => a / l); }; x = n(x);
+  const d = x[0]*y[0]+x[1]*y[1]+x[2]*y[2]; y = n(y.map((a, i) => a - d * x[i]));
+  const z = [x[1]*y[2]-x[2]*y[1], x[2]*y[0]-x[0]*y[2], x[0]*y[1]-x[1]*y[0]];
+  return [[x[0],y[0],z[0]],[x[1],y[1],z[1]],[x[2],y[2],z[2]]];
+}
+class Fly {
+  constructor(p, yaw) { this.p = p.slice(); this.v = [0,0,0]; this.R = rot([0,0,yaw]); this.w = [0,0,0]; this.t = 0; this.k = 0;
+    this.u = {phiL: C.PHI_HOVER, phiR: C.PHI_HOVER, phi0: 0, yaw: 0}; }
+  step(u) {
+    this.u = u; const LL = lift(u.phiL), LR = lift(u.phiR), M = C.M;
+    const tau = [(LR - LL) * 0.6 * C.R, -(LL + LR) * C.R2 * C.R * Math.sin(u.phi0), 0.1 * u.yaw * (LL + LR) * C.R];
+    const Fb = mv(this.R, [0, 0, LL + LR]);
+    for (let i = 0; i < 3; i++) { const F = Fb[i] - (i === 2 ? M * C.G : 0) - C.BTR * this.v[i]; this.v[i] += F / M * DT; this.p[i] += this.v[i] * DT; }
+    const w = this.w, Iw = [C.I[0]*w[0], C.I[1]*w[1], C.I[2]*w[2]], cr = [w[1]*Iw[2]-w[2]*Iw[1], w[2]*Iw[0]-w[0]*Iw[2], w[0]*Iw[1]-w[1]*Iw[0]];
+    for (let i = 0; i < 3; i++) w[i] += (tau[i] - CROT[i] * w[i] - cr[i]) / C.I[i] * DT;
+    this.R = mm(this.R, rot(w.map(x => x * DT)));
+    if (this.k % 200 === 0) this.R = ortho(this.R);
+    this.t += DT; this.k++;
+    if (this.p[2] < 0) { this.p[2] = 0; this.v = [0,0,0]; }
+  }
+}
+// ---------------------------------------------------------------- senses (fly/fly.py)
+function heading(R) { const yaw = Math.atan2(R[1][0], R[0][0]), c = Math.cos(yaw), s = Math.sin(yaw); return [[[c,s,0],[-s,c,0],[0,0,1]], yaw]; }
+function ommatidia(fly, fruit, plane) {
+  const d = [0,1,2].map(i => fruit[i] - fly.p[i]), dist = Math.hypot(...d) + 1e-9, u = mtv(fly.R, d.map(x => x / dist));
+  const [a, c, off] = plane === 'h' ? [u[0], u[1], u[2]] : [u[0], u[2], u[1]];
+  const az = Math.atan2(c, a), out = Math.asin(Math.max(-1, Math.min(1, off))), acc = 0.5 * 2 * Math.PI / NOM, size = Math.atan(C.FR / dist);
+  const vis = Math.abs(out) < 75 * deg ? 1 : 0, b = new Float64Array(NOM);
+  for (let i = 0; i < NOM; i++) { let dd = 2 * Math.PI * i / NOM - az; dd = ((dd + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    b[i] = 0.05 + 0.6 * vis * Math.exp(-dd * dd / (2 * (acc * acc + size * size))); }
+  return b;
+}
+function senses(fly, fruit) {
+  const [H] = heading(fly.R), up = mv(H, [fly.R[0][2], fly.R[1][2], fly.R[2][2]]), v = mv(H, fly.v), w = fly.w;
+  return {tilt: [up[0], up[1]], halt: [w[1], -w[0]], r: w[2], flow: [v[0], v[1]], vz: v[2], bh: ommatidia(fly, fruit, 'h'), bv: ommatidia(fly, fruit, 'v')};
+}
+// ---------------------------------------------------------------- parts
+class Sparse { constructor(n, W) { this.n = n; this.i = Int32Array.from(W.i); this.j = Int32Array.from(W.j); this.w = Float64Array.from(W.w); }
+  mul(h, out) { out.fill(0); const I = this.i, J = this.j, w = this.w; for (let k = 0; k < w.length; k++) out[I[k]] += w[k] * h[J[k]]; return out; } }
+class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
+  constructor(e) { this.e = e; this.W = new Sparse(e.n, e.W); this.h = [new Float64Array(e.n), new Float64Array(e.n)]; this.tmp = new Float64Array(e.n);
+    this.mi = [...Array(NOM).keys()].map(i => (NOM - i) % NOM); this.o = new Float64Array(NOM); }
+  step(b) {
+    const e = this.e, o2 = [new Float64Array(NOM), new Float64Array(NOM)];
+    for (let r = 0; r < 2; r++) {
+      const x = r === 0 ? b : this.mi.map(i => b[i]), h = this.h[r]; this.W.mul(h, this.tmp);
+      for (let k = 0; k < e.n; k++) { const dr = x[e.col[k]] * e.gin[k] + e.bias[k]; h[k] = (1 - AL) * h[k] + AL * Math.tanh(e.A[k] * h[k] + this.tmp[k] + dr); }
+      for (let k = 0; k < NOM; k++) o2[r][k] = e.c;
+      for (let k = 0; k < e.n; k++) o2[r][e.col[k]] += h[k] * e.ro[k];
+    }
+    let ax = 0, ay = 0;
+    for (let i = 0; i < NOM; i++) { this.o[i] = 0.5 * (o2[0][i] + o2[1][this.mi[i]]); const ph = 2 * Math.PI * i / NOM; ax += this.o[i] * Math.cos(ph); ay += this.o[i] * Math.sin(ph); }
+    return [ax * 2 / NOM, ay * 2 / NOM];
+  }
+}
+class Adder {  // library/density.DenseStrip [field a, sum part, field b], averaged links
+  constructor(a) { this.a = a; this.W = new Sparse(a.n, a.W); this.h = new Float64Array(a.n); this.tmp = new Float64Array(a.n); this.out = [0, 0]; this.inp = [[0,0],[0,0]]; }
+  step(x, y) {
+    const a = this.a, h = this.h; this.W.mul(h, this.tmp); this.inp = [x.slice(), y.slice()];
+    for (let k = 0; k < a.n; k++) {
+      if (a.isf[k]) h[k] = x[0] * a.fa[k][0] + x[1] * a.fa[k][1] + y[0] * a.fb[k][0] + y[1] * a.fb[k][1];
+      else h[k] = (1 - AL) * h[k] + AL * Math.tanh(a.A[k] * h[k] + this.tmp[k] + a.base[k]);
+    }
+    let ox = 0, oy = 0; for (let k = 0; k < a.n; k++) if (a.sl[k] === 1) { ox += h[k] * a.rd[k][0]; oy += h[k] * a.rd[k][1]; }
+    this.out = [ox, oy]; return this.out;
+  }
+}
+class Exact { constructor() { this.out = [0, 0]; this.inp = [[0,0],[0,0]]; } step(x, y) { this.inp = [x.slice(), y.slice()]; this.out = [x[0] + y[0], x[1] + y[1]]; return this.out; } }
+// ---------------------------------------------------------------- brain (fly/fly.py Brain)
+const NAMES = ['lean', 'level', 'steady', 'climb', 'turn'];
+class Brain {
+  constructor(seed, adder, m) { const S = P.seeds[seed]; this.eH = new Eye(S.eye); this.eV = new Eye(S.eye);
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : new Adder(S.adder[m])); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+  call(fly, fruit) {
+    const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
+    const ins = [[sc(this.eh, W.GE), sc(s.flow, -W.GF)], [o[0], sc(s.tilt, -1)], [o[1], sc(s.halt, -W.GH)], [[W.GZ * this.ev[1], 0], [-W.GV * s.vz, 0]], [[W.GY * this.eh[1], 0], [-W.GR * s.r, 0]]];
+    this.o = this.A.map((a, i) => a.step(ins[i][0], ins[i][1]).slice());
+    this.eh = this.eH.step(s.bh); this.ev = this.eV.step(s.bv);
+    const O = this.o, cz = Math.max(fly.R[2][2], 0.3), cl = (x, a, b) => Math.max(a, Math.min(b, x));
+    const phi = C.PHI_HOVER * Math.sqrt(Math.max(1 + W.KZ * O[3][0], 0) / cz), dr = -W.KR * O[2][1];
+    return {phiL: cl(phi * (1 - dr), 0, 3), phiR: cl(phi * (1 + dr), 0, 3), phi0: cl(-W.KP * O[2][0], -0.6, 0.6), yaw: cl(W.KY * O[4][0], -1, 1)};
+  }
+}
+// ---------------------------------------------------------------- world
+let rngS = 12345; const rnd = () => (rngS = (rngS * 16807) % 2147483647) / 2147483647;
+const newFruit = () => [0.08 + rnd() * (ROOM - 0.16), 0.08 + rnd() * (ROOM - 0.16), 0.08 + rnd() * 0.32];
+const opt = {adder: 'part', seed: '1', m: '1', speed: 1};
+let fly, brain, fruit, eaten, crashes, pause, u, trail, t0wall;
+function reset() {
+  fly = new Fly([0.25, 0.25, 0.15], rnd() * 6.28); brain = new Brain(opt.seed, opt.adder, opt.m); fruit = newFruit(); eaten = 0; crashes = 0; pause = 0; u = null; trail = [];
+}
+function tick() {
+  if (fly.k % C.SUB === 0) u = pause > 0 ? {phiL: C.PHI_HOVER, phiR: C.PHI_HOVER, phi0: 0, yaw: 0} : brain.call(fly, fruit);
+  fly.step(u); pause--;
+  if (Math.hypot(fly.p[0] - fruit[0], fly.p[1] - fruit[1], fly.p[2] - fruit[2]) < C.EAT) { eaten++; fruit = newFruit(); }
+  const tilt = Math.acos(Math.max(-1, Math.min(1, fly.R[2][2])));
+  if (fly.p[2] <= 0 || tilt > 80 * deg || fly.p.some(x => x < -0.02 || x > ROOM + 0.02)) {
+    crashes++; fly.p = fly.p.map(x => Math.max(0.05, Math.min(ROOM - 0.05, x))); fly.p[2] = Math.max(fly.p[2], 0.1); fly.v = [0,0,0]; fly.w = [0,0,0];
+    fly.R = rot([0, 0, heading(fly.R)[1]]); pause = Math.round(0.5 / DT);
+  }
+}
+// ---------------------------------------------------------------- drawing
+const cv = document.getElementById('cv'), cx = cv.getContext('2d'), bd = document.getElementById('board'), bx = bd.getContext('2d');
+let Wd, Hd, sc0, ox, oy;
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe); const colCache = {};
+const css = n => colCache[n] || (probe.style.color = `var(${n})`, colCache[n] = getComputedStyle(probe).color);   // resolves light-dark() for the canvas
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { for (const k in colCache) delete colCache[k]; });
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  Wd = r.width; Hd = r.height; sc0 = Math.min(Wd / (2 * 0.87 * ROOM) * 0.92, Hd / (2.2 * ROOM)); ox = Wd / 2; oy = Hd * 0.97; }
+const c30 = Math.cos(30 * deg), s30 = 0.5;
+const iso = (x, y, z) => [ox + (x - y) * c30 * sc0, oy - ((2 * ROOM - x - y) * s30 + z) * sc0];   // the corner x = y = 0 at the back, its walls behind
+// Drawn in the owner's pyrography style (docs/style/pyro.js): the room as web threads on the wood, the path burnt in,
+// stippled shadows, the fly as a stippled body with smudged wing trails.
+const PY = Pyro.kit(cx), PB = Pyro.kit(bx), INK = Pyro.ink;
+function line3(a, b, col, w, dash) { const p = iso(...a), q = iso(...b); PY.line([p, q], { w, col, ends: false, wob: 0 }); }
+function drawRoom() {
+  PY.ground(Wd, Hd, 3); let k = 0;
+  const T = (a, b, al) => PY.thread(iso(...a), iso(...b), { a: al, sag: 0.8 + Pyro.hn(k++) * 1.6, seed: k });
+  for (let v = 0.1; v <= ROOM + 1e-9; v += 0.1) {
+    T([v, 0, 0], [v, ROOM, 0], 0.2); T([0, v, 0], [ROOM, v, 0], 0.2);                 // floor
+    T([0, v, 0], [0, v, ROOM], 0.14); T([0, 0, v], [0, ROOM, v], 0.14);                // left back wall (x = 0)
+    T([v, 0, 0], [v, 0, ROOM], 0.14); T([0, 0, v], [ROOM, 0, v], 0.14);                // right back wall (y = 0)
+  }
+  const o = iso(0, 0, 0); for (const e of [[0, 0, ROOM], [ROOM, 0, 0], [0, ROOM, 0]]) PY.seg(o[0], o[1], ...iso(...e), { w: 1.8, a: 0.85, seed: e[0] * 7 + e[1] * 3 + e[2] + 1 });
+}
+function shadowDots(p, rx, n, seed) { const q = iso(p[0], p[1], 0); PY.stipple(q[0], q[1], rx, { ry: rx * 0.5, n, seed, a: 0.5, even: true }); }
+function drawScene() {
+  drawRoom();
+  // the path, burnt in (fading), and its stippled shadows on the floor and both walls
+  const n = trail.length;
+  for (let i = 2; i < n; i += 2) { const a = trail[i - 2], b = trail[i], al = i / n;
+    for (const [pa, pb] of [[[a[0], a[1], 0], [b[0], b[1], 0]], [[0, a[1], a[2]], [0, b[1], b[2]]], [[a[0], 0, a[2]], [b[0], 0, b[2]]]]) { const q = iso(...pb); cx.fillStyle = INK(0.3 * al); cx.fillRect(q[0] - 0.6, q[1] - 0.6, 1.3, 1.3); } }
+  PY.trail(trail.map(t => iso(...t)), { w: 2, a: 0.85 });
+  // fruit: a ball with a stem and a stippled shadow; a dotted thread down to the floor
+  shadowDots(fruit, 8, 40, 7); const fq = iso(...fruit), ff = iso(fruit[0], fruit[1], 0);
+  cx.setLineDash([2, 4]); PY.thread(fq, ff, { a: 0.35, sag: 0 }); cx.setLineDash([]);
+  const fr = Math.max(5, C.FR * sc0); PY.ball(fq[0], fq[1], fr, { seed: 21, wash: Pyro.tint('ember', 0.35) }); PY.line([[fq[0], fq[1] - fr], [fq[0] + 2, fq[1] - fr - 5]], { w: 1.3, seed: 4 });
+  // fly: shadow, drop thread, smudged wing trails, stippled body
+  const p = fly.p; shadowDots(p, 7, 30, 9); cx.setLineDash([1, 3]); PY.thread(iso(...p), iso(p[0], p[1], 0), { a: 0.3, sag: 0 }); cx.setLineDash([]);
+  const ax = mv(fly.R, [1, 0, 0]), ay = mv(fly.R, [0, 1, 0]), az = mv(fly.R, [0, 0, 1]), L = 0.024;
+  const P3 = (f, s, z) => iso(p[0] + L * (f * ax[0] + s * ay[0] + z * az[0]), p[1] + L * (f * ax[1] + s * ay[1] + z * az[1]), p[2] + L * (f * ax[2] + s * ay[2] + z * az[2]));
+  const uu = fly.u, ph = fly.t * 2 * Math.PI * 25;   // drawn at 25 Hz, the real beat is 200 Hz
+  for (const side of [1, -1]) {
+    const amp = (side > 0 ? uu.phiL : uu.phiR) / 2, r0 = P3(0, side * 0.15, 0.2);
+    for (let g = 4; g >= 0; g--) {      // old wing positions as soft smudges, the newest as a burnt outline
+      const a = Math.sin(ph - g * 0.35) * amp * 0.5 + uu.phi0, ca = Math.cos(a), sa = Math.sin(a);
+      const tip = P3(-0.2 + 1.1 * sa, side * 1.2 * Math.abs(ca) + side * 0.2, 0.35), m = [(r0[0] + tip[0]) / 2, (r0[1] + tip[1]) / 2], len = Math.hypot(tip[0] - r0[0], tip[1] - r0[1]) / 2, ang = Math.atan2(tip[1] - r0[1], tip[0] - r0[0]);
+      if (g) PY.smudge(m[0], m[1], len + 1, len * 0.45, { rot: ang, a: 0.16 - g * 0.025 });
+      else PY.circle(m[0], m[1], len, { ry: len * 0.4, rot: ang, w: 1, a: 0.75, seed: side > 0 ? 3 : 5 });
+    }
+  }
+  const t0 = P3(-0.7, 0, 0), t1 = P3(0.45, 0, 0); PY.tube([t0, [(t0[0] + t1[0]) / 2, (t0[1] + t1[1]) / 2], t1], [2.8, 3.6, 3.2], { seed: 31 });
+  const hd = P3(0.75, 0, 0.02); PY.ball(hd[0], hd[1], 4.2, { seed: 33, wash: Pyro.tint('rust', 0.45), n: 22 });
+  // halteres: two small knots on stalks behind the wings
+  for (const side of [1, -1]) { const h = P3(-0.15, side * 0.4, 0.1 + 0.15 * Math.sin(ph * 1.0 + 3)), b0 = P3(-0.1, side * 0.15, 0.1); PY.line([b0, h], { w: 0.9, ends: false }); PY.knot(h[0], h[1], 2); }
+  PY.label(`${fly.t.toFixed(1)} s · click the floor to drop a fruit`, 12, 20, { a: 0.75 });
+}
+function arrowPx(c, x, y, v, s, col, w) { const K = c === bx ? PB : PY, ex = x + v[0] * s, ey = y - v[1] * s, l = Math.min(8, Math.hypot(ex - x, ey - y));
+  if (l > 2) K.arrow(x, y, ex, ey, { w, col, head: l, seed: Math.round(x + y) }); else K.knot(x, y, w * 0.8); }
+const cap = v => { const l = Math.hypot(v[0], v[1]); return l > 0.5 ? [v[0] * 0.5 / l, v[1] * 0.5 / l] : v; };   // drawn x 70 px, capped at length 0.5
+function drawBoard() {
+  const c = bx, ink = INK(0.9), dim = INK(0.55), ash = Pyro.tint('ash', 0.9); PB.ground(bd.width, bd.height, 5);
+  c.font = 'italic 13px Alegreya, Georgia, serif'; c.textAlign = 'center';
+  // eye rings: a thread circle with ommatidia as small balls, burnt darker when they see the fruit
+  [['eye round the head', brain.eH.o, brain.eh, 60, 70], ['eye up-down ring', brain.eV.o, brain.ev, 60, 200]].forEach(([nm, o, a, x, y], ri) => {
+    PB.circle(x, y, 34, { w: 0.9, a: 0.35, seed: 40 + ri });
+    const b = nm.startsWith('eye round') ? brain.s && brain.s.bh : brain.s && brain.s.bv;
+    for (let i = 0; i < NOM; i++) { const ph = 2 * Math.PI * i / NOM, bb = b ? Math.min(1, b[i] / 0.65) : 0, ex = x + 34 * Math.cos(ph), ey = y - 34 * Math.sin(ph);
+      if (bb > 0.05) PB.smudge(ex, ey, 7, 7, { tint: 'ember', a: 0.6 * bb }); PB.circle(ex, ey, 3.6, { w: 0.9, a: 0.4 + 0.5 * bb, seed: i }); if (bb > 0.3) PB.knot(ex, ey, 1.6, bb); }
+    arrowPx(c, x, y, a, 30, ink, 2.4); c.fillStyle = dim; c.fillText(nm, x, y + 52);
+  });
+  // adders: burnt boxes, the half-turn seam on input b as a hatched band
+  const boxes = [[200, 70], [300, 70], [400, 70], [250, 200], [400, 200]], A = brain.A;
+  NAMES.forEach((nm, i) => { const [x, y] = boxes[i];
+    PB.hatch(x + 26, y - 40, 6, 80, { gap: 3, a: 0.6, col: Pyro.tint('ember', 0.75) });
+    PB.line([[x - 40, y - 40], [x + 40, y - 40], [x + 40, y + 40], [x - 40, y + 40]], { close: true, w: 1.6, a: 0.85, seed: 60 + i });
+    arrowPx(c, x, y, cap(A[i].inp[0]), 70, dim, 1.2); arrowPx(c, x, y, cap(A[i].inp[1]), 70, ash, 1.2); arrowPx(c, x, y, cap(A[i].out), 70, ink, 2.8);
+    c.fillStyle = ink; c.fillText(nm, x, y + 56); });
+  [[240, 70, 260, 70], [340, 70, 360, 70], [440, 70, 470, 70], [290, 200, 330, 200], [440, 200, 470, 200], [100, 70, 160, 70], [100, 200, 210, 200]].forEach(([a, b, d, e], i) => PB.thread([a, b], [d, e], { a: 0.55, sag: 1.5, seed: i, w: 1 }));
+  c.fillStyle = dim; c.textAlign = 'left'; c.fillText('→ wings', 470, 74); c.fillText('→ lift', 470, 204);
+  c.fillText('thin brown: input a · thin blue: input b (before the seam) · thick: output (each drawn 2.8× in the box)', 20, 320);
+}
+// ---------------------------------------------------------------- loop and controls
+let last = performance.now(), simDebt = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; simDebt += dt * opt.speed;
+  let n = 0; while (simDebt > DT && n < 200) { tick(); simDebt -= DT; n++; } if (n >= 200) simDebt = 0;
+  { const l = trail[trail.length - 1]; if (!l || Math.hypot(l[0] - fly.p[0], l[1] - fly.p[1], l[2] - fly.p[2]) > 0.002) { trail.push(fly.p.slice()); if (trail.length > 400) trail.shift(); } }
+  drawScene(); drawBoard();
+  document.getElementById('r1').textContent = `${eaten} fruit eaten · ${crashes} crashes`;
+  const tilt = Math.acos(Math.max(-1, Math.min(1, fly.R[2][2]))) / deg;
+  document.getElementById('r2').textContent = `height ${(fly.p[2] * 100).toFixed(1)} cm · tilt ${tilt.toFixed(0)}° · stroke L ${(fly.u.phiL / deg).toFixed(0)}° R ${(fly.u.phiR / deg).toFixed(0)}° · ${opt.adder === 'exact' ? 'exact adders' : 'trained adders, seed ' + opt.seed + ', density ' + opt.m + '×'}`;
+  requestAnimationFrame(frame);
+}
+function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {
+  document.querySelectorAll(`button[data-${attr}]`).forEach(x => x.classList.toggle('on', x === b)); opt[key] = conv ? conv(b.dataset[attr]) : b.dataset[attr]; if (key !== 'speed') reset(); }); }
+group('a', 'adder'); group('s', 'seed'); group('m', 'm'); group('v', 'speed', Number);
+const hz = document.getElementById('hz'), hzv = document.getElementById('hzv'); const showH = () => hzv.textContent = hz.value + ' cm'; hz.oninput = showH; showH();
+document.getElementById('puff').onclick = () => { fly.w = [fly.w[0] + (rnd() - 0.5) * 60, fly.w[1] + (rnd() - 0.5) * 60, fly.w[2] + (rnd() - 0.5) * 30]; };
+cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), h = hz.value / 100, sx = ev.clientX - r.left, sy = ev.clientY - r.top;
+  const d = (sx - ox) / (c30 * sc0), s = 2 * ROOM - ((oy - sy) / sc0 - h) / s30; const x = (s + d) / 2, y = (s - d) / 2;    // the click, read on the plane at the fruit's height
+  if (x > 0.03 && x < ROOM - 0.03 && y > 0.03 && y < ROOM - 0.03) fruit = [x, y, h]; });
+addEventListener('resize', size); size(); reset(); requestAnimationFrame(frame);
+</script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>

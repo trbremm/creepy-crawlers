@@ -37,6 +37,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`walk/`**: creatures and toys.
   - Crawlers, snakes and millipedes; the super bug and maze navigation (`superbug.py`, `mazemem.py`, `wireschool.py`); the tentacle (`tentacle*.py`, `tentcontact*.py`, `tentacle_toy/`); the critters demo (`web/`, copied to `docs/critters/`).
   - Plans: `walk/PLAN_flight.md`, `walk/DESIGN_tentacle.md`.
+- **`fly/`**: the flying fruit fly (12-09): the arrow-adder school (`sumcell.py`) and the flight board (`fly.py`: eyes, halteres, ocelli, wing hinge; 5 adders). World from `walk/flight.py`. Toy in `docs/fly/`.
 - **`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`**: cognition schools (rhythm, pitch, same-or-different, permanence, extrapolation, orientation, small-world, folding), each with `PREDICTIONS.md` and `RESULTS.md` where written.
 - **`ca/`**: Game of Life volumes (no longer a target, 2026-12-08).
   - `ca.py`: the shared-rule volume (594 weights) and training for Life, HighLife, Day & Night, Seeds.
@@ -90,6 +91,12 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
   - update the page the result belongs to (its numbers, claims table or schematic), or add a page if it deserves one;
   - a new page gets a button with a small schematic on the landing page (`docs/index.html`) and the Home button (copy it from any sub-page).
 - **Keep the animated or interactive part independent of the scrolling text and controls.** On a page with a canvas, animation or other live view, that view must stay in sight while the reader scrolls: lay it out as a sticky column beside the text on wide screens, and load `docs/style/pin.js` (`<script src="../style/pin.js" data-pin="#yourCanvas"></script>`), which moves it to a floating corner pane once the reader scrolls past it. Full-screen demos (`critters/`, `tentacle/`) do it by keeping the stage fixed and scrolling only the panel below.
+
+## Working agreement: the owner's drawing style (owner, 2026-12-09: "All toys should have my drawing style")
+
+- **Every toy and every drawing on the site is in the owner's pyrography style** (`docs/style/STYLE.md`, from the owner's own burnt-wood board): pale wood ground, burnt sepia lines that wobble a little and darken at their ends, legs and bodies as outlined tubes with knots at the joints, stippled shading (denser away from the light, upper left), short hatching, thin sagging threads for grids and room edges, soft smudges and fading trails for anything fast.
+- **Draw with the shared kit, not new code:** `<script src="../style/pyro.js"></script>`, then `const P = Pyro.kit(ctx)`: `P.ground(w, h)`, `P.line`, `P.seg`, `P.thread`, `P.grid`, `P.ball`, `P.circle`, `P.stipple`, `P.hatch`, `P.tube`, `P.leg`, `P.knot`, `P.smudge`, `P.trail`, `P.arrow`, `P.label`, `P.plate`. Colour only as soft washes (`Pyro.tint('ember' | 'ash' | 'moss' | 'ochre' | 'plum' | 'sea' | 'rust' | 'clay', alpha)`), never bright fills. SVG schematics: class `pyro` on the `<svg>` (wobble filter) or `pyro-plate` on its box (wood and burnt ink in dark mode too; `style/pyro.css`).
+- The board stays pale wood in dark mode (a lit board on a dark page): draw canvases with `Pyro.ink`, not the page's `--ink`.
 
 ## Working agreement: density-averaged links (owner, 2026-12-08: "averaging should be a rule")
 
