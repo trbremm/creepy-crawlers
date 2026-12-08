@@ -84,13 +84,13 @@ def _board(args):
 
 
 def boards():
-    """the fine-tuned cells ('new') on the 300 board touches: drum skins 1-3 at 1.25 / 2.5 / 5 / 8 cm, at once and 0.4 s late; sizes 12,
-    16, 24. The old cells' numbers at once are in tskindrum_boards.json, late on 16 in tskindrum_boards16late.json."""
+    """the fine-tuned cells ('new') on the 300 board touches: drum skins 1-3, at once and 0.4 s late; sizes 16
+    and 24 (16 at 1.25 / 2.5 / 5 cm, 24 at 2.5 cm). The old cells' numbers at once are in tskindrum_boards.json, late on 16 in tskindrum_boards16late.json."""
     from multiprocessing import Pool
     jobs = []
-    for n in (12, 16, 24):
+    for n in (16, 24):
         for b in (1, 2, 3):
-            Ss = (0.0125, 0.025, 0.05, 0.08) if n == 16 else (0.025,)
+            Ss = (0.0125, 0.025, 0.05) if n == 16 else (0.025,)
             cs = [f'drum{g}_S{S}{x}' for S in Ss for x in ('', '_late') for g in (1, 2, 3)]
             for i in range(0, len(cs), 3): jobs.append((n, b, 'new', cs[i:i + 3]))
     res = {}
