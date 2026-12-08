@@ -1,16 +1,11 @@
 # Lab log (Claude in VS Code)
 
-Current day only. Earlier days are in `log/` (one file per day the entries were added; `python log/rotate.py` moves finished days):
+**New entries do not go here any more (owner, 2026-12-08).** Each entry is its own file, `log/<day>/<HHMM>-<slug>.md`:
+start one with `python log/new.py "Title"`. See the lab-notebook rules in `CLAUDE.md`.
 
-- [2026-11-30](log/2026-11-30.md): 1 entry (2026-11-30)
-- [2026-12-01](log/2026-12-01.md): 28 entries (2026-12-01)
-- [2026-12-02](log/2026-12-02.md): 37 entries (2026-12-02)
-- [2026-12-03](log/2026-12-03.md): 26 entries (2026-12-03)
-- [2026-12-04](log/2026-12-04.md): 45 entries (2026-12-01 ×4, 2026-12-02 ×7, 2026-12-03 ×7, 2026-12-04 ×27)
-- [2026-12-05](log/2026-12-05.md): 101 entries (2026-12-04 ×36, 2026-12-05 ×65)
-- [2026-12-06](log/2026-12-06.md): 87 entries (2026-12-06)
-- [2026-12-07](log/2026-12-07.md): 83 entries (2026-12-06 ×9, 2026-12-07 ×74)
-
+- Read the log in order: `python log/show.py` (index of every day) and `python log/show.py <day>` (one day, in time order).
+- Days up to 2026-12-07: `log/<day>.md`, one file per day. From 2026-12-08: the folder `log/<day>/`, one file per entry.
+- Anything below was appended here by a session that started before the change; `python log/rotate.py` moves it into `log/<day>/` once its day is over.
 
 
 ## 2026-12-08 05:12 — Mirror-paired twist tree, arm D with six more seeds: design and predictions (before running)
@@ -78,7 +73,48 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
 
 9 runs.
 
-## 2026-12-08 06:00 — Site landing page now links every page
+## 2026-12-08 06:11 — Documentation checked and organized: new ROADMAP.md, CLAUDE.md map brought up to date, PARTS.md updated
+
+Owner: "check and organize our documentation and future plans".
+
+**Found:**
+- `CLAUDE.md` still described the 11-30 spatial-arithmetic experiment as current. Its folder list covered only `ca/`, `arith/` and `swarm/`; `ribbon/`, `walk/`, `cog*/`, `tissue/`, `rings/` and `docs/` were missing.
+- Plans were spread over five files with no index:
+  - `ribbon/PLAN_basic_volumes.md`;
+  - `ribbon/tree/PLAN_twist.md`;
+  - `walk/PLAN_flight.md`;
+  - `tissue/PLAN.md`;
+  - an uncommitted `ribbon/turing/PLAN.md`.
+- `PARTS.md` still gave the twist tree's best as ".97, 1 seed".
+
+**Changed:**
+- **New `ROADMAP.md`:**
+  - the goal;
+  - the decisions in force, each with its date and source;
+  - a table of every plan with its status;
+  - the seven lines of work with their status;
+  - cross-cutting questions.
+- **`CLAUDE.md`:**
+  - "What is here" and "Current experiment" are replaced by "Where to find things" (roadmap, parts, logs, review, site) and a map of every folder;
+  - key findings 6–10 added (shape matching, seams as operations, the port, following the input, the seed picks the solution);
+  - four working rules added at the end (predictions first, stamps from the clock, the shared main branch, where plans live);
+  - "Machine", "Setup" and the working agreement are unchanged;
+  - every file named was checked to exist on `main`, except `compose.py`, now noted as living only on the composition branch.
+- **`PARTS.md`:**
+  - the twist-tree row updated to the nine-seed result;
+  - the phase-code row notes dual rail;
+  - a new requirement row, "follows its input";
+  - a pointer to `ROADMAP.md`.
+- **`ribbon/tree/PLAN_twist.md`:** a status line (section 3 done).
+- **`ribbon/turing/PLAN.md` deleted** (owner: "The Turing plan has been picked up in a different way, you can remove this one"). It had never been committed. The roadmap notes that it was picked up elsewhere.
+
+**Left alone:**
+- other sessions' untracked folders (`sprite/`, `walk/climb/`, `walk/nest/`, run files);
+- the composition branch.
+
+**Merged with `main` before pushing.** It brought the 06:00 and 06:10 site entries, the topology test, and the owner's change that drops the reviewer step. `CLAUDE.md` merged cleanly. My new lines were then aligned: `REVIEW.md` is history only, and the site history is in `docs/notes/` (`CLAUDE.md`, `ROADMAP.md`). The `LOG.md` conflict was resolved by keeping both sides.
+
+## 2026-12-08 05:57 — Site landing page now links every page
 
 **Owner:** "update the landing page to point to the other pages". The landing page (`docs/index.html`) linked only critters, tentacle, catalog and lab; the four `docs/volume/` pages (viewer, clustering passes, looping volumes, seams) were reachable only from each other.
 
@@ -90,34 +126,20 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
 - **Arm** (`walk/tentablate.py`, `walk/tentdialprobe.py`, `ABL` env added to `walk/tentglue.py`, default off): see LOG_tentacle.md, same date.
 - Next: retrain-without-part ablations for the arm (costly); a dial fed only by size; a learned fold for the arm's long links.
 
-## 2026-12-08 06:10 — Site: the landing page explains the method; the history moves to `docs/notes/`
+## 2026-12-08 06:02 — Site: the landing page explains the method; the history moves to `docs/notes/`
 
 **Owner:** "I want the landing page to explain the method more than the history of the development, that should be in a separate page".
 
 **Change.** `docs/notes/index.html`: the old landing page (map + chapters 1–13), unchanged in content, with paths fixed for the subfolder and a link back. `docs/index.html`: rewritten as a method page in eight sections (neurons in space; one shared rule; shape does part of the work; schools; parts, ports and operations; composing; how training works; what is still by hand), with a five-step schematic, the demo buttons and the "every page" box (now 9 pages, with the notes). Numbers on it are copied from the notes and `PARTS.md`; no new results. Back links in `catalog/` and `lab/` now say "the method". `docs/README.md` updated.
 
-## 2026-12-08 06:20 — Tentacle parts get a standard port (touch → bend): design and predictions (before running)
+## 2026-12-08 06:12 — Site: a Home button on every sub-page
 
-**Owner:** "We need to start porting the tentacle volumes." Reading taken: give the trained tentacle parts (touch school, bend cell) a standard port, so they join as plug-in parts with no hand-written glue and no training together, as PARTS.md's first board ("touch part → standard port → bend part; parts from different seeds swapped at random"). Branch `claude/project-thread-idlgi7`.
+**Owner:** "Every sub page should have a home button".
 
-**What the port replaces.** In `tentcomb.py` the touch school's argmax guess (one segment, one side) is turned by hand into numbers that every bend cell gets (where the touch ends relative to me in m / 0.4 m, side). That glue reads the whole arm at once.
+**Change.** The same small "Home" pill (house icon, site colours, dark-mode aware) added at the top of all 9 sub-pages: `notes/`, `catalog/`, `lab/`, `volume/` (viewer, passes, ribbon, seams), and the two full-screen demos `critters/` and `tentacle/`. On the demos it sits inside the title line so it adds no height to the fixed-height layout; there it links to the absolute site URL, and the same edit went into the sources `walk/web/index.html` and `walk/tentacle_toy/web/index.html` so the copies in `docs/` stay identical. Checked in Chromium at 1200 and 390 px wide.
 
-**The port ("touch spot"), `walk/tentport.py`:** one slot per segment, 2 numbers: presence g_k = exp(−((z_k − z_touch)/0.1 m)²/2) at the segment's centre depth, and side × g_k (the sign is the side, as the phase code). Set in metres, so one convention serves 8 to 24 segments; all zeros means "no touch". Labelled by design: senders are fitted to this field, so there is one convention by construction (the open question of 12-07 14:52 does not arise here).
-- **Sender:** the touch school (frozen, `ttouch2{_n16}_shared_<s>.pt`) plus a per-cell head (48 → 16 → 2), trained to write the field from its own cell's final state only. Heads for the 8-segment school on 8 segments; for the 16-segment school on 12 + 16; 24 never trained.
-- **Receiver:** a fresh shared bend cell as in `tentcomb.py` (H 16, 3 messages each way), whose only touch input is its own port slot (plus its segment length). It must carry "the touch is up to 0.4 m above me" by its messages. Copies the scale-free rule by DAgger, 8 rounds, on 8 + 12 + 16 segments.
-- **Tracking (the 12-07/08 composition lesson: parts that latch onto early input do not join):** in training, half the ports are on from the start, a quarter come on late (0.1–0.5 s), a quarter first show a wrong spot and then move; the teacher follows the port as it is at each tick. Port noise σ 0.05.
-- **Arms (3 seeds each):** A = tracking, H 16 / M 3 (`TAG=_trk`); B = tracking, H 32 / M 4 (`TAG=_trk_big`); C = no tracking (port on from the start, `TRACK=0`, `TAG=_notrk`).
-- **Boards** (`python tentport.py boards`): each receiver with the designed port from the true touch, the port coming 0.4 s late, a wrong spot (other segment, other side) for 0.4 s then the right one, a zero port, and the port written by each of the 3 sender seeds (9 pairs per arm). Same 300 test touches per size as `comb_apply` (seed 77,700 + n), 8 / 12 / 16 / 24 segments. Also the exact rule fed the decoded sender port (how good the port itself is).
-- **Compute:** light (heads 1 min; each receiver about 10–15 min on one core; boards about 15 min on 4). Cloud container.
+## 2026-12-08 06:16 — Site: seams get their own section high on the landing page
 
-**Smoke test** (tiny settings, not kept): heads trained 50 steps already put the port's peak within 10 cm of the touch on 66–94% and the side right on 97–100%.
+**Owner:** "I want seams to be more prominent in the landing page."
 
-**Predictions:**
-- **P1.** Sender heads: side right ≥ 98% and peak within 10 cm of the touch ≥ 80% on their trained sizes in 6 of 6; on 24 segments (never trained) ≥ 80% within 10 cm in 2 of 3.
-- **P2.** Receiver A with the designed port reaches ≥ 80% of the exact rule's held rate (rule, true touch: 8: 68%, 12: 77%, 16: 83%, 24: 80%; `comb_rule.json`) on 8, 12 and 16 in 2 of 3 seeds. Risk: it may sit below tentcomb's bend cell (75 / 70 / 88% on 16), which was handed the distance to the touch.
-- **P3 (the swap test).** For each receiver seed, the 3 sender seeds on 16 segments are each within 10 points of that receiver's designed-port score; no pair of the 9 falls more than 15 points below it.
-- **P4.** Ported boards on 16 segments, mean of the 9 pairs, within 5 points of the hand glue (`comb_apply_8to16` guess: 71 / 66 / 81%, mean 73%).
-- **P5 (tracking).** Arm A loses ≤ 10 points with the late or the moved port in 3 of 3 seeds; arm C loses ≥ 20 points on the moved port in 2 of 3 (it latches onto the wrong spot).
-- **P6.** Zero port holds ≤ 10% in every arm.
-- **P7.** On 24 segments (no part trained there) the boards keep ≥ 55% (70% of the rule) in 2 of 3 receiver seeds of arm A.
-- **P8 (unsure).** Arm B beats arm A by ≥ 5 points on 16 segments with the designed port in 2 of 3.
+**Change.** `docs/index.html`: a "Seams" section right after the method diagram (first in the section list), with an animation, four facts with their seed counts, the limits, and a large button to `volume/seams.html`. The parts table's seam row now points to it. New `docs/media/seams_place.gif` (149 KB): 100 frames captured with Playwright from step 8 of `volume/seams.html` ("A seam is a part you can place": the real trained weights with 0, 1, 2 and moved seams), scaled to 466 px. Numbers are copied from the claims table on `seams.html` (log/2026-12-07 04:53, 09:26, 09:49); nothing new was run.

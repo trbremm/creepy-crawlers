@@ -1,0 +1,84 @@
+# Creepy crawlers: building brains from small learned parts
+
+**Site:** <https://trbremm.github.io/creepy-crawlers/> (the method, live demos, and the field notes)
+
+An exploration, not a product. The idea: **lay neurons out in space, let each one hear only its neighbours, share one small rule
+across all of them, train each skill alone, and join the trained parts at standard ports**, the way a circuit board is built from
+components. The aim is to design a brain on purpose and to *see* what each part does, not to beat other methods.
+
+Every claim below says how many independent runs (seeds) it rests on, because single runs have misled us before.
+
+## Seams: change what a volume computes by changing its shape
+
+The clearest result so far. A looping volume adds numbers one bit per slice; the carry runs round the loop as activity, not along a
+wire. A **seam** is one join where the next slice is seen turned by half a turn (or mirrored). Trained with a seam, the volume turns
+the carry over wherever it crosses one.
+
+- With one seam built in, the loop learns the turned-over carry (arithmetic mod 2ⁿ + 1) exactly and keeps it from 8 to 128 bits:
+  **100% in 6 of 6** volumes. A plain loop can't (1–7%, 3 of 3).
+- The seam is then **a part you can place**: add a second, move it or take it out with the same weights, 99–100% in 6 of 6 each.
+  Any arrangement of 0 to 16 seams of the volume's own kind: 87–100% (6 volumes × 6 layouts).
+- Limits: swapping in the other kind of seam works in some volumes and not others (0–100%); whether any marked place would do is
+  untested.
+
+Animated explainer, running the real trained weights in the browser:
+<https://trbremm.github.io/creepy-crawlers/volume/seams.html>. Code: `ribbon/` (`twistadd.py`, `seam2.py`, `kit.py`).
+
+## The method in five steps
+
+1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
+2. **A volume.** The same rule at every place. Grid volumes link each neuron to the few grid places around it. Point-cloud volumes have
+   no wiring at all: strength follows distance through one shared curve, and training moves the neurons.
+3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
+   easy cases first. Then it is frozen.
+4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,
+   standard interfaces that fix what a signal means. Some changes need no retraining: a seam, a twist (NOT on a tree branch), a
+   negated twin, a mirror for the other side of the body. See [`PARTS.md`](PARTS.md).
+5. **A creature.** Parts are joined into a body that walks, senses, chooses and remembers. Some glue (the chooser, some plumbing) is
+   still written by hand, and the notes say where.
+
+## What it rests on
+
+| Finding | Result | Runs |
+|---|---|---|
+| One shared rule beats per-place weights | Game of Life learned exactly with 594 shared weights; 152,000 per-place weights blur it, a 526,000-weight dense net fails | see notes, ch. 1 |
+| Size is free | a 26-number leg rule trained on 6 legs walks on 8–24 legs, about 11% short; ~10 generations of fine-tuning close the gap | 3 seeds per size |
+| Shape matters | wrap-round addition: looping volume learns it (6 of 6), the same cloud with open ends never does (about 40%, 6 of 6) | 6 + 6 |
+| Schools work | 10 of 11 skills learned in all 3 seeds; 27 of 27 memory lobes at 99–100% | 3 seeds each |
+| Transplants work | a steering brain trained on a dot drives real legs unchanged | 9 of 9 pairs |
+| Ports join parts | with a labelled port, random boards of parts ≥ 90% exact | 40/40 at 16 and 32 bits, 39/40 at 64 |
+| Skills compose | under a hand-written chooser, each skill seeing only its own senses; a learned chooser matched it but didn't beat it | 3 seeds |
+
+What fails or is still by hand is on the site's method page (section 8) and in the notes.
+
+## Where things are
+
+| Folder | What |
+|---|---|
+| `docs/` | the GitHub Pages site: method (`index.html`), field notes (`notes/`), demos and volume viewers. See `docs/README.md`. |
+| `ribbon/` | **the main line:** point-cloud volumes shaped to the problem: loops and seams, ports and boards of parts, curved trees (`ribbon/tree/`) |
+| `walk/` | the creature: legs, segment chains, skill schools, memory lobes, hub, tentacle toy, browser demos (`walk/web/`) |
+| `ca/` | Game of Life volumes, transplants, spatial arithmetic between volumes (no longer a target) |
+| `arith/` | long binary addition with a gated, settling 1-D volume (superseded by the ribbon loops) |
+| `swarm/` | learning a flock's hidden rule |
+| `cog*/` | cognition schools; each has predictions written before running and its results |
+| `rings/` | living rings: a ring of cells with one shared rule, fitted to a camera image (JavaScript) |
+| `tissue/` | tissue classification by counting cells (plan and first runs) |
+
+## The lab notebook
+
+- [`ROADMAP.md`](ROADMAP.md): the goal, the decisions in force, every line of work and its plan. Start here.
+- [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,
+  new ones with `python log/new.py "Title"`); earlier days one file each. `python log/show.py` prints the index.
+- [`PARTS.md`](PARTS.md): datasheets for finished parts and the standard interfaces.
+- The development history, chapter by chapter: <https://trbremm.github.io/creepy-crawlers/notes/>.
+
+## Running
+
+Python 3 with `numpy`, `matplotlib` and `torch` (`pip install -r requirements.txt`). Most scripts run on the CPU with one thread per
+process, so the fast route is several processes in parallel. Each folder's scripts describe their environment variables in their
+docstrings; `CLAUDE.md` has the machine setup.
+
+## License
+
+GNU General Public License, version 3 or later. See [`LICENSE`](LICENSE).

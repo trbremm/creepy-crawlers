@@ -1,0 +1,40 @@
+"""Start a new log entry as its own file (owner, 2026-12-08: "improve our log workflow to minimize conflicts").
+Every entry is one file, log/<day>/<HHMM>-<slug>.md, so sessions on different branches and computers never append to the same file
+and merges of the log cannot conflict. The day folder lists entries in time order by file name.
+   python log/new.py "Title of the entry"        -> creates the file with its '## <day> <HH:MM> — <title>' heading and prints its path
+   python log/new.py "Title" --time 14:05         -> a stamp other than now (e.g. for an entry written after the fact; say so in it)
+Stamps are Europe/Amsterdam time (the owner's clock), on any machine. Write the body into the printed file; later additions to the same
+entry go into the same file. Never edit another session's entry file; add a new entry that refers to it instead."""
+import os, re, sys, datetime
+DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def now():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('Europe/Amsterdam'))
+    except Exception:                                              # no tz database (Windows without the tzdata package): the local clock
+        return datetime.datetime.now()
+
+
+def slug(title, n=48):
+    s = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+    return (s[:n].rsplit('-', 1)[0] if len(s) > n else s) or 'entry'
+
+
+def main():
+    args = sys.argv[1:]; t = None
+    if '--time' in args:
+        i = args.index('--time'); t = args[i + 1]; del args[i:i + 2]
+    if not args: sys.exit(__doc__)
+    title = ' '.join(args).strip(); d = now()
+    day, hm = d.date().isoformat(), t or d.strftime('%H:%M')
+    folder = os.path.join(DIR, day); os.makedirs(folder, exist_ok=True)
+    base = f"{hm.replace(':', '')}-{slug(title)}"; path = os.path.join(folder, base + '.md'); k = 2
+    while os.path.exists(path): path = os.path.join(folder, f'{base}-{k}.md'); k += 1
+    with open(path, 'w', encoding='utf-8', newline='\n') as f: f.write(f'## {day} {hm} — {title}\n\n')
+    print(os.path.relpath(path, os.path.dirname(DIR)).replace(os.sep, '/'))
+
+
+if __name__ == '__main__':
+    main()
