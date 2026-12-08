@@ -71,8 +71,10 @@ class Brain:
         assert sum(n for _, n in spec['wave']) == ns; self.wave = Chain(spec['wave'], get)
         self.c_prev = torch.zeros(1, 2); self.s_prev = torch.zeros(1, 2)
         # seek
-        self.old = {}
-        if spec['seek'].startswith('old:'):
+        self.old = {}; self.seer = None
+        if spec.get('seer'):
+            import vision as VI; sv = spec['seer']; self.seer = VI.Seer(sv['bearing'], sv['steer'], sv.get('N', 12))
+        elif spec['seek'].startswith('old:'):
             import vol as V, seek as SK; self.SK = SK; nm = spec['seek'][4:]; sd = int(nm[6]); self.old['seek'] = V.Ribbon([SK.load(sd, nm[7:])], [0] * SK.NSLICE)
         else: self.seek = Cell(spec['seek'])
         self.ant = Cell(spec['antenna']) if spec.get('antenna') else None; self.a_prev = torch.zeros(1, 2)
@@ -92,7 +94,8 @@ class Brain:
     def step(self, eye, a, h, side, sg, feel=None):
         ns = self.ns; self.t += 1
         # seek: eyes -> steer
-        if 'seek' in self.old:
+        if self.seer is not None: s0 = self.seer.step(eye)                          # eye = ring brightness (vision.ring_eyes)
+        elif 'seek' in self.old:
             s0 = float(self.old['seek'].step(torch.tensor(eye, dtype=torch.float32)[None, None].expand(1, self.SK.NSLICE, 2))[0, -1, 0])
         else: s0 = float(self.seek.step(torch.tensor([[eye]], dtype=torch.float32))[0, 0])
         if self.ant is not None:
@@ -122,6 +125,7 @@ def random_spec(ns, rng, pools, piece=4, clock_n=11):
     cuts = [piece] * (ns // piece) + ([ns % piece] if ns % piece else [])
     spec = dict(segments=ns, clock=dict(part=pick(pools['clock']), n=clock_n), wave=[[pick(pools['wave']), n] for n in cuts], seek=pick(pools['seek']),
                 antenna=pick(pools['antenna']) if pools.get('antenna') else None)
+    if pools.get('bearing'): spec['seer'] = dict(bearing=pick(pools['bearing']), steer=pick(pools['steer']), N=12)
     spec['cord'] = [[pick(pools['cord']), n] for n in cuts] if isinstance(pools['cord'], list) else pools['cord']
     spec['legs'] = [pick(pools['legs']) for _ in range(2 * ns)] if isinstance(pools['legs'], list) else pools['legs']
     return spec
