@@ -15,9 +15,9 @@ for p in (os.path.join(HERE, '..', 'bug'), os.path.join(HERE, '..', 'walk')):
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 JOB, SEED = os.environ.get('JOB', 'relay'), int(os.environ.get('SEED', '1'))
 K = PT.K
-LAYOUT = dict(seek=(['F', 'P', 'P'], [1]), leg=(['F', 'P', 'P', 'F'], [1, 2]), antenna=(['F', 'P', 'F'], [1]))
+LAYOUT = dict(angle=(['F', 'P', 'P'], [1]), mult=(['F', 'P', 'F'], [1]), seek=(['F', 'P', 'P'], [1]), leg=(['F', 'P', 'P', 'F'], [1, 2]), antenna=(['F', 'P', 'F'], [1]))
 VER = os.environ.get('VER', '')                       # v2 (LOG 2026-12-08): seek and antenna cells with more slices, 4,000 steps
-LATE = 1 if VER == '_v3' else 0                      # v3: the teacher one tick late is the target (the port lag; LOG 2026-12-08)
+LATE = 1 if (VER == '_v3' or JOB in ('mult', 'angle')) else 0                      # v3: the teacher one tick late is the target (the port lag; LOG 2026-12-08)
 def late(y): return torch.cat([y[:, :LATE], y[:, :y.shape[1] - LATE]], 1) if LATE else y
 if VER == '_v2': LAYOUT.update(seek=(['P', 'F', 'P', 'P'], [2]), antenna=(['P', 'F', 'P', 'F', 'P'], [2]))
 os.makedirs(f'{HERE}/results', exist_ok=True)
@@ -177,6 +177,66 @@ def school_antenna(net, rng, steps):
     return p, hist, meta
 
 
+# ---------------------------------------------------------------- multiplier cell (owner 12-08: "A multiplication volume?")
+def mult_seq(B, T, rng):
+    """a: half the rows a slow line (cord.line), half a sine of period 12-28 ticks with a slowly varying amplitude (like a leg's swing);
+    b: a slow line (like a gain set by the steer). Both in [-1, 1]."""
+    from cord import line
+    a = line(B, T, rng); b = line(B, T, rng); t = torch.arange(T)[None].float()
+    P = torch.tensor(rng.uniform(12, 28, (B, 1)), dtype=torch.float32); ph = torch.tensor(rng.uniform(0, 2 * np.pi, (B, 1)), dtype=torch.float32)
+    sine = torch.sin(2 * np.pi * t / P + ph) * (0.5 + 0.5 * line(B, T, rng).abs())
+    a = torch.where(torch.tensor(rng.random((B, 1)) < 0.5), sine, a); return a, b
+
+
+def school_mult(net, rng, steps):
+    lay, outs = LAYOUT['mult']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
+    def fields(a, b): z = torch.zeros_like(a); return torch.stack([torch.stack([a, z], -1), torch.stack([b, z], -1)], 2)
+    for step in range(1, steps + 1):
+        a, b = mult_seq(64, 100, rng); y = late(a * b); out = cell_run(net.part(), lay, outs, fields(a, b), PT.NOISE)[..., 0]
+        loss = ((out[:, 3:] - y[:, 3:]) ** 2).mean(); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        if step % 250 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'mult s{SEED} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
+    p = net.part(True)
+    with torch.no_grad():
+        a, b = mult_seq(256, 400, np.random.default_rng(999)); out = cell_run(p, lay, outs, fields(a, b))[..., 0]; y = a * b
+        r = {l: float(torch.sqrt(((out[:, 10:] - y[:, 10 - l:400 - l]) ** 2).mean())) for l in (0, 1, 2)}
+        sat = float(torch.sqrt(((out[:, 10:] - y[:, 9:399]) ** 2)[(a[:, 9:399].abs() > 0.8) & (b[:, 9:399].abs() > 0.8)].mean()))
+    sc = dict(rmse_late1=r[1], rmse_ontime=r[0], rmse_late2=r[2], rmse_late1_both_large=sat); print(f'mult s{SEED}: {sc}', flush=True)
+    meta = dict(kind='cell', job='mult', seed=SEED, port=dict(slots=lay, out_slices=outs, fields=['(a, 0)', '(b, 0)'], outputs=['a x b']),
+                school=dict(script='library/school.py', env=dict(JOB='mult', SEED=SEED), steps=steps, teacher='a b, one tick late; a a slow line or a sine of period 12-28, b a slow line'),
+                scores=sc, ready=r[1] <= 0.10, bar='RMSE <= 0.10 against a b one tick late, 400-tick sequences')
+    return p, hist, meta
+
+
+# ---------------------------------------------------------------- angle cell: a gain written as a turn (for the twist join)
+def gain(s): return 1 - 1.5 * np.clip(s, 0, None) if isinstance(s, np.ndarray) else 1 - 1.5 * torch.clamp(s, min=0)
+
+
+def school_angle(net, rng, steps):
+    """[F(s, 0), P, P]; output = the WHOLE arrow of slice 1 (rot code), target the unit arrow at angle arccos(g), g = 1 - 1.5 max(0, s),
+    one tick late. Fed through a twist join, (a, 0) becomes (a g, ...): the leg's stroke scaled by the teacher's amplitude rule."""
+    from cord import line
+    lay = LAYOUT['angle'][0]; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
+    def target(s): ph = torch.arccos(gain(s).clamp(-1, 1)); return late(torch.stack([torch.cos(ph), torch.sin(ph)], -1))
+    def run(p, s, noise=0.0):
+        st = PT.Strip([None if c == 'F' else p for c in lay]); h = st.zeros(s.shape[0]); out = []
+        for t in range(s.shape[1]): h, ar = st.step(h, torch.stack([s[:, t], torch.zeros_like(s[:, t])], -1)[:, None], noise); out.append(ar[:, 1])
+        return torch.stack(out, 1)
+    for step in range(1, steps + 1):
+        s = line(64, 100, rng); y = target(s); out = run(net.part(), s, PT.NOISE); loss = ((out[:, 3:] - y[:, 3:]) ** 2).mean()
+        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        if step % 250 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'angle s{SEED} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
+    p = net.part(True)
+    with torch.no_grad():
+        s = line(256, 400, np.random.default_rng(999)); out = run(p, s); y = target(s)
+        gerr = float(torch.sqrt(((torch.cos(torch.atan2(out[..., 1], out[..., 0])) - y[..., 0]) ** 2)[:, 10:].mean()))   # error of the gain the twist makes
+        rmse = float(torch.sqrt(((out[:, 10:] - y[:, 10:]) ** 2).mean()))
+    sc = dict(gain_rmse=gerr, arrow_rmse=rmse); print(f'angle s{SEED}: {sc}', flush=True)
+    meta = dict(kind='cell', job='angle', seed=SEED, port=dict(slots=lay, out_slices=[1], out_code='rot (whole arrow)', fields=['(steer, 0); right legs through a half turn'], outputs=['unit arrow at angle arccos(g)']),
+                school=dict(script='library/school.py', env=dict(JOB='angle', SEED=SEED), steps=steps, teacher='g = 1 - 1.5 max(0, s), arrow (cos, sin) of arccos g, one tick late'),
+                scores=sc, ready=gerr <= 0.10, bar='the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences')
+    return p, hist, meta
+
+
 # ---------------------------------------------------------------- leg cell (DAgger in the millipede)
 def leg_fields(y, s, a, h, side):
     """per leg [n, 2 fields, 2]: (wave, steer) through a half turn on the right side; (angle / AMAX, 2 lift - 1)"""
@@ -246,8 +306,8 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
 
 def main():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = Part(SEED); t0 = time.time()
-    steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000)[JOB]))
-    p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna)[JOB](net, rng, steps)
+    steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000, mult=3000, angle=2000)[JOB]))
+    p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle)[JOB](net, rng, steps)
     meta['minutes'] = round((time.time() - t0) / 60, 1); meta['log'] = 'LOG 2026-12-08 10:34 (design)'
     meta['version'] = VER.strip('_') or 'v1'; lib.save(f'{JOB}{VER}_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/school_{JOB}{VER}_s{SEED}.json', 'w'), indent=1)
     print(f'{JOB}{VER}_s{SEED}: ready {meta["ready"]} ({meta["minutes"]} min)', flush=True)

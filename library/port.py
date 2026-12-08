@@ -20,6 +20,12 @@ FW = torch.stack([torch.cos(FTH), torch.sin(FTH)], 1)                         # 
 
 
 def turn(m, op):
+    """op: None, 'half', 'mirror', or a control arrow u [..., 2]: the TWIST join, the field slice turned by the angle of u (owner 12-08:
+    "We used topology to help with addition"). On a dip-code arrow (a, 0) turned by the angle phi of a unit control arrow, x = a cos phi:
+    a product made by a turn. A half turn is the twist by pi; a seam is a fixed twist."""
+    if torch.is_tensor(op):
+        ph = torch.atan2(op[..., 1], op[..., 0]); c, s = torch.cos(ph), torch.sin(ph)
+        return torch.stack([c * m[..., 0] - s * m[..., 1], s * m[..., 0] + c * m[..., 1]], -1)
     if op in (None, 'none'): return m
     if op == 'half': return -m
     if op == 'mirror': return torch.stack([-m[..., 0], m[..., 1]], -1)
