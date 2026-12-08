@@ -1,0 +1,37 @@
+gmed port s4 (lam 4) step 1 m 1.0 loss 1.7898 1s
+gmed port s4 (lam 4) step 250 m 1.0 loss 0.3142 93s
+gmed port s4 (lam 4) step 500 m 0.5 loss 0.4104 197s
+gmed port s4 (lam 4) step 750 m 1.0 loss 0.3121 289s
+gmed port s4 (lam 4) step 1000 m 1.0 loss 0.4047 381s
+gmed port s4 (lam 4) step 1250 m 1.0 loss 0.3888 488s
+gmed port s4 (lam 4) step 1500 m 2.0 loss 0.3238 573s
+gmed port s4 (lam 4) step 1750 m 2.0 loss 0.4057 671s
+gmed port s4 (lam 4) step 2000 m 1.0 loss 0.3709 785s
+gmed port s4 (lam 4) step 2250 m 2.0 loss 0.4265 866s
+gmed port s4 (lam 4) step 2500 m 2.0 loss 0.4297 932s
+gmed port s4 (lam 4) step 2750 m 1.0 loss 0.4034 996s
+gmed port s4 (lam 4) step 3000 m 0.5 loss 0.4232 1062s
+gmed_port_s4 m0.5_N6_mixed {'sign': 0.582, 'sign_slow': 0.443, 'corr': 0.141, 'rmse': 0.613}
+gmed_port_s4 m0.5_N6_bar {'sign': 0.441, 'sign_slow': 0.389, 'corr': 0.039, 'rmse': 0.69}
+gmed_port_s4 m0.5_N12_mixed {'sign': 0.541, 'sign_slow': 0.522, 'corr': 0.04, 'rmse': 0.618}
+gmed_port_s4 m0.5_N12_bar {'sign': 0.495, 'sign_slow': 0.514, 'corr': -0.095, 'rmse': 0.635}
+gmed_port_s4 m0.5_N32_mixed {'sign': 0.445, 'sign_slow': 0.497, 'corr': -0.046, 'rmse': 0.582}
+gmed_port_s4 m0.5_N32_bar {'sign': 0.482, 'sign_slow': 0.592, 'corr': -0.027, 'rmse': 0.676}
+gmed_port_s4 m1_N6_mixed {'sign': 0.54, 'sign_slow': 0.357, 'corr': 0.076, 'rmse': 0.609}
+gmed_port_s4 m1_N6_bar {'sign': 0.486, 'sign_slow': 0.583, 'corr': 0.039, 'rmse': 0.623}
+gmed_port_s4 m1_N12_mixed {'sign': 0.509, 'sign_slow': 0.565, 'corr': 0.044, 'rmse': 0.617}
+gmed_port_s4 m1_N12_bar {'sign': 0.499, 'sign_slow': 0.619, 'corr': -0.066, 'rmse': 0.618}
+gmed_port_s4 m1_N32_mixed {'sign': 0.609, 'sign_slow': 0.501, 'corr': 0.032, 'rmse': 0.613}
+gmed_port_s4 m1_N32_bar {'sign': 0.471, 'sign_slow': 0.434, 'corr': -0.092, 'rmse': 0.634}
+gmed_port_s4 m2_N6_mixed {'sign': 0.499, 'sign_slow': 0.587, 'corr': -0.026, 'rmse': 0.591}
+gmed_port_s4 m2_N6_bar {'sign': 0.44, 'sign_slow': 0.48, 'corr': -0.038, 'rmse': 0.654}
+gmed_port_s4 m2_N12_mixed {'sign': 0.478, 'sign_slow': 0.335, 'corr': -0.051, 'rmse': 0.627}
+gmed_port_s4 m2_N12_bar {'sign': 0.469, 'sign_slow': 0.528, 'corr': -0.102, 'rmse': 0.607}
+gmed_port_s4 m2_N32_mixed {'sign': 0.468, 'sign_slow': 0.523, 'corr': -0.033, 'rmse': 0.654}
+gmed_port_s4 m2_N32_bar {'sign': 0.487, 'sign_slow': 0.533, 'corr': 0.066, 'rmse': 0.655}
+gmed_port_s4 m3_N6_mixed {'sign': 0.485, 'sign_slow': 0.518, 'corr': -0.089, 'rmse': 0.638}
+gmed_port_s4 m3_N6_bar {'sign': 0.413, 'sign_slow': 0.467, 'corr': -0.116, 'rmse': 0.624}
+gmed_port_s4 m3_N12_mixed {'sign': 0.463, 'sign_slow': 0.56, 'corr': 0.069, 'rmse': 0.624}
+gmed_port_s4 m3_N12_bar {'sign': 0.532, 'sign_slow': 0.562, 'corr': 0.041, 'rmse': 0.611}
+gmed_port_s4 m3_N32_mixed {'sign': 0.438, 'sign_slow': 0.378, 'corr': -0.143, 'rmse': 0.642}
+gmed_port_s4 m3_N32_bar {'sign': 0.447, 'sign_slow': 0.412, 'corr': -0.027, 'rmse': 0.626}
