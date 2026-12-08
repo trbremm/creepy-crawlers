@@ -17,6 +17,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-08 | **Volumes average, not sum.** New parts are trained with density-averaged links and varied density, and tested at other densities. Shelf parts stay until next touched. | LOG 12-08 15:09; `CLAUDE.md` |
 | 12-07 19:23 | **The bar for a part:** exact at its trained size in every seed. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
 | 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
 | 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
@@ -36,6 +37,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); the rest is "for later" |
+| [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); step 3 (chiasm) next |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
@@ -73,6 +75,14 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Direction:** it ran on Life; per the 12-08 decision, its lessons should be tested again on shape-matched parts (adder chains, trees).
 - It keeps its own log entries on that branch until it is merged.
 
+### 2b. Vision schools (`vision/`, plan `vision/PLAN.md`): **active, started 12-08**
+- Eye = a ring of identical slices (one shared part, `Ribbon(loop=True)`); output = the field-port arrow over the eye (geometric, any size).
+- **Bearing**: needs a **mirror-paired** eye (the part's ring plus its mirror image); then 2-4 deg on eyes of 8-32 units, trained at 12; picks the brighter of two blobs 88-90% (3 seeds). Arrow length is right only at the trained size.
+- **Motion**: learns with a high-pass input (3 of 3; 87-98% on 6-32 units) or with a delayed second stratum (2 of 3). The **moire** two-stratum eye (spacings 12 and 13) fails (0 of 3).
+- **Steer** part on the arrow (3 seeds); the **seeing bug** (eye ring -> bearing -> steer replacing the two hand eyes): see LOG 12-08 seeing-bug entry.
+- Moire in time also failed (1 of 6 seeds vs 2 of 6 for a fixed lag). Lens and cone: shape components (screens; `PARTS.md`).
+- **Plan revision 2 (12-08 14:30):** the eye as a stack of column layers like the insect optic lobe, a relay ribbon that keeps the map, a chiasm crossing as an operation. Next: lamina school, then medulla on the frozen lamina.
+
 ### 3. Super bug and navigation (`walk/`): **paused since 12-06**
 - Done:
   - super bug steps 1–2 (transmitters replace a hand switch; a live learning rule works in the body);
@@ -92,6 +102,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
 - A first board candidate: touch part → port → bend part.
+- **Touch skin** (`walk/tentskin.py`, LOG 12-08 13:56, 14:44): touch cells at their own spacing (2.5 cm), separate from the muscle segments, read by each segment at its centre through the field port. One skin serves 8–24 segments; on 24 it matches the designed field (old senders lose 20–40 points). Fails at untrained spacings (false touches). Next: wider spacing band with a penalty on false arrows; two port readings per segment.
 
 ### 5. Cognition schools (`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`): **done 12-05; results in each folder**
 - Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.
@@ -115,3 +126,4 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **The seed picks the solution.** Three seeds gave three different motifs, and the arm (e.g. the direction term) barely changes it. A screen at step 1,000 is a fair recipe; a designed start might be better (designed layouts did not help the seamed loop, 12-07 14:09).
 - **Shape-made parts versus trained parts.** The sphere's shape focuses at every size, but the trained rule does not keep that. Starting from the hand-built wave or the hand-built tree is untested.
 - **Error rates as datasheet numbers** for imprecise parts ("judgment parts" in `PARTS.md`).
+- **Density (normalization).** Every trained volume sums over its neighbours, so a part is valid only at its trained point density and point places (LOG 12-08 14:52, 15:09). A mean over neighbours plus a school at mixed density fixes the relay (3/3). Open: adopt the mean for new schools (`port.Strip`, `vol.Ribbon`, `wave2`)? Try seek and wave the same way; a board that mixes densities.

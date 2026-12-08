@@ -69,6 +69,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 8. **Parts join through a standard port** (12-07). With the labelled port, separately trained adders and subtractors form random boards exact to 64 bits.
 9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
+11. **Volumes must average, not sum** (12-08, PR 42). A part that sums over its neighbours only works at its trained point density and point places. A mean over neighbours plus a school at mixed density fixes it (relay: 100% followed from ¾× to 3× density, 3/3 seeds).
 
 ## Working agreement: the site (owner, 2026-12-08)
 
@@ -77,6 +78,13 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
   - update the page the result belongs to (its numbers, claims table or schematic), or add a page if it deserves one;
   - a new page gets a button with a small schematic on the landing page (`docs/index.html`) and the Home button (copy it from any sub-page).
 - **Keep the animated or interactive part independent of the scrolling text and controls.** On a page with a canvas, animation or other live view, that view must stay in sight while the reader scrolls: lay it out as a sticky column beside the text on wide screens, and load `docs/style/pin.js` (`<script src="../style/pin.js" data-pin="#yourCanvas"></script>`), which moves it to a floating corner pane once the reader scrolls past it. Full-screen demos (`critters/`, `tentacle/`) do it by keeping the stage fixed and scrolling only the panel below.
+
+## Working agreement: density-averaged links (owner, 2026-12-08: "averaging should be a rule")
+
+- **Every new part is trained with density-averaged links.** What a point hears is divided by the point density (the expected neighbour weight), not summed raw. Use `library/density.py`'s `DenseStrip` with `norm=True` (or the same division in `port.Strip`, `vol.Ribbon`, `wave2` once they get it).
+- **Schools vary the density.** Each batch samples a different density (½× to 3× points, copies jittered about 0.05), as `library/density_school.py` does, so a part learns a rule over a field rather than 16 tuned points.
+- **Test every new part at other densities** (½×, 2×, 3×, with jitter) and put the result on its datasheet in `PARTS.md`.
+- Parts already on the shelf stay as they are. They are valid only at 16 points per unit slice; retrain one with the rule when it is next touched.
 
 ## Working agreement: lab notebook
 
