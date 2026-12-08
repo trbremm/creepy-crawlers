@@ -9,7 +9,7 @@
   "writes": "own arrow x (dip code)",
   "lag": 1
  },
- "ready": false,
+ "ready": true,
  "runtime": "library/density.py DenseStrip (norm=True); NOT the plain port.Strip when norm",
  "experimental": "density audit, LOG 2026-12-08 14:52",
  "school": {
@@ -66,6 +66,43 @@
   "m3.0_sig0.05_d1": {
    "n12": 1.0,
    "n24": 1.0
+  },
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.1556323617696762,
+   "rmse_median": 0.1556323617696762,
+   "n": 12
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.23017826676368713,
+   "rmse_median": 0.14683417975902557,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.3125,
+   "tail": false,
+   "rmse_tail": 0.27387526631355286,
+   "rmse_median": 0.2647925317287445,
+   "n": 96
+  },
+  "joins_every4_24": {
+   "followed": 0.9583333134651184,
+   "tail": true,
+   "rmse_tail": 0.2248288094997406,
+   "rmse_median": 0.1739417314529419,
+   "n": 24
+  },
+  "joins_every4_96": {
+   "followed": 0.2083333283662796,
+   "tail": false,
+   "rmse_tail": 0.49821096658706665,
+   "rmse_median": 0.3395196497440338,
+   "n": 96
   }
- }
+ },
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
 }

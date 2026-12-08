@@ -1,0 +1,44 @@
+{
+ "name": "mult_avg_s2",
+ "kind": "cell",
+ "job": "mult",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(a, 0)",
+   "(b, 0)"
+  ],
+  "outputs": [
+   "a x b"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "mult",
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "a b, one tick late; a a slow line or a sine of period 12-28, b a slow line"
+ },
+ "scores": {
+  "rmse_late1": 0.3845430612564087,
+  "rmse_ontime": 0.3848671317100525,
+  "rmse_late2": 0.38422590494155884,
+  "rmse_late1_both_large": 0.9380881190299988
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
+ "minutes": 7.3,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

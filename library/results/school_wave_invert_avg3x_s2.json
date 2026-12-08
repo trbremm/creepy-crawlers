@@ -1,0 +1,258 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.47473
+  },
+  {
+   "step": 250,
+   "loss": 0.15438
+  },
+  {
+   "step": 500,
+   "loss": 0.03223
+  },
+  {
+   "step": 750,
+   "loss": 0.07776
+  },
+  {
+   "step": 1000,
+   "loss": 0.04197
+  },
+  {
+   "step": 1250,
+   "loss": 0.01313
+  },
+  {
+   "step": 1500,
+   "loss": 0.01938
+  },
+  {
+   "step": 1750,
+   "loss": 0.01189
+  },
+  {
+   "step": 2000,
+   "loss": 0.04349
+  },
+  {
+   "step": 2250,
+   "loss": 0.0112
+  },
+  {
+   "step": 2500,
+   "loss": 0.06971
+  },
+  {
+   "step": 2750,
+   "loss": 0.01317
+  },
+  {
+   "step": 3000,
+   "loss": 0.00921
+  },
+  {
+   "step": 3250,
+   "loss": 0.02312
+  },
+  {
+   "step": 3500,
+   "loss": 0.01761
+  },
+  {
+   "step": 3750,
+   "loss": 0.05839
+  },
+  {
+   "step": 4000,
+   "loss": 0.14194
+  },
+  {
+   "step": 4250,
+   "loss": 0.03065
+  },
+  {
+   "step": 4500,
+   "loss": 0.0137
+  },
+  {
+   "step": 4750,
+   "loss": 0.01164
+  },
+  {
+   "step": 5000,
+   "loss": 0.00846
+  },
+  {
+   "step": 5250,
+   "loss": 0.01742
+  },
+  {
+   "step": 5500,
+   "loss": 0.04646
+  },
+  {
+   "step": 5750,
+   "loss": 0.07547
+  },
+  {
+   "step": 6000,
+   "loss": 0.00672
+  },
+  {
+   "step": 6250,
+   "loss": 0.00982
+  },
+  {
+   "step": 6500,
+   "loss": 0.00943
+  },
+  {
+   "step": 6750,
+   "loss": 0.0376
+  },
+  {
+   "step": 7000,
+   "loss": 0.0276
+  },
+  {
+   "step": 7250,
+   "loss": 0.04967
+  },
+  {
+   "step": 7500,
+   "loss": 0.00682
+  },
+  {
+   "step": 7750,
+   "loss": 0.02515
+  },
+  {
+   "step": 8000,
+   "loss": 0.01999
+  },
+  {
+   "step": 8250,
+   "loss": 0.01202
+  },
+  {
+   "step": 8500,
+   "loss": 0.02304
+  },
+  {
+   "step": 8750,
+   "loss": 0.01149
+  },
+  {
+   "step": 9000,
+   "loss": 0.00842
+  },
+  {
+   "step": 9250,
+   "loss": 0.01176
+  },
+  {
+   "step": 9500,
+   "loss": 0.01955
+  },
+  {
+   "step": 9750,
+   "loss": 0.05913
+  },
+  {
+   "step": 10000,
+   "loss": 0.02011
+  },
+  {
+   "step": 10250,
+   "loss": 0.01974
+  },
+  {
+   "step": 10500,
+   "loss": 0.02971
+  },
+  {
+   "step": 10750,
+   "loss": 0.03504
+  },
+  {
+   "step": 11000,
+   "loss": 0.03854
+  },
+  {
+   "step": 11250,
+   "loss": 0.00917
+  },
+  {
+   "step": 11500,
+   "loss": 0.01004
+  },
+  {
+   "step": 11750,
+   "loss": 0.02019
+  },
+  {
+   "step": 12000,
+   "loss": 0.07071
+  }
+ ],
+ "kind": "chain",
+ "job": "invert",
+ "seed": 2,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "wave_invert",
+   "SEED": 2,
+   "AVG": 1
+  },
+  "steps": 12000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.10828018933534622,
+   "amp_tail": 1.034
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.13844799995422363,
+   "amp_tail": 0.957
+  },
+  "ports_every6_24": {
+   "followed": 0.7916666865348816,
+   "tail": false,
+   "rmse_median": 0.18376120924949646,
+   "amp_tail": 1.185
+  },
+  "alone_96": {
+   "followed": 0.3125,
+   "tail": false,
+   "rmse_median": 0.3991938531398773,
+   "amp_tail": 0.68
+  },
+  "ports_every6_96": {
+   "followed": 0.1979166716337204,
+   "tail": false,
+   "rmse_median": 0.2866707742214203,
+   "amp_tail": 1.207
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 13.7,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

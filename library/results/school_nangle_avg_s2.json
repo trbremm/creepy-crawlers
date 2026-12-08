@@ -1,0 +1,78 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.66766
+  },
+  {
+   "step": 250,
+   "loss": 0.14951
+  },
+  {
+   "step": 500,
+   "loss": 0.03081
+  },
+  {
+   "step": 750,
+   "loss": 0.03625
+  },
+  {
+   "step": 1000,
+   "loss": 0.01999
+  },
+  {
+   "step": 1250,
+   "loss": 0.0337
+  },
+  {
+   "step": 1500,
+   "loss": 0.01869
+  },
+  {
+   "step": 1750,
+   "loss": 0.01656
+  },
+  {
+   "step": 2000,
+   "loss": 0.02
+  }
+ ],
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.08784016966819763
+ },
+ "ready": false,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 2.0,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

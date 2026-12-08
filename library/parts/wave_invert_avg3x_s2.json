@@ -1,0 +1,62 @@
+{
+ "name": "wave_invert_avg3x_s2",
+ "kind": "chain",
+ "job": "invert",
+ "seed": 2,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "wave_invert",
+   "SEED": 2,
+   "AVG": 1
+  },
+  "steps": 12000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.10828018933534622,
+   "amp_tail": 1.034
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.13844799995422363,
+   "amp_tail": 0.957
+  },
+  "ports_every6_24": {
+   "followed": 0.7916666865348816,
+   "tail": false,
+   "rmse_median": 0.18376120924949646,
+   "amp_tail": 1.185
+  },
+  "alone_96": {
+   "followed": 0.3125,
+   "tail": false,
+   "rmse_median": 0.3991938531398773,
+   "amp_tail": 0.68
+  },
+  "ports_every6_96": {
+   "followed": 0.1979166716337204,
+   "tail": false,
+   "rmse_median": 0.2866707742214203,
+   "amp_tail": 1.207
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 13.7,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
+}

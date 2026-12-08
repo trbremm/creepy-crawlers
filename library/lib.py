@@ -25,7 +25,7 @@ def shelf(kind=None, job=None, ready=True):
     out = []
     for fn in sorted(glob.glob(f'{SHELF}/*.json')):
         m = json.load(open(fn))
-        if (kind is None or m['kind'] == kind) and (job is None or m['job'] == job) and (not ready or (m.get('ready') and not m.get('superseded'))): out.append(m['name'])
+        if (kind is None or m['kind'] == kind) and (job is None or m['job'] == job) and (not ready or (m.get('ready') and not m.get('superseded') and not m.get('held'))): out.append(m['name'])
     return out
 
 
@@ -48,4 +48,4 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'import-field': import_field()
     else:
         for fn in sorted(glob.glob(f'{SHELF}/*.json')):
-            m = json.load(open(fn)); print(f"{m['name']:22s} {m['kind']:6s} {m['job']:8s} seed {m['seed']}  {'ready' if m.get('ready') else 'NOT READY'}{'  (superseded by ' + m['superseded'] + ')' if m.get('superseded') else ''}")
+            m = json.load(open(fn)); print(f"{m['name']:22s} {m['kind']:6s} {m['job']:8s} seed {m['seed']}  {'ready' if m.get('ready') else 'NOT READY'}{'  (superseded by ' + m['superseded'] + ')' if m.get('superseded') else ''}{'  (held off the shelf: ' + m['held'] + ')' if m.get('held') else ''}")

@@ -84,7 +84,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Every new part is trained with density-averaged links.** What a point hears is divided by the point density (the expected neighbour weight), not summed raw. Use `library/density.py`'s `DenseStrip` with `norm=True` (or the same division in `port.Strip`, `vol.Ribbon`, `wave2` once they get it).
 - **Schools vary the density.** Each batch samples a different density (½× to 3× points, copies jittered about 0.05), as `library/density_school.py` does, so a part learns a rule over a field rather than 16 tuned points.
 - **Test every new part at other densities** (½×, 2×, 3×, with jitter) and put the result on its datasheet in `PARTS.md`.
-- Parts already on the shelf stay as they are. They are valid only at 16 points per unit slice; retrain one with the rule when it is next touched.
+- Parts already on the shelf: all field-port parts were retrained with the rule on 12-08 (LOG 17:32). Averaged relay, body wave and number-to-angle replaced the old ones. Seek, angle, wave invert and leg kept their old (summed) parts, because the averaged versions were less precise (seek's cost a third of the bug's food). Cells may need another recipe (see ROADMAP).
 
 ## Working agreement: lab notebook
 

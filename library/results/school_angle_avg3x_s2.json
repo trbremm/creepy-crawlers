@@ -1,0 +1,143 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.41999
+  },
+  {
+   "step": 250,
+   "loss": 0.07222
+  },
+  {
+   "step": 500,
+   "loss": 0.02203
+  },
+  {
+   "step": 750,
+   "loss": 0.02821
+  },
+  {
+   "step": 1000,
+   "loss": 0.02457
+  },
+  {
+   "step": 1250,
+   "loss": 0.05527
+  },
+  {
+   "step": 1500,
+   "loss": 0.0326
+  },
+  {
+   "step": 1750,
+   "loss": 0.11826
+  },
+  {
+   "step": 2000,
+   "loss": 0.068
+  },
+  {
+   "step": 2250,
+   "loss": 0.05993
+  },
+  {
+   "step": 2500,
+   "loss": 0.19674
+  },
+  {
+   "step": 2750,
+   "loss": 0.09976
+  },
+  {
+   "step": 3000,
+   "loss": 0.09916
+  },
+  {
+   "step": 3250,
+   "loss": 0.04888
+  },
+  {
+   "step": 3500,
+   "loss": 0.05366
+  },
+  {
+   "step": 3750,
+   "loss": 0.04355
+  },
+  {
+   "step": 4000,
+   "loss": 0.0347
+  },
+  {
+   "step": 4250,
+   "loss": 0.02795
+  },
+  {
+   "step": 4500,
+   "loss": 0.02613
+  },
+  {
+   "step": 4750,
+   "loss": 0.04547
+  },
+  {
+   "step": 5000,
+   "loss": 0.01561
+  },
+  {
+   "step": 5250,
+   "loss": 0.01725
+  },
+  {
+   "step": 5500,
+   "loss": 0.15318
+  },
+  {
+   "step": 5750,
+   "loss": 0.02092
+  },
+  {
+   "step": 6000,
+   "loss": 0.01638
+  }
+ ],
+ "kind": "cell",
+ "job": "angle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(steer, 0); right legs through a half turn"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos(g)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "angle",
+   "SEED": 2
+  },
+  "steps": 6000,
+  "teacher": "g = 1 - 1.5 max(0, s), arrow (cos, sin) of arccos g, one tick late"
+ },
+ "scores": {
+  "gain_rmse": 0.1111382395029068,
+  "arrow_rmse": 0.12406465411186218
+ },
+ "ready": false,
+ "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+ "minutes": 5.8,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

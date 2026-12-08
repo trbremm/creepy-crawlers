@@ -1,0 +1,45 @@
+{
+ "name": "seek_v3_avg12k_s2",
+ "kind": "cell",
+ "job": "seek",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 2
+  },
+  "steps": 12000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.1739950329065323,
+  "sign": 0.8639141321182251,
+  "dark": 0.10103323310613632,
+  "rmse_late1": 0.10686913132667542,
+  "rmse_late2": 0.14815837144851685,
+  "rmse_ontime": 0.1745186746120453
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
+ "minutes": 11.0,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v3",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

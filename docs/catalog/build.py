@@ -20,7 +20,7 @@ def nparams(d):
 def lib(name):
     p = torch.load(ROOT / "library" / "parts" / f"{name}.pt", weights_only=False)
     m = json.loads((ROOT / "library" / "parts" / f"{name}.json").read_text())
-    e = dict(n=nparams(p), ready=bool(m.get("ready")))
+    e = dict(n=nparams(p), ready=bool(m.get("ready")) and not m.get("held"))           # held: an averaged retrain kept off the shelf (LOG 2026-12-08)
     if "r" in p: e.update(kind="slice", r=r2(p["r"]), th=r2(p["th"]), z=r2(p["z"]))
     elif "th" in p: e.update(kind="ring", th=r2(p["th"]))           # tentacle touch: a ring of 16 points at learned angles, driven by a small net
     else: e.update(kind="dense")                                      # tentacle bend: a two-layer net, no places

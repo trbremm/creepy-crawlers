@@ -61,22 +61,37 @@ def day_v(brain, ns, world_seed):
     return dict(eaten=eaten, dist=float(np.hypot(info['x'], info['y'])))
 
 
+POOL = os.environ.get('POOL', '')        # POOL=avg: every library module drawn from the averaged retrains only (<job>_avg* and relay_dens_norm parts that meet their bar, else all of them; LOG 2026-12-08 16:11)
+
+
+OLD_FOR = os.environ.get('OLD_FOR', '').split(',')   # with POOL=avg: these jobs still from the old parts (diagnosis)
+
+
+def _shelf(kind, job):
+    names = lib.shelf(kind, job)
+    if POOL == 'avg' and job not in OLD_FOR:                         # ready averaged parts; if none of a job meets its bar, all its averaged parts (said in the log)
+        av = [n for n in lib.shelf(kind, job, ready=False) if ('_avg' in n or 'dens_norm' in n)]
+        return [n for n in av if lib.meta(n).get('ready')] or av
+    if POOL in ('old', 'avg'): return [n for n in names if '_avg' not in n]
+    return names
+
+
 def pools(stage, rng):
     old = int(rng.choice([2, 3]))
-    p = dict(clock=lib.shelf('chain', 'invert'), wave=lib.shelf('chain', 'invert'), seek=f'old:seek_s{old}_dark', cord=f'old:cord_relay_s{old}', legs=f'old:leg_s{old}')
-    if stage in ('B', 'C', 'D', 'E'): p['cord'] = lib.shelf('chain', 'relay')
-    if stage in ('C', 'D', 'E'): p['seek'] = lib.shelf('cell', 'seek')
-    if stage in ('D', 'E', 'Dos'): p['legs'] = lib.shelf('cell', 'leg')
-    if stage == 'Dos': p['cord'] = lib.shelf('chain', 'relay')                 # D with the old seek (diagnosis)
+    p = dict(clock=_shelf('chain', 'invert'), wave=_shelf('chain', 'invert'), seek=f'old:seek_s{old}_dark', cord=f'old:cord_relay_s{old}', legs=f'old:leg_s{old}')
+    if stage in ('B', 'C', 'D', 'E'): p['cord'] = _shelf('chain', 'relay')
+    if stage in ('C', 'D', 'E'): p['seek'] = _shelf('cell', 'seek')
+    if stage in ('D', 'E', 'Dos'): p['legs'] = _shelf('cell', 'leg')
+    if stage == 'Dos': p['cord'] = _shelf('chain', 'relay')                 # D with the old seek (diagnosis)
     if stage in ('VC', 'VD'):                                                   # vision parts (bearing + steer) replace eyes + seek
-        p.update(cord=lib.shelf('chain', 'relay'), seek='-', bearing=lib.shelf('module', 'bearing'), steer=lib.shelf('module', 'steer'))
-        if stage == 'VD': p['legs'] = lib.shelf('cell', 'leg')
+        p.update(cord=_shelf('chain', 'relay'), seek='-', bearing=_shelf('module', 'bearing'), steer=_shelf('module', 'steer'))
+        if stage == 'VD': p['legs'] = _shelf('cell', 'leg')
     if stage in ('DT', 'VDT'):                                                  # all library, legs s2/s3 each through a twist join (angle part)
-        p.update(cord=lib.shelf('chain', 'relay'), seek=lib.shelf('cell', 'seek'), legs=['leg_s2', 'leg_s3'], twist=lib.shelf('cell', 'angle'))
-        if stage == 'VDT': p.update(seek='-', bearing=lib.shelf('module', 'bearing'), steer=lib.shelf('module', 'steer'))
-    if stage == 'E': p['antenna'] = lib.shelf('cell', 'antenna')
+        p.update(cord=_shelf('chain', 'relay'), seek=_shelf('cell', 'seek'), legs=['leg_s2', 'leg_s3'], twist=_shelf('cell', 'angle'))
+        if stage == 'VDT': p.update(seek='-', bearing=_shelf('module', 'bearing'), steer=_shelf('module', 'steer'))
+    if stage == 'E': p['antenna'] = _shelf('cell', 'antenna')
     if stage == 'EC':                                                           # C + the antenna, v3 parts although none meets its bar (a labelled test)
-        p.update(cord=lib.shelf('chain', 'relay'), seek=lib.shelf('cell', 'seek'), antenna=[n for n in lib.shelf('cell', 'antenna', ready=False) if '_v3_' in n])
+        p.update(cord=_shelf('chain', 'relay'), seek=_shelf('cell', 'seek'), antenna=[n for n in _shelf('cell', 'antenna', ready=False) if '_v3_' in n])
     return p
 
 
@@ -97,7 +112,7 @@ def main():
         m = [np.mean([r['eaten'] for r in res if r['mix'] == k]) for k in range(MIXES)]
         print(f'stage {STAGE} ns {NS}: mixes median {np.median(m):.2f} min {np.min(m):.2f} max {np.max(m):.2f} ({MIXES} mixes x {WORLDS} worlds)', flush=True)
         if LOGS: print(f'stage {STAGE} ns {NS} logs: stuck share median {np.median([np.mean([r["stuck"] for r in res if r["mix"] == k]) for k in range(MIXES)]):.3f}', flush=True)
-    fn = f'{HERE}/results/arena_{STAGE}{"_logs" if LOGS else ""}_ns{NS}{OUT}.json'
+    fn = f'{HERE}/results/arena_{STAGE}{"_logs" if LOGS else ""}_ns{NS}{"_pool" + POOL if POOL else ""}{"_old" + "_".join(OLD_FOR) if OLD_FOR != [""] else ""}{OUT}.json'
     while os.path.exists(fn): fn = fn.replace('.json', '_r.json')
     json.dump(res, open(fn, 'w'), indent=1)
 

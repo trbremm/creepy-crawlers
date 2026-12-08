@@ -1,0 +1,9 @@
+stage C ns 4 mix 0: food 11.10 sd 5.41 | clock wave_invert_avg3x_s3 wave ['wave_invert_avg_s3'] seek seek_v3_avg_s3 cord ['relay_dens_norm_s3'] legs old:leg_s3 36s
+stage C ns 4 mix 1: food 12.90 sd 4.68 | clock wave_invert_avg3x_s2 wave ['wave_invert_avg3x_s3'] seek seek_v3_avg6k_s3 cord ['relay_dens_norm_s2'] legs old:leg_s3 72s
+stage C ns 4 mix 2: food 9.90 sd 5.73 | clock wave_invert_avg3x_s3 wave ['wave_invert_avg3x_s3'] seek seek_v3_avg_s1 cord ['relay_dens_norm_s2'] legs old:leg_s2 103s
+stage C ns 4 mix 3: food 10.70 sd 5.95 | clock wave_invert_avg3x_s2 wave ['wave_invert_avg_s3'] seek seek_v3_avg12k_s2 cord ['relay_dens_norm_s2'] legs old:leg_s2 140s
+stage C ns 4 mix 4: food 11.20 sd 5.04 | clock wave_invert_avg_s3 wave ['wave_invert_avg3x_s2'] seek seek_v3_avg_s1 cord ['relay_avg_s2'] legs old:leg_s3 173s
+stage C ns 4 mix 5: food 15.00 sd 4.56 | clock wave_invert_avg_s3 wave ['wave_invert_avg3x_s3'] seek seek_v3_avg12k_s3 cord ['relay_dens_norm_s2'] legs old:leg_s3 206s
+stage C ns 4 mix 6: food 10.00 sd 5.35 | clock wave_invert_avg3x_s3 wave ['wave_invert_avg3x_s2'] seek seek_v3_avg_s1 cord ['relay_avg_s3'] legs old:leg_s2 237s
+stage C ns 4 mix 7: food 9.30 sd 5.00 | clock wave_invert_avg3x_s3 wave ['wave_invert_avg3x_s3'] seek seek_v3_avg_s2 cord ['relay_dens_norm_s2'] legs old:leg_s3 269s
+stage C ns 4: mixes median 10.90 min 9.30 max 15.00 (8 mixes x 10 worlds)
