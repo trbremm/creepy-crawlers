@@ -103,11 +103,11 @@ Read it with `LOG.md` (today's entries 17:29–21:16 hold every number), `PARTS.
 ## 5. Working rules that matter here (details in CLAUDE.md and memory)
 
 - **Log stamps:** run `date` in a separate call before writing any LOG entry; the clock is the stamp.
-- **First entry of a new day:** run `python log/rotate.py`. Older entries are in `log/`, older review entries in `review/`.
+- **First entry of a new day:** run `python log/rotate.py`. Older entries are in `log/`; `REVIEW.md` and `review/` are history only.
 - **Before running:** write the predictions in LOG.md. Use 3 seeds. Never overwrite result files; suffixes come from the env switches.
 - **Shared main branch:**
   - fetch and merge before pushing; never force-push, rebase or amend;
-  - stage only your own files by name; commit the reviewer's files as left when they ask;
+  - stage only your own files by name;
   - leave other sessions' untracked files alone (`arith/runs`, `ca/runs`, `sprite/`, `walk/...`).
 - **Commit trailer:** `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - **The owner wants plain explanations and honest failures,** with numbers and the number of seeds behind them. They often bring ideas (twist = NOT, moiré/phase, eigen direction). Take them seriously, test them with controls, and say plainly what held.
