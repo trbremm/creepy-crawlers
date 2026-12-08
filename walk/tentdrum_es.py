@@ -18,6 +18,14 @@ import tentskin as K, tentcomb as C, tentfeel as F, tentport as T, tentfield as 
 E = os.environ.get
 OUT = T.OUT
 _SK = {}
+# TIPS=1 (owner 2026-12-09: "the tips get the short end of the stick ... have them wrap around the tip"): touches anywhere from 0.2 m
+# to the tip (segments 2-15 of 16), not only 0.2-1.2 m. In the arms-from-holes game 60% of first touches land on the last 3 segments and
+# tip touches slip off 84 of 90 times (LOG 2026-12-09 00:17). Outputs get the tag _tip.
+TIP = E('TIPS', '0') == '1'; TAG = '_tip' if TIP else ''
+if TIP:
+    _set_n = C.set_n
+    def _set_n_tip(n): _set_n(n); F.SEGS = tuple(k for k in range(n) if 0.2 - 1e-9 <= k * F.SL)
+    C.set_n = _set_n_tip
 
 
 def skin(g):
@@ -67,9 +75,9 @@ def es():
                 c = check(pool, th); hist[-1]['check'] = c
                 if c > best[0]: best = (c, th.copy(), g)
             print(json.dumps(hist[-1]), f'{time.time() - t0:.0f}s', flush=True)
-            setv(net, th); torch.save(net.state_dict(), f'{HERE}/runs/tdrum_bend_{seed}_es.pt')
-        setv(net, best[1]); torch.save(net.state_dict(), f'{HERE}/runs/tdrum_bend_{seed}_es_best.pt')
-    json.dump(dict(seed=seed, sig=sig, K=Kt, pop=pop, gens=gens, hist=hist, best_check=best[0], best_gen=best[2], check0=c0, seconds=round(time.time() - t0)), open(f'{OUT}/tdrum_es_{seed}.json', 'w'), indent=1)
+            setv(net, th); torch.save(net.state_dict(), f'{HERE}/runs/tdrum_bend_{seed}_es{TAG}.pt')
+        setv(net, best[1]); torch.save(net.state_dict(), f'{HERE}/runs/tdrum_bend_{seed}_es{TAG}_best.pt')
+    json.dump(dict(seed=seed, sig=sig, K=Kt, pop=pop, gens=gens, hist=hist, best_check=best[0], best_gen=best[2], check0=c0, seconds=round(time.time() - t0)), open(f'{OUT}/tdrum_es_{seed}{TAG}.json', 'w'), indent=1)
 
 
 def _board(args):
@@ -81,6 +89,29 @@ def _board(args):
         parts = c.split('_'); g = int(parts[0][4:]); S = float(parts[1][1:]); Q = D.skin_fields(n, g, ps, S); on = late if 'late' in parts else 0
         out[f'{tag}_{c}'] = T._held(ps, lambda i: TF.RingCell(net, T.Schedule(n, Q[i], on=on)))
     return f'n{n}_b{b}', out
+
+
+def _tipboard(args):
+    b, tag = args
+    n = 16; C.set_n(n); torch.set_num_threads(1); net = TF.Net()
+    net.load_state_dict(torch.load(f'{HERE}/runs/' + {'tip': f'tdrum_bend_{b}_es_tip_best.pt', 'old': f'tfield_bend_{b}_es_2_best.pt'}[tag], weights_only=True))
+    ps = C.touches(n, int(E('NTEST', '300')), 88_800 + n); out = {}   # fresh touches anywhere from 0.2 m to the tip
+    for g in (1, 2, 3):
+        Q = D.skin_fields(n, g, ps, 0.025); r = T._held(ps, lambda i: TF.RingCell(net, T.Schedule(n, Q[i], on=0)))
+        segs = np.array([p['seg'] for p in ps]); h = np.array(r['_h']); r['by_seg'] = {int(k): [int(h[segs == k].sum()), int((segs == k).sum())] for k in sorted(set(segs.tolist()))}
+        out[f'{tag}_drum{g}'] = r
+    return f'n16_b{b}', out
+
+
+def tipboards():
+    """TIPS=1: old (tfield_bend_<b>_es_2_best) and tip-schooled cells on 300 fresh touches from 0.2 m to the tip, 16 segments, drum skins
+    1-3 at 2.5 cm, port at once. -> results/feel/tdrum_tipboards.json"""
+    from multiprocessing import Pool
+    res = {}
+    with Pool(int(E('PROCS', '4'))) as pool:
+        for k, v in pool.imap_unordered(_tipboard, [(b, t) for b in (1, 2, 3) for t in ('old', 'tip')]):
+            res.setdefault(k, {}).update(v); print(k, json.dumps({a: round(x['held'], 3) for a, x in v.items()}), flush=True)
+            json.dump(res, open(f'{OUT}/tdrum_tipboards.json', 'w'), indent=1)
 
 
 def boards():
@@ -101,4 +132,4 @@ def boards():
 
 
 if __name__ == '__main__' and len(sys.argv) > 1:
-    {'es': es, 'boards': boards}[sys.argv[1]]()
+    {'es': es, 'boards': boards, 'tipboards': tipboards}[sys.argv[1]]()
