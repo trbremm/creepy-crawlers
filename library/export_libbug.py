@@ -24,6 +24,7 @@ ANTENNAE = ['antenna_v3_s1', 'antenna_v3_s2', 'antenna_v3_s3']
 # scanning antennae (library/antscan.py, LOG 2026-12-09): a board of shelf parts per seed set: HOLD -> hand commit -> OVERRIDE
 SCANS = {f'scan_s{k}': dict(hold=f'hold_d97_avg_s{k}', override=f'override_avg_s{k}', decay=0.97, scan=0.8, base=0.5, flen=1.5) for k in (1, 2, 3)}
 CLOCK_N, PIECE = 7, 4
+BENDCORD = 'relay_avg_s2'                       # bend piece of the bending board (library/bendsteer.py ARM=joint, LOG 2026-12-09)
 
 
 def spec(b, ns, antenna=None):
@@ -71,7 +72,8 @@ def export():
     names = sorted(set(names) | {n for d in SCANS.values() for n in (d['hold'], d['override'])})
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
-    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
+    names = sorted(set(names) | {BENDCORD})                                  # the bend piece (library/bendsteer.py, turning by bending)
+    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')
     path = os.path.join(HERE, '..', 'walk', 'web', 'libbug_parts.json'); json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes')
 

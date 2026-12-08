@@ -129,6 +129,9 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.
 - The owner's framing: hearing is a vehicle for general lessons.
 
+### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
+- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). Open: close the gap to the hand follow-the-leader rule; give the seeing bug and the arena bugs the bend.
+
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
 - Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
