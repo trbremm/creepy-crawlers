@@ -17,6 +17,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-08 | **Volumes average, not sum.** New parts are trained with density-averaged links and varied density, and tested at other densities. Shelf parts stay until next touched. | LOG 12-08 15:09; `CLAUDE.md` |
 | 12-07 19:23 | **The bar for a part:** exact at its trained size in every seed. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
 | 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
 | 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
@@ -125,3 +126,4 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **The seed picks the solution.** Three seeds gave three different motifs, and the arm (e.g. the direction term) barely changes it. A screen at step 1,000 is a fair recipe; a designed start might be better (designed layouts did not help the seamed loop, 12-07 14:09).
 - **Shape-made parts versus trained parts.** The sphere's shape focuses at every size, but the trained rule does not keep that. Starting from the hand-built wave or the hand-built tree is untested.
 - **Error rates as datasheet numbers** for imprecise parts ("judgment parts" in `PARTS.md`).
+- **Density (normalization).** Every trained volume sums over its neighbours, so a part is valid only at its trained point density and point places (LOG 12-08 14:52, 15:09). A mean over neighbours plus a school at mixed density fixes the relay (3/3). Open: adopt the mean for new schools (`port.Strip`, `vol.Ribbon`, `wave2`)? Try seek and wave the same way; a board that mixes densities.

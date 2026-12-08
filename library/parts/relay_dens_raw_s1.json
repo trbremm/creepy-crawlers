@@ -1,0 +1,71 @@
+{
+ "name": "relay_dens_raw_s1",
+ "kind": "chain",
+ "job": "relay",
+ "seed": 1,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "ready": false,
+ "runtime": "library/density.py DenseStrip (norm=False); NOT the plain port.Strip when norm",
+ "experimental": "density audit, LOG 2026-12-08 14:52",
+ "school": {
+  "script": "library/density_school.py",
+  "env": {
+   "ARM": "raw",
+   "SEED": 1
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "as relay, plus density m in 0.5-3 and jitter 0.05 per batch"
+ },
+ "scores": {
+  "m1.0_sig0.0_d0": {
+   "n12": 0.8333333134651184,
+   "n24": 0.5833333134651184
+  },
+  "m0.5_sig0.05_d0": {
+   "n12": 0.4166666567325592,
+   "n24": 0.0833333358168602
+  },
+  "m0.5_sig0.05_d1": {
+   "n12": 0.1666666716337204,
+   "n24": 0.3333333432674408
+  },
+  "m0.75_sig0.05_d0": {
+   "n12": 0.6666666865348816,
+   "n24": 0.4166666567325592
+  },
+  "m0.75_sig0.05_d1": {
+   "n12": 0.6666666865348816,
+   "n24": 0.125
+  },
+  "m1.0_sig0.05_d0": {
+   "n12": 1.0,
+   "n24": 0.7916666865348816
+  },
+  "m1.0_sig0.05_d1": {
+   "n12": 0.9166666865348816,
+   "n24": 0.75
+  },
+  "m2.0_sig0.05_d0": {
+   "n12": 1.0,
+   "n24": 0.375
+  },
+  "m2.0_sig0.05_d1": {
+   "n12": 1.0,
+   "n24": 0.2083333283662796
+  },
+  "m3.0_sig0.05_d0": {
+   "n12": 0.5833333134651184,
+   "n24": 0.375
+  },
+  "m3.0_sig0.05_d1": {
+   "n12": 0.75,
+   "n24": 0.5416666865348816
+  }
+ }
+}
