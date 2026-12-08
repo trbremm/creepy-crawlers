@@ -27,8 +27,9 @@ Animated explainer, running the real trained weights in the browser:
 ## The method in five steps
 
 1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
-2. **A volume.** The same rule at every place. Grid volumes link each neuron to the few grid places around it. Point-cloud volumes have
-   no wiring at all: strength follows distance through one shared curve, and training moves the neurons.
+2. **A volume.** The same rule at every place, with no wires: each neuron is a point placed by training, and how strongly two points
+   act on each other follows their distance through one curve shared by the whole volume. (Early volumes sat on fixed grids with links
+   to their neighbours; the method has since dropped wiring.)
 3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
    easy cases first. Then it is frozen.
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,

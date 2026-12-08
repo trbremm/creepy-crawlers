@@ -71,7 +71,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .s-foot circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 h2.grp{font-size:20px;margin:34px 0 10px;color:var(--mute);font-family:system-ui,sans-serif;font-weight:600;letter-spacing:.02em}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 a.card{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 a.card:hover,a.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
 a.card svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:8px;margin-bottom:6px}
@@ -157,22 +157,12 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 <h2 class="grp">Inside a volume</h2>
 <div class="cards">
 <a class="card" href="volume/"><svg viewBox="0 0 240 120" aria-hidden="true">
-  <g class="ln thin"><path d="M40,70 L120,30 L200,70 L120,110 Z"/><path d="M60,80 L140,40 M80,90 L160,50 M100,100 L180,60 M60,60 L140,100 M80,50 L160,90 M100,40 L180,80"/></g>
-  <g class="dt"><circle cx="60" cy="60" r="4"/><circle cx="80" cy="50" r="4" class="b"/><circle cx="100" cy="40" r="4"/><circle cx="80" cy="70" r="4" class="b"/><circle cx="100" cy="60" r="4"/><circle cx="120" cy="50" r="4" class="b"/><circle cx="140" cy="60" r="4"/><circle cx="120" cy="70" r="4"/><circle cx="100" cy="80" r="4" class="b"/><circle cx="140" cy="80" r="4" class="b"/><circle cx="160" cy="70" r="4"/><circle cx="120" cy="90" r="4"/></g></svg>
-  <b>Volume viewer</b><span>Neurons at their places in space with their links, stepping through one recorded memory episode.</span></a>
-
-<a class="card" href="volume/passes.html"><svg viewBox="0 0 240 120" aria-hidden="true">
-  <g class="dt"><circle cx="50" cy="40" r="4"/><circle cx="70" cy="86" r="4" class="b"/><circle cx="92" cy="34" r="4"/><circle cx="60" cy="64" r="4" class="b"/></g>
-  <g class="wire arrow"><line x1="104" y1="60" x2="134" y2="60"/></g><path d="M134,60 l-7,-5 v10 z" class="head"/>
-  <g class="dt"><circle cx="160" cy="38" r="4"/><circle cx="172" cy="44" r="4"/><circle cx="164" cy="50" r="4"/><circle cx="188" cy="80" r="4" class="b"/><circle cx="198" cy="88" r="4" class="b"/><circle cx="186" cy="92" r="4" class="b"/></g>
-  <ellipse cx="166" cy="44" rx="18" ry="14" class="ln thin"/><ellipse cx="190" cy="86" rx="18" ry="14" class="ln thin"/></svg>
-  <b>Clustering passes</b><span>During training, neurons are grouped by place and role and moved towards their group, pass by pass.</span></a>
-
-<a class="card" href="volume/ribbon.html"><svg viewBox="0 0 240 120" aria-hidden="true">
-  <g class="ln thin"><ellipse cx="70" cy="60" rx="14" ry="36"/><ellipse cx="120" cy="60" rx="14" ry="36"/><ellipse cx="170" cy="60" rx="14" ry="36"/><line x1="70" y1="24" x2="170" y2="24"/><line x1="70" y1="96" x2="170" y2="96"/></g>
-  <g class="dt"><circle cx="66" cy="44" r="3.5"/><circle cx="74" cy="70" r="3.5" class="b"/><circle cx="116" cy="44" r="3.5"/><circle cx="124" cy="70" r="3.5" class="b"/><circle cx="166" cy="44" r="3.5"/><circle cx="174" cy="70" r="3.5" class="b"/></g>
-  <path d="M184,60 C214,60 214,110 120,110 C30,110 26,60 56,60" class="wire arrow2"/></svg>
-  <b>Looping volumes</b><span>Where the trained neurons sit in volumes with no ends, slice by slice.</span></a>
+  <g class="ln thin"><ellipse cx="44" cy="60" rx="12" ry="34"/><ellipse cx="86" cy="60" rx="12" ry="34"/><ellipse cx="128" cy="60" rx="12" ry="34"/></g>
+  <g class="dt"><circle cx="40" cy="40" r="3.5"/><circle cx="48" cy="66" r="3.5" class="b"/><circle cx="42" cy="82" r="3.5"/><circle cx="82" cy="40" r="3.5"/><circle cx="90" cy="66" r="3.5" class="b"/><circle cx="84" cy="82" r="3.5"/><circle cx="124" cy="40" r="3.5"/><circle cx="132" cy="66" r="3.5" class="b"/><circle cx="126" cy="82" r="3.5"/></g>
+  <g class="ln thin"><line x1="160" y1="96" x2="226" y2="96"/><line x1="160" y1="96" x2="160" y2="24"/></g>
+  <path d="M162,30 C172,40 178,86 192,94 C200,99 210,96 224,96" class="wire" style="stroke:var(--acc);stroke-width:2.2"/>
+  <text x="193" y="112" class="tx sm" text-anchor="middle">distance</text><text x="166" y="20" class="tx sm">strength</text></svg>
+  <b>Volume viewer</b><span>Points, not wires: neurons placed by training, hearing each other through one shared distance curve.</span></a>
 </div>
 
 <h2 class="grp">Read</h2>
