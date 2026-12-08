@@ -26,7 +26,7 @@ code{font:14.5px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
 .fig{position:relative;aspect-ratio:1/1;max-height:88vh;background:var(--water);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
-.hud{position:absolute;left:10px;top:8px;font-size:14px;color:var(--dim);pointer-events:none;line-height:1.35}
+.hud{position:absolute;left:10px;top:8px;font-size:14px;color:#6d4a2c;pointer-events:none;line-height:1.35}
 .side{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .lab{font-size:14px;color:var(--dim);min-width:72px}
@@ -78,7 +78,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         <div class="note">Inside the fish, live: the clock's beat, the wave chain's value at each joint (top) and the steer each joint hears through the cord (bottom).</div>
         <canvas class="bars" id="bars" aria-label="Wave and steer along the fish"></canvas>
       </div>
-      <p class="note">Drawn in sepia like the rest of the site. Ripples are drawn, not simulated: the water has drag but no flow, so a creature that stops bending stops dead.</p>
+      <p class="note">Drawn with the site's pyrography kit (the owner's burnt-wood style). Ripples are drawn, not simulated: the water has drag but no flow, so a creature that stops bending stops dead.</p>
     </div>
   </div>
 </div>
@@ -132,6 +132,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <p class="note">Code: <code>water/</code> (water.py, fish.py, octopus.py, crab.py, finschool.py; page built by water/build_page.py). The JavaScript is checked against Python tick by tick (<code>node water/web/water_test.js</code>).</p>
 </div>
 </section>
+<script src="../style/pyro.js"></script>
 <script>
 /*SIM*/
 /*VBUG*/
@@ -181,52 +182,50 @@ function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 
   const rb = bars.getBoundingClientRect(); bars.width = Math.round(rb.width * d); bars.height = Math.round(rb.height * d); }
 let S0 = 1;
 const X = p => [O[0] + (p[0] - CAM[0]) * S, O[1] - (p[1] - CAM[1]) * S];
-function line(pts, wid, col) { ctx.beginPath(); pts.forEach((p, i) => { const q = X(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.strokeStyle = col; ctx.lineWidth = wid; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
-function dot(p, r, col) { const q = X(p); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill(); }
-function tube(pts, w0, w1, ink, fill) {           // an outlined tube that tapers from w0 to w1 metres (pyrography legs)
-  const n = pts.length, L = [], Rr = [];
-  for (let i = 0; i < n; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, w = (w0 + (w1 - w0) * i / (n - 1)) / 2;
-    L.push([pts[i][0] - dy / d * w, pts[i][1] + dx / d * w]); Rr.push([pts[i][0] + dy / d * w, pts[i][1] - dx / d * w]); }
-  ctx.beginPath(); L.concat(Rr.reverse()).forEach((p, i) => { const q = X(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath();
-  ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, S * 0.035); ctx.stroke(); }
-function drawFish(c, ink, fill) {
-  const b = c.body, pts = b.points()[0], h = [b.world([0.28, 0]), b.world([0, 0])], body = [h[0]].concat([h[1]], pts);
-  tube(body, 0.5, 0.12, ink, fill); const t = pts[pts.length - 1], p = pts[pts.length - 2], a = Math.atan2(t[1] - p[1], t[0] - p[0]), n = [-Math.sin(a), Math.cos(a)];
-  ctx.beginPath(); [[t[0] - n[0] * 0.05, t[1] - n[1] * 0.05], [t[0] + Math.cos(a) * 0.3 + n[0] * 0.28, t[1] + Math.sin(a) * 0.3 + n[1] * 0.28], [t[0] + Math.cos(a) * 0.22, t[1] + Math.sin(a) * 0.22], [t[0] + Math.cos(a) * 0.3 - n[0] * 0.28, t[1] + Math.sin(a) * 0.3 - n[1] * 0.28]].forEach((q, i) => { const z = X(q); i ? ctx.lineTo(z[0], z[1]) : ctx.moveTo(z[0], z[1]); });
-  ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.stroke();
-  ctx.save(); const hq = X(b.world([0.02, 0])); ctx.translate(hq[0], hq[1]); ctx.rotate(-b.th); ctx.beginPath(); ctx.ellipse(0, 0, 0.32 * S, 0.25 * S, 0, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.stroke(); ctx.restore();
-  dot(b.world([0.12, 0.1]), Math.max(1.5, S * 0.05), ink); dot(b.world([0.12, -0.1]), Math.max(1.5, S * 0.05), ink);
+let PK = null;                                         // the owner's pyrography kit (docs/style/pyro.js), drawn in pixels
+const px = pts => pts.map(X), Tn = (n, a) => Pyro.tint(n, a);
+function fishDraw(c) {
+  const b = c.body, pts = b.points()[0], body = px([b.world([0.25, 0]), b.world([0.02, 0])].concat(pts)), n = body.length;
+  PK.tube(body, body.map((_, i) => Math.max(1.2, S * (0.24 - 0.19 * i / (n - 1)))), { wash: Tn('sea', 0.28), seed: 21 });
+  const t = pts[pts.length - 1], p = pts[pts.length - 2], a = Math.atan2(t[1] - p[1], t[0] - p[0]), nn = [-Math.sin(a), Math.cos(a)];
+  const fin = px([t, [t[0] + Math.cos(a) * 0.32 + nn[0] * 0.3, t[1] + Math.sin(a) * 0.32 + nn[1] * 0.3], [t[0] + Math.cos(a) * 0.2, t[1] + Math.sin(a) * 0.2], [t[0] + Math.cos(a) * 0.32 - nn[0] * 0.3, t[1] + Math.sin(a) * 0.32 - nn[1] * 0.3]]);
+  PK.wash(g => { fin.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); }, 'sea', 0.3); PK.line(fin, { close: true, w: 1.3, seed: 5 });
+  const h = X(b.world([0.04, 0])); PK.ball(h[0], h[1], 0.32 * S, { ry: 0.25 * S, rot: -b.th, wash: Tn('sea', 0.22), seed: 7 });
+  for (const s of [1, -1]) { const e = X(b.world([0.14, 0.1 * s])); PK.knot(e[0], e[1], Math.max(1.4, S * 0.05)); }
 }
-function drawOcto(c, ink, fill) {
-  const b = c.body; b.points().forEach(pts => tube(pts, 0.16, 0.03, ink, fill));
-  ctx.save(); const q = X([b.x, b.y]); ctx.translate(q[0], q[1]); ctx.rotate(-b.th); ctx.beginPath(); ctx.ellipse(0.05 * S, 0, 0.55 * S, 0.36 * S, 0, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, S * 0.035); ctx.stroke();
-  for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(-0.12 * S, s * 0.2 * S, Math.max(1.5, S * 0.06), 0, 2 * Math.PI); ctx.fillStyle = ink; ctx.fill(); }
-  ctx.restore();
+function octoDraw(c) {
+  const b = c.body; b.points().forEach((pts, i) => { const q = px(pts); PK.tube(q, q.map((_, k) => Math.max(0.8, S * (0.09 - 0.075 * k / (q.length - 1)))), { wash: Tn('plum', 0.25), seed: 30 + i, cap: false }); });
+  const h = X(b.world([0.05, 0])); PK.ball(h[0], h[1], 0.55 * S, { ry: 0.37 * S, rot: -b.th, wash: Tn('plum', 0.3), seed: 9 });
+  for (const s of [1, -1]) { const e = X(b.world([-0.1, 0.2 * s])); PK.knot(e[0], e[1], Math.max(1.4, S * 0.06)); }
 }
-function drawCrab(c, ink, fill) {
+function crabDraw(c) {
   const e = c.body, cl = c.claw || WA.crabClaws(e, [0, 0]), wl = [Math.cos(e.th), Math.sin(e.th)], fr = [-wl[1], wl[0]], mid = cl.mid;
-  // legs: bug leg row k -> crab leg pair k front to back; the foot moves along the walking line by the leg's swing (LEG sin a), lifted feet drawn hollow
+  // legs: bug leg row k -> crab leg pair k front to back; the foot moves along the walking line by the leg's swing (LEG sin a); lifted feet drawn hollow
   for (let i = 0; i < 8; i++) { const k = i >> 1, side = i % 2 ? -1 : 1, acr = (0.5 - k) * 0.32, hip = [mid[0] + fr[0] * acr + wl[0] * side * 0.7, mid[1] + fr[1] * acr + wl[1] * side * 0.7];
     const ext = 0.75 + 0.55 * Math.sin(e.a[i]) * side, foot = [hip[0] + wl[0] * side * ext - fr[0] * (k - 1.5) * 0.25, hip[1] + wl[1] * side * ext - fr[1] * (k - 1.5) * 0.25];
     const knee = [(hip[0] + foot[0]) / 2 + fr[0] * 0.25 * (1 - e.h[i] * 0.5), (hip[1] + foot[1]) / 2 + fr[1] * 0.25 * (1 - e.h[i] * 0.5)];
-    tube([hip, knee, foot], 0.12, 0.05, ink, fill); dot(foot, Math.max(1.5, S * 0.05), e.h[i] < 0.4 ? ink : fill); }
-  cl.sh.forEach((s, j) => { const t = cl.tips[j], a = Math.atan2(t[1] - s[1], t[0] - s[0]), el = [s[0] + Math.cos(a) * 0.65 + fr[0] * 0.05, s[1] + Math.sin(a) * 0.65 + fr[1] * 0.05]; tube([s, el, t], 0.16, 0.22, ink, fill);
-    for (const o of [-1, 1]) line([t, [t[0] + Math.cos(a + o * 0.5) * 0.25, t[1] + Math.sin(a + o * 0.5) * 0.25]], Math.max(1.2, S * 0.05), ink); });
-  ctx.save(); const q = X(mid); ctx.translate(q[0], q[1]); ctx.rotate(-e.th); ctx.beginPath(); ctx.ellipse(0, 0, 0.85 * S, 0.55 * S, 0, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, S * 0.04); ctx.stroke();
-  for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 0.22 * S, -0.5 * S, Math.max(1.5, S * 0.06), 0, 2 * Math.PI); ctx.fillStyle = ink; ctx.fill(); }
-  ctx.restore();
+    PK.leg(px([hip, knee, foot]), Math.max(1, S * 0.05), { wash: Tn('rust', 0.25), seed: 40 + i }); const f = X(foot);
+    if (e.h[i] < 0.4) PK.knot(f[0], f[1], Math.max(1.4, S * 0.05)); else PK.circle(f[0], f[1], Math.max(1.6, S * 0.05), { w: 1 }); }
+  cl.sh.forEach((s, j) => { const t = cl.tips[j], a = Math.atan2(t[1] - s[1], t[0] - s[0]), el = [s[0] + Math.cos(a) * 0.65 + fr[0] * 0.05, s[1] + Math.sin(a) * 0.65 + fr[1] * 0.05];
+    PK.tube(px([s, el, t]), [S * 0.07, S * 0.09, S * 0.11], { wash: Tn('rust', 0.3), seed: 50 + j });
+    for (const o of [-1, 1]) { const q0 = X(t), q1 = X([t[0] + Math.cos(a + o * 0.5) * 0.28, t[1] + Math.sin(a + o * 0.5) * 0.28]); PK.seg(q0[0], q0[1], q1[0], q1[1], { w: Math.max(1.2, S * 0.05), seed: 60 + j * 2 + o }); } });
+  const q = X(mid); PK.ball(q[0], q[1], 0.85 * S, { ry: 0.55 * S, rot: -e.th, wash: Tn('rust', 0.3), seed: 13 });
+  for (const s of [-1, 1]) { const ey = X([mid[0] + fr[0] * 0.5 + wl[0] * s * 0.22, mid[1] + fr[1] * 0.5 + wl[1] * s * 0.22]); PK.knot(ey[0], ey[1], Math.max(1.4, S * 0.06)); }
 }
 function draw() {
-  const ink = css('--ink'), dim = css('--dim'), line_ = css('--line'), teal = css('--teal'), fill = css('--panel'), ember = css('--ember'), w = world;
-  ctx.clearRect(0, 0, cv.width, cv.height);
+  const w = world; PK = PK || Pyro.kit(ctx);
   const one = w.cs.length === 1 ? w.cs[0].at || [0, 0] : null, tz = one ? 2.6 : 1; ZOOM += (tz - ZOOM) * 0.08; S = S0 * ZOOM; O = [cv.width / 2, cv.height / 2];
   const tc = one || [0, 0]; CAM = [CAM[0] + (tc[0] - CAM[0]) * 0.08, CAM[1] + (tc[1] - CAM[1]) * 0.08];
-  ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 7; k++) { ctx.beginPath(); for (let x = -R; x <= R; x += 0.5) { const y = -R + (k + 0.5) * 2 * R / 7 + 0.35 * Math.sin(x * 0.7 + k * 1.3 + w.t * 0.01), q = X([x, y]); x === -R ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); } ctx.strokeStyle = line_; ctx.lineWidth = 1; ctx.stroke(); } ctx.restore();
-  const c0 = X([0, 0]); ctx.beginPath(); ctx.arc(c0[0], c0[1], R * S, 0, 2 * Math.PI); ctx.strokeStyle = dim; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.stroke(); ctx.setLineDash([]);
-  for (const r of w.ripples) { const q = X(r); ctx.beginPath(); ctx.arc(q[0], q[1], (0.3 + r[2] * 0.04) * S, 0, 2 * Math.PI); ctx.strokeStyle = teal; ctx.globalAlpha = 1 - r[2] / 60; ctx.stroke(); ctx.globalAlpha = 1; }
-  for (const f of w.food) { dot(f, Math.max(2.5, S * 0.18), ember); }
-  for (const c of w.cs) { if (c.trail.length > 1) { ctx.globalAlpha = 0.35; line(c.trail, 1.2, dim); ctx.globalAlpha = 1; }
-    if (c.kind === 'fish') drawFish(c, ink, fill); else if (c.kind === 'octo') drawOcto(c, ink, fill); else drawCrab(c, ink, fill); }
+  PK.ground(cv.width, cv.height, 3); const c0 = X([0, 0]);
+  PK.wash(g => g.arc(c0[0], c0[1], R * S, 0, 2 * Math.PI), 'sea', 0.16);
+  for (let k = 0; k < 9; k++) { const pts = []; for (let x = -R; x <= R; x += 0.6) { const y = -R + (k + 0.5) * 2 * R / 9 + 0.35 * Math.sin(x * 0.7 + k * 1.3 + w.t * 0.01); if (x * x + y * y < R * R) pts.push(X([x, y])); }
+    if (pts.length > 1) PK.line(pts, { w: 0.8, a: 0.18, seed: k + 1, ends: false }); }
+  PK.circle(c0[0], c0[1], R * S, { w: 1.6, a: 0.7, seed: 2 });
+  for (const r of w.ripples) { const q = X(r); PK.circle(q[0], q[1], (0.3 + r[2] * 0.04) * S, { w: 1, a: 0.6 * (1 - r[2] / 60), seed: 3 }); }
+  w.food.forEach((f, i) => { const q = X(f); PK.ball(q[0], q[1], Math.max(2.5, S * 0.18), { wash: Tn('ember', 0.55), seed: 100 + (i % 7) }); });
+  for (const c of w.cs) { if (c.trail.length > 1) PK.trail(px(c.trail), { a: 0.35, w: 1.4 });
+    if (c.kind === 'fish') fishDraw(c); else if (c.kind === 'octo') octoDraw(c); else crabDraw(c); }
+  const ink = css('--ink'), teal = css('--teal'), ember = css('--ember');
   const mins = w.t * WC.DT / 60; document.getElementById('score').textContent = w.cs.map(c => `${{ fish: 'Fish', octo: 'Octopus', crab: 'Crab' }[c.kind]} ${mins > 0.05 ? (c.eaten / mins).toFixed(1) : '–'}`).join(' · ');
   document.getElementById('hud').textContent = `${(w.t * WC.DT).toFixed(0)} s · pond 40 m across${w.cs.length === 1 ? ' · following' : ''}`;
   const f = w.cs.find(c => c.kind === 'fish') || w.cs.find(c => c.kind === 'octo'); bctx.clearRect(0, 0, bars.width, bars.height);
