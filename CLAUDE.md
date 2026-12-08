@@ -24,7 +24,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
-- **`LOG.md`** (today) and **`log/<day>.md`** (earlier days): every run with its numbers. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
+- **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
 - **`REVIEW.md`** and **`review/<day>.md`**: the former reviewer's notes, kept as history only (no reviewer step since 2026-12-08).
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page explains the method; the development history is in `docs/notes/`; the volume viewer is `docs/volume/`.
 
@@ -72,16 +72,18 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: lab notebook
 
-- **Keep `LOG.md` up to date**, appending a new dated entry after every run or meaningful change:
+- **Keep the log up to date: one file per entry (owner, 2026-12-08).** After every run or meaningful change, start a new entry with `python log/new.py "Title"`. It creates `log/<day>/<HHMM>-<slug>.md` with the `## <day> <HH:MM> — <title>` heading, stamped from the clock in Europe/Amsterdam time, and prints the path; write the body into that file. An entry holds:
   - what was run (command, env vars, seeds, steps), and code changes (file + one line why);
   - the numbers (copy the key lines; put long outputs in a `results/` file and link it);
   - anything odd, failed or suspicious, including results that look too good;
   - what you plan next.
-- **The log is rotated (owner, 2026-12-07).** `LOG.md` holds the current day only. Earlier days are in `log/<day>.md`, one file per day the entries were added, listed at the top of `LOG.md`. When you write the first entry of a new day, first run `python log/rotate.py` (it moves the finished days, rebuilds the index and checks that no line was lost), then append as usual. When looking up an older entry ("LOG.md 2026-12-01"), look in `log/`.
+- **Why and how this avoids conflicts.** Sessions on different branches and computers never write the same file, so merging the log cannot conflict. Add to your own entry file as the work goes on; never edit another session's entry (write a new entry that cites it, e.g. "LOG 2026-12-08 05:12"). There is no shared index to update: the day folder lists entries in time order by file name.
+- **Reading the log.** `python log/show.py` lists every day and where its entries are; `python log/show.py <day>` prints that day's entries in order. Days up to 2026-12-07 are in `log/<day>.md` (one file per day; look there for "LOG.md 2026-12-01"). From 2026-12-08 they are in `log/<day>/`.
+- **Do not append to `LOG.md`.** It is now a fixed header. Sessions that started before the change may still append there; that is harmless (`.gitattributes` union-merges it). `python log/rotate.py`, run by anyone at the start of a new day, moves such entries into `log/<day>/` files; it makes the same change on any branch, so two sessions that both run it merge cleanly.
 - **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Prefer several seeds over one. Say how many runs a claim rests on.
-- **Before running:** write the design and predictions as a LOG entry, then compare against them, plainly, when the results are in.
-- **Log stamps come from the clock:** run `date` in a separate call before writing an entry. Earlier sessions stamped ahead of the clock.
+- **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
+- **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
 - **One shared `main` branch:** other sessions push to it. Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
 - **Plans:** each plan is its own file next to its code, listed in `ROADMAP.md`. Mark a plan's status there when it starts, finishes or is dropped.

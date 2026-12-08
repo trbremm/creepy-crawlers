@@ -2,7 +2,7 @@
 
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
 the way one designs a circuit board: parts with a known job, joined at standard interfaces. Each entry says what the part takes in, what
-it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`LOG.md` today, `log/<day>.md` earlier) and
+it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`log/<day>/` from 2026-12-08, `log/<day>.md` earlier) and
 REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROADMAP.md`. A part is **ready** when it is exact at its trained size in every seed.
 
 **Two kinds of entry:**

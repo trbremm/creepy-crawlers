@@ -1,7 +1,7 @@
 # Roadmap: goals, decisions, lines of work and plans
 
 The one page that says where the project stands and what could come next. Kept by Claude in VS Code; last checked 2026-12-08.
-Details live elsewhere: numbers in the logs (`LOG.md`, `log/<day>.md`), finished parts in `PARTS.md`, and each plan in its own file
+Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry from 2026-12-08, `log/<day>.md` earlier; `python log/show.py` for the index), finished parts in `PARTS.md`, and each plan in its own file
 (table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
 The owner picks what runs next; the order below is a proposal.
 
