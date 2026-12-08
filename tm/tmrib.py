@@ -24,9 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tm
 E = lambda k, d: type(d)(os.environ.get(k, d))
 PART, SEED, STEPS, D, K = E('PART', 'tape'), E('SEED', 1), E('STEPS', 3000), 4, 16
-S, ALPHA, BATCH, LR, TTRAIN, NOISE = 16, 0.5, 32, 0.01, 12, 0.05
+S, ALPHA, BATCH, LR, TTRAIN, NOISE = 16, 0.5, 32, E('LR', 0.01), 12, 0.05
+TICKS = [int(v) for v in os.environ.get('TICKS', '2,5').split(',')]   # ticks per head lesson (low, high+1)
 REACH, BW, CEN = tm.REACH, tm.BW, tm.CEN
-TAG = os.environ.get('TAG', ''); V2 = int(os.environ.get('V2', '0'))   # v2 (after the first join failed): writes held through ACT, tape takes short writes
+TAG = os.environ.get('TAG', ''); V2 = int(os.environ.get('V2', '0')); V3 = int(os.environ.get('V3', '0'))   # v3: the tape school's writer walks like a head, junk values elsewhere   # v2 (after the first join failed): writes held through ACT, tape takes short writes
 
 
 class Rib(tm.Vol):
@@ -74,19 +75,26 @@ def train_tape():
         # placing: write every cell for one phase
         x = torch.cat([torch.ones(BATCH, T, 1), blur(onehot(sym, 3), .3)], -1)
         for k in range(S): h = net.step(h, x, W, NOISE)
-        for ph in range(int(g.integers(4, 7))):          # phases: half write at one cell (an ACT), half hold (a MOVE)
+        cell = g.integers(2, T - 2, size=BATCH)
+        for ph in range(int(g.integers(8, 13)) if V3 else int(g.integers(4, 7))):          # phases: half write at one cell (an ACT), half hold (a MOVE)
             if ph % 2 == 0:
-                cell = g.integers(T, size=BATCH); val = tm.rng_choice(g, [0, 1, 2], [.4, .4, .2], BATCH)
+                if V3: cell = np.clip(cell + g.choice([-1, 0, 1], BATCH), 1, T - 2)          # v3: the writer walks like a head (next to, or on, the last cell)
+                else: cell = g.integers(T, size=BATCH)
+                val = tm.rng_choice(g, [0, 1, 2], [.4, .4, .2], BATCH)
                 on = int(g.integers(0, S // 2)); amp = torch.tensor(g.uniform(.5, 1, BATCH)).float()
                 off = on + int(g.integers(S // 4, S - on + 1)) if V2 else S                       # v2: the write lasts S/4 steps or more, may end early
                 e = torch.zeros(BATCH, T, 1); e[torch.arange(BATCH), torch.as_tensor(cell), 0] = amp
-                x0 = torch.cat([0.05 * torch.rand(BATCH, T, 1), blur(torch.full((BATCH, T, 3), 1 / 3), 0)], -1)
-                x1 = torch.cat([torch.maximum(e, 0.05 * torch.rand(BATCH, T, 1)), blur(onehot(np.broadcast_to(val[:, None], (BATCH, T)), 3), .3)], -1)
+                junk = (torch.distributions.Dirichlet(torch.ones(3)).sample((BATCH, T)) if V3 else torch.full((BATCH, T, 3), 1 / 3))   # v3: whatever the head says elsewhere
+                x0 = torch.cat([(0.1 if V3 else 0.05) * torch.rand(BATCH, T, 1), junk], -1)
+                vv = blur(onehot(np.broadcast_to(val[:, None], (BATCH, T)), 3), .3)
+                if V3: m = torch.zeros(BATCH, T, 1); m[torch.arange(BATCH), torch.as_tensor(cell), 0] = 1; vv = m * vv + (1 - m) * junk
+                x1 = torch.cat([torch.maximum(e, x0[..., :1]), vv], -1)
                 for k in range(S): h = net.step(h, x1 if on <= k < off else x0, W, NOISE)
                 sym = sym.copy(); sym[np.arange(BATCH), cell] = val
             else:
-                x0 = torch.cat([0.05 * torch.rand(BATCH, T, 1), blur(torch.full((BATCH, T, 3), 1 / 3), 0)], -1)
-                for k in range(int(g.integers(S, 2 * S + 1))): h = net.step(h, x0, W, NOISE)
+                junk = (torch.distributions.Dirichlet(torch.ones(3)).sample((BATCH, T)) if V3 else torch.full((BATCH, T, 3), 1 / 3))
+                x0 = torch.cat([(0.1 if V3 else 0.05) * torch.rand(BATCH, T, 1), junk], -1)
+                for k in range(S if V3 else int(g.integers(S, 2 * S + 1))): h = net.step(h, x0, W, NOISE)     # v3: one MOVE phase, as in the machine
             loss = loss + Fn.cross_entropy(net.out(h, T).reshape(-1, 3), torch.as_tensor(sym).reshape(-1)); nloss += 1
         loss = loss / nloss; opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()
         if it % 250 == 0 or it == 1: hist.append(dict(step=it, loss=loss.item())); print(f'tape s{SEED} step {it} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
@@ -119,7 +127,9 @@ def head_inputs(sym_p, phase, setc):
 
 
 def train_head():
-    torch.manual_seed(SEED); g = np.random.default_rng(SEED + 100); net = head_new(SEED); opt = torch.optim.Adam(net.parameters(), lr=LR)
+    torch.manual_seed(SEED); g = np.random.default_rng(SEED + 100); net = head_new(SEED)
+    if os.environ.get('INIT'): net.load_state_dict(torch.load(f'{HERE}/runs/{os.environ["INIT"]}.pt')['state']); g = np.random.default_rng(SEED + 200)   # fine-tune a trained head
+    opt = torch.optim.Adam(net.parameters(), lr=LR)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS); T = TTRAIN; hist = []; t0 = time.time(); B = BATCH
     nos = torch.zeros(B, T, 4)
     for it in range(1, STEPS + 1):
@@ -131,7 +141,7 @@ def train_head():
         st = onehot(head, 4)
         for k in range(S): h = net.step(h, head_inputs(blur(onehot(sym, 3), .3), 1, st), W, NOISE)
         bce = lambda p, y: Fn.binary_cross_entropy(p.clamp(1e-6, 1 - 1e-6), y, reduction='none').mean(-1)
-        for tick in range(int(g.integers(2, 5))):
+        for tick in range(int(g.integers(*TICKS))):
             ns, nh = tm.tm_step(sym, head); sw = int(g.integers(S // 2, S))          # ACT: the tape takes the write at step sw
             at = torch.as_tensor(head > 0).float(); l_act = 0; nact = 0; l_off = 0; noff = 0
             for k in range(S):

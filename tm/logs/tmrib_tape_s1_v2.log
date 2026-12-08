@@ -1,3 +1,17 @@
 /home/user/creepy-crawlers/tm/tmrib.py:55: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
   def onehot(a, n): return Fn.one_hot(torch.as_tensor(a), n).float()
 tape s1 step 1 loss 1.0832 0s
+tape s1 step 250 loss 0.3769 69s
+tape s1 step 500 loss 0.3225 141s
+tape s1 step 750 loss 0.2369 213s
+tape s1 step 1000 loss 0.1614 279s
+tape s1 step 1250 loss 0.0237 344s
+tape s1 step 1500 loss 0.0062 414s
+tape s1 step 1750 loss 0.0124 479s
+tape s1 step 2000 loss 0.0028 544s
+tape s1 step 2250 loss 0.0020 605s
+tape s1 step 2500 loss 0.0054 667s
+tape s1 step 2750 loss 0.0060 727s
+tape s1 step 3000 loss 0.0052 787s
+tape s1 test {'T': 12, 'writes': 200, 'cell_errors_during_writes': 7980, 'cells_checked': 48000, 'right_after_hold': 0.7958333333333333, 'hold_steps': 16000}
+tape s1 test {'T': 32, 'writes': 200, 'cell_errors_during_writes': 18579, 'cells_checked': 128000, 'right_after_hold': 0.7578125, 'hold_steps': 16000}
