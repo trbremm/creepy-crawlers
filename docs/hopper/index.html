@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A grasshopper that judges a jump by peering</title>
+<meta name="description" content="A six-legged grasshopper that walks on library parts and jumps between islands of a pond. It judges the distance by swaying its head and reading the parallax, through shelf parts and one new trained part, the range cell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:1/1;max-height:80vh;background:#ead6ab;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:100%}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#meter{width:100%;height:auto;display:block;background:#ead6ab;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>A grasshopper that judges a jump by peering</h1>
+  <p class="lede">A six-legged grasshopper lives on a pond of small islands. It walks on the library bug's parts. To reach a leaf on another island it stops at the shore, turns to face the leaf, <b>sways its head from side to side</b> and reads how much the leaf seems to move. That is how real locusts judge a jump. Then it loads its hind-leg catapult until the stored energy matches the distance, and lets go. Too short or too long, and it lands in the water.</p>
+  <div class="stage">
+    <div class="fig" id="stageBox"><canvas id="cv" aria-label="Top-down pond: islands, the leaf, and the grasshopper walking, peering and jumping"></canvas></div>
+    <div class="side">
+      <div class="row"><span>Range from</span><button data-a="parts" class="on">trained parts</button><button data-a="hand">true distance</button><button data-a="nopeer">no peering (6 m)</button></div>
+      <div class="row"><span>Pond</span><button data-w="0" class="on">1</button><button data-w="1">2</button><button data-w="2">3</button></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.3">slow</button><button data-v="3">3×</button><button id="pause">pause</button></div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <canvas id="meter" width="520" height="260" aria-label="Peering and charging: the parallax the head sees, the range part's estimate and the spring's charge"></canvas>
+      <p class="note">These are recorded runs of the Python board (<code>hopper/hopper.py record</code>), the same pond for each choice, so you can compare them. Left: the pond seen from above; while it peers, two thin lines run from its swaying head to the leaf. Right: the parallax it reads, the range part's estimate against the true distance, and the catapult's charge.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>How it judges the distance</h2>
+  <p>A grasshopper's eyes are too close together for stereo, so it moves its head instead. Sway the head 0.6 m to the left and 0.6 m to the right, and a leaf 2 m away seems to swing through about 33°, one 10 m away through about 7°. The swing says the distance. Here every step of that is a part from the shelf, joined at the field port, except one:</p>
+  <ul>
+    <li><b>Eye</b>: the shelf's mirror-paired bearing eye (24 columns). Its arrow's sideways part says where the leaf is.</li>
+    <li><b>Memory</b>: a <b>relay chain</b> from the shelf, 11 slices long, used as a <b>delay line</b>. What the eye said enters at its head and comes out half a sway later. A travelling signal is the memory.</li>
+    <li><b>Parallax</b>: the shelf's <b>arrow adder</b> with a half-turn seam: now minus half a sway ago.</li>
+    <li><b>Rectifier</b>: a second half-turn seam, switched by the sway motor itself, turns the parallax over while the head moves one way. Now it is always positive. An operation, not a part.</li>
+    <li><b>Range</b>: the one <b>new part</b>, a three-slice cell schooled to turn the parallax into a distance (2–10 m).</li>
+    <li><b>Catapult</b>: one more arrow adder compares the range with what the spring holds; the extensor loads while the difference is positive, and the trigger fires when it reaches zero. At a 45° take-off, range is proportional to stored energy, so the comparison is linear.</li>
+  </ul>
+  <h2 id="results">Results</h2>
+  <p>Ten ponds of 90 s per arm (the same ten for every arm). Range parts 1 and 3 stand on eye seeds 1 and 3; part 4 is a second try on eye seed 2. Density is the point density of every trained part on the board at once (eye, delay line, both adders, range cell).</p>
+  <div class="scroll"><table>
+  <tr><th>How it judges range</th><th>Density</th><th class="n">Leaves / 90 s</th><th class="n">Jumps that splash</th><th class="n">Range error, median (90%)</th></tr>
+  <tr><td>True distance (hand, the bar)</td><td>–</td><td class="n">10.0</td><td class="n">7%</td><td class="n">0</td></tr>
+  <tr><td><b>Peering, trained parts</b> (range seeds 1 / 3 / 4)</td><td>1×</td><td class="n"><b>9.6 / 10.5 / 10.1</b></td><td class="n">18 / 19 / 6%</td><td class="n">0.21 / 0.38 / 0.71 m (0.7–1.1)</td></tr>
+  <tr><td>Peering, trained parts</td><td>2×</td><td class="n">6.4 / 5.4 / 3.5</td><td class="n">37 / 61 / 65%</td><td class="n">0.9–1.5 m</td></tr>
+  <tr><td>Peering, trained parts</td><td>3×</td><td class="n">6.6 / 8.5 / 4.6</td><td class="n">33 / 25 / 57%</td><td class="n">0.8–0.9 m</td></tr>
+  <tr><td>Peering, trained parts</td><td>½×</td><td class="n">2.2 / 1.2 / 1.5</td><td class="n">69–79%</td><td class="n">1.7–2.5 m</td></tr>
+  <tr><td>No peering (always 6 m)</td><td>–</td><td class="n">7.0</td><td class="n">72%</td><td class="n">–</td></tr>
+  <tr><td>Walker (never jumps)</td><td>–</td><td class="n">0</td><td class="n">–</td><td class="n">–</td></tr>
+  </table></div>
+  <p class="honest"><b>Honest reading.</b> At the density it mostly learned at, the peering grasshopper is as good as one told the true distance, in all three range seeds. Away from it, it is not: at 2× and 3× the whole chain reads distances 1 m off and a third to two thirds of jumps land in the water, though even then it rarely does worse than guessing. At ½× it fails, like every eye part. Blind 6 m jumps eat 7 leaves only because they skip the 3.6 s of peering and try again quickly; 72% of them splash. The range school itself: seed 1 within 0.32–0.45 m median at 1×–2× upstream (90% within 0.8–1.2 m), seed 3 at 1× only, eye seed 2 gave one stuck seed and one weak one; none meets the bar at 3× upstream. Each part was tested on fresh scenes; the pond numbers rest on 10 worlds per row.</p>
+  <p>The same board without the trained parts shows where the work is. A one-reading map from parallax to distance, fit by hand to the eye's output, is right to 0.24–0.41 m (median); through the shelf's relay and adder at 1×, without a gain on the eye's output, the signal drowns in the parts' own noise (median error 1.9 m, chance). A wiring gain of 8 on the eye and a sway-locked seam that turns the parallax upright brought it back.</p>
+  <h2>What is still by hand</h2>
+  <p>The physics (catapult, flight, splash) and a small sequencer: stop when the water is 1 m ahead, turn toward the eye's arrow, sway for 2.5 cycles, then charge. The sway is a hand sine because the shelf's clock ring only keeps time at period 16, not 24. A "decide" school (walk or jump, how long to peer) is the next part to train.</p>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="worlds.js"></script>
+<script>
+(function(){
+'use strict';
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), mt=document.getElementById('meter'), mx=mt.getContext('2d');
+let arm='parts', wi=0, speed=1, paused=false, fi=0, acc=0, last=performance.now();
+const run=()=>HOP.worlds.find(w=>w.arm===arm&&w.world===wi);
+function sel(attr,fn){document.querySelectorAll('['+attr+']').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('['+attr+']').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.getAttribute(attr));}));}
+sel('data-a',v=>{arm=v;}); sel('data-w',v=>{wi=+v;fi=0;}); sel('data-v',v=>{speed=+v;});
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.classList.toggle('on',paused);e.target.textContent=paused?'play':'pause';};
+const scrub=document.getElementById('scrub'); scrub.oninput=()=>{const R=run();fi=Math.floor(scrub.value/1000*(R.frames.length-1));};
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+new ResizeObserver(size).observe(cv); size();
+function view(R){const c=R.islands;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of c){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  const pad=HOP.isl_r+2.5,W=cv.width,H=cv.height,s=Math.min(W/(x1-x0+2*pad),H/(y1-y0+2*pad));const cx=(x0+x1)/2,cy=(y0+y1)/2;return p=>[W/2+(p[0]-cx)*s,H/2-(p[1]-cy)*s,s];}
+const trail=[];
+// Drawn in the owner's pyrography style (docs/style/pyro.js): the pond as a sea wash on the wood with burnt ripples, islands as
+// stippled moss discs, the grasshopper as burnt tubes with knotted joints, the jump as a fading trail over a smudged shadow.
+const PY=Pyro.kit(ctx), PM=Pyro.kit(mx), INK=Pyro.ink;
+function draw(){
+  const R=run(),F=R.frames,f=F[Math.min(fi,F.length-1)],T=view(R),W=cv.width,H=cv.height,d=devicePixelRatio||1;
+  PY.ground(W,H,3);
+  PY.wash(g=>g.rect(0,0,W,H),'sea',.22);
+  for(let i=0;i<16;i++){const y=(i+.5)*H/16,pts=[];for(let x=-10;x<=W+10;x+=24)pts.push([x,y+3*d*Math.sin(x/(45*d)+i*1.7)]);PY.line(pts,{w:.7*d,a:.18,seed:40+i,ends:false});}
+  R.islands.forEach((c,i)=>{const [px,py,s]=T(c),r=HOP.isl_r*s;PY.wash(g=>g.arc(px,py,r,0,7),'moss',.32);PY.stipple(px,py,r*.97,{seed:60+i,n:Math.round(r*1.3),a:.45});PY.circle(px,py,r,{seed:70+i,w:1.6*d,a:.85});
+    for(let k=0;k<7;k++){const an=k*2.4+i,rr=(k%3+1)/4.2*r,x0=px+rr*Math.cos(an),y0=py+rr*Math.sin(an);PY.line([[x0,y0],[x0+2*d,y0-6*d],[x0+3*d,y0-9*d]],{w:.8*d,a:.55,seed:80+k+i*7,ends:false});}});
+  const [x,y,th,z,sway,stored,dest,lx,ly,mode,spl,eaten]=f,A=f[12],Hh=f[13];
+  // the leaf, with its eating circle as a thread
+  {const [px,py,s]=T([lx,ly]);ctx.save();ctx.translate(px,py);ctx.rotate(.6);PY.ball(0,0,.5*s,{ry:.24*s,seed:91,wash:Pyro.tint('moss',.5),n:16});PY.seg(-.55*s,0,.5*s,0,{w:1*d,a:.7,seed:92});ctx.restore();
+   const n=28,pts=[];for(let k=0;k<=n;k++){const an=k/n*6.283;pts.push([px+HOP.eat*s*Math.cos(an),py+HOP.eat*s*Math.sin(an)]);}PY.line(pts,{w:.7*d,a:.35,seed:93,ends:false});}
+  const c=Math.cos(th),sn=Math.sin(th),seg=HOP.seg,head=[x+seg/2*c,y+seg/2*sn];
+  // jump trail
+  if(mode==='a')trail.push([x,y,z]); else if(mode==='w'&&trail.length&&fi%50===0)trail.length=0;
+  if(trail.length>1)PY.trail(trail.map(p=>{const [px,py,s]=T(p);return [px,py-p[2]*s*.6];}),{w:2*d,a:.5});
+  // peering: threads from the swaying head to the leaf
+  const ey=[head[0]-sway*sn,head[1]+sway*c];
+  if(mode==='p'){const [ax,ay]=T(ey),[bx,by]=T([lx,ly]);PY.thread([ax,ay],[bx,by],{a:.6,sag:0,w:1*d,seed:5});PY.knot(ax,ay,2*d);}
+  // shadow, then the body lifted by its height
+  const [sx,sy,s]=T([x,y]);const lift=z*s*.6,sc=1+z*.06;
+  PY.smudge(sx-seg*s*c*.9,sy+seg*s*sn*.9,1.7*s,.75*s,{a:.3,rot:-th});
+  ctx.save();ctx.translate(sx,sy-lift);ctx.rotate(-th);ctx.scale(sc,sc);
+  const L=HOP.leg*s*.8,w=HOP.width*s,lr=Math.max(1.2*d,.07*s);
+  for(let i=0;i<6;i++){const sg=i>>1,side=i%2?-1:1,cx=-sg*seg*s,a=A[i],h=Hh[i];
+    if(sg<2){const fx=cx+L*Math.sin(a),fy=-side*(w/2+L*Math.cos(a)),kx=(cx+fx)/2+3*d,ky=(-side*w/2+fy)/2-side*4*d;PY.leg([[cx,-side*w/2],[kx,ky],[fx,fy]],lr*(h>.5?.8:1),{seed:100+i,a:h>.5?.55:.95});}
+    else{const load=mode==='c'?Math.min(stored/Math.max(dest,1),1):0,fold=mode==='a'?-.25:.35+.5*load,hip=[cx,-side*w/2],knee=[cx-1.25*L*Math.cos(fold)+.6*L,-side*(w/2+.95*L*Math.sin(.9))],foot=[knee[0]-1.2*L*Math.cos(fold*2),knee[1]+side*.45*L*(1-fold)];
+      PY.leg([hip,knee],lr*2.1,{seed:110+i,wash:load>0?Pyro.tint('ember',.25+.5*load):null});PY.leg([knee,foot],lr*1.1,{seed:120+i});}}
+  PY.tube([[-2.9*seg*s,0],[-2.0*seg*s,0],[-1.2*seg*s,0]],[w*.25,w*.45,w*.42],{seed:130,wash:Pyro.tint('moss',.35)});
+  PY.tube([[-1.3*seg*s,0],[-.5*seg*s,0]],[w*.48,w*.45],{seed:131,wash:Pyro.tint('moss',.3)});
+  const hy=mode==='p'?-sway*s/sc:0; PY.ball(.1*seg*s,hy,.42*seg*s,{ry:w*.42,seed:132,wash:Pyro.tint('moss',.4),n:14});
+  PY.knot(.25*seg*s,hy-w*.26,w*.11);PY.knot(.25*seg*s,hy+w*.26,w*.11);
+  PY.line([[.45*seg*s,hy-w*.2],[1.1*seg*s,hy-w*.8],[1.6*seg*s,hy-w*1.15]],{w:1*d,a:.8,seed:133});PY.line([[.45*seg*s,hy+w*.2],[1.1*seg*s,hy+w*.8],[1.6*seg*s,hy+w*1.15]],{w:1*d,a:.8,seed:134});
+  ctx.restore();
+  if(spl){const [px,py]=T(head);for(let k=1;k<4;k++)PY.circle(px,py,(k*8+(fi%20))*d,{w:1.2*d,a:.6,seed:140+k});PY.smudge(px,py,18*d,18*d,{tint:'sea',a:.4});}
+  // readouts
+  const names={w:'walking',s:'waiting at the shore',f:'turning to face the leaf',p:'peering',c:'loading the catapult',a:'in the air'};
+  const dtrue=Math.hypot(lx-head[0],ly-head[1]);
+  document.getElementById("r1").textContent=`${eaten} ${eaten===1?"leaf":"leaves"} · ${(fi*HOP.dt).toFixed(1)} s`;
+  document.getElementById('r2').textContent=(spl?'splash! swimming back · ':'')+(names[mode]||mode)+(mode==='c'||mode==='a'?` · aimed ${dest.toFixed(1)} m`:'')+(mode==='p'||mode==='f'?` · leaf ${dtrue.toFixed(1)} m away`:'')+` · this run: ${R.jumps} jumps, ${R.splashes} splashes in ${Math.round(R.frames.length*HOP.dt)} s`;
+  meter(R,F);
+  scrub.value=Math.round(fi/(F.length-1)*1000);
+}
+function meter(R,F){
+  const W=mt.width,H=mt.height;PM.ground(W,H,8);
+  const n=Math.round(8/HOP.dt),a=Math.max(0,fi-n),ys=v=>H*.6-v*H*.048;
+  PM.label('the last 8 s: range part, true distance (thread), spring charge, head sway',10,18,{size:13});
+  for(let m=0;m<=10;m+=2){PM.thread([30,ys(m)],[W-6,ys(m)],{a:.18,sag:0,seed:m});PM.label(String(m),10,ys(m)+4,{size:12,a:.6});}
+  const X=i=>30+(i-a)/n*(W-36);
+  const line=(fn,o)=>{let pts=[];const flush=()=>{if(pts.length>1)(o.thread?PM.line(pts,{w:1,a:.45,seed:o.seed,ends:false}):(PM.line(pts,{w:o.w||2,a:.9,seed:o.seed,ends:false}),o.tint&&PM.line(pts,{w:(o.w||2)+3,a:.0,seed:o.seed})));pts=[];};
+    for(let i=a;i<=fi;i++){const v=fn(F[i]);if(v==null){flush();continue;}pts.push([X(i),ys(v)]);}flush();};
+  mx.save();
+  line(f=>(f[9]==='p'||f[9]==='c'||f[9]==='f')?Math.hypot(f[7]-f[0]-HOP.seg/2*Math.cos(f[2]),f[8]-f[1]-HOP.seg/2*Math.sin(f[2])):null,{thread:1,seed:3});
+  mx.globalAlpha=1;line(f=>f[9]==='p'?6+5*f[14]:null,{w:2.4,seed:4});
+  line(f=>f[9]==='p'?f[4]*4+1:null,{w:1,seed:6});
+  mx.restore();
+  // the spring as an ember wash under its line
+  let pts=[];for(let i=a;i<=fi;i++){const f=F[i];if(f[9]==='c'||f[9]==='a')pts.push([X(i),ys(f[5])]);else if(pts.length){PM.wash(g=>{g.moveTo(pts[0][0],ys(0));pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(pts[pts.length-1][0],ys(0));},'ember',.35);PM.line(pts,{w:2,a:.9,seed:7,ends:false});pts=[];}}
+  if(pts.length){PM.wash(g=>{g.moveTo(pts[0][0],ys(0));pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(pts[pts.length-1][0],ys(0));},'ember',.35);PM.line(pts,{w:2,a:.9,seed:7,ends:false});}
+  PM.label('range part (thick) · spring (ember) · sway (thin, low)',W-10,H-10,{size:12,align:'right',a:.7});
+}
+function tick(now){const dt=Math.min(now-last,100)/1000;last=now;if(!paused){acc+=dt*speed;const R=run();while(acc>=HOP.dt){acc-=HOP.dt;fi++;if(fi>=R.frames.length){fi=0;trail.length=0;}}}draw();requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+})();
+</script>
+<script src="../style/pin.js" data-pin="#stageBox"></script>
+</body>
+</html>

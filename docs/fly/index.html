@@ -103,6 +103,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <h2>What is hand-written</h2>
   <div class="honest">The senses (what each eye column sees, the tilt, the haltere rates, the optic flow) and the wing hinge (arrow → stroke settings) are written by hand, as the bug's eyes and joints are. So are the eight wiring gains between parts. They were taken from the hand controller, with one change the fly forced: the wings have enormous authority over a 1 mg body, so the old hand controller's gains made the attitude chatter at any 1 ms delay. The hinge gains are about 30 times smaller now. The flight physics averages over each wingbeat; the wings on screen are drawn from the current stroke settings, not simulated.</div>
 </div></section>
+<script src="../style/pyro.js"></script>
 <script src="fly_parts.js"></script>
 <script>
 'use strict';
@@ -252,70 +253,74 @@ function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 
   Wd = r.width; Hd = r.height; sc0 = Math.min(Wd / (2 * 0.87 * ROOM) * 0.92, Hd / (2.2 * ROOM)); ox = Wd / 2; oy = Hd * 0.97; }
 const c30 = Math.cos(30 * deg), s30 = 0.5;
 const iso = (x, y, z) => [ox + (x - y) * c30 * sc0, oy - ((2 * ROOM - x - y) * s30 + z) * sc0];   // the corner x = y = 0 at the back, its walls behind
-function line3(a, b, col, w, dash) { const p = iso(...a), q = iso(...b); cx.strokeStyle = col; cx.lineWidth = w; cx.setLineDash(dash || []); cx.beginPath(); cx.moveTo(...p); cx.lineTo(...q); cx.stroke(); cx.setLineDash([]); }
+// Drawn in the owner's pyrography style (docs/style/pyro.js): the room as web threads on the wood, the path burnt in,
+// stippled shadows, the fly as a stippled body with smudged wing trails.
+const PY = Pyro.kit(cx), PB = Pyro.kit(bx), INK = Pyro.ink;
+function line3(a, b, col, w, dash) { const p = iso(...a), q = iso(...b); PY.line([p, q], { w, col, ends: false, wob: 0 }); }
 function drawRoom() {
-  const ink = css('--ink'), ln = css('--line'), dim = css('--dim');
-  cx.clearRect(0, 0, Wd, Hd);
-  for (let v = 0; v <= ROOM + 1e-9; v += 0.1) {
-    line3([v, 0, 0], [v, ROOM, 0], ln, 1); line3([0, v, 0], [ROOM, v, 0], ln, 1);              // floor
-    line3([0, v, 0], [0, v, ROOM], ln, 1); line3([0, 0, v], [0, ROOM, v], ln, 1);              // left back wall (x = 0)
-    line3([v, 0, 0], [v, 0, ROOM], ln, 1); line3([0, 0, v], [ROOM, 0, v], ln, 1);              // right back wall (y = 0)
+  PY.ground(Wd, Hd, 3); let k = 0;
+  const T = (a, b, al) => PY.thread(iso(...a), iso(...b), { a: al, sag: 0.8 + Pyro.hn(k++) * 1.6, seed: k });
+  for (let v = 0.1; v <= ROOM + 1e-9; v += 0.1) {
+    T([v, 0, 0], [v, ROOM, 0], 0.2); T([0, v, 0], [ROOM, v, 0], 0.2);                 // floor
+    T([0, v, 0], [0, v, ROOM], 0.14); T([0, 0, v], [0, ROOM, v], 0.14);                // left back wall (x = 0)
+    T([v, 0, 0], [v, 0, ROOM], 0.14); T([0, 0, v], [ROOM, 0, v], 0.14);                // right back wall (y = 0)
   }
-  line3([0, 0, 0], [0, 0, ROOM], dim, 1.5); line3([0, 0, 0], [ROOM, 0, 0], dim, 1.5); line3([0, 0, 0], [0, ROOM, 0], dim, 1.5);
+  const o = iso(0, 0, 0); for (const e of [[0, 0, ROOM], [ROOM, 0, 0], [0, ROOM, 0]]) PY.seg(o[0], o[1], ...iso(...e), { w: 1.8, a: 0.85, seed: e[0] * 7 + e[1] * 3 + e[2] + 1 });
 }
-function dot(p, r, col, a) { cx.globalAlpha = a == null ? 1 : a; cx.fillStyle = col; cx.beginPath(); cx.arc(p[0], p[1], r, 0, 6.283); cx.fill(); cx.globalAlpha = 1; }
+function shadowDots(p, rx, n, seed) { const q = iso(p[0], p[1], 0); PY.stipple(q[0], q[1], rx, { ry: rx * 0.5, n, seed, a: 0.5, even: true }); }
 function drawScene() {
-  drawRoom(); const ink = css('--ink'), em = css('--ember'), dim = css('--dim');
-  // trail and its shadows on the floor and both walls
-  for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i], al = i / trail.length;
-    cx.globalAlpha = 0.25 * al; line3([a[0], a[1], 0], [b[0], b[1], 0], dim, 2); line3([0, a[1], a[2]], [0, b[1], b[2]], dim, 1.5); line3([a[0], 0, a[2]], [b[0], 0, b[2]], dim, 1.5);
-    cx.globalAlpha = 0.85 * al; line3(a, b, ink, 1.6); cx.globalAlpha = 1; }
-  // fruit
-  dot(iso(fruit[0], fruit[1], 0), 5, dim, 0.35); line3([fruit[0], fruit[1], 0], fruit, em, 1, [2, 4]);
-  dot(iso(...fruit), Math.max(4, C.FR * sc0), em); dot(iso(fruit[0] - 0.003, fruit[1] + 0.003, fruit[2] + 0.004), 2, '#fff', 0.6);
-  // fly: shadow, drop line, body, wings drawn from the stroke settings (cartoon trails)
-  const p = fly.p; dot(iso(p[0], p[1], 0), 4, dim, 0.4); line3([p[0], p[1], 0], p, dim, 1, [1, 3]);
+  drawRoom();
+  // the path, burnt in (fading), and its stippled shadows on the floor and both walls
+  const n = trail.length;
+  for (let i = 2; i < n; i += 2) { const a = trail[i - 2], b = trail[i], al = i / n;
+    for (const [pa, pb] of [[[a[0], a[1], 0], [b[0], b[1], 0]], [[0, a[1], a[2]], [0, b[1], b[2]]], [[a[0], 0, a[2]], [b[0], 0, b[2]]]]) { const q = iso(...pb); cx.fillStyle = INK(0.3 * al); cx.fillRect(q[0] - 0.6, q[1] - 0.6, 1.3, 1.3); } }
+  PY.trail(trail.map(t => iso(...t)), { w: 2, a: 0.85 });
+  // fruit: a ball with a stem and a stippled shadow; a dotted thread down to the floor
+  shadowDots(fruit, 8, 40, 7); const fq = iso(...fruit), ff = iso(fruit[0], fruit[1], 0);
+  cx.setLineDash([2, 4]); PY.thread(fq, ff, { a: 0.35, sag: 0 }); cx.setLineDash([]);
+  const fr = Math.max(5, C.FR * sc0); PY.ball(fq[0], fq[1], fr, { seed: 21, wash: Pyro.tint('ember', 0.35) }); PY.line([[fq[0], fq[1] - fr], [fq[0] + 2, fq[1] - fr - 5]], { w: 1.3, seed: 4 });
+  // fly: shadow, drop thread, smudged wing trails, stippled body
+  const p = fly.p; shadowDots(p, 7, 30, 9); cx.setLineDash([1, 3]); PY.thread(iso(...p), iso(p[0], p[1], 0), { a: 0.3, sag: 0 }); cx.setLineDash([]);
   const ax = mv(fly.R, [1, 0, 0]), ay = mv(fly.R, [0, 1, 0]), az = mv(fly.R, [0, 0, 1]), L = 0.024;
   const P3 = (f, s, z) => iso(p[0] + L * (f * ax[0] + s * ay[0] + z * az[0]), p[1] + L * (f * ax[1] + s * ay[1] + z * az[1]), p[2] + L * (f * ax[2] + s * ay[2] + z * az[2]));
   const uu = fly.u, ph = fly.t * 2 * Math.PI * 25;   // drawn at 25 Hz, the real beat is 200 Hz
   for (const side of [1, -1]) {
-    const amp = (side > 0 ? uu.phiL : uu.phiR) / 2;
-    for (let g = 0; g < 5; g++) {
+    const amp = (side > 0 ? uu.phiL : uu.phiR) / 2, r0 = P3(0, side * 0.15, 0.2);
+    for (let g = 4; g >= 0; g--) {      // old wing positions as soft smudges, the newest as a burnt outline
       const a = Math.sin(ph - g * 0.35) * amp * 0.5 + uu.phi0, ca = Math.cos(a), sa = Math.sin(a);
-      const tip = P3(-0.2 + 1.1 * sa, side * 1.2 * Math.abs(ca) + side * 0.2, 0.35), r0 = P3(0, side * 0.15, 0.2);
-      cx.globalAlpha = 0.28 - g * 0.05; cx.strokeStyle = ink; cx.lineWidth = 5 - g * 0.7; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(...r0); cx.lineTo(...tip); cx.stroke();
+      const tip = P3(-0.2 + 1.1 * sa, side * 1.2 * Math.abs(ca) + side * 0.2, 0.35), m = [(r0[0] + tip[0]) / 2, (r0[1] + tip[1]) / 2], len = Math.hypot(tip[0] - r0[0], tip[1] - r0[1]) / 2, ang = Math.atan2(tip[1] - r0[1], tip[0] - r0[0]);
+      if (g) PY.smudge(m[0], m[1], len + 1, len * 0.45, { rot: ang, a: 0.16 - g * 0.025 });
+      else PY.circle(m[0], m[1], len, { ry: len * 0.4, rot: ang, w: 1, a: 0.75, seed: side > 0 ? 3 : 5 });
     }
   }
-  cx.globalAlpha = 1; cx.lineCap = 'round'; cx.strokeStyle = ink; cx.lineWidth = 7; cx.beginPath(); cx.moveTo(...P3(-0.7, 0, 0)); cx.lineTo(...P3(0.45, 0, 0)); cx.stroke();
-  dot(P3(0.75, 0, 0.02), 4.5, '#8b1d0e');
-  // halteres: two small knobs behind the wings
-  for (const side of [1, -1]) dot(P3(-0.15, side * 0.4, 0.1 + 0.15 * Math.sin(ph * 1.0 + 3)), 1.8, em);
-  cx.fillStyle = dim; cx.font = 'italic 13px Alegreya, Georgia, serif';
-  cx.fillText(`${fly.t.toFixed(1)} s · click the floor to drop a fruit`, 12, 20);
+  const t0 = P3(-0.7, 0, 0), t1 = P3(0.45, 0, 0); PY.tube([t0, [(t0[0] + t1[0]) / 2, (t0[1] + t1[1]) / 2], t1], [2.8, 3.6, 3.2], { seed: 31 });
+  const hd = P3(0.75, 0, 0.02); PY.ball(hd[0], hd[1], 4.2, { seed: 33, wash: Pyro.tint('rust', 0.45), n: 22 });
+  // halteres: two small knots on stalks behind the wings
+  for (const side of [1, -1]) { const h = P3(-0.15, side * 0.4, 0.1 + 0.15 * Math.sin(ph * 1.0 + 3)), b0 = P3(-0.1, side * 0.15, 0.1); PY.line([b0, h], { w: 0.9, ends: false }); PY.knot(h[0], h[1], 2); }
+  PY.label(`${fly.t.toFixed(1)} s · click the floor to drop a fruit`, 12, 20, { a: 0.75 });
 }
-function arrowPx(c, x, y, v, s, col, w) { c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; const ex = x + v[0] * s, ey = y - v[1] * s;
-  c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.stroke(); const a = Math.atan2(ey - y, ex - x), l = Math.min(8, Math.hypot(ex - x, ey - y));
-  if (l > 2) { c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - l * Math.cos(a - 0.4), ey - l * Math.sin(a - 0.4)); c.lineTo(ex - l * Math.cos(a + 0.4), ey - l * Math.sin(a + 0.4)); c.fill(); } }
+function arrowPx(c, x, y, v, s, col, w) { const K = c === bx ? PB : PY, ex = x + v[0] * s, ey = y - v[1] * s, l = Math.min(8, Math.hypot(ex - x, ey - y));
+  if (l > 2) K.arrow(x, y, ex, ey, { w, col, head: l, seed: Math.round(x + y) }); else K.knot(x, y, w * 0.8); }
 const cap = v => { const l = Math.hypot(v[0], v[1]); return l > 0.5 ? [v[0] * 0.5 / l, v[1] * 0.5 / l] : v; };   // drawn x 70 px, capped at length 0.5
 function drawBoard() {
-  const c = bx, ink = css('--ink'), dim = css('--dim'), em = css('--ember'), ash = css('--ash'), ln = css('--line'); c.clearRect(0, 0, bd.width, bd.height);
-  c.font = '13px "Alegreya Sans", system-ui'; c.textAlign = 'center';
-  // eye rings
-  [['eye round the head', brain.eH.o, brain.eh, 60, 70], ['eye up-down ring', brain.eV.o, brain.ev, 60, 200]].forEach(([nm, o, a, x, y]) => {
-    c.strokeStyle = ln; c.lineWidth = 1; c.beginPath(); c.arc(x, y, 34, 0, 6.283); c.stroke();
+  const c = bx, ink = INK(0.9), dim = INK(0.55), ash = Pyro.tint('ash', 0.9); PB.ground(bd.width, bd.height, 5);
+  c.font = 'italic 13px Alegreya, Georgia, serif'; c.textAlign = 'center';
+  // eye rings: a thread circle with ommatidia as small balls, burnt darker when they see the fruit
+  [['eye round the head', brain.eH.o, brain.eh, 60, 70], ['eye up-down ring', brain.eV.o, brain.ev, 60, 200]].forEach(([nm, o, a, x, y], ri) => {
+    PB.circle(x, y, 34, { w: 0.9, a: 0.35, seed: 40 + ri });
     const b = nm.startsWith('eye round') ? brain.s && brain.s.bh : brain.s && brain.s.bv;
-    for (let i = 0; i < NOM; i++) { const ph = 2 * Math.PI * i / NOM, bb = b ? b[i] : 0; c.globalAlpha = 0.25 + 0.75 * Math.min(1, bb / 0.65);
-      c.fillStyle = em; c.beginPath(); c.arc(x + 34 * Math.cos(ph), y - 34 * Math.sin(ph), 4, 0, 6.283); c.fill(); }
-    c.globalAlpha = 1; arrowPx(c, x, y, a, 30, ink, 2.5); c.fillStyle = dim; c.fillText(nm, x, y + 52);
+    for (let i = 0; i < NOM; i++) { const ph = 2 * Math.PI * i / NOM, bb = b ? Math.min(1, b[i] / 0.65) : 0, ex = x + 34 * Math.cos(ph), ey = y - 34 * Math.sin(ph);
+      if (bb > 0.05) PB.smudge(ex, ey, 7, 7, { tint: 'ember', a: 0.6 * bb }); PB.circle(ex, ey, 3.6, { w: 0.9, a: 0.4 + 0.5 * bb, seed: i }); if (bb > 0.3) PB.knot(ex, ey, 1.6, bb); }
+    arrowPx(c, x, y, a, 30, ink, 2.4); c.fillStyle = dim; c.fillText(nm, x, y + 52);
   });
-  // adders
+  // adders: burnt boxes, the half-turn seam on input b as a hatched band
   const boxes = [[200, 70], [300, 70], [400, 70], [250, 200], [400, 200]], A = brain.A;
-  NAMES.forEach((nm, i) => { const [x, y] = boxes[i]; c.strokeStyle = em; c.lineWidth = 2; c.strokeRect(x - 40, y - 40, 80, 80);
-    c.fillStyle = em; c.globalAlpha = 0.55; c.fillRect(x + 26, y - 40, 6, 80); c.globalAlpha = 1;      // the half-turn seam on input b
-    arrowPx(c, x, y, cap(A[i].inp[0]), 70, dim, 1.2); arrowPx(c, x, y, cap(A[i].inp[1]), 70, ash, 1.2); arrowPx(c, x, y, cap(A[i].out), 70, ink, 3);
+  NAMES.forEach((nm, i) => { const [x, y] = boxes[i];
+    PB.hatch(x + 26, y - 40, 6, 80, { gap: 3, a: 0.6, col: Pyro.tint('ember', 0.75) });
+    PB.line([[x - 40, y - 40], [x + 40, y - 40], [x + 40, y + 40], [x - 40, y + 40]], { close: true, w: 1.6, a: 0.85, seed: 60 + i });
+    arrowPx(c, x, y, cap(A[i].inp[0]), 70, dim, 1.2); arrowPx(c, x, y, cap(A[i].inp[1]), 70, ash, 1.2); arrowPx(c, x, y, cap(A[i].out), 70, ink, 2.8);
     c.fillStyle = ink; c.fillText(nm, x, y + 56); });
-  c.strokeStyle = dim; c.lineWidth = 1;
-  [[240, 70, 260, 70], [340, 70, 360, 70], [440, 70, 470, 70], [290, 200, 330, 200], [440, 200, 470, 200], [100, 70, 160, 70], [100, 200, 210, 200]].forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); });
+  [[240, 70, 260, 70], [340, 70, 360, 70], [440, 70, 470, 70], [290, 200, 330, 200], [440, 200, 470, 200], [100, 70, 160, 70], [100, 200, 210, 200]].forEach(([a, b, d, e], i) => PB.thread([a, b], [d, e], { a: 0.55, sag: 1.5, seed: i, w: 1 }));
   c.fillStyle = dim; c.textAlign = 'left'; c.fillText('→ wings', 470, 74); c.fillText('→ lift', 470, 204);
   if (brain.B) { c.fillStyle = em; c.globalAlpha = 0.85; c.fillRect(130, 128, 60 * Math.max(0, Math.min(1, brain.B.g)), 8); c.globalAlpha = 1; c.strokeStyle = em; c.strokeRect(130, 128, 60, 8);
     c.fillStyle = ink; c.fillText(`loom → brake g ${brain.B.g.toFixed(2)}`, 130, 150); }

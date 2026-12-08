@@ -133,6 +133,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 </div>
 </section>
 
+<script src="../style/pyro.js"></script>
 <script src="parts.js"></script>
 <script>VBUG.load(VBUG.parts);</script>
 <script src="arena.js"></script>
@@ -190,35 +191,38 @@ function bugPts(B) {                               // world points of the body l
   const body = [W2([c[0][0] + 0.5, 0])].concat(c.map(W2)); const tl = c[c.length - 1]; body.push(W2([tl[0] - 0.45, tl[1]]));
   return { body, legs: hips.map((h, i) => [W2(h), W2(feet[i]), grip[i] > 0.5]) };
 }
+// The arena in the owner's pyrography style (docs/style/pyro.js): the field as web threads on wood, bugs as outlined
+// tubes with knotted legs, the species as a soft wash, food as small stippled seeds, spiders burnt in with eight legs.
+const PK = Pyro.kit(g);
 function drawBugGlyph(B, off) {
-  const L = I.o.size, s = Math.min(cv.width, cv.height) / L, P = q => toScr([q[0] + off[0], q[1] + off[1]]), { body, legs } = bugPts(B), col = colOf(A.speciesOf(B.g));
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  g.strokeStyle = B.dead ? GREY() : css('--ink'); g.globalAlpha = B.dead ? 0.4 : 0.75; g.lineWidth = Math.max(1, 0.09 * s); g.beginPath();
-  for (const [h, f, gr] of legs) { const a = P(h), b = P(f); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }
-  g.stroke(); g.globalAlpha = 1;
-  g.strokeStyle = B.dead ? GREY() : col; g.lineWidth = Math.max(2.5, 0.55 * s); g.beginPath(); body.forEach((q, k) => { const p = P(q); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke();
-  const hd = P(body[0]); g.fillStyle = css('--ink'); g.beginPath(); g.arc(hd[0], hd[1], Math.max(2, 0.3 * s), 0, 2 * Math.PI); g.fill();
-  if (B.dead) { g.strokeStyle = css('--ember'); g.lineWidth = 2 * DPR; const m = P(B.e.pos), r = 0.6 * s; g.beginPath(); g.moveTo(m[0] - r, m[1] - r); g.lineTo(m[0] + r, m[1] + r); g.moveTo(m[0] + r, m[1] - r); g.lineTo(m[0] - r, m[1] + r); g.stroke(); }
-  else if (B.ate !== undefined && I.t - B.ate < 20) { g.strokeStyle = css('--ok'); g.lineWidth = 2 * DPR; g.beginPath(); g.arc(hd[0], hd[1], (0.6 + 0.08 * (I.t - B.ate)) * s, 0, 2 * Math.PI); g.stroke(); }
+  const L = I.o.size, s = Math.min(cv.width, cv.height) / L, P = q => toScr([q[0] + off[0], q[1] + off[1]]), { body, legs } = bugPts(B), col = colOf(A.speciesOf(B.g)), rgb = hexRgb(col);
+  const a = B.dead ? 0.35 : 0.9, seed = ((B.g && B.g.id) || 1) * 7;
+  legs.forEach(([h, f, gr], i) => { const p0 = P(h), p1 = P(f); PK.line([p0, [(p0[0] + p1[0]) / 2 + (p1[1] - p0[1]) * 0.15, (p0[1] + p1[1]) / 2 - (p1[0] - p0[0]) * 0.15], p1], { w: Math.max(1, 0.08 * s), a: a * 0.85, seed: seed + i, ends: false });
+    if (gr) PK.knot(p1[0], p1[1], Math.max(1.2, 0.09 * s), a); });
+  const pts = body.map(P), r = Math.max(2.2, 0.3 * s);
+  PK.tube(pts, pts.map((_, k) => r * (k === 0 ? 0.8 : k === pts.length - 1 ? 0.55 : 1)), { seed, a, wash: B.dead ? null : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.45)`, knots: s > 9, cap: false });
+  const hd = pts[0]; PK.ball(hd[0], hd[1], Math.max(2, 0.32 * s), { seed: seed + 3, a, n: 10 });
+  if (B.dead) { const m = P(B.e.pos), q = 0.6 * s; PK.seg(m[0] - q, m[1] - q, m[0] + q, m[1] + q, { w: 2 * DPR, col: Pyro.tint('ember', 0.9) }); PK.seg(m[0] + q, m[1] - q, m[0] - q, m[1] + q, { w: 2 * DPR, col: Pyro.tint('ember', 0.9) }); }
+  else if (B.ate !== undefined && I.t - B.ate < 20) PK.smudge(hd[0], hd[1], (0.7 + 0.08 * (I.t - B.ate)) * s, undefined, { tint: 'moss', a: 0.35 * (1 - (I.t - B.ate) / 20) });
 }
 function drawArena() {
   const L = I.o.size, s = Math.min(cv.width, cv.height) / L, [x0, y0] = toScr([-L / 2, L / 2]);
-  g.clearRect(0, 0, cv.width, cv.height); g.save(); g.beginPath(); g.rect(x0, y0, L * s, L * s); g.clip();
-  g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); for (let k = -L / 2; k <= L / 2; k += 10) { const a = toScr([k, -L / 2]), b = toScr([k, L / 2]), c = toScr([-L / 2, k]), d = toScr([L / 2, k]); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.moveTo(c[0], c[1]); g.lineTo(d[0], d[1]); } g.stroke();
-  g.fillStyle = css('--ok'); for (const f of I.food) { const p = toScr(f); g.beginPath(); g.arc(p[0], p[1], Math.max(2.2 * DPR, 0.32 * s), 0, 2 * Math.PI); g.fill(); }
-  if (watch && !watch.dead) { g.strokeStyle = css('--dim'); g.globalAlpha = 0.5; g.lineWidth = 1.5 * DPR; g.setLineDash([3 * DPR, 4 * DPR]); g.beginPath(); let prev = null;
-    for (const q of watch.path.concat([watch.e.pos])) { const p = toScr(q); if (prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) > L * s / 2) g.moveTo(p[0], p[1]); else if (prev) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); prev = p; }
-    g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  g.clearRect(0, 0, cv.width, cv.height); PK.ground(cv.width, cv.height, 2); g.save(); g.beginPath(); g.rect(x0, y0, L * s, L * s); g.clip();
+  let k0 = 0; for (let k = -L / 2 + 10; k < L / 2; k += 10) { const a = toScr([k, -L / 2]), b = toScr([k, L / 2]), c = toScr([-L / 2, k]), d = toScr([L / 2, k]); PK.thread(a, b, { a: 0.18, sag: 0, seed: k0++ }); PK.thread(c, d, { a: 0.18, sag: 3 * DPR, seed: k0++ }); }
+  for (const f of I.food) { const p = toScr(f), r = Math.max(2.2 * DPR, 0.32 * s); PK.ball(p[0], p[1], r, { seed: Math.round(f[0] * 13 + f[1] * 7), wash: Pyro.tint('moss', 0.4), n: 8, w: 1 }); }
+  if (watch && !watch.dead) { const seg = []; let prev = null; const flush = () => { if (seg.length > 1) PK.trail(seg.slice(), { w: 1.6 * DPR, a: 0.5 }); seg.length = 0; };
+    for (const q of watch.path.concat([watch.e.pos])) { const p = toScr(q); if (prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) > L * s / 2) flush(); seg.push(p); prev = p; } flush(); }
   for (const B of I.bugs) { const p = B.e.pos, m = 6; const offs = [[0, 0]];
     if (p[0] > L / 2 - m) offs.push([-L, 0]); if (p[0] < -L / 2 + m) offs.push([L, 0]); if (p[1] > L / 2 - m) offs.push([0, -L]); if (p[1] < -L / 2 + m) offs.push([0, L]);
     for (const o of offs) drawBugGlyph(B, o); }
-  for (const Sp of I.spiders) { const p = toScr(Sp.p), r = 0.9 * s; g.strokeStyle = css('--ember'); g.lineWidth = Math.max(1.5, 0.12 * s); g.beginPath();
-    for (let k = 0; k < 8; k++) { const a = Sp.th + (k < 4 ? 1 : -1) * (0.5 + 0.45 * (k % 4)) , w = Math.sin(frame * 0.3 + k) * 0.15; g.moveTo(p[0], p[1]); g.lineTo(p[0] + r * 1.6 * Math.cos(a + w), p[1] - r * 1.6 * Math.sin(a + w)); }
-    g.stroke(); g.fillStyle = css('--ember'); g.beginPath(); g.arc(p[0], p[1], r * 0.6, 0, 2 * Math.PI); g.fill(); }
-  if (watch) { const p = toScr(watch.e.pos); g.strokeStyle = css('--ink'); g.lineWidth = 2 * DPR; g.beginPath(); g.arc(p[0], p[1], (watch.g.ns * 0.5 + 1.6) * s, 0, 2 * Math.PI); g.stroke(); }
+  for (const Sp of I.spiders) { const p = toScr(Sp.p), r = 0.9 * s;
+    for (let k = 0; k < 8; k++) { const a = Sp.th + (k < 4 ? 1 : -1) * (0.5 + 0.45 * (k % 4)), w = Math.sin(frame * 0.3 + k) * 0.15, kn = [p[0] + r * 1.0 * Math.cos(a + w), p[1] - r * 1.0 * Math.sin(a + w) - r * 0.3], ft = [p[0] + r * 1.7 * Math.cos(a + w), p[1] - r * 1.7 * Math.sin(a + w)];
+      PK.line([p, kn, ft], { w: Math.max(1.2, 0.1 * s), a: 0.9, seed: k + 90, ends: false }); PK.knot(kn[0], kn[1], Math.max(1.2, 0.07 * s)); }
+    PK.ball(p[0], p[1], r * 0.6, { seed: 77, wash: Pyro.tint('ember', 0.35) }); PK.ball(p[0] + r * 0.5 * Math.cos(Sp.th), p[1] - r * 0.5 * Math.sin(Sp.th), r * 0.32, { seed: 78 }); }
+  if (watch) { const p = toScr(watch.e.pos); PK.circle(p[0], p[1], (watch.g.ns * 0.5 + 1.6) * s, { w: 1.6 * DPR, a: 0.7, seed: 5 }); }
   g.restore();
-  g.strokeStyle = css('--dim'); g.lineWidth = 1; g.strokeRect(x0 + 0.5, y0 + 0.5, L * s - 1, L * s - 1);
-  g.fillStyle = css('--dim'); g.font = `${12 * DPR}px "Alegreya Sans",system-ui,sans-serif`; g.fillText('10 m grid · edges wrap round', x0 + 6 * DPR, y0 + L * s - 6 * DPR);
+  PK.line([[x0 + 1, y0 + 1], [x0 + L * s - 1, y0 + 1], [x0 + L * s - 1, y0 + L * s - 1], [x0 + 1, y0 + L * s - 1]], { close: true, w: 1.6 * DPR, a: 0.7, seed: 9 });
+  PK.label('10 m grid · edges wrap round', x0 + 6 * DPR, y0 + L * s - 6 * DPR, { size: 12 * DPR, a: 0.7 });
 }
 cv.addEventListener('click', ev => {
   const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * cv.width / r.width, y = (ev.clientY - r.top) * cv.height / r.height;

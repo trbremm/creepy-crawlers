@@ -1,0 +1,58 @@
+{
+ "name": "fin_es_s1",
+ "kind": "cell",
+ "job": "fin",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(wave y, steer s) at the joint"
+  ],
+  "outputs": [
+   "bend / 0.533 rad"
+  ]
+ },
+ "school": {
+  "script": "water/finschool.py",
+  "env": {
+   "STAGE": "es",
+   "SEED": 1
+  },
+  "gens": 100,
+  "pop": 12,
+  "sigma": 0.005,
+  "start": "fin_sup_s1",
+  "reward": "m/s along a turning target heading, fish of shelf clock/wave/cord + fins, density drawn per generation"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per generation",
+ "scores": {
+  "es": {
+   "m0.5": 4.057,
+   "m1.0": 4.555,
+   "m2.0": 4.44,
+   "m3.0": 4.488
+  },
+  "sup": {
+   "m0.5": 3.198,
+   "m1.0": 4.066,
+   "m2.0": 3.605,
+   "m3.0": 3.687
+  },
+  "hand": {
+   "m0.5": 3.291,
+   "m1.0": 4.128,
+   "m2.0": 3.881,
+   "m3.0": 3.762
+  }
+ },
+ "ready": true,
+ "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
+ "minutes": 31.3
+}
