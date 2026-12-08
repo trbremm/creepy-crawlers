@@ -71,6 +71,9 @@ def pools(stage, rng):
     if stage in ('VC', 'VD'):                                                   # vision parts (bearing + steer) replace eyes + seek
         p.update(cord=lib.shelf('chain', 'relay'), seek='-', bearing=lib.shelf('module', 'bearing'), steer=lib.shelf('module', 'steer'))
         if stage == 'VD': p['legs'] = lib.shelf('cell', 'leg')
+    if stage in ('DT', 'VDT'):                                                  # all library, legs s2/s3 each through a twist join (angle part)
+        p.update(cord=lib.shelf('chain', 'relay'), seek=lib.shelf('cell', 'seek'), legs=['leg_s2', 'leg_s3'], twist=lib.shelf('cell', 'angle'))
+        if stage == 'VDT': p.update(seek='-', bearing=lib.shelf('module', 'bearing'), steer=lib.shelf('module', 'steer'))
     if stage == 'E': p['antenna'] = lib.shelf('cell', 'antenna')
     if stage == 'EC':                                                           # C + the antenna, v3 parts although none meets its bar (a labelled test)
         p.update(cord=lib.shelf('chain', 'relay'), seek=lib.shelf('cell', 'seek'), antenna=[n for n in lib.shelf('cell', 'antenna', ready=False) if '_v3_' in n])

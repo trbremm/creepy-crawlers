@@ -1,2 +1,10 @@
 stage EC ns 4 mix 0: food 11.20 sd 4.51 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s1'] legs old:leg_s3 352s
 stage EC ns 4 mix 1: food 11.50 sd 3.77 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s2 cord ['relay_s1'] legs old:leg_s3 840s
+stage EC ns 4 mix 2: food 10.50 sd 3.88 | clock wave_invert_s3 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s1'] legs old:leg_s2 1364s
+stage EC ns 4 mix 3: food 9.90 sd 4.81 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s1 cord ['relay_s1'] legs old:leg_s2 1847s
+stage EC ns 4 mix 4: food 11.20 sd 5.02 | clock wave_invert_s3 wave ['wave_invert_s2'] seek seek_v3_s3 cord ['relay_s2'] legs old:leg_s3 2463s
+stage EC ns 4 mix 5: food 11.00 sd 4.43 | clock wave_invert_s3 wave ['wave_invert_s2'] seek seek_v3_s1 cord ['relay_s2'] legs old:leg_s3 2986s
+stage EC ns 4 mix 6: food 7.50 sd 5.12 | clock wave_invert_s2 wave ['wave_invert_s2'] seek seek_v3_s3 cord ['relay_s2'] legs old:leg_s2 3554s
+stage EC ns 4 mix 7: food 11.10 sd 4.46 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s3'] legs old:leg_s3 3883s
+stage EC ns 4: mixes median 11.05 min 7.50 max 11.50 (8 mixes x 10 worlds)
+stage EC ns 4 logs: stuck share median 0.064

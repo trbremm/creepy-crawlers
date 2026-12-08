@@ -89,6 +89,8 @@ class Brain:
             assert len(spec['legs']) == 2 * ns; self.groups = {}
             for i, n in enumerate(spec['legs']): self.groups.setdefault(n, []).append(i)
             self.cells = {n: Cell(n, len(ix)) for n, ix in self.groups.items()}
+        self.twist = None                                                   # twist join on each leg's swing, turned by an angle part's arrow
+        if spec.get('twist'): self.twist = Cell(spec['twist'], 2 * ns)
 
     @torch.no_grad()
     def step(self, eye, a, h, side, sg, feel=None):
@@ -116,6 +118,9 @@ class Brain:
         own = np.stack([a / C.AMAX, 2 * h - 1], 1); f = torch.tensor(np.stack([ws, own], 1), dtype=torch.float32)
         act = np.zeros((2 * ns, 2))
         for n, ix in self.groups.items(): act[ix] = self.cells[n].step(f[ix]).numpy()
+        if self.twist is not None:
+            tw = self.twist; tw.h, ar = tw.st.step(tw.h, torch.tensor(np.stack([sl * side, np.zeros_like(sl)], 1)[:, None], dtype=torch.float32))
+            m = torch.tensor(np.stack([act[:, 0], np.zeros(2 * ns)], 1), dtype=torch.float32); act[:, 0] = PT.turn(m, ar[:, tw.outs[0]])[:, 0].numpy()
         return act, s0
 
 
@@ -125,6 +130,7 @@ def random_spec(ns, rng, pools, piece=4, clock_n=11):
     cuts = [piece] * (ns // piece) + ([ns % piece] if ns % piece else [])
     spec = dict(segments=ns, clock=dict(part=pick(pools['clock']), n=clock_n), wave=[[pick(pools['wave']), n] for n in cuts], seek=pick(pools['seek']),
                 antenna=pick(pools['antenna']) if pools.get('antenna') else None)
+    if pools.get('twist'): spec['twist'] = pick(pools['twist'])
     if pools.get('bearing'): spec['seer'] = dict(bearing=pick(pools['bearing']), steer=pick(pools['steer']), N=12)
     spec['cord'] = [[pick(pools['cord']), n] for n in cuts] if isinstance(pools['cord'], list) else pools['cord']
     spec['legs'] = [pick(pools['legs']) for _ in range(2 * ns)] if isinstance(pools['legs'], list) else pools['legs']
