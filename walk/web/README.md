@@ -13,3 +13,10 @@ Not ported: the sine/MLP baselines, `leg2`, the steering (target) runs.
 - `vbug_parts.json`: every trained part of the bug (wave + clock, port, cord, leg, seek v2; seeds 1–3), written by `bug/export_js.py`.
 - `vbug_test.js`: `node vbug_test.js` replays `bug/results/js_ref_*.json` (written by `python bug/export_js.py`): brain alone, body alone, and the whole bug closed loop.
 - `build.py` inlines both into the page at `/*VBUG*/`. The critter is the "Volume bug" type in the toy.
+
+## The seeing bug (2026-12-08)
+
+- `seebug.js`: JavaScript port of `library/port.py` (Strip, the field port), `library/compose.py` (Chain, Ring, Brain with a seer and the old legs) and `library/vision.py` (ring_eyes, Seer). Needs `vbug.js` (Ribbon, legs, body).
+- `seebug_parts.json`: the library clock/wave invert and relay parts, the vision thread's bearing and steer parts (seeds 1–3), and the three seeing bugs A, B, C of the toy (arena mixes), written by `library/export_js.py`.
+- `seebug_test.js`: `node seebug_test.js` replays `library/results/js_ref_seer_*.json`.
+- `build.py` inlines both at `/*SEEBUG*/`. The critter is the "Seeing bug" type in the toy.
