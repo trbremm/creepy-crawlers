@@ -92,6 +92,12 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
   - a new page gets a button with a small schematic on the landing page (`docs/index.html`) and the Home button (copy it from any sub-page).
 - **Keep the animated or interactive part independent of the scrolling text and controls.** On a page with a canvas, animation or other live view, that view must stay in sight while the reader scrolls: lay it out as a sticky column beside the text on wide screens, and load `docs/style/pin.js` (`<script src="../style/pin.js" data-pin="#yourCanvas"></script>`), which moves it to a floating corner pane once the reader scrolls past it. Full-screen demos (`critters/`, `tentacle/`) do it by keeping the stage fixed and scrolling only the panel below.
 
+## Working agreement: the owner's drawing style (owner, 2026-12-09: "All toys should have my drawing style")
+
+- **Every toy and every drawing on the site is in the owner's pyrography style** (`docs/style/STYLE.md`, from the owner's own burnt-wood board): pale wood ground, burnt sepia lines that wobble a little and darken at their ends, legs and bodies as outlined tubes with knots at the joints, stippled shading (denser away from the light, upper left), short hatching, thin sagging threads for grids and room edges, soft smudges and fading trails for anything fast.
+- **Draw with the shared kit, not new code:** `<script src="../style/pyro.js"></script>`, then `const P = Pyro.kit(ctx)`: `P.ground(w, h)`, `P.line`, `P.seg`, `P.thread`, `P.grid`, `P.ball`, `P.circle`, `P.stipple`, `P.hatch`, `P.tube`, `P.leg`, `P.knot`, `P.smudge`, `P.trail`, `P.arrow`, `P.label`, `P.plate`. Colour only as soft washes (`Pyro.tint('ember' | 'ash' | 'moss' | 'ochre' | 'plum' | 'sea' | 'rust' | 'clay', alpha)`), never bright fills. SVG schematics: class `pyro` on the `<svg>` (wobble filter) or `pyro-plate` on its box (wood and burnt ink in dark mode too; `style/pyro.css`).
+- The board stays pale wood in dark mode (a lit board on a dark page): draw canvases with `Pyro.ink`, not the page's `--ink`.
+
 ## Working agreement: density-averaged links (owner, 2026-12-08: "averaging should be a rule")
 
 - **Every new part is trained with density-averaged links.** What a point hears is divided by the point density (the expected neighbour weight), not summed raw. Use `library/density.py`'s `DenseStrip` with `norm=True` (or the same division in `port.Strip`, `vol.Ribbon`, `wave2` once they get it).

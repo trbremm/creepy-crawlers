@@ -137,6 +137,7 @@ C reads blank: halt (H)                     H: stays where it is</div>
 </div>
 </section>
 <script src="weights.js"></script>
+<script src="../style/pyro.js"></script>
 <script>
 'use strict';
 const REACH = 1.6, BW = 0.3, CEN = [0, .4, .8, 1.2], ALPHA = .5, S = 16;
@@ -256,7 +257,7 @@ const MACHINES = {
     note: 'Two ribbons trained apart (tape seed 1, head seed 1). Without noise this pair is exact to the halt at 4, 6 and 8 bits, and for 1,000 steps at 32 bits. It has no robustness to noise: even 0.05 in the neurons usually breaks it within tens of steps. The head was trained with noise only up to 0.05, and nothing rounds the signals between the two parts.'},
   clocked: {label: 'Clocked: one volume', make: n => new ClockedMachine(n),
     note: 'Try the noise slider. This volume was trained with noise 0.1, and at that level it stays exact for thousands of steps. Past it there is a cliff: at 0.2 it usually slips within a few hundred steps, and the slip happens at the head.'}};
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), PK = Pyro.kit(ctx);   // drawn in the owner's pyrography style (docs/style/pyro.js)
 const $ = id => document.getElementById(id);
 let M, playing = true, acc = 0, last = 0;
 const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
@@ -272,36 +273,38 @@ function value(cells) { let v = 0; const m = M.T - M.n === 4 ? 2 : 1; for (const
 function draw() {
   const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1;
   if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); PK.ground(W, H, 4);
   const cells = M.cells(), T = cells.length, cw = Math.min(70, (W - 40) / T), x0 = (W - cw * T) / 2, ty = H * 0.68, ink = css('--ink'), ember = css('--ember'), line = css('--line'), dim = css('--dim'), ash = css('--ash');
   // the points of each volume above each cell (one band per volume; pads not drawn)
   const layers = M.layers(), bandH = (ty - 60) / layers.length;
   layers.forEach(([vol, label], li) => {
     const off = vol.T > T ? 1 : 0, p = vol.p, top = 30 + li * bandH;
-    ctx.fillStyle = dim; ctx.font = '14px Alegreya Sans, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(label, 12, top + 4);
+    PK.label(label, 12, top + 4, { size: 14, a: 0.7 });
     for (let t = 0; t < T; t++) for (let k = 0; k < vol.K; k++) {
       const i = ((t + off) * vol.K + k) * vol.D; let a = 0; for (let d = 0; d < vol.D; d++) a += vol.h[i + d]; a /= vol.D;
       const r = sig(p.r_raw[k]), th = p.th[k], z = sig(p.z_raw[k]);
       const cx = x0 + (t + z) * cw, cy = top + 14 + (bandH - 30) * (0.5 + 0.5 * r * Math.sin(th));
-      ctx.beginPath(); ctx.arc(cx, cy, 1.5 + 4 * Math.min(1, Math.abs(a)), 0, 7); ctx.fillStyle = a >= 0 ? ink : ash; ctx.globalAlpha = 0.25 + 0.75 * Math.min(1, Math.abs(a)); ctx.fill(); ctx.globalAlpha = 1;
+      const aa = Math.min(1, Math.abs(a)); if (aa > 0.15) PK.smudge(cx, cy, 3 + 6 * aa, undefined, { tint: a >= 0 ? null : 'ash', a: 0.3 * aa }); ctx.fillStyle = a >= 0 ? Pyro.ink(0.3 + 0.7 * aa) : Pyro.tint('ash', 0.3 + 0.7 * aa); ctx.beginPath(); ctx.arc(cx, cy, 1 + 2.4 * aa, 0, 7); ctx.fill();
     }
   });
-  // the tape
+  // the tape: cells burnt into the board (a 1 is a burnt square, a 0 a hatched one, a blank a faint dashed outline), the head a burnt arrow
   cells.forEach((c, t) => {
-    const x = x0 + t * cw + 3, w = cw - 6, wrong = c.sym !== c.esym || c.head !== c.ehead;
-    ctx.lineWidth = 2; ctx.strokeStyle = wrong ? ember : ink; ctx.setLineDash(c.sym === BLK ? [4, 4] : []);
-    ctx.fillStyle = c.sym === SYM1 ? ink : c.sym === SYM0 ? line : 'transparent';
-    ctx.globalAlpha = 0.35 + 0.65 * c.p[c.sym]; ctx.fillRect(x, ty, w, w); ctx.globalAlpha = 1; ctx.strokeRect(x, ty, w, w); ctx.setLineDash([]);
-    ctx.fillStyle = c.sym === SYM1 ? css('--bg') : ink; ctx.font = `600 ${Math.round(w * .45)}px Alegreya, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const x = x0 + t * cw + 3, w = cw - 6, wrong = c.sym !== c.esym || c.head !== c.ehead, sure = 0.35 + 0.65 * c.p[c.sym], ec = Pyro.tint('ember', 0.95);
+    if (c.sym === SYM1) { ctx.fillStyle = Pyro.ink(0.82 * sure); ctx.fillRect(x, ty, w, w); PK.stippleRect(x, ty, w, w, { side: 'even', a: 0.4, seed: t }); }
+    else if (c.sym === SYM0) PK.hatch(x, ty, w, w, { gap: 5, a: 0.35 * sure, seed: t });
+    if (c.sym === BLK) { ctx.setLineDash([4, 4]); PK.line([[x, ty], [x + w, ty], [x + w, ty + w], [x, ty + w]], { close: true, w: 1.2, a: 0.4, seed: t + 3 }); ctx.setLineDash([]); }
+    else PK.line([[x, ty], [x + w, ty], [x + w, ty + w], [x, ty + w]], { close: true, w: 1.8, a: 0.9, col: wrong ? ec : null, seed: t + 3 });
+    ctx.fillStyle = c.sym === SYM1 ? '#f4e4c4' : Pyro.ink(0.9); ctx.font = `600 ${Math.round(w * .45)}px Alegreya, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(c.sym === BLK ? '' : String(c.sym), x + w / 2, ty + w / 2);
     if (c.head) {
-      ctx.fillStyle = ember; ctx.globalAlpha = c.hp[c.head]; ctx.beginPath(); ctx.moveTo(x + w / 2, ty - 6); ctx.lineTo(x + w / 2 - 12, ty - 26); ctx.lineTo(x + w / 2 + 12, ty - 26); ctx.closePath(); ctx.fill();
-      ctx.font = '700 16px Alegreya Sans, sans-serif'; ctx.fillText('CRH'[c.head - 1], x + w / 2, ty - 38); ctx.globalAlpha = 1;
+      ctx.globalAlpha = c.hp[c.head]; PK.smudge(x + w / 2, ty - 18, 16, 14, { tint: 'ember', a: 0.35 });
+      PK.line([[x + w / 2 - 11, ty - 26], [x + w / 2, ty - 6], [x + w / 2 + 11, ty - 26]], { w: 2, a: 0.9, seed: t + 9 }); PK.seg(x + w / 2, ty - 30, x + w / 2, ty - 8, { w: 2, a: 0.9, seed: t + 11, ends: false });
+      ctx.fillStyle = ec; ctx.font = '700 16px Alegreya, Georgia, serif'; ctx.textBaseline = 'middle'; ctx.fillText('CRH'[c.head - 1], x + w / 2, ty - 42); ctx.globalAlpha = 1;
     }
-    if (wrong) { ctx.fillStyle = ember; ctx.font = '600 12px Alegreya Sans, sans-serif'; ctx.fillText('≠', x + w / 2, ty + w + 14); }
+    if (wrong) { ctx.fillStyle = ec; ctx.font = '600 13px Alegreya, serif'; ctx.fillText('≠', x + w / 2, ty + w + 14); }
   });
-  ctx.fillStyle = dim; ctx.font = '14px Alegreya Sans, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText('the tape (most likely symbol; paler = less sure)', 12, ty + cw + 30 > H - 8 ? H - 8 : ty + cw + 30);
+  ctx.textBaseline = 'alphabetic';
+  PK.label('the tape (most likely symbol; paler = less sure)', 12, ty + cw + 30 > H - 8 ? H - 8 : ty + cw + 30, { size: 14, a: 0.7 });
   const v = value(cells); const m = M.T - M.n === 4 ? 2 : 1; $('count').textContent = v === null ? '?' : `${v}  (${cells.slice(m, -m).map(c => c.sym).join('')})`;
   const halted = Math.max(...cells.map(c => c.hp[HH])); $('lamp').classList.toggle('on', halted > .5);
   $('tick').textContent = `step ${M.tick}`;
