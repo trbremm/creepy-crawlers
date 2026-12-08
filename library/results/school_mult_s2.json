@@ -1,0 +1,96 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.15657
+  },
+  {
+   "step": 250,
+   "loss": 0.11548
+  },
+  {
+   "step": 500,
+   "loss": 0.13729
+  },
+  {
+   "step": 750,
+   "loss": 0.10948
+  },
+  {
+   "step": 1000,
+   "loss": 0.14186
+  },
+  {
+   "step": 1250,
+   "loss": 0.12692
+  },
+  {
+   "step": 1500,
+   "loss": 0.10991
+  },
+  {
+   "step": 1750,
+   "loss": 0.14035
+  },
+  {
+   "step": 2000,
+   "loss": 0.14201
+  },
+  {
+   "step": 2250,
+   "loss": 0.14831
+  },
+  {
+   "step": 2500,
+   "loss": 0.10931
+  },
+  {
+   "step": 2750,
+   "loss": 0.11981
+  },
+  {
+   "step": 3000,
+   "loss": 0.09413
+  }
+ ],
+ "kind": "cell",
+ "job": "mult",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(a, 0)",
+   "(b, 0)"
+  ],
+  "outputs": [
+   "a x b"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "mult",
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "a b, one tick late; a a slow line or a sine of period 12-28, b a slow line"
+ },
+ "scores": {
+  "rmse_late1": 0.3844994604587555,
+  "rmse_ontime": 0.3848242163658142,
+  "rmse_late2": 0.3841826319694519,
+  "rmse_late1_both_large": 0.9379773139953613
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
+ "minutes": 18.6,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1"
+}

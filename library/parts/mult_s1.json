@@ -1,0 +1,43 @@
+{
+ "name": "mult_s1",
+ "kind": "cell",
+ "job": "mult",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(a, 0)",
+   "(b, 0)"
+  ],
+  "outputs": [
+   "a x b"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "mult",
+   "SEED": 1
+  },
+  "steps": 3000,
+  "teacher": "a b, one tick late; a a slow line or a sine of period 12-28, b a slow line"
+ },
+ "scores": {
+  "rmse_late1": 0.36028751730918884,
+  "rmse_ontime": 0.36316531896591187,
+  "rmse_late2": 0.3596694767475128,
+  "rmse_late1_both_large": 0.888033926486969
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
+ "minutes": 17.9,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1"
+}

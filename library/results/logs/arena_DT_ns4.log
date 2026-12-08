@@ -1,0 +1,9 @@
+stage DT ns 4 mix 0: food 13.10 sd 2.55 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 246s
+stage DT ns 4 mix 1: food 12.80 sd 2.52 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s2 cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 464s
+stage DT ns 4 mix 2: food 14.00 sd 2.90 | clock wave_invert_s3 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 669s
+stage DT ns 4 mix 3: food 13.90 sd 2.66 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s1 cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 926s
+stage DT ns 4 mix 4: food 13.70 sd 2.97 | clock wave_invert_s3 wave ['wave_invert_s2'] seek seek_v3_s3 cord ['relay_s2'] legs ['leg_s2', 'leg_s3'] 1140s
+stage DT ns 4 mix 5: food 13.50 sd 1.75 | clock wave_invert_s3 wave ['wave_invert_s2'] seek seek_v3_s1 cord ['relay_s2'] legs ['leg_s2', 'leg_s3'] 1345s
+stage DT ns 4 mix 6: food 13.20 sd 2.75 | clock wave_invert_s2 wave ['wave_invert_s2'] seek seek_v3_s3 cord ['relay_s2'] legs ['leg_s2', 'leg_s3'] 1574s
+stage DT ns 4 mix 7: food 14.40 sd 3.26 | clock wave_invert_s2 wave ['wave_invert_s3'] seek seek_v3_s3 cord ['relay_s3'] legs ['leg_s2', 'leg_s3'] 1823s
+stage DT ns 4: mixes median 13.60 min 12.80 max 14.40 (8 mixes x 10 worlds)

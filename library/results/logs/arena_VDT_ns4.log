@@ -1,0 +1,9 @@
+stage VDT ns 4 mix 0: food 9.80 sd 1.40 | clock wave_invert_s2 wave ['wave_invert_s3'] seek {'bearing': 'bearing_s3', 'steer': 'steer_s1', 'N': 12} cord ['relay_s3'] legs ['leg_s2', 'leg_s3'] 289s
+stage VDT ns 4 mix 1: food 10.50 sd 2.50 | clock wave_invert_s2 wave ['wave_invert_s3'] seek {'bearing': 'bearing_s3', 'steer': 'steer_s1', 'N': 12} cord ['relay_s3'] legs ['leg_s2', 'leg_s3'] 529s
+stage VDT ns 4 mix 2: food 10.30 sd 1.62 | clock wave_invert_s3 wave ['wave_invert_s3'] seek {'bearing': 'bearing_s2', 'steer': 'steer_s1', 'N': 12} cord ['relay_s2'] legs ['leg_s2', 'leg_s3'] 788s
+stage VDT ns 4 mix 3: food 10.40 sd 1.80 | clock wave_invert_s2 wave ['wave_invert_s3'] seek {'bearing': 'bearing_s3', 'steer': 'steer_s1', 'N': 12} cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 1025s
+stage VDT ns 4 mix 4: food 9.20 sd 1.17 | clock wave_invert_s3 wave ['wave_invert_s2'] seek {'bearing': 'bearing_s1', 'steer': 'steer_s2', 'N': 12} cord ['relay_s3'] legs ['leg_s2', 'leg_s3'] 1251s
+stage VDT ns 4 mix 5: food 10.10 sd 1.30 | clock wave_invert_s3 wave ['wave_invert_s2'] seek {'bearing': 'bearing_s2', 'steer': 'steer_s2', 'N': 12} cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 1505s
+stage VDT ns 4 mix 6: food 10.00 sd 1.90 | clock wave_invert_s2 wave ['wave_invert_s2'] seek {'bearing': 'bearing_s1', 'steer': 'steer_s2', 'N': 12} cord ['relay_s3'] legs ['leg_s2', 'leg_s3'] 1786s
+stage VDT ns 4 mix 7: food 10.00 sd 1.95 | clock wave_invert_s2 wave ['wave_invert_s3'] seek {'bearing': 'bearing_s3', 'steer': 'steer_s3', 'N': 12} cord ['relay_s1'] legs ['leg_s2', 'leg_s3'] 1997s
+stage VDT ns 4: mixes median 10.05 min 9.20 max 10.50 (8 mixes x 10 worlds)
