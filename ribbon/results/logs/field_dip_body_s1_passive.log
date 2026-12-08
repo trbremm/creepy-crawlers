@@ -1,0 +1,22 @@
+field_dip_body_s1_passive step 1 loss 0.5187 0s
+field_dip_body_s1_passive step 250 loss 0.0351 16s
+field_dip_body_s1_passive step 500 loss 0.0300 31s
+field_dip_body_s1_passive step 750 loss 0.0343 46s
+field_dip_body_s1_passive step 1000 loss 0.0173 62s
+field_dip_body_s1_passive step 1250 loss 0.0238 77s
+field_dip_body_s1_passive step 1500 loss 0.0178 92s
+field_dip_body_s1_passive step 1750 loss 0.0165 108s
+field_dip_body_s1_passive step 2000 loss 0.0166 122s
+field_dip_body_s1_passive step 2250 loss 0.0119 137s
+field_dip_body_s1_passive step 2500 loss 0.0098 151s
+field_dip_body_s1_passive step 2750 loss 0.0520 166s
+field_dip_body_s1_passive step 3000 loss 0.0071 181s
+field_dip_body_s1_passive step 3250 loss 0.0073 195s
+field_dip_body_s1_passive step 3500 loss 0.0078 209s
+field_dip_body_s1_passive step 3750 loss 0.0090 223s
+field_dip_body_s1_passive step 4000 loss 0.0077 238s
+field_dip_body_s1_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.09606429189443588, 'amp_tail': 1.0126113891601562, 'phase_tail': 0.6052738428115845, 'n': 12}
+field_dip_body_s1_passive alone_24 {'followed': 0.75, 'tail': False, 'followed_pf': 0.7916666865348816, 'tail_pf': False, 'rmse_tail': 0.39183810353279114, 'amp_tail': 0.6751581430435181, 'phase_tail': -20.469120025634766, 'n': 24}
+field_dip_body_s1_passive ports_every6_24 {'followed': 0.75, 'tail': False, 'followed_pf': 0.7916666865348816, 'tail_pf': False, 'rmse_tail': 0.44841837882995605, 'amp_tail': 0.6287823915481567, 'phase_tail': -27.537151336669922, 'n': 24}
+field_dip_body_s1_passive alone_96 {'followed': 0.1979166716337204, 'tail': False, 'followed_pf': 0.1979166716337204, 'tail_pf': False, 'rmse_tail': 0.6312568187713623, 'amp_tail': 0.2135246843099594, 'phase_tail': -22.751955032348633, 'n': 96}
+field_dip_body_s1_passive ports_every6_96 {'followed': 0.1875, 'tail': False, 'followed_pf': 0.1979166716337204, 'tail_pf': False, 'rmse_tail': 0.7465269565582275, 'amp_tail': 0.09607670456171036, 'phase_tail': 57.98749923706055, 'n': 96}
