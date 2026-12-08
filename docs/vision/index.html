@@ -136,6 +136,18 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </table>
 <div class="honest">With two or three times the points per column, the learned stack matches the hand-made input (gap 0–2 points). At the trained 1&times; it is about 5–7 points behind; averaging cost the hand-input ring too (96% &rarr; 91%), so most of the old gap was the rule, not the stack. At half density both eyes are at chance: motion compares neighbouring columns, and 8 random points per column are too few. That is a known limit, not trained for.</div>
 
+<h3 id="chiasm">Does a crossing remove the handedness?</h3>
+<p>In insects the map crosses over between layers (the chiasm). We asked whether one crossing would cure the bearing eye's handedness (right at its trained size of 12 units, wrong at other sizes) without running the eye twice. Five eyes, trained at 12 units under the averaging rule, 3 seeds each; median bearing error with one blob:</p>
+<table>
+<tr><th>eye</th><th>6 units</th><th>8–16 units</th><th>24–32 units</th></tr>
+<tr><td>one ring</td><td>40–59°</td><td>4–52°</td><td>43–64°</td></tr>
+<tr><td><b>mirror pair</b> (the ring on the scene and on its reflection)</td><td>5° (2 of 3)</td><td>3–6°</td><td>2–6°</td></tr>
+<tr><td>two layers, no crossing</td><td>41–43°</td><td>5–34°</td><td>30–53°</td></tr>
+<tr><td>two layers with a crossing</td><td>55–58°</td><td>5–41°</td><td>44–56°</td></tr>
+<tr><td>crossing, one part for both layers</td><td>5–33°</td><td>4–31°</td><td>18–44°</td></tr>
+</table>
+<div class="honest">A crossing does not make an eye symmetric. Part A followed by the mirror image of part B is still a handed machine: its own mirror image is a different machine. Only two copies side by side (the mirror pair) cancel, and they do in 3 of 3 seeds. Using one part for both layers helps a little in 1–2 of 3 seeds, not reliably. The error off size is a rotation that grows with distance from the trained size, and its direction is learned (it flips between seeds). In real insects the chiasm keeps the map in order where the wiring flips; it is not a symmetry device.</div>
+
 <h2>Next skills (planned)</h2>
 <ul>
 <li><b>Edges:</b> where brightness changes; with the same steer part it gives wall-following for the bug stuck on logs.</li>
