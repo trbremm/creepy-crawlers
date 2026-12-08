@@ -76,7 +76,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 <section class="band">
 <div class="wrap">
   <h1>Evolution arena</h1>
-  <p class="lede">Volume bugs compete for food, season after season, in your browser. Every bug is built from the same frozen, trained volume parts as the <a href="../critters/">critters toy</a>'s Volume bug. Evolution trains nothing: it only chooses which trained seed fills each slot, how many segments the body has, and nudges a few biases. The best eaters breed the next season.</p>
+  <p class="lede">Volume bugs compete for food, season after season, in your browser. Every bug is built from frozen, trained parts off the part library's shelf, the same parts as the <a href="../critters/">critters toy</a>'s library bug and seeing bug. Evolution trains nothing: it only chooses which shelf part fills each slot (including the eye ring and the twisted legs), how many segments the body has, and how strongly the eyes see. The best eaters breed the next season.</p>
   <div class="stage">
     <div class="fig" id="fig"><canvas id="arena" tabindex="0" aria-label="The arena from above: each bug is a coloured line with legs, food is small dots. Click a bug to watch it in the glossary."></canvas></div>
     <div class="side">
@@ -108,7 +108,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
       </div>
 
       <h2>Bug glossary</h2>
-      <p class="note">Each living species, drawn in ink from its best member right now. A species is one choice of trained seeds for the four slots (wave, cord, leg, seek); its name is made from those seeds. Click a card, or a bug in the arena, to watch it.</p>
+      <p class="note">Each living species, drawn in ink from its best member right now. A species is one choice of shelf parts for the six slots (clock, wave, sense, cord, legs, twist); its name is made from the sense, the legs and the twist, and ends with the clock, wave and cord seeds. Click a card, or a bug in the arena, to watch it.</p>
       <div class="gloss" id="gloss"></div>
       <p class="note" id="glossMore"></p>
 
@@ -118,14 +118,14 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
       <h2>How it works</h2>
       <div class="about">
         <ul>
-          <li><b>The bug.</b> The critters toy's Volume bug, unchanged: a clock ring drives a wave chain along the body, two eyes feed a seek part, a cord carries its turn command down the body, and one leg part runs every leg. The page loads the exact JavaScript of the toy (checked against Python to 1e-5) and its exported trained numbers.</li>
-          <li><b>What evolves.</b> For each of the four slots, which of the three trained seeds fills it (81 species). The number of segments, 3 to 10. A small shift (starting at zero) added to the 16 point biases of the seek part and of the leg part. A gain on the eyes.</li>
+          <li><b>The bug</b> (since 2026-12-08 afternoon) is built from the part library's shelf: every part is a trained part, joined to the next through the standard field port. A clock ring drives a wave chain along the body; the sense makes a steer, which a cord carries down the body; one leg part runs every leg. The page loads the critters toy's library composer, checked against Python on six bugs (leg commands within 2e-4, the same food eaten), and the exported trained numbers.</li>
+          <li><b>What evolves.</b> Which shelf part fills each slot: the clock (invert part, seed 2 or 3), the wave (seed 2 or 3), the sense (two eyes with a seek part, seed 1–3, or the eye ring: 12 eyes, a bearing ring and a steer part, three pairs), the cord (relay, seed 1–3), the legs (the first volume bug's leg part, seed 2 or 3, or a library leg part, seed 2 or 3) and the twist (none, or a twist join on every library leg, turned by an angle part, seed 2 or 3). That makes 576 species (old legs have no twist join). Also the number of segments, 3 to 10, and a gain on the eyes. Nothing is nudged inside a part any more: the earlier arena shifted part biases, and that added nothing.</li>
           <li><b>A season.</b> 40 seconds of bug time (2,000 steps) on a 60 m square that wraps round: walk off one edge and you come in at the other, so there are no walls the bugs cannot sense. Food is shared: a pellet goes to whoever reaches it first and reappears somewhere else. Score: pellets eaten.</li>
-          <li><b>Breeding.</b> The two best are kept as they are. Every other place goes to the winner of a contest of three picked at random, half the time mixed slot by slot with a second winner, then mutated: a slot may swap seed (8% per slot), the body may grow or shrink a segment (25%), the bias shifts drift a little.</li>
+          <li><b>Breeding.</b> The two best are kept as they are. Every other place goes to the winner of a contest of three picked at random, half the time mixed slot by slot with a second winner, then mutated: a slot may swap to another of its options (8% per slot), the body may grow or shrink a segment (25%), the eye gain drifts a little.</li>
           <li><b>Spiders</b> (off unless you choose them) are hand-written hunters, not volumes. The bugs cannot see them: a caught bug just stops for the rest of the season, so spiders only reward eating early and fast.</li>
           <li><b>Colours.</b> A species keeps its colour while it lives. Only eight colours exist; smaller species are grey until a colour is free.</li>
         </ul>
-        <div class="honest" id="honest"><b>What it did headless</b> (this same code under node, default settings, 4 runs of 40 generations): the mean bug ate <b>5.2</b> pellets in generation 0 (4.9 to 5.6 across the runs) and <b>7.8</b> in generations 35 to 39 (7.3 to 8.1). Almost all of that gain comes in the first 4 or 5 generations, from losing seed choices that cannot reach food (wave seed 1 fell from about 11% of bugs to 3%) and from shorter bodies (5.8 segments on average to 4.4). After that the mean only wanders: the bias and eye-gain nudges add nothing I can tell apart from season-to-season luck, which is large: the champion, kept unchanged into the next season, won again only 18 times in 156 seasons. The runs do not agree on one winner: wave seed 2 took over in all four, but the other slots ended differently in each. Read the mean line, not the best.</div>
+        <div class="honest" id="honest"><b>What it did headless</b> (this same code under node, default settings, 4 runs of 40 generations, every slot open to the whole shelf; <code>results/shelf_seed*.json</code>, LOG 2026-12-08 15:11): the mean bug ate <b>5.9</b> pellets in generation 0 (5.4 to 6.5 across the runs) and <b>8.3</b> in generations 35 to 39 (7.7 to 8.9). Evolution threw out the library's own legs: about half the bugs had them at the start, 0 to 3 of 24 at the end, in all four runs, so the twist join they carry is barely tested here. The two eyes and the seek part beat the ring of 12 eyes at these sizes (17 to 23 of 24 bugs by the end). Three runs went to short bodies (3 segments); the fourth to long ones (7.5) and the lowest mean. Season-to-season luck is large, and the runs do not agree on one winner. Read the mean line, not the best.</div>
         <p class="note">Later: several browsers as islands, sending their best genomes to a shared store and taking in migrants. The engine is ready for it (<code>emigrants</code> and <code>immigrate</code> in <code>arena.js</code>); there is no store yet, so nothing leaves your browser.</p>
       </div>
     </div>
@@ -148,9 +148,13 @@ const css = v => cssCache[v] || (probe.style.color = `var(${v})`, cssCache[v] = 
 let I = null, speed = 1, playing = true, watch = null, watchPinned = false, tps = 0, frame = 0;
 
 // ---------- species: names and colours ----------
-const GEN_A = ['Puls', 'Und', 'Rot'], GEN_B = ['ella', 'ipes', 'ator'], EP_A = ['brevi', 'longi', 'curvi'], EP_B = ['pes', 'ceps', 'gradus'];
-const SLOTWORD = ['wave', 'cord', 'leg', 'seek'];
-function nameOf(k) { const s = k.split('').map(c => +c - 1); return GEN_A[s[0]] + GEN_B[s[1]] + ' ' + EP_A[s[2]] + EP_B[s[3]]; }
+// a species is one option per slot (clock, wave, sense, cord, legs, twist); its key is the option numbers, its name is made from the sense,
+// the legs and the twist, with clock, wave and cord seeds as a variety
+const GENUS = ['Binocula', 'Bifrons', 'Bicornis', 'Cyclops', 'Cyclopella', 'Cyclopina'], EPI = ['veteripes', 'antiquipes', 'novipes', 'neopes'], TWIST = ['', ' tortus', ' torquatus'];
+const SLOTWORD = ['clock', 'wave', 'sense', 'cord', 'legs', 'twist'];
+const OPTWORD = [['2', '3'], ['2', '3'], ['two eyes, seek 1', 'two eyes, seek 2', 'two eyes, seek 3', 'eye ring, bearing 3 + steer 1', 'eye ring, bearing 1 + steer 1', 'eye ring, bearing 3 + steer 2'], ['1', '2', '3'], ['old 2', 'old 3', 'library 2', 'library 3'], ['none', 'angle 2', 'angle 3']];
+function nameOf(k) { const s = k.split('').map(c => +c - 1); return GENUS[s[2]] + ' ' + EPI[s[4]] + (s[4] >= 2 ? TWIST[s[5]] : '') + ' ' + OPTWORD[0][s[0]] + OPTWORD[1][s[1]] + OPTWORD[3][s[3]]; }
+const partsOf = k => k.split('').map((v, i) => i === 5 && +k[4] <= 2 ? null : SLOTWORD[i] + ' <b>' + OPTWORD[i][+v - 1] + '</b>').filter(Boolean).join(' · ');
 let slotOf = new Map();                          // species -> colour slot (0..7); kept while the species lives
 function assignColours() {
   const counts = {}; for (const B of I.bugs) { const k = A.speciesOf(B.g); counts[k] = (counts[k] || 0) + 1; }
@@ -281,10 +285,10 @@ function buildGloss() {
     const el = document.createElement('button'); el.className = 'gcard'; el.type = 'button';
     const s = k.split(''), meanNs = list.reduce((a, B) => a + B.g.ns, 0) / list.length;
     el.innerHTML = `<canvas width="500" height="250" aria-hidden="true"></canvas><h3><span class="sw" style="background:${colOf(k)}"></span>${nameOf(k)}</h3>
-      <div class="f">seeds: ${s.map((v, i) => SLOTWORD[i] + ' <b>' + v + '</b>').join(' · ')}</div>
+      <div class="f">${partsOf(k)}</div>
       <div class="f"><b>${list.length}</b> alive · <b>${meanNs.toFixed(1)}</b> segments on average · since gen <b>${I.firstSeen[k] ?? I.gen}</b></div>
       <div class="f" data-live></div>`;
-    el.setAttribute('aria-label', `${nameOf(k)}, seeds ${s.join(' ')}, ${list.length} alive. Watch its best member.`);
+    el.setAttribute('aria-label', `${nameOf(k)}, ${partsOf(k).replace(/<\/?b>/g, '')}, ${list.length} alive. Watch its best member.`);
     el.onclick = () => { watch = leaderOf(list); watchPinned = true; buildGloss(); };
     box.appendChild(el); cards.push({ k, list, el, cv: el.querySelector('canvas'), live: el.querySelector('[data-live]') });
   }

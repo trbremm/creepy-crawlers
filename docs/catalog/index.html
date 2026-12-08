@@ -58,6 +58,17 @@ a{color:var(--acc)}
 .card code{font-size:11.5px;color:var(--mute);overflow-wrap:anywhere}
 .prod.order .items{justify-content:center;align-items:center;color:var(--mute);font:italic 14px Georgia,serif}
 .honest{margin:20px 0 0;padding:10px 14px;border-left:3px solid var(--mute);background:var(--panel);font-size:14.5px;max-width:86ch}
+.bench .benchgrid{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:18px 28px;margin-top:12px;align-items:start}
+@media (max-width:860px){.bench .benchgrid{grid-template-columns:1fr}}
+#twfig{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;width:100%;aspect-ratio:520/380;min-width:260px}
+#twfig.cc-pinned{width:340px;height:249px}
+#twc{display:block;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px;margin:8px 0 10px;font-size:14.5px}
+.ctl label{display:flex;align-items:center;gap:8px}
+.ctl input[type=range]{flex:1}
+.ctl output{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.ctl .chk{grid-column:1/-1}
+.readout{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:4px;max-width:none}
 footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 
 /* drawing marks */
@@ -86,9 +97,28 @@ footer{margin-top:44px;font-size:13.5px;color:var(--mute)}
 
 <div id="shelves"></div>
 
+<section id="bench" class="unit bench">
+<div class="sign">On the bench: a·b·c by two turns</div>
+<div class="benchgrid">
+<div id="twfig"><canvas id="twc" aria-label="Two dials and a trace: the number a turned twice, once by b's angle and once by c's"></canvas></div>
+<div class="benchtext">
+<p>Two <b>number-to-angle</b> parts from the shelf, running here in your browser with their trained weights. Each reads one number through its field slice and points its arrow at angle arccos of that number. A <b>twist join</b> turned by that arrow multiplies whatever crosses it: the arrow (a, 0) turned by arccos b comes out with x = a·b. Turned again by arccos c, it gives a·b·c. Nothing in the chain is trained to multiply; the turn does it.</p>
+<div class="ctl">
+ <label>a <input type="range" id="twa" min="-1" max="1" step="0.01" value="0.8"><output id="twav"></output></label>
+ <label>b <input type="range" id="twb" min="-1" max="1" step="0.01" value="0.6"><output id="twbv"></output></label>
+ <label>c <input type="range" id="twcc" min="-1" max="1" step="0.01" value="-0.5"><output id="twcv"></output></label>
+ <label class="chk"><input type="checkbox" id="tww"> let b and c drift on their own (slow sines)</label>
+ <label>first part <select id="tws1"></select></label>
+ <label>second part <select id="tws2"></select></label>
+</div>
+<p class="readout" id="twout"></p>
+<p class="small mute">Each part answers one tick late, so the product follows a change two ticks behind; the trace compares it with the exact a·b·c of those ticks. The error is only each part's map from a number to an angle: over 400-tick tests, a·b·c stays within RMSE 0.016–0.022 for all 25 pairs of the 5 ready seeds (LOG 14:39), and this page's code gives the same arrows as the Python to 1e-6 (<code>node docs/catalog/twist_check.js</code>). What it cannot do: divide. Near b = 0 the arrow points straight up and the product vanishes; 1/b would need a stretch, not a turn.</p>
+</div></div>
+</section>
+
 <p class="honest"><b>What is not on the shelves.</b> The spheres (opposite point, halfway circle) have their points fixed by the sphere, so there are no learned places to draw; their datasheets are in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/PARTS.md">PARTS.md</a>. The older units, many trained on Game of Life, and the known <em>reactions</em> between units (copy, transplant, overlay, mirror, pair) are on the <a href="table.html">periodic table</a>, kept as history.</p>
 
-<footer>Points from <code>library/parts/</code>, <code>ribbon/runs/</code>, <code>ribbon/tree/runs/</code> and <code>tm/runs/</code>, read by <code>python docs/catalog/build.py</code> into <code>shelf_points.js</code>. Card numbers from each part's <code>.json</code> in the library and from the log (<code>log/2026-12-08/</code>: 10:34, 12:09, 12:41, 13:14; tentacle 07:22, 10:35; Turing machine 07:39, 10:36; trees LOG 05:45). Shelves made 8 December 2026.</footer>
+<footer>Points from <code>library/parts/</code>, <code>ribbon/runs/</code>, <code>ribbon/tree/runs/</code> and <code>tm/runs/</code>, read by <code>python docs/catalog/build.py</code> into <code>shelf_points.js</code>. Card numbers from each part's <code>.json</code> in the library and from the log (<code>log/2026-12-08/</code>: 10:34, 12:09, 12:41, 13:14; tentacle 07:22, 10:35; Turing machine 07:39, 10:36; trees LOG 05:45). The bench runs <code>twist.js</code> with weights from <code>python library/export_twistdemo.py</code>. Shelves made 8 December 2026.</footer>
 </div>
 
 <script src="shelf_points.js"></script>
@@ -175,7 +205,13 @@ const SHELVES = [
    nums: 'Walks straight in 3 of 6 seeds (100, 108, 71% of the teacher), turns in 1 of 6 (seed 3: 89%). The weak part: in a bug it halves the food, 7.1 against 15.6 a minute with the old legs.', code: 'library/school.py JOB=leg'},
   {key: 'angle_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Angle', kind: 'cell · for the twist join',
    what: 'Writes a gain as a turn: from the steer s, the arrow at angle arccos(g), g = 1 − 1.5·max(0, s). A join turned by that arrow multiplies the wave by g.',
-   nums: 'Gain within RMSE 0.05 in 2 of 3 seeds (0.050, 0.046); seed 1 at 0.63. Not yet joined into a bug.', code: 'library/school.py JOB=angle'},
+   nums: 'Gain within RMSE 0.05 in 2 of 3 seeds (0.050, 0.046); seed 1 at 0.63. Joined into the twisted-leg bug of the critters toy.', code: 'library/school.py JOB=angle'},
+  {key: 'nangle_s', seeds: [1, 2, 3, 4, 5, 6], draw: 'cell3', name: 'Number to angle', kind: 'cell · general twist control',
+   what: 'Writes any number b in [−1, 1] as a turn: the arrow at angle arccos(b), one tick late. A twist join turned by it multiplies by b, and two in a row make a·b·c: <a href="#bench">try it below</a>.',
+   nums: 'cos of the angle within RMSE 0.05 of b in 5 of 6 seeds (0.031–0.043; seed 3 at 0.054). As a multiplier a·b: RMSE 0.019–0.033 in 6 of 6; chained a·b·c: 0.016–0.022, all 25 pairs of ready seeds.', code: 'library/school.py JOB=nangle'},
+  {key: 'mult_s', seeds: [1, 2, 3], draw: 'cellFPF', name: 'Flat multiplier', kind: 'cell · kept as a failure',
+   what: 'Tried to make a·b from two field slices with tanh units alone, no twist.',
+   nums: 'RMSE 0.36, 0.38, 0.10 against a·b (bar 0.10): 0 of 3; where |a| and |b| are both above 0.8, 0.28–0.94. The twist above does the job 3 to 19 times better.', code: 'library/school.py JOB=mult'},
  ]],
  ['Senses and steering', 'Seek and antenna are field-port cells. Bearing and steer come from the vision thread: older ribbon parts with trained input gains and read-outs, whose output still crosses as a field-port arrow.', [
   {key: 'seek_v3_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Seek', kind: 'cell · version 3',
@@ -224,7 +260,6 @@ const SHELVES = [
    what: 'A bump that walks the tape, reads, and asks for writes.', nums: 'With a good tape: an exact counter for 16,369 ticks at 64 bits, 1 of 3 seeds. Breaks at noise 0.05 (phantom heads).', code: 'tm/tmrib.py PART=head'},
  ]],
 ];
-const ORDER = [['Multiplier', 'cell on the field port', 'a·b from two field slices, for the leg that cannot turn. Its school is running (log 13:20).']];
 
 function seedSvg(e, draw, k = 1) {
   const [W, H, inner] = DRAW[draw](e);
@@ -248,11 +283,84 @@ function product(P) {
 }
 let html = '';
 for (const [title, note, prods] of SHELVES) html += `<section class="unit"><div class="sign">${title}</div><p class="note">${note}</p><div class="row">${prods.map(product).join('')}</div></section>`;
-html += `<section class="unit"><div class="sign">On order</div><div class="row">${ORDER.map(([nm, k, w]) => `<div class="prod order"><div class="items">empty: the school is running</div><div class="card"><div class="top"><div><b class="nm">${nm}</b><span class="kind">${k}</span></div><div class="price"><b>73</b><span>learned numbers</span></div></div><p class="what">${w}</p></div></div>`).join('')}</div></section>`;
 document.getElementById('shelves').innerHTML = html;
 // the key's two small drawings
 document.getElementById('keyP').innerHTML = slice(null, 23, 15, PT.seek_v3_s1, 13);
 document.getElementById('keyF').innerHTML = field(10, 15, 13);
 </script>
+<script src="twist_parts.js"></script>
+<script src="twist.js"></script>
+<script>
+// The bench: two number-to-angle parts and two twist joins, one tick per frame (about 25 a second).
+(function () {
+  const $ = id => document.getElementById(id), seeds = Object.keys(TWIST.parts);
+  for (const [id, d] of [['tws1', 0], ['tws2', 1]]) { const sel = $(id);
+    seeds.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = 'seed ' + n.split('_s')[1]; sel.appendChild(o); }); sel.selectedIndex = d; }
+  let g1, g2, ab = 0, abc = 0, t = 0, hist = [], ins = [];
+  const reset = () => { g1 = new TWISTJS.NAngle($('tws1').value); g2 = new TWISTJS.NAngle($('tws2').value); };
+  reset(); $('tws1').onchange = $('tws2').onchange = reset;
+  const val = id => +$(id).value;
+  const cv = $('twc'), ctx = cv.getContext('2d'), css = getComputedStyle(document.documentElement);
+  const col = n => css.getPropertyValue(n).trim() || '#888';
+  function tick() {
+    let a = val('twa'), b = val('twb'), c = val('twcc');
+    if ($('tww').checked) { b = 0.95 * Math.sin(t / 37); c = 0.95 * Math.cos(t / 23); $('twb').value = b; $('twcc').value = c; }
+    ins.push([a, b, c]); if (ins.length > 3) ins.shift();
+    const aPrev = ins.length > 1 ? ins[ins.length - 2][0] : a;   // a waits one tick to meet b's angle, as in the Python
+    const u1 = g1.step(b), u2 = g2.step(c);
+    const abNew = TWISTJS.turn([aPrev, 0], u1)[0], abcNew = TWISTJS.turn([ab, 0], u2)[0];
+    const abIn = ab; ab = abNew; abc = abcNew;
+    const exact = ins.length > 2 ? ins[0][0] * ins[0][1] * ins[1][2] : a * b * c;   // a[t-2]·b[t-2]·c[t-1]
+    hist.push([abc, exact]); if (hist.length > 240) hist.shift(); t++;
+    return { a, b, c, u1, u2, aPrev, abIn, exact };
+  }
+  function dial(x0, y0, R, inArrow, u, label, inName, outName) {
+    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0, y0, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0 - R - 6, y0); ctx.lineTo(x0 + R + 6, y0); ctx.stroke();
+    const ph = Math.atan2(u[1], u[0]), m = Math.hypot(u[0], u[1]);
+    ctx.strokeStyle = col('--acc'); ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x0, y0, R * 0.32, 0, -ph, ph > 0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = 0.45; arrow(x0, y0, x0 + R * m * Math.cos(ph), y0 - R * m * Math.sin(ph), col('--acc'), 1.5); ctx.globalAlpha = 1;
+    arrow(x0, y0, x0 + R * inArrow, y0, col('--mute'), 3);
+    const o = TWISTJS.turn([inArrow, 0], u), ox = x0 + R * o[0], oy = y0 - R * o[1];
+    arrow(x0, y0, ox, oy, col('--ink'), 3);
+    ctx.strokeStyle = col('--ink'); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, y0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = col('--ok'); ctx.beginPath(); ctx.arc(ox, y0, 4.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = col('--mute'); ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(label, x0, y0 + R + 18); ctx.fillText(`in: ${inName}   out (green): ${outName}`, x0, y0 - R - 8);
+  }
+  function arrow(x0, y0, x1, y1, c, w) {
+    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    const a = Math.atan2(y1 - y0, x1 - x0), L = 5 + w * 1.5; if (Math.hypot(x1 - x0, y1 - y0) < 3) return;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - L * Math.cos(a - 0.4), y1 - L * Math.sin(a - 0.4)); ctx.lineTo(x1 - L * Math.cos(a + 0.4), y1 - L * Math.sin(a + 0.4)); ctx.fill();
+  }
+  function draw(s) {
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr * W / 520, 0, 0, dpr * H / 380, 0, 0); ctx.clearRect(0, 0, 520, 380);
+    dial(130, 118, 84, s.aPrev, s.u1, `turned by arccos b  (b = ${s.b.toFixed(2)})`, 'a', 'a·b');
+    dial(390, 118, 84, s.abIn, s.u2, `turned by arccos c  (c = ${s.c.toFixed(2)})`, 'a·b', 'a·b·c');
+    // trace
+    const x0 = 30, x1 = 505, y0 = 300, A = 58;
+    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.strokeRect(x0, y0 - A, x1 - x0, 2 * A);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = col('--mute'); ctx.font = '11px system-ui'; ctx.textAlign = 'right'; ctx.fillText('1', x0 - 4, y0 - A + 9); ctx.fillText('−1', x0 - 4, y0 + A); ctx.fillText('0', x0 - 4, y0 + 4);
+    for (const [k, c, w] of [[1, col('--mute'), 4], [0, col('--ink'), 1.6]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.globalAlpha = k ? 0.5 : 1; ctx.beginPath();
+      hist.forEach((h, i) => { const x = x1 - (hist.length - 1 - i) * (x1 - x0) / 239, y = y0 - A * h[k]; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.globalAlpha = 1; }
+    ctx.textAlign = 'left'; ctx.fillStyle = col('--mute'); ctx.fillText('a·b·c from the two turns (dark) and exact (wide pale), last 240 ticks', x0, y0 + A + 16);
+  }
+  const errs = [];
+  function frame() {
+    const s = tick();
+    if (t > 12) { errs.push((abc - s.exact) ** 2); if (errs.length > 240) errs.shift(); }   /* the parts start from rest: skip their first 12 ticks, as the Python test does */
+    draw(s);
+    $('twav').textContent = s.a.toFixed(2); $('twbv').textContent = s.b.toFixed(2); $('twcv').textContent = s.c.toFixed(2);
+    $('twout').innerHTML = `a·b·c by the turns <b>${abc.toFixed(3)}</b> &nbsp; exact ${s.exact.toFixed(3)} &nbsp; off by ${(abc - s.exact).toFixed(3)}<br>` +
+      `RMSE over the last ${errs.length} ticks: ${errs.length ? Math.sqrt(errs.reduce((x, y) => x + y, 0) / errs.length).toFixed(3) : "–"} &nbsp; (tick ${t})`;
+  }
+  setInterval(frame, 40);
+})();
+</script>
+<script src="../style/pin.js" data-pin="#twfig"></script>
 </body>
 </html>

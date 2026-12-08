@@ -1,13 +1,16 @@
 // The evolution arena's engine: no drawing, so the same file runs in the page and under node (docs/arena/run_node.js).
 // Needs parts.js (Sim + VBUG, copied from the critters toy by build.py) loaded first.
 //
-// Every bug is the critters toy's Volume bug: a body of `ns` segments with one leg pair each, run only by trained volume
-// parts joined at ports (clock ring -> wave chain, eyes -> seek -> cord, both -> one leg part per leg). Nothing here is
-// trained by gradient. Evolution only chooses among the parts that already exist and nudges them:
-//   - which trained seed fills each of the four slots (wave, cord, leg, seek: 3 seeds each, 81 combinations),
-//   - the number of segments (3 to 10),
-//   - a small shift added to the 16 point biases of the seek part and of the leg part,
-//   - the gain on the two eyes.
+// Every bug is built from the part library's shelf (library/ in the repository), the same JavaScript composer as the critters toy's
+// library bug (LIBBUG, checked against Python's library/compose.py). Nothing here is trained by gradient. Evolution only chooses which
+// trained parts fill each slot, joined through the standard field port:
+//   clock   invert wave part closed into a ring (seed 2 or 3)
+//   wave    invert wave chain along the body (seed 2 or 3)
+//   sense   two eyes and a seek part (seek v3, seed 1, 2 or 3), or the eye ring: 12 eyes, a bearing ring and a steer part (3 pairs)
+//   cord    relay chain carrying the steer down the body (seed 1, 2 or 3)
+//   legs    the first volume bug's leg part (seed 2 or 3, "old legs") or a library leg part (seed 2 or 3)
+//   twist   none, or a twist join on every library leg turned by an angle part (seed 2 or 3); old legs have no twist join
+// plus the number of segments (3 to 10) and the gain on the eyes. 2 x 2 x 6 x 3 x (2 + 2 x 3) = 576 species.
 // A generation is one season in a shared world (a square that wraps round, so there are no walls the bugs cannot sense):
 // food is shared and taken by whoever reaches it first; the score is food eaten. Then the next generation is bred from
 // the best (elites kept, tournament picks, crossover per slot, mutation).
@@ -15,54 +18,50 @@
 // Built as one Island so migration can be added later: island.emigrants(k) hands out the best genomes as plain JSON,
 // island.immigrate(list) takes genomes in and they replace the worst at the next breeding.
 (function (root) {
-const V = root.VBUG;
+const V = root.VBUG, LB = root.LIBBUG, SB = root.SEEBUG;
 const KC = () => V.parts.consts;
 
 function rngOf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function gaussOf(rnd) { return () => { let u = 0, v = 0; while (u === 0) u = rnd(); while (v === 0) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }; }
 
-const SLOTS = ['wave', 'cord', 'leg', 'seek'];
+const SLOTS = ['clock', 'wave', 'sense', 'cord', 'legs', 'twist'];
+const OPTS = {                                   // every option of every slot: the shelf parts it uses
+  clock: ['wave_invert_s2', 'wave_invert_s3'],
+  wave: ['wave_invert_s2', 'wave_invert_s3'],
+  sense: [{ seek: 'seek_v3_s1' }, { seek: 'seek_v3_s2' }, { seek: 'seek_v3_s3' },
+          { seer: { bearing: 'bearing_s3', steer: 'steer_s1', N: 12 } }, { seer: { bearing: 'bearing_s1', steer: 'steer_s1', N: 12 } }, { seer: { bearing: 'bearing_s3', steer: 'steer_s2', N: 12 } }],
+  cord: ['relay_s1', 'relay_s2', 'relay_s3'],
+  legs: ['old:2', 'old:3', ['leg_s2'], ['leg_s3']],
+  twist: [null, 'angle_s2', 'angle_s3'] };
+const NOPT = SLOTS.map(k => OPTS[k].length);
 const NS_MIN = 3, NS_MAX = 10;
 const DEF = { pop: 24, food: 36, size: 60, season: 2000, eat: 0.9, elite: 2, tour: 3, cross: 0.5,
-  pSeed: 0.08, pNs: 0.25, pBias: 0.5, sBias: 0.06, sGain: 0.12, spiders: 0, spiderV: 0.9, spiderSee: 10 };
+  pSeed: 0.08, pNs: 0.25, sGain: 0.12, spiders: 0, spiderV: 0.9, spiderSee: 10 };
 
 // ---------- genomes (plain JSON, so they can travel between islands later) ----------
 let nextId = 1;
-function speciesOf(gm) { return gm.seeds.join(''); }
+function speciesOf(gm) { const s = gm.seeds.slice(); if (s.length === 6 && s[4] <= 2) s[5] = 1; return s.join(''); }   // old legs carry no twist join, so their twist slot does not count
 function randomGenome(rnd) {
-  return { id: nextId++, seeds: SLOTS.map(() => 1 + Math.floor(rnd() * 3)), ns: 3 + Math.floor(rnd() * 6), gain: 1,
-    dSeek: new Array(16).fill(0), dLeg: new Array(16).fill(0), parent: 0, born: 0, food: null };
+  return { id: nextId++, seeds: NOPT.map(n => 1 + Math.floor(rnd() * n)), ns: 3 + Math.floor(rnd() * 6), gain: 1, parent: 0, born: 0, food: null };
 }
-function copyGenome(g) { return { id: g.id, seeds: g.seeds.slice(), ns: g.ns, gain: g.gain, dSeek: g.dSeek.slice(), dLeg: g.dLeg.slice(), parent: g.parent, born: g.born, food: g.food }; }
+function copyGenome(g) { return { id: g.id, seeds: g.seeds.slice(), ns: g.ns, gain: g.gain, parent: g.parent, born: g.born, food: g.food }; }
 function cross(a, b, rnd) {
   const c = copyGenome(a);
-  for (let i = 0; i < 4; i++) if (rnd() < 0.5) c.seeds[i] = b.seeds[i];
+  for (let i = 0; i < SLOTS.length; i++) if (rnd() < 0.5) c.seeds[i] = b.seeds[i];
   if (rnd() < 0.5) c.ns = b.ns; if (rnd() < 0.5) c.gain = b.gain;
-  if (rnd() < 0.5) c.dSeek = b.dSeek.slice(); if (rnd() < 0.5) c.dLeg = b.dLeg.slice();
   return c;
 }
 function mutate(g, rnd, gauss, o) {
-  for (let i = 0; i < 4; i++) if (rnd() < o.pSeed) { const s = g.seeds[i]; g.seeds[i] = 1 + ((s - 1 + 1 + Math.floor(rnd() * 2)) % 3); }   // another of the 3 trained seeds
+  for (let i = 0; i < SLOTS.length; i++) if (rnd() < o.pSeed) { const n = NOPT[i], s = g.seeds[i]; g.seeds[i] = 1 + ((s - 1 + 1 + Math.floor(rnd() * (n - 1))) % n); }   // another option of that slot
   if (rnd() < o.pNs) g.ns = Math.max(NS_MIN, Math.min(NS_MAX, g.ns + (rnd() < 0.5 ? -1 : 1)));
-  if (rnd() < o.pBias) g.dSeek = g.dSeek.map(v => Math.max(-1, Math.min(1, v + o.sBias * gauss())));
-  if (rnd() < o.pBias) g.dLeg = g.dLeg.map(v => Math.max(-1, Math.min(1, v + o.sBias * gauss())));
   g.gain = Math.max(0.3, Math.min(3, g.gain * Math.exp(o.sGain * gauss())));
   return g;
 }
-function shifted(part, d) { if (!d.some(v => v)) return part; return Object.assign({}, part, { bias: part.bias.map((b, k) => b + d[k]) }); }
-
-// A brain from a genome: the toy's VBUG.Brain with the chosen parts (bias-shifted copies), built the same way.
-function makeBrain(gm) {
-  const P = V.parts, K = KC(), [w, c, l, s] = gm.seeds.map(String);
-  const b = Object.create(V.Brain.prototype);
-  b.bug = gm.seeds.join(''); b.kind = 'vbug';
-  b.parts = { wave: P.wave[w], cord: P.cord[c], leg: shifted(P.leg[l], gm.dLeg), seek: shifted(P.seek[s], gm.dSeek) };
-  b.clock = new V.Clock(b.parts.wave, K.RING);
-  b.seekR = new V.Ribbon([b.parts.seek], new Array(K.SEEK_NSLICE).fill(0)); b.hs = b.seekR.state();
-  b.legL = new V.Ribbon([b.parts.leg], new Array(K.LEG_NSLICE).fill(0)); b.legR = new V.Ribbon([V.reflect(b.parts.leg)], new Array(K.LEG_NSLICE).fill(0));
-  b.c_out = 0; b.s_out = 0; b.t = 0; b.resize(gm.ns);
-  return b;
+function specOf(gm) {                            // a genome as a composer spec (libbug.js Brain, as library/compose.py)
+  const o = k => OPTS[k][gm.seeds[SLOTS.indexOf(k)] - 1], sense = o('sense'), legs = o('legs');
+  return Object.assign({ name: speciesOf(gm), clock: o('clock'), wave: [o('wave')], cord: [o('cord')], legs, twist: typeof legs === 'string' ? null : o('twist') }, sense);
 }
+function makeBrain(gm) { return new LB.Brain(specOf(gm), gm.ns); }
 
 // ---------- the island: one population, one world ----------
 class Island {
@@ -86,7 +85,8 @@ class Island {
     this.spiders = Array.from({ length: o.spiders }, () => ({ p: this.place(), th: this.rnd() * 6.28, rest: 0 }));
     this.t = 0;
   }
-  eyes(head, th) {                                  // seek.eyes on the wrapped square: brightness of the left and right eye
+  eyes(head, th, B) {                               // what this bug's eyes see on the wrapped square: two eyes (seek.eyes) or the eye ring
+    if (B.b.seer) { const near = this.food.map(f => [head[0] + this.wrap(f[0] - head[0]), head[1] + this.wrap(f[1] - head[1])]); return SB.ringEyes(head, th, near, B.b.seer.N); }
     const K = KC(), out = [0, 0];
     for (const f of this.food) { const dx = this.wrap(f[0] - head[0]), dy = this.wrap(f[1] - head[1]), d = Math.hypot(dx, dy); if (d >= K.SEE) continue;
       const a = Math.atan2(dy, dx) - th;
@@ -98,8 +98,8 @@ class Island {
     const o = this.o, L = o.size;
     for (const B of this.bugs) {
       if (B.dead) continue;
-      const e = B.e, h = e.head(), ey = this.eyes(h, e.th);
-      e.step(B.b.step([ey[0] * B.g.gain, ey[1] * B.g.gain], e.a, e.h));
+      const e = B.e, h = e.head(), ey = this.eyes(h, e.th, B);
+      e.step(B.b.step(ey.map(v => v * B.g.gain), e.a, e.h));
       if (Math.abs(e.pos[0]) > L / 2) e.pos[0] -= L * Math.sign(e.pos[0]);
       if (Math.abs(e.pos[1]) > L / 2) e.pos[1] -= L * Math.sign(e.pos[1]);
       const h2 = e.head();
@@ -150,7 +150,7 @@ class Island {
   immigrate(list) { for (const g of list) this.incoming.push(copyGenome(g)); }
 }
 
-const ARENA = { Island, makeBrain, speciesOf, randomGenome, mutate, cross, SLOTS, DEF, rngOf };
+const ARENA = { Island, makeBrain, specOf, speciesOf, randomGenome, mutate, cross, SLOTS, OPTS, NOPT, DEF, rngOf };
 root.ARENA = ARENA;
 if (typeof module !== 'undefined') module.exports = ARENA;
 })(typeof window !== 'undefined' ? window : globalThis);
