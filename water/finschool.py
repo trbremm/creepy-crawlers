@@ -137,7 +137,7 @@ def course(muscle, seed, m=1.0, T=600, nj=8, flip_seed=None, body=None, drive=No
     return gain / (T - 50)
 
 
-def school_es(gens=int(os.environ.get('GENS', '120')), pop=int(os.environ.get('POP', '12')), sigma=0.02, lr=0.01):
+def school_es(gens=int(os.environ.get("GENS", "100")), pop=int(os.environ.get("POP", "12")), sigma=float(os.environ.get("SIGMA", "0.005")), lr=float(os.environ.get("LR", "0.002"))):   # careful ES (SCHOOLS.md): sigma .005, lr .002
     p0 = lib.load(f'fin_sup_s{SEED}'); net = Part(SEED); net.load_part(p0); vec = torch.nn.utils.parameters_to_vector(net.parameters()).detach().clone()
     rng = np.random.default_rng(SEED + 500); opt_m = torch.zeros_like(vec); opt_v = torch.zeros_like(vec); hist = []; t0 = time.time(); best = (-1e9, vec.clone())
     def score(v, cs, m):
