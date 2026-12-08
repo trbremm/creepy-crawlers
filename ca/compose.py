@@ -36,7 +36,7 @@ from counter import counts
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 
 H, R, REACH, BW, NOISE = 16, 2, 1.8, 0.3, 0.05
-ZV = float(os.environ.get('ZV', '1.2')); GAP = float(os.environ.get('GAP', '0.1'))   # socket depth; free points keep >= GAP from both socket planes
+ZV = float(os.environ.get('ZV', '1.2')); GAP = float(os.environ.get('GAP', '0.1')); GAPB = float(os.environ.get('GAPB', str(GAP))); GAPT = float(os.environ.get('GAPT', str(GAP)))   # clearance below / above   # socket depth; free points keep >= GAP from both socket planes
 ALPHA = float(os.environ.get('ALPHA', '0.5')); LISTEN = int(os.environ.get('LISTEN', '1')); PERPT = int(os.environ.get('PERPT', '1')); LOSS = os.environ.get('LOSS', 'bce')
 NB = int(os.environ.get('NB', '4')); CB = torch.linspace(0, 1.35 * (NB - 1) / 3 if NB == 4 else 1.6, NB); BW = 0.3 if NB == 4 else 1.6 / (NB - 1)
 K = int(os.environ.get('K', '16')); STEPS = int(os.environ.get('STEPS', '2500')); GSTEPS = int(os.environ.get('GSTEPS', '600'))
@@ -111,7 +111,7 @@ class School(nn.Module):
         self.s = nn.Parameter(torch.randn(k, generator=g) * float(os.environ.get('SINIT', '0.3'))); self.b = nn.Parameter(torch.randn(k, generator=g) * 0.1); self.pb = nn.Parameter(torch.zeros(self.npt))
         self.l = nn.Parameter(torch.ones(k)); self.pl = nn.Parameter(torch.ones(self.npt))   # listening gain per point (LISTEN=1) - a property of the point, not of a link
         if not LISTEN: self.l.requires_grad_(False); self.pl.requires_grad_(False)
-        if mode in ('shared', 'std', 'stdref', 'track', 'gap'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
+        if mode in ('shared', 'std', 'stdref', 'track', 'gap', 'gap2'): self.register_buffer('curve', torch.load('runs/cmp_curve.pt'))
         else: self.curve = nn.Parameter(CURVE0.clone())
         self.perpt = PERPT
         if PERPT: self.dc = nn.Parameter(torch.randn(k + self.npt, NB, generator=g) * 0.3)   # each point's own listening profile = curve + its own offsets
@@ -121,7 +121,7 @@ class School(nn.Module):
             if len(ports) == len(ins): self.sb = self.st = Slice(7)               # same socket at both ends: one slice, used twice
             else: self.sb, self.st = load_slice(ins), Slice(7)
 
-    def free_pos(self): return torch.cat([self.xy, (GAP + (self.zhi - 2 * GAP) * torch.sigmoid(self.zr))[:, None]], 1)
+    def free_pos(self): return torch.cat([self.xy, (GAPB + (self.zhi - GAPB - GAPT) * torch.sigmoid(self.zr))[:, None]], 1)
 
     def points(self, dz=0.0, with_inputs=True):
         """inputs (clamped), [bottom slice], free points, [top slice], ports; z shifted by dz. Without inputs the bottom slice goes too
@@ -253,7 +253,7 @@ def main():
         return
     if cmd == 'school':
         kind, mode, seed = sys.argv[2], sys.argv[3], int(sys.argv[4]); torch.manual_seed(seed); m = School(kind, mode, seed)
-        if mode in ('track', 'gap'):   # TRACK (2026-12-07 20:30): the input arrives late or changes: for the first k settles (k = 0..8, random per
+        if mode in ('track', 'gap', 'gap2'):   # TRACK (2026-12-07 20:30): the input arrives late or changes: for the first k settles (k = 0..8, random per
             # batch) the input points hold zeros or another board, so the volume must follow its current input, not latch on what it saw first
             def tfn(X, tr):
                 if not tr: return m(X, TS)
