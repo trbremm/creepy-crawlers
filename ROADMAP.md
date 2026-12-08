@@ -100,6 +100,11 @@ neurons placed in space that hear each other by distance, with structure that ca
   - the damage lesson repaired in 2 of 3 runs only with separate hearing (log/2026-12-06 17:10–17:55);
   - on the looping point cloud, holding barely fades (.95 at 8× the trained wait, log/2026-12-07 10:10).
 
+### 3b. Water creatures (`water/`, owner 12-08 22:28): **started 12-08, first round done**
+- Drag-only pond; fish, octopus and crab composed from shelf parts; one new school, the **fin cell** (supervised, then careful ES in the water; ready 3/3).
+- Fish 29–33 food per minute, octopus 12–13, crab 5–9 with claws (3 eye mixes × 10 worlds). Live page `docs/water/`.
+- Open: the crab's claws cost 2–4 food per minute against the bug's mouth (a claw-reach school?); the crab's feet push from the bug's places, so its turning is the bug's; a real crab body (legs reaching along the walking line) would need its own leg school; ½× density halves the fish's food.
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
