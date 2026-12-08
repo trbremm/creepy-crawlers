@@ -1,0 +1,189 @@
+"""The fruit fly from parts (log 2026-12-08 23:32). Flight world = walk/flight.py (stroke-averaged wing forces, fruit-fly constants).
+Brain = a board of copies of ONE trained part, the arrow adder (fly/sumcell.py, shelf sum_avg_s*), with half-turn seams for differences,
+plus the shelf's mirror-paired bearing eye (vision/runs/chi_mirpair_s*) on two rings of ommatidia. Senses and the wing hinge are hand-written
+physics (as the bug's eyes and legs' joints are). All arrows are in the HEADING frame (the body's frame turned back by its pitch and roll).
+
+  senses   eyeH  horizontal ring of 12 ommatidia (bearing eye) -> arrow toward the fruit (x ahead, y left)
+           eyeV  sagittal ring of 12 (same eye part)            -> arrow (ahead, up): its y says whether the fruit is above or below
+           tilt  ocelli: body up axis (x = nose-down tilt / pitch, y = -roll)
+           halt  halteres: the tilt arrow's rate (pitch rate, -roll rate); yaw rate r
+           flow  ventral optic flow: horizontal velocity; vz vertical flow
+  board    lean   = sum(GE eyeH,  -GF flow)         desired tilt: fly toward the fruit at about GE/GF m/s
+           level  = sum(lean,     -tilt)            tilt error
+           steady = sum(level,    -GH halt)         torque command (the halteres' fast path joins last, one tick from the wings)
+           climb  = sum((GZ eyeV_y, 0), -(GV vz, 0))  lift command
+           turn   = sum((GY eyeH_y, 0), -(GR r, 0))   yaw command
+  hinge    pitch: mean stroke position phi0 = -KP steady_x; roll: stroke L/R = phi (1 -/+ dr), dr = -KR steady_y;
+           (the wings have huge authority over a 1 mg body: 1 unit of dr spins it at ~7,000 rad/s against the flapping damping, so the
+           hinge gains are small; with the hand controller's gains (0.9, 0.03) any 1 ms delay chatters. Gains set for a ~20 ms attitude loop)
+           lift: phi = PHI_HOVER sqrt((1 + KZ climb) / cos(tilt)); yaw = KY turn
+  ADDER=exact  the same board with exact sums (a + b, one tick late), so losses split into part precision and board design
+  ADDER=hand   walk/flight.py's hand controller with perfect senses (no board)
+Task: fruit appears at random places in the 0.5 m room (height 0.08-0.40 m, 8 cm from the walls); a fruit is eaten within 2 cm; the next
+appears. Score per 20 s world: fruit eaten, crashes (floor or tilt > 80 deg; the fly restarts hovering where it fell, 0.5 s penalty).
+  python fly/fly.py eval    -> fly/results/fly_eval<TAG>.json (ADDERS, SEEDS, MS, WORLDS)"""
+import os, sys, json, time, math
+import numpy as np, torch
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+for p in (os.path.join(ROOT, 'library'), os.path.join(ROOT, 'walk'), os.path.join(ROOT, 'vision'), os.path.join(ROOT, 'bug')):
+    if p not in sys.path: sys.path.insert(0, p)
+os.environ.setdefault('DERIV', '0')
+torch.set_num_threads(int(os.environ.get('THREADS', '1')))
+import flight as FL, density as DN, lib
+import eye as E, stack as SK
+DN.KEEP_HEAR = False
+G = FL.G; DT = FL.DT; SUB = int(os.environ.get('SUB', '2'))                     # physics steps per brain tick (2 x 0.5 ms = 1 ms)
+GUST = float(os.environ.get('GUST', '0'))                                       # gusts: random pushes of GUST x weight, new every 0.3 s on average (walk/flight.py)
+NOM = 12; ROOM = 0.5; EAT = 0.02; FR = 0.012                                    # ommatidia per ring; room; eating distance; fruit radius
+W = dict(GE=float(os.environ.get('GE', '0.37')), GF=float(os.environ.get('GF', '1.2')), GH=float(os.environ.get('GH', '0.04')),
+         KP=float(os.environ.get('KP', '0.1')), KR=float(os.environ.get('KR', '0.022')), GZ=float(os.environ.get('GZ', '0.5')), GV=float(os.environ.get('GV', '0.6')),
+         KZ=float(os.environ.get('KZ', '0.6')), GY=float(os.environ.get('GY', '0.5')), GR=float(os.environ.get('GR', '0.02')), KY=float(os.environ.get('KY', '1.0')))
+
+
+# ------------------------------------------------------------------ senses
+def heading(Rm):
+    yaw = math.atan2(Rm[1, 0], Rm[0, 0]); c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.0]]), yaw   # world -> heading
+
+
+def ring_dirs(n, plane):
+    ph = 2 * np.pi * np.arange(n) / n
+    if plane == 'h': return np.stack([np.cos(ph), np.sin(ph), 0 * ph], 1)       # ahead, left
+    return np.stack([np.cos(ph), 0 * ph, np.sin(ph)], 1)                         # ahead, up (sagittal)
+
+
+
+
+def ommatidia(fly, fruit, plane):
+    """brightness per eye column. Each column pools a strip of facets across the ring's plane (out to 75 deg from it), so a column sees the
+    fruit's direction projected onto the ring: a soft blob of width = acceptance angle (half the spacing) + the fruit's angular size, as
+    vision/bearing.py's scenes; contrast 0.6 on a dim floor 0.05. (A ring of single facets misses a fruit 40 deg above it.)"""
+    d = fruit - fly.p; dist = np.linalg.norm(d) + 1e-9; u = fly.Rm.T @ (d / dist)                   # fruit direction in the body frame
+    a, c, off = (u[0], u[1], u[2]) if plane == 'h' else (u[0], u[2], u[1])
+    az = math.atan2(c, a); out = math.asin(np.clip(off, -1, 1)); ph = 2 * np.pi * np.arange(NOM) / NOM
+    dd = np.remainder(ph - az + np.pi, 2 * np.pi) - np.pi; acc = 0.5 * 2 * np.pi / NOM; size = np.arctan(FR / dist)
+    vis = 1.0 if abs(out) < np.deg2rad(75) else 0.0
+    return 0.05 + 0.6 * vis * np.exp(-dd ** 2 / (2 * (acc ** 2 + size ** 2)))
+
+
+def senses(fly, fruit):
+    Hh, yaw = heading(fly.Rm); up = Hh @ fly.Rm[:, 2]; v = Hh @ fly.v
+    wb = fly.w                                                                   # body rates (roll, pitch, yaw)
+    return dict(tilt=np.array([up[0], up[1]]), halt=np.array([wb[1], -wb[0]]), r=wb[2], flow=v[:2], vz=v[2],
+                bh=ommatidia(fly, fruit, 'h'), bv=ommatidia(fly, fruit, 'v'))
+
+
+# ------------------------------------------------------------------ eye (shelf bearing eye, mirror pair, stepped one tick at a time)
+class Eye:
+    def __init__(self, seed, m=1.0, rng=None):
+        p = E.load(f'chi_mirpair_s{seed}', seed); self.S = SK.Stack([p], NOM, m, rng or np.random.default_rng(seed), jitter=(m != 1)); self.mi = E.mirror_idx(NOM)
+        self.h = torch.zeros(2, self.S.n); self.ph = E.phis(NOM)
+    @torch.no_grad()
+    def step(self, b):
+        x = torch.tensor(b, dtype=torch.float32); x = torch.stack([x, x[self.mi]], 0)        # the ring and its mirror image
+        S = self.S; drive = (x[:, S.col][..., None] * S.gin).sum(-1) + S.bias
+        self.h = (1 - E.W2.ALPHA) * self.h + E.W2.ALPHA * torch.tanh(S.A * self.h + self.h @ S.W.T + drive)
+        o = S.readout(self.h)[:, 0]; o = 0.5 * (o[0] + o[1][self.mi]); return E.arrow(o).numpy()
+
+
+class PerfectEye:
+    """control: the true bearing as a unit arrow (what the trained eye is schooled to give)"""
+    def __init__(self, plane): self.plane = plane
+    def step_true(self, fly, fruit):
+        d = fly.Rm.T @ (fruit - fly.p)
+        a = np.array([d[0], d[1]]) if self.plane == 'h' else np.array([d[0], d[2]]); return a / (np.linalg.norm(a) + 1e-9)
+
+
+# ------------------------------------------------------------------ adders
+class Adders:
+    """n copies of one sum part (density m, own jitter draw each), run together; inputs [n, 2] arrows a, b -> outputs [n, 2] (one tick late)"""
+    def __init__(self, part, n, m=1.0, rng=None):
+        rng = rng or np.random.default_rng(0); self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
+        self.h = [s.zeros(1) for s in self.st]; self.out = np.zeros((n, 2))
+    @torch.no_grad()
+    def step(self, a, b):
+        res = np.zeros_like(self.out)
+        for i, s in enumerate(self.st):
+            f = torch.tensor(np.stack([a[i], b[i]]), dtype=torch.float32)[None]; self.h[i], ar = s.step(self.h[i], f); res[i] = ar[0, 1].numpy()
+        self.out = res; return res
+
+
+class ExactAdders:
+    def __init__(self, n): self.out = np.zeros((n, 2))
+    def step(self, a, b): o = self.out.copy(); self.out = np.asarray(a) + np.asarray(b); return self.out
+
+
+# ------------------------------------------------------------------ the brain
+LEAN, LEVEL, STEADY, CLIMB, TURN = range(5)
+
+
+class Brain:
+    def __init__(self, adders, eyeH, eyeV):
+        self.A, self.eH, self.eV = adders, eyeH, eyeV; self.o = np.zeros((5, 2)); self.eh = np.zeros(2); self.ev = np.zeros(2); self.trace = {}
+    def __call__(self, fly, fruit):
+        s = senses(fly, fruit); o = self.o                                        # o: every adder's arrow of the previous tick (the port lag)
+        a = np.zeros((5, 2)); b = np.zeros((5, 2))
+        a[LEAN], b[LEAN] = W['GE'] * self.eh, -W['GF'] * s['flow']
+        a[LEVEL], b[LEVEL] = o[LEAN], -s['tilt']
+        a[STEADY], b[STEADY] = o[LEVEL], -W['GH'] * s['halt']
+        a[CLIMB], b[CLIMB] = (W['GZ'] * self.ev[1], 0), (-W['GV'] * s['vz'], 0)
+        a[TURN], b[TURN] = (W['GY'] * self.eh[1], 0), (-W['GR'] * s['r'], 0)
+        self.o = self.A.step(a, b)
+        if isinstance(self.eH, PerfectEye): self.eh, self.ev = self.eH.step_true(fly, fruit), self.eV.step_true(fly, fruit)
+        else: self.eh, self.ev = self.eH.step(s['bh']), self.eV.step(s['bv'])
+        o = self.o; cz = max(float(np.dot(fly.Rm[:, 2], [0, 0, 1])), 0.3)
+        phi = FL.PHI_HOVER * math.sqrt(max(1 + W['KZ'] * o[CLIMB, 0], 0) / cz); dr = -W['KR'] * o[STEADY, 1]
+        self.trace = dict(lean=o[LEAN].copy(), steady=o[STEADY].copy(), climb=float(o[CLIMB, 0]), turn=float(o[TURN, 0]), eh=self.eh.copy(), ev=self.ev.copy())
+        return dict(phiL=float(np.clip(phi * (1 - dr), 0, 3.0)), phiR=float(np.clip(phi * (1 + dr), 0, 3.0)),
+                    phi0=float(np.clip(-W['KP'] * o[STEADY, 0], -0.6, 0.6)), yaw=float(np.clip(W['KY'] * o[TURN, 0], -1, 1)))
+
+
+class Hand:
+    """walk/flight.py's hand controller with perfect senses, retargeted to the fruit"""
+    def __init__(self): self.c = FL.HoverController((0, 0, 0), ka=float(os.environ.get('HKA', '0.05')), kw=float(os.environ.get('HKW', '0.002'))); self.trace = {}
+    def __call__(self, fly, fruit): self.c.target = np.array(fruit); return self.c(fly)
+
+
+def new_fruit(rng): return np.array([rng.uniform(0.08, ROOM - 0.08), rng.uniform(0.08, ROOM - 0.08), rng.uniform(0.08, 0.40)])
+
+
+def world(brain, seed, secs=20.0, record=0):
+    rng = np.random.default_rng(seed); fly = FL.Fly((rng.uniform(0.1, 0.4), rng.uniform(0.1, 0.4), 0.15), seed)
+    fly.Rm = FL.rot(np.array([0, 0, rng.uniform(-np.pi, np.pi)])); fruit = new_fruit(rng); eaten, crashes, tr, u, k = 0, 0, [], None, 0
+    pause = 0; dists = []
+    while fly.t < secs:
+        if k % SUB == 0: u = brain(fly, fruit) if pause <= 0 else dict(phiL=FL.PHI_HOVER, phiR=FL.PHI_HOVER, phi0=0.0, yaw=0.0)
+        fly.step(u, GUST); k += 1; pause -= 1
+        if record and k % record == 0: tr.append(dict(t=round(fly.t, 4), p=fly.p.round(4).tolist(), R=fly.Rm.round(3).tolist(), u={a: round(b, 3) for a, b in u.items()},
+                                                    fruit=fruit.round(3).tolist(), eaten=eaten, b={a: np.round(v, 3).tolist() for a, v in getattr(brain, 'trace', {}).items()}))
+        if np.linalg.norm(fly.p - fruit) < EAT: eaten += 1; fruit = new_fruit(rng)
+        tilt = math.acos(np.clip(fly.Rm[2, 2], -1, 1))
+        if fly.p[2] <= 0 or tilt > np.deg2rad(80) or np.any(fly.p < -0.02) or np.any(fly.p > ROOM + 0.02):
+            crashes += 1; fly.p = np.clip(fly.p, 0.05, ROOM - 0.05); fly.p[2] = max(fly.p[2], 0.1); fly.v[:] = 0; fly.w[:] = 0
+            fly.Rm = FL.rot(np.array([0, 0, heading(fly.Rm)[1]])); pause = int(0.5 / DT)
+        if k % 200 == 0: dists.append(float(np.linalg.norm(fly.p - fruit)))
+    return dict(eaten=eaten, crashes=crashes, mean_dist_cm=round(100 * float(np.mean(dists)), 2)), tr
+
+
+def make(adder, seed, m=1.0, eye='part', rng_seed=0):
+    if adder == 'hand': return Hand()
+    rng = np.random.default_rng(1000 + rng_seed)
+    eH, eV = (PerfectEye('h'), PerfectEye('v')) if eye == 'perfect' else (Eye(seed, m, rng), Eye(seed, m, rng))
+    A = ExactAdders(5) if adder == 'exact' else Adders(lib.load(f'sum_avg_s{seed}'), 5, m, rng)
+    return Brain(A, eH, eV)
+
+
+def evaluate():
+    ADD = os.environ.get('ADDERS', 'hand,exact,part').split(','); SEEDS = [int(s) for s in os.environ.get('SEEDS', '1,2,3').split(',')]
+    MS = [float(v) for v in os.environ.get('MS', '1').split(',')]; NW = int(os.environ.get('WORLDS', '10')); EYE = os.environ.get('EYE', 'part')
+    SECS = float(os.environ.get('SECS', '20')); rows = []; t0 = time.time()
+    for adder in ADD:
+        for seed in (SEEDS if adder != 'hand' else [0]):
+            for m in (MS if adder == 'part' or (adder == 'exact' and EYE == 'part') else [1.0]):
+                for wd in range(NW):
+                    r, _ = world(make(adder, seed, m, EYE, wd), 500 + wd, SECS); rows.append(dict(adder=adder, eye=EYE, seed=seed, m=m, world=wd, **r))
+                    print(json.dumps(rows[-1]), f'{time.time() - t0:.0f}s', flush=True)
+    out = f'{HERE}/results/fly_eval{os.environ.get("TAG", "")}.json'; json.dump(dict(W=W, secs=SECS, rows=rows), open(out, 'w'), indent=1); print('wrote', out)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'eval': evaluate()

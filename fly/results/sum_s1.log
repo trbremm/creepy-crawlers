@@ -1,0 +1,15 @@
+sum s1 step 1 m 1.0 loss 0.1839 0s
+sum s1 step 250 m 1.0 loss 0.0036 7s
+sum s1 step 500 m 2.0 loss 0.0050 16s
+sum s1 step 750 m 0.5 loss 0.0413 25s
+sum s1 step 1000 m 2.0 loss 0.0051 32s
+sum s1 step 1250 m 2.0 loss 0.0034 41s
+sum s1 step 1500 m 0.5 loss 0.0653 51s
+sum s1 step 1750 m 0.5 loss 0.0133 60s
+sum s1 step 2000 m 1.0 loss 0.0018 68s
+sum s1 step 2250 m 0.75 loss 0.0111 77s
+sum s1 step 2500 m 1.0 loss 0.0014 86s
+sum s1 step 2750 m 2.0 loss 0.0022 95s
+sum s1 step 3000 m 3.0 loss 0.0033 104s
+sum s1 test {'m0.5_sum': 0.1621, 'm0.5_diff': 0.1533, 'm1_sum': 0.0305, 'm1_diff': 0.0309, 'm2_sum': 0.0451, 'm2_diff': 0.0558, 'm3_sum': 0.052, 'm3_diff': 0.0494}
+sum_avg_s1: ready True (1.8 min)

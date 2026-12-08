@@ -236,6 +236,11 @@ const SHELVES = [
    what: 'Turns the eye ring\'s arrow into a steer value for the cord.',
    nums: 'Turns the right way 95–96% of the time, 3 of 3; RMSE 0.37–0.38 (it is judged by the bug, not by exactness).', code: 'vision/steer.py'},
  ]],
+ ['Flight', 'The fruit fly\'s one part. Five copies of it, joined at the field port with half-turn seams, are the whole flight brain.', [
+  {key: 'sum_avg_s', seeds: [1, 2, 3], draw: 'cellFPF', name: 'Arrow adder', kind: 'cell · averaged links',
+   what: 'Adds two arrows: inputs in the two end slices, the middle slice\'s arrow is a + b one tick later. A half-turn seam on the second join makes it a − b.',
+   nums: 'Within 0.03–0.05 at 1× and 0.04–0.07 at 2×–3× density (2 of 3 seeds under the 0.06 bar; seed 3 at 0.066 at 3×), 0.09–0.19 at ½×. In the fly: 18.7–21.2 fruit per 20 s against 23.7 for the hand controller.', code: 'fly/sumcell.py'},
+ ]],
  ['Tentacle', 'Parts that meet at the tentacle\'s field ring: 16 points per segment whose arrow says where along the arm and on which side it was touched. They are small ordinary networks around that ring, not volume slices.', [
   {key: 'tentacle_touch_s', seeds: [1, 2, 3], draw: 'touch', name: 'Touch, 8 segments', kind: 'sender',
    what: 'Feels the skin and writes the touch onto the ring: a spot along the arm, signed by the side.',
