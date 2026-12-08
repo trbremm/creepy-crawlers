@@ -1,0 +1,21 @@
+cord_relay_s3 step 1 loss 1.0852 1s
+cord_relay_s3 step 250 loss 0.0168 35s
+cord_relay_s3 step 500 loss 0.0095 70s
+cord_relay_s3 step 750 loss 0.0063 110s
+cord_relay_s3 step 1000 loss 0.0045 152s
+cord_relay_s3 step 1250 loss 0.0042 200s
+cord_relay_s3 step 1500 loss 0.0046 254s
+cord_relay_s3 step 1750 loss 0.0029 328s
+cord_relay_s3 step 2000 loss 0.0036 409s
+cord_relay_s3 step 2250 loss 0.0029 470s
+cord_relay_s3 step 2500 loss 0.0031 537s
+cord_relay_s3 step 2750 loss 0.0027 607s
+cord_relay_s3 step 3000 loss 0.0025 670s
+cord_relay_s3 step 3250 loss 0.0026 726s
+cord_relay_s3 step 3500 loss 0.0027 817s
+cord_relay_s3 step 3750 loss 0.0025 890s
+cord_relay_s3 step 4000 loss 0.0025 942s
+cord_relay_s3 6 {'followed': 1.0, 'tail': True, 'rmse_tail': 0.03674987703561783, 'rmse_median': 0.03269946202635765}
+cord_relay_s3 12 {'followed': 1.0, 'tail': True, 'rmse_tail': 0.04454600438475609, 'rmse_median': 0.034143898636102676}
+cord_relay_s3 24 {'followed': 1.0, 'tail': True, 'rmse_tail': 0.07635250687599182, 'rmse_median': 0.04119148850440979}
+cord_relay_s3 96 {'followed': 0.875, 'tail': False, 'rmse_tail': 0.28093764185905457, 'rmse_median': 0.13994067907333374}
