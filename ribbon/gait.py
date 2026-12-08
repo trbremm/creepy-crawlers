@@ -28,6 +28,7 @@ JOB, PORTS, SEED = os.environ.get('JOB', 'body'), int(os.environ.get('PORTS', '1
 WAVE = os.environ.get('WAVE', 'sine')      # sine or square (a gait's on/off phases; saturating units can restore a square level)
 LAG, NSEG, PW, STEPS, BATCH = int(os.environ.get('LAG', '2')), int(os.environ.get('NSEG', '6')), 2, int(os.environ.get('STEPS', '3000')), 32
 TAIL, WARM, TOL = 36, 6, 0.25
+MAXPORTS = int(os.environ.get('MAXPORTS', '1'))   # ports per training chain: 1..MAXPORTS at random inner places
 TAG = os.environ.get('TAG', ''); REFNAME = f'gait_body_ref{TAG}'                         # ticks run after the wave reaches the tail; ticks skipped after arrival; RMSE bound
 
 
@@ -98,7 +99,8 @@ def train(name, job, ports, seed, P0=None):
     torch.manual_seed(seed); rng = np.random.default_rng(seed + 100); net = W2.Vol(seed); opt = torch.optim.Adam(net.parameters(), lr=W2.LR); hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
         if ports:
-            cut = int(rng.integers(1, NSEG)); segs = [(1, cut, job), (1, NSEG - cut, job)]
+            k = int(rng.integers(1, MAXPORTS + 1)); cuts = sorted(rng.choice(np.arange(1, NSEG), k, replace=False).tolist())
+            segs = [(1, n, job) for n in np.diff([0] + cuts + [NSEG]).tolist()]
         else: segs = [(1, NSEG, job)]
         owner, jobs, di = layout(segs, ports); T = len(owner) * LAG + WARM + 24; P, ph, clock = make_clock(BATCH, T, rng)
         Y, start = design(P, ph, jobs, T); out = run_t(([P0] if ports else [params_dummy(net)]) + [Bd.params(net)], owner, clock, T, W2.NOISE); m = mask(start, T)
@@ -134,7 +136,10 @@ def boards():
         for kind in ('ported', 'bare'):
             for s in (1, 2, 3):
                 fn = f'gait_{job}_{kind}_s{s}{TAG}'
-                if os.path.exists(f'{HERE}/runs/{fn}.pt'): pool[(job, kind, s)] = load(fn, s)
+                if not os.path.exists(f'{HERE}/runs/{fn}.pt'): continue
+                ok = json.load(open(f'{HERE}/results/{fn}.json'))['test']['alone_24']['followed'] == 1.0   # parts that failed alone are left out
+                if ok: pool[(job, kind, s)] = load(fn, s)
+                else: print('left out (fails alone at 24 segments):', fn)
     out = []; g = np.random.default_rng(5)
     for kind in ('ported', 'bare'):
         names = [k for k in pool if k[1] == kind]
@@ -146,13 +151,13 @@ def boards():
                     if len(set(pick)) > 1: break
                 Ps = [P0] + [pool[k] for k in pick]; segs = [(j + 1, 6, k[0]) for j, k in enumerate(pick)]
                 for join in ('port', 'direct'):
-                    r = score(Ps, segs, join == 'port', np.random.default_rng(1000 * i + n), B=32); out.append(dict(parts=kind, n=n, board=i, join=join, pick=[f'{k[0][0]}{k[2]}' for k in pick], **r))
+                    r = score(Ps, segs, join == 'port', np.random.default_rng(1000 * i + n), B=32); out.append(dict(parts=kind, segments=n, board=i, join=join, pick=[f'{k[0][0]}{k[2]}' for k in pick], **r))
                 print(f"{kind} {n} board {i:2d} through ports: followed {out[-2]['followed']:.2f} tail {out[-2]['tail']}  direct: {out[-1]['followed']:.2f} tail {out[-1]['tail']}", flush=True)
     json.dump(out, open(f'{HERE}/results/gait_boards{TAG}.json', 'w'), indent=1)
     for kind in ('ported', 'bare'):
         for n in (24, 96):
             for join in ('port', 'direct'):
-                e = [o for o in out if o['parts'] == kind and o['n'] == n and o['join'] == join]
+                e = [o for o in out if o['parts'] == kind and o['segments'] == n and o['join'] == join]
                 if e: print(f"{kind} {n} {join}: {len(e)} boards, all segments followed in {sum(o['followed'] == 1 for o in e)}, tail followed in {sum(o['tail'] for o in e)}, median share {np.median([o['followed'] for o in e]):.2f}", flush=True)
 
 
