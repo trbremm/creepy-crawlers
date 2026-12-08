@@ -5,6 +5,7 @@ Arms (ARM):
   frozen   no learning (control)
   teacher  live DAgger: each tick the reflex rule (bug/handcheck.py) says what the leg should have done for the input it heard (one tick
            earlier, the port lag); one gradient step on the biases through the last update only (no back-propagation through time)
+  full     as teacher, but every tensor of the part learns (places, curves, self term, biases), not only the biases
   perturb  no teacher, no gradients: node perturbation. The biases get a random nudge for WIN ticks; reward = forward speed minus the turning
            error (turn rate asked by the steer line vs the body's turn rate); the nudge is kept in proportion to reward above its running mean
 Bug: 4 segments, clock + wave invert s2, seek v3 s1, cord relay s1, all 8 legs = the learning part. DAYS food worlds of 60 s in a row (the part
@@ -25,7 +26,7 @@ NS = 4
 
 class LiveLeg(CP.Cell):
     def __init__(self, name, B, arm, rng):
-        super().__init__(name, B); self.p = lib.load(name); self.b = self.p['base'].clone(); self.arm, self.rng = arm, rng
+        super().__init__(name, B); self.p = lib.load(name); self.p0 = lib.load(name); self.b = self.p['base'].clone(); self.arm, self.rng = arm, rng
         self.mask = (~self.st.fpt).float(); self.prev_tgt = None; self.xi = torch.zeros(16); self.R, self.Rbar, self.n = 0.0, None, 0
         self.set_base(self.b)
 
@@ -40,6 +41,14 @@ class LiveLeg(CP.Cell):
             out = self.st.arrows(hn)[:, self.outs, 0]; loss = ((out - torch.tensor(self.prev_tgt, dtype=torch.float32)) ** 2).mean(); loss.backward()
             with torch.no_grad(): self.b -= LR * b.grad
             self.set_base(self.b)
+        if self.arm == 'full' and self.prev_tgt is not None:       # every tensor of the part learns (places, curves, self term, biases)
+          with torch.enable_grad():
+            q = {k: v.clone().requires_grad_(True) for k, v in self.p.items()}; st = PT.Strip([None if s == 'F' else q for s in self.lay]); h = self.h
+            hn = (1 - PT.ALPHA) * h + PT.ALPHA * torch.tanh(st.A * h + h @ st.W.T + st.base)
+            out = st.arrows(hn)[:, self.outs, 0]; loss = ((out - torch.tensor(self.prev_tgt, dtype=torch.float32)) ** 2).mean(); loss.backward()
+            with torch.no_grad():
+                self.p = {k: (q[k] - LR * q[k].grad).detach() for k in q}; self.p['r'] = self.p['r'].clamp(0.02, 0.98); self.p['z'] = self.p['z'].clamp(0.01, 0.99)
+                self.st = PT.Strip([None if s == 'F' else self.p for s in self.lay]); self.b = self.p['base']
         self.prev_tgt = tgt
         with torch.no_grad(): return super().step(fields)
 
@@ -83,21 +92,21 @@ class LiveBrain(CP.Brain):
         self.cord.step = cstep
 
 
-def turn_test(b):
-    p = dict(lib.load(PART)); p['base'] = b.detach().clone(); out = {}
+def turn_test(leg):
+    p = dict(leg.p); p['base'] = leg.b.detach().clone(); out = {}
     for s in (-0.5, 0.0, 0.5): out[f'{s:+.1f}'] = S.leg_walk(p, NS, 16.0, s)
     tr = min(abs(out['+0.5']['heading']) / 5.33, abs(out['-0.5']['heading']) / 5.42); return dict(turn_ratio=tr, straight=out['+0.0']['dist'], **{k: v['heading'] for k, v in out.items()})
 
 
 def main():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED); brain = LiveBrain(spec(), ARM, rng); leg = brain.cells[PART]; res = []; t0 = time.time()
-    tt = turn_test(leg.b); res.append(dict(day=0, **tt)); print(f'{ARM} s{SEED} day 0: turn ratio {tt["turn_ratio"]:.2f} straight {tt["straight"]:.1f} m', flush=True)
+    tt = turn_test(leg); res.append(dict(day=0, **tt)); print(f'{ARM} s{SEED} day 0: turn ratio {tt["turn_ratio"]:.2f} straight {tt["straight"]:.1f} m', flush=True)
     for d in range(1, DAYS + 1):
-        r = live_day(brain, leg, 300000 + 1000 * SEED + d); tt = turn_test(leg.b)
-        res.append(dict(day=d, **r, **tt, bias_change=float((leg.b - leg.p['base']).norm())))
+        r = live_day(brain, leg, 300000 + 1000 * SEED + d); tt = turn_test(leg)
+        res.append(dict(day=d, **r, **tt, bias_change=float((leg.b - leg.p0['base']).norm()), part_change=float(sum((leg.p[k] - leg.p0[k]).norm() ** 2 for k in leg.p0) ** 0.5)))
         print(f'{ARM} s{SEED} day {d}: food {r["eaten"]} turn err {r["turn_err"]:.2f} | test turn ratio {tt["turn_ratio"]:.2f} straight {tt["straight"]:.1f} m | '
               f'bias change {res[-1]["bias_change"]:.3f} {time.time() - t0:.0f}s', flush=True)
-    json.dump(dict(arm=ARM, seed=SEED, part=PART, lr=LR, sig=SIG, eta=ETA, win=WIN, days=res), open(f'{HERE}/results/live_{ARM}_s{SEED}.json', 'w'), indent=1)
+    json.dump(dict(arm=ARM, seed=SEED, part=PART, lr=LR, sig=SIG, eta=ETA, win=WIN, days=res), open(f'{HERE}/results/live_{ARM}{os.environ.get("TAG", "")}_s{SEED}.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

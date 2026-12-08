@@ -1,0 +1,62 @@
+{
+ "name": "bearing_s2",
+ "kind": "module",
+ "job": "bearing",
+ "seed": 2,
+ "version": "from vision thread",
+ "runtime": "library/vision.py:Seer",
+ "volume": "ribbon slice part with trained input gains and read-out (bug/vol.Ribbon), not a field-port cell",
+ "port": {
+  "slots": "ring of N slices, mirror-paired",
+  "fields": [
+   "brightness per ommatidium"
+  ],
+  "outputs": [
+   "arrow over the ring (field-port arrow)"
+  ]
+ },
+ "school": {
+  "script": "vision/bearing.py",
+  "branch": "origin/claude/project-thread-z5v2gt",
+  "steps": 3000,
+  "env": "MIRROR=1"
+ },
+ "scores": {
+  "N6_b0": {
+   "len_dark": 0.014980796724557877
+  },
+  "N6_b1": {
+   "err_med": 37.38502502441406,
+   "within15": 0.28072917461395264,
+   "within45": 0.551562488079071,
+   "len_med": 0.08370468020439148,
+   "len_over_s": 0.08643051981925964
+  },
+  "N6_b2": {
+   "err_med": 25.883996963500977,
+   "within15": 0.33281248807907104,
+   "within45": 0.6447916626930237,
+   "len_med": 0.11648733913898468,
+   "len_over_s": 0.12150800228118896
+  },
+  "N6_b3": {
+   "err_med": 19.33024024963379,
+   "within15": 0.36406248807907104,
+   "within45": 0.7760416865348816,
+   "len_med": 0.15471264719963074,
+   "len_over_s": 0.15979379415512085
+  },
+  "N8_b0": {
+   "len_dark": 0.02110915072262287
+  },
+  "N8_b1": {
+   "err_med": 2.863065004348755,
+   "within15": 0.9911458492279053,
+   "within45": 1.0,
+   "len_med": 0.6581172347068787,
+   "len_over_s": 0.6699057221412659
+  }
+ },
+ "ready": true,
+ "bar": "as judged by the vision thread (PR 36)"
+}

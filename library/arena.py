@@ -47,6 +47,20 @@ def day_logs(brain, ns, world_seed, feelers=True):
     return dict(eaten=eaten, dist=float(np.hypot(info['x'], info['y'])), stuck=float(np.mean(np.array(moves) < 0.3)), touching=touch / steps)
 
 
+@torch.no_grad()
+def day_v(brain, ns, world_seed):
+    """bug.py's day, but the brain sees through the eye ring (vision.ring_eyes, N 12)"""
+    import milli as M, crawl as C, vision as VI
+    rng = np.random.default_rng(world_seed); e = M.Millipede(ns); e.reset(world_seed); e.th = rng.uniform(0, 2 * np.pi)
+    food = BG.new_food(rng, BG.NFOOD); eaten = 0
+    for t in range(int(BG.SECS / C.DT)):
+        c, _ = e.shape(); head = e.to_world(c[0] + np.array([M.SEG / 2, 0]))
+        act, s0 = brain.step(VI.ring_eyes(head, e.th, food, 12), e.a, e.h, e.side, e.sg); *_, info = e.step(act)
+        d = np.hypot(*(food - head).T); hit = d < BG.EAT
+        if hit.any(): eaten += int(hit.sum()); food[hit] = BG.new_food(rng, int(hit.sum()))
+    return dict(eaten=eaten, dist=float(np.hypot(info['x'], info['y'])))
+
+
 def pools(stage, rng):
     old = int(rng.choice([2, 3]))
     p = dict(clock=lib.shelf('chain', 'invert'), wave=lib.shelf('chain', 'invert'), seek=f'old:seek_s{old}_dark', cord=f'old:cord_relay_s{old}', legs=f'old:leg_s{old}')
@@ -54,6 +68,9 @@ def pools(stage, rng):
     if stage in ('C', 'D', 'E'): p['seek'] = lib.shelf('cell', 'seek')
     if stage in ('D', 'E', 'Dos'): p['legs'] = lib.shelf('cell', 'leg')
     if stage == 'Dos': p['cord'] = lib.shelf('chain', 'relay')                 # D with the old seek (diagnosis)
+    if stage in ('VC', 'VD'):                                                   # vision parts (bearing + steer) replace eyes + seek
+        p.update(cord=lib.shelf('chain', 'relay'), seek='-', bearing=lib.shelf('module', 'bearing'), steer=lib.shelf('module', 'steer'))
+        if stage == 'VD': p['legs'] = lib.shelf('cell', 'leg')
     if stage == 'E': p['antenna'] = lib.shelf('cell', 'antenna')
     return p
 
@@ -69,9 +86,9 @@ def main():
         for mx in range(MIXES):
             rng = np.random.default_rng(1000 * NS + mx); spec = CP.random_spec(NS, rng, pools(STAGE, rng), PIECE, CLOCK_N); e = []
             for w in range(WORLDS):
-                r = day_logs(CP.Brain(spec), NS, 200000 + w, FEEL) if LOGS else BG.day(CP.Brain(spec), NS, 100000 + w); e.append(r['eaten']); res.append(dict(mix=mx, world=w, spec=spec, **r))
+                r = day_logs(CP.Brain(spec), NS, 200000 + w, FEEL) if LOGS else (day_v if STAGE.startswith('V') else BG.day)(CP.Brain(spec), NS, 100000 + w); e.append(r['eaten']); res.append(dict(mix=mx, world=w, spec=spec, **r))
             print(f'stage {STAGE} ns {NS} mix {mx}: food {np.mean(e):.2f} sd {np.std(e):.2f} | clock {spec["clock"]["part"]} wave {[p for p, _ in spec["wave"]]} '
-                  f'seek {spec["seek"]} cord {spec["cord"] if isinstance(spec["cord"], str) else [p for p, _ in spec["cord"]]} legs {spec["legs"] if isinstance(spec["legs"], str) else sorted(set(spec["legs"]))} {time.time() - t0:.0f}s', flush=True)
+                  f'seek {spec.get("seer") or spec["seek"]} cord {spec["cord"] if isinstance(spec["cord"], str) else [p for p, _ in spec["cord"]]} legs {spec["legs"] if isinstance(spec["legs"], str) else sorted(set(spec["legs"]))} {time.time() - t0:.0f}s', flush=True)
         m = [np.mean([r['eaten'] for r in res if r['mix'] == k]) for k in range(MIXES)]
         print(f'stage {STAGE} ns {NS}: mixes median {np.median(m):.2f} min {np.min(m):.2f} max {np.max(m):.2f} ({MIXES} mixes x {WORLDS} worlds)', flush=True)
         if LOGS: print(f'stage {STAGE} ns {NS} logs: stuck share median {np.median([np.mean([r["stuck"] for r in res if r["mix"] == k]) for k in range(MIXES)]):.3f}', flush=True)
