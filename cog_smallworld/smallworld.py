@@ -33,7 +33,8 @@ from orient import W, NF, SCALE
 
 T, OR = W + NF, 3
 NLINKS = 174           # directed lattice links of the 18x3 sheet: time 2*17*3 + order 2*18*2
-FRAC = {"S0": 0, "S1": 0.01, "S5": 0.05, "S20": 0.20, "S20loc": 0.20, "NEAR": 0}
+FRAC = {"S0": 0, "S1": 0.01, "S5": 0.05, "S20": 0.20, "S20loc": 0.20, "NEAR": 0,
+        "NEARS1": 0.01, "R40": 0}   # topology test 2026-12-06: NEAR read-out + 2 random long links; ordered sheet with 40 settles
 
 def cid(t, o): return t * OR + o
 
@@ -57,7 +58,7 @@ def geometry(lobe, rng):
         cand = [s for s in cand if s != c and s not in lattice[int(c)]]
         sc[c] = rng.choice(cand)
     geo["sc"] = sc
-    if lobe == "NEAR": geo["out"] = cid(4, 1)
+    if lobe in ("NEAR", "NEARS1"): geo["out"] = cid(4, 1)
     return geo
 
 def path_lengths(geo):
@@ -88,7 +89,7 @@ class SWVolume(O.Volume):
 def build(lobe, rng):
     if lobe in ("V4", "V6"): return O.build(lobe, rng), None
     geo = geometry(lobe, rng)
-    return SWVolume(geo, [0, 90]), geo
+    return SWVolume(geo, [0, 90], R=40 if lobe == "R40" else 20), geo
 
 def stats():
     rows = {}

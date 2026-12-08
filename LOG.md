@@ -1,108 +1,145 @@
 # Lab log (Claude in VS Code)
 
-Current day only. Earlier days are in `log/` (one file per day the entries were added; `python log/rotate.py` moves finished days):
+**New entries do not go here any more (owner, 2026-12-08).** Each entry is its own file, `log/<day>/<HHMM>-<slug>.md`:
+start one with `python log/new.py "Title"`. See the lab-notebook rules in `CLAUDE.md`.
 
-- [2026-11-30](log/2026-11-30.md): 1 entry (2026-11-30)
-- [2026-12-01](log/2026-12-01.md): 28 entries (2026-12-01)
-- [2026-12-02](log/2026-12-02.md): 37 entries (2026-12-02)
-- [2026-12-03](log/2026-12-03.md): 26 entries (2026-12-03)
-- [2026-12-04](log/2026-12-04.md): 45 entries (2026-12-01 ×4, 2026-12-02 ×7, 2026-12-03 ×7, 2026-12-04 ×27)
-- [2026-12-05](log/2026-12-05.md): 101 entries (2026-12-04 ×36, 2026-12-05 ×65)
-- [2026-12-06](log/2026-12-06.md): 87 entries (2026-12-06)
-- [2026-12-07](log/2026-12-07.md): 83 entries (2026-12-06 ×9, 2026-12-07 ×74)
+- Read the log in order: `python log/show.py` (index of every day) and `python log/show.py <day>` (one day, in time order).
+- Days up to 2026-12-07: `log/<day>.md`, one file per day. From 2026-12-08: the folder `log/<day>/`, one file per entry.
+- Anything below was appended here by a session that started before the change; `python log/rotate.py` moves it into `log/<day>/` once its day is over.
 
 
+## 2026-12-08 05:12 — Mirror-paired twist tree, arm D with six more seeds: design and predictions (before running)
 
-## 2026-12-08 05:38 — Imprecise Turing machine from one local volume: design and predictions (before running)
+**Owner** (choosing option 1 of the 2026-12-07 21:57 entry): six more seeds of arm D, to see how often the good motif (seed 2) appears.
 
-**Owner (04:29–04:34 UTC):** "What do you think of a Turing machine as a poc of integration"; "I like the idea of an imprecise Turing machine"; "Main has an or now".
+**Run.** `PAIR=1 PHASE=1 UNIQ=1 DIR=0.25 GEO=hyp SEED=<4..9> python ribbon/tree/twisttree.py`, 6 in parallel, 4,000 steps, same test trees as before. No code change.
 
-**Reading of "imprecise":** the cells carry soft values, never cleaned to bits between steps; we measure how long the machine stays right and how errors grow with steps and tape length. The precise control cleans every cell to its most likely value after each step.
-
-**Machine:** a binary counter that halts on overflow. Symbols 0, 1, blank; head states carry (C), return (R), halted (H). The full table is in the docstring of `tm/tm.py`. The tape is blank, n zeros, blank, with the head on the lowest bit. It counts through every value up to 2^n − 1 and halts when the carry runs off the top. Exact machine checked: halts at tick 26 / 57 / 247 / 1,013 for n = 3 / 4 / 6 / 8 (about 4 · 2^n), and passes 1, 2, 3, ... in order.
-
-**Volume (`tm/tm.py`, new):** an open point-cloud chain as in `ribbon/wave2.py`.
-- One slice per tape cell, plus a clamped blank cell at each end.
-- 16 points per slice with learned positions; D = 4 numbers per point; links by distance bands with the axis term; no wires.
-- One shared local rule everywhere; 1,159 weights.
-
-**One tick:**
-- Each cell's 7-number code (symbol 0/1/blank, head none/C/R/H) drives its slice.
-- The volume settles 16 steps from rest.
-- The read-out gives the next code (two softmax groups), which drives the next tick.
-- The volume holds nothing between ticks: the tape register is the loop from read-out back to input. So this is a clocked machine, and the memory-ribbon parts are not used yet.
-
-**Training:** only single ticks (arm c: 3 unrolled ticks) of random local configurations: 12-cell tapes, random symbols, one head in a random state (none in 10%). The machine never sees a whole run, a counter tape or a tape longer than 12.
-
-**Arms** (3 seeds each, 3,000 steps):
-- **a:** clean one-hot inputs.
-- **b:** blurred inputs (each cell mixed with a random distribution, up to 30%), neuron noise 0.05, scored at two settle counts (16–24 and +8). These are the tricks that made long addition work.
-- **c:** b, plus 3 ticks unrolled on the volume's own soft output.
-
-A smoke run (seed 9, 250 steps) already gets 100% of single ticks right on 12-cell tapes (arm a; arm c 99.8%). So one tick is easy; the question is the long run.
-
-**Test** (`EVAL=1`): counter tapes n = 4, 6, 8, 12, 16, 32, 64 bits, up to 20,000 ticks. We record:
-- the first tick where any cell's most likely value differs from the exact machine;
-- the largest blur (1 − max probability);
-- whether it halts at the right tick.
-
-Soft and clean feedback are run separately.
+**What 2026-12-07 21:57 suggests:**
+- the seed picks the motif;
+- the good seed was already at .94 / 1.00 of training trees all right at steps 1,000 / 2,000, against .58–.59 / .58–.78 for the weak ones;
+- weak seeds fail plain OR in a fixed way (every "off" with ≥ 4 leaves below is called "on").
 
 **Predictions:**
-- **P1.** Clean feedback: every arm with a perfect one-tick score is exact for all 20,000 ticks at every length. The rule is local and shared, so length should not matter. A machine with clean feedback is only as good as its worst single tick.
-- **P2.** Soft feedback, arm a: drifts. Blur grows with ticks and causes a first wrong tick within 1,000 ticks in at least 2 of 3 seeds. Long stretches of tape far from the head are fed their own soft output thousands of times, so nothing pulls them back to clean values.
-- **P3.** Soft feedback, arms b and c: blur stays bounded (each tick restores levels, like the gate in the adder); exact for 20,000 ticks in at least 2 of 3 seeds, and c at least as good as b.
-- **P4.** Halting: wherever the run is exact, the halt comes at the exact tick (n = 4, 6, 8, 12) and the halted state holds.
+- **Q1.** Of seeds 4–9, between 1 and 3 reach ≥ .95 every node right at depth 3. Over all 9 seeds of D, that gives a rate of about 1 in 3. 0 of 6 would mean seed 2 was lucky; 5 or 6 of 6 would mean seeds 1 and 3 were unlucky.
+- **Q2 (a screen for parts).** The training score at step 2,000 sorts the seeds: every seed that passes Q1 is at ≥ .9 there, and every seed below .9 there fails Q1.
+- **Q3.** Every seed that fails Q1 fails plain OR with the same "off above height 1" pattern, depth-3 plain all ≤ .90.
 
-**Then:** use main's OR tree (ready, exact to 128 inputs in 3/3) as a separately trained halt light that pools each cell's "halted" flag. Next, try the memory ribbon as the tape register in place of the read-out loop.
+## 2026-12-08 05:34 — Plan for the next basic volumes saved (`ribbon/PLAN_basic_volumes.md`); owner: Game of Life is not a target any more
 
-## 2026-12-08 07:39 — Imprecise Turing machine: exact for 20,000 ticks at every tape length in 9 of 9 volumes; noise-trained volumes stay exact under their training noise; every error starts at the head; main's OR tree works unchanged as a halt light
+- **Owner:** Game of Life "doesn't match the strong suit of this method" (told to the composition thread). Its lessons are kept and carried to shape-matched parts: latching, cross-talk at joins, and that a part must follow its current input (the composition thread's `track` training is the same cure as the twist tree's worst-start term).
+- **Owner asked which basic volumes come next.** Saved as a plan, nothing started:
+  1. **One ring, two jobs.** With an even number of seams it is a memory bit with write control; with an odd number, a clock (ring oscillator). Adding a seam turns a memory into a clock.
+  2. **The curved tree run downward:** a decoder / router.
+  3. **A flat torus:** position memory and path integration.
+  4. **A delay line:** low priority; travel round the loop was already tested in `loopmem.py`.
 
-**Run.** `tm/tm.py` (arms a, b, c × seeds 1–3, 3,000 steps). Then `EVAL=1` (counter runs at n = 4–64 bits, 20,000 ticks, soft and clean feedback), `SWEEP=1` (noise dial, n = 8 and 32, 5,000 ticks, 3 noise seeds), `tm/halt.py` (OR tree halt light, tree seeds 1–3, neuron noise 0 and 0.1) and `tm/where.py` (where the first error happens). The queue is in `tm/queue*.sh`. Training took 3 min (a) to 20 min (c) per run on 1 thread; each long evaluation took about 25 min. Pooled in `tm/results/tm_summary.md` (`python tm/summarize.py`); raw JSON in `tm/results/`, logs in `tm/logs/`.
+  Order 1 → 2 → 3, under the bar "exact at the trained size in every seed".
 
-**Single ticks:** 9 of 9 volumes get 100% of 1,000 random 12-cell tapes exactly right (clean inputs).
+## 2026-12-08 05:45 — Arm D with nine seeds: 5 of 9 reach the bar at 8 inputs; the failures are one family that a step-1,000 screen separates; still not exact in every seed
 
-**Long runs, no added noise** (9 volumes × 7 tape lengths × soft and clean = 126 runs):
-- No wrong cell in any run, from 4 to 64 bits (trained on 12 cells), over 20,000 ticks.
-- The 16–64-bit counters reached 5,000 by tick 20,000, all in order.
-- Halting came at the exact tick wherever the machine halts within the run: n = 4 / 6 / 8 / 12 at ticks 57 / 247 / 1,013 / 16,369. The halted state then held to tick 20,000.
-- Soft feedback stays crisp on its own: the worst blur (1 − top probability) over a whole run was ≤ .002 in arm a, ≤ .008 in b and ≤ .015 in c.
+**Run.** As 05:12: `PAIR=1 PHASE=1 UNIQ=1 DIR=0.25 GEO=hyp SEED=<4..9> python ribbon/tree/twisttree.py`, 6 in parallel, about 30 minutes. Results `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1_dir0.25_uniq1_pair.json`, logs `ribbon/tree/logs/twist_hyp_<s>_phase1_dir_uniq_pair.txt`. Same test trees as every earlier arm (200 per depth).
 
-**Noise dial** (soft feedback; first wrong tick in 3 noise seeds, of 5,000; "ok" = none). The tape blur ε mixes every cell with a random distribution each tick; σ is neuron noise while settling. Medians over 3 seeds × 3 noise seeds:
+**All nine seeds of D** (every node right, depths 3 / 4 / 5 / 6 / 7; worst start at depth 3; plain OR trees at depths 3 / 7; training trees all right at steps 1,000 / 2,000):
 
-| n, ε, σ | a (clean-trained) | b (noise-trained) | c (b + 3 unrolled ticks) |
-|---|---|---|---|
-| 8, .3, 0 | 2 | ok in 5 of 9 | ok in 8 of 9 |
-| 32, .3, 0 | 6 | ok in 3 of 9, median 1,547 | ok in 3 of 9, median 2,103 |
-| 8 and 32, 0, .1 | 1–78 | **ok in 18 of 18** | **ok in 18 of 18** |
-| 8, 0, .2 | 2 | 87 | 194 (c_s2: 4,699 / ok / ok) |
-| 32, 0, .2 | 1 | 142 | 147 |
-| any, ε ≥ .5 or σ = .3 | 1–3 | 1–40 | 1–76 |
+| seed | twisted | worst start, d3 | plain d3 / d7 | training at 1k / 2k |
+|---|---|---|---|---|
+| 1 | .735 .465 .185 .005 0 | .72 | .880 / .170 | .59 / .58 |
+| 2 | **.995 .97 .86 .755 .535** | .99 | 1.00 / 1.00 | .94 / 1.00 |
+| 3 | .815 .52 .245 .03 0 | .815 | .880 / .170 | .58 / .78 |
+| 4 | .79 .68 .29 .05 0 | .82 | .880 / .170 | .53 / .58 |
+| 5 | **.99** .85 .685 .465 .205 | .995 | 1.00 / .94 | .86 / .92 |
+| 6 | **.99** .87 .665 .44 .18 | .995 | 1.00 / .94 | .91 / .94 |
+| 7 | **.975** .83 .55 .37 .07 | .965 | 1.00 / .94 | .81 / .86 |
+| 8 | **.995** .91 .78 .56 .345 | 1.00 | 1.00 / .99 | .92 / .97 |
+| 9 | .935 .845 .70 .55 .23 | .985 | 1.00 / .94 | .81 / .89 |
 
-**Where the first error happens** (`where.py`, b_s1 at ε .3 and b_s3 at σ .2, n = 32, 8 runs each): 14 of 16 at the head or the cell next to it. The other 2 (both at σ .2) are a phantom head appearing on idle tape, 25 cells and 3 cells from the real one.
-- With tape blur, 8 of 8 errors are at the lowest bit, where the carrying head sits next to the right-hand blank. Six of the 8 are a false halt: the rule takes "carry reading 1" for "carry reading blank".
-- With neuron noise, 5 of 8 errors drop the head while it is handed to the next cell. That is the travelling signal failing, not the memory.
-- This fits the lengths: at ε .3 the 32-bit tape fails no sooner than the 8-bit one, so errors do not scale with tape length.
+**Predictions (05:12):**
+- Q1 (1–3 of seeds 4–9 reach ≥ .95 at depth 3): **FAILED, on the good side.** 4 of 6 pass (5, 6, 7, 8); 9 at .935 just misses; 4 fails. Over all nine seeds of D: 5 of 9 pass.
+- Q2 (training score ≥ .9 at step 2,000 sorts the seeds): **1 error in 9.** Seed 7 passes from .86. Every other seed is sorted right, seed 9 (.89, fails) included.
+- Q3 (every failing seed shows the "off above height 1" pattern on plain trees): **held for 3 of 4.** Seeds 1, 3, 4 have exactly the same plain scores (.880 .770 .625 .330 .170). Seed 9 does not (plain 1.00 at depth 3); it misses at depth 3 for another reason.
 
-**Halt light** (`halt.py`). Main's curved OR tree (`ribbon/tree`, TASK=or, trained apart, untouched) gets every cell's soft "halted" probability on its leaves (2p − 1). Unused leaves are off. The root is read each tick.
-- Without noise: exact in 9 of 9 machines × 3 tree seeds × 4 counter sizes (108 of 108). Each run lit first at the true halt tick, with no false alarm in up to 16,368 ticks before the halt and no miss in 201 ticks after.
-- With σ .1 in the machine: b and c machines are still 72 of 72 exact.
-- The a machines break under σ .1 and none is exact (0 of 36). Most a_s1 and a_s2 runs never halt; a_s1 at 12 bits and every a_s3 run halt too early (a_s1 at tick 15,172 of 16,369). The light reports what the machine did, so its errors are the machine's errors.
-- The join is plain wiring (a probability onto a leaf), not a geometric port.
+**Reading.**
+1. **Two families.**
+   - **3 of 9 seeds (1, 3, 4) never learn to pass "off" above the lowest level.** They are clearly separated early: training score ≤ .59 at step 1,000. Every other seed is ≥ .81.
+   - **The other 6 reach .935–.995 at 8 inputs.** Five of them are at the bar. Four of these share one smaller fixed pattern on plain trees (exactly 1.00 .995 .99 .95 .94), so another rare case is still missed at height.
+2. **So a recipe for the part:** train, look at step 1,000, and restart any seed below .8. Among the six seeds that survive that screen, 5 reach the bar at 8 inputs. On these nine seeds the recipe is about 5 in 6. That is not "every seed", but it is the first twist-tree recipe that gives exact parts more often than not.
+3. **Growing remains a bonus, not met:** at 128 inputs the passing seeds give .07–.535.
+4. Worst start is within .03 of the plain start in 9 of 9 seeds at depth 3 (seed 9 is better from the worst start: .985 against .935). No volume remembers its start.
 
-**Predictions:**
-- **P1 (clean feedback exact everywhere): yes**, 9 of 9.
-- **P2 (soft arm a drifts within 1,000 ticks): wrong.** The read-outs saturate (top probability ≥ .998), so soft feedback is as good as clean when nothing disturbs it. The machine is only imprecise when noise is put in, which is what the dial measures.
-- **P3 (b, c bounded and exact): yes**, trivially without added noise. Under σ .1, 18 of 18. c is no worse than b and slightly better at ε .3 on 8 bits (8 vs 5 of 9 exact) and at σ .2 on 8 bits (median 194 vs 87). There is no difference on 32 bits.
-- **P4 (halts at the exact tick): yes.**
+**Next (owner to choose):**
+- the PARTS.md line for the twist tree: "near ready with a step-1,000 screen";
+- attack the "off" family directly (makes the screen unnecessary);
+- or move on to the basic volumes plan (`ribbon/PLAN_basic_volumes.md`).
 
-**What this does and does not show:**
-- One small local part (1,159 weights), trained only on single ticks of 12-cell tapes, composes over space and time into a machine that runs 20,000 ticks on 64-bit tapes without an error. A separately trained part (the OR tree) reads it with no retraining.
-- **Errors do not creep; they arrive as single events at the head.** The chance per tick depends on the noise level, sharply, with a cliff just past the noise used in training (σ .1 → no error in 5,000 ticks; σ .2 → about 150 ticks).
-- **The memory is not in a volume:** the tape is the loop from read-out back to input, and the volume is reset every tick. So the memory ribbons are not part of this machine yet; that is the next integration step.
-- The table is fixed: one volume runs one machine.
+9 runs.
 
-**Next (proposals, not started):**
-1. **Tape in a memory ribbon.** No reset between ticks: the volume holds the tape itself, and a clock signal stands in for the external loop.
-2. **Program as input.** Give each cell the transition table, as the AND/OR tree gets its gate labels, so one trained head part runs many machines (incrementer, busy beaver).
-3. **Recovery.** After an error, does the counter carry on from a wrong but valid value, or does it fall apart?
+## 2026-12-08 06:11 — Documentation checked and organized: new ROADMAP.md, CLAUDE.md map brought up to date, PARTS.md updated
+
+Owner: "check and organize our documentation and future plans".
+
+**Found:**
+- `CLAUDE.md` still described the 11-30 spatial-arithmetic experiment as current. Its folder list covered only `ca/`, `arith/` and `swarm/`; `ribbon/`, `walk/`, `cog*/`, `tissue/`, `rings/` and `docs/` were missing.
+- Plans were spread over five files with no index:
+  - `ribbon/PLAN_basic_volumes.md`;
+  - `ribbon/tree/PLAN_twist.md`;
+  - `walk/PLAN_flight.md`;
+  - `tissue/PLAN.md`;
+  - an uncommitted `ribbon/turing/PLAN.md`.
+- `PARTS.md` still gave the twist tree's best as ".97, 1 seed".
+
+**Changed:**
+- **New `ROADMAP.md`:**
+  - the goal;
+  - the decisions in force, each with its date and source;
+  - a table of every plan with its status;
+  - the seven lines of work with their status;
+  - cross-cutting questions.
+- **`CLAUDE.md`:**
+  - "What is here" and "Current experiment" are replaced by "Where to find things" (roadmap, parts, logs, review, site) and a map of every folder;
+  - key findings 6–10 added (shape matching, seams as operations, the port, following the input, the seed picks the solution);
+  - four working rules added at the end (predictions first, stamps from the clock, the shared main branch, where plans live);
+  - "Machine", "Setup" and the working agreement are unchanged;
+  - every file named was checked to exist on `main`, except `compose.py`, now noted as living only on the composition branch.
+- **`PARTS.md`:**
+  - the twist-tree row updated to the nine-seed result;
+  - the phase-code row notes dual rail;
+  - a new requirement row, "follows its input";
+  - a pointer to `ROADMAP.md`.
+- **`ribbon/tree/PLAN_twist.md`:** a status line (section 3 done).
+- **`ribbon/turing/PLAN.md` deleted** (owner: "The Turing plan has been picked up in a different way, you can remove this one"). It had never been committed. The roadmap notes that it was picked up elsewhere.
+
+**Left alone:**
+- other sessions' untracked folders (`sprite/`, `walk/climb/`, `walk/nest/`, run files);
+- the composition branch.
+
+**Merged with `main` before pushing.** It brought the 06:00 and 06:10 site entries, the topology test, and the owner's change that drops the reviewer step. `CLAUDE.md` merged cleanly. My new lines were then aligned: `REVIEW.md` is history only, and the site history is in `docs/notes/` (`CLAUDE.md`, `ROADMAP.md`). The `LOG.md` conflict was resolved by keeping both sides.
+
+## 2026-12-08 05:57 — Site landing page now links every page
+
+**Owner:** "update the landing page to point to the other pages". The landing page (`docs/index.html`) linked only critters, tentacle, catalog and lab; the four `docs/volume/` pages (viewer, clustering passes, looping volumes, seams) were reachable only from each other.
+
+**Change.** `docs/index.html`: new "Every page on this site" box under the demo buttons, one line per page (8 pages), same palette and panel style as the chapter list; footer date to 2026-12-08. `docs/README.md`: lists the other pages and says to add a line to that box for any new page. No results changed.
+
+## 2026-12-06 ~18:00 UTC: topology test (owner picked it): sheet follow-ups + lesions of the reach-feel-grab arm (branch `claude/topology-test`) (merged 2026-12-08)
+- Predictions first: `cog_smallworld/PREDICTIONS_topology.md`. Write-up: `cog_smallworld/RESULTS.md` parts 3 and 4. Cloud CPU.
+- **Sheet** (`cog_smallworld/smallworld.py`, new lobes NEARS1 and R40; same recipe, seeds 0-2): 9-exam mean NEARS1 (moved read-out + the same 2 random long links as S1) 0.131 / 0.122 / 0.108, mean 0.120 (NEAR alone 0.141, F2 0.120, V6 0.118); R40 (ordered sheet, 40 settles) 0.192 / 0.201 / 0.231, mean 0.208 (20 settles: 0.191), with a long early stall in every seed. Long links help beyond input -> read-out distance (they don't shorten NEAR's paths); more settles do not help. P-T1, P-T3 held; P-T2 failed.
+- **Arm** (`walk/tentablate.py`, `walk/tentdialprobe.py`, `ABL` env added to `walk/tentglue.py`, default off): see LOG_tentacle.md, same date.
+- Next: retrain-without-part ablations for the arm (costly); a dial fed only by size; a learned fold for the arm's long links.
+
+## 2026-12-08 06:02 — Site: the landing page explains the method; the history moves to `docs/notes/`
+
+**Owner:** "I want the landing page to explain the method more than the history of the development, that should be in a separate page".
+
+**Change.** `docs/notes/index.html`: the old landing page (map + chapters 1–13), unchanged in content, with paths fixed for the subfolder and a link back. `docs/index.html`: rewritten as a method page in eight sections (neurons in space; one shared rule; shape does part of the work; schools; parts, ports and operations; composing; how training works; what is still by hand), with a five-step schematic, the demo buttons and the "every page" box (now 9 pages, with the notes). Numbers on it are copied from the notes and `PARTS.md`; no new results. Back links in `catalog/` and `lab/` now say "the method". `docs/README.md` updated.
+
+## 2026-12-08 06:12 — Site: a Home button on every sub-page
+
+**Owner:** "Every sub page should have a home button".
+
+**Change.** The same small "Home" pill (house icon, site colours, dark-mode aware) added at the top of all 9 sub-pages: `notes/`, `catalog/`, `lab/`, `volume/` (viewer, passes, ribbon, seams), and the two full-screen demos `critters/` and `tentacle/`. On the demos it sits inside the title line so it adds no height to the fixed-height layout; there it links to the absolute site URL, and the same edit went into the sources `walk/web/index.html` and `walk/tentacle_toy/web/index.html` so the copies in `docs/` stay identical. Checked in Chromium at 1200 and 390 px wide.
+
+## 2026-12-08 06:16 — Site: seams get their own section high on the landing page
+
+**Owner:** "I want seams to be more prominent in the landing page."
+
+**Change.** `docs/index.html`: a "Seams" section right after the method diagram (first in the section list), with an animation, four facts with their seed counts, the limits, and a large button to `volume/seams.html`. The parts table's seam row now points to it. New `docs/media/seams_place.gif` (149 KB): 100 frames captured with Playwright from step 8 of `volume/seams.html` ("A seam is a part you can place": the real trained weights with 0, 1, 2 and moved seams), scaled to 466 px. Numbers are copied from the claims table on `seams.html` (log/2026-12-07 04:53, 09:26, 09:49); nothing new was run.
