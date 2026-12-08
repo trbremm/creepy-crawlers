@@ -19,6 +19,7 @@ The sphere showed that these can differ a lot.
 | **Unlabelled port** (same, LABEL=0) | two states | not fixed: parts split 4 / 5 into two opposite conventions | joins only within a convention (40/40 inside a family, 0 across). Superseded by the labelled port. (12-07 14:52) |
 | **Phase code** (`ribbon/tree/twisttree.py`, PHASE=1) | every node's K activities are +P (on) or −P (off), P shared | the sign | adopted (match .91–.99), keeps "off" from fading; on plain OR trees, every node right .94 at 128 inputs in 3/3. With the mirror-paired motif it becomes dual rail (partner points carry opposite phase). Not yet shown at a join between two parts. (12-07 19:53; 12-07 21:57) |
 | **Follows its input** (requirement, not a format) | any part that is joined to others | one resting state per input, whatever came before; checked by a late-input test or a worst-start test | found twice on 12-07: parts latch on their first input and break joins (composition thread, branch `claude/project-thread-pr6u79`, cured by `track` training); trees remember their start (cured by `UNIQ=1`, log/2026-12-07 21:16) |
+| **Touch-spot port** (`walk/tentport.py`, tentacle) | one slot per segment, 2 numbers: a smooth spot exp(−(Δz/0.1 m)²/2) at the touch, and side × spot; zeros = no touch. Set in metres, so one convention for 8–24 segments | where along the arm (the spot) and which side (the sign) | works: the touch school writes it (peak within 10 cm 91–96%, side 97–100%, 3 seeds × 2 schools); any of 3 senders × any of 3 bend receivers holds 51–53 / 71–74 / 64–71% on 8 / 12 / 16 segments, within 0–11 points of the designed port; weak on 24 (25–58%). With the port on 0.4 s after contact: 82–93% on 16, 58–75% on 24 (post hoc). (LOG 12-08 06:18, 07:22) |
 | **Sphere input** (reviewer) | smooth spots about 1 wide | where the spot is | required: a one-point kick fails, because the point grid slows short waves. (REVIEW 12-07 19:35) |
 
 ## Operations (applied to a part, no retraining)
@@ -43,14 +44,12 @@ The sphere showed that these can differ a lot.
 | **Sphere, opposite point** (reviewer, `spherevol.py` TASK=anti) | one smooth spot | only the opposite spot on, held | shape: 40/40 at radius 2–8 (gets better with size). Trained: .98 / 1.00 / 1.00 at radius 2 | trained part ready at radius 2 only; fails at radius 3+ |
 | **Sphere, halfway circle** (reviewer, TASK=meet) | two smooth spots | the circle equally far from both | trained: finds the whole circle (recall .95–.99) but twice too thick; with 2× tolerance 1.00 / .08 / .98 | not ready (precision, 1 seed sloppy) |
 | **Turing-machine tick** (`tm/tm.py`, counter that halts on overflow; one slice per tape cell) | each cell's code: symbol 0/1/blank + head none/carry/return/halted | the next code (one machine step) | trained on single ticks of 12-cell tapes; exact 20,000 ticks at 4–64 bits, soft or clean feedback, 9/9 seeds | **ready** (fixed table). Clocked: the volume is reset each tick and the tape is the read-out fed back. Noise-trained arms (b, c) exact at neuron noise .1 in 18/18; errors start at the head (LOG 12-08 07:39) |
-| **Tentacle cells** (`walk/`, toy in `docs/tentacle/`) | segment senses + neighbour messages | touch guess; bend and reach muscles | see `LOG_tentacle.md` | joined by hand-written glue today; candidates for a port (touch → bend) |
+| **Tentacle touch → bend** (`walk/tentport.py`) | skin (16 points per segment) | muscle pair per joint, curling under the touched spot | 8 / 12 / 16 trained; 24 tested | **joined through the touch-spot port**, no glue, every seed pair works (9/9); about 6 points below the hand glue with the port on at once, above it with the port 0.4 s late (3 seeds per part). The reach-feel-grab volume (`tentglue.py`) is not ported yet. |
 
 ## First boards to try
 
 0. **Done (12-08):** Turing-machine tick → every cell's halted flag → OR tree root as a halt light, no retraining: exact in 108/108 (9 machines × 3 tree seeds × 4 sizes).
-
-
-1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random.
+1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random. **Done 2026-12-08** (touch-spot port, 9 of 9 pairs work; LOG 12-08 07:22).
 2. **Mixed shapes:** sphere "halfway circle" → a converter (is this point lit?) → a bit at a tree leaf; the tree does logic on several such answers.
 
 ## Judgment parts (heuristic use; owner 2026-12-07 21:22: "maybe the tree will still be useful in the future for a more heuristic operation")

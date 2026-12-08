@@ -1,0 +1,11 @@
+/home/user/creepy-crawlers/walk/tentport.py:211: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append(dict(iter=it, loss=float(loss), held_true=ev, episodes=sum(len(v) for v in data.values()))); print(json.dumps(hist[-1]), f'{time.time() - t0:.0f}s', flush=True)
+{"iter": 0, "loss": 0.0012686449335888028, "held_true": {"8": 0.15, "12": 0.25, "16": 0.0}, "episodes": 120} 84s
+{"iter": 1, "loss": 0.0017284306231886148, "held_true": {"8": 0.275, "12": 0.625, "16": 0.925}, "episodes": 240} 183s
+{"iter": 2, "loss": 0.0015915499534457922, "held_true": {"8": 0.5, "12": 0.775, "16": 0.55}, "episodes": 360} 284s
+{"iter": 3, "loss": 0.0014263882767409086, "held_true": {"8": 0.475, "12": 0.775, "16": 0.575}, "episodes": 480} 384s
+{"iter": 4, "loss": 0.0015137001173570752, "held_true": {"8": 0.525, "12": 0.8, "16": 0.6}, "episodes": 600} 486s
+{"iter": 5, "loss": 0.00133930379524827, "held_true": {"8": 0.525, "12": 0.8, "16": 0.675}, "episodes": 720} 590s
+{"iter": 6, "loss": 0.0013554183533415198, "held_true": {"8": 0.55, "12": 0.775, "16": 0.75}, "episodes": 840} 692s
+{"iter": 7, "loss": 0.0012055538827553391, "held_true": {"8": 0.625, "12": 0.8, "16": 0.7}, "episodes": 960} 796s
