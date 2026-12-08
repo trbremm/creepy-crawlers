@@ -114,7 +114,7 @@ Owner: "check and organize our documentation and future plans".
 
 **Merged with `main` before pushing.** It brought the 06:00 and 06:10 site entries, the topology test, and the owner's change that drops the reviewer step. `CLAUDE.md` merged cleanly. My new lines were then aligned: `REVIEW.md` is history only, and the site history is in `docs/notes/` (`CLAUDE.md`, `ROADMAP.md`). The `LOG.md` conflict was resolved by keeping both sides.
 
-## 2026-12-08 06:00 — Site landing page now links every page
+## 2026-12-08 05:57 — Site landing page now links every page
 
 **Owner:** "update the landing page to point to the other pages". The landing page (`docs/index.html`) linked only critters, tentacle, catalog and lab; the four `docs/volume/` pages (viewer, clustering passes, looping volumes, seams) were reachable only from each other.
 
@@ -126,19 +126,19 @@ Owner: "check and organize our documentation and future plans".
 - **Arm** (`walk/tentablate.py`, `walk/tentdialprobe.py`, `ABL` env added to `walk/tentglue.py`, default off): see LOG_tentacle.md, same date.
 - Next: retrain-without-part ablations for the arm (costly); a dial fed only by size; a learned fold for the arm's long links.
 
-## 2026-12-08 06:10 — Site: the landing page explains the method; the history moves to `docs/notes/`
+## 2026-12-08 06:02 — Site: the landing page explains the method; the history moves to `docs/notes/`
 
 **Owner:** "I want the landing page to explain the method more than the history of the development, that should be in a separate page".
 
 **Change.** `docs/notes/index.html`: the old landing page (map + chapters 1–13), unchanged in content, with paths fixed for the subfolder and a link back. `docs/index.html`: rewritten as a method page in eight sections (neurons in space; one shared rule; shape does part of the work; schools; parts, ports and operations; composing; how training works; what is still by hand), with a five-step schematic, the demo buttons and the "every page" box (now 9 pages, with the notes). Numbers on it are copied from the notes and `PARTS.md`; no new results. Back links in `catalog/` and `lab/` now say "the method". `docs/README.md` updated.
 
-## 2026-12-08 06:20 — Site: a Home button on every sub-page
+## 2026-12-08 06:12 — Site: a Home button on every sub-page
 
 **Owner:** "Every sub page should have a home button".
 
 **Change.** The same small "Home" pill (house icon, site colours, dark-mode aware) added at the top of all 9 sub-pages: `notes/`, `catalog/`, `lab/`, `volume/` (viewer, passes, ribbon, seams), and the two full-screen demos `critters/` and `tentacle/`. On the demos it sits inside the title line so it adds no height to the fixed-height layout; there it links to the absolute site URL, and the same edit went into the sources `walk/web/index.html` and `walk/tentacle_toy/web/index.html` so the copies in `docs/` stay identical. Checked in Chromium at 1200 and 390 px wide.
 
-## 2026-12-08 06:25 — Site: seams get their own section high on the landing page
+## 2026-12-08 06:16 — Site: seams get their own section high on the landing page
 
 **Owner:** "I want seams to be more prominent in the landing page."
 
