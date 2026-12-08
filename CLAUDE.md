@@ -71,6 +71,18 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
 11. **Volumes must average, not sum** (12-08, PR 42). A part that sums over its neighbours only works at its trained point density and point places. A mean over neighbours plus a school at mixed density fixes it (relay: 100% followed from ¾× to 3× density, 3/3 seeds).
 
+## Working agreement: mini skill schools that compound (owner, 2026-12-08)
+
+- **Think in schools.** Break every goal into small skills, each trained alone in its own small world against the standard port, frozen, put on the shelf (`library/parts/`, `PARTS.md`), and reused. Each new school stands on shelf parts and trains only what is new; creatures stack shelf skills (a spec in `library/compose.py`) instead of training monoliths. Prefer a geometric operation (ring, twist, mirror, seam, half turn) to a new school.
+- **Read `SCHOOLS.md` before designing a school.** It has the recipe, the checklist, and worked examples of how every working part was reached (what was tried, what failed, what fixed it). Site version: `docs/schools/`.
+
+## Working agreement: autonomy and toys (owner, 2026-12-08 23:32)
+
+- **Workers are autonomous.** Pick and start your own next step without asking. Ask the owner only before changing direction (starting or dropping a line of work in `ROADMAP.md`) or changing a project rule.
+- **Merge your own pull requests** when the result holds (a part meets its bar on fresh tests, or beats the shelf part it replaces); log failures plainly without asking. Fetch and merge `main` first; never force-push.
+- **Both computers are free:** Roland and FP-WORKSTN-007 (owner, 22:32).
+- **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing machine) or a new one, replayed against Python.
+
 ## Working agreement: the site (owner, 2026-12-08)
 
 - **Update the site after every good result or interesting failure.** In the same PR as the result:
