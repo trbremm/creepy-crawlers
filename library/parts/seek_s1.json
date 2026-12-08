@@ -1,0 +1,44 @@
+{
+ "name": "seek_s1",
+ "kind": "cell",
+ "job": "seek",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 1
+  },
+  "steps": 2000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.15348128974437714,
+  "sign": 0.8802116513252258,
+  "dark": 0.24026434123516083,
+  "rmse_late1": 0.09828321635723114,
+  "rmse_late2": 0.12110235542058945,
+  "rmse_ontime": 0.1539929062128067
+ },
+ "ready": true,
+ "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
+ "minutes": 12.6,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "superseded": "v3 (taught the one-tick-late target)"
+}

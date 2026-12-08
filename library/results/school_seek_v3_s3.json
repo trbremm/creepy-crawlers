@@ -1,0 +1,78 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.38396
+  },
+  {
+   "step": 250,
+   "loss": 0.03068
+  },
+  {
+   "step": 500,
+   "loss": 0.02238
+  },
+  {
+   "step": 750,
+   "loss": 0.01876
+  },
+  {
+   "step": 1000,
+   "loss": 0.01412
+  },
+  {
+   "step": 1250,
+   "loss": 0.01643
+  },
+  {
+   "step": 1500,
+   "loss": 0.01605
+  },
+  {
+   "step": 1750,
+   "loss": 0.01061
+  },
+  {
+   "step": 2000,
+   "loss": 0.01092
+  }
+ ],
+ "kind": "cell",
+ "job": "seek",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 3
+  },
+  "steps": 2000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.15664677321910858,
+  "sign": 0.8897745013237,
+  "dark": 0.26939523220062256
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 12.1,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "_v3"
+}
