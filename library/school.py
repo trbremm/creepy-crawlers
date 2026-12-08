@@ -22,6 +22,20 @@ def late(y): return torch.cat([y[:, :LATE], y[:, :y.shape[1] - LATE]], 1) if LAT
 if VER == '_v2': LAYOUT.update(seek=(['P', 'F', 'P', 'P'], [2]), antenna=(['P', 'F', 'P', 'F', 'P'], [2]))
 os.makedirs(f'{HERE}/results', exist_ok=True)
 
+# AVG=1 (owner 12-08, "averaging should be a rule"; LOG 2026-12-08 14:52, 15:09): every training batch runs the part at a new point density
+# (m copies per point, m in MS_AVG, copies jittered 0.05; m < 1 keeps a random share) with links divided by m (a mean over neighbours).
+# Only while schooling (the part's tensors carry gradients); rollouts and tests use the plain port.Strip, which at m = 1 IS the averaged rule.
+# Saved as <job><ver>_avg_s<seed>.
+AVG = int(os.environ.get('AVG', '0')); MS_AVG = [0.5, 0.75, 1.0, 2.0, 3.0]
+if AVG:
+    import density as DN
+    DN.KEEP_HEAR = False; _PlainStrip = PT.Strip; _arng = np.random.default_rng(SEED + 77)
+    def _avg_strip(slots, loop=False):
+        p = next(x for x in slots if x is not None)
+        if p['r'].requires_grad: return DN.DenseStrip(slots, float(_arng.choice(MS_AVG)), True, _arng)
+        return _PlainStrip(slots, loop)
+    PT.Strip = _avg_strip
+
 
 class Part(torch.nn.Module):
     def __init__(self, seed):
@@ -339,13 +353,55 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
     return p, hist, meta
 
 
+
+# ---------------------------------------------------------------- wave chain (the field-port wave of ribbon/fieldport.py, schooled here)
+def school_wave(net, rng, steps):
+    """JOB=wave_body | wave_invert: a chain [clock field] [part] x n with 0-3 port joins; every slice's arrow x must be the clock's sine
+    delayed one tick per slice (wave_invert: sign flipped at every part slice), as fieldport.py CODE=dip. The clock is the head field (sin, 0)."""
+    os.environ['CODE'] = 'dip'; sys.path.insert(0, PT.RIB); import fieldport as FP
+    job = JOB.split('_')[1]; NSEG = 12; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
+    for step in range(1, steps + 1):
+        k = int(rng.integers(0, 4)); cuts = sorted(rng.choice(np.arange(1, NSEG), k, replace=False).tolist()) if k else []
+        pieces = np.diff([0] + cuts + [NSEG]).tolist(); kinds = chain_kinds(pieces)
+        jobs = [None] + ['port' if kk == 'F' else job for kk in kinds[1:]]; T = len(kinds) + FP.WARM + 24
+        P, ph, clock = FP.make_clock(32, T, rng); Y, start = FP.design(P, ph, jobs, T); m = FP.mask(start, T)
+        out = chain_run(net.part(), kinds, clock[0], PT.NOISE); di = [i for i, kk in enumerate(kinds) if kk == 'P']
+        loss = (((out - Y[..., 0]) ** 2) * m[None])[:, :, di].sum() / (m[:, di].sum() * 32)
+        opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        if step % 250 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'{JOB} s{SEED} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
+    p = net.part(True); sc = {k: wave_score(p, job, *v) for k, v in WAVE_TESTS.items()}
+    for k, v in sc.items(): print(f'{JOB} s{SEED} {k}: {v}', flush=True)
+    meta = dict(kind='chain', job=job, seed=SEED, port=lib.CHAIN_PORT,
+                school=dict(script='library/school.py', env=dict(JOB=JOB, SEED=SEED, AVG=AVG), steps=steps, slices=NSEG, signal='sine, period 12-24 ticks, 0-3 field slices at random joins'),
+                scores=sc, ready=sc['alone_12']['followed'] == 1.0, bar='all 12 training slices followed (RMSE < 0.25)')
+    return p, hist, meta
+
+
+WAVE_TESTS = dict(alone_12=([12], 912), alone_24=([24], 924), ports_every6_24=([6] * 4, 9124), alone_96=([96], 996), ports_every6_96=([6] * 16, 9196))
+
+
+@torch.no_grad()
+def wave_score(p, job, pieces, seed, B=64):
+    """share of part slices whose arrow x follows the designed wave (RMSE < 0.25), as fieldport.score; and the tail's amplitude"""
+    os.environ['CODE'] = 'dip'; sys.path.insert(0, PT.RIB); import fieldport as FP
+    rng = np.random.default_rng(seed); kinds = chain_kinds(pieces); jobs = [None] + ['port' if kk == 'F' else job for kk in kinds[1:]]
+    T = len(kinds) + FP.WARM + FP.TAIL; P, ph, clock = FP.make_clock(B, T, rng); Y, start = FP.design(P, ph, jobs, T); m = FP.mask(start, T)
+    out = chain_run(p, kinds, clock[0]); di = [i for i, kk in enumerate(kinds) if kk == 'P']
+    rmse = torch.sqrt((((out - Y[..., 0]) ** 2) * m[None]).sum((0, 1)) / (m.sum(0) * B))[di]
+    amp = float(torch.sqrt(2 * (out[:, -FP.TAIL:, di[-1]] ** 2).mean()))
+    return dict(followed=float((rmse < TOL).float().mean()), tail=bool(rmse[-1] < TOL), rmse_median=float(rmse.median()), amp_tail=round(amp, 3))
+
+
 def main():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = Part(SEED); t0 = time.time()
-    steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000, mult=3000, angle=2000, nangle=2000)[JOB]))
-    p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle, nangle=school_nangle)[JOB](net, rng, steps)
+    steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000, mult=3000, angle=2000, nangle=2000, wave_body=4000, wave_invert=4000)[JOB]))
+    p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle, nangle=school_nangle,
+                         wave_body=school_wave, wave_invert=school_wave)[JOB](net, rng, steps)
     meta['minutes'] = round((time.time() - t0) / 60, 1); meta['log'] = 'LOG 2026-12-08 10:34 (design)'
-    meta['version'] = VER.strip('_') or 'v1'; lib.save(f'{JOB}{VER}_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/school_{JOB}{VER}_s{SEED}.json', 'w'), indent=1)
-    print(f'{JOB}{VER}_s{SEED}: ready {meta["ready"]} ({meta["minutes"]} min)', flush=True)
+    meta['version'] = VER.strip('_') or 'v1'; nm = f'{JOB}{VER}{"_avg" if AVG else ""}{os.environ.get("TAG", "")}_s{SEED}'
+    if AVG: meta.update(rule='averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05', log='LOG 2026-12-08 (shelf retrain with averaging)')
+    lib.save(nm, p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/school_{nm}.json', 'w'), indent=1)
+    print(f'{nm}: ready {meta["ready"]} ({meta["minutes"]} min)', flush=True)
 
 
 if __name__ == '__main__':

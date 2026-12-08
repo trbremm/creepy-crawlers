@@ -1,0 +1,142 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.66375
+  },
+  {
+   "step": 250,
+   "loss": 0.03764
+  },
+  {
+   "step": 500,
+   "loss": 0.0351
+  },
+  {
+   "step": 750,
+   "loss": 0.07708
+  },
+  {
+   "step": 1000,
+   "loss": 0.05825
+  },
+  {
+   "step": 1250,
+   "loss": 0.12906
+  },
+  {
+   "step": 1500,
+   "loss": 0.17662
+  },
+  {
+   "step": 1750,
+   "loss": 0.08445
+  },
+  {
+   "step": 2000,
+   "loss": 0.05911
+  },
+  {
+   "step": 2250,
+   "loss": 0.06251
+  },
+  {
+   "step": 2500,
+   "loss": 0.06619
+  },
+  {
+   "step": 2750,
+   "loss": 0.07366
+  },
+  {
+   "step": 3000,
+   "loss": 0.0572
+  },
+  {
+   "step": 3250,
+   "loss": 0.04102
+  },
+  {
+   "step": 3500,
+   "loss": 0.16833
+  },
+  {
+   "step": 3750,
+   "loss": 0.05108
+  },
+  {
+   "step": 4000,
+   "loss": 0.0182
+  },
+  {
+   "step": 4250,
+   "loss": 0.02501
+  },
+  {
+   "step": 4500,
+   "loss": 0.08868
+  },
+  {
+   "step": 4750,
+   "loss": 0.01792
+  },
+  {
+   "step": 5000,
+   "loss": 0.02257
+  },
+  {
+   "step": 5250,
+   "loss": 0.02308
+  },
+  {
+   "step": 5500,
+   "loss": 0.0296
+  },
+  {
+   "step": 5750,
+   "loss": 0.02778
+  },
+  {
+   "step": 6000,
+   "loss": 0.03021
+  }
+ ],
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 3
+  },
+  "steps": 6000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.12732745707035065
+ },
+ "ready": false,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 8.5,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

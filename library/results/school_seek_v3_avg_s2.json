@@ -1,0 +1,79 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.40658
+  },
+  {
+   "step": 250,
+   "loss": 0.09255
+  },
+  {
+   "step": 500,
+   "loss": 0.0219
+  },
+  {
+   "step": 750,
+   "loss": 0.02358
+  },
+  {
+   "step": 1000,
+   "loss": 0.0215
+  },
+  {
+   "step": 1250,
+   "loss": 0.03247
+  },
+  {
+   "step": 1500,
+   "loss": 0.01875
+  },
+  {
+   "step": 1750,
+   "loss": 0.04367
+  },
+  {
+   "step": 2000,
+   "loss": 0.0262
+  }
+ ],
+ "kind": "cell",
+ "job": "seek",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.18451111018657684,
+  "sign": 0.8339398503303528,
+  "dark": 0.10016816854476929
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 2.3,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v3",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

@@ -1,0 +1,134 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.33736
+  },
+  {
+   "step": 250,
+   "loss": 0.09629
+  },
+  {
+   "step": 500,
+   "loss": 0.04287
+  },
+  {
+   "step": 750,
+   "loss": 0.06773
+  },
+  {
+   "step": 1000,
+   "loss": 0.0411
+  },
+  {
+   "step": 1250,
+   "loss": 0.04757
+  },
+  {
+   "step": 1500,
+   "loss": 0.01331
+  },
+  {
+   "step": 1750,
+   "loss": 0.02467
+  },
+  {
+   "step": 2000,
+   "loss": 0.03409
+  },
+  {
+   "step": 2250,
+   "loss": 0.08656
+  },
+  {
+   "step": 2500,
+   "loss": 0.01297
+  },
+  {
+   "step": 2750,
+   "loss": 0.01434
+  },
+  {
+   "step": 3000,
+   "loss": 0.01176
+  },
+  {
+   "step": 3250,
+   "loss": 0.02658
+  },
+  {
+   "step": 3500,
+   "loss": 0.01373
+  },
+  {
+   "step": 3750,
+   "loss": 0.01518
+  },
+  {
+   "step": 4000,
+   "loss": 0.01424
+  }
+ ],
+ "kind": "chain",
+ "job": "relay",
+ "seed": 3,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "relay",
+   "SEED": 3
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "bug/cord.py line (steps and ramps held 8-60 ticks), 0-3 field joins per batch"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.22209499776363373,
+   "rmse_median": 0.10748270153999329,
+   "n": 12
+  },
+  "alone_24": {
+   "followed": 0.9583333134651184,
+   "tail": false,
+   "rmse_tail": 0.26591089367866516,
+   "rmse_median": 0.19065481424331665,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.25,
+   "tail": false,
+   "rmse_tail": 0.4895012676715851,
+   "rmse_median": 0.3337200880050659,
+   "n": 96
+  },
+  "joins_every4_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.2317197173833847,
+   "rmse_median": 0.16484443843364716,
+   "n": 24
+  },
+  "joins_every4_96": {
+   "followed": 0.65625,
+   "tail": false,
+   "rmse_tail": 0.2904978096485138,
+   "rmse_median": 0.23464590311050415,
+   "n": 96
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 10.9,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

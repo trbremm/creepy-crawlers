@@ -1,0 +1,143 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.33487
+  },
+  {
+   "step": 250,
+   "loss": 0.03492
+  },
+  {
+   "step": 500,
+   "loss": 0.03812
+  },
+  {
+   "step": 750,
+   "loss": 0.03496
+  },
+  {
+   "step": 1000,
+   "loss": 0.01888
+  },
+  {
+   "step": 1250,
+   "loss": 0.04806
+  },
+  {
+   "step": 1500,
+   "loss": 0.02274
+  },
+  {
+   "step": 1750,
+   "loss": 0.01706
+  },
+  {
+   "step": 2000,
+   "loss": 0.04712
+  },
+  {
+   "step": 2250,
+   "loss": 0.01729
+  },
+  {
+   "step": 2500,
+   "loss": 0.01656
+  },
+  {
+   "step": 2750,
+   "loss": 0.02467
+  },
+  {
+   "step": 3000,
+   "loss": 0.01525
+  },
+  {
+   "step": 3250,
+   "loss": 0.01683
+  },
+  {
+   "step": 3500,
+   "loss": 0.04572
+  },
+  {
+   "step": 3750,
+   "loss": 0.0408
+  },
+  {
+   "step": 4000,
+   "loss": 0.02192
+  },
+  {
+   "step": 4250,
+   "loss": 0.01635
+  },
+  {
+   "step": 4500,
+   "loss": 0.02576
+  },
+  {
+   "step": 4750,
+   "loss": 0.01452
+  },
+  {
+   "step": 5000,
+   "loss": 0.01498
+  },
+  {
+   "step": 5250,
+   "loss": 0.01863
+  },
+  {
+   "step": 5500,
+   "loss": 0.0149
+  },
+  {
+   "step": 5750,
+   "loss": 0.01574
+  },
+  {
+   "step": 6000,
+   "loss": 0.01963
+  }
+ ],
+ "kind": "cell",
+ "job": "seek",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 3
+  },
+  "steps": 6000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.1756056398153305,
+  "sign": 0.8250395655632019,
+  "dark": 0.11261492967605591
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 5.8,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v3",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

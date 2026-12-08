@@ -14,7 +14,7 @@ import port as PT, lib
 for p in (os.path.join(HERE, '..', 'bug'),):
     if p not in sys.path: sys.path.insert(0, p)
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
-K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.get('JIT1', '0'))   # JIT1=1: jitter at m = 1 too (control)
+K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.get('JIT1', '0')); KEEP_HEAR = True   # JIT1=1: jitter at m = 1 too (control)
 
 
 class DenseStrip:
@@ -48,10 +48,16 @@ class DenseStrip:
             sel = self.sl == i; self.fw[sel, j] = torch.stack([torch.cos(self.th[sel]), torch.sin(self.th[sel])], 1)
         self.hear = []                       # mean |W h| per point, for the loudness report
 
-    def step(self, h, fields):
-        drive = h @ self.W.T; self.hear.append(float(drive.detach()[:, ~self.isf].abs().mean()))
+    def zeros(self, B): return torch.zeros(B, self.N)
+
+    def step(self, h, fields=None, noise=0.0):
+        drive = h @ self.W.T
+        if KEEP_HEAR: self.hear.append(float(drive.detach()[:, ~self.isf].abs().mean()))
         hn = (1 - PT.ALPHA) * h + PT.ALPHA * torch.tanh(self.A * h + drive + self.base)
-        if self.fidx: hn = torch.where(self.isf[None], torch.einsum('bfc,nfc->bn', fields, self.fw), hn)
+        if noise: hn = hn + noise * torch.randn_like(hn)
+        if self.fidx:
+            fset = torch.einsum('bfc,nfc->bn', fields, self.fw) if fields is not None else torch.zeros_like(hn)
+            hn = torch.where(self.isf[None], fset, hn)
         return hn, self.arrows(hn)
 
     def arrows(self, h):

@@ -1,0 +1,65 @@
+{
+ "name": "relay_avg_s1",
+ "kind": "chain",
+ "job": "relay",
+ "seed": 1,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "relay",
+   "SEED": 1
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "bug/cord.py line (steps and ramps held 8-60 ticks), 0-3 field joins per batch"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 0.9166666865348816,
+   "tail": false,
+   "rmse_tail": 0.28213781118392944,
+   "rmse_median": 0.1343880295753479,
+   "n": 12
+  },
+  "alone_24": {
+   "followed": 0.5416666865348816,
+   "tail": false,
+   "rmse_tail": 0.4049931764602661,
+   "rmse_median": 0.23424021899700165,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.1354166716337204,
+   "tail": false,
+   "rmse_tail": 0.5285443663597107,
+   "rmse_median": 0.5047225952148438,
+   "n": 96
+  },
+  "joins_every4_24": {
+   "followed": 0.5,
+   "tail": false,
+   "rmse_tail": 0.4574849605560303,
+   "rmse_median": 0.23542408645153046,
+   "n": 24
+  },
+  "joins_every4_96": {
+   "followed": 0.125,
+   "tail": false,
+   "rmse_tail": 0.7182196974754333,
+   "rmse_median": 0.6516233086585999,
+   "n": 96
+  }
+ },
+ "ready": false,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 13.2,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

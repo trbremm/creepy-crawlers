@@ -1,0 +1,143 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.40658
+  },
+  {
+   "step": 250,
+   "loss": 0.09255
+  },
+  {
+   "step": 500,
+   "loss": 0.0219
+  },
+  {
+   "step": 750,
+   "loss": 0.02358
+  },
+  {
+   "step": 1000,
+   "loss": 0.0215
+  },
+  {
+   "step": 1250,
+   "loss": 0.03247
+  },
+  {
+   "step": 1500,
+   "loss": 0.01875
+  },
+  {
+   "step": 1750,
+   "loss": 0.04367
+  },
+  {
+   "step": 2000,
+   "loss": 0.0262
+  },
+  {
+   "step": 2250,
+   "loss": 0.02542
+  },
+  {
+   "step": 2500,
+   "loss": 0.20456
+  },
+  {
+   "step": 2750,
+   "loss": 0.06102
+  },
+  {
+   "step": 3000,
+   "loss": 0.02138
+  },
+  {
+   "step": 3250,
+   "loss": 0.01577
+  },
+  {
+   "step": 3500,
+   "loss": 0.01576
+  },
+  {
+   "step": 3750,
+   "loss": 0.01456
+  },
+  {
+   "step": 4000,
+   "loss": 0.02322
+  },
+  {
+   "step": 4250,
+   "loss": 0.01346
+  },
+  {
+   "step": 4500,
+   "loss": 0.01272
+  },
+  {
+   "step": 4750,
+   "loss": 0.05102
+  },
+  {
+   "step": 5000,
+   "loss": 0.01252
+  },
+  {
+   "step": 5250,
+   "loss": 0.0147
+  },
+  {
+   "step": 5500,
+   "loss": 0.10209
+  },
+  {
+   "step": 5750,
+   "loss": 0.0151
+  },
+  {
+   "step": 6000,
+   "loss": 0.01432
+  }
+ ],
+ "kind": "cell",
+ "job": "seek",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 2
+  },
+  "steps": 6000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.17413513362407684,
+  "sign": 0.8575257062911987,
+  "dark": 0.11819545924663544
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 5.5,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v3",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

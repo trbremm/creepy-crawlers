@@ -1,0 +1,142 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.66766
+  },
+  {
+   "step": 250,
+   "loss": 0.14951
+  },
+  {
+   "step": 500,
+   "loss": 0.03081
+  },
+  {
+   "step": 750,
+   "loss": 0.03625
+  },
+  {
+   "step": 1000,
+   "loss": 0.01999
+  },
+  {
+   "step": 1250,
+   "loss": 0.0337
+  },
+  {
+   "step": 1500,
+   "loss": 0.01869
+  },
+  {
+   "step": 1750,
+   "loss": 0.01656
+  },
+  {
+   "step": 2000,
+   "loss": 0.02
+  },
+  {
+   "step": 2250,
+   "loss": 0.01288
+  },
+  {
+   "step": 2500,
+   "loss": 0.19866
+  },
+  {
+   "step": 2750,
+   "loss": 0.02709
+  },
+  {
+   "step": 3000,
+   "loss": 0.01207
+  },
+  {
+   "step": 3250,
+   "loss": 0.01204
+  },
+  {
+   "step": 3500,
+   "loss": 0.01298
+  },
+  {
+   "step": 3750,
+   "loss": 0.01215
+  },
+  {
+   "step": 4000,
+   "loss": 0.01907
+  },
+  {
+   "step": 4250,
+   "loss": 0.00958
+  },
+  {
+   "step": 4500,
+   "loss": 0.00613
+  },
+  {
+   "step": 4750,
+   "loss": 0.03946
+  },
+  {
+   "step": 5000,
+   "loss": 0.00785
+  },
+  {
+   "step": 5250,
+   "loss": 0.01508
+  },
+  {
+   "step": 5500,
+   "loss": 0.05949
+  },
+  {
+   "step": 5750,
+   "loss": 0.01479
+  },
+  {
+   "step": 6000,
+   "loss": 0.01391
+  }
+ ],
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 2
+  },
+  "steps": 6000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.04154464974999428
+ },
+ "ready": true,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 9.3,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05"
+}

@@ -1,0 +1,43 @@
+{
+ "name": "angle_avg3x_s1",
+ "kind": "cell",
+ "job": "angle",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(steer, 0); right legs through a half turn"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos(g)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "angle",
+   "SEED": 1
+  },
+  "steps": 6000,
+  "teacher": "g = 1 - 1.5 max(0, s), arrow (cos, sin) of arccos g, one tick late"
+ },
+ "scores": {
+  "gain_rmse": 0.09919328987598419,
+  "arrow_rmse": 0.18454612791538239
+ },
+ "ready": true,
+ "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+ "minutes": 6.4,
+ "log": "LOG 2026-12-08 (shelf retrain with averaging)",
+ "version": "v1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
+}
