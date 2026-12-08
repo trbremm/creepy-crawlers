@@ -164,7 +164,19 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
   that, not the controller.
 
-### 11. Older schools (before the shelf)
+### 11. Turning by bending: an operation on a shelf part, and a school that did not help
+- **Ask:** long bugs turned like a tank (stiff body, legs striding harder on one side). Wanted: the head's bend travelling down the body.
+- **Operation, not a school:** the shelf relay piece copies its input one piece-lag later. Tick it by **distance** (one tick per 1/5
+  segment walked) instead of time, and one piece per joint hearing its neighbour's bend sensor carries a bend one segment per segment
+  walked. Reverse walking was a **mirror** of every leg (swing in and out), no training. Result: 3x the food at 12 segments, 7x at 16, tail
+  first too (LOG 12-09 00:54).
+- **Failed first:** one long relay chain clocked by distance (60-120 slices) drifts and overshoots; the averaged relays were schooled on
+  12 slices. Short pieces fed from the body's real bends fixed it.
+- **Failed school:** two "bend cord" fine-tunes (long holds; single-piece holds), 4 starts each, did not reach their bar and did worse in the
+  body than the shelf piece. Lesson: screen shelf parts in the board before schooling; a school's bar (piece hold error) need not predict the
+  board.
+
+### 12. Older schools (before the shelf)
 - 10 of 11 creature skills learned in 3/3 seeds, each in its own world (isolate, grade easy to hard, transplant frozen); 27/27 memory lobes;
   a steering brain schooled on a **dot** that only imitates a legged body drove real legs in 9/9 pairs (`docs/method/#school`).
 - The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
