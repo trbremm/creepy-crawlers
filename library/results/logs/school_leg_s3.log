@@ -1,0 +1,29 @@
+leg s3 round 0 step 1 loss 0.3528 11s
+leg s3 round 0 step 250 loss 0.1181 130s
+leg s3 round 0 step 500 loss 0.0946 246s
+leg s3 round 0 step 750 loss 0.0995 330s
+leg s3 round 0 step 1000 loss 0.0954 431s
+leg s3 round 0 step 1250 loss 0.1080 503s
+leg s3 round 0 step 1500 loss 0.0979 612s
+leg s3 round 0: walk {'dist': 12.41029050189024, 'heading': 0.026588449335485775, 'belly': 0.25} teacher {'dist': 19.82741631061462, 'heading': -0.08291318903344232, 'belly': 0.0}
+leg s3 round 1 step 1 loss 0.2551 639s
+leg s3 round 1 step 250 loss 0.2188 761s
+leg s3 round 1 step 500 loss 0.1916 873s
+leg s3 round 1 step 750 loss 0.1924 966s
+leg s3 round 1 step 1000 loss 0.2168 1058s
+leg s3 round 1 step 1250 loss 0.1973 1157s
+leg s3 round 1 step 1500 loss 0.1957 1235s
+leg s3 round 1: walk {'dist': 11.089400893500972, 'heading': 0.007523614828236603, 'belly': 0.25} teacher {'dist': 19.82741631061462, 'heading': -0.08291318903344232, 'belly': 0.0}
+leg s3 round 2 step 1 loss 0.2638 1251s
+leg s3 round 2 step 250 loss 0.2346 1333s
+leg s3 round 2 step 500 loss 0.2221 1474s
+leg s3 round 2 step 750 loss 0.2230 1627s
+leg s3 round 2 step 1000 loss 0.2153 1771s
+leg s3 round 2 step 1250 loss 0.2063 1864s
+leg s3 round 2 step 1500 loss 0.2101 1931s
+leg s3 round 2: walk {'dist': 21.42365989886522, 'heading': -0.028227104508673228, 'belly': 0.0} teacher {'dist': 19.82741631061462, 'heading': -0.08291318903344232, 'belly': 0.0}
+leg s3 ns 3: straight part 22.3 m teacher 23.5 m; s=+0.5 heading part 5.73 teacher 6.48
+leg s3 ns 4: straight part 21.4 m teacher 19.8 m; s=+0.5 heading part 4.79 teacher 5.33
+leg s3 ns 8: straight part 20.5 m teacher 12.8 m; s=+0.5 heading part 2.21 teacher 2.03
+leg s3 ns 16: straight part 21.2 m teacher 11.4 m; s=+0.5 heading part 0.71 teacher 0.45
+leg_s3: ready True (33.3 min)

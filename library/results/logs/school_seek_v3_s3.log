@@ -1,0 +1,11 @@
+seek s3 step 1 loss 0.3840 2s
+seek s3 step 250 loss 0.0307 95s
+seek s3 step 500 loss 0.0224 186s
+seek s3 step 750 loss 0.0188 268s
+seek s3 step 1000 loss 0.0141 372s
+seek s3 step 1250 loss 0.0164 446s
+seek s3 step 1500 loss 0.0160 539s
+seek s3 step 1750 loss 0.0106 615s
+seek s3 step 2000 loss 0.0109 716s
+seek s3: {'rmse': 0.15664677321910858, 'sign': 0.8897745013237, 'dark': 0.26939523220062256} (teacher dark 0.3)
+seek_v3_s3: ready False (12.1 min)

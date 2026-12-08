@@ -1,0 +1,53 @@
+{
+ "name": "wave_invert_s2",
+ "kind": "chain",
+ "job": "invert",
+ "seed": 2,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "ribbon/fieldport.py",
+  "env": {
+   "CODE": "dip",
+   "JOB": "invert",
+   "SEED": 2
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins",
+  "log": "LOG 2026-12-08 10:05, 10:19"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "amp_tail": 1.011,
+   "phase_tail": 1.4
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "amp_tail": 0.987,
+   "phase_tail": 4.6
+  },
+  "ports_every6_24": {
+   "followed": 1.0,
+   "amp_tail": 0.997,
+   "phase_tail": 2.0
+  },
+  "alone_96": {
+   "followed": 0.9375,
+   "amp_tail": 0.85,
+   "phase_tail": 8.9
+  },
+  "ports_every6_96": {
+   "followed": 1.0,
+   "amp_tail": 0.919,
+   "phase_tail": 8.1
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)"
+}
