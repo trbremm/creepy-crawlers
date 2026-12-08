@@ -1,0 +1,10 @@
+steer s1 step 1 loss 6.7751 0s
+steer s1 step 250 loss 0.2478 33s
+steer s1 step 500 loss 0.1655 66s
+steer s1 step 750 loss 0.1442 102s
+steer s1 step 1000 loss 0.1278 131s
+steer s1 step 1250 loss 0.1356 161s
+steer s1 step 1500 loss 0.0999 190s
+steer s1 step 1750 loss 0.0938 219s
+steer s1 step 2000 loss 0.1186 248s
+steer s1 test (400 ticks, 4x trained): RMSE 0.372, turn direction agrees 0.959 (|teacher| > 0.2); output in the dark 0.236 (teacher 0.3)

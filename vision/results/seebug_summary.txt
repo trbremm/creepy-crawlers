@@ -1,0 +1,14 @@
+ns 4 old       mean 14.18 per bug 2222:12.9, 3111:14.6, 3333:15.0
+ns 4 see1      mean 13.50 per bug 2222:13.2, 3111:13.5, 3333:13.8  paired diff vs old -0.68 (better in 38, worse in 43 of 90)
+ns 4 see2      mean 13.13 per bug 2222:12.7, 3111:13.1, 3333:13.5  paired diff vs old -1.04 (better in 33, worse in 49 of 90)
+ns 4 see3      mean 12.62 per bug 2222:12.5, 3111:12.5, 3333:12.8  paired diff vs old -1.56 (better in 30, worse in 53 of 90)
+ns 4 see1_N8   mean 13.44 per bug 2222:13.3, 3111:13.3, 3333:13.7  paired diff vs old -0.73 (better in 36, worse in 42 of 90)
+ns 4 see1_N24  mean 13.31 per bug 2222:12.9, 3111:13.2, 3333:13.9  paired diff vs old -0.87 (better in 32, worse in 49 of 90)
+ns 4 teacher   mean 13.80 per bug -:13.8
+ns 8 old       mean  8.62 per bug 2222:8.2, 3111:8.2, 3333:9.5
+ns 8 see1      mean 11.00 per bug 2222:11.1, 3111:11.0, 3333:10.9  paired diff vs old +2.38 (better in 57, worse in 28 of 90)
+ns 8 see2      mean 10.24 per bug 2222:10.3, 3111:9.9, 3333:10.5  paired diff vs old +1.62 (better in 50, worse in 32 of 90)
+ns 8 see3      mean 10.00 per bug 2222:9.9, 3111:10.3, 3333:9.8  paired diff vs old +1.38 (better in 51, worse in 36 of 90)
+ns 8 see1_N8   mean 11.31 per bug 2222:11.4, 3111:11.6, 3333:11.0  paired diff vs old +2.69 (better in 63, worse in 25 of 90)
+ns 8 see1_N24  mean  9.24 per bug 2222:9.6, 3111:9.1, 3333:9.1  paired diff vs old +0.62 (better in 44, worse in 37 of 90)
+ns 8 teacher   mean  7.70 per bug -:7.7
