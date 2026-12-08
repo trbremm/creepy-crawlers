@@ -7,4 +7,6 @@ if '/*TAPE*/' in p:
 if '/*RHY*/' in p:
     w = json.load(open('rhythm_lobe.json'))['W']
     p = p.replace('/*RHY*/', open('rhythm.js').read() + '\nRHY.load(' + json.dumps(w) + ');\n')
+if '/*VBUG*/' in p:
+    p = p.replace('/*VBUG*/', open('vbug.js').read() + '\nVBUG.load(' + open('vbug_parts.json').read() + ');\n')
 open('out/index.html', 'w').write(p)

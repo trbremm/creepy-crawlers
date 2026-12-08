@@ -1,0 +1,10 @@
+seek s3 step 1 loss 0.4255 1s
+seek s3 step 250 loss 0.0305 64s
+seek s3 step 500 loss 0.0168 124s
+seek s3 step 750 loss 0.0123 186s
+seek s3 step 1000 loss 0.0080 247s
+seek s3 step 1250 loss 0.0069 309s
+seek s3 step 1500 loss 0.0056 373s
+seek s3 step 1750 loss 0.0060 434s
+seek s3 step 2000 loss 0.0050 497s
+seek s3 test (400 ticks, 4x trained): RMSE 0.047, turn direction agrees 0.943; output in the dark 0.283 (teacher 0.3)

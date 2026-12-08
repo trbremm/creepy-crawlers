@@ -1,0 +1,10 @@
+seek s1 step 1 loss 6.9502 1s
+seek s1 step 250 loss 0.3080 66s
+seek s1 step 500 loss 0.3073 129s
+seek s1 step 750 loss 0.2672 193s
+seek s1 step 1000 loss 0.0244 258s
+seek s1 step 1250 loss 0.0152 322s
+seek s1 step 1500 loss 0.0115 385s
+seek s1 step 1750 loss 0.0099 448s
+seek s1 step 2000 loss 0.0076 510s
+seek s1 test (400 ticks, 4x trained): RMSE 0.062, turn direction agrees 0.895; output in the dark 0.263 (teacher 0.3)
