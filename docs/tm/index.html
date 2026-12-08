@@ -58,7 +58,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>An imprecise Turing machine</h1>
-  <p class="lede">A binary counter, run by a trained volume. Each tape cell has the volume's own 16 points above it. The same small rule (1,159 weights) runs at every cell, and it was only ever trained on single steps of 12-cell tapes. Nothing is rounded between steps: each cell carries probabilities, not bits. The page runs the real trained weights in your browser and checks every step against the exact machine.</p>
+  <p class="lede">A binary counter, run by trained volumes of points laid out along the tape: each cell has 16 points per volume above it, and the same small rule runs at every cell. Nothing is rounded: each cell carries probabilities, not bits. The page runs the real trained weights in your browser and checks every step against the exact machine. There are two machines to pick from: <b>ribbon tape + head</b>, two parts trained separately and joined, and <b>clocked</b>, one volume whose output is fed back each step.</p>
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="The tape, the head and the volume's points above each cell"></canvas></div>
     <div class="side">
@@ -88,7 +88,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
         <div id="tick" class="note"></div>
       </div>
       <div class="verdict" id="verdict"></div>
-      <div class="note" id="explain">Try the noise slider. This volume was trained with noise 0.1; at that level it stays exact for thousands of steps. Past it, there is a cliff: at 0.2 it usually slips within a few hundred steps, and the slip happens at the head.</div>
+      <div class="note" id="explain"></div>
     </div>
   </div>
   <div class="legend"><span><i class="sw" style="background:var(--ember)"></i>the head, and any cell that differs from the exact machine</span><span><i class="sw" style="background:var(--ink)"></i>1</span><span><i class="sw" style="background:var(--line)"></i>0</span><span><i class="sw" style="border:1px dashed var(--dim)"></i>blank</span><span>dots above a cell: its 16 points (size = how active)</span></div>
@@ -102,7 +102,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="rules">C reads 1: write 0, move left,  stay C      R reads 0 or 1: write it back, move right, stay R
 C reads 0: write 1, move right, become R    R reads blank:  move left, become C
 C reads blank: halt (H)                     H: stays where it is</div>
-  <p class="lede">One step of the volume: each cell's seven numbers (how likely 0, 1, blank; how likely no head, C, R, H) drive the points above it. The points settle for 16 updates, hearing only points within reach (the cell itself and its neighbours). The read-out gives the cell's next seven numbers, which drive the next step. Here the tape is the volume's own read-out fed back each step. The next version holds the tape in a memory ribbon instead.</p>
+  <p class="lede"><b>Ribbon tape + head.</b> Two ribbons lie side by side, one slice per cell, and nothing in them is ever reset. The <i>tape ribbon</i> was trained alone to hold every cell and to take a new symbol wherever it is asked to write. The <i>head ribbon</i> was trained alone, against a perfect imaginary tape, to carry one bump of activity (the head and its state), ask for the table's write where the bump is, and then move the bump. Joined, each slice of one ribbon feeds the same slice of the other: the tape's symbol into the head, the head's write request into the tape. The only outside signal is a clock with two beats, "act" and "move", 16 updates each.</p>
+  <p class="lede"><b>Clocked.</b> One volume does a whole step: each cell's seven numbers (how likely 0, 1, blank; how likely no head, C, R, H) drive the points above it, which settle for 16 updates from rest. The read-out gives the next seven numbers, which drive the next step, so the tape lives in that loop rather than in the volume.</p>
 </div>
 </section>
 
@@ -113,6 +114,14 @@ C reads blank: halt (H)                     H: stays where it is</div>
   <table>
     <thead><tr><th>Claim</th><th>Result</th><th>Runs</th></tr></thead>
     <tbody>
+      <tr><td colspan="3"><b>Ribbon tape + head (two parts trained apart)</b></td></tr>
+      <tr><td>Tape ribbon alone: 200 random writes, then 16,000 updates with no input</td><td class="n">no cell lost</td><td class="n">2 of 3 seeds</td></tr>
+      <tr><td>Head ribbon alone learns to run 5–9 steps without drifting</td><td class="n">loss .004</td><td class="n">1 of 3 seeds</td></tr>
+      <tr><td>Joined: 12 bits to the halt (16,369 steps), 32 bits for 3,000 steps, 64 bits for 1,000</td><td class="n">exact</td><td class="n">2 of 9 pairs: both good tapes with the good head</td></tr>
+      <tr><td>Pairs with a part that fails alone</td><td class="n">wrong within 4 steps</td><td class="n">7 of 7</td></tr>
+      <tr><td>Noise 0.02 / 0.05 / 0.1 in the neurons (8 bits)</td><td class="n">exact / ~30 steps / 2–6 steps</td><td class="n">10 runs per level</td></tr>
+      <tr><td>Where it breaks under noise</td><td class="n">a phantom head far from the real one (13 of 21); the tape rarely</td><td class="n">21 failed runs</td></tr>
+      <tr><td colspan="3"><b>Clocked machine</b></td></tr>
       <tr><td>One step right on random 12-cell tapes</td><td class="n">100%</td><td class="n">9 of 9 volumes</td></tr>
       <tr><td>Whole runs, 4 to 64 bits, 20,000 steps, probabilities or rounded</td><td class="n">no wrong cell</td><td class="n">126 of 126 runs</td></tr>
       <tr><td>Halts at the exact step (4, 6, 8, 12 bits)</td><td class="n">exact</td><td class="n">every run</td></tr>
@@ -123,7 +132,7 @@ C reads blank: halt (H)                     H: stays where it is</div>
     </tbody>
   </table>
   </div>
-  <p class="note">The lamp on this page shows the largest "halted" probability on the tape; the OR tree part is not run here. Code: <code>tm/tm.py</code>, <code>tm/halt.py</code>; log entry 2026-12-08 07:39.</p>
+  <p class="note">The lamp on this page shows the largest "halted" probability on the tape; the OR tree part is not run here. Code: <code>tm/tmrib.py</code> (ribbons), <code>tm/tm.py</code> and <code>tm/halt.py</code> (clocked); log entries 2026-12-08 07:39 (clocked) and 10:36 (ribbons).</p>
 </div>
 </section>
 <script src="weights.js"></script>
@@ -241,14 +250,17 @@ RibbonMachine.prototype.cells = function () {
 RibbonMachine.prototype.layers = function () { return [[this.headv, 'head ribbon (trained alone)'], [this.tape, 'tape ribbon (trained alone)']]; };
 
 /* ---------------- page */
-const MACHINES = {clocked: {label: 'Clocked: one volume', make: n => new ClockedMachine(n)}};
-if (typeof TM_NETS !== 'undefined' && TM_NETS.tmrib_tape && typeof RibbonMachine !== 'undefined') MACHINES.ribbon = {label: 'Ribbon tape + head', make: n => new RibbonMachine(n)};
+const MACHINES = {
+  ribbon: {label: 'Ribbon tape + head', make: n => new RibbonMachine(n),
+    note: 'Two ribbons trained apart (tape seed 1, head seed 1). Without noise this pair is exact to the halt at 4, 6 and 8 bits, and for 1,000 steps at 32 bits. It has no robustness to noise: even 0.05 in the neurons usually breaks it within tens of steps. The head was trained with noise only up to 0.05, and nothing rounds the signals between the two parts.'},
+  clocked: {label: 'Clocked: one volume', make: n => new ClockedMachine(n),
+    note: 'Try the noise slider. This volume was trained with noise 0.1, and at that level it stays exact for thousands of steps. Past it there is a cliff: at 0.2 it usually slips within a few hundred steps, and the slip happens at the head.'}};
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
 let M, playing = true, acc = 0, last = 0;
 const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
 function css(v) { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }   // resolves light-dark() for the canvas
-function start() { M = MACHINES[$('machine').value || 'clocked'].make(+$('bits').value); draw(); }
+function start() { const k = $('machine').value || 'ribbon'; M = MACHINES[k].make(+$('bits').value); $('explain').textContent = MACHINES[k].note; draw(); }
 function noiseLevel() { return $('noise').value / 100; }
 function stepOnce() {
   M.step(noiseLevel());

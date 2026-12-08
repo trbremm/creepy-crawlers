@@ -177,7 +177,7 @@ def run_join(tape, head, n, ticks, eps=0.0, sigma=0.0, record=None):
     for k in range(S): ht = tape.step(ht, x, Wt)                                # place the tape
     tp = tape.out(ht, T).softmax(-1)
     for k in range(S): hh = head.step(hh, head_inputs(tp, 1, onehot(hd, 4)), Wh)  # place the head
-    es, eh = sym, hd; first_err = halt_true = halt_vol = None; margin = 1.0
+    es, eh = sym, hd; first_err = halt_true = halt_vol = None; margin = 1.0; bad = None
     for tick in range(1, ticks + 1):
         es, eh = tm.tm_step(es, eh)
         for phase in (0, 1):
@@ -191,8 +191,10 @@ def run_join(tape, head, n, ticks, eps=0.0, sigma=0.0, record=None):
         p = tape.out(ht, T).softmax(-1).max(-1).values.min().item(); margin = min(margin, p)
         if halt_true is None and (eh == tm.HH).any(): halt_true = tick
         if halt_vol is None and (hc == tm.HH).any(): halt_vol = tick
-        if first_err is None and not ((ts == es).all() and (hc == eh).all()): first_err = tick; break
-    return dict(n=n, ticks=tick, first_err=first_err, halt_true=halt_true, halt_vol=halt_vol, min_tape_conf=margin, eps=eps, sigma=sigma)
+        if first_err is None and not ((ts == es).all() and (hc == eh).all()):
+            first_err = tick; hp = int(np.nonzero(eh[0])[0][0]) if eh.any() else -1
+            bad = dict(tape_cells=(np.nonzero(ts[0] != es[0])[0] - hp).tolist(), head_cells=(np.nonzero(hc[0] != eh[0])[0] - hp).tolist()); break
+    return dict(n=n, ticks=tick, first_err=first_err, where_from_head=bad, halt_true=halt_true, halt_vol=halt_vol, min_tape_conf=margin, eps=eps, sigma=sigma)
 
 
 def load(part, s):
