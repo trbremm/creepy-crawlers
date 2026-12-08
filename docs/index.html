@@ -74,7 +74,7 @@ h2.grp{font-size:20px;margin:34px 0 10px;color:var(--mute);font-family:system-ui
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 a.card{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 a.card:hover,a.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
-a.card svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:8px;margin-bottom:6px}
+a.card svg{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px;--ink:#3a2210;--mute:#6b4c33;--acc:#8a3b1e;--part:#8a5a12;--ok:#4d6b1f;--bg:#f1e0bb;--panel:#f4e4c4;--line:#c9ab7c;background:radial-gradient(ellipse at 50% 45%,#efdcb2 35%,#dcc193 100%);color:#3a2210;filter:url(#pyro-wobble)}   /* schematics on the wood board in burnt ink: the owner's pyrography style (style/pyro.js) */
 a.card b{font:600 17px/1.25 Georgia,"Iowan Old Style",serif;color:var(--acc)}
 a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 .card .ln{fill:none;stroke:var(--mute);stroke-width:1.5}.card .ln.thin{stroke-width:1;opacity:.7}
@@ -243,5 +243,6 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 <p>Everything, with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Written with Claude.</p>
 </footer>
 </div>
+<script src="style/pyro.js"></script>
 </body>
 </html>

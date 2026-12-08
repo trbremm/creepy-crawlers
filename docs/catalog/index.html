@@ -277,7 +277,7 @@ const SHELVES = [
 
 function seedSvg(e, draw, k = 1) {
   const [W, H, inner] = DRAW[draw](e);
-  return `<svg width="${(W * k).toFixed(0)}" height="${(H * k).toFixed(0)}" viewBox="0 0 ${W} ${H}" role="img">${inner}</svg>`;
+  return `<svg width="${(W * k).toFixed(0)}" height="${(H * k).toFixed(0)}" viewBox="0 0 ${W} ${H}" role="img" class="pyro">${inner}</svg>`;
 }
 function product(P) {
   const ok = P.ok || P.seeds.filter(s => PT[P.key + s] && PT[P.key + s].ready);
@@ -302,6 +302,7 @@ document.getElementById('shelves').innerHTML = html;
 document.getElementById('keyP').innerHTML = slice(null, 23, 15, PT.seek_v3_s1, 13);
 document.getElementById('keyF').innerHTML = field(10, 15, 13);
 </script>
+<script src="../style/pyro.js"></script>
 <script src="twist_parts.js"></script>
 <script src="twist.js"></script>
 <script>
@@ -316,6 +317,7 @@ document.getElementById('keyF').innerHTML = field(10, 15, 13);
   const val = id => +$(id).value;
   const cv = $('twc'), ctx = cv.getContext('2d'), css = getComputedStyle(document.documentElement);
   const col = n => css.getPropertyValue(n).trim() || '#888';
+  const PK = Pyro.kit(ctx), INK = Pyro.ink;   // the bench is drawn in the owner's pyrography style (docs/style/pyro.js)
   function tick() {
     let a = val('twa'), b = val('twb'), c = val('twcc');
     if ($('tww').checked) { b = 0.95 * Math.sin(t / 37); c = 0.95 * Math.cos(t / 23); $('twb').value = b; $('twcc').value = c; }
@@ -329,39 +331,34 @@ document.getElementById('keyF').innerHTML = field(10, 15, 13);
     return { a, b, c, u1, u2, aPrev, abIn, exact };
   }
   function dial(x0, y0, R, inArrow, u, label, inName, outName) {
-    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0, y0, R, 0, 2 * Math.PI); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x0 - R - 6, y0); ctx.lineTo(x0 + R + 6, y0); ctx.stroke();
+    PK.circle(x0, y0, R, { w: 1.2, a: 0.55, seed: x0 }); PK.thread([x0 - R - 6, y0], [x0 + R + 6, y0], { a: 0.4, sag: 0 });
     const ph = Math.atan2(u[1], u[0]), m = Math.hypot(u[0], u[1]);
-    ctx.strokeStyle = col('--acc'); ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x0, y0, R * 0.32, 0, -ph, ph > 0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = 0.45; arrow(x0, y0, x0 + R * m * Math.cos(ph), y0 - R * m * Math.sin(ph), col('--acc'), 1.5); ctx.globalAlpha = 1;
-    arrow(x0, y0, x0 + R * inArrow, y0, col('--mute'), 3);
+    ctx.strokeStyle = Pyro.tint('ember', 0.8); ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x0, y0, R * 0.32, 0, -ph, ph > 0); ctx.stroke(); ctx.setLineDash([]);
+    arrow(x0, y0, x0 + R * m * Math.cos(ph), y0 - R * m * Math.sin(ph), Pyro.tint('ember', 0.5), 1.4);
+    arrow(x0, y0, x0 + R * inArrow, y0, INK(0.45), 3);
     const o = TWISTJS.turn([inArrow, 0], u), ox = x0 + R * o[0], oy = y0 - R * o[1];
-    arrow(x0, y0, ox, oy, col('--ink'), 3);
-    ctx.strokeStyle = col('--ink'); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, y0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = col('--ok'); ctx.beginPath(); ctx.arc(ox, y0, 4.5, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = col('--mute'); ctx.font = '12px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(label, x0, y0 + R + 18); ctx.fillText(`in: ${inName}   out (green): ${outName}`, x0, y0 - R - 8);
+    arrow(x0, y0, ox, oy, INK(0.92), 3);
+    ctx.setLineDash([2, 3]); PK.thread([ox, oy], [ox, y0], { a: 0.6, sag: 0 }); ctx.setLineDash([]);
+    PK.ball(ox, y0, 4.5, { seed: 3, wash: Pyro.tint('moss', 0.6), n: 8 });
+    PK.label(label, x0, y0 + R + 18, { align: 'center', size: 12, a: 0.7 }); PK.label(`in: ${inName}   out (green): ${outName}`, x0, y0 - R - 8, { align: 'center', size: 12, a: 0.7 });
   }
   function arrow(x0, y0, x1, y1, c, w) {
-    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    const a = Math.atan2(y1 - y0, x1 - x0), L = 5 + w * 1.5; if (Math.hypot(x1 - x0, y1 - y0) < 3) return;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - L * Math.cos(a - 0.4), y1 - L * Math.sin(a - 0.4)); ctx.lineTo(x1 - L * Math.cos(a + 0.4), y1 - L * Math.sin(a + 0.4)); ctx.fill();
+    if (Math.hypot(x1 - x0, y1 - y0) < 3) { PK.knot(x0, y0, w * 0.7); return; }
+    PK.arrow(x0, y0, x1, y1, { col: c, w, head: 5 + w * 1.5, seed: Math.round(w * 10) });
   }
   function draw(s) {
     const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    ctx.setTransform(dpr * W / 520, 0, 0, dpr * H / 380, 0, 0); ctx.clearRect(0, 0, 520, 380);
+    ctx.setTransform(dpr * W / 520, 0, 0, dpr * H / 380, 0, 0); ctx.clearRect(0, 0, 520, 380); PK.ground(520, 380, 8);
     dial(130, 118, 84, s.aPrev, s.u1, `turned by arccos b  (b = ${s.b.toFixed(2)})`, 'a', 'a·b');
     dial(390, 118, 84, s.abIn, s.u2, `turned by arccos c  (c = ${s.c.toFixed(2)})`, 'a·b', 'a·b·c');
-    // trace
+    // trace: a burnt line over a pale smear of the exact value
     const x0 = 30, x1 = 505, y0 = 300, A = 58;
-    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.strokeRect(x0, y0 - A, x1 - x0, 2 * A);
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
-    ctx.fillStyle = col('--mute'); ctx.font = '11px system-ui'; ctx.textAlign = 'right'; ctx.fillText('1', x0 - 4, y0 - A + 9); ctx.fillText('−1', x0 - 4, y0 + A); ctx.fillText('0', x0 - 4, y0 + 4);
-    for (const [k, c, w] of [[1, col('--mute'), 4], [0, col('--ink'), 1.6]]) {
-      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.globalAlpha = k ? 0.5 : 1; ctx.beginPath();
-      hist.forEach((h, i) => { const x = x1 - (hist.length - 1 - i) * (x1 - x0) / 239, y = y0 - A * h[k]; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.globalAlpha = 1; }
-    ctx.textAlign = 'left'; ctx.fillStyle = col('--mute'); ctx.fillText('a·b·c from the two turns (dark) and exact (wide pale), last 240 ticks', x0, y0 + A + 16);
+    PK.line([[x0, y0 - A], [x1, y0 - A], [x1, y0 + A], [x0, y0 + A]], { close: true, w: 1, a: 0.4, seed: 4 }); PK.thread([x0, y0], [x1, y0], { a: 0.3, sag: 0 });
+    PK.label('1', x0 - 4, y0 - A + 9, { align: 'right', size: 11, a: 0.6 }); PK.label('−1', x0 - 4, y0 + A, { align: 'right', size: 11, a: 0.6 }); PK.label('0', x0 - 4, y0 + 4, { align: 'right', size: 11, a: 0.6 });
+    const pts = k => hist.map((h, i) => [x1 - (hist.length - 1 - i) * (x1 - x0) / 239, y0 - A * h[k]]);
+    if (hist.length > 1) { PK.line(pts(1), { w: 5, col: Pyro.tint('ochre', 0.35), ends: false, wob: 0 }); PK.line(pts(0), { w: 1.6, a: 0.9, ends: false, seed: 6, wob: 0.2 }); }
+    PK.label('a·b·c from the two turns (dark) and exact (wide pale), last 240 ticks', x0, y0 + A + 16, { size: 12, a: 0.7 });
   }
   const errs = [];
   function frame() {

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clustering passes (history) · creepy crawlers</title>
 <style>
-  :root { --bg:#f6f5f1; --ink:#22252a; --dim:#6b7078; --line:#d9d6ce; --panel:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#15171a; --ink:#e7e5df; --dim:#9aa0a8; --line:#2c3036; --panel:#1c1f23; } }
+  :root { color-scheme: light dark; --bg:#f0e2c6; --ink:#3a2415; --dim:#7b5a3e; --line:#d6bf99; --panel:#f7ecd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a120c; --ink:#f1dfc0; --dim:#bfa17e; --line:#4a3626; --panel:#241911; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
   main { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
@@ -44,6 +44,7 @@
   <p class="dim">Lower line: share of active cells the tissue gets wrong on random Life boards, over training (0 to 30%). Vertical marks: the passes. Squares on the floor are board cells; the strongly drawn neurons belong to the middle cell, the faint ones are the same neurons above the neighbouring cells. One recorded run per entry; nothing is simulated in this page.</p>
 </main>
 
+<script src="../style/pyro.js"></script>
 <script src="passes_data.js"></script>
 <script>
 (function () {
@@ -51,7 +52,8 @@
   var view = $("view"), ctx = view.getContext("2d"), cv = $("curve"), cc = cv.getContext("2d");
   var cur = null, u = 0, yaw = -0.6, pitch = 1.05, timer = null, drag = null;
   var GROUP = ["#2f6fb7", "#d9902f", "#2a9d6f", "#7a5cc4"], LET = "ABCD";
-  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function css(n) { return PYRO_INK[n] || getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }   // canvases are drawn on the wood board in burnt ink (docs/style/pyro.js), in light and dark mode
+  var PYRO_INK = { "--ink": "#3a2210", "--line": "rgba(58,34,16,.3)", "--dim": "rgba(58,34,16,.65)", "--panel": "rgba(58,34,16,.85)" };
   function mix(v) { v = Math.max(-1, Math.min(1, v)); var a = v < 0 ? [47, 111, 183] : [200, 69, 47], g = [143, 149, 156], k = Math.abs(v); return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(g[i] + (a[i] - g[i]) * k); }).join(",") + ")"; }
   function proj(p) {
     var x = p[0], y = p[1], z = (p[2] - 0.9) * 1.0, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -67,7 +69,7 @@
   }
   function draw() {
     if (!cur) return; var W = view.width, H = view.height, st = state(), ink = css("--ink"), what = $("what").value, i, dx, dy;
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     ctx.strokeStyle = css("--line"); ctx.lineWidth = 1.5;
     for (dx = -1; dx <= 1; dx++) for (dy = -1; dy <= 1; dy++) {
       var c = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(function (q) { return proj([dx + q[0], dy + q[1], 0]); });
@@ -98,7 +100,7 @@
   }
   function curve(st) {
     var W = cv.width, H = cv.height, T = cur.frames[cur.frames.length - 1].step || 1, X = function (s) { return 8 + (W - 16) * s / T; }, Y = function (e) { return H - 8 - (H - 16) * Math.min(e, 30) / 30; };
-    cc.clearRect(0, 0, W, H); cc.strokeStyle = css("--line"); cc.lineWidth = 1; cc.beginPath(); cc.moveTo(8, Y(0)); cc.lineTo(W - 8, Y(0)); cc.stroke();
+    cc.clearRect(0, 0, W, H); cc.drawImage(Pyro.board(W, H), 0, 0); cc.strokeStyle = css("--line"); cc.lineWidth = 1; cc.beginPath(); cc.moveTo(8, Y(0)); cc.lineTo(W - 8, Y(0)); cc.stroke();
     cur.frames.forEach(function (f) { if (f.note === "after pass") { cc.strokeStyle = "#7a5cc4"; cc.lineWidth = 2; cc.beginPath(); cc.moveTo(X(f.step), 8); cc.lineTo(X(f.step), H - 8); cc.stroke(); } });
     var pts = [[0, cur.frames[0].err]].concat(cur.curve); cur.frames.forEach(function (f) { if (f.note !== "start") pts.push([f.step + (f.note === "after pass" ? 0.5 : 0), f.err]); });
     pts.sort(function (a, b) { return a[0] - b[0]; }); cc.strokeStyle = css("--ink"); cc.lineWidth = 2; cc.beginPath(); pts.forEach(function (p, i) { if (i) cc.lineTo(X(p[0]), Y(p[1])); else cc.moveTo(X(p[0]), Y(p[1])); }); cc.stroke();

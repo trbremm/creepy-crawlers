@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Early lattice volumes (history) · creepy crawlers</title>
 <style>
-  :root { --bg:#f6f5f1; --ink:#22252a; --dim:#6b7078; --line:#d9d6ce; --panel:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#15171a; --ink:#e7e5df; --dim:#9aa0a8; --line:#2c3036; --panel:#1c1f23; } }
+  :root { color-scheme: light dark; --bg:#f0e2c6; --ink:#3a2415; --dim:#7b5a3e; --line:#d6bf99; --panel:#f7ecd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a120c; --ink:#f1dfc0; --dim:#bfa17e; --line:#4a3626; --panel:#241911; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
   main { max-width:1040px; margin:0 auto; padding:20px 16px 48px; }
@@ -26,7 +26,7 @@
   .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--dim); margin-top:6px; }
   .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
   .scale { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--dim); margin-top:8px; }
-  .scale i { flex:1; height:10px; border-radius:5px; background:linear-gradient(90deg,#2f6fb7,#8f959c,#c8452f); }
+  .scale i { flex:1; height:10px; border-radius:5px; background:linear-gradient(90deg,#2f6fb7,#c4aa80,#c8452f); }
   #now { font-variant-numeric: tabular-nums; }
 .hist{margin:10px 0 12px;padding:10px 14px;border-left:3px solid #b07a3a;background:rgba(176,122,58,.10);border-radius:4px;max-width:78ch}.hist b{color:inherit}
 </style>
@@ -73,6 +73,7 @@
   <p class="dim" style="margin-top:18px">What is drawn is one episode of a trained network, recorded step by step. Nothing is simulated in this page. "Answer if asked now" is what the neurons would give back if the recall signal came at this step. One seed per volume; other seeds may look different.</p>
 </main>
 
+<script src="../style/pyro.js"></script>
 <script src="scene_pat_near_1.js"></script>
 <script src="scene_pat_solo_1.js"></script>
 <script src="scene_pat_axes_1.js"></script>
@@ -89,7 +90,8 @@
     v = Math.max(-1, Math.min(1, v)); var a = v < 0 ? [47, 111, 183] : [200, 69, 47], g = [143, 149, 156], k = Math.abs(v);
     return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(g[i] + (a[i] - g[i]) * k); }).join(",") + ")";
   }
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function css(name) { return PYRO_INK[name] || getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }   // canvases are drawn on the wood board in burnt ink (docs/style/pyro.js), in light and dark mode
+  var PYRO_INK = { "--ink": "#3a2210", "--line": "rgba(58,34,16,.3)", "--dim": "rgba(58,34,16,.65)", "--panel": "rgba(58,34,16,.85)" };
 
   function options() {
     var w = $("what"), keep = w.value, nch = cur.frames[0].act.length, list = [["answer", "answer if asked now"], ["error", "error of that answer"], ["shown", "what the neuron is shown"]];
@@ -114,7 +116,7 @@
   function draw() {
     if (!cur) return;
     var W = view.width, H = view.height, ink = css("--ink"), v = values(), pts = cur.pos.map(project);
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(Pyro.board(W, H), 0, 0);
     if ($("links").checked && cur.hmax) {
       ctx.strokeStyle = ink;
       cur.links.forEach(function (l) {
@@ -137,11 +139,11 @@
   }
   function flat(cv, v) {                    // looking straight down on the volume
     var c = cv.getContext("2d"), W = cv.width, H = cv.height, s = Math.min(W / (cur.ext[0] + 1.6), H / (cur.ext[1] + 1.6)), r = Math.max(3, s * 0.36);
-    c.clearRect(0, 0, W, H);
+    c.clearRect(0, 0, W, H); c.drawImage(Pyro.board(W, H), 0, 0);
     cur.pos.forEach(function (p, i) { c.beginPath(); c.arc(W / 2 + (p[0] - cur.mid[0]) * s, H / 2 + (p[1] - cur.mid[1]) * s, r * (p[2] > 0.3 ? 0.7 : 1), 0, 6.2832); c.fillStyle = colour(v[i]); c.fill(); });
   }
   function drawStrip() {
-    var n = cur.frames.length, W = strip.width, H = strip.height; sctx.clearRect(0, 0, W, H);
+    var n = cur.frames.length, W = strip.width, H = strip.height; sctx.clearRect(0, 0, W, H); sctx.drawImage(Pyro.board(W, H), 0, 0);
     cur.frames.forEach(function (f, i) { sctx.fillStyle = KIND[f.kind]; sctx.fillRect(i * W / n, 0, W / n - 1, H); });
     sctx.fillStyle = css("--ink"); sctx.fillRect((t + 0.5) * W / n - 2, 0, 4, H);
   }
