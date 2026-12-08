@@ -1,0 +1,95 @@
+{
+ "name": "keep_c13_avg_s1",
+ "kind": "cell",
+ "job": "keep",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(side feeler, front-right feeler), touch = 1 - distance / 1.2 m"
+  ],
+  "outputs": [
+   "steer (s > 0 = left, away from the thread)"
+  ]
+ },
+ "school": {
+  "script": "spider/keep_school.py",
+  "env": {
+   "SEED": 1,
+   "VER": "",
+   "AVG": "1",
+   "LAYV": "",
+   "MSV": "1,2,3",
+   "CURR": 1500,
+   "STEPS": 3000,
+   "ROUNDS": 3
+  },
+  "steps": 3000,
+  "rounds": 3,
+  "teacher": "spider/web.py keep_teacher one tick late; DAgger on spiral laps"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "rmse_late1": 0.189134418964386,
+  "webs": {
+   "m0.5": {
+    "good": 0,
+    "full": 0,
+    "of": 10,
+    "spacing": null,
+    "cv": null
+   },
+   "m1.0": {
+    "good": 2,
+    "full": 5,
+    "of": 10,
+    "spacing": [
+     0.392,
+     0.477
+    ],
+    "cv": [
+     0.08,
+     0.712
+    ]
+   },
+   "m2.0": {
+    "good": 0,
+    "full": 3,
+    "of": 10,
+    "spacing": [
+     0.405,
+     0.55
+    ],
+    "cv": [
+     0.688,
+     0.851
+    ]
+   },
+   "m3.0": {
+    "good": 0,
+    "full": 3,
+    "of": 10,
+    "spacing": [
+     0.418,
+     0.47
+    ],
+    "cv": [
+     0.569,
+     1.21
+    ]
+   }
+  }
+ },
+ "ready": false,
+ "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
+ "log": "LOG 2026-12-08 23:39",
+ "minutes": 8.9,
+ "held": "2/10 good webs at 1x, under the bar"
+}
