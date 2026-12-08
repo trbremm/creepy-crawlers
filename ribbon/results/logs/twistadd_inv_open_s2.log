@@ -1,0 +1,14 @@
+twistadd_inv_open_s2 step 1 loss 0.9441 exact 0.02 0s
+twistadd_inv_open_s2 step 500 loss 0.2213 exact 0.27 139s
+twistadd_inv_open_s2 step 1000 loss 0.1939 exact 0.23 271s
+twistadd_inv_open_s2 step 1500 loss 0.1878 exact 0.33 404s
+twistadd_inv_open_s2 step 2000 loss 0.2003 exact 0.28 526s
+twistadd_inv_open_s2 step 2500 loss 0.1807 exact 0.33 649s
+twistadd_inv_open_s2 step 3000 loss 0.1699 exact 0.39 772s
+twistadd_inv_open_s2 step 3500 loss 0.1621 exact 0.39 894s
+twistadd_inv_open_s2 step 4000 loss 0.1790 exact 0.31 1016s
+twistadd_inv_open_s2 test 8: exact 0.345 bit 0.873 stable 0.99 | as wrap 0.34 inv 0.34 carry0 0.23 carry1 0.46
+twistadd_inv_open_s2 test 16: exact 0.300 bit 0.937 stable 1.00 | as wrap 0.40 inv 0.30 carry0 0.20 carry1 0.50
+twistadd_inv_open_s2 test 32: exact 0.360 bit 0.968 stable 1.00 | as wrap 0.40 inv 0.36 carry0 0.27 carry1 0.48
+twistadd_inv_open_s2 test 64: exact 0.345 bit 0.984 stable 1.00 | as wrap 0.40 inv 0.34 carry0 0.23 carry1 0.52
+twistadd_inv_open_s2 test 128: exact 0.370 bit 0.993 stable 1.00 | as wrap 0.40 inv 0.37 carry0 0.20 carry1 0.56

@@ -1,0 +1,7 @@
+loopmem_hold_none_s1_smoke step 0 g20 kept -0.063 (c 0.00 m -0.00 f -0.00)  g320 kept -0.061 (c 0.00 m 0.00 f -0.00) 1s
+loopmem_hold_none_s1_smoke step 500 g0 kept 0.842 (c 0.80 m 0.83 f 0.73)  g20 kept 0.929 (c 0.96 m 0.93 f 0.90)  g80 kept 0.901 (c 0.91 m 0.87 f 0.90)  g320 kept 0.874 (c 0.86 m 0.84 f 0.90) 73s
+loopmem_hold_none_s1_smoke test g0: kept 0.842 coarse 0.805 middle 0.834 fine 0.729 amp_coarse 0.811 amp_middle 0.838 amp_fine 0.731
+loopmem_hold_none_s1_smoke test g20: kept 0.929 coarse 0.957 middle 0.932 fine 0.902 amp_coarse 0.962 amp_middle 0.939 amp_fine 0.909
+loopmem_hold_none_s1_smoke test g80: kept 0.901 coarse 0.913 middle 0.869 fine 0.903 amp_coarse 0.922 amp_middle 0.881 amp_fine 0.913
+loopmem_hold_none_s1_smoke test g320: kept 0.874 coarse 0.856 middle 0.843 fine 0.903 amp_coarse 0.874 amp_middle 0.861 amp_fine 0.916
+loopmem_hold_none_s1_smoke hearing off: g20 kept -0.094  g320 kept -0.088

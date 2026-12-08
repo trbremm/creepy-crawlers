@@ -22,6 +22,11 @@ a{color:var(--acc)}
 nav.toc{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
 nav.toc li{break-inside:avoid;font-size:15px}
+nav.pages{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+nav.pages dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+nav.pages dt{font-weight:600}
+nav.pages dd{margin:0;color:var(--mute)}
+@media (max-width:640px){nav.pages dl{grid-template-columns:1fr;gap:2px}nav.pages dd{margin-bottom:8px}}
 .demo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0;padding:16px 18px;border:2px solid var(--acc);border-radius:12px;background:var(--panel)}
 .demo a.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--acc);color:var(--panel);text-decoration:none;font-weight:600}
 section.ch{margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
@@ -88,6 +93,20 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <a class="btn" href="lab/">Make your own brain →</a>
   <span class="small">Every trained unit as a tile, and what happens when units are copied, transplanted, overlaid, mirrored or paired, drawn as small Feynman-style diagrams with their evidence. Then wire real trained units into a brain of your own and watch a bug live with it.</span>
 </div>
+
+<nav class="pages" id="pages" aria-label="All pages on this site">
+<strong>Every page on this site</strong>
+<dl>
+  <dt><a href="critters/">Live critters</a></dt><dd>A creature built from the trained parts, running in your browser; drop moths and pull off legs.</dd>
+  <dt><a href="tentacle/">Ink tentacle</a></dt><dd>A tentacle with one small rule per segment, simulated live with MuJoCo physics, catching what drifts past.</dd>
+  <dt><a href="catalog/">Periodic table of volumes</a></dt><dd>Every trained unit as a tile, and the operations between units drawn as small diagrams with their evidence.</dd>
+  <dt><a href="lab/">Make your own brain</a></dt><dd>Wire real trained units together and watch a bug live with the brain you built.</dd>
+  <dt><a href="volume/">Volume viewer</a></dt><dd>Neurons at their places in space with their links, stepping through one recorded memory episode.</dd>
+  <dt><a href="volume/passes.html">Clustering passes</a></dt><dd>Neurons above a Game of Life board being regrouped and moved during training, pass by pass.</dd>
+  <dt><a href="volume/ribbon.html">Looping volumes</a></dt><dd>Where the trained neurons sit in the volumes with no ends from <a href="#ribbon">chapter 11</a>.</dd>
+  <dt><a href="volume/seams.html">How seams work</a></dt><dd>Nine animated steps on a looping volume; add or remove seams and run the real trained weights in your browser.</dd>
+</dl>
+</nav>
 
 <section id="map" style="margin:28px 0 0">
 <h2>The nervous system at a glance</h2>
@@ -225,6 +244,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#home">The way home</a></li>
   <li><a href="#busy">A busy world</a></li>
   <li><a href="#hub">The hub: a learned chooser</a></li>
+  <li><a href="#ribbon">A volume with no ends</a></li>
   <li><a href="#failed">What did not work</a></li>
   <li><a href="#how">How it is built</a></li>
 </ol>
@@ -372,8 +392,23 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>The hub starts as a learned copy of the hand switch. Over 80 generations, evolution gave no clear improvement on that start: better in 2 of 3 seeds, worse in 1, all within the noise. The plainest result: <b>three skills (seek, flee, avoid) under the hand switch scored best of all.</b></p>
 </section>
 
-<section class="ch" id="failed">
+<section class="ch" id="ribbon">
 <p class="num">Chapter 11</p>
+<h2>A volume with no ends</h2>
+<p>A new kind of volume with <b>no wiring at all</b>. Each neuron is a point inside a solid cylinder. The strength between two points depends only on how far apart they are, through one curve shared by the whole volume, and training moves the points. The cylinder is cut into slices, each holding the same 16 points, so it can be made any length. In the looping version the axis closes on itself, like an endless ribbon, so nothing has an end. The control is the same cloud with open ends.</p>
+<p>The test is extrapolation: train on 8 bits, then run on 128. Plain binary addition turned out too easy: looping and open volumes both extrapolate. The task that separates them is <b>addition with the carry wrapping round</b>: the carry out of the top bit is fed back into the bottom bit (one's-complement addition). On a loop that wrap is just the next neighbour. On an open cylinder it has to travel back down the whole length.</p>
+<figure><img src="media/ribbon_modadd.png" alt="Exact sums against number of bits for looping cylinder, bent torus and open cylinder" loading="lazy"><figcaption>Trained on 8 bits, tested up to 128. Thin lines are seeds, thick lines their mean.</figcaption></figure>
+<ul class="facts">
+<li><b>The looping cylinder</b> learns it in 6 of 6 runs. With a second curve that also depends on direction along the axis, it stays <b>100% exact at 128 bits</b> (3 of 3). With distance alone it keeps 76–98%.</li>
+<li><b>The same cloud with open ends never learns it</b>: about 40% exact at every length, in 6 of 6 runs.</li>
+<li><b>A bent torus</b> (the same slices curved round a ring) learns 8 bits in 6 of 6 runs, but in 5 of them it falls to 0 by 32–64 bits. A short ring is strongly bent, and lengthening it straightens it, which changes every distance the rule relied on.</li>
+</ul>
+<p>So a loop extrapolates when making it longer leaves every point's surroundings unchanged.</p>
+<div class="honest"><b>Where the loop does not help:</b> continuing smooth patterns (three overlaid waves) along the part of the ribbon that was not shown. With one number per point, the best run keeps about half the pattern even at the trained length. With four numbers per point it keeps 0.61–0.95 there and 0.60–0.81 at double length (with the axis curve), but nothing at 4× or 8×, looping or not (36 runs). Two spirals of opposite handedness keep almost nothing side by side (18 runs), and 0.19–0.40 when joined end to end into one closed path, with no gain from closing it (12 runs). The loop helped where the task itself wraps round, not where the task starts somewhere and runs away from it.</div>
+</section>
+
+<section class="ch" id="failed">
+<p class="num">Chapter 12</p>
 <h2>What did not work</h2>
 <ul class="facts">
 <li><b>Map lobes by evolution</b> (6 runs) found a fixed habit, not a map. Part of the reason came out later: the navigator they sat on could only go round walls on one side.</li>
@@ -386,7 +421,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section class="ch" id="how">
-<p class="num">Chapter 12</p>
+<p class="num">Chapter 13</p>
 <h2>How it is built</h2>
 <p>Plain Python and NumPy on a laptop (4 cores), with PyTorch only for the memory schools. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones.</p>
 <pre><code># one generation of evolution (from walk/hub.py)
@@ -406,12 +441,12 @@ h  = h + sigmoid(leak) * (np.tanh(W @ x + b + r) - h)</code></pre>
 (dl, hl), (dr, hr) = half(theta, x[LEFT], pos, st[1]), half(theta, x[RIGHT], pos, st[0])
 if wire == 'cross': dl, dr = dr, dl
 turn = np.clip(dr - dl, -1, 1)</code></pre>
-<p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code>; the walking work is in <code>walk/</code>.</p>
+<p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code> (today; earlier days in <code>log/</code>); the walking work is in <code>walk/</code>.</p>
 </section>
 
 <footer>
 <p>Field notes, updated as the exploration goes on. Numbers come from the result files in the repository; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-04.</p>
+<p>Last updated 2026-12-08.</p>
 </footer>
 </div>
 </body>

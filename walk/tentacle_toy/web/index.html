@@ -75,6 +75,18 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   <div class="row"><span class="lab">Speed</span><span id="fspeed"></span></div>
   <p class="mute" id="fNote" style="font-size:14px"></p>
   </div>
+  <div id="touchUI" hidden>
+  <div class="hud">
+    <div class="card"><span class="ct">In touch</span><b id="tIn">–</b><span id="tInS">of the time since the object arrived</span></div>
+    <div class="card"><span class="ct">Skin on it</span><b id="tSeg">0</b><span id="tSegS">segments touching now</span></div>
+    <div class="card"><span class="ct">Touches itself</span><b id="tSelf">–</b><span id="tSelfS">of the time, this session</span></div>
+    <div class="card"><span class="ct">Now</span><b id="tNow" style="font-size:15px">–</b><span id="tNowS"></span></div>
+  </div>
+  <div class="row"><span class="lab">Lesson</span><span id="tless"></span></div>
+  <div class="row"><span class="lab">Operation</span><span id="tops"></span></div>
+  <div class="row"><span class="lab">Speed</span><span id="tspeed"></span></div>
+  <p class="mute" id="tNote" style="font-size:14px"></p>
+  </div>
   <div id="feedUI">
   <div class="hud">
     <div class="card"><span class="ct">Eaten</span><b id="kEat">0</b><span>brought to the mouth (points)</span></div>
@@ -1376,10 +1388,162 @@ function feelHud() {
   const on = F.stat.on, off = F.stat.off, pc = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–';
   $('fNote').textContent = `This session: with touch ${on[1]} of ${on[0]} held (round ${pc(on[3][0], on[2][0])}, square ${pc(on[3][1], on[2][1])}, long ${pc(on[3][2], on[2][2])})` + (off[0] ? `; touch sense off ${off[1]} of ${off[0]}.` : '.') + ' Rust dots: pressure points being squeezed. Rust bracket: the segment and side the touch cells point at. Rust patch and the inset: what they imagine is there.';
 }
-function setGame(k) { const was = duo; game = k; duo = k === 'four'; $('feelUI').hidden = k !== 'feel'; $('feedUI').hidden = k === 'feel'; $('soloUI').hidden = k === 'four'; $('fourUI').hidden = k !== 'four'; $('found').textContent = k === 'feel' ? FOUND_FEEL : k === 'four' ? FOUND_FOUR : FOUND_FEED;
+function setGame(k) { const was = duo; game = k; duo = k === 'four'; $('feelUI').hidden = k !== 'feel'; $('touchUI').hidden = k !== 'touch'; $('feedUI').hidden = k === 'feel' || k === 'touch'; $('soloUI').hidden = k === 'four'; $('fourUI').hidden = k !== 'four'; $('found').textContent = k === 'touch' ? FOUND_TOUCH : k === 'feel' ? FOUND_FEEL : k === 'four' ? FOUND_FOUR : FOUND_FEED;
   if (was !== duo && mj) { newTuner(); build(); }
-  cv.setAttribute('aria-label', k === 'feel' ? 'Pyrography-style drawing of a tentacle hanging from a cave roof: a hand presses an object into it, the tentacle feels it, then bends to hold it' : k === 'four' ? 'Pyrography-style drawing of four tentacles coming out of holes in the back wall, catching objects that drift past and bringing them to a mouth in the centre' : 'Pyrography-style drawing of a tentacle hanging from a cave roof, catching objects that drift past and bringing them to its mouth');
+  cv.setAttribute('aria-label', k === 'touch' ? 'Pyrography-style drawing of a tentacle hanging in water: an object drifts into it and the tentacle pushes it, wraps round it or holds it against a pull, by touch alone' : k === 'feel' ? 'Pyrography-style drawing of a tentacle hanging from a cave roof: a hand presses an object into it, the tentacle feels it, then bends to hold it' : k === 'four' ? 'Pyrography-style drawing of four tentacles coming out of holes in the back wall, catching objects that drift past and bringing them to a mouth in the centre' : 'Pyrography-style drawing of a tentacle hanging from a cave roof, catching objects that drift past and bringing them to its mouth');
   $('status').textContent = k === 'feel' ? 'A hand presses an object into the arm. The arm feels where, then bends to hold it when the hand lets go. Both steps are learned cells; suckers are off.' : k === 'four' ? 'Four arms come out of holes in the back wall and feed the mouth in the centre. Learned cells, changed by operations, nothing retrained.' : 'A tentacle on a cave roof catches what drifts past and learns live: knocking something out of reach costs points. Settings below.'; }
+
+// ----- touch school (owner, 2026-12-06/07): no eye, no clock, no teacher; one shared cell per segment feels its joint, the pressure on its two sides and its neighbours
+// Contact school in the browser: the same world and cell as walk/tentcontact.py (lessons 5-7), on MuJoCo WASM.
+//   const CT = makeContact(mj, CELLS);  const W = CT.world(16, object, {halo: 0.10, tugx: 0, aim: false});  const C = CT.cell('wrap', 16);
+//   each tick (0.02 s):  const a = C.act(W); W.step(a.aR, a.aL, a.suck);
+// object: {shape 0 round | 1 square | 2 long, size, rot, side +1/-1, d0, v, u, vz, tug_f, tug_a, tgt_r, tgt_a}
+function makeContact(mj, CELLS) {
+  const K = CELLS.const, HID = K.HID, NOUT = K.NOUT, DTT = K.DTT, SUB = K.SUB, JMAX = K.JMAX, LENGTH = K.LENGTH, BASEZ = K.BASEZ;
+  const f4 = x => x.toFixed(4);
+  function objGeom(p) {
+    const c = 'contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001" rgba="0.3 0.7 0.3 1"', s = p.size, rot = p.rot;
+    if (p.shape === 0) return `<geom name="obj" type="cylinder" size="${f4(s)} 0.05" euler="1.5708 0 0" mass="0.1" ${c}/>`;
+    if (p.shape === 1) return `<geom name="obj" type="box" size="${f4(s)} 0.05 ${f4(s)}" euler="0 ${f4(rot)} 0" mass="0.1" ${c}/>`;
+    const ux = s * Math.cos(rot), uz = -s * Math.sin(rot);
+    return `<geom name="obj" type="capsule" fromto="${f4(-ux)} 0 ${f4(-uz)} ${f4(ux)} 0 ${f4(uz)}" size="${f4(0.5 * s)}" mass="0.1" ${c}/>`;
+  }
+
+  function world(n, p, opts = {}) {
+    const HALO = opts.halo ?? 0.10, FIELD = HALO > 0, TUGX = opts.tugx || 0, AIM = !!opts.aim, TUG_AFTER = Math.round(1.0 / DTT);
+    const ox = p.side * p.d0, oz = BASEZ - p.u * LENGTH;
+    const xml = CELLS.xml[n].replace('</worldbody>', `<body name="obj" pos="${f4(ox)} 0 ${f4(oz)}" gravcomp="1"><joint name="oj" type="free" damping="0.6"/>${objGeom(p)}</body></worldbody>`);
+    const m = mj.MjModel.from_xml_string(xml), d = new mj.MjData(m);
+    const bid = [], gidx = new Map();
+    for (let k = 0; k < n; k++) { bid.push(mj.mj_name2id(m, 1, 's' + k)); gidx.set(mj.mj_name2id(m, 5, 'g' + k), k); }
+    const ob = mj.mj_name2id(m, 1, 'obj'), og = mj.mj_name2id(m, 5, 'obj'), jn = m.body_jntadr[ob], qa = m.jnt_qposadr[jn], va = m.jnt_dofadr[jn];
+    const c6 = new mj.DoubleBuffer(6), ft = new mj.DoubleBuffer(6), sl = LENGTH / n;
+    const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => i === j ? 0 : Math.pow(0.5, Math.abs(i - j) * sl / 0.2)));
+    const z2 = () => Array.from({ length: n }, () => [0, 0]);
+    const W = { n, p, m, d, bid, ob, og, tick: 0, touched: false, tTouch: null, tugOn: false, pres: z2(), selfp: z2(), field: z2(), vic: z2(), aim: z2(), suck: new Array(n).fill(0), tsegs: [], nself: 0, npatch: 0,
+      vel: [-p.side * p.v, 0, p.vz], tArr: Math.round((p.d0 - 0.05) / p.v / DTT), halo: HALO,
+      tgt: [(p.tgt_r ?? 1) * Math.sin(p.tgt_a ?? 0), BASEZ - (p.tgt_r ?? 1) * Math.cos(p.tgt_a ?? 0)] };
+    mj.mj_forward(m, d);
+    const loc0 = (b, x, y, z) => { const o = 9 * b, px = d.xpos[3 * b], py = d.xpos[3 * b + 1], pz = d.xpos[3 * b + 2]; return d.xmat[o] * (x - px) + d.xmat[o + 3] * (y - py) + d.xmat[o + 6] * (z - pz); };
+    W.step = function (aR, aL, suck) {
+      for (let k = 0; k < n; k++) { d.ctrl[k] = aR[k]; d.ctrl[n + k] = aL[k]; d.ctrl[2 * n + k] = suck ? suck[k] : 0; W.suck[k] = suck ? suck[k] : 0; }
+      W.tick++;
+      if (TUGX > 0 && W.tTouch !== null && W.tick - W.tTouch >= TUG_AFTER) {      // the stream tugs the object back the way it came, give or take tug_a
+        const F = TUGX * (p.tug_f || 0), a = p.tug_a || 0; d.xfrc_applied[6 * ob] = F * p.side * Math.cos(a); d.xfrc_applied[6 * ob + 1] = 0; d.xfrc_applied[6 * ob + 2] = F * Math.sin(a); W.tugOn = true;
+      }
+      for (let s = 0; s < SUB; s++) {
+        if (!W.touched) { d.qvel[va] = W.vel[0]; d.qvel[va + 1] = W.vel[1]; d.qvel[va + 2] = W.vel[2]; }      // the stream carries it until the first touch
+        d.qpos[qa + 1] = 0; d.qvel[va + 1] = 0; d.qvel[va + 3] = 0; d.qvel[va + 5] = 0;                          // the object stays in the arm's plane
+        mj.mj_step(m, d);
+      }
+      const pres = z2(), selfp = z2(), patches = new Set(), selfs = new Set();
+      for (let i = 0; i < d.ncon; i++) {
+        const c = d.contact.get(i), g = [c.geom[0], c.geom[1]], pos = [c.pos[0], c.pos[1], c.pos[2]]; if (c.delete) c.delete();
+        for (let o = 0; o < 2; o++) {
+          const me = g[o], other = g[1 - o];
+          if (gidx.has(me) && (other === og || gidx.has(other))) {
+            const k = gidx.get(me), s = loc0(bid[k], pos[0], pos[1], pos[2]) > 0 ? 0 : 1; mj.mj_contactForce(m, d, i, c6); const f = Math.abs(c6.GetView()[0]);
+            if (other === og) { pres[k][s] += f; patches.add(k * 2 + s); } else { selfp[k][s] += f; selfs.add(k); }
+          }
+        }
+      }
+      if (patches.size) { W.touched = true; if (W.tTouch === null) W.tTouch = W.tick; }
+      if (AIM) {      // target minus object, in every segment's own frame, squashed at half a metre
+        const dx = W.tgt[0] - d.xpos[3 * ob], dz = W.tgt[1] - d.xpos[3 * ob + 2];
+        for (let k = 0; k < n; k++) { const o = 9 * bid[k]; W.aim[k] = [Math.tanh((d.xmat[o] * dx + d.xmat[o + 6] * dz) / 0.5), Math.tanh((d.xmat[o + 2] * dx + d.xmat[o + 8] * dz) / 0.5)]; }
+      }
+      const field = z2();
+      if (FIELD) for (const [gi, k] of gidx) {      // the touch-through layer: 0 at its edge, 1 at the surface
+        const dm = mj.mj_geomDistance(m, d, gi, og, HALO, ft);
+        if (dm < HALO) { const v = ft.GetView(), b = bid[k], l = dm > 0 ? loc0(b, v[3], v[4], v[5]) : loc0(b, d.xpos[3 * ob], d.xpos[3 * ob + 1], d.xpos[3 * ob + 2]); field[k][l > 0 ? 0 : 1] = Math.min(1, 1 - dm / HALO); }
+      }
+      const pin = pres.map((r, k) => [Math.max(Math.tanh(r[0] / 2), field[k][0]), Math.max(Math.tanh(r[1] / 2), field[k][1])]);
+      W.vic = V.map(row => { let a = 0, b = 0; for (let j = 0; j < n; j++) { a += row[j] * pin[j][0]; b += row[j] * pin[j][1]; } return [Math.tanh(a), Math.tanh(b)]; });
+      W.pres = pres; W.selfp = selfp; W.field = field; W.pin = pin; W.nself = selfs.size; W.npatch = patches.size; W.tsegs = [...new Set([...patches].map(x => x >> 1))].sort((a, b) => a - b);
+      return patches.size;
+    };
+    W.pin = z2();
+    W.points = function () {      // x, z of the base, every joint and the tip
+      const P = bid.map(b => [d.xpos[3 * b], d.xpos[3 * b + 2]]), b = bid[n - 1], o = 9 * b; P.push([d.xpos[3 * b] - d.xmat[o + 2] * sl, d.xpos[3 * b + 2] - d.xmat[o + 8] * sl]); return P;
+    };
+    W.obj = function () { const o = 9 * ob; return { x: d.xpos[3 * ob], z: d.xpos[3 * ob + 2], rot: Math.atan2(-d.xmat[o + 6], d.xmat[o]) }; };
+    W.free = function () { try { c6.delete(); ft.delete(); d.delete(); m.delete(); } catch (e) {} };
+    return W;
+  }
+
+  function cell(name, n, opts = {}) {
+    const C = CELLS.cells[name], th = C.theta, NIN = C.nin, SUCK = opts.suck ?? (name === 'grab' || name.startsWith('deliver')), MIRROR = !!opts.mirror;
+    let i = 0; const W1 = [], b1 = [], W2 = [], b2 = [];
+    for (let h = 0; h < HID; h++) { W1.push(th.slice(i, i + NIN)); i += NIN; } for (let h = 0; h < HID; h++) b1.push(th[i++]);
+    for (let o = 0; o < NOUT; o++) { W2.push(th.slice(i, i + HID)); i += HID; } for (let o = 0; o < NOUT; o++) b2.push(th[i++]);
+    let up = [], down = [], own = []; const reset = () => { up = Array.from({ length: n }, () => [0, 0]); down = Array.from({ length: n }, () => [0, 0]); own = Array.from({ length: n }, () => [0, 0]); }; reset();
+    const fwd = x => { const hd = new Array(HID); for (let h = 0; h < HID; h++) { let a = b1[h]; const w = W1[h]; for (let j = 0; j < NIN; j++) a += w[j] * x[j]; hd[h] = Math.tanh(a); } const o = new Array(NOUT); for (let k = 0; k < NOUT; k++) { let a = b2[k]; const w = W2[k]; for (let h = 0; h < HID; h++) a += w[h] * hd[h]; o[k] = a; } return o; };
+    const sg = u => 1 / (1 + Math.exp(-(u - 2)));
+    return { name, reset, nin: NIN,
+      act(W) {
+        const d = W.d, aR = new Array(n), aL = new Array(n), suck = SUCK ? new Array(n) : null, nu = [], nd = [], no = [];
+        for (let k = 0; k < n; k++) {
+          const q = d.qpos[k] / JMAX, v = Math.tanh(d.qvel[k] / 5); let p = W.pin[k], vic = W.vic[k]; const sf = [Math.tanh(W.selfp[k][0] / 2), Math.tanh(W.selfp[k][1] / 2)];
+          if (MIRROR) { p = [p[1], p[0]]; vic = [vic[1], vic[0]]; }      // operation: the touch is reported on the other side
+          const ab = k > 0 ? down[k - 1] : [0, 0], be = k < n - 1 ? up[k + 1] : [0, 0], ow = own[k], am = W.aim[k];
+          const xa = [-q, -v, p[0], p[1], ab[0], ab[1], be[0], be[1], ow[0], ow[1], 1, vic[0], vic[1], sf[0], sf[1], am[0], am[1]];
+          const xb = [q, v, p[1], p[0], ab[1], ab[0], be[1], be[0], ow[1], ow[0], 1, vic[1], vic[0], sf[1], sf[0], -am[0], am[1]];
+          const oa = fwd(xa), ob = fwd(xb);
+          nu.push([Math.tanh(oa[1]), Math.tanh(ob[1])]); nd.push([Math.tanh(oa[2]), Math.tanh(ob[2])]); no.push([Math.tanh(oa[3]), Math.tanh(ob[3])]);
+          aR[k] = sg(ob[0]); aL[k] = sg(oa[0]); if (suck) suck[k] = Math.max(0, Math.tanh(0.5 * (oa[4] + ob[4])));
+        }
+        up = nu; down = nd; own = no;
+        return { aR, aL, suck };
+      } };
+  }
+  return { world, cell, K };
+}
+
+let CT = null, touchSpeed = 1;
+const TG = { W: null, C: null, p: null, t: 0, wait: 0, lesson: 'wrap', mirror: false, suckOn: false, tin: [0, 0], sess: { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }, rs: 12345 };
+const TLES = { push: { halo: 0, tugx: 0, aim: false, T: 4, name: 'Push' }, wrap: { halo: 0.10, tugx: 0, aim: false, T: 4.5, name: 'Wrap' }, grab: { halo: 0.10, tugx: 8, aim: false, T: 6, name: 'Grab' }, deliver: { halo: 0.10, tugx: 0, aim: true, T: 6, name: 'Deliver' } };
+function touchRnd() { TG.rs = (TG.rs * 1664525 + 1013904223) >>> 0; return TG.rs / 4294967296; }
+function touchNew() {
+  const G = TG, L = TLES[G.lesson], u = (a, b) => a + (b - a) * touchRnd(); if (G.W) { G.W.free(); G.W = null; }
+  G.p = { shape: Math.floor(touchRnd() * 3) % 3, size: u(0.03, 0.12), rot: u(0, Math.PI), side: touchRnd() < 0.5 ? 1 : -1, d0: u(0.25, 0.4), v: u(0.3, 0.5), u: u(0.3, 0.95), vz: u(-0.1, 0.1), tug_f: u(0.3, 0.6), tug_a: u(-1, 1), tgt_r: u(0.5, 1.2), tgt_a: u(-1.2, 1.2) };
+  G.W = CT.world(16, G.p, { halo: L.halo, tugx: L.tugx, aim: L.aim }); G.C = CT.cell(G.lesson, 16, { mirror: G.mirror }); G.t = 0; G.wait = 0; G.tin = [0, 0]; G.sess.obj++;
+}
+function touchTick() {
+  const G = TG, L = TLES[G.lesson]; if (!G.W || G.wait > 40) touchNew();
+  if (G.t >= Math.round(L.T / 0.02)) { G.wait++; return; }
+  const a = G.C.act(G.W), k = G.W.step(a.aR, a.aL, G.suckOn ? new Array(16).fill(1) : a.suck); G.t++;
+  if (G.t > G.W.tArr) { G.tin[1]++; if (k > 0) G.tin[0]++; G.sess.ticks++; if (G.W.nself > 0) G.sess.self++; G.sess.tn++; if (k > 0) G.sess.tin++; }
+}
+function drawTouch() {
+  const G = TG, Wd = G.W, p = G.p, L = TLES[G.lesson]; g.drawImage(BG, 0, 0);
+  // its own view: the arm comes out of a hole in the back wall, with open water all round (2.9 m tall, the hole 1.25 m from the top)
+  const SCT = Hh / 2.9, TX = x => W / 2 + x * SCT, TZ = z => (3.45 - z) * SCT, M = (x, z) => [TX(x), TZ(z)];
+  if (!Wd) return;
+  const N = 16, Pw = Wd.points(), P = Pw.map(q => [TX(q[0]), TZ(q[1])]), rad = P.map((_, i) => (0.05 - 0.032 * Math.min(i, N - 1) / (N - 1)) * SCT), o = Wd.obj(), bx = [Math.cos(o.rot), -Math.sin(o.rot)], bz = [Math.sin(o.rot), Math.cos(o.rot)];
+  const ext = (p.shape === 2 ? 1.5 : p.shape === 1 ? 1.42 : 1) * p.size;
+  if (L.halo > 0) {      // the touch-through layer: a pale ring the skin can feel through (drawn as a circle, roughly)
+    g.save(); g.beginPath(); g.arc(TX(o.x), TZ(o.z), (ext + L.halo) * SCT, 0, 7); g.fillStyle = 'rgba(164,67,28,.07)'; g.fill(); g.setLineDash([5, 6]); g.strokeStyle = 'rgba(164,67,28,.45)'; g.lineWidth = 1.2; g.stroke(); g.restore(); }
+  if (L.aim) { const tx = TX(Wd.tgt[0]), ty = TZ(Wd.tgt[1]); wline([[tx - 11, ty - 11], [tx + 11, ty + 11]], 2.2, 0.9, 71, false); wline([[tx - 11, ty + 11], [tx + 11, ty - 11]], 2.2, 0.9, 72, false); g.fillStyle = BURN2 + '.8)'; g.font = 'italic 14px Georgia,serif'; g.fillText('target', tx + 15, ty + 5); }
+  feelObj(p, o.x, o.z, bx, bz, 1, M, SCT);
+  if (Wd.tugOn) { const a = p.tug_a, dx = p.side * Math.cos(a), dz = Math.sin(a), x0 = o.x + dx * (ext + 0.03), z0 = o.z + dz * (ext + 0.03), x1 = x0 + dx * 0.22, z1 = z0 + dz * 0.22, nx = -dz, nz = dx;      // the tug: an arrow
+    wline([M(x0, z0), M(x1, z1)], 2.2, 0.8, 81, false); wline([M(x1 - dx * 0.05 + nx * 0.035, z1 - dz * 0.05 + nz * 0.035), M(x1, z1), M(x1 - dx * 0.05 - nx * 0.035, z1 - dz * 0.05 - nz * 0.035)], 2, 0.8, 82, false); }
+  holeInk(P[0][0], P[0][1]);
+  tube(P, rad, { act: Array.from({ length: N }, (_, k) => [Wd.d.ctrl[k], Wd.d.ctrl[N + k]]), suck: Wd.suck.map(v => v > 0.3 ? 1 : 0) });
+  // what the skin feels: a rust dot beside each segment, on the side it feels, larger for more pressure (real touch or the layer)
+  g.fillStyle = 'rgba(164,67,28,.9)';
+  for (let k = 0; k < N; k++) for (let sd = 0; sd < 2; sd++) { const v = Wd.pin[k][sd]; if (v < 0.03) continue; const a = Pw[k], b = Pw[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, sg2 = sd === 0 ? 1 : -1, off = 0.05 - 0.032 * k / (N - 1) + 0.022;
+    // side 0 is the segment's own +x; for a segment hanging straight down that is world +x
+    const nx = -dz / l, nz = dx / l; g.beginPath(); g.arc(TX((a[0] + b[0]) / 2 + sg2 * nx * off), TZ((a[1] + b[1]) / 2 + sg2 * nz * off), 1 + 2.6 * v, 0, 7); g.fill(); }
+  caption(`touch school · 16 segments in water · ${L.name.toLowerCase()} cell${G.mirror ? ' · touch mirrored' : ''}${G.suckOn ? ' · suckers on' : ''}${touchSpeed === 8 ? ' · fast ×8' : touchSpeed < 1 ? ' · slow motion' : ''}`);
+}
+function touchHud() {
+  const G = TG, Wd = G.W, L = TLES[G.lesson]; if (!Wd) return; const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
+  $('tIn').textContent = pc(G.tin[0], G.tin[1]); $('tInS').textContent = `this object · ${pc(G.sess.tin, G.sess.tn)} over ${G.sess.obj} object${G.sess.obj === 1 ? '' : 's'}`;
+  $('tSeg').textContent = String(Wd.tsegs.length); $('tSelf').textContent = pc(G.sess.self, G.sess.ticks);
+  const ph = !Wd.touched ? 'Drifting in' : Wd.tugOn ? 'Tugged away' : 'Touched'; $('tNow').textContent = ph;
+  $('tNowS').textContent = !Wd.touched ? 'a stream carries it to the arm' : Wd.tugOn ? `a stream pulls it with ${(8 * G.p.tug_f).toFixed(1)} N` : L.aim ? `${(100 * Math.hypot(Wd.obj().x - Wd.tgt[0], Wd.obj().z - Wd.tgt[1])).toFixed(0)} cm from the target` : 'the object is free';
+  $('tNote').textContent = TNOTE[G.lesson] + ' Rust dots: what each segment feels, on the side it feels it.' + (L.halo > 0 ? ' Pale ring: the layer the skin can feel through.' : '');
+}
 // ----- four arms from holes in the back wall
 function holeInk(x, y) {      // a dark opening with a hatched rim
   g.fillStyle = 'rgba(38,22,10,.93)'; g.beginPath(); g.ellipse(x, y, 0.1 * SC, 0.086 * SC, 0, 0, 7); g.fill();
@@ -1438,7 +1602,10 @@ function spark() {
 }
 function loop(ts) {
   const dt = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;
-  if (game === 'feel' && FL) {
+  if (game === 'touch' && CT) {
+    acc += dt * touchSpeed; let k = 0; const cap = touchSpeed === 8 ? 24 : 6; while (acc >= 0.02 && k < cap) { touchTick(); acc -= 0.02; k++; } if (k === cap) acc = 0;
+    drawTouch(); touchHud();
+  } else if (game === 'feel' && FL) {
     acc += dt * feelSpeed; let k = 0; const cap = feelSpeed === 8 ? 40 : 6; while (acc >= 0.02 && k < cap) { feelTick(); acc -= 0.02; k++; } if (k === cap) acc = 0;
     drawFeel(); feelHud();
   } else if (S) {
@@ -1454,20 +1621,31 @@ function loop(ts) {
   }
   requestAnimationFrame(loop);
 }
+const TNOTE = {
+  push: 'Lesson 1. The only reward was time in touch. The arm found pushing: after the first touch it swings after the object and shoves it ahead. Try Mirror with Suckers: the same cell then pulls.',
+  wrap: 'The object has a layer the skin can feel through, weak at its edge and full at the surface; every segment was rewarded for how deep it is in it, and charged for touching its own arm. The arm found wrapping, with no teacher.',
+  grab: 'School 1. The cell also sets its own suckers. One second after the first touch a stream tugs the object away; the reward was still skin on the object over time.',
+  deliver: 'School 2. Every segment is told where the target lies from the object. The reward was the object ending close to the target, with the arm no longer touching it.' };
+const FOUND_TOUCH = 'Touch school, 16 segments in water. One shared cell per segment (209 to 281 numbers) feels its joint angle and speed, the pressure on its two sides and two message channels to each neighbour; no eye, no clock, no place on the arm, no teacher. Training: evolution; tests: 100 new objects; two training runs per lesson, the page shows one. Push (rewarded for contact time only): in touch 94% of the time after the object arrives; a limp arm 0 to 2%. Wrap (a 10 cm touch-through layer round the object, felt and rewarded per segment): 3.7 segments on the object at once, in touch 95%, touching its own arm 24% of the time (the other run: 2.2 segments, 93%, 21%). Grab (the cell sets its suckers; a tug of 2.4 to 4.8 N): in touch 97% during the tug, where the wrap alone had 81% (the other run: 92% against 90%). Deliver (every segment is told where the target lies from the object; rewarded for the object ending close to it with the arm off it): the object starts 63 cm from the target and ends 25 cm from it on average; within 15 cm and let go for 57 of 100 objects (the other run: ends at 18 cm, 37 of 100; a limp arm: 68 cm, 3 of 100). Mirror test, no training: told the touch is on the other side and with suckers on, the pushing cell pulls the object 79 to 83 cm the other way (2 cells); without suckers it just backs away. With no layer at all the wrap survived in 1 of 2 runs (not shown here). The page runs the same code as the school: positions agree to under 0.001 mm on 16 reference episodes, and the deliver lesson gives the same verdict on 100 of 100 test objects.';
 const FOUND_FEED = 'Hand-written brain, streaming balls at normal speed, 20 games of 60 s, score = eaten − 2 × knocked away. Default settings: 8 segments ate 299 and knocked 61 away (score 177); 16 segments ate 173 and knocked 22 away (129). Live training for 30 simulated minutes, 3 runs per length, then the final settings on 20 fresh games: 8 segments scored 194, 170 and 202 (2 of 3 above the default); 16 segments 117, 129 and 154 (1 of 3 above). Training mostly learns to knock fewer balls away, often by eating less. Adding a small reward for contact with the held ball (0.05 per segment-second) changed the outcome in only some runs and did not help overall. Since the balls started bouncing off the roof and a floor, the default settings eat 284 / knock away 59 (8 segments) and 187 / 26 (16 segments); the training runs above were before that change. A bug fix: the arm used to be able to hold a ball it could not deliver forever; it now lets go after 6 s and cannot re-grab that ball for 3 s.';
 const FOUND_FOUR = 'Four arms from holes, 16 segments each, in water; games of 60 s; 3 runs of 6 games for each line. Balls eaten per game: the reach cell as trained 5.7, 6.2, 5.0; with the reflect operation only 5.0, 5.2, 4.7; with the re-anchoring root only 6.0, 7.8, 4.3; with both 7.8, 7.3, 5.7; with both and the felt hook 8.8, 8.0, 3.5; with the felt hook and no suckers 0, 0, 0. The old two-arm mode (roof and floor, 8 segments) ate 7.3, 7.7, 5.2. So the two operations together add about one ball a game, the felt hook adds nothing on top of the suckers and cannot hold anything without them, and four arms eat no more than two did: the arms touch 65 to 80 objects a game and 55 to 66 of them slip off again at once. Reaching alone, one arm, 24 targets all round the hole, three target orders: as trained it took 1.4 to 2.2 s to get within 30 cm and never got there for 4 to 8 targets; with reflect 0.8 to 0.9 s and none missed; with both 0.7 to 0.9 s and none missed. Its final error stays near 20 cm with or without the operations. Touch in the live game (one skin reading replayed to the touch cells, on a curved moving arm, with rods, boxes and big balls they never met): side right in 95 to 97% and segment within one in 96 to 98% of about 390 touches per run. Read live without the replay the same cells know the side only after 0.4 to 0.8 s of contact. Why the hook fails here: in training a hand held the object for a second while the hook closed; in the stream the first touch knocks the object away before the hook is round it.';
 const FOUND_FEEL = 'Feel, then grab, 16 segments, suckers off, on 300 test touches that were not used in training. Run with the code of this page, the arm held 81% with its own touch guess, 88% when told the true touch, and 0 of 100 with the touch sense off (the same cells in Python: 81%, 88%, 0%; same verdict on 297 of the 300). By shape with its own guess: round 84%, square 88%, long 70%. The touch cells got the side right every time and the exact segment in 80% (a miss is almost always the next 10 cm segment). Three bend cells were trained; this is the best one. The other two hold 71% and 66% with their guesses. The hand-written rule the cell copied holds 77% when it is given a touch guess, so this cell is a little above its teacher and the other two are below it. Feeding game: ' + FOUND_FEED;
 try {
-  const [{ default: loadMujoco }, data, fdata] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json()), fetch('feel.json').then(r => r.json()).catch(() => null)]);
-  R = data; FLD = fdata; mj = await loadMujoco(); if (FLD) FL = makeFeel(mj, FLD);
+  const [{ default: loadMujoco }, data, fdata, cdata] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json()), fetch('feel.json').then(r => r.json()).catch(() => null), fetch('contact.json').then(r => r.json()).catch(() => null)]);
+  R = data; FLD = fdata; mj = await loadMujoco(); if (FLD) FL = makeFeel(mj, FLD); if (cdata) CT = makeContact(mj, cdata);
   const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Four arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Four arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
   group($('grips'), FL ? [['wrap', 'Sucker reflex + felt hook'], ['reflex', 'Sucker reflex only'], ['hook', 'Felt hook only']] : [['reflex', 'Sucker reflex only']], () => FL ? grip : 'reflex', k => { grip = k; build(); });
   const opsUI = () => { const el = $('opsel'); el.innerHTML = ''; for (const [k, label, get, set] of [['r', 'Reflect', () => opRef, v => { opRef = v; }], ['a', 'Re-anchoring root (full turn)', () => opAnc, v => { opAnc = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); build(); opsUI(); }; el.appendChild(b); } }; opsUI();
   group($('gspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => fast ? 8 : slow ? 0.25 : 1, k => { fast = k === 8; slow = k === 0.25; $('fast').setAttribute('aria-pressed', String(fast)); $('slow').setAttribute('aria-pressed', String(slow)); });
+  if (CT) games.unshift(['touch', 'Touch school (learned cells)']);
   group($('games'), games, () => game, k => { setGame(k); acc = 0; });
   group($('fsense'), [[true, 'Touch sense on'], [false, 'Off (the bend cell is told nothing)']], () => FG.sense, k => { FG.sense = k; });
   group($('fspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => feelSpeed, k => { feelSpeed = k; });
-  build(); setGame(FL ? 'feel' : 'feed'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
+  if (CT) { const les = Object.keys(TLES).filter(k => cdata.cells[k]).map(k => [k, TLES[k].name]); if (!cdata.cells[TG.lesson]) TG.lesson = les[0][0];
+    group($('tless'), les, () => TG.lesson, k => { TG.lesson = k; TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); });
+    const topsUI = () => { const el = $('tops'); el.innerHTML = ''; for (const [label, get, set] of [['Mirror the touch', () => TG.mirror, v => { TG.mirror = v; }], ['Suckers on', () => TG.suckOn, v => { TG.suckOn = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); topsUI(); }; el.appendChild(b); } }; topsUI();
+    group($('tspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => touchSpeed, k => { touchSpeed = k; }); }
+  build(); setGame(CT ? 'touch' : FL ? 'feel' : 'feed'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
 } catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
 </script>
 </body>

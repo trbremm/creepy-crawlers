@@ -92,15 +92,14 @@ Still lifes never show a birth or a death; oscillators and ships do. Mixed famil
 - Does superposition (offset 0) interfere, while side by side composes?
 - Can a mix of family volumes match the full Life rule on random soups?
 
-## Working agreement: lab notebook shared with Claude on claude.ai
+## Working agreement: lab notebook
 
-Claude in the claude.ai app ("the reviewer") can read this folder and reviews the work asynchronously. It also keeps the project write-ups.
-
-- **Before starting work in a session, read `REVIEW.md`** (if it exists) and act on open items. Mark them done in `LOG.md`; don't edit `REVIEW.md` yourself.
 - **Keep `LOG.md` up to date**, appending a new dated entry after every run or meaningful change:
   - what was run (command, env vars, seeds, steps), and code changes (file + one line why);
   - the numbers (copy the key lines; put long outputs in a `results/` file and link it);
   - anything odd, failed or suspicious, including results that look too good;
   - what you plan next.
+- **The log is rotated (owner, 2026-12-07).** `LOG.md` holds the current day only. Earlier days are in `log/<day>.md`, one file per day the entries were added, listed at the top of `LOG.md`. When you write the first entry of a new day, first run `python log/rotate.py` (it moves the finished days, rebuilds the index and checks that no line was lost), then append as usual. When looking up an older entry ("LOG.md 2026-12-01"), look in `log/`.
+- **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Prefer several seeds over one. Say how many runs a claim rests on.

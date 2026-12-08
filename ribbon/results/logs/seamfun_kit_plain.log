@@ -1,0 +1,144 @@
+plain loop A1 s1 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 half   rule 'not' 16 bits one          joins [15]               as designed 0.005  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A1 s1 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s1 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A1 s1 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s1 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A1 s1 half   rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 half   rule 'not' 32 bits one          joins [5]                as designed 0.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s1 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s1 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s1 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s1 mirror rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 16 bits one          joins [15]               as designed 0.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s1 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s1 mirror rule 'not' 32 bits one          joins [5]                as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A1 s1 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A1 s1 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s1 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A1 s1 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A1 s2 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s2 half   rule 'not' 16 bits one          joins [15]               as designed 0.45  (consistent 200, two answers 0)  as plain loop 0.36
+plain loop A1 s2 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.36  (consistent 200, two answers 0)  as plain loop 0.10
+plain loop A1 s2 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.135  (consistent 200, two answers 0)  as plain loop 0.07
+plain loop A1 s2 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.125  (consistent 200, two answers 0)  as plain loop 0.02
+plain loop A1 s2 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.32  (consistent 200, two answers 0)  as plain loop 0.09
+plain loop A1 s2 half   rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s2 half   rule 'not' 32 bits one          joins [5]                as designed 0.49  (consistent 200, two answers 0)  as plain loop 0.34
+plain loop A1 s2 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.21  (consistent 200, two answers 0)  as plain loop 0.10
+plain loop A1 s2 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.175  (consistent 200, two answers 0)  as plain loop 0.04
+plain loop A1 s2 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.08  (consistent 200, two answers 0)  as plain loop 0.02
+plain loop A1 s2 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.335  (consistent 200, two answers 0)  as plain loop 0.13
+plain loop A1 s2 mirror rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s2 mirror rule 'not' 16 bits one          joins [15]               as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s2 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A1 s2 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A1 s2 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.91
+plain loop A1 s2 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s2 mirror rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s2 mirror rule 'not' 32 bits one          joins [5]                as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.96
+plain loop A1 s2 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A1 s2 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A1 s2 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.91
+plain loop A1 s2 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.96
+plain loop A1 s3 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s3 half   rule 'not' 16 bits one          joins [15]               as designed 0.51  (consistent 200, two answers 0)  as plain loop 0.41
+plain loop A1 s3 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.315  (consistent 200, two answers 0)  as plain loop 0.15
+plain loop A1 s3 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.14  (consistent 200, two answers 0)  as plain loop 0.08
+plain loop A1 s3 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.085  (consistent 200, two answers 0)  as plain loop 0.02
+plain loop A1 s3 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.34  (consistent 200, two answers 0)  as plain loop 0.12
+plain loop A1 s3 half   rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s3 half   rule 'not' 32 bits one          joins [5]                as designed 0.48  (consistent 200, two answers 0)  as plain loop 0.43
+plain loop A1 s3 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.27  (consistent 200, two answers 0)  as plain loop 0.17
+plain loop A1 s3 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.12  (consistent 200, two answers 0)  as plain loop 0.05
+plain loop A1 s3 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.055  (consistent 200, two answers 0)  as plain loop 0.03
+plain loop A1 s3 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.245  (consistent 200, two answers 0)  as plain loop 0.19
+plain loop A1 s3 mirror rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s3 mirror rule 'not' 16 bits one          joins [15]               as designed 0.185  (consistent 200, two answers 0)  as plain loop 0.60
+plain loop A1 s3 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.145  (consistent 200, two answers 0)  as plain loop 0.40
+plain loop A1 s3 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.22
+plain loop A1 s3 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.15
+plain loop A1 s3 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.16  (consistent 200, two answers 0)  as plain loop 0.40
+plain loop A1 s3 mirror rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A1 s3 mirror rule 'not' 32 bits one          joins [5]                as designed 0.18  (consistent 200, two answers 0)  as plain loop 0.67
+plain loop A1 s3 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.035  (consistent 200, two answers 0)  as plain loop 0.35
+plain loop A1 s3 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.03  (consistent 200, two answers 0)  as plain loop 0.27
+plain loop A1 s3 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.17
+plain loop A1 s3 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.135  (consistent 200, two answers 0)  as plain loop 0.42
+plain loop A0 s1 half   rule 'not' 16 bits none         joins []                 as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 half   rule 'not' 16 bits one          joins [15]               as designed 0.005  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A0 s1 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 half   rule 'not' 32 bits none         joins []                 as designed 0.955  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 half   rule 'not' 32 bits one          joins [5]                as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.96
+plain loop A0 s1 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A0 s1 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A0 s1 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.96
+plain loop A0 s1 mirror rule 'not' 16 bits none         joins []                 as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 mirror rule 'not' 16 bits one          joins [15]               as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A0 s1 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s1 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A0 s1 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A0 s1 mirror rule 'not' 32 bits none         joins []                 as designed 0.955  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 mirror rule 'not' 32 bits one          joins [5]                as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A0 s1 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s1 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.005  (consistent 200, two answers 0)  as plain loop 0.95
+plain loop A0 s2 half   rule 'not' 16 bits none         joins []                 as designed 0.97  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A0 s2 half   rule 'not' 16 bits one          joins [15]               as designed 0.555  (consistent 200, two answers 0)  as plain loop 0.12
+plain loop A0 s2 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.325  (consistent 200, two answers 0)  as plain loop 0.04
+plain loop A0 s2 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.19  (consistent 200, two answers 0)  as plain loop 0.01
+plain loop A0 s2 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.1  (consistent 200, two answers 0)  as plain loop 0.00
+plain loop A0 s2 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.33  (consistent 200, two answers 0)  as plain loop 0.03
+plain loop A0 s2 half   rule 'not' 32 bits none         joins []                 as designed 0.98  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s2 half   rule 'not' 32 bits one          joins [5]                as designed 0.605  (consistent 200, two answers 0)  as plain loop 0.07
+plain loop A0 s2 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.29  (consistent 200, two answers 0)  as plain loop 0.01
+plain loop A0 s2 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.215  (consistent 200, two answers 0)  as plain loop 0.00
+plain loop A0 s2 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.08  (consistent 200, two answers 0)  as plain loop 0.00
+plain loop A0 s2 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.405  (consistent 200, two answers 0)  as plain loop 0.02
+plain loop A0 s2 mirror rule 'not' 16 bits none         joins []                 as designed 0.97  (consistent 200, two answers 0)  as plain loop 0.97
+plain loop A0 s2 mirror rule 'not' 16 bits one          joins [15]               as designed 0.265  (consistent 200, two answers 0)  as plain loop 0.38
+plain loop A0 s2 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.135  (consistent 200, two answers 0)  as plain loop 0.23
+plain loop A0 s2 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.03  (consistent 200, two answers 0)  as plain loop 0.04
+plain loop A0 s2 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.01  (consistent 200, two answers 0)  as plain loop 0.07
+plain loop A0 s2 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.18  (consistent 200, two answers 0)  as plain loop 0.22
+plain loop A0 s2 mirror rule 'not' 32 bits none         joins []                 as designed 0.98  (consistent 200, two answers 0)  as plain loop 0.98
+plain loop A0 s2 mirror rule 'not' 32 bits one          joins [5]                as designed 0.3  (consistent 200, two answers 0)  as plain loop 0.36
+plain loop A0 s2 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.045  (consistent 200, two answers 0)  as plain loop 0.11
+plain loop A0 s2 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.03  (consistent 200, two answers 0)  as plain loop 0.07
+plain loop A0 s2 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.005  (consistent 200, two answers 0)  as plain loop 0.01
+plain loop A0 s2 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.145  (consistent 200, two answers 0)  as plain loop 0.24
+plain loop A0 s3 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A0 s3 half   rule 'not' 16 bits one          joins [15]               as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.93
+plain loop A0 s3 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.79
+plain loop A0 s3 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.77
+plain loop A0 s3 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.60
+plain loop A0 s3 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.73
+plain loop A0 s3 half   rule 'not' 32 bits none         joins []                 as designed 0.99  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A0 s3 half   rule 'not' 32 bits one          joins [5]                as designed 0.025  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A0 s3 half   rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.87
+plain loop A0 s3 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.005  (consistent 200, two answers 0)  as plain loop 0.69
+plain loop A0 s3 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.70
+plain loop A0 s3 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.81
+plain loop A0 s3 mirror rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+plain loop A0 s3 mirror rule 'not' 16 bits one          joins [15]               as designed 0.01  (consistent 200, two answers 0)  as plain loop 0.94
+plain loop A0 s3 mirror rule 'not' 16 bits two          joins [9, 10]            as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.73
+plain loop A0 s3 mirror rule 'not' 16 bits three        joins [8, 11, 13]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.80
+plain loop A0 s3 mirror rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.57
+plain loop A0 s3 mirror rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.04  (consistent 200, two answers 0)  as plain loop 0.73
+plain loop A0 s3 mirror rule 'not' 32 bits none         joins []                 as designed 0.99  (consistent 200, two answers 0)  as plain loop 0.99
+plain loop A0 s3 mirror rule 'not' 32 bits one          joins [5]                as designed 0.015  (consistent 200, two answers 0)  as plain loop 0.89
+plain loop A0 s3 mirror rule 'not' 32 bits two          joins [3, 24]            as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.84
+plain loop A0 s3 mirror rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.68
+plain loop A0 s3 mirror rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 0.0  (consistent 200, two answers 0)  as plain loop 0.72
+plain loop A0 s3 mirror rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.01  (consistent 200, two answers 0)  as plain loop 0.75
