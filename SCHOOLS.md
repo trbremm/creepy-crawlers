@@ -164,7 +164,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
   that, not the controller.
 
-### 11. Older schools (before the shelf)
+### 11. KEEP: a spiral from a wall-follower, and what the density school costs a cell
+- **Skill** (`spider/keep_school.py`): cell [F(side, front-right feeler), P, P] keeps a spacing from a thread on its right; teacher =
+  the line through the two touch points (slant and distance), one tick late; DAgger on spiral laps. Running it on its own trail lays
+  the orb web's capture spiral: nobody tells it to spiral. **Bar in the board**: >= 9/10 good webs on fresh frames.
+- **Tried, averaged links at ½×–3× from step 1:** 1 of 3 seeds near (8/10), RMSE 0.10–0.19. Teacher-mixed DAgger (4 seeds) and a bigger
+  cell (2 seeds): no better. **Summed control** at density 1: RMSE 0.025–0.086, 10/10 in 2 of 2: the job is easy; the mixed-density school
+  costs the precision, and a spiral copies each lap's error into the next.
+- **Fix inside the rule:** curriculum (density 1 for 1,500 steps) then 1×–3× only: 2 of 3 seeds at RMSE 0.08; seed 3 10/10 at 1×, 9/10 at 2×.
+- **Lesson:** for a precision cell in a loop that compounds errors, use the curriculum and drop ½× from the mixture; judge it in the board,
+  not by RMSE alone (0.10 made 8/10 webs, 0.077 made 10/10). Log 2026-12-09 00:04, 00:44.
+
+### 12. Older schools (before the shelf)
 - 10 of 11 creature skills learned in 3/3 seeds, each in its own world (isolate, grade easy to hard, transplant frozen); 27/27 memory lobes;
   a steering brain schooled on a **dot** that only imitates a legged body drove real legs in 9/9 pairs (`docs/method/#school`).
 - The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
@@ -189,7 +200,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 |---|---|---|
 | Varied density from step 1 (medulla) | 0/7 | too hard at the start; curriculum fixes it |
 | Flat multiplier cell | 0/3 | tanh units cannot make a product; a twist can |
-| Averaged seek and leg cells | 0/9, 0/6 | cells lose precision under the rule; no recipe yet |
+| Averaged seek and leg cells | 0/9, 0/6 | cells lose precision under the rule; for KEEP a curriculum + 1×–3× worked in 2/3 (item 11) |
+| KEEP averaged from step 1, ½×–3× | 0/9 ready (best 8/10 webs) | summed control 10/10: the mixed school costs precision (item 11) |
 | Leg school | 1/6 ready | turning must run through links with no input gain; bar too easy |
 | Live learning in the bug | no arm reaches the bar | biases cannot buy turning; whole-part steps unstable |
 | Moiré eye for motion (space, time) | 0/3, 1/6 | the seed decides; no gain over a fixed lag |

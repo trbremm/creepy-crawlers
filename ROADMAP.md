@@ -38,6 +38,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); **12-09: the fruit fly flies on 5 copies of one trained part** (arrow adder, `fly/`; hover, steer to fruit, climb, turn; log 2026-12-09 00:03). Next: landing (looming), gust school for wiring gains |
 | [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); under the averaging rule (12-08 17:27, train 1x-3x): stack 0.89-0.95 at 2x vs hand-input ring 0.93-0.97, 5-7 points behind at 1x, both chance at ½x; step 3 (chiasm, 12-08 18:56): a crossing does not cure handedness (3/3 fail; tied 1-2/3 partial), mirror pair under the rule 3/3; step 4 or 5 next |
+| [`spider/PLAN.md`](spider/PLAN.md) | A spider that spins an orb web: radii by the shelf eye, spiral by a KEEP school, then GAP and prey on the web. | **started** 12-08: hand probe 10/10, KEEP ready (1 of 3 seeds), toy `docs/spider/` |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
@@ -111,6 +112,11 @@ neurons placed in space that hear each other by distance, with structure that ca
 - A first board candidate: touch part → port → bend part.
 - **Touch skin** (`walk/tentskin.py`, LOG 12-08 13:56, 14:44): touch cells at their own spacing (2.5 cm), separate from the muscle segments, read by each segment at its centre through the field port. One skin serves 8–24 segments; on 24 it matches the designed field (old senders lose 20–40 points). Fails at untrained spacings (false touches). **Fixed by the drum skin** (`walk/tentskin_drum.py`, LOG 12-08 15:13): spread by the chain's own heat kernel (eigen decomposition, links in metres), trained cell local only; keeps its score from 1.25 to 8 cm (3/3). Twist join to carry where along the segment the touch is: **failed** (LOG 12-08 16:29): the cells use the angle but hold less, and the ES fine-tune barely took. Plain arrow + drum skin stays.
 - Learned averaged spreading in place of the hand kernel (`walk/tentskin_avg.py`, LOG 12-08 16:48–17:41): matches it within its trained density band in 2 of 3 seeds (summed links fail); runs away outside the band. Hand kernel kept.
+
+### 4b. The web spinner (`spider/`, plan `spider/PLAN.md`): **active, started 12-08**
+- An orb web from small parts: shelf eye + steer walk the radii (unchanged), a new **KEEP** cell lays the capture spiral by feel, threads pulled taut.
+- Hand-rule probe 10/10 webs; KEEP on the shelf from 1 of 3 seeds (curriculum, 1×–3×): 10/10 at 1×, 9/10 at 2× (LOG 12-09 00:44). Summed control 10/10 in 2/2: the density school costs cells precision.
+- Toy `docs/spider/`. Next: GAP school (a ring part that lights the widest gap, replacing the last radius hand rule), prey on the web (the web as a drum skin), legs on threads.
 
 ### 5. Cognition schools (`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`): **done 12-05; results in each folder**
 - Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.
