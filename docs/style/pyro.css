@@ -1,0 +1,17 @@
+/* pyro.css: page colours of the owner's drawing style (docs/style/STYLE.md). Load before a page's own <style>.
+   Light: pale wood and burnt sepia. Dark: a charred board with pale ink. Canvases are drawn with pyro.js. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);
+  --dim:light-dark(#7b5a3e,#bfa17e);--mute:light-dark(#6b4c33,#d3bb98);--line:light-dark(#d6bf99,#4a3626);
+  --acc:light-dark(#8a3b1e,#e0955f);--ember:light-dark(#b4461a,#ff8a4c);--ash:light-dark(#3f6a8a,#86b6e3);--ok:light-dark(#5d7a2a,#a9cf6a);
+  --wood:#ead6ab;--burn:#3a2210}
+/* a figure box that looks like the board (for boxes a canvas does not fully cover) */
+.pyro-board{background:radial-gradient(ellipse at 50% 45%,#efdcb2 35%,#d6b984 100%);color:#3a2210}
+.pyro-board::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(176deg,rgba(140,98,50,.05) 0 1px,transparent 1px 9px)}
+/* SVG schematics: burnt sepia strokes with the burner's wobble */
+svg.pyro{filter:url(#pyro-wobble)}
+svg.pyro [stroke]:not([stroke="none"]){stroke-linecap:round;stroke-linejoin:round}
+/* an SVG or box drawn on the board in burnt ink in light and dark mode (sets the colour variables inside it) */
+.pyro-plate{--ink:#3a2210;--mute:#6b4c33;--acc:#8a3b1e;--part:#8a5a12;--ok:#4d6b1f;--bg:#f1e0bb;--panel:#f4e4c4;--line:#c9ab7c;background:radial-gradient(ellipse at 50% 45%,#efdcb2 35%,#dcc193 100%);color:#3a2210}
+.pyro-plate svg,svg.pyro-plate{filter:url(#pyro-wobble)}
