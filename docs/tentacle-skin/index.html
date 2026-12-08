@@ -104,6 +104,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </table></div>
   <p class="note">Held, port at once, for bend cells 1 / 2 / 3, each the mean of 3 drum skins, 300 touches. Every skin stays within 4 points of its own 2.5 cm score at every spacing. With the port 0.4 s late the 24-segment arm holds 95 / 92 / 90%.</p>
   <p>The cost is more hand-written geometry: the spread is a fixed kernel, like the port slice. The learned skin had learned the same spread, but only for the spacings it saw.</p>
+  <h2>Tried and failed: turning the arrow by where along the segment</h2>
+  <p>To let each segment feel <i>where along it</i> the prey is, its arrow was turned by up to 60° by how far the touch sits above or below its centre. This is the twist join of the multiplier work: multiply by a turn. The drum skin makes that turned arrow well, at any spacing. But new bend cells that read it, copied and fine-tuned the same way, hold less than the current ones: 74–81% against 90–93% on 16 segments, and 2–61% against 63–81% on 24. The cells do use the angle (take it away and two of three collapse). The loss came in the fine-tune, which gained 0–3 points here, against 12–18 points for the current cells. 3 seeds, 300 touches per setting. The plain arrow stays.</p>
   <h2>How it is built</h2>
   <ul>
     <li><b>Skin cells</b> every 2.5 cm (64 over the 1.6 m arm: 4 per segment of the 16-segment arm, 6 per segment of the 24-segment arm). Each reads 4 pressure points per side over its own patch of the elastic skin, through the same double press as the touch school.</li>
@@ -111,7 +113,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Its port:</b> each cell drives a ring of 16 points. The ring's arrow, read from where the activity sits, with nothing trained in between, is taught to point to the touched side with a length that falls off over 10 cm from the touch.</li>
     <li><b>Skin to muscles (hand-written, by place):</b> each segment reads the skin's arrow at its centre, interpolated between the two nearest skin cells. The skin knows nothing of the segments, and the segments know nothing of the skin cells.</li>
   </ul>
-  <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Drum skin: <code>walk/tentskin_drum.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 to 15:13</a>.</p>
+  <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Drum skin: <code>walk/tentskin_drum.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 to 16:29</a>.</p>
 </div></section>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let D=null,S='0.025',N=24;
