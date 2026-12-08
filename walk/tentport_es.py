@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tentport as T, tentcomb as C, tentfeel as F, torch
 E = os.environ.get
 OUT = T.OUT
+ETAG = E('ETAG', '')   # '_2' (2026-12-08 retry): sigma 0.005, 12 touches per size, best kept on a fixed check set (CHECK=1)
 
 
 def vec(net): return torch.cat([q.detach().flatten() for q in net.parameters()]).numpy().astype(np.float64)
@@ -36,22 +37,31 @@ def es():
     gens, pop, sig, lr, K = int(E('GENS', '40')), int(E('POP', '12')), float(E('SIG', '0.02')), float(E('ESLR', '0.01')), int(E('K', '6'))
     sizes = [int(x) for x in E('SIZES', '12,16').split(',')]; rng = np.random.default_rng(seed + 777); m = np.zeros(npar); v2 = np.zeros(npar); hist = []; t0 = time.time()
     print(json.dumps(dict(seed=seed, npar=npar, gens=gens, pop=pop, sig=sig, K=K, sizes=sizes)), flush=True)
+    CHECK = int(E('CHECK', '0')); CHK_EVERY = int(E('CHK_EVERY', '5'))
+    chk = [(n, p) for n in sizes for p in C.touches(n, int(E('NCHECK', '30')), 130_000 + n)]   # fixed check set, never used for the gradient
+    def check(pool, v): return float(np.mean(pool.map(_score, [(v, n, p, 50_000 + j) for j, (n, p) in enumerate(chk)])))
     with Pool(int(E('PROCS', '1'))) as pool:
+        if CHECK: c0 = check(pool, th); best = (c0, th.copy(), -1); print(json.dumps(dict(check0=c0)), flush=True)
         for g in range(gens):
             jobs0 = [(n, p) for n in sizes for p in C.touches(n, K, 120_000 + 1000 * seed + 10 * g + n)]
             eps = rng.standard_normal((pop, npar)); cands = [th + sig * e for e in eps] + [th - sig * e for e in eps] + [th]
             sc = np.array(pool.map(_score, [(c, n, p, 9_000 + g * 100 + j) for c in cands for j, (n, p) in enumerate(jobs0)])).reshape(len(cands), -1).mean(1)
             rk = np.argsort(np.argsort(sc[:-1])) / (2 * pop - 1) - 0.5; gr = (rk[:pop] - rk[pop:]) @ eps / (pop * sig)
             m = 0.9 * m + 0.1 * gr; v2 = 0.999 * v2 + 0.001 * gr ** 2; th = th + lr * (m / (1 - 0.9 ** (g + 1))) / (np.sqrt(v2 / (1 - 0.999 ** (g + 1))) + 1e-8)
-            hist.append(dict(gen=g, centre=float(sc[-1]), mean=float(sc[:-1].mean()), max=float(sc[:-1].max()))); print(json.dumps(hist[-1]), f'{time.time() - t0:.0f}s', flush=True)
-            setv(net, th); torch.save(net.state_dict(), f'{HERE}/runs/tport_bend_{seed}_es.pt')
-    json.dump(dict(seed=seed, hist=hist, seconds=round(time.time() - t0)), open(f'{OUT}/tport_es_{seed}.json', 'w'), indent=1)
+            hist.append(dict(gen=g, centre=float(sc[-1]), mean=float(sc[:-1].mean()), max=float(sc[:-1].max())))
+            if CHECK and ((g + 1) % CHK_EVERY == 0 or g == gens - 1):
+                c = check(pool, th); hist[-1]['check'] = c
+                if c > best[0]: best = (c, th.copy(), g)
+            print(json.dumps(hist[-1]), f'{time.time() - t0:.0f}s', flush=True)
+            setv(net, th); torch.save(net.state_dict(), f'{HERE}/runs/tport_bend_{seed}_es{ETAG}.pt')
+        if CHECK: setv(net, best[1]); torch.save(net.state_dict(), f'{HERE}/runs/tport_bend_{seed}_es{ETAG}_best.pt')
+    json.dump(dict(seed=seed, sig=sig, K=K, pop=pop, gens=gens, hist=hist, best_check=best[0] if CHECK else None, best_gen=best[2] if CHECK else None, check0=c0 if CHECK else None, seconds=round(time.time() - t0)), open(f'{OUT}/tport_es_{seed}{ETAG}.json', 'w'), indent=1)
 
 
 def _board(args):
     n, b = args; C.set_n(n); torch.set_num_threads(1); ps = C.touches(n, int(E('NTEST', '300')), 77_700 + n); out = {}; late = int(0.4 / F.DTT)
     for tag in ('trk', 'es'):
-        net = T.Net(); net.load_state_dict(torch.load(f'{HERE}/runs/tport_bend_{b}_{tag}.pt'))
+        net = T.Net(); net.load_state_dict(torch.load(f'{HERE}/runs/tport_bend_{b}_{tag}{E("BTAG", "") if tag == "es" else ""}.pt'))
         if tag == 'es': out['es_port_true'] = T._held(ps, lambda i: T.PortCell(net, T.Schedule(n, T.spot(n, ps[i]))))
         for g in (1, 2, 3):
             Q = T.sender_port(n, g, ps)
@@ -65,7 +75,7 @@ def boards():
     from multiprocessing import Pool
     with Pool(int(E('PROCS', '4'))) as pool: res = dict(pool.map(_board, [(n, b) for n in (16, 24) for b in (1, 2, 3)]))
     for k, v in res.items(): print(k, json.dumps({a: round(x['held'], 3) for a, x in v.items()}), flush=True)
-    json.dump(res, open(f'{OUT}/tport_boards_es.json', 'w'), indent=1)
+    json.dump(res, open(f'{OUT}/tport_boards_es{E("BTAG", "")}.json', 'w'), indent=1)
 
 
 if __name__ == '__main__' and len(sys.argv) > 1:
