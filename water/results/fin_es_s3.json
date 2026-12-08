@@ -1,0 +1,114 @@
+{
+ "hist": [
+  {
+   "gen": 1,
+   "pop_mean": 4.12,
+   "center_1x": 4.39
+  },
+  {
+   "gen": 10,
+   "pop_mean": 4.327,
+   "center_1x": 4.546
+  },
+  {
+   "gen": 20,
+   "pop_mean": 4.54,
+   "center_1x": 4.451
+  },
+  {
+   "gen": 30,
+   "pop_mean": 4.289,
+   "center_1x": 4.303
+  },
+  {
+   "gen": 40,
+   "pop_mean": 4.491,
+   "center_1x": 4.349
+  },
+  {
+   "gen": 50,
+   "pop_mean": 4.563,
+   "center_1x": 4.406
+  },
+  {
+   "gen": 60,
+   "pop_mean": 3.92,
+   "center_1x": 4.459
+  },
+  {
+   "gen": 70,
+   "pop_mean": 4.537,
+   "center_1x": 4.412
+  },
+  {
+   "gen": 80,
+   "pop_mean": 4.593,
+   "center_1x": 4.334
+  },
+  {
+   "gen": 90,
+   "pop_mean": 4.631,
+   "center_1x": 4.378
+  },
+  {
+   "gen": 100,
+   "pop_mean": 4.548,
+   "center_1x": 4.416
+  }
+ ],
+ "kind": "cell",
+ "job": "fin",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(wave y, steer s) at the joint"
+  ],
+  "outputs": [
+   "bend / 0.533 rad"
+  ]
+ },
+ "school": {
+  "script": "water/finschool.py",
+  "env": {
+   "STAGE": "es",
+   "SEED": 3
+  },
+  "gens": 100,
+  "pop": 12,
+  "sigma": 0.005,
+  "start": "fin_sup_s3",
+  "reward": "m/s along a turning target heading, fish of shelf clock/wave/cord + fins, density drawn per generation"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per generation",
+ "scores": {
+  "es": {
+   "m0.5": 3.707,
+   "m1.0": 4.53,
+   "m2.0": 4.261,
+   "m3.0": 4.218
+  },
+  "sup": {
+   "m0.5": 3.228,
+   "m1.0": 4.342,
+   "m2.0": 3.797,
+   "m3.0": 3.73
+  },
+  "hand": {
+   "m0.5": 3.291,
+   "m1.0": 4.128,
+   "m2.0": 3.881,
+   "m3.0": 3.762
+  }
+ },
+ "ready": true,
+ "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
+ "minutes": 31.6
+}

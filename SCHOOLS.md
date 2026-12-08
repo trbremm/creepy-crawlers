@@ -181,6 +181,19 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
   new read-out. A general sub-skill is worth more on the shelf than a special one.
 
+### 11. Fin cell and the water creatures: one small school, three animals
+- **Shelf first:** the fish needed a clock, a travelling wave, an eye, a steer and a cord: all on the shelf. The only missing skill was the
+  muscle at each joint, (wave, steer) → bend. The octopus (8 arms) and the crab (claws) needed no new skill at all: a **mirror join** makes the
+  left arms beat as mirror images, and a **twist join** on the bearing arrow aims the claws.
+- **Two stages:** supervised on the hand glue (bend = 0.4 y − 0.12 s, one tick late; 2,000 steps, averaged links, ½×–3×): ready 3/3 at 1×–3×
+  (RMSE 0.013–0.043). Then **careful ES in the water** (σ 0.005, lr 0.002, 12 pairs, keep best on a fixed check set; density drawn per
+  generation) on a heading course. On fresh courses 3/3 seeds swim 9–19% faster than the hand glue at 1×–3× (LOG 12-09 water final).
+- **The first ES launch used σ 0.02 / lr 0.01** (stopped at generation 20 after reading this file): no trend in 20 generations. Not a clean
+  comparison, but it agrees with the bend cell's lesson.
+- **Composition choice, not a part:** octopus arms of 6 pieces with one tick of lag per piece push too little (0.4–0.5 m/s); reading every
+  second slice of the wave chain (two ticks per piece) gives 1.0–1.6 m/s.
+- **Lesson:** a muscle cell that is trained on the outcome, with everything upstream frozen, lifts every creature that reuses it (fish and octopus).
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
