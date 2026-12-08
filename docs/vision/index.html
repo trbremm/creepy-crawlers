@@ -118,7 +118,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </table>
 <div class="honest">The cone puts 3–4 times more at its tip than a cylinder, because its walls fold the pulse back toward the axis. But much of the energy bounces off the taper: the gain over its own base is only 1.1–1.3, where an ideal horn would give 3–7. It gathers best from the middle of its base. <b>An exponential taper</b> (the same fraction narrower at every step) puts 1.2–1.6 times more at the tip than the straight cone, up to 6 times a cylinder's, but its gain over its own base stays 1.1–1.5. The pulse is as long as the whole cone, so no taper here is gentle compared with the wave.</div>
 
-<h2>6 · A stack of layers, like an insect's optic lobe</h2>
+<h2 id="stack">6 · A stack of layers, like an insect's optic lobe</h2>
 <p>Real eyes keep the whole map and pass it through stacked layers, each doing one simple job in every column: the <b>lamina</b> reports change, the <b>medulla</b> compares neighbours after a delay (motion), the <b>lobula</b> sums. We now build the eye the same way.</p>
 <table>
 <tr><th>layer</th><th>seeds learned</th><th>result</th></tr>
@@ -127,6 +127,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <tr><td>the same medulla on an <b>untrained</b> lamina</td><td>0 of 3</td><td>chance</td></tr>
 </table>
 <div class="honest">The stack learns motion with no hand-made input, and only because the lamina was schooled first. It is still weaker than the single ring given a hand-made change signal (88% against 96%). Seed 1 failed in the lamina as it did in every two-layer motion eye before: a bad starting part.</div>
+<h3>Under the averaging rule</h3>
+<p>Every new part now averages over its neighbours and is schooled at several point densities. We retrained the lamina, the medulla (with the column relay) and, for a fair comparison, the single ring with the hand-made change signal, all at 1&times; to 3&times; density. Direction of motion right, 12-unit eye, mixed textures:</p>
+<table>
+<tr><th>eye</th><th>seeds learned</th><th>&frac12;&times; (untrained)</th><th>1&times;</th><th>2&times;</th><th>3&times;</th></tr>
+<tr><td>single ring, hand-made change signal</td><td>3 of 3</td><td>55–67%</td><td>88–93%</td><td>93–97%</td><td>89–96%</td></tr>
+<tr><td><b>stack</b>: lamina &rarr; medulla, relay</td><td>4 of 4</td><td>51–60%</td><td>75–88%</td><td>89–95%</td><td>92–93%</td></tr>
+</table>
+<div class="honest">With two or three times the points per column, the learned stack matches the hand-made input (gap 0–2 points). At the trained 1&times; it is about 5–7 points behind; averaging cost the hand-input ring too (96% &rarr; 91%), so most of the old gap was the rule, not the stack. At half density both eyes are at chance: motion compares neighbouring columns, and 8 random points per column are too few. That is a known limit, not trained for.</div>
 
 <h2>Next skills (planned)</h2>
 <ul>
