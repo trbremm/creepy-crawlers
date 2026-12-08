@@ -1,0 +1,10 @@
+steer s3 step 1 loss 0.8048 0s
+steer s3 step 250 loss 0.1763 34s
+steer s3 step 500 loss 0.1847 67s
+steer s3 step 750 loss 0.1333 103s
+steer s3 step 1000 loss 0.1562 133s
+steer s3 step 1250 loss 0.1361 163s
+steer s3 step 1500 loss 0.1082 192s
+steer s3 step 1750 loss 0.1081 221s
+steer s3 step 2000 loss 0.0931 251s
+steer s3 test (400 ticks, 4x trained): RMSE 0.369, turn direction agrees 0.961 (|teacher| > 0.2); output in the dark 0.216 (teacher 0.3)
