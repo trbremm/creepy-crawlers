@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creepy crawlers: building brains from small learned parts</title>
-<meta name="description" content="A method for building brains from small learned parts: neurons laid out in space, one shared local rule, skills trained alone in schools, and parts joined at standard ports.">
+<title>Creepy crawlers: brains from small learned parts</title>
+<meta name="description" content="Brains built from small learned parts: neurons laid out in space, one shared local rule, skills trained alone, parts joined at standard ports. Live demos, the method and the journal.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3efe6,#16130f);--panel:light-dark(#fbf8f1,#211c16);--ink:light-dark(#2b1d12,#efe4d2);--mute:light-dark(#6b5a49,#b3a28c);--line:light-dark(#ddd2bf,#3a3128);--acc:light-dark(#7a3b1e,#d9925f);--code:light-dark(#efe8da,#2a231b)}
 *{box-sizing:border-box}
@@ -70,246 +70,137 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .s-couple line{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:3 3}
 .s-foot circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+h2.grp{font-size:20px;margin:34px 0 10px;color:var(--mute);font-family:system-ui,sans-serif;font-weight:600;letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+a.card svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:8px;margin-bottom:6px}
+a.card b{font:600 17px/1.25 Georgia,"Iowan Old Style",serif;color:var(--acc)}
+a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
+.card .ln{fill:none;stroke:var(--mute);stroke-width:1.5}.card .ln.thin{stroke-width:1;opacity:.7}
+.card .dt circle{fill:var(--acc)}.card .dt circle.b{fill:#3b6ea5}
+.card .seam{stroke:#c0391b;stroke-width:4;fill:none;stroke-linecap:round}
+.card .tx{font:600 12px system-ui,sans-serif;fill:var(--ink)}.card .tx.sm{font-size:11px;fill:var(--mute)}.card .tx.acc{fill:var(--acc)}.card .tx.mu{fill:var(--mute)}.card .tx.inv{fill:var(--panel)}
+.card .cell rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}.card .cell rect.on{fill:var(--ink)}
+.card .head{fill:#c0391b}
+.card .body{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.card .leg{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.card .food{fill:#c0391b}
+.card .part,.card .part rect{fill:var(--panel);stroke:var(--acc);stroke-width:2}
+.card .hand{fill:var(--panel);stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3}
+.card .port{fill:var(--acc);fill-opacity:.25;stroke:var(--acc);stroke-width:1.5}
+.card .wire,.card .wire line{stroke:var(--mute);stroke-width:1.6;fill:none}
+.card .tile rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.card .tile rect.hl{stroke:var(--acc);stroke-width:2}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <p class="num">Volumetric networks · an exploration, not a paper</p>
 <h1>Creepy crawlers</h1>
-<p class="lede">A way of building brains from small learned parts. Neurons are laid out in space and wired only to their neighbours, one small rule is shared by all of them, each skill is trained alone, and the trained parts are joined at standard ports into a creature that walks, senses, chooses and remembers.</p>
-<p>This page explains the method. The story of how it was found, chapter by chapter, is in <a href="notes/">the field notes</a>.</p>
+<p class="lede">Brains built from small learned parts: neurons laid out in space, one shared local rule, each skill trained alone, parts joined at standard ports. Pick a page.</p>
 
-<div class="demo">
-  <a class="btn" href="critters/">Open the live critters →</a>
-  <span class="small">A creature built from the trained parts, running in your browser. Tap the ground to drop a moth, or tap a foot to pull off a leg.</span>
+<h2 class="grp">Watch it run</h2>
+<div class="cards">
+<a class="card" href="volume/seams.html"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <ellipse cx="120" cy="60" rx="80" ry="38" class="ln"/><ellipse cx="120" cy="60" rx="46" ry="18" class="ln"/>
+  <g class="dt"><circle cx="48" cy="52" r="4"/><circle cx="70" cy="30" r="4"/><circle cx="104" cy="24" r="4"/><circle cx="140" cy="24" r="4"/><circle cx="172" cy="31" r="4"/><circle cx="194" cy="54" r="4"/><circle cx="180" cy="84" r="4"/><circle cx="60" cy="86" r="4"/><circle cx="96" cy="96" r="4"/></g>
+  <line x1="138" y1="78" x2="140" y2="100" class="seam"/><text x="150" y="112" class="tx acc">seam</text>
+  <path d="M140,96 l-6,-4 M140,96 l6,-4" class="seam"/></svg>
+  <b>How seams work</b><span>Change what a trained volume computes by twisting one join. Nine animated steps, then place seams yourself.</span></a>
+
+<a class="card" href="tm/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="dt sm"><circle cx="40" cy="30" r="3"/><circle cx="50" cy="38" r="3"/><circle cx="72" cy="28" r="3"/><circle cx="82" cy="40" r="3"/><circle cx="104" cy="32" r="3"/><circle cx="114" cy="26" r="3"/><circle cx="136" cy="36" r="3"/><circle cx="146" cy="28" r="3"/><circle cx="168" cy="30" r="3"/><circle cx="178" cy="40" r="3"/><circle cx="200" cy="34" r="3"/></g>
+  <g class="cell"><rect x="28" y="70" width="30" height="30"/><rect x="60" y="70" width="30" height="30"/><rect x="92" y="70" width="30" height="30" class="on"/><rect x="124" y="70" width="30" height="30"/><rect x="156" y="70" width="30" height="30" class="on"/><rect x="188" y="70" width="30" height="30"/></g>
+  <g class="tx"><text x="43" y="90">0</text><text x="75" y="90">1</text><text x="139" y="90">0</text><text x="203" y="90">0</text></g>
+  <text x="107" y="90" class="tx inv">1</text><text x="171" y="90" class="tx inv">1</text>
+  <path d="M107,52 l-7,-10 h14 z" class="head"/></svg>
+  <b>An imprecise Turing machine</b><span>A binary counter run by trained volumes along the tape, live in your browser, checked step by step against the exact machine.</span></a>
+
+<a class="card" href="critters/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <path d="M60,60 C90,52 120,68 150,60 C170,55 185,58 196,60" class="body"/>
+  <g class="leg"><path d="M80,58 l-8,-22 M80,62 l-8,22 M104,62 l0,-24 M104,62 l2,24 M128,60 l6,-22 M128,62 l6,22 M152,58 l10,-20 M152,62 l10,20"/></g>
+  <path d="M196,60 l14,-12 M196,60 l14,12" class="leg"/>
+  <circle cx="44" cy="96" r="4" class="food"/><circle cx="214" cy="22" r="4" class="food"/></svg>
+  <b>Live critters</b><span>A creature built from trained parts, in your browser. Drop a moth, or pull off a leg.</span></a>
+
+<a class="card" href="tentacle/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <line x1="40" y1="10" x2="200" y2="10" class="ln"/>
+  <path d="M120,10 C122,40 108,60 118,80 C126,96 146,100 156,94" class="body"/>
+  <g class="dt"><circle cx="120" cy="22" r="4"/><circle cx="117" cy="44" r="4"/><circle cx="113" cy="64" r="4"/><circle cx="121" cy="84" r="4"/><circle cx="140" cy="97" r="4"/></g>
+  <circle cx="172" cy="90" r="6" class="food"/></svg>
+  <b>Ink tentacle</b><span>One small rule in every segment, MuJoCo physics live in the page, catching what drifts past.</span></a>
 </div>
-<div class="demo">
-  <a class="btn" href="tentacle/">Open the ink tentacle →</a>
-  <span class="small">A tentacle hanging from a cave roof, one small rule in every segment, simulated live in your browser (MuJoCo physics, about 6 MB to load). It catches what drifts past and can learn while you watch; try water, a second arm, or the mirror dial.</span>
+
+<h2 class="grp">Parts and what they make</h2>
+<div class="cards">
+<a class="card" href="bestiary/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <rect x="24" y="38" width="62" height="44" rx="6" class="part"/><rect x="154" y="38" width="62" height="44" rx="6" class="part"/>
+  <rect x="104" y="50" width="32" height="20" rx="4" class="port"/>
+  <line x1="86" y1="60" x2="104" y2="60" class="wire"/><line x1="136" y1="60" x2="154" y2="60" class="wire"/>
+  <text x="55" y="64" class="tx" text-anchor="middle">part</text><text x="185" y="64" class="tx" text-anchor="middle">part</text><text x="120" y="96" class="tx acc" text-anchor="middle">port</text></svg>
+  <b>Bestiary</b><span>Every working composition of parts trained apart, as a schematic of parts and ports, with its key number and limits.</span></a>
+
+<a class="card" href="catalog/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="tile"><rect x="28" y="18" width="36" height="36" rx="4"/><rect x="68" y="18" width="36" height="36" rx="4"/><rect x="108" y="18" width="36" height="36" rx="4" class="hl"/><rect x="176" y="18" width="36" height="36" rx="4"/>
+  <rect x="28" y="62" width="36" height="36" rx="4"/><rect x="68" y="62" width="36" height="36" rx="4" class="hl"/><rect x="108" y="62" width="36" height="36" rx="4"/><rect x="148" y="62" width="36" height="36" rx="4"/><rect x="188" y="62" width="24" height="36" rx="4"/></g>
+  <g class="tx" text-anchor="middle"><text x="46" y="41">Se</text><text x="86" y="41">Av</text><text x="126" y="41">Lp</text><text x="194" y="41">Hb</text><text x="46" y="85">Fl</text><text x="86" y="85">Sm</text><text x="126" y="85">Ad</text><text x="166" y="85">Tw</text></g></svg>
+  <b>Periodic table of volumes</b><span>Every trained unit as a tile, and what happens when units are copied, transplanted, overlaid or paired.</span></a>
+
+<a class="card" href="lab/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="tile"><rect x="20" y="14" width="40" height="22" rx="4"/><rect x="20" y="49" width="40" height="22" rx="4"/><rect x="20" y="84" width="40" height="22" rx="4"/></g>
+  <g class="wire"><line x1="60" y1="25" x2="120" y2="60"/><line x1="60" y1="60" x2="120" y2="60"/><line x1="60" y1="95" x2="120" y2="60"/><line x1="120" y1="60" x2="160" y2="60"/></g>
+  <circle cx="120" cy="60" r="9" class="port"/>
+  <path d="M168,60 C184,50 200,70 214,60" class="body"/><path d="M182,56 l-4,-10 M196,62 l4,10 M182,58 l-4,10 M196,60 l4,-10" class="leg"/></svg>
+  <b>Make your own brain</b><span>Wire real trained units through a vertex and watch a bug live with the brain you built.</span></a>
 </div>
-<div class="demo">
-  <a class="btn" href="catalog/">Open the periodic table of volumes →</a>
-  <a class="btn" href="lab/">Make your own brain →</a>
-  <span class="small">Every trained unit as a tile, and what happens when units are copied, transplanted, overlaid, mirrored or paired, drawn as small Feynman-style diagrams with their evidence. Then wire real trained units into a brain of your own and watch a bug live with it.</span>
+
+<h2 class="grp">Inside a volume</h2>
+<div class="cards">
+<a class="card" href="volume/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="ln thin"><path d="M40,70 L120,30 L200,70 L120,110 Z"/><path d="M60,80 L140,40 M80,90 L160,50 M100,100 L180,60 M60,60 L140,100 M80,50 L160,90 M100,40 L180,80"/></g>
+  <g class="dt"><circle cx="60" cy="60" r="4"/><circle cx="80" cy="50" r="4" class="b"/><circle cx="100" cy="40" r="4"/><circle cx="80" cy="70" r="4" class="b"/><circle cx="100" cy="60" r="4"/><circle cx="120" cy="50" r="4" class="b"/><circle cx="140" cy="60" r="4"/><circle cx="120" cy="70" r="4"/><circle cx="100" cy="80" r="4" class="b"/><circle cx="140" cy="80" r="4" class="b"/><circle cx="160" cy="70" r="4"/><circle cx="120" cy="90" r="4"/></g></svg>
+  <b>Volume viewer</b><span>Neurons at their places in space with their links, stepping through one recorded memory episode.</span></a>
+
+<a class="card" href="volume/passes.html"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="dt"><circle cx="50" cy="40" r="4"/><circle cx="70" cy="86" r="4" class="b"/><circle cx="92" cy="34" r="4"/><circle cx="60" cy="64" r="4" class="b"/></g>
+  <g class="wire arrow"><line x1="104" y1="60" x2="134" y2="60"/></g><path d="M134,60 l-7,-5 v10 z" class="head"/>
+  <g class="dt"><circle cx="160" cy="38" r="4"/><circle cx="172" cy="44" r="4"/><circle cx="164" cy="50" r="4"/><circle cx="188" cy="80" r="4" class="b"/><circle cx="198" cy="88" r="4" class="b"/><circle cx="186" cy="92" r="4" class="b"/></g>
+  <ellipse cx="166" cy="44" rx="18" ry="14" class="ln thin"/><ellipse cx="190" cy="86" rx="18" ry="14" class="ln thin"/></svg>
+  <b>Clustering passes</b><span>During training, neurons are grouped by place and role and moved towards their group, pass by pass.</span></a>
+
+<a class="card" href="volume/ribbon.html"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="ln thin"><ellipse cx="70" cy="60" rx="14" ry="36"/><ellipse cx="120" cy="60" rx="14" ry="36"/><ellipse cx="170" cy="60" rx="14" ry="36"/><line x1="70" y1="24" x2="170" y2="24"/><line x1="70" y1="96" x2="170" y2="96"/></g>
+  <g class="dt"><circle cx="66" cy="44" r="3.5"/><circle cx="74" cy="70" r="3.5" class="b"/><circle cx="116" cy="44" r="3.5"/><circle cx="124" cy="70" r="3.5" class="b"/><circle cx="166" cy="44" r="3.5"/><circle cx="174" cy="70" r="3.5" class="b"/></g>
+  <path d="M184,60 C214,60 214,110 120,110 C30,110 26,60 56,60" class="wire arrow2"/></svg>
+  <b>Looping volumes</b><span>Where the trained neurons sit in volumes with no ends, slice by slice.</span></a>
 </div>
 
-<nav class="pages" id="pages" aria-label="All pages on this site">
-<strong>Every page on this site</strong>
-<dl>
-  <dt><a href="notes/">How it developed</a></dt><dd>The field notes: every chapter of the exploration in order, with its numbers, seeds and failures.</dd>
-  <dt><a href="critters/">Live critters</a></dt><dd>A creature built from the trained parts, running in your browser; drop moths and pull off legs.</dd>
-  <dt><a href="tentacle/">Ink tentacle</a></dt><dd>A tentacle with one small rule per segment, simulated live with MuJoCo physics, catching what drifts past.</dd>
-  <dt><a href="catalog/">Periodic table of volumes</a></dt><dd>Every trained unit as a tile, and the operations between units drawn as small diagrams with their evidence.</dd>
-  <dt><a href="bestiary/">Bestiary</a></dt><dd>Every working composition of trained parts so far, each drawn as a schematic of its parts and ports, with its key number, seeds and limits.</dd>
-  <dt><a href="lab/">Make your own brain</a></dt><dd>Wire real trained units together and watch a bug live with the brain you built.</dd>
-  <dt><a href="volume/">Volume viewer</a></dt><dd>Neurons at their places in space with their links, stepping through one recorded memory episode.</dd>
-  <dt><a href="volume/passes.html">Clustering passes</a></dt><dd>Neurons above a Game of Life board being regrouped and moved during training, pass by pass.</dd>
-  <dt><a href="volume/ribbon.html">Looping volumes</a></dt><dd>Where the trained neurons sit in the volumes with no ends from <a href="notes/#ribbon">chapter 11 of the notes</a>.</dd>
-  <dt><a href="tm/">An imprecise Turing machine</a></dt><dd>A binary counter run by a trained volume in your browser, checked step by step against the exact machine; turn up the noise and watch where it slips.</dd>
-  <dt><a href="volume/seams.html">How seams work</a></dt><dd>Nine animated steps on a looping volume; add or remove seams and run the real trained weights in your browser.</dd>
-</dl>
-</nav>
+<h2 class="grp">Read</h2>
+<div class="cards">
+<a class="card" href="method/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <g class="part"><rect x="12" y="44" width="36" height="32" rx="5"/><rect x="58" y="44" width="36" height="32" rx="5"/><rect x="104" y="44" width="36" height="32" rx="5"/><rect x="150" y="44" width="36" height="32" rx="5"/></g>
+  <rect x="196" y="44" width="34" height="32" rx="5" class="hand"/>
+  <g class="wire"><line x1="48" y1="60" x2="58" y2="60"/><line x1="94" y1="60" x2="104" y2="60"/><line x1="140" y1="60" x2="150" y2="60"/><line x1="186" y1="60" x2="196" y2="60"/></g>
+  <g class="tx sm" text-anchor="middle"><text x="30" y="96">rule</text><text x="76" y="96">volume</text><text x="122" y="96">school</text><text x="168" y="96">part</text><text x="213" y="96">creature</text></g></svg>
+  <b>The method</b><span>How it works, briefly: volumes, one shared rule, shape, schools, parts and ports, seams, and what is still by hand.</span></a>
 
-<section id="method-glance" style="margin:28px 0 0">
-<h2>The method at a glance</h2>
-<div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature, partly by hand.">
-<svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
-  <defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrowhead"/></marker></defs>
-  <g class="s-box-learned">
-    <rect x="10" y="30" width="150" height="110" rx="8"/><rect x="195" y="30" width="150" height="110" rx="8"/><rect x="380" y="30" width="150" height="110" rx="8"/><rect x="565" y="30" width="150" height="110" rx="8"/>
-  </g>
-  <rect x="750" y="30" width="140" height="110" rx="8" class="s-box-hand"/>
-  <g class="s-wire"><line x1="160" y1="85" x2="193" y2="85" marker-end="url(#mh)"/><line x1="345" y1="85" x2="378" y2="85" marker-end="url(#mh)"/><line x1="530" y1="85" x2="563" y2="85" marker-end="url(#mh)"/><line x1="715" y1="85" x2="748" y2="85" marker-end="url(#mh)"/></g>
-  <g class="s-t" text-anchor="middle"><text x="85" y="22">1 · a rule</text><text x="270" y="22">2 · a volume</text><text x="455" y="22">3 · a school</text><text x="640" y="22">4 · a part</text><text x="820" y="22">5 · a creature</text></g>
-  <!-- 1 rule: a neuron and its neighbours -->
-  <g class="s-ring"><circle cx="85" cy="70" r="6"/></g>
-  <g class="s-wire"><line x1="85" y1="70" x2="55" y2="70"/><line x1="85" y1="70" x2="115" y2="70"/><line x1="85" y1="70" x2="85" y2="45"/><line x1="85" y1="70" x2="85" y2="95"/></g>
-  <g class="s-foot"><circle cx="55" cy="70" r="4"/><circle cx="115" cy="70" r="4"/><circle cx="85" cy="45" r="4"/><circle cx="85" cy="95" r="4"/></g>
-  <text x="85" y="122" class="s-small" text-anchor="middle">a few numbers, local links</text>
-  <!-- 2 volume: grid of identical dots -->
-  <g class="s-ring">
-    <circle cx="230" cy="50" r="3"/><circle cx="250" cy="50" r="3"/><circle cx="270" cy="50" r="3"/><circle cx="290" cy="50" r="3"/><circle cx="310" cy="50" r="3"/>
-    <circle cx="230" cy="70" r="3"/><circle cx="250" cy="70" r="3"/><circle cx="270" cy="70" r="3"/><circle cx="290" cy="70" r="3"/><circle cx="310" cy="70" r="3"/>
-    <circle cx="230" cy="90" r="3"/><circle cx="250" cy="90" r="3"/><circle cx="270" cy="90" r="3"/><circle cx="290" cy="90" r="3"/><circle cx="310" cy="90" r="3"/>
-  </g>
-  <text x="270" y="122" class="s-small" text-anchor="middle">the same rule everywhere</text>
-  <!-- 3 school -->
-  <text x="455" y="62" class="s-small" text-anchor="middle">one skill, its own world,</text><text x="455" y="78" class="s-small" text-anchor="middle">its own senses only,</text><text x="455" y="94" class="s-small" text-anchor="middle">easy first, then harder</text>
-  <text x="455" y="122" class="s-small" text-anchor="middle">trained, then frozen</text>
-  <!-- 4 part -->
-  <rect x="605" y="50" width="70" height="44" rx="5" class="s-half"/>
-  <line x1="590" y1="72" x2="605" y2="72" class="s-wire-strong"/><line x1="675" y1="72" x2="690" y2="72" class="s-wire-strong"/>
-  <text x="640" y="122" class="s-small" text-anchor="middle">datasheet + standard ports</text>
-  <!-- 5 creature -->
-  <text x="820" y="62" class="s-small" text-anchor="middle">parts joined at ports;</text><text x="820" y="78" class="s-small" text-anchor="middle">a chooser picks which</text><text x="820" y="94" class="s-small" text-anchor="middle">one steers</text>
-  <text x="820" y="122" class="s-small" text-anchor="middle">glue partly by hand</text>
-  <g transform="translate(10,176)">
-    <rect x="0" y="-11" width="26" height="14" rx="3" class="s-box-learned"/><text x="34" y="0" class="s-small">learned</text>
-    <rect x="110" y="-11" width="26" height="14" rx="3" class="s-box-hand"/><text x="144" y="0" class="s-small">still partly built by hand</text>
-  </g>
-</svg>
+<a class="card" href="journal/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <rect x="56" y="10" width="128" height="100" rx="6" class="part"/>
+  <g class="tx sm"><text x="68" y="30">12-08</text><text x="68" y="62">12-07</text><text x="68" y="94">12-06</text></g>
+  <g class="tx acc"><text x="106" y="30">✓</text><text x="106" y="46">✓</text><text x="106" y="62">✓</text><text x="106" y="94">✓</text></g>
+  <g class="tx mu"><text x="106" y="78">✗</text></g>
+  <g class="ln thin"><line x1="120" y1="27" x2="172" y2="27"/><line x1="120" y1="43" x2="164" y2="43"/><line x1="120" y1="59" x2="172" y2="59"/><line x1="120" y1="75" x2="158" y2="75"/><line x1="120" y1="91" x2="170" y2="91"/></g></svg>
+  <b>Journal</b><span>Day by day, newest first: the good results and the interesting failures, each with the runs behind it.</span></a>
+
+<a class="card" href="notes/"><svg viewBox="0 0 240 120" aria-hidden="true">
+  <rect x="44" y="14" width="70" height="92" rx="4" class="part"/><rect x="126" y="14" width="70" height="92" rx="4" class="part"/>
+  <g class="ln thin"><line x1="54" y1="34" x2="104" y2="34"/><line x1="54" y1="46" x2="100" y2="46"/><line x1="54" y1="58" x2="104" y2="58"/><line x1="54" y1="70" x2="94" y2="70"/><line x1="136" y1="34" x2="186" y2="34"/><line x1="136" y1="46" x2="180" y2="46"/><line x1="136" y1="58" x2="186" y2="58"/></g>
+  <rect x="136" y="66" width="50" height="28" rx="3" class="port"/></svg>
+  <b>Field notes</b><span>The whole story as chapters: from Game of Life to legs, schools, memory, the hub and looping volumes.</span></a>
 </div>
-<p>The clearest example so far is the <a href="#seams">seam</a>, just below: a twist in the shape of a trained volume that changes what it computes, with no retraining.</p>
-<p>The bet behind it: <b>a small rule repeated across space, trained on one skill at a time, gives parts that can be reused, resized and joined</b>, where one big network trained on everything at once gives a tangle that can't be taken apart. The sections below take the five steps in turn. Each claim says how many independent runs (seeds) it rests on, because single runs have misled us before.</p>
-</section>
-
-<section class="ch" id="seams">
-<p class="num">Featured result · seams</p>
-<h2>Seams: change what a volume computes by changing its shape</h2>
-<p>A looping volume adds numbers one bit per slice, and the carry runs round the loop as activity, not along a wire. A <b>seam</b> is one join in the loop where the next slice is seen turned by half a turn (or mirrored). Trained with a seam, the volume learns to <b>turn the carry over</b> wherever it crosses one.</p>
-<div class="pair" style="align-items:center">
-<figure style="margin:0"><img src="media/seams_place.gif" alt="A trained looping volume adding two numbers, shown with no seam, one seam, two seams and a moved seam; each time the answer matches the rule" loading="lazy" width="466" height="458"><figcaption>The same trained weights with seams added, moved and removed. No retraining; each layout is checked against the rule "the carry is turned over at every seam and nowhere else".</figcaption></figure>
-<ul class="facts" style="margin:0">
-<li>With one seam built in, the loop learns the turned-over carry exactly and keeps it from 8 to 128 bits: <b>100% in 6 of 6</b> volumes. A plain loop can't: 1–7% (3 of 3).</li>
-<li>Then the seam becomes <b>a part you can place</b>. Add a second, move it, or take it out, with the same weights: 99–100% in 6 of 6 each.</li>
-<li>Any arrangement of 0 to 16 seams of the volume's own kind: <b>87–100%</b> (6 volumes × 6 layouts).</li>
-<li>The volume did not learn "the end of the number". It learned "where the join is twisted".</li>
-</ul>
-</div>
-<div class="honest"><b>Limits:</b> swapping in the other kind of seam (mirror for half turn, or back) works in some volumes and not others (0–100%). Whether any marked place would do, or it has to be a twist, is not yet tested. Seeds are 3 per seam kind.</div>
-<div class="demo">
-  <a class="btn" href="volume/seams.html">See how seams work →</a>
-  <span class="small">Nine animated steps, running the real trained weights in your browser. At the end, click any join to add or remove a seam and test 100 sums yourself.</span>
-</div>
-</section>
-
-<nav class="toc" aria-label="Sections">
-<strong>The method</strong>
-<ol>
-  <li><a href="#seams">Seams: shape changes the answer</a></li>
-  <li><a href="#volume">Neurons in space</a></li>
-  <li><a href="#shared">One rule, shared everywhere</a></li>
-  <li><a href="#shape">Shape does part of the work</a></li>
-  <li><a href="#school">Train each skill alone</a></li>
-  <li><a href="#parts">Parts, ports and operations</a></li>
-  <li><a href="#compose">Putting parts together</a></li>
-  <li><a href="#training">How the numbers are found</a></li>
-  <li><a href="#limits">What is still by hand</a></li>
-</ol>
-</nav>
-
-<section class="ch" id="volume">
-<p class="num">1 · The building material</p>
-<h2>Neurons in space, wired to their neighbours</h2>
-<p>A <b>volumetric network</b> puts every neuron at a place in space and lets it talk only to neurons near it. There is no layer that sees everything. Whatever the network computes has to travel through space, step by step, the way a signal travels along a nerve or a wave along a body.</p>
-<p>Two kinds of volume are used here:</p>
-<ul class="facts">
-<li><b>Grid volumes.</b> Neurons sit on a regular grid, for example above every cell of a board or along every leg, and each one is linked to the few grid places around it.</li>
-<li><b>Point-cloud volumes.</b> There is no wiring at all. How strongly two neurons act on each other depends only on how far apart they are, through one curve shared by the whole volume, and training moves the neurons. Moving a neuron changes its links.</li>
-</ul>
-<p>Because everything is local, the structure can be looked at: which stretch of neurons holds a memory, where a cluster sits, what happens when a piece is cut out. The <a href="volume/">volume viewer</a> and <a href="volume/passes.html">clustering passes</a> pages show real trained volumes this way.</p>
-</section>
-
-<section class="ch" id="shared">
-<p class="num">2 · The main idea</p>
-<h2>One rule, shared everywhere</h2>
-<p>Every place in a volume runs <b>the same small set of weights</b>. A leg, a body segment, a board cell or a slice of a ribbon all use one rule, and only what they sense differs. This is the single choice that has mattered most.</p>
-<ul class="facts">
-<li>The Game of Life rule was learned exactly from about 100 example boards with <b>594 shared weights</b>. Separate weights at every place (152,000) only blurred it, and a dense network (526,000) failed.</li>
-<li>One <b>26-number</b> leg rule, trained on 6 legs, runs unchanged on 8 to 24 legs, about 11% short of a rule trained there; about 10 generations of fine-tuning close the gap.</li>
-<li>A <b>20-number</b> segment rule slithers as a snake and crawls as a worm (2 of 3 seeds trained on both).</li>
-</ul>
-<p>The payoff is that <b>size is free</b>: train a small copy, then run the same rule on a bigger board, a longer body or more legs.</p>
-<div class="pair">
-<figure><img src="media/crawl_leg_6_2_mix_L6.gif" alt="Six-legged crawler walking with an alternating gait" loading="lazy"><figcaption>The 26-number leg rule on the 6 legs it was trained on.</figcaption></figure>
-<figure><img src="media/crawl_leg_6_2_mix_L12_dead3.gif" alt="Twelve-legged crawler walking with one leg removed" loading="lazy"><figcaption>The same numbers on 12 legs, one pulled off.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="shape">
-<p class="num">3 · Geometry</p>
-<h2>Shape does part of the work</h2>
-<p>Since links follow distance, the <b>shape</b> of a volume is part of the program. The clearest case is a ribbon of slices, one slice per bit, asked to add binary numbers whose carry wraps from the top bit back to the bottom. Trained on 8 bits and tested on 128:</p>
-<ul class="facts">
-<li><b>Closed into a loop</b>, the wrap is just the next neighbour: learned in 6 of 6 runs, and 100% exact at 128 bits in 3 of 3 with a direction-aware link curve.</li>
-<li><b>The same cloud with open ends</b> never learns it: about 40% exact at every length (6 of 6).</li>
-<li><b>Bent into a torus</b>, it learns 8 bits but falls to 0 by 32–64 bits in 5 of 6, because lengthening a ring straightens it and changes every distance the rule relied on.</li>
-</ul>
-<figure><img src="media/ribbon_modadd.png" alt="Exact sums against number of bits for looping cylinder, bent torus and open cylinder" loading="lazy"><figcaption>Trained on 8 bits, tested up to 128. Thin lines are seeds, thick lines their mean.</figcaption></figure>
-<p>The rule of thumb: <b>a volume extrapolates when making it bigger leaves every neuron's surroundings unchanged.</b> Some jobs can even be done by the shape alone: on a sphere, the geometry with no training at all lights the point opposite a smooth input spot, in 40 of 40 checks at radius 2 to 8. <a href="volume/ribbon.html">Looping volumes</a> shows where the trained neurons sit.</p>
-</section>
-
-<section class="ch" id="school">
-<p class="num">4 · Training</p>
-<h2>Train each skill alone, in a school</h2>
-<p>A creature that has to seek food, flee, dodge and remember all at once is hard to train. So each skill gets its own <b>school</b>:</p>
-<ul class="facts">
-<li><b>Isolate:</b> a small world where this skill is the only way to score, and where the brain sees only the senses this skill needs.</li>
-<li><b>Grade:</b> easy cases first (food in front), then harder ones (food anywhere).</li>
-<li><b>Transplant:</b> freeze the result and move it into the creature, without retraining.</li>
-</ul>
-<p>This worked for <b>10 of 11 skills in all 3 seeds</b> (seek, avoid, flee, orbit, wall-hug, scent trail, hearing, warmth, climb, contour). Memory got schools too: <b>27 of 27</b> memory lobes scored 99–100% and still worked after silences 8 times longer than in training. A school can even be a stand-in body: a steering brain trained on a <b>dot</b> that only imitates how a legged body turns drove real legs unchanged in 9 of 9 pairs.</p>
-<figure><img src="media/brain_2_on_legs1_L6_s300008.gif" alt="A six-legged crawler steering around obstacles towards a target" loading="lazy"><figcaption>A 43-number brain trained only on a dot, steering a six-legged body through obstacles.</figcaption></figure>
-</section>
-
-<section class="ch" id="parts">
-<p class="num">5 · Joining</p>
-<h2>Parts, ports and operations</h2>
-<p>A trained, frozen volume becomes a <b>part</b>, with a datasheet like an electronic component: what it takes in, what it gives out, the size at which it is exact, and how many seeds that rests on. Parts meet at <b>ports</b>, standard interfaces that fix what a signal means, so that a part trained in one school can be plugged into a part trained in another.</p>
-<ul class="facts">
-<li>Without a fixed meaning, trained parts split into two opposite conventions and join only within one (40 of 40 inside a family, 0 across).</li>
-<li>With a <b>labelled port</b>, a small extra loss that fixes what the port signal means, random boards of parts were at least 90% exact in 40 of 40 at 16 and 32 bits and 39 of 40 at 64.</li>
-</ul>
-<p>Some changes need no retraining at all, only an edit to the shape or the weights:</p>
-<table>
-<thead><tr><th>operation</th><th>what it does</th><th>rests on</th></tr></thead>
-<tbody>
-<tr><td><a href="#seams">seam</a> (half turn in a loop)</td><td>turns the carried signal over at that join; several seams multiply out</td><td>volumes trained with a seam: 6, 3 seeds per seam kind</td></tr>
-<tr><td>twist (a tree branch turned over)</td><td>NOT on that branch</td><td>read in 6 of 6 volumes</td></tr>
-<tr><td>negated twin</td><td>the same function with every activity's sign flipped</td><td>exact, 3 of 3</td></tr>
-<tr><td>reflect</td><td>the same skill for the other side of the body</td><td>used in the <a href="tentacle/">tentacle</a></td></tr>
-</tbody>
-</table>
-<p>The <a href="catalog/">periodic table of volumes</a> lists every part and these operations, each with its evidence.</p>
-</section>
-
-<section class="ch" id="compose">
-<p class="num">6 · The creature</p>
-<h2>Putting parts together</h2>
-<p>In the <a href="critters/">live critters</a>, seven senses each feed their own skill part, a chooser decides which skill steers, and one turn command goes down to six legs that all run the same leg rule. <a href="notes/#map">The wiring diagram</a> is in the notes.</p>
-<ul class="facts">
-<li><b>The skills compose</b> under a hand-written switch (spider close → flee; something ahead → dodge; cold → warmth; …).</li>
-<li><b>Showing each skill only its own senses was essential.</b> Blending all skills' outputs at once made them interfere.</li>
-<li>A <b>learned chooser</b> (a ring volume that sees every skill's command) matched the hand switch but didn't beat it.</li>
-<li>Frozen memory lobes from their school, wired in by hand, took the shorter way round a wall on 99–100% of trips after the first (9 of 9).</li>
-</ul>
-<figure><img src="media/creature_b1_legs1_s300001_switch.gif" alt="A six-legged creature switching between foraging, dodging and fleeing" loading="lazy"><figcaption>The combined creature on legs, switching between skills.</figcaption></figure>
-<p>You can try this yourself in <a href="lab/">make your own brain</a>, which wires real trained parts into a bug.</p>
-</section>
-
-<section class="ch" id="training">
-<p class="num">7 · Tools</p>
-<h2>How the numbers are found</h2>
-<p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
-<pre><code># one generation of evolution (from walk/hub.py)
-eps  = rng.standard_normal((pop // 2, n))
-cand = np.concatenate([theta + sigma * eps, theta - sigma * eps])
-F    = np.array([score(th) for th in cand])
-rk   = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
-g    = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma)
-theta = theta + lr * adam(g)</code></pre>
-<p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Where possible the prediction is written down before the run.</p>
-</section>
-
-<section class="ch" id="limits">
-<p class="num">8 · Honest limits</p>
-<h2>What is still by hand, and what fails</h2>
-<ul class="facts">
-<li><b>Glue is hand-written.</b> The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
-<li><b>Not every part is exact.</b> A tree that does logic from its own twisted shape reaches at best 97% of nodes right at 8 inputs, in one seed; others 80–90%.</li>
-<li><b>Traps.</b> Asked to learn HighLife, a small variant of Life, every network learned plain Life and stayed there. Only a part trained first on a general sub-skill (counting neighbours) escaped.</li>
-<li><b>No gait switching by itself.</b> A leg rule that changes its gait when the body changes was not found (0 of 3; 1 of 3 with shape-dependent links).</li>
-</ul>
-<div class="demo">
-  <a class="btn" href="notes/">Read how it developed →</a>
-  <span class="small">The field notes: every chapter of the exploration in order, from Game of Life to legs, schools, memory, the hub and looping volumes, with the numbers, seeds and failures of each.</span>
-</div>
-</section>
 
 <footer>
-<p>An exploration, not a paper. Numbers come from the result files and the dated lab notebook in the repository, <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-08.</p>
+<p>Everything, with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Written with Claude.</p>
 </footer>
 </div>
 </body>
