@@ -26,7 +26,7 @@ E = lambda k, d: type(d)(os.environ.get(k, d))
 PART, SEED, STEPS, D, K = E('PART', 'tape'), E('SEED', 1), E('STEPS', 3000), 4, 16
 S, ALPHA, BATCH, LR, TTRAIN, NOISE = 16, 0.5, 32, 0.01, 12, 0.05
 REACH, BW, CEN = tm.REACH, tm.BW, tm.CEN
-TAG = os.environ.get('TAG', '')
+TAG = os.environ.get('TAG', ''); V2 = int(os.environ.get('V2', '0'))   # v2 (after the first join failed): writes held through ACT, tape takes short writes
 
 
 class Rib(tm.Vol):
@@ -77,11 +77,12 @@ def train_tape():
         for ph in range(int(g.integers(4, 7))):          # phases: half write at one cell (an ACT), half hold (a MOVE)
             if ph % 2 == 0:
                 cell = g.integers(T, size=BATCH); val = tm.rng_choice(g, [0, 1, 2], [.4, .4, .2], BATCH)
-                on = int(g.integers(0, S // 2)); amp = torch.tensor(g.uniform(.6, 1, BATCH)).float()
+                on = int(g.integers(0, S // 2)); amp = torch.tensor(g.uniform(.5, 1, BATCH)).float()
+                off = on + int(g.integers(S // 4, S - on + 1)) if V2 else S                       # v2: the write lasts S/4 steps or more, may end early
                 e = torch.zeros(BATCH, T, 1); e[torch.arange(BATCH), torch.as_tensor(cell), 0] = amp
                 x0 = torch.cat([0.05 * torch.rand(BATCH, T, 1), blur(torch.full((BATCH, T, 3), 1 / 3), 0)], -1)
                 x1 = torch.cat([torch.maximum(e, 0.05 * torch.rand(BATCH, T, 1)), blur(onehot(np.broadcast_to(val[:, None], (BATCH, T)), 3), .3)], -1)
-                for k in range(S): h = net.step(h, x1 if k >= on else x0, W, NOISE)
+                for k in range(S): h = net.step(h, x1 if on <= k < off else x0, W, NOISE)
                 sym = sym.copy(); sym[np.arange(BATCH), cell] = val
             else:
                 x0 = torch.cat([0.05 * torch.rand(BATCH, T, 1), blur(torch.full((BATCH, T, 3), 1 / 3), 0)], -1)
@@ -132,12 +133,16 @@ def train_head():
         bce = lambda p, y: Fn.binary_cross_entropy(p.clamp(1e-6, 1 - 1e-6), y, reduction='none').mean(-1)
         for tick in range(int(g.integers(2, 5))):
             ns, nh = tm.tm_step(sym, head); sw = int(g.integers(S // 2, S))          # ACT: the tape takes the write at step sw
+            at = torch.as_tensor(head > 0).float(); l_act = 0; nact = 0; l_off = 0; noff = 0
             for k in range(S):
                 cur = ns if k >= sw else sym; h = net.step(h, head_inputs(blur(onehot(cur, 3), .3), 0, nos), W, NOISE)
-            pH, pe, pv = head_out(net.out(h, T)); at = torch.as_tensor(head > 0).float()
-            lv = -(torch.log(pv + 1e-6) * onehot(ns, 3)).sum(-1)                        # write value, counted at the head only
-            l_act = bce(pe[..., 0], at) + (lv * at).sum(-1) / at.sum(-1).clamp(min=1)
-            for k in range(S): h = net.step(h, head_inputs(blur(onehot(ns, 3), .3), 1, nos), W, NOISE)
+                if k == S - 1 or (V2 and k >= S // 4):                                    # v2: the request is scored from step S/4 to the end of ACT
+                    pH, pe, pv = head_out(net.out(h, T)); lv = -(torch.log(pv + 1e-6) * onehot(ns, 3)).sum(-1)   # write value, at the head only
+                    l_act = l_act + bce(pe[..., 0], at) + (lv * at).sum(-1) / at.sum(-1).clamp(min=1); nact += 1
+            for k in range(S):
+                h = net.step(h, head_inputs(blur(onehot(ns, 3), .3), 1, nos), W, NOISE)
+                if V2 and 2 <= k < S - 1: l_off = l_off + bce(head_out(net.out(h, T))[1][..., 0], torch.zeros(B, T)); noff += 1   # v2: no write during MOVE
+            l_act = l_act / nact + (l_off / noff if noff else 0)
             lg = net.out(h, T); pH, pe, pv = head_out(lg)
             l_mov = Fn.cross_entropy(lg[..., :4].reshape(-1, 4), torch.as_tensor(nh).reshape(-1), reduction='none').reshape(B, T).mean(-1) + bce(pe[..., 0], torch.zeros(B, T))
             loss = loss + ((l_act + l_mov) * alive).sum() / alive.sum().clamp(min=1); nl += 1
@@ -153,7 +158,9 @@ def train_head():
 @torch.no_grad()
 def run_join(tape, head, n, ticks, eps=0.0, sigma=0.0, record=None):
     """counter tape of n bits; returns first wrong tick (tape symbols or head code, most likely values, end of MOVE) and halting"""
-    sym, hd = tm.counter_start(n); T = n + 2; Wt, Wh = tape.W(T), head.W(T)
+    sym, hd = tm.counter_start(n)
+    sym = np.pad(sym, ((0, 0), (1, 1)), constant_values=tm.BLK); hd = np.pad(hd, ((0, 0), (1, 1)))   # one spare blank cell at each end: the head
+    T = n + 4; Wt, Wh = tape.W(T), head.W(T)                                                            # was trained away from the ribbon's ends
     if T > 24: Wt, Wh = Wt.to_sparse_csr(), Wh.to_sparse_csr()
     ht, hh = torch.zeros(1, T * K * D), torch.zeros(1, T * K * D); idle_set = torch.zeros(1, T, 4)
     x = torch.cat([torch.ones(1, T, 1), onehot(sym, 3)], -1)
