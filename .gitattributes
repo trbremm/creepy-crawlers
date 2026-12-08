@@ -1,0 +1,4 @@
+# Lab log (2026-12-08): entries are one file each under log/<day>/, so they never conflict.
+# LOG.md still receives appends from sessions that started before the change; union-merge keeps both sides' lines
+# (local `git merge` only; GitHub's merge button ignores merge drivers).
+LOG.md merge=union

@@ -1,16 +1,11 @@
 # Lab log (Claude in VS Code)
 
-Current day only. Earlier days are in `log/` (one file per day the entries were added; `python log/rotate.py` moves finished days):
+**New entries do not go here any more (owner, 2026-12-08).** Each entry is its own file, `log/<day>/<HHMM>-<slug>.md`:
+start one with `python log/new.py "Title"`. See the lab-notebook rules in `CLAUDE.md`.
 
-- [2026-11-30](log/2026-11-30.md): 1 entry (2026-11-30)
-- [2026-12-01](log/2026-12-01.md): 28 entries (2026-12-01)
-- [2026-12-02](log/2026-12-02.md): 37 entries (2026-12-02)
-- [2026-12-03](log/2026-12-03.md): 26 entries (2026-12-03)
-- [2026-12-04](log/2026-12-04.md): 45 entries (2026-12-01 ×4, 2026-12-02 ×7, 2026-12-03 ×7, 2026-12-04 ×27)
-- [2026-12-05](log/2026-12-05.md): 101 entries (2026-12-04 ×36, 2026-12-05 ×65)
-- [2026-12-06](log/2026-12-06.md): 87 entries (2026-12-06)
-- [2026-12-07](log/2026-12-07.md): 83 entries (2026-12-06 ×9, 2026-12-07 ×74)
-
+- Read the log in order: `python log/show.py` (index of every day) and `python log/show.py <day>` (one day, in time order).
+- Days up to 2026-12-07: `log/<day>.md`, one file per day. From 2026-12-08: the folder `log/<day>/`, one file per entry.
+- Anything below was appended here by a session that started before the change; `python log/rotate.py` moves it into `log/<day>/` once its day is over.
 
 
 ## 2026-12-08 05:12 — Mirror-paired twist tree, arm D with six more seeds: design and predictions (before running)
