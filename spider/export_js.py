@@ -11,12 +11,14 @@ def part(p): return {k: (v.reshape(-1).tolist() if v.dim() < 2 else v.tolist()) 
 
 
 def export():
-    keeps = os.environ.get('KEEPS', 'keep_avg_s1,keep_avg_s2,keep_avg_s3').split(',')
+    keeps = os.environ.get('KEEPS', 'keep_c13_avg_s3,keep_c13_avg_s2,keep_c13_avg_s1,keep_avg_s2,keep_sum_s1').split(',')
     names = [f'bearing_s{s}' for s in (1, 2, 3)] + [f'steer_s{s}' for s in (1, 2, 3)] + keeps
-    meta = {n: dict(scores=lib.meta(n).get('scores'), ready=lib.meta(n).get('ready')) for n in keeps}
+    LABEL = {'keep_c13_avg_s3': 'KEEP seed 3 (on the shelf)', 'keep_c13_avg_s2': 'seed 2', 'keep_c13_avg_s1': 'seed 1 (fails)', 'keep_avg_s2': 'first school, seed 2',
+             'keep_sum_s1': 'summed links (control)'}
+    meta = {n: dict(scores=lib.meta(n).get('scores'), ready=lib.meta(n).get('ready'), label=LABEL.get(n, n)) for n in keeps}
     out = dict(consts=dict(K=PT.K, REACH=PT.REACH, ALPHA=PT.ALPHA, CENTRES=PT.CENTRES.tolist(), BW=PT.BW, FIELD_R=0.6, FIELD_Z=0.5, N_EYE=W.N_EYE,
                            V0=W.V0, TURN=W.TURN, D0=W.D0, LMAX=W.LMAX, FEEL_ANG=W.FEEL_ANG.tolist(), GAPMAX=W.GAPMAX, HUB_FREE=W.HUB_FREE, KA=W.KA, KD=W.KD, SETTLE=W.SETTLE),
-               parts={n: part(lib.load(n)) for n in names}, keep_meta=meta, source='spider/export_js.py from library/parts (bearing, steer: vision thread PR 36; keep: spider/keep_school.py)')
+               parts={n: part(lib.load(n)) for n in names}, keep_meta=meta, keep_order=keeps, source='spider/export_js.py from library/parts (bearing, steer: vision thread PR 36; keep: spider/keep_school.py)')
     os.makedirs(f'{HERE}/../docs/spider', exist_ok=True); path = f'{HERE}/../docs/spider/parts.json'
     json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes'); return keeps
 

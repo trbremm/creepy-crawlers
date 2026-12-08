@@ -71,15 +71,23 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <table>
 <tr><th>Job</th><th>Part</th><th>Where from</th></tr>
 <tr><td>walk to a light (out along a radius, home to the hub)</td><td>eye ring (bearing) + steer</td><td>shelf, unchanged (vision thread)</td></tr>
-<tr><td>keep a spacing from a thread on the right</td><td><b>KEEP</b> cell, field port, averaged links</td><td><b>new school</b>, 3 seeds (<code>spider/keep_school.py</code>)</td></tr>
+<tr><td>keep a spacing from a thread on the right</td><td><b>KEEP</b> cell, field port, averaged links</td><td><b>new school</b>: seed 3 on the shelf, 1 of 3 (<code>spider/keep_school.py</code>)</td></tr>
 <tr><td>which gap next; turn round at the frame; when to switch skills</td><td>hand rules</td><td>the next school to write is <b>GAP</b> (below)</td></tr>
 <tr><td>feelers, glue, taut threads</td><td>the world</td><td><code>spider/web.py</code></td></tr>
 </table>
 
 <h2>What the numbers say</h2>
 <div id="results">
-<p><b>Hand rule (the bar for the school), 10 frames, 1 run each:</b> 10 of 10 webs finished; 16 radii each, widest gap 24–27°; 5.3–7.4 spiral laps; spacing between glue points on a radius 0.48–0.49 m for an asked 0.45 m, spread (CV) 0.05–0.09; no self-crossings.</p>
-<p class="mute small">The KEEP school's results go here once its runs are in.</p>
+<p><b>The bar:</b> the hand rule KEEP was taught from builds 10 of 10 good webs on 10 fresh frames (16 radii each, widest gap 24–27°, 5.3–7.4 laps, spacing 0.48–0.51 m for an asked 0.45 m, no crossings). A <b>good web</b> reaches the hub (≥ 4 laps), never crosses itself, and no two turns come closer than 0.2 m. A part goes on the shelf at ≥ 9 of 10.</p>
+<table>
+<tr><th>KEEP school</th><th>seeds</th><th>good webs, 1× density</th><th>½×</th><th>2×</th><th>3×</th></tr>
+<tr><td>averaged links, density ½×–3× from the start</td><td>3</td><td>2, 8, 2</td><td>0, 2, 1</td><td>0, 5, 0</td><td>1, 6, 0</td></tr>
+<tr><td>same, practising with the teacher's hand on the wheel</td><td>4</td><td>1, 5, 2, 1</td><td>0–2</td><td>0–3</td><td>0–3</td></tr>
+<tr><td>same, a bigger cell</td><td>2</td><td>6, 2</td><td>3, 1</td><td>3, 1</td><td>3, 1</td></tr>
+<tr><td>summed links, one density (control, breaks the rule)</td><td>2</td><td><b>10, 10</b></td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td><b>density 1 first, then 1×–3×</b></td><td>3</td><td>2, 8, <b>10</b></td><td>0, 2, 3</td><td>0, 5, <b>9</b></td><td>0, 6, 7</td></tr>
+</table>
+<p>So the job is easy for this small cell (the summed control matches the hand rule in both seeds), and what costs it is learning at many densities at once: the averaged parts steer a little less precisely (error 0.10–0.19 against 0.03–0.09), and a spiral copies each lap's error into the next, so a small wobble becomes a crossing. Starting at one density and then mixing only 1×–3× rescued it in 2 of 3 seeds; <b>seed 3 is on the shelf</b> (10 of 10, and 9 of 10 at double density). Seed 1 failed every recipe. Pick the keepers above to see each one build.</p>
 </div>
 
 <div class="honest"><b>What went wrong on the way.</b> The first version let the shelf eye see "emptiness" directly: each column as bright as the gap in its direction. With two equal gaps either side of a radius, the eye's arrow points between them, which is straight at the radius already there. It laid 29 to 63 radii in bundles. Committing to one gap per trip (one light) fixed it; the pick of the gap is now a hand rule.</div>
@@ -90,20 +98,21 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li><b>GAP</b> (next): a ring part on the hub that lights only the middle of the widest gap. Then the hub is an eye that sees gaps, and the shelf eye does the rest.</li>
 <li><b>Prey on the web</b> (later): the finished web is a skin. A moth lands, the threads shake, the drum skin's heat kernel on the web's own graph says where, and the eye walks the spider there.</li>
 </ul>
-<footer>Code: <code>spider/web.py</code> (world, hand rules), <code>spider/keep_school.py</code>, <code>spider/keep_eval.py</code>, <code>spider/export_js.py</code>; this page runs the same parts in JavaScript (<code>engine.js</code>, <code>spider.js</code>; <code>check.js</code> matches Python's run to within 1 mm over a whole web). Log: 2026-12-08 23:39 and after.</footer>
+<footer>Code: <code>spider/web.py</code> (world, hand rules), <code>spider/keep_school.py</code>, <code>spider/keep_eval.py</code>, <code>spider/export_js.py</code>; this page runs the same parts in JavaScript (<code>engine.js</code>, <code>spider.js</code>; <code>check.js</code> matches Python's run to within 1 mm over a whole web, 5 mm for the summed control, same glue points). Log: 2026-12-08 23:39, 2026-12-09 00:04 and 00:44.</footer>
 </div>
 </div>
 </div>
 
+<script src="../style/pyro.js"></script>
 <script src="engine.js"></script>
 <script src="spider.js"></script>
 <script>
 (async function () {
   const parts = await (await fetch('parts.json')).json(); SPIDER.load(parts);
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), st = document.getElementById('status');
-  let seed = 1, keeper = 'keep_avg_s2', speed = 4, paused = false, sp = null, D0 = 0.45, showWalk = false, legT = 0;
+  let seed = 1, keeper = 'keep_c13_avg_s3', speed = 4, paused = false, sp = null, D0 = 0.45, showWalk = false, legT = 0;
   const kbox = document.getElementById('keepers');
-  Object.keys(parts.keep_meta || {}).sort().forEach(n => { const b = document.createElement('button'); b.dataset.k = n; b.textContent = 'KEEP ' + n.replace('keep_avg_', ''); if (n === keeper) b.classList.add('on'); kbox.appendChild(b); });
+  (parts.keep_order || []).forEach(n => { const b = document.createElement('button'); b.dataset.k = n; b.textContent = parts.keep_meta[n].label; if (n === keeper) b.classList.add('on'); kbox.appendChild(b); });
   function reset() { sp = new SPIDER.Spider({ frame: SPIDER.frame(seed), th0: (seed * 2.399) % (2 * Math.PI), keeper, D0 }); }
   kbox.addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; keeper = k; kbox.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target)); reset(); });
   document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -115,53 +124,49 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
   new ResizeObserver(size).observe(cv); size();
-  const ink = '#3b2414', burn = '#5a2f14';
-  function wobble(x0, y0, x1, y1, k, sag) {        // a slightly hand-drawn, slightly sagging thread
-    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;
-    const s = sag * L, cx = mx - dy / L * s * k, cy = my + dx / L * s * k; ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1);
-  }
+  const K = Pyro.kit(ctx);
   function draw() {
-    const W = cv.width, H = cv.height, d = devicePixelRatio || 1; ctx.clearRect(0, 0, W, H);
-    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75); g.addColorStop(0, '#f1e3c6'); g.addColorStop(1, '#d9c39a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const sc = Math.min(W, H) / 14.5, ox = W / 2, oy = H / 2, X = p => ox + p[0] * sc, Y = p => oy - p[1] * sc;
-    // frame
-    ctx.strokeStyle = ink; ctx.lineWidth = 2.2 * d; ctx.beginPath(); sp.F.forEach((p, i) => i ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.stroke();
-    ctx.fillStyle = ink; sp.F.forEach(p => { ctx.beginPath(); ctx.arc(X(p), Y(p), 2.6 * d, 0, 7); ctx.fill(); });
-    if (showWalk) { ctx.strokeStyle = 'rgba(122,59,30,.35)'; ctx.lineWidth = 1 * d; for (const w of sp.walks.concat([sp.walk])) { ctx.beginPath(); w.forEach((p, i) => i ? ctx.lineTo(X(p), Y(p)) : ctx.moveTo(X(p), Y(p))); ctx.stroke(); } }
-    // radii
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.1 * d; ctx.beginPath(); for (const r of sp.rsegs) { ctx.moveTo(X([r[0], r[1]]), Y([r[0], r[1]])); ctx.lineTo(X([r[2], r[3]]), Y([r[2], r[3]])); } ctx.stroke();
-    // spiral: sagging toward the hub a little, glue dots
-    ctx.strokeStyle = burn; ctx.lineWidth = 1.1 * d; ctx.beginPath(); const A = sp.anch;
-    for (let i = 0; i + 1 < A.length; i++) { const a = A[i], b = A[i + 1]; wobble(X(a), Y(a), X(b), Y(b), 1, 0.06); }
-    if (sp.mode === 'spiral' && A.length) { const a = A[A.length - 1]; ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(sp.p), Y(sp.p)); }
-    else if (sp.mode === 'out' || sp.mode === 'toframe') { ctx.moveTo(ox, oy); ctx.lineTo(X(sp.p), Y(sp.p)); }
-    ctx.stroke(); ctx.fillStyle = burn; for (const a of A) { ctx.beginPath(); ctx.arc(X(a), Y(a), 1.2 * d, 0, 7); ctx.fill(); }
-    // feelers while spinning
-    if (sp.mode === 'spiral') { const C = SPIDER.consts; ctx.lineWidth = 1 * d;
-      C.FEEL_ANG.forEach((a, i) => { const L = (1 - sp.f[i]) * C.LMAX, e = [sp.p[0] + L * Math.cos(sp.th + a), sp.p[1] + L * Math.sin(sp.th + a)];
-        ctx.strokeStyle = sp.f[i] > 0 ? 'rgba(160,40,20,.85)' : 'rgba(90,60,40,.35)'; ctx.setLineDash(sp.f[i] > 0 ? [] : [3 * d, 3 * d]); ctx.beginPath(); ctx.moveTo(X(sp.p), Y(sp.p)); ctx.lineTo(X(e), Y(e)); ctx.stroke();
-        if (sp.f[i] > 0) { ctx.fillStyle = 'rgba(160,40,20,.85)'; ctx.beginPath(); ctx.arc(X(e), Y(e), 3 * d, 0, 7); ctx.fill(); } }); ctx.setLineDash([]); }
-    drawSpider(X(sp.p), Y(sp.p), -sp.th, sc, d);
-    // eye ring inset while walking radii
-    if (sp.eye && sp.mode !== 'spiral' && sp.mode !== 'done') { const N = sp.eye.length, cx = W - 46 * d, cy = 46 * d, R = 30 * d;
-      ctx.strokeStyle = 'rgba(60,36,20,.5)'; ctx.lineWidth = 1 * d; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
-      for (let k = 0; k < N; k++) { const a = -(sp.th + 2 * Math.PI * k / N), v = Math.max(0, Math.min(1, sp.eye[k])); ctx.fillStyle = `rgba(200,120,30,${0.15 + 0.85 * v})`; ctx.beginPath(); ctx.arc(cx + R * Math.cos(a), cy + R * Math.sin(a), 5 * d, 0, 7); ctx.fill(); }
-      ctx.fillStyle = '#5a4330'; ctx.font = `${11 * d}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('eye', cx, cy + 4 * d); }
+    const W = cv.width, H = cv.height, d = devicePixelRatio || 1; ctx.clearRect(0, 0, W, H); K.ground(W, H, 3);
+    const sc = Math.min(W, H) / 14.5, ox = W / 2, oy = H / 2, Q = p => [ox + p[0] * sc, oy - p[1] * sc];
+    // frame: a heavy burnt line, knots at the anchors
+    K.line(sp.F.map(Q), { w: 2.2 * d, a: 0.95, seed: 4, ends: false }); sp.F.forEach(p => { const q = Q(p); K.knot(q[0], q[1], 2.6 * d); });
+    if (showWalk) for (const w of sp.walks.concat([sp.walk])) if (w.length > 1) K.line(w.map(Q), { w: 0.9 * d, a: 0.25, seed: 9, ends: false, wob: 0.4 });
+    // radii: thin burnt strokes, straight (pulled taut)
+    sp.rsegs.forEach((r, i) => K.seg(...Q([r[0], r[1]]), ...Q([r[2], r[3]]), { w: 1.1 * d, a: 0.85, seed: 20 + i, ends: false, step: 14 * d }));
+    // spiral: sagging threads between glue points, a knot at each glue point
+    const A = sp.anch;
+    for (let i = 0; i + 1 < A.length; i++) K.thread(Q(A[i]), Q(A[i + 1]), { w: 1.05 * d, a: 0.8, sag: 1.2 * d, seed: i });
+    if (sp.mode === 'spiral' && A.length) K.thread(Q(A[A.length - 1]), Q(sp.p), { w: 1.05 * d, a: 0.6, sag: 0.6 * d });
+    else if (sp.mode === 'out' || sp.mode === 'toframe') K.thread([ox, oy], Q(sp.p), { w: 1 * d, a: 0.55, sag: 0 });
+    for (const a of A) { const q = Q(a); K.knot(q[0], q[1], 1.1 * d, 0.8); }
+    // feelers while spinning: a touch is a soft ember smudge where the leg tip meets the thread
+    if (sp.mode === 'spiral') { const C = SPIDER.consts;
+      C.FEEL_ANG.forEach((a, i) => { const L = (1 - sp.f[i]) * C.LMAX, e = Q([sp.p[0] + L * Math.cos(sp.th + a), sp.p[1] + L * Math.sin(sp.th + a)]), p = Q(sp.p);
+        K.line([p, e], { w: 0.9 * d, a: sp.f[i] > 0 ? 0.75 : 0.25, seed: 60 + i, ends: false, wob: 0.3 });
+        if (sp.f[i] > 0) K.smudge(e[0], e[1], 6 * d, 6 * d, { tint: 'ember', a: 0.55 }); }); }
+    drawSpider(...Q(sp.p), -sp.th, sc, d);
+    // the eye ring while walking radii: each column's brightness as a soft wash
+    if (sp.eye && sp.mode !== 'spiral' && sp.mode !== 'done') { const N = sp.eye.length, cx = W - 50 * d, cy = 50 * d, R = 30 * d;
+      K.plate(cx - 44 * d, cy - 44 * d, 88 * d, 88 * d); K.circle(cx, cy, R, { w: 1 * d, a: 0.45, seed: 8 });
+      for (let k = 0; k < N; k++) { const a = -(sp.th + 2 * Math.PI * k / N), v = Math.max(0, Math.min(1, sp.eye[k])), x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        K.smudge(x, y, 8 * d, 8 * d, { tint: 'ember', a: 0.1 + 0.7 * v }); K.circle(x, y, 3.2 * d, { w: 0.8 * d, a: 0.6, seed: k }); }
+      K.label('eye', cx, cy + 4 * d, { size: 12 * d, align: 'center' }); }
   }
   function drawSpider(x, y, ang, sc, d) {
-    const s = Math.max(8 * d, sc * 0.3); ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.3 * d;
-    for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 4; i++) {          // legs: two joints each, stepping with the walk
-      const ph = legT + i * Math.PI / 2 + (side > 0 ? Math.PI : 0), sw = 0.35 * Math.sin(ph), base = (-0.9 + i * 0.6) + sw;
-      const kx = Math.cos(base) * s * 1.5, ky = side * (s * 0.9 + Math.abs(Math.sin(base)) * s * 0.6), fx = kx + Math.cos(base * 1.2) * s * 1.6, fy = ky + side * s * 1.2;
-      ctx.beginPath(); ctx.moveTo(s * 0.1, 0); ctx.lineTo(kx, ky); ctx.lineTo(fx, fy); ctx.stroke(); ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(kx, ky, 1.2 * d, 0, 7); ctx.fill(); }
-    ctx.fillStyle = '#6b3a1c'; ctx.beginPath(); ctx.ellipse(-s * 0.9, 0, s * 0.95, s * 0.75, 0, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#4a2812'; ctx.beginPath(); ctx.ellipse(s * 0.25, 0, s * 0.5, s * 0.42, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#efe2c8'; for (const [ex, ey] of [[0.55, 0.12], [0.55, -0.12], [0.45, 0.24], [0.45, -0.24]]) { ctx.beginPath(); ctx.arc(s * ex, s * ey, 0.06 * s, 0, 7); ctx.fill(); }
-    ctx.restore();
+    const s = Math.max(8 * d, sc * 0.3), c = Math.cos(ang), sn = Math.sin(ang), T = (u, v) => [x + u * c - v * sn, y + u * sn + v * c];
+    const LEG = [0.55, 1.15, 1.95, 2.5];                                               // leg angles from the head, radians
+    for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 4; i++) {           // legs: outlined tubes, knots at the joints, stepping with the walk
+      const ph = legT + i * Math.PI / 2 + (side > 0 ? Math.PI : 0), a = LEG[i] + 0.18 * Math.sin(ph), lift = 0.15 * Math.max(0, Math.cos(ph));
+      const hip = [s * 0.25, side * s * 0.2], knee = [hip[0] + Math.cos(a) * s * 1.3, side * (s * 0.2 + Math.sin(a) * s * 1.3)];
+      const foot = [knee[0] + Math.cos(a + (i < 2 ? -0.5 : 0.5)) * s * (1.5 - lift), side * (Math.abs(knee[1]) + Math.sin(a + (i < 2 ? -0.5 : 0.5)) * s * (1.5 - lift))];
+      K.leg([T(...hip), T(...knee), T(...foot)], Math.max(1, 0.09 * s), { seed: 70 + i + 4 * (side + 1) }); }
+    const ab = T(-s * 0.9, 0), ce = T(s * 0.25, 0);
+    K.ball(ab[0], ab[1], s * 0.95, { ry: s * 0.75, rot: ang, seed: 5 });
+    K.ball(ce[0], ce[1], s * 0.5, { ry: s * 0.42, rot: ang, seed: 6, wash: Pyro.tint('rust', 0.25) });
+    for (const [ex, ey] of [[0.55, 0.12], [0.55, -0.12], [0.45, 0.24], [0.45, -0.24]]) { const e = T(s * ex, s * ey); K.knot(e[0], e[1], Math.max(1, 0.07 * s)); }
   }
   const names = { out: 'walking out along a new radius (shelf eye + steer)', home: 'walking home to the hub (shelf eye + steer)', toframe: 'going to the frame to start the spiral', spiral: 'laying the spiral', done: 'web finished', stuck: 'stuck (gave up after 30,000 ticks)' };
-  function status() { const k = keeper === 'hand' ? 'hand rule' : 'KEEP ' + keeper.replace('keep_avg_', '');
+  function status() { const k = keeper === 'hand' ? 'hand rule' : parts.keep_meta[keeper].label;
     let laps = 0; if (sp.anch.length > 2) { let a0 = Math.atan2(sp.anch[0][1], sp.anch[0][0]), tot = 0; for (let i = 1; i < sp.anch.length; i++) { const a1 = Math.atan2(sp.anch[i][1], sp.anch[i][0]); let da = a1 - a0; da = ((da + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; tot += da; a0 = a1; } laps = tot / (2 * Math.PI); }
     st.textContent = `frame ${seed} · tick ${sp.t} · ${names[sp.mode]}${sp.mode === 'spiral' ? ' by ' + k : ''}\nradii ${sp.rsegs.length} · glue points ${Math.max(0, sp.anch.length - 1)} · laps ${laps.toFixed(1)}`; st.style.whiteSpace = 'pre-line'; }
   function loop() {

@@ -35,10 +35,26 @@
  },
  "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
  "scores": {
-  "rmse_late1": 0.024774977937340736
+  "rmse_late1": 0.024774977937340736,
+  "webs": {
+   "m1.0": {
+    "good": 10,
+    "full": 10,
+    "of": 10,
+    "spacing": [
+     0.479,
+     0.507
+    ],
+    "cv": [
+     0.051,
+     0.109
+    ]
+   }
+  }
  },
- "ready": null,
- "bar": "closed loop: builds the capture spiral on 10 fresh frames with no crossings and spacing within 20% of the hand rule (spider/keep_eval.py)",
+ "ready": false,
+ "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
  "log": "LOG 2026-12-08 23:39",
- "minutes": 8.1
+ "minutes": 8.1,
+ "held": "summed-links control arm (breaks the averaging rule); kept for the comparison, not for boards"
 }
