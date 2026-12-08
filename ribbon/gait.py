@@ -16,6 +16,8 @@ are read out with the reference's own answer weights and must show the designed 
   python gait.py ref                                  -> runs/gait_body_ref.pt
   JOB=body|invert PORTS=1|0 SEED=1..3 python gait.py  -> runs/gait_<job>_<ported|bare>_s<seed>.pt, results/gait_<...>.json
   python gait.py boards                               -> results/gait_boards.json
+  SEED=1..3 python gait.py restore                    -> runs/gait_restore_s<seed>.pt: a RESTORING port slice (LOG 2026-12-08 09:41)
+  python gait.py rboards                              -> results/gait_rboards.json: sandwich parts through the reference port vs restorers
 Score: a segment is FOLLOWED when its output, over the ticks after the wave can have reached it (+6), is within RMSE 0.25 of the design;
 a board's score is the share of followed segments (and whether the tail segment is followed)."""
 import os, sys, json, time, math
@@ -61,9 +63,13 @@ def layout(segs, ports):
     return owner, jobs, [t for t, j in enumerate(jobs) if j != 'port']
 
 
-def make_clock(B, T, rng):
+def make_clock(B, T, rng, damage=False):
     P = torch.tensor(rng.uniform(12, 24, B), dtype=torch.float32)[:, None]; ph = torch.tensor(rng.uniform(0, 2 * math.pi, B), dtype=torch.float32)[:, None]
-    return P, ph, wave(2 * math.pi * torch.arange(T)[None] / P + ph)
+    x = 2 * math.pi * torch.arange(T)[None] / P + ph; c = wave(x)
+    if damage:      # RESTORE training: wrong amplitude (0.3-1.5) and a second harmonic (0-0.3, random phase) at the head
+        amp = torch.tensor(rng.uniform(0.3, 1.5, B), dtype=torch.float32)[:, None]; h2 = torch.tensor(rng.uniform(0, 0.3, B), dtype=torch.float32)[:, None]
+        c = amp * (c + h2 * torch.sin(2 * x + torch.tensor(rng.uniform(0, 2 * math.pi, B), dtype=torch.float32)[:, None]))
+    return P, ph, c
 
 
 def wave(x): return torch.sin(x) if WAVE == 'sine' else torch.sign(torch.sin(x))
@@ -87,8 +93,34 @@ def score(Ps, segs, ports, rng, B=64):
     owner, jobs, di = layout(segs, ports); T = len(owner) * LAG + WARM + TAIL; P, ph, clock = make_clock(B, T, rng)
     Y, start = design(P, ph, jobs, T); out = run_t(Ps, owner, clock, T); m = mask(start, T)
     rmse = torch.sqrt((((out - Y) ** 2) * m[None]).sum((0, 1)) / (m.sum(0) * B))[di]       # per data slice
-    ok = (rmse < TOL).float()
-    return dict(followed=float(ok.mean()), tail=bool(ok[-1] > 0), rmse_tail=float(rmse[-1]), rmse_median=float(rmse.median()), n=len(di))
+    ok = (rmse < TOL).float(); fr, amp = phase_free(out, P, ph, jobs, start, T); okf = (fr[di] < TOL).float(); pe = phase_err(out, P, ph, jobs, start, T)
+    return dict(followed=float(ok.mean()), tail=bool(ok[-1] > 0), rmse_tail=float(rmse[-1]), rmse_median=float(rmse.median()), n=len(di),
+                followed_pf=float(okf.mean()), tail_pf=bool(okf[-1] > 0), amp_tail=float(amp[di][-1]), amp_median=float(amp[di].median()), phase_tail=float(pe[di][-1]))
+
+
+def _fit(out, P, ph, jobs, start, T):
+    """per slice and sequence: least-squares fit out ~ a*design + b*quadrature over the counted ticks -> a, b [B, S], mask"""
+    t = torch.arange(T)[None].float(); A, Bq = [], []; m = mask(start, T)
+    sign, lag = 1.0, 0
+    for k, j in enumerate(jobs):
+        lag += LAG; sign = -sign if j == 'invert' else sign; x = 2 * math.pi * (t - lag) / P + ph
+        d, q, w = sign * torch.sin(x), sign * torch.cos(x), m[:, k][None]
+        A.append((out[:, :, k] * d * w).sum(1) / (d * d * w).sum(1)); Bq.append((out[:, :, k] * q * w).sum(1) / (q * q * w).sum(1))
+    return torch.stack(A, 1), torch.stack(Bq, 1), m
+
+
+def phase_free(out, P, ph, jobs, start, T):
+    """RMSE against a unit sine at the best phase (per slice and sequence), and the median fitted amplitude per slice"""
+    a, b, m = _fit(out, P, ph, jobs, start, T); phi = torch.atan2(b, a); t = torch.arange(T)[None].float(); R = []
+    sign, lag = 1.0, 0
+    for k, j in enumerate(jobs):
+        lag += LAG; sign = -sign if j == 'invert' else sign; y = sign * torch.sin(2 * math.pi * (t - lag) / P + ph + phi[:, k:k + 1]); w = m[:, k][None]
+        R.append(torch.sqrt((((out[:, :, k] - y) ** 2) * w).sum() / (w.sum() * out.shape[0])))
+    return torch.stack(R), torch.sqrt(a * a + b * b).median(0).values
+
+
+def phase_err(out, P, ph, jobs, start, T):
+    a, b, _ = _fit(out, P, ph, jobs, start, T); return (torch.atan2(b, a) * 180 / math.pi).median(0).values
 
 
 def load(name, seed):
@@ -98,6 +130,15 @@ def load(name, seed):
 def train(name, job, ports, seed, P0=None):
     torch.manual_seed(seed); rng = np.random.default_rng(seed + 100); net = W2.Vol(seed); opt = torch.optim.Adam(net.parameters(), lr=W2.LR); hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
+        if ports == 3:      # RESTORE: reference stretch -> this slice twice (the port) -> reference stretch; head damaged, design clean
+            segs = [(0, int(rng.integers(2, 7)), 'port'), (1, PW, 'body'), (0, int(rng.integers(2, 5)), 'port')]
+            owner, jobs, _ = layout(segs, False); T = len(owner) * LAG + WARM + 24; P, ph, clock = make_clock(BATCH, T, rng, True)
+            Y, start = design(P, ph, jobs, T); out = run_t([P0, Bd.params(net)], owner, clock, T, W2.NOISE); m = mask(start, T)
+            keep = list(range(segs[0][1], len(owner)))
+            loss = (((out - Y) ** 2) * m[None])[:, :, keep].sum() / (m[:, keep].sum() * BATCH)
+            opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+            if step % 250 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'{name} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
+            continue
         if ports == 2:      # SANDWICH: the part sits between stretches of the frozen reference (owner 0), so it must read the reference's
             # code at its input and write it at its output: one code for every part, by construction
             n = int(rng.integers(NSEG // 2, NSEG + 1)); b = int(rng.integers(PW, 2 * PW + 1))
@@ -125,6 +166,8 @@ def main():
         ev = {n: score([p, p], [(1, n, 'body')], False, np.random.default_rng(900 + n)) for n in (6, 24, 96)}
         json.dump(dict(name=REFNAME, wave=WAVE, lag=LAG, nseg=NSEG, hist=hist, test=ev, minutes=sec / 60), open(f'{HERE}/results/{REFNAME}.json', 'w'), indent=1); print(json.dumps(ev)); return
     if cmd == 'boards': return boards()
+    if cmd == 'rboards': return rboards()
+    if cmd == 'restore': return restore_main()
     P0 = load(REFNAME, 0); name = f"gait_{JOB}_{['bare', 'ported', 'sandwich'][PORTS]}_s{SEED}{TAG}"
     p, hist, sec = train(name, JOB, PORTS, SEED, P0); ev = {}
     for n in (6, 24, 96):
@@ -163,6 +206,59 @@ def boards():
             for join in ('port', 'direct'):
                 e = [o for o in out if o['parts'] == kind and o['segments'] == n and o['join'] == join]
                 if e: print(f"{kind} {n} {join}: {len(e)} boards, all segments followed in {sum(o['followed'] == 1 for o in e)}, tail followed in {sum(o['tail'] for o in e)}, median share {np.median([o['followed'] for o in e]):.2f}", flush=True)
+
+
+@torch.no_grad()
+def restore_test(P0, R, rng, B=64):
+    """reference 4 -> port (R, 2 slices) -> reference 6; head amplitude a in 0.3..1.5 (pure sine): amplitude and RMSE at the port and after"""
+    out = {}
+    for a in (0.3, 0.5, 0.75, 1.0, 1.25, 1.5):
+        segs = [(0, 4, 'port'), (1, PW, 'body'), (0, 6, 'port')]; owner, jobs, _ = layout(segs, False); T = len(owner) * LAG + WARM + TAIL
+        P, ph, clock = make_clock(B, T, rng); clock = a * clock; Y, start = design(P, ph, jobs, T); o = run_t([P0, R], owner, clock, T)
+        fr, amp = phase_free(o, P, ph, jobs, start, T); pe = phase_err(o, P, ph, jobs, start, T)
+        out[str(a)] = dict(amp_in=round(float(amp[3]), 3), amp_port=round(float(amp[5]), 3), amp_end=round(float(amp[-1]), 3), phase_end=round(float(pe[-1]), 1), rmse_pf_end=round(float(fr[-1]), 3))
+    return out
+
+
+def restore_main():
+    P0 = load(REFNAME, 0); name = f'gait_restore_s{SEED}{TAG}'
+    p, hist, sec = train(name, 'body', 3, SEED, P0); ev = restore_test(P0, p, np.random.default_rng(77)); ev_ref = restore_test(P0, P0, np.random.default_rng(77))
+    for k in ev: print(name, 'head amp', k, 'restorer', ev[k], ' reference port', ev_ref[k], flush=True)
+    json.dump(dict(name=name, seed=SEED, lag=LAG, steps=STEPS, hist=hist, test=ev, test_reference_port=ev_ref, minutes=sec / 60), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
+
+
+def rboards():
+    """the round-3 sandwich parts on random boards (same boards for every port, paired). Ports, written as slices of (reference | restorer):
+    ref = 2 reference slices (round 3); ref6 = 6 reference slices (length control); restore_sK = 2 restorer slices alone;
+    pad_sK = 2 reference + 2 restorer + 2 reference (the restorer only ever met reference slices in training, LOG 2026-12-08 09:41)"""
+    P0 = load(REFNAME, 0); pool = {(j, s): load(f'gait_{j}_sandwich_s{s}{TAG}', s) for j in ('body', 'invert') for s in (1, 2, 3)}; names = list(pool)
+    ports = {'ref': [('ref', PW)], 'ref6': [('ref', 3 * PW)]}; R = {}
+    for s in (1, 2, 3):
+        if os.path.exists(f'{HERE}/runs/gait_restore_s{s}{TAG}.pt'):
+            R[s] = load(f'gait_restore_s{s}{TAG}', s); ports[f'restore_s{s}'] = [(s, PW)]; ports[f'pad_s{s}'] = [('ref', PW), (s, PW), ('ref', PW)]
+    out = []; g = np.random.default_rng(5)
+    for n in (24, 96):
+        for i in range(20):
+            while True:
+                pick = [names[j] for j in g.integers(0, len(names), n // 6)]
+                if len(set(pick)) > 1: break
+            for pn, spec in ports.items():
+                Ps = [P0] + [pool[k] for k in pick] + [R[s] for s in R]; ridx = {s: len(pick) + 1 + j for j, s in enumerate(R)}; segs = []
+                for j, k in enumerate(pick):
+                    if j: segs += [(0 if who == 'ref' else ridx[who], w, 'port') for who, w in spec]
+                    segs.append((j + 1, 6, k[0]))
+                r = score(Ps, segs, False, np.random.default_rng(1000 * i + n), B=32)
+                out.append(dict(port=pn, segments=n, board=i, pick=[f'{k[0][0]}{k[1]}' for k in pick], **r))
+                print(f"{n} board {i:2d} {pn:11s} followed {r['followed']:.2f} phase-free {r['followed_pf']:.2f} tail amp {r['amp_tail']:.2f} phase {r['phase_tail']:+.0f}", flush=True)
+    fn = f'{HERE}/results/gait_rboards{TAG}.json'
+    if os.path.exists(fn): fn = fn.replace('.json', '_r2.json')                       # never overwrite an earlier result file
+    json.dump(out, open(fn, 'w'), indent=1)
+    for n in (24, 96):
+        for pn in ports:
+            e = [o for o in out if o['segments'] == n and o['port'] == pn]
+            print(f"{n} {pn}: {len(e)} boards; strict: all followed {sum(o['followed'] == 1 for o in e)}, median share {np.median([o['followed'] for o in e]):.2f}; "
+                  f"phase-free: all followed {sum(o['followed_pf'] == 1 for o in e)}, median share {np.median([o['followed_pf'] for o in e]):.2f}; "
+                  f"tail amp median {np.median([o['amp_tail'] for o in e]):.2f}, tail phase median {np.median([o['phase_tail'] for o in e]):+.0f} deg", flush=True)
 
 
 if __name__ == '__main__':

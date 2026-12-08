@@ -1,0 +1,47 @@
+learned parts: [('body', 1), ('body', 2), ('body', 3), ('invert', 2), ('invert', 3)]
+pairs port: 20 pairs of learned parts; phase-free 1.00 in 20, strict 1.00 in 20
+pairs direct: 20 pairs of learned parts; phase-free 1.00 in 11, strict 1.00 in 10
+24 board  0 port: strict 1.00 pf 1.00 amp 1.03 ph +2 | direct: pf 0.67
+24 board  1 port: strict 1.00 pf 1.00 amp 1.06 ph +1 | direct: pf 0.50
+24 board  2 port: strict 1.00 pf 1.00 amp 1.04 ph -3 | direct: pf 0.25
+24 board  3 port: strict 1.00 pf 1.00 amp 1.03 ph +2 | direct: pf 0.50
+24 board  4 port: strict 1.00 pf 1.00 amp 1.01 ph +0 | direct: pf 0.88
+24 board  5 port: strict 1.00 pf 1.00 amp 1.01 ph +1 | direct: pf 1.00
+24 board  6 port: strict 1.00 pf 1.00 amp 1.04 ph -1 | direct: pf 0.25
+24 board  7 port: strict 1.00 pf 1.00 amp 1.03 ph -0 | direct: pf 0.50
+24 board  8 port: strict 1.00 pf 1.00 amp 1.01 ph +1 | direct: pf 0.58
+24 board  9 port: strict 1.00 pf 1.00 amp 1.00 ph +3 | direct: pf 1.00
+24 board 10 port: strict 1.00 pf 1.00 amp 1.07 ph -2 | direct: pf 0.96
+24 board 11 port: strict 1.00 pf 1.00 amp 1.03 ph -1 | direct: pf 0.29
+24 board 12 port: strict 1.00 pf 1.00 amp 1.01 ph +0 | direct: pf 0.42
+24 board 13 port: strict 1.00 pf 1.00 amp 1.06 ph -1 | direct: pf 0.50
+24 board 14 port: strict 1.00 pf 1.00 amp 1.01 ph +4 | direct: pf 0.71
+24 board 15 port: strict 1.00 pf 1.00 amp 1.00 ph +1 | direct: pf 1.00
+24 board 16 port: strict 1.00 pf 1.00 amp 1.03 ph +0 | direct: pf 0.50
+24 board 17 port: strict 1.00 pf 1.00 amp 1.05 ph -1 | direct: pf 0.50
+24 board 18 port: strict 1.00 pf 1.00 amp 1.04 ph -3 | direct: pf 0.29
+24 board 19 port: strict 1.00 pf 1.00 amp 1.00 ph -0 | direct: pf 0.96
+96 board  0 port: strict 0.99 pf 1.00 amp 0.98 ph +5 | direct: pf 0.12
+96 board  1 port: strict 0.92 pf 0.95 amp 0.91 ph +4 | direct: pf 0.19
+96 board  2 port: strict 1.00 pf 1.00 amp 1.02 ph -4 | direct: pf 0.06
+96 board  3 port: strict 0.96 pf 1.00 amp 0.93 ph +4 | direct: pf 0.28
+96 board  4 port: strict 1.00 pf 1.00 amp 0.94 ph +6 | direct: pf 0.12
+96 board  5 port: strict 1.00 pf 1.00 amp 0.99 ph +3 | direct: pf 0.10
+96 board  6 port: strict 0.94 pf 1.00 amp 0.95 ph -4 | direct: pf 0.25
+96 board  7 port: strict 0.86 pf 0.92 amp 0.89 ph +5 | direct: pf 0.12
+96 board  8 port: strict 1.00 pf 1.00 amp 0.98 ph +3 | direct: pf 0.40
+96 board  9 port: strict 0.93 pf 1.00 amp 0.94 ph +3 | direct: pf 0.35
+96 board 10 port: strict 0.96 pf 1.00 amp 1.00 ph +2 | direct: pf 0.07
+96 board 11 port: strict 0.97 pf 1.00 amp 0.95 ph -1 | direct: pf 0.23
+96 board 12 port: strict 1.00 pf 1.00 amp 0.99 ph +1 | direct: pf 0.25
+96 board 13 port: strict 1.00 pf 1.00 amp 0.96 ph +1 | direct: pf 0.14
+96 board 14 port: strict 0.97 pf 1.00 amp 0.97 ph +1 | direct: pf 0.12
+96 board 15 port: strict 0.97 pf 1.00 amp 0.98 ph -2 | direct: pf 0.16
+96 board 16 port: strict 1.00 pf 1.00 amp 0.96 ph +5 | direct: pf 0.06
+96 board 17 port: strict 0.91 pf 0.96 amp 0.91 ph +1 | direct: pf 0.14
+96 board 18 port: strict 0.98 pf 1.00 amp 0.98 ph +10 | direct: pf 0.10
+96 board 19 port: strict 1.00 pf 1.00 amp 0.94 ph +4 | direct: pf 0.12
+dip 24 port: strict all 20/20 median 1.00; phase-free all 20/20 median 1.00; tail amp 1.03 phase +0
+dip 24 direct: strict all 3/20 median 0.50; phase-free all 3/20 median 0.50; tail amp 0.47 phase -2
+dip 96 port: strict all 8/20 median 0.97; phase-free all 17/20 median 1.00; tail amp 0.96 phase +3
+dip 96 direct: strict all 0/20 median 0.12; phase-free all 0/20 median 0.13; tail amp 0.05 phase +17
