@@ -96,7 +96,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       </div>
 
       <h2>The danger eye: a board of shelf parts</h2>
-      <svg class="board" viewBox="0 0 560 210" role="img" aria-label="Board: food eye ring to bearing part to arrow; danger eye ring to the same bearing part to arrow, through a half-turn seam; both into the arrow adder; adder to steer part to cord and legs">
+      <svg class="board pyro" viewBox="0 0 560 210" role="img" aria-label="Board: food eye ring to bearing part to arrow; danger eye ring to the same bearing part to arrow, through a half-turn seam; both into the arrow adder; adder to steer part to cord and legs">
         <circle cx="46" cy="52" r="26" class="f"/><text x="46" y="56" class="t" text-anchor="middle">food</text><text x="46" y="96" class="t s" text-anchor="middle">12 eyes, 15 m</text>
         <circle cx="46" cy="160" r="26" class="w"/><text x="46" y="164" class="t" text-anchor="middle">water</text><text x="46" y="204" class="t s" text-anchor="middle">same eyes, 4 m</text>
         <rect x="102" y="34" width="92" height="36" rx="6" class="p"/><text x="148" y="57" class="t" text-anchor="middle">bearing</text>
@@ -128,6 +128,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </section>
 
+<script src="../style/pyro.js"></script>
 <script src="../arena/parts.js"></script>
 <script>VBUG.load(VBUG.parts);</script>
 <script src="../arena/arena.js"></script>
@@ -140,7 +141,7 @@ const $ = id => document.getElementById(id), T = window.TERRAIN, Wd = T.W;
 const DARK = matchMedia('(prefers-color-scheme: dark)');
 const PAL = { light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'], dark: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'] };
 const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
-let cssCache = {}; DARK.addEventListener('change', () => { cssCache = {}; relief = null; });
+let cssCache = {}; DARK.addEventListener('change', () => { cssCache = {}; });
 const css = v => cssCache[v] || (probe.style.color = `var(${v})`, cssCache[v] = getComputedStyle(probe).color);
 let I = null, speed = 1, playing = true, watch = null, frame = 0, slotOf = new Map();
 
@@ -159,67 +160,95 @@ document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = 
 $('skip').onclick = () => { const g = I.gen, t0 = performance.now(); while (I.gen === g && performance.now() - t0 < 30000) tick(); };
 $('reset').onclick = newRun; $('oShore').onchange = newRun;
 
-// ---------- the map ----------
-const cv = $('map'), g = cv.getContext('2d'); let relief = null, flecks = null;
-function resize() { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+// ---------- the map, in the owner's pyrography style (docs/style/pyro.js): wood board, burnt contour lines every 0.5 m, hatched
+// cliffs, the water as a soft sea wash between burnt banks, plank bridges, bugs as the arena's tubes with knotted legs ----------
+const cv = $('map'), g = cv.getContext('2d'), PK = Pyro.kit(g); let still = null, flecks = null, masks = null;
+function resize() { const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); still = null; masks = null; }
 new ResizeObserver(resize).observe(cv);
+const DPR = () => Math.min(2, devicePixelRatio || 1);
 const scale = () => Math.min(cv.width, cv.height) / Wd.L;
 const toScr = p => { const s = scale(); return [cv.width / 2 + p[0] * s, cv.height / 2 - p[1] * s]; };
-function makeRelief() {                            // hill-shaded ground, hatched cliffs, water, from the valley raster (one pixel per 25 cm cell)
-  const V = T.valley(), n = V.n, c = document.createElement('canvas'); c.width = n; c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), dark = DARK.matches;
-  const ground = dark ? [62, 52, 36] : [226, 214, 172], cliff = dark ? [92, 62, 40] : [150, 104, 66], water = dark ? [40, 86, 128] : [120, 170, 210];
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, o = ((n - 1 - j) * n + i) * 4, H = V.H;
-    const gx = i > 0 && i < n - 1 ? (H[k + 1] - H[k - 1]) / 0.5 : 0, gy = j > 0 && j < n - 1 ? (H[k + n] - H[k - n]) / 0.5 : 0, shade = Math.max(-0.35, Math.min(0.35, -0.5 * gx + 0.5 * gy)), up = Math.min(1, H[k] / 4);
-    let col = V.wet[k] ? water : V.cliff[k] ? cliff : ground; col = col.map(v => v * (1 + shade) * (V.wet[k] ? 1 : 1 + (dark ? 0.35 : -0.1) * up));
-    if (V.cliff[k] && !V.wet[k] && ((i + j) % 6 < 2)) col = col.map(v => v * 0.75);           // hatching
-    im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 255; }
-  x.putImageData(im, 0, 0); relief = c;
-  flecks = []; for (let q = 0; q < 2500 && flecks.length < 260; q++) { const p = [(Math.random() - 0.5) * Wd.L, (Math.random() - 0.5) * Wd.L], w = V.water(p[0], p[1]); if (w) flecks.push({ p, w, ph: Math.random() }); }
+function contour(F, n, level, toXY, ctx) {        // marching squares on an n x n field; segments added to ctx's current path
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) {
+    const v = [F[j * n + i], F[j * n + i + 1], F[(j + 1) * n + i + 1], F[(j + 1) * n + i]], c = (v[0] > level) | (v[1] > level) << 1 | (v[2] > level) << 2 | (v[3] > level) << 3;
+    if (c === 0 || c === 15) continue;
+    const e = k => { const a = v[k], b = v[(k + 1) % 4], t = (level - a) / (b - a), P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], p = P[k], q = P[(k + 1) % 4]; return toXY(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t); };
+    const S = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 1], [2, 3]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[3, 0]] }[c];
+    for (const [k1, k2] of S) { const a = e(k1), b = e(k2); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
 }
-const regionTint = ['rgba(120,170,60,0.16)', 'rgba(120,170,60,0.16)', 'rgba(120,170,60,0.16)', 'rgba(120,170,60,0.16)'];
-let regionMasks = null;
-function makeMasks() { const n = 120, masks = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }), ims = masks.map(c => c.getContext('2d').createImageData(n, n));
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -Wd.L / 2 + (i + 0.5) * Wd.L / n, y = Wd.L / 2 - (j + 0.5) * Wd.L / n; if (!T.valley().land(x, y)) continue; const r = T.regionOf(x, y), o = (j * n + i) * 4;
-    ims[r].data[o] = 130; ims[r].data[o + 1] = 190; ims[r].data[o + 2] = 70; ims[r].data[o + 3] = 60; }
-  masks.forEach((c, r) => c.getContext('2d').putImageData(ims[r], 0, 0)); regionMasks = masks; }
-function bugPts(B) { const e = B.e, [c] = e.shape(e.q), hips = e.hips(), feet = e.feet(), W2 = q => e.world(q);
-  const body = [W2([c[0][0] + 0.5, 0])].concat(c.map(W2)); const tl = c[c.length - 1]; body.push(W2([tl[0] - 0.45, tl[1]])); return { body, legs: hips.map((h, i) => [W2(h), W2(feet[i])]) }; }
-function arrow(p, v, len, col, w) { const s = scale(), a = toScr(p), b = [a[0] + v[0] * len * s, a[1] - v[1] * len * s], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), hh = 6 * w;
-  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w * 1.6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-  g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - hh * Math.cos(ang - 0.45), b[1] - hh * Math.sin(ang - 0.45)); g.lineTo(b[0] - hh * Math.cos(ang + 0.45), b[1] - hh * Math.sin(ang + 0.45)); g.fill(); }
+function makeStill() {                             // everything that does not move, drawn once per canvas size
+  const V = T.valley(), N = V.n, c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const q = c.getContext('2d'), K = Pyro.kit(q), s = scale(), d = DPR();
+  K.ground(c.width, c.height, 4);
+  const m = 2, n = N / m, F = new Float32Array(n * n), Wt = new Float32Array(n * n), Cl = new Float32Array(n * n);      // 50 cm samples
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let h = 0, w = 0, cl = 0; for (let b = 0; b < m; b++) for (let a = 0; a < m; a++) { const k = (j * m + b) * N + i * m + a; h += V.H[k]; w += V.wet[k] ? 1 : 0; cl += V.cliff[k] && !V.wet[k] ? 1 : 0; }
+    F[j * n + i] = h / (m * m); Wt[j * n + i] = w / (m * m); Cl[j * n + i] = cl / (m * m); }
+  const XY = (i, j) => toScr([-Wd.L / 2 + (i + 0.5) * Wd.L / n, -Wd.L / 2 + (j + 0.5) * Wd.L / n]);
+  // the water: a soft sea wash under everything, then burnt banks
+  const wash = document.createElement('canvas'); wash.width = n; wash.height = n; const wq = wash.getContext('2d'), im = wq.createImageData(n, n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const o = ((n - 1 - j) * n + i) * 4; if (Wt[j * n + i] > 0.4) { im.data[o] = 52; im.data[o + 1] = 110; im.data[o + 2] = 150; im.data[o + 3] = 105; } }
+  wq.putImageData(im, 0, 0); const [x0, y0] = toScr([-Wd.L / 2, Wd.L / 2]); q.imageSmoothingEnabled = true; q.drawImage(wash, x0, y0, Wd.L * s, Wd.L * s);
+  // stipple on the slopes that face away from the light (upper left), as on the board
+  q.fillStyle = Pyro.ink(0.45);
+  for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const k = j * n + i; if (Wt[k] > 0.2) continue; const gx = (F[k + 1] - F[k - 1]), gy = (F[k + n] - F[k - n]), away = gx * 0.6 - gy * 0.8;
+    if (away <= 0.04) continue; const dens = Math.min(1, away * 1.6); for (let t = 0; t < 3; t++) if (Pyro.hn(k * 3 + t) < dens) { const p = XY(i + Pyro.hn(k + t * 7) - 0.5, j + Pyro.hn(k * 5 + t) - 0.5); q.fillRect(p[0] - 0.6 * d, p[1] - 0.6 * d, 1.2 * d, 1.2 * d); } }
+  // contour lines every 0.5 m of height (thin), every 2 m a little darker
+  for (let lv = 0.5; lv < 6; lv += 0.5) { q.beginPath(); contour(F, n, lv, XY, q); q.strokeStyle = Pyro.ink(lv % 2 === 0 ? 0.55 : 0.3); q.lineWidth = (lv % 2 === 0 ? 1.1 : 0.8) * d; q.stroke(); }
+  // cliffs: short hatching across the slope
+  q.strokeStyle = Pyro.ink(0.55); q.lineWidth = 0.9 * d; q.beginPath();
+  for (let j = 1; j < n - 1; j += 2) for (let i = 1; i < n - 1; i += 2) { const k = j * n + i; if (Cl[k] < 0.5) continue; let gx = F[k + 1] - F[k - 1], gy = F[k + n] - F[k - n]; const l = Math.hypot(gx, gy) || 1; gx /= l; gy /= l;
+    const p = XY(i, j), L = 0.7 * s; q.moveTo(p[0] - gx * L, p[1] + gy * L); q.lineTo(p[0] + gx * L, p[1] - gy * L); }
+  q.stroke();
+  // the banks: burnt lines where water meets land
+  q.beginPath(); contour(Wt, n, 0.5, XY, q); q.strokeStyle = Pyro.ink(0.85); q.lineWidth = 1.5 * d; q.stroke();
+  // bridges: plank decks with burnt rails and a light ochre wash
+  T.BRIDGES.forEach((b, bi) => { const box = b.axis === 'y' ? [T.riverX(b.at) - Wd.RIV_W - 0.5, b.at - Wd.BR_W, T.riverX(b.at) + Wd.RIV_W + 0.5, b.at + Wd.BR_W] : [b.at - Wd.BR_W, Wd.CANAL_Y - Wd.CAN_W - 0.5, b.at + Wd.BR_W, Wd.CANAL_Y + Wd.CAN_W + 0.5];
+    const A = toScr([box[0], box[3]]), B = toScr([box[2], box[1]]); q.fillStyle = 'rgba(234,214,171,1)'; q.fillRect(A[0], A[1], B[0] - A[0], B[1] - A[1]); q.fillStyle = Pyro.tint('ochre', 0.3); q.fillRect(A[0], A[1], B[0] - A[0], B[1] - A[1]);
+    const np = 8; for (let k = 1; k < np; k++) { if (b.axis === 'y') { const y = A[1] + (B[1] - A[1]) * k / np; K.seg(A[0], y, B[0], y, { w: 0.8 * d, a: 0.45, seed: bi * 20 + k, ends: false }); } else { const x = A[0] + (B[0] - A[0]) * k / np; K.seg(x, A[1], x, B[1], { w: 0.8 * d, a: 0.45, seed: bi * 20 + k, ends: false }); } }
+    if (b.axis === 'y') { K.seg(A[0], A[1], B[0], A[1], { w: 1.8 * d, a: 0.9, seed: bi * 7 }); K.seg(A[0], B[1], B[0], B[1], { w: 1.8 * d, a: 0.9, seed: bi * 7 + 1 }); }
+    else { K.seg(A[0], A[1], A[0], B[1], { w: 1.8 * d, a: 0.9, seed: bi * 7 }); K.seg(B[0], A[1], B[0], B[1], { w: 1.8 * d, a: 0.9, seed: bi * 7 + 1 }); } });
+  K.line([[x0 + 1, y0 + 1], [x0 + Wd.L * s - 1, y0 + 1], [x0 + Wd.L * s - 1, y0 + Wd.L * s - 1], [x0 + 1, y0 + Wd.L * s - 1]], { close: true, w: 1.6 * d, a: 0.7, seed: 9 });
+  K.label('ridge', ...toScr([-22, 4]), { size: 13 * d, a: 0.7 }); K.label('pass', ...toScr([-13, 3.2]), { size: 12 * d, a: 0.7 }); K.label('hill', ...toScr([20.5, -17.5]), { size: 13 * d, a: 0.7 });
+  K.label('river', ...toScr([5.5, -7]), { size: 13 * d, a: 0.7 }); K.label('canal', ...toScr([23, 9.5]), { size: 13 * d, a: 0.7 });
+  still = c;
+  flecks = []; for (let k = 0; k < 4000 && flecks.length < 220; k++) { const p = [(Pyro.hn(k) - 0.5) * Wd.L, (Pyro.hn(k + 0.37) - 0.5) * Wd.L], w = V.water(p[0], p[1]); if (w) flecks.push({ p, w, ph: Pyro.hn(k * 3.3) }); }
+}
+function makeMasks() { const n = 120; masks = [0, 1, 2, 3].map(r => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n, n), col = Pyro.TINT.moss;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const X = -Wd.L / 2 + (i + 0.5) * Wd.L / n, Y = Wd.L / 2 - (j + 0.5) * Wd.L / n; if (!T.valley().land(X, Y) || T.regionOf(X, Y) !== r) continue; const o = (j * n + i) * 4;
+    im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 46; }
+  x.putImageData(im, 0, 0); return c; }); }
+function bugPts(B) { const e = B.e, [c] = e.shape(e.q), hips = e.hips(), feet = e.feet(), grip = e.grip(), W2 = q => e.world(q);
+  const body = [W2([c[0][0] + 0.5, 0])].concat(c.map(W2)); const tl = c[c.length - 1]; body.push(W2([tl[0] - 0.45, tl[1]])); return { body, legs: hips.map((h, i) => [W2(h), W2(feet[i]), grip[i] > 0.5]) }; }
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+function drawBug(B) {                              // as the arena (docs/arena/index.html drawBugGlyph): legs as burnt strokes, body a washed tube
+  const s = scale(), P = toScr, { body, legs } = bugPts(B), rgb = hexRgb(colOf(T.speciesOf(B.g))), a = B.dead ? 0.35 : 0.9, seed = ((B.g && B.g.id) || 1) * 7;
+  legs.forEach(([h, f, gr], i) => { const p0 = P(h), p1 = P(f); PK.line([p0, [(p0[0] + p1[0]) / 2 + (p1[1] - p0[1]) * 0.15, (p0[1] + p1[1]) / 2 - (p1[0] - p0[0]) * 0.15], p1], { w: Math.max(1, 0.08 * s), a: a * 0.85, seed: seed + i, ends: false });
+    if (gr) PK.knot(p1[0], p1[1], Math.max(1.2, 0.09 * s), a); });
+  const pts = body.map(P), r = Math.max(2.2, 0.3 * s);
+  PK.tube(pts, pts.map((_, k) => r * (k === 0 ? 0.8 : k === pts.length - 1 ? 0.55 : 1)), { seed, a, wash: B.dead ? null : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.45)`, knots: s > 9, cap: false });
+  const hd = pts[0]; PK.ball(hd[0], hd[1], Math.max(2, 0.32 * s), { seed: seed + 3, a, n: 10, wash: B.b.shoreOn && !B.dead ? Pyro.tint('ash', 0.6) : null });
+  const d = DPR();
+  if (B.dead) { const m = P(B.e.pos), q = 0.6 * s, col = Pyro.tint('ember', 0.9); PK.seg(m[0] - q, m[1] - q, m[0] + q, m[1] + q, { w: 2 * d, col }); PK.seg(m[0] + q, m[1] - q, m[0] - q, m[1] + q, { w: 2 * d, col }); }
+  else if (B.wet > 0) { const m = P(B.e.pos); g.strokeStyle = Pyro.tint('ember', 0.85); g.lineWidth = 2 * d; g.beginPath(); g.arc(m[0], m[1], 1.2 * s, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - B.wet / Wd.DROWN)); g.stroke(); }
+  else if (B.ate !== undefined && I.t - B.ate < 20) PK.smudge(hd[0], hd[1], (0.7 + 0.08 * (I.t - B.ate)) * s, undefined, { tint: 'moss', a: 0.35 * (1 - (I.t - B.ate) / 20) });
+}
 const rot = (v, th) => [Math.cos(th) * v[0] - Math.sin(th) * v[1], Math.sin(th) * v[0] + Math.cos(th) * v[1]];
+function arrowW(p, v, len, col) { const s = scale(), a = toScr(p), d = DPR(); PK.arrow(a[0], a[1], a[0] + v[0] * len * s, a[1] - v[1] * len * s, { w: 2.2 * d, col, head: 7 * d }); }
 function drawMap() {
-  if (!relief) makeRelief(); if (!regionMasks) makeMasks();
-  const s = scale(), [x0, y0] = toScr([-Wd.L / 2, Wd.L / 2]), d = Math.min(2, devicePixelRatio || 1);
-  g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingEnabled = true; g.drawImage(relief, x0, y0, Wd.L * s, Wd.L * s);
-  g.drawImage(regionMasks[I.bloomRegion()], x0, y0, Wd.L * s, Wd.L * s);
-  // bridges: plank decks
-  g.fillStyle = DARK.matches ? '#7a5532' : '#a8743f'; g.strokeStyle = DARK.matches ? '#4a3020' : '#6b4524';
-  for (const b of T.BRIDGES) { const pts = b.axis === 'y' ? [[T.riverX(b.at) - Wd.RIV_W - 0.4, b.at - Wd.BR_W], [T.riverX(b.at) + Wd.RIV_W + 0.4, b.at + Wd.BR_W]] : [[b.at - Wd.BR_W, Wd.CANAL_Y - Wd.CAN_W - 0.4], [b.at + Wd.BR_W, Wd.CANAL_Y + Wd.CAN_W + 0.4]];
-    const a = toScr([pts[0][0], pts[1][1]]), c = toScr([pts[1][0], pts[0][1]]); g.fillRect(a[0], a[1], c[0] - a[0], c[1] - a[1]); g.lineWidth = 1;
-    const nPl = 9; g.beginPath(); for (let k = 1; k < nPl; k++) { if (b.axis === 'y') { const y = a[1] + (c[1] - a[1]) * k / nPl; g.moveTo(a[0], y); g.lineTo(c[0], y); } else { const x = a[0] + (c[0] - a[0]) * k / nPl; g.moveTo(x, a[1]); g.lineTo(x, c[1]); } } g.stroke(); g.strokeRect(a[0], a[1], c[0] - a[0], c[1] - a[1]); }
-  // flowing water: short strokes moving downstream
-  g.strokeStyle = DARK.matches ? 'rgba(200,230,255,0.35)' : 'rgba(255,255,255,0.7)'; g.lineWidth = 1.2 * d; g.beginPath();
+  if (!still) makeStill(); if (!masks) makeMasks();
+  const s = scale(), [x0, y0] = toScr([-Wd.L / 2, Wd.L / 2]), d = DPR();
+  g.clearRect(0, 0, cv.width, cv.height); g.drawImage(still, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(masks[I.bloomRegion()], x0, y0, Wd.L * s, Wd.L * s);
+  // the current: short burnt strokes drifting downstream
+  g.strokeStyle = Pyro.ink(0.35); g.lineWidth = 1 * d; g.lineCap = 'round'; g.beginPath();
   for (const f of flecks) { const dir = f.w === 1 ? [0, -1] : [-1, 0], t = ((frame * 0.004 + f.ph) % 1) * 3, p = [f.p[0] + dir[0] * t, f.p[1] + dir[1] * t]; if (!T.valley().water(p[0], p[1])) continue;
-    const a = toScr(p), b = toScr([p[0] + dir[0] * 0.8, p[1] + dir[1] * 0.8]); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke();
-  // food
-  for (const f of I.food) { const p = toScr(f); g.fillStyle = f[2] === 'berry' ? css('--ember') : css('--ok'); g.beginPath(); g.arc(p[0], p[1], Math.max(2.2 * d, 0.3 * s), 0, 2 * Math.PI); g.fill(); }
-  // bugs
-  for (const B of I.bugs) { const P = toScr, { body, legs } = bugPts(B), col = colOf(T.speciesOf(B.g));
-    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = css('--ink'); g.globalAlpha = B.dead ? 0.3 : 0.75; g.lineWidth = Math.max(1, 0.09 * s); g.beginPath();
-    for (const [h, f] of legs) { const a = P(h), b = P(f); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke(); g.globalAlpha = B.dead ? 0.45 : 1;
-    g.strokeStyle = col; g.lineWidth = Math.max(2.5, 0.55 * s); g.beginPath(); body.forEach((q, k) => { const p = P(q); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.stroke();
-    const hd = P(body[0]); g.fillStyle = B.b.shoreOn ? css('--ash') : css('--ink'); g.beginPath(); g.arc(hd[0], hd[1], Math.max(2, 0.3 * s), 0, 2 * Math.PI); g.fill(); g.globalAlpha = 1;
-    if (B.dead) { g.strokeStyle = css('--ember'); g.lineWidth = 2 * d; const m = P(B.e.pos), r = 0.7 * s; g.beginPath(); g.moveTo(m[0] - r, m[1] - r); g.lineTo(m[0] + r, m[1] + r); g.moveTo(m[0] + r, m[1] - r); g.lineTo(m[0] - r, m[1] + r); g.stroke(); }
-    else if (B.wet > 0) { const m = P(B.e.pos); g.strokeStyle = css('--ember'); g.lineWidth = 2 * d; g.beginPath(); g.arc(m[0], m[1], 1.2 * s, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - B.wet / Wd.DROWN)); g.stroke(); }
-    else if (B.ate !== undefined && I.t - B.ate < 20) { g.strokeStyle = css('--ok'); g.lineWidth = 2 * d; g.beginPath(); g.arc(hd[0], hd[1], (0.6 + 0.08 * (I.t - B.ate)) * s, 0, 2 * Math.PI); g.stroke(); } }
-  if (watch) { const e = watch.e, hd = e.head(), p = toScr(hd);
-    g.strokeStyle = css('--ink'); g.lineWidth = 2 * d; g.beginPath(); g.arc(toScr(e.pos)[0], toScr(e.pos)[1], (watch.g.ns * 0.5 + 1.6) * s, 0, 2 * Math.PI); g.stroke();
-    g.setLineDash([3 * d, 4 * d]); g.strokeStyle = css('--dim'); g.globalAlpha = 0.7; g.lineWidth = 1.5 * d; g.beginPath(); watch.path.concat([e.pos]).forEach((q, k) => { const a = toScr(q); k ? g.lineTo(a[0], a[1]) : g.moveTo(a[0], a[1]); }); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
-    const sr = watch.b.seer; if (sr && !watch.dead) { arrow(hd, rot(sr.m, e.th), 4, css('--ok'), d);
-      if (watch.b.shoreOn) { g.strokeStyle = css('--ash'); g.globalAlpha = 0.5; g.lineWidth = 1 * d; g.beginPath(); g.arc(p[0], p[1], Wd.SEE_D * s, 0, 2 * Math.PI); g.stroke(); g.globalAlpha = 1;
-        arrow(hd, rot([-sr.gw * sr.mw[0], -sr.gw * sr.mw[1]], e.th), 4, css('--ash'), d); arrow(hd, rot(sr.mIn, e.th), 4, css('--ink'), d); } } }
-  g.fillStyle = css('--dim'); g.font = `${12 * d}px "Alegreya Sans",system-ui,sans-serif`; g.fillText(`bloom: ${T.REGION_NAMES[I.bloomRegion()]} · 10 m = ${Math.round(10 * s / d)} px`, x0 + 6 * d, y0 + Wd.L * s - 6 * d);
+    const a = toScr(p), b = toScr([p[0] + dir[0] * 0.7, p[1] + dir[1] * 0.7]); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke();
+  for (const f of I.food) { const p = toScr(f), r = Math.max(2.2 * d, 0.32 * s); PK.ball(p[0], p[1], r, { seed: Math.round(f[0] * 13 + f[1] * 7), wash: Pyro.tint(f[2] === 'berry' ? 'ember' : 'moss', 0.45), n: 8, w: 1 }); }
+  if (watch && watch.path.length > 1) PK.trail(watch.path.concat([watch.e.pos]).map(toScr), { w: 1.6 * d, a: 0.5 });
+  for (const B of I.bugs) drawBug(B);
+  if (watch) { const e = watch.e, hd = e.head(), p = toScr(hd), c = toScr(e.pos); PK.circle(c[0], c[1], (watch.g.ns * 0.5 + 1.6) * s, { w: 1.6 * d, a: 0.7, seed: 5 });
+    const sr = watch.b.seer; if (sr && !watch.dead) { arrowW(hd, rot(sr.m, e.th), 4, Pyro.tint('moss', 0.95));
+      if (watch.b.shoreOn) { PK.circle(p[0], p[1], Wd.SEE_D * s, { w: 1 * d, col: Pyro.tint('ash', 0.6), seed: 8 });
+        arrowW(hd, rot([-sr.gw * sr.mw[0], -sr.gw * sr.mw[1]], e.th), 4, Pyro.tint('ash', 0.95)); arrowW(hd, rot(sr.mIn, e.th), 4, Pyro.ink(0.95)); } } }
+  PK.label(`bloom: ${T.REGION_NAMES[I.bloomRegion()]} · 10 m = ${Math.round(10 * s / d)} px`, x0 + 8 * d, y0 + Wd.L * s - 8 * d, { size: 12 * d, a: 0.75 });
 }
 cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * cv.width / r.width, y = (ev.clientY - r.top) * cv.height / r.height;
   let best = null, bd = Infinity; for (const B of I.bugs) { const p = toScr(B.e.pos), dd = Math.hypot(p[0] - x, p[1] - y); if (dd < bd) { bd = dd; best = B; } } if (best && bd < 6 * scale()) watch = best; });
