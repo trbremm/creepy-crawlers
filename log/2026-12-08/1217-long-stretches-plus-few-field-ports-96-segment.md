@@ -1,7 +1,7 @@
 ## 2026-12-08 12:17 — Long stretches plus few field ports: 96-segment bodies of 3-4 long pieces followed exactly in 12-13 of 20
 
 
-Follows the design in LOG 2026-12-08 (long stretches, before running). Run:
+Follows the design in LOG 2026-12-08 11:45. Run:
 - `CODE=dip NSEG=24 MAXPORTS=1 TAG=_n24 JOB=body|invert SEED=1..3 python ribbon/fieldport.py` (4,000 steps; about 15 minutes each, 4 at a time);
 - `CODE=dip [TAG=_n24] python ribbon/fieldport.py long`.
 

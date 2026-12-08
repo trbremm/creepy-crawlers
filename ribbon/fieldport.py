@@ -24,7 +24,7 @@ PORT = os.environ.get('PORT', 'field')                      # field: read the ar
 RJ, RG = float(os.environ.get('RJ', '1.2')), float(os.environ.get('RG', '4.0'))   # ring port: ring coupling and input gain (pilot, LOG ring design)
 SUF = '' if PORT == 'field' else f'_{PORT}'
 NSEG, STEPS, BATCH, MAXPORTS = int(os.environ.get('NSEG', '12')), int(os.environ.get('STEPS', '4000')), 32, int(os.environ.get('MAXPORTS', '3'))
-SUF += os.environ.get('TAG', '')                                # e.g. _n24: parts trained on 24-slice chains (LOG 2026-12-08 long stretches)
+SUF += os.environ.get('TAG', '')                                # e.g. _n24: parts trained on 24-slice chains (LOG 2026-12-08 11:45)
 WARM, TAIL, TOL = 6, 36, 0.25
 FTH = 2 * math.pi * torch.arange(K) / K                       # field slice: fixed even angles
 FIELD = dict(r=torch.full((K,), 0.6), th=FTH, z=torch.full((K,), 0.5))
@@ -173,7 +173,7 @@ def boards():
 
 
 def long_bodies():
-    """96-segment bodies of 2x48, 3x32, 4x24, 16x6 pieces drawn from the learned parts, joined through ports (LOG 2026-12-08 long stretches)"""
+    """96-segment bodies of 2x48, 3x32, 4x24, 16x6 pieces drawn from the learned parts, joined through ports (LOG 2026-12-08 11:45)"""
     pool = {}
     for job in ('body', 'invert'):
         for s in (1, 2, 3):
