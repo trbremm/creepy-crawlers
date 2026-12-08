@@ -243,13 +243,30 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Where possible the prediction is written down before the run.</p>
 </section>
 
+<section class="ch" id="density">
+<p class="num">8 · Normalization</p>
+<h2>Sums, not means: what happens when a volume gets denser</h2>
+<p>Every point adds up what it hears from its neighbours. Nothing divides by how many neighbours there are. A part with twice as many points in the same space therefore hears about twice as loud. Today this does no harm, because parts are only ever grown in <b>length</b> (more slices, bigger rings, deeper curved trees), never in <b>density</b>: the middle of a long chain hears exactly what the middle of the trained chain heard. Where density did change, things failed. Flat trees crowd and fail where curved trees keep every node's surroundings the same. The touch skin laid at a new spacing writes false touches.</p>
+<p>A test on two shelf parts, with no retraining (relay chain and seek cell, 3 seeds each): every point copied 2× or 3×, or half the points dropped.</p>
+<table>
+<tr><th>points per slice</th><th>relay, summed</th><th>relay, mean (÷ density)</th><th>seek RMSE, summed</th><th>seek RMSE, mean</th></tr>
+<tr><td>½×</td><td>0–8% followed</td><td>0–58%</td><td>.34–.71</td><td>.36–.69</td></tr>
+<tr><td>1× (as trained)</td><td>100%</td><td>100%</td><td>.08–.09</td><td>.08–.09</td></tr>
+<tr><td>2×</td><td>17–42%</td><td>8–92%</td><td>.14–.28</td><td>.17–.24</td></tr>
+<tr><td>3×</td><td>8–17%</td><td>8–50%</td><td>.14–.25</td><td>.14</td></tr>
+</table>
+<p>Dividing by the density puts the loudness back where it was, but on its own it rescues only 1 of 3 relays. The controls show why. With exact copies (points not moved), the mean rescues 2 of 3 relays at 2×. Moving the original 16 points by only 2–5% of a slice, with nothing added, already breaks some relays and seek cells. A trained part is a small tuned circuit of 16 particular points, not a smooth field.</p>
+<p><b>Fix tried:</b> the relay schooled with a new density (½× to 3×) and jittered points in every batch, links divided by the density. It follows all 12 trained slices at every density from ¾× to 3× in 3 of 3 seeds, and all 24 slices (twice its training length) at 2× and 3× in 2 of 3. The same school with summed links cannot find one rule for all densities (17–100% at 2×, 8–75% at 3×). Half density stays weak in both. <span class="mute">LOG 2026-12-08 14:52, 15:09; <code>library/density.py</code>, <code>library/density_school.py</code>.</span></p>
+</section>
+
 <section class="ch" id="limits">
-<p class="num">8 · Honest limits</p>
+<p class="num">9 · Honest limits</p>
 <h2>What is still by hand, and what fails</h2>
 <ul class="facts">
 <li><b>Glue is hand-written.</b> The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
 <li><b>Not every part is exact.</b> A tree that does logic from its own twisted shape reaches at best 97% of nodes right at 8 inputs, in one seed; others 80–90%.</li>
 <li><b>Traps.</b> Asked to learn HighLife, a small variant of Life, every network learned plain Life and stayed there. Only a part trained first on a general sub-skill (counting neighbours) escaped.</li>
+<li><b>Parts do not survive a change of density.</b> Shelf parts break with more or fewer points per slice, or with their points moved by a few percent; a mean over neighbours plus a school at varied density fixes the relay (3 of 3 seeds). <a href="#density">Normalization</a></li>
 <li><b>No gait switching by itself.</b> A leg rule that changes its gait when the body changes was not found (0 of 3; 1 of 3 with shape-dependent links).</li>
 </ul>
 </section>
