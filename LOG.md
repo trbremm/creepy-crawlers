@@ -89,3 +89,9 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
 - **Sheet** (`cog_smallworld/smallworld.py`, new lobes NEARS1 and R40; same recipe, seeds 0-2): 9-exam mean NEARS1 (moved read-out + the same 2 random long links as S1) 0.131 / 0.122 / 0.108, mean 0.120 (NEAR alone 0.141, F2 0.120, V6 0.118); R40 (ordered sheet, 40 settles) 0.192 / 0.201 / 0.231, mean 0.208 (20 settles: 0.191), with a long early stall in every seed. Long links help beyond input -> read-out distance (they don't shorten NEAR's paths); more settles do not help. P-T1, P-T3 held; P-T2 failed.
 - **Arm** (`walk/tentablate.py`, `walk/tentdialprobe.py`, `ABL` env added to `walk/tentglue.py`, default off): see LOG_tentacle.md, same date.
 - Next: retrain-without-part ablations for the arm (costly); a dial fed only by size; a learned fold for the arm's long links.
+
+## 2026-12-08 06:10 — Site: the landing page explains the method; the history moves to `docs/notes/`
+
+**Owner:** "I want the landing page to explain the method more than the history of the development, that should be in a separate page".
+
+**Change.** `docs/notes/index.html`: the old landing page (map + chapters 1–13), unchanged in content, with paths fixed for the subfolder and a link back. `docs/index.html`: rewritten as a method page in eight sections (neurons in space; one shared rule; shape does part of the work; schools; parts, ports and operations; composing; how training works; what is still by hand), with a five-step schematic, the demo buttons and the "every page" box (now 9 pages, with the notes). Numbers on it are copied from the notes and `PARTS.md`; no new results. Back links in `catalog/` and `lab/` now say "the method". `docs/README.md` updated.
