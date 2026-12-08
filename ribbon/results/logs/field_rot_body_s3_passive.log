@@ -1,0 +1,22 @@
+field_rot_body_s3_passive step 1 loss 0.5416 0s
+field_rot_body_s3_passive step 250 loss 0.1605 18s
+field_rot_body_s3_passive step 500 loss 0.2423 35s
+field_rot_body_s3_passive step 750 loss 0.1086 52s
+field_rot_body_s3_passive step 1000 loss 0.0374 69s
+field_rot_body_s3_passive step 1250 loss 0.0421 85s
+field_rot_body_s3_passive step 1500 loss 0.0645 104s
+field_rot_body_s3_passive step 1750 loss 0.0577 121s
+field_rot_body_s3_passive step 2000 loss 0.1352 137s
+field_rot_body_s3_passive step 2250 loss 0.0454 155s
+field_rot_body_s3_passive step 2500 loss 0.0301 171s
+field_rot_body_s3_passive step 2750 loss 0.0778 186s
+field_rot_body_s3_passive step 3000 loss 0.0713 201s
+field_rot_body_s3_passive step 3250 loss 0.0378 217s
+field_rot_body_s3_passive step 3500 loss 0.0320 232s
+field_rot_body_s3_passive step 3750 loss 0.0288 248s
+field_rot_body_s3_passive step 4000 loss 0.0290 262s
+field_rot_body_s3_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.2167247235774994, 'amp_tail': 0.8492453694343567, 'phase_tail': -8.406000137329102, 'n': 12}
+field_rot_body_s3_passive alone_24 {'followed': 0.8333333134651184, 'tail': False, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.2838496267795563, 'amp_tail': 0.8340197801589966, 'phase_tail': -16.513813018798828, 'n': 24}
+field_rot_body_s3_passive ports_every6_24 {'followed': 0.5833333134651184, 'tail': False, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.4802813231945038, 'amp_tail': 0.8266391158103943, 'phase_tail': -30.186389923095703, 'n': 24}
+field_rot_body_s3_passive alone_96 {'followed': 0.2604166567325592, 'tail': False, 'followed_pf': 0.53125, 'tail_pf': False, 'rmse_tail': 0.6334015130996704, 'amp_tail': 0.6440955996513367, 'phase_tail': -38.28860855102539, 'n': 96}
+field_rot_body_s3_passive ports_every6_96 {'followed': 0.1354166716337204, 'tail': False, 'followed_pf': 0.40625, 'tail_pf': False, 'rmse_tail': 1.0053013563156128, 'amp_tail': 0.4971823990345001, 'phase_tail': 65.95894622802734, 'n': 96}

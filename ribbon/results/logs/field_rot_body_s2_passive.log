@@ -1,0 +1,22 @@
+field_rot_body_s2_passive step 1 loss 0.5247 0s
+field_rot_body_s2_passive step 250 loss 0.0973 15s
+field_rot_body_s2_passive step 500 loss 0.0350 30s
+field_rot_body_s2_passive step 750 loss 0.0291 46s
+field_rot_body_s2_passive step 1000 loss 0.0184 61s
+field_rot_body_s2_passive step 1250 loss 0.0197 77s
+field_rot_body_s2_passive step 1500 loss 0.0174 91s
+field_rot_body_s2_passive step 1750 loss 0.0196 107s
+field_rot_body_s2_passive step 2000 loss 0.0203 122s
+field_rot_body_s2_passive step 2250 loss 0.0193 138s
+field_rot_body_s2_passive step 2500 loss 0.0154 155s
+field_rot_body_s2_passive step 2750 loss 0.0160 170s
+field_rot_body_s2_passive step 3000 loss 0.0165 186s
+field_rot_body_s2_passive step 3250 loss 0.0188 202s
+field_rot_body_s2_passive step 3500 loss 0.0131 218s
+field_rot_body_s2_passive step 3750 loss 0.0134 233s
+field_rot_body_s2_passive step 4000 loss 0.0167 249s
+field_rot_body_s2_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.1298481673002243, 'amp_tail': 0.9751877784729004, 'phase_tail': 2.5384275913238525, 'n': 12}
+field_rot_body_s2_passive alone_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.1760071963071823, 'amp_tail': 0.9628558158874512, 'phase_tail': -2.0274620056152344, 'n': 24}
+field_rot_body_s2_passive ports_every6_24 {'followed': 0.9166666865348816, 'tail': False, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.27258220314979553, 'amp_tail': 0.9687009453773499, 'phase_tail': -10.479471206665039, 'n': 24}
+field_rot_body_s2_passive alone_96 {'followed': 0.53125, 'tail': False, 'followed_pf': 0.65625, 'tail_pf': False, 'rmse_tail': 0.5152928829193115, 'amp_tail': 0.7660236954689026, 'phase_tail': -35.89196014404297, 'n': 96}
+field_rot_body_s2_passive ports_every6_96 {'followed': 0.25, 'tail': False, 'followed_pf': 0.3333333432674408, 'tail_pf': False, 'rmse_tail': 1.1181917190551758, 'amp_tail': 0.23429420590400696, 'phase_tail': -70.23670196533203, 'n': 96}

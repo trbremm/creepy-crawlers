@@ -10,7 +10,8 @@ FIELD SLICES (not trained): K points at even angles, r 0.6, z 0.5, state h_k = m
   earlier. Each field slice counts as one slice of lag.
 CODE=rot: m = (sin phi, cos phi) (the arrow turns); CODE=dip: m = (sin phi, 0) (the arrow swings along x).
   CODE=rot|dip JOB=body|invert SEED=1..3 python fieldport.py      -> runs/field_<code>_<job>_s<seed>.pt, results/field_<...>.json
-  CODE=rot|dip python fieldport.py boards                         -> results/field_boards_<code>.json (pair table + random boards)"""
+  CODE=rot|dip python fieldport.py boards                         -> results/field_boards_<code>.json (pair table + random boards)
+  PORT=passive ...: the port's points just hear the slice behind them through one fixed kernel (no read-and-write); names end _passive"""
 import os, sys, json, time, math
 import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -18,6 +19,8 @@ import board as Bd                                    # sets D=1, AXIS=1, GEO=cy
 W2 = Bd.W2; K = Bd.K
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 CODE, JOB, SEED = os.environ.get('CODE', 'rot'), os.environ.get('JOB', 'body'), int(os.environ.get('SEED', '1'))
+PORT = os.environ.get('PORT', 'field')                      # field: read the arrow, write a clean pattern; passive: fixed points that just hear (LOG 2026-12-08 10:28)
+SUF = '' if PORT == 'field' else f'_{PORT}'
 NSEG, STEPS, BATCH, MAXPORTS = int(os.environ.get('NSEG', '12')), int(os.environ.get('STEPS', '4000')), 32, 3
 WARM, TAIL, TOL = 6, 36, 0.25
 FTH = 2 * math.pi * torch.arange(K) / K                       # field slice: fixed even angles
@@ -48,14 +51,20 @@ def run_t(Ps, kinds, clock, T, noise=0.0):
     cs = torch.stack([torch.cos(th), torch.sin(th)], 1) * (2.0 / K)                   # [N, 2] field read-out by place
     fw = torch.stack([torch.cos(th), torch.sin(th)], 1)                                # [N, 2] field write-out by place
     ports = [i for i, k in enumerate(kinds) if k == 'port']; B = clock[0].shape[0]
+    if PORT == 'passive' and ports:      # fixed kernel: each port point hears the points behind it, exp(-(d/0.5)^2), rows sum to 1
+        pi = torch.cat([torch.arange(p * K, (p + 1) * K) for p in ports]); dzp = s[None] - s[pi][:, None]
+        dd = torch.sqrt((r[None] * torch.cos(th[None]) - r[pi][:, None] * torch.cos(th[pi][:, None])) ** 2 + (r[None] * torch.sin(th[None]) - r[pi][:, None] * torch.sin(th[pi][:, None])) ** 2 + dzp ** 2)
+        Kp = torch.exp(-(dd / 0.5) ** 2) * ((dzp < 0) & (dd < W2.REACH)).float(); Kp = Kp / Kp.sum(1, keepdim=True).clamp(min=1e-6)
     h = torch.zeros(B, N); out = []; prev = torch.zeros(B, S, 2)
     for t in range(T):
         heard = (W @ h.T).T if W.is_sparse else h @ W.T
         hn = (1 - W2.ALPHA) * h + W2.ALPHA * torch.tanh(Aself * h + heard + base)
         if noise: hn = hn + noise * torch.randn_like(hn)
         m = torch.zeros(B, S, 2); m[:, 0, 0], m[:, 0, 1] = clock[0][:, t], clock[1][:, t]
-        for p in ports: m[:, p] = prev[:, p - 1]                                     # port: field of the slice before, one tick earlier
+        if PORT == 'field':
+            for p in ports: m[:, p] = prev[:, p - 1]                                 # port: field of the slice before, one tick earlier
         fset = (m.repeat_interleave(K, 1) * fw[None]).sum(-1)                          # [B, N]
+        if PORT == 'passive' and ports: fset = fset.clone(); fset[:, pi] = 0.5 * h[:, pi] + 0.5 * h @ Kp.T
         h = torch.where(fpt[None], fset, hn)
         prev = (h[:, :, None] * cs[None]).reshape(B, S, K, 2).sum(2); out.append(prev)
     return torch.stack(out, 1)
@@ -122,10 +131,10 @@ def boards():
     pool = {}
     for job in ('body', 'invert'):
         for s in (1, 2, 3):
-            fn = f'field_{CODE}_{job}_s{s}'
+            fn = f'field_{CODE}_{job}_s{s}{SUF}'
             if os.path.exists(f'{HERE}/runs/{fn}.pt'): pool[(job, s)] = load(fn, s)
     names = list(pool); res = dict(code=CODE, pairs=[], boards=[])
-    learned = [k for k in names if json.load(open(f'{HERE}/results/field_{CODE}_{k[0]}_s{k[1]}.json'))['test']['alone_12']['followed'] == 1.0]
+    learned = [k for k in names if json.load(open(f'{HERE}/results/field_{CODE}_{k[0]}_s{k[1]}{SUF}.json'))['test']['alone_12']['followed'] == 1.0]
     print('learned parts:', learned, flush=True)
     for a in names:
         for b in names:
@@ -146,7 +155,7 @@ def boards():
                 r = score([pool[k] for k in pick], [(j, 6, k[0]) for j, k in enumerate(pick)], join == 'port', np.random.default_rng(1000 * i + n), B=32)
                 res['boards'].append(dict(segments=n, board=i, join=join, pick=[f'{k[0][0]}{k[1]}' for k in pick], **r))
             print(f"{n} board {i:2d} port: strict {res['boards'][-2]['followed']:.2f} pf {res['boards'][-2]['followed_pf']:.2f} amp {res['boards'][-2]['amp_tail']:.2f} ph {res['boards'][-2]['phase_tail']:+.0f} | direct: pf {res['boards'][-1]['followed_pf']:.2f}", flush=True)
-    fn = f'{HERE}/results/field_boards_{CODE}.json'
+    fn = f'{HERE}/results/field_boards_{CODE}{SUF}.json'
     while os.path.exists(fn): fn = fn.replace('.json', '_r.json')
     json.dump(res, open(fn, 'w'), indent=1)
     for n in (24, 96):
@@ -158,7 +167,7 @@ def boards():
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'boards': return boards()
-    name = f'field_{CODE}_{JOB}_s{SEED}'; p, hist, sec = train(name, JOB, SEED); ev = {}
+    name = f'field_{CODE}_{JOB}_s{SEED}{SUF}'; p, hist, sec = train(name, JOB, SEED); ev = {}
     for n in (12, 24, 96):
         g = np.random.default_rng(900 + n); ev[f'alone_{n}'] = score([p], [(0, n, JOB)], False, g)
         if n > 12: ev[f'ports_every6_{n}'] = score([p], [(0, 6, JOB)] * (n // 6), True, g)
