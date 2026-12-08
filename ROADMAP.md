@@ -102,7 +102,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
 - A first board candidate: touch part → port → bend part.
-- **Touch skin** (`walk/tentskin.py`, LOG 12-08 13:56, 14:44): touch cells at their own spacing (2.5 cm), separate from the muscle segments, read by each segment at its centre through the field port. One skin serves 8–24 segments; on 24 it matches the designed field (old senders lose 20–40 points). Fails at untrained spacings (false touches). Next: wider spacing band with a penalty on false arrows; two port readings per segment.
+- **Touch skin** (`walk/tentskin.py`, LOG 12-08 13:56, 14:44): touch cells at their own spacing (2.5 cm), separate from the muscle segments, read by each segment at its centre through the field port. One skin serves 8–24 segments; on 24 it matches the designed field (old senders lose 20–40 points). Fails at untrained spacings (false touches). **Fixed by the drum skin** (`walk/tentskin_drum.py`, LOG 12-08 15:13): spread by the chain's own heat kernel (eigen decomposition, links in metres), trained cell local only; keeps its score from 1.25 to 8 cm (3/3). Next: twist join to carry where along the segment the touch is.
 
 ### 5. Cognition schools (`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`): **done 12-05; results in each folder**
 - Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.

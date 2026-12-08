@@ -94,7 +94,16 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <tr><td>24</td><td class="n">61 / 27 / 52%</td><td class="n">74 / 72 / 72%</td><td class="n">49 / 25 / 63%</td></tr>
   </table></div>
   <p class="note">Skins 1 / 2 / 3, each the mean over the 3 bend cells, port at once.</p>
-  <p>At those spacings the skin writes small false touches along the rest of the arm, and the bend cells curl at them. Skin 1 is nearly unaffected at 1.25 cm; skin 2 loses half its holds. The seed picks the solution again. The next try is a wider band of training spacings and a penalty on false arrows.</p>
+  <p>At those spacings the skin writes small false touches along the rest of the arm, and the bend cells curl at them. Skin 1 is nearly unaffected at 1.25 cm; skin 2 loses half its holds. The seed picks the solution again. The fix is below.</p>
+  <h2>Fixed: let the shape do the spreading</h2>
+  <p>The learned skin spread each touch with learned messages between neighbours. A message hop is 1.25 cm in one skin and 5 cm in another, so its trained "10 cm" came out wrong at new spacings. The <b>drum skin</b> leaves the spreading to the shape. Its trained part is a 178-number cell that sees only its own pressure points and says "pressed, and on which side". The spreading is the heat kernel of the skin chain itself, taken from the eigen decomposition of its links measured in metres. That makes a 10 cm spot whether the skin has 20 cells or 128. It was trained at 2.5 cm only, in 13 seconds.</p>
+  <div class="scroll"><table>
+    <tr><th>Segments</th><th>1.25 cm (128 cells)</th><th>2.5 cm (trained)</th><th>5 cm (32 cells)</th><th>8 cm (20 cells)</th></tr>
+    <tr><td>16</td><td class="n">87 / 82 / 84%</td><td class="n">87 / 83 / 84%</td><td class="n">86 / 82 / 84%</td><td class="n">84 / 79 / 82%</td></tr>
+    <tr><td>24</td><td class="n">79 / 71 / 61%</td><td class="n">78 / 73 / 61%</td><td class="n">78 / 73 / 60%</td><td class="n">77 / 74 / 62%</td></tr>
+  </table></div>
+  <p class="note">Held, port at once, for bend cells 1 / 2 / 3, each the mean of 3 drum skins, 300 touches. Every skin stays within 4 points of its own 2.5 cm score at every spacing. With the port 0.4 s late the 24-segment arm holds 95 / 92 / 90%.</p>
+  <p>The cost is more hand-written geometry: the spread is a fixed kernel, like the port slice. The learned skin had learned the same spread, but only for the spacings it saw.</p>
   <h2>How it is built</h2>
   <ul>
     <li><b>Skin cells</b> every 2.5 cm (64 over the 1.6 m arm: 4 per segment of the 16-segment arm, 6 per segment of the 24-segment arm). Each reads 4 pressure points per side over its own patch of the elastic skin, through the same double press as the touch school.</li>
@@ -102,7 +111,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Its port:</b> each cell drives a ring of 16 points. The ring's arrow, read from where the activity sits, with nothing trained in between, is taught to point to the touched side with a length that falls off over 10 cm from the touch.</li>
     <li><b>Skin to muscles (hand-written, by place):</b> each segment reads the skin's arrow at its centre, interpolated between the two nearest skin cells. The skin knows nothing of the segments, and the segments know nothing of the skin cells.</li>
   </ul>
-  <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 and 14:44</a>.</p>
+  <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Drum skin: <code>walk/tentskin_drum.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 to 15:13</a>.</p>
 </div></section>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let D=null,S='0.025',N=24;
