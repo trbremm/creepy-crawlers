@@ -1,0 +1,131 @@
+{
+ "name": "field_rot_invert_s2_ring",
+ "code": "rot",
+ "job": "invert",
+ "seed": 2,
+ "steps": 4000,
+ "nseg": 12,
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.49966
+  },
+  {
+   "step": 250,
+   "loss": 0.0593
+  },
+  {
+   "step": 500,
+   "loss": 0.03149
+  },
+  {
+   "step": 750,
+   "loss": 0.02523
+  },
+  {
+   "step": 1000,
+   "loss": 0.01627
+  },
+  {
+   "step": 1250,
+   "loss": 0.03029
+  },
+  {
+   "step": 1500,
+   "loss": 0.0121
+  },
+  {
+   "step": 1750,
+   "loss": 0.01352
+  },
+  {
+   "step": 2000,
+   "loss": 0.01239
+  },
+  {
+   "step": 2250,
+   "loss": 0.00933
+  },
+  {
+   "step": 2500,
+   "loss": 0.00891
+  },
+  {
+   "step": 2750,
+   "loss": 0.01314
+  },
+  {
+   "step": 3000,
+   "loss": 0.01038
+  },
+  {
+   "step": 3250,
+   "loss": 0.0186
+  },
+  {
+   "step": 3500,
+   "loss": 0.00872
+  },
+  {
+   "step": 3750,
+   "loss": 0.0091
+  },
+  {
+   "step": 4000,
+   "loss": 0.01025
+  }
+ ],
+ "test": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "followed_pf": 1.0,
+   "tail_pf": true,
+   "rmse_tail": 0.09881503880023956,
+   "amp_tail": 0.9944120049476624,
+   "phase_tail": 0.978729248046875,
+   "n": 12
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "followed_pf": 1.0,
+   "tail_pf": true,
+   "rmse_tail": 0.22206886112689972,
+   "amp_tail": 1.090226650238037,
+   "phase_tail": -12.880992889404297,
+   "n": 24
+  },
+  "ports_every6_24": {
+   "followed": 0.875,
+   "tail": false,
+   "followed_pf": 1.0,
+   "tail_pf": true,
+   "rmse_tail": 0.2601998448371887,
+   "amp_tail": 1.0487949848175049,
+   "phase_tail": -15.342621803283691,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.2604166567325592,
+   "tail": false,
+   "followed_pf": 0.375,
+   "tail_pf": false,
+   "rmse_tail": 1.2615654468536377,
+   "amp_tail": 0.49064573645591736,
+   "phase_tail": -144.9092559814453,
+   "n": 96
+  },
+  "ports_every6_96": {
+   "followed": 0.2291666716337204,
+   "tail": false,
+   "followed_pf": 0.5,
+   "tail_pf": false,
+   "rmse_tail": 1.1718482971191406,
+   "amp_tail": 0.5863447785377502,
+   "phase_tail": -154.59022521972656,
+   "n": 96
+  }
+ },
+ "minutes": 4.6807348807652795
+}

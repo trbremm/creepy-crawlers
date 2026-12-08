@@ -1,0 +1,22 @@
+field_rot_body_s1_passive step 1 loss 0.5144 0s
+field_rot_body_s1_passive step 250 loss 0.0205 16s
+field_rot_body_s1_passive step 500 loss 0.0213 30s
+field_rot_body_s1_passive step 750 loss 0.0209 46s
+field_rot_body_s1_passive step 1000 loss 0.0124 61s
+field_rot_body_s1_passive step 1250 loss 0.0125 76s
+field_rot_body_s1_passive step 1500 loss 0.0145 92s
+field_rot_body_s1_passive step 1750 loss 0.0105 107s
+field_rot_body_s1_passive step 2000 loss 0.0088 123s
+field_rot_body_s1_passive step 2250 loss 0.0092 139s
+field_rot_body_s1_passive step 2500 loss 0.0090 155s
+field_rot_body_s1_passive step 2750 loss 0.0466 171s
+field_rot_body_s1_passive step 3000 loss 0.0102 187s
+field_rot_body_s1_passive step 3250 loss 0.0098 203s
+field_rot_body_s1_passive step 3500 loss 0.0103 218s
+field_rot_body_s1_passive step 3750 loss 0.0140 232s
+field_rot_body_s1_passive step 4000 loss 0.0098 249s
+field_rot_body_s1_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.12562446296215057, 'amp_tail': 1.0407006740570068, 'phase_tail': 4.9514689445495605, 'n': 12}
+field_rot_body_s1_passive alone_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.12365670502185822, 'amp_tail': 1.0773695707321167, 'phase_tail': 1.6148622035980225, 'n': 24}
+field_rot_body_s1_passive ports_every6_24 {'followed': 0.9166666865348816, 'tail': False, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.27297496795654297, 'amp_tail': 0.9886828064918518, 'phase_tail': -19.1964054107666, 'n': 24}
+field_rot_body_s1_passive alone_96 {'followed': 0.65625, 'tail': False, 'followed_pf': 0.9166666865348816, 'tail_pf': False, 'rmse_tail': 0.40580955147743225, 'amp_tail': 1.0405527353286743, 'phase_tail': -22.488126754760742, 'n': 96}
+field_rot_body_s1_passive ports_every6_96 {'followed': 0.2291666716337204, 'tail': False, 'followed_pf': 0.46875, 'tail_pf': False, 'rmse_tail': 0.934919536113739, 'amp_tail': 0.29938313364982605, 'phase_tail': 136.7606201171875, 'n': 96}
