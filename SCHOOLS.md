@@ -194,6 +194,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   second slice of the wave chain (two ticks per piece) gives 1.0–1.6 m/s.
 - **Lesson:** a muscle cell that is trained on the outcome, with everything upstream frozen, lifts every creature that reuses it (fish and octopus).
 
+### 13. Antennae: three mini schools on made-up signals, one still a hand rule
+- **Shape first:** the scan needs no part. The feelers are swept by the gait's own clock ring. Each touch is written as an arrow at the
+  feeler's current angle (a field slice). Averaging the two arrows through a **mirror join** gives (side, strength) with no left or right bias.
+- **Split until each bar fits one line:** hold (a fading memory of the touch), commit (pick a side at the first touch, keep it, let go),
+  override (a held turn wins over the steer). Each was trained alone on made-up signals as a mirror pair with averaged links, ½×–3×, target one tick late.
+- **Results:** override 3/3, hold 2/3. Commit 0/3 in 11 designs (best RMSE 0.30–0.34). One cell trained end to end on arena recordings: 0/2 (0.62–0.68).
+  The board (trained hold + override, hand commit) triples the bug's food in a wood-pile arena (10.8–12.6 against 4.0; 64 days per arm; LOG 12-09 00:51).
+- **Lessons:** (1) write the job as a **sum**: override as a product missed (0.17), as a saturating sum it passed 3/3. (2) Score against the teacher
+  **one tick late**: the override's error fell from 0.17 to 0.07. (3) A **latch with a reset** is hard for a cell. It learns to hold a side forever,
+  but not to let go, nor to ignore a flip. A shape that is a bit (the even-seamed ring of `ribbon/PLAN_basic_volumes.md`) is the next try.
+  (4) A hand-rule **ablation** first told us which skill mattered: without the commit, scanning feelers made things worse (stuck 48%).
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -208,6 +220,9 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Chiasm crossing for handedness | 3/3 fail | symmetry must be in the shape (mirror pair) |
 | Twist join on the tentacle skin | cells hold less, ES barely took | (LOG 16:29) |
 | ES with σ 0.02 | 2/3 worse | σ larger than the part can bear |
+| Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
+| One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
+| Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
 
 ## Checklist for a new school (copy into your log entry)
 
