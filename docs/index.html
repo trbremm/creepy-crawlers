@@ -148,12 +148,34 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   </g>
 </svg>
 </div>
+<p>The clearest example so far is the <a href="#seams">seam</a>, just below: a twist in the shape of a trained volume that changes what it computes, with no retraining.</p>
 <p>The bet behind it: <b>a small rule repeated across space, trained on one skill at a time, gives parts that can be reused, resized and joined</b>, where one big network trained on everything at once gives a tangle that can't be taken apart. The sections below take the five steps in turn. Each claim says how many independent runs (seeds) it rests on, because single runs have misled us before.</p>
+</section>
+
+<section class="ch" id="seams">
+<p class="num">Featured result · seams</p>
+<h2>Seams: change what a volume computes by changing its shape</h2>
+<p>A looping volume adds numbers one bit per slice, and the carry runs round the loop as activity, not along a wire. A <b>seam</b> is one join in the loop where the next slice is seen turned by half a turn (or mirrored). Trained with a seam, the volume learns to <b>turn the carry over</b> wherever it crosses one.</p>
+<div class="pair" style="align-items:center">
+<figure style="margin:0"><img src="media/seams_place.gif" alt="A trained looping volume adding two numbers, shown with no seam, one seam, two seams and a moved seam; each time the answer matches the rule" loading="lazy" width="466" height="458"><figcaption>The same trained weights with seams added, moved and removed. No retraining; each layout is checked against the rule "the carry is turned over at every seam and nowhere else".</figcaption></figure>
+<ul class="facts" style="margin:0">
+<li>With one seam built in, the loop learns the turned-over carry exactly and keeps it from 8 to 128 bits: <b>100% in 6 of 6</b> volumes. A plain loop can't: 1–7% (3 of 3).</li>
+<li>Then the seam becomes <b>a part you can place</b>. Add a second, move it, or take it out, with the same weights: 99–100% in 6 of 6 each.</li>
+<li>Any arrangement of 0 to 16 seams of the volume's own kind: <b>87–100%</b> (6 volumes × 6 layouts).</li>
+<li>The volume did not learn "the end of the number". It learned "where the join is twisted".</li>
+</ul>
+</div>
+<div class="honest"><b>Limits:</b> swapping in the other kind of seam (mirror for half turn, or back) works in some volumes and not others (0–100%). Whether any marked place would do, or it has to be a twist, is not yet tested. Seeds are 3 per seam kind.</div>
+<div class="demo">
+  <a class="btn" href="volume/seams.html">See how seams work →</a>
+  <span class="small">Nine animated steps, running the real trained weights in your browser. At the end, click any join to add or remove a seam and test 100 sums yourself.</span>
+</div>
 </section>
 
 <nav class="toc" aria-label="Sections">
 <strong>The method</strong>
 <ol>
+  <li><a href="#seams">Seams: shape changes the answer</a></li>
   <li><a href="#volume">Neurons in space</a></li>
   <li><a href="#shared">One rule, shared everywhere</a></li>
   <li><a href="#shape">Shape does part of the work</a></li>
@@ -231,7 +253,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <table>
 <thead><tr><th>operation</th><th>what it does</th><th>rests on</th></tr></thead>
 <tbody>
-<tr><td><a href="volume/seams.html">seam</a> (half turn in a loop)</td><td>turns the carried signal over at that join; several seams multiply out</td><td>volumes trained with a seam: 6, 3 seeds per seam kind</td></tr>
+<tr><td><a href="#seams">seam</a> (half turn in a loop)</td><td>turns the carried signal over at that join; several seams multiply out</td><td>volumes trained with a seam: 6, 3 seeds per seam kind</td></tr>
 <tr><td>twist (a tree branch turned over)</td><td>NOT on that branch</td><td>read in 6 of 6 volumes</td></tr>
 <tr><td>negated twin</td><td>the same function with every activity's sign flipped</td><td>exact, 3 of 3</td></tr>
 <tr><td>reflect</td><td>the same skill for the other side of the body</td><td>used in the <a href="tentacle/">tentacle</a></td></tr>

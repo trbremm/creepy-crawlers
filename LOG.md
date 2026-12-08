@@ -142,3 +142,9 @@ Owner: "check and organize our documentation and future plans".
 **Owner:** "Every sub page should have a home button".
 
 **Change.** The same small "Home" pill (house icon, site colours, dark-mode aware) added at the top of all 9 sub-pages: `notes/`, `catalog/`, `lab/`, `volume/` (viewer, passes, ribbon, seams), and the two full-screen demos `critters/` and `tentacle/`. On the demos it sits inside the title line so it adds no height to the fixed-height layout; there it links to the absolute site URL, and the same edit went into the sources `walk/web/index.html` and `walk/tentacle_toy/web/index.html` so the copies in `docs/` stay identical. Checked in Chromium at 1200 and 390 px wide.
+
+## 2026-12-08 06:25 — Site: seams get their own section high on the landing page
+
+**Owner:** "I want seams to be more prominent in the landing page."
+
+**Change.** `docs/index.html`: a "Seams" section right after the method diagram (first in the section list), with an animation, four facts with their seed counts, the limits, and a large button to `volume/seams.html`. The parts table's seam row now points to it. New `docs/media/seams_place.gif` (149 KB): 100 frames captured with Playwright from step 8 of `volume/seams.html` ("A seam is a part you can place": the real trained weights with 0, 1, 2 and moved seams), scaled to 466 px. Numbers are copied from the claims table on `seams.html` (log/2026-12-07 04:53, 09:26, 09:49); nothing new was run.
