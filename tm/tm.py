@@ -164,7 +164,7 @@ def value(sym):
 
 
 @torch.no_grad()
-def run_counter(net, n, ticks, mode, Wcache={}):
+def run_counter(net, n, ticks, mode, Wcache={}, eps=0.0, sigma=0.0, gen=None):
     """run the volume machine and the exact machine side by side. Returns first tick with any wrong cell (argmax read), the exact count
     reached by then, blur stats, and halting."""
     sym, head = counter_start(n); T = n + 2; key = (id(net), T)
@@ -173,7 +173,8 @@ def run_counter(net, n, ticks, mode, Wcache={}):
     halt_true = None; halt_vol = None; es, eh = sym, head
     for k in range(1, ticks + 1):
         es, eh = tm_step(es, eh)
-        lg = net.tick(pad(x), W, S0)[0][:, 1:-1]; x = soft(lg) if mode == 'soft' else clean(lg)
+        if eps: x = (1 - eps) * x + eps * torch.cat([torch.distributions.Dirichlet(torch.ones(3)).sample(x.shape[:2]), torch.distributions.Dirichlet(torch.ones(4)).sample(x.shape[:2])], -1)
+        lg = net.tick(pad(x), W, S0, noise=sigma)[0][:, 1:-1]; x = soft(lg) if mode == 'soft' else clean(lg)
         vs, vh = lg[..., :3].argmax(-1).numpy(), lg[..., 3:].argmax(-1).numpy()
         conf = torch.minimum(x[..., :3].max(-1).values, x[..., 3:].max(-1).values) if mode == 'soft' else torch.ones(1)
         bl = float(1 - conf.min()); blur_max = max(blur_max, bl)
@@ -198,5 +199,19 @@ def evaluate():
     json.dump(out, open(f'{HERE}/results/tm_eval_{ARM}_s{SEED}{os.environ.get("TAG", "")}.json', 'w'), indent=1)
 
 
+def sweep():
+    """imprecision dial: every tick, every cell's code is mixed with a random distribution by eps (tape noise), and the neurons get noise
+    sigma while settling. Soft feedback. First wrong tick (most likely value of any cell differs from the exact machine), 3 noise seeds."""
+    net = Vol(SEED); net.load_state_dict(torch.load(f'{HERE}/runs/{NAME}.pt')['state']); out = []; ticks = int(os.environ.get('TICKS', 5000))
+    for n in (8, 32):
+        for eps, sigma in ((0.3, 0), (0.5, 0), (0.6, 0), (0.7, 0), (0, 0.1), (0, 0.2), (0, 0.3), (0.5, 0.2)):
+            fe = []
+            for rep in range(3):
+                torch.manual_seed(1000 + rep); r = run_counter(net, n, ticks, 'soft', eps=eps, sigma=sigma); fe.append(r['first_err'])
+            out.append(dict(n=n, eps=eps, sigma=sigma, first_err=fe, ticks=ticks))
+            print(f'{NAME} sweep n={n} eps={eps} sigma={sigma}: first wrong tick {fe} (of {ticks})', flush=True)
+    json.dump(out, open(f'{HERE}/results/tm_sweep_{ARM}_s{SEED}{os.environ.get("TAG", "")}.json', 'w'), indent=1)
+
+
 if __name__ == '__main__':
-    evaluate() if os.environ.get('EVAL') else train()
+    sweep() if os.environ.get('SWEEP') else evaluate() if os.environ.get('EVAL') else train()

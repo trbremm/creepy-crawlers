@@ -41,9 +41,13 @@ The sphere showed that these can differ a lot.
 | **OR + twist tree** (`twisttree.py`) | bits at leaves; the circuit is the shape (twisted edges = NOT) | every node's value | not exact: best every-node-right at 8 inputs .97 (1 seed); others .80–.90 | **not ready.** The root misses its "off" answer; tried, none exact: 3× training, balanced trees, phase code, 12 points per node (12-07 20:27). Hand-built at the level of links (`handtree.py`): exact at 8 inputs with symmetric links; growth needs one-way links (12-07 20:32). So training, not the shape, is the limit at 8 inputs. |
 | **Sphere, opposite point** (reviewer, `spherevol.py` TASK=anti) | one smooth spot | only the opposite spot on, held | shape: 40/40 at radius 2–8 (gets better with size). Trained: .98 / 1.00 / 1.00 at radius 2 | trained part ready at radius 2 only; fails at radius 3+ |
 | **Sphere, halfway circle** (reviewer, TASK=meet) | two smooth spots | the circle equally far from both | trained: finds the whole circle (recall .95–.99) but twice too thick; with 2× tolerance 1.00 / .08 / .98 | not ready (precision, 1 seed sloppy) |
+| **Turing-machine tick** (`tm/tm.py`, counter that halts on overflow; one slice per tape cell) | each cell's code: symbol 0/1/blank + head none/carry/return/halted | the next code (one machine step) | trained on single ticks of 12-cell tapes; exact 20,000 ticks at 4–64 bits, soft or clean feedback, 9/9 seeds | **ready** (fixed table). Clocked: the volume is reset each tick and the tape is the read-out fed back. Noise-trained arms (b, c) exact at neuron noise .1 in 18/18; errors start at the head (LOG 12-08 07:39) |
 | **Tentacle cells** (`walk/`, toy in `docs/tentacle/`) | segment senses + neighbour messages | touch guess; bend and reach muscles | see `LOG_tentacle.md` | joined by hand-written glue today; candidates for a port (touch → bend) |
 
 ## First boards to try
+
+0. **Done (12-08):** Turing-machine tick → every cell's halted flag → OR tree root as a halt light, no retraining: exact in 108/108 (9 machines × 3 tree seeds × 4 sizes).
+
 
 1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random.
 2. **Mixed shapes:** sphere "halfway circle" → a converter (is this point lit?) → a bit at a tree leaf; the tree does logic on several such answers.
