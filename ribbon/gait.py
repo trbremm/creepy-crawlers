@@ -98,11 +98,15 @@ def load(name, seed):
 def train(name, job, ports, seed, P0=None):
     torch.manual_seed(seed); rng = np.random.default_rng(seed + 100); net = W2.Vol(seed); opt = torch.optim.Adam(net.parameters(), lr=W2.LR); hist = []; t0 = time.time()
     for step in range(1, STEPS + 1):
-        if ports:
+        if ports == 2:      # SANDWICH: the part sits between stretches of the frozen reference (owner 0), so it must read the reference's
+            # code at its input and write it at its output: one code for every part, by construction
+            n = int(rng.integers(NSEG // 2, NSEG + 1)); b = int(rng.integers(PW, 2 * PW + 1))
+            segs = ([(0, int(rng.integers(PW, 2 * PW + 1)), 'port')] if rng.random() < 0.5 else []) + [(1, n, job), (0, b, 'port')]
+        elif ports:
             k = int(rng.integers(1, MAXPORTS + 1)); cuts = sorted(rng.choice(np.arange(1, NSEG), k, replace=False).tolist())
             segs = [(1, n, job) for n in np.diff([0] + cuts + [NSEG]).tolist()]
         else: segs = [(1, NSEG, job)]
-        owner, jobs, di = layout(segs, ports); T = len(owner) * LAG + WARM + 24; P, ph, clock = make_clock(BATCH, T, rng)
+        owner, jobs, di = layout(segs, ports == 1); T = len(owner) * LAG + WARM + 24; P, ph, clock = make_clock(BATCH, T, rng)
         Y, start = design(P, ph, jobs, T); out = run_t(([P0] if ports else [params_dummy(net)]) + [Bd.params(net)], owner, clock, T, W2.NOISE); m = mask(start, T)
         keep = di + ([t for t, j in enumerate(jobs) if j == 'port'] if ports else [])        # LABEL: port slices must show the design too
         loss = (((out - Y) ** 2) * m[None])[:, :, keep].sum() / (m[:, keep].sum() * BATCH)
@@ -121,7 +125,7 @@ def main():
         ev = {n: score([p, p], [(1, n, 'body')], False, np.random.default_rng(900 + n)) for n in (6, 24, 96)}
         json.dump(dict(name=REFNAME, wave=WAVE, lag=LAG, nseg=NSEG, hist=hist, test=ev, minutes=sec / 60), open(f'{HERE}/results/{REFNAME}.json', 'w'), indent=1); print(json.dumps(ev)); return
     if cmd == 'boards': return boards()
-    P0 = load(REFNAME, 0); name = f"gait_{JOB}_{'ported' if PORTS else 'bare'}_s{SEED}{TAG}"
+    P0 = load(REFNAME, 0); name = f"gait_{JOB}_{['bare', 'ported', 'sandwich'][PORTS]}_s{SEED}{TAG}"
     p, hist, sec = train(name, JOB, PORTS, SEED, P0); ev = {}
     for n in (6, 24, 96):
         g = np.random.default_rng(900 + n); ev[f'alone_{n}'] = score([P0, p], [(1, n, JOB)], False, g)
@@ -133,7 +137,7 @@ def main():
 def boards():
     P0 = load(REFNAME, 0); pool = {}
     for job in ('body', 'invert'):
-        for kind in ('ported', 'bare'):
+        for kind in ('sandwich', 'ported', 'bare'):
             for s in (1, 2, 3):
                 fn = f'gait_{job}_{kind}_s{s}{TAG}'
                 if not os.path.exists(f'{HERE}/runs/{fn}.pt'): continue
@@ -141,7 +145,7 @@ def boards():
                 if ok: pool[(job, kind, s)] = load(fn, s)
                 else: print('left out (fails alone at 24 segments):', fn)
     out = []; g = np.random.default_rng(5)
-    for kind in ('ported', 'bare'):
+    for kind in ('sandwich', 'ported', 'bare'):
         names = [k for k in pool if k[1] == kind]
         if len(names) < 2: continue
         for n in (24, 96):
@@ -154,7 +158,7 @@ def boards():
                     r = score(Ps, segs, join == 'port', np.random.default_rng(1000 * i + n), B=32); out.append(dict(parts=kind, segments=n, board=i, join=join, pick=[f'{k[0][0]}{k[2]}' for k in pick], **r))
                 print(f"{kind} {n} board {i:2d} through ports: followed {out[-2]['followed']:.2f} tail {out[-2]['tail']}  direct: {out[-1]['followed']:.2f} tail {out[-1]['tail']}", flush=True)
     json.dump(out, open(f'{HERE}/results/gait_boards{TAG}.json', 'w'), indent=1)
-    for kind in ('ported', 'bare'):
+    for kind in ('sandwich', 'ported', 'bare'):
         for n in (24, 96):
             for join in ('port', 'direct'):
                 e = [o for o in out if o['parts'] == kind and o['segments'] == n and o['join'] == join]
