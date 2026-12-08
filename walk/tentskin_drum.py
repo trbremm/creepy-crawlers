@@ -17,6 +17,7 @@ Trained at ONE spacing (2.5 cm) only; tested at 1.25 to 8 cm.
   SEED=1 python tentskin_drum.py train   -> runs/tskindrum_<s>.pt, results/feel/tskindrum_train_<s>.json
   python tentskin_drum.py quality        -> results/feel/tskindrum_quality.json
   python tentskin_drum.py boards         -> results/feel/tskindrum_boards.json
+  python tentskin_drum.py boards16late   -> results/feel/tskindrum_boards16late.json (16 segments, port 0.4 s late)
 """
 import os, sys, json, time, math
 os.environ.setdefault('OMP_NUM_THREADS', '1'); os.environ.setdefault('PRESS', '2')
@@ -121,5 +122,17 @@ def boards():
             json.dump(res, open(f'{OUT}/tskindrum_boards.json', 'w'), indent=1)
 
 
+def boards16late():
+    """The hanging grab of the tentacle page's feel-then-grab game (16 segments) with the port switched on 0.4 s late, which the
+    boards above ran only on 24: drum skins 1-3 at 1.25 / 2.5 / 5 cm, field bend cells 1-3. -> results/feel/tskindrum_boards16late.json"""
+    from multiprocessing import Pool
+    jobs = [(16, b, [f'drum{g}_S{S}_late' for g in (1, 2, 3)]) for b in (1, 2, 3) for S in (0.0125, 0.025, 0.05)]
+    res = {}
+    with Pool(int(E('PROCS', '4'))) as pool:
+        for k, v in pool.imap_unordered(_board, jobs):
+            res.setdefault(k, {}).update(v); print(k, json.dumps({a: round(x['held'], 3) for a, x in v.items()}), flush=True)
+            json.dump(res, open(f'{OUT}/tskindrum_boards16late.json', 'w'), indent=1)
+
+
 if __name__ == '__main__' and len(sys.argv) > 1:
-    {'train': train, 'quality': quality, 'boards': boards}[sys.argv[1]]()
+    {'train': train, 'quality': quality, 'boards': boards, 'boards16late': boards16late}[sys.argv[1]]()
