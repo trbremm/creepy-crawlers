@@ -61,6 +61,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
 @media(max-width:820px){.stage,.play{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}.play .fig{min-height:340px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.facts li{grid-template-columns:4.4em minmax(0,1fr)}}
+@media(min-width:821px){.stage .fig,.play .fig{position:sticky;top:10px;align-self:start}}
 </style>
 </head>
 <body>
@@ -424,5 +425,6 @@ readColours(); show(0); prun(); requestAnimationFrame(frame);
 }
 
 </script>
+<script src="../style/pin.js" data-pin="#stageFig, #playFig"></script>
 </body>
 </html>

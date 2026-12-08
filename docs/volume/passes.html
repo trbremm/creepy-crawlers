@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clustering passes: neurons that move</title>
+<title>Clustering passes (history) · creepy crawlers</title>
 <style>
   :root { --bg:#f6f5f1; --ink:#22252a; --dim:#6b7078; --line:#d9d6ce; --panel:#ffffff; }
   @media (prefers-color-scheme: dark) { :root { --bg:#15171a; --ink:#e7e5df; --dim:#9aa0a8; --line:#2c3036; --panel:#1c1f23; } }
@@ -19,6 +19,7 @@
   #time { width:100%; margin:8px 0 0; } #now { font-variant-numeric: tabular-nums; }
   .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--dim); margin-top:6px; }
   .sw { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.hist{margin:10px 0 12px;padding:10px 14px;border-left:3px solid #b07a3a;background:rgba(176,122,58,.10);border-radius:4px;max-width:78ch}.hist b{color:inherit}
 </style>
 </head>
 <body>
@@ -26,7 +27,8 @@
 <a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <main>
   <h1>Clustering passes: neurons that move</h1>
-  <p class="dim">Sixteen neurons sit above every cell of a Game of Life board; the same sixteen are repeated at every cell. Every link follows from where the neurons are, so moving a neuron changes its links. Four times during training a pass groups the neurons by where they are and what they do, and moves each one part of the way towards its group. Drag to turn. <a href="index.html">Back to the volume viewer.</a></p>
+  <p class="hist"><b>History (7 December).</b> This is the step that led to the current method: links that follow from where the neurons are, so that moving a neuron changes its links. Passes beat no passes and random moves, and positions learned by gradient beat both (12 runs); the point-cloud volumes now in use learn their positions that way. It was run on Game of Life, which is no longer a target. See the <a href="./">volume viewer</a> for current volumes.</p>
+  <p class="dim">Sixteen neurons sit above every cell of a Game of Life board; the same sixteen are repeated at every cell. Every link follows from where the neurons are, so moving a neuron changes its links. Four times during training a pass groups the neurons by where they are and what they do, and moves each one part of the way towards its group. Drag to turn. <a href="./">Back to the volume viewer.</a></p>
 
   <div class="row">
     <label>Run <select id="run"></select></label>
@@ -117,5 +119,6 @@
   load(0);
 })();
 </script>
+<script src="../style/pin.js" data-pin="#view"></script>
 </body>
 </html>
