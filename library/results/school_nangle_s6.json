@@ -1,0 +1,77 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.57689
+  },
+  {
+   "step": 250,
+   "loss": 0.02832
+  },
+  {
+   "step": 500,
+   "loss": 0.01509
+  },
+  {
+   "step": 750,
+   "loss": 0.0099
+  },
+  {
+   "step": 1000,
+   "loss": 0.00773
+  },
+  {
+   "step": 1250,
+   "loss": 0.00653
+  },
+  {
+   "step": 1500,
+   "loss": 0.00626
+  },
+  {
+   "step": 1750,
+   "loss": 0.00472
+  },
+  {
+   "step": 2000,
+   "loss": 0.00483
+  }
+ ],
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 6,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 6
+  },
+  "steps": 2000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.039890989661216736
+ },
+ "ready": true,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 7.5,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1"
+}

@@ -1,0 +1,40 @@
+{
+ "name": "nangle_s3",
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 3
+  },
+  "steps": 2000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.05352171137928963
+ },
+ "ready": false,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 7.5,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1"
+}
