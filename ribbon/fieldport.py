@@ -23,7 +23,8 @@ CODE, JOB, SEED = os.environ.get('CODE', 'rot'), os.environ.get('JOB', 'body'), 
 PORT = os.environ.get('PORT', 'field')                      # field: read the arrow, write a clean pattern; passive: fixed points that just hear (LOG 2026-12-08 10:28)
 RJ, RG = float(os.environ.get('RJ', '1.2')), float(os.environ.get('RG', '4.0'))   # ring port: ring coupling and input gain (pilot, LOG ring design)
 SUF = '' if PORT == 'field' else f'_{PORT}'
-NSEG, STEPS, BATCH, MAXPORTS = int(os.environ.get('NSEG', '12')), int(os.environ.get('STEPS', '4000')), 32, 3
+NSEG, STEPS, BATCH, MAXPORTS = int(os.environ.get('NSEG', '12')), int(os.environ.get('STEPS', '4000')), 32, int(os.environ.get('MAXPORTS', '3'))
+SUF += os.environ.get('TAG', '')                                # e.g. _n24: parts trained on 24-slice chains (LOG 2026-12-08 long stretches)
 WARM, TAIL, TOL = 6, 36, 0.25
 FTH = 2 * math.pi * torch.arange(K) / K                       # field slice: fixed even angles
 FIELD = dict(r=torch.full((K,), 0.6), th=FTH, z=torch.full((K,), 0.5))
@@ -171,8 +172,32 @@ def boards():
                   f"tail amp {np.median([o['amp_tail'] for o in e]):.2f} phase {np.median([o['phase_tail'] for o in e]):+.0f}", flush=True)
 
 
+def long_bodies():
+    """96-segment bodies of 2x48, 3x32, 4x24, 16x6 pieces drawn from the learned parts, joined through ports (LOG 2026-12-08 long stretches)"""
+    pool = {}
+    for job in ('body', 'invert'):
+        for s in (1, 2, 3):
+            fn = f'field_{CODE}_{job}_s{s}{SUF}'
+            if os.path.exists(f'{HERE}/runs/{fn}.pt') and json.load(open(f'{HERE}/results/{fn}.json'))['test']['alone_12']['followed'] == 1.0: pool[(job, s)] = load(fn, s)
+    names = list(pool); print('learned parts:', names, flush=True); res = []; g = np.random.default_rng(7)
+    for npc in (2, 3, 4, 16):
+        for i in range(20):
+            while True:
+                pick = [names[j] for j in g.integers(0, len(names), npc)]
+                if len(set(pick)) > 1: break
+            r = score([pool[k] for k in pick], [(j, 96 // npc, k[0]) for j, k in enumerate(pick)], True, np.random.default_rng(2000 * i + npc), B=32)
+            res.append(dict(pieces=npc, board=i, pick=[f'{k[0][0]}{k[1]}' for k in pick], **r))
+        e = [o for o in res if o['pieces'] == npc]
+        print(f"{CODE}{SUF} 96 = {npc} x {96 // npc}: strict all {sum(o['followed'] == 1 for o in e)}/20 median {np.median([o['followed'] for o in e]):.2f}; phase-free all {sum(o['followed_pf'] == 1 for o in e)}/20 median {np.median([o['followed_pf'] for o in e]):.2f}; "
+              f"tail amp {np.median([o['amp_tail'] for o in e]):.2f} phase {np.median([o['phase_tail'] for o in e]):+.0f}", flush=True)
+    fn = f'{HERE}/results/field_long_{CODE}{SUF}.json'
+    while os.path.exists(fn): fn = fn.replace('.json', '_r.json')
+    json.dump(res, open(fn, 'w'), indent=1)
+
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'boards': return boards()
+    if len(sys.argv) > 1 and sys.argv[1] == 'long': return long_bodies()
     name = f'field_{CODE}_{JOB}_s{SEED}{SUF}'; p, hist, sec = train(name, JOB, SEED); ev = {}
     for n in (12, 24, 96):
         g = np.random.default_rng(900 + n); ev[f'alone_{n}'] = score([p], [(0, n, JOB)], False, g)
