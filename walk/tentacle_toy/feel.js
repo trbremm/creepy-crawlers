@@ -9,13 +9,17 @@
 // acts, then lets go for 2 s. Suckers are off, so the arm has to hold the object by its shape.
 // Port (2026-12-08, walk/tentport.py): with FW.port, the two cells can instead meet at a standard port: the touch cells write a smooth
 // touch spot into one slot per segment, and a port bend cell reads only its own slot. Nothing hand-written passes between them.
-// Parity with Python is checked in Node (feelparity.mjs; the port: portparity.mjs).
+// Field port (2026-12-08, walk/tentfield.py + tentfield_es.py): with FW.field, each touch cell instead drives a ring of 16 points; the
+// ring's field (an arrow: which side, how sure) is written back by a hand-written port slice as a clean ring at even angles, and an
+// ES fine-tuned field bend cell reads only its own segment's ring.
+// Parity with Python is checked in Node (feelparity.mjs; the port: portparity.mjs; the field port: fieldparity.mjs).
 function makeFeel(mj, FW, opts = {}) {
   const N = 16, L = 1.6, SL = L / N, BASEZ = 2.2, JMAX = 1.2, R0 = 0.05, R1 = 0.018, KP = 8, HS = 0.01, TICK = 10, DTT = 0.02, TA = 1.0, TB = 2.0, MASS = 0.1, REACH = 0.4;
   const T_APP = 0.4, T_LIGHT = 0.3, T_LHOLD = 0.3, T_PRESS = 0.4, T_HOLD = 0.4, NT = Math.round((T_APP + T_PRESS + T_HOLD + T_LIGHT + T_LHOLD) / DTT), NOISE = 0.0002;
   const radii = Array.from({ length: N }, (_, k) => R0 + (R1 - R0) * k / (N - 1)), SEGS = []; for (let k = 0; k < N; k++) if (k * SL >= 0.2 - 1e-9 && k * SL < 1.2 - 1e-9) SEGS.push(k);
   const SHAPES = ['round', 'square', 'long'];
   const F64 = o => { const r = {}; for (const k in o) r[k] = Float64Array.from(o[k]); return r; }, WB = F64(FW.bend), WT = F64(FW.touch), PORT = !!FW.port, WH = PORT ? F64(FW.port.head) : null, WPB = PORT ? F64(FW.port.bend) : null;
+  const FIELD = !!FW.field, WFH = FIELD ? F64(FW.field.head) : null, WFB = FIELD ? F64(FW.field.bend) : null, K = 16, CK = Float64Array.from({ length: K }, (_, k) => Math.cos(2 * Math.PI * k / K)), SK = Float64Array.from({ length: K }, (_, k) => Math.sin(2 * Math.PI * k / K));
   // ---- geometry shared with the touch school
   function sdf(shape, size, rot, cx, cz, X, Z) {      // signed distance from (X across, Z down from the ceiling) to the object; negative inside
     X -= cx; Z -= cz; if (shape === 0) return Math.hypot(X, Z) - size;
@@ -74,10 +78,22 @@ function makeFeel(mj, FW, opts = {}) {
     for (let k = 0; k < N; k++) { for (let o = 0; o < 16; o++) { let s = WH.f_0_bias[o]; for (let i = 0; i < H; i++) s += WH.f_0_weight[o * H + i] * h[k * H + i]; hid[o] = Math.tanh(s); }
       for (let o = 0; o < 2; o++) { let s = WH.f_2_bias[o]; for (let i = 0; i < 16; i++) s += WH.f_2_weight[o * 16 + i] * hid[i]; out[k * 2 + o] = Math.tanh(s); } }
     return out; }
+  // touchField: the field port's sender (walk/tentfield.py RingHead). Each segment's touch cell drives its own ring of 16 points (activities
+  // a = tanh(W tanh(W h + b) + b), at learned angles th); the ring's field is m = (2/16) sum a (cos th, sin th). Returns { m: N x 2, a: N x 16 }.
+  function touchField(B) { const h = B.h, m = new Float64Array(N * 2), act = new Float64Array(N * K), hid = new Float64Array(16);
+    for (let k = 0; k < N; k++) { for (let o = 0; o < 16; o++) { let s = WFH.f_0_bias[o]; for (let i = 0; i < H; i++) s += WFH.f_0_weight[o * H + i] * h[k * H + i]; hid[o] = Math.tanh(s); }
+      for (let j = 0; j < K; j++) { let s = WFH.f_2_bias[j]; for (let i = 0; i < 16; i++) s += WFH.f_2_weight[j * 16 + i] * hid[i]; const a = Math.tanh(s); act[k * K + j] = a; m[2 * k] += 2 / K * a * Math.cos(WFH.th[j]); m[2 * k + 1] += 2 / K * a * Math.sin(WFH.th[j]); } }
+    return { m, a: act }; }
+  // fieldRing: the port slice (hand-written, not trained): a field written back as a clean ring at even angles, p_k = m_x cos th_k + m_y sin th_k
+  function fieldRing(m) { const r = new Float64Array(N * K); for (let k = 0; k < N; k++) for (let j = 0; j < K; j++) r[k * K + j] = m[2 * k] * CK[j] + m[2 * k + 1] * SK[j]; return r; }
   // the bend cell's touch inputs (X[12..14]) and its weights. G: { seg, side } -> the old hand-written glue (where the touch ends relative to
   // this joint / 0.4 m, the side, segment length; every cell is told the same guess); G: { port, on } -> the port: this segment's own slot
   // (zeros until tick `on`) and its segment length, read by the port bend cell (tport_bend_1_trk), which never sees the guess.
+  // G: { field, on } -> the field port: this segment's clean ring of 16 (zeros until tick `on`), segment length, 1 (X[12..29]), read by
+  // the field bend cell.
   function bendIn(G, k, t, X) {
+    if (G && G.field) { const live = t >= (G.on || 0), r = G.ring || (G.ring = fieldRing(G.field)); for (let j = 0; j < K; j++) X[12 + j] = live ? r[k * K + j] : 0; X[12 + K] = SL / 0.2; X[13 + K] = 1; return WFB; }
+    X[15] = 1;
     if (G && G.port) { const live = t >= (G.on || 0); X[12] = live ? G.port[2 * k] : 0; X[13] = live ? G.port[2 * k + 1] : 0; X[14] = SL / 0.2; return WPB; }
     const zend = G ? (G.seg + 1) * SL : 0; X[12] = G ? (k * SL - zend) / REACH : 0; X[13] = G ? G.side : 0; X[14] = G ? SL / 0.2 : 0; return WB; }
   // ---- the world for the grab
@@ -104,13 +120,13 @@ function makeFeel(mj, FW, opts = {}) {
     W.points = () => { const P = bid.map(b => [d.xpos[3 * b], d.xpos[3 * b + 2]]), b = bid[N - 1], R = d.xmat.subarray(9 * b, 9 * b + 9); P.push([d.xpos[3 * b] - R[2] * SL, d.xpos[3 * b + 2] - R[8] * SL]); return P; };
     W.obj = () => { const R = d.xmat.subarray(9 * ob, 9 * ob + 9); return { x: d.xpos[3 * ob], z: d.xpos[3 * ob + 2], ax: [R[0], R[6]], az: [R[2], R[8]] }; };   // centre and the object's own x and z axes in the side view
     // one control tick (0.02 s): the bend cell reads each segment's senses and the guess; the hand holds the object for the first TA seconds
-    W.tick = function (G) {      // G: { seg, side } (the touch school's guess, or the truth; old glue), { port, on } (the port), or null for no touch sense
+    W.tick = function (G) {      // G: { seg, side } (the touch school's guess, or the truth; old glue), { port, on } (the port), { field, on } (the field port), or null for no touch sense
       const own = new Float64Array(N * 6), ct = contacts(); let a = 0;
       for (let k = 0; k < N; k++) { a += d.qpos[k]; own[k * 6] = d.qpos[k] / JMAX; own[k * 6 + 1] = Math.tanh(d.qvel[k] / 5); own[k * 6 + 2] = Math.sin(a); own[k * 6 + 3] = Math.cos(a); own[k * 6 + 4] = d.ncon ? Math.tanh(ct.touch[k] / 5) : 0; }
-      const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(16), hid = new Float64Array(16);
+      const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(14 + K), hid = new Float64Array(16);
       for (let k = 0; k < N; k++) { for (let i = 0; i < 6; i++) X[i] = own[k * 6 + i]; for (let i = 0; i < 3; i++) { X[6 + i] = k > 0 ? W.down[(k - 1) * 3 + i] : 0; X[9 + i] = k < N - 1 ? W.up[(k + 1) * 3 + i] : 0; }
-        const WB = bendIn(G, k, W.t, X); X[15] = 1;
-        for (let o = 0; o < 16; o++) { let s = WB.l1_bias[o]; for (let i = 0; i < 16; i++) s += WB.l1_weight[o * 16 + i] * X[i]; hid[o] = Math.tanh(s); }
+        const WB = bendIn(G, k, W.t, X), ni = WB.l1_weight.length / 16;
+        for (let o = 0; o < 16; o++) { let s = WB.l1_bias[o]; for (let i = 0; i < ni; i++) s += WB.l1_weight[o * ni + i] * X[i]; hid[o] = Math.tanh(s); }
         const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let s = WB.l2_bias[o]; for (let i = 0; i < 16; i++) s += WB.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(s); }
         d.ctrl[k] = (o8[0] + 1) / 2; d.ctrl[N + k] = (o8[1] + 1) / 2; d.ctrl[2 * N + k] = 0; for (let i = 0; i < 3; i++) { up2[k * 3 + i] = o8[2 + i]; down2[k * 3 + i] = o8[5 + i]; } }
       W.up = up2; W.down = down2; for (let i = 0; i < TICK; i++) mj.mj_step(m, d);
@@ -146,5 +162,5 @@ function makeFeel(mj, FW, opts = {}) {
       const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let v = WB.l2_bias[o]; for (let i = 0; i < 16; i++) v += WB.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(v); }
       aR[k] = (o8[0] + 1) / 2; aL[k] = (o8[1] + 1) / 2; for (let i = 0; i < 3; i++) { up2[k * 3 + i] = o8[2 + i]; down2[k * 3 + i] = o8[5 + i]; } }
     st.up = up2; st.down = down2; return { aR, aL }; }
-  return { PORT, touchPort, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep };
+  return { PORT, touchPort, FIELD, touchField, fieldRing, K, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep };
 }
