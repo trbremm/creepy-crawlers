@@ -1,0 +1,7 @@
+loopmem_travel_one_s1_smoke step 0 g20 kept -0.064 (c -0.00 m -0.00 f -0.00)  g320 kept -0.062 (c -0.00 m -0.00 f -0.00) 1s
+loopmem_travel_one_s1_smoke step 500 g0 kept -0.001 (c 0.00 m -0.00 f 0.00)  g20 kept -0.001 (c -0.00 m 0.00 f -0.00)  g80 kept -0.000 (c 0.00 m -0.00 f 0.00)  g320 kept -0.000 (c 0.00 m 0.00 f -0.00) 73s
+loopmem_travel_one_s1_smoke test g0: kept -0.001 coarse 0.001 middle -0.002 fine 0.000 amp_coarse 0.004 amp_middle 0.003 amp_fine 0.007
+loopmem_travel_one_s1_smoke test g20: kept -0.001 coarse -0.001 middle 0.000 fine -0.000 amp_coarse 0.002 amp_middle 0.002 amp_fine 0.002
+loopmem_travel_one_s1_smoke test g80: kept -0.000 coarse 0.000 middle -0.000 fine 0.000 amp_coarse 0.002 amp_middle 0.002 amp_fine 0.002
+loopmem_travel_one_s1_smoke test g320: kept -0.000 coarse 0.000 middle 0.000 fine -0.000 amp_coarse 0.002 amp_middle 0.001 amp_fine 0.002
+loopmem_travel_one_s1_smoke hearing off: g20 kept -0.000  g320 kept -0.000

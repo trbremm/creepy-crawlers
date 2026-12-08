@@ -1,0 +1,11 @@
+sphere_flat_s3 step 1 R2.5 loss 1.1962 flash ok 0.00 held ok 0.00 0s
+sphere_flat_s3 step 250 R2.0 loss 0.6397 flash ok 0.00 held ok 0.00 80s
+sphere_flat_s3 step 500 R2.0 loss 0.4954 flash ok 0.06 held ok 0.00 157s
+sphere_flat_s3 step 750 R2.0 loss 0.9184 flash ok 0.00 held ok 0.00 239s
+sphere_flat_s3 step 1000 R2.0 loss 0.7119 flash ok 0.00 held ok 0.06 318s
+sphere_flat_s3 step 1250 R2.0 loss 0.4091 flash ok 0.00 held ok 0.06 399s
+sphere_flat_s3 step 1500 R2.0 loss 0.4041 flash ok 0.00 held ok 0.00 482s
+sphere_flat_s3 test R2.0 (232 points, 26 steps): flash ok 0.00 hit 0.33 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.52 clean+on 0.00
+sphere_flat_s3 test R3.0 (522 points, 34 steps): flash ok 0.00 hit 0.08 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.05 clean+on 0.00
+sphere_flat_s3 test R4.0 (929 points, 42 steps): flash ok 0.00 hit 0.00 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.00 clean+on 0.00
+sphere_flat_s3 test R6.0 (2089 points, 58 steps): flash ok 0.00 hit 0.00 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.00 clean+on 0.00

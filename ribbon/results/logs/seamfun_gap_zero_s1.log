@@ -1,0 +1,22 @@
+seamfun_gap_zero_s1 step 1 loss 1.1875 exact 0.00 1s
+seamfun_gap_zero_s1 step 500 loss 0.2185 exact 0.50 147s
+seamfun_gap_zero_s1 step 1000 loss 0.1648 exact 0.58 291s
+seamfun_gap_zero_s1 step 1500 loss 0.0185 exact 1.00 457s
+seamfun_gap_zero_s1 step 2000 loss 0.0065 exact 1.00 615s
+seamfun_gap_zero_s1 step 2500 loss 0.0033 exact 1.00 776s
+seamfun_gap_zero_s1 step 3000 loss 0.0018 exact 1.00 910s
+seamfun_gap_zero_s1 step 3500 loss 0.0016 exact 1.00 1061s
+seamfun_gap_zero_s1 step 4000 loss 0.0009 exact 1.00 1200s
+seamfun_gap_zero_s1 one mark at join 0, exact at 8/16/32/64/128 bits: 1.000 1.000 1.000 0.920 0.795
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits one          joins [15]               as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.49
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits two          joins [9, 10]            as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.37
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits three        joins [8, 11, 13]        as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.15
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits four         joins [3, 13, 14, 15]    as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.10
+seamfun_gap_zero_s1 gap    rule 'zero' 16 bits side_by_side joins [5, 6]             as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.38
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits none         joins []                 as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.98
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits one          joins [5]                as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.55
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits two          joins [3, 24]            as designed 0.99  (consistent 200, two answers 0)  as plain loop 0.20
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits three        joins [9, 10, 24]        as designed 0.99  (consistent 200, two answers 0)  as plain loop 0.14
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits four         joins [7, 13, 15, 29]    as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.07
+seamfun_gap_zero_s1 gap    rule 'zero' 32 bits side_by_side joins [5, 6]             as designed 0.985  (consistent 200, two answers 0)  as plain loop 0.42
