@@ -1,0 +1,22 @@
+field_rot_invert_s2_passive step 1 loss 0.4968 0s
+field_rot_invert_s2_passive step 250 loss 0.0772 16s
+field_rot_invert_s2_passive step 500 loss 0.0288 33s
+field_rot_invert_s2_passive step 750 loss 0.0196 50s
+field_rot_invert_s2_passive step 1000 loss 0.0082 67s
+field_rot_invert_s2_passive step 1250 loss 0.0167 84s
+field_rot_invert_s2_passive step 1500 loss 0.0075 102s
+field_rot_invert_s2_passive step 1750 loss 0.0085 121s
+field_rot_invert_s2_passive step 2000 loss 0.0074 138s
+field_rot_invert_s2_passive step 2250 loss 0.0066 154s
+field_rot_invert_s2_passive step 2500 loss 0.0069 169s
+field_rot_invert_s2_passive step 2750 loss 0.0081 184s
+field_rot_invert_s2_passive step 3000 loss 0.0075 198s
+field_rot_invert_s2_passive step 3250 loss 0.0109 214s
+field_rot_invert_s2_passive step 3500 loss 0.0059 229s
+field_rot_invert_s2_passive step 3750 loss 0.0066 245s
+field_rot_invert_s2_passive step 4000 loss 0.0073 260s
+field_rot_invert_s2_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.09713815152645111, 'amp_tail': 1.0670521259307861, 'phase_tail': -1.1045047044754028, 'n': 12}
+field_rot_invert_s2_passive alone_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.1489538550376892, 'amp_tail': 1.0852975845336914, 'phase_tail': -5.438082695007324, 'n': 24}
+field_rot_invert_s2_passive ports_every6_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.1720176488161087, 'amp_tail': 1.09984290599823, 'phase_tail': -4.41401481628418, 'n': 24}
+field_rot_invert_s2_passive alone_96 {'followed': 0.4166666567325592, 'tail': False, 'followed_pf': 0.5416666865348816, 'tail_pf': False, 'rmse_tail': 0.6400858163833618, 'amp_tail': 0.36872977018356323, 'phase_tail': -21.6521053314209, 'n': 96}
+field_rot_invert_s2_passive ports_every6_96 {'followed': 0.375, 'tail': False, 'followed_pf': 0.46875, 'tail_pf': False, 'rmse_tail': 0.6503070592880249, 'amp_tail': 0.098221056163311, 'phase_tail': 4.359295845031738, 'n': 96}

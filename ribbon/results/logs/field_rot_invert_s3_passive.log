@@ -1,0 +1,22 @@
+field_rot_invert_s3_passive step 1 loss 0.4916 0s
+field_rot_invert_s3_passive step 250 loss 0.0983 20s
+field_rot_invert_s3_passive step 500 loss 0.0419 38s
+field_rot_invert_s3_passive step 750 loss 0.0217 55s
+field_rot_invert_s3_passive step 1000 loss 0.0145 72s
+field_rot_invert_s3_passive step 1250 loss 0.0132 90s
+field_rot_invert_s3_passive step 1500 loss 0.0161 110s
+field_rot_invert_s3_passive step 1750 loss 0.0129 128s
+field_rot_invert_s3_passive step 2000 loss 0.0199 145s
+field_rot_invert_s3_passive step 2250 loss 0.0131 161s
+field_rot_invert_s3_passive step 2500 loss 0.0103 175s
+field_rot_invert_s3_passive step 2750 loss 0.0159 190s
+field_rot_invert_s3_passive step 3000 loss 0.0118 207s
+field_rot_invert_s3_passive step 3250 loss 0.0101 223s
+field_rot_invert_s3_passive step 3500 loss 0.0091 240s
+field_rot_invert_s3_passive step 3750 loss 0.0079 255s
+field_rot_invert_s3_passive step 4000 loss 0.0087 273s
+field_rot_invert_s3_passive alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.10715599358081818, 'amp_tail': 0.9816003441810608, 'phase_tail': -1.044772982597351, 'n': 12}
+field_rot_invert_s3_passive alone_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.134031280875206, 'amp_tail': 0.9842520952224731, 'phase_tail': -2.6763415336608887, 'n': 24}
+field_rot_invert_s3_passive ports_every6_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.13866829872131348, 'amp_tail': 1.0069044828414917, 'phase_tail': -3.0921554565429688, 'n': 24}
+field_rot_invert_s3_passive alone_96 {'followed': 0.5208333134651184, 'tail': False, 'followed_pf': 0.71875, 'tail_pf': False, 'rmse_tail': 0.5849531888961792, 'amp_tail': 0.7691105604171753, 'phase_tail': -13.739850997924805, 'n': 96}
+field_rot_invert_s3_passive ports_every6_96 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.20827054977416992, 'amp_tail': 0.991648256778717, 'phase_tail': -1.6104507446289062, 'n': 96}
