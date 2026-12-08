@@ -114,6 +114,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
 - Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
+- **Terrain arena** (`docs/terrain/`, person 12-08 23:09: "bridges, ridges, canals"): a valley with a cliff ridge and pass, river, canal, three bridges, a berry hill, a moving food bloom. The danger eye (shelf bearing ring on water + half-turn seam + shelf arrow adder) cuts drownings ~85% and spreads under evolution in 3/3 runs (LOG 2026-12-09 00:40). Next: swimmers in the river (water thread), a cliff feeler, gaps for the grasshopper.
 
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).
