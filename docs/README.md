@@ -7,7 +7,8 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - `journal/index.html`: day by day, newest first, the good results and interesting failures with their run counts, each day linking to its log.
 - `notes/index.html`: the field notes, the development history as chapters.
 - `critters/index.html`: a **copy** of `walk/web/index.html` (the live demo). After changing the demo, copy it again: `cp walk/web/index.html docs/critters/index.html`.
-- Other pages: `tentacle/`, `tm/` (the Turing machines), `catalog/`, `lab/`, `bestiary/` (one schematic per working composition of parts), and `volume/`: `index.html` the volume viewer (point-cloud loops: points and one distance curve, no wires), `seams.html`, and two history pages, `lattice.html` (early wired-lattice memory volumes) and `passes.html` (clustering passes). `ribbon.html` only redirects to the viewer.
+- `arena/index.html`: the evolution arena (Volume bugs compete for food; evolution picks trained seeds per slot). `arena/parts.js` is generated: after changing the toy run `python docs/arena/build.py`. `arena/run_node.js` runs the same engine headless.
+- Other pages: `tentacle/`, `tm/` (the Turing machines), `catalog/` (the parts shelves: `index.html` draws every trained part from its learned points, read from the runs by `python docs/catalog/build.py` into `shelf_points.js`; `table.html` is the older periodic table, kept as history with the reactions), `lab/`, `bestiary/` (one schematic per working composition of parts), and `volume/`: `index.html` the volume viewer (point-cloud loops: points and one distance curve, no wires), `seams.html`, and two history pages, `lattice.html` (early wired-lattice memory volumes) and `passes.html` (clustering passes). `ribbon.html` only redirects to the viewer.
 
 ## Rules for every page (owner, 2026-12-08)
 

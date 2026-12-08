@@ -1,0 +1,78 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.68424
+  },
+  {
+   "step": 250,
+   "loss": 0.03835
+  },
+  {
+   "step": 500,
+   "loss": 0.02524
+  },
+  {
+   "step": 750,
+   "loss": 0.02401
+  },
+  {
+   "step": 1000,
+   "loss": 0.01866
+  },
+  {
+   "step": 1250,
+   "loss": 0.01736
+  },
+  {
+   "step": 1500,
+   "loss": 0.01567
+  },
+  {
+   "step": 1750,
+   "loss": 0.01568
+  },
+  {
+   "step": 2000,
+   "loss": 0.01954
+  }
+ ],
+ "kind": "cell",
+ "job": "antenna",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(steer in, 0)",
+   "(left feeler, right feeler)"
+  ],
+  "outputs": [
+   "steer out"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "antenna",
+   "SEED": 3
+  },
+  "steps": 2000,
+  "teacher": "s_out = clip((1 - max(fl, fr)) s + 2 (fr - fl) + 1.5 min(fl, fr)): turn away from the touched side, left when both touch"
+ },
+ "scores": {
+  "rmse": 0.19365356862545013,
+  "sign": 0.8890408277511597
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 12.1,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "_v3"
+}

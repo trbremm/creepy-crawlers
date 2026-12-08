@@ -97,6 +97,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <div class="card"><span class="ct">Time</span><b id="kTime">–</b><span>s simulated</span></div>
   </div>
   <div id="fourUI" hidden>
+  <div class="row"><span class="lab">Arms</span><span id="narms"></span></div>
   <div class="row"><span class="lab">Grip</span><span id="grips"></span></div>
   <div class="row"><span class="lab">Operations</span><span id="opsel"></span></div>
   <div class="row"><span class="lab">Speed</span><span id="gspeed"></span></div>
@@ -129,9 +130,10 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   <p id="found"></p>
   <details>
     <summary>How it works</summary>
-    <p><b>Feel, then grab (everything the arm does is learned).</b> A hand presses an object into the hanging arm: round, square or long, 3 to 15 cm, on either side, somewhere between 0.2 and 1.2 m down. The arm has 16 segments. Each segment has 16 pressure points in a 1 cm skin (the rust dots). <b>Touch cells:</b> every segment runs the same small learned cell. It reads its own pressure points and what its two neighbours say, 90 times during the press, and the cells together answer which segment is touched, on which side, what shape and how big; they also draw what they imagine (the faint rust patch). <b>Port (the default join, 2026-12-08):</b> the two cells meet at a standard port, like parts on a circuit board. Each segment's touch cell writes two numbers into its own slot: a smooth spot (about 10 cm wide) where it thinks the touch is, and that spot times the side (the rust ticks along the arm). <b>Bend cell:</b> a second learned cell, 408 numbers, one copy per segment, reads only its own slot, its own joint senses and its neighbours' messages, and sets its two muscles. It works out "the touch is up to 40 cm above me" by passing messages down the arm. It learned by copying a simple hand-written rule on arms of 8, 12 and 16 segments: joints within 40 cm below the touch curl towards the touched side, and every joint carries its own load. The two cells were trained apart and never together, and any of 3 touch seeds works with any of 3 bend seeds. Offline (300 test touches per pair, 16 segments), the port held 64–71% when it switched on at once and 82–93% when it switched on 0.4 s into the grab. The late switch was found after the fact and not yet retested on fresh seeds. <b>Hand-written glue (the old join, still selectable):</b> the touch cells' single best guess (one segment, one side) is turned by hand into numbers every bend cell gets (how far below the touch this joint is, and the side), for an older bend cell trained on those numbers (73% offline). Suckers are off, so the object stays only if the hook under it holds. The hand, the skin model and the test "held" are hand-written; the touch cells' shape and size guesses are shown but not used. The page's code matches Python: arm positions agree to 6 µm over a whole grab (portparity.mjs).</p>
+    <p><b>Feel, then grab (everything the arm does is learned).</b> A hand presses an object into the hanging arm: round, square or long, 3 to 15 cm, on either side, somewhere between 0.2 and 1.2 m down. The arm has 16 segments. Each segment has 16 pressure points in a 1 cm skin (the rust dots). <b>Touch cells:</b> every segment runs the same small learned cell. It reads its own pressure points and what its two neighbours say, 90 times during the press, and the cells together answer which segment is touched, on which side, what shape and how big; they also draw what they imagine (the faint rust patch). <b>Field port (the default join, 2026-12-08):</b> the two cells meet at a port whose language is set by geometry, not learned. Each segment's touch cell drives its own ring of 16 points; where on the ring the activity sits gives an arrow (the ring's field), which should point to the touched side and be long where the touch is (about 10 cm wide). A hand-written port slice writes that arrow back as a clean ring of 16 points (the small rust rings beside the arm). <b>Bend cell:</b> a second learned cell, 528 numbers, one copy per segment, reads only its own segment's clean ring, its own joint senses and its neighbours' messages, and sets its two muscles. It learned by copying a simple hand-written rule on arms of 8, 12 and 16 segments (joints within 40 cm below the touch curl towards the touched side, and every joint carries its own load), and was then fine-tuned on the outcome (held or not) by small evolution steps. The two cells were trained apart and never together. Offline (300 test touches, 16 segments, this pair): 82% held with the port on at once, 93% with it switched on 0.4 s into the grab; the 9 seed pairs at once hold 79–85%. In the browser, one session of 53 touches held 83%. The page's code matches Python: arm positions agree to 5 µm over a whole grab (fieldparity.mjs). <b>Two-number port (the earlier join, still selectable):</b> each touch cell writes two numbers into its own slot (a smooth spot and that spot times the side), read by an older bend cell (408 numbers) that was only copied, not fine-tuned (64–71% at once, 82–93% late, offline). <b>Hand-written glue (the old join, still selectable):</b> the touch cells' single best guess (one segment, one side) is turned by hand into numbers every bend cell gets (how far below the touch this joint is, and the side), for an older bend cell trained on those numbers (73% offline). Suckers are off, so the object stays only if the hook under it holds. The hand, the skin model and the test "held" are hand-written; the touch cells' shape and size guesses are shown but not used. The page's code matches Python: arm positions agree to 6 µm over a whole grab (portparity.mjs).</p>
+    <p><b>More about the field port (2026-12-08).</b> All 9 seed pairs join (16 segments: 67% at once, 89% late before fine-tuning). A ring turned 90° or 180° holds 0–4%, so the code really is carried by the geometry. Fine-tuning lifts 16 segments at once from 69 / 65 / 68% to 84 / 82 / 81% (3 bend seeds). On 24 segments, which they never trained on, late holds 82 / 88 / 75% but at once only 46 / 61 / 35%.</p>
     <p>The tentacle is the MuJoCo model from the tentacle branch with the redesigned muscles: 8 or 16 segments, 1.6 m long, an antagonist muscle pair on every joint and a sucker on every segment. It runs live in your browser.</p>
-    <p><b>Four arms from holes (learned cells, changed by operations).</b> Four 16-segment arms come out of holes in the back wall, in water, and feed one mouth in the centre. Each arm lies at its own depth, so the arms pass over and under each other and cannot knot; all of them touch the food. Every arm runs the same learned reach cell (196 numbers, one copy per segment). It was trained only to curl one way, hanging in air, on 8 segments. Nothing was retrained for this; three operations were applied. <b>Reflect:</b> for a target on its other side the same numbers are used mirrored (angle, speed and sideways error negated, the two muscles swapped). <b>Re-anchor:</b> the root joint has no limit, and the root muscle's rest angle creeps after the joint, so the arm can face any way round its hole; the cell is told its root angle from that rest. <b>Replay:</b> when an arm touches something, one reading of its skin is played to the touch cells as if it were a whole trained press, and they say which segment and which side (the rust bracket). With "felt hook" on, the bend cell then curls the arm below the touch round the object, while the reach cell above the touch carries it. Who goes for which object (the nearest free pair first), the sucker reflex and the stream are hand-written.</p>
+    <p><b>Arms from holes (learned cells, changed by operations).</b> 16-segment arms come out of holes in the back wall, in water, and feed one mouth in the centre. It starts with four; the Arms buttons add or remove arms (1 to 8 holes), and the game restarts with the new count. More arms is not more food: in a quick headless check (2 games of 60 s per count, so rough), 1 arm ate 7 and 7, 2 arms 6 and 4, 4 arms 6 and 3, 6 arms 4 and 4, 8 arms 3 and 0. The arms crowd the mouth and get in each other's way. Each arm lies at its own depth, so the arms pass over and under each other and cannot knot; all of them touch the food. Every arm runs the same learned reach cell (196 numbers, one copy per segment). It was trained only to curl one way, hanging in air, on 8 segments. Nothing was retrained for this; three operations were applied. <b>Reflect:</b> for a target on its other side the same numbers are used mirrored (angle, speed and sideways error negated, the two muscles swapped). <b>Re-anchor:</b> the root joint has no limit, and the root muscle's rest angle creeps after the joint, so the arm can face any way round its hole; the cell is told its root angle from that rest. <b>Replay:</b> when an arm touches something, one reading of its skin is played to the touch cells as if it were a whole trained press, and they say which segment and which side (the rust bracket). With "felt hook" on, the bend cell then curls the arm below the touch round the object, while the reach cell above the touch carries it. Who goes for which object (the nearest free pair first), the sucker reflex and the stream are hand-written.</p>
     <p><b>Water.</b> Switch the medium to water and everything gets buoyancy and drag. The arm has the density of water, so it hangs weightless; small balls and rods are lighter than water and rise slowly, balls hover, big balls and boxes are heavier and sink. (MuJoCo's fluid model supplies the drag; buoyancy is added as a lift of water density ÷ object density.) Measured with the hand-written brain, 20 games of 60 s, side view: water eats less than air: 8 segments 156 against 255, 16 segments 162 against 207. Sinkers are the problem: big balls and boxes go below reach before the arm gets them (about 5% eaten), while rods and floaters do as well as in air or better. With strongly buoyant objects (cork-light and stone-heavy) it was much worse (56 and 82 eaten), and even without drag (98 and 88), so it is the rising and sinking, not the drag, that costs. Water does knock fewer things away when it is strongly buoyant (8 and 2 against 90 and 84).</p>
     <p><b>Shapes.</b> Small balls (1 point), balls (1), big balls (3), rods (2) and boxes (2) drift past. In 20 games of 60 s on 8 segments the hand-written brain ate 70% of the small balls that came by, 63% of the balls, 44% of the boxes, 40% of the rods and 13% of the big balls; on 16 segments a bit less of each. Big balls are the obvious job for two arms.</p>
     <p><b>3-D.</b> Every joint has two hinges at right angles (left/right and forward/back), each with its own muscle pair, so the arm bends in any direction; the segments collide with each other. Balls drift across at different depths. The view is an angled room: shadows on the floor and thin drop lines show where things are in depth. Same brain, same game. In 20 games of 60 s the 3-D arm ate 41% less than the 2-D one on 8 segments (175 against 298; it catches often but holds on to only 23% of its catches) and knocked fewer balls away (31 against 47). The mouths and solid-arm switches apply to 2-D only.</p>
@@ -739,13 +741,17 @@ function makeTwo(mj, R, n, opts = {}) {
 // acts, then lets go for 2 s. Suckers are off, so the arm has to hold the object by its shape.
 // Port (2026-12-08, walk/tentport.py): with FW.port, the two cells can instead meet at a standard port: the touch cells write a smooth
 // touch spot into one slot per segment, and a port bend cell reads only its own slot. Nothing hand-written passes between them.
-// Parity with Python is checked in Node (feelparity.mjs; the port: portparity.mjs).
+// Field port (2026-12-08, walk/tentfield.py + tentfield_es.py): with FW.field, each touch cell instead drives a ring of 16 points; the
+// ring's field (an arrow: which side, how sure) is written back by a hand-written port slice as a clean ring at even angles, and an
+// ES fine-tuned field bend cell reads only its own segment's ring.
+// Parity with Python is checked in Node (feelparity.mjs; the port: portparity.mjs; the field port: fieldparity.mjs).
 function makeFeel(mj, FW, opts = {}) {
   const N = 16, L = 1.6, SL = L / N, BASEZ = 2.2, JMAX = 1.2, R0 = 0.05, R1 = 0.018, KP = 8, HS = 0.01, TICK = 10, DTT = 0.02, TA = 1.0, TB = 2.0, MASS = 0.1, REACH = 0.4;
   const T_APP = 0.4, T_LIGHT = 0.3, T_LHOLD = 0.3, T_PRESS = 0.4, T_HOLD = 0.4, NT = Math.round((T_APP + T_PRESS + T_HOLD + T_LIGHT + T_LHOLD) / DTT), NOISE = 0.0002;
   const radii = Array.from({ length: N }, (_, k) => R0 + (R1 - R0) * k / (N - 1)), SEGS = []; for (let k = 0; k < N; k++) if (k * SL >= 0.2 - 1e-9 && k * SL < 1.2 - 1e-9) SEGS.push(k);
   const SHAPES = ['round', 'square', 'long'];
   const F64 = o => { const r = {}; for (const k in o) r[k] = Float64Array.from(o[k]); return r; }, WB = F64(FW.bend), WT = F64(FW.touch), PORT = !!FW.port, WH = PORT ? F64(FW.port.head) : null, WPB = PORT ? F64(FW.port.bend) : null;
+  const FIELD = !!FW.field, WFH = FIELD ? F64(FW.field.head) : null, WFB = FIELD ? F64(FW.field.bend) : null, K = 16, CK = Float64Array.from({ length: K }, (_, k) => Math.cos(2 * Math.PI * k / K)), SK = Float64Array.from({ length: K }, (_, k) => Math.sin(2 * Math.PI * k / K));
   // ---- geometry shared with the touch school
   function sdf(shape, size, rot, cx, cz, X, Z) {      // signed distance from (X across, Z down from the ceiling) to the object; negative inside
     X -= cx; Z -= cz; if (shape === 0) return Math.hypot(X, Z) - size;
@@ -804,10 +810,22 @@ function makeFeel(mj, FW, opts = {}) {
     for (let k = 0; k < N; k++) { for (let o = 0; o < 16; o++) { let s = WH.f_0_bias[o]; for (let i = 0; i < H; i++) s += WH.f_0_weight[o * H + i] * h[k * H + i]; hid[o] = Math.tanh(s); }
       for (let o = 0; o < 2; o++) { let s = WH.f_2_bias[o]; for (let i = 0; i < 16; i++) s += WH.f_2_weight[o * 16 + i] * hid[i]; out[k * 2 + o] = Math.tanh(s); } }
     return out; }
+  // touchField: the field port's sender (walk/tentfield.py RingHead). Each segment's touch cell drives its own ring of 16 points (activities
+  // a = tanh(W tanh(W h + b) + b), at learned angles th); the ring's field is m = (2/16) sum a (cos th, sin th). Returns { m: N x 2, a: N x 16 }.
+  function touchField(B) { const h = B.h, m = new Float64Array(N * 2), act = new Float64Array(N * K), hid = new Float64Array(16);
+    for (let k = 0; k < N; k++) { for (let o = 0; o < 16; o++) { let s = WFH.f_0_bias[o]; for (let i = 0; i < H; i++) s += WFH.f_0_weight[o * H + i] * h[k * H + i]; hid[o] = Math.tanh(s); }
+      for (let j = 0; j < K; j++) { let s = WFH.f_2_bias[j]; for (let i = 0; i < 16; i++) s += WFH.f_2_weight[j * 16 + i] * hid[i]; const a = Math.tanh(s); act[k * K + j] = a; m[2 * k] += 2 / K * a * Math.cos(WFH.th[j]); m[2 * k + 1] += 2 / K * a * Math.sin(WFH.th[j]); } }
+    return { m, a: act }; }
+  // fieldRing: the port slice (hand-written, not trained): a field written back as a clean ring at even angles, p_k = m_x cos th_k + m_y sin th_k
+  function fieldRing(m) { const r = new Float64Array(N * K); for (let k = 0; k < N; k++) for (let j = 0; j < K; j++) r[k * K + j] = m[2 * k] * CK[j] + m[2 * k + 1] * SK[j]; return r; }
   // the bend cell's touch inputs (X[12..14]) and its weights. G: { seg, side } -> the old hand-written glue (where the touch ends relative to
   // this joint / 0.4 m, the side, segment length; every cell is told the same guess); G: { port, on } -> the port: this segment's own slot
   // (zeros until tick `on`) and its segment length, read by the port bend cell (tport_bend_1_trk), which never sees the guess.
+  // G: { field, on } -> the field port: this segment's clean ring of 16 (zeros until tick `on`), segment length, 1 (X[12..29]), read by
+  // the field bend cell.
   function bendIn(G, k, t, X) {
+    if (G && G.field) { const live = t >= (G.on || 0), r = G.ring || (G.ring = fieldRing(G.field)); for (let j = 0; j < K; j++) X[12 + j] = live ? r[k * K + j] : 0; X[12 + K] = SL / 0.2; X[13 + K] = 1; return WFB; }
+    X[15] = 1;
     if (G && G.port) { const live = t >= (G.on || 0); X[12] = live ? G.port[2 * k] : 0; X[13] = live ? G.port[2 * k + 1] : 0; X[14] = SL / 0.2; return WPB; }
     const zend = G ? (G.seg + 1) * SL : 0; X[12] = G ? (k * SL - zend) / REACH : 0; X[13] = G ? G.side : 0; X[14] = G ? SL / 0.2 : 0; return WB; }
   // ---- the world for the grab
@@ -834,13 +852,13 @@ function makeFeel(mj, FW, opts = {}) {
     W.points = () => { const P = bid.map(b => [d.xpos[3 * b], d.xpos[3 * b + 2]]), b = bid[N - 1], R = d.xmat.subarray(9 * b, 9 * b + 9); P.push([d.xpos[3 * b] - R[2] * SL, d.xpos[3 * b + 2] - R[8] * SL]); return P; };
     W.obj = () => { const R = d.xmat.subarray(9 * ob, 9 * ob + 9); return { x: d.xpos[3 * ob], z: d.xpos[3 * ob + 2], ax: [R[0], R[6]], az: [R[2], R[8]] }; };   // centre and the object's own x and z axes in the side view
     // one control tick (0.02 s): the bend cell reads each segment's senses and the guess; the hand holds the object for the first TA seconds
-    W.tick = function (G) {      // G: { seg, side } (the touch school's guess, or the truth; old glue), { port, on } (the port), or null for no touch sense
+    W.tick = function (G) {      // G: { seg, side } (the touch school's guess, or the truth; old glue), { port, on } (the port), { field, on } (the field port), or null for no touch sense
       const own = new Float64Array(N * 6), ct = contacts(); let a = 0;
       for (let k = 0; k < N; k++) { a += d.qpos[k]; own[k * 6] = d.qpos[k] / JMAX; own[k * 6 + 1] = Math.tanh(d.qvel[k] / 5); own[k * 6 + 2] = Math.sin(a); own[k * 6 + 3] = Math.cos(a); own[k * 6 + 4] = d.ncon ? Math.tanh(ct.touch[k] / 5) : 0; }
-      const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(16), hid = new Float64Array(16);
+      const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(14 + K), hid = new Float64Array(16);
       for (let k = 0; k < N; k++) { for (let i = 0; i < 6; i++) X[i] = own[k * 6 + i]; for (let i = 0; i < 3; i++) { X[6 + i] = k > 0 ? W.down[(k - 1) * 3 + i] : 0; X[9 + i] = k < N - 1 ? W.up[(k + 1) * 3 + i] : 0; }
-        const WB = bendIn(G, k, W.t, X); X[15] = 1;
-        for (let o = 0; o < 16; o++) { let s = WB.l1_bias[o]; for (let i = 0; i < 16; i++) s += WB.l1_weight[o * 16 + i] * X[i]; hid[o] = Math.tanh(s); }
+        const WB = bendIn(G, k, W.t, X), ni = WB.l1_weight.length / 16;
+        for (let o = 0; o < 16; o++) { let s = WB.l1_bias[o]; for (let i = 0; i < ni; i++) s += WB.l1_weight[o * ni + i] * X[i]; hid[o] = Math.tanh(s); }
         const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let s = WB.l2_bias[o]; for (let i = 0; i < 16; i++) s += WB.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(s); }
         d.ctrl[k] = (o8[0] + 1) / 2; d.ctrl[N + k] = (o8[1] + 1) / 2; d.ctrl[2 * N + k] = 0; for (let i = 0; i < 3; i++) { up2[k * 3 + i] = o8[2 + i]; down2[k * 3 + i] = o8[5 + i]; } }
       W.up = up2; W.down = down2; for (let i = 0; i < TICK; i++) mj.mj_step(m, d);
@@ -876,7 +894,7 @@ function makeFeel(mj, FW, opts = {}) {
       const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let v = WB.l2_bias[o]; for (let i = 0; i < 16; i++) v += WB.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(v); }
       aR[k] = (o8[0] + 1) / 2; aL[k] = (o8[1] + 1) / 2; for (let i = 0; i < 3; i++) { up2[k * 3 + i] = o8[2 + i]; down2[k * 3 + i] = o8[5 + i]; } }
     st.up = up2; st.down = down2; return { aR, aL }; }
-  return { PORT, touchPort, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep };
+  return { PORT, touchPort, FIELD, touchField, fieldRing, K, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep };
 }
 
 var KINDS_H = [
@@ -905,7 +923,7 @@ function makeHoles(mj, R, n, opts = {}) {
   const tent = X.slice(t0, t1), act = X.slice(a0, a1);
   let trees = '', acts = '';
   for (let a = 0; a < NA; a++) {
-    const p = 'ABCD'[a];
+    const p = 'ABCDEFGH'[a];
     const dm0 = Math.hypot(MOUTH[0] - SPEC[a].x, MOUTH[1] - SPEC[a].z) || 1, ang0 = Math.atan2(-(MOUTH[0] - SPEC[a].x) / dm0, -(MOUTH[1] - SPEC[a].z) / dm0);   // at rest the arm points from its hole at the mouth
     let t = tent.replace(/name="(base|s\d+|j\d+|g\d+)"/g, `name="${p}$1"`).replace('pos="0 0 2.2"', `pos="${SPEC[a].x} 0 ${SPEC[a].z}" euler="0 ${ang0.toFixed(5)} 0"`);
     if (OPS.anchor) t = t.replace('range="-1.2 1.2" limited="true"', 'limited="false"');      // the root joint turns freely (the first joint in the copy)
@@ -925,7 +943,7 @@ function makeHoles(mj, R, n, opts = {}) {
   for (let i = 0; i < K; i++) { fb.push(mj.mj_name2id(m, 1, 'f' + i)); fg.push(mj.mj_name2id(m, 5, 'fg' + i)); fdof.push(m.jnt_dofadr[mj.mj_name2id(m, 3, 'fj' + i)]); }
   const arms = [];
   for (let a = 0; a < NA; a++) {
-    const p = 'ABCD'[a], A = { i: a, bid: [], gid: [], jid: [], dof: [], qa: [], piv: [SPEC[a].x, SPEC[a].z], up: !!SPEC[a].up, brain: SPEC[a].brain || 'hand', w: SPEC[a].w || 0, msgA: Array.from({ length: n }, () => [0, 0]), msgB: Array.from({ length: n }, () => [0, 0]), qref: 0, refl: false, G: null, bst: { up: new Float64Array(n * 3), down: new Float64Array(n * 3) }, held: -1, stage: 'reach', stageT: 0, grip: 0, carryCT: 0, job: -1, tgt: [ARMX[a], 1.2], P: [], suck: new Array(n).fill(0), touch: new Array(n).fill(0), act: null, catches: 0 };
+    const p = 'ABCDEFGH'[a], A = { i: a, bid: [], gid: [], jid: [], dof: [], qa: [], piv: [SPEC[a].x, SPEC[a].z], up: !!SPEC[a].up, brain: SPEC[a].brain || 'hand', w: SPEC[a].w || 0, msgA: Array.from({ length: n }, () => [0, 0]), msgB: Array.from({ length: n }, () => [0, 0]), qref: 0, refl: false, G: null, bst: { up: new Float64Array(n * 3), down: new Float64Array(n * 3) }, held: -1, stage: 'reach', stageT: 0, grip: 0, carryCT: 0, job: -1, tgt: [ARMX[a], 1.2], P: [], suck: new Array(n).fill(0), touch: new Array(n).fill(0), act: null, catches: 0 };
     for (let k = 0; k < n; k++) {
       A.bid.push(mj.mj_name2id(m, 1, p + 's' + k)); A.gid.push(mj.mj_name2id(m, 5, p + 'g' + k)); const j = mj.mj_name2id(m, 3, p + 'j' + k);
       A.jid.push(j); A.dof.push(m.jnt_dofadr[j]); A.qa.push(m.jnt_qposadr[j]);
@@ -1128,8 +1146,8 @@ const $ = id => document.getElementById(id);
 const cv = $('cave'), g = cv.getContext('2d'), W = cv.width, Hh = cv.height;
 const X0 = -1.7, Z1 = 2.4, SC = W / 3.4;   // metres → pixels
 const px = x => (x - X0) * SC, pz = z => (Z1 - z) * SC;
-let game = 'feed', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78]]; const FG = { sense: true, join: 'late', stat: { late: [0, 0, [0, 0, 0], [0, 0, 0]], now: [0, 0, [0, 0, 0], [0, 0, 0]], glue: [0, 0, [0, 0, 0], [0, 0, 0]], off: [0, 0, [0, 0, 0], [0, 0, 0]] } };
-const JOIN_NAME = { late: 'port, 0.4 s late', now: 'port, at once', glue: 'hand-written glue' }, fkey = F => F.sense ? (FL.PORT ? F.join : 'glue') : 'off';
+let game = 'feed', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78], [-1.5, 1.34], [1.5, 1.34], [0, 2.05], [0, 0.6]], ARMS_MAX = HOLES.length; let nArms = 4; /* holes in the back wall, in the order arms are added */ const FG = { sense: true, join: 'fnow', stat: { fnow: [0, 0, [0, 0, 0], [0, 0, 0]], flate: [0, 0, [0, 0, 0], [0, 0, 0]], late: [0, 0, [0, 0, 0], [0, 0, 0]], now: [0, 0, [0, 0, 0], [0, 0, 0]], glue: [0, 0, [0, 0, 0], [0, 0, 0]], off: [0, 0, [0, 0, 0], [0, 0, 0]] } };
+const JOIN_NAME = { fnow: 'field port, at once', flate: 'field port, 0.4 s late', late: 'two-number port, 0.4 s late', now: 'two-number port, at once', glue: 'hand-written glue' }, fkey = F => F.sense ? F.join : 'off';
 let mj, R, S = null, T = null, n = 16, brain = 'hand', mouths = 1, speed = 0.3, slow = false, fast = false, train = true, selfC = true, dims = 2, medium = 'air', duo = false, wFloor = 0.25, acc = 0, last = 0, lastSpawn = -9, rngS = (Math.random() * 1e9) | 0, trail = [];
 const PUN = 2; $('kPun').textContent = PUN;
 const rnd = () => { rngS = (rngS * 1664525 + 1013904223) >>> 0; return rngS / 4294967296; };
@@ -1140,7 +1158,7 @@ function group(el, items, get, set) {
 function newTuner() { T = makeTuner((rnd() * 1e9) | 0, PUN, 30); if (S) T.start(S); }
 function build() {
   if (S) S.free();
-  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.map(h => ({ x: h[0], z: h[1], brain: 'cell' })), water: true, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from(CELL.p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', ops: { reflect: opRef, anchor: opAnc } });
+  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.slice(0, nArms).map(h => ({ x: h[0], z: h[1], brain: 'cell' })), water: true, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from(CELL.p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', ops: { reflect: opRef, anchor: opAnc } });
   else if (dims === 3) S = makeSim3(mj, R, n, { limp: brain === 'limp', water: medium === 'water' });
   else { S = makeSim(mj, R, n, brain, 'hunt', 'musc24', { selfCollide: selfC, shapes: true, water: medium === 'water' }); S.kpost = 0.03; S.twoMouths = mouths === 2; }
   if (S.kick) S.kick((rnd() * 1e9) | 0); lastSpawn = -9; trail = [];
@@ -1341,10 +1359,10 @@ function draw3() {
 }
 
 // ----- feel, then grab: the game's steps (one call = 0.02 s) and its drawing
-function feelNew() { const F = FG; if (F.W) { F.W.free(); F.W = null; } F.p = FL.sample(rnd); F.pr = FL.press(F.p, rnd); F.B = FL.touchNew(); F.i = 0; F.phase = 'press'; F.G = null; F.read = null; F.port = null; F.skin = null; F.verdict = null; F.show = 0; }
+function feelNew() { const F = FG; if (F.W) { F.W.free(); F.W = null; } F.p = FL.sample(rnd); F.pr = FL.press(F.p, rnd); F.B = FL.touchNew(); F.i = 0; F.phase = 'press'; F.G = null; F.read = null; F.port = null; F.fld = null; F.skin = null; F.verdict = null; F.show = 0; }
 function feelTick() { const F = FG; if (!F.p) feelNew();
-  if (F.phase === 'press') { F.skin = F.pr.skin(F.i); FL.touchStep(F.B, F.skin); F.i++; if (F.i % 3 === 0 || F.i >= FL.NT) { F.read = FL.touchRead(F.B, true); if (FL.PORT) F.port = FL.touchPort(F.B); }
-    if (F.i >= FL.NT) { const jn = fkey(F); F.G = jn === 'off' ? null : jn === 'glue' ? { seg: F.read.seg, side: F.read.side } : { port: F.port, on: jn === 'late' ? 20 : 0, seg: F.read.seg, side: F.read.side }; F.W = FL.world(F.p); F.phase = 'grab'; } }
+  if (F.phase === 'press') { F.skin = F.pr.skin(F.i); FL.touchStep(F.B, F.skin); F.i++; if (F.i % 3 === 0 || F.i >= FL.NT) { F.read = FL.touchRead(F.B, true); if (FL.PORT) F.port = FL.touchPort(F.B); if (FL.FIELD) F.fld = FL.touchField(F.B); }
+    if (F.i >= FL.NT) { const jn = fkey(F); F.G = jn === 'off' ? null : jn === 'glue' ? { seg: F.read.seg, side: F.read.side } : jn[0] === 'f' ? { field: F.fld.m, on: jn === 'flate' ? 20 : 0, seg: F.read.seg, side: F.read.side } : { port: F.port, on: jn === 'late' ? 20 : 0, seg: F.read.seg, side: F.read.side }; F.W = FL.world(F.p); F.phase = 'grab'; } }
   else if (F.phase === 'grab') { if (F.W.tick(F.G)) { const v = F.verdict = F.W.verdict(), st = F.stat[fkey(F)]; st[0]++; st[1] += v.held ? 1 : 0; st[2][F.p.shape]++; st[3][F.p.shape] += v.held ? 1 : 0; F.phase = 'show'; F.show = 70; } }
   else { F.W.tick(F.G); if (--F.show <= 0) feelNew(); }
 }
@@ -1379,7 +1397,7 @@ function drawFeel() {
   // the skin: one rust dot per pressure point that is squeezed
   if (!grab && F.skin) { g.fillStyle = 'rgba(164,67,28,.9)'; for (let q = 0; q < F.skin.length; q++) if (F.skin[q] > 0.02) { g.beginPath(); g.arc(px(FL.SKX[q]), pz(BZ - FL.SKZ[q]), 1.2 + 1.3 * Math.min(3, F.skin[q]), 0, 7); g.fill(); } }
   // the guess: a rust bracket beside the segment the touch cells point at, on the side they think
-  if (rd && F.i > 12 && (!grab ? !(FL.PORT && F.sense && F.join !== 'glue') : (F.G && !F.G.port))) { const k = rd.seg, a = Pw[k], b = Pw[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, sgn = rd.side, off = FL.radii[k] + 0.035;
+  if (rd && F.i > 12 && (!grab ? !(F.sense && F.join !== 'glue') : (F.G && !F.G.port && !F.G.field))) { const k = rd.seg, a = Pw[k], b = Pw[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, sgn = rd.side, off = FL.radii[k] + 0.035;
     const A = [px(a[0] + sgn * nx * off), pz(a[1] + sgn * nz * off)], B2 = [px(b[0] + sgn * nx * off), pz(b[1] + sgn * nz * off)], A0 = [px(a[0] + sgn * nx * (off - 0.02)), pz(a[1] + sgn * nz * (off - 0.02))], B0 = [px(b[0] + sgn * nx * (off - 0.02)), pz(b[1] + sgn * nz * (off - 0.02))];
     g.strokeStyle = 'rgba(164,67,28,.95)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(A0[0], A0[1]); g.lineTo(A[0], A[1]); g.lineTo(B2[0], B2[1]); g.lineTo(B0[0], B0[1]); g.stroke(); }
   // the port: what each segment's touch cell writes into its own slot at the end of the press (a smooth spot and its side), drawn as a rust tick on that side; faint until the port is switched on
@@ -1387,6 +1405,14 @@ function drawFeel() {
     if (Q) { const live = !grab || F.W.t >= F.G.on; g.strokeStyle = `rgba(164,67,28,${live ? 0.95 : 0.35})`; g.lineCap = 'round';
       for (let k = 0; k < N; k++) { const v = Q[2 * k], sd = Q[2 * k + 1] >= 0 ? 1 : -1; if (v < 0.08) continue; const a = Pw[k], b = Pw[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, off = FL.radii[k] + 0.03, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
         g.lineWidth = 1 + 3 * v; g.beginPath(); g.moveTo(px(mx + sd * nx * off), pz(mz + sd * nz * off)); g.lineTo(px(mx + sd * nx * (off + 0.12 * v)), pz(mz + sd * nz * (off + 0.12 * v))); g.stroke(); } } }
+  // the field port: each segment's clean ring of 16 points (the port slice's output), drawn as a small ring beside the arm on the side the
+  // field points to; a point is darker the higher its value, and a rust arrow shows the field. Faint until the port is switched on.
+  { const m = grab && F.G && F.G.field; if (m) { const live = F.W.t >= F.G.on, al = live ? 1 : 0.35, K = FL.K;
+      for (let k = 0; k < N; k++) { const fx = m[2 * k], fy = m[2 * k + 1], v = Math.hypot(fx, fy); if (v < 0.06) continue; const a = Pw[k], b = Pw[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, nx = -uz, nz = ux, sd = fx >= 0 ? 1 : -1, rr = 0.032, off = FL.radii[k] + 0.012 + rr;
+        const cx = (a[0] + b[0]) / 2 + sd * nx * off, cz = (a[1] + b[1]) / 2 + sd * nz * off, at = (c, s2) => [px(cx + rr * (c * nx + s2 * ux)), pz(cz + rr * (c * nz + s2 * uz))];   // ring angle 0 = across the arm (+ side), 90 deg = down the arm
+        g.strokeStyle = `rgba(164,67,28,${0.35 * al})`; g.lineWidth = 0.8; g.beginPath(); for (let j = 0; j <= K; j++) { const q = at(Math.cos(2 * Math.PI * j / K), Math.sin(2 * Math.PI * j / K)); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke();
+        for (let j = 0; j < K; j++) { const c = Math.cos(2 * Math.PI * j / K), s2 = Math.sin(2 * Math.PI * j / K), pv = fx * c + fy * s2, q = at(c, s2); g.fillStyle = `rgba(164,67,28,${(al * Math.min(1, Math.max(0.08, pv * 1.4))).toFixed(3)})`; g.beginPath(); g.arc(q[0], q[1], 1.3 + 1.2 * Math.min(1, Math.abs(pv)), 0, 7); g.fill(); }
+        const c0 = at(0, 0), c1 = at(Math.min(1, fx), Math.min(1, fy)); g.strokeStyle = `rgba(164,67,28,${0.95 * al})`; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.stroke(); } } }
   // the inset: the 36 cm square centred on the arm at the height the touch cells point at, three times larger: what they imagine (rust) over what is there
   if (rd && rd.img && F.i > 12) { const S2 = 250, ix = p.side > 0 ? 70 : W - 70 - S2, iy = 96, tx = 0, tz = BZ - (rd.seg + rd.along) * SL, k2 = S2 / 0.36;
     const M = (x, z) => [ix + (rd.side * (x - tx) + 0.18) * k2 * (p.side > 0 ? 1 : -1) + (p.side > 0 ? 0 : S2), iy + (tz - z + 0.18) * k2];   // drawn the way it lies in the big picture (not mirrored)
@@ -1407,13 +1433,13 @@ function feelHud() {
   const na = Math.round(FL.TA / FL.DTT), ph = F.phase === 'press' ? 0 : F.phase === 'show' ? 3 : F.W.t < na ? 1 : 2; $('fPhase').textContent = ['Feeling', 'Bending', 'Let go', F.verdict && F.verdict.held ? 'Held' : 'Dropped'][ph];
   $('fPhaseS').textContent = ph === 0 ? `${(F.i * 0.02).toFixed(1)} of 1.8 s` : ph === 3 ? `ended ${(100 * Math.max(0, F.verdict.drop)).toFixed(0)} cm below where it was let go` : ph === 1 ? 'the hand still holds it' : `${F.W.nseg} segment${F.W.nseg === 1 ? '' : 's'} touching`;
   for (let i = 0; i < 4; i++) $('q' + i).classList.toggle('on', i === ph);
-  const pc = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–', parts = ['late', 'now', 'glue', 'off'].filter(k => F.stat[k][0]).map(k => { const v = F.stat[k]; return `${k === 'off' ? 'touch sense off' : JOIN_NAME[k]} ${v[1]} of ${v[0]} held (${pc(v[1], v[0])}; round ${pc(v[3][0], v[2][0])}, square ${pc(v[3][1], v[2][1])}, long ${pc(v[3][2], v[2][2])})`; });
-  $('fNote').textContent = `This session: ${parts.length ? parts.join('; ') : 'nothing yet'}.` + ' Rust dots: pressure points being squeezed. Rust ticks along the arm (from the end of the press): the port, what each segment\'s touch cell writes into its own slot (longer = surer the touch is here; the side it points to = the touched side), faint until the port is switched on. Rust bracket (hand-written glue only): the one segment and side the glue passes on. Rust patch and the inset: what the touch cells imagine is there.';
+  const pc = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–', parts = ['fnow', 'flate', 'late', 'now', 'glue', 'off'].filter(k => F.stat[k][0]).map(k => { const v = F.stat[k]; return `${k === 'off' ? 'touch sense off' : JOIN_NAME[k]} ${v[1]} of ${v[0]} held (${pc(v[1], v[0])}; round ${pc(v[3][0], v[2][0])}, square ${pc(v[3][1], v[2][1])}, long ${pc(v[3][2], v[2][2])})`; });
+  $('fNote').textContent = `This session: ${parts.length ? parts.join('; ') : 'nothing yet'}.` + ' Rust dots: pressure points being squeezed. Small rust rings beside the arm (field port): each segment\'s clean ring of 16 points, as the port slice writes it from the field the touch cell drew (darker points = higher; the arrow = the field, longer = surer the touch is here, pointing to the touched side), faint until the port is on. Rust ticks along the arm (two-number port): what each segment\'s touch cell writes into its own slot, faint until the port is switched on. Rust bracket (hand-written glue only): the one segment and side the glue passes on. Rust patch and the inset: what the touch cells imagine is there.';
 }
 function setGame(k) { const was = duo; game = k; duo = k === 'four'; $('feelUI').hidden = k !== 'feel'; $('touchUI').hidden = k !== 'touch'; $('feedUI').hidden = k === 'feel' || k === 'touch'; $('soloUI').hidden = k === 'four'; $('fourUI').hidden = k !== 'four'; $('found').textContent = k === 'touch' ? FOUND_TOUCH : k === 'feel' ? FOUND_FEEL : k === 'four' ? FOUND_FOUR : FOUND_FEED;
   if (was !== duo && mj) { newTuner(); build(); }
   cv.setAttribute('aria-label', k === 'touch' ? 'Pyrography-style drawing of a tentacle hanging in water: an object drifts into it and the tentacle pushes it, wraps round it or holds it against a pull, by touch alone' : k === 'feel' ? 'Pyrography-style drawing of a tentacle hanging from a cave roof: a hand presses an object into it, the tentacle feels it, then bends to hold it' : k === 'four' ? 'Pyrography-style drawing of four tentacles coming out of holes in the back wall, catching objects that drift past and bringing them to a mouth in the centre' : 'Pyrography-style drawing of a tentacle hanging from a cave roof, catching objects that drift past and bringing them to its mouth');
-  $('status').textContent = k === 'feel' ? 'A hand presses an object into the arm. The arm feels where, then bends to hold it when the hand lets go. Both steps are learned cells; suckers are off.' : k === 'four' ? 'Four arms come out of holes in the back wall and feed the mouth in the centre. Learned cells, changed by operations, nothing retrained.' : 'A tentacle on a cave roof catches what drifts past and learns live: knocking something out of reach costs points. Settings below.'; }
+  $('status').textContent = k === 'feel' ? 'A hand presses an object into the arm. The arm feels where, then bends to hold it when the hand lets go. Both steps are learned cells; suckers are off.' : k === 'four' ? 'Arms come out of holes in the back wall and feed the mouth in the centre; add or remove arms below (1 to 8). Learned cells, changed by operations, nothing retrained.' : 'A tentacle on a cave roof catches what drifts past and learns live: knocking something out of reach costs points. Settings below.'; }
 
 // ----- touch school (owner, 2026-12-06/07): no eye, no clock, no teacher; one shared cell per segment feels its joint, the pressure on its two sides and its neighbours
 // Contact school in the browser: the same world and cell as walk/tentcontact.py (lessons 5-7), on MuJoCo WASM.
@@ -1588,12 +1614,13 @@ function drawHoles() {
     tube(P, rad, { act: A.act, suck: A.suck });
     if (A.held >= 0 && A.G) { const k = A.G.seg, a = A.P[k], b = A.P[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * A.G.side, nz = dx / l * A.G.side, o1 = 0.075, o0 = 0.055;   // where it feels the object: the touch cells' segment and side
       g.strokeStyle = 'rgba(164,67,28,.95)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px(a[0] + nx * o0), pz(a[1] + nz * o0)); g.lineTo(px(a[0] + nx * o1), pz(a[1] + nz * o1)); g.lineTo(px(b[0] + nx * o1), pz(b[1] + nz * o1)); g.lineTo(px(b[0] + nx * o0), pz(b[1] + nz * o0)); g.stroke(); } };
-  arm(S.arms[0], 0); arm(S.arms[1], 1);
+  S.arms.forEach((A, i) => { if (A.piv[1] > 1.3) arm(A, i); });   // the upper arms behind the drifting objects, the lower ones in front
   for (let i = 0; i < S.ball.length; i++) if (S.ball[i].on && !held.has(i)) ball(S.ball[i]);
-  arm(S.arms[2], 2); arm(S.arms[3], 3);
+  S.arms.forEach((A, i) => { if (A.piv[1] <= 1.3) arm(A, i); });
   waterInk(); lostInk();
-  caption(`water · four arms from holes in the back wall, each at its own depth · learned reach cell${opRef || opAnc ? ' with ' + [opRef ? 'reflect' : '', opAnc ? 're-anchor' : ''].filter(Boolean).join(' + ') : ', as trained'} · ${S.touchMode === 'wrap' ? 'sucker reflex + felt hook' : S.touchMode === 'hook' ? 'felt hook only' : 'sucker reflex'}${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
+  caption(`water · ${ARM_WORD[S.arms.length]} from ${S.arms.length === 1 ? 'a hole' : 'holes'} in the back wall, each at its own depth · learned reach cell${opRef || opAnc ? ' with ' + [opRef ? 'reflect' : '', opAnc ? 're-anchor' : ''].filter(Boolean).join(' + ') : ', as trained'} · ${S.touchMode === 'wrap' ? 'sucker reflex + felt hook' : S.touchMode === 'hook' ? 'felt hook only' : 'sucker reflex'}${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
 }
+const ARM_WORD = ['no arms', 'one arm', 'two arms', 'three arms', 'four arms', 'five arms', 'six arms', 'seven arms', 'eight arms'];
 function fourHud() { const T2 = S.touchStat, ok = T2.n - T2.noskin, pc = v => ok ? Math.round(100 * v / ok) + '%' : '–';
   $('fourNote').textContent = `This session: ${S.arms.reduce((a, A) => a + A.catches, 0)} first touches, ${S.slipped || 0} slipped off again, ${S.eaten} eaten.` + (S.touchMode !== 'reflex' ? ` Touch cells at ${ok} touches: side right ${pc(T2.side)}, segment within one ${pc(T2.near)}.` : '') + ' Rust bracket: where an arm feels what it holds.'; }
 function hud() {
@@ -1655,14 +1682,17 @@ const FOUND_FEEL = 'Feel, then grab, 16 segments, suckers off, on 300 test touch
 try {
   const [{ default: loadMujoco }, data, fdata, cdata] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json()), fetch('feel.json').then(r => r.json()).catch(() => null), fetch('contact.json').then(r => r.json()).catch(() => null)]);
   R = data; FLD = fdata; mj = await loadMujoco(); if (FLD) FL = makeFeel(mj, FLD); if (cdata) CT = makeContact(mj, cdata);
-  const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Four arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Four arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
+  const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
   group($('grips'), FL ? [['wrap', 'Sucker reflex + felt hook'], ['reflex', 'Sucker reflex only'], ['hook', 'Felt hook only']] : [['reflex', 'Sucker reflex only']], () => FL ? grip : 'reflex', k => { grip = k; build(); });
   const opsUI = () => { const el = $('opsel'); el.innerHTML = ''; for (const [k, label, get, set] of [['r', 'Reflect', () => opRef, v => { opRef = v; }], ['a', 'Re-anchoring root (full turn)', () => opAnc, v => { opAnc = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); build(); opsUI(); }; el.appendChild(b); } }; opsUI();
   group($('gspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => fast ? 8 : slow ? 0.25 : 1, k => { fast = k === 8; slow = k === 0.25; $('fast').setAttribute('aria-pressed', String(fast)); $('slow').setAttribute('aria-pressed', String(slow)); });
   if (CT) games.unshift(['touch', 'Touch school (learned cells)']);
   group($('games'), games, () => game, k => { setGame(k); acc = 0; });
+  const armsUI = () => { const el = $('narms'); el.innerHTML = ''; for (const [label, dn] of [['− Remove an arm', -1], ['+ Add an arm', 1]]) { const b = document.createElement('button'); b.textContent = label; b.disabled = nArms + dn < 1 || nArms + dn > ARMS_MAX; b.onclick = () => { nArms = Math.max(1, Math.min(ARMS_MAX, nArms + dn)); if (duo) build(); armsUI(); }; el.appendChild(b); }
+    const c = document.createElement('span'); c.className = 'mute'; c.textContent = ` ${nArms} of ${ARMS_MAX} holes in use (the game restarts with the new count)`; el.appendChild(c); }; armsUI();
   group($('fsense'), [[true, 'Touch sense on'], [false, 'Off (the bend cell is told nothing)']], () => FG.sense, k => { FG.sense = k; });
-  if (FL && FL.PORT) group($('fjoin'), [['late', 'Port, 0.4 s late'], ['now', 'Port, at once'], ['glue', 'Hand-written glue']], () => FG.join, k => { FG.join = k; }); else $('fjoin').textContent = 'hand-written glue (no port weights loaded)';
+  if (FL) { const js = [...(FL.FIELD ? [['fnow', 'Field port, at once'], ['flate', 'Field port, 0.4 s late']] : []), ...(FL.PORT ? [['now', 'Two-number port, at once'], ['late', 'Two-number port, 0.4 s late']] : []), ['glue', 'Hand-written glue']];
+    if (!js.some(j => j[0] === FG.join)) FG.join = js[0][0]; group($('fjoin'), js, () => FG.join, k => { FG.join = k; }); }
   group($('fspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => feelSpeed, k => { feelSpeed = k; });
   if (CT) { const les = Object.keys(TLES).filter(k => cdata.cells[k]).map(k => [k, TLES[k].name]); if (!cdata.cells[TG.lesson]) TG.lesson = les[0][0];
     group($('tless'), les, () => TG.lesson, k => { TG.lesson = k; TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); });

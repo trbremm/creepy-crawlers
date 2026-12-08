@@ -1,0 +1,132 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.43565
+  },
+  {
+   "step": 250,
+   "loss": 0.014
+  },
+  {
+   "step": 500,
+   "loss": 0.00578
+  },
+  {
+   "step": 750,
+   "loss": 0.00433
+  },
+  {
+   "step": 1000,
+   "loss": 0.00417
+  },
+  {
+   "step": 1250,
+   "loss": 0.00322
+  },
+  {
+   "step": 1500,
+   "loss": 0.00439
+  },
+  {
+   "step": 1750,
+   "loss": 0.00299
+  },
+  {
+   "step": 2000,
+   "loss": 0.00257
+  },
+  {
+   "step": 2250,
+   "loss": 0.00289
+  },
+  {
+   "step": 2500,
+   "loss": 0.00297
+  },
+  {
+   "step": 2750,
+   "loss": 0.00285
+  },
+  {
+   "step": 3000,
+   "loss": 0.00295
+  },
+  {
+   "step": 3250,
+   "loss": 0.00254
+  },
+  {
+   "step": 3500,
+   "loss": 0.0039
+  },
+  {
+   "step": 3750,
+   "loss": 0.00289
+  },
+  {
+   "step": 4000,
+   "loss": 0.00247
+  }
+ ],
+ "kind": "chain",
+ "job": "relay",
+ "seed": 1,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "relay",
+   "SEED": 1
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "bug/cord.py line (steps and ramps held 8-60 ticks), 0-3 field joins per batch"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.04729418829083443,
+   "rmse_median": 0.023142922669649124,
+   "n": 12
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.2485688179731369,
+   "rmse_median": 0.04539196565747261,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.2291666716337204,
+   "tail": false,
+   "rmse_tail": 0.5362491011619568,
+   "rmse_median": 0.5032943487167358,
+   "n": 96
+  },
+  "joins_every4_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.058392610400915146,
+   "rmse_median": 0.03313754126429558,
+   "n": 24
+  },
+  "joins_every4_96": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.19149629771709442,
+   "rmse_median": 0.11286139488220215,
+   "n": 96
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 29.2,
+ "log": "LOG 2026-12-08 10:34 (design)"
+}

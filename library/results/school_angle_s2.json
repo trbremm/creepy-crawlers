@@ -1,0 +1,78 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.46438
+  },
+  {
+   "step": 250,
+   "loss": 0.01801
+  },
+  {
+   "step": 500,
+   "loss": 0.01095
+  },
+  {
+   "step": 750,
+   "loss": 0.00849
+  },
+  {
+   "step": 1000,
+   "loss": 0.00637
+  },
+  {
+   "step": 1250,
+   "loss": 0.00552
+  },
+  {
+   "step": 1500,
+   "loss": 0.00497
+  },
+  {
+   "step": 1750,
+   "loss": 0.0045
+  },
+  {
+   "step": 2000,
+   "loss": 0.00516
+  }
+ ],
+ "kind": "cell",
+ "job": "angle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(steer, 0); right legs through a half turn"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos(g)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "angle",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "g = 1 - 1.5 max(0, s), arrow (cos, sin) of arccos g, one tick late"
+ },
+ "scores": {
+  "gain_rmse": 0.04964916408061981,
+  "arrow_rmse": 0.06319478899240494
+ },
+ "ready": true,
+ "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+ "minutes": 10.9,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1"
+}

@@ -1,0 +1,42 @@
+{
+ "name": "tentacle_touch_n16_s3",
+ "kind": "module",
+ "job": "tentacle touch_n16",
+ "seed": 3,
+ "version": "from the tentacle thread",
+ "runtime": "walk/tentfield.py:RingHead",
+ "volume": "not a volume slice: a small network driving a ring of 16 points with learned angles",
+ "port": {
+  "code": "field ring of 16 points per segment, dip: arrow = (side x spot, 0)",
+  "role": "sender"
+ },
+ "school": {
+  "script": "walk/tentfield.py",
+  "source": "walk/runs/tfield_head_n16_3.pt"
+ },
+ "scores": {
+  "12": {
+   "mse": 0.00461782980710268,
+   "within_10cm": 0.912,
+   "side_right": 0.996,
+   "peak": 0.9039908647537231,
+   "angle_drift_deg": 9.533669125535576
+  },
+  "16": {
+   "mse": 0.004974570125341415,
+   "within_10cm": 0.954,
+   "side_right": 0.998,
+   "peak": 0.9167650938034058,
+   "angle_drift_deg": 9.533669125535576
+  },
+  "24": {
+   "mse": 0.010057716630399227,
+   "within_10cm": 0.964,
+   "side_right": 1.0,
+   "peak": 0.9263741374015808,
+   "angle_drift_deg": 9.533669125535576
+  }
+ },
+ "ready": true,
+ "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)"
+}

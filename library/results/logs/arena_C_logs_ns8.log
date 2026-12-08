@@ -1,0 +1,3 @@
+stage C ns 8 mix 0: food 6.00 sd 4.20 | clock wave_invert_s2 wave ['wave_invert_s2', 'wave_invert_s2'] seek seek_v3_s3 cord ['relay_s2', 'relay_s1'] legs old:leg_s2 342s
+stage C ns 8 mix 1: food 5.20 sd 3.54 | clock wave_invert_s3 wave ['wave_invert_s3', 'wave_invert_s2'] seek seek_v3_s3 cord ['relay_s3', 'relay_s1'] legs old:leg_s2 778s
+stage C ns 8 mix 2: food 6.60 sd 3.58 | clock wave_invert_s2 wave ['wave_invert_s2', 'wave_invert_s3'] seek seek_v3_s1 cord ['relay_s1', 'relay_s1'] legs old:leg_s2 1292s

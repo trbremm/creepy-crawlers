@@ -1,0 +1,31 @@
+{
+ "name": "steer_s2",
+ "kind": "module",
+ "job": "steer",
+ "seed": 2,
+ "version": "from vision thread",
+ "runtime": "library/vision.py:Seer",
+ "volume": "ribbon slice part with trained input gains and read-out (bug/vol.Ribbon), not a field-port cell",
+ "port": {
+  "slots": "2 slices",
+  "fields": [
+   "arrow (m_x, m_y)"
+  ],
+  "outputs": [
+   "steer"
+  ]
+ },
+ "school": {
+  "script": "vision/steer.py",
+  "branch": "origin/claude/project-thread-z5v2gt",
+  "steps": 2000,
+  "env": ""
+ },
+ "scores": {
+  "rmse": 0.3806152045726776,
+  "sign": 0.952518880367279,
+  "dark": 0.19384393095970154
+ },
+ "ready": true,
+ "bar": "as judged by the vision thread (PR 36)"
+}
