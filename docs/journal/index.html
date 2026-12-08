@@ -106,10 +106,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <article class="day" id="d2026-12-07">
 <h2>7 December <span class="mute small">· shape, loops and seams</span></h2>
 <ul>
-<li class="win">Wrap-round addition is learnable on a loop and not with open ends (about 40% exact, 6 of 6); a bent torus learns it but does not extrapolate (18 runs). <a href="../volume/ribbon.html">Looping volumes</a></li>
+<li class="win">Wrap-round addition is learnable on a loop and not with open ends (about 40% exact, 6 of 6); a bent torus learns it but does not extrapolate (18 runs). <a href="../volume/">Volume viewer</a></li>
 <li class="win"><b>Seams:</b> a loop with a seam learns the turned-over carry exactly to 128 bits (6 of 6), and seams can then be added, moved or removed with no retraining. <a href="../volume/seams.html">How seams work</a></li>
 <li class="win">Standard port: separately trained adders and subtractors form random boards, exact to 64 bits with the labelled port (39 of 40).</li>
-<li class="win">Clustering passes that move neurons beat no passes and random moves; positions learned by gradient beat both (12 runs). <a href="../volume/passes.html">Passes</a></li>
+<li class="win">Clustering passes that move neurons beat no passes and random moves; positions learned by gradient beat both (12 runs). <a href="../volume/passes.html">Passes (history page)</a></li>
 <li class="fail">NOT by a twisted tree branch: read in 6 of 6 volumes but not exact. A hand-built tree is exact, so training is the limit.</li>
 <li class="fail">Joining parts with no glue failed in 6 of 6: a trained part latches on what it saw first. A delay plus no cross-talk fixes it.</li>
 </ul>
@@ -122,6 +122,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li class="win">Super bug: a learning rule works in the body without being trained there.</li>
 <li class="mix">Route school: the learned rule equals the hand rule where it was trained (3 seeds) and loses its resting point beyond.</li>
 <li class="mix">Memory school with damage: repair appears in 2 of 3, late.</li>
+<li class="mix">Pattern memory on a flat lattice of wired neighbours: held, but fades to about .6 at long waits; the later point-cloud loop keeps .95. <a href="../volume/lattice.html">Early lattice volumes (history page)</a></li>
 <li class="fail">Wiring school: the rules learn to doubt, but not to beat one fixed fading speed (9 runs); cause found.</li>
 <li class="win">The critters toy got the learned route rule. <a href="../critters/">Live critters</a></li>
 </ul>

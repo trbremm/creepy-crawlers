@@ -78,7 +78,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="wrap">
 <p class="num">Volumetric networks · the method</p>
 <h1>How it works</h1>
-<p class="lede">Neurons laid out in space, each wired only to its neighbours, one small rule shared by all of them, each skill trained alone, and the trained parts joined at standard ports. This page is the short version; the <a href="../journal/">journal</a> has what happened day by day.</p>
+<p class="lede">Neurons laid out in space as points that hear only what is near them, one small rule shared by all of them, each skill trained alone, and the trained parts joined at standard ports. This page is the short version; the <a href="../journal/">journal</a> has what happened day by day.</p>
 <section id="method-glance" style="margin:28px 0 0">
 <h2>The method at a glance</h2>
 <div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature, partly by hand.">
@@ -159,14 +159,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="ch" id="volume">
 <p class="num">1 · The building material</p>
-<h2>Neurons in space, wired to their neighbours</h2>
+<h2>Neurons in space, no wires</h2>
 <p>A <b>volumetric network</b> puts every neuron at a place in space and lets it talk only to neurons near it. There is no layer that sees everything. Whatever the network computes has to travel through space, step by step, the way a signal travels along a nerve or a wave along a body.</p>
-<p>Two kinds of volume are used here:</p>
-<ul class="facts">
-<li><b>Grid volumes.</b> Neurons sit on a regular grid, for example above every cell of a board or along every leg, and each one is linked to the few grid places around it.</li>
-<li><b>Point-cloud volumes.</b> There is no wiring at all. How strongly two neurons act on each other depends only on how far apart they are, through one curve shared by the whole volume, and training moves the neurons. Moving a neuron changes its links.</li>
-</ul>
-<p>Because everything is local, the structure can be looked at: which stretch of neurons holds a memory, where a cluster sits, what happens when a piece is cut out. The <a href="../volume/">volume viewer</a> and <a href="../volume/passes.html">clustering passes</a> pages show real trained volumes this way.</p>
+<p><b>How a volume is built now: a point cloud.</b> Each neuron is a point at a place that training chose. There is no wiring at all: how strongly two points act on each other is read off one curve shared by the whole volume, from how far apart they are. Moving a point changes who it hears. Separate volumes meet at <b>ports</b>, where one volume's activity is read by the next.</p>
+<p class="small mute">Earlier volumes (the legs, the skill brains, the first memory lattices) sat on fixed grids with links to the few places around each neuron. Those results stand, and the notes and journal tell them; the method has since dropped wiring.</p>
+<p>Because everything is local, the structure can be looked at: which stretch of neurons holds a memory, where a cluster sits, what happens when a piece is cut out. The <a href="../volume/">volume viewer</a> shows real trained point-cloud volumes this way.</p>
 </section>
 
 <section class="ch" id="shared">
@@ -190,7 +187,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><b>The same cloud with open ends</b> never learns it: about 40% exact at every length (6 of 6).</li>
 <li><b>Bent into a torus</b>, it learns 8 bits but falls to 0 by 32–64 bits in 5 of 6, because lengthening a ring straightens it and changes every distance the rule relied on.</li>
 </ul>
-<p>The rule of thumb: <b>a volume extrapolates when making it bigger leaves every neuron's surroundings unchanged.</b> Some jobs can even be done by the shape alone: on a sphere, the geometry with no training at all lights the point opposite a smooth input spot, in 40 of 40 checks at radius 2 to 8. <a href="../volume/ribbon.html">Looping volumes</a> shows where the trained neurons sit.</p>
+<p>The rule of thumb: <b>a volume extrapolates when making it bigger leaves every neuron's surroundings unchanged.</b> Some jobs can even be done by the shape alone: on a sphere, the geometry with no training at all lights the point opposite a smooth input spot, in 40 of 40 checks at radius 2 to 8. <a href="../volume/">The volume viewer</a> shows where the trained neurons sit.</p>
 </section>
 
 <section class="ch" id="school">
