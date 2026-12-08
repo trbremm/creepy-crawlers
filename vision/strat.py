@@ -60,7 +60,8 @@ class Strat:
         """x [B, T, N] -> stratum-0 read-outs [B, T, N], stratum-1 read-outs [B, T, M]"""
         B, T, N = x.shape; x1 = resample(x, self.M); x = hold(x, HOLD0, OFF0); x1 = hold(x1, HOLD1, OFF1)
         if DELAY: x1 = torch.cat([x1[:, :1], x1[:, :-1]], 1)
-        i0, i1 = E.inputs(x), E.inputs(x1)                                                   # [B, T, *, C]
+        i0, i1 = E.inputs(x), E.inputs(x1)
+        if not getattr(self, 'in1', True): i1 = torch.zeros_like(i1)          # stratum 1 hears stratum 0 only (column stack: medulla over lamina)                                                   # [B, T, *, C]
         inp = torch.cat([i0.repeat_interleave(K, 2), i1.repeat_interleave(K, 2)], 2)         # [B, T, n, C]
         drive = (inp * self.gin).sum(-1) + self.bias; h = torch.zeros(B, len(self.own)); o = []
         for t in range(T):
