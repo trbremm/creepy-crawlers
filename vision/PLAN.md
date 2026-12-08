@@ -88,3 +88,51 @@ feeds it and how the port is turned.
   bearing ring's read-out stage.
 - The field port's `dip` code beat `rot` (LOG 2026-12-08 10:19). The eye arrow needs both components, so the bearing part writes `rot`;
   if `rot` carries badly along a cord, the steer part can sit right after the eye (short path).
+
+---
+
+# Revision 2 (2026-12-08 14:30): the eye as a column stack
+
+Owner (14:28): "How do real eyes relay signals?", then "Yes" to rewriting the plan around the answer. Status of revision 1 above:
+bearing (mirror-paired), motion (high-pass or delayed stratum), steer and the seeing bug are done (PR 36); edges and looming not started;
+the moire eyes failed (space 0/3, time 1/6); lens and cone are shape components (screens only).
+
+## What real eyes do that we don't yet
+
+1. **They keep the map.** Every layer is a sheet of columns, one per ommatidium (insects) or tiling the retina (vertebrates), and
+   neighbours stay neighbours from the eye to the brain. Our eye collapses the ring to one arrow at once.
+2. **They stack simple layers.** Insect optic lobe: **lamina** (reports change: high-pass), **medulla** (compares a column with its
+   neighbour after a delay: the motion detector), **lobula / lobula plate** (big cells that sum over the eye: wide-field motion, looming).
+   Each layer does one simple job with the same circuit in every column.
+3. **They run parallel maps.** About 20 ganglion-cell types each tile the vertebrate retina: edges, ON, OFF, each motion direction.
+4. **The map crosses over between layers** (the insect chiasm): it arrives mirrored.
+5. **Graded signals for short hops, spikes for long lines.** (Not modelled here.)
+
+## The new architecture
+
+- **Column stack.** The eye is a ring of N columns. Each column is a stack of strata at the **same angular spacing** (the spatial moire
+  lesson: unequal spacing breaks the shared rule). Layer k is a ring of N slices at radius r_k, within reach of layers k-1 and k+1; links
+  come from positions only, as now. Each layer has its own part, shared by all N columns. (`vision/strat.py` with `MOIRE=0` is already a
+  two-layer stack; it generalises to L layers.)
+- **Relay ribbon (the new port).** A ring of N slices that hands a layer's whole map to the next part one tick later, column by column,
+  instead of the field port's single arrow. Map-preserving, like the cord relay but round the ring. The field port's arrow is kept as the
+  *last* step, where a summary is wanted (steering).
+- **Chiasm as an operation.** A crossing between two layers mirrors the map (column i -> column -i). Hypothesis: a stack with one crossing
+  has no net handedness (as the mirror-paired eye) without running the eye twice.
+
+## Steps, in order (3 seeds each, predictions logged before each)
+
+1. **Lamina school.** One layer over the receptor stratum; target per column: its change since the last tick (4 db). Tested on N = 6-32.
+   Goal: replace the hand-made high-pass input of motion v2 with a trained layer.
+2. **Medulla school on the frozen lamina.** Target per column: the local slide of the scene at that column (signed speed where there is
+   contrast; 0 elsewhere). Compared with motion v2 (hand high-pass) and with the delayed-stratum eye. The wide-field number is then the mean.
+3. **Chiasm test.** Bearing as a two-layer stack, with and without a crossing between the layers, against the mirror-paired eye: does
+   one crossing remove the handedness that broke the one-ring bearing on other eye sizes?
+4. **Relay ribbon.** Carry a map through D relays with no loss; join lamina and medulla parts trained apart (different seeds) through it,
+   as the field port was tested (every ordered pair of seeds).
+5. **Parallel maps.** Bearing (a bump layer with lateral inhibition, the vertebrate horizontal-cell job), motion and edges as sibling
+   layers over one shared lamina.
+6. **Lobula summaries.** Wide-field motion (mean), loom (two opposite motion halves growing apart), bearing arrow -> field port -> steer.
+   Seeing bug v2 built from the stack.
+
+Looming and edges from revision 1 become layers of this stack (steps 5-6) instead of separate eyes.
