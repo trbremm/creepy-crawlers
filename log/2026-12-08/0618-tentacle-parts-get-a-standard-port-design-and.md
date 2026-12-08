@@ -1,4 +1,4 @@
-## 2026-12-08 06:20 — Tentacle parts get a standard port (touch → bend): design and predictions (before running)
+## 2026-12-08 06:18 — Tentacle parts get a standard port (touch → bend): design and predictions (before running)
 
 **Owner:** "We need to start porting the tentacle volumes." Reading taken: give the trained tentacle parts (touch school, bend cell) a standard port, so they join as plug-in parts with no hand-written glue and no training together, as PARTS.md's first board ("touch part → standard port → bend part; parts from different seeds swapped at random"). Branch `claude/project-thread-idlgi7`.
 
