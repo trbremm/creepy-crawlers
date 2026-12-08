@@ -15,7 +15,18 @@ import eye as E, motion as MO
 W2, K = E.W2, E.K
 SEED, STEPS, NTRAIN = int(os.environ.get('SEED', '1')), int(os.environ.get('STEPS', '3000')), int(os.environ.get('N', '12'))
 DELAY, RHO, ARM = int(os.environ.get('DELAY', '1')), float(os.environ.get('RHO', '0.7')), os.environ.get('ARM', 'moire')
-MOIRE = int(os.environ.get('MOIRE', '1'))   # stratum 1 has N + MOIRE slices: 1 = moire, 0 = the control with equal pitch (no beat)
+MOIRE = int(os.environ.get('MOIRE', '1'))
+# moire in time (owner, 12-08 13:21): each stratum sees the scene through a sample-and-hold refreshed every HOLD<k> ticks, starting at
+# tick OFF<k>. HOLD0=4 HOLD1=5: the two rhythms beat (their refreshes coincide every 20 ticks), so the lag between the strata's latest
+# samples sweeps 0..4 ticks and back. Control: HOLD0=HOLD1=4 with OFF1=2 (a fixed lag). HOLD=1 = no hold (as before).
+HOLD0, HOLD1 = int(os.environ.get('HOLD0', '1')), int(os.environ.get('HOLD1', '1'))
+OFF0, OFF1 = int(os.environ.get('OFF0', '0')), int(os.environ.get('OFF1', '0'))
+
+
+def hold(x, P, off):
+    """sample-and-hold along time: x [B, T, n] -> value at the latest refresh tick t' <= t with (t' - off) % P == 0"""
+    if P <= 1: return x
+    T = x.shape[1]; t = torch.arange(T); src = torch.clamp(t - torch.remainder(t - off, P), min=0); return x[:, src]   # stratum 1 has N + MOIRE slices: 1 = moire, 0 = the control with equal pitch (no beat)
 BATCH, T = 32, 100
 
 
@@ -47,7 +58,7 @@ class Strat:
 
     def run(self, x, noise=0.0):
         """x [B, T, N] -> stratum-0 read-outs [B, T, N], stratum-1 read-outs [B, T, M]"""
-        B, T, N = x.shape; x1 = resample(x, self.M)
+        B, T, N = x.shape; x1 = resample(x, self.M); x = hold(x, HOLD0, OFF0); x1 = hold(x1, HOLD1, OFF1)
         if DELAY: x1 = torch.cat([x1[:, :1], x1[:, :-1]], 1)
         i0, i1 = E.inputs(x), E.inputs(x1)                                                   # [B, T, *, C]
         inp = torch.cat([i0.repeat_interleave(K, 2), i1.repeat_interleave(K, 2)], 2)         # [B, T, n, C]
@@ -88,7 +99,7 @@ def tests(Ps):
 def main():
     Ps, hist, sec = train(); ev = tests(Ps)
     for k, v in ev.items(): print(f'strat {ARM} s{SEED}', k, {a: round(b, 3) for a, b in v.items()}, flush=True)
-    json.dump(dict(arm=ARM, seed=SEED, steps=STEPS, n_train=NTRAIN, delay=DELAY, moire=MOIRE, deriv=E.DERIV, rho=RHO, hist=hist, test=ev, minutes=sec / 60),
+    json.dump(dict(arm=ARM, seed=SEED, steps=STEPS, n_train=NTRAIN, delay=DELAY, moire=MOIRE, hold=[HOLD0, HOLD1], off=[OFF0, OFF1], deriv=E.DERIV, rho=RHO, hist=hist, test=ev, minutes=sec / 60),
               open(f'{HERE}/results/strat_{ARM}_s{SEED}.json', 'w'), indent=1)
 
 

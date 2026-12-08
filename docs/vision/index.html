@@ -81,8 +81,10 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <tr><td><b>one ring + change since last tick</b> (as an insect's lamina)</td><td><b>3 of 3</b></td><td><b>87–98%</b>, a moving bar it never saw included</td><td>59–78%</td></tr>
 <tr><td>two strata, the second a tick late, equal spacing</td><td>2 of 3</td><td>90–95%</td><td>68–81%</td></tr>
 <tr><td>two strata at moiré spacing (12 and 13 units)</td><td><b>0 of 3</b></td><td>chance</td><td>chance</td></tr>
+<tr><td>moiré in time: strata refreshed every 4 and every 5 ticks, so the lag between them sweeps</td><td>1 of 6</td><td>77–88%</td><td>70% (at 12 units)</td></tr>
+<tr><td>its control: both every 4 ticks, fixed lag</td><td>2 of 6</td><td>82–93%</td><td>68–78%</td></tr>
 </table>
-<div class="honest"><b>The moiré eye failed, and why.</b> With spacings 12 and 13 round the same ring, the two strata line up at one place and are half a unit apart at the opposite side. That beat is a fine code for <i>where</i>, but motion detection needs every place to make the same comparison, and the beat makes the comparison change round the ring, so one shared rule cannot fit. What made motion learnable from brightness alone was the <b>delayed second stratum</b>, the classic insect motion detector. Untested: moiré as the read-out (turning a small slide into a large fringe shift) or moiré in time (two strata with different rhythms).</div>
+<div class="honest"><b>The moiré eye failed, and why.</b> With spacings 12 and 13 round the same ring, the two strata line up at one place and are half a unit apart at the opposite side. That beat is a fine code for <i>where</i>, but motion detection needs every place to make the same comparison, and the beat makes the comparison change round the ring, so one shared rule cannot fit. What made motion learnable from brightness alone was the <b>delayed second stratum</b>, the classic insect motion detector. <b>Moiré in time failed too:</b> it learned more rarely than a fixed lag (1 of 6 seeds against 2 of 6) and was worse on slow motion in the one pair that can be compared (70% against 78%). In these arms the seed decides whether anything is learned: the same seeds fail in every design. Untested: moiré as the read-out, turning a small slide into a large fringe shift.</div>
 
 <h2>3 · The seeing bug</h2>
 <p>The trained volume bug (clock, wave, cord, legs) normally steers from two hand-computed eyes that look 45° left and right. Here they are replaced by a <b>ring of 12 food eyes → the bearing part → a steer part</b> that turns toward the arrow (or all the way round when the food is behind). Same legs, same worlds, nothing retrained.</p>
@@ -94,6 +96,17 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <tr><td>all hand rules</td><td>13.8</td><td>7.7</td></tr>
 </table>
 <div class="honest">It plugs in with nothing retrained, on every seed and on eyes of other sizes. <b>The short bug does a little worse</b> (0.7–1.6 less food); <b>the long bug does better</b> (1.4–2.4 more, better in 50–63 of 90 worlds). A guess, not yet tested: the long bug turns slowly, so seeing food behind it pays. No number was predicted for this arena before it ran.</div>
+
+<h2>4 · A lens made of point density</h2>
+<p>A sphere refocuses a dot at its opposite point. A <b>lens</b> does the same for a wave arriving from a direction. Here a disc of points is packed densely toward its centre (the Luneburg profile), and every point runs one rule: move toward the average of your neighbours, counted in your own spacings. Where points are dense the wave slows, so density alone bends it. A flat wave enters one side and gathers to a spot on the far rim. This is a screen of the shape with a hand-built wave rule, no training (24 directions per size).</p>
+<table>
+<tr><th>disc radius</th><th>spot off target: lens / even disc</th><th>spot brightness ÷ rest of far rim: lens / even</th></tr>
+<tr><td>3</td><td><b>2°</b> / 23°</td><td><b>1.38</b> / 1.04</td></tr>
+<tr><td>4</td><td><b>2°</b> / 19°</td><td><b>1.32</b> / 1.03</td></tr>
+<tr><td>6</td><td>1° / 1°</td><td><b>1.57</b> / 1.07</td></tr>
+<tr><td>8</td><td>1° / 1°</td><td><b>1.78</b> / 1.35</td></tr>
+</table>
+<div class="honest">The lens focuses, and more sharply as it grows. But the spot is broad (about a third of the far rim's energy within ±20°), and from radius 6 the even disc also puts a weak peak at the right place (an edge effect), so contrast, not position, tells them apart. Next: a trained lens volume, and a cone as a concentrator.</div>
 
 <h2>Next skills (planned)</h2>
 <ul>
