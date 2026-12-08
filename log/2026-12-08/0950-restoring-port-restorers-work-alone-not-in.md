@@ -6,8 +6,8 @@ Follows the design in LOG 2026-12-08 09:41. All runs in the cloud: sine wave, LA
 **Run.**
 - `TAG=_l1n24 LAG=1 SEED=1..3 STEPS=4000 python ribbon/gait.py restore`. Each takes about 1.3 minutes.
 - Then `python ribbon/gait.py rboards`, twice:
-  - The first pass compared the reference port with restorers on their own. Its summary is in `results/logs/gait_rboards_l1n24.log`; its JSON was overwritten by the second pass, the same file name. The second pass repeats those same boards and ports exactly (same seeds), so nothing is lost.
-  - The second pass added two ports: padded restorers, and a length control. Its JSON is `results/gait_rboards_l1n24.json` and its log `results/logs/gait_rboards_l1n24_r2.log`. From now on, `rboards` writes `_r2` instead of overwriting.
+  - The first pass compared the reference port with restorers on their own: `results/gait_rboards_l1n24.json`, log `results/logs/gait_rboards_l1n24.log`.
+  - The second pass repeats those same boards and ports exactly (same seeds), and adds two ports: padded restorers, and a length control. Results: `results/gait_rboards_l1n24_r2.json`, log `results/logs/gait_rboards_l1n24_r2.log`. From now on, `rboards` writes `_r2` instead of overwriting.
 
 **Code (`ribbon/gait.py`).**
 - `make_clock(damage=True)`: damaged head input, with amplitude 0.3–1.5 and a second harmonic of size 0–0.3.
