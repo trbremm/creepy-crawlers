@@ -1,0 +1,3 @@
+/home/user/creepy-crawlers/ca/compose.py:145: UserWarning: `parameters` is an empty generator, no gradient clipping will occur.
+  X, Y = batch(task, rng); l = loss_of(fn(X, True), Y); opt.zero_grad(); l.backward(); torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); sch.step()
+{"cmd": "curve", "curve": [1.133333683013916, -1.271498203277588, -0.5832427144050598, -0.5122511386871338], "life": {"5": {"err": 8.513, "boards": 2.0}, "8": {"err": 8.249, "boards": 1.2}}, "sec": 614}

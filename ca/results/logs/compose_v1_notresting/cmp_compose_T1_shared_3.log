@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/user/creepy-crawlers/ca/compose.py", line 228, in <module>
+    if __name__ == '__main__':
+        ^^^^^^
+  File "/home/user/creepy-crawlers/ca/compose.py", line 207, in main
+    # compose
+  File "/home/user/creepy-crawlers/ca/compose.py", line 181, in load_school
+    def load_school(kind, mode, seed):
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/creepy-crawlers/ca/compose.py", line 85, in __init__
+    if not LISTEN: self.l.requires_grad_(False); self.pl.requires_grad_(False)
+                                                       ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/usr/local/lib/python3.13/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/cmp_curve.pt'
