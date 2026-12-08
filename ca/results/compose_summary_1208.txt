@@ -1,0 +1,85 @@
+# Composition rounds 3/std/track/gap, all lines (% wrong cells). Schools: score at trained/untrained settles, late = input k settles late. Compositions at 24 settles (handoff etc.); parents at 16.
+compose_T1_gap_1 parentA 13.622 parentB 21.938 handoff 20.615 merge 40.9 merge_oneway 44.115 merge_delay 29.089 merge_delay_portonly 30.571 membrane 23.9 glue 20.52 late_parentB {'2': 22.375, '4': 22.351, '8': 22.308}
+compose_T1_gap_2 parentA 21.938 parentB 8.931 handoff 20.441 merge 26.622 merge_oneway 24.548 merge_delay 22.868 merge_delay_portonly 24.516 membrane 34.43 glue 23.853 late_parentB {'2': 9.741, '4': 9.46, '8': 11.478}
+compose_T1_gap_3 parentA 8.931 parentB 13.622 handoff 20.192 merge 20.52 merge_oneway 21.317 merge_delay 25.616 merge_delay_portonly 22.972 membrane 21.964 glue 26.682 late_parentB {'2': 31.296, '4': 61.172, '8': 14.145}
+compose_T1_own_1 parentA 0.003 parentB 0.002 handoff 0.012 merge 33.739 merge_oneway 31.439 merge_delay 23.747 merge_delay_portonly 0.038 membrane 24.876 glue 20.52 late_parentB {'2': 27.89, '4': 22.104, '8': 22.174}
+compose_T1_own_2 parentA 0.002 parentB 0.038 handoff 0.017 merge 27.043 merge_oneway 21.922 merge_delay 22.459 merge_delay_portonly 0.218 membrane 20.52 glue 20.52 late_parentB {'2': 13.867, '4': 16.403, '8': 15.417}
+compose_T1_own_3 parentA 0.038 parentB 0.003 handoff 0.142 merge 22.672 merge_oneway 22.194 merge_delay 21.851 merge_delay_portonly 17.203 membrane 20.555 glue 10.329 late_parentB {'2': 19.302, '4': 22.296, '8': 22.324}
+compose_T1_shared_1 parentA 0.003 parentB 0.006 handoff 0.011 merge 33.775 merge_oneway 72.617 merge_delay - merge_delay_portonly - membrane 37.175 glue 8.876 late_parentB {}
+compose_T1_shared_2 parentA 0.006 parentB 0.002 handoff 0.027 merge 65.041 merge_oneway 70.322 merge_delay - merge_delay_portonly - membrane 23.993 glue 20.52 late_parentB {}
+compose_T1_shared_3 parentA 0.002 parentB 0.003 handoff 0.003 merge 20.755 merge_oneway 20.911 merge_delay - merge_delay_portonly - membrane 27.596 glue 19.98 late_parentB {}
+compose_T1_std_1 parentA 0.002 parentB 0.0 handoff 0.006 merge 20.529 merge_oneway 20.883 merge_delay 22.798 merge_delay_portonly 1.459 membrane 20.526 glue 20.616 late_parentB {'2': 22.778, '4': 22.778, '8': 22.778}
+compose_T1_std_2 parentA 0.0 parentB 0.0 handoff 0.0 merge 20.52 merge_oneway 20.52 merge_delay 19.098 merge_delay_portonly 0.94 membrane 20.767 glue 20.52 late_parentB {'2': 22.778, '4': 22.778, '8': 22.778}
+compose_T1_std_3 parentA 0.0 parentB 0.002 handoff 0.0 merge 20.52 merge_oneway 20.52 merge_delay 21.527 merge_delay_portonly 0.719 membrane 20.52 glue 0.0 late_parentB {'2': 22.778, '4': 22.778, '8': 22.778}
+compose_T1_track_1 parentA 0.438 parentB 0.09 handoff 1.341 merge 23.045 merge_oneway 21.713 merge_delay 34.375 merge_delay_portonly 1.596 membrane 20.541 glue 1.302 late_parentB {'2': 0.031, '4': 0.064, '8': 0.067}
+compose_T1_track_2 parentA 0.09 parentB 0.198 handoff 0.471 merge 54.247 merge_oneway 51.289 merge_delay 36.873 merge_delay_portonly 0.549 membrane 20.538 glue 0.481 late_parentB {'2': 0.174, '4': 0.104, '8': 0.259}
+compose_T1_track_3 parentA 0.198 parentB 0.438 handoff 1.198 merge 63.161 merge_oneway 51.08 merge_delay 66.096 merge_delay_portonly 1.39 membrane 28.163 glue 23.454 late_parentB {'2': 0.458, '4': 0.415, '8': 0.485}
+compose_T2_gap_1 parentA 20.806 parentB 8.794 handoff 22.275 merge 22.275 merge_oneway 22.275 merge_delay 22.275 merge_delay_portonly 22.275 membrane 22.275 glue 17.953 late_parentB {'2': 8.957, '4': 9.003, '8': 9.03}
+compose_T2_gap_2 parentA 26.576 parentB 3.319 handoff 22.275 merge 22.275 merge_oneway 22.275 merge_delay 22.275 merge_delay_portonly 22.275 membrane 22.275 glue 22.275 late_parentB {'2': 3.363, '4': 3.369, '8': 3.369}
+compose_T2_gap_3 parentA 26.576 parentB 21.753 handoff 22.275 merge 77.725 merge_oneway 77.725 merge_delay 77.725 merge_delay_portonly 77.725 membrane 22.275 glue 22.275 late_parentB {'2': 9.43, '4': 9.482, '8': 9.427}
+compose_T2_own_1 parentA 6.915 parentB 0.0 handoff 27.107 merge 41.208 merge_oneway 37.561 merge_delay 34.358 merge_delay_portonly 34.392 membrane 32.518 glue 2.292 late_parentB {'2': 5.789, '4': 15.298, '8': 19.797}
+compose_T2_own_2 parentA 0.88 parentB 0.0 handoff 1.212 merge 27.242 merge_oneway 23.639 merge_delay 25.957 merge_delay_portonly 1.274 membrane 25.429 glue 22.275 late_parentB {'2': 7.126, '4': 11.276, '8': 11.087}
+compose_T2_own_3 parentA 0.443 parentB 0.002 handoff 0.737 merge 21.712 merge_oneway 21.585 merge_delay 10.991 merge_delay_portonly 1.036 membrane 14.943 glue 0.322 late_parentB {'2': 2.325, '4': 18.118, '8': 19.553}
+compose_T2_shared_1 parentA 2.75 parentB 0.0 handoff 10.51 merge 24.011 merge_oneway 26.889 merge_delay - merge_delay_portonly - membrane 24.489 glue 10.182 late_parentB {}
+compose_T2_shared_2 parentA 0.472 parentB 0.0 handoff 0.298 merge 22.412 merge_oneway 22.351 merge_delay - merge_delay_portonly - membrane 19.095 glue 22.275 late_parentB {}
+compose_T2_shared_3 parentA 1.461 parentB 0.0 handoff 3.874 merge 20.633 merge_oneway 17.274 merge_delay - merge_delay_portonly - membrane 26.294 glue 4.633 late_parentB {}
+compose_T2_std_1 parentA 1.636 parentB 0.003 handoff 4.239 merge 67.757 merge_oneway 63.016 merge_delay 22.311 merge_delay_portonly 23.94 membrane 20.424 glue 2.606 late_parentB {'2': 7.028, '4': 30.353, '8': 31.4}
+compose_T2_std_2 parentA 0.805 parentB 0.012 handoff 2.547 merge 31.616 merge_oneway 26.448 merge_delay 23.273 merge_delay_portonly 28.996 membrane 13.419 glue 9.547 late_parentB {'2': 0.027, '4': 0.052, '8': 6.616}
+compose_T2_std_3 parentA 0.984 parentB 0.018 handoff 2.646 merge 77.76 merge_oneway 71.26 merge_delay 22.389 merge_delay_portonly 12.463 membrane 24.658 glue 0.978 late_parentB {'2': 12.894, '4': 39.758, '8': 39.923}
+compose_T2_track_1 parentA 0.487 parentB 0.011 handoff 1.511 merge 21.791 merge_oneway 21.8 merge_delay 18.343 merge_delay_portonly 1.447 membrane 21.161 glue 0.697 late_parentB {'2': 0.0, '4': 0.0, '8': 0.0}
+compose_T2_track_2 parentA 18.181 parentB 0.041 handoff 22.275 merge 40.608 merge_oneway 42.386 merge_delay 26.646 merge_delay_portonly 24.055 membrane 29.782 glue 20.796 late_parentB {'2': 0.04, '4': 0.043, '8': 0.046}
+compose_T2_track_3 parentA 16.689 parentB 0.005 handoff 29.019 merge 24.954 merge_oneway 25.41 merge_delay 25.629 merge_delay_portonly 21.529 membrane 24.44 glue 3.775 late_parentB {'2': 0.0, '4': 0.0, '8': 0.0}
+curve score {'8': 22.275, '16': 22.275, '32': 22.275} late {}
+portref_count score {'8': 1.242, '16': 1.252, '32': 1.356} late {}
+portref_life score {'8': 0.0, '16': 0.0, '32': 0.075} late {}
+school_count_gap_1 score {'16': 20.806, '24': 20.8, '32': 20.826} late {'2': 20.948, '4': 20.99, '8': 21.014}
+school_count_gap_2 score {'16': 26.576, '24': 26.576, '32': 26.576} late {'2': 26.785, '4': 26.785, '8': 26.785}
+school_count_gap_3 score {'16': 26.576, '24': 26.576, '32': 26.576} late {'2': 26.785, '4': 26.785, '8': 26.785}
+school_count_own_1 score {'8': 6.938, '16': 6.915, '32': 7.1} late {}
+school_count_own_2 score {'8': 0.891, '16': 0.88, '32': 1.314} late {}
+school_count_own_3 score {'8': 0.492, '16': 0.443, '32': 0.818} late {}
+school_count_shared_1 score {'8': 2.32, '16': 2.75, '32': 3.765} late {}
+school_count_shared_2 score {'8': 0.462, '16': 0.472, '32': 0.519} late {}
+school_count_shared_3 score {'8': 1.695, '16': 1.461, '32': 1.551} late {}
+school_count_std_1 score {'8': 1.195, '16': 1.636, '32': 2.931} late {}
+school_count_std_2 score {'8': 0.757, '16': 0.805, '32': 0.859} late {}
+school_count_std_3 score {'8': 0.894, '16': 0.984, '32': 1.185} late {'2': 10.946, '4': 1.46, '8': 1.129}
+school_count_track_1 score {'16': 0.487, '24': 0.514, '32': 0.527} late {'2': 0.483, '4': 0.468, '8': 0.494}
+school_count_track_2 score {'16': 18.181, '24': 18.185, '32': 18.191} late {'2': 18.263, '4': 18.273, '8': 18.278}
+school_count_track_3 score {'16': 16.689, '24': 16.541, '32': 16.504} late {'2': 16.712, '4': 16.632, '8': 16.605}
+school_fromcount_gap_1 score {'16': 8.794, '24': 9.306, '32': 9.404} late {'2': 8.957, '4': 9.003, '8': 9.03}
+school_fromcount_gap_2 score {'16': 3.319, '24': 3.9, '32': 4.362} late {'2': 3.363, '4': 3.369, '8': 3.369}
+school_fromcount_gap_3 score {'16': 21.753, '24': 21.735, '32': 21.738} late {'2': 9.43, '4': 9.482, '8': 9.427}
+school_fromcount_own_1 score {'8': 0.0, '16': 0.0, '32': 0.009} late {}
+school_fromcount_own_2 score {'8': 0.003, '16': 0.0, '32': 0.011} late {}
+school_fromcount_own_3 score {'8': 0.0, '16': 0.002, '32': 0.005} late {}
+school_fromcount_shared_1 score {'8': 0.0, '16': 0.0, '32': 0.005} late {}
+school_fromcount_shared_2 score {'8': 0.0, '16': 0.0, '32': 0.0} late {}
+school_fromcount_shared_3 score {'8': 0.002, '16': 0.0, '32': 0.0} late {}
+school_fromcount_std_1 score {'8': 0.003, '16': 0.003, '32': 0.008} late {}
+school_fromcount_std_2 score {'8': 0.002, '16': 0.012, '32': 0.023} late {}
+school_fromcount_std_3 score {'8': 0.018, '16': 0.018, '32': 0.037} late {'2': 12.894, '4': 39.758, '8': 39.923}
+school_fromcount_track_1 score {'16': 0.011, '24': 0.009, '32': 0.009} late {'2': 0.0, '4': 0.0, '8': 0.0}
+school_fromcount_track_2 score {'16': 0.041, '24': 0.037, '32': 0.037} late {'2': 0.04, '4': 0.043, '8': 0.046}
+school_fromcount_track_3 score {'16': 0.005, '24': 0.003, '32': 0.003} late {'2': 0.0, '4': 0.0, '8': 0.0}
+school_life_gap_1 score {'16': 13.622, '24': 15.417, '32': 17.805} late {'2': 31.296, '4': 61.172, '8': 14.145}
+school_life_gap_2 score {'16': 21.938, '24': 21.779, '32': 21.767} late {'2': 22.375, '4': 22.351, '8': 22.308}
+school_life_gap_3 score {'16': 8.931, '24': 10.277, '32': 11.826} late {'2': 9.741, '4': 9.46, '8': 11.478}
+school_life_own_1 score {'8': 0.0, '16': 0.003, '32': 0.032} late {}
+school_life_own_2 score {'8': 0.0, '16': 0.002, '32': 0.041} late {}
+school_life_own_3 score {'8': 0.02, '16': 0.038, '32': 0.238} late {}
+school_life_shared_1 score {'8': 0.0, '16': 0.003, '32': 0.104} late {}
+school_life_shared_2 score {'8': 0.0, '16': 0.006, '32': 0.015} late {}
+school_life_shared_3 score {'8': 0.0, '16': 0.002, '32': 0.009} late {}
+school_life_std_1 score {'8': 0.0, '16': 0.002, '32': 0.066} late {}
+school_life_std_2 score {'8': 0.0, '16': 0.0, '32': 0.046} late {}
+school_life_std_3 score {'8': 0.0, '16': 0.0, '32': 0.009} late {'2': 22.778, '4': 22.778, '8': 22.778}
+school_life_track_1 score {'16': 0.438, '24': 0.36, '32': 0.372} late {'2': 0.458, '4': 0.415, '8': 0.485}
+school_life_track_2 score {'16': 0.09, '24': 0.101, '32': 0.114} late {'2': 0.031, '4': 0.064, '8': 0.067}
+school_life_track_3 score {'16': 0.198, '24': 0.229, '32': 0.275} late {'2': 0.174, '4': 0.104, '8': 0.259}
+scratch_T1_own_1 score {'24': 20.52, '32': 20.52, '48': 20.52}
+scratch_T1_own_2 score {'24': 18.463, '32': 18.396, '48': 21.198}
+scratch_T1_own_3 score {'24': 19.275, '32': 19.409, '48': 19.635}
+scratch_T2_own_1 score {'24': 0.0, '32': 0.0, '48': 0.0}
+scratch_T2_own_2 score {'24': 22.275, '32': 22.275, '48': 22.275}
+scratch_T2_own_3 score {'24': 22.964, '32': 22.964, '48': 22.964}

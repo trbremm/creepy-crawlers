@@ -7108,3 +7108,33 @@ portref count (ring socket slice): 1.24 / 1.25 / 1.36% at 8 / 16 / 32.
 - **Code, `ca/compose.py`:** every composition now also reports `merge_delay` (B silent for 16 settles) and `merge_delay_portonly` (delay, and B hears only A's ports). `ZV` (socket spacing) and `GAP` (free points kept ≥ GAP from both socket planes) are settable; defaults reproduce the old volumes exactly (checked: T1 seed 1 merge 33.8 as before).
 - **New arm `gap` (`ca/run_compose_gap.sh`):** `track` training (late / changing input) **plus geometric insulation**: sockets 2.4 apart, free points ≥ 0.95 from both socket planes, so the free points of two joined parts are ≥ 1.9 apart (checked: 2.09 > reach 1.8) and touch only through the socket. Queued on the PC after `track`.
 - **Predictions:** G1. Gap schools learn (Life, fromcount ≤ 0.5% at 16 / 24) in ≥ 5 of 6 (they hear the board from ≥ 0.95 away: some risk). G2. T1 zero-glue join of gap parts within 1 point of hand-off in ≥ 2 of 3, with no delay. G3. In `track` (no insulation), `merge` stays far from hand-off (≥ 3 points) in ≥ 2 of 3 while `merge_delay_portonly` is within 1 point: tracking removes latching but not cross-talk.
+
+## 2026-12-08 05:20 — Stages 4–5, track and gap arms done (owner's PC); all pushed
+
+Run on the owner's PC in the `cc-compose` worktree, 6 jobs at a time, 1 thread each: stage 4 (9 `std` schools), stage 5 (12 compositions, `std` and `own`, with `merge_delay` fields), `run_compose_track.sh` and `run_compose_gap.sh` (TS=16,24; gap also ZV=2.4 GAP=0.95). All 84 jobs finished by 04:09. Every line: `ca/results/compose_summary_1208.txt`; logs in `ca/results/logs/`. One run per seed, 3 seeds per arm. (Side note: on 12-07 the stage-2 runner was briefly doubled; duplicate copies were killed, the oldest kept; results are deterministic per seed.)
+
+**Schools** (% wrong at 16 settles; seeds 1 / 2 / 3):
+- std: Life 0.002 / 0.000 / 0.000; fromcount 0.003 / 0.012 / 0.018; count 1.64 / 0.81 / 0.98. Late test of the std Life parts: 22.8% at k = 2, 4, 8, i.e. **they latch completely**.
+- track: Life 0.44 / 0.09 / 0.20, late 0.42–0.49 / 0.03–0.07 / 0.10–0.26; fromcount ≤ 0.04, late ≤ 0.05; count 0.49 / **18.2 / 16.7** (2 of 3 failed).
+- gap: **all failed**: Life 13.6 / 21.9 / 8.9; fromcount 8.8 / 3.3 / 21.8; count 20.8 / 26.6 / 26.6.
+
+**Compositions, T1 Life → Life** (% wrong at 24 settles, seeds 1 / 2 / 3):
+
+| arm | hand-off | join | join + delay | delay + port only | glue |
+|---|---|---|---|---|---|
+| shared | 0.01 / 0.03 / 0.003 | 33.8 / 65.0 / 20.8 | – | – | 8.9 / 20.5 / 20.0 |
+| own | 0.01 / 0.02 / 0.14 | 33.7 / 27.0 / 22.7 | 23.7 / 22.5 / 21.9 | **0.04 / 0.22** / 17.2 | 20.5 / 20.5 / 10.3 |
+| std | 0.006 / 0.0 / 0.0 | 20.5 / 20.5 / 20.5 | 22.8 / 19.1 / 21.5 | 1.46 / 0.94 / 0.72 | 20.6 / 20.5 / **0.0** |
+| track | 1.34 / 0.47 / 1.20 | 23.0 / 54.2 / 63.2 | 34.4 / 36.9 / 66.1 | **1.60 / 0.55 / 1.39** | **1.30 / 0.48** / 23.5 |
+| gap | 20.6 / 20.4 / 20.2 (parents failed) | 40.9 / 26.6 / 20.5 | 29.1 / 22.9 / 25.6 | 30.6 / 24.5 / 23.0 | 20.5 / 23.9 / 26.7 |
+
+**T2 count → fromcount:** hand-off own 27.1 / 1.21 / 0.74, std 4.24 / 2.55 / 2.65, track 1.51 / 22.3 / 29.0 (weak counters in seeds 2, 3). Join 21.6–77.8 in every arm and seed. Delay + port only: own 34.4 / **1.27 / 1.04**, std 23.9 / 29.0 / 12.5, track **1.45** / 24.1 / 21.5. Glue: own 2.3 / 22.3 / 0.32, std 2.6 / 9.5 / 0.98, track 0.70 / 20.8 / 3.8. Gap: everything ≈ 22.3 or 77.7 (parents failed). Membrane never better than all-dead in any arm (13.4 at best).
+
+**Predictions:**
+- S1 (std join ≥ 3 points better than shared in ≥ 2 of 3 per task): T1 2 of 3, but only by falling to "all dead" (20.5); **T2 0 of 3 (worse: 67.8 / 31.6 / 77.8 vs 24.0 / 22.4 / 20.6). Failed.** S2 (std join not at hand-off): held, 6 of 6.
+- K1 (track schools learn and follow late input): **held**, Life and fromcount 6 of 6 (≤ 0.44% and late ≤ 0.49%). Count failed in 2 of 3.
+- K2 (T1 track join within 1 point of hand-off): **failed, 0 of 3** (23–63%). K3 (T2): failed, 0 of 3.
+- G1 (gap schools learn): **failed, 0 of 6**. G2: untestable (parents failed).
+- G3 (track: join far from hand-off, delay + port only within 1 point): **held for T1, 3 of 3** (1.60 vs 1.34, 0.55 vs 0.47, 1.39 vs 1.20); T2 only seed 1 has a working counter, and there it holds (1.45 vs 1.51).
+
+**Reading.** Tracking removes latching (the late test drops from 22.8% to < 0.5%), but the plain join still fails in every arm: cross-talk alone is enough to break it. Cutting cross-talk (B hears only A's ports) plus the delay gives a join close to hand-off in all arms with working parents (8 of 9 T1 runs ≤ 1.6%). Tracking also makes glue work (T1 1.3 / 0.48 vs shared 8.9 / 20.5). The geometric insulation tried (sockets 2.4 apart, free points ≥ 0.95 from both planes) stops the parts from learning at all, probably because most free points end up beyond reach of the input board. A softer version (gap 0.5–0.7) or insulation by links (port-only wiring at the seam, as in the diagnostic) is the obvious next test.
