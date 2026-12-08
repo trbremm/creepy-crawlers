@@ -102,6 +102,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   <div class="row"><span class="lab">Arms</span><span id="narms"></span></div>
   <div class="row"><span class="lab">Grip</span><span id="grips"></span></div>
   <div class="row"><span class="lab">Touch</span><span id="skins"></span></div>
+  <div class="row"><span class="lab">Own body</span><span id="hsolid"></span></div>
   <div class="row"><span class="lab">Operations</span><span id="opsel"></span></div>
   <div class="row"><span class="lab">Speed</span><span id="gspeed"></span></div>
   <p class="mute" id="fourNote" style="font-size:14px"></p>
@@ -139,6 +140,8 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <p>The tentacle is the MuJoCo model from the tentacle branch with the redesigned muscles: 8 or 16 segments, 1.6 m long, an antagonist muscle pair on every joint and a sucker on every segment. It runs live in your browser.</p>
     <p><b>Squishy arms (2026-12-08, on by default in the feeding games).</b> The arms' skin gives: every arm segment's contacts use a soft MuJoCo constraint (a slower spring, and a surface that yields over about 1.5 cm before it stiffens), and the arm's softness wins in every contact it is part of. Objects press into the arm by 1–2 cm typically (median) and up to about 6 cm at worst (a big object, hard). Squishy arms keep hold of more: in quick headless checks (games of 30–60 s, 3 to 5 games per line, so rough) the one-arm feeding game ate 17–23 per minute squishy against 6–12 hard, and four arms from holes 17–24 against 3–6; with hard arms most first touches slipped off again. The switch "Arms feel" goes back to hard. "Feel, then grab" and the touch school keep the hard contacts they were trained with: with squishy contacts the trained grab held 61–73 of 100 touches instead of 79 (Node check, three softness settings).</p>
     <p><b>Arms from holes (learned cells, changed by operations).</b> 16-segment arms come out of holes in the back wall, in water, and feed one mouth in the centre. It starts with four; the Arms buttons add or remove arms (1 to 8 holes), and the game restarts with the new count. More arms is not more food: in a quick headless check (2 games of 60 s per count, so rough), 1 arm ate 7 and 7, 2 arms 6 and 4, 4 arms 6 and 3, 6 arms 4 and 4, 8 arms 3 and 0. The arms crowd the mouth and get in each other's way. Each arm lies at its own depth, so the arms pass over and under each other and cannot knot; all of them touch the food. Every arm runs the same learned reach cell (196 numbers, one copy per segment). It was trained only to curl one way, hanging in air, on 8 segments. Nothing was retrained for this; three operations were applied. <b>Reflect:</b> for a target on its other side the same numbers are used mirrored (angle, speed and sideways error negated, the two muscles swapped). <b>Re-anchor:</b> the root joint has no limit, and the root muscle's rest angle creeps after the joint, so the arm can face any way round its hole; the cell is told its root angle from that rest. <b>Touch:</b> when an arm touches something, it reads its skin once. By default that skin is the <b>drum skin</b> (walk/tentskin_drum.py): skin cells every 2.5 cm along the arm, separate from the 16 muscle segments, each with a small trained cell (178 numbers) that says only "pressed, and on which side". The spreading into a 10 cm spot is not trained: it is the heat kernel of the skin chain itself, from the eigen decomposition of its links measured in metres. Each segment reads that field at its centre through the field port, and the field-port bend cell curls the arm below the touch round the object (with "felt hook" on), while the reach cell above the touch carries it. The rust dots beside the arm are the skin's field; the bracket is the segment where it peaks. The Touch buttons lay the same skin with cells every 1.25 or 5 cm (it was trained at 2.5 cm only), or go back to the old touch cells (one per segment, replayed as if a whole trained press, read by the older bend cell). Checked against Python: the skin's field to 6e-7, and the grab it drives held 88% in both on the same 300 test touches, with the same verdict on every one. In games of 2 minutes (four arms, squishy, 4 games per setting, 8 at 2.5 cm; rough, single games range from 9 to 24): 18.5 eaten a minute with the old touch cells, 19.4 with the drum skin at 2.5 cm, 19.4 at 1.25 cm, 22.1 at 5 cm; side right 94–99% either way. With squishy arms the hanging grab holds less with either sense (drum skin 79% instead of 88%), as the trained grab was trained on hard contacts. Who goes for which object (the nearest free pair first), the sucker reflex and the stream are hand-written.</p>
+    <p><b>Solid arms and a shorter reach (2026-12-08, from two of the owner's one-arm screenshots).</b> (1) An arm could cross over itself into a loop near its hole: its segments met other arms but not each other. Measured with the page's code (1 arm, 16 games of 2 minutes), an arm lay crossed over itself 7–18% of the time. Now each arm has its own collision bit, so its segments meet each other (MuJoCo still skips neighbouring segments) and never another arm: crossed 0%, and it eats the same (21.7 against 22.4 in 2 minutes; 4 arms 41 against 39, 4 games each). The switch "Own body" goes back. (2) An arm stretched for objects at the very edge of its reach, mostly boxes and big balls that sink to the floor, and curled its tip short of them instead of reaching with it (the reach cell was trained to curl, not to stretch). 22–33% of the sinkers were eaten against 73–82% of the floaters. An arm now goes only for objects within 1.45 m of its hole instead of 1.6 m (its length): one arm ate 25.6 in 2 minutes instead of 21.7 (16 games each; 1.3 m gave 27.1). This is a hand-written rule; teaching the reach cell to stretch is the real fix and is next.</p>
+    <p><b>The tip gets the short end of the stick (owner, 2026-12-09).</b> Most first touches land near the tip: of 383 (1 arm, 8 games), 90 were on the last segment and 138 on the two before it, none on the root half. Tip touches almost never hold: 84 of the 90 slipped off and 4 were eaten, against 135 eaten and 25 slipped for touches on segments 8–12. The skin feels them (8 of 90 unfelt); the grip fails. The bend cell was taught only touches 0.2–1.2 m from the base (segments 2–11 of 16), so it never learned to wrap a tip touch. Two hand-written patches did not help (letting it curl the last 3–5 segments for a tip touch; aiming past the object). Teaching it tip touches is next.</p>
     <p><b>Water.</b> Switch the medium to water and everything gets buoyancy and drag. The arm has the density of water, so it hangs weightless; small balls and rods are lighter than water and rise slowly, balls hover, big balls and boxes are heavier and sink. (MuJoCo's fluid model supplies the drag; buoyancy is added as a lift of water density ÷ object density.) Measured with the hand-written brain, 20 games of 60 s, side view: water eats less than air: 8 segments 156 against 255, 16 segments 162 against 207. Sinkers are the problem: big balls and boxes go below reach before the arm gets them (about 5% eaten), while rods and floaters do as well as in air or better. With strongly buoyant objects (cork-light and stone-heavy) it was much worse (56 and 82 eaten), and even without drag (98 and 88), so it is the rising and sinking, not the drag, that costs. Water does knock fewer things away when it is strongly buoyant (8 and 2 against 90 and 84).</p>
     <p><b>Shapes.</b> Small balls (1 point), balls (1), big balls (3), rods (2) and boxes (2) drift past. In 20 games of 60 s on 8 segments the hand-written brain ate 70% of the small balls that came by, 63% of the balls, 44% of the boxes, 40% of the rods and 13% of the big balls; on 16 segments a bit less of each. Big balls are the obvious job for two arms.</p>
     <p><b>3-D.</b> Every joint has two hinges at right angles (left/right and forward/back), each with its own muscle pair, so the arm bends in any direction; the segments collide with each other. Balls drift across at different depths. The view is an angled room: shadows on the floor and thin drop lines show where things are in depth. Same brain, same game. In 20 games of 60 s the 3-D arm ate 41% less than the 2-D one on 8 segments (175 against 298; it catches often but holds on to only 23% of its catches) and knocked fewer balls away (31 against 47). The mouths and solid-arm switches apply to 2-D only.</p>
@@ -964,6 +967,7 @@ function makeHoles(mj, R, n, opts = {}) {
     const dm0 = Math.hypot(MOUTH[0] - SPEC[a].x, MOUTH[1] - SPEC[a].z) || 1, ang0 = Math.atan2(-(MOUTH[0] - SPEC[a].x) / dm0, -(MOUTH[1] - SPEC[a].z) / dm0);   // at rest the arm points from its hole at the mouth
     let t = tent.replace(/name="(base|s\d+|j\d+|g\d+)"/g, `name="${p}$1"`).replace('pos="0 0 2.2"', `pos="${SPEC[a].x} 0 ${SPEC[a].z}" euler="0 ${ang0.toFixed(5)} 0"`);
     if (OPS.anchor) t = t.replace('range="-1.2 1.2" limited="true"', 'limited="false"');      // the root joint turns freely (the first joint in the copy)
+    if (opts.selfSolid) { const sb = 1 << (16 + a); t = t.replace(/contype="1" conaffinity="2"/g, `contype="${1 | sb}" conaffinity="${2 | sb}"`); }   // solid arm (owner 2026-12-08, a looped arm): its own bit, so its segments meet each other (MuJoCo skips parent-child pairs) but never another arm
     // separate depths: every arm keeps bits 1 / 2, so arms meet food, roof and floor but never each other
     if (opts.water) t = t.replace(/<body name="(\w?s\d+)" pos/g, '<body name="$1" gravcomp="1" pos');
     trees += t;
@@ -1015,16 +1019,16 @@ function makeHoles(mj, R, n, opts = {}) {
   }
   function feelIt(A, i, kc) {      // the arm has just touched object i at segment kc: one skin reading, replayed to the touch cells -> where and which side
     const P = A.P, b = S.ball[i], a = P[kc], c = P[kc + 1], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, lat = [-(c[1] - a[1]) / l, (c[0] - a[0]) / l], sideT = ((b.x - (a[0] + c[0]) / 2) * lat[0] + (b.z - (a[1] + c[1]) / 2) * lat[1]) > 0 ? 1 : -1;
-    const T = S.touchStat; T.n++; let G;
+    const T = S.touchStat; T.n++; let G; (T.segs || (T.segs = new Array(n).fill(0)))[kc]++;   // where along the arm first touches land
     if (SKIN) {      // the drum skin: skin cells every SKIN metres, local cell + heat-kernel spread -> a field per segment, read by the field bend cell
       const sk2 = FLH.drumSkinOf(P, ballDist(i), SKIN);
       if (sk2) { const f = FLH.drumField(sk2, SKIN, 1); let k0 = 0; for (let k = 1; k < n; k++) if (Math.abs(f.seg[2 * k]) > Math.abs(f.seg[2 * k0])) k0 = k;
         G = { field: f.seg, on: 0, seg: k0, side: f.seg[2 * k0] > 0 ? 1 : -1, cells: f.cells, zc: f.zc }; T.side += G.side === sideT ? 1 : 0; T.near += Math.abs(G.seg - kc) <= 1 ? 1 : 0; T.exact += G.seg === kc ? 1 : 0; }
-      else { G = { seg: kc, side: sideT }; T.noskin++; }
-      G.seg = Math.min(n - 2, G.seg); return G; }
+      else { G = { seg: kc, side: sideT }; T.noskin++; (T.noskinSegs || (T.noskinSegs = new Array(n).fill(0)))[kc]++; }
+      G.seg = Math.min(n - (opts.tipWrap || 2), G.seg); return G; }
     const sk = FLH.skinOf(P, ballDist(i));
     if (sk) { const r = FLH.replay(sk); G = { seg: r.seg, side: r.side }; T.side += G.side === sideT ? 1 : 0; T.near += Math.abs(G.seg - kc) <= 1 ? 1 : 0; T.exact += G.seg === kc ? 1 : 0; } else { G = { seg: kc, side: sideT }; T.noskin++; }
-    G.seg = Math.min(n - 2, G.seg); return G;
+    G.seg = Math.min(n - (opts.tipWrap || 2), G.seg); return G;
   }
   function ballPos(i) { const b = fb[i]; return [d.xpos[3 * b], d.xpos[3 * b + 2]]; }
   function park(i) { if (opts.water) m.body_gravcomp[fb[i]] = 1; const a = m.jnt_qposadr[m.body_jntadr[fb[i]]], v = fdof[i]; d.qpos[a] = 30 + i; d.qpos[a + 1] = 0; d.qpos[a + 2] = 1.2; for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; S.ball[i].on = false; }
@@ -1036,7 +1040,7 @@ function makeHoles(mj, R, n, opts = {}) {
     Object.assign(S.ball[i], { on: true, flow: vx, touched: false, x, z, noCatch: 0 }); mj.mj_forward(m, d); return i;
   };
   function ballBits() { for (let i = 0; i < K; i++) { const c = arms.find(A => A.held === i); m.geom_contype[fg[i]] = c ? 0 : 2; m.geom_conaffinity[fg[i]] = c ? (4 << c.i) : 1; } }
-  const inReach = (A, b) => b.on && Math.hypot(b.x - A.piv[0], b.z - A.piv[1]) < LOSTR;
+  const REACHR = opts.reachR || LOSTR, inReach = (A, b) => b.on && Math.hypot(b.x - A.piv[0], b.z - A.piv[1]) < REACHR;   // reachR: how far from its hole an arm goes for an object (1.6 m = its length; the page uses 1.45 m since 2026-12-08: at full stretch the reach cell curls short and the arm hangs there)
   const heldBy = i => arms.some(A => A.held === i);
   // ---------- coordination ----------
   function nearestFor(A, exclude) {
@@ -1106,7 +1110,7 @@ function makeHoles(mj, R, n, opts = {}) {
     for (const A of arms) {   // catches and the carry ladder
       if (A.held >= 0 && !S.ball[A.held].on) A.held = -1;
       if (A.held < 0 && A.i !== S.ghost) { let hit = -1, kc = -1; for (let k = RLIKE ? n >> 1 : 2; k < n; k++) { const i = segBall[A.i][k]; if (i >= 0 && S.ball[i].on && !heldBy(i) && S.t >= S.ball[i].noCatch) { hit = i; kc = k; } }
-        if (hit >= 0) { A.held = hit; A.stageT = 0; A.grip = 0; A.catches++; A.job = -1; if (TOUCH !== 'reflex') { A.G = feelIt(A, hit, kc); A.bst = { up: new Float64Array(n * 3), down: new Float64Array(n * 3) }; } } }
+        if (hit >= 0) { A.held = hit; A.stageT = 0; A.grip = 0; A.catches++; A.job = -1; A.kc = kc; if (TOUCH !== 'reflex') { A.G = feelIt(A, hit, kc); A.bst = { up: new Float64Array(n * 3), down: new Float64Array(n * 3) }; } } }
       if (A.held < 0) A.G = null;
       if (A.held < 0 && A.wasHeld) S.needDecide = true; A.wasHeld = A.held >= 0;
     }
@@ -1116,13 +1120,13 @@ function makeHoles(mj, R, n, opts = {}) {
       if (A.held >= 0) {
         const b = S.ball[A.held]; let still = false; for (let k = 0; k < n; k++) if (segBall[A.i][k] === A.held) still = true;
         A.grip = still ? 0 : A.grip + 1; const dm = Math.hypot(b.x - MOUTH[0], b.z - MOUTH[1]);
-        if (A.grip > (RLIKE ? 25 : (opts.patience ?? 75))) { S.slipped = (S.slipped || 0) + 1; S.slipD = (S.slipD || 0) + dm; A.held = -1; A.stage = 'reach'; }
+        if (A.grip > (RLIKE ? 25 : (opts.patience ?? 75))) { S.slipped = (S.slipped || 0) + 1; (S.slipSegs || (S.slipSegs = new Array(n).fill(0)))[A.kc]++; S.slipD = (S.slipD || 0) + dm; A.held = -1; A.stage = 'reach'; }
         else if (A.stageT > CARRYMAX) { b.noCatch = S.t + 3; A.held = -1; A.stage = 'reach'; S.dropped++; }
-        else if (dm < 0.2 + b.r) { S.points += b.pts; S.eatenBy[b.kind] = (S.eatenBy[b.kind] || 0) + 1; park(A.held); A.held = -1; S.eaten++; A.stage = 'eat'; A.stageT = 0; }
+        else if (dm < 0.2 + b.r) { (S.eatSegs || (S.eatSegs = new Array(n).fill(0)))[A.kc]++; S.points += b.pts; S.eatenBy[b.kind] = (S.eatenBy[b.kind] || 0) + 1; park(A.held); A.held = -1; S.eaten++; A.stage = 'eat'; A.stageT = 0; }
         else { A.stage = 'mouth'; const tp = P[n]; let gx = tp[0] + MOUTH[0] - b.x, gz = tp[1] + MOUTH[1] - b.z; const r = Math.hypot(gx - A.piv[0], gz - A.piv[1]); if (r > 1.45) { gx = A.piv[0] + (gx - A.piv[0]) * 1.45 / r; gz = A.piv[1] + (gz - A.piv[1]) * 1.45 / r; } A.tgt = [gx, gz]; reflex = true; }
       }
       if (A.held < 0) {
-        if (A.job >= 0 && S.ball[A.job].on) { const b = S.ball[A.job]; A.stage = A.stage === 'eat' && A.stageT < 40 ? 'eat' : 'reach'; A.tgt = [b.x + (b.flow || 0) * S.lead, b.z]; }
+        if (A.job >= 0 && S.ball[A.job].on) { const b = S.ball[A.job]; A.stage = A.stage === 'eat' && A.stageT < 40 ? 'eat' : 'reach'; A.tgt = [b.x + (b.flow || 0) * S.lead, b.z]; if (opts.overshoot) { const q = A.P[n - 4], ux = A.tgt[0] - q[0], uz = A.tgt[1] - q[1], ul = Math.hypot(ux, uz) || 1; A.tgt = [A.tgt[0] + opts.overshoot * ux / ul, A.tgt[1] + opts.overshoot * uz / ul]; } }   // overshoot: aim past the object, so it meets the arm's side, not its end
         else { A.stage = 'wait'; const ux = MOUTH[0] - A.piv[0], uz = MOUTH[1] - A.piv[1], ul = Math.hypot(ux, uz) || 1; const wa = opts.waitA ?? 0.6, wr = opts.waitR ?? 1.25, cw = Math.cos(wa), sw = Math.sin(wa); A.tgt = [A.piv[0] + wr * (ux * cw - uz * sw) / ul, A.piv[1] + wr * (ux * sw + uz * cw) / ul]; }   // waiting: stretched out loosely past one side of the mouth (all arms turned the same way, like a pinwheel)
       }
       A.stageT++;
@@ -1190,7 +1194,7 @@ const $ = id => document.getElementById(id);
 const cv = $('cave'), g = cv.getContext('2d'), W = cv.width, Hh = cv.height;
 const X0 = -1.7, Z1 = 2.4, SC = W / 3.4;   // metres → pixels
 const px = x => (x - X0) * SC, pz = z => (Z1 - z) * SC;
-let game = 'feed', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', skinS = 0.025, opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78], [-1.5, 1.34], [1.5, 1.34], [0, 2.05], [0, 0.6]], ARMS_MAX = HOLES.length; let nArms = 4; /* holes in the back wall, in the order arms are added */
+let game = 'feed', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', skinS = 0.025, hSolid = true, opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78], [-1.5, 1.34], [1.5, 1.34], [0, 2.05], [0, 0.6]], ARMS_MAX = HOLES.length; let nArms = 4; /* holes in the back wall, in the order arms are added */
 // Squishy arms (owner, 2026-12-08: "softer collision on the tentacles, they should be squishy"): every arm segment's contacts get a soft
 // MuJoCo constraint (a slower spring, and an impedance that lets the surface give a centimetre or so before it stiffens); priority 1 makes the
 // arm's softness win in every contact it is part of (objects, the other arms, its own segments, roof and floor). The learned grab of
@@ -1213,7 +1217,7 @@ function group(el, items, get, set) {
 function newTuner() { T = makeTuner((rnd() * 1e9) | 0, PUN, 30); if (S) T.start(S); }
 function build() {
   if (S) S.free();
-  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.slice(0, nArms).map(h => ({ x: h[0], z: h[1], brain: 'cell' })), water: true, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from(CELL.p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', skin: skinS, ops: { reflect: opRef, anchor: opAnc } });
+  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.slice(0, nArms).map(h => ({ x: h[0], z: h[1], brain: 'cell' })), water: true, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from(CELL.p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', skin: skinS, selfSolid: hSolid, reachR: 1.45, ops: { reflect: opRef, anchor: opAnc } });
   else if (dims === 3) S = makeSim3(mj, R, n, { limp: brain === 'limp', water: medium === 'water' });
   else { S = makeSim(mj, R, n, brain, 'hunt', 'musc24', { selfCollide: selfC, shapes: true, water: medium === 'water' }); S.kpost = 0.03; S.twoMouths = mouths === 2; }
   if (S.kick) S.kick((rnd() * 1e9) | 0); lastSpawn = -9; trail = [];
@@ -1763,6 +1767,7 @@ try {
   const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
   group($('grips'), FL ? [['wrap', 'Sucker reflex + felt hook'], ['reflex', 'Sucker reflex only'], ['hook', 'Felt hook only']] : [['reflex', 'Sucker reflex only']], () => FL ? grip : 'reflex', k => { grip = k; build(); });
   group($('skins'), FL && FL.DRUM ? [[0.025, 'Drum skin, cells every 2.5 cm'], [0.0125, '1.25 cm'], [0.05, '5 cm'], [0, 'Old touch cells (one per segment)']] : [[0, 'Old touch cells (one per segment)']], () => FL && FL.DRUM ? skinS || 0 : 0, k => { skinS = k || null; build(); });
+  group($('hsolid'), [[true, 'Solid (cannot pass through itself)'], [false, 'Passes through itself (as before)']], () => hSolid, k => { hSolid = k; build(); });
   const opsUI = () => { const el = $('opsel'); el.innerHTML = ''; for (const [k, label, get, set] of [['r', 'Reflect', () => opRef, v => { opRef = v; }], ['a', 'Re-anchoring root (full turn)', () => opAnc, v => { opAnc = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); build(); opsUI(); }; el.appendChild(b); } }; opsUI();
   group($('gspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => fast ? 8 : slow ? 0.25 : 1, k => { fast = k === 8; slow = k === 0.25; $('fast').setAttribute('aria-pressed', String(fast)); $('slow').setAttribute('aria-pressed', String(slow)); });
   if (CT) games.unshift(['touch', 'Touch school (learned cells)']);

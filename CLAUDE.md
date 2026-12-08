@@ -37,6 +37,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`walk/`**: creatures and toys.
   - Crawlers, snakes and millipedes; the super bug and maze navigation (`superbug.py`, `mazemem.py`, `wireschool.py`); the tentacle (`tentacle*.py`, `tentcontact*.py`, `tentacle_toy/`); the critters demo (`web/`, copied to `docs/critters/`).
   - Plans: `walk/PLAN_flight.md`, `walk/DESIGN_tentacle.md`.
+- **`fly/`**: the flying fruit fly (12-09): the arrow-adder school (`sumcell.py`) and the flight board (`fly.py`: eyes, halteres, ocelli, wing hinge; 5 adders). World from `walk/flight.py`. Toy in `docs/fly/`.
 - **`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`**: cognition schools (rhythm, pitch, same-or-different, permanence, extrapolation, orientation, small-world, folding), each with `PREDICTIONS.md` and `RESULTS.md` where written.
 - **`ca/`**: Game of Life volumes (no longer a target, 2026-12-08).
   - `ca.py`: the shared-rule volume (594 weights) and training for Life, HighLife, Day & Night, Seeds.
