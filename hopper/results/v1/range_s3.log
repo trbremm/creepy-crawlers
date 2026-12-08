@@ -1,0 +1,16 @@
+range s3 eye 3: data 23s
+range s3 step 1 m 1.0 loss 0.2091 (2.29 m rms) 24s
+range s3 step 250 m 1.0 loss 0.0597 (1.22 m rms) 29s
+range s3 step 500 m 0.5 loss 0.2508 (2.50 m rms) 35s
+range s3 step 750 m 1.0 loss 0.0558 (1.18 m rms) 41s
+range s3 step 1000 m 3.0 loss 0.0472 (1.09 m rms) 46s
+range s3 step 1250 m 0.5 loss 0.0475 (1.09 m rms) 52s
+range s3 step 1500 m 2.0 loss 0.0340 (0.92 m rms) 58s
+range s3 step 1750 m 0.75 loss 0.0678 (1.30 m rms) 63s
+range s3 step 2000 m 0.75 loss 0.0962 (1.55 m rms) 69s
+range s3 step 2250 m 0.5 loss 0.1340 (1.83 m rms) 74s
+range s3 step 2500 m 0.75 loss 0.0501 (1.12 m rms) 80s
+range s3 step 2750 m 1.0 loss 0.0549 (1.17 m rms) 85s
+range s3 step 3000 m 1.0 loss 0.0577 (1.20 m rms) 91s
+range s3 test {"up1.0_m0.5": {"med_last": 1.384, "p90_last": 3.155, "med_mean6": 1.081, "p90_mean6": 2.433}, "up1.0_m1": {"med_last": 0.646, "p90_last": 1.38, "med_mean6": 0.529, "p90_mean6": 1.232}, "up1.0_m2": {"med_last": 0.577, "p90_last": 1.432, "med_mean6": 0.491, "p90_mean6": 1.276}, "up1.0_m3": {"med_last": 0.626, "p90_last": 1.33, "med_mean6": 0.652, "p90_mean6": 1.318}, "up2.0_m0.5": {"med_last": 0.807, "p90_last": 2.048, "med_mean6": 0.664, "p90_mean6": 1.959}, "up2.0_m1": {"med_last": 0.885, "p90_last": 2.338, "med_mean6": 0.746, "p90_mean6": 2.086}, "up2.0_m2": {"med_last": 0.856, "p90_last": 1.846, "med_mean6": 0.735, "p90_mean6": 1.686}, "up2.0_m3": {"med_last": 1.0, "p90_last": 2.192, "med_mean6": 0.885, "p90_mean6": 2.036}, "up3.0_m0.5": {"med_last": 1.096, "p90_last": 2.834, "med_mean6": 0.769, "p90_mean6": 2.425}, "up3.0_m1": {"med_last": 0.666, "p90_last": 1.71, "med_mean6": 0.622, "p90_mean6": 1.675}, "up3.0_m2": {"med_last": 0.686, "p90_last": 1.633, "med_mean6": 0.647, "p90_mean6": 1.579}, "up3.0_m3": {"med_last": 0.731, "p90_last": 1.834, "med_mean6": 0.761, "p90_mean6": 1.835}, "up0.5_m0.5": {"med_last": 1.606, "p90_last": 3.794, "med_mean6": 1.336, "p90_mean6": 4.415}, "up0.5_m1": {"med_last": 0.968, "p90_last": 2.755, "med_mean6": 1.116, "p90_mean6": 3.341}, "up0.5_m2": {"med_last": 1.01, "p90_last": 2.604, "med_mean6": 1.147, "p90_mean6": 3.16}, "up0.5_m3": {"med_last": 1.149, "p90_last": 2.7, "med_mean6": 1.302, "p90_mean6": 3.257}}
+range_avg_s3: ready False (2.0 min)

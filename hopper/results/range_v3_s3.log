@@ -1,0 +1,36 @@
+range s3 eye 3: data 81s
+range s3 step 1 m 1.0 loss 0.2321 (2.41 m rms) 82s
+range s3 step 250 m 1.0 loss 0.1057 (1.63 m rms) 88s
+range s3 step 500 m 0.5 loss 0.1164 (1.71 m rms) 95s
+range s3 step 750 m 0.75 loss 0.1566 (1.98 m rms) 102s
+range s3 step 1000 m 0.75 loss 0.2488 (2.49 m rms) 110s
+range s3 step 1250 m 0.75 loss 0.1730 (2.08 m rms) 117s
+range s3 step 1500 m 0.5 loss 0.1412 (1.88 m rms) 124s
+range s3 step 1750 m 0.5 loss 0.1427 (1.89 m rms) 131s
+range s3 step 2000 m 1.0 loss 0.0702 (1.32 m rms) 139s
+range s3 step 2250 m 0.75 loss 0.1601 (2.00 m rms) 145s
+range s3 step 2500 m 0.75 loss 0.0730 (1.35 m rms) 152s
+range s3 step 2750 m 0.75 loss 0.0650 (1.27 m rms) 159s
+range s3 step 3000 m 2.0 loss 0.0687 (1.31 m rms) 168s
+range s3 step 3250 m 3.0 loss 0.0364 (0.95 m rms) 175s
+range s3 step 3500 m 0.5 loss 0.2206 (2.35 m rms) 185s
+range s3 step 3750 m 0.5 loss 0.0627 (1.25 m rms) 192s
+range s3 step 4000 m 2.0 loss 0.0348 (0.93 m rms) 199s
+range s3 step 4250 m 0.5 loss 0.2111 (2.30 m rms) 206s
+range s3 step 4500 m 3.0 loss 0.0439 (1.05 m rms) 214s
+range s3 step 4750 m 3.0 loss 0.0453 (1.06 m rms) 221s
+range s3 step 5000 m 0.5 loss 0.2170 (2.33 m rms) 229s
+range s3 step 5250 m 3.0 loss 0.0290 (0.85 m rms) 237s
+range s3 step 5500 m 0.75 loss 0.0837 (1.45 m rms) 245s
+range s3 step 5750 m 3.0 loss 0.0428 (1.03 m rms) 253s
+range s3 step 6000 m 1.0 loss 0.0445 (1.06 m rms) 260s
+range s3 step 6250 m 1.0 loss 0.0282 (0.84 m rms) 267s
+range s3 step 6500 m 0.75 loss 0.0879 (1.48 m rms) 275s
+range s3 step 6750 m 0.5 loss 0.1414 (1.88 m rms) 282s
+range s3 step 7000 m 1.0 loss 0.0507 (1.13 m rms) 289s
+range s3 step 7250 m 3.0 loss 0.0373 (0.97 m rms) 299s
+range s3 step 7500 m 3.0 loss 0.0392 (0.99 m rms) 306s
+range s3 step 7750 m 2.0 loss 0.0538 (1.16 m rms) 313s
+range s3 step 8000 m 1.0 loss 0.0395 (0.99 m rms) 320s
+range s3 test {"up1.0_m0.5": {"med_last": 1.542, "p90_last": 2.96, "med_mean6": 1.61, "p90_mean6": 3.085}, "up1.0_m1": {"med_last": 0.558, "p90_last": 1.222, "med_mean6": 0.508, "p90_mean6": 1.004}, "up1.0_m2": {"med_last": 0.534, "p90_last": 1.17, "med_mean6": 0.476, "p90_mean6": 1.006}, "up1.0_m3": {"med_last": 0.593, "p90_last": 1.222, "med_mean6": 0.517, "p90_mean6": 1.081}, "up2.0_m0.5": {"med_last": 1.344, "p90_last": 2.92, "med_mean6": 1.541, "p90_mean6": 3.059}, "up2.0_m1": {"med_last": 0.783, "p90_last": 1.651, "med_mean6": 0.741, "p90_mean6": 1.559}, "up2.0_m2": {"med_last": 0.747, "p90_last": 1.585, "med_mean6": 0.716, "p90_mean6": 1.501}, "up2.0_m3": {"med_last": 0.717, "p90_last": 1.77, "med_mean6": 0.67, "p90_mean6": 1.576}, "up3.0_m0.5": {"med_last": 1.295, "p90_last": 2.374, "med_mean6": 1.475, "p90_mean6": 2.567}, "up3.0_m1": {"med_last": 0.9, "p90_last": 2.35, "med_mean6": 0.806, "p90_mean6": 2.169}, "up3.0_m2": {"med_last": 0.914, "p90_last": 2.306, "med_mean6": 0.843, "p90_mean6": 2.183}, "up3.0_m3": {"med_last": 1.026, "p90_last": 2.651, "med_mean6": 0.936, "p90_mean6": 2.549}, "up0.5_m0.5": {"med_last": 1.723, "p90_last": 3.443, "med_mean6": 1.748, "p90_mean6": 3.495}, "up0.5_m1": {"med_last": 1.525, "p90_last": 4.347, "med_mean6": 1.284, "p90_mean6": 3.912}, "up0.5_m2": {"med_last": 1.549, "p90_last": 4.025, "med_mean6": 1.315, "p90_mean6": 3.565}, "up0.5_m3": {"med_last": 1.582, "p90_last": 4.401, "med_mean6": 1.277, "p90_mean6": 4.096}}
+range_avg_v3_s3: ready False (6.1 min)
