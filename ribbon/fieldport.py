@@ -11,6 +11,7 @@ FIELD SLICES (not trained): K points at even angles, r 0.6, z 0.5, state h_k = m
 CODE=rot: m = (sin phi, cos phi) (the arrow turns); CODE=dip: m = (sin phi, 0) (the arrow swings along x).
   CODE=rot|dip JOB=body|invert SEED=1..3 python fieldport.py      -> runs/field_<code>_<job>_s<seed>.pt, results/field_<...>.json
   CODE=rot|dip python fieldport.py boards                         -> results/field_boards_<code>.json (pair table + random boards)
+  PORT=ring ...: the port is a ring attractor (cos coupling RJ round the ring, input gain RG through the passive kernel); names end _ring
   PORT=passive ...: the port's points just hear the slice behind them through one fixed kernel (no read-and-write); names end _passive"""
 import os, sys, json, time, math
 import numpy as np, torch
@@ -20,6 +21,7 @@ W2 = Bd.W2; K = Bd.K
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 CODE, JOB, SEED = os.environ.get('CODE', 'rot'), os.environ.get('JOB', 'body'), int(os.environ.get('SEED', '1'))
 PORT = os.environ.get('PORT', 'field')                      # field: read the arrow, write a clean pattern; passive: fixed points that just hear (LOG 2026-12-08 10:28)
+RJ, RG = float(os.environ.get('RJ', '1.2')), float(os.environ.get('RG', '4.0'))   # ring port: ring coupling and input gain (pilot, LOG ring design)
 SUF = '' if PORT == 'field' else f'_{PORT}'
 NSEG, STEPS, BATCH, MAXPORTS = int(os.environ.get('NSEG', '12')), int(os.environ.get('STEPS', '4000')), 32, 3
 WARM, TAIL, TOL = 6, 36, 0.25
@@ -50,8 +52,9 @@ def run_t(Ps, kinds, clock, T, noise=0.0):
     base = (st('gin')[o, pt][:, 1] + st('bias')[o, pt]); Aself = st('A')[o]
     cs = torch.stack([torch.cos(th), torch.sin(th)], 1) * (2.0 / K)                   # [N, 2] field read-out by place
     fw = torch.stack([torch.cos(th), torch.sin(th)], 1)                                # [N, 2] field write-out by place
+    RC = torch.cos(FTH[:, None] - FTH[None]) * (2.0 / K)                               # ring port coupling
     ports = [i for i, k in enumerate(kinds) if k == 'port']; B = clock[0].shape[0]
-    if PORT == 'passive' and ports:      # fixed kernel: each port point hears the points behind it, exp(-(d/0.5)^2), rows sum to 1
+    if PORT in ('passive', 'ring') and ports:      # fixed kernel: each port point hears the points behind it, exp(-(d/0.5)^2), rows sum to 1
         pi = torch.cat([torch.arange(p * K, (p + 1) * K) for p in ports]); dzp = s[None] - s[pi][:, None]
         dd = torch.sqrt((r[None] * torch.cos(th[None]) - r[pi][:, None] * torch.cos(th[pi][:, None])) ** 2 + (r[None] * torch.sin(th[None]) - r[pi][:, None] * torch.sin(th[pi][:, None])) ** 2 + dzp ** 2)
         Kp = torch.exp(-(dd / 0.5) ** 2) * ((dzp < 0) & (dd < W2.REACH)).float(); Kp = Kp / Kp.sum(1, keepdim=True).clamp(min=1e-6)
@@ -65,6 +68,9 @@ def run_t(Ps, kinds, clock, T, noise=0.0):
             for p in ports: m[:, p] = prev[:, p - 1]                                 # port: field of the slice before, one tick earlier
         fset = (m.repeat_interleave(K, 1) * fw[None]).sum(-1)                          # [B, N]
         if PORT == 'passive' and ports: fset = fset.clone(); fset[:, pi] = 0.5 * h[:, pi] + 0.5 * h @ Kp.T
+        if PORT == 'ring' and ports:     # RING ATTRACTOR: cos coupling round the ring (fixed), driven by what the port points hear behind them
+            hp = h[:, pi].reshape(B, len(ports), K); ring = torch.einsum('kl,bpl->bpk', RC, hp).reshape(B, -1)
+            fset = fset.clone(); fset[:, pi] = 0.5 * h[:, pi] + 0.5 * torch.tanh(RJ * ring + RG * (h @ Kp.T))
         h = torch.where(fpt[None], fset, hn)
         prev = (h[:, :, None] * cs[None]).reshape(B, S, K, 2).sum(2); out.append(prev)
     return torch.stack(out, 1)
