@@ -21,3 +21,5 @@
 **Odd:** three of the six entries (bug, tentacle, Turing machine) point to code that is not on main yet; their tags say so. If any of those PRs is closed instead of merged, its entry should come off the page.
 
 **Next:** update the tags when PRs 19, 20 and the bug branch merge.
+
+**Update:** PRs 19 (tentacle) and 20 (Turing machine) were merged at 08:56 and 08:57 (Amsterdam time). Their tags now say "on main"; only the bug is still on a branch.
