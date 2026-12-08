@@ -37,7 +37,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); the rest is "for later" |
-| [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); step 3 (chiasm) next |
+| [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); under the averaging rule (12-08 17:27, train 1x-3x): stack 0.89-0.95 at 2x vs hand-input ring 0.93-0.97, 5-7 points behind at 1x, both chance at ½x; step 3 (chiasm) next |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
@@ -82,6 +82,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Steer** part on the arrow (3 seeds); the **seeing bug** (eye ring -> bearing -> steer replacing the two hand eyes): see LOG 12-08 seeing-bug entry.
 - Moire in time also failed (1 of 6 seeds vs 2 of 6 for a fixed lag). Lens and cone: shape components (screens; `PARTS.md`).
 - **Plan revision 2 (12-08 14:30):** the eye as a stack of column layers like the insect optic lobe, a relay ribbon that keeps the map, a chiasm crossing as an operation. Next: lamina school, then medulla on the frozen lamina.
+- **Stack under the averaging rule (12-08 17:27):** lamina 3/3, medulla with relay 4/4, trained at 1x-3x density. Motion 0.89-0.95 at 2x (hand-input ring 0.93-0.97), 0.75-0.88 at 1x (ring 0.88-0.93); chance at ½x for both (known limit). Next: chiasm (step 3) or the relay ribbon.
 
 ### 3. Super bug and navigation (`walk/`): **paused since 12-06**
 - Done:

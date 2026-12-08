@@ -62,8 +62,30 @@ def train_medulla():
     return f'gmed_{ARM}_s{SEED}{os.environ.get("SUF", "")}', hist, ev, time.time() - t0
 
 
+def train_ref():
+    """reference under the same rule: ONE ring (stack of 1 layer) fed brightness and the hand-made change 4 db (motion v2's input)"""
+    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 47); net = E.Part(SEED, 2); opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
+    inp = lambda x: torch.stack([x, 4 * torch.cat([torch.zeros_like(x[:, :1]), x[:, 1:] - x[:, :-1]], 1)], -1)
+    for step in range(1, STEPS + 1):
+        m = 1.0 if step <= CURR else float(rng.choice(SK.MS_TRAIN)); x, y, fresh = MO.scenes(BATCH, 100, N, rng)
+        o = SK.Stack([net.params()], N, m, rng).run(inp(x), E.W2.NOISE)[:, :, 0]; mk = (1 - fresh)[..., None]
+        loss = (((o - y[..., None]) ** 2) * mk).sum() / (mk.sum() * N); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        if step % 250 == 0 or step == 1: hist.append(dict(step=step, m=m, loss=round(loss.item(), 5))); print(f'gref s{SEED} step {step} m {m} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
+    suf = os.environ.get('SUF', ''); E.save(net, f'gref_s{SEED}{suf}'); p = net.params(True); ev = {}
+    with torch.no_grad():
+        for m in SK.MS_TEST:
+            for n in (6, 12, 32):
+                for kind in ('mixed', 'bar'):
+                    rng2 = np.random.default_rng(100 * n + len(kind) + int(10 * m)); x, y, fresh = MO.scenes(64, 160, n, rng2, kind, hold=(160, 161))
+                    o = SK.Stack([p], n, m, rng2, jitter=True).run(inp(x))[:, :, 0].mean(-1); k = fresh == 0; o, yy = o[k], y[k]
+                    big = yy.abs() > 0.2; sl = (yy.abs() > 0.02) & (yy.abs() < 0.2)
+                    ev[f'm{m:g}_N{n}_{kind}'] = dict(sign=float(((o > 0) == (yy > 0))[big].float().mean()), sign_slow=float(((o > 0) == (yy > 0))[sl].float().mean()),
+                                                     corr=float(np.corrcoef(o.numpy(), yy.numpy())[0, 1]), rmse=float(torch.sqrt(((o - yy) ** 2).mean())))
+    return f'gref_s{SEED}{suf}', hist, ev, time.time() - t0
+
+
 def main():
-    name, hist, ev, sec = train_lamina() if STAGE == 'lamina' else train_medulla()
+    name, hist, ev, sec = train_lamina() if STAGE == 'lamina' else train_ref() if STAGE == 'ref' else train_medulla()
     for k, v in ev.items(): print(name, k, {a: round(b, 3) for a, b in v.items()}, flush=True)
     json.dump(dict(name=name, stage=STAGE, arm=ARM, seed=SEED, lseed=LSEED, steps=STEPS, curr=CURR, ms_train=SK.MS_TRAIN, sigma=SK.SIGMA, hist=hist, test=ev, minutes=sec / 60),
               open(f'{HERE}/results/{name}.json', 'w'), indent=1)
