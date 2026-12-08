@@ -57,6 +57,7 @@ The sphere showed that these can differ a lot.
 ## Boards built
 
 - **The bug** (`bug/bug.py`, LOG 2026-12-08 07:30): clock ring → wave chain (two pieces through gait.py's port) and eyes → seek → cord; per segment, wave and cord slices → leg part and its reflection. Eats 12.9–15.0 food per minute at 4 segments (hand-rule twin 13.8, walkers 0.7), 8.2–9.5 at 8 segments untrained (hand rules 7.7); 3 seed-matched bugs, 30 worlds.
+- **The bug from the part library** (`library/`, LOG 2026-12-08 10:34, 12:09, 12:41): every part trained once against the field port and kept on a shelf (`python library/lib.py`); a creature is a spec of parts and seeds (`library/compose.py`). Ready on the shelf: wave invert s2, s3; cord relay s1–s3; seek v3 s1–s3; leg s3 (1 of 6). With every part from the library except the legs: 15.6 food per minute at 4 segments (8 random seed mixes × 10 worlds); with library legs too: 7.1. The leg school is the weak one. Every port join costs one tick, and a part's bar must count it.
 
 ## First boards to try
 

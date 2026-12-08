@@ -99,6 +99,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li class="mix">Tentacle bend cell fine-tuned on the outcome: worse in 2 of 3 seeds at first; a careful retry holds 78–90% on 16 segments.</li>
 <li class="fail">Joining Game of Life parts: uneven insulation did not help; that line is closed.</li>
 <li class="win">Site: the <a href="../bestiary/">bestiary</a> of working compositions.</li>
+<li class="mix">A <b>part library</b>: parts trained once, only against the field port, then combined in any mix of seeds. A bug with every part from the library except the legs eats 15.6 a minute at 4 segments (old bug 12.9–15.0; 8 mixes × 10 worlds). With library legs too, 7.1: only 1 of 6 leg seeds learns to walk and turn. <a href="../bestiary/#library-bug">Bestiary entry</a></li>
+<li class="fail">Each join of the field port costs one tick. Scored on time, the seek part looked broken (error 0.15). Scored against the teacher one tick late, it is fine (0.08, 3 of 3 seeds).</li>
 </ul>
 <p class="src"><a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">Full notebook for the day</a></p>
 </article>

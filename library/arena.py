@@ -50,9 +50,10 @@ def day_logs(brain, ns, world_seed, feelers=True):
 def pools(stage, rng):
     old = int(rng.choice([2, 3]))
     p = dict(clock=lib.shelf('chain', 'invert'), wave=lib.shelf('chain', 'invert'), seek=f'old:seek_s{old}_dark', cord=f'old:cord_relay_s{old}', legs=f'old:leg_s{old}')
-    if stage in 'BCDE': p['cord'] = lib.shelf('chain', 'relay')
-    if stage in 'CDE': p['seek'] = lib.shelf('cell', 'seek')
-    if stage in 'DE': p['legs'] = lib.shelf('cell', 'leg')
+    if stage in ('B', 'C', 'D', 'E'): p['cord'] = lib.shelf('chain', 'relay')
+    if stage in ('C', 'D', 'E'): p['seek'] = lib.shelf('cell', 'seek')
+    if stage in ('D', 'E', 'Dos'): p['legs'] = lib.shelf('cell', 'leg')
+    if stage == 'Dos': p['cord'] = lib.shelf('chain', 'relay')                 # D with the old seek (diagnosis)
     if stage == 'E': p['antenna'] = lib.shelf('cell', 'antenna')
     return p
 
