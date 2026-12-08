@@ -1,0 +1,123 @@
+{
+ "name": "gait_body_ported_s3_l1n24",
+ "job": "body",
+ "ported": 1,
+ "seed": 3,
+ "lag": 1,
+ "steps": 4000,
+ "hist": [
+  {
+   "step": 1,
+   "loss": 1.04341
+  },
+  {
+   "step": 250,
+   "loss": 0.02959
+  },
+  {
+   "step": 500,
+   "loss": 0.01568
+  },
+  {
+   "step": 750,
+   "loss": 0.01322
+  },
+  {
+   "step": 1000,
+   "loss": 0.01156
+  },
+  {
+   "step": 1250,
+   "loss": 0.00953
+  },
+  {
+   "step": 1500,
+   "loss": 0.01247
+  },
+  {
+   "step": 1750,
+   "loss": 0.01074
+  },
+  {
+   "step": 2000,
+   "loss": 0.01004
+  },
+  {
+   "step": 2250,
+   "loss": 0.00734
+  },
+  {
+   "step": 2500,
+   "loss": 0.00612
+  },
+  {
+   "step": 2750,
+   "loss": 0.00668
+  },
+  {
+   "step": 3000,
+   "loss": 0.0087
+  },
+  {
+   "step": 3250,
+   "loss": 0.00567
+  },
+  {
+   "step": 3500,
+   "loss": 0.00441
+  },
+  {
+   "step": 3750,
+   "loss": 0.00634
+  },
+  {
+   "step": 4000,
+   "loss": 0.00412
+  }
+ ],
+ "test": {
+  "alone_6": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.04155190289020538,
+   "rmse_median": 0.03843911364674568,
+   "n": 6
+  },
+  "ports_every6_6": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.043001823127269745,
+   "rmse_median": 0.040731050074100494,
+   "n": 6
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.06787022948265076,
+   "rmse_median": 0.040978871285915375,
+   "n": 24
+  },
+  "ports_every6_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.06943105161190033,
+   "rmse_median": 0.053327832370996475,
+   "n": 24
+  },
+  "alone_96": {
+   "followed": 0.7395833134651184,
+   "tail": false,
+   "rmse_tail": 0.43697401881217957,
+   "rmse_median": 0.1488790661096573,
+   "n": 96
+  },
+  "ports_every6_96": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.19471368193626404,
+   "rmse_median": 0.09004216641187668,
+   "n": 96
+  }
+ },
+ "minutes": 14.009547646840414
+}
