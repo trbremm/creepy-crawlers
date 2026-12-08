@@ -18,6 +18,7 @@ The sphere showed that these can differ a lot.
 | **Labelled port** (`ribbon/board.py`, LABEL=1) | two frozen slices of the reference wrap adder fed a = 1, b = 0; a one-bit chain signal, two active states | fixed by an extra loss: the port read-out must say "NOT chain bit" with the reference's answer weights | works: all 5 parts that learned with it share the convention; random boards ≥ .9 exact in 40/40 (16 bits), 40/40 (32), 39/40 (64). Costs: 2 of 6 parts failed to learn with the extra loss (seed 1 only). (12-07 15:08) |
 | **Unlabelled port** (same, LABEL=0) | two states | not fixed: parts split 4 / 5 into two opposite conventions | joins only within a convention (40/40 inside a family, 0 across). Superseded by the labelled port. (12-07 14:52) |
 | **Phase code** (`ribbon/tree/twisttree.py`, PHASE=1) | every node's K activities are +P (on) or −P (off), P shared | the sign | adopted (match .91–.99), keeps "off" from fading; on plain OR trees, every node right .94 at 128 inputs in 3/3. Not yet shown at a join between two parts. (12-07 19:53) |
+| **Limb port** (`bug/leg.py`, LOG 12-08 07:30) | per tick, body → limb: wave y and steer s at its segment, own swing angle / AMAX, own lift 2h − 1; limb → body: swing and lift speed, all in [−1, 1] | right limbs are the reflected part | used by the bug (3 seeds, 3–8 segments) |
 | **Sphere input** (reviewer) | smooth spots about 1 wide | where the spot is | required: a one-point kick fails, because the point grid slows short waves. (REVIEW 12-07 19:35) |
 
 ## Operations (applied to a part, no retraining)
@@ -41,7 +42,15 @@ The sphere showed that these can differ a lot.
 | **OR + twist tree** (`twisttree.py`) | bits at leaves; the circuit is the shape (twisted edges = NOT) | every node's value | not exact: best every-node-right at 8 inputs .97 (1 seed); others .80–.90 | **not ready.** The root misses its "off" answer; tried, none exact: 3× training, balanced trees, phase code, 12 points per node (12-07 20:27). Hand-built at the level of links (`handtree.py`): exact at 8 inputs with symmetric links; growth needs one-way links (12-07 20:32). So training, not the shape, is the limit at 8 inputs. |
 | **Sphere, opposite point** (reviewer, `spherevol.py` TASK=anti) | one smooth spot | only the opposite spot on, held | shape: 40/40 at radius 2–8 (gets better with size). Trained: .98 / 1.00 / 1.00 at radius 2 | trained part ready at radius 2 only; fails at radius 3+ |
 | **Sphere, halfway circle** (reviewer, TASK=meet) | two smooth spots | the circle equally far from both | trained: finds the whole circle (recall .95–.99) but twice too thick; with 2× tolerance 1.00 / .08 / .98 | not ready (precision, 1 seed sloppy) |
+| **Clock = wave part in a ring** (`bug/bug.py` Clock) | a one-time kick (half sine, n ticks) | a steady sine, period 2n for a ring of n `invert` slices | exact (period 2n, amplitude ≈ 1, 3,000 ticks) at n = 9, 11, 13 for gait round-1 seeds 2, 3 | ready from round-1 parts; round-2 parts fail as clocks (LOG 12-08 07:30) |
+| **Cord, relay** (`bug/cord.py`) | steer line at the head slice | each slice: previous slice's value, 1 tick later (steady values too) | followed at 24 slices 3/3; 96: .47 / .38 / .88 | ready to 24 segments |
+| **Leg** (`bug/leg.py`) | wave y, steer s, own swing angle, own lift | swing and lift speed | walks ≥ its teacher 3/3 (4 segments) and on 3–8 segments untrained; right side = reflection | ready (judged by walking, not exactness) |
+| **Seek** (`bug/seek.py`, v2 `_dark`) | 2 food eyes | steer line | RMSE .05–.07 to its teacher, 3/3; dark output .22–.28 (teacher .30) | ready; v1 (no dark training) under-turns in the dark |
 | **Tentacle cells** (`walk/`, toy in `docs/tentacle/`) | segment senses + neighbour messages | touch guess; bend and reach muscles | see `LOG_tentacle.md` | joined by hand-written glue today; candidates for a port (touch → bend) |
+
+## Boards built
+
+- **The bug** (`bug/bug.py`, LOG 2026-12-08 07:30): clock ring → wave chain (two pieces through gait.py's port) and eyes → seek → cord; per segment, wave and cord slices → leg part and its reflection. Eats 12.9–15.0 food per minute at 4 segments (hand-rule twin 13.8, walkers 0.7), 8.2–9.5 at 8 segments untrained (hand rules 7.7); 3 seed-matched bugs, 30 worlds.
 
 ## First boards to try
 
