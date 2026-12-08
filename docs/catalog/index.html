@@ -247,6 +247,11 @@ const SHELVES = [
    what: 'Adds two arrows: inputs in the two end slices, the middle slice\'s arrow is a + b one tick later. A half-turn seam on the second join makes it a − b.',
    nums: 'Within 0.03–0.05 at 1× and 0.04–0.07 at 2×–3× density (2 of 3 seeds under the 0.06 bar; seed 3 at 0.066 at 3×), 0.09–0.19 at ½×. In the fly: 18.7–21.2 fruit per 20 s against 23.7 for the hand controller.', code: 'fly/sumcell.py'},
  ]],
+ ['Grasshopper', 'The grasshopper\'s one new part. It sits at the end of a peering chain made of shelf parts (bearing eye, relay as a delay line, arrow adder) and turns the parallax of a swaying head into a jump distance.', [
+  {key: 'range_avg_v3_s', seeds: [1, 2, 3, 4], draw: 'cell3', name: 'Range from parallax', kind: 'cell · averaged links',
+   what: 'Hears the rectified parallax (now minus half a sway ago) and holds a distance of 2–10 m as its middle slice\'s arrow. Seed k stands on eye seed k (seed 4 on eye 2).',
+   nums: 'Seed 1: median error 0.32–0.45 m at 1×–2× (90% within 0.8–1.2 m); seed 3 at 1× only; seed 2 stuck, seed 4 weak; none holds at 3× upstream or ½×. In the pond at 1×: 9.6–10.5 leaves per 90 s against 10.0 with the true distance (3 seeds × 10 worlds).', code: 'hopper/range_school.py'},
+ ]],
  ['Tentacle', 'Parts that meet at the tentacle\'s field ring: 16 points per segment whose arrow says where along the arm and on which side it was touched. They are small ordinary networks around that ring, not volume slices.', [
   {key: 'tentacle_touch_s', seeds: [1, 2, 3], draw: 'touch', name: 'Touch, 8 segments', kind: 'sender',
    what: 'Feels the skin and writes the touch onto the ring: a spot along the arm, signed by the side.',
