@@ -1,0 +1,22 @@
+field_dip_body_s3 step 1 loss 0.5460 0s
+field_dip_body_s3 step 250 loss 0.0184 16s
+field_dip_body_s3 step 500 loss 0.0091 32s
+field_dip_body_s3 step 750 loss 0.0047 47s
+field_dip_body_s3 step 1000 loss 0.0047 61s
+field_dip_body_s3 step 1250 loss 0.0043 76s
+field_dip_body_s3 step 1500 loss 0.0038 91s
+field_dip_body_s3 step 1750 loss 0.0037 105s
+field_dip_body_s3 step 2000 loss 0.0039 119s
+field_dip_body_s3 step 2250 loss 0.0033 134s
+field_dip_body_s3 step 2500 loss 0.0031 151s
+field_dip_body_s3 step 2750 loss 0.0030 164s
+field_dip_body_s3 step 3000 loss 0.0029 178s
+field_dip_body_s3 step 3250 loss 0.0027 192s
+field_dip_body_s3 step 3500 loss 0.0029 206s
+field_dip_body_s3 step 3750 loss 0.0025 220s
+field_dip_body_s3 step 4000 loss 0.0029 234s
+field_dip_body_s3 alone_12 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.05675121396780014, 'amp_tail': 1.0060832500457764, 'phase_tail': -0.1978917419910431, 'n': 12}
+field_dip_body_s3 alone_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.17849873006343842, 'amp_tail': 0.9465237855911255, 'phase_tail': -9.247803688049316, 'n': 24}
+field_dip_body_s3 ports_every6_24 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.06770984828472137, 'amp_tail': 1.0609439611434937, 'phase_tail': 1.8382700681686401, 'n': 24}
+field_dip_body_s3 alone_96 {'followed': 0.3020833432674408, 'tail': False, 'followed_pf': 0.9479166865348816, 'tail_pf': False, 'rmse_tail': 1.072036862373352, 'amp_tail': 0.8973754644393921, 'phase_tail': -102.30413055419922, 'n': 96}
+field_dip_body_s3 ports_every6_96 {'followed': 1.0, 'tail': True, 'followed_pf': 1.0, 'tail_pf': True, 'rmse_tail': 0.23266005516052246, 'amp_tail': 1.0053836107254028, 'phase_tail': 1.871606707572937, 'n': 96}
