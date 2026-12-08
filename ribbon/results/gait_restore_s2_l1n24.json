@@ -1,0 +1,165 @@
+{
+ "name": "gait_restore_s2_l1n24",
+ "seed": 2,
+ "lag": 1,
+ "steps": 4000,
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.77103
+  },
+  {
+   "step": 250,
+   "loss": 0.02775
+  },
+  {
+   "step": 500,
+   "loss": 0.01789
+  },
+  {
+   "step": 750,
+   "loss": 0.01387
+  },
+  {
+   "step": 1000,
+   "loss": 0.01513
+  },
+  {
+   "step": 1250,
+   "loss": 0.01041
+  },
+  {
+   "step": 1500,
+   "loss": 0.01381
+  },
+  {
+   "step": 1750,
+   "loss": 0.0138
+  },
+  {
+   "step": 2000,
+   "loss": 0.0128
+  },
+  {
+   "step": 2250,
+   "loss": 0.01441
+  },
+  {
+   "step": 2500,
+   "loss": 0.01161
+  },
+  {
+   "step": 2750,
+   "loss": 0.01157
+  },
+  {
+   "step": 3000,
+   "loss": 0.01047
+  },
+  {
+   "step": 3250,
+   "loss": 0.01087
+  },
+  {
+   "step": 3500,
+   "loss": 0.01088
+  },
+  {
+   "step": 3750,
+   "loss": 0.01067
+  },
+  {
+   "step": 4000,
+   "loss": 0.00927
+  }
+ ],
+ "test": {
+  "0.3": {
+   "amp_in": 0.435,
+   "amp_port": 0.884,
+   "amp_end": 0.914,
+   "phase_end": -1.3,
+   "rmse_pf_end": 0.086
+  },
+  "0.5": {
+   "amp_in": 0.677,
+   "amp_port": 0.958,
+   "amp_end": 0.958,
+   "phase_end": -2.9,
+   "rmse_pf_end": 0.064
+  },
+  "0.75": {
+   "amp_in": 0.873,
+   "amp_port": 0.99,
+   "amp_end": 0.995,
+   "phase_end": -3.1,
+   "rmse_pf_end": 0.048
+  },
+  "1.0": {
+   "amp_in": 0.989,
+   "amp_port": 1.013,
+   "amp_end": 1.022,
+   "phase_end": -3.4,
+   "rmse_pf_end": 0.052
+  },
+  "1.25": {
+   "amp_in": 1.064,
+   "amp_port": 1.025,
+   "amp_end": 1.035,
+   "phase_end": -3.6,
+   "rmse_pf_end": 0.057
+  },
+  "1.5": {
+   "amp_in": 1.1,
+   "amp_port": 1.029,
+   "amp_end": 1.048,
+   "phase_end": -3.3,
+   "rmse_pf_end": 0.066
+  }
+ },
+ "test_reference_port": {
+  "0.3": {
+   "amp_in": 0.486,
+   "amp_port": 0.528,
+   "amp_end": 0.753,
+   "phase_end": 5.0,
+   "rmse_pf_end": 0.228
+  },
+  "0.5": {
+   "amp_in": 0.732,
+   "amp_port": 0.764,
+   "amp_end": 0.894,
+   "phase_end": 1.2,
+   "rmse_pf_end": 0.104
+  },
+  "0.75": {
+   "amp_in": 0.903,
+   "amp_port": 0.913,
+   "amp_end": 0.977,
+   "phase_end": 0.4,
+   "rmse_pf_end": 0.047
+  },
+  "1.0": {
+   "amp_in": 1.012,
+   "amp_port": 1.008,
+   "amp_end": 1.035,
+   "phase_end": -1.3,
+   "rmse_pf_end": 0.052
+  },
+  "1.25": {
+   "amp_in": 1.087,
+   "amp_port": 1.069,
+   "amp_end": 1.068,
+   "phase_end": -2.8,
+   "rmse_pf_end": 0.069
+  },
+  "1.5": {
+   "amp_in": 1.12,
+   "amp_port": 1.096,
+   "amp_end": 1.082,
+   "phase_end": -4.0,
+   "rmse_pf_end": 0.083
+  }
+ },
+ "minutes": 1.2594226757685343
+}
