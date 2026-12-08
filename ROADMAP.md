@@ -100,6 +100,13 @@ neurons placed in space that hear each other by distance, with structure that ca
   - the damage lesson repaired in 2 of 3 runs only with separate hearing (log/2026-12-06 17:10–17:55);
   - on the looping point cloud, holding barely fades (.95 at 8× the trained wait, log/2026-12-07 10:10).
 
+### 3b. Antennae that pivot and scan (`library/antscan.py`, `library/commit.py`, site `docs/antennae/`): **done 12-09, one open school**
+- Owner 12-08 23:11: "They should be able to pivot and scan"; 23:31: "mini skill schools that compound".
+- Feelers swept by the bug's own gait clock; touch read as an arrow at the feeler's angle; a board of mini schools: hold (2/3 ready), commit (hand rule; school 0/3 in 11 designs), override (3/3).
+- Wood-pile arena, fresh worlds, 64 days per arm: board 10.8-12.6 food, stuck 2-5%; no antenna 4.0, 61%; shelf antenna 5.6-7.3. The commit does the work; the scan adds nothing yet (fixed feelers 11.9), and without the commit scanning is worse (48% stuck). LOG 2026-12-09 00:51.
+- In the critters toy (Library bug, Scan s1-s3; JS = Python to 4e-6).
+- Next: the commit as a ring memory bit (`ribbon/PLAN_basic_volumes.md` section 1); a school that reads the scan's bearing of obstacles (go round, follow the wall).
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
