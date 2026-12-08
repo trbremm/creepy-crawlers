@@ -39,3 +39,41 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
   4. **A delay line:** low priority; travel round the loop was already tested in `loopmem.py`.
 
   Order 1 → 2 → 3, under the bar "exact at the trained size in every seed".
+
+## 2026-12-08 05:45 — Arm D with nine seeds: 5 of 9 reach the bar at 8 inputs; the failures are one family that a step-1,000 screen separates; still not exact in every seed
+
+**Run.** As 05:12: `PAIR=1 PHASE=1 UNIQ=1 DIR=0.25 GEO=hyp SEED=<4..9> python ribbon/tree/twisttree.py`, 6 in parallel, about 30 minutes. Results `ribbon/tree/results/twist_hyp_a0.7_s<s>_phase1_dir0.25_uniq1_pair.json`, logs `ribbon/tree/logs/twist_hyp_<s>_phase1_dir_uniq_pair.txt`. Same test trees as every earlier arm (200 per depth).
+
+**All nine seeds of D** (every node right, depths 3 / 4 / 5 / 6 / 7; worst start at depth 3; plain OR trees at depths 3 / 7; training trees all right at steps 1,000 / 2,000):
+
+| seed | twisted | worst start, d3 | plain d3 / d7 | training at 1k / 2k |
+|---|---|---|---|---|
+| 1 | .735 .465 .185 .005 0 | .72 | .880 / .170 | .59 / .58 |
+| 2 | **.995 .97 .86 .755 .535** | .99 | 1.00 / 1.00 | .94 / 1.00 |
+| 3 | .815 .52 .245 .03 0 | .815 | .880 / .170 | .58 / .78 |
+| 4 | .79 .68 .29 .05 0 | .82 | .880 / .170 | .53 / .58 |
+| 5 | **.99** .85 .685 .465 .205 | .995 | 1.00 / .94 | .86 / .92 |
+| 6 | **.99** .87 .665 .44 .18 | .995 | 1.00 / .94 | .91 / .94 |
+| 7 | **.975** .83 .55 .37 .07 | .965 | 1.00 / .94 | .81 / .86 |
+| 8 | **.995** .91 .78 .56 .345 | 1.00 | 1.00 / .99 | .92 / .97 |
+| 9 | .935 .845 .70 .55 .23 | .985 | 1.00 / .94 | .81 / .89 |
+
+**Predictions (05:12):**
+- Q1 (1–3 of seeds 4–9 reach ≥ .95 at depth 3): **FAILED, on the good side.** 4 of 6 pass (5, 6, 7, 8); 9 at .935 just misses; 4 fails. Over all nine seeds of D: 5 of 9 pass.
+- Q2 (training score ≥ .9 at step 2,000 sorts the seeds): **1 error in 9.** Seed 7 passes from .86. Every other seed is sorted right, seed 9 (.89, fails) included.
+- Q3 (every failing seed shows the "off above height 1" pattern on plain trees): **held for 3 of 4.** Seeds 1, 3, 4 have exactly the same plain scores (.880 .770 .625 .330 .170). Seed 9 does not (plain 1.00 at depth 3); it misses at depth 3 for another reason.
+
+**Reading.**
+1. **Two families.**
+   - **3 of 9 seeds (1, 3, 4) never learn to pass "off" above the lowest level.** They are clearly separated early: training score ≤ .59 at step 1,000. Every other seed is ≥ .81.
+   - **The other 6 reach .935–.995 at 8 inputs.** Five of them are at the bar. Four of these share one smaller fixed pattern on plain trees (exactly 1.00 .995 .99 .95 .94), so another rare case is still missed at height.
+2. **So a recipe for the part:** train, look at step 1,000, and restart any seed below .8. Among the six seeds that survive that screen, 5 reach the bar at 8 inputs. On these nine seeds the recipe is about 5 in 6. That is not "every seed", but it is the first twist-tree recipe that gives exact parts more often than not.
+3. **Growing remains a bonus, not met:** at 128 inputs the passing seeds give .07–.535.
+4. Worst start is within .03 of the plain start in 9 of 9 seeds at depth 3 (seed 9 is better from the worst start: .985 against .935). No volume remembers its start.
+
+**Next (owner to choose):**
+- the PARTS.md line for the twist tree: "near ready with a step-1,000 screen";
+- attack the "off" family directly (makes the screen unnecessary);
+- or move on to the basic volumes plan (`ribbon/PLAN_basic_volumes.md`).
+
+9 runs.
