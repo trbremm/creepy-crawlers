@@ -13,6 +13,8 @@ Site version, with an animated diagram: `docs/schools/`. Datasheets of finished 
 - **Computers:** Roland and FP-WORKSTN-007 are both free for runs (owner, 22:32).
 - **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
   machine) or a new one, checked against Python. Keep the site and journal up to date as you go.
+- **Toys are drawn in the owner's style** (owner, 2026-12-09): pale wood, burnt sepia lines, outlined tubes with knotted joints,
+  stippling. Use the shared kit `docs/style/pyro.js` (`Pyro.kit(ctx)`; see `docs/style/STYLE.md`), never a new palette.
 
 ## The idea in one paragraph
 
@@ -191,5 +193,5 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Predictions logged before running; ≥ 3 seeds; early screen written down
 - [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
-- [ ] Journal line and page update on the site; the part in a toy
+- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
