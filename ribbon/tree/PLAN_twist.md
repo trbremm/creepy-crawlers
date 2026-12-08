@@ -1,5 +1,9 @@
 # Plan for the next session: the twist tree (OR + NOT by shape) and what follows
 
+**Status 2026-12-08:**
+- Section 3 (mirror-paired motif) is **done**: 5 of 9 seeds are exact at 8 inputs, and a check at step 1,000 removes the failing family (LOG 12-08 05:45; log/2026-12-07 21:57).
+- Section 4's open threads are carried in `ROADMAP.md` (line 1).
+
 Written 2026-12-07 21:20 by the VS Code session that ran this thread (owner: "write a plan, I will retire you for a new session").
 Read it with `LOG.md` (today's entries 17:29–21:16 hold every number), `PARTS.md` (the parts list) and `CLAUDE.md` (working agreement).
 

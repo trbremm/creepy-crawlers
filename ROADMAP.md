@@ -1,0 +1,114 @@
+# Roadmap: goals, decisions, lines of work and plans
+
+The one page that says where the project stands and what could come next. Kept by Claude in VS Code; last checked 2026-12-08.
+Details live elsewhere: numbers in the logs (`LOG.md`, `log/<day>.md`), the reviewer's notes in `REVIEW.md` and `review/`, finished parts in
+`PARTS.md`, and each plan in its own file (table below). Update this page when a line of work starts, stops or changes direction.
+The owner picks what runs next; the order below is a proposal.
+
+## The goal
+
+**Design a brain on purpose, like a circuit board** (owner, 2026-12-07): parts with a known job, joined at standard interfaces. "By any
+means; it's the intentionality." Boards are one route. Knowing why a part works and choosing how parts join is the point.
+
+The project began as "regular, multiscale patterns (like moiré) as tools for machine learning", and grew into **volumetric networks**:
+neurons placed in space that hear each other by distance, with structure that can be seen, cut and joined.
+
+## Decisions in force
+
+| Date | Decision | Where |
+|---|---|---|
+| 12-07 19:23 | **The bar for a part:** exact at its trained size in every seed. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
+| 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
+| 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
+| 12-08 | **Game of Life is no longer a target.** A flat-grid rule gains nothing from shape. Its lessons are carried to shape-matched parts. | LOG 12-08 05:34 |
+| 12-07 / 12-08 | **A part that joins others must follow its current input** (one resting state per input). It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
+| 12-06 | **Every hand rule gets a school eventually.** Hand-built parts are probes and the bar a school must reach. | log/2026-12-06 |
+| 12-06 | **Render every new volume** for the owner (`docs/volume/` viewer). | log/2026-12-06 |
+| 12-05 | **Main creature goal: the "super bug"**, assembled from catalog units, walking (a fruit fly as blueprint); a grasshopper later. | log/2026-12-05 |
+| 12-01 | **Toys count.** Things one can watch and play with (crawlers, tentacle) matter more than realism. | log/2026-12-01 |
+| standing | **Predictions written before running; 3 seeds per arm; failures reported as plainly as successes.** | `CLAUDE.md` |
+
+## Plans on file
+
+| Plan | What | Status |
+|---|---|---|
+| [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
+| [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
+| [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); the rest is "for later" |
+| [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
+
+## Lines of work
+
+### 1. Parts and boards (`ribbon/`, `ribbon/tree/`): **active, main line**
+- **Ready parts** (datasheets in `PARTS.md`):
+  - adder and subtractor chains through the labelled port, exact in random boards up to 64 bits;
+  - seamed loops (the seam is an operation: it turns the carry over wherever it is placed);
+  - curved OR tree;
+  - sphere opposite point at radius 2.
+- **Near ready:**
+  - **twist tree** (OR + NOT by shape): 5 of 9 seeds exact at 8 inputs; a check at step 1,000 removes the failing family (LOG 12-08 05:45);
+  - AND/OR tree with gate labels.
+- **Next, in proposed order:**
+  1. the ring memory bit / clock (`PLAN_basic_volumes.md` §1–2);
+  2. tree router (§3);
+  3. flat torus (§4).
+- **A small Turing machine from our parts** (owner, 12-07) has been picked up another way, outside this folder's plans (owner, 12-08). The local plan file was removed.
+- **Open in this line:**
+  - make the twist tree exact without the screen (the failing seeds lose "off" above the lowest level);
+  - first board of two different shapes, e.g. sphere "halfway circle" → converter → tree leaf (`PARTS.md`, First boards);
+  - a join between two twist trees, with the late-input test;
+  - geometric hand build of the twist tree, then train from it;
+  - live learning without backprop on the hand tree (a local rule: settle, nudge, settle, compare ends);
+  - the drum-mode direction for other shapes (sphere, tentacle skin).
+
+### 2. Composition of volumes (branch `claude/project-thread-pr6u79`, `ca/compose.py`): **active in another session; not merged**
+- **What it found** (3 seeds per arm):
+  - a plain join of two trained parts fails;
+  - the two causes are **latching** (cured by `track` training on late or changing input) and **cross-talk** through the seam (cured by letting the upper part hear only the lower part's ports);
+  - with both cured, joins come close to hand-off;
+  - geometric insulation (`gap`) stopped the parts from learning; `gap2` (uneven insulation) is planned.
+- **Direction:** it ran on Life; per the 12-08 decision, its lessons should be tested again on shape-matched parts (adder chains, trees).
+- It keeps its own log entries on that branch until it is merged.
+
+### 3. Super bug and navigation (`walk/`): **paused since 12-06**
+- Done:
+  - super bug steps 1–2 (transmitters replace a hand switch; a live learning rule works in the body);
+  - maze world (`mazemem.py`) with curiosity inverse to hunger;
+  - route school (also with layers linked by position, 12-07 03:28).
+- Schools planned to replace hand rules, in order:
+  - route (done);
+  - **wiring** (round 1: the rules learn to doubt but do not beat one fixed fading speed);
+  - **food timing** (not started);
+  - then whole-bug tuning.
+- Memory on raw activity (owner: "more fundamental working memory"):
+  - the memory school held its patterns with a latch in each neuron;
+  - the damage lesson repaired in 2 of 3 runs only with separate hearing (log/2026-12-06 17:10–17:55);
+  - on the looping point cloud, holding barely fades (.95 at 8× the trained wait, log/2026-12-07 10:10).
+
+### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
+- "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
+- The rotate school is paused; it saves its progress.
+- A first board candidate: touch part → port → bend part.
+
+### 5. Cognition schools (`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`): **done 12-05; results in each folder**
+- Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.
+- The owner's framing: hearing is a vehicle for general lessons.
+
+### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
+- Site: https://trbremm.github.io/creepy-crawlers/. The critters demo, "make your own brain", the tentacle, and the volume viewer (`docs/volume/`).
+- `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
+
+### 7. Smaller and older lines
+- `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).
+- `rings/`: living rings for a camera stage (12-02, done).
+- `ca/`: Game of Life volumes, transplants, spatial arithmetic (11-30 → 12-07). Its key findings are in `CLAUDE.md`. No new Life work.
+- `arith/`: long addition with a gated 1-D volume (1 of 5 runs learned; superseded by the ribbon loops).
+- `swarm/`: learning a flock's hidden rule.
+- Flight and tissue: see Plans.
+
+## Cross-cutting questions worth keeping in view
+
+- **"Off" fades with height** in trained trees. The hand-built tree carries it exactly. What does training miss?
+- **The seed picks the solution.** Three seeds gave three different motifs, and the arm (e.g. the direction term) barely changes it. A screen at step 1,000 is a fair recipe; a designed start might be better (designed layouts did not help the seamed loop, 12-07 14:09).
+- **Shape-made parts versus trained parts.** The sphere's shape focuses at every size, but the trained rule does not keep that. Starting from the hand-built wave or the hand-built tree is untested.
+- **Error rates as datasheet numbers** for imprecise parts ("judgment parts" in `PARTS.md`).

@@ -77,3 +77,42 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
 - or move on to the basic volumes plan (`ribbon/PLAN_basic_volumes.md`).
 
 9 runs.
+
+## 2026-12-08 06:11 — Documentation checked and organized: new ROADMAP.md, CLAUDE.md map brought up to date, PARTS.md updated
+
+Owner: "check and organize our documentation and future plans".
+
+**Found:**
+- `CLAUDE.md` still described the 11-30 spatial-arithmetic experiment as current. Its folder list covered only `ca/`, `arith/` and `swarm/`; `ribbon/`, `walk/`, `cog*/`, `tissue/`, `rings/` and `docs/` were missing.
+- Plans were spread over five files with no index:
+  - `ribbon/PLAN_basic_volumes.md`;
+  - `ribbon/tree/PLAN_twist.md`;
+  - `walk/PLAN_flight.md`;
+  - `tissue/PLAN.md`;
+  - an uncommitted `ribbon/turing/PLAN.md`.
+- `PARTS.md` still gave the twist tree's best as ".97, 1 seed".
+
+**Changed:**
+- **New `ROADMAP.md`:**
+  - the goal;
+  - the decisions in force, each with its date and source;
+  - a table of every plan with its status;
+  - the seven lines of work with their status;
+  - cross-cutting questions.
+- **`CLAUDE.md`:**
+  - "What is here" and "Current experiment" are replaced by "Where to find things" (roadmap, parts, logs, review, site) and a map of every folder;
+  - key findings 6–10 added (shape matching, seams as operations, the port, following the input, the seed picks the solution);
+  - four working rules added at the end (predictions first, stamps from the clock, the shared main branch, where plans live);
+  - "Machine", "Setup" and the working agreement are unchanged;
+  - every file named was checked to exist on `main`, except `compose.py`, now noted as living only on the composition branch.
+- **`PARTS.md`:**
+  - the twist-tree row updated to the nine-seed result;
+  - the phase-code row notes dual rail;
+  - a new requirement row, "follows its input";
+  - a pointer to `ROADMAP.md`.
+- **`ribbon/tree/PLAN_twist.md`:** a status line (section 3 done).
+- **`ribbon/turing/PLAN.md` deleted** (owner: "The Turing plan has been picked up in a different way, you can remove this one"). It had never been committed. The roadmap notes that it was picked up elsewhere.
+
+**Left alone:**
+- other sessions' untracked folders (`sprite/`, `walk/climb/`, `walk/nest/`, run files);
+- the composition branch.
