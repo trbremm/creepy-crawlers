@@ -17,24 +17,25 @@ MS_TRAIN = [0.5, 1.0, 2.0]; MS_TEST = [0.5, 1.0, 2.0, 3.0]
 
 
 class Stack:
-    def __init__(self, Ps, N, m=1.0, rng=None, ports=None, jitter=None):
-        """Ps: one param dict per layer; ports[k]: layer k hears layer k-1's read-out as input (k > 0)."""
+    def __init__(self, Ps, N, m=1.0, rng=None, ports=None, jitter=None, mirror=None):
+        """Ps: one param dict per layer; ports[k]: layer k hears layer k-1's read-out as input (k > 0);
+        mirror[k]: layer k is laid out as the mirror image of its part (point offsets along the ring and the directional curve G negated: the chiasm crossing)."""
         rng = rng or np.random.default_rng(0); L = len(Ps); self.N, self.L, self.m = N, L, m
-        self.ports = ports or [False] * L; jit = (m != 1) if jitter is None else jitter
+        self.ports = ports or [False] * L; mir = mirror or [False] * L; jit = (m != 1) if jitter is None else jitter
         X, Y, Sx, LAY, COL, PT = [], [], [], [], [], []
         for k, p in enumerate(Ps):
             for i in range(N):
                 idx = np.repeat(np.arange(K), int(round(m))) if m >= 1 else np.sort(rng.choice(K, max(1, int(round(m * K))), replace=False))
                 j = torch.tensor(SIGMA * rng.standard_normal((len(idx), 3)) if jit else np.zeros((len(idx), 3)), dtype=torch.float32); idx = torch.tensor(idx)
                 r = p['r'][idx] + RHO * k; th = p['th'][idx]
-                X.append(r * torch.cos(th) + j[:, 0]); Y.append(r * torch.sin(th) + j[:, 1]); Sx.append(i + p['z'][idx] + j[:, 2])
+                X.append(r * torch.cos(th) + j[:, 0]); Y.append(r * torch.sin(th) + j[:, 1]); Sx.append(i + (-1 if mir[k] else 1) * p['z'][idx] + j[:, 2])
                 LAY.append(torch.full((len(idx),), k)); COL.append(torch.full((len(idx),), i)); PT.append(idx)
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Sx); self.lay, self.col, self.pt = torch.cat(LAY), torch.cat(COL), torch.cat(PT); n = len(x); self.n = n
         dz = s[None, :] - s[:, None]; dz = dz - N * torch.round(dz / N)
         d = torch.sqrt((x[None] - x[:, None]) ** 2 + (y[None] - y[:, None]) ** 2 + dz ** 2 + 1e-9)
         win = torch.clamp(1 - (d / W2.REACH) ** 2, min=0) ** 2 * (1 - torch.eye(n)); bd = win[..., None] * torch.exp(-((d[..., None] - W2.CENTRES) / W2.BW) ** 2)
         st = lambda key: torch.stack([p[key] for p in Ps])
-        Bc, Gc = st('B')[self.lay], st('G')[self.lay]                                        # listener = row
+        Bc, Gc = st('B')[self.lay], (st('G') * torch.tensor([-1.0 if v else 1.0 for v in mir])[:, None])[self.lay]   # a mirrored layer flips the directional curve too                                        # listener = row
         self.W = ((bd * Bc[:, None]).sum(-1) + (bd * Gc[:, None]).sum(-1) * dz / d) / m
         C = max(p['gin'].shape[1] for p in Ps); gin = torch.stack([torch.nn.functional.pad(p['gin'], (0, C - p['gin'].shape[1])) for p in Ps])
         self.gin = gin[self.lay, self.pt]; self.C = C
