@@ -41,7 +41,9 @@ class Brain {
     const oL = this.hl || [], oT = this.ht || [];
     if (this.oldLegs) { this.legs = null; this.hl = Array.from({ length: 2 * ns }, (_, i) => oL[i] || this.legL.state()); }
     else { this.legs = Array.from({ length: 2 * ns }, (_, i) => this.d.legs[i % this.d.legs.length]); this.hl = this.legs.map((n, i) => oL[i] && oL[i].n === n ? oL[i] : Object.assign(this.cell(n).state(), { n })); }
-    this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null; }
+    this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null; if (this.bend) this.setBend(true); }
+  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCORD) : null; }       // turn by bending (library/bendsteer.py, arm joint)
+  setReverse(on) { this.reverse = !!on; }
   setAntenna(name) { this.antenna = name; this.ant = name ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
   reset() {}
   eyes(head, th, food) { return this.seer ? SB.ringEyes(head, th, food, this.seer.N) : V.eyes(head, th, food); }
@@ -55,13 +57,40 @@ class Brain {
     if (this.oldLegs) { const NS = V.parts.consts.LEG_NSLICE;      // compose.Brain with 'old:' legs: the first volume bug's leg ribbons, (wave, steer) not turned
       for (let i = 0; i < 2 * ns; i++) { const k = i >> 1, x = [y[k], sseg[k], a[i] / V.parts.consts.AMAX, 2 * h[i] - 1], R = i % 2 ? this.legR : this.legL; act.push(R.step(this.hl[i], [x, x])[NS - 1].slice(0, 2)); }
       return act; }
-    for (let i = 0; i < 2 * ns; i++) { const k = i >> 1, side = i % 2 ? -1 : 1, L = this.cell(this.legs[i]);
-      const ar = L.step(this.hl[i], [[y[k] * side, sseg[k] * side], [a[i] / AMAX, 2 * h[i] - 1]]), o = [ar[L.outs[0]][0], ar[L.outs[1]][0]];
-      if (this.tw) { const u = this.tw.step(this.ht[i], [[sseg[k] * side, 0]])[this.tw.outs[0]]; o[0] = turn([o[0], 0], u)[0]; this.gain.push(Math.cos(Math.atan2(u[1], u[0]))); } act.push(o); }
+    const rv = this.reverse ? -1 : 1, ls = (this.bend ? 0 : 1) * rv;   // reverse: each leg mirrored front to back; bending: the legs hear no steer (compose.Brain leg_steer 0)
+    for (let i = 0; i < 2 * ns; i++) { const k = i >> 1, side = i % 2 ? -1 : 1, L = this.cell(this.legs[i]), sk = sseg[k] * ls;
+      const ar = L.step(this.hl[i], [[y[k] * side, sk * side], [rv * a[i] / AMAX, 2 * h[i] - 1]]), o = [ar[L.outs[0]][0], ar[L.outs[1]][0]];
+      if (this.tw) { const u = this.tw.step(this.ht[i], [[sk * side, 0]])[this.tw.outs[0]]; o[0] = turn([o[0], 0], u)[0]; this.gain.push(Math.cos(Math.atan2(u[1], u[0]))); }
+      if (rv < 0) o[0] = -o[0]; act.push(o); }
     return act;
   }
 }
+// ---------- turning by bending (library/bendsteer.py, ARM=joint; LOG 2026-12-09) ----------
+// The steer bends the leading joint; every other joint's target is what its neighbour on the leading side bent one segment of travel
+// ago, carried by a piece of the bend cord part (4 slices behind a field slice) that takes one tick per SEG / msub of travel. Walking
+// backwards the tail leads. The odometer, the head gain and the joint servo are the only hand-written pieces.
+class JointCords {
+  constructor(nj, name) { const p = part(name); this.slots = [null, p, p, p, p]; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
+    this.out = new Array(nj).fill(0); this.odo = 0; this.msub = this.lag(); }
+  lag() { const st = new SB.Strip(this.slots), h = st.state(); for (let t = 1; t < 40; t++) { const ar = st.step(h, [[0.8, 0]]); if (ar[4][0] > 0.4) return t; } return 5; }
+  step(lead, b, fwd) {                                // lead: the leading joint's target / BMAX; b: bends / BMAX; fwd: signed travel (m) -> targets / BMAX
+    this.odo += fwd; const d = P.consts.SEG / this.msub, nj = this.nj;
+    while (Math.abs(this.odo) >= d) { const sg = this.odo > 0 ? 1 : -1; this.odo -= sg * d;
+      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[4][0]; } }
+    return this.out;
+  }
+}
+class Bender {
+  constructor(nj, name) { this.nj = nj; this.tgt = new Array(nj).fill(0); this.jc = new JointCords(nj, name); this.G = 1; }
+  act(s0, q, vf) {                                    // steer (> 0 = left), bends, forward speed -> bend velocities in [-1, 1] (Bender.act, arm joint)
+    const C = P.consts, BM = C.BMAX, nj = this.nj, hh = Math.max(-1, Math.min(1, -this.G * s0)); this.tgt[0] = hh * BM;
+    const out = this.jc.step(vf >= 0 ? hh : -hh, q.map(x => x / BM), vf * C.DT);
+    if (vf >= 0) for (let k = 1; k < nj; k++) this.tgt[k] = out[k] * BM;
+    else { for (let k = 0; k < nj - 1; k++) this.tgt[k] = out[k] * BM; this.tgt[nj - 1] = -hh * BM; }
+    return this.tgt.map((x, k) => Math.max(-1, Math.min(1, (x - q[k]) / (C.VB * C.DT))));
+  }
+}
 function load(parts) { P = parts; }
-root.LIBBUG = { load, Brain, Cell, Chain, Ring, turn, get parts() { return P; } };
+root.LIBBUG = { load, Brain, Cell, Chain, Ring, turn, Bender, JointCords, get parts() { return P; } };
 if (typeof module !== 'undefined') module.exports = root.LIBBUG;
 })(typeof window !== 'undefined' ? window : globalThis);

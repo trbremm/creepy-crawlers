@@ -1,0 +1,100 @@
+{
+ "arm": "joint",
+ "legs": 0.0,
+ "ns": 12,
+ "G": 1.0,
+ "msub": null,
+ "relay": "relay_dens_norm_s2",
+ "steer": 0.5,
+ "turn": [
+  {
+   "bug": "A",
+   "sign": 1,
+   "rev": false,
+   "slalom": false,
+   "radius": 2.0151953719146336,
+   "heading_change": 10.994862991257616,
+   "sideways": 0.16815354424885906,
+   "follow_err": 1.0231529120995901,
+   "dist": 11.951712602846357
+  },
+  {
+   "bug": "A",
+   "sign": -1,
+   "rev": false,
+   "slalom": false,
+   "radius": 2.0544547582692676,
+   "heading_change": -10.534940556677016,
+   "sideways": 0.16551933538997057,
+   "follow_err": 1.0496587179242025,
+   "dist": 12.963515290536087
+  },
+  {
+   "bug": "A",
+   "sign": 1,
+   "rev": false,
+   "slalom": true,
+   "radius": null,
+   "heading_change": 1.2745006584286507,
+   "sideways": 0.1930010014383714,
+   "follow_err": 0.6750782160542133,
+   "dist": 13.112673611613857
+  },
+  {
+   "bug": "A",
+   "sign": -1,
+   "rev": false,
+   "slalom": true,
+   "radius": null,
+   "heading_change": -0.12800447121665143,
+   "sideways": 0.19395523331411124,
+   "follow_err": 0.6573043754242636,
+   "dist": 19.622398164410168
+  },
+  {
+   "bug": "A",
+   "sign": 1,
+   "rev": true,
+   "slalom": false,
+   "radius": 1.6533804957811356,
+   "heading_change": 6.155141151174791,
+   "sideways": 0.16158597098527352,
+   "follow_err": 1.0799879841086026,
+   "dist": 12.180787853779531
+  },
+  {
+   "bug": "A",
+   "sign": -1,
+   "rev": true,
+   "slalom": false,
+   "radius": 1.5723108015816873,
+   "heading_change": -6.3655507858629,
+   "sideways": 0.16451891916382255,
+   "follow_err": 1.059565502964472,
+   "dist": 11.68742525804803
+  },
+  {
+   "bug": "A",
+   "sign": 1,
+   "rev": true,
+   "slalom": true,
+   "radius": null,
+   "heading_change": 3.3030140447721092,
+   "sideways": 0.19865061271373294,
+   "follow_err": 0.964457660166801,
+   "dist": 3.365939082681352
+  },
+  {
+   "bug": "A",
+   "sign": -1,
+   "rev": true,
+   "slalom": true,
+   "radius": null,
+   "heading_change": -2.7263883170169176,
+   "sideways": 0.2087114377691711,
+   "follow_err": 0.9000903131558463,
+   "dist": 2.931813751891919
+  }
+ ],
+ "arena": []
+}

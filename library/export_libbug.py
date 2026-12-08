@@ -22,6 +22,7 @@ BUGS = {'A': dict(clock='wave_invert_s2', wave=['wave_invert_s3'], seek='seek_v3
         'C': dict(clock='wave_invert_s3', wave=['wave_invert_s2'], seek='seek_v3_s3', cord=['relay_s2'], twist='angle_s2', legs=[L3, L2] * 3 + [L3, L3], src='arena_DT_ns4 mix 4: 13.7 food')}
 ANTENNAE = ['antenna_v3_s1', 'antenna_v3_s2', 'antenna_v3_s3']
 CLOCK_N, PIECE = 7, 4
+BENDCORD = 'relay_avg_s2'                       # bend piece of the bending board (library/bendsteer.py ARM=joint, LOG 2026-12-09)
 
 
 def spec(b, ns, antenna=None):
@@ -68,7 +69,8 @@ def export():
     names = sorted({n for d in BUGS.values() for n in [d['clock'], d['seek'], d['twist']] + d['wave'] + d['cord'] + d['legs']} | set(ANTENNAE))
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
-    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE,
+    names = sorted(set(names) | {BENDCORD})                                  # the bend piece (library/bendsteer.py, turning by bending)
+    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')
     path = os.path.join(HERE, '..', 'walk', 'web', 'libbug_parts.json'); json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes')
 
