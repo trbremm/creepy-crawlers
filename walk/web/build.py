@@ -11,4 +11,6 @@ if '/*VBUG*/' in p:
     p = p.replace('/*VBUG*/', open('vbug.js').read() + '\nVBUG.load(' + open('vbug_parts.json').read() + ');\n')
 if '/*SEEBUG*/' in p:
     p = p.replace('/*SEEBUG*/', open('seebug.js').read() + '\nSEEBUG.load(' + open('seebug_parts.json').read() + ');\n')
+if '/*LIBBUG*/' in p:
+    p = p.replace('/*LIBBUG*/', open('libbug.js').read() + '\nLIBBUG.load(' + open('libbug_parts.json').read() + ');\n')
 open('out/index.html', 'w').write(p)

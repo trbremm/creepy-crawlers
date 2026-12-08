@@ -1,0 +1,72 @@
+# in-toy antenna checks, library bug A, 4 segments (fresh page per run, headless Playwright, /tmp/c5.js and /tmp/c6.js)
+## 120 s runs
+none eaten 29 sim s 120 stuck windows 0 of 24 feeler touching at 0 samples 
+antenna_v3_s3 eaten 9 sim s 118 stuck windows 11 of 24 feeler touching at 14 samples 
+none eaten 11 sim s 120 stuck windows 1 of 24 feeler touching at 0 samples 
+antenna_v3_s3 eaten 15 sim s 121 stuck windows 6 of 24 feeler touching at 6 samples 
+none eaten 18 sim s 120 stuck windows 1 of 24 feeler touching at 0 samples 
+## 60 s traces, sampled every 2 s: eaten, pos, feel L/R, steer s0, posts within 2.5 m
+6:    for (let t = 0; t < 60; t += 2) { await p.waitForTimeout(2000); rows.push(await p.evaluate(() => { const d = DBG(), x = DBG2();
+antenna_v3_s3
+  0 1.9,10.4 0.00/0.00 0.38 wood0 shore0 bodies7 all1
+  0 -0.2,12.4 0.00/0.26 0.48 wood0 shore0 bodies3 all0
+  0 -3.1,14.0 0.00/0.00 -0.53 wood0 shore0 bodies0 all1
+  0 -4.1,17.5 0.00/0.13 0.53 wood0 shore0 bodies0 all2
+  0 -5.7,20.8 0.00/0.00 -0.08 wood0 shore0 bodies0 all2
+  1 -7.2,23.4 0.00/0.00 0.54 wood0 shore0 bodies0 all0
+  2 -8.7,26.0 0.00/0.00 -0.32 wood0 shore0 bodies0 all0
+  3 -10.6,28.8 0.00/0.00 -0.48 wood5 shore0 bodies0 all5
+  4 -12.4,31.6 0.00/0.00 -0.35 wood2 shore0 bodies0 all2
+  5 -12.0,33.7 0.00/0.08 1.04 wood13 shore0 bodies0 all13
+  5 -14.3,34.5 0.00/0.00 0.28 wood0 shore0 bodies0 all0
+  5 -17.7,34.8 0.00/0.00 0.06 wood0 shore0 bodies0 all0
+  6 -19.6,33.6 0.00/0.00 -0.80 wood0 shore0 bodies0 all0
+  7 -21.7,32.7 0.00/0.00 0.12 wood0 shore0 bodies0 all0
+  8 -24.2,31.2 0.00/0.00 -0.97 wood0 shore0 bodies0 all0
+  8 -25.9,32.2 0.00/0.00 -0.00 wood0 shore0 bodies0 all1
+  9 -29.4,34.5 0.00/0.00 0.14 wood0 shore0 bodies0 all1
+  9 -33.2,35.7 0.00/0.00 -0.01 wood0 shore0 bodies0 all1
+  10 -35.9,34.7 0.00/0.00 0.54 wood0 shore0 bodies0 all0
+  10 -38.0,31.5 0.00/0.00 0.02 wood0 shore0 bodies0 all0
+  11 -40.7,29.8 0.00/0.00 -0.14 wood0 shore0 bodies0 all0
+  12 -44.3,28.6 0.00/0.00 -0.22 wood0 shore0 bodies0 all0
+  12 -47.7,29.8 0.00/0.00 -0.41 wood0 shore0 bodies0 all0
+  12 -48.9,32.6 0.00/0.00 -0.17 wood0 shore0 bodies0 all0
+  13 -47.7,34.5 0.00/0.00 -0.40 wood0 shore0 bodies0 all0
+  14 -45.4,37.0 0.00/0.00 -0.97 wood0 shore0 bodies0 all0
+  15 -43.4,38.0 0.00/0.00 -0.08 wood0 shore0 bodies0 all1
+  15 -40.1,39.9 0.00/0.00 -0.18 wood0 shore0 bodies0 all0
+  16 -37.7,40.6 0.00/0.00 0.44 wood0 shore0 bodies0 all0
+  16 -34.9,42.8 0.00/0.00 0.01 wood0 shore0 bodies0 all0
+antenna_v3_s2
+  3 9.5,5.8 0.00/0.00 0.18 wood0 shore0 bodies0 all0
+  3 7.1,7.6 0.00/0.00 -0.34 wood0 shore0 bodies0 all0
+  4 5.9,10.0 0.00/0.00 -0.72 wood6 shore0 bodies0 all6
+  4 6.0,12.5 0.00/0.00 -0.10 wood7 shore0 bodies0 all7
+  7 6.6,15.2 0.00/0.00 -0.85 wood6 shore0 bodies0 all6
+  7 9.1,15.4 0.00/0.00 -0.13 wood22 shore0 bodies0 all22
+  7 10.2,16.9 0.00/0.57 0.75 wood26 shore0 bodies0 all26
+  7 10.1,17.8 0.59/0.42 -0.31 wood40 shore0 bodies0 all40
+  7 10.2,17.8 0.63/0.44 0.18 wood40 shore0 bodies0 all40
+  7 10.1,17.9 0.57/0.44 0.15 wood42 shore0 bodies0 all42
+  7 10.1,17.8 0.57/0.45 0.20 wood41 shore0 bodies0 all41
+  7 10.1,17.8 0.58/0.44 0.15 wood40 shore0 bodies0 all40
+  7 10.1,17.9 0.58/0.46 0.17 wood42 shore0 bodies0 all42
+  7 10.1,17.8 0.57/0.44 0.16 wood41 shore0 bodies0 all41
+  7 10.1,17.8 0.57/0.44 0.22 wood41 shore0 bodies0 all41
+  7 10.1,17.8 0.57/0.44 0.25 wood40 shore0 bodies0 all40
+  7 10.1,17.9 0.57/0.22 -0.61 wood42 shore0 bodies0 all42
+  7 10.2,17.8 0.61/0.46 0.14 wood40 shore0 bodies0 all40
+  7 10.1,17.8 0.57/0.44 0.11 wood41 shore0 bodies0 all41
+  7 10.2,17.8 0.61/0.47 0.01 wood41 shore0 bodies0 all41
+  7 10.1,17.9 0.58/0.46 -0.07 wood43 shore0 bodies0 all43
+  7 10.2,17.8 0.61/0.46 -0.04 wood40 shore0 bodies0 all40
+  7 10.2,17.8 0.00/0.42 0.13 wood40 shore0 bodies0 all40
+  7 10.1,17.9 0.58/0.46 -0.07 wood43 shore0 bodies0 all43
+  7 10.1,17.8 0.58/0.41 -0.23 wood40 shore0 bodies0 all40
+  7 10.1,17.8 0.58/0.43 -0.12 wood40 shore0 bodies0 all40
+  7 10.1,17.9 0.57/0.46 0.01 wood43 shore0 bodies0 all43
+  7 10.1,17.9 0.57/0.48 0.05 wood43 shore0 bodies0 all43
+  7 10.2,17.8 0.58/0.43 0.01 wood40 shore0 bodies0 all40
+  7 10.1,17.8 0.61/0.45 0.07 wood40 shore0 bodies0 all40
+

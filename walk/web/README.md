@@ -20,3 +20,10 @@ Not ported: the sine/MLP baselines, `leg2`, the steering (target) runs.
 - `seebug_parts.json`: the library clock/wave invert and relay parts, the vision thread's bearing and steer parts (seeds 1–3), and the three seeing bugs A, B, C of the toy (arena mixes), written by `library/export_js.py`.
 - `seebug_test.js`: `node seebug_test.js` replays `library/results/js_ref_seer_*.json`.
 - `build.py` inlines both at `/*SEEBUG*/`. The critter is the "Seeing bug" type in the toy.
+
+## The library bug (2026-12-08)
+
+- `libbug.js`: the all-library bug of `library/compose.py` (Brain with the library legs, the twist join turned by an `angle` part, the optional `antenna` cell, the seer or seek, the old legs). Needs `seebug.js` and `vbug.js`. The arena (`docs/arena/`) builds its bugs with the same code.
+- `libbug_parts.json`: bugs A, B, C (arena mixes with twisted legs), the antenna parts and the mixes the arena needs, written by `python library/export_libbug.py` (which also writes `library/results/js_ref_lib_*.json`).
+- `libbug_test.js`: `node libbug_test.js` replays those references (7 runs; leg commands within 2e-4, same food in the closed loop; LOG 2026-12-08 15:11).
+- `build.py` inlines both at `/*LIBBUG*/`. The critter is the "Library bug" type in the toy; its Antenna buttons add the feelers (`libFeel` in `page.html`, a port of `walk/world.py` sense).
