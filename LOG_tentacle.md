@@ -756,3 +756,14 @@ Owner: "2, but I want the glue layer to also be trained (if we can stay away fro
   - The reach still sees the object's position (the "eye" input), as the scaffold does.
 - **Animation:** `walk/results/feel/glue_anim_2.gif` (rows: 4 test objects; columns: scaffold 16, volume 16, volume 24, seed 2 after ES).
 - **Next ideas:** ablate hubs / long links / dial / transmitters to see what the topology does; more DAgger rounds; add 24 segments to training; ES on the whole volume rather than the glue only.
+
+
+## 2026-12-06: topology test of the reach-feel-grab volume (lesions, no retraining)
+
+Owner picked the topology test. Branch `claude/topology-test`. Predictions written first in `cog_smallworld/PREDICTIONS_topology.md`; full write-up in `cog_smallworld/RESULTS.md` part 4.
+- **Code:** `walk/tentglue.py`: env `ABL` (comma list of hub, ll, tr, dial; default empty = unchanged) zeroes that part at run time (dial: gain forced to 1; tr: also removed from the dial's input). `walk/tentablate.py SEED` evaluates the ES volumes (`runs/tglue_es_{S}.pt`) intact, each part removed and all four removed, on the 100 test objects (seed 31000), 16 and 24 segments -> `results/feel/glue_ablate_{S}.json`. `walk/tentdialprobe.py` records the dial gain per tick -> `results/feel/glue_dialprobe.json`. The intact numbers reproduce `glue_eval_{S}_es.json` exactly.
+- **Held, 16 segments, seeds 1 / 2 / 3** (intact 60 / 61 / 54%): no hubs 9 / 3 / 12%; no broadcast transmitters 17 / 20 / 0%; no long links 43 / 58 / 36%; no eigen dial 44 / 39 / 0%; all four removed 7 / 5 / 1%. 24 segments (intact 37 / 37 / 24%): 8 / 0 / 9, 7 / 22 / 0, 25 / 35 / 12, 29 / 32 / 1, 1 / 3 / 0%. Nothing launched (≤1%).
+- **Dial:** a fixed per-arm gain (0.83 / 1.15 / 0.56), within 0.05 across 12, 16 and 24 segments; moves ±0.15 within an episode with the transmitters. Not a size knob.
+- **Predictions:** transmitters ≥15 points: held (3 of 3), but hubs cost more in 2 of 3; hubs ≥10: held; long links ≤5: failed (−17 / −3 / −18); dial ≤5 and worse on 24: failed; all four <20%: held.
+- **Caveat:** lesions show what the trained arm relies on, not what each part is worth if trained without it.
+- **Next ideas:** retrain without each part (1 seed first); dial fed only by size; learned placement of the long links (as in the learned fold).
