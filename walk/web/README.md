@@ -6,3 +6,10 @@
 - Trained rules used: `crawl_leg3_6_2_mb`, `crawl_leg_6_1_mix_g300`, `chain_seg_snake_12_2`, `chain_seg_worm_12_1`, `chain_seg_mix_12_2`.
 
 Not ported: the sine/MLP baselines, `leg2`, the steering (target) runs.
+
+## The volume bug (2026-12-08)
+
+- `vbug.js`: JavaScript port of `bug/vol.py` (Ribbon), `bug/bug.py` (Clock, Brain), `bug/seek.py` (eyes) and the body of `walk/milli.py` (Millipede, no world). The link weights are rebuilt from each part's numbers as `vol.weights` does, so any number of segments works.
+- `vbug_parts.json`: every trained part of the bug (wave + clock, port, cord, leg, seek v2; seeds 1–3), written by `bug/export_js.py`.
+- `vbug_test.js`: `node vbug_test.js` replays `bug/results/js_ref_*.json` (written by `python bug/export_js.py`): brain alone, body alone, and the whole bug closed loop.
+- `build.py` inlines both into the page at `/*VBUG*/`. The critter is the "Volume bug" type in the toy.
