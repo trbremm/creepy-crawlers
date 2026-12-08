@@ -1,0 +1,48 @@
+{
+ "name": "sum_avg_s3",
+ "kind": "cell",
+ "job": "sum",
+ "seed": 3,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow",
+  "fields": [
+   "arrow a",
+   "arrow b (half-turn seam: -b)"
+  ],
+  "outputs": [
+   "a + b (or a - b)"
+  ]
+ },
+ "school": {
+  "script": "fly/sumcell.py",
+  "env": {
+   "SEED": 3
+  },
+  "steps": 3000,
+  "teacher": "a + b (and a - b through a half-turn seam), one tick late; arrows |.| <= 0.5, any direction"
+ },
+ "scores": {
+  "m0.5_sum": 0.1876,
+  "m0.5_diff": 0.1609,
+  "m1_sum": 0.0447,
+  "m1_diff": 0.0452,
+  "m2_sum": 0.0569,
+  "m2_diff": 0.0597,
+  "m3_sum": 0.0657,
+  "m3_diff": 0.057
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
+ "minutes": 1.7,
+ "log": "log/2026-12-08/2332 (design)"
+}

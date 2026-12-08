@@ -33,7 +33,8 @@ dl.card dd{margin:0;max-width:74ch}
 dl.card dd.lim{color:var(--mute)}
 @media (max-width:640px){dl.card{grid-template-columns:1fr;gap:2px}dl.card dd{margin-bottom:8px}}
 code{font:0.88em ui-monospace,"Cascadia Code",Consolas,monospace}
-.schem{margin:14px 0 8px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+.schem{margin:14px 0 8px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:8px;--ink:#3a2210;--mute:#6b4c33;--acc:#8a3b1e;--part:#8a5a12;--ok:#4d6b1f;--bg:#f1e0bb;--panel:#f4e4c4;--line:#c9ab7c;background:radial-gradient(ellipse at 50% 45%,#efdcb2 35%,#dcc193 100%);color:#3a2210}   /* schematics on the wood board in burnt ink: the owner's pyrography style (style/pyro.js) */
+.schem svg{filter:url(#pyro-wobble)}
 .schem svg{display:block;width:100%;min-width:720px;height:auto}
 .schem.legend svg{min-width:640px}
 svg{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -102,6 +103,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#board">The adder–subtractor board</a> · works</li>
   <li><a href="#seams">The seamed loop</a> · works</li>
   <li><a href="#tm">The imprecise Turing machine</a> · works</li>
+  <li><a href="#hopper">The peering grasshopper</a> · works at 1× density</li>
 </ol>
 </nav>
 
@@ -210,6 +212,38 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 </dl>
 </section>
 
+<section class="beast" id="hopper">
+<p class="num">8 · Creature</p>
+<h2>The peering grasshopper</h2>
+<div class="tags"><span class="tag ok">works at 1× density</span><span class="tag where">hopper/ · 12-09</span></div>
+<div class="schem" role="img" aria-label="Schematic of the grasshopper's peering chain. The head sways left and right; the bearing eye's sideways reading goes into a relay chain used as a delay line, and into an arrow adder together with the delayed copy through a half-turn seam. A second seam, switched by the sway, rectifies the difference. The new range cell turns it into metres. A second arrow adder compares the range with the spring's charge and drives the extensor until the trigger fires."><svg class="pyro" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+<text x="60" y="20" class="s-t" text-anchor="middle">head sways</text><path d="M30,60 L90,60" class="s-wire-line" marker-end="url(#ah)"/><path d="M90,60 L30,60" class="s-wire-line" marker-end="url(#ah)"/><circle cx="60" cy="60" r="10" class="s-head"/>
+<rect x="20" y="96" width="80" height="34" rx="5" class="s-box-learned"/><text x="60" y="117" class="s-small" text-anchor="middle">bearing eye</text>
+<line x1="100" y1="113" x2="150" y2="113" class="s-wire-strong" marker-end="url(#ah-acc)"/><text x="125" y="106" class="s-small" text-anchor="middle">×8</text>
+<g><rect x="152" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="172" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="192" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="212" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="232" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="252" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="272" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="292" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="312" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="332" y="150" width="16" height="22" rx="2" class="s-box-learned"/><rect x="352" y="150" width="16" height="22" rx="2" class="s-box-learned"/></g><text x="262" y="196" class="s-small" text-anchor="middle">relay chain = delay line (11 slices, half a sway)</text>
+<path d="M150,113 V161 H152" class="s-wire-line" fill="none"/>
+<path d="M372,161 H392 V128" class="s-wire-line" fill="none"/><rect x="384" y="112" width="16" height="16" rx="2" class="s-half"/>
+<path d="M150,113 H420" class="s-wire-line"/>
+<rect x="420" y="96" width="70" height="34" rx="5" class="s-box-learned"/><text x="455" y="117" class="s-small" text-anchor="middle">adder</text>
+<line x1="490" y1="113" x2="520" y2="113" class="s-wire-strong" marker-end="url(#ah-acc)"/><rect x="522" y="105" width="16" height="16" rx="2" class="s-half"/><text x="530" y="96" class="s-small" text-anchor="middle">sway seam</text>
+<line x1="538" y1="113" x2="568" y2="113" class="s-wire-strong" marker-end="url(#ah-acc)"/>
+<rect x="570" y="92" width="80" height="42" rx="5" class="s-box-learned" style="stroke-width:2.5"/><text x="610" y="112" class="s-t" text-anchor="middle">range</text><text x="610" y="126" class="s-small" text-anchor="middle">new part</text>
+<line x1="650" y1="113" x2="690" y2="113" class="s-wire-strong" marker-end="url(#ah-acc)"/>
+<rect x="692" y="96" width="70" height="34" rx="5" class="s-box-learned"/><text x="727" y="117" class="s-small" text-anchor="middle">adder</text>
+<path d="M727,160 V132" class="s-wire-line" marker-end="url(#ah)"/><rect x="719" y="140" width="16" height="16" rx="2" class="s-half"/><text x="727" y="178" class="s-small" text-anchor="middle">spring charge</text>
+<line x1="762" y1="113" x2="800" y2="113" class="s-wire-strong" marker-end="url(#ah-acc)"/><text x="840" y="106" class="s-small" text-anchor="middle">extensor,</text><text x="840" y="122" class="s-small" text-anchor="middle">trigger at 0</text>
+<path d="M800,70 Q840,10 880,70" class="s-wire-hand" fill="none"/><text x="610" y="40" class="s-note" text-anchor="middle">walking: the library bug at 3 segments (6 legs)</text>
+</svg></div>
+<dl class="card">
+<dt>Does</dt><dd>Walks on the library bug's parts to the shore of its island, turns to face a leaf on another island, sways its head for 2.5 cycles to judge the distance, loads its hind-leg catapult to match, and jumps (45°, range ∝ stored energy). A miss lands in the water.</dd>
+<dt>Parts</dt><dd>All from the shelf except one: the mirror-paired <b>bearing eye</b> (24 columns), a <b>relay chain</b> used as a <b>delay line</b> (what the eye said comes out half a sway later), two <b>arrow adders</b> (parallax = now − then through a half-turn seam; catapult = range − charge), a <b>seam switched by the sway</b> that keeps the parallax upright, and the new <b>range cell</b> (parallax → 2–10 m; 4 seeds, seed k on eye seed k). Hand-written: physics, the sway motor and a small sequencer (stop at the shore, face, peer, charge).</dd>
+<dt>Joined by</dt><dd>The field port everywhere; a wiring gain of 8 on the eye's sideways reading before the delay line (without it the relay's own noise drowns the parallax).</dd>
+<dt>Key number</dt><dd><b>9.6 / 10.5 / 10.1 leaves per 90 s</b> at 1× density (range seeds 1 / 3 / 4, 10 ponds each) against 10.0 told the true distance; 6–19% of jumps splash (true distance 7%). Blind 6 m jumps: 7.0 leaves, 72% splash. A walker: 0.</dd>
+<dt>Limits</dt><dd class="lim">Only at 1×: at 2×–3× density the peering chain reads about 1 m off and 25–65% of jumps splash; ½× fails. The range school met its bar at every density in 0 of 4 seeds; one seed never left a constant output. The sequencer (when to stop, how long to peer) is by hand. The toy replays recorded Python runs; it does not run the parts live.</dd>
+<dt>Where</dt><dd><code>hopper/</code> (log 2026-12-09 00:16 design, 00:42 results). Toy: <a href="../hopper/">grasshopper</a>.</dd>
+</dl>
+</section>
+
 <div class="honest"><b>What is not here.</b> A composition gets an entry when its parts were trained apart, meet at a defined port or operation, and the whole is measured over several seeds. Feature transplants on Game of Life, the reach-feel-grab arm (one trained network) and the critters (hand-written switch between skills) are told in <a href="../notes/">the field notes</a>.</div>
 
 <footer>
@@ -217,5 +251,6 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Last updated 2026-12-08.</p>
 </footer>
 </div>
+<script src="../style/pyro.js"></script>
 </body>
 </html>

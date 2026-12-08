@@ -15,6 +15,7 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 - **After a good result or an interesting failure, update the site:** a line in `journal/`, the page the result belongs to, and, for a new page, a button with a schematic on the landing page.
 - **Every sub-page has the Home button** (the `cc-home` snippet at the top of `<body>`; copy it from any sub-page).
 - **The animated or interactive part stays in view while text and controls scroll.** Make it a sticky column beside the text on wide screens, and load `style/pin.js` with `data-pin="<selector>"`: once the reader scrolls past the view, it floats in a corner pane, still running and clickable, with a button to put it away. Pages that size their canvas from its box redraw sharp, because the pane is resized, not scaled. Full-screen demos keep the stage fixed and scroll only their panel.
+- **Every toy is drawn in the owner's pyrography style** (owner, 2026-12-09): load `style/pyro.js` and draw with `Pyro.kit(ctx)` (wood ground, burnt wobbly lines, tubes with knots, stippling, hatching, threads, smudges, trails; colour only as soft washes from `Pyro.tint`). SVG schematics get class `pyro` (wobble) or sit in a `pyro-plate` box; `style/pyro.css` has the page colours. The source and what is taken from it: `style/STYLE.md`.
 - `media/`: copies of animations from `walk/results/`, plus figures from `walk/site_figs.py` (memory rings, crops of `results/fig_20261204.png`).
 
 ## License

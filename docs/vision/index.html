@@ -159,6 +159,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </div>
 <footer>Part of <a href="../">creepy crawlers</a>. Written with Claude.</footer>
 </div>
+<script src="../style/pyro.js"></script>
 <script>
 (async function(){
 const R = await (await fetch('runs.json')).json();
@@ -168,37 +169,45 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 const PAL = {'--ink':['#2b1d12','#efe4d2'],'--acc':['#b4532a','#d9925f'],'--mute':['#6b5a49','#b3a28c'],'--blue':['#3b6ea5','#7fa8d6']};
 const css = n => PAL[n][dark.matches?1:0];
 function run(){ return key[0]==='b' ? R.bearing[+key[1]] : R.motion[0]; }
-function arrowTo(x0,y0,x1,y1,col,w,dash){ cx.save(); cx.strokeStyle=col; cx.fillStyle=col; cx.lineWidth=w; cx.setLineDash(dash||[]);
-  cx.beginPath(); cx.moveTo(x0,y0); cx.lineTo(x1,y1); cx.stroke(); cx.setLineDash([]);
-  const a=Math.atan2(y1-y0,x1-x0), L=Math.hypot(x1-x0,y1-y0); if(L>6){ cx.beginPath(); cx.moveTo(x1,y1); cx.lineTo(x1-10*Math.cos(a-0.4),y1-10*Math.sin(a-0.4)); cx.lineTo(x1-10*Math.cos(a+0.4),y1-10*Math.sin(a+0.4)); cx.fill(); } cx.restore(); }
+// Drawn in the owner's pyrography style (docs/style/pyro.js): the eye ring burnt into the wood, light as a warm wash,
+// the units as burnt (or ash-blue) smudges, the arrows as burnt strokes.
+const PK = Pyro.kit(cx);
+function arrowTo(x0,y0,x1,y1,col,w,dash){ if(dash) cx.setLineDash(dash); const L=Math.hypot(x1-x0,y1-y0);
+  if(L>6) PK.arrow(x0,y0,x1,y1,{w,col,head:10,seed:3}); else PK.knot(x0,y0,w); cx.setLineDash([]); }
 function draw(){
   const dpr = window.devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
-  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H); PK.ground(W,H,6);
   const r = run(), N = r.N, T = r.b.length, k = t % T, b = r.b[k], o = r.o[k];
   const mot = key[0]==='m', cxm = W/2, cym = mot ? H*0.42 : H/2, Ro = Math.min(W, mot ? H*0.8 : H)*0.42, Ri = Ro*0.68, Rc = Ro*0.40;
-  const ink = css('--ink'), acc = css('--acc'), mute = css('--mute'), blue = css('--blue');
+  const ink = Pyro.ink(0.9), acc = Pyro.tint('ember',0.95), mute = Pyro.ink(0.5), blue = Pyro.tint('ash',0.95);
   // phi = 0 straight ahead = up on screen; + to the left
   const pos = (phi, R) => [cxm - R*Math.sin(phi), cym - R*Math.cos(phi)];
   for (let i=0;i<N;i++){ const p0 = 2*Math.PI*(i-0.5)/N, p1 = 2*Math.PI*(i+0.5)/N;
-    cx.beginPath(); cx.fillStyle = `rgba(240,200,60,${0.08+0.92*b[i]})`; cx.strokeStyle = mute; cx.lineWidth = 1;
-    cx.arc(cxm, cym, Ro, -Math.PI/2 - p1, -Math.PI/2 - p0); cx.arc(cxm, cym, Ri+6, -Math.PI/2 - p0, -Math.PI/2 - p1, true); cx.closePath(); cx.fill(); cx.stroke();
-    const v = Math.max(-1.5, Math.min(1.5, o[i])), [x,y] = pos(2*Math.PI*i/N, (Ri+Rc)/2);
-    cx.beginPath(); cx.fillStyle = v>=0 ? acc : blue; cx.globalAlpha = Math.min(1, 0.15+Math.abs(v)); cx.arc(x,y, Math.max(2,(Ri-Rc)*0.35*Math.min(1,0.3+Math.abs(v))), 0, 7); cx.fill(); cx.globalAlpha = 1; }
-  // the bug's head
-  cx.fillStyle = ink; cx.beginPath(); cx.moveTo(cxm, cym-12); cx.lineTo(cxm-8, cym+8); cx.lineTo(cxm+8, cym+8); cx.closePath(); cx.fill();
+    cx.beginPath(); cx.arc(cxm, cym, Ro, -Math.PI/2 - p1, -Math.PI/2 - p0); cx.arc(cxm, cym, Ri+6, -Math.PI/2 - p0, -Math.PI/2 - p1, true); cx.closePath();
+    cx.fillStyle = Pyro.tint('ochre', 0.06+0.6*b[i]); cx.fill();
+    if (b[i] < 0.25) { cx.save(); cx.clip(); const [sx,sy] = pos(2*Math.PI*i/N, (Ro+Ri+6)/2); PK.stipple(sx, sy, (Ro-Ri)*0.55, { n: Math.round(30*(1-b[i]/0.25)), seed: i*7, even: true, a: 0.45 }); cx.restore(); }
+    const [ax,ay] = pos(p0, Ri+6), [bx,by] = pos(p0, Ro); PK.line([[ax,ay],[bx,by]], { w: 1, a: 0.6, seed: i, ends: false });
+    const v = Math.max(-1.5, Math.min(1.5, o[i])), [x,y] = pos(2*Math.PI*i/N, (Ri+Rc)/2), av = Math.min(1, Math.abs(v)), rr = Math.max(2,(Ri-Rc)*0.35*Math.min(1,0.3+av));
+    if (av > 0.1) PK.smudge(x, y, rr*1.8, undefined, { tint: v>=0 ? 'ember' : 'ash', a: 0.45*av });
+    PK.circle(x, y, rr, { w: 1, a: 0.3+0.6*av, seed: i+50 }); if (av > 0.3) PK.knot(x, y, 1.2+rr*0.35*av, 0.5+0.5*av); }
+  PK.circle(cxm, cym, Ro, { w: 1.6, a: 0.85, seed: 1 }); PK.circle(cxm, cym, Ri+6, { w: 1.3, a: 0.75, seed: 2 }); PK.circle(cxm, cym, Rc, { w: 0.9, a: 0.25, seed: 4 });
+  // the bug's head: a stippled capsule with two feelers, facing up
+  PK.line([[cxm-4,cym-9],[cxm-10,cym-22],[cxm-14,cym-30]], { w: 1, a: 0.8, seed: 8 }); PK.line([[cxm+4,cym-9],[cxm+10,cym-22],[cxm+14,cym-30]], { w: 1, a: 0.8, seed: 9 });
+  PK.ball(cxm, cym, 9, { ry: 11, seed: 12 });
   if (!mot) {
     const a = r.arrow[k], raw = r.raw[k], S = Rc*1.0;
     const tip = m => [cxm - S*m[1], cym - S*m[0]];
-    if (r.strength[k] > 0) { const [tx,ty] = pos(r.target[k], Ro+12); cx.fillStyle = ink; cx.beginPath(); cx.arc(tx,ty,5,0,7); cx.fill(); }
-    let [x,y] = tip(raw); arrowTo(cxm,cym,x,y,mute,2,[5,4]); [x,y] = tip(a); arrowTo(cxm,cym,x,y,acc,4);
-    leg.innerHTML = `Tick ${k} of ${T}. Dot outside the ring: the brightest blob (${r.nblob[k]} blob${r.nblob[k]==1?'':'s'} in view). <b style="color:${acc}">Thick arrow</b>: the eye's output. Dashed: raw brightness (no school).` + (N==24?' This eye has 24 units; the part was trained on 12.':'');
+    if (r.strength[k] > 0) { const [tx,ty] = pos(r.target[k], Ro+12); PK.smudge(tx,ty,10,undefined,{a:0.3}); PK.ball(tx,ty,5,{seed:30, wash: Pyro.tint('ochre',0.5)}); }
+    let [x,y] = tip(raw); arrowTo(cxm,cym,x,y,mute,1.6,[5,4]); [x,y] = tip(a); arrowTo(cxm,cym,x,y,acc,3.5);
+    leg.innerHTML = `Tick ${k} of ${T}. Dot outside the ring: the brightest blob (${r.nblob[k]} blob${r.nblob[k]==1?'':'s'} in view). <b style="color:${css('--acc')}">Thick arrow</b>: the eye's output. Dashed: raw brightness (no school).` + (N==24?' This eye has 24 units; the part was trained on 12.':'');
   } else {
     const y0 = H*0.88, half = W*0.4, m = r.mean[k], v = r.v[k];
-    cx.strokeStyle = mute; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(cxm-half,y0); cx.lineTo(cxm+half,y0); cx.moveTo(cxm,y0-12); cx.lineTo(cxm,y0+12); cx.stroke();
-    cx.fillStyle = ink; cx.beginPath(); cx.arc(cxm - half*Math.max(-1.2,Math.min(1.2,v)), y0, 6, 0, 7); cx.fill();
-    cx.fillStyle = acc; cx.fillRect(cxm, y0-5, -half*Math.max(-1.2,Math.min(1.2,m)), 10);
-    cx.fillStyle = mute; cx.font = '12px system-ui'; cx.textAlign='center'; cx.fillText('world slides left ←', cxm-half*0.6, y0+26); cx.fillText('→ right', cxm+half*0.6, y0+26);
+    PK.seg(cxm-half,y0,cxm+half,y0,{w:1.2,a:0.6,seed:5}); PK.seg(cxm,y0-12,cxm,y0+12,{w:1.2,a:0.6,seed:6,ends:false});
+    const bw = -half*Math.max(-1.2,Math.min(1.2,m)); PK.hatch(Math.min(cxm,cxm+bw), y0-5, Math.abs(bw), 10, { gap: 3, col: acc, w: 1.2 });
+    PK.line([[cxm,y0-5],[cxm+bw,y0-5],[cxm+bw,y0+5],[cxm,y0+5]], { close: true, w: 1.2, col: acc, seed: 7 });
+    PK.ball(cxm - half*Math.max(-1.2,Math.min(1.2,v)), y0, 6, { seed: 13 });
+    PK.label('world slides left ←', cxm-half*0.6, y0+26, { align: 'center', a: 0.65 }); PK.label('→ right', cxm+half*0.6, y0+26, { align: 'center', a: 0.65 });
     leg.innerHTML = `Tick ${k} of ${T}. Bar: the eye's motion number (mean of the slices). Dot: the true speed. The texture turns with the speed shown.`;
   }
 }

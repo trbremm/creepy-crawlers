@@ -1,0 +1,222 @@
+# Schools: how to design and run one
+
+Written 2026-12-08 at the owner's request ("get the workers to think like I have been thinking to come up with mini skill schools that
+compound"; "a document in the repo to instruct workers, with examples of how we reached the currently working ones").
+Site version, with an animated diagram: `docs/schools/`. Datasheets of finished parts: `PARTS.md`. Numbers: the log entries cited as LOG.
+
+## How workers run (owner, 2026-12-08 23:32)
+
+- **Autonomy.** Pick and start your own next step; do not wait for the owner. Ask the owner only before changing direction (dropping
+  or starting a line of work in `ROADMAP.md`) or changing a project rule.
+- **Merge your own pull requests** when the result holds: a new part meets its bar on fresh tests, or beats the shelf part it replaces;
+  a failure is logged plainly. Fetch and merge main first; never force-push.
+- **Computers:** Roland and FP-WORKSTN-007 are both free for runs (owner, 22:32).
+- **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
+  machine) or a new one, checked against Python. Keep the site and journal up to date as you go.
+- **Toys are drawn in the owner's style** (owner, 2026-12-09): pale wood, burnt sepia lines, outlined tubes with knotted joints,
+  stippling. Use the shared kit `docs/style/pyro.js` (`Pyro.kit(ctx)`; see `docs/style/STYLE.md`), never a new palette.
+
+## The idea in one paragraph
+
+Do not train creatures. Train **small skills**, each alone, each in its own small world (a **school**), against a **standard port**.
+Freeze what passes, put it on the **shelf** with a datasheet, and let the next school stand on it: its inputs are frozen shelf parts,
+so it only has to learn what is new. Creatures are then a **spec** of shelf parts, joined by the port and by geometric operations
+(half turn, mirror, twist, ring), not a new training run. Each school is cheap (minutes, a few hundred numbers), its failure is local and
+readable, and every school that passes makes the next one smaller. That is what "compound" means here.
+
+## Think like this
+
+- **Smallest skill that can be judged alone.** If you cannot write its bar in one line ("every slice follows the line one tick later",
+  "RMSE to the teacher under 0.10"), it is too big. Split it.
+- **Shape first, training last.** Ask what geometry or an operation already gives you (a ring makes a clock, a twist multiplies, a seam
+  turns a carry, a mirror pair removes handedness, a heat kernel spreads). Train only what the shape cannot know.
+- **Stand on the shelf.** Before writing a teacher, look at `python library/lib.py`: can a frozen part be the new school's input or world?
+- **Fix the interface before the part.** Inputs arrive in field slices; outputs are arrows read from the part's own points (`library/port.py`).
+  No trained read-out, no input gains. A part that only works with its own private read-out cannot be stacked.
+- **A part must follow its current input** (one resting state per input). Test it late or from its worst start.
+- **Average, do not sum** (owner rule 12-08): links are divided by density, and the school varies density, so the part learns a rule over a field.
+- **The seed picks the solution.** Report the rate over every seed you tried, never a pick. Screen bad starts early.
+
+## The recipe
+
+1. **Name the skill and its bar** (one line each). The bar is what the board will need: test the inputs the part will really get.
+2. **Write the design and predictions as a log entry** (`python log/new.py "..."`) before running. Name the arms and the seeds.
+3. **Layout on the port.** Choose slices: a *chain* (one slice repeated, one per segment), a *ring* (chain closed on itself), or a *cell*
+   (a few part slices between field slices, e.g. `[F, P, P]`). Write it in `LAYOUT` in `library/school.py`.
+4. **The world.** As small as possible: only this skill scores, only the senses it needs. The target comes from a hand teacher, a designed
+   signal, or a frozen shelf part. **Count the port's lag**: a field slice is heard one tick after it is written, so the target is the
+   teacher one tick late (`late()` in `school.py`).
+5. **Train with averaged links at mixed density** (`AVG=1`, `MS_AVG` ½×–3×, jitter 0.05; `library/density.py` `DenseStrip(norm=True)`).
+   If nothing learns, use a **curriculum**: density 1 for the first ~1,000 steps, then mixed (`CURR=1000` in `vision/gap.py`).
+6. **3 seeds per arm at least.** If a seed is stuck at a constant output (loss at the target's variance) by step ~1,000, it is a bad start;
+   say so and report it in the rate.
+7. **Test off the trained point:** ½×, 2×, 3× density with jitter; other sizes (more slices, other eye sizes); unseen scenes; late input or
+   worst start; and **in the board** that will use it.
+8. **Shelve:** `lib.save(name, part, meta)` writes `library/parts/<name>.{pt,json}` with layout, school settings, scores and `ready`.
+   Add the datasheet line in `PARTS.md` and a card on the shelves page (`docs/catalog/`). A part that passes but is worse than the one on
+   the shelf is saved with `held`.
+9. **Stack:** the next school loads the frozen part (`lib.load`) as its input or world and trains only the new part.
+10. **Compose:** a spec in `library/compose.py`. Prefer an operation to a new part. If the board falls short, find the weak part (swap
+    parts one at a time against the old ones), fix its school or its bar, and only then **fine-tune that one part on the outcome**
+    with careful ES (below), everything else frozen.
+11. **Site, toy and log:** the result line in the journal, the page it belongs to, the numbers with seed counts (`CLAUDE.md`); put the
+    working part into a toy (existing or new), replayed against Python. Then merge your PR if the result holds.
+
+### Careful ES fine-tune (when the outcome, not a teacher, is the judge)
+
+From the bend cell (LOG 12-08 09:52, 11:06, 12:11): σ 0.005 (σ 0.02 broke the cell; candidates averaged far below the centre), Adam
+lr 0.002 (lr 0.01 moved every number by more than σ in the first step and wrecked one seed), population 2 × 12 (antithetic pairs),
+**keep the best on a fixed check set** and judge on other touches. Check that perturbed candidates stay near the centre's score; if
+they average far below it, σ is too large.
+
+## Worked examples: how the working parts were reached
+
+Each says what was tried, what failed, and what fixed it. Seeds and dates point into the log.
+
+### 1. Relay chain (the steer cord): the clean case
+- **School:** `JOB=relay`. A chain of 12 slices; the head field gets a slow steps-and-ramps line; every slice must copy the slice before
+  it one tick later. 0–3 field joins per batch, so the part learns to be cut into pieces anywhere. 4,000 steps.
+- **Result:** 3/3 follow all 12; random mixes of 4-slice pieces from different seeds: 20/20 at 16 segments, 17/20 at 96 (LOG 12:09).
+- **Density:** the summed part broke at 2×, 3×, ½× density (8–42% followed). Augmentation alone (summed links, mixed density) failed
+  (8–100%). Averaged links + mixed density: 100% followed from ¾× to 3×, 3/3 (`library/density_school.py`, LOG 14:52, 15:09).
+- **Lesson:** cut the chain at random in training (joins at any place), and average.
+
+### 2. Seek cell and the port's lag
+- **Tried:** v1 `[F, P, P]` 2,000 steps, v2 `[P, F, P, P]` 4,000 steps. Both stalled at RMSE 0.15 against the teacher.
+- **Why:** a field slice is heard one tick after it is written; the teacher itself one tick late scores 0.161 against the on-time teacher.
+  The bar was impossible.
+- **Fix:** v3 = v1 taught the one-tick-late target: 0.078 / 0.081 / 0.090, 3/3 under 0.10 (LOG 12:09).
+- **Under averaging:** 0/9 under the bar even with 6× the steps (0.107–0.14), and it cost the bug a third of its food. The old seek stays
+  on the shelf (LOG 17:32). Cells lose precision under the rule; chains do not. Open: a recipe for cells.
+- **Lesson:** check that the bar is reachable through the port before blaming the part.
+
+### 3. Clock from the wave part: an operation, no school
+- The wave-invert chain closed into a ring of n slices plus one field slice, kicked once, keeps a sine of period 2(n + 1).
+- Holds only at n = 7 (period 16); longer rings jump to period ~8 or die (the parts amplify short periods). The failed invert seed makes no
+  clock. So the leg school was given periods 12–28 to cover the clock it would really get (LOG 12:09).
+- **Lesson:** an operation is free, but test it at the sizes you use and tell the next school what it will hear.
+
+### 4. Multiplier: a twist plus a tiny map (flat cell failed)
+- **Tried:** a flat multiplier cell (`JOB=mult`), output = a·b from tanh units: RMSE 0.36 / 0.38 / 0.10, 0/3 (LOG 14:20).
+- **Fix by shape:** a twist join turns the arrow (a, 0) by an angle; a small part (`JOB=nangle`) maps the number b to the unit arrow
+  (b, √(1−b²)). Then x = a·b. Map: 5/6 seeds under 0.05. Product: RMSE 0.019–0.033 (3–19× better than the best flat cell). Two twists in a
+  row (a·b·c): 0.016–0.022, errors do not grow. The leg's gain through it: turning 1.09–1.12 of the teacher, 5/5 (LOG 14:39).
+- **Lesson:** let shape do the operation; train only the map the shape cannot know. It is the seam lesson again.
+
+### 5. The eye stack: lamina, then medulla on the frozen lamina
+- **Lamina** (`vision/lamina.py`): each column's own change (high-pass). 2/3 at first: seed 1 settles to a constant output, as it did in
+  every ring task. Under the averaging rule seeds 2–4: 3/3, correlation 0.91–0.98 at 1×–3× (LOG 14:48, 16:25). Seeds 2–4 were chosen
+  because seed 1 is a known bad start; this was written down before the run.
+- **Medulla on the frozen lamina** (`vision/medulla.py`, then `vision/gap.py`): motion from the lamina's columns, no hand input.
+  Summed links: 2/3, 88% (hand high-pass ring: 96%).
+- **Under averaging, first try:** varied density from step 1: **0 of 7 starts learned**, both arms.
+- **Fixes, one at a time:**
+  1. curriculum: 1,000 steps at density 1, then mixed;
+  2. a **relay port**: each medulla column also hears its own lamina column's read-out one tick late (port 4/4 learn vs hear 3/4);
+  3. train at 1×–3× only (owner's choice; ½× is a known limit).
+- **Result:** 0.89–0.95 at 2× (hand-input ring under the same rule 0.93–0.97), 0.75–0.88 at 1×, chance at ½× for both; 4/4 (LOG 17:27).
+  Most of the old gap was the density rule, not the stack.
+- **Lesson:** when stacking under the rule fails, try the curriculum, then give the upper part a direct column-to-column port.
+  The starting part (seed) matters more than the lamina or density: check runs at density 1 told good starts from bad in 600 steps.
+
+### 6. Bearing: a mirror pair, not a bigger school
+- **Tried:** one ring trained at 12 units: right at 12, wrong at other sizes (handedness). A two-layer stack with a mirror crossing between
+  layers: same failure, 3/3 (LOG 18:56).
+- **Fix by shape:** the mirror-paired eye (the part's ring plus its mirror image). Under the averaging rule: 2–6° at 8–32 units, 3/3.
+- **Lesson:** a symmetry the task has must be in the shape; training at one size will not find it.
+
+### 7. Tentacle: touch skin and bend cell
+- **Port first:** the touch-spot port (spot + side, in metres) let any of 3 senders drive any of 3 bend receivers (9/9; LOG 07:22).
+  The field port (ring arrow) did the same (9/9; LOG 11:20).
+- **Skin at its own spacing:** a skin learned at 2.5 cm matched the designed field on 24 segments but made false touches at other spacings
+  (LOG 14:44).
+- **Fix by shape:** the drum skin: the cell only reads its own 8 pressure points; the spread is the chain's heat kernel (eigen
+  decomposition, links in metres). 178 numbers, 13 s per seed. Within 4 points of its own score from 1.25 to 8 cm, 3/3 (LOG 15:13).
+- **Bend cell fine-tune:** ES on the outcome (held or not) with σ 0.02 made 2/3 seeds worse (LOG 09:52). The careful version (σ 0.005,
+  lr 0.002, keep-best on a check set): +13 to +17 points on 16 segments with the port on at once, 3/3 (LOG 12:11).
+- **Lesson:** keep the trained part local and let geometry spread it; fine-tune one frozen-context part with small steps.
+
+### 8. Leg: the weak school (still open)
+- `JOB=leg`, DAgger on the 4-segment millipede: 1 of 6 seeds ready. Walking straight learned in 3/6, turning in 1/6. The first bar tested
+  only straight walking and let a non-turning seed through; then turning was added at steer ±0.5, but in the bug the library leg still
+  halved the food, likely because seek gives small steer values the bar never tested (a guess, unchecked; LOG 12:09, 12:41).
+- **How the weak part was found:** bug C (every library part but the legs) ate 15.6 a minute, above the old bug; swapping parts one at a
+  time put the loss on the legs.
+- **Live learning in the bug** did not rescue it (no arm reached the turning bar; LOG 13:10). The twist join + `nangle` gives the leg
+  its turning gain by shape (item 4).
+- **Lesson:** a bar must test the inputs the board really gives. Swap one part at a time to find the weak one.
+
+### 9. Twist tree: screen the seed
+- 3 of 9 seeds fall into one failing family; they are ≤ 0.59 on training trees at step 1,000 while passing seeds are ≥ 0.81. Restarting
+  those seeds leaves 5 of the 6 that pass the screen exact (LOG 12-08 05:45).
+- **Lesson:** a cheap check early in training is a fair recipe, if you report how many starts it threw away.
+
+### 10. Arrow adder: one tiny generic school, five copies make a fruit fly
+- **School** (`fly/sumcell.py`): cell [F(a), P, F(b)], target a + b one tick late, whole 2-D arrows; every second batch the second join is a
+  half-turn seam, so the same part also does a − b. Averaged links, density ½×–3× per batch from step 300, 3,000 steps, 2 min per seed.
+  RMSE .025–.045 at 1×, ≤ .066 at 3×; 2 of 3 seeds under the .06 bar (log 2026-12-09 00:03).
+- **Compounding:** nothing about flight is in the part. The flight controller is a chain of differences (want − have), so the fly's
+  brain is 5 copies with seams: lean = adder(eye, seam(flow)), level = adder(lean, seam(tilt)), steady = adder(level, seam(halteres)), climb,
+  turn. With the shelf's bearing eye it eats 18.7–21.2 fruit per 20 s against the hand controller's 23.7, 3/3 seeds, 0 crashes at 1×–3×.
+- **Before any learning, the checks found two world bugs:** the hand controller's gains chattered at a 1 ms delay (the wings have huge
+  authority over a 1 mg body), and a ring of single facets missed fruit above it. Fly the board with exact sums and a perfect eye first:
+  it splits the loss into part precision (small: 92–104% of exact adders) and the eye (14–17%).
+- **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
+  that, not the controller.
+
+### 11. KEEP: a spiral from a wall-follower, and what the density school costs a cell
+- **Skill** (`spider/keep_school.py`): cell [F(side, front-right feeler), P, P] keeps a spacing from a thread on its right; teacher =
+  the line through the two touch points (slant and distance), one tick late; DAgger on spiral laps. Running it on its own trail lays
+  the orb web's capture spiral: nobody tells it to spiral. **Bar in the board**: >= 9/10 good webs on fresh frames.
+- **Tried, averaged links at ½×–3× from step 1:** 1 of 3 seeds near (8/10), RMSE 0.10–0.19. Teacher-mixed DAgger (4 seeds) and a bigger
+  cell (2 seeds): no better. **Summed control** at density 1: RMSE 0.025–0.086, 10/10 in 2 of 2: the job is easy; the mixed-density school
+  costs the precision, and a spiral copies each lap's error into the next.
+- **Fix inside the rule:** curriculum (density 1 for 1,500 steps) then 1×–3× only: 2 of 3 seeds at RMSE 0.08; seed 3 10/10 at 1×, 9/10 at 2×.
+- **Lesson:** for a precision cell in a loop that compounds errors, use the curriculum and drop ½× from the mixture; judge it in the board,
+  not by RMSE alone (0.10 made 8/10 webs, 0.077 made 10/10). Log 2026-12-09 00:04, 00:44.
+
+### 12. Older schools (before the shelf)
+- 10 of 11 creature skills learned in 3/3 seeds, each in its own world (isolate, grade easy to hard, transplant frozen); 27/27 memory lobes;
+  a steering brain schooled on a **dot** that only imitates a legged body drove real legs in 9/9 pairs (`docs/method/#school`).
+- The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
+  new read-out. A general sub-skill is worth more on the shelf than a special one.
+
+### 11. Fin cell and the water creatures: one small school, three animals
+- **Shelf first:** the fish needed a clock, a travelling wave, an eye, a steer and a cord: all on the shelf. The only missing skill was the
+  muscle at each joint, (wave, steer) → bend. The octopus (8 arms) and the crab (claws) needed no new skill at all: a **mirror join** makes the
+  left arms beat as mirror images, and a **twist join** on the bearing arrow aims the claws.
+- **Two stages:** supervised on the hand glue (bend = 0.4 y − 0.12 s, one tick late; 2,000 steps, averaged links, ½×–3×): ready 3/3 at 1×–3×
+  (RMSE 0.013–0.043). Then **careful ES in the water** (σ 0.005, lr 0.002, 12 pairs, keep best on a fixed check set; density drawn per
+  generation) on a heading course. On fresh courses 3/3 seeds swim 9–19% faster than the hand glue at 1×–3× (LOG 12-09 water final).
+- **The first ES launch used σ 0.02 / lr 0.01** (stopped at generation 20 after reading this file): no trend in 20 generations. Not a clean
+  comparison, but it agrees with the bend cell's lesson.
+- **Composition choice, not a part:** octopus arms of 6 pieces with one tick of lag per piece push too little (0.4–0.5 m/s); reading every
+  second slice of the wave chain (two ticks per piece) gives 1.0–1.6 m/s.
+- **Lesson:** a muscle cell that is trained on the outcome, with everything upstream frozen, lifts every creature that reuses it (fish and octopus).
+
+## Failures that teach (keep them in mind)
+
+| What | Result | Why, as far as we know |
+|---|---|---|
+| Varied density from step 1 (medulla) | 0/7 | too hard at the start; curriculum fixes it |
+| Flat multiplier cell | 0/3 | tanh units cannot make a product; a twist can |
+| Averaged seek and leg cells | 0/9, 0/6 | cells lose precision under the rule; for KEEP a curriculum + 1×–3× worked in 2/3 (item 11) |
+| KEEP averaged from step 1, ½×–3× | 0/9 ready (best 8/10 webs) | summed control 10/10: the mixed school costs precision (item 11) |
+| Leg school | 1/6 ready | turning must run through links with no input gain; bar too easy |
+| Live learning in the bug | no arm reaches the bar | biases cannot buy turning; whole-part steps unstable |
+| Moiré eye for motion (space, time) | 0/3, 1/6 | the seed decides; no gain over a fixed lag |
+| Chiasm crossing for handedness | 3/3 fail | symmetry must be in the shape (mirror pair) |
+| Twist join on the tentacle skin | cells hold less, ES barely took | (LOG 16:29) |
+| ES with σ 0.02 | 2/3 worse | σ larger than the part can bear |
+
+## Checklist for a new school (copy into your log entry)
+
+- [ ] Skill and bar in one line each; bar tests the inputs the board gives
+- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+- [ ] Layout on the field port; target one tick late per join
+- [ ] `AVG=1`, density ½×–3× (or curriculum density 1 first); jitter 0.05
+- [ ] Predictions logged before running; ≥ 3 seeds; early screen written down
+- [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
+- [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
+- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
+- [ ] PR merged by you if the result holds (fetch and merge main first)

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water creatures: fish, octopus, crab</title>
+<meta name="description" content="A fish, an octopus and a crab built from shelf parts of volumetric networks, swimming and walking in a drag-only pond. One new mini school: the fin cell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Sepia ink as the rest of the site (docs/style/STYLE.md), on a paper washed with pond water. Built by water/build_page.py: do not edit docs/water/index.html by hand. */
+:root{color-scheme:light dark;--bg:light-dark(#e9e4d2,#11181a);--panel:light-dark(#f4f0e2,#182124);--water:light-dark(#dfe7de,#14242a);--ink:light-dark(#3a2415,#eedfc4);--dim:light-dark(#6d5a45,#b6a48a);--line:light-dark(#cfc4a8,#34433f);--ember:light-dark(#b9470f,#ff8a4c);--teal:light-dark(#1f6a6a,#7cc8c2);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:1.2em}
+h3{font-size:20px;margin-top:1em}
+p{margin:.5em 0}
+a{color:inherit}
+code{font:14.5px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:1/1;max-height:88vh;background:var(--water);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.hud{position:absolute;left:10px;top:8px;font-size:14px;color:#6d4a2c;pointer-events:none;line-height:1.35}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.lab{font-size:14px;color:var(--dim);min-width:72px}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:26px;line-height:1.15}
+.note{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 6px}
+.card ul{margin:.3em 0;padding-left:1.2em}
+.new{color:var(--ember);font-weight:700}
+.bars{height:46px;width:100%;display:block}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Water creatures: a fish, an octopus and a crab</h1>
+  <p class="lede">Three new animals, built from the parts already on the shelf. The pond has simple water: every body piece is dragged more
+  sideways than lengthways, so a bending wave that runs down a body pushes it forward. The <b>fish</b> is the bug's clock and body-wave chain with no legs,
+  and a <b>fin cell</b> at every joint. That cell is the one new part, from a small school. The <b>octopus</b> is eight fish tails on one head.
+  The <b>crab</b> is the bug's walking machine turned sideways, with two claws that the eye's arrow aims. Every brain below runs the trained
+  volumes live, in your browser. Click the pond to drop food.</p>
+  <div class="stage">
+    <div class="fig" id="pond"><canvas id="cv" aria-label="The pond: creatures swimming and walking after food"></canvas><div class="hud" id="hud"></div></div>
+    <div class="side">
+      <div class="row"><span class="lab">Creatures</span>
+        <button data-who="all" class="on">All three</button><button data-who="fish">Fish</button><button data-who="octo">Octopus</button><button data-who="crab">Crab</button></div>
+      <div class="row"><span class="lab">Muscles</span><select id="mus" aria-label="Muscle at each joint (fish and octopus)"></select></div>
+      <div class="row"><span class="lab">Eye seed</span><select id="mix" aria-label="Seed of the eye, steer and leg parts"><option value="1">mix 1</option><option value="2">mix 2</option><option value="3">mix 3</option></select></div>
+      <div class="row"><span class="lab">Speed</span><button data-sp="1" class="on">1×</button><button data-sp="3">3×</button><button data-sp="8">8×</button><button id="pause">Pause</button><button id="restart">Restart</button></div>
+      <div class="readout">
+        <div class="big" id="score">–</div>
+        <div class="note" id="scoreNote">food per minute since the start, per creature</div>
+      </div>
+      <div class="readout">
+        <div class="note">Inside the fish, live: the clock's beat, the wave chain's value at each joint (top) and the steer each joint hears through the cord (bottom).</div>
+        <canvas class="bars" id="bars" aria-label="Wave and steer along the fish"></canvas>
+      </div>
+      <p class="note">Drawn with the site's pyrography kit (the owner's burnt-wood style). Ripples are drawn, not simulated: the water has drag but no flow, so a creature that stops bending stops dead.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>What each animal is made of</h2>
+  <div class="parts">
+    <div class="card"><h3>Fish</h3><ul>
+      <li>clock ring (<code>wave_invert</code>, 7 slices, beats every 16 ticks)</li>
+      <li>body-wave chain (<code>wave_body_avg_s2</code>), one slice per joint: the beat runs tail-ward one tick per joint</li>
+      <li>eye ring → bearing ring → steer part (vision thread, 3 seeds)</li>
+      <li>cord (<code>relay_avg_s3</code>) carries the steer down the body</li>
+      <li><span class="new">fin cell</span> at each of 8 joints: (wave, steer) → bend</li></ul></div>
+    <div class="card"><h3>Octopus</h3><ul>
+      <li>the fish's clock, wave chain, eye, steer and cord, once</li>
+      <li>8 arms of 6 pieces; piece k reads the wave chain's slice 2k (two ticks of lag per piece)</li>
+      <li>the same fin cell in every arm piece (48 copies)</li>
+      <li>left arms hear (wave, steer) through a <b>mirror join</b> (the wave turned over, the steer kept), so the sides beat as mirror images and lean together to turn</li>
+      <li>nothing new trained</li></ul></div>
+    <div class="card"><h3>Crab</h3><ul>
+      <li>the bug's clock, wave, cord, a leg cell per leg with the angle part's twist (every part from the shelf)</li>
+      <li>eye ring → bearing → steer, as the fish</li>
+      <li>the bug's body physics; the walking line runs across the crab, so it walks sideways</li>
+      <li>two claws: the bearing ring's arrow turns each claw (the <b>twist join</b>); it eats only what a claw tip reaches (0.6 m)</li>
+      <li>nothing new trained</li></ul></div>
+  </div>
+
+  <h2>The fin school, the one new part</h2>
+  <p>The fin cell is a library cell on the standard port: one field slice holding the arrow (wave, steer) at its joint, two trained slices, the bend read from
+  slice 1's arrow. It learns in two steps, both with <b>averaged links and a new density every batch</b> (½× to 3× points), the rule of 12-08.</p>
+  <ol>
+    <li><b>Supervised:</b> copy the hand glue (bend = 0.4 wave − 0.12 steer, one tick late). 2,000 steps, 2 minutes.</li>
+    <li><b>In the water:</b> evolution strategies on the fish (the shelf's clock, wave and cord fixed) following a heading that turns every 2 to 4 seconds. The reward is metres per second swum along the target heading.</li>
+  </ol>
+  <div class="scroll"><table id="finTable"><thead><tr><th>part</th><th>seed</th><th class="n">teacher error ½× / 1× / 2× / 3×</th><th class="n">course speed ½× / 1× / 2× / 3× (m/s)</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="finNote"></p>
+
+  <h2>Results</h2>
+  <div id="results"></div>
+
+  <h2>What is hand-written</h2>
+  <ul>
+    <li>The water (drag per piece, no inertia) and the kinematic muscles (a joint takes the bend it is given at once).</li>
+    <li>The joins: one tick per port, as every library board. The mirror join on the octopus's left arms and the twist join on the claws are port operations, not trained.</li>
+    <li>The crab's drawing. Its dynamics are the bug's: the foot moves along the walking line by the leg's swing, as a crab's legs reach out and pull in,
+      but the feet push from where the bug's feet are, so its turning is the bug's turning.</li>
+    <li>The pond's edge pushes swimmers back in. The crab is not held in the pond in the Python runs; on this page it is.</li>
+  </ul>
+  <p class="note">Code: <code>water/</code> (water.py, fish.py, octopus.py, crab.py, finschool.py; page built by water/build_page.py). The JavaScript is checked against Python tick by tick (<code>node water/web/water_test.js</code>).</p>
+</div>
+</section>
+<script src="../style/pyro.js"></script>
+<script>
+/*SIM*/
+/*VBUG*/
+/*SEEBUG*/
+/*LIBBUG*/
+/*WATER*/
+const RES = /*RESULTS*/;
+</script>
+<script>
+(function () {
+const WA = WATER, WC = WA.WC, R = WC.R_ARENA, cv = document.getElementById('cv'), ctx = cv.getContext('2d'), bars = document.getElementById('bars'), bctx = bars.getContext('2d');
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const css = n => { probe.style.color = `var(${n})`; return getComputedStyle(probe).color; };      // resolves light-dark() to a colour the canvas understands
+let who = 'all', speed = 1, paused = false, rng = 1, world = null;
+const musSel = document.getElementById('mus'), mixSel = document.getElementById('mix');
+musSel.innerHTML = '<option value="hand">hand glue</option>' + WA.parts.fins.map(f => `<option value="${f}">${f.replace('fin_', 'fin ').replace('_s', ' seed ')}</option>`).join('');
+const pref = WA.parts.fins.filter(f => f.startsWith('fin_es')); musSel.value = (RES.best_fin && WA.parts.fins.includes(RES.best_fin)) ? RES.best_fin : (pref[0] || WA.parts.fins[0] || 'hand');
+const rand = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
+const newFood = () => { const r = R * Math.sqrt(rand()), a = 2 * Math.PI * rand(); return [r * Math.cos(a), r * Math.sin(a)]; };
+function spec(i, m) { return { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: `bearing_s${i}`, steer: `steer_s${i}`, muscle: m }; }
+function crabSpec(i) { const legs = [Array(7).fill('leg_s2').concat(['leg_s3']), ['leg_s3', 'leg_s2', 'leg_s3', 'leg_s2', 'leg_s3', 'leg_s2', 'leg_s3', 'leg_s2'], Array(7).fill('leg_s2').concat(['leg_s3'])][i - 1];
+  return { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: ['wave_invert_s3'], seer: { bearing: `bearing_s${i}`, steer: `steer_s${i}`, N: 12 }, cord: ['relay_avg_s3'], legs, twist: ['angle_s3', 'angle_s2', 'angle_s3'][i - 1] }; }
+function build() {
+  rng = 12345; const i = +mixSel.value, m = musSel.value, cs = [];
+  if (who === 'all' || who === 'fish') { const b = WA.fish(); b.reset(-6, -4, 2 * Math.PI * rand()); cs.push({ kind: 'fish', body: b, brain: new WA.FishBrain(spec(i, m)), eaten: 0, trail: [] }); }
+  if (who === 'all' || who === 'octo') { const b = WA.octopus(); b.reset(6, -5, 2 * Math.PI * rand()); cs.push({ kind: 'octo', body: b, brain: new WA.OctoBrain(spec(i, m)), eaten: 0, trail: [] }); }
+  if (who === 'all' || who === 'crab') { const e = new VBUG.VMilli(4); e.reset(); e.pos = [0, 7]; e.th = 2 * Math.PI * rand(); cs.push({ kind: 'crab', body: e, brain: new LIBBUG.Brain(crabSpec(i), 4), eaten: 0, trail: [] }); }
+  world = { t: 0, cs, food: Array.from({ length: who === 'all' ? 16 : WC.NFOOD }, newFood), ripples: [] };
+}
+function tick() {
+  const w = world; w.t++;
+  for (const c of w.cs) {
+    let mouths;
+    if (c.kind === 'crab') { const e = c.body, cl0 = WA.crabClaws(e, c.brain.seer ? c.brain.seer.m : [0, 0]), eye = WA.ringEyes(cl0.mid, e.th, w.food);
+      e.step(c.brain.step(eye, e.a, e.h)); const r = Math.hypot(e.pos[0], e.pos[1]); if (r > R) e.pos = [e.pos[0] * R / r, e.pos[1] * R / r];
+      c.claw = WA.crabClaws(e, c.brain.seer.m); mouths = c.claw.tips.map(p => [p, WA.CRAB.GRAB]); c.at = c.claw.mid; }
+    else { const b = c.body, eye = WA.ringEyes(b.noseWorld(), b.th, w.food); b.step(c.brain.step(eye)); const r = Math.hypot(b.x, b.y); if (r > R) { b.x *= R / r; b.y *= R / r; }
+      mouths = [[b.noseWorld(), WC.EAT]]; c.at = [b.x, b.y]; }
+    for (let k = 0; k < w.food.length; k++) for (const [p, rad] of mouths) if (Math.hypot(w.food[k][0] - p[0], w.food[k][1] - p[1]) < rad) { c.eaten++; w.ripples.push([w.food[k][0], w.food[k][1], 0]); w.food[k] = newFood(); break; }
+    if (w.t % 10 === 0) { c.trail.push(c.at.slice()); if (c.trail.length > 90) c.trail.shift(); }
+  }
+  w.ripples.forEach(r => r[2]++); w.ripples = w.ripples.filter(r => r[2] < 60);
+}
+// ---------------------------------------------------------------- drawing
+let S = 1, O = [0, 0], CAM = [0, 0], ZOOM = 1;
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); S0 = Math.min(cv.width, cv.height) / (2 * R + 3);
+  const rb = bars.getBoundingClientRect(); bars.width = Math.round(rb.width * d); bars.height = Math.round(rb.height * d); }
+let S0 = 1;
+const X = p => [O[0] + (p[0] - CAM[0]) * S, O[1] - (p[1] - CAM[1]) * S];
+let PK = null;                                         // the owner's pyrography kit (docs/style/pyro.js), drawn in pixels
+const px = pts => pts.map(X), Tn = (n, a) => Pyro.tint(n, a);
+function fishDraw(c) {
+  const b = c.body, pts = b.points()[0], body = px([b.world([0.25, 0]), b.world([0.02, 0])].concat(pts)), n = body.length;
+  PK.tube(body, body.map((_, i) => Math.max(1.2, S * (0.24 - 0.19 * i / (n - 1)))), { wash: Tn('sea', 0.28), seed: 21 });
+  const t = pts[pts.length - 1], p = pts[pts.length - 2], a = Math.atan2(t[1] - p[1], t[0] - p[0]), nn = [-Math.sin(a), Math.cos(a)];
+  const fin = px([t, [t[0] + Math.cos(a) * 0.32 + nn[0] * 0.3, t[1] + Math.sin(a) * 0.32 + nn[1] * 0.3], [t[0] + Math.cos(a) * 0.2, t[1] + Math.sin(a) * 0.2], [t[0] + Math.cos(a) * 0.32 - nn[0] * 0.3, t[1] + Math.sin(a) * 0.32 - nn[1] * 0.3]]);
+  PK.wash(g => { fin.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); }, 'sea', 0.3); PK.line(fin, { close: true, w: 1.3, seed: 5 });
+  const h = X(b.world([0.04, 0])); PK.ball(h[0], h[1], 0.32 * S, { ry: 0.25 * S, rot: -b.th, wash: Tn('sea', 0.22), seed: 7 });
+  for (const s of [1, -1]) { const e = X(b.world([0.14, 0.1 * s])); PK.knot(e[0], e[1], Math.max(1.4, S * 0.05)); }
+}
+function octoDraw(c) {
+  const b = c.body; b.points().forEach((pts, i) => { const q = px(pts); PK.tube(q, q.map((_, k) => Math.max(0.8, S * (0.09 - 0.075 * k / (q.length - 1)))), { wash: Tn('plum', 0.25), seed: 30 + i, cap: false }); });
+  const h = X(b.world([0.05, 0])); PK.ball(h[0], h[1], 0.55 * S, { ry: 0.37 * S, rot: -b.th, wash: Tn('plum', 0.3), seed: 9 });
+  for (const s of [1, -1]) { const e = X(b.world([-0.1, 0.2 * s])); PK.knot(e[0], e[1], Math.max(1.4, S * 0.06)); }
+}
+function crabDraw(c) {
+  const e = c.body, cl = c.claw || WA.crabClaws(e, [0, 0]), wl = [Math.cos(e.th), Math.sin(e.th)], fr = [-wl[1], wl[0]], mid = cl.mid;
+  // legs: bug leg row k -> crab leg pair k front to back; the foot moves along the walking line by the leg's swing (LEG sin a); lifted feet drawn hollow
+  for (let i = 0; i < 8; i++) { const k = i >> 1, side = i % 2 ? -1 : 1, acr = (0.5 - k) * 0.32, hip = [mid[0] + fr[0] * acr + wl[0] * side * 0.7, mid[1] + fr[1] * acr + wl[1] * side * 0.7];
+    const ext = 0.75 + 0.55 * Math.sin(e.a[i]) * side, foot = [hip[0] + wl[0] * side * ext - fr[0] * (k - 1.5) * 0.25, hip[1] + wl[1] * side * ext - fr[1] * (k - 1.5) * 0.25];
+    const knee = [(hip[0] + foot[0]) / 2 + fr[0] * 0.25 * (1 - e.h[i] * 0.5), (hip[1] + foot[1]) / 2 + fr[1] * 0.25 * (1 - e.h[i] * 0.5)];
+    PK.leg(px([hip, knee, foot]), Math.max(1, S * 0.05), { wash: Tn('rust', 0.25), seed: 40 + i }); const f = X(foot);
+    if (e.h[i] < 0.4) PK.knot(f[0], f[1], Math.max(1.4, S * 0.05)); else PK.circle(f[0], f[1], Math.max(1.6, S * 0.05), { w: 1 }); }
+  cl.sh.forEach((s, j) => { const t = cl.tips[j], a = Math.atan2(t[1] - s[1], t[0] - s[0]), el = [s[0] + Math.cos(a) * 0.65 + fr[0] * 0.05, s[1] + Math.sin(a) * 0.65 + fr[1] * 0.05];
+    PK.tube(px([s, el, t]), [S * 0.07, S * 0.09, S * 0.11], { wash: Tn('rust', 0.3), seed: 50 + j });
+    for (const o of [-1, 1]) { const q0 = X(t), q1 = X([t[0] + Math.cos(a + o * 0.5) * 0.28, t[1] + Math.sin(a + o * 0.5) * 0.28]); PK.seg(q0[0], q0[1], q1[0], q1[1], { w: Math.max(1.2, S * 0.05), seed: 60 + j * 2 + o }); } });
+  const q = X(mid); PK.ball(q[0], q[1], 0.85 * S, { ry: 0.55 * S, rot: -e.th, wash: Tn('rust', 0.3), seed: 13 });
+  for (const s of [-1, 1]) { const ey = X([mid[0] + fr[0] * 0.5 + wl[0] * s * 0.22, mid[1] + fr[1] * 0.5 + wl[1] * s * 0.22]); PK.knot(ey[0], ey[1], Math.max(1.4, S * 0.06)); }
+}
+function draw() {
+  const w = world; PK = PK || Pyro.kit(ctx);
+  const one = w.cs.length === 1 ? w.cs[0].at || [0, 0] : null, tz = one ? 2.6 : 1; ZOOM += (tz - ZOOM) * 0.08; S = S0 * ZOOM; O = [cv.width / 2, cv.height / 2];
+  const tc = one || [0, 0]; CAM = [CAM[0] + (tc[0] - CAM[0]) * 0.08, CAM[1] + (tc[1] - CAM[1]) * 0.08];
+  PK.ground(cv.width, cv.height, 3); const c0 = X([0, 0]);
+  PK.wash(g => g.arc(c0[0], c0[1], R * S, 0, 2 * Math.PI), 'sea', 0.16);
+  for (let k = 0; k < 9; k++) { const pts = []; for (let x = -R; x <= R; x += 0.6) { const y = -R + (k + 0.5) * 2 * R / 9 + 0.35 * Math.sin(x * 0.7 + k * 1.3 + w.t * 0.01); if (x * x + y * y < R * R) pts.push(X([x, y])); }
+    if (pts.length > 1) PK.line(pts, { w: 0.8, a: 0.18, seed: k + 1, ends: false }); }
+  PK.circle(c0[0], c0[1], R * S, { w: 1.6, a: 0.7, seed: 2 });
+  for (const r of w.ripples) { const q = X(r); PK.circle(q[0], q[1], (0.3 + r[2] * 0.04) * S, { w: 1, a: 0.6 * (1 - r[2] / 60), seed: 3 }); }
+  w.food.forEach((f, i) => { const q = X(f); PK.ball(q[0], q[1], Math.max(2.5, S * 0.18), { wash: Tn('ember', 0.55), seed: 100 + (i % 7) }); });
+  for (const c of w.cs) { if (c.trail.length > 1) PK.trail(px(c.trail), { a: 0.35, w: 1.4 });
+    if (c.kind === 'fish') fishDraw(c); else if (c.kind === 'octo') octoDraw(c); else crabDraw(c); }
+  const ink = css('--ink'), teal = css('--teal'), ember = css('--ember');
+  const mins = w.t * WC.DT / 60; document.getElementById('score').textContent = w.cs.map(c => `${{ fish: 'Fish', octo: 'Octopus', crab: 'Crab' }[c.kind]} ${mins > 0.05 ? (c.eaten / mins).toFixed(1) : '–'}`).join(' · ');
+  document.getElementById('hud').textContent = `${(w.t * WC.DT).toFixed(0)} s · pond 40 m across${w.cs.length === 1 ? ' · following' : ''}`;
+  const f = w.cs.find(c => c.kind === 'fish') || w.cs.find(c => c.kind === 'octo'); bctx.clearRect(0, 0, bars.width, bars.height);
+  if (f && f.brain.y) { const y = f.brain.y, s = f.brain.s, n = y.length, bw = bars.width / (n + 2), H = bars.height / 2;
+    bctx.fillStyle = ember; bctx.fillRect(0, H / 2, bw * 0.7, -f.brain.clockV * H / 2.4);
+    for (let j = 0; j < n; j++) { const x = (j + 1.5) * bw; bctx.fillStyle = ink; bctx.fillRect(x, H / 2, bw * 0.7, -y[j] * H / 2.4); bctx.fillStyle = teal; bctx.fillRect(x, H + H / 2, bw * 0.7, -s[j] * H / 2.4); } }
+}
+function loop() { if (!paused) for (let k = 0; k < speed; k++) tick(); draw(); requestAnimationFrame(loop); }
+cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, x = ((ev.clientX - r.left) * d - O[0]) / S + CAM[0], y = -((ev.clientY - r.top) * d - O[1]) / S + CAM[1];
+  if (Math.hypot(x, y) < R) { world.food.push([x, y]); if (world.food.length > 30) world.food.shift(); } });
+document.querySelectorAll('[data-who]').forEach(b => b.onclick = () => { who = b.dataset.who; document.querySelectorAll('[data-who]').forEach(x => x.classList.toggle('on', x === b)); build(); });
+document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Run' : 'Pause'; };
+document.getElementById('restart').onclick = build; musSel.onchange = build; mixSel.onchange = build;
+// tables from the Python runs
+const tb = document.querySelector('#finTable tbody'), f3 = v => v == null ? '–' : (+v).toFixed(2), f4 = v => v == null ? '–' : (+v).toFixed(3);
+(RES.fins || []).forEach(r => { tb.insertAdjacentHTML('beforeend', `<tr><td>${r.name}</td><td>${r.seed}</td><td class="n">${r.rmse ? ['0.5', '1.0', '2.0', '3.0'].map(m => f4(r.rmse['rmse_m' + m])).join(' / ') : '–'}</td><td class="n">${['0.5', '1.0', '2.0', '3.0'].map(m => f3(r.course['m' + m])).join(' / ')}</td></tr>`); });
+document.getElementById('finNote').textContent = RES.fin_note || '';
+document.getElementById('results').innerHTML = RES.html || '';
+addEventListener('resize', size); size(); build(); loop();
+})();
+</script>
+<script src="../style/pin.js" data-pin="#pond"></script>
+</body>
+</html>
