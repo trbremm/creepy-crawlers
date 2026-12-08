@@ -36,6 +36,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); the rest is "for later" |
+| [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer done; seeing bug in the arena; edges and looming next |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
@@ -72,6 +73,13 @@ neurons placed in space that hear each other by distance, with structure that ca
   - geometric insulation (`gap`) stopped the parts from learning; `gap2` (uneven insulation) is planned.
 - **Direction:** it ran on Life; per the 12-08 decision, its lessons should be tested again on shape-matched parts (adder chains, trees).
 - It keeps its own log entries on that branch until it is merged.
+
+### 2b. Vision schools (`vision/`, plan `vision/PLAN.md`): **active, started 12-08**
+- Eye = a ring of identical slices (one shared part, `Ribbon(loop=True)`); output = the field-port arrow over the eye (geometric, any size).
+- **Bearing**: needs a **mirror-paired** eye (the part's ring plus its mirror image); then 2-4 deg on eyes of 8-32 units, trained at 12; picks the brighter of two blobs 88-90% (3 seeds). Arrow length is right only at the trained size.
+- **Motion**: learns with a high-pass input (3 of 3; 87-98% on 6-32 units) or with a delayed second stratum (2 of 3). The **moire** two-stratum eye (spacings 12 and 13) fails (0 of 3).
+- **Steer** part on the arrow (3 seeds); the **seeing bug** (eye ring -> bearing -> steer replacing the two hand eyes): see LOG 12-08 seeing-bug entry.
+- Next: edges, looming; moire as a read-out or in time; arrow length that holds across sizes.
 
 ### 3. Super bug and navigation (`walk/`): **paused since 12-06**
 - Done:

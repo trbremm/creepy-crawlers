@@ -6,3 +6,32 @@ strat flat s3 step 1000 loss 0.2148 482s
 strat flat s3 step 1250 loss 0.1928 658s
 strat flat s3 step 1500 loss 0.1832 852s
 strat flat s3 step 1750 loss 0.1626 1048s
+strat flat s3 step 2000 loss 0.1511 1240s
+strat flat s3 step 2250 loss 0.1517 1435s
+strat flat s3 step 2500 loss 0.1346 1633s
+strat flat s3 step 2750 loss 0.1480 1836s
+strat flat s3 step 3000 loss 0.1746 2050s
+strat flat s3 N6_mixed {'rmse': 0.356, 'sign': 0.898, 'sign_slow': 0.764, 'corr': 0.813}
+strat flat s3 N6_blobs {'rmse': 0.42, 'sign': 0.834, 'sign_slow': 0.847, 'corr': 0.732}
+strat flat s3 N6_gratings {'rmse': 0.323, 'sign': 0.932, 'sign_slow': 0.881, 'corr': 0.883}
+strat flat s3 N6_bar {'rmse': 0.264, 'sign': 0.963, 'sign_slow': 0.876, 'corr': 0.917}
+strat flat s3 N8_mixed {'rmse': 0.316, 'sign': 0.934, 'sign_slow': 0.777, 'corr': 0.86}
+strat flat s3 N8_blobs {'rmse': 0.379, 'sign': 0.899, 'sign_slow': 0.692, 'corr': 0.789}
+strat flat s3 N8_gratings {'rmse': 0.257, 'sign': 0.96, 'sign_slow': 0.792, 'corr': 0.909}
+strat flat s3 N8_bar {'rmse': 0.247, 'sign': 0.966, 'sign_slow': 0.796, 'corr': 0.924}
+strat flat s3 N12_mixed {'rmse': 0.282, 'sign': 0.949, 'sign_slow': 0.812, 'corr': 0.882}
+strat flat s3 N12_blobs {'rmse': 0.335, 'sign': 0.93, 'sign_slow': 0.74, 'corr': 0.845}
+strat flat s3 N12_gratings {'rmse': 0.266, 'sign': 0.962, 'sign_slow': 0.789, 'corr': 0.908}
+strat flat s3 N12_bar {'rmse': 0.262, 'sign': 0.964, 'sign_slow': 0.894, 'corr': 0.92}
+strat flat s3 N16_mixed {'rmse': 0.319, 'sign': 0.958, 'sign_slow': 0.789, 'corr': 0.859}
+strat flat s3 N16_blobs {'rmse': 0.354, 'sign': 0.94, 'sign_slow': 0.74, 'corr': 0.848}
+strat flat s3 N16_gratings {'rmse': 0.292, 'sign': 0.962, 'sign_slow': 0.781, 'corr': 0.905}
+strat flat s3 N16_bar {'rmse': 0.286, 'sign': 0.967, 'sign_slow': 0.826, 'corr': 0.915}
+strat flat s3 N24_mixed {'rmse': 0.325, 'sign': 0.942, 'sign_slow': 0.729, 'corr': 0.849}
+strat flat s3 N24_blobs {'rmse': 0.381, 'sign': 0.919, 'sign_slow': 0.556, 'corr': 0.831}
+strat flat s3 N24_gratings {'rmse': 0.28, 'sign': 0.958, 'sign_slow': 0.786, 'corr': 0.903}
+strat flat s3 N24_bar {'rmse': 0.389, 'sign': 0.951, 'sign_slow': 0.801, 'corr': 0.891}
+strat flat s3 N32_mixed {'rmse': 0.353, 'sign': 0.932, 'sign_slow': 0.743, 'corr': 0.837}
+strat flat s3 N32_blobs {'rmse': 0.429, 'sign': 0.909, 'sign_slow': 0.711, 'corr': 0.809}
+strat flat s3 N32_gratings {'rmse': 0.316, 'sign': 0.946, 'sign_slow': 0.773, 'corr': 0.886}
+strat flat s3 N32_bar {'rmse': 0.441, 'sign': 0.937, 'sign_slow': 0.716, 'corr': 0.869}
