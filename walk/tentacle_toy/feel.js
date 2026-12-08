@@ -155,12 +155,44 @@ function makeFeel(mj, FW, opts = {}) {
     const B = { h: Float64Array.from(QUIET), t: 20 }; for (let t = 0; t < hold; t++) touchStep(B, skin); return touchRead(B, false); }
   // bendStep: the bend cell on every segment. own: N x 6 senses (angle / 1.2, tanh(speed / 5), sin and cos of the angle from the arm's
   // rest heading, tanh(force / 5), 0); G: { seg, side } or null; st: { up, down } messages. Returns the two muscle commands per segment.
-  function bendStep(own, G, st) { const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(16), hid = new Float64Array(16), zend = G ? (G.seg + 1) * SL : 0, aR = new Float64Array(N), aL = new Float64Array(N);
-    for (let k = 0; k < N; k++) { for (let i = 0; i < 6; i++) X[i] = own[k * 6 + i]; for (let i = 0; i < 3; i++) { X[6 + i] = k > 0 ? st.down[(k - 1) * 3 + i] : 0; X[9 + i] = k < N - 1 ? st.up[(k + 1) * 3 + i] : 0; }
-      X[12] = G ? (k * SL - zend) / REACH : 0; X[13] = G ? G.side : 0; X[14] = G ? SL / 0.2 : 0; X[15] = 1;
-      for (let o = 0; o < 16; o++) { let v = WB.l1_bias[o]; for (let i = 0; i < 16; i++) v += WB.l1_weight[o * 16 + i] * X[i]; hid[o] = Math.tanh(v); }
-      const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let v = WB.l2_bias[o]; for (let i = 0; i < 16; i++) v += WB.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(v); }
+  function bendStep(own, G, st) { const up2 = new Float64Array(N * 3), down2 = new Float64Array(N * 3), X = new Float64Array(14 + K), hid = new Float64Array(16), aR = new Float64Array(N), aL = new Float64Array(N);
+    for (let k = 0; k < N; k++) { X.fill(0); for (let i = 0; i < 6; i++) X[i] = own[k * 6 + i]; for (let i = 0; i < 3; i++) { X[6 + i] = k > 0 ? st.down[(k - 1) * 3 + i] : 0; X[9 + i] = k < N - 1 ? st.up[(k + 1) * 3 + i] : 0; }
+      const WX = bendIn(G, k, 1e9, X), ni = WX.l1_weight.length / 16;      // G: { seg, side } -> the old cell and glue; G: { field } -> the field bend cell on its clean ring
+      for (let o = 0; o < 16; o++) { let v = WX.l1_bias[o]; for (let i = 0; i < ni; i++) v += WX.l1_weight[o * ni + i] * X[i]; hid[o] = Math.tanh(v); }
+      const o8 = new Float64Array(8); for (let o = 0; o < 8; o++) { let v = WX.l2_bias[o]; for (let i = 0; i < 16; i++) v += WX.l2_weight[o * 16 + i] * hid[i]; o8[o] = Math.tanh(v); }
       aR[k] = (o8[0] + 1) / 2; aL[k] = (o8[1] + 1) / 2; for (let i = 0; i < 3; i++) { up2[k * 3 + i] = o8[2 + i]; down2[k * 3 + i] = o8[5 + i]; } }
     st.up = up2; st.down = down2; return { aR, aL }; }
-  return { PORT, touchPort, FIELD, touchField, fieldRing, K, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep };
+  // ---- the drum touch skin (walk/tentskin_drum.py, PR 44; exported by feel_ref/export_drum.py into feel.json 'drum').
+  // Skin cells every S metres along the arm, whatever the number of muscle segments; each reads KT = 4 pressure points per side over its own
+  // patch. The trained part is a local cell per skin cell (8 readings -> 16 tanh -> 2; f(x) - f(0), so an untouched cell says exactly 0):
+  // q = |o0| how much is pressed, side = tanh(4 o1). The spread is not trained: the heat kernel exp(t L) of the skin chain (links 1/s^2,
+  // reflecting ends), t = W^2 / 2, a 10 cm spot in metres at any spacing. Its eigenvectors are cosines, so the kernel is written in closed
+  // form here (Python takes it from numpy's eigh; the check compares them). field_x = sqrt(2 pi) W (q s side) K / (sum q s) / s, field_y = 0.
+  // Each muscle segment reads the field at its centre (linear interpolation), as the port slice does in Python.
+  const DR = FW.drum || null, DRUM = !!DR, DKT = DR ? DR.KT : 4, DWID = DR ? DR.W : 0.1, DWS = DR ? Object.fromEntries(Object.entries(DR.seeds).map(([g, w]) => [g, F64(w)])) : null;
+  const drumRad = z => DR.R0 + (DR.R1 - DR.R0) * Math.min(1, Math.max(0, z / DR.L)), DKER = {};
+  function drumCells(S) { const nc = Math.round(DR.L / S), s = DR.L / nc, zc = Float64Array.from({ length: nc }, (_, c) => (c + 0.5) * s); return { nc, s, zc }; }
+  function drumKernel(nc, s) { const key = nc; if (DKER[key]) return DKER[key];
+    const t = DWID * DWID / 2, Kt = new Float64Array(nc * nc), lam = Array.from({ length: nc }, (_, m) => Math.exp(-t * 2 / (s * s) * (1 - Math.cos(Math.PI * m / nc))));
+    for (let i = 0; i < nc; i++) for (let j = 0; j < nc; j++) { let v = 0; for (let m = 0; m < nc; m++) v += lam[m] * (m ? 2 / nc : 1 / nc) * Math.cos(Math.PI * m * (i + 0.5) / nc) * Math.cos(Math.PI * m * (j + 0.5) / nc); Kt[i * nc + j] = v; }
+    return (DKER[key] = Kt); }
+  function drumLocal(w, x, o) { const h = new Float64Array(16), z = new Float64Array(16), ni = 2 * DKT;    // o = f(x) - f(0)
+    for (let a = 0; a < 16; a++) { let v = w.f_0_bias[a]; for (let i = 0; i < ni; i++) v += w.f_0_weight[a * ni + i] * x[i]; h[a] = Math.tanh(v); z[a] = Math.tanh(w.f_0_bias[a]); }
+    for (let b = 0; b < 2; b++) { let v = 0; for (let a = 0; a < 16; a++) v += w.f_2_weight[b * 16 + a] * (h[a] - z[a]); o[b] = v; } return o; }
+  // drumField: one skin reading (nc x 2 KT: side 0 points, then side 1) -> { cells: field_x per skin cell, seg: N x 2 at the segment centres, q, side }
+  function drumField(skin, S, seed = 1) { const { nc, s, zc } = drumCells(S), w = DWS[seed], Kt = drumKernel(nc, s), q = new Float64Array(nc), sd = new Float64Array(nc), o = new Float64Array(2), x = new Float64Array(2 * DKT); let M = 1e-6;
+    for (let c = 0; c < nc; c++) { for (let i = 0; i < 2 * DKT; i++) x[i] = skin[c * 2 * DKT + i]; drumLocal(w, x, o); q[c] = Math.abs(o[0]); sd[c] = Math.tanh(4 * o[1]); M += q[c] * s; }
+    const cells = new Float64Array(nc), A = Math.sqrt(2 * Math.PI) * DWID / M / s;
+    for (let i = 0; i < nc; i++) { let v = 0; for (let j = 0; j < nc; j++) v += q[j] * s * sd[j] * Kt[i * nc + j]; cells[i] = A * v; }
+    const seg = new Float64Array(N * 2);
+    for (let k = 0; k < N; k++) { const z = (k + 0.5) * SL; let v; if (z <= zc[0]) v = cells[0]; else if (z >= zc[nc - 1]) v = cells[nc - 1]; else { const f = z / s - 0.5, c = Math.floor(f); v = cells[c] + (cells[c + 1] - cells[c]) * (f - c); } seg[2 * k] = v; }
+    return { cells, seg, q, side: sd, zc }; }
+  // drumSkinOf: what the skin cells of spacing S read on the arm as it lies now (P: the N + 1 joints and tip; dist: the object's signed
+  // distance). Side 0 is the side that is +x on a hanging arm, as in skinOf. null if nothing touches.
+  function drumSkinOf(P, dist, S) { const { nc, s, zc } = drumCells(S), out = new Float64Array(nc * 2 * DKT); let any = false;
+    for (let c = 0; c < nc; c++) for (let j = 0; j < DKT; j++) { const z = zc[c] + ((j + 0.5) / DKT - 0.5) * s, k = Math.min(N - 1, Math.max(0, Math.floor(z / SL))), a = z / SL - k;
+      const dx = P[k + 1][0] - P[k][0], dz = P[k + 1][1] - P[k][1], l = Math.hypot(dx, dz) || 1, lat = [-dz / l, dx / l], cx = P[k][0] + dx * a, cz = P[k][1] + dz * a, rr = drumRad(z) + DR.HS;
+      for (let sd = 0; sd < 2; sd++) { const sg = sd ? -1 : 1, pen = Math.max(0, -dist(cx + sg * lat[0] * rr, cz + sg * lat[1] * rr)); if (pen > 0) { out[c * 2 * DKT + sd * DKT + j] = Math.log1p(1000 * pen); any = true; } } }
+    return any ? out : null; }
+  return { PORT, touchPort, FIELD, touchField, fieldRing, K, N, SL, L, BASEZ, NT, TA, TB, DTT, SHAPES, SEGS, radii, sdf, sample, press, touchNew, touchStep, touchRead, world, SKX, SKZ, KP, HS, skinOf, replay, bendStep, bendIn, DRUM, drumCells, drumKernel, drumField, drumSkinOf };
 }
