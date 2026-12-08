@@ -1,0 +1,44 @@
+{
+ "name": "antenna_v3_s1",
+ "kind": "cell",
+ "job": "antenna",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(steer in, 0)",
+   "(left feeler, right feeler)"
+  ],
+  "outputs": [
+   "steer out"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "antenna",
+   "SEED": 1
+  },
+  "steps": 2000,
+  "teacher": "s_out = clip((1 - max(fl, fr)) s + 2 (fr - fl) + 1.5 min(fl, fr)): turn away from the touched side, left when both touch"
+ },
+ "scores": {
+  "rmse": 0.2049064338207245,
+  "sign": 0.8559508919715881,
+  "rmse_late1": 0.1408931314945221,
+  "rmse_late2": 0.12379347532987595,
+  "rmse_ontime": 0.20588642358779907
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
+ "minutes": 12.7,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v3"
+}

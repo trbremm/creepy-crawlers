@@ -1,0 +1,23 @@
+relay s1 step 1 loss 0.4357 1s
+relay s1 step 250 loss 0.0140 89s
+relay s1 step 500 loss 0.0058 193s
+relay s1 step 750 loss 0.0043 328s
+relay s1 step 1000 loss 0.0042 442s
+relay s1 step 1250 loss 0.0032 526s
+relay s1 step 1500 loss 0.0044 611s
+relay s1 step 1750 loss 0.0030 734s
+relay s1 step 2000 loss 0.0026 830s
+relay s1 step 2250 loss 0.0029 940s
+relay s1 step 2500 loss 0.0030 1052s
+relay s1 step 2750 loss 0.0029 1172s
+relay s1 step 3000 loss 0.0029 1269s
+relay s1 step 3250 loss 0.0025 1377s
+relay s1 step 3500 loss 0.0039 1479s
+relay s1 step 3750 loss 0.0029 1624s
+relay s1 step 4000 loss 0.0025 1710s
+relay s1 alone_12: {'followed': 1.0, 'tail': True, 'rmse_tail': 0.04729418829083443, 'rmse_median': 0.023142922669649124, 'n': 12}
+relay s1 alone_24: {'followed': 1.0, 'tail': True, 'rmse_tail': 0.2485688179731369, 'rmse_median': 0.04539196565747261, 'n': 24}
+relay s1 alone_96: {'followed': 0.2291666716337204, 'tail': False, 'rmse_tail': 0.5362491011619568, 'rmse_median': 0.5032943487167358, 'n': 96}
+relay s1 joins_every4_24: {'followed': 1.0, 'tail': True, 'rmse_tail': 0.058392610400915146, 'rmse_median': 0.03313754126429558, 'n': 24}
+relay s1 joins_every4_96: {'followed': 1.0, 'tail': True, 'rmse_tail': 0.19149629771709442, 'rmse_median': 0.11286139488220215, 'n': 96}
+relay_s1: ready True (29.2 min)

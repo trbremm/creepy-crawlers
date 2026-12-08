@@ -1,0 +1,53 @@
+{
+ "name": "wave_body_s3",
+ "kind": "chain",
+ "job": "body",
+ "seed": 3,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "ribbon/fieldport.py",
+  "env": {
+   "CODE": "dip",
+   "JOB": "body",
+   "SEED": 3
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins",
+  "log": "LOG 2026-12-08 10:05, 10:19"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "amp_tail": 1.006,
+   "phase_tail": -0.2
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "amp_tail": 0.947,
+   "phase_tail": -9.2
+  },
+  "ports_every6_24": {
+   "followed": 1.0,
+   "amp_tail": 1.061,
+   "phase_tail": 1.8
+  },
+  "alone_96": {
+   "followed": 0.3020833432674408,
+   "amp_tail": 0.897,
+   "phase_tail": -102.3
+  },
+  "ports_every6_96": {
+   "followed": 1.0,
+   "amp_tail": 1.005,
+   "phase_tail": 1.9
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)"
+}
