@@ -17,7 +17,7 @@ for kind in ('sup', 'es'):
 if 'hand' in tests: out['fins'].insert(0, dict(name='hand glue', seed='–', rmse=None, course=tests['hand']))
 rows = []
 def day_rows(prefix, label):
-    for f in sorted(glob.glob(f'{R}/{prefix}_day_*.json')):
+    for f in sorted(g for g in glob.glob(f'{R}/{prefix}_day_*.json') if '3worlds' not in g):
         d = ld(f); mus = os.path.basename(f)[len(prefix) + 5:-5]
         for k, v in d.items():
             rows.append((label, k if k == 'hand_twin' else mus, k, mean(v['eaten']), len(v['eaten'])))

@@ -173,3 +173,4 @@ if __name__ == '__main__':
     elif STAGE == 'es': school_es()
     elif STAGE == 'test':
         out = {n: fin_tests(n if n == 'hand' else lib.load(n)) for n in os.environ.get('PARTS', 'hand').split(',')}; print(json.dumps(out, indent=1))
+        if os.environ.get('SAVE'): p = f'{HERE}/results/fin_course_tests.json'; old = json.load(open(p)) if os.path.exists(p) else {}; old.update(out); json.dump(old, open(p, 'w'), indent=1)
