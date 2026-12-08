@@ -77,3 +77,9 @@ Current day only. Earlier days are in `log/` (one file per day the entries were 
 - or move on to the basic volumes plan (`ribbon/PLAN_basic_volumes.md`).
 
 9 runs.
+
+## 2026-12-08 06:00 — Site landing page now links every page
+
+**Owner:** "update the landing page to point to the other pages". The landing page (`docs/index.html`) linked only critters, tentacle, catalog and lab; the four `docs/volume/` pages (viewer, clustering passes, looping volumes, seams) were reachable only from each other.
+
+**Change.** `docs/index.html`: new "Every page on this site" box under the demo buttons, one line per page (8 pages), same palette and panel style as the chapter list; footer date to 2026-12-08. `docs/README.md`: lists the other pages and says to add a line to that box for any new page. No results changed.

@@ -22,6 +22,11 @@ a{color:var(--acc)}
 nav.toc{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
 nav.toc li{break-inside:avoid;font-size:15px}
+nav.pages{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+nav.pages dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+nav.pages dt{font-weight:600}
+nav.pages dd{margin:0;color:var(--mute)}
+@media (max-width:640px){nav.pages dl{grid-template-columns:1fr;gap:2px}nav.pages dd{margin-bottom:8px}}
 .demo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0;padding:16px 18px;border:2px solid var(--acc);border-radius:12px;background:var(--panel)}
 .demo a.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--acc);color:var(--panel);text-decoration:none;font-weight:600}
 section.ch{margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
@@ -88,6 +93,20 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <a class="btn" href="lab/">Make your own brain →</a>
   <span class="small">Every trained unit as a tile, and what happens when units are copied, transplanted, overlaid, mirrored or paired, drawn as small Feynman-style diagrams with their evidence. Then wire real trained units into a brain of your own and watch a bug live with it.</span>
 </div>
+
+<nav class="pages" id="pages" aria-label="All pages on this site">
+<strong>Every page on this site</strong>
+<dl>
+  <dt><a href="critters/">Live critters</a></dt><dd>A creature built from the trained parts, running in your browser; drop moths and pull off legs.</dd>
+  <dt><a href="tentacle/">Ink tentacle</a></dt><dd>A tentacle with one small rule per segment, simulated live with MuJoCo physics, catching what drifts past.</dd>
+  <dt><a href="catalog/">Periodic table of volumes</a></dt><dd>Every trained unit as a tile, and the operations between units drawn as small diagrams with their evidence.</dd>
+  <dt><a href="lab/">Make your own brain</a></dt><dd>Wire real trained units together and watch a bug live with the brain you built.</dd>
+  <dt><a href="volume/">Volume viewer</a></dt><dd>Neurons at their places in space with their links, stepping through one recorded memory episode.</dd>
+  <dt><a href="volume/passes.html">Clustering passes</a></dt><dd>Neurons above a Game of Life board being regrouped and moved during training, pass by pass.</dd>
+  <dt><a href="volume/ribbon.html">Looping volumes</a></dt><dd>Where the trained neurons sit in the volumes with no ends from <a href="#ribbon">chapter 11</a>.</dd>
+  <dt><a href="volume/seams.html">How seams work</a></dt><dd>Nine animated steps on a looping volume; add or remove seams and run the real trained weights in your browser.</dd>
+</dl>
+</nav>
 
 <section id="map" style="margin:28px 0 0">
 <h2>The nervous system at a glance</h2>
@@ -427,7 +446,7 @@ turn = np.clip(dr - dl, -1, 1)</code></pre>
 
 <footer>
 <p>Field notes, updated as the exploration goes on. Numbers come from the result files in the repository; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-04.</p>
+<p>Last updated 2026-12-08.</p>
 </footer>
 </div>
 </body>
