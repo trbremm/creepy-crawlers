@@ -5,7 +5,8 @@ ex = ["steady", "falls", "shift3", "g2.5", "speed2", "steps80", "side", "up", "d
 names = {"V4": "V4 ordered sheet (cog_orient)", "V6": "V6 shuffled sheet (cog_orient)", "S0": "S0 sheet + empty shortcut slot",
          "S1": "S1 +2 long links (1%)", "S5": "S5 +9 long links (5%)", "S20": "S20 +35 long links (20%)",
          "S20loc": "S20loc +35 local links", "NEAR": "NEAR read-out moved next to inputs",
-         "LF": "LF learned soft fold", "F2": "F2 top-2 learned contacts", "F9": "F9 top-9 learned contacts"}
+         "LF": "LF learned soft fold", "F2": "F2 top-2 learned contacts", "F9": "F9 top-9 learned contacts",
+         "NEARS1": "NEARS1 moved read-out + 2 random long links", "R40": "R40 ordered sheet, 40 settles"}
 def load(l):
     fs = sorted(glob.glob(f"{OLD}/{l}_final_s[0-9].json")) if l in ("V4", "V6") else sorted(glob.glob(f"{HERE}/results/{l}_s[0-9].json"))
     return [json.load(open(f)) for f in fs]

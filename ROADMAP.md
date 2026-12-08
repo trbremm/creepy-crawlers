@@ -1,8 +1,8 @@
 # Roadmap: goals, decisions, lines of work and plans
 
 The one page that says where the project stands and what could come next. Kept by Claude in VS Code; last checked 2026-12-08.
-Details live elsewhere: numbers in the logs (`LOG.md`, `log/<day>.md`), the reviewer's notes in `REVIEW.md` and `review/`, finished parts in
-`PARTS.md`, and each plan in its own file (table below). Update this page when a line of work starts, stops or changes direction.
+Details live elsewhere: numbers in the logs (`LOG.md`, `log/<day>.md`), finished parts in `PARTS.md`, and each plan in its own file
+(table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
 The owner picks what runs next; the order below is a proposal.
 
 ## The goal
@@ -20,6 +20,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | 12-07 19:23 | **The bar for a part:** exact at its trained size in every seed. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
 | 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
 | 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
+| 12-08 | **No reviewer step.** `REVIEW.md` and `review/` are kept as history; nothing in them is an open item. | `CLAUDE.md` |
 | 12-08 | **Game of Life is no longer a target.** A flat-grid rule gains nothing from shape. Its lessons are carried to shape-matched parts. | LOG 12-08 05:34 |
 | 12-07 / 12-08 | **A part that joins others must follow its current input** (one resting state per input). It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
 | 12-06 | **Every hand rule gets a school eventually.** Hand-built parts are probes and the bar a school must reach. | log/2026-12-06 |
@@ -95,7 +96,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - The owner's framing: hearing is a vehicle for general lessons.
 
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
-- Site: https://trbremm.github.io/creepy-crawlers/. The critters demo, "make your own brain", the tentacle, and the volume viewer (`docs/volume/`).
+- Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
 
 ### 7. Smaller and older lines

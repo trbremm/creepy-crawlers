@@ -25,8 +25,8 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`LOG.md`** (today) and **`log/<day>.md`** (earlier days): every run with its numbers. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
-- **`REVIEW.md`** (today) and **`review/<day>.md`**: the reviewer's notes.
-- **`docs/`**: the project site (GitHub Pages, see `docs/README.md`), including the volume viewer `docs/volume/`.
+- **`REVIEW.md`** and **`review/<day>.md`**: the former reviewer's notes, kept as history only (no reviewer step since 2026-12-08).
+- **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page explains the method; the development history is in `docs/notes/`; the volume viewer is `docs/volume/`.
 
 ## What is here (folders)
 
@@ -70,17 +70,15 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
 
-## Working agreement: lab notebook shared with Claude on claude.ai
+## Working agreement: lab notebook
 
-Claude in the claude.ai app ("the reviewer") can read this folder and reviews the work asynchronously. It also keeps the project write-ups.
-
-- **Before starting work in a session, read `REVIEW.md`** (if it exists) and act on open items. Mark them done in `LOG.md`; don't edit `REVIEW.md` yourself.
 - **Keep `LOG.md` up to date**, appending a new dated entry after every run or meaningful change:
   - what was run (command, env vars, seeds, steps), and code changes (file + one line why);
   - the numbers (copy the key lines; put long outputs in a `results/` file and link it);
   - anything odd, failed or suspicious, including results that look too good;
   - what you plan next.
-- **The log is rotated (owner, 2026-12-07).** `LOG.md` holds the current day only. Earlier days are in `log/<day>.md`, one file per day the entries were added, listed at the top of `LOG.md`. When you write the first entry of a new day, first run `python log/rotate.py` (it moves the finished days, rebuilds the index and checks that no line was lost), then append as usual. When looking up an older entry ("LOG.md 2026-12-01"), look in `log/`. `REVIEW.md` is rotated the same way by the reviewer (`review/rotate.py`): older review entries ("REVIEW 12-05 14:10") are in `review/<day>.md`.
+- **The log is rotated (owner, 2026-12-07).** `LOG.md` holds the current day only. Earlier days are in `log/<day>.md`, one file per day the entries were added, listed at the top of `LOG.md`. When you write the first entry of a new day, first run `python log/rotate.py` (it moves the finished days, rebuilds the index and checks that no line was lost), then append as usual. When looking up an older entry ("LOG.md 2026-12-01"), look in `log/`.
+- **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Prefer several seeds over one. Say how many runs a claim rests on.
 - **Before running:** write the design and predictions as a LOG entry, then compare against them, plainly, when the results are in.

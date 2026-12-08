@@ -32,6 +32,7 @@ F, tt, C = R.F, R.tt, R.C
 E = os.environ.get
 OUT, DTT, TICK = R.OUT, R.DTT, R.TICK
 H, M, NHUB, NTR, NL, HUBG = int(E('GH', '32')), 4, 4, 4, 4, 4
+ABL = set(filter(None, E('ABL', '').split(',')))   # lesions at run time (topology test): hub, ll, tr, dial; empty = none
 NX = 6 + 16 + 2 + 3 + 1
 
 
@@ -64,12 +65,16 @@ class Vol(nn.Module):
         inp = torch.cat([x, from_above, from_below, s['hub'], s['tr'][:, None].expand(B, n, NTR), s['ll']], 2)
         h = self.cell(inp.reshape(B * n, -1), s['h'].reshape(B * n, H)).reshape(B, n, H)
         e = self.e / self.e.norm(); dial = 1 + torch.tanh(self.dial(torch.cat([s['tr'], x[:, 0, 24:25]], 1)))   # (B, 1): transmitters + segment length
+        if 'dial' in ABL: dial = torch.ones_like(dial)
         h = h + (dial[:, :, None] - 1) * (h @ e)[:, :, None] * e
         o = self.out(h); dd = torch.tanh(o[..., :1]); act = torch.cat([(1 + dd) / 2, (1 - dd) / 2], 2); up, dn = torch.tanh(o[..., 1:1 + M]), torch.tanh(o[..., 1 + M:])
         hb = torch.tanh(self.hub(h)).reshape(B, n // HUBG, HUBG, NHUB).mean(2, keepdim=True).expand(B, n // HUBG, HUBG, NHUB).reshape(B, n, NHUB)
         tr = torch.tanh(self.tr(h)).mean(1)
         lo = torch.tanh(self.ll(h)); has = torch.zeros(1, n, 1); has[0, ::HUBG] = 1.0; partner = (torch.arange(n) + n // 2) % n
         ll = torch.sigmoid(self.llgate) * has * lo[:, partner] * has[:, partner]
+        if 'hub' in ABL: hb = torch.zeros_like(hb)
+        if 'tr' in ABL: tr = torch.zeros_like(tr)
+        if 'll' in ABL: ll = torch.zeros_like(ll)
         return act, dict(h=h, up=up, dn=dn, hub=hb, tr=tr, ll=ll)
 
 
