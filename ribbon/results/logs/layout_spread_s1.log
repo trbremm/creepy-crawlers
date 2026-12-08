@@ -1,0 +1,22 @@
+layout_spread_s1 step 1 loss 1.1687 exact 0.00 1s
+layout_spread_s1 step 500 loss 0.3326 exact 0.55 138s
+layout_spread_s1 step 1000 loss 0.0239 exact 0.97 277s
+layout_spread_s1 step 1500 loss 0.0101 exact 0.97 414s
+layout_spread_s1 step 2000 loss 0.0076 exact 0.98 555s
+layout_spread_s1 step 2500 loss 0.0025 exact 1.00 694s
+layout_spread_s1 step 3000 loss 0.0017 exact 1.00 832s
+layout_spread_s1 step 3500 loss 0.0010 exact 1.00 968s
+layout_spread_s1 step 4000 loss 0.0141 exact 0.98 1102s
+layout_spread_s1 one seam at join 0, exact at 8/16/32/64/128 bits: 0.995 1.000 1.000 1.000 1.000
+layout_spread_s1 half   rule 'not' 16 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+layout_spread_s1 half   rule 'not' 16 bits one          joins [15]               as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 16 bits two          joins [9, 10]            as designed 0.955  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 16 bits three        joins [8, 11, 13]        as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 16 bits four         joins [3, 13, 14, 15]    as designed 0.87  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 16 bits side_by_side joins [5, 6]             as designed 0.965  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 32 bits none         joins []                 as designed 1.0  (consistent 200, two answers 0)  as plain loop 1.00
+layout_spread_s1 half   rule 'not' 32 bits one          joins [5]                as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 32 bits two          joins [3, 24]            as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 32 bits three        joins [9, 10, 24]        as designed 0.955  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 32 bits four         joins [7, 13, 15, 29]    as designed 1.0  (consistent 200, two answers 0)  as plain loop 0.00
+layout_spread_s1 half   rule 'not' 32 bits side_by_side joins [5, 6]             as designed 0.99  (consistent 200, two answers 0)  as plain loop 0.00

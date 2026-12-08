@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creepy crawlers: field notes on tiny local rules</title>
-<meta name="description" content="Field notes from an exploration: small shared local rules that walk, sense, choose and remember, trained in isolated schools and put together into a creature.">
+<title>Creepy crawlers: building brains from small learned parts</title>
+<meta name="description" content="A method for building brains from small learned parts: neurons laid out in space, one shared local rule, skills trained alone in schools, and parts joined at standard ports.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3efe6,#16130f);--panel:light-dark(#fbf8f1,#211c16);--ink:light-dark(#2b1d12,#efe4d2);--mute:light-dark(#6b5a49,#b3a28c);--line:light-dark(#ddd2bf,#3a3128);--acc:light-dark(#7a3b1e,#d9925f);--code:light-dark(#efe8da,#2a231b)}
 *{box-sizing:border-box}
@@ -22,6 +22,11 @@ a{color:var(--acc)}
 nav.toc{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
 nav.toc li{break-inside:avoid;font-size:15px}
+nav.pages{margin:22px 0 8px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+nav.pages dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+nav.pages dt{font-weight:600}
+nav.pages dd{margin:0;color:var(--mute)}
+@media (max-width:640px){nav.pages dl{grid-template-columns:1fr;gap:2px}nav.pages dd{margin-bottom:8px}}
 .demo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0;padding:16px 18px;border:2px solid var(--acc);border-radius:12px;background:var(--panel)}
 .demo a.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--acc);color:var(--panel);text-decoration:none;font-weight:600}
 section.ch{margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
@@ -70,10 +75,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <body>
 <div class="wrap">
 
-<p class="num">Field notes · an exploration, not a paper</p>
+<p class="num">Volumetric networks · an exploration, not a paper</p>
 <h1>Creepy crawlers</h1>
-<p class="lede">Neurons laid out in space, each wired only to its neighbours, and one small rule shared by all of them. This is a notebook of what such rules learned to do on a laptop: walk on any number of legs, wriggle as a snake or a worm, steer, dodge, listen, choose between skills and remember which way round a wall is shorter. It also covers what they failed to learn.</p>
-<p>The aim is to <em>see</em> what emerges, not to beat other methods. Every result says how many independent runs (seeds) it rests on, because single runs have misled us before. Where a part was built by hand rather than learned, the notes say so.</p>
+<p class="lede">A way of building brains from small learned parts. Neurons are laid out in space and wired only to their neighbours, one small rule is shared by all of them, each skill is trained alone, and the trained parts are joined at standard ports into a creature that walks, senses, chooses and remembers.</p>
+<p>This page explains the method. The story of how it was found, chapter by chapter, is in <a href="notes/">the field notes</a>.</p>
 
 <div class="demo">
   <a class="btn" href="critters/">Open the live critters →</a>
@@ -89,322 +94,192 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <span class="small">Every trained unit as a tile, and what happens when units are copied, transplanted, overlaid, mirrored or paired, drawn as small Feynman-style diagrams with their evidence. Then wire real trained units into a brain of your own and watch a bug live with it.</span>
 </div>
 
-<section id="map" style="margin:28px 0 0">
-<h2>The nervous system at a glance</h2>
-<p>How the creature in the live demo is wired. Each sense feeds its own small skill brain, a chooser decides which skill steers, and a single turn command goes down to the legs, where every leg runs the same rule.</p>
-<div class="schem" role="img" aria-label="Schematic: seven senses, each wired to its own skill brain; the skill brains' turn commands go to a hand-written chooser, which also hears a learned memory lobe and the body's hunger and cold; the chooser sends one turn command to six legs that all run the same learned rule and are coupled to their neighbours.">
-<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
-  <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-arrowhead"/></marker>
-  </defs>
-  <!-- column headings -->
-  <text x="85" y="26" class="s-h" text-anchor="middle">Senses</text>
-  <text x="355" y="26" class="s-h" text-anchor="middle">Skill brains</text>
-  <text x="625" y="26" class="s-h" text-anchor="middle">Choosing and memory</text>
-  <text x="810" y="26" class="s-h" text-anchor="middle">Legs</text>
-  <text x="355" y="44" class="s-note" text-anchor="middle">each sees only its own sense</text>
+<nav class="pages" id="pages" aria-label="All pages on this site">
+<strong>Every page on this site</strong>
+<dl>
+  <dt><a href="notes/">How it developed</a></dt><dd>The field notes: every chapter of the exploration in order, with its numbers, seeds and failures.</dd>
+  <dt><a href="critters/">Live critters</a></dt><dd>A creature built from the trained parts, running in your browser; drop moths and pull off legs.</dd>
+  <dt><a href="tentacle/">Ink tentacle</a></dt><dd>A tentacle with one small rule per segment, simulated live with MuJoCo physics, catching what drifts past.</dd>
+  <dt><a href="catalog/">Periodic table of volumes</a></dt><dd>Every trained unit as a tile, and the operations between units drawn as small diagrams with their evidence.</dd>
+  <dt><a href="lab/">Make your own brain</a></dt><dd>Wire real trained units together and watch a bug live with the brain you built.</dd>
+  <dt><a href="volume/">Volume viewer</a></dt><dd>Neurons at their places in space with their links, stepping through one recorded memory episode.</dd>
+  <dt><a href="volume/passes.html">Clustering passes</a></dt><dd>Neurons above a Game of Life board being regrouped and moved during training, pass by pass.</dd>
+  <dt><a href="volume/ribbon.html">Looping volumes</a></dt><dd>Where the trained neurons sit in the volumes with no ends from <a href="notes/#ribbon">chapter 11 of the notes</a>.</dd>
+  <dt><a href="volume/seams.html">How seams work</a></dt><dd>Nine animated steps on a looping volume; add or remove seams and run the real trained weights in your browser.</dd>
+</dl>
+</nav>
 
-  <!-- senses -> skills, one row each -->
-  <g class="s-wire">
-    <line x1="150" y1="80" x2="253" y2="80" marker-end="url(#ah)"/><line x1="150" y1="138" x2="253" y2="138" marker-end="url(#ah)"/>
-    <line x1="150" y1="196" x2="253" y2="196" marker-end="url(#ah)"/><line x1="150" y1="254" x2="253" y2="254" marker-end="url(#ah)"/>
-    <line x1="150" y1="312" x2="253" y2="312" marker-end="url(#ah)"/><line x1="150" y1="370" x2="253" y2="370" marker-end="url(#ah)"/>
-    <line x1="150" y1="428" x2="166" y2="428"/><line x1="236" y1="428" x2="253" y2="428" marker-end="url(#ah)"/>
-  </g>
-  <g class="s-box-sense">
-    <rect x="20" y="58" width="130" height="44" rx="7"/><rect x="20" y="116" width="130" height="44" rx="7"/><rect x="20" y="174" width="130" height="44" rx="7"/>
-    <rect x="20" y="232" width="130" height="44" rx="7"/><rect x="20" y="290" width="130" height="44" rx="7"/><rect x="20" y="348" width="130" height="44" rx="7"/>
-    <rect x="20" y="406" width="130" height="44" rx="7"/>
-  </g>
-  <g class="s-t" text-anchor="middle">
-    <text x="85" y="85">eyes on food</text><text x="85" y="143">eyes on the spider</text><text x="85" y="201">5 antennae</text>
-    <text x="85" y="259">scent (2 tips)</text><text x="85" y="317">2 ears</text><text x="85" y="375">warmth</text><text x="85" y="433">6 feet</text>
-  </g>
-  <!-- lag organ (hand-built) -->
-  <rect x="166" y="410" width="70" height="36" rx="6" class="s-box-hand"/>
-  <text x="201" y="425" class="s-small" text-anchor="middle">lag organ</text><text x="201" y="438" class="s-small" text-anchor="middle">(by hand)</text>
-
-  <!-- skill brains (learned) -->
+<section id="method-glance" style="margin:28px 0 0">
+<h2>The method at a glance</h2>
+<div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature, partly by hand.">
+<svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="s-arrowhead"/></marker></defs>
   <g class="s-box-learned">
-    <rect x="255" y="58" width="200" height="44" rx="7"/><rect x="255" y="116" width="200" height="44" rx="7"/><rect x="255" y="174" width="200" height="44" rx="7"/>
-    <rect x="255" y="232" width="200" height="44" rx="7"/><rect x="255" y="290" width="200" height="44" rx="7"/><rect x="255" y="348" width="200" height="44" rx="7"/>
-    <rect x="255" y="406" width="200" height="44" rx="7"/>
+    <rect x="10" y="30" width="150" height="110" rx="8"/><rect x="195" y="30" width="150" height="110" rx="8"/><rect x="380" y="30" width="150" height="110" rx="8"/><rect x="565" y="30" width="150" height="110" rx="8"/>
   </g>
-  <g class="s-t">
-    <text x="268" y="78">seek food</text><text x="268" y="136">flee the spider</text><text x="268" y="194">dodge obstacles</text>
-    <text x="268" y="259">follow a scent trail</text><text x="268" y="317">go to the chirping mate</text><text x="268" y="375">find the warm spot</text><text x="268" y="433">follow the drumming</text>
-  </g>
-  <g class="s-small"><text x="268" y="94">two mirror halves + link</text><text x="268" y="210">two mirror halves + link</text></g>
-  <!-- the two halves icon -->
-  <g class="s-half"><rect x="412" y="70" width="14" height="20" rx="3"/><rect x="432" y="70" width="14" height="20" rx="3"/><rect x="412" y="186" width="14" height="20" rx="3"/><rect x="432" y="186" width="14" height="20" rx="3"/></g>
-  <g class="s-link"><line x1="426" y1="80" x2="432" y2="80"/><line x1="426" y1="196" x2="432" y2="196"/></g>
-
-  <!-- skills -> chooser -->
-  <g class="s-wire">
-    <path d="M455,80 C495,80 500,215 538,215" fill="none" marker-end="url(#ah)"/><path d="M455,138 C495,138 500,240 538,240" fill="none" marker-end="url(#ah)"/>
-    <path d="M455,196 C495,196 500,265 538,265" fill="none" marker-end="url(#ah)"/><path d="M455,254 C495,254 500,290 538,290" fill="none" marker-end="url(#ah)"/>
-    <path d="M455,312 C495,312 500,315 538,315" fill="none" marker-end="url(#ah)"/><path d="M455,370 C495,370 500,340 538,340" fill="none" marker-end="url(#ah)"/>
-    <path d="M455,428 C495,428 500,365 538,365" fill="none" marker-end="url(#ah)"/>
-  </g>
-  <text x="470" y="474" class="s-small" text-anchor="middle">7 turn commands</text>
-
-  <!-- memory lobe (learned) -->
-  <rect x="540" y="56" width="170" height="96" rx="8" class="s-box-learned"/>
-  <text x="552" y="78" class="s-t">memory lobe</text>
-  <text x="552" y="96" class="s-small">a ring of 24 units, one</text><text x="552" y="110" class="s-small">shared rule; learned in</text><text x="552" y="124" class="s-small">a school, used frozen:</text><text x="552" y="138" class="s-small">which way round a wall?</text>
+  <rect x="750" y="30" width="140" height="110" rx="8" class="s-box-hand"/>
+  <g class="s-wire"><line x1="160" y1="85" x2="193" y2="85" marker-end="url(#mh)"/><line x1="345" y1="85" x2="378" y2="85" marker-end="url(#mh)"/><line x1="530" y1="85" x2="563" y2="85" marker-end="url(#mh)"/><line x1="715" y1="85" x2="748" y2="85" marker-end="url(#mh)"/></g>
+  <g class="s-t" text-anchor="middle"><text x="85" y="22">1 · a rule</text><text x="270" y="22">2 · a volume</text><text x="455" y="22">3 · a school</text><text x="640" y="22">4 · a part</text><text x="820" y="22">5 · a creature</text></g>
+  <!-- 1 rule: a neuron and its neighbours -->
+  <g class="s-ring"><circle cx="85" cy="70" r="6"/></g>
+  <g class="s-wire"><line x1="85" y1="70" x2="55" y2="70"/><line x1="85" y1="70" x2="115" y2="70"/><line x1="85" y1="70" x2="85" y2="45"/><line x1="85" y1="70" x2="85" y2="95"/></g>
+  <g class="s-foot"><circle cx="55" cy="70" r="4"/><circle cx="115" cy="70" r="4"/><circle cx="85" cy="45" r="4"/><circle cx="85" cy="95" r="4"/></g>
+  <text x="85" y="122" class="s-small" text-anchor="middle">a few numbers, local links</text>
+  <!-- 2 volume: grid of identical dots -->
   <g class="s-ring">
-    <circle cx="688" cy="76" r="2.6"/><circle cx="694.9" cy="78.9" r="2.6"/><circle cx="697.8" cy="85.8" r="2.6"/><circle cx="694.9" cy="92.7" r="2.6"/><circle cx="688" cy="95.6" r="2.6"/><circle cx="681.1" cy="92.7" r="2.6"/><circle cx="678.2" cy="85.8" r="2.6"/><circle cx="681.1" cy="78.9" r="2.6"/>
+    <circle cx="230" cy="50" r="3"/><circle cx="250" cy="50" r="3"/><circle cx="270" cy="50" r="3"/><circle cx="290" cy="50" r="3"/><circle cx="310" cy="50" r="3"/>
+    <circle cx="230" cy="70" r="3"/><circle cx="250" cy="70" r="3"/><circle cx="270" cy="70" r="3"/><circle cx="290" cy="70" r="3"/><circle cx="310" cy="70" r="3"/>
+    <circle cx="230" cy="90" r="3"/><circle cx="250" cy="90" r="3"/><circle cx="270" cy="90" r="3"/><circle cx="290" cy="90" r="3"/><circle cx="310" cy="90" r="3"/>
   </g>
-  <line x1="625" y1="152" x2="625" y2="186" class="s-wire-hand" marker-end="url(#ah)"/>
-  <text x="632" y="172" class="s-small">wired by hand</text>
-
-  <!-- chooser (hand-built) -->
-  <rect x="540" y="190" width="170" height="196" rx="8" class="s-box-hand"/>
-  <text x="552" y="212" class="s-t">chooser</text>
-  <text x="552" y="228" class="s-small">a hand-written switch:</text>
-  <g class="s-small">
-    <text x="552" y="250">spider close → flee</text><text x="552" y="266">something ahead → dodge</text><text x="552" y="282">cold → warmth</text>
-    <text x="552" y="298">scent → follow it</text><text x="552" y="314">fed → go to the mate</text><text x="552" y="330">(by ear or by feet)</text><text x="552" y="346">otherwise → food</text>
-  </g>
-  <text x="552" y="372" class="s-small s-mute">tried instead: a learned hub</text>
-
-  <!-- body state -->
-  <rect x="540" y="430" width="170" height="44" rx="7" class="s-box-hand"/>
-  <text x="625" y="450" class="s-t" text-anchor="middle">body state</text><text x="625" y="465" class="s-small" text-anchor="middle">hunger, cold</text>
-  <line x1="625" y1="430" x2="625" y2="390" class="s-wire-hand" marker-end="url(#ah)"/>
-
-  <!-- chooser -> legs -->
-  <line x1="710" y1="288" x2="748" y2="288" class="s-wire-strong" marker-end="url(#ah)"/>
-  <text x="729" y="278" class="s-small" text-anchor="middle">turn</text>
-
-  <!-- legs (learned) -->
-  <rect x="750" y="150" width="140" height="280" rx="10" class="s-box-learned"/>
-  <line x1="820" y1="188" x2="820" y2="392" class="s-body"/>
-  <g class="s-leg">
-    <line x1="820" y1="210" x2="776" y2="198"/><line x1="820" y1="210" x2="864" y2="198"/>
-    <line x1="820" y1="290" x2="772" y2="290"/><line x1="820" y1="290" x2="868" y2="290"/>
-    <line x1="820" y1="370" x2="776" y2="382"/><line x1="820" y1="370" x2="864" y2="382"/>
-  </g>
-  <g class="s-couple">
-    <line x1="776" y1="206" x2="772" y2="282"/><line x1="772" y1="298" x2="776" y2="374"/>
-    <line x1="864" y1="206" x2="868" y2="282"/><line x1="868" y1="298" x2="864" y2="374"/>
-    <line x1="784" y1="198" x2="856" y2="198"/><line x1="780" y1="290" x2="860" y2="290"/><line x1="784" y1="382" x2="856" y2="382"/>
-  </g>
-  <g class="s-foot">
-    <circle cx="776" cy="198" r="7"/><circle cx="864" cy="198" r="7"/><circle cx="772" cy="290" r="7"/><circle cx="868" cy="290" r="7"/><circle cx="776" cy="382" r="7"/><circle cx="864" cy="382" r="7"/>
-  </g>
-  <text x="820" y="170" class="s-small" text-anchor="middle">the same rule in every leg</text>
-  <text x="820" y="414" class="s-small" text-anchor="middle">coupled to neighbours</text>
-  <!-- feet back to the senses: the feet are also a sense -->
-  <path d="M820,430 C820,560 85,560 85,452" fill="none" class="s-wire-faint" marker-end="url(#ah)"/>
-  <text x="452" y="532" class="s-small s-mute" text-anchor="middle">the feet are also ears: they feel thumps through the ground</text>
-
-  <!-- legend -->
-  <g transform="translate(20,572)">
-    <rect x="0" y="-11" width="26" height="14" rx="3" class="s-box-learned"/><text x="34" y="0" class="s-small">learned (trained, then frozen)</text>
-    <rect x="230" y="-11" width="26" height="14" rx="3" class="s-box-hand"/><text x="264" y="0" class="s-small">built by hand</text>
-    <rect x="370" y="-11" width="26" height="14" rx="3" class="s-box-sense"/><text x="404" y="0" class="s-small">sense</text>
-    <rect x="470" y="-11" width="26" height="14" rx="3" class="s-half"/><text x="504" y="0" class="s-small">one half of a mirror pair (the line between = the link)</text>
+  <text x="270" y="122" class="s-small" text-anchor="middle">the same rule everywhere</text>
+  <!-- 3 school -->
+  <text x="455" y="62" class="s-small" text-anchor="middle">one skill, its own world,</text><text x="455" y="78" class="s-small" text-anchor="middle">its own senses only,</text><text x="455" y="94" class="s-small" text-anchor="middle">easy first, then harder</text>
+  <text x="455" y="122" class="s-small" text-anchor="middle">trained, then frozen</text>
+  <!-- 4 part -->
+  <rect x="605" y="50" width="70" height="44" rx="5" class="s-half"/>
+  <line x1="590" y1="72" x2="605" y2="72" class="s-wire-strong"/><line x1="675" y1="72" x2="690" y2="72" class="s-wire-strong"/>
+  <text x="640" y="122" class="s-small" text-anchor="middle">datasheet + standard ports</text>
+  <!-- 5 creature -->
+  <text x="820" y="62" class="s-small" text-anchor="middle">parts joined at ports;</text><text x="820" y="78" class="s-small" text-anchor="middle">a chooser picks which</text><text x="820" y="94" class="s-small" text-anchor="middle">one steers</text>
+  <text x="820" y="122" class="s-small" text-anchor="middle">glue partly by hand</text>
+  <g transform="translate(10,176)">
+    <rect x="0" y="-11" width="26" height="14" rx="3" class="s-box-learned"/><text x="34" y="0" class="s-small">learned</text>
+    <rect x="110" y="-11" width="26" height="14" rx="3" class="s-box-hand"/><text x="144" y="0" class="s-small">still partly built by hand</text>
   </g>
 </svg>
 </div>
-<p class="small mute">Not shown: in the demo the creature also keeps practising in its head on imagined copies of its body, and keeps a change only if it does better. The spine experiment (two shared lines carrying traffic up and down) is still being tested.</p>
+<p>The clearest example so far is the <a href="#seams">seam</a>, just below: a twist in the shape of a trained volume that changes what it computes, with no retraining.</p>
+<p>The bet behind it: <b>a small rule repeated across space, trained on one skill at a time, gives parts that can be reused, resized and joined</b>, where one big network trained on everything at once gives a tangle that can't be taken apart. The sections below take the five steps in turn. Each claim says how many independent runs (seeds) it rests on, because single runs have misled us before.</p>
 </section>
 
-<nav class="toc" aria-label="Chapters">
-<strong>Chapters</strong>
+<section class="ch" id="seams">
+<p class="num">Featured result · seams</p>
+<h2>Seams: change what a volume computes by changing its shape</h2>
+<p>A looping volume adds numbers one bit per slice, and the carry runs round the loop as activity, not along a wire. A <b>seam</b> is one join in the loop where the next slice is seen turned by half a turn (or mirrored). Trained with a seam, the volume learns to <b>turn the carry over</b> wherever it crosses one.</p>
+<div class="pair" style="align-items:center">
+<figure style="margin:0"><img src="media/seams_place.gif" alt="A trained looping volume adding two numbers, shown with no seam, one seam, two seams and a moved seam; each time the answer matches the rule" loading="lazy" width="466" height="458"><figcaption>The same trained weights with seams added, moved and removed. No retraining; each layout is checked against the rule "the carry is turned over at every seam and nowhere else".</figcaption></figure>
+<ul class="facts" style="margin:0">
+<li>With one seam built in, the loop learns the turned-over carry exactly and keeps it from 8 to 128 bits: <b>100% in 6 of 6</b> volumes. A plain loop can't: 1–7% (3 of 3).</li>
+<li>Then the seam becomes <b>a part you can place</b>. Add a second, move it, or take it out, with the same weights: 99–100% in 6 of 6 each.</li>
+<li>Any arrangement of 0 to 16 seams of the volume's own kind: <b>87–100%</b> (6 volumes × 6 layouts).</li>
+<li>The volume did not learn "the end of the number". It learned "where the join is twisted".</li>
+</ul>
+</div>
+<div class="honest"><b>Limits:</b> swapping in the other kind of seam (mirror for half turn, or back) works in some volumes and not others (0–100%). Whether any marked place would do, or it has to be a twist, is not yet tested. Seeds are 3 per seam kind.</div>
+<div class="demo">
+  <a class="btn" href="volume/seams.html">See how seams work →</a>
+  <span class="small">Nine animated steps, running the real trained weights in your browser. At the end, click any join to add or remove a seam and test 100 sums yourself.</span>
+</div>
+</section>
+
+<nav class="toc" aria-label="Sections">
+<strong>The method</strong>
 <ol>
-  <li><a href="#map">The nervous system at a glance</a></li>
-  <li><a href="#rule">One rule, every place</a></li>
-  <li><a href="#legs">One rule per leg</a></li>
-  <li><a href="#chain">Snake and worm from one rule</a></li>
-  <li><a href="#transplant">A brain trained on a dot walks on legs</a></li>
-  <li><a href="#school">The skill school</a></li>
-  <li><a href="#halves">Two halves, crossed wires</a></li>
-  <li><a href="#memory">Memory that grows in a school</a></li>
-  <li><a href="#home">The way home</a></li>
-  <li><a href="#busy">A busy world</a></li>
-  <li><a href="#hub">The hub: a learned chooser</a></li>
-  <li><a href="#ribbon">A volume with no ends</a></li>
-  <li><a href="#failed">What did not work</a></li>
-  <li><a href="#how">How it is built</a></li>
+  <li><a href="#seams">Seams: shape changes the answer</a></li>
+  <li><a href="#volume">Neurons in space</a></li>
+  <li><a href="#shared">One rule, shared everywhere</a></li>
+  <li><a href="#shape">Shape does part of the work</a></li>
+  <li><a href="#school">Train each skill alone</a></li>
+  <li><a href="#parts">Parts, ports and operations</a></li>
+  <li><a href="#compose">Putting parts together</a></li>
+  <li><a href="#training">How the numbers are found</a></li>
+  <li><a href="#limits">What is still by hand</a></li>
 </ol>
 </nav>
 
-<section class="ch" id="rule">
-<p class="num">Chapter 1</p>
-<h2>One rule, every place</h2>
-<p>It started with Conway's Game of Life. A volume of neurons over the board, with every cell running the same small set of weights and seeing only its neighbours, learned the Life rule exactly from about 100 example pairs, using 594 weights. A network with separate weights at every location (152,000 weights) only blurred the rule, and a dense network (526,000) failed. The shared rule runs unchanged on bigger boards.</p>
-<p>That set the theme for everything after: <b>a small rule repeated across space beats a big network that has to learn the same thing many times over.</b></p>
-<div class="honest"><b>Traps exist.</b> HighLife (Life plus "a dead cell with 6 neighbours is born") made every network learn plain Life and stay there. The only thing that escaped was a network first trained on a general sub-skill, counting neighbours, with a new read-out on top.</div>
+<section class="ch" id="volume">
+<p class="num">1 · The building material</p>
+<h2>Neurons in space, wired to their neighbours</h2>
+<p>A <b>volumetric network</b> puts every neuron at a place in space and lets it talk only to neurons near it. There is no layer that sees everything. Whatever the network computes has to travel through space, step by step, the way a signal travels along a nerve or a wave along a body.</p>
+<p>Two kinds of volume are used here:</p>
+<ul class="facts">
+<li><b>Grid volumes.</b> Neurons sit on a regular grid, for example above every cell of a board or along every leg, and each one is linked to the few grid places around it.</li>
+<li><b>Point-cloud volumes.</b> There is no wiring at all. How strongly two neurons act on each other depends only on how far apart they are, through one curve shared by the whole volume, and training moves the neurons. Moving a neuron changes its links.</li>
+</ul>
+<p>Because everything is local, the structure can be looked at: which stretch of neurons holds a memory, where a cluster sits, what happens when a piece is cut out. The <a href="volume/">volume viewer</a> and <a href="volume/passes.html">clustering passes</a> pages show real trained volumes this way.</p>
 </section>
 
-<section class="ch" id="legs">
-<p class="num">Chapter 2</p>
-<h2>One rule per leg</h2>
-<p>A crawler seen from above. Every leg runs the same rule of <b>26 numbers</b>: a phase oscillator coupled to the leg opposite, the leg in front and the leg behind. Nothing says which gait to use. The rule was trained by evolution on 6 legs, then put unchanged on other bodies.</p>
+<section class="ch" id="shared">
+<p class="num">2 · The main idea</p>
+<h2>One rule, shared everywhere</h2>
+<p>Every place in a volume runs <b>the same small set of weights</b>. A leg, a body segment, a board cell or a slice of a ribbon all use one rule, and only what they sense differs. This is the single choice that has mattered most.</p>
+<ul class="facts">
+<li>The Game of Life rule was learned exactly from about 100 example boards with <b>594 shared weights</b>. Separate weights at every place (152,000) only blurred it, and a dense network (526,000) failed.</li>
+<li>One <b>26-number</b> leg rule, trained on 6 legs, runs unchanged on 8 to 24 legs, about 11% short of a rule trained there; about 10 generations of fine-tuning close the gap.</li>
+<li>A <b>20-number</b> segment rule slithers as a snake and crawls as a worm (2 of 3 seeds trained on both).</li>
+</ul>
+<p>The payoff is that <b>size is free</b>: train a small copy, then run the same rule on a bigger board, a longer body or more legs.</p>
 <div class="pair">
-<figure><img src="media/crawl_leg_6_2_mix_L6.gif" alt="Six-legged crawler walking with an alternating gait" loading="lazy"><figcaption>6 legs: an alternating gait formed from random starting phases.</figcaption></figure>
-<figure><img src="media/crawl_leg_6_2_mix_L12_dead3.gif" alt="Twelve-legged crawler walking with one leg removed" loading="lazy"><figcaption>The same 26 numbers on 12 legs, with one leg pulled off.</figcaption></figure>
+<figure><img src="media/crawl_leg_6_2_mix_L6.gif" alt="Six-legged crawler walking with an alternating gait" loading="lazy"><figcaption>The 26-number leg rule on the 6 legs it was trained on.</figcaption></figure>
+<figure><img src="media/crawl_leg_6_2_mix_L12_dead3.gif" alt="Twelve-legged crawler walking with one leg removed" loading="lazy"><figcaption>The same numbers on 12 legs, one pulled off.</figcaption></figure>
 </div>
-<ul class="facts">
-<li>Two gaits emerge, and the seed decides which one: <b>alternating</b> (about 30 m in 6 s; 4 of 6 runs) or <b>all legs together</b> (about 17 m; 2 of 6).</li>
-<li><b>Bigger bodies are easier.</b> From scratch, 12, 16 and 24 legs all reach 35.0–35.6 m (9 of 9 runs), and the "together" trap that catches 6 legs caught none of the 12 runs on 8 or more legs (32.6–35.6 m). Big bodies find a different gait: each foot is down only about 30% of the time, stepping faster, with a wave running along each side.</li>
-<li>Train small, deploy large: the 6-leg rule runs unchanged on 8–24 legs, about 11% short of a rule trained there. About 10 generations of fine-tuning close the gap.</li>
-</ul>
-<figure><img src="media/scale_leg.png" alt="Learning curves of the leg rule for bodies of 4 to 24 legs" loading="lazy"><figcaption>How learning scales with the number of legs (3 seeds per size, from scratch and fine-tuned from the 6-leg rule).</figcaption></figure>
-<div class="honest"><b>Did not happen:</b> a rule that switches gait by itself when the body changes. Training on mixed bodies left every run committed to one gait (0 of 3), and giving each leg its neighbours' grip as a sense didn't change that. A variant whose links depend on the body's shape changed pattern in 1 of 3 seeds, too few to count as working.</div>
 </section>
 
-<section class="ch" id="chain">
-<p class="num">Chapter 3</p>
-<h2>Snake and worm from one rule</h2>
-<p>A chain of links, each running the same <b>20-number</b> segment rule. In a bendy body it should slither; in a stretchy body it should crawl like an earthworm.</p>
-<div class="pair">
-<figure><img src="media/chain_seg_mix_12_2_snake_N24.gif" alt="A 24-link snake undulating" loading="lazy"><figcaption>One rule as a snake (trained on 12 links, shown on 24).</figcaption></figure>
-<figure><img src="media/chain_seg_mix_12_2_worm_N12.gif" alt="A 12-link worm crawling with a contraction wave" loading="lazy"><figcaption>The same rule as a worm.</figcaption></figure>
-</div>
+<section class="ch" id="shape">
+<p class="num">3 · Geometry</p>
+<h2>Shape does part of the work</h2>
+<p>Since links follow distance, the <b>shape</b> of a volume is part of the program. The clearest case is a ribbon of slices, one slice per bit, asked to add binary numbers whose carry wraps from the top bit back to the bottom. Trained on 8 bits and tested on 128:</p>
 <ul class="facts">
-<li>In <b>2 of 3</b> seeds trained on both bodies, the same rule slithers as a snake (about 3 body lengths in 6 s) and crawls as a worm (about 2.9). Underneath, it's the same head-to-tail wave of phases.</li>
-<li>The worm is learned every time (6 of 6). The snake is hard to find: 1 of 3 seeds trained on the snake alone.</li>
-<li>As a worm trained at each length from 6 to 48 links (3 seeds each), the rule always lands on about <b>0.6 to 1 wave along the body</b>. A rule moved to a new length keeps its old wave spacing, and fine-tuning fixes exactly that one property in about 10 generations.</li>
+<li><b>Closed into a loop</b>, the wrap is just the next neighbour: learned in 6 of 6 runs, and 100% exact at 128 bits in 3 of 3 with a direction-aware link curve.</li>
+<li><b>The same cloud with open ends</b> never learns it: about 40% exact at every length (6 of 6).</li>
+<li><b>Bent into a torus</b>, it learns 8 bits but falls to 0 by 32–64 bits in 5 of 6, because lengthening a ring straightens it and changes every distance the rule relied on.</li>
 </ul>
-</section>
-
-<section class="ch" id="transplant">
-<p class="num">Chapter 4</p>
-<h2>A brain trained on a dot walks on legs</h2>
-<p>Training a steering brain on a walking body is slow. So the brain was trained on a <b>dot</b> that only imitates how the legged body turns and speeds up, and then put on real legs <b>unchanged</b>.</p>
-<figure><img src="media/brain_2_on_legs1_L6_s300008.gif" alt="A six-legged crawler steering around obstacles towards a target" loading="lazy"><figcaption>A 43-number brain, trained only on the dot, steering a six-legged body through obstacles.</figcaption></figure>
-<ul class="facts">
-<li>The transplant works for <b>9 of 9</b> brain and leg-set pairs, with no retraining: time spent touching obstacles is 0.6–3.2% on legs it never saw, against 15–16% with its antennae switched off.</li>
-<li>It also works on 8 and 12 legs.</li>
-<li>Later, a lobe trained to face a goal by spinning on the spot learned to drive legs that can turn in place (3 of 3).</li>
-</ul>
-<figure><img src="media/show_face_and_go_2_s3.gif" alt="Crawler spinning on the spot to face a goal behind it, then walking" loading="lazy"><figcaption>Goal behind: spin on the spot to face it, then go.</figcaption></figure>
+<figure><img src="media/ribbon_modadd.png" alt="Exact sums against number of bits for looping cylinder, bent torus and open cylinder" loading="lazy"><figcaption>Trained on 8 bits, tested up to 128. Thin lines are seeds, thick lines their mean.</figcaption></figure>
+<p>The rule of thumb: <b>a volume extrapolates when making it bigger leaves every neuron's surroundings unchanged.</b> Some jobs can even be done by the shape alone: on a sphere, the geometry with no training at all lights the point opposite a smooth input spot, in 40 of 40 checks at radius 2 to 8. <a href="volume/ribbon.html">Looping volumes</a> shows where the trained neurons sit.</p>
 </section>
 
 <section class="ch" id="school">
-<p class="num">Chapter 5</p>
-<h2>The skill school</h2>
-<p>A recipe that kept working: <b>isolate</b> one skill in its own little world, where it is the only way to score; <b>grade</b> the difficulty (for example, things first appear in front, then all around); then <b>transplant</b> the result. Each skill brain has 152 numbers and 22 senses (eyes, antennae, scent, touch, ears, warmth, gravity) and gives a turn and a claw grip.</p>
+<p class="num">4 · Training</p>
+<h2>Train each skill alone, in a school</h2>
+<p>A creature that has to seek food, flee, dodge and remember all at once is hard to train. So each skill gets its own <b>school</b>:</p>
 <ul class="facts">
-<li><b>10 of 11 skills</b> learned in all 3 seeds: seek, avoid, flee, orbit, wall-hug, scent trail, hearing, warmth, climb, contour. Bump-without-antennae: 0 of 3.</li>
-<li>All of them transplant to legs. A 30-generation fine-tune on legs makes the steering calmer.</li>
-<li>Put together in one creature with a hand-written switch (spider close → run; something in front → dodge; cold → warmth; …), <b>the skills compose</b>. Showing each skill only its own senses turned out to be essential, and blending all skills at once interferes.</li>
+<li><b>Isolate:</b> a small world where this skill is the only way to score, and where the brain sees only the senses this skill needs.</li>
+<li><b>Grade:</b> easy cases first (food in front), then harder ones (food anywhere).</li>
+<li><b>Transplant:</b> freeze the result and move it into the creature, without retraining.</li>
+</ul>
+<p>This worked for <b>10 of 11 skills in all 3 seeds</b> (seek, avoid, flee, orbit, wall-hug, scent trail, hearing, warmth, climb, contour). Memory got schools too: <b>27 of 27</b> memory lobes scored 99–100% and still worked after silences 8 times longer than in training. A school can even be a stand-in body: a steering brain trained on a <b>dot</b> that only imitates how a legged body turns drove real legs unchanged in 9 of 9 pairs.</p>
+<figure><img src="media/brain_2_on_legs1_L6_s300008.gif" alt="A six-legged crawler steering around obstacles towards a target" loading="lazy"><figcaption>A 43-number brain trained only on a dot, steering a six-legged body through obstacles.</figcaption></figure>
+</section>
+
+<section class="ch" id="parts">
+<p class="num">5 · Joining</p>
+<h2>Parts, ports and operations</h2>
+<p>A trained, frozen volume becomes a <b>part</b>, with a datasheet like an electronic component: what it takes in, what it gives out, the size at which it is exact, and how many seeds that rests on. Parts meet at <b>ports</b>, standard interfaces that fix what a signal means, so that a part trained in one school can be plugged into a part trained in another.</p>
+<ul class="facts">
+<li>Without a fixed meaning, trained parts split into two opposite conventions and join only within one (40 of 40 inside a family, 0 across).</li>
+<li>With a <b>labelled port</b>, a small extra loss that fixes what the port signal means, random boards of parts were at least 90% exact in 40 of 40 at 16 and 32 bits and 39 of 40 at 64.</li>
+</ul>
+<p>Some changes need no retraining at all, only an edit to the shape or the weights:</p>
+<table>
+<thead><tr><th>operation</th><th>what it does</th><th>rests on</th></tr></thead>
+<tbody>
+<tr><td><a href="#seams">seam</a> (half turn in a loop)</td><td>turns the carried signal over at that join; several seams multiply out</td><td>volumes trained with a seam: 6, 3 seeds per seam kind</td></tr>
+<tr><td>twist (a tree branch turned over)</td><td>NOT on that branch</td><td>read in 6 of 6 volumes</td></tr>
+<tr><td>negated twin</td><td>the same function with every activity's sign flipped</td><td>exact, 3 of 3</td></tr>
+<tr><td>reflect</td><td>the same skill for the other side of the body</td><td>used in the <a href="tentacle/">tentacle</a></td></tr>
+</tbody>
+</table>
+<p>The <a href="catalog/">periodic table of volumes</a> lists every part and these operations, each with its evidence.</p>
+</section>
+
+<section class="ch" id="compose">
+<p class="num">6 · The creature</p>
+<h2>Putting parts together</h2>
+<p>In the <a href="critters/">live critters</a>, seven senses each feed their own skill part, a chooser decides which skill steers, and one turn command goes down to six legs that all run the same leg rule. <a href="notes/#map">The wiring diagram</a> is in the notes.</p>
+<ul class="facts">
+<li><b>The skills compose</b> under a hand-written switch (spider close → flee; something ahead → dodge; cold → warmth; …).</li>
+<li><b>Showing each skill only its own senses was essential.</b> Blending all skills' outputs at once made them interfere.</li>
+<li>A <b>learned chooser</b> (a ring volume that sees every skill's command) matched the hand switch but didn't beat it.</li>
+<li>Frozen memory lobes from their school, wired in by hand, took the shorter way round a wall on 99–100% of trips after the first (9 of 9).</li>
 </ul>
 <figure><img src="media/creature_b1_legs1_s300001_switch.gif" alt="A six-legged creature switching between foraging, dodging and fleeing" loading="lazy"><figcaption>The combined creature on legs, switching between skills.</figcaption></figure>
-<p>Feeling a thump through the feet also worked, but only once a hand-built "lag organ" gave each foot the order in which thumps arrived (0 of 9 before it, 3 of 3 with it).</p>
-<figure><img src="media/show_thump_b3_legs1_s7.gif" alt="Crawler walking towards a thumping source, with rings spreading through the ground" loading="lazy"><figcaption>Rings are thumps spreading through the ground; foot colour shows which foot felt it first.</figcaption></figure>
+<p>You can try this yourself in <a href="lab/">make your own brain</a>, which wires real trained parts into a bug.</p>
 </section>
 
-<section class="ch" id="halves">
-<p class="num">Chapter 6</p>
-<h2>Two halves, crossed wires</h2>
-<p>Nervous systems come in two mirror halves, and in vertebrates many pathways cross the midline. Each half here senses only its own side and drives one side's legs. The prediction was <b>written down before running</b>: if connections can only excite, crossed wiring learns to <em>seek</em> and uncrossed wiring learns to <em>avoid</em>; if connections can also inhibit, both wirings learn both tasks.</p>
-<table>
-<thead><tr><th>task</th><th>excite-only, crossed</th><th>excite-only, uncrossed</th><th>free signs</th></tr></thead>
-<tbody>
-<tr><td>seek</td><td class="r"><b>22.3–23.1 m</b></td><td class="r">−8.9 (does nothing)</td><td>both learn it</td></tr>
-<tr><td>avoid</td><td class="r">20.6 (does nothing)</td><td class="r"><b>24.6–24.7</b></td><td>both learn it</td></tr>
-</tbody>
-</table>
-<p>The prediction held in all 8 cells, 3 of 3 seeds each. The brains that could not do a task didn't half-learn it; they fell back to walking straight.</p>
-<h3>A link between the halves</h3>
-<p>Adding 16 connections across the midline, like a corpus callosum, gave the best seek and avoid scores yet, from 45 numbers (6 of 6). Ablations then showed that <b>only the link's existence matters</b>: a one-step delay, no delay, and an inhibit-only link all give the same gain. Left free, the link learned to be mostly inhibiting on the seek task by itself (3 of 3).</p>
-<figure><img src="media/link.png" alt="Bar chart: seek and avoid scores with no link and three kinds of link" loading="lazy"><figcaption>Dots are seeds. The link helps; its delay and sign don't matter.</figcaption></figure>
-<div class="honest"><b>The catch of symmetry:</b> a mirror-symmetric brain with no memory can't choose a side, so at a wall met head-on it presses against it. With the link it gets round, on either side equally, but only in 30–43% of worlds (3 of 3 seeds better than without).</div>
-</section>
-
-<section class="ch" id="memory">
-<p class="num">Chapter 7</p>
-<h2>Memory that grows in a school</h2>
-<p>Six evolved "map lobes" never learned to remember which way round a wall is shorter. So memory got its own schools, each one isolated so that memory is the only way to score:</p>
-<ul class="facts">
-<li><b>Hold:</b> which side flashed, after a long silence.</li>
-<li><b>Latest wins:</b> report the last of several flashes.</li>
-<li><b>Which side is good today:</b> learn from the first try, then reuse it.</li>
-</ul>
-<p>All <b>27 of 27</b> lobes (3 schools × 3 kinds of lobe × 3 seeds) scored 99–100%, still right after silences 8 times longer than any they trained on. Lobes with their memory disabled scored 49–52%. One of the three kinds is a <b>ring</b> of 24 units sharing one 5-weight neighbour rule.</p>
-<figure><img src="media/memory_rings.png" alt="Nine rings showing which stretches of units are essential to memory" loading="lazy"><figcaption>In 5 of 9 ring lobes the memory is a place: silencing most stretches is harmless, and a few neighbouring stretches are fatal. Others (left column, bottom right) are fragile almost everywhere.</figcaption></figure>
-<p><b>The transplant:</b> frozen school lobes, wired into the wall world by hand, took the short side on <b>99–100%</b> of trips after the first, in 9 of 9 lobes, with nothing retrained. Wiping the memory before each trip dropped them back to always picking the same side (the same as no memory).</p>
-<div class="honest"><b>Built by hand here:</b> the plumbing, meaning when the lobe is asked, how its answer steers, and what counts as a quick trip. <b>Not built by hand:</b> how the lobe holds and updates the fact.</div>
-</section>
-
-<section class="ch" id="home">
-<p class="num">Chapter 8</p>
-<h2>The way home</h2>
-<p>A harder school: the lobe is carried on a wandering walk, feeling only its own speed and turning, and is then asked where home is. Insects do this, and it's called path integration.</p>
-<figure><img src="media/way_home.png" alt="Error pointing home against walk length for three kinds of lobe" loading="lazy"><figcaption>Open circles show the longest walk each lobe earned in training.</figcaption></figure>
-<ul class="facts">
-<li>Twice the units (48), or no noise on the units, lifts the walks the lobes can earn from 11–17 s to 25–30 s (3 of 3 each). With both, all 3 lobes earned 60 s walks.</li>
-<li>The best lobe is 10° off after 1 minute, 18° after 2 and 31° after 4. The other two are 12–21° off after 1 minute.</li>
-<li>All of them drift: doubling the walk roughly doubles the error. Real insects drift too, but no lobe found a drift-free way to keep count.</li>
-</ul>
-</section>
-
-<section class="ch" id="busy">
-<p class="num">Chapter 9</p>
-<h2>A busy world</h2>
-<p>The senses stay exact; the world gets cluttered. It now has wind gusts, look-alikes, blowing leaves, other chirpers, odour patches, warm and cool drafts, and bumps in the ground, all reaching the creature through the same sense physics.</p>
-<figure><img src="media/show_busy_listen_s200000_L2.gif" alt="Two panels: a creature walking to its chirping mate in a quiet world, and being lured to another chirper in a busy one" loading="lazy"><figcaption>The same hearing brain in the same world, quiet and then busy. In the busy one it follows another chirper. (A bad case picked for contrast: over 16 worlds, this brain gains 13 to 29 m in quiet worlds and −25 to +16 m in busy ones.)</figcaption></figure>
-<table>
-<thead><tr><th>skill, untrained for clutter</th><th class="r">quiet</th><th class="r">level 1</th><th class="r">level 2</th><th class="r">level 4</th></tr></thead>
-<tbody>
-<tr><td>hearing</td><td class="r">21.6</td><td class="r">10.0</td><td class="r">1.6</td><td class="r">−0.4</td></tr>
-<tr><td>orbit</td><td class="r">16.5</td><td class="r">8.3</td><td class="r">5.5</td><td class="r">1.7</td></tr>
-<tr><td>warmth</td><td class="r">11.7</td><td class="r">7.7</td><td class="r">3.4</td><td class="r">2.6</td></tr>
-<tr><td>seek</td><td class="r">26.2</td><td class="r">23.2</td><td class="r">20.1</td><td class="r">20.4</td></tr>
-<tr><td>avoid</td><td class="r">27.4</td><td class="r">26.2</td><td class="r">25.4</td><td class="r">25.7</td></tr>
-<tr><td>scent trail</td><td class="r">24.9</td><td class="r">24.5</td><td class="r">24.5</td><td class="r">23.1</td></tr>
-</tbody>
-</table>
-<p class="small mute">One brain per skill, 100 worlds per cell. The brains cope with clutter that doesn't resemble their own signal; what breaks them is clutter that imitates it. Retraining with the clutter level varying throughout training is under way (3 seeds per skill).</p>
-</section>
-
-<section class="ch" id="hub">
-<p class="num">Chapter 10</p>
-<h2>The hub: a learned chooser</h2>
-<p>Could one learned ring volume replace three hand-made pieces at once: the chooser, the attention masks and the stickiness? It sees all six skill brains' commands every step and sends one command to the body.</p>
-<div class="pair">
-<figure><img src="media/hub.png" alt="Scores of hubs against the hand switch and other controls" loading="lazy"><figcaption>The hub matches the hand switch but doesn't beat it, and gets caught by the spider more.</figcaption></figure>
-<figure><img src="media/hub_lesion.png" alt="Lesion maps of three hubs" loading="lazy"><figcaption>Each hub has its own essential stretch of units.</figcaption></figure>
-</div>
-<p>The hub starts as a learned copy of the hand switch. Over 80 generations, evolution gave no clear improvement on that start: better in 2 of 3 seeds, worse in 1, all within the noise. The plainest result: <b>three skills (seek, flee, avoid) under the hand switch scored best of all.</b></p>
-</section>
-
-<section class="ch" id="ribbon">
-<p class="num">Chapter 11</p>
-<h2>A volume with no ends</h2>
-<p>A new kind of volume with <b>no wiring at all</b>. Each neuron is a point inside a solid cylinder. The strength between two points depends only on how far apart they are, through one curve shared by the whole volume, and training moves the points. The cylinder is cut into slices, each holding the same 16 points, so it can be made any length. In the looping version the axis closes on itself, like an endless ribbon, so nothing has an end. The control is the same cloud with open ends.</p>
-<p>The test is extrapolation: train on 8 bits, then run on 128. Plain binary addition turned out too easy: looping and open volumes both extrapolate. The task that separates them is <b>addition with the carry wrapping round</b>: the carry out of the top bit is fed back into the bottom bit (one's-complement addition). On a loop that wrap is just the next neighbour. On an open cylinder it has to travel back down the whole length.</p>
-<figure><img src="media/ribbon_modadd.png" alt="Exact sums against number of bits for looping cylinder, bent torus and open cylinder" loading="lazy"><figcaption>Trained on 8 bits, tested up to 128. Thin lines are seeds, thick lines their mean.</figcaption></figure>
-<ul class="facts">
-<li><b>The looping cylinder</b> learns it in 6 of 6 runs. With a second curve that also depends on direction along the axis, it stays <b>100% exact at 128 bits</b> (3 of 3). With distance alone it keeps 76–98%.</li>
-<li><b>The same cloud with open ends never learns it</b>: about 40% exact at every length, in 6 of 6 runs.</li>
-<li><b>A bent torus</b> (the same slices curved round a ring) learns 8 bits in 6 of 6 runs, but in 5 of them it falls to 0 by 32–64 bits. A short ring is strongly bent, and lengthening it straightens it, which changes every distance the rule relied on.</li>
-</ul>
-<p>So a loop extrapolates when making it longer leaves every point's surroundings unchanged.</p>
-<div class="honest"><b>Where the loop does not help:</b> continuing smooth patterns (three overlaid waves) along the part of the ribbon that was not shown. With one number per point, the best run keeps about half the pattern even at the trained length. With four numbers per point it keeps 0.61–0.95 there and 0.60–0.81 at double length (with the axis curve), but nothing at 4× or 8×, looping or not (36 runs). Two spirals of opposite handedness keep almost nothing side by side (18 runs), and 0.19–0.40 when joined end to end into one closed path, with no gain from closing it (12 runs). The loop helped where the task itself wraps round, not where the task starts somewhere and runs away from it.</div>
-</section>
-
-<section class="ch" id="failed">
-<p class="num">Chapter 12</p>
-<h2>What did not work</h2>
-<ul class="facts">
-<li><b>Map lobes by evolution</b> (6 runs) found a fixed habit, not a map. Part of the reason came out later: the navigator they sat on could only go round walls on one side.</li>
-<li><b>Bump without antennae:</b> 0 of 3. <b>Walking backwards:</b> 1 of 3. <b>A learned chooser, first version:</b> collapsed to one skill (0 of 3).</li>
-<li><b>Feet listening without the hand-built lag organ:</b> 0 of 9.</li>
-<li><b>A gait that adapts to the body by itself:</b> 0 of 3 with mixed-body training; 1 of 3 with body-shape-dependent links.</li>
-<li><b>A spine shared between up and down traffic:</b> 0 of 9 runs learned to use it, whatever the encoder. In a quiet world a spine with separate up and down lines does learn (2 of 3 seeds, with the hand-built lag organ), so having to share the lines really is the obstacle. Learned foot encoders failed even with separate lines (0 of 6). An extra 24 runs on this site's main line failed because I set the rain too heavy for any encoder: a hand-written stop-and-listen policy gains 13 m in quiet and nothing at that rain level.</li>
-<li><b>The hub</b> (above): it can do the job, but not better than the hand rule.</li>
-</ul>
-</section>
-
-<section class="ch" id="how">
-<p class="num">Chapter 13</p>
-<h2>How it is built</h2>
-<p>Plain Python and NumPy on a laptop (4 cores), with PyTorch only for the memory schools. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones.</p>
+<section class="ch" id="training">
+<p class="num">7 · Tools</p>
+<h2>How the numbers are found</h2>
+<p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
 <pre><code># one generation of evolution (from walk/hub.py)
 eps  = rng.standard_normal((pop // 2, n))
 cand = np.concatenate([theta + sigma * eps, theta - sigma * eps])
@@ -412,22 +287,27 @@ F    = np.array([score(th) for th in cand])
 rk   = np.empty(pop); rk[np.argsort(F)] = np.arange(pop); rk = rk / (pop - 1) - 0.5
 g    = (rk[:pop // 2] - rk[pop // 2:]) @ eps / (pop * sigma)
 theta = theta + lr * adam(g)</code></pre>
-<p>The ring: every unit hears itself and two neighbours on each side through the same five weights, and leaks towards its input.</p>
-<pre><code># one step of a ring volume (from walk/hub.py)
-hp = np.concatenate([h[-2:], h, h[:2]])            # the ring wraps round
-r  = k[0]*hp[:-4] + k[1]*hp[1:-3] + k[2]*hp[2:-2] + k[3]*hp[3:-1] + k[4]*hp[4:]
-h  = h + sigmoid(leak) * (np.tanh(W @ x + b + r) - h)</code></pre>
-<p>Two halves with crossed or uncrossed wiring: the body turns towards the side whose legs are driven less.</p>
-<pre><code># from walk/crosswire.py
-(dl, hl), (dr, hr) = half(theta, x[LEFT], pos, st[1]), half(theta, x[RIGHT], pos, st[0])
-if wire == 'cross': dl, dr = dr, dl
-turn = np.clip(dr - dl, -1, 1)</code></pre>
-<p>Everything, including the dated lab notebook with every command, seed and number, is in the repository: <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>. Start with <code>LOG.md</code>; the walking work is in <code>walk/</code>.</p>
+<p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Where possible the prediction is written down before the run.</p>
+</section>
+
+<section class="ch" id="limits">
+<p class="num">8 · Honest limits</p>
+<h2>What is still by hand, and what fails</h2>
+<ul class="facts">
+<li><b>Glue is hand-written.</b> The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
+<li><b>Not every part is exact.</b> A tree that does logic from its own twisted shape reaches at best 97% of nodes right at 8 inputs, in one seed; others 80–90%.</li>
+<li><b>Traps.</b> Asked to learn HighLife, a small variant of Life, every network learned plain Life and stayed there. Only a part trained first on a general sub-skill (counting neighbours) escaped.</li>
+<li><b>No gait switching by itself.</b> A leg rule that changes its gait when the body changes was not found (0 of 3; 1 of 3 with shape-dependent links).</li>
+</ul>
+<div class="demo">
+  <a class="btn" href="notes/">Read how it developed →</a>
+  <span class="small">The field notes: every chapter of the exploration in order, from Game of Life to legs, schools, memory, the hub and looping volumes, with the numbers, seeds and failures of each.</span>
+</div>
 </section>
 
 <footer>
-<p>Field notes, updated as the exploration goes on. Numbers come from the result files in the repository; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
-<p>Last updated 2026-12-04.</p>
+<p>An exploration, not a paper. Numbers come from the result files and the dated lab notebook in the repository, <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>; each claim says how many seeds it rests on. Written with Claude (Claude Code for the experiments, Claude on claude.ai as the reviewer).</p>
+<p>Last updated 2026-12-08.</p>
 </footer>
 </div>
 </body>

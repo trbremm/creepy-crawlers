@@ -1,0 +1,11 @@
+sphere_sphere_s2 step 1 R2.5 loss 0.9704 flash ok 0.00 held ok 0.00 1s
+sphere_sphere_s2 step 250 R2.0 loss 0.4846 flash ok 0.12 held ok 0.00 85s
+sphere_sphere_s2 step 500 R2.0 loss 0.2585 flash ok 0.19 held ok 0.00 172s
+sphere_sphere_s2 step 750 R2.0 loss 0.1573 flash ok 0.00 held ok 0.38 256s
+sphere_sphere_s2 step 1000 R2.0 loss 0.2356 flash ok 0.62 held ok 0.81 339s
+sphere_sphere_s2 step 1250 R2.0 loss 0.2472 flash ok 0.94 held ok 0.81 426s
+sphere_sphere_s2 step 1500 R2.0 loss 0.0851 flash ok 0.75 held ok 1.00 505s
+sphere_sphere_s2 test R2.0 (232 points, 26 steps): flash ok 0.77 hit 1.00 | held ok at S 1.00 S+12 0.90 2S 0.98 | hit 1.00 clean+on 0.90
+sphere_sphere_s2 test R3.0 (522 points, 34 steps): flash ok 0.00 hit 1.00 | held ok at S 0.00 S+12 0.03 2S 0.88 | hit 0.72 clean+on 0.03
+sphere_sphere_s2 test R4.0 (929 points, 42 steps): flash ok 0.00 hit 0.00 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.17 clean+on 0.00
+sphere_sphere_s2 test R6.0 (2089 points, 58 steps): flash ok 0.00 hit 0.00 | held ok at S 0.00 S+12 0.00 2S 0.00 | hit 0.00 clean+on 0.00

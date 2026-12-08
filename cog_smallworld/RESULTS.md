@@ -147,3 +147,107 @@ Every exam, with ranges over 3 seeds:
 - **This is a cheap recipe for any local volume:** learn a soft fold briefly, keep the top 1–2 contacts, and retrain.
 - **For the crawlers:** a leg or tentacle chain could learn which distant segments should "touch", without changing its body layout.
 - **Next, to explain the NEAR gap:** NEAR with its nearby inputs also delivered through the shortcut slot. Does the labelled channel matter?
+
+---
+
+# Part 3: topology test (2026-12-06)
+
+The predictions for parts 3 and 4 are in `PREDICTIONS_topology.md`, written before any run.
+
+## Sheet follow-ups (3 seeds each, same recipe)
+- **NEARS1:** NEAR's moved read-out, plus the same 2 random long links as S1 (same seeds, same wiring).
+- **R40:** the ordered sheet with 40 settles instead of 20.
+
+Mean error over the 9 exams, per seed:
+
+| Lobe | seed 0 | seed 1 | seed 2 | mean | hops |
+|---|---|---|---|---|---|
+| S0 ordered, 20 settles | 0.175 | 0.209 | 0.190 | 0.191 | 13.5 |
+| **R40 ordered, 40 settles** | 0.192 | 0.201 | 0.231 | **0.208** | 13.5 |
+| NEAR read-out moved | 0.122 | 0.149 | 0.153 | 0.141 | 3.0 |
+| **NEARS1 moved read-out + 2 random long links** | 0.131 | 0.122 | 0.108 | **0.120** | 3.0, 3.0, 2.8 |
+| F2 learned 2 links | 0.119 | 0.119 | 0.122 | 0.120 | ~3 |
+| V6 shuffled | | | | 0.118 | 3.1–3.8 |
+
+Findings:
+1. **Long links help beyond distance.**
+   - On the moved read-out, the 2 random links do not shorten the input → read-out paths (3.0 hops, against 2.75–3.0 with the links).
+   - Yet they cut the error from 0.141 to 0.120. That equals the learned fold and the shuffled sheet.
+   - The gap to the shuffled sheet is now closed: NEARS1 is at 97% of it.
+   - So two things add up: a short commute to the read-out, plus a few long links somewhere in the sheet.
+2. **More time does not help the ordered sheet. It hurts.**
+   - With 40 settles, the error got slightly worse: 0.208 against 0.191.
+   - Gravity 2.5 got clearly worse: 0.42–0.45 against 0.35–0.49.
+   - Every R40 seed began with a long stall: loss 2.5–7 for the first 200–1,000 steps, against about 0.05 once trained.
+   - The problem is not too few settles to compute. A signal relayed through 10–17 cells is hard to train, and twice as many settles is harder still.
+3. **Gravity 2.5 is still unsolved,** at 0.26–0.29 for NEARS1.
+
+Predictions:
+
+| | Prediction | Outcome |
+|---|---|---|
+| P-T1 | NEARS1 ≤ 0.130 | **Held** (0.120) |
+| P-T2 | R40 ≤ 0.155 | **Failed** (0.208, worse than with 20 settles) |
+| P-T3 | Neither beats F2 by more than 0.005 | **Held** (NEARS1 0.120 = F2) |
+
+# Part 4: which fly-style parts does the reach-feel-grab arm use? (`walk/tentablate.py`)
+
+Lesions at run time, with no retraining, on the three arms after ES (`walk/runs/tglue_es_{1,2,3}.pt`). Each arm is tested on the same 100 objects (seed 31000), on 16 segments (trained) and 24 (never trained). One standard error is about 5 points.
+
+Raw results: `walk/results/feel/glue_ablate_{1,2,3}.json`.
+
+| Volume | held 16 seg (s1 / s2 / s3) | drop | held 24 seg (s1 / s2 / s3) | drop | touched 16 seg |
+|---|---|---|---|---|---|
+| intact | 60% / 61% / 54% |  | 37% / 37% / 24% |  | 92% / 100% / 93% |
+| no hubs | 9% / 3% / 12% | -51 / -58 / -42 | 8% / 0% / 9% | -29 / -37 / -15 | 62% / 91% / 78% |
+| no long links | 43% / 58% / 36% | -17 / -3 / -18 | 25% / 35% / 12% | -12 / -2 / -12 | 99% / 100% / 73% |
+| no broadcast transmitters | 17% / 20% / 0% | -43 / -41 / -54 | 7% / 22% / 0% | -30 / -15 / -24 | 92% / 88% / 50% |
+| no eigen dial (gain forced to 1) | 44% / 39% / 0% | -16 / -22 / -54 | 29% / 32% / 1% | -8 / -5 / -23 | 90% / 99% / 32% |
+| all four removed | 7% / 5% / 1% | -53 / -56 / -53 | 1% / 3% / 0% | -36 / -34 / -24 | 61% / 96% / 48% |
+
+What the eigen dial actually does (`walk/tentdialprobe.py`, `glue_dialprobe.json`): the gain on the learned "curl" direction, averaged over 5 objects per size.
+
+| Arm | 12 seg | 16 seg | 24 seg | range within an episode (5th–95th percentile, 16 seg) |
+|---|---|---|---|---|
+| seed 1 | 0.82 | 0.83 | 0.84 | 0.72–0.94 |
+| seed 2 | 1.14 | 1.15 | 1.10 | 1.06–1.28 |
+| seed 3 | 0.53 | 0.56 | 0.59 | 0.41–0.72 |
+
+Findings:
+1. **Every fly-style part is in use, and nothing is spare.**
+   - Removing all four drops the arm to 1–7% held on 16 segments.
+   - Each part on its own costs from 3 to 58 points.
+2. **Hubs matter most** (one per 4 segments): −42 to −58 points on 16 segments.
+   - Without them, the arm often doesn't even touch the object (62–91%, against 92–100% intact).
+   - The middle layer is what turns local cells into one reaching arm.
+3. **Broadcast transmitters are close behind:** −41 to −54.
+   - Without them the arm still touches, but rarely holds. That fits their role as the arm-wide "switch from reach to wrap" signal.
+4. **The long links are used, but unevenly:** −17, −3 and −18 points.
+   - Their gate opened from 0.05 at the start to 0.28–0.35.
+   - Two of three arms lean on these 4 links for a sixth of their success.
+5. **The eigen dial is not a size knob.** It became a fixed, per-arm gain on the curl direction.
+   - The gain is 0.83, 1.15 and 0.56 for the three arms, and barely changes between 12, 16 and 24 segments (≤ 0.05).
+   - It moves more within an episode, driven by the transmitters (about ±0.15).
+   - Forcing it back to 1 costs −16, −22 and −54 points. The more an arm had moved its gain away from 1, the more it loses: seed 3, at 0.56, collapses to 0%.
+   - Removing it costs less on 24 segments than on 16. That is the opposite of a size knob.
+6. **On 24 segments** every lesion costs a similar or smaller number of points, but from a lower base (24–37% intact).
+
+Predictions:
+
+| | Prediction | Outcome |
+|---|---|---|
+| P-A1 | Transmitters cost ≥ 15 points on 16 segments, 2 of 3 (and matter most) | **Held** on the threshold (−41 to −54, 3 of 3). **Wrong** on "most": hubs cost more in 2 of 3. |
+| P-A2 | Hubs cost ≥ 10, 2 of 3 | **Held** (3 of 3) |
+| P-A3 | Long links cost ≤ 5, 2 of 3 | **Failed** (1 of 3; −17 and −18 in the others) |
+| P-A4 | Dial costs ≤ 5 on 16, and more on 24 than on 16 | **Failed** on both |
+| P-A5 | All four removed: < 20% on 16, 3 of 3 | **Held** (7 / 5 / 1%) |
+
+Caveat: a lesion shows what the trained arm relies on, not what each part would be worth had the arm been trained without it. That would take retraining (copying with 8 DAgger rounds, then ES) for each condition, roughly 1–2 hours per seed per condition.
+
+## Together
+- **The sheet and the arm point the same way:** a few long-range links and a layer of pooling (hubs and broadcast) carry a local volume.
+  - In the sheet, a short commute and a few long links each help, and they add up.
+  - In the arm, the hubs and the broadcast carry the most weight, and the long links matter in 2 of 3 arms.
+- **The eigen dial needs a redesign** if it is meant to scale with size. As built, the volume used it as a constant gain.
+  - One option: feed it only segment count and length, so it has to be a size knob.
+  - Another: train on more arm sizes, so a constant gain stops being enough.

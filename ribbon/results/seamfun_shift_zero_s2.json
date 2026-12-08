@@ -1,0 +1,194 @@
+{
+ "name": "seamfun_shift_zero_s2",
+ "mark": "shift",
+ "fun": "zero",
+ "seed": 2,
+ "steps": 4000,
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.9272019863128662,
+   "exact": 0.03125
+  },
+  {
+   "step": 500,
+   "loss": 0.0017096595838665962,
+   "exact": 1.0
+  },
+  {
+   "step": 1000,
+   "loss": 0.0005076481029391289,
+   "exact": 1.0
+  },
+  {
+   "step": 1500,
+   "loss": 0.0015492228558287024,
+   "exact": 0.984375
+  },
+  {
+   "step": 2000,
+   "loss": 0.00015025812899693847,
+   "exact": 1.0
+  },
+  {
+   "step": 2500,
+   "loss": 0.00046548896352760494,
+   "exact": 1.0
+  },
+  {
+   "step": 3000,
+   "loss": 5.472517659654841e-05,
+   "exact": 1.0
+  },
+  {
+   "step": 3500,
+   "loss": 3.9823611587053165e-05,
+   "exact": 1.0
+  },
+  {
+   "step": 4000,
+   "loss": 0.0006104295025579631,
+   "exact": 1.0
+  }
+ ],
+ "test": {
+  "8": 1.0,
+  "16": 1.0,
+  "32": 1.0,
+  "64": 0.9950000047683716,
+  "128": 1.0
+ },
+ "kit": {
+  "n16_none": {
+   "joins": [],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 1.0,
+   "bits": 1.0
+  },
+  "n16_one": {
+   "joins": [
+    15
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.495,
+   "bits": 1.0
+  },
+  "n16_two": {
+   "joins": [
+    9,
+    10
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.37,
+   "bits": 1.0
+  },
+  "n16_three": {
+   "joins": [
+    8,
+    11,
+    13
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.15,
+   "bits": 1.0
+  },
+  "n16_four": {
+   "joins": [
+    3,
+    13,
+    14,
+    15
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.105,
+   "bits": 1.0
+  },
+  "n16_side_by_side": {
+   "joins": [
+    5,
+    6
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.38,
+   "bits": 1.0
+  },
+  "n32_none": {
+   "joins": [],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 1.0,
+   "bits": 1.0
+  },
+  "n32_one": {
+   "joins": [
+    5
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.56,
+   "bits": 1.0
+  },
+  "n32_two": {
+   "joins": [
+    3,
+    24
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.21,
+   "bits": 1.0
+  },
+  "n32_three": {
+   "joins": [
+    9,
+    10,
+    24
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.14,
+   "bits": 1.0
+  },
+  "n32_four": {
+   "joins": [
+    7,
+    13,
+    15,
+    29
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.07,
+   "bits": 1.0
+  },
+  "n32_side_by_side": {
+   "joins": [
+    5,
+    6
+   ],
+   "design": 1.0,
+   "n_consistent": 200,
+   "n_two": 0,
+   "as_plain": 0.435,
+   "bits": 1.0
+  }
+ },
+ "minutes": 34.06905262072881
+}

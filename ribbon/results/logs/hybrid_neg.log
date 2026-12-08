@@ -1,0 +1,203 @@
+twin alone spread3 1.0
+twin alone clusters3 1.0
+twin alone seed3L_w1 1.0
+rand1      + twin rand1      self         plain 1.00 twin 0.00
+rand1      + twin rand2      both differ  plain 0.72 twin 0.00
+rand1      + twin rand3      both differ  plain 0.12 twin 0.19
+rand1      + twin seed1L_w2  same start   plain 0.07 twin 0.25
+rand1      + twin seed2L_w1  same weights plain 0.08 twin 0.28
+rand1      + twin seed3L_w1  same weights plain 0.70 twin 0.00
+rand1      + twin spread1    same weights plain 0.17 twin 0.12
+rand1      + twin spread2    both differ  plain 0.01 twin 0.18
+rand1      + twin spread3    both differ  plain 0.58 twin 0.01
+rand1      + twin surface2   both differ  plain 0.56 twin 0.01
+rand1      + twin surface3   both differ  plain 0.07 twin 0.21
+rand1      + twin clusters2  both differ  plain 0.03 twin 0.41
+rand1      + twin clusters3  both differ  plain 0.43 twin 0.05
+rand1      + twin axis3      both differ  plain 0.00 twin 0.80
+rand2      + twin rand1      both differ  plain 0.73 twin 0.01
+rand2      + twin rand2      self         plain 1.00 twin 0.00
+rand2      + twin rand3      both differ  plain 0.12 twin 0.18
+rand2      + twin seed1L_w2  same weights plain 0.04 twin 0.27
+rand2      + twin seed2L_w1  same start   plain 0.04 twin 0.24
+rand2      + twin seed3L_w1  both differ  plain 0.23 twin 0.06
+rand2      + twin spread1    both differ  plain 0.07 twin 0.23
+rand2      + twin spread2    same weights plain 0.01 twin 0.34
+rand2      + twin spread3    both differ  plain 0.39 twin 0.04
+rand2      + twin surface2   same weights plain 0.75 twin 0.00
+rand2      + twin surface3   both differ  plain 0.03 twin 0.40
+rand2      + twin clusters2  same weights plain 0.08 twin 0.26
+rand2      + twin clusters3  both differ  plain 0.10 twin 0.12
+rand2      + twin axis3      both differ  plain 0.01 twin 0.67
+rand3      + twin rand1      both differ  plain 0.11 twin 0.19
+rand3      + twin rand2      both differ  plain 0.13 twin 0.13
+rand3      + twin rand3      self         plain 1.00 twin 0.00
+rand3      + twin seed1L_w2  both differ  plain 0.94 twin 0.00
+rand3      + twin seed2L_w1  both differ  plain 0.47 twin 0.00
+rand3      + twin seed3L_w1  same start   plain 0.04 twin 0.37
+rand3      + twin spread1    both differ  plain 0.10 twin 0.14
+rand3      + twin spread2    both differ  plain 0.40 twin 0.03
+rand3      + twin spread3    same weights plain 0.07 twin 0.38
+rand3      + twin surface2   both differ  plain 0.01 twin 0.51
+rand3      + twin surface3   same weights plain 0.20 twin 0.20
+rand3      + twin clusters2  both differ  plain 0.00 twin 0.58
+rand3      + twin clusters3  same weights plain 0.01 twin 0.04
+rand3      + twin axis3      same weights plain 0.78 twin 0.01
+seed1L_w2  + twin rand1      same start   plain 0.06 twin 0.26
+seed1L_w2  + twin rand2      same weights plain 0.04 twin 0.30
+seed1L_w2  + twin rand3      both differ  plain 0.95 twin 0.00
+seed1L_w2  + twin seed1L_w2  self         plain 1.00 twin 0.00
+seed1L_w2  + twin seed2L_w1  both differ  plain 0.24 twin 0.06
+seed1L_w2  + twin seed3L_w1  both differ  plain 0.03 twin 0.34
+seed1L_w2  + twin spread1    both differ  plain 0.07 twin 0.06
+seed1L_w2  + twin spread2    same weights plain 0.01 twin 0.84
+seed1L_w2  + twin spread3    both differ  plain 0.00 twin 0.93
+seed1L_w2  + twin surface2   same weights plain 0.00 twin 0.75
+seed1L_w2  + twin surface3   both differ  plain 0.22 twin 0.12
+seed1L_w2  + twin clusters2  same weights plain 0.00 twin 0.91
+seed1L_w2  + twin clusters3  both differ  plain 0.62 twin 0.00
+seed1L_w2  + twin axis3      both differ  plain 0.01 twin 0.10
+seed2L_w1  + twin rand1      same weights plain 0.07 twin 0.31
+seed2L_w1  + twin rand2      same start   plain 0.07 twin 0.20
+seed2L_w1  + twin rand3      both differ  plain 0.47 twin 0.00
+seed2L_w1  + twin seed1L_w2  both differ  plain 0.29 twin 0.02
+seed2L_w1  + twin seed2L_w1  self         plain 0.99 twin 0.00
+seed2L_w1  + twin seed3L_w1  same weights plain 0.00 twin 0.88
+seed2L_w1  + twin spread1    same weights plain 0.36 twin 0.07
+seed2L_w1  + twin spread2    both differ  plain 0.09 twin 0.23
+seed2L_w1  + twin spread3    both differ  plain 0.01 twin 0.54
+seed2L_w1  + twin surface2   both differ  plain 0.01 twin 0.50
+seed2L_w1  + twin surface3   both differ  plain 0.32 twin 0.07
+seed2L_w1  + twin clusters2  both differ  plain 0.06 twin 0.40
+seed2L_w1  + twin clusters3  both differ  plain 0.78 twin 0.00
+seed2L_w1  + twin axis3      both differ  plain 0.13 twin 0.23
+seed3L_w1  + twin rand1      same weights plain 0.67 twin 0.00
+seed3L_w1  + twin rand2      both differ  plain 0.26 twin 0.05
+seed3L_w1  + twin rand3      same start   plain 0.04 twin 0.34
+seed3L_w1  + twin seed1L_w2  both differ  plain 0.03 twin 0.36
+seed3L_w1  + twin seed2L_w1  same weights plain 0.00 twin 0.92
+seed3L_w1  + twin seed3L_w1  self         plain 1.00 twin 0.00
+seed3L_w1  + twin spread1    same weights plain 0.68 twin 0.00
+seed3L_w1  + twin spread2    both differ  plain 0.09 twin 0.16
+seed3L_w1  + twin spread3    both differ  plain 0.41 twin 0.01
+seed3L_w1  + twin surface2   both differ  plain 0.18 twin 0.12
+seed3L_w1  + twin surface3   both differ  plain 0.41 twin 0.01
+seed3L_w1  + twin clusters2  both differ  plain 0.22 twin 0.19
+seed3L_w1  + twin clusters3  both differ  plain 0.17 twin 0.13
+seed3L_w1  + twin axis3      both differ  plain 0.00 twin 0.66
+spread1    + twin rand1      same weights plain 0.16 twin 0.06
+spread1    + twin rand2      both differ  plain 0.04 twin 0.23
+spread1    + twin rand3      both differ  plain 0.10 twin 0.11
+spread1    + twin seed1L_w2  both differ  plain 0.07 twin 0.04
+spread1    + twin seed2L_w1  same weights plain 0.37 twin 0.09
+spread1    + twin seed3L_w1  same weights plain 0.69 twin 0.00
+spread1    + twin spread1    self         plain 1.00 twin 0.00
+spread1    + twin spread2    same start   plain 0.01 twin 0.27
+spread1    + twin spread3    same start   plain 0.02 twin 0.31
+spread1    + twin surface2   both differ  plain 0.14 twin 0.10
+spread1    + twin surface3   both differ  plain 0.27 twin 0.04
+spread1    + twin clusters2  both differ  plain 0.45 twin 0.06
+spread1    + twin clusters3  both differ  plain 0.06 twin 0.01
+spread1    + twin axis3      both differ  plain 0.06 twin 0.33
+spread2    + twin rand1      both differ  plain 0.03 twin 0.20
+spread2    + twin rand2      same weights plain 0.03 twin 0.36
+spread2    + twin rand3      both differ  plain 0.48 twin 0.03
+spread2    + twin seed1L_w2  same weights plain 0.00 twin 0.81
+spread2    + twin seed2L_w1  both differ  plain 0.08 twin 0.30
+spread2    + twin seed3L_w1  both differ  plain 0.12 twin 0.18
+spread2    + twin spread1    same start   plain 0.01 twin 0.27
+spread2    + twin spread2    self         plain 0.98 twin 0.00
+spread2    + twin spread3    same start   plain 0.86 twin 0.00
+spread2    + twin surface2   same weights plain 0.58 twin 0.03
+spread2    + twin surface3   both differ  plain 0.32 twin 0.05
+spread2    + twin clusters2  same weights plain 0.68 twin 0.00
+spread2    + twin clusters3  both differ  plain 0.01 twin 0.64
+spread2    + twin axis3      both differ  plain 0.42 twin 0.01
+spread3    + twin rand1      both differ  plain 0.60 twin 0.00
+spread3    + twin rand2      both differ  plain 0.48 twin 0.04
+spread3    + twin rand3      same weights plain 0.04 twin 0.36
+spread3    + twin seed1L_w2  both differ  plain 0.00 twin 0.92
+spread3    + twin seed2L_w1  both differ  plain 0.01 twin 0.54
+spread3    + twin seed3L_w1  both differ  plain 0.42 twin 0.01
+spread3    + twin spread1    same start   plain 0.03 twin 0.28
+spread3    + twin spread2    same start   plain 0.83 twin 0.00
+spread3    + twin spread3    self         plain 1.00 twin 0.00
+spread3    + twin surface2   both differ  plain 0.64 twin 0.00
+spread3    + twin surface3   same weights plain 0.32 twin 0.05
+spread3    + twin clusters2  both differ  plain 0.84 twin 0.00
+spread3    + twin clusters3  same weights plain 0.00 twin 0.66
+spread3    + twin axis3      same weights plain 0.14 twin 0.03
+surface2   + twin rand1      both differ  plain 0.53 twin 0.01
+surface2   + twin rand2      same weights plain 0.76 twin 0.00
+surface2   + twin rand3      both differ  plain 0.01 twin 0.49
+surface2   + twin seed1L_w2  same weights plain 0.01 twin 0.79
+surface2   + twin seed2L_w1  both differ  plain 0.03 twin 0.48
+surface2   + twin seed3L_w1  both differ  plain 0.17 twin 0.14
+surface2   + twin spread1    both differ  plain 0.18 twin 0.12
+surface2   + twin spread2    same weights plain 0.68 twin 0.01
+surface2   + twin spread3    both differ  plain 0.59 twin 0.01
+surface2   + twin surface2   self         plain 1.00 twin 0.00
+surface2   + twin surface3   same start   plain 0.04 twin 0.42
+surface2   + twin clusters2  same weights plain 0.53 twin 0.02
+surface2   + twin clusters3  both differ  plain 0.09 twin 0.36
+surface2   + twin axis3      both differ  plain 0.08 twin 0.23
+surface3   + twin rand1      both differ  plain 0.07 twin 0.24
+surface3   + twin rand2      both differ  plain 0.01 twin 0.40
+surface3   + twin rand3      same weights plain 0.18 twin 0.18
+surface3   + twin seed1L_w2  both differ  plain 0.19 twin 0.09
+surface3   + twin seed2L_w1  both differ  plain 0.29 twin 0.09
+surface3   + twin seed3L_w1  both differ  plain 0.38 twin 0.01
+surface3   + twin spread1    both differ  plain 0.30 twin 0.04
+surface3   + twin spread2    both differ  plain 0.32 twin 0.06
+surface3   + twin spread3    same weights plain 0.34 twin 0.05
+surface3   + twin surface2   same start   plain 0.04 twin 0.43
+surface3   + twin surface3   self         plain 1.00 twin 0.00
+surface3   + twin clusters2  both differ  plain 0.06 twin 0.32
+surface3   + twin clusters3  same weights plain 0.16 twin 0.27
+surface3   + twin axis3      same weights plain 0.33 twin 0.06
+clusters2  + twin rand1      both differ  plain 0.04 twin 0.40
+clusters2  + twin rand2      same weights plain 0.07 twin 0.28
+clusters2  + twin rand3      both differ  plain 0.00 twin 0.62
+clusters2  + twin seed1L_w2  same weights plain 0.00 twin 0.90
+clusters2  + twin seed2L_w1  both differ  plain 0.07 twin 0.38
+clusters2  + twin seed3L_w1  both differ  plain 0.21 twin 0.19
+clusters2  + twin spread1    both differ  plain 0.43 twin 0.06
+clusters2  + twin spread2    same weights plain 0.64 twin 0.00
+clusters2  + twin spread3    both differ  plain 0.88 twin 0.01
+clusters2  + twin surface2   same weights plain 0.51 twin 0.01
+clusters2  + twin surface3   both differ  plain 0.06 twin 0.36
+clusters2  + twin clusters2  self         plain 1.00 twin 0.00
+clusters2  + twin clusters3  same start   plain 0.00 twin 0.74
+clusters2  + twin axis3      both differ  plain 0.27 twin 0.09
+clusters3  + twin rand1      both differ  plain 0.46 twin 0.03
+clusters3  + twin rand2      both differ  plain 0.09 twin 0.12
+clusters3  + twin rand3      same weights plain 0.05 twin 0.07
+clusters3  + twin seed1L_w2  both differ  plain 0.60 twin 0.00
+clusters3  + twin seed2L_w1  both differ  plain 0.81 twin 0.00
+clusters3  + twin seed3L_w1  both differ  plain 0.15 twin 0.15
+clusters3  + twin spread1    both differ  plain 0.04 twin 0.01
+clusters3  + twin spread2    both differ  plain 0.00 twin 0.64
+clusters3  + twin spread3    same weights plain 0.00 twin 0.69
+clusters3  + twin surface2   both differ  plain 0.10 twin 0.38
+clusters3  + twin surface3   same weights plain 0.12 twin 0.23
+clusters3  + twin clusters2  same start   plain 0.00 twin 0.72
+clusters3  + twin clusters3  self         plain 1.00 twin 0.00
+clusters3  + twin axis3      same weights plain 0.07 twin 0.18
+axis3      + twin rand1      both differ  plain 0.00 twin 0.80
+axis3      + twin rand2      both differ  plain 0.02 twin 0.69
+axis3      + twin rand3      same weights plain 0.78 twin 0.00
+axis3      + twin seed1L_w2  both differ  plain 0.01 twin 0.13
+axis3      + twin seed2L_w1  both differ  plain 0.11 twin 0.28
+axis3      + twin seed3L_w1  both differ  plain 0.01 twin 0.68
+axis3      + twin spread1    both differ  plain 0.07 twin 0.34
+axis3      + twin spread2    both differ  plain 0.34 twin 0.01
+axis3      + twin spread3    same weights plain 0.12 twin 0.05
+axis3      + twin surface2   both differ  plain 0.07 twin 0.20
+axis3      + twin surface3   same weights plain 0.33 twin 0.07
+axis3      + twin clusters2  both differ  plain 0.34 twin 0.07
+axis3      + twin clusters3  same weights plain 0.09 twin 0.14
+axis3      + twin axis3      self         plain 1.00 twin 0.00
+self         14 pairs: twin >= .9 in 0; better of the two >= .9 in 14, >= .5 in 14, median 1.00
+same start   16 pairs: twin >= .9 in 0; better of the two >= .9 in 0, >= .5 in 4, median 0.33
+same weights 52 pairs: twin >= .9 in 2; better of the two >= .9 in 2, >= .5 in 24, median 0.37
+both differ  114 pairs: twin >= .9 in 2; better of the two >= .9 in 4, >= .5 in 32, median 0.36

@@ -16,4 +16,4 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121   # with an
 ```
 
 The crawler (`walk/crawl.py`, `walk/crawl_es.py`, `walk/crawl_anim.py`) needs only numpy (and imageio for GIFs), so it runs anywhere.
-See CLAUDE.md, LOG.md and REVIEW.md for the full context.
+See CLAUDE.md and LOG.md for the full context.
