@@ -45,7 +45,7 @@ function makeTwo(mj, R, n, opts = {}) {
   if (opts.shapes) { const i0 = xml.indexOf('<body name="f0"'), i1 = xml.indexOf('</worldbody>'); let objs = '';
     POOL.forEach((kd, i) => { objs += `<body name="f${i}" pos="${30 + i} 0 1.2" gravcomp="1"><joint name="fj${i}" type="free" damping="0.6"/><geom name="fg${i}" ${kd.geom} mass="${kd.mass}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001"/></body>`; });
     xml = xml.slice(0, i0) + objs + xml.slice(i1); }
-  const m = mj.MjModel.from_xml_string(xml), d = new mj.MjData(m);
+  const m = mj.MjModel.from_xml_string(typeof squishXml === 'function' ? squishXml(xml) : xml), d = new mj.MjData(m);   // squishXml: the page's soft-arm switch (absent in Node: hard, as trained)
   const fb = [], fg = [], fdof = [];
   for (let i = 0; i < K; i++) { fb.push(mj.mj_name2id(m, 1, 'f' + i)); fg.push(mj.mj_name2id(m, 5, 'fg' + i)); fdof.push(m.jnt_dofadr[mj.mj_name2id(m, 3, 'fj' + i)]); }
   const arms = [];

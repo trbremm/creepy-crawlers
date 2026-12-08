@@ -25,7 +25,7 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
     POOL.forEach((kd, i) => { objs += `<body name="f${i}" pos="${30 + i} 0 1.2" gravcomp="1"><joint name="fj${i}" type="free" damping="0.6"/><geom name="fg${i}" ${kd.geom} mass="${kd.mass}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001"/></body>`; });
     xml = xml.slice(0, i0) + objs + xml.slice(i1); }
   if (ROOT !== 'fixed') xml = xml.replace('<body name="base" pos="0 0 2.2">', '<body name="base" pos="0 0 2.2" mocap="true">');
-  const m = mj.MjModel.from_xml_string(xml), d = new mj.MjData(m);
+  const m = mj.MjModel.from_xml_string(typeof squishXml === 'function' ? squishXml(xml) : xml), d = new mj.MjData(m);   // squishXml: the page's soft-arm switch (absent in Node: hard, as trained)
   const bid = [], gid = [], fb = [], fg = [];
   for (let k = 0; k < n; k++) { bid.push(mj.mj_name2id(m, 1, 's' + k)); gid.push(mj.mj_name2id(m, 5, 'g' + k)); }
   // collision bits: segments 1 (outer half 1|4), balls 2/1. A carried ball collides only with the outer half (bit 4), so the arm can cross
