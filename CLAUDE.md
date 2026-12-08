@@ -26,7 +26,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
 - **`REVIEW.md`** and **`review/<day>.md`**: the former reviewer's notes, kept as history only (no reviewer step since 2026-12-08).
-- **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page explains the method; the development history is in `docs/notes/`; the volume viewer is `docs/volume/`.
+- **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
 ## What is here (folders)
 
@@ -69,6 +69,14 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 8. **Parts join through a standard port** (12-07). With the labelled port, separately trained adders and subtractors form random boards exact to 64 bits.
 9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
+
+## Working agreement: the site (owner, 2026-12-08)
+
+- **Update the site after every good result or interesting failure.** In the same PR as the result:
+  - add a line to that day in `docs/journal/index.html` (newest day first; ✓ worked, ✗ failed and taught something, ~ partly; say how many runs it rests on; link the page it belongs to);
+  - update the page the result belongs to (its numbers, claims table or schematic), or add a page if it deserves one;
+  - a new page gets a button with a small schematic on the landing page (`docs/index.html`) and the Home button (copy it from any sub-page).
+- **Keep the animated or interactive part independent of the scrolling text and controls.** On a page with a canvas, animation or other live view, that view must stay in sight while the reader scrolls: lay it out as a sticky column beside the text on wide screens, and load `docs/style/pin.js` (`<script src="../style/pin.js" data-pin="#yourCanvas"></script>`), which moves it to a floating corner pane once the reader scrolls past it. Full-screen demos (`critters/`, `tentacle/`) do it by keeping the stage fixed and scrolling only the panel below.
 
 ## Working agreement: lab notebook
 

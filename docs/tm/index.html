@@ -50,6 +50,7 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertic
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rules{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre;overflow-x:auto}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px;align-self:start}}
 </style>
 </head>
 <body>
@@ -320,5 +321,6 @@ $('noise').oninput = () => { $('noiseV').textContent = noiseLevel().toFixed(2); 
 addEventListener('resize', draw);
 start(); requestAnimationFrame(t => { last = t; loop(t); });
 </script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
 </body>
 </html>
