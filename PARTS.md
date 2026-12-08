@@ -50,6 +50,8 @@ The sphere showed that these can differ a lot.
 | **Leg** (`bug/leg.py`) | wave y, steer s, own swing angle, own lift | swing and lift speed | walks ≥ its teacher 3/3 (4 segments) and on 3–8 segments untrained; right side = reflection | ready (judged by walking, not exactness) |
 | **Seek** (`bug/seek.py`, v2 `_dark`) | 2 food eyes | steer line | RMSE .05–.07 to its teacher, 3/3; dark output .22–.28 (teacher .30) | ready; v1 (no dark training) under-turns in the dark |
 | **Turing-machine tick** (`tm/tm.py`, counter that halts on overflow; one slice per tape cell) | each cell's code: symbol 0/1/blank + head none/carry/return/halted | the next code (one machine step) | trained on single ticks of 12-cell tapes; exact 20,000 ticks at 4–64 bits, soft or clean feedback, 9/9 seeds | **ready** (fixed table). Clocked: the volume is reset each tick and the tape is the read-out fed back. Noise-trained arms (b, c) exact at neuron noise .1 in 18/18; errors start at the head (LOG 12-08 07:39) |
+| **Tape ribbon** (`tm/tmrib.py` PART=tape, V3) | per slice: write enable, write value (0/1/blank) | the stored symbol | 0 errors in 200 head-like writes, holds 16,000 steps, at 12 and 32 cells | **ready in 2 of 3 seeds** (seed 2 fails). Needs writes held through most of a phase and schooled on neighbouring writes (LOG 12-08 10:36) |
+| **Head ribbon** (`tm/tmrib.py` PART=head) | per slice: symbol under it, clock (act/move), set code | head code (bump + state), write request | joined with a good tape: exact counter to 16,369 ticks, 64 bits | **1 of 3 seeds**; fragile to noise (exact at σ .02, not .05: phantom heads) (LOG 12-08 10:36) |
 | **Tentacle touch → bend** (`walk/tentport.py`) | skin (16 points per segment) | muscle pair per joint, curling under the touched spot | 8 / 12 / 16 trained; 24 tested | **joined through the touch-spot port**, no glue, every seed pair works (9/9); about 6 points below the hand glue with the port on at once, above it with the port 0.4 s late (3 seeds per part). The reach-feel-grab volume (`tentglue.py`) is not ported yet. |
 
 ## Boards built
@@ -58,6 +60,7 @@ The sphere showed that these can differ a lot.
 
 ## First boards to try
 
+0. **Done (12-08):** tape ribbon ⇄ head ribbon, wired slice to slice, nothing reset: an exact Turing machine (counter, 12 bits to the halt) in 2 of 9 pairs, exactly the pairs whose parts pass alone.
 0. **Done (12-08):** Turing-machine tick → every cell's halted flag → OR tree root as a halt light, no retraining: exact in 108/108 (9 machines × 3 tree seeds × 4 sizes).
 1. **The tentacle:** touch part → standard port → bend part; parts from different seeds swapped at random. **Done 2026-12-08** (touch-spot port, 9 of 9 pairs work; LOG 12-08 07:22).
 2. **Mixed shapes:** sphere "halfway circle" → a converter (is this point lit?) → a bit at a tree leaf; the tree does logic on several such answers.

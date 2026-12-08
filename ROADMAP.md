@@ -54,7 +54,8 @@ neurons placed in space that hear each other by distance, with structure that ca
   2. tree router (§3);
   3. flat torus (§4).
 - **A small Turing machine from our parts** (owner, 12-07) has been picked up another way, outside this folder's plans (owner, 12-08). The local plan file was removed.
-  - **Imprecise Turing machine (`tm/`, branch `claude/project-thread-mpeauu`, 12-08):** a binary counter run tick by tick by one local point-cloud volume. It is exact for 20,000 ticks at 4–64 bits in 9 of 9 seeds, and main's OR tree reads it as a halt light with no retraining (108 of 108). It is clocked: the tape is the read-out fed back, not a memory ribbon. Next: the tape in a ribbon, the program as input. LOG 12-08 07:39.
+  - **Imprecise Turing machine (`tm/`, branch `claude/project-thread-mpeauu`, 12-08):** a binary counter run tick by tick by one local point-cloud volume. It is exact for 20,000 ticks at 4–64 bits in 9 of 9 seeds, and main's OR tree reads it as a halt light with no retraining (108 of 108). It is clocked: the tape is the read-out fed back, not a memory ribbon. LOG 12-08 07:39.
+  - **Ribbon tape + navigating head (12-08):** a still tape ribbon and a head ribbon (a travelling bump), trained apart and wired slice to slice, with nothing reset and only a two-beat clock, run the counter exactly (12 bits to the halt; 64 bits for 1,000 ticks) in 2 of 9 pairs, exactly those whose parts pass alone. Fragile to noise (phantom heads). Site page `docs/tm/`. Next: school the head against noise and phantom bumps; more head seeds. LOG 12-08 10:36.
 - **Open in this line:**
   - make the twist tree exact without the screen (the failing seeds lose "off" above the lowest level);
   - first board of two different shapes, e.g. sphere "halfway circle" → converter → tree leaf (`PARTS.md`, First boards);
