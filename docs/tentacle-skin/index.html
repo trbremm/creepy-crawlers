@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A touch skin for the tentacle</title>
+<meta name="description" content="A skin of touch cells laid along the tentacle at its own spacing, separate from the muscle segments, joined through the field port.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Same look as docs/tm/: pale wood ground, sepia ink, ember for the touch. The picture shows the real fields of trained skin 1. */
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px)}
+p{margin:.5em 0}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:70ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:stretch}
+.fig{position:relative;min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:180px}
+.readout{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.big{font-family:Alegreya,Georgia,serif;font-size:30px;line-height:1.1}
+.verdict{font-family:Alegreya,Georgia,serif;font-size:21px}
+.note{font-size:14px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--dim);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.lamp{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);vertical-align:-4px;margin-left:8px;background:transparent}
+.lamp.on{background:var(--ember);box-shadow:0 0 14px var(--ember)}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rules{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre;overflow-x:auto}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px;align-self:start}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>A touch skin for the tentacle</h1>
+  <p class="lede">Until now the tentacle had one touch cell per muscle segment, so every arm size needed its own touch part. Here the skin is its own ribbon: touch cells every 2.5 cm, whatever the number of segments. Each skin cell writes an arrow (the field port) that says how close the touch is and on which side. Each muscle segment reads the skin's arrow at its own centre. The picture shows the real arrows of a trained skin for a round object pressed in where you choose.</p>
+  <div class="stage">
+    <div class="fig"><canvas id="cv" aria-label="The arm, its skin cells with their arrows, and the muscle segments with the value each one reads"></canvas></div>
+    <div class="side">
+      <div class="row"><label for="zt">Touch place</label><input type="range" id="zt" min="0" max="36" value="18"><span id="ztv"></span></div>
+      <div class="row" id="sp"><span>Skin spacing</span><button data-s="0.0125">1.25 cm</button><button data-s="0.025" class="on">2.5 cm (trained)</button><button data-s="0.05">5 cm</button></div>
+      <div class="row" id="sg"><span>Muscle segments</span><button data-n="8">8</button><button data-n="12">12</button><button data-n="16">16</button><button data-n="24" class="on">24</button></div>
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <div class="legend"><span><i class="sw" style="background:var(--ember)"></i>skin cell's arrow (up = touched side)</span><span><i class="sw" style="background:var(--ink)"></i>what each segment reads</span><span><i class="sw" style="border:1.5px dashed var(--dim)"></i>the designed field</span></div>
+      <p class="note">Spacing 2.5 cm sits among the trained spacings (2, 2.5 and 3.33 cm). At 1.25 and 5 cm the skin has never been trained: watch for small false arrows away from the touch. The picture shows skin 1, the one least hurt by a new spacing; skin 2 makes larger false arrows.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>What it does on the arm</h2>
+  <p>The skin was joined, untouched, to the three fine-tuned bend cells of the field-port tentacle. Held, out of 300 test touches, for receivers 1 / 2 / 3. "Skin" is the mean of 3 trained skins; "old senders" is the mean of the 3 touch parts with one cell per segment.</p>
+  <div class="scroll"><table>
+    <tr><th>Segments</th><th>Designed field (a perfect skin)</th><th>Skin, port at once</th><th>Old senders, at once</th><th>Skin, port 0.4 s late</th><th>Old senders, late</th></tr>
+    <tr><td>8</td><td class="n">61 / 49 / 55%</td><td class="n">58 / 45 / 55%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>12</td><td class="n">89 / 85 / 84%</td><td class="n">77 / 76 / 75%</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>16</td><td class="n">93 / 90 / 91%</td><td class="n"><b>86 / 86 / 85%</b></td><td class="n">84 / 82 / 81%</td><td class="n">90 / 87 / 89%</td><td class="n">93 / 89 / 91%</td></tr>
+    <tr><td>24</td><td class="n">81 / 75 / 63%</td><td class="n"><b>82 / 74 / 63%</b></td><td class="n">46 / 61 / 35%</td><td class="n"><b>96 / 93 / 90%</b></td><td class="n">82 / 88 / 75%</td></tr>
+  </table></div>
+  <ul>
+    <li><b>One skin serves every arm size.</b> On 24 segments, where no touch part was ever trained, the skin gives the bend cells exactly what a perfect skin would. The old senders lost 20 to 40 points there. With the port 0.4 s late, the 24-segment arm holds 90–96%, its best score so far.</li>
+    <li><b>On 16 segments it helps only a little</b> (+2 to +4 points). The old touch part was trained on that arm, so there was less to win.</li>
+    <li><b>The bend cell is now the limit.</b> On 24 segments the skin already matches the designed field. Each segment still reads one value at its centre, so the finer touch does not yet reach the muscles as finer touch.</li>
+    <li><b>12 segments is the odd one</b>: 8–12 points below the designed field. Not explained yet.</li>
+  </ul>
+  <h2>What fails: a different spacing</h2>
+  <p>The skin was trained at three spacings, with its spacing as an input. Laid at 1.25 cm or 5 cm, it still puts the arrow's peak in the right place (within 10 cm on 92–95% of touches, the side right on 100%, as at 2.5 cm). But on the arm it does worse:</p>
+  <div class="scroll"><table>
+    <tr><th>Segments</th><th>1.25 cm (128 cells)</th><th>2.5 cm (trained)</th><th>5 cm (32 cells)</th></tr>
+    <tr><td>16</td><td class="n">84 / 39 / 64%</td><td class="n">87 / 86 / 84%</td><td class="n">75 / 45 / 79%</td></tr>
+    <tr><td>24</td><td class="n">61 / 27 / 52%</td><td class="n">74 / 72 / 72%</td><td class="n">49 / 25 / 63%</td></tr>
+  </table></div>
+  <p class="note">Skins 1 / 2 / 3, each the mean over the 3 bend cells, port at once.</p>
+  <p>At those spacings the skin writes small false touches along the rest of the arm, and the bend cells curl at them. Skin 1 is nearly unaffected at 1.25 cm; skin 2 loses half its holds. The seed picks the solution again. The next try is a wider band of training spacings and a penalty on false arrows.</p>
+  <h2>How it is built</h2>
+  <ul>
+    <li><b>Skin cells</b> every 2.5 cm (64 over the 1.6 m arm: 4 per segment of the 16-segment arm, 6 per segment of the 24-segment arm). Each reads 4 pressure points per side over its own patch of the elastic skin, through the same double press as the touch school.</li>
+    <li><b>One shared rule</b> (a small recurrent cell, 10,096 numbers) in every skin cell, with messages from its two neighbours each tick and its own spacing as an input.</li>
+    <li><b>Its port:</b> each cell drives a ring of 16 points. The ring's arrow, read from where the activity sits, with nothing trained in between, is taught to point to the touched side with a length that falls off over 10 cm from the touch.</li>
+    <li><b>Skin to muscles (hand-written, by place):</b> each segment reads the skin's arrow at its centre, interpolated between the two nearest skin cells. The skin knows nothing of the segments, and the segments know nothing of the skin cells.</li>
+  </ul>
+  <p class="note">3 skins × 3 bend cells, 300 touches per pair and setting. Code: <code>walk/tentskin.py</code>. Notebook: <a href="https://github.com/trbremm/creepy-crawlers/tree/main/log/2026-12-08">2026-12-08, 13:56 and 14:44</a>.</p>
+</div></section>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let D=null,S='0.025',N=24;
+const probe=document.createElement('i');probe.hidden=true;document.body.appendChild(probe);const css=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color;};
+fetch('skin.json').then(r=>r.json()).then(j=>{D=j;draw();});
+function interp(x,xs,ys){if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i]){const t=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+t*(ys[i]-ys[i-1]);}return ys[ys.length-1];}
+function draw(){
+  if(!D)return;const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;ctx.setTransform(dp,0,0,dp,0,0);
+  const w=r.width,h=r.height,L=D.L,m=28,X=z=>m+(w-2*m)*z/L,ink=css('--ink'),dim=css('--dim'),em=css('--ember'),line=css('--line');
+  ctx.clearRect(0,0,w,h);const i=+document.getElementById('zt').value,zt=D.zt[i],sp=D.spacings[S],fx=sp.fx[i].map(v=>v/100),pr=sp.press[i];
+  document.getElementById('ztv').textContent=(zt*100).toFixed(0)+' cm from the top';
+  const yA=h*0.42,R0=0.05,R1=0.018,sc=(h*0.09)/R0,rad=z=>(R0+(R1-R0)*z/L)*sc;
+  // arm
+  ctx.beginPath();ctx.moveTo(X(0),yA-rad(0));ctx.lineTo(X(L),yA-rad(L));ctx.lineTo(X(L),yA+rad(L));ctx.lineTo(X(0),yA+rad(0));ctx.closePath();ctx.fillStyle=line;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle=dim;ctx.font='13px "Alegreya Sans",sans-serif';ctx.fillText('top (ceiling)',X(0),h-8);ctx.textAlign='right';ctx.fillText('tip, 1.6 m',X(L),h-8);ctx.textAlign='left';
+  // object
+  const ro=0.08*sc*0.9;ctx.beginPath();ctx.arc(X(zt),yA-rad(zt)-ro+0.015*sc,ro,0,7);ctx.strokeStyle=em;ctx.lineWidth=2;ctx.stroke();
+  // skin arrows
+  const top=yA-rad(0)-4,amp=h*0.26;
+  sp.zc.forEach((z,k)=>{const x=X(z),y0=yA-rad(z),p=pr[k];if(p>0){ctx.fillStyle=em;ctx.globalAlpha=Math.min(1,p/60);ctx.beginPath();ctx.arc(x,y0,2.5,0,7);ctx.fill();ctx.globalAlpha=1;}
+    const v=fx[k];ctx.strokeStyle=em;ctx.lineWidth=Math.max(1,Math.min(3,(w-2*m)/sp.zc.length*0.5));ctx.beginPath();ctx.moveTo(x,y0-2);ctx.lineTo(x,y0-2-v*amp);ctx.stroke();});
+  // segments
+  const yS=h*0.62,bh=h*0.25,sl=L/N;let err=0,phantom=0,pk=0,pkv=-9;
+  ctx.setLineDash([4,4]);ctx.strokeStyle=dim;ctx.lineWidth=1.3;ctx.beginPath();for(let x=0;x<=200;x++){const z=L*x/200,g=Math.exp(-0.5*((z-zt)/D.W)**2);const y=yS+bh-g*bh*0.9;x?ctx.lineTo(X(z),y):ctx.moveTo(X(z),y);}ctx.stroke();ctx.setLineDash([]);
+  for(let k=0;k<N;k++){const zc=(k+0.5)*sl,v=interp(zc,sp.zc,fx),g=Math.exp(-0.5*((zc-zt)/D.W)**2);if(v>pkv){pkv=v;pk=zc;}if(g<0.05)phantom=Math.max(phantom,Math.abs(v));
+    ctx.strokeStyle=line;ctx.lineWidth=1;ctx.strokeRect(X(k*sl)+1,yS,X(sl)-X(0)-2,bh);ctx.fillStyle=ink;const hh=Math.max(-bh*0.2,Math.min(bh,v*bh*0.9));ctx.fillRect(X(zc)-Math.max(2,(X(sl)-X(0))*0.18),yS+bh-hh,Math.max(4,(X(sl)-X(0))*0.36),hh);}
+  ctx.fillStyle=dim;ctx.fillText(sp.zc.length+' skin cells',X(0),top-amp*0.85);ctx.fillText(N+' muscle segments: each reads the skin at its centre',X(0),yS-6);
+  document.getElementById('r1').textContent='Strongest segment: '+Math.round(Math.abs(pk-zt)*100)+' cm from the touch';
+  document.getElementById('r2').textContent='Largest false arrow on segments far from the touch: '+phantom.toFixed(2)+' (the peak is about 0.9).';
+}
+document.getElementById('zt').oninput=draw;
+document.querySelectorAll('#sp button').forEach(b=>b.onclick=()=>{S=b.dataset.s;document.querySelectorAll('#sp button').forEach(c=>c.classList.toggle('on',c===b));draw();});
+document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{N=+b.dataset.n;document.querySelectorAll('#sg button').forEach(c=>c.classList.toggle('on',c===b));draw();});
+addEventListener('resize',draw);
+</script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>

@@ -49,3 +49,19 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+@torch.no_grad()
+def walk_gen(legp, nangle, s, ns=4, P=16.0, steps=500, seed=0):
+    """leg swing x its gain number g through a twist join controlled by a general number-to-angle part (LOG 2026-12-08 14:29)"""
+    rng = np.random.default_rng(seed); e = M.Millipede(ns); e.reset(int(rng.integers(1 << 30))); side, sg = e.side, e.sg
+    lay, outs = S.LAYOUT['leg']; st = PT.Strip([None if c == 'F' else legp for c in lay]); h = st.zeros(e.n)
+    ast = PT.Strip([None if c == 'F' else lib.load(nangle) for c in lib.meta(nangle)['port']['slots']]); ah = ast.zeros(e.n)
+    for t in range(steps):
+        y = np.array([(-1) ** i * np.sin(2 * np.pi * (t - (i + 1)) / P) for i in range(ns)]) + 0.05 * rng.standard_normal(ns); sv = np.full(ns, s)
+        f = S.leg_fields(y[sg], sv[sg], e.a, e.h, side); h, ar = st.step(h, torch.tensor(f, dtype=torch.float32)); act = ar[:, outs, 0].numpy().copy()
+        g = 1 - 1.5 * np.maximum(0, side * sv[sg])
+        ah, aar = ast.step(ah, torch.tensor(np.stack([g, np.zeros(e.n)], 1)[:, None], dtype=torch.float32))
+        act[:, 0] = PT.turn(torch.tensor(np.stack([act[:, 0], np.zeros(e.n)], 1), dtype=torch.float32), aar[:, 1])[:, 0].numpy()
+        *_, info = e.step(act)
+    return float(np.hypot(info['x'], info['y'])), float(info['heading'])
