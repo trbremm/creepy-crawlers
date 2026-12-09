@@ -1,7 +1,7 @@
 """Fresh-ramp tests of the effort layer (log 2026-12-09 effort). Worlds 950+ (never in a school). A ramp from x = 1 m of SLOPES degrees,
 loads 0 and 8 kg, command 0.6 m/s, 14 s. Arms: none (old board), hand (the effort law from a gain school file), part (the trained effort cell
 EPART seed at the board's density), loop (a shelf adder in a loop). Adders: exact or the shelf parts (seed = arm seed) at density m.
-  ARMS=none,hand,part ADDERS=exact,part MS=0.5,1,2,3 EGAINS=biped/results/effort_gains_s1.json python biped/effort_eval.py
+  EARMS=none,hand,part ADDERS=exact,part MS=0.5,1,2,3 EGAINS=biped/results/effort_gains_s1.json python biped/effort_eval.py
 -> biped/results/effort_eval<TAG>.json (one row per run) and a summary table printed."""
 import os, sys, json, time, math
 import numpy as np
@@ -11,7 +11,7 @@ import effort_gains as EG
 
 SLOPES = [float(s) for s in os.environ.get('SLOPES', '-8,-4,0,3,5,6').split(',')]; LOADS = [float(s) for s in os.environ.get('LOADS', '0,8').split(',')]
 NWORLD = int(os.environ.get('NWORLD', '3')); W0 = int(os.environ.get('W0', '950')); CMD = float(os.environ.get('CMD', '0.6')); SECS = float(os.environ.get('SECS', '14'))
-ARMS = os.environ.get('ARMS', 'none,hand').split(','); ADDERS = os.environ.get('ADDERS', 'exact').split(','); MS = [float(m) for m in os.environ.get('MS', '1').split(',')]
+ARMS = os.environ.get('EARMS', 'none,hand').split(','); ADDERS = os.environ.get('ADDERS', 'exact').split(','); MS = [float(m) for m in os.environ.get('MS', '1').split(',')]
 SEEDS = [int(s) for s in os.environ.get('SEEDS', '1,2,3').split(',')]; EGAINS = os.environ.get('EGAINS', f'{HERE}/results/effort_gains_s1.json')
 WORKERS = int(os.environ.get('WORKERS', '4'))
 

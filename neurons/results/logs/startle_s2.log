@@ -1,0 +1,39 @@
+startle_s2 step 1 N 12 m 1.0 loss 0.11404 {} 0s
+startle_s2 step 50 N 12 m 1.0 loss 0.01229 {} 7s
+startle_s2 step 100 N 16 m 1.0 loss 0.00619 {} 14s
+startle_s2 step 150 N 16 m 1.0 loss 0.00373 {} 21s
+startle_s2 step 200 N 16 m 1.0 loss 0.00290 {} 27s
+startle_s2 step 250 N 12 m 1.0 loss 0.00263 {} 33s
+startle_s2 step 300 N 12 m 1.0 loss 0.00266 {} 40s
+startle_s2 step 350 N 12 m 2.0 loss 0.00240 {} 51s
+startle_s2 step 400 N 16 m 2.0 loss 0.00158 {} 61s
+startle_s2 step 450 N 12 m 3.0 loss 0.00144 {} 73s
+startle_s2 step 500 N 12 m 2.0 loss 0.00150 {} 82s
+startle_s2 step 550 N 12 m 0.75 loss 0.00252 {} 92s
+startle_s2 step 600 N 16 m 2.0 loss 0.00118 {} 101s
+startle_s2 step 650 N 12 m 1.0 loss 0.00186 {} 113s
+startle_s2 step 700 N 12 m 0.75 loss 0.00219 {} 124s
+startle_s2 step 750 N 12 m 3.0 loss 0.00151 {} 137s
+startle_s2 step 800 N 12 m 3.0 loss 0.00104 {} 147s
+startle_s2 step 850 N 12 m 0.75 loss 0.00209 {} 160s
+startle_s2 step 900 N 16 m 1.0 loss 0.00149 {} 171s
+startle_s2 step 950 N 12 m 1.0 loss 0.00174 {} 181s
+startle_s2 step 1000 N 12 m 3.0 loss 0.00140 {} 191s
+startle_s2 step 1050 N 16 m 0.75 loss 0.00169 {} 201s
+startle_s2 step 1100 N 12 m 0.5 loss 0.00291 {} 211s
+startle_s2 step 1150 N 12 m 0.75 loss 0.00202 {} 223s
+startle_s2 step 1200 N 16 m 3.0 loss 0.00079 {} 236s
+startle_s2 step 1250 N 12 m 0.75 loss 0.00208 {} 247s
+startle_s2 step 1300 N 16 m 0.5 loss 0.00238 {} 256s
+startle_s2 step 1350 N 12 m 2.0 loss 0.00129 {} 268s
+startle_s2 step 1400 N 12 m 0.75 loss 0.00209 {} 278s
+startle_s2 step 1450 N 16 m 3.0 loss 0.00090 {} 289s
+startle_s2 step 1500 N 16 m 1.0 loss 0.00132 {} 300s
+startle_s2 probe N 12 m 0.5: {'tenth': 0.997, 'kind': 1.002, 'place': 1.034, 'again': 1.0, 'rested': 1.0, 'r1': 0.869, 'rmse_vs_teacher': 0.14, 'pass': False}
+startle_s2 probe N 12 m 1.0: {'tenth': 0.995, 'kind': 1.001, 'place': 1.0, 'again': 1.0, 'rested': 1.0, 'r1': 0.911, 'rmse_vs_teacher': 0.101, 'pass': False}
+startle_s2 probe N 16 m 0.5: {'tenth': 0.998, 'kind': 0.997, 'place': 1.001, 'again': 1.0, 'rested': 1.0, 'r1': 0.875, 'rmse_vs_teacher': 0.135, 'pass': False}
+startle_s2 probe N 16 m 1.0: {'tenth': 0.995, 'kind': 1.003, 'place': 1.0, 'again': 1.0, 'rested': 1.0, 'r1': 0.903, 'rmse_vs_teacher': 0.104, 'pass': False}
+startle_s2 probe N 16 m 2.0: {'tenth': 0.994, 'kind': 1.003, 'place': 1.0, 'again': 1.0, 'rested': 1.0, 'r1': 0.896, 'rmse_vs_teacher': 0.111, 'pass': False}
+startle_s2 probe N 16 m 3.0: {'tenth': 0.994, 'kind': 1.003, 'place': 1.001, 'again': 1.0, 'rested': 1.0, 'r1': 0.898, 'rmse_vs_teacher': 0.11, 'pass': False}
+startle_s2 probe N 24 m 0.5: {'tenth': 0.997, 'kind': 0.999, 'place': 1.004, 'again': 1.001, 'rested': 1.001, 'r1': 0.886, 'rmse_vs_teacher': 0.133, 'pass': False}
+startle_s2 probe N 24 m 1.0: {'tenth': 0.995, 'kind': 0.998, 'place': 1.0, 'again': 1.0, 'rested': 1.0, 'r1': 0.92, 'rmse_vs_teacher': 0.091, 'pass': False}

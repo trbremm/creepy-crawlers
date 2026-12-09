@@ -10,7 +10,8 @@ def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, 
     Returns metrics and (if record) a pose every `record` ticks."""
     w = W.World(world_seed, slope=slope, load=load)
     if push: w.set_push(*push)
-    Br = BR.Stand if kind == 'stand' else BR.Walk
+    import layers as LY
+    Br = BR.Stand if kind == 'stand' else (LY.Layered if kind == 'layers' else BR.Walk)
     os.environ['M'] = str(m)                                                  # the leg layer's clocks run at the same point density as the adders
     A = BD.make_adders(adder, Br.n, seed, m, np.random.default_rng(10_000 + world_seed))
     b = Br(A, g)
@@ -18,12 +19,12 @@ def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, 
     n = int(secs / W.DT); frames = []; x0 = w.senses()['comx']; vs = []; cs = []; tq = 0.0
     for i in range(n):
         s = w.senses()
-        if kind == 'walk':
+        if kind != 'stand':
             if callable(speed): b.speed = speed(w.t)
             elif speed is not None: b.speed = speed
             if target is not None: b.target = target
         u = b(s); tq += float((u ** 2).sum()) * W.DT
-        ok = w.step(u); vs.append(s['comv']); cs.append(float(b.trace.get('cmd', 0.0)) if kind == 'walk' else 0.0)
+        ok = w.step(u); vs.append(s['comv']); cs.append(float(b.trace.get('cmd', 0.0)) if kind != 'stand' else 0.0)
         if record and i % record == 0:
             top, hip, legs = w.pose(); frames.append(dict(t=round(w.t, 3), top=top.round(3).tolist(), hip=hip.round(3).tolist(),
                                                           legs=[[p.round(3).tolist() for p in L] for L in legs], touch=s['touch'].tolist(),

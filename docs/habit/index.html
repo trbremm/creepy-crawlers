@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plastic links: habituation</title>
+<meta name="description" content="Links that read and write in one act: a fast schooled weight plus a slow trace written by the link's own traffic. First test: habituation on a touch ring. Live ring from the trained part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:10/9;max-height:80vh;background:#ead6ab;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:100%}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#meter{width:100%;height:auto;display:block;background:#ead6ab;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Plastic links: reading and writing in one act</h1>
+  <p class="lede">In every part so far a link only <b>reads</b>: activity flows through a frozen weight, and anything to remember is written by a separate piece (the memory bit, the counter, the Turing machine's write beat). In a real synapse the spike that passes a signal also changes the synapse it passed through. Here a link does the same: its weight is the <b>fast</b> part the school trained (frozen) times a <b>slow trace</b> that the link's own traffic writes and that fades back. The rule is five numbers, and those are schooled too. First test: <b>habituation</b>, rung 2 of the cognition backlog: stop startling at a harmless touch that keeps coming, still startle at a new one, and recover after a rest.</p>
+  <div class="stage">
+    <div class="fig" id="stageBox"><canvas id="cv" aria-label="The trained habituating ring seen from above: 16 columns of points at their learned places, two bead rings outside showing the strength of each column's input links for the two kinds of touch, a finger arrow where the touch lands, each column's startle as a burnt tick inside, and a bar chart of the startle per tap along the bottom."></canvas></div>
+    <div class="side">
+      <h3>Touch it</h3>
+      <p class="note">Click the board to touch the ring there. It keeps tapping the same place every few ticks until you rest.</p>
+      <div class="row"><span>Kind</span><button data-k="0" class="on">puff</button><button data-k="1">prod</button></div>
+      <div class="row"><button id="keep" class="on">keep tapping</button><button id="once">tap once</button><button id="move">new place</button><button id="reset">fresh ring</button></div>
+      <div class="row"><span>Gap</span><button data-g="4">short</button><button data-g="7" class="on">medium</button><button data-g="14">long</button></div>
+      <div class="row"><span>Density</span><button data-d="0" class="on">1×</button><button data-d="1">2×</button></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <p class="note">Try: let it tap until the bars are small, then switch the kind (same place: a full startle, because only the puff links got tired), or click somewhere else (full startle), or rest and come back (it recovers in about 50 ticks). The beads outside are the input links: inner ring puff, outer ring prod, one bead per column, smaller = weaker. Inside, every point sits at its learned place (ember = firing). This is part <code>habit_links_on_startle_s3_s3</code> rebuilt in JavaScript from its exported numbers; it matches Python's run to 1.4·10⁻⁶.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>The link</h2>
+  <p><code>w_eff = w · (1 + tanh s)</code>, where <code>w</code> is the schooled weight (frozen on the shelf) and <code>s</code> the trace. After every tick each link writes its own trace from what it carried (<i>pre</i>) and how its listener fired (<i>post</i>):</p>
+  <p><code>s ← (1 − λ) s + η (a·pre·post + b·pre + c·post)</code></p>
+  <p>Five numbers, the same for every link of a class: <b>a</b> Hebbian (+) or anti-Hebbian (−), <b>b</b> use alone (− = depression, + = facilitation), <b>c</b> listener alone, <b>η</b> how fast it writes, <b>λ</b> how fast it forgets. A link sees only its own pre and post, so the rule is local; and the trace multiplies a link that is already averaged over density, so copies of a point carry the same trace at any density. For habituation the rule sits on the <b>input links</b> (sensor → point), as in the sea slug's gill reflex, where the sensory synapse tires with use. The same rule can sit on the links between points (<code>RecTrace</code> in <code>neurons/plastic.py</code>) for association, the "tired of this action" switch and a head that marks where it has been.</p>
+  <h2 id="results">Results</h2>
+  <p>World (<code>neurons/habit_school.py</code>): a ring of columns with two kinds of touch (puff, prod). A stream of 3-tick touches of 2–3 stimuli (kind, place), the main one most often, sometimes a 40–80 tick rest. Teacher: each (kind, place) keeps a count that grows by one per touch and fades over 50 ticks; the target startle is exp(−count/2). Two schools that stack: <b>startle</b> (the part learns to report any touch, height 1, no plasticity; frozen), then <b>rule</b> (only the plasticity constants learn). Density ½×–3× with jitter, rings of 12 and 16 columns.</p>
+  <p>Probe (fresh angles, rings of 12, 16 and 24 columns, density ½×, 1×, 2×, 3×; 24 runs each): the same touch 10 times, then the other kind at the same place, then the same kind elsewhere, then the first touch again, then a rest of 80 ticks, then the first touch. Bar: 10th ≤ 0.35 of the first, other kind ≥ 0.7, other place ≥ 0.7, after rest ≥ 0.6.</p>
+  <div class="scroll"><table id="restab">
+  <tr><th>Ring (seeds)</th><th class="n">10th / 1st</th><th class="n">other kind</th><th class="n">other place</th><th class="n">after rest</th><th class="n">probes passed</th></tr>
+  <tr><td>frozen startle part, no plasticity (3)</td><td class="n">0.99–1.01</td><td class="n">0.99–1.00</td><td class="n">0.98–1.03</td><td class="n">1.00</td><td class="n">0/24</td></tr>
+<tr><td><b>startle part frozen + plastic input links</b> (5 schooled numbers) (3)</td><td class="n">0.16–0.19</td><td class="n">0.90–0.94</td><td class="n">0.89–0.97</td><td class="n">0.71–0.75</td><td class="n">24/24</td></tr>
+<tr><td>startle part frozen + adapting points (3 schooled numbers) (3)</td><td class="n">0.96–0.99</td><td class="n">0.97–1.00</td><td class="n">0.96–1.02</td><td class="n">0.97–1.00</td><td class="n">0/24</td></tr>
+<tr><td>… taught one kind only (1)</td><td class="n">0.96–0.97</td><td class="n">0.97–0.97</td><td class="n">0.96–1.01</td><td class="n">0.97–0.98</td><td class="n">0/8</td></tr>
+<tr><td>part + plastic links trained together (3)</td><td class="n">0.16–0.21</td><td class="n">0.92–0.96</td><td class="n">0.92–0.96</td><td class="n">0.70–0.77</td><td class="n">24/24</td></tr>
+<tr><td>part + adapting points trained together (1)</td><td class="n">0.94–0.95</td><td class="n">0.94–0.96</td><td class="n">0.91–1.08</td><td class="n">0.96–0.97</td><td class="n">0/8</td></tr>
+  <tr><td>startle part + hand-set adapting points, η 0.05, g 2 (2 parts; a third goes negative)</td><td class="n">0.20–0.26</td><td class="n">0.25–0.32</td><td class="n">0.39–0.50</td><td class="n">0.38–0.50</td><td class="n">0/2</td></tr>
+  </table></div>
+  <p class="note">Ranges are over seeds and the 8 probe settings (N 12/16/24 at ½× and 1×, N 16 at 2× and 3×). "Again" (the first touch right after the two probes) stays habituated at 0.37–0.42: the probes did not reset it.</p>
+<div class="honest"><b>What holds and what does not.</b> Plastic input links habituate in every run: 6 of 6 (3 stacked on the frozen startle part, 3 trained together with the part), at every density from ½× to 3× and at 24 columns (trained on 12 and 16), 48 of 48 probe settings. All six runs learned nearly the same rule: use-dependent depression (b −0.8 to −1.3) plus anti-Hebbian depression (a −0.2 to −1.6), almost no listener term (c ≈ −0.05), and a recovery time of 52–62 ticks (the teacher's is 50). Stacking costs nothing: the five numbers learn in 600 steps on top of a frozen part.<br><br>
+The control did not fail the way I predicted. I expected adapting points (a neuron that tires) to habituate but to tire for both kinds of touch. Schooled, they do not habituate at all (0 of 32 probe settings, 5 runs): the school turns the fatigue nearly off. Hand-set fatigue strong enough to habituate (10th touch 0.20–0.26) also kills the startle to the <i>other</i> kind (0.25–0.32) and spreads: other places (0.39–0.50) and recovery (0.38–0.50) suffer too, because points that rest above silence tire as well. So a tired neuron cannot tell which input tired it; a tired link can. That is the reason for putting the memory in the link.<br><br>
+Caveats: this is the easiest place for the rule (sensor links, where depression alone is enough), and the teacher's curve is hand-written. Nothing here yet tests links between points, association, or a real creature.</div>
+  <h2>What is next</h2>
+  <ul>
+  <li>Put the same rule on links between points: association (cue then food, rung 5), the "tired of this action" switch for the reverse thread, a head that marks where it has been.</li>
+  <li>Harmful versus harmless: a second drive (a modulatory point) that turns depression into facilitation (sensitisation).</li>
+  <li>Use it in a creature: a bug that stops flinching at a twig that keeps brushing its antenna, but still flinches at a new one.</li>
+  </ul>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="engine.js"></script>
+<script src="ring.js"></script>
+<script src="habit.js"></script>
+<script src="../style/pin.js" data-pin="#stageBox"></script>
+</body>
+</html>
