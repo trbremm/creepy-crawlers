@@ -12,6 +12,7 @@ SCAFFOLDS (hand-written stand-ins for parts that do not exist yet; each enters t
   hunger  1 - energy                          (later: a drive part, e.g. a slow integrator of time since food)
   fatigue the body's fatigue                  (later: a drive part integrating effort)
   held    rest latch: on when fatigue > LATCH_ON, off when fatigue < LATCH_OFF  (later: the memory thread's ring memory bit)
+  DRIVES=chain swaps hunger and fatigue for two up/down chain integrators (decide/integrator.py, library/twoway.py) fed by senses
 Boards (ARM):
   blend   the board as bugs have it today: arrows summed (v_F + v_X), full speed, no choice
   hand    the selector's teacher (a hand rule) gates the skills exactly
@@ -128,6 +129,9 @@ class Brain:
         self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = BitLatch(W, self.m, rng) if os.environ.get('LATCH') == 'bit' else Latch(W)
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
+        self.drives = None
+        if os.environ.get('DRIVES', 'scaffold') == 'chain':                 # hunger and fatigue from decide/integrator.py (log 2026-12-09 13:54)
+            import integrator as IG; self.drives = IG.Drives(W, self.m, self.seed, os.environ.get('IPART', IG.IPART))
         a = self.arm.split(':')
         self.sel = None
         if a[0] == 'sel':                                                   # one cell (g_flee, g_rest), or two gate cells 'flee_name+rest_name' (x each)
@@ -152,7 +156,9 @@ class Brain:
     def step(self, o):
         W = self.W; vf, vd = self.vf, self.vd                                  # last tick's eye arrows (one tick per join)
         vF = vf + np.array([EXPLORE, 0.0]); vX = -vd
-        hunger, fatigue = o['hunger'], o['fatigue']; held = self.latch.step(fatigue); fear = self.fear
+        hunger, fatigue = o['hunger'], o['fatigue']
+        if self.drives is not None: hunger, fatigue = self.drives.step(o)     # DRIVES=chain: counted by the two-way chain integrator
+        self.dr = (hunger, fatigue); held = self.latch.step(fatigue); fear = self.fear
         if self.arm == 'blend':
             arrow, speed = vF + vX, np.ones(W); gf = gr = np.full(W, np.nan)
         else:

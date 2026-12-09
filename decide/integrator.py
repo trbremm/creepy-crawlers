@@ -1,0 +1,94 @@
+"""Drives by integration (log 2026-12-09 13:54, decision volume step 6; owner: "the better integrator will solve a lot of things").
+
+An up/down counter made of a chain part that shifts either way (library/twoway.py Tape): a thermometer code, a run of FULL arrows
+from the head then EMPTY ones. One UP tick shifts FULL in at the head (the run grows a slice); one DOWN tick steps the end-for-end
+mirror (the same points and state, the links' direction term negated) and shifts EMPTY in at the tail (the run shrinks a slice).
+Not stepped between ticks: it holds for any time, with no leak. Full and empty saturate by themselves (an UP on a full chain shifts
+FULL into FULL). Level = mean arrow x over the chain, rescaled 0..1; no trained read-out.
+
+Drives (replace the meadow scaffolds hunger = 1 - energy and fatigue = the body's fatigue, which the brain could read directly):
+  hunger   UP spikes from a clock (1 per STARVE / NS s: time without food), DOWN bursts on the 'ate' sense (EAT_E x NS ticks a meal)
+  fatigue  UP spikes from effort (TIRE x speed^2 x NS per s, from the speed sense), DOWN spikes while still (REST_F x NS per s)
+The spike makers (rate sense -> spikes, one tick of the chain per brain tick at most) are the only hand-written part; they copy the
+meadow's rates, as a sense would be tuned to its body. Birth levels as the meadow's (hunger .3, fatigue .2).
+  python decide/integrator.py   -> bench: counter level vs the exact count, shelf relay (its mirror) and twoway parts, density 0.5-3x"""
+import os, sys, json
+import numpy as np, torch
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+for p in (HERE, os.path.join(ROOT, 'library'), os.path.join(ROOT, 'bug')):
+    if p not in sys.path: sys.path.insert(0, p)
+torch.set_num_threads(int(os.environ.get('THREADS', '1')))
+import lib, twoway as TW
+import meadow as WD
+NS = int(os.environ.get('INS', '16')); FULL = TW.FULL
+IPART = os.environ.get('IPART', 'twoway_s1')
+LEVEL = os.environ.get('ILEVEL', 'probe')     # read-out: mean (fixed +-FULL scale), probe (power-on calibration probe), count (slices with x > 0)
+
+
+class Counter:
+    """W up/down counters at once (one per world). level() in 0..1"""
+    def __init__(self, W, m=1.0, seed=0, part=IPART, ns=NS, start=0.0):
+        self.tp = TW.Tape(lib.load(part) if isinstance(part, str) else part, ns, m, seed, W); self.W, self.ns = W, ns
+        self.lo, self.hi = -FULL, FULL
+        for _ in range(ns + 2): self.tick(np.zeros(W, bool), np.ones(W, bool))
+        if LEVEL == 'probe':          # power-on calibration probe (no training): read the empty and the full chain, rescale between them
+            lo = self.mean()
+            for _ in range(ns + 2): self.tick(np.ones(W, bool), np.ones(W, bool))
+            hi = self.mean()
+            for _ in range(ns + 2): self.tick(np.zeros(W, bool), np.ones(W, bool))
+            self.lo, self.hi = lo, hi
+        k = int(round(start * ns))
+        for _ in range(k): self.tick(np.ones(W, bool), np.ones(W, bool))
+
+    @torch.no_grad()
+    def tick(self, up, mask):
+        """up [W] bool: UP (True) or DOWN (False) tick, only where mask"""
+        if not mask.any(): return
+        h0, a0 = self.tp.h, self.tp.ar; up = torch.tensor(up)
+        self.tp.step(up, torch.where(up, torch.tensor(FULL), torch.tensor(-FULL)))
+        mk = torch.tensor(mask); self.tp.h = torch.where(mk[:, None], self.tp.h, h0); self.tp.ar = torch.where(mk[:, None, None], self.tp.ar, a0)
+
+    def mean(self): return self.tp.ar[:, 1:self.tp.S - 1, 0].mean(1).numpy()
+
+    def level(self):
+        if LEVEL == 'count': return (self.tp.ar[:, 1:self.tp.S - 1, 0] > 0).float().mean(1).numpy()
+        return np.clip((self.mean() - self.lo) / (self.hi - self.lo), 0, 1)
+
+
+class Drives:
+    """hunger and fatigue counted from senses: clock, the 'ate' sense, the speed sense. step(o) -> (hunger, fatigue) [W] each"""
+    def __init__(self, W, m=1.0, seed=0, part=IPART):
+        self.hc = Counter(W, m, 11 + seed, part, start=0.3); self.fc = Counter(W, m, 23 + seed, part, start=0.2)
+        self.qh = np.zeros(W); self.qf = np.zeros(W); self.W = W
+
+    @staticmethod
+    def _spike(c, q):
+        """one chain tick per brain tick at most, in the direction of the pending count; fires at half a tick pending (rounding, not flooring:
+        flooring left the count half a tick behind on average)"""
+        up = q >= 0.5; dn = q <= -0.5; c.tick(up, up | dn); return q - up + dn
+
+    def step(self, o):
+        al = o['alive']; dt = WD.DT; v = o['speed']
+        self.qh += np.where(al, NS * dt / WD.STARVE, 0) - NS * WD.EAT_E * o.get('ate', np.zeros(self.W))
+        self.qf += np.where(al, NS * dt * WD.TIRE * v ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
+        self.qh = self._spike(self.hc, self.qh); self.qf = self._spike(self.fc, self.qf)
+        return self.hc.level(), self.fc.level()
+
+
+def bench(part, m, seed, T=400, B=32):
+    """clamped random walks of the count: level RMSE vs count / NS"""
+    rng = np.random.default_rng(1000 + seed); c = Counter(B, m, seed, part); n = np.zeros(B); err = []
+    for t in range(T):
+        r = rng.random(B); up = r < 0.3; dn = (r >= 0.3) & (r < 0.55); up &= n < NS; dn &= n > 0
+        c.tick(up, up | dn); n += up; n -= dn; err.append(c.level() - n / NS)
+    e = np.array(err); return dict(part=part, m=m, seed=seed, rmse=float(np.sqrt((e ** 2).mean())), worst=float(np.abs(e).max()), bias=float(e.mean()))
+
+
+if __name__ == '__main__':
+    out = []
+    for part in os.environ.get('PARTS', 'relay_avg_s3,' + IPART).split(','):
+        for m in [float(x) for x in os.environ.get('MS', '0.5,1,2,3').split(',')]:
+            for s in range(1 if m == 1 else 3):
+                r = bench(part, m, s); out.append(r); print(json.dumps(r), flush=True)
+    os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
+    json.dump(out, open(os.path.join(HERE, 'results', f'integrator_bench{os.environ.get("TAG", "")}.json'), 'w'), indent=1)
