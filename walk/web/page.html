@@ -69,7 +69,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   <div class="dash">
   <div class="hud" aria-live="off">
     <div class="card"><span class="ct">Steering now</span><b id="hNow">–</b><span id="hNow2" class="cs"></span></div>
-    <div class="card"><span class="ct">Needs</span><div class="bar"><span>hunger</span><i><u id="hHun"></u></i></div><div class="bar"><span>cold</span><i><u id="hCold"></u></i></div></div>
+    <div class="card"><span class="ct">Needs</span><div class="bar"><span>hunger</span><i><u id="hHun"></u></i></div><div class="bar"><span>cold</span><i><u id="hCold"></u></i></div><div class="bar"><span>effort</span><i><u id="hEff"></u></i></div></div>
     <div class="card"><span class="ct">Two halves</span><div class="bar"><span>left</span><i><u id="hL"></u></i></div><div class="bar"><span>right</span><i><u id="hR"></u></i></div></div>
     <div class="card mem"><span class="ct">Memory</span><canvas id="memc" width="120" height="120" aria-label="The watched bug's own map: the marks it remembers around it and the places it has learned"></canvas><div class="cs" id="hMem"></div></div>
     <div class="card"><span class="ct">Pitch vs own note</span><span id="phM" class="cs">mate –</span><span id="phC" class="cs">cricket –</span><span id="phO" class="cs">other kind –</span><span id="phS" class="cs"></span></div>
@@ -116,6 +116,8 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   </div>
 </div>
 <script src="../style/pyro.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
 <script>
 /*SIM*/
 /*RULES*/
@@ -829,6 +831,24 @@ function makeIsland() {                   // called once the walls, the maze and
   ISLE = window.Vivarium && window.Pyro ? Vivarium.make({ rim: a => shoreR(a) + 14, seed: 3 + Math.floor(Math.random() * 1000), depth: 120 }) : null;
   growFloors(1 + Math.floor(Math.random() * 999));
 }
+// Effort (log 2026-12-09 effort; owner: "walking and other movements should have an effort training, for slopes and etc"): every bug carries
+// the shelf EFFORT CELL (biped/effort_cell.py, a trained field low-pass, baked at 1x, read through its calibration probe; seeds 1-3 by bug).
+// It hears what the last step felt like: the grade (height gained / ground covered, on the island's relief, ramps and stairs alike) and
+// the shortfall (the part of the legs' step the ground took away): u = clip(CS grade + CE shortfall, +-.5). The legs' step is then pushed
+// D = clip(1 + KD E, 1, 1.8) times harder (no braking: a bug has nothing to fear going down), and the extra push costs food:
+// hunger rises COST (D^2 - 1) times faster on top. OFF by default (?effort=1 turns it on): on 16 fresh islands it gave no more food
+// (77 vs 81 per island, 6 of 16 better; with no food cost 73: log 2026-12-09 effort into fatigue), only more ramp crossings.
+let effortOn = /[?&]effort=1/.test(location.search);
+const EFF = { CS: 1.2, CE: 0.5, KD: 1.6, cost: 0.5 };
+const zAtBug = e => { const v = vfOf(e); if (offBase(v)) return v.z; const s = FLZ; FLZ = null; const h = HT(e.pos[0], e.pos[1]); FLZ = s; return h; };
+function effortStep0(e) { if (!effortOn || !window.EffortCell || !e) return null;
+  if (!e.eff) { e.eff = { cell: new EffortCell(1 + (Math.abs(Math.round(e.pos[0] * 7 + e.pos[1] * 13)) % 3)), D: 1, z: zAtBug(e) }; }
+  const f = e.eff; f.D = Math.max(1, Math.min(1.8, 1 + EFF.KD * f.cell.E)); f.Dsum = (f.Dsum || 0) + f.D; f.n = (f.n || 0) + 1; return f; }
+function effortStep1(e, f, p0, raw, cpace) {
+  const want = Math.hypot(raw[0] - p0[0], raw[1] - p0[1]), got = Math.hypot(e.pos[0] - p0[0], e.pos[1] - p0[1]), z = zAtBug(e), v = vfOf(e);
+  const g = v.fall || got < 1e-4 ? 0 : (z - f.z) / got; f.z = z;
+  const short = want > 1e-4 ? 1 - got / (want * cpace * f.D) : 0;
+  f.cell.step(Math.max(-0.5, Math.min(0.5, EFF.CS * Math.max(-1, Math.min(1, g)) + EFF.CE * short))); }
 function groundMove(p0, p1, pace = 1, e = null) {   // e: the body whose floor counts (the stepped bug); null for the spider (island only)
   if (!e || !FLO) return groundMove0(p0, p1, pace);
   const v = vfOf(e); if (offBase(v)) { const q = FLO.move(v, p0, [p0[0] + (p1[0] - p0[0]) * pace, p0[1] + (p1[1] - p0[1]) * pace]); return q; }
@@ -2178,7 +2198,9 @@ function lifeStep0(A, full) {       // one 0.02 s step of one bug's life, with t
   if (c.vol) { const fd = moths.filter(onMyFloor).concat(flLures()); if (FLCUR === 0) for (const b of berries) if (steps >= b[2]) fd.push(b); active = 'vol'; let fl = null; if (ctl.scan) { const ph = ctl.feelAngles(), t = libFeel(env.head(), env.th, ph); ctl.feelIn = t; ctl.feelPhis = ph; fl = ph.map((p, k) => [t[k] * Math.sin(p), t[k] * Math.cos(p)]); } else if (ctl.ant) { fl = libFeel(env.head(), env.th); ctl.feelIn = fl; ctl.feelPhis = null; } const [lh, lth] = env.lead(ctl.tailLeads); if (ctl.gear) { const [gh, gth] = env.lead(false), g = ctl.gear.step(VBUG.eyes(gh, gth, fd), ctl.s0 || 0, libFeel(env.head(), env.th), env.omlast || 0, env.vlast || 0); ctl.reverse = g[0] < 0; ctl.gearK = g[1]; }   /* the gear cell (library/reverse.py): back up out of tight spots; its own two eyes, fixed feelers, speed and turn sense */ if (ctl.danger) { ctl.dangerPts = dangerPts(lh); ctl.danger.danger = LIBBUG.dangerEyes(lh, lth, ctl.dangerPts, ctl.seer.N, DANGER_D); } let eyeIn = ctl.eyes ? ctl.eyes(lh, lth, fd) : VBUG.eyes(lh, lth, fd); if (ctl.mem) { const mm = ctl.mem.eyes(lh, lth, ctl.seer.N, MEM_R, MEM_G); eyeIn = eyeIn.map((v, k) => Math.max(v, mm[k])); const r = ctl.mem.at(lh[0], lh[1]); if (r && r.x > 0.3 && r.w === 0 && !fd.some(f => Math.hypot(f[0] - lh[0], f[1] - lh[1]) < 3.5)) ctl.mem.write(lh[0], lh[1], -1); ctl.mem.step(); }   // place memory: remembered food shines dimly; found empty -> written off
     const act = ctl.step(eyeIn, env.a, env.h, fl); env.step(act, ctl.bend ? ctl.bend.act(ctl.s0 * (ctl.gear && ctl.reverse ? ctl.gearK : 1), env.q, env.vlast || 0) : null); }   // eyes -> seek -> cord -> legs: every number from trained parts
   else stepBody(c, env, ctl, o, cm, thr);
-  env.pos = groundMove(p0, [env.pos[0] + busy.wind[0] * 0.02, env.pos[1] + busy.wind[1] * 0.02], 1 - 0.7 * Math.max(0, cold - 0.3) / 0.7, env);   // a cold bug is a slow bug
+  const eff = effortStep0(env), raw = [env.pos[0] + busy.wind[0] * 0.02, env.pos[1] + busy.wind[1] * 0.02], cpace = 1 - 0.7 * Math.max(0, cold - 0.3) / 0.7;
+  env.pos = groundMove(p0, raw, cpace * (eff ? eff.D : 1), env);   // a cold bug is a slow bug; effort pushes harder uphill
+  if (eff) { effortStep1(env, eff, p0, raw, cpace); hunger = Math.min(1, hunger + 0.02 / 20 * EFF.cost * (eff.D * eff.D - 1)); }   // effort costs food
   if (lastP) vFwd += (((env.pos[0] - lastP[0]) * Math.cos(env.th) + (env.pos[1] - lastP[1]) * Math.sin(env.th)) / 0.02 - vFwd) * 0.02 / 0.3;
   if (lastP) vEMA += (Math.min(8, Math.hypot(env.pos[0] - lastP[0], env.pos[1] - lastP[1]) / 0.02) - vEMA) * 0.002; lastP = env.pos.slice();
   if (full) { vibStep(); czStep(); }
@@ -2294,7 +2316,7 @@ function tick0(t) {
   $('kscore').textContent = (eaten + 5 * caches + 3 * mates - 0.1 * coldS).toFixed(1);
   if (frame % 6 === 0) {
     const nm = SKNAME[active] || active; $('hNow').textContent = nm.charAt(0).toUpperCase() + nm.slice(1); $('hNow2').textContent = active === 'pace' && pace && mate ? `keeping 5 m · now ${Math.hypot(mate[0] - env.pos[0], mate[1] - env.pos[1]).toFixed(1)} m` : pivoting ? 'spinning on the spot' : mem.trip >= 0 && active === 'detour' ? (mem.known ? 'to the ' + pockets[mem.trip].name + ' it remembers' : 'the way the warmth it remembers rises') : '';
-    $('hHun').style.width = (hunger * 100).toFixed(0) + '%'; $('hCold').style.width = (cold * 100).toFixed(0) + '%';
+    $('hHun').style.width = (hunger * 100).toFixed(0) + '%'; { const f = env && env.eff; $('hEff').style.width = (f ? Math.max(0, Math.min(1, (f.D - 1) / 0.8)) * 100 : 0).toFixed(0) + '%'; } $('hCold').style.width = (cold * 100).toFixed(0) + '%';
     const dv = (active === 'seek' || active === 'avoid') && hst.st.drives ? hst.st.drives : [0, 0]; $('hL').style.width = (dv[0] * 100).toFixed(0) + '%'; $('hR').style.width = (dv[1] * 100).toFixed(0) + '%';
     const sd = Object.values(skillDreamers), nSet = sd.filter(d => d.resting).length, kept = sd.reduce((a, d) => a + d.adopted, 0);
     $('hPW').style.width = dreamer ? (dreamer.resting ? 100 : Math.min(95, 100 * dreamer.misses / dreamer.patience)) + '%' : '0%'; $('hPS').style.width = (100 * nSet / SKILLS_PRACTISED.length).toFixed(0) + '%';

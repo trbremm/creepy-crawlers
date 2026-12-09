@@ -75,7 +75,8 @@
     step(o) {   // o: {speed (v / VMAX), ate (foods eaten last tick), alive}
       const C = this.C, n = this.ns, dt = C.DT, al = o.alive !== false, v = o.speed;
       this.qh += (al ? n * dt / C.STARVE : 0) - n * C.EAT_E * (o.ate || 0);
-      this.qf += (al ? n * dt * C.TIRE * v * v : 0) - (al && v < C.STILL ? n * dt * C.REST_F : 0);
+      const w = o.drive ?? v;   // the drive copy when the body sends one (hills: effort into fatigue, log 2026-12-09); else the speed sense
+      this.qf += (al ? n * dt * C.TIRE * w * w : 0) - (al && v < C.STILL ? n * dt * C.REST_F : 0);
       this.qh = this.spike(this.hc, this.qh); this.qf = this.spike(this.fc, this.qf); return [this.hc.level(), this.fc.level()];
     }
   }

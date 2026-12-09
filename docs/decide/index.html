@@ -50,16 +50,17 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>Choosing: a decision volume on drives</h1>
-  <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover). Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers.</p>
+  <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover). Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p>
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="A floating round meadow seen from above at an angle, with food, a spider and the bug. The bug's colour wash shows what it chose."></canvas></div>
     <div class="side">
       <div class="row"><span>Brain</span><button data-a="dial" class="on">choice dial</button><button data-a="trained">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
       <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="hand">hand latch</button></div>
+      <div class="row"><span>Ground</span><button data-g="effort" class="on">hills + effort</button><button data-g="hills">hills, no effort</button><button data-g="flat">flat</button></div>
       <div class="row"><span>Drives</span><button data-d="chain" class="on">counted (two-way chain)</button><button data-d="body">read from the body</button></div>
       <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
       <div class="row"><span>Speed</span><button data-v="1">1×</button><button data-v="3" class="on">3×</button><button data-v="10">10×</button><button id="nw">new meadow</button></div>
-      <canvas id="board" width="440" height="300" aria-label="The bug's drives, the two gates and its choice, drawn as gauges"></canvas>
+      <canvas id="board" width="440" height="350" aria-label="The bug's drives, the two gates and its choice, drawn as gauges"></canvas>
       <div class="readout"><div id="r1"></div><div id="r2" class="note"></div></div>
     </div>
   </div>
@@ -87,6 +88,15 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Two hands</b> (a slow "act" hand following a fast "want" hand, like a clock's hour and minute hands) did worse here: 6.2, 6.3 and 4.9 against 6.8 for one hand. This meadow has a fast spider and nothing that pays for patience.</li>
   </ul>
 
+  <h2 id="effort">Hills and effort: fatigue counted from the push</h2>
+  <p>The meadow can now have <b>hills</b> (the "Ground" switch; four round hills or hollows per meadow, grades up to about 0.4). Uphill the ground takes speed away, downhill it gives it. Between the brain's speed command and the legs sits an <b>effort body layer</b>: the shelf <b>effort cell</b> (the biped's trained slow low-pass, <a href="../biped/#effort">biped</a>) hears the grade under the bug and the speed it lacks, and the legs push harder uphill and hold back downhill. The body pays fatigue for the <b>push</b>, not for the ground speed. So the fatigue counter has to count the push: it now counts the legs' own copy of their drive (an efference copy), not the speed sense.</p>
+  <p>On 256 fresh hilly meadows per row (worlds 9000&ndash;9255, hand-rule board with counted drives, 3 seeds each):</p>
+  <ul>
+    <li><b>Counted fatigue against the body's.</b> Counting the push gives RMSE 0.06&ndash;0.07 with or without effort, at 1&times;&ndash;3&times;, the same as on the flat meadow. Counting the speed sense with effort on gives 0.16, because the counter misses what climbing costs. That bug is then exhausted 17 s a day against 10.</li>
+    <li><b>Speed.</b> The effort cell evens it out: 0.76&ndash;0.79 m/s uphill against 0.60&ndash;0.63 without effort, and 0.70&ndash;0.73 downhill against 1.00&ndash;1.04.</li>
+    <li><b>Points.</b> No clear change: 7.3&ndash;7.9 with effort against 7.3&ndash;8.2 without (seed spread about &plusmn;0.8). Braking downhill gives up speed the hills offered for free.</li>
+  </ul>
+  <p class="note">Code: <code>decide/effort_body.py</code>, <code>decide/meadow.py</code> (HILLS, EFFORT), <code>decide/integrator.py</code> (FEED=drive), <code>decide/effort_meadow.py</code>; table <code>decide/results/effort/summary.md</code>; log 2026-12-09 effort into fatigue.</p>
   <h2>Results</h2>
   <div id="results"><p class="note">Fresh meadows (worlds 9000 to 9255, never used for any choice), 256 per row, 120 s each. Points = food − 5 × dead.</p></div>
   <div class="honest" id="honest"></div>
@@ -97,6 +107,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="../style/pyro.js"></script>
 <script src="decide_parts.js"></script>
 <script src="brain.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
 <script src="results.js"></script>
 <script>
 {
@@ -112,27 +124,41 @@ function ring(objs) {   // brightness per column from [[bearing, dist], ...]
     for (let i = 0; i < N; i++) { const dd = ((2 * Math.PI * i / N - ang + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; b[i] = Math.max(b[i], c * Math.exp(-dd * dd / (2 * (acc * acc + sz * sz)))); } }
   return b.map(x => 0.05 + 0.6 * x);
 }
-const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: 3};
+const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: 3, ground: 'effort'};
+// hills and effort (decide/meadow.py HILLS=1 + decide/effort_body.py; log 2026-12-09 effort into fatigue): 4 round hills (or hollows) per meadow;
+// the ground speed is drive x (1 - KG grade); the effort body layer (the shelf effort cell, docs/style/effortcell.js) pushes harder uphill and
+// holds back downhill; fatigue is paid for the drive, and the fatigue counter counts the drive copy (FEED=drive).
+const EB = {KG: 1.0, CS: 1.2, CE: 0.5, KD: 1.6, NH: 4, HA: 1.4, HS: 2.2};
+function grow(day) { let q = 104729 * day + 7; const r = () => { q = q + 0x6D2B79F5 | 0; let t = Math.imul(q ^ q >>> 15, 1 | q); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  return Array.from({length: EB.NH}, () => { const a = r() * 6.283, d = C.R * 0.85 * Math.sqrt(r()); return [d * Math.cos(a), d * Math.sin(a), (0.5 + 0.5 * r()) * EB.HA * (r() < 0.3 ? -1 : 1)]; }); }
+const hgt = (H, x, y) => H.reduce((s, h) => s + h[2] * Math.exp(-((x - h[0]) ** 2 + (y - h[1]) ** 2) / (2 * EB.HS ** 2)), 0);
+const hgrad = (H, x, y) => H.reduce((g, h) => { const dx = x - h[0], dy = y - h[1], e = h[2] * Math.exp(-(dx * dx + dy * dy) / (2 * EB.HS ** 2)); return [g[0] - dx / EB.HS ** 2 * e, g[1] - dy / EB.HS ** 2 * e]; }, [0, 0]);
 let W, brain, day = 1;
 function newWorld() {
   rs = 7919 * day + 13; const p = disc(C.R * 0.3); let sp; do sp = disc(); while (Math.hypot(sp[0] - p[0], sp[1] - p[1]) < C.CHASE_D + 1.5);
   W = {p, th: rnd() * 6.283, food: Array.from({length: C.NFOOD}, () => disc()), sp, sth: rnd() * 6.283, E: 0.7, F: 0.2, exh: false, alive: true, t: 0, eaten: 0,
-       chase: 0, tired: 0, v: 0, ate: 0, trail: [], strail: [], how: '', choice: 'forage'};
+       chase: 0, tired: 0, v: 0, ate: 0, trail: [], strail: [], how: '', choice: 'forage',
+       H: opt.ground === 'flat' ? [] : grow(day), cell: opt.ground === 'effort' && window.EffortCell ? new EffortCell(+opt.seed) : null, grade: 0, D: 1, drive: 0};
   brain = new Brain(P, opt.seed, opt.arm, opt.latch, opt.drives);
 }
 function obs() {
   const f = W.food.map(q => [Math.atan2(q[1] - W.p[1], q[0] - W.p[0]) - W.th, Math.hypot(q[0] - W.p[0], q[1] - W.p[1])]);
   const s = [[Math.atan2(W.sp[1] - W.p[1], W.sp[0] - W.p[0]) - W.th, Math.hypot(W.sp[0] - W.p[0], W.sp[1] - W.p[1])]];
-  return {fe: ring(f), se: ring(s), hunger: 1 - W.E, fatigue: Math.min(1, Math.max(0, W.F)), speed: W.v / C.VMAX, ate: W.ate, alive: W.alive};
+  return {fe: ring(f), se: ring(s), hunger: 1 - W.E, fatigue: Math.min(1, Math.max(0, W.F)), speed: W.v / C.VMAX, drive: W.drive / C.VMAX, ate: W.ate, alive: W.alive};
 }
 function tick() {
   if (!W.alive) return;
   const {arrow, speed} = brain.step(obs()), DT = C.DT;
   const om = Math.max(-C.TURN_MAX, Math.min(C.TURN_MAX, C.TURN_K * Math.atan2(arrow[1], arrow[0])));
-  let v = C.VMAX * Math.max(0, Math.min(1, speed)); if (W.exh) v = Math.min(v, C.EXH_V); W.v = v;
-  W.th += om * DT; W.p = [W.p[0] + v * DT * Math.cos(W.th), W.p[1] + v * DT * Math.sin(W.th)];
+  let v = C.VMAX * Math.max(0, Math.min(1, speed)); if (W.exh) v = Math.min(v, C.EXH_V);
+  W.th += om * DT; let drv = v;
+  if (W.H.length) { const g = hgrad(W.H, W.p[0], W.p[1]); W.grade = g[0] * Math.cos(W.th) + g[1] * Math.sin(W.th);
+    if (W.cell) { const E = W.cell.step(Math.max(-0.5, Math.min(0.5, EB.CS * W.grade + EB.CE * (v - W.v) / C.VMAX))); W.D = Math.max(0.4, Math.min(1.8, 1 + EB.KD * E)); drv = v * W.D; if (W.exh) drv = Math.min(drv, C.EXH_V); }
+    v = Math.max(0, Math.min(1.6 * C.VMAX, drv * (1 - EB.KG * W.grade))); }
+  W.v = v; W.drive = drv;
+  W.p = [W.p[0] + v * DT * Math.cos(W.th), W.p[1] + v * DT * Math.sin(W.th)];
   const r = Math.hypot(...W.p); if (r > C.R) { W.p = W.p.map(x => x * C.R / r); W.th = Math.atan2(-W.p[1], -W.p[0]) + (rnd() * 2 - 1); }
-  W.E -= DT / C.STARVE; W.F += DT * C.TIRE * (v / C.VMAX) ** 2; if (v < C.STILL * C.VMAX) W.F -= DT * C.REST_F; W.F = Math.max(0, Math.min(1, W.F));
+  W.E -= DT / C.STARVE; W.F += DT * C.TIRE * (drv / C.VMAX) ** 2; if (v < C.STILL * C.VMAX) W.F -= DT * C.REST_F; W.F = Math.max(0, Math.min(1, W.F));
   W.exh = W.F >= 1 ? true : W.F < C.EXH_OFF ? false : W.exh;
   W.ate = 0; W.food.forEach((q, j) => { if (Math.hypot(q[0] - W.p[0], q[1] - W.p[1]) < C.EAT_D) { W.eaten++; W.ate++; W.E = Math.min(1, W.E + C.EAT_E); W.food[j] = disc(); } });
   const sv = [W.p[0] - W.sp[0], W.p[1] - W.sp[1]], sd = Math.hypot(...sv), chasing = sd < C.CHASE_D && W.tired <= 0 && W.chase < C.CHASE_T;
@@ -168,19 +194,25 @@ function drawScene() {
   PY.line(rim, {w: 1.6, a: 0.9, seed: 3, ends: false});
   cx.save(); cx.beginPath(); rim.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = Pyro.tint('moss', 0.10); cx.fill(); cx.restore();
   for (let k = 0; k < 40; k++) { const a = (k * 2.39996) % 6.283, d = C.R * 0.95 * Math.sqrt((k * 0.618) % 1), q = iso(d * Math.cos(a), d * Math.sin(a)); PY.line([[q[0] - 2, q[1]], [q[0], q[1] - 4], [q[0] + 2, q[1]]], {w: 0.8, a: 0.45, seed: 100 + k, ends: false}); }
+  // hills: contour threads and stippled flanks (away from the light, upper left); hollows dashed
+  W.H.forEach((h, j) => { for (const f of [0.25, 0.55, 0.85]) { const rr = EB.HS * Math.sqrt(-2 * Math.log(f)), pts = [];
+      for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, x = h[0] + rr * Math.cos(a), y = h[1] + rr * Math.sin(a); if (Math.hypot(x, y) < C.R) pts.push(iso(x, y, 0.35 * hgt(W.H, x, y))); }
+      if (pts.length > 2) PY.line(pts, {w: 0.9, a: h[2] > 0 ? 0.45 : 0.3, seed: 300 + j * 7 + Math.round(f * 10), ends: false}); }
+    const c = iso(h[0] + 0.8, h[1] + 0.8, 0.35 * hgt(W.H, h[0], h[1])); PY.stipple(c[0], c[1], sc * 1.4, {ry: sc * 0.8, n: 60, seed: 330 + j, a: h[2] > 0 ? 0.45 : 0.25}); });
+  const hz = (x, y) => W.H.length ? 0.35 * hgt(W.H, x, y) : 0;
   // food
-  W.food.forEach((q, j) => { const s = iso(q[0], q[1]); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
+  W.food.forEach((q, j) => { const s = iso(q[0], q[1], hz(q[0], q[1])); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
   // trails
   if (W.trail.length > 1) PY.trail(W.trail.map(q => iso(q[0], q[1])), {w: 1.4, a: 0.5});
   if (W.strail.length > 1) PY.trail(W.strail.map(q => iso(q[0], q[1])), {w: 1.2, a: 0.35, tint: 'plum'});
   // spider: round body and eight legs
-  { const s = iso(W.sp[0], W.sp[1]); if (W.chasing) PY.smudge(s[0], s[1], 16, 9, {tint: 'ember', a: 0.25});
+  { const s = iso(W.sp[0], W.sp[1], hz(W.sp[0], W.sp[1])); if (W.chasing) PY.smudge(s[0], s[1], 16, 9, {tint: 'ember', a: 0.25});
     for (let k = 0; k < 8; k++) { const a = W.sth + (k < 4 ? 1 : -1) * (0.5 + (k % 4) * 0.45), l = 0.55, kn = 0.32;
       const p1 = iso(W.sp[0] + kn * Math.cos(a), W.sp[1] + kn * Math.sin(a), 0.25), p2 = iso(W.sp[0] + l * Math.cos(a + (k < 4 ? 0.3 : -0.3)), W.sp[1] + l * Math.sin(a + (k < 4 ? 0.3 : -0.3)));
       PY.leg([s, p1, p2], 0.9, {seed: 60 + k}); }
     PY.ball(s[0], s[1] - 2, 5.5, {seed: 9}); PY.wash(g => { g.arc(s[0], s[1] - 2, 5.5, 0, 6.283); }, 'plum', 0.35); }
   // the bug: a three-part body as an outlined tube, six short legs; a soft wash shows its choice
-  { const c = Math.cos(W.th), s_ = Math.sin(W.th), at = (u, w = 0) => iso(W.p[0] + u * c - w * s_, W.p[1] + u * s_ + w * c, 0.12);
+  { const c = Math.cos(W.th), s_ = Math.sin(W.th), at = (u, w = 0) => iso(W.p[0] + u * c - w * s_, W.p[1] + u * s_ + w * c, 0.12 + hz(W.p[0], W.p[1]));
     const ph = W.t * 9 * (W.v / C.VMAX);
     for (let k = 0; k < 6; k++) { const u = -0.12 + 0.12 * (k % 3), sd = k < 3 ? 1 : -1, sw = 0.08 * Math.sin(ph + k * 2.1); PY.leg([at(u), at(u + 0.08 + sw, sd * 0.18), at(u + 0.12 + sw, sd * 0.3)], 0.7, {seed: 80 + k}); }
     const b = at(0); PY.smudge(b[0], b[1], 14, 9, {tint: TINT[W.choice], a: 0.45});
@@ -195,7 +227,7 @@ function gauge(K, x, y, w, v, label, tint, seed) {
   bx.fillStyle = Pyro.ink(0.9); bx.fillText(`${label} ${isNaN(v) ? '—' : v.toFixed(2)}`, x + w + 8, y + 9);
 }
 function drawBoard() {
-  const c = bx; PB.ground(440, 300); c.font = '14px "Alegreya Sans", system-ui, sans-serif'; c.fillStyle = Pyro.ink(0.9);
+  const c = bx; PB.ground(440, 350); c.font = '14px "Alegreya Sans", system-ui, sans-serif'; c.fillStyle = Pyro.ink(0.9);
   const L = brain.last, held = L.held ?? 0;
   c.fillText('drives (into the gate cells)', 16, 22);
   if (opt.drives === 'chain') {
@@ -223,6 +255,9 @@ function drawBoard() {
   c.font = '13px "Alegreya Sans", system-ui, sans-serif'; c.fillStyle = Pyro.ink(0.75);
   c.fillText('steer = forage + g_flee × (flee − forage) · speed = 1 − g_rest', 16, 258);
   c.fillText(`energy ${W.E.toFixed(2)} · ${W.exh ? 'EXHAUSTED · ' : ''}t ${W.t.toFixed(0)} s of ${C.SECS}`, 16, 280);
+  if (W.H.length) { c.font = '13px "Alegreya Sans", system-ui, sans-serif';
+    gauge(PB, 16, 296, 110, 0.5 + W.grade, `grade under the bug (${W.grade >= 0 ? 'uphill' : 'downhill'})`, 'clay', 17);
+    gauge(PB, 16, 318, 110, W.cell ? (W.D - 0.4) / 1.4 : NaN, W.cell ? `effort cell: drive ×${W.D.toFixed(2)}, ground ${W.v.toFixed(2)} m/s` : 'effort (off)', 'rust', 18); }
 }
 // ---------------------------------------------------------------- loop and controls
 let last = performance.now(), debt = 0, frameN = 0;
@@ -237,7 +272,7 @@ function frame(now) {
 }
 function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {
   document.querySelectorAll(`button[data-${attr}]`).forEach(x => x.classList.toggle('on', x === b)); opt[key] = conv ? conv(b.dataset[attr]) : b.dataset[attr]; if (key !== 'speed') newWorld(); }); }
-group('a', 'arm'); group('l', 'latch'); group('d', 'drives'); group('s', 'seed'); group('v', 'speed', Number);
+group('a', 'arm'); group('g', 'ground'); group('l', 'latch'); group('d', 'drives'); group('s', 'seed'); group('v', 'speed', Number);
 document.getElementById('nw').onclick = () => { day++; newWorld(); };
 if (window.DECIDE_RESULTS) { document.getElementById('results').insertAdjacentHTML('beforeend', window.DECIDE_RESULTS.table); document.getElementById('honest').innerHTML = window.DECIDE_RESULTS.honest; }
 addEventListener('resize', size); size(); newWorld(); requestAnimationFrame(frame);
