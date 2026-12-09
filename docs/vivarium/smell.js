@@ -11,8 +11,8 @@
 (function (root) {
   'use strict';
   function make(F, o = {}) {
-    o = Object.assign({ cell: 1, D: 0.2, L: 12, Q: 1, wind: 0.25, windK: 0.11, windW: 0.05 }, o);
-    const LAM = o.D / (o.L * o.L), h = o.cell, grids = [], chains = [];
+    o = Object.assign({ cell: 1, D: 0.2, L: 12, Q: 1, wind: 0.25, windK: 0.11, windW: 0.05, Lc: 0, foot: 1, patch: 0 }, o);
+    const LAM = o.D / (o.L * o.L), LAMc = o.Lc ? o.D / (o.Lc * o.Lc) : LAM, h = o.cell, grids = [], chains = [];
     for (const r of F.regs) {
       const R = r.base ? Math.max(...r.rad) + 2 : r.R * 1.35 + 2, x0 = r.c[0] - R, y0 = r.c[1] - R, n = Math.ceil(2 * R / h) + 1;
       const m = new Uint8Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) m[i + j * n] = F.walkable(r, x0 + i * h, y0 + j * h) ? 1 : 0;
@@ -21,7 +21,10 @@
     }
     const cellOf = (G, x, y) => { const i = Math.round((x - G.x0) / h), j = Math.round((y - G.y0) / h); if (i < 1 || j < 1 || i >= G.n - 1 || j >= G.n - 1) return -1; const k = i + j * G.n; return G.m[k] ? k : -1; };
     const nearCell = (G, x, y) => { let k = cellOf(G, x, y); if (k >= 0) return k; for (let d = 1; d < 4 && k < 0; d++) for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d], [d, d], [-d, -d], [d, -d], [-d, d]]) { k = cellOf(G, x + dx * h, y + dy * h); if (k >= 0) return k; } return -1; };
-    for (const L of F.links) { const n = Math.max(2, Math.ceil(L.len / h)); chains.push({ L, n, c: new Float32Array(n), t: new Float32Array(n), ka: nearCell(grids[L.a], L.from[0], L.from[1]), kb: nearCell(grids[L.b], L.to[0], L.to[1]) }); }
+    // a link's ends meet its floors over a patch of cells (radius o.patch m) round the foot: a stairwell opens onto the floor, not one point
+    const footCells = (G, x, y) => { const k0 = nearCell(G, x, y); if (k0 < 0) return []; const out = [k0]; const R = Math.round(o.patch / h);
+      for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) { if (!di && !dj || di * di + dj * dj > R * R) continue; const k = cellOf(G, x + di * h, y + dj * h); if (k >= 0) out.push(k); } return out; };
+    for (const L of F.links) { const n = Math.max(2, Math.ceil(L.len / h)); chains.push({ L, n, c: new Float32Array(n), t: new Float32Array(n), ka: footCells(grids[L.a], L.from[0], L.from[1]), kb: footCells(grids[L.b], L.to[0], L.to[1]) }); }
     let T = 0;
     function step(food) {            // food: [[x, y, regionId], ...]
       T++;
@@ -37,10 +40,12 @@
             v -= u * cx + w * cy; }
           t[k] = v * keep; }
         for (let k = 0; k < n * n; k++) c[k] = m[k] ? Math.max(0, t[k]) : 0; }
+      const keepC = 1 - LAMc, mean = (G, ks) => ks.reduce((a, k) => a + G.c[k], 0) / ks.length;
       for (const C of chains) { const { n, c, t, ka, kb, L } = C, Ga = grids[L.a], Gb = grids[L.b];
-        const ea = ka >= 0 ? Ga.c[ka] : c[0], eb = kb >= 0 ? Gb.c[kb] : c[n - 1];
-        for (let i = 0; i < n; i++) { const l = i ? c[i - 1] : ea, r = i < n - 1 ? c[i + 1] : eb; t[i] = (c[i] + o.D * (l + r - 2 * c[i])) * keep; }
-        if (ka >= 0) Ga.c[ka] += o.D * (c[0] - ea); if (kb >= 0) Gb.c[kb] += o.D * (c[n - 1] - eb);
+        const ea = ka.length ? mean(Ga, ka) : c[0], eb = kb.length ? mean(Gb, kb) : c[n - 1], fk = o.D * o.foot;
+        for (let i = 0; i < n; i++) { const l = i ? c[i - 1] : ea, r = i < n - 1 ? c[i + 1] : eb; let v = c[i] + o.D * (l + r - 2 * c[i]);
+          if (i === 0) v += (fk - o.D) * (ea - c[0]); if (i === n - 1) v += (fk - o.D) * (eb - c[n - 1]); t[i] = v * keepC; }
+        for (const k of ka) Ga.c[k] += fk * (c[0] - ea) / ka.length; for (const k of kb) Gb.c[k] += fk * (c[n - 1] - eb) / kb.length;   // what flows out of the chain lands on the patch (smell is kept)
         for (let i = 0; i < n; i++) c[i] = Math.max(0, t[i]); }
     }
     function atReg(id, x, y) { const G = grids[id]; if (!G) return 0; const fx = (x - G.x0) / h, fy = (y - G.y0) / h, i = Math.floor(fx), j = Math.floor(fy);

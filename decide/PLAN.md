@@ -15,6 +15,6 @@ drive and memory parts that do not exist yet, behind the ports those parts will 
 | 3. Careful ES on the outcome | done 12-09: +0.2-0.8 points, does not beat the teacher |
 | 4. Memory slot: the ring bit (memory thread) in place of the hand latch | done 12-09: no retraining, no loss |
 | 5. Gating by shelf parts (number-to-angle, twists, adders) | done 12-09: needs 8 sub-ticks per tick (lag); equal at 1x in 3/4 |
-| 6. Integrator part for hunger and fatigue (owner: "the better integrator will solve a lot of things") | next |
+| 6. Integrator part for hunger and fatigue (owner: "the better integrator will solve a lot of things") | **done** (log 2026-12-09 13:54, 14:40): two-way relay `twoway_s1-3` as an up/down counter (`decide/integrator.py`, `DRIVES=chain`); counted drives = body numbers on the board at 1x-3x (21 boards); ½x a little worse; spike makers still hand |
 | 7. Rest gate school on board states (DAgger); set/reset comparators as a cell | open |
 | 8. The choice in the critters toy (spider sense + rest) | open |

@@ -38,7 +38,7 @@ class FishBrain:
         rng = rng or np.random.default_rng(0); self.spec = spec; self.t = 0
         self.drive = FS.ShelfDrive(nj, m, rng, dict(clock=spec['clock'], wave=spec['wave'], cord=spec['cord']))
         self.seer = VI.Seer(spec['bearing'], spec['steer'], NEYE); mus = spec['muscle']
-        self.mus = Muscles('hand', nj) if mus == 'hand' else FS.FinMuscles(lib.load(mus), nj, float(os.environ.get('FINM', m)), rng)   # FINM: fins at their own density (diagnostic, log 2026-12-09 integration)
+        self.mus = Muscles('hand', nj) if mus == 'hand' else FS.FinMuscles(FS.get(mus), nj, float(os.environ.get('FINM', m)), rng)   # FINM: fins at their own density (diagnostic, log 2026-12-09 integration)
 
     @torch.no_grad()
     def step(self, eye):

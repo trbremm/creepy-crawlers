@@ -1,0 +1,22 @@
+fin sup s1 step 1 m 0.75 loss 0.1734 0s
+fin sup s1 step 250 m 0.75 loss 0.0033 16s
+fin sup s1 step 500 m 0.5 loss 0.0032 33s
+fin sup s1 step 750 m 0.5 loss 0.0060 48s
+fin sup s1 step 1000 m 0.5 loss 0.0025 65s
+fin sup s1 step 1250 m 2.0 loss 0.0012 83s
+fin sup s1 step 1500 m 0.75 loss 0.0013 101s
+fin sup s1 step 1750 m 3.0 loss 0.0014 120s
+fin sup s1 step 2000 m 0.75 loss 0.0015 136s
+fin_sup_field_s1: {'rmse_m0.5': 0.0444, 'rmse_m1.0': 0.0373, 'rmse_m2.0': 0.0419, 'rmse_m3.0': 0.0328}
+fin es s1 gen 1 m 1.0 pop 4.178 centre@1x 3.931 22s
+fin es s1 gen 10 m 0.5 pop 3.602 centre@1x 4.100 224s
+fin es s1 gen 20 m 3.0 pop 3.980 centre@1x 4.262 448s
+fin es s1 gen 30 m 1.0 pop 4.354 centre@1x 4.359 640s
+fin es s1 gen 40 m 0.5 pop 4.516 centre@1x 4.423 839s
+fin es s1 gen 50 m 3.0 pop 4.494 centre@1x 4.479 1055s
+fin es s1 gen 60 m 0.75 pop 4.448 centre@1x 4.484 1280s
+fin es s1 gen 70 m 0.75 pop 4.398 centre@1x 4.489 1486s
+fin es s1 gen 80 m 2.0 pop 4.504 centre@1x 4.495 1685s
+fin es s1 gen 90 m 1.0 pop 4.338 centre@1x 4.496 1914s
+fin es s1 gen 100 m 0.75 pop 4.487 centre@1x 4.503 2140s
+fin_es_field_s1: es {'m0.5': 4.375, 'm1.0': 4.389, 'm2.0': 4.444, 'm3.0': 4.446} sup {'m0.5': 3.853, 'm1.0': 3.882, 'm2.0': 3.829, 'm3.0': 3.757} hand {'m0.5': 3.791, 'm1.0': 4.128, 'm2.0': 3.881, 'm3.0': 3.762}

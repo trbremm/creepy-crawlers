@@ -262,6 +262,22 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lessons:** one gate per cell; put the scaffold behind the same port its trained replacement will use; time the lag of a parts chain
   against the loop it sits in; and a hand teacher caps what a supervised part can reach; the outcome must do the rest.
 
+### 20. Two-way relay: an integrator that counts both ways (decision volume, log 2026-12-09 13:54, 14:40)
+- **Owner:** "the better integrator will solve a lot of things". The drives were scaffolds read from the body; a drive should be *counted*.
+- **Shape first:** a thermometer code in a chain is an up/down counter: UP shifts a full arrow in at the head, DOWN shifts an empty one in
+  at the tail, nothing steps between ticks (no leak), full and empty saturate by themselves, the level is the mean arrow (no read-out school).
+  Going backwards is an operation: the same points with the links' direction term negated (G -> -G) is exactly the strip seen end for end.
+- **Failed:** the shelf relay + its mirror (level off by 13-17%): the relay's points sit in the upstream third of each slice, so its mirror is
+  a different part that sags. A symmetrised point set (each point also at 1 - z) is an exact mirror but copies badly (0.1-0.6, flipped signs).
+- **School:** one part both ways at once, shared state, target an exact shift register, warm start from the relay, the KEEP recipe (1x first).
+  Write the field slices *before* the step, or every tick is an extra tick late and the loss sticks (.125 vs .034).
+- **Result:** 3/3 seeds count within 2.5-4% at 1x-3x and at 24 slices; ½x fails. In the meadow the counted drives choose as well as the
+  body's true numbers (21 boards, 256 fresh worlds each). Two no-training fixes mattered for the drives, not for the points: spike at half a
+  tick pending (rounding), and a power-on calibration probe (read empty and full).
+- **Lessons:** an integrator needs no leak if it is only stepped when something happens; a direction operation (G -> -G) is free but only
+  works for a part trained for both directions; check the drive against the truth before judging it on the board (the board did not feel
+  a halving of the drive error).
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -286,8 +302,10 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Gating chain of shelf parts at 1 tick per join | caught 0.8/day | 0.4 s lag in a fast steering loop; run the chain 8 sub-ticks per tick (item 16) |
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
+| Shelf relay run backwards (its G-flipped mirror) as an up/down counter | level off 13-17% | the relay's points sit upstream in each slice, so its mirror is another part; school one part both ways (item 20) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 | Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |
+| Field fin cell, ES on the heading course | course bar 3/3, pond 1x 17-25 vs 28-29 food/min | the teacher stage matched the old fin in the pond; the ES judge (true heading fed every tick) did not test the eye's slower steer, and the field form let ES drift further (bend offset, steep steer). Judge ES in the world the part will live in (log 2026-12-09 13:52) |
 | Field adders in the biped (gains tuned on the old adder) | ½x 95-100% up (from 19-71%), but 1x 5/105 falls vs 1/105 | a board's gains are tuned around one part's quirks; re-school the gains with the new part before judging it there |
 
 ## Checklist for a new school (copy into your log entry)
