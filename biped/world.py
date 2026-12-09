@@ -20,8 +20,19 @@ DT_PHYS, SKIP = 0.002, int(os.environ.get('SKIP', '1'))                         
 DT = DT_PHYS * SKIP
 
 
+ARMS = int(os.environ.get('ARMS', '0'))                                             # 1: two arms on shoulders (owner 12-09: "add arms ... for balance")
+ARM_XML = '''
+      <body name="arm{n}" pos="0 0 0.17">
+        <joint axis="0 -1 0" name="shoulder{n}" pos="0 0 0" range="-180 180" type="hinge" damping="0.2"/>
+        <geom contype="0" conaffinity="0" friction="0.9" fromto="0 0 0 0 0 -0.5" name="arm{n}_geom" size="0.035" type="capsule" rgba=".6 .5 .4 1"/>
+      </body>'''
+
+
 def xml():
     s = open(SRC).read()
+    if ARMS:
+        s = s.replace('    </body>\n  </worldbody>', ARM_XML.format(n='') + ARM_XML.format(n='_left') + '\n    </body>\n  </worldbody>')   # after the legs: leg indices unchanged
+        s = s.replace('  </actuator>', '    <motor ctrllimited="true" ctrlrange="-1.0 1.0" gear="40" joint="shoulder"/>\n    <motor ctrllimited="true" ctrlrange="-1.0 1.0" gear="40" joint="shoulder_left"/>\n  </actuator>')
     if HIP_RANGE != 'orig':
         s = s.replace('name="thigh_joint" pos="0 0 0" range="-150 0"', f'name="thigh_joint" pos="0 0 0" range="{HIP_RANGE}"')
         s = s.replace('name="thigh_left_joint" pos="0 0 0" range="-150 0"', f'name="thigh_left_joint" pos="0 0 0" range="{HIP_RANGE}"')
@@ -53,7 +64,8 @@ class World:
     def set_push(self, t0, force, dur=0.1): self.push = (t0, force, dur)
 
     def step(self, ctrl):
-        self.d.ctrl[:] = np.clip(ctrl, -1, 1)
+        c = np.zeros(self.m.nu); c[:len(ctrl)] = ctrl                         # brains without arms leave the shoulders limp
+        self.d.ctrl[:] = np.clip(c, -1, 1)
         for _ in range(SKIP):
             f = 0.0
             if self.push is not None and self.push[0] <= self.t < self.push[0] + self.push[2]: f = self.push[1]
@@ -78,7 +90,9 @@ class World:
         ank = [d.xanchor[ANK[0]].copy(), d.xanchor[ANK[1]].copy()]   # ankle joint anchors (joint id = qpos index here)
         pitch, pr = q[2], v[2]
         alpha = np.array([q[HIP[0]] - pitch, q[HIP[1]] - pitch]); alphad = np.array([v[HIP[0]] - pr, v[HIP[1]] - pr])
-        return dict(x=float(q[0]), z=float(q[1]), pitch=float(pitch), pitchd=float(pr), comx=float(com[0]), comz=float(com[2]),
+        arm = dict()
+        if ARMS: arm = dict(sh=np.array([q[9], q[10]]), shd=np.array([v[9], v[10]]))
+        return dict(**arm, x=float(q[0]), z=float(q[1]), pitch=float(pitch), pitchd=float(pr), comx=float(com[0]), comz=float(com[2]),
                     comv=float(comv[0]), ank=np.array([ank[0][0], ank[1][0]]), alpha=alpha, alphad=alphad,
                     knee=np.array([q[KNEE[0]], q[KNEE[1]]]), kneed=np.array([v[KNEE[0]], v[KNEE[1]]]),
                     ankle=np.array([q[ANK[0]], q[ANK[1]]]), ankled=np.array([v[ANK[0]], v[ANK[1]]]),
@@ -92,4 +106,10 @@ class World:
             knee = d.xpos[th] + d.xmat[th].reshape(3, 3) @ [0, 0, -0.45]; ankle = d.xpos[lg] + d.xmat[lg].reshape(3, 3) @ [0, 0, -0.25]
             R = d.xmat[ft].reshape(3, 3); toe = d.xpos[ft] + R @ [0.0, 0, 0.1]; heel = d.xpos[ft] + R @ [-0.2, 0, 0.1]   # foot runs from the ankle (heel) 0.2 m forward
             legs.append([knee[[0, 2]], ankle[[0, 2]], heel[[0, 2]], toe[[0, 2]]])
+        arms = []
+        if ARMS:
+            for name in ('arm', 'arm_left'):
+                bid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, name); R = d.xmat[bid].reshape(3, 3)
+                arms.append([d.xpos[bid][[0, 2]], (d.xpos[bid] + R @ [0, 0, -0.5])[[0, 2]]])
+        self.arms_pose = arms
         return top[[0, 2]], hip[[0, 2]], legs
