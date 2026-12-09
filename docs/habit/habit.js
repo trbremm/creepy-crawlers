@@ -5,7 +5,7 @@
 const H = window.HABIT, E = window.HabitEngine, N = H.meta.N, C = H.meta.C, PON = H.meta.PON;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), PY = Pyro.kit(ctx);
 const KIND = [{ name: 'puff', tint: 'sea' }, { name: 'prod', tint: 'ochre' }];
-let dens = 0, R = new E.Ring(H.rings[dens], H.meta.rule), speed = 1, paused = false;
+let rule = H.meta.rule, dens = 0, R = new E.Ring(H.rings[dens], rule), speed = 1, paused = false;
 let kind = 0, place = 0.6, keep = true, gap = 7, t = 0, nextTap = 4, tapOn = -1, tapK = 0, tapA = 0, acc_r = 0, acc_n = 0;
 let o = new Array(N).fill(0), x = [], taps = [];               // taps: {k, a, r, t}
 const $ = id => document.getElementById(id);
@@ -23,7 +23,8 @@ function tick() {
 }
 function sel(attr, fn) { document.querySelectorAll('[' + attr + ']').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[' + attr + ']').forEach(y => y.classList.remove('on')); b.classList.add('on'); fn(b.getAttribute(attr)); })); }
 sel('data-k', v => { kind = +v; });
-sel('data-d', v => { dens = +v; R = new E.Ring(H.rings[dens], H.meta.rule); taps = []; });
+sel('data-d', v => { dens = +v; R = new E.Ring(H.rings[dens], rule); taps = []; });
+sel('data-r', v => { rule = (H.meta.rules || {})[v] || H.meta.rule; R = new E.Ring(H.rings[dens], rule); taps = []; });
 sel('data-v', v => { speed = +v; });
 sel('data-g', v => { gap = +v; });
 $('keep').onclick = e => { keep = !keep; e.target.classList.toggle('on', keep); e.target.textContent = keep ? 'keep tapping' : 'resting'; nextTap = t + 2; };
