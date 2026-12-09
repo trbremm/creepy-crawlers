@@ -62,11 +62,12 @@ class Brain {
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
   setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCORD) : null; }       // turn by bending (library/bendsteer.py, arm joint)
   setReverse(on) { this.reverse = !!on; }
+  setDanger(adderSeed, gain = 1.5) { this.danger = this.seer && adderSeed ? new DangerSeer(this.seer, adderSeed, gain) : null; return !!this.danger; }   // the danger eye (needs the eye ring)
   reset() {}
   eyes(head, th, food) { return this.seer ? SB.ringEyes(head, th, food, this.seer.N) : V.eyes(head, th, food); }
   step(eye, a, h, feel) {
     this.t++; const ns = this.ns, AMAX = P.consts.AMAX;
-    this.eyeIn = eye; let s0 = this.seer ? this.seer.step(eye) : this.seek.step(this.hs, [[eye[0], eye[1]]])[this.seek.outs[0]][0];
+    this.eyeIn = eye; let s0 = this.danger ? this.danger.step(eye) : this.seer ? this.seer.step(eye) : this.seek.step(this.hs, [[eye[0], eye[1]]])[this.seek.outs[0]][0];
     if (this.scan) s0 = this.scan.step(s0, feel || [[0, 0], [0, 0]]);              // feel = the two feeler arrows
     else if (this.ant) s0 = this.ant.step(this.ha, [[s0, 0], feel || [0, 0]])[this.ant.outs[0]][0];
     const sseg = this.cord.step(this.s_prev); this.s_prev = [s0, 0];
@@ -108,7 +109,41 @@ class Bender {
     return this.tgt.map((x, k) => Math.max(-1, Math.min(1, (x - q[k]) / (C.VB * C.DT))));
   }
 }
+// ---------- the danger eye (docs/terrain/terrain.js addShore; LOG 2026-12-09 00:40): no new training ----------
+// A second copy of the seer's trained bearing ring looks at DANGER points (water edges, pits) within a few metres instead of food. Its
+// arrow goes through a HALF-TURN seam (away from the danger) and the shelf ARROW ADDER (fruit fly sum_avg_s1..3, ADDERS from
+// docs/terrain/adders.js) adds it to the food arrow before the steer part: steer( adder( food arrow, seam(gain x danger arrow) ) ).
+const JOIN = 0.3;                                    // joins scale arrows into the adder's trained range (|arrow| < 0.5) and back out
+class Adder {                                        // library/density.DenseStrip [field a, sum part, field b], averaged links
+  constructor(a) { this.a = a; this.i = Int32Array.from(a.W.i); this.j = Int32Array.from(a.W.j); this.w = Float64Array.from(a.W.w); this.h = new Float64Array(a.n); this.tmp = new Float64Array(a.n); }
+  step(x, y) {
+    const a = this.a, h = this.h, t = this.tmp, AL = root.ADDERS.ALPHA; t.fill(0); for (let k = 0; k < this.w.length; k++) t[this.i[k]] += this.w[k] * h[this.j[k]];
+    for (let k = 0; k < a.n; k++) { if (a.isf[k]) h[k] = x[0] * a.fa[k][0] + x[1] * a.fa[k][1] + y[0] * a.fb[k][0] + y[1] * a.fb[k][1];
+      else h[k] = (1 - AL) * h[k] + AL * Math.tanh(a.A[k] * h[k] + t[k] + a.base[k]); }
+    let ox = 0, oy = 0; for (let k = 0; k < a.n; k++) if (a.sl[k] === 1) { ox += h[k] * a.rd[k][0]; oy += h[k] * a.rd[k][1]; }
+    return [ox, oy];
+  }
+}
+class DangerSeer {                                   // wraps an SB.Seer: food ring + danger ring -> seam -> adder -> steer (terrain addShore, same order)
+  constructor(seer, adderSeed, gain) { this.s = seer; this.add = new Adder(root.ADDERS.seeds[adderSeed]); this.gw = gain; this.seed = adderSeed;
+    this.he2 = seer.eye.state(); this.hm2 = seer.eye.state(); this.mw = [0, 0]; this.mIn = [0, 0]; this.danger = new Array(seer.N).fill(0); }
+  ring(h1, h2, x) { const s = this.s, N = s.N, oa = s.eye.step(h1, x.map(v => [v])), ob = s.eye.step(h2, s.mi.map(i => [x[i]]));
+    let mx = 0, my = 0; const o = []; for (let i = 0; i < N; i++) { o.push(0.5 * (oa[i][0] + ob[s.mi[i]][0])); const ph = 2 * Math.PI * i / N; mx += o[i] * Math.cos(ph); my += o[i] * Math.sin(ph); }
+    return [o, [mx * 2 / N, my * 2 / N]]; }
+  step(b) { const s = this.s, k = JOIN;
+    const o2 = this.add.step([k * s.m[0], k * s.m[1]], [-k * this.gw * this.mw[0], -k * this.gw * this.mw[1]]);   // the half-turn seam is the minus sign
+    this.mIn = [o2[0] / k, o2[1] / k];
+    const st = s.st.step(s.hs, [this.mIn, this.mIn])[1][0];
+    const [o, m] = this.ring(s.he, s.hm, b), [, mw] = this.ring(this.he2, this.hm2, this.danger); s.o = o; s.m = m; this.mw = mw;
+    return st; }
+}
+function dangerEyes(head, th, pts, N, see) {         // vision.ring_eyes with its own range (terrain ringEyesR)
+  const acc = 0.5 * 2 * Math.PI / N, out = new Array(N).fill(0);
+  for (const f of pts) { const dx = f[0] - head[0], dy = f[1] - head[1], near = Math.max(0, 1 - Math.hypot(dx, dy) / see), ang = Math.atan2(dy, dx) - th; if (!near) continue;
+    for (let k = 0; k < N; k++) { let dd = 2 * Math.PI * k / N - ang + Math.PI; dd = ((dd % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; out[k] = Math.max(out[k], near * Math.exp(-dd * dd / (2 * acc * acc))); } }
+  return out;
+}
 function load(parts) { P = parts; }
-root.LIBBUG = { load, Brain, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, get parts() { return P; } };
+root.LIBBUG = { load, Brain, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, Adder, DangerSeer, dangerEyes, get parts() { return P; } };
 if (typeof module !== 'undefined') module.exports = root.LIBBUG;
 })(typeof window !== 'undefined' ? window : globalThis);
