@@ -57,12 +57,12 @@ function startLive() {
   LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: Q.has('nowindow') ? 0 : 10, smell: Q.has('nosmell') ? 0 : 1, smellG: 15, smellW: 1, shore: Q.has('shore') ? 1 : null });
   LIVE.eaten = 0; LIVE.linkN = 0;
 }
-function itemsOf() {
+function itemsOf() {          // every chunk and free ramp as a prism, put back to front by VivDraw.order
   const items = [];
-  CH.forEach(C => items.push({ key: 'c' + C.id, d: dep(C.c[0], C.c[1]) - C.z * 3, f: () => drawChunk(C, 0) }));
+  CH.forEach(C => items.push(Object.assign(VivDraw.chunkPiece(C), { key: 'c' + C.id, f: () => drawChunk(C, 0) })));
   RAMPS.forEach((R, k) => { const host = CH.find(C => inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6);
-    if (!host) items.push({ key: 'r' + k, d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - Math.max(R[2], R[5]) * 3 + 0.5, f: () => ramp(R, 700 + k * 31) }); });
-  items.sort((a, b) => b.d - a.d); return items;
+    if (!host) items.push(Object.assign(VivDraw.rampPiece(R, CH), { key: 'r' + k, f: () => ramp(R, 700 + k * 31) })); });
+  return VivDraw.order(items, V);
 }
 function bake() {
   V = view(); V.sc *= ZOOM; V.ca += PAN[0]; V.cb += PAN[1];

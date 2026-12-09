@@ -2814,12 +2814,12 @@ function islandCovers(sx, sy) {           // is a screen point inside the island
   for (const R of ISLE.rings) { const S = R.pts.map(p => Vivarium.proj(V, p[0], p[1], R.z)); if (inside(S, sx, sy)) return true; }
   return false;
 }
-function flItems(V) {                     // the floors and the ramps between them, each with its depth, split into the ones behind the island and the ones over or before it
-  const CH = FLD.CH, dep = (x, y) => -V.RS * x + V.RC * y, items = [], host = R => CH.find(C => VivDraw.inside(C.P, R[0], R[1]) && VivDraw.inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6);
-  for (const C of CH) if (!C.base) items.push({ C, d: dep(C.c[0], C.c[1]) - C.z * 3, back: C.z < -2 || (C.z < 6 && dep(C.c[0], C.c[1]) > 0) });
-  FLD.RAMPS.forEach((R, k) => { const h = host(R); if (h && !h.base) return; const ends = CH.filter(C => !C.base && (VivDraw.inside(C.P, R[0], R[1]) || VivDraw.inside(C.P, R[3], R[4])));
-    items.push({ R, k, d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - Math.max(R[2], R[5]) * 3 + 0.5, back: ends.length > 0 && ends.every(C => C.z < -2 || (C.z < 6 && dep(C.c[0], C.c[1]) > 0)) }); });
-  items.sort((a, b) => b.d - a.d); return items;
+function flItems(V) {                     // the floors and the ramps between them as prisms, put back to front by VivDraw.order (with the island as one more prism);
+  const CH = FLD.CH, items = [], host = R => CH.find(C => VivDraw.inside(C.P, R[0], R[1]) && VivDraw.inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6);   // those before the island are drawn behind it
+  for (const C of CH) items.push(Object.assign(VivDraw.chunkPiece(C), C.base ? { isle: true, zt: C.z } : { C }));
+  FLD.RAMPS.forEach((R, k) => { const h = host(R); if (h && !h.base) return; items.push(Object.assign(VivDraw.rampPiece(R, CH), { R, k })); });
+  const out = VivDraw.order(items, V), i0 = out.findIndex(it => it.isle);
+  out.forEach((it, i) => it.back = i < i0); return out.filter(it => !it.isle);
 }
 function flWho(v) {                       // which item a bug on the floors is drawn with: its floor's chunk, the ramp it is on, or the floor it drifts down to
   if (!offBase(v)) return null; if (v.fall) return v.fall.base ? null : 'c' + v.fall.floor;
