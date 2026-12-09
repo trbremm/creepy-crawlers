@@ -14,6 +14,7 @@
 <script src="../terrain/terrain.js"></script>
 <script src="world.js"></script>
 <script src="floors.js"></script>
+<script src="smell.js"></script>
 <script src="vivland.js"></script>
 <script src="draw.js"></script>
 <style>html,body{margin:0;background:#16130f}canvas{display:block;width:100vw;height:100vh}</style>
@@ -53,7 +54,7 @@ let FRAME = 0, LIVE = null, ITEMS = [], BAKED = null, SKYC = null, LINKITEM = []
 function startLive() {
   const rnd = ARENA.rngOf(7), T = TERRAIN;
   const fixed = Array.from({ length: +(Q.get('bugs') || 24) }, (_, i) => Object.assign(T.randomGenome(rnd, Object.assign({}, T.DEF, { allSeer: 1, startShore: 0 })), { id: i + 1, wgain: 0.5 }));
-  LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: 10, shore: Q.has('shore') ? 1 : null });
+  LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: Q.has('nowindow') ? 0 : 10, smell: Q.has('nosmell') ? 0 : 1, smellG: 15, smellW: 1, shore: Q.has('shore') ? 1 : null });
   LIVE.eaten = 0; LIVE.linkN = 0;
 }
 function itemsOf() {
@@ -67,7 +68,7 @@ function bake() {
   V = view(); V.sc *= ZOOM; V.ca += PAN[0]; V.cb += PAN[1];
   ITEMS = itemsOf(); const mk = () => { const c = document.createElement('canvas'); c.width = V.W; c.height = V.H; return c; };
   SKYC = SKYC && SKYC.width === V.W && SKYC.height === V.H ? SKYC : mk(); g = SKYC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, V.W, V.H); Vivarium.sky(g, V, SKY, 0);
-  for (const it of ITEMS) { it.cv = mk(); g = it.cv.getContext('2d'); P = Vivarium.kit(g); it.f(); }
+  for (const it of ITEMS) { it.cv = mk(); g = it.cx = it.cv.getContext('2d', { willReadFrequently: true }); P = Vivarium.kit(g); it.f(); }
   g = g0; P = Vivarium.kit(g);
   // which layer a bug on region r or link L is drawn with: floors and terraces with their chunk; a link with its own layer or its host chunk
   const idx = key => ITEMS.findIndex(it => it.key === key), F = LIVE.F, nT = F.links.length - WORLD.links.length;
@@ -94,6 +95,10 @@ function frame(t) {
   for (const B of LIVE.bugs) { const k = layerOf(B.A); if (k >= 0) per[k].bugs.push(B); }
   for (const f of LIVE.food) { const k = ITEMS.findIndex(it => it.key === 'c' + LIVE.F.regs[f[2]].floor); if (k >= 0) per[k].food.push(f); }
   ITEMS.forEach((it, k) => { g.drawImage(it.cv, 0, 0); per[k].food.forEach(drawFood); per[k].bugs.sort((a, b) => dep(b.e.pos[0], b.e.pos[1]) - dep(a.e.pos[0], a.e.pos[1])).forEach(drawBug); });
+  // seeing through (owner, 2026-12-09: "we need to be able to see through barriers"): a bug hidden by a floor drawn after it shows as a faint ghost on top
+  per.forEach((P, k) => P.bugs.forEach(B => { const q = pr(B.e.pos[0], B.e.pos[1], B.A.z + 0.3), x = Math.round(q[0]), y = Math.round(q[1]);
+    if (x < 0 || y < 0 || x >= V.W || y >= V.H) return;
+    if (ITEMS.some((it, j) => j > k && it.cx.getImageData(x, y, 1, 1).data[3] > 60)) { g.globalAlpha = 0.32; drawBug(B); g.globalAlpha = 1; } }));
   for (const C of CH) for (const L of C.levels) if (L.rainsTo !== undefined) { const U = CH[L.rainsTo]; for (let k = 0; k < 50; k++) { const u = (t * 0.08 + hn(k * 3.3)) % 1, x = L.c[0] + (hn(k) - 0.5) * 4, y = L.c[1] + (hn(k + 9) - 0.5) * 4, z = L.z + u * (U.z - U.depth * 0.4 - L.z), q = pr(x, y, z);
     g.fillStyle = Pyro.tint('sea', 0.75 * Math.sin(u * Math.PI)); g.beginPath(); g.ellipse(q[0], q[1], 1.6 * V.dpr, 3 * V.dpr, 0, 0, TAU); g.fill(); } }
   const h = LIVE.history[LIVE.history.length - 1], eat = LIVE.bugs.reduce((a, B) => a + B.food, 0), lk = LIVE.bugs.reduce((a, B) => a + B.A.st.links, 0), fl = LIVE.bugs.reduce((a, B) => a + B.A.st.falls, 0);
