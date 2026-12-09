@@ -163,6 +163,11 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   it splits the loss into part precision (small: 92–104% of exact adders) and the eye (14–17%).
 - **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
   that, not the controller.
+- **Landing, the next school on top** (`fly/loomcell.py`, log 2026-12-09): only the loom cell is new (eye brightness -> g, the share of
+  speed to keep). The shelf's number-to-angle cell and two opposite twist joins scale the eye's arrow: R(+phi)v + R(-phi)v = 2 cos(phi) v.
+  v1 failed 0/3 (raw brightness too flat between 40 and 6 cm); an adapting, amplified sense fixed it. Soft landings 0 -> 8.2-9.8 per 20 s,
+  3/3 seeds, although the cell misses its own bar. **Lesson:** fix the sense before blaming the school; check the skill with an exact
+  stand-in first (it showed the brake ramp had to start at 10 cm, not 6).
 
 ### 11. KEEP: a spiral from a wall-follower, and what the density school costs a cell
 - **Skill** (`spider/keep_school.py`): cell [F(side, front-right feeler), P, P] keeps a spacing from a thread on its right; teacher =
@@ -208,6 +213,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Chiasm crossing for handedness | 3/3 fail | symmetry must be in the shape (mirror pair) |
 | Twist join on the tentacle skin | cells hold less, ES barely took | (LOG 16:29) |
 | ES with σ 0.02 | 2/3 worse | σ larger than the part can bear |
+| Loom cell on raw ring brightness | 0/3 | input nearly flat over the range that matters; adapt and amplify the sense |
+| Wiring-gain ES with steps divided by the score spread (fly, v1) | worse on fresh worlds | noisy scores still made full-size steps; gains random-walked |
 
 ## Checklist for a new school (copy into your log entry)
 

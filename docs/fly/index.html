@@ -50,7 +50,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>A fruit fly from one small part</h1>
-  <p class="lede">A 1 mg fly with two wings, two compound-eye rings, halteres and ocelli, chasing fruit round a half-metre room. Its whole brain is <b>five copies of one trained part</b>, the arrow adder, joined at the field port. Where the fly needs a difference, the join has a half-turn seam. Everything below runs live in your browser from the trained numbers: one brain tick per millisecond.</p>
+  <p class="lede">A 1 mg fly with two wings, two compound-eye rings, halteres and ocelli, chasing fruit round a half-metre room. Its flight brain is <b>five copies of one trained part</b>, the arrow adder, joined at the field port; a second small school, the loom cell, lets it brake and land softly. Where the fly needs a difference, the join has a half-turn seam. Everything below runs live in your browser from the trained numbers: one brain tick per millisecond.</p>
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="Isometric room with the flying fly, its path, its shadow and the fruit. Click the floor to drop a fruit."></canvas></div>
     <div class="side">
@@ -97,6 +97,16 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <tr><td><b>Trained adders and trained eye</b>, seeds 1 / 2 / 3</td><td class="n"><b>18.7 / 21.2 / 21.2</b></td><td class="n">18.8 / 18.3 / 18.4</td><td class="n">19.1 / 19.6 / 17.3</td><td class="n">12.2 / 6.0 / 8.8</td></tr>
   </table></div>
   <p>No crashes at 1×–3× (90 worlds). At ½×, which no part is trained to hold, the fly eats half or less and crashes in 2 of 3 seeds (5 and 20 crashes). The trained adders cost little: 92–104% of exact adders with the same eye. The eye costs more: its arrow comes out about 0.8 long instead of 1, so the fly cruises a fifth slower.</p>
+  <h2 id="landing">School 2: landing on the fruit</h2>
+  <p>Without help the fly flies through the fruit at 25–29 cm/s. A real fly brakes when the target looms. The <b>loom cell</b> (<code>fly/loomcell.py</code>) is the only new school: it reads how bright each eye ring is on average (a near fruit is wide, so the whole ring brightens) and writes g, the share of the cruise speed to keep: 1 beyond 10 cm, 0 at 1 cm. Everything else is from the shelf. The number-to-angle cell turns g into a twist control at angle arccos g. Two twist joins turn the eye's arrow by +φ and −φ into one more adder, and R(+φ)v + R(−φ)v = 2 cos φ · v: the eye's arrow scaled by g. Climbing gets one twist.</p>
+  <div class="scroll"><table>
+    <tr><th>Brain (10 worlds each)</th><th>Fruit</th><th>Soft landings (&lt; 5 cm/s)</th><th>Contact speed</th></tr>
+    <tr><td>Trained parts, no brake (3 seeds)</td><td class="n">18.7–21.2</td><td class="n">0</td><td class="n">25–29 cm/s</td></tr>
+    <tr><td>Exact brake (true distance)</td><td class="n">15.7–16.4</td><td class="n">9.9–10.1</td><td class="n">6.0–6.5 cm/s</td></tr>
+    <tr><td><b>Trained brake</b>, seeds 1 / 2 / 3, 1×</td><td class="n">10.4 / 14.9 / 11.6</td><td class="n"><b>8.2 / 9.8 / 9.7</b></td><td class="n">3.6–8.0 cm/s</td></tr>
+    <tr><td>Trained brake, 2× density</td><td class="n">10.7 / 11.6 / 7.5</td><td class="n">7.1 / 8.5 / 5.1</td><td class="n">4.5–5.7 cm/s</td></tr>
+  </table></div>
+  <div class="honest">The first loom school failed (0 of 3): the raw ring brightness changes by only a quarter between 40 cm and 6 cm, too little for the cell to read. A sense that adapts to the far background and amplifies the rest fixed it. The trained loom cell still misses its own precision bar (0.075–0.10 against 0.08), but it does its job in flight in 3 of 3 seeds. It reads the fruit as a little closer than it is, so it lands softer than the exact brake and eats less. At 2× density, one world in each of two seeds ate nothing: the fly stopped short of the fruit and hovered there.</div>
   <h2>Halteres, and a windy room</h2>
   <p><b>Take the halteres off</b> (the fast rate path into the last adder) and the fly tumbles: 121–150 crashes in 5 worlds with trained parts (3 seeds), 68 even with exact adders. Real flies cannot fly without them either.</p>
   <p><b>Gusts</b> of 0.3 × body weight, a new one every 0.3 s on average, are hard for every brain: the hand controller eats 5.4 and crashes 8 times in 5 worlds; the trained fly eats 6.4 / 12.0 / 10.2 with 11 / 1 / 6 crashes. Use the Knock button to spin the fly and watch the halteres catch it.</p>
@@ -322,8 +332,9 @@ function drawBoard() {
     c.fillStyle = ink; c.fillText(nm, x, y + 56); });
   [[240, 70, 260, 70], [340, 70, 360, 70], [440, 70, 470, 70], [290, 200, 330, 200], [440, 200, 470, 200], [100, 70, 160, 70], [100, 200, 210, 200]].forEach(([a, b, d, e], i) => PB.thread([a, b], [d, e], { a: 0.55, sag: 1.5, seed: i, w: 1 }));
   c.fillStyle = dim; c.textAlign = 'left'; c.fillText('→ wings', 470, 74); c.fillText('→ lift', 470, 204);
-  if (brain.B) { c.fillStyle = em; c.globalAlpha = 0.85; c.fillRect(130, 128, 60 * Math.max(0, Math.min(1, brain.B.g)), 8); c.globalAlpha = 1; c.strokeStyle = em; c.strokeRect(130, 128, 60, 8);
-    c.fillStyle = ink; c.fillText(`loom → brake g ${brain.B.g.toFixed(2)}`, 130, 150); }
+  if (brain.B) { const gw = 60 * Math.max(0, Math.min(1, brain.B.g)); if (gw > 1) PB.hatch(20, 268, gw, 8, { gap: 2, a: 0.8, col: Pyro.tint('ember', 0.85) });
+    PB.line([[20, 268], [80, 268], [80, 276], [20, 276]], { close: true, w: 1.1, a: 0.8, seed: 77 });
+    c.fillStyle = ink; c.fillText(`loom → brake g ${brain.B.g.toFixed(2)}`, 88, 276); }
   c.fillText('thin brown: input a · thin blue: input b (before the seam) · thick: output (each drawn 2.8× in the box)', 20, 320);
 }
 // ---------------------------------------------------------------- loop and controls
