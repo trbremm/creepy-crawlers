@@ -36,6 +36,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 |---|---|---|
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
+| `library/calib.py` (log 2026-12-09 07:59) | Recalibrating frozen parts with no retraining (owner 12-09: "adjustments that don't need retraining ... eigen or other methods"; the "sleep probe"). | **started 12-09**: eigen/geometric calibrations fail (worse than averaging); the sleep probe (one gain from the part's own 1x answers, or the port's unit-arrow spec) lifts the fruit fly to 23.0-25.7 fruit at 1x-3x (from 17.3-21.2, 3 seeds x 10 worlds), the adder 2x-3x error by a quarter; ½x not a gain problem. Next: a normalizer part (unit arrow by itself), a probe per shelf part, probes for clocked chains |
 | `hopper/` (log 2026-12-09 00:16) | The grasshopper: walks on library parts, judges jumps by peering (shelf eye, relay as delay line, adders, seams) and one new range cell. | **started 12-09**: works at 1x density (as good as the true distance, 3 seeds); 2x-3x not yet. Next: fix the chain at 2x-3x, a "decide" school (walk or jump, how long to peer), landing |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); **12-09: the fruit fly flies on 5 copies of one trained part** (arrow adder, `fly/`; hover, steer to fruit, climb, turn; log 2026-12-09 00:03). Next: landing (looming), gust school for wiring gains |
 | [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); under the averaging rule (12-08 17:27, train 1x-3x): stack 0.89-0.95 at 2x vs hand-input ring 0.93-0.97, 5-7 points behind at 1x, both chance at ½x; step 3 (chiasm, 12-08 18:56): a crossing does not cure handedness (3/3 fail; tied 1-2/3 partial), mirror pair under the rule 3/3; step 4 or 5 next |
@@ -130,7 +131,15 @@ neurons placed in space that hear each other by distance, with structure that ca
 - The owner's framing: hearing is a vehicle for general lessons.
 
 ### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
-- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). Open: close the gap to the hand follow-the-leader rule; give the seeing bug and the arena bugs the bend.
+- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). **Gap to the hand rule closed (LOG 12-09 09:08):** the FOLLOW cell (a trained leaky follower, schooled as a chain) eats as the hand rule at 6-16 segments (1 of 3 seeds holds at 16). Open: give the seeing bug and the arena bugs the bend.
+
+### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
+- Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
+- Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
+  is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing
+  by the body, noise in the school.
+- Left, in order: grasshopper sway (shelf clock is a pulse at period 24, not a sine; the range cell was trained on the sine), antenna commit,
+  sequencers (spider, grasshopper), field port.
 
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
 - Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).

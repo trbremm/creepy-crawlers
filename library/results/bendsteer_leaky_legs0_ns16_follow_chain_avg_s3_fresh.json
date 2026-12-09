@@ -1,0 +1,337 @@
+{
+ "arm": "leaky",
+ "legs": 0.0,
+ "ns": 16,
+ "G": 1.0,
+ "msub": null,
+ "relay": "relay_avg_s2",
+ "dens": 1.0,
+ "steer": 0.5,
+ "turn": [],
+ "arena": [
+  {
+   "bug": "A",
+   "world": 0,
+   "rev": false,
+   "eaten": 17,
+   "dist": 11.727114080588562,
+   "sideways": 0.11085402178471018,
+   "follow_err": 0.5741366374274035
+  },
+  {
+   "bug": "A",
+   "world": 1,
+   "rev": false,
+   "eaten": 21,
+   "dist": 20.494863918396135,
+   "sideways": 0.11633492233742604,
+   "follow_err": 0.6027225707864574
+  },
+  {
+   "bug": "A",
+   "world": 2,
+   "rev": false,
+   "eaten": 21,
+   "dist": 2.9062584227487536,
+   "sideways": 0.1237747967262097,
+   "follow_err": 0.5774304647245395
+  },
+  {
+   "bug": "A",
+   "world": 3,
+   "rev": false,
+   "eaten": 17,
+   "dist": 20.22056001494284,
+   "sideways": 0.12178179009274606,
+   "follow_err": 0.5674505264653124
+  },
+  {
+   "bug": "A",
+   "world": 4,
+   "rev": false,
+   "eaten": 22,
+   "dist": 14.043559940482627,
+   "sideways": 0.11911572236415985,
+   "follow_err": 0.5010506382854942
+  },
+  {
+   "bug": "A",
+   "world": 5,
+   "rev": false,
+   "eaten": 16,
+   "dist": 14.497049821125591,
+   "sideways": 0.11696345394908385,
+   "follow_err": 0.5507346617000475
+  },
+  {
+   "bug": "A",
+   "world": 0,
+   "rev": true,
+   "eaten": 15,
+   "dist": 9.574842949665875,
+   "sideways": 0.13216991735499786,
+   "follow_err": 0.6836078425493378
+  },
+  {
+   "bug": "A",
+   "world": 1,
+   "rev": true,
+   "eaten": 12,
+   "dist": 15.309359101164114,
+   "sideways": 0.1385770369091687,
+   "follow_err": 0.6902664880599436
+  },
+  {
+   "bug": "A",
+   "world": 2,
+   "rev": true,
+   "eaten": 15,
+   "dist": 17.57222572624104,
+   "sideways": 0.1364545349343264,
+   "follow_err": 0.8102716215501345
+  },
+  {
+   "bug": "A",
+   "world": 3,
+   "rev": true,
+   "eaten": 15,
+   "dist": 10.673593359720416,
+   "sideways": 0.12607523180073268,
+   "follow_err": 0.6667348115537834
+  },
+  {
+   "bug": "A",
+   "world": 4,
+   "rev": true,
+   "eaten": 18,
+   "dist": 22.610144038914182,
+   "sideways": 0.12623015164675808,
+   "follow_err": 0.622234175854171
+  },
+  {
+   "bug": "A",
+   "world": 5,
+   "rev": true,
+   "eaten": 14,
+   "dist": 8.976281658678241,
+   "sideways": 0.13468457631520742,
+   "follow_err": 0.6197302207774105
+  },
+  {
+   "bug": "B",
+   "world": 0,
+   "rev": false,
+   "eaten": 17,
+   "dist": 12.037169512297362,
+   "sideways": 0.1081770904390209,
+   "follow_err": 0.579849275700454
+  },
+  {
+   "bug": "B",
+   "world": 1,
+   "rev": false,
+   "eaten": 21,
+   "dist": 20.520171965030936,
+   "sideways": 0.12019763212558941,
+   "follow_err": 0.6310301637935701
+  },
+  {
+   "bug": "B",
+   "world": 2,
+   "rev": false,
+   "eaten": 21,
+   "dist": 8.026989006497681,
+   "sideways": 0.13295831486485038,
+   "follow_err": 0.6154475210592828
+  },
+  {
+   "bug": "B",
+   "world": 3,
+   "rev": false,
+   "eaten": 8,
+   "dist": 17.00747995514704,
+   "sideways": 0.13045518696493938,
+   "follow_err": 0.6534849759587535
+  },
+  {
+   "bug": "B",
+   "world": 4,
+   "rev": false,
+   "eaten": 22,
+   "dist": 15.79929507552741,
+   "sideways": 0.11988031304353733,
+   "follow_err": 0.5251165749340245
+  },
+  {
+   "bug": "B",
+   "world": 5,
+   "rev": false,
+   "eaten": 16,
+   "dist": 15.64728685371135,
+   "sideways": 0.11566313428723961,
+   "follow_err": 0.5915250752261747
+  },
+  {
+   "bug": "B",
+   "world": 0,
+   "rev": true,
+   "eaten": 19,
+   "dist": 7.337179154498926,
+   "sideways": 0.11918631150176945,
+   "follow_err": 0.6730724071771221
+  },
+  {
+   "bug": "B",
+   "world": 1,
+   "rev": true,
+   "eaten": 19,
+   "dist": 8.209348026385554,
+   "sideways": 0.13135866561070286,
+   "follow_err": 0.6907152498662724
+  },
+  {
+   "bug": "B",
+   "world": 2,
+   "rev": true,
+   "eaten": 19,
+   "dist": 23.376542395148636,
+   "sideways": 0.10495027337995312,
+   "follow_err": 0.6568314474450834
+  },
+  {
+   "bug": "B",
+   "world": 3,
+   "rev": true,
+   "eaten": 15,
+   "dist": 13.943882626137114,
+   "sideways": 0.11828083533843034,
+   "follow_err": 0.7026232253961524
+  },
+  {
+   "bug": "B",
+   "world": 4,
+   "rev": true,
+   "eaten": 19,
+   "dist": 22.745993048313412,
+   "sideways": 0.12107332713414601,
+   "follow_err": 0.6599788803736103
+  },
+  {
+   "bug": "B",
+   "world": 5,
+   "rev": true,
+   "eaten": 19,
+   "dist": 23.292244280414476,
+   "sideways": 0.1197690560286061,
+   "follow_err": 0.6386058236767458
+  },
+  {
+   "bug": "C",
+   "world": 0,
+   "rev": false,
+   "eaten": 15,
+   "dist": 5.241664858345313,
+   "sideways": 0.10521885815861007,
+   "follow_err": 0.7374279979587576
+  },
+  {
+   "bug": "C",
+   "world": 1,
+   "rev": false,
+   "eaten": 20,
+   "dist": 22.063789800677853,
+   "sideways": 0.11725154157399416,
+   "follow_err": 0.7097083927485365
+  },
+  {
+   "bug": "C",
+   "world": 2,
+   "rev": false,
+   "eaten": 20,
+   "dist": 8.42233029553793,
+   "sideways": 0.12358578685008463,
+   "follow_err": 0.7251800037771249
+  },
+  {
+   "bug": "C",
+   "world": 3,
+   "rev": false,
+   "eaten": 17,
+   "dist": 7.285671251783984,
+   "sideways": 0.1247888874037661,
+   "follow_err": 0.6592396189712777
+  },
+  {
+   "bug": "C",
+   "world": 4,
+   "rev": false,
+   "eaten": 21,
+   "dist": 16.365156390486646,
+   "sideways": 0.12059944298564301,
+   "follow_err": 0.7158945170191116
+  },
+  {
+   "bug": "C",
+   "world": 5,
+   "rev": false,
+   "eaten": 16,
+   "dist": 15.747013655067027,
+   "sideways": 0.10986565819037188,
+   "follow_err": 0.6954773205213437
+  },
+  {
+   "bug": "C",
+   "world": 0,
+   "rev": true,
+   "eaten": 19,
+   "dist": 8.482665371920005,
+   "sideways": 0.11924550366293028,
+   "follow_err": 0.7900707924431947
+  },
+  {
+   "bug": "C",
+   "world": 1,
+   "rev": true,
+   "eaten": 17,
+   "dist": 21.644173476928362,
+   "sideways": 0.1201161959951725,
+   "follow_err": 0.6611373610102752
+  },
+  {
+   "bug": "C",
+   "world": 2,
+   "rev": true,
+   "eaten": 6,
+   "dist": 10.387951601888998,
+   "sideways": 0.12805255394840426,
+   "follow_err": 1.0188455094957778
+  },
+  {
+   "bug": "C",
+   "world": 3,
+   "rev": true,
+   "eaten": 13,
+   "dist": 11.603199243058262,
+   "sideways": 0.12308385040151851,
+   "follow_err": 0.7890544839609345
+  },
+  {
+   "bug": "C",
+   "world": 4,
+   "rev": true,
+   "eaten": 17,
+   "dist": 20.562492601396766,
+   "sideways": 0.12119195832921857,
+   "follow_err": 0.691714645914767
+  },
+  {
+   "bug": "C",
+   "world": 5,
+   "rev": true,
+   "eaten": 16,
+   "dist": 16.096483588045416,
+   "sideways": 0.12987892114199748,
+   "follow_err": 0.9053526097081315
+  }
+ ]
+}

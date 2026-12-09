@@ -1,0 +1,136 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.47784
+  },
+  {
+   "step": 100,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.16187
+  },
+  {
+   "step": 200,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.12907
+  },
+  {
+   "step": 300,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.11366
+  },
+  {
+   "step": 400,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.12122
+  },
+  {
+   "step": 500,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.14526
+  },
+  {
+   "step": 600,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.12093
+  }
+ ],
+ "kind": "ring",
+ "job": "gap",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "loop": true,
+  "fields": [
+   "touch per column (radius felt at the hub, 0.8 exp(-dphi^2/2acc^2))"
+  ],
+  "outputs": [
+   "column output o_i = arrow x of its P slice; the answer is the ring arrow (2/N) sum o_i (cos phi_i, sin phi_i)"
+  ]
+ },
+ "school": {
+  "script": "spider/gap_school.py",
+  "env": {
+   "SEED": 2,
+   "STEPS": 600,
+   "LAYV": "FP",
+   "NS": [
+    12
+   ],
+   "MS": [
+    1.0
+   ],
+   "TAG": "_probe_eye_TARGET_cos_SEED_2"
+  },
+  "scenes": "3 x 40 ticks, state carried"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05, ring sizes 12",
+ "scores": {
+  "N12_m1": {
+   "ang_med": 3.7886982728390337,
+   "within15": 0.9114583333333334,
+   "within30": 0.9635416666666666,
+   "len_err": 0.3002675667241415,
+   "stop_ok": 0.859375
+  },
+  "N16_m0.5": {
+   "ang_med": 31.93566661388663,
+   "within15": 0.28125,
+   "within30": 0.4947916666666667,
+   "len_err": 0.24165885322657277,
+   "stop_ok": 0.9739583333333334
+  },
+  "N16_m1": {
+   "ang_med": 3.0314625193011038,
+   "within15": 0.828125,
+   "within30": 0.9010416666666666,
+   "len_err": 0.3322484432057191,
+   "stop_ok": 0.8229166666666666
+  },
+  "N16_m2": {
+   "ang_med": 6.435760827189714,
+   "within15": 0.7916666666666666,
+   "within30": 0.8854166666666666,
+   "len_err": 0.4046527999985341,
+   "stop_ok": 0.7604166666666666
+  },
+  "N16_m3": {
+   "ang_med": 5.8186268210323355,
+   "within15": 0.78125,
+   "within30": 0.875,
+   "len_err": 0.4302554844740163,
+   "stop_ok": 0.7395833333333334
+  },
+  "N24_m1": {
+   "ang_med": 2.171400436634568,
+   "within15": 0.8072916666666666,
+   "within30": 0.8697916666666666,
+   "len_err": 0.4209284828739621,
+   "stop_ok": 0.7916666666666666
+  },
+  "N32_m1": {
+   "ang_med": 1.9238100114634156,
+   "within15": 0.7864583333333334,
+   "within30": 0.8802083333333334,
+   "len_err": 0.4996361233955649,
+   "stop_ok": 0.5989583333333334
+  }
+ },
+ "ready": null,
+ "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
+ "minutes": 0.8
+}

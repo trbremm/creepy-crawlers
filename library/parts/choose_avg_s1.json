@@ -1,0 +1,94 @@
+{
+ "name": "choose_avg_s1",
+ "kind": "ring",
+ "job": "choose",
+ "seed": 1,
+ "runtime": "spider/choose_school.py:Ring (eye-style part, vision/stack.Stack)",
+ "port": {
+  "slots": "ring of N columns, one shared part",
+  "fields": [
+   "field value per column",
+   "hub: mean of the read-outs one tick earlier"
+  ],
+  "outputs": [
+   "read-out per column: one bump at the chosen peak, height = its value; answer = ring arrow"
+  ]
+ },
+ "school": {
+  "script": "spider/choose_school.py",
+  "env": {
+   "SEED": 1,
+   "STEPS": 3000,
+   "HUB": 1,
+   "NS": [
+    12,
+    16,
+    20
+   ],
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "TAG": ""
+  }
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per batch with jitter 0.05",
+ "scores": {
+  "N12_m1": {
+   "one": 0.1875,
+   "one_ties": 0.3103448275862069,
+   "split": 0.7152777777777778,
+   "err_cols_med": 2.1193298243096006,
+   "h_err": 0.7669539429296357
+  },
+  "N16_m0.5": {
+   "one": 0.07291666666666667,
+   "one_ties": 0.13333333333333333,
+   "split": 0.8576388888888888,
+   "err_cols_med": 3.4079392080896644,
+   "h_err": 0.7130308587044671
+  },
+  "N16_m1": {
+   "one": 0.09722222222222222,
+   "one_ties": 0.17333333333333334,
+   "split": 0.8229166666666666,
+   "err_cols_med": 3.335968395554091,
+   "h_err": 0.7464470984058686
+  },
+  "N16_m2": {
+   "one": 0.0798611111111111,
+   "one_ties": 0.17333333333333334,
+   "split": 0.8715277777777778,
+   "err_cols_med": 3.4038255864183258,
+   "h_err": 0.7464467090026086
+  },
+  "N16_m3": {
+   "one": 0.04513888888888889,
+   "one_ties": 0.05333333333333334,
+   "split": 0.8958333333333334,
+   "err_cols_med": 4.265489817226589,
+   "h_err": 0.7464470231418986
+  },
+  "N24_m1": {
+   "one": 0.03125,
+   "one_ties": 0.03409090909090909,
+   "split": 0.9166666666666666,
+   "err_cols_med": 6.18154593541094,
+   "h_err": 0.7549932632770155
+  },
+  "N32_m1": {
+   "one": 0.03125,
+   "one_ties": 0.03225806451612903,
+   "split": 0.9444444444444444,
+   "err_cols_med": 8.851535669656231,
+   "h_err": 0.7360304301600467
+  }
+ },
+ "ready": false,
+ "bar": "'one' >= 0.9 at N 16 1x-3x, also on ties; in the web as good as the hand pick",
+ "minutes": 12.8,
+ "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks"
+}
