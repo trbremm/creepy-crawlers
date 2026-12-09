@@ -20,6 +20,7 @@ K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.g
 class DenseStrip:
     """differentiable in the part's tensors (positions, curves, drive), so it can also school a part (library/density_school.py)"""
     def __init__(self, slots, m, norm, rng, sigma=None, loop=False):
+        """loop=True closes the strip into a ring (as port.Strip(loop=True)): slice distances wrap round S"""
         sigma = SIGMA if sigma is None else sigma; S = len(slots); X, Y, Sx, TH, BASE, A, SL, ISF, Bc, Gc = [], [], [], [], [], [], [], [], [], []
         anyp = next(x for x in slots if x is not None)
         for i, p in enumerate(slots):
@@ -36,7 +37,7 @@ class DenseStrip:
         self.isf = torch.cat(ISF); B, G = torch.cat(Bc), torch.cat(Gc); N = len(x); self.N, self.S = N, S
         dsl = self.sl[:, None] - self.sl[None]
         if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2           # a ring (as port.Strip(loop=True)): slices wrap round
-        ok = dsl.abs() <= (1 if (loop and S < 5) else 2); ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)
+        ok = dsl.abs() <= (1 if (loop and S < 5) else 2); ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)   # S < 5: no +-2 (port._pairs)
         dz = s[J] - s[I]
         if loop: dz = torch.remainder(dz + S / 2, S) - S / 2
         d = torch.sqrt((x[J] - x[I]) ** 2 + (y[J] - y[I]) ** 2 + dz ** 2 + 1e-9)
@@ -51,6 +52,10 @@ class DenseStrip:
         for j, i in enumerate(self.fidx):
             sel = self.sl == i; self.fw[sel, j] = torch.stack([torch.cos(self.th[sel]), torch.sin(self.th[sel])], 1)
         self.hear = []                       # mean |W h| per point, for the loudness report
+        self.cal = 1.0
+        if os.environ.get('CALIB') and norm and not any(torch.is_tensor(v) and v.requires_grad for v in anyp.values()):
+            import calib                     # CALIB=probe (or probeg): library/calib.py self-calibration, no retraining (log 2026-12-09)
+            self.cal = calib.probe(self, slots, 'g' if os.environ['CALIB'] == 'probeg' else 'o')
 
     def zeros(self, B): return torch.zeros(B, self.N)
 

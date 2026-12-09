@@ -1,0 +1,116 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 0.5,
+   "loss": 0.13163
+  },
+  {
+   "step": 250,
+   "m": 3.0,
+   "loss": 0.03637
+  },
+  {
+   "step": 500,
+   "m": 1.0,
+   "loss": 0.01565
+  },
+  {
+   "step": 750,
+   "m": 3.0,
+   "loss": 0.013
+  },
+  {
+   "step": 1000,
+   "m": 2.0,
+   "loss": 0.02095
+  },
+  {
+   "step": 1250,
+   "m": 2.0,
+   "loss": 0.01479
+  },
+  {
+   "step": 1500,
+   "m": 2.0,
+   "loss": 0.01509
+  },
+  {
+   "step": 1750,
+   "m": 0.5,
+   "loss": 0.02884
+  },
+  {
+   "step": 2000,
+   "m": 0.5,
+   "loss": 0.01194
+  }
+ ],
+ "kind": "cell",
+ "job": "follow",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(leading neighbour bend / BMAX, 0)"
+  ],
+  "outputs": [
+   "own bend target / BMAX"
+  ],
+  "lag": 1
+ },
+ "school": {
+  "script": "library/follow_school.py",
+  "env": {
+   "SEED": 3,
+   "STEPS": 2000,
+   "RATE": 5.0,
+   "OUT": 2,
+   "CHAIN": 6
+  },
+  "steps": 2000,
+  "start": "follow_avg_s3",
+  "teacher": "leaky follower y += (x - y) / 5, one tick late; input bug/cord.line"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per batch with jitter 0.05",
+ "scores": {
+  "m0.5": {
+   "rmse": 0.10453557968139648,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.18645969033241272,
+   "rmse_cell8": 0.40260353684425354,
+   "rmse_cell16": 0.3984106481075287
+  },
+  "m1": {
+   "rmse": 0.06861183792352676,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.0639050230383873,
+   "rmse_cell8": 0.1611512452363968,
+   "rmse_cell16": 0.23966240882873535
+  },
+  "m2": {
+   "rmse": 0.1068439707159996,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.07719363272190094,
+   "rmse_cell8": 0.16787433624267578,
+   "rmse_cell16": 0.1833650916814804
+  },
+  "m3": {
+   "rmse": 0.08528180420398712,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.08695080876350403,
+   "rmse_cell8": 0.19787777960300446,
+   "rmse_cell16": 0.20195460319519043
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
+ "minutes": 2.6
+}

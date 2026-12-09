@@ -1,0 +1,58 @@
+{
+ "name": "follow_avg_s2",
+ "kind": "cell",
+ "job": "follow",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(leading neighbour bend / BMAX, 0)"
+  ],
+  "outputs": [
+   "own bend target / BMAX"
+  ],
+  "lag": 1
+ },
+ "school": {
+  "script": "library/follow_school.py",
+  "env": {
+   "SEED": 2,
+   "STEPS": 3000,
+   "RATE": 5.0,
+   "OUT": 2
+  },
+  "steps": 3000,
+  "teacher": "leaky follower y += (x - y) / 5, one tick late; input bug/cord.line"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per batch with jitter 0.05",
+ "scores": {
+  "m0.5": {
+   "rmse": 0.08402228355407715,
+   "rmse_copy": 0.20519450306892395
+  },
+  "m1": {
+   "rmse": 0.08062593638896942,
+   "rmse_copy": 0.20519450306892395
+  },
+  "m2": {
+   "rmse": 0.10922248661518097,
+   "rmse_copy": 0.20519450306892395
+  },
+  "m3": {
+   "rmse": 0.14135396480560303,
+   "rmse_copy": 0.20519450306892395
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
+ "minutes": 3.2,
+ "held": "trained alone, steady gain not 1: grows down the body (16 segments 15.9 / 14.5); fine-tuned as follow_chain_avg_s2",
+ "log": "LOG 2026-12-09 09:08"
+}
