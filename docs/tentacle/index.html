@@ -1770,7 +1770,7 @@ const FOUND_FEEL = 'Feel, then grab, 16 segments, suckers off. With the drum ski
 try {
   const [{ default: loadMujoco }, data, fdata, cdata] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json()), fetch('feel.json').then(r => r.json()).catch(() => null), fetch('contact.json').then(r => r.json()).catch(() => null)]);
   R = data; FLD = fdata; mj = await loadMujoco(); if (FLD) FL = makeFeel(mj, FLD); if (cdata) CT = makeContact(mj, cdata);
-  const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
+  const games = FL ? [['feed', 'Feeding (hand-written brain)'], ['feel', 'Feel, then grab (learned cells)'], ['four', 'Arms from holes (learned cells)']] : [['feed', 'Feeding (hand-written brain)'], ['four', 'Arms from holes (learned cells)']];
   group($('grips'), FL ? [['wrap', 'Sucker reflex + felt hook'], ['reflex', 'Sucker reflex only'], ['hook', 'Felt hook only']] : [['reflex', 'Sucker reflex only']], () => FL ? grip : 'reflex', k => { grip = k; build(); });
   group($('skins'), FL && FL.DRUM ? [[0.025, 'Drum skin, cells every 2.5 cm'], [0.0125, '1.25 cm'], [0.05, '5 cm'], [0, 'Old touch cells (one per segment)']] : [[0, 'Old touch cells (one per segment)']], () => FL && FL.DRUM ? skinS || 0 : 0, k => { skinS = k || null; build(); });
   group($('hstretch'), [[true, 'Stretched (stretch school, goes for anything within 1.6 m)'], [false, 'Curl only (as before, within 1.45 m)']], () => hStretch, k => { hStretch = k; build(); });
@@ -1778,7 +1778,7 @@ try {
   group($('hsolid'), [[true, 'Solid (cannot pass through itself)'], [false, 'Passes through itself (as before)']], () => hSolid, k => { hSolid = k; build(); });
   const opsUI = () => { const el = $('opsel'); el.innerHTML = ''; for (const [k, label, get, set] of [['r', 'Reflect', () => opRef, v => { opRef = v; }], ['a', 'Re-anchoring root (full turn)', () => opAnc, v => { opAnc = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); build(); opsUI(); }; el.appendChild(b); } }; opsUI();
   group($('gspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => fast ? 8 : slow ? 0.25 : 1, k => { fast = k === 8; slow = k === 0.25; $('fast').setAttribute('aria-pressed', String(fast)); $('slow').setAttribute('aria-pressed', String(slow)); });
-  if (CT) games.unshift(['touch', 'Touch school (learned cells)']);
+  if (CT) games.splice(1, 0, ['touch', 'Touch school (learned cells)']);
   group($('games'), games, () => game, k => { setGame(k); acc = 0; });
   group($('squish'), [[true, 'Squishy'], [false, 'Hard (as before)']], () => squish, k => { squish = k; build(); });
   const armsUI = () => { const el = $('narms'); el.innerHTML = ''; for (const [label, dn] of [['− Remove an arm', -1], ['+ Add an arm', 1]]) { const b = document.createElement('button'); b.textContent = label; b.disabled = nArms + dn < 1 || nArms + dn > ARMS_MAX; b.onclick = () => { nArms = Math.max(1, Math.min(ARMS_MAX, nArms + dn)); if (duo) build(); armsUI(); }; el.appendChild(b); }
@@ -1794,7 +1794,7 @@ try {
     group($('tless'), les, () => TG.lesson, k => { TG.lesson = k; TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); });
     const topsUI = () => { const el = $('tops'); el.innerHTML = ''; for (const [label, get, set] of [['Mirror the touch', () => TG.mirror, v => { TG.mirror = v; }], ['Suckers on', () => TG.suckOn, v => { TG.suckOn = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); topsUI(); }; el.appendChild(b); } }; topsUI();
     group($('tspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => touchSpeed, k => { touchSpeed = k; }); }
-  build(); setGame(CT ? 'touch' : FL ? 'feel' : 'feed'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
+  build(); setGame('feed'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
 } catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
 </script>
 </body>
