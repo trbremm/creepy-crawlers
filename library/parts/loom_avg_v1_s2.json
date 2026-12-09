@@ -1,0 +1,47 @@
+{
+ "name": "loom_avg_s2",
+ "kind": "cell",
+ "job": "loom",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(loom horizontal ring, loom up-down ring): fly/fly.py loom_input"
+  ],
+  "outputs": [
+   "g: share of cruise speed to keep"
+  ]
+ },
+ "school": {
+  "script": "fly/loomcell.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "g = clip((d - 1 cm) / 5 cm, 0, 1), one tick late; fruit 0.5-40 cm, any direction"
+ },
+ "scores": {
+  "m0.5": 0.294,
+  "m0.5_near": 0.3494,
+  "m1": 0.1262,
+  "m1_near": 0.1496,
+  "m2": 0.135,
+  "m2_near": 0.1637,
+  "m3": 0.1385,
+  "m3_near": 0.1708
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
+ "minutes": 1.8,
+ "log": "log/2026-12-09 (landing school)"
+}

@@ -1,0 +1,15 @@
+loom s2 step 1 m 1.0 loss 0.5245 11s
+loom s2 step 250 m 1.0 loss 0.0116 17s
+loom s2 step 500 m 3.0 loss 0.0162 24s
+loom s2 step 750 m 0.5 loss 0.0143 31s
+loom s2 step 1000 m 2.0 loss 0.0133 39s
+loom s2 step 1250 m 0.5 loss 0.0419 47s
+loom s2 step 1500 m 1.0 loss 0.0071 55s
+loom s2 step 1750 m 1.0 loss 0.0069 63s
+loom s2 step 2000 m 2.0 loss 0.0075 71s
+loom s2 step 2250 m 0.75 loss 0.0085 78s
+loom s2 step 2500 m 1.0 loss 0.0050 86s
+loom s2 step 2750 m 2.0 loss 0.0062 93s
+loom s2 step 3000 m 1.0 loss 0.0065 101s
+loom s2 test {'m0.5': 0.3288, 'm0.5_near': 0.3027, 'm1': 0.0803, 'm1_near': 0.0906, 'm2': 0.0907, 'm2_near': 0.1043, 'm3': 0.0888, 'm3_near': 0.1004}
+loom_avg_s2: ready False (1.9 min)
