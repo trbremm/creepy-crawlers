@@ -100,13 +100,28 @@ def senses(fly, fruit):
 class Eye:
     def __init__(self, seed, m=1.0, rng=None):
         p = E.load(f'chi_mirpair_s{seed}', seed); self.S = SK.Stack([p], NOM, m, rng or np.random.default_rng(seed), jitter=(m != 1)); self.mi = E.mirror_idx(NOM)
-        self.h = torch.zeros(2, self.S.n); self.ph = E.phis(NOM)
+        self.h = torch.zeros(2, self.S.n); self.ph = E.phis(NOM); self.gain = 1.0
+        if int(os.environ.get('EYECAL', '0')): self.calibrate()
+
+    @torch.no_grad()
+    def calibrate(self):
+        """EYECAL=1 (library/calib.py idea, port spec): the bearing eye's arrow should be a UNIT arrow. Show this eye (its own cloud) a fruit
+        at 24 bearings and 3 distances in the ring's plane, held 80 ticks, and divide its output by the mean arrow length. No teacher,
+        no training: one scalar per eye."""
+        L = []
+        for dist in (0.05, 0.15, 0.3):
+            for k in range(24):
+                a = 2 * np.pi * k / 24; b = ring_brightness(np.array([np.cos(a), np.sin(a), 0.0]), dist, 'h'); self.h.zero_()
+                for _ in range(80): o = self.step(b)
+                L.append(np.linalg.norm(o))
+        self.gain = 1.0 / max(1e-3, float(np.mean(L))); self.h.zero_()
+
     @torch.no_grad()
     def step(self, b):
         x = torch.tensor(b, dtype=torch.float32); x = torch.stack([x, x[self.mi]], 0)        # the ring and its mirror image
         S = self.S; drive = (x[:, S.col][..., None] * S.gin).sum(-1) + S.bias
         self.h = (1 - E.W2.ALPHA) * self.h + E.W2.ALPHA * torch.tanh(S.A * self.h + self.h @ S.W.T + drive)
-        o = S.readout(self.h)[:, 0]; o = 0.5 * (o[0] + o[1][self.mi]); return E.arrow(o).numpy()
+        o = S.readout(self.h)[:, 0]; o = 0.5 * (o[0] + o[1][self.mi]); return self.gain * E.arrow(o).numpy()
 
 
 class PerfectEye:
@@ -121,7 +136,10 @@ class PerfectEye:
 class Adders:
     """n copies of one sum part (density m, own jitter draw each), run together; inputs [n, 2] arrows a, b -> outputs [n, 2] (one tick late)"""
     def __init__(self, part, n, m=1.0, rng=None):
-        rng = rng or np.random.default_rng(0); self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
+        rng = rng or np.random.default_rng(0); cal = os.environ.get('CALIB')          # CALIB=avg+probe: library/calib.py self-calibration (no retraining)
+        if cal:
+            import calib as CB; self.st = [CB.CalibStrip([None, part, None], m, rng, cal) for _ in range(n)]
+        else: self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
         self.h = [s.zeros(1) for s in self.st]; self.out = np.zeros((n, 2))
     @torch.no_grad()
     def step(self, a, b):
