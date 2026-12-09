@@ -1,0 +1,323 @@
+{
+ "frozen startle part, no plasticity": {
+  "runs": [
+   "startle_s1",
+   "startle_s2",
+   "startle_s3"
+  ],
+  "passed": "0/24",
+  "tenth": [
+   0.994,
+   1.012
+  ],
+  "kind": [
+   0.994,
+   1.004
+  ],
+  "place": [
+   0.983,
+   1.034
+  ],
+  "rested": [
+   0.998,
+   1.001
+  ],
+  "r1": [
+   0.844,
+   0.958
+  ],
+  "rules": [
+   null,
+   null,
+   null
+  ]
+ },
+ "<b>startle part frozen + plastic input links</b> (5 schooled numbers)": {
+  "runs": [
+   "habit_links_on_startle_s1_s1",
+   "habit_links_on_startle_s2_s2",
+   "habit_links_on_startle_s3_s3"
+  ],
+  "passed": "24/24",
+  "tenth": [
+   0.157,
+   0.188
+  ],
+  "kind": [
+   0.904,
+   0.937
+  ],
+  "place": [
+   0.894,
+   0.966
+  ],
+  "rested": [
+   0.707,
+   0.748
+  ],
+  "r1": [
+   0.779,
+   0.894
+  ],
+  "rules": [
+   {
+    "eta": 0.0783,
+    "lam": 0.0178,
+    "a": -1.6415,
+    "b": -0.802,
+    "c": -0.0709,
+    "recovery_ticks": 56.2
+   },
+   {
+    "eta": 0.078,
+    "lam": 0.0164,
+    "a": -0.2807,
+    "b": -1.3032,
+    "c": -0.0526,
+    "recovery_ticks": 61.0
+   },
+   {
+    "eta": 0.0757,
+    "lam": 0.0191,
+    "a": -1.0749,
+    "b": -1.0512,
+    "c": -0.081,
+    "recovery_ticks": 52.4
+   }
+  ]
+ },
+ "startle part frozen + adapting points (3 schooled numbers)": {
+  "runs": [
+   "habit_adapt_on_startle_s1_s1",
+   "habit_adapt_on_startle_s2_s2",
+   "habit_adapt_on_startle_s3_s3"
+  ],
+  "passed": "0/24",
+  "tenth": [
+   0.964,
+   0.992
+  ],
+  "kind": [
+   0.967,
+   0.996
+  ],
+  "place": [
+   0.962,
+   1.019
+  ],
+  "rested": [
+   0.975,
+   1.005
+  ],
+  "r1": [
+   0.835,
+   0.953
+  ],
+  "rules": [
+   {
+    "eta": 0.0174,
+    "lam": 0.0622,
+    "g": 0.4429,
+    "recovery_ticks": 16.1
+   },
+   {
+    "eta": 0.0106,
+    "lam": 0.0967,
+    "g": 0.2663,
+    "recovery_ticks": 10.3
+   },
+   {
+    "eta": 0.0167,
+    "lam": 0.0705,
+    "g": 0.4334,
+    "recovery_ticks": 14.2
+   }
+  ]
+ },
+ "\u2026 taught one kind only": {
+  "runs": [
+   "habit_adapt_on_startle_s1_onekind_s1"
+  ],
+  "passed": "0/8",
+  "tenth": [
+   0.964,
+   0.974
+  ],
+  "kind": [
+   0.966,
+   0.972
+  ],
+  "place": [
+   0.961,
+   1.014
+  ],
+  "rested": [
+   0.975,
+   0.982
+  ],
+  "r1": [
+   0.835,
+   0.932
+  ],
+  "rules": [
+   {
+    "eta": 0.0177,
+    "lam": 0.063,
+    "g": 0.4493,
+    "recovery_ticks": 15.9
+   }
+  ]
+ },
+ "part + plastic links trained together": {
+  "runs": [
+   "habit_joint_links_s1",
+   "habit_joint_links_s2",
+   "habit_joint_links_s3"
+  ],
+  "passed": "24/24",
+  "tenth": [
+   0.164,
+   0.211
+  ],
+  "kind": [
+   0.915,
+   0.961
+  ],
+  "place": [
+   0.917,
+   0.962
+  ],
+  "rested": [
+   0.701,
+   0.773
+  ],
+  "r1": [
+   0.73,
+   0.83
+  ],
+  "rules": [
+   {
+    "eta": 0.0977,
+    "lam": 0.0163,
+    "a": -0.614,
+    "b": -0.8793,
+    "c": -0.0482,
+    "recovery_ticks": 61.3
+   },
+   {
+    "eta": 0.1012,
+    "lam": 0.016,
+    "a": -0.2247,
+    "b": -0.9674,
+    "c": -0.0486,
+    "recovery_ticks": 62.5
+   },
+   {
+    "eta": 0.0796,
+    "lam": 0.0165,
+    "a": -1.286,
+    "b": -0.7921,
+    "c": -0.034,
+    "recovery_ticks": 60.6
+   }
+  ]
+ },
+ "part + adapting points trained together": {
+  "runs": [
+   "habit_joint_adapt_s1"
+  ],
+  "passed": "0/8",
+  "tenth": [
+   0.935,
+   0.952
+  ],
+  "kind": [
+   0.938,
+   0.958
+  ],
+  "place": [
+   0.909,
+   1.082
+  ],
+  "rested": [
+   0.959,
+   0.975
+  ],
+  "r1": [
+   0.496,
+   0.586
+  ],
+  "rules": [
+   {
+    "eta": 0.0226,
+    "lam": 0.0554,
+    "g": 0.5607,
+    "recovery_ticks": 18.1
+   }
+  ]
+ },
+ "hand adapt startle_s1_eta0.05_g2.0": [
+  {
+   "tenth": 0.105,
+   "kind": 0.158,
+   "place": 0.28,
+   "again": 0.247,
+   "rested": 0.293,
+   "r1": 0.73,
+   "rmse_vs_teacher": 0.824,
+   "pass": false
+  },
+  {
+   "tenth": 0.2,
+   "kind": 0.248,
+   "place": 0.388,
+   "again": 0.335,
+   "rested": 0.382,
+   "r1": 0.782,
+   "rmse_vs_teacher": 0.723,
+   "pass": false
+  },
+  {
+   "tenth": 0.173,
+   "kind": 0.222,
+   "place": 0.367,
+   "again": 0.311,
+   "rested": 0.359,
+   "r1": 0.767,
+   "rmse_vs_teacher": 0.747,
+   "pass": false
+  }
+ ],
+ "hand adapt startle_s3_eta0.05_g2.0": [
+  {
+   "tenth": 0.174,
+   "kind": 0.227,
+   "place": 0.525,
+   "again": 0.344,
+   "rested": 0.424,
+   "r1": 0.804,
+   "rmse_vs_teacher": 0.745,
+   "pass": false
+  },
+  {
+   "tenth": 0.259,
+   "kind": 0.316,
+   "place": 0.502,
+   "again": 0.424,
+   "rested": 0.498,
+   "r1": 0.847,
+   "rmse_vs_teacher": 0.654,
+   "pass": false
+  },
+  {
+   "tenth": 0.252,
+   "kind": 0.308,
+   "place": 0.495,
+   "again": 0.417,
+   "rested": 0.491,
+   "r1": 0.827,
+   "rmse_vs_teacher": 0.667,
+   "pass": false
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+habit_adapt_on_startle_s3_s3 step 1 N 16 m 2.0 loss 0.00640 {'eta': 0.0486, 'lam': 0.0206, 'g': 0.9811, 'recovery_ticks': 48.5} 0s
+habit_adapt_on_startle_s3_s3 step 50 N 12 m 1.0 loss 0.00632 {'eta': 0.0285, 'lam': 0.0359, 'g': 0.6744, 'recovery_ticks': 27.9} 11s
+habit_adapt_on_startle_s3_s3 step 100 N 16 m 2.0 loss 0.00408 {'eta': 0.0237, 'lam': 0.0439, 'g': 0.5848, 'recovery_ticks': 22.8} 22s
+habit_adapt_on_startle_s3_s3 step 150 N 16 m 3.0 loss 0.00559 {'eta': 0.0206, 'lam': 0.0511, 'g': 0.5211, 'recovery_ticks': 19.6} 34s
+habit_adapt_on_startle_s3_s3 step 200 N 12 m 1.0 loss 0.00878 {'eta': 0.0211, 'lam': 0.0505, 'g': 0.5315, 'recovery_ticks': 19.8} 45s
+habit_adapt_on_startle_s3_s3 step 250 N 16 m 0.5 loss 0.00765 {'eta': 0.0191, 'lam': 0.0566, 'g': 0.4878, 'recovery_ticks': 17.7} 56s
+habit_adapt_on_startle_s3_s3 step 300 N 16 m 0.75 loss 0.00578 {'eta': 0.0186, 'lam': 0.0587, 'g': 0.4774, 'recovery_ticks': 17.0} 68s
+habit_adapt_on_startle_s3_s3 step 350 N 16 m 2.0 loss 0.00736 {'eta': 0.0173, 'lam': 0.0641, 'g': 0.446, 'recovery_ticks': 15.6} 78s
+habit_adapt_on_startle_s3_s3 step 400 N 12 m 1.0 loss 0.00941 {'eta': 0.0171, 'lam': 0.0655, 'g': 0.4412, 'recovery_ticks': 15.3} 87s
+habit_adapt_on_startle_s3_s3 step 450 N 12 m 0.75 loss 0.00908 {'eta': 0.0173, 'lam': 0.0653, 'g': 0.4478, 'recovery_ticks': 15.3} 96s
+habit_adapt_on_startle_s3_s3 step 500 N 16 m 0.75 loss 0.00508 {'eta': 0.0173, 'lam': 0.0663, 'g': 0.4472, 'recovery_ticks': 15.1} 104s
+habit_adapt_on_startle_s3_s3 step 550 N 12 m 3.0 loss 0.00613 {'eta': 0.0164, 'lam': 0.0711, 'g': 0.4253, 'recovery_ticks': 14.1} 112s
+habit_adapt_on_startle_s3_s3 step 600 N 16 m 1.0 loss 0.00468 {'eta': 0.0167, 'lam': 0.0705, 'g': 0.4334, 'recovery_ticks': 14.2} 124s
+habit_adapt_on_startle_s3_s3 probe N 12 m 0.5: {'tenth': 0.987, 'kind': 0.991, 'place': 1.012, 'again': 0.998, 'rested': 1.0, 'r1': 0.923, 'rmse_vs_teacher': 0.545, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 12 m 1.0: {'tenth': 0.991, 'kind': 0.996, 'place': 1.005, 'again': 1.002, 'rested': 1.005, 'r1': 0.945, 'rmse_vs_teacher': 0.565, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 16 m 0.5: {'tenth': 0.984, 'kind': 0.981, 'place': 1.009, 'again': 0.991, 'rested': 0.993, 'r1': 0.923, 'rmse_vs_teacher': 0.541, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 16 m 1.0: {'tenth': 0.992, 'kind': 0.996, 'place': 1.005, 'again': 1.002, 'rested': 1.005, 'r1': 0.938, 'rmse_vs_teacher': 0.559, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 16 m 2.0: {'tenth': 0.983, 'kind': 0.99, 'place': 1.0, 'again': 0.998, 'rested': 1.0, 'r1': 0.926, 'rmse_vs_teacher': 0.543, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 16 m 3.0: {'tenth': 0.982, 'kind': 0.991, 'place': 1.0, 'again': 0.998, 'rested': 1.0, 'r1': 0.924, 'rmse_vs_teacher': 0.541, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 24 m 0.5: {'tenth': 0.986, 'kind': 0.981, 'place': 0.986, 'again': 0.994, 'rested': 0.996, 'r1': 0.942, 'rmse_vs_teacher': 0.559, 'pass': False}
+habit_adapt_on_startle_s3_s3 probe N 24 m 1.0: {'tenth': 0.991, 'kind': 0.996, 'place': 1.005, 'again': 1.002, 'rested': 1.005, 'r1': 0.953, 'rmse_vs_teacher': 0.571, 'pass': False}
