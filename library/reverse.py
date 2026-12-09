@@ -217,6 +217,38 @@ class TireHabit(Tire):
         return g, k
 
 
+class DialGear:
+    """committed reversing from shelf parts (coordinator pass 12-09 18:51): the gear is the head of the CHOICE DIAL (decide/dial.py, PR 98:
+    a two-way ring of 12 slices holding a half-ring head; one tick turns it one slice, between ticks it holds). Go on at 0 deg, back up at
+    180 deg; the gear is the side the head is on. The head only turns one way, like a clock hand, so a gear cycle is one turn:
+      pushing without moving: the shelf EFFORT cell (effort_lp94, PRs 99/104: a field low-pass of the speed shortfall) turns it 0 -> 180;
+      backing up: each DBACK/6 m travelled backwards turns it one slice, 180 -> 360, so a back-up is a committed DISTANCE;
+      walking freely forward unwinds a half-pushed head (backward ticks, only before it reaches 90 deg).
+    Optional place habituation (HABP=1): at each flip to back-up the shelf habit ring hears the compass heading; its fading answer h
+    stretches DBACK by 1 + HG (1 - h). Hand-written: the spike makers (rate -> ticks) and the effort input's scaling, as in decide/."""
+    def __init__(self):
+        g = lambda k, d: float(os.environ.get(k, d)); sys.path.insert(0, os.path.join(HERE, '..', 'decide')); import importlib
+        DL = importlib.import_module('dial'); EB = importlib.import_module('effort_body'); m = g('DENS', '1')
+        self.d = DL.Dial(1, m, 3, start=0.0); self.ef = EB.Effort(1, os.environ.get('EKIND', 'part'), m, 1, np.random.default_rng(9))
+        self.eth, self.pr, self.dback, self.k, self.ece = g('ETH', '0.3'), g('PR', '0.6'), g('DBACK', '2.5'), g('TK', '0'), g('ECE', '0.5')
+        self.hg = g('HG', '3'); self.hab = HabitPlace() if os.environ.get('HABP', '0') == '1' else None; self.stretch = 1.0
+        self.q = 0.0; self.gear = 1.0; self.n = self.d.n
+    def head(self): return float(self.d.angle()[0]) % (2 * np.pi)
+    def __call__(self, o):
+        if self.hab is not None: self.hab.tick()
+        v = o['vf'] * VNORM; a = self.head()
+        u = float(np.clip(self.ece * (1 - max(0.0, self.gear * v) / 1.0), -0.5, 0.5)); E = float(self.ef.step(np.array([u]))[0])
+        if self.gear > 0:
+            if E > self.eth: self.q += self.pr * (E - self.eth)                              # pushing without moving: wind the hand on
+            elif a < np.pi / 2 and v > 0.3: self.q -= v * C.DT / (self.dback / (self.n / 2))  # walking freely: unwind a half-pushed hand
+        else: self.q += max(0.0, -v) * C.DT / (self.dback * self.stretch / (self.n / 2))      # backing: each DBACK/6 m backwards turns it a slice
+        t = 1 if self.q >= 0.5 else (-1 if self.q <= -0.5 else 0); self.q = float(np.clip(self.q - t, -1, 1))
+        if t: self.d.tick(np.array([t]))
+        g0 = self.gear; self.gear = 1.0 if np.cos(self.head()) >= 0 else -1.0
+        if g0 > 0 and self.gear < 0 and self.hab is not None: h = self.hab.fail(o['th']); self.stretch = 1 + self.hg * max(0.0, 1 - h)
+        return (self.gear, 1.0) if self.gear > 0 else (-1.0, self.k)
+
+
 def obs(bug, eye, fl, s):
     e = bug.e; return dict(th=float(e.th), s=float(s), eye=eye, fl=fl, touch=float(max(fl.max(), e.touch[:2].max())), vf=bug.vs / VNORM, om=bug.om, b0=float(e.b[0] / M.BMAX), gear=bug.gear)
 
@@ -336,6 +368,7 @@ def policy_of(arm):
     if arm == 'tire': return Tire()
     if arm == 'tireshelf': return TireShelf()
     if arm == 'tirehabit': return TireHabit()
+    if arm == 'dial': return DialGear()
     if arm.startswith('cell:'): return GearCell(arm[5:])
     raise ValueError(arm)
 
@@ -373,7 +406,7 @@ def screen_cmd():
     """CELLS=a,b,... [BEND] -> screen each cell -> results/reverse/screen_<TAG>.json"""
     res = {}
     for c in os.environ.get('CELLS', 'gear_avg_s1_r').split(','):
-        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: TireHabit()) if c == 'tirehabit' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
+        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: TireHabit()) if c == 'tirehabit' else (lambda c=c: DialGear()) if c == 'dial' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
         print(c, json.dumps(res[c]), f'{time.time() - t0:.0f}s', flush=True)
     fn = f'{OUT}/screen_{BEND}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
 
