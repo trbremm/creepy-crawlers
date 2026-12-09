@@ -1,0 +1,192 @@
+{
+ "kind": "ring",
+ "job": "bit",
+ "seed": 2,
+ "rule": "averaged links, density 0.5-3x per batch (1x for the first 500 steps)",
+ "pair": "mirror pair: out = (g(c) - g(-c)) / 2",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P",
+   "P",
+   "P"
+  ],
+  "loop": true,
+  "fields": [
+   "(write c, 0)"
+  ],
+  "outputs": [
+   "every part slice: the bit (x = 0.8 sign of the last write, 0 before)"
+  ],
+  "note": "any n: tested 3-16"
+ },
+ "school": {
+  "script": "memory/bitschool.py",
+  "env": {
+   "SHAPE": "ring",
+   "SEED": 2,
+   "STEPS": 2000,
+   "CURR": 500,
+   "LR": 0.01
+  },
+  "n": "3-6",
+  "T": 160,
+  "gaps": "10-60",
+  "writes": "sign, size .4-1, 1-8 ticks; 30% flickers |c| <= .15 (ignored)",
+  "hist": [
+   {
+    "step": 1,
+    "loss": 0.50084
+   },
+   {
+    "step": 100,
+    "loss": 0.25738
+   },
+   {
+    "step": 200,
+    "loss": 0.16526
+   },
+   {
+    "step": 300,
+    "loss": 0.13931
+   },
+   {
+    "step": 400,
+    "loss": 0.07627
+   },
+   {
+    "step": 500,
+    "loss": 0.02362
+   },
+   {
+    "step": 600,
+    "loss": 0.15914
+   },
+   {
+    "step": 700,
+    "loss": 0.07174
+   },
+   {
+    "step": 800,
+    "loss": 0.11416
+   },
+   {
+    "step": 900,
+    "loss": 0.23691
+   },
+   {
+    "step": 1000,
+    "loss": 0.06256
+   },
+   {
+    "step": 1100,
+    "loss": 0.15926
+   },
+   {
+    "step": 1200,
+    "loss": 0.37583
+   },
+   {
+    "step": 1300,
+    "loss": 0.12081
+   },
+   {
+    "step": 1400,
+    "loss": 0.15589
+   },
+   {
+    "step": 1500,
+    "loss": 0.02261
+   },
+   {
+    "step": 1600,
+    "loss": 0.36956
+   },
+   {
+    "step": 1700,
+    "loss": 0.08075
+   },
+   {
+    "step": 1800,
+    "loss": 0.44428
+   },
+   {
+    "step": 1900,
+    "loss": 0.05072
+   },
+   {
+    "step": 2000,
+    "loss": 0.11712
+   }
+  ]
+ },
+ "scores": {
+  "m0.5_n3": {
+   "acc": 0.1151,
+   "rest": 0.096
+  },
+  "m0.5_n4": {
+   "acc": 0.8405,
+   "rest": 0.696
+  },
+  "m0.5_n8": {
+   "acc": 0.8388,
+   "rest": 0.708
+  },
+  "m0.5_n16": {
+   "acc": 0.8915,
+   "rest": 0.703
+  },
+  "m1_n3": {
+   "acc": 0.9428,
+   "rest": 0.738
+  },
+  "m1_n4": {
+   "acc": 0.9535,
+   "rest": 0.76
+  },
+  "m1_n8": {
+   "acc": 0.9353,
+   "rest": 0.774
+  },
+  "m1_n16": {
+   "acc": 0.9057,
+   "rest": 0.767
+  },
+  "m2_n3": {
+   "acc": 0.8867,
+   "rest": 0.68
+  },
+  "m2_n4": {
+   "acc": 0.9238,
+   "rest": 0.689
+  },
+  "m2_n8": {
+   "acc": 0.9256,
+   "rest": 0.652
+  },
+  "m2_n16": {
+   "acc": 0.8783,
+   "rest": 0.739
+  },
+  "m3_n3": {
+   "acc": 0.8885,
+   "rest": 0.665
+  },
+  "m3_n4": {
+   "acc": 0.9325,
+   "rest": 0.711
+  },
+  "m3_n8": {
+   "acc": 0.8963,
+   "rest": 0.654
+  },
+  "m3_n16": {
+   "acc": 0.9256,
+   "rest": 0.669
+  }
+ },
+ "ready": false,
+ "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400"
+}

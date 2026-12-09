@@ -255,3 +255,15 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
+
+### 13. Memory bit: an operation first, then a school for the write
+- **Operation first** (`memory/latch.py`, log 2026-12-09): the shelf relay closed into a ring through one join already holds a bit, and a
+  half-turn seam on the join makes it a clock of period 2(n + 1), at 4–32 slices and ½×–3× (2 of 5 averaged relays; nothing trained).
+- **Composed write failed** (87–95%): feeding the join through the shelf override makes a set/reset latch of shelf parts, but a ring written
+  at one join is a delay line; a write shorter than a lap leaves a packet going round. A bit needs the write to reach the whole ring.
+- **School** (`memory/bitschool.py`): a write slice inside a ring of part slices; every slice shows the sign of the last write.
+  Round 1 taught "0 before any write" as a third state: far slices stayed 0 (89–95%). Round 2 dropped it (95–99%). Round 3 from scratch
+  with ½× in the mixture: 3 of 4 starts stuck at a constant output; continued at 1×–3× only: 98.5–99.5% at 1×, but quiet holds were perfect
+  and **flickers** flipped the bit. Round 4 (60% flickers, up to .2): one lineage holds 3,000 ticks of flicker in every row at 1×–3×.
+- **Lessons:** a ring's lap is its memory; to write a bit, reach every slice. Find where the last errors are (here: one-tick weak writes and
+  flickers, not decay) before adding steps. Continue the best seed on the harder curriculum rather than restart; report the lineage.

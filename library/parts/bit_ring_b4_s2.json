@@ -1,0 +1,327 @@
+{
+ "name": "bit_ring_b4_s2",
+ "kind": "ring",
+ "job": "bit",
+ "seed": 2,
+ "rule": "averaged links, density [1.0, 2.0, 3.0] per batch (1x for the first 0 steps)",
+ "pair": "mirror pair: out = (g(c) - g(-c)) / 2",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P",
+   "P",
+   "P"
+  ],
+  "loop": true,
+  "fields": [
+   "(write c, 0)"
+  ],
+  "outputs": [
+   "every part slice: the bit (x = 0.8 sign of the last write, 0 before)"
+  ],
+  "note": "any n: tested 3-16"
+ },
+ "school": {
+  "script": "memory/bitschool.py",
+  "env": {
+   "FLICK": 0.6,
+   "FMAX": 0.2,
+   "MSET": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "INIT": "bit_ring_b3x_s2",
+   "SHAPE": "ring",
+   "EMPTY": 0,
+   "GAPMAX": 200,
+   "TLEN": 300,
+   "SPREAD": 2.0,
+   "SEED": 2,
+   "STEPS": 1500,
+   "CURR": 0,
+   "LR": 0.003
+  },
+  "n": "3-6",
+  "T": 160,
+  "gaps": "10-60",
+  "writes": "sign, size .4-1, 1-8 ticks; 30% flickers |c| <= .15 (ignored)",
+  "hist": [
+   {
+    "step": 1,
+    "loss": 0.00247
+   },
+   {
+    "step": 100,
+    "loss": 0.00147
+   },
+   {
+    "step": 200,
+    "loss": 0.02812
+   },
+   {
+    "step": 300,
+    "loss": 0.09481
+   },
+   {
+    "step": 400,
+    "loss": 0.01538
+   },
+   {
+    "step": 500,
+    "loss": 0.02883
+   },
+   {
+    "step": 600,
+    "loss": 0.09
+   },
+   {
+    "step": 700,
+    "loss": 0.1005
+   },
+   {
+    "step": 800,
+    "loss": 0.03106
+   },
+   {
+    "step": 900,
+    "loss": 0.00814
+   },
+   {
+    "step": 1000,
+    "loss": 0.07357
+   },
+   {
+    "step": 1100,
+    "loss": 0.00429
+   },
+   {
+    "step": 1200,
+    "loss": 0.01658
+   },
+   {
+    "step": 1300,
+    "loss": 0.01814
+   },
+   {
+    "step": 1400,
+    "loss": 0.00386
+   },
+   {
+    "step": 1500,
+    "loss": 0.00414
+   }
+  ]
+ },
+ "scores": {
+  "m0.5_n3": {
+   "acc": 0.9069,
+   "rest": 0.696
+  },
+  "m0.5_n4": {
+   "acc": 0.6972,
+   "rest": 0.804
+  },
+  "m0.5_n8": {
+   "acc": 0.7643,
+   "rest": 0.761
+  },
+  "m0.5_n16": {
+   "acc": 0.9364,
+   "rest": 0.717
+  },
+  "m1_n3": {
+   "acc": 0.9538,
+   "rest": 0.771
+  },
+  "m1_n4": {
+   "acc": 0.9722,
+   "rest": 0.786
+  },
+  "m1_n8": {
+   "acc": 0.9681,
+   "rest": 0.804
+  },
+  "m1_n16": {
+   "acc": 0.9536,
+   "rest": 0.804
+  },
+  "m2_n3": {
+   "acc": 0.9456,
+   "rest": 0.808
+  },
+  "m2_n4": {
+   "acc": 0.9684,
+   "rest": 0.738
+  },
+  "m2_n8": {
+   "acc": 0.9668,
+   "rest": 0.729
+  },
+  "m2_n16": {
+   "acc": 0.9354,
+   "rest": 0.815
+  },
+  "m3_n3": {
+   "acc": 0.9472,
+   "rest": 0.77
+  },
+  "m3_n4": {
+   "acc": 0.9721,
+   "rest": 0.774
+  },
+  "m3_n8": {
+   "acc": 0.9612,
+   "rest": 0.73
+  },
+  "m3_n16": {
+   "acc": 0.9285,
+   "rest": 0.713
+  }
+ },
+ "ready": true,
+ "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
+ "scores_v2": {
+  "m0.5_n3": {
+   "acc": 0.9629,
+   "rest": 0.707
+  },
+  "m0.5_n4": {
+   "acc": 0.6988,
+   "rest": 0.805
+  },
+  "m0.5_n8": {
+   "acc": 0.8016,
+   "rest": 0.773
+  },
+  "m0.5_n16": {
+   "acc": 0.9809,
+   "rest": 0.746
+  },
+  "m1_n3": {
+   "acc": 1.0,
+   "rest": 0.79
+  },
+  "m1_n4": {
+   "acc": 0.9997,
+   "rest": 0.798
+  },
+  "m1_n8": {
+   "acc": 0.9966,
+   "rest": 0.809
+  },
+  "m1_n16": {
+   "acc": 0.989,
+   "rest": 0.826
+  },
+  "m2_n3": {
+   "acc": 0.9974,
+   "rest": 0.824
+  },
+  "m2_n4": {
+   "acc": 0.9996,
+   "rest": 0.753
+  },
+  "m2_n8": {
+   "acc": 0.9952,
+   "rest": 0.733
+  },
+  "m2_n16": {
+   "acc": 0.9866,
+   "rest": 0.852
+  },
+  "m3_n3": {
+   "acc": 0.9999,
+   "rest": 0.786
+  },
+  "m3_n4": {
+   "acc": 0.9996,
+   "rest": 0.786
+  },
+  "m3_n8": {
+   "acc": 0.9954,
+   "rest": 0.738
+  },
+  "m3_n16": {
+   "acc": 0.9864,
+   "rest": 0.745
+  }
+ },
+ "hold": {
+  "quiet_m1_n3": [
+   1.0,
+   1.0
+  ],
+  "flicker_m1_n3": [
+   1.0,
+   1.0
+  ],
+  "quiet_m1_n8": [
+   1.0,
+   1.0
+  ],
+  "flicker_m1_n8": [
+   1.0,
+   1.0
+  ],
+  "quiet_m1_n16": [
+   1.0,
+   1.0
+  ],
+  "flicker_m1_n16": [
+   1.0,
+   1.0
+  ],
+  "quiet_m2_n3": [
+   1.0,
+   1.0
+  ],
+  "flicker_m2_n3": [
+   1.0,
+   1.0
+  ],
+  "quiet_m2_n8": [
+   1.0,
+   1.0
+  ],
+  "flicker_m2_n8": [
+   1.0,
+   1.0
+  ],
+  "quiet_m2_n16": [
+   1.0,
+   1.0
+  ],
+  "flicker_m2_n16": [
+   1.0,
+   1.0
+  ],
+  "quiet_m3_n3": [
+   1.0,
+   1.0
+  ],
+  "flicker_m3_n3": [
+   1.0,
+   1.0
+  ],
+  "quiet_m3_n8": [
+   1.0,
+   1.0
+  ],
+  "flicker_m3_n8": [
+   1.0,
+   1.0
+  ],
+  "quiet_m3_n16": [
+   1.0,
+   1.0
+  ],
+  "flicker_m3_n16": [
+   1.0,
+   1.0
+  ]
+ },
+ "bar_v2": "bar v2 (log 2026-12-09, bit school round 4; written after round 4 showed the part refuses 1-tick weak writes): writes last >= 2 ticks; sign right on >= 98.5% of scored ticks at 1x-3x, n 3-16, gaps 60-400; and every row still right after 3,000 ticks of flicker (|c| <= .15 every 20-60 ticks) at 1x-3x, n 3-16",
+ "lineage": "round 2 seed 2 (bit_ring_b2_s2) -> round 3x (1x-3x, holds to 200, 1,500 steps) -> round 4 (60% flickers up to .2, 1,500 steps)"
+}
