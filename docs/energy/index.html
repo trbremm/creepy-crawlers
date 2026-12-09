@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy balance: how much activity and information crosses each join</title>
+<meta name="description" content="Assembled creatures measured part by part: activity, saturation, settling time, how much of the target's direction reaches each port, and how a nudge travels through the body. Then a sleep pass that rescales the joins from replayed traffic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+h3{font-size:20px;margin-top:14px}
+p,li{max-width:74ch}
+p{margin:.5em 0}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:74ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;min-height:470px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.row>span{min-width:70px;color:var(--dim)}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.readout{border-top:1px solid var(--line);padding-top:8px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:74ch}
+li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Energy balance: what crosses each join</h1>
+  <p class="lede">When trained parts are joined, one part's activity becomes the next part's input. If a part runs too hot (stuck near its limits, or slow to forget) or too cold (a whisper under its own error), the signal between them is quietly bent. Here three assembled creatures, the <a href="../fly/">fruit fly</a>, the <a href="../biped/">biped</a> and the <a href="../vision/">seeing bug</a>, are measured part by part, as the toys run them: how much activity each volume carries, how fast it settles, how much of the target's direction reaches each port, and how a small nudge travels through the body and fades. Then a "sleep" pass tries to rebalance the joins with no training.</p>
+  <div class="stage">
+    <div class="fig"><canvas id="cv" aria-label="The creature's brain drawn as balls (volumes) joined by threads. Stippling shows activity, a ring shows settling time. A nudge travels along the threads as a burnt glow and fades."></canvas></div>
+    <div class="side">
+      <div class="row"><span>Creature</span><button data-c="fly" class="on">fruit fly</button><button data-c="biped">biped</button><button data-c="bug">seeing bug</button></div>
+      <div class="row" id="mrow"><span>Density</span></div>
+      <div class="row" id="srow"><span>Nudge</span></div>
+      <div class="row"><span>Replay</span><button id="go" class="on">pause</button><button data-v="0.25">slow</button><button data-v="1" class="on">normal</button></div>
+      <div class="readout"><div id="r1"></div><div id="r2" class="note"></div></div>
+      <p class="note">Every ball is one volume in the creature, drawn from measurements of real runs (3 seeds, 2 worlds each). <b>Stippling</b>: its activity (mean of h², the "energy"). <b>Hatching</b>: the share of its points stuck at the edge of tanh (saturated). <b>The dashed ring</b>: how long it takes to settle (tau, in ticks; wider = slower). <b>Thread thickness</b>: how many bits about the target (fly, bug: its direction; biped: its pitch) the arrow on that thread carries. The glow is a recorded <b>twin run</b>: two copies of the creature, one nudged once at the chosen port; the glow is how far the copies differ, tick by tick (median of 8 nudges). The body ball glows with the difference in motion.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>What was measured</h2>
+  <p>Every volume on this site runs the same update, <code>h' = (1 − a) h + a tanh(A h + W h + drive)</code>. So one kit (<code>library/energy.py</code>) can read any part inside any creature from the states it visits, with no knowledge of its wiring:</p>
+  <ul>
+    <li><b>Activity budget.</b> Per volume: energy (mean h²), the share of points <i>saturated</i> (|tanh| &gt; 0.95: such a point no longer passes small changes) and <i>silent</i> (|h| &lt; 0.02). Per port: the arrow's length.</li>
+    <li><b>Gain spectrum.</b> The Jacobian of each volume's own update at the visited states. Its largest eigenvalue ρ says how a disturbance inside the part dies: below 1 it fades with a settling time τ = −1/ln ρ ticks, at or above 1 it holds or grows (a latch, or a travelling front that regenerates). For field-port cells also the <b>DC gain</b>: how much a small held change of the input arrow moves the output arrow (an exact adder: 1).</li>
+    <li><b>Information flow.</b> Mutual information (bits, Gaussian estimate, best lag) between the true direction of the target and each port down the chain; transfer entropy between neighbouring ports; and per adder the <b>join error</b>, the delivered arrow against the exact sum a + b.</li>
+    <li><b>Twin runs.</b> Copy the creature and its world, nudge one port by 0.05 for one tick, run both copies and follow the difference at every port and in the body's motion: how much of the nudge each join passes on, how late, and how fast the whole loop, body included, forgets it.</li>
+  </ul>
+  <div id="findings"></div>
+
+  <h2 id="sleep">The sleep balance</h2>
+  <p>Each arrow adder sits behind a scale S on its inputs: out = part(S a, S b) / S. For an exact adder this is the same sum at any S, so the board's law does not change. A trained part is only precise over some range of arrow lengths, so S moves the traffic to where the part is best. The creature records a day of its join traffic on calibration worlds; when a new creature is built, each of its adders replays that traffic through <b>its own</b> points (its own cloud, at its density) at a grid of scales and keeps the one with the smallest error against a + b. No task teacher, no training: one number per adder component. Judged on fresh worlds against the toy's wiring.</p>
+  <div id="balance"></div>
+  <div class="honest" id="honest"></div>
+
+  <h2>What it says about computing with joined volumes</h2>
+  <div id="meaning"></div>
+  <p class="note">Code: <code>library/energy.py</code> (the kit), <code>energy/rigs.py</code> (the three creatures with named ports), <code>energy/analyze.py</code>, <code>energy/balance.py</code>, <code>energy/summary.py</code>; tables in <code>energy/results/summary_*.md</code>. Log: <code>log/2026-12-09/</code>, the energy balance entries. This page's data: <code>energy/export_site.py</code> → <code>energy_data.js</code>.</p>
+</div>
+</section>
+
+<script src="../style/pyro.js"></script>
+<script src="energy_data.js"></script>
+<script src="text.js"></script>
+<script src="page.js"></script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>
