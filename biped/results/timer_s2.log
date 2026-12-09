@@ -1,0 +1,13 @@
+timer s2 step 1 m 1.0 loss 0.1267 0s
+timer s2 step 250 m 1.0 loss 0.0137 15s
+timer s2 step 500 m 1.0 loss 0.0181 29s
+timer s2 step 750 m 2.0 loss 0.0182 44s
+timer s2 step 1000 m 0.75 loss 0.0209 58s
+timer s2 step 1250 m 1.0 loss 0.0193 74s
+timer s2 step 1500 m 1.0 loss 0.0165 89s
+timer s2 step 1750 m 3.0 loss 0.0182 105s
+timer s2 step 2000 m 0.5 loss 0.0225 121s
+timer s2 step 2250 m 0.75 loss 0.0210 136s
+timer s2 step 2500 m 0.5 loss 0.0242 151s
+timer s2 test {'m0.5': 0.1715, 'm1': 0.1304, 'm2': 0.1298, 'm3': 0.1317, 'cross_m0.5': [2, 3, -1], 'cross_m1': [-1, -1, -1], 'cross_m2': [-1, -1, -1], 'cross_m3': [-1, -1, -1]}
+timer_avg_s2: ready False (2.5 min)

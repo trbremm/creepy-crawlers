@@ -11,6 +11,7 @@ def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, 
     w = W.World(world_seed)
     if push: w.set_push(*push)
     Br = BR.Stand if kind == 'stand' else BR.Walk
+    os.environ['M'] = str(m)                                                  # the leg layer's clocks run at the same point density as the adders
     A = BD.make_adders(adder, Br.n, seed, m, np.random.default_rng(10_000 + world_seed))
     b = Br(A, g); n = int(secs / W.DT); frames = []; x0 = w.senses()['comx']; vs = []; cs = []; tq = 0.0
     for i in range(n):
