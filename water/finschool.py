@@ -22,6 +22,8 @@ import water as W
 DN.KEEP_HEAR = False
 torch.set_num_threads(1)
 STAGE, SEED = os.environ.get('STAGE', 'sup'), int(os.environ.get('SEED', '1'))
+FIELD = int(os.environ.get('FIELD', '0'))          # FIELD=1: the fin as a field part (library/fieldpart.py; log 2026-12-09 13:45) -> fin_{sup,es}_field_s<seed>
+TAGF = '_field' if FIELD else ''
 LAY, OUTS, FAMP, GTEACH = ['F', 'P', 'P'], [1], 0.4 / 0.75, 0.3
 MS = [0.5, 0.75, 1.0, 2.0, 3.0]
 SHELF_FISH = dict(clock='wave_invert_s2', wave='wave_body_avg_s2', cord='relay_avg_s3')
@@ -85,8 +87,20 @@ def sup_score(p, m, draws=2):
     return float(np.mean(r))
 
 
+def new_net():
+    if FIELD:
+        import fieldpart as FPT; return FPT.FieldPart(SEED)
+    return Part(SEED)
+
+
+def save(name, p, meta):
+    if FIELD:
+        import fieldpart as FPT; meta = dict(meta, field=True); FPT.save(name, p, meta); return
+    lib.save(name, p, meta)
+
+
 def school_sup(steps=int(os.environ.get('STEPS', '2000'))):
-    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = Part(SEED); opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
+    torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = new_net(); opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time()
     for step in range(1, steps + 1):
         y, s = seq(64, 100, rng); tg = teacher(y, s); tg = torch.cat([tg[:, :1], tg[:, :-1]], 1); m = float(rng.choice(MS))
         out = cell_out(net.part(), y, s, m, rng, PT.NOISE); loss = ((out[:, 3:] - tg[:, 3:]) ** 2).mean()
@@ -94,12 +108,12 @@ def school_sup(steps=int(os.environ.get('STEPS', '2000'))):
         if step % 250 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'fin sup s{SEED} step {step} m {m} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
     p = net.part(True)
     with torch.no_grad(): sc = {f'rmse_m{m}': round(sup_score(p, m), 4) for m in (0.5, 1.0, 2.0, 3.0)}
-    print(f'fin_sup_s{SEED}: {sc}', flush=True)
+    print(f'fin_sup{TAGF}_s{SEED}: {sc}', flush=True)
     meta = dict(kind='cell', job='fin', seed=SEED, port=dict(slots=LAY, out_slices=OUTS, fields=['(wave y, steer s) at the joint'], outputs=[f'bend / {FAMP:.3f} rad']),
                 school=dict(script='water/finschool.py', env=dict(STAGE='sup', SEED=SEED), steps=steps, teacher='x = 0.75 (y - 0.3 s), one tick late; y sine 12-28 ticks, s cord line'),
                 rule='averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05', scores=sc,
                 ready=all(v <= 0.10 for k, v in sc.items() if k != 'rmse_m0.5'), bar='RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density', minutes=round((time.time() - t0) / 60, 1))
-    lib.save(f'fin_sup_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/fin_sup_s{SEED}.json', 'w'), indent=1)
+    save(f'fin_sup{TAGF}_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/fin_sup{TAGF}_s{SEED}.json', 'w'), indent=1)
 
 
 # ------------------------------------------------------------------------- the water course (shared with the tests)
@@ -107,13 +121,19 @@ class FinMuscles:
     """fin cells at every joint (one strip, B = joints), optionally at density m; or 'hand' glue"""
     def __init__(self, p, n, m=1.0, rng=None, flip=None):
         self.hand = p == 'hand'; self.flip = np.ones(n) if flip is None else np.asarray(flip, float)
-        if not self.hand: self.st = strip([None if c == 'F' else p for c in LAY], m, rng or np.random.default_rng(0)); self.h = self.st.zeros(n)
+        self.mirror = int(os.environ.get('FINMIRROR', '0'))   # FINMIRROR=1: mirror pair (an operation, no training): each joint also runs the cell on
+        # (-y, -s) and bends by half the difference, so the bend is odd in (y, s) and any learned offset cancels (log 2026-12-09 field fin)
+        if not self.hand: self.st = strip([None if c == 'F' else p for c in LAY], m, rng or np.random.default_rng(0)); self.h = self.st.zeros(n * (2 if self.mirror else 1))
 
     @torch.no_grad()
     def step(self, y, s):
         y, s = np.asarray(y) * self.flip, np.asarray(s) * self.flip
         if self.hand: b = 0.4 * y - 0.12 * s
-        else: self.h, ar = self.st.step(self.h, torch.tensor(np.stack([y, s], 1)[:, None], dtype=torch.float32)); b = FAMP * ar[:, OUTS[0], 0].numpy()
+        else:
+            f = np.stack([y, s], 1)
+            if self.mirror: f = np.concatenate([f, -f], 0)
+            self.h, ar = self.st.step(self.h, torch.tensor(f[:, None], dtype=torch.float32)); x = ar[:, OUTS[0], 0].numpy()
+            b = FAMP * ((x[:len(y)] - x[len(y):]) / 2 if self.mirror else x)
         return b * self.flip
 
 
@@ -150,7 +170,9 @@ def course(muscle, seed, m=1.0, T=600, nj=8, flip_seed=None, body=None, drive=No
 
 
 def school_es(gens=int(os.environ.get("GENS", "100")), pop=int(os.environ.get("POP", "12")), sigma=float(os.environ.get("SIGMA", "0.005")), lr=float(os.environ.get("LR", "0.002"))):   # careful ES (SCHOOLS.md): sigma .005, lr .002
-    p0 = lib.load(f'fin_sup_s{SEED}'); net = Part(SEED); net.load_part(p0); vec = torch.nn.utils.parameters_to_vector(net.parameters()).detach().clone()
+    if FIELD: p0 = get(f'fin_sup_field_s{SEED}'); net = new_net(); net.load_state_dict(p0.state_dict()); net.requires_grad_(False)
+    else: p0 = lib.load(f'fin_sup_s{SEED}'); net = Part(SEED); net.load_part(p0)
+    vec = torch.nn.utils.parameters_to_vector(net.parameters()).detach().clone()
     rng = np.random.default_rng(SEED + 500); opt_m = torch.zeros_like(vec); opt_v = torch.zeros_like(vec); hist = []; t0 = time.time(); best = (-1e9, vec.clone())
     def score(v, cs, m):
         torch.nn.utils.vector_to_parameters(v, net.parameters()); p = net.part(True); return np.mean([course(p, c, m, T=400) for c in cs])
@@ -167,13 +189,13 @@ def school_es(gens=int(os.environ.get("GENS", "100")), pop=int(os.environ.get("P
     torch.nn.utils.vector_to_parameters(best[1], net.parameters()); p = net.part(True)
     sc = fin_tests(p); sc_sup = fin_tests(p0); sc_hand = fin_tests('hand')
     meta = dict(kind='cell', job='fin', seed=SEED, port=dict(slots=LAY, out_slices=OUTS, fields=['(wave y, steer s) at the joint'], outputs=[f'bend / {FAMP:.3f} rad']),
-                school=dict(script='water/finschool.py', env=dict(STAGE='es', SEED=SEED), gens=gens, pop=pop, sigma=sigma, start=f'fin_sup_s{SEED}',
+                school=dict(script='water/finschool.py', env=dict(STAGE='es', SEED=SEED, FIELD=FIELD), gens=gens, pop=pop, sigma=sigma, start=f'fin_sup{TAGF}_s{SEED}',
                             reward='m/s along a turning target heading, fish of shelf clock/wave/cord + fins, density drawn per generation'),
                 rule='averaged links (divided by density), density 0.5-3x per generation', scores=dict(es=sc, sup=sc_sup, hand=sc_hand),
                 ready=all(sc[k] >= sc_hand[k] * 0.9 for k in ('m1.0', 'm2.0', 'm3.0')), bar='course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)',
                 minutes=round((time.time() - t0) / 60, 1))
-    print(f'fin_es_s{SEED}: es {sc} sup {sc_sup} hand {sc_hand}', flush=True)
-    lib.save(f'fin_es_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/fin_es_s{SEED}.json', 'w'), indent=1)
+    print(f'fin_es{TAGF}_s{SEED}: es {sc} sup {sc_sup} hand {sc_hand}', flush=True)
+    save(f'fin_es{TAGF}_s{SEED}', p, meta); json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/fin_es{TAGF}_s{SEED}.json', 'w'), indent=1)
 
 
 def fin_tests(p, courses=(901, 902, 903)):
@@ -184,5 +206,5 @@ if __name__ == '__main__':
     if STAGE == 'sup': school_sup()
     elif STAGE == 'es': school_es()
     elif STAGE == 'test':
-        out = {n: fin_tests(n if n == 'hand' else lib.load(n)) for n in os.environ.get('PARTS', 'hand').split(',')}; print(json.dumps(out, indent=1))
+        out = {n: fin_tests(n if n == 'hand' else get(n)) for n in os.environ.get('PARTS', 'hand').split(',')}; print(json.dumps(out, indent=1))
         if os.environ.get('SAVE'): p = f'{HERE}/results/fin_course_tests.json'; old = json.load(open(p)) if os.path.exists(p) else {}; old.update(out); json.dump(old, open(p, 'w'), indent=1)

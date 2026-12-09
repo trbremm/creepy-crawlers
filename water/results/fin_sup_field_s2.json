@@ -1,0 +1,78 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.48984
+  },
+  {
+   "step": 250,
+   "loss": 0.02192
+  },
+  {
+   "step": 500,
+   "loss": 0.00588
+  },
+  {
+   "step": 750,
+   "loss": 0.00281
+  },
+  {
+   "step": 1000,
+   "loss": 0.00271
+  },
+  {
+   "step": 1250,
+   "loss": 0.00239
+  },
+  {
+   "step": 1500,
+   "loss": 0.00121
+  },
+  {
+   "step": 1750,
+   "loss": 0.00245
+  },
+  {
+   "step": 2000,
+   "loss": 0.00097
+  }
+ ],
+ "kind": "cell",
+ "job": "fin",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(wave y, steer s) at the joint"
+  ],
+  "outputs": [
+   "bend / 0.533 rad"
+  ]
+ },
+ "school": {
+  "script": "water/finschool.py",
+  "env": {
+   "STAGE": "sup",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "x = 0.75 (y - 0.3 s), one tick late; y sine 12-28 ticks, s cord line"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "rmse_m0.5": 0.0399,
+  "rmse_m1.0": 0.0469,
+  "rmse_m2.0": 0.0427,
+  "rmse_m3.0": 0.0352
+ },
+ "ready": true,
+ "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
+ "minutes": 2.3
+}
