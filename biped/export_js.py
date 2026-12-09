@@ -41,7 +41,7 @@ def record(kind, gains, adder='part', seed=1, m=1.0, world=901, secs=10.0, push=
         if not w.step(u): fell = round(w.t, 2); break
     return dict(F=F, dt=W.DT * EVERY, T=F[-1][0], fellAt=fell, cmdline=cmdline or None, push=list(push[:2]) if push else None, target=target,
                 x0=-3, x1=max(12, (target or 0) + 3), ramp=[ramp[0], round(math.radians(ramp[1]), 5)] if ramp else None, load=load or None,
-                effort=effort is not None, ie=ie)
+                effort=effort is not None, ie=ie, body=W.BODY)
 
 
 def main():
@@ -111,5 +111,26 @@ def layers_extra():
     open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 
 
+def human_extra():
+    """ONLY=human BODY=human: the human-proportioned body (log 2026-12-09 17:18), put first in runs.js. Run with ARMS=0, then ARMS=1."""
+    from world import ARMS, BODY
+    assert BODY == 'human'
+    out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js'); txt = open(out).read()
+    old = json.loads(txt[txt.index('=') + 1:txt.rindex(';')]); R = {k: v for k, v in old.items() if k.startswith('h_')}
+    os.environ.update(CLOCK='delay', CLOCKSEED='3', JOINTS='shared')
+    G = lambda f: json.load(open(f'{HERE}/results/{f}'))['gains']
+    def add(key, label, desc, **kw): r = record(**kw); r.update(label=label, desc=desc); R[key] = r; print(key, 'T', r['T'], 'fell', r['fellAt'], 'x', r['F'][-1][1])
+    if ARMS:
+        add('h_arms', 'human, arms: walk 0.8', 'The human body with arms (gain seed 2), told 0.8 m/s. On this heavy-trunked body the arms add little: 90% of fresh runs up with arms against 95% without.', kind='layers', gains=G('gains_layers_s2_human_arms.json'), secs=10, speed=0.8)
+    else:
+        add('h_walk', 'human: walk 0.8', 'Human proportions (1.75 m, 70 kg, a heavy trunk on legs half the height). The layered board, re-schooled for this body, told 0.8 m/s: it walks about 0.8.', kind='layers', gains=G('gains_layers_s2_human.json'), secs=10, speed=0.8)
+        add('h_speeds', 'human: slow, fast, stop', 'The speed command changes: 0.4, then 1.1, then 0 m/s (gain seed 3). A sudden stop from 1.1 is hard: in this world gain seeds 1 and 2 fall a second after it.', kind='layers', gains=G('gains_layers_s3_human.json'), secs=12, speedfn=lambda t: 0.4 if t < 4 else (1.1 if t < 8 else 0.0))
+        add('h_mark', 'human: walk to a mark', 'A mark 4 m ahead (median miss on fresh worlds 0.10-0.60 m by gain seed).', kind='layers', gains=G('gains_layers_s3_human.json'), secs=12, target=4.0)
+        add('h_back', 'human: shove back', 'Told to stand, a 150 N shove backward at 5 s. The robot body fell here 88% of the time; the human body stays up in 98% of fresh runs, without arms.', kind='layers', gains=G('gains_layers_s2_human.json'), secs=10, push=(5.0, -150.0, 0.1), speed=0.0)
+        add('h_stand', 'human: stand, shove back', 'The standing board on the human body: a 150 N shove backward. The heel behind the ankle gives the foot a lever (100% held at 1x-3x; the robot body, heel at the ankle: 0%).', kind='stand', gains=G('gains_stand_s1_human.json'), secs=6, push=(2.0, -150.0, 0.1))
+    R.update({k: v for k, v in old.items() if not k.startswith('h_')})
+    open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+
+
 if __name__ == '__main__':
-    {'layers': layers_extra, 'effort': effort_extra}.get(os.environ.get('ONLY'), main)()
+    {'human': human_extra, 'layers': layers_extra, 'effort': effort_extra}.get(os.environ.get('ONLY'), main)()

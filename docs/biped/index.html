@@ -94,6 +94,15 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Arms</b> (owner, 12-09: "also add arms to the biped, for balance"): two 0.5 m arms of 2 kg each, driven by two more servos of the same form. The body layer sends their target: swing against the leg, plus terms for speed error and lean. The first school barely moved the arm gains (its step was ten times too small for them). A probe showed arms can catch shoves, and a second school with a larger step found it in 3 of 3 seeds.</li>
     <li><b>Arms catch backward shoves.</b> Told to stand, a 100–150 N shove backward is the case the first board always lost. On fresh worlds with shelf adders: 43% of runs stay up with arms against 12% without (3 gain seeds × 3 adder seeds × 4 densities × 2 worlds × 2 shoves each). Shoves while walking: 53–72% against 39–53% at 1×–3×. The price is speed: the arm boards follow the speed command even less (0.06–0.26 m/s when told 0.8), and the seeds disagree on which way the arms should counter-swing.</li>
   </ul>
+  <h2 id="human">Human proportions</h2>
+  <p>The owner asked why the proportions looked so odd. The body was the Walker2d test robot: 23.7 kg, legs 0.95 m of a 1.45 m body, every part the same thin capsule, so a 4 kg torso sat on 12 kg of legs, and the heel was at the ankle. On 9 December it was rebuilt as a 1.75 m, 70 kg person from standard body-segment tables (Winter): legs about half the height, trunk and head 40 kg, the heel 6 cm behind the ankle, arms 0.77 m. Joints, names and brains are unchanged; only the wiring gains were re-schooled (3 seeds each). The runs marked "human" in the list show it.</p>
+  <ul>
+    <li><b>Standing</b>: every 100–150 N shove is held at 1×–3×, backward too (robot body: 0% backward, 88% forward). The heel behind the ankle gives the foot a lever. ½×: 81–85%.</li>
+    <li><b>Walking</b> (layered board, same 11 tests as above): up in 99% of fresh runs at 1×–3× (robot body 62%), 83% at ½×. Told to stand, a backward shove of 150 N is held 98% of the time without arms.</li>
+    <li><b>Speed obeys</b>: told 0.8 m/s it walks 0.69–0.84 (robot body 0.14–0.33); the median miss of a mark at 1× is 0.10–0.60 m. Much of the old "speed is compressed" problem was the body, not the board.</li>
+    <li><b>Still weak</b>: a sudden stop from 1.1 m/s can fell it (2 of 3 gain seeds in one toy world). The human schools started from the robot's gains, so they had more generations in all.</li>
+    <li><b>Arms matter less on this body</b> (3.5 kg arms on a 41 kg trunk, against 2 kg on 4 kg): with arms re-schooled too, 90% of fresh runs stay up against 95% without; backward shoves while standing are held either way (100% vs 98%); speed and marks are a little better (0.82–0.86 m/s when told 0.8, mark miss 0.07–0.18 m), plain walking a little worse in 2 of 3 seeds. The seeds disagree on how the arms should swing.</li>
+  </ul>
   <h2 id="results">Results</h2>
   <div id="resultsBody">
   <p>Every school here keeps the shelf adders frozen and learns only the board's wiring gains (9 for standing, 16 for walking) by evolution, with exact sums plus noise standing in for the parts. The tests are fresh worlds with the real shelf adders (seeds 1, 2, 3) at ½×, 1×, 2× and 3× point density, never seen in a school.</p>
@@ -138,7 +147,7 @@ function at(R, tt) { const i = tt / R.dt, i0 = Math.floor(i), a = i - i0, f0 = f
 function draw() {
   const R = RUNS[cur]; if (!R) return; const d = size(cv), W = cv.width, H = cv.height, f = at(R, t);
   camx += ((f[1]) - camx) * 0.08; if (t === 0) camx = f[1];
-  const s = Math.min(W, H) * 0.40, cy = Math.cos(yaw), sy = Math.sin(yaw), ox = W * 0.5, oy = H * 0.66;
+  const s = Math.min(W, H) * (R.body === 'human' ? 0.34 : 0.40), cy = Math.cos(yaw), sy = Math.sin(yaw), ox = W * 0.5, oy = H * (R.body === 'human' ? 0.72 : 0.66);
   // ramp runs: the floor bends up (or down) at R.ramp[0] by R.ramp[1] rad; the body's floor-frame points bend with it (log 2026-12-09 effort)
   const rx0 = R.ramp ? R.ramp[0] : 1e9, rth = R.ramp ? R.ramp[1] : 0, rc = Math.cos(rth), rs = Math.sin(rth);
   const bend = (x, z) => x <= rx0 ? [x, z] : [rx0 + (x - rx0) * rc - z * rs, (x - rx0) * rs + z * rc];
@@ -167,16 +176,17 @@ function draw() {
   const sh = P(f[1], 0, 0); PY.smudge(sh[0], sh[1], 0.35 * s, 0.08 * s, { a: 0.25 });
   const order = (Math.cos(yaw) > 0) ? [[0, yR], [1, yL]] : [[1, yL], [0, yR]];
   const drawLeg = ([k, y], far) => { const p = leg(k, y), st = f[24] === k, touch = f[22 + k] > 0.5;
-    PY.leg([p[0], p[1], p[2]], 0.045 * s, { seed: 200 + k, a: far ? 0.55 : 0.92, wash: st ? Pyro.tint('ember', 0.35) : null });
+    PY.leg([p[0], p[1], p[2]], (R.body === 'human' ? 0.06 : 0.045) * s, { seed: 200 + k, a: far ? 0.55 : 0.92, wash: st ? Pyro.tint('ember', 0.35) : null });
     PY.tube([p[3], p[4]], 0.03 * s, { seed: 210 + k, a: far ? 0.6 : 0.95, knots: false, cap: false, wash: touch ? Pyro.ink(0.55) : null });
     PY.knot(p[2][0], p[2][1], 2.2 * d); };
   const arm = (r, far) => { if (f.length < 36) return; const o = 28 + 4 * r, y = r ? yL : yR, p = [P(f[o], y + (r ? 0.05 : -0.05), f[o + 1]), P(f[o + 2], y + (r ? 0.05 : -0.05), f[o + 3])];
-    PY.leg(p, 0.03 * s, { seed: 250 + r, a: far ? 0.55 : 0.92 }); PY.knot(p[1][0], p[1][1], 2.4 * d); };
+    PY.leg(p, (R.body === 'human' ? 0.04 : 0.03) * s, { seed: 250 + r, a: far ? 0.55 : 0.92 }); PY.knot(p[1][0], p[1][1], 2.4 * d); };
   const farArm = order[0][0], nearArm = order[1][0];
   drawLeg(order[0], true); arm(farArm, true);
   const tp = P(f[2], 0, f[3]), hp = P(f[4], 0, f[5]);
-  PY.tube([hp, tp], 0.06 * s, { seed: 220, wash: Pyro.tint('ochre', 0.3) });
-  const dx = tp[0] - hp[0], dy = tp[1] - hp[1], L = Math.hypot(dx, dy) || 1; PY.ball(tp[0] + dx / L * 0.09 * s, tp[1] + dy / L * 0.09 * s, 0.075 * s, { seed: 230 });
+  const HB = R.body === 'human' ? [0.13, 0.2, 0.1] : [0.06, 0.09, 0.075];        // torso half-width, head offset above the torso top, head radius (m)
+  PY.tube([hp, tp], HB[0] * s, { seed: 220, wash: Pyro.tint('ochre', 0.3) });
+  const dx = tp[0] - hp[0], dy = tp[1] - hp[1], L = Math.hypot(dx, dy) || 1; PY.ball(tp[0] + dx / L * HB[1] * s, tp[1] + dy / L * HB[1] * s, HB[2] * s, { seed: 230 });
   drawLeg(order[1], false); arm(nearArm, false);
   if (R.target != null) { const b = P(R.target, 0, 0), tp = P(R.target, 0, 0.5); PY.seg(b[0], b[1], tp[0], tp[1], { w: 1.6 * d, a: 0.9, seed: 61 }); PY.wash(g => { g.moveTo(tp[0], tp[1]); g.lineTo(tp[0] + 22 * d, tp[1] + 7 * d); g.lineTo(tp[0], tp[1] + 14 * d); g.closePath(); }, 'ember', 0.6); PY.label('mark', tp[0] + 4 * d, tp[1] - 6 * d, { size: 12 * d }); }
   if (R.push && t >= R.push[0] && t < R.push[0] + 0.35) { const m = (tp[0] + hp[0]) / 2, n = (tp[1] + hp[1]) / 2, sg = Math.sign(R.push[1]) * Math.sign(cy || 1); PY.arrow(m - sg * 0.55 * s, n, m - sg * 0.12 * s, n, { w: 2.4 * d, head: 10 * d, seed: 240 }); PY.label(Math.abs(R.push[1]) + ' N', m - sg * 0.55 * s, n - 8 * d, { size: 13 * d, align: 'center' }); }
