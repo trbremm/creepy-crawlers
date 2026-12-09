@@ -63,3 +63,27 @@ with fins at ½x the fish loses ~10. The fin cell is an old 16-point part thinne
 
 **Decision:** creatures keep `wave_body_avg_s2` + `relay_avg_s3`. The water toy gets a "Body wave" switch (shelf default, field part as
 an option, baked at 1x). Next for water: a **field fin cell** (finschool on `FieldPart`), the part that actually limits ½x.
+
+## Biped with field adders (SUMPART=fsum_L1H3_s{seed})
+
+Code: `biped/board.py` `make_adders` reads `SUMPART` (default `sum_avg_s{seed}`; field parts run as `CloudStrip` inside the batched
+`PartAdders`); `biped/brain.py` `DelayClock` reads `RELAYPART`; `biped/evaluate.py` `W0` (first world). Defaults unchanged.
+Runs: `JOB=walk SWITCH=clock CLOCK=delay GAINS=biped/results/gains_walk_s3_r2.json ADDERS=part SEEDS=1,2,3 MS=0.5,1,2,3`, 7 tests per world.
+Set A worlds 900-901 (`eval_walk_int_fsum.json`, against PR 80's `eval_walk_legs.json`, 42 per cell); set B fresh worlds 930-932, both arms
+(`eval_walk_int_{shelf,fsum}_fresh.json`, 63 per cell).
+
+| up at the end | ½x | 1x | 2x | 3x |
+|---|---|---|---|---|
+| shelf sum_avg, set A (PR 80, before even rings) | .19 | .98 | .95 | .98 |
+| shelf sum_avg, set B (even rings, PR 81) | .71 | 1.00 | .97 | .97 |
+| **field fsum_L1H3**, set A | **1.00** | .95 | .90 | .95 |
+| **field fsum_L1H3**, set B | **.95** | .95 | .98 | .95 |
+| mark miss, median: shelf set B | 1.46 m | **.08** | .38 | .37 |
+| mark miss, median: field set B | .57 | .42 | **.14** | **.10** |
+
+Speed at commands 0 / .4 / .8 m/s, 1x, set B: shelf .03 / .30 / .45, field -.06 / .41 / .46.
+
+Reading: the field adders make the biped walk at ½x (95-100% up, from 19% / 71%) and hit the mark better at 2x-3x, but at 1x they fall
+a little more (5 of 105 vs 1 of 105) and miss the mark more (.42 vs .08 m in set B). The gains were schooled around exact sums and tuned
+on the shelf adder at 1x. Not "no worse at 1x", so the default stays `sum_avg`; handed to the biped thread (a gain school with field adders
+in the loop is the obvious next step there).
