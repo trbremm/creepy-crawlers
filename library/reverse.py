@@ -107,6 +107,76 @@ class Hand:
         return 1.0, 1.0
 
 
+class Tire:
+    """habituation (owner 12-09 15:29: "they get cognitively tired of doing the same thing and explore different actions"), exact control:
+    each action (go on, back up) has a tiredness; the current one rises unless it pays off, the other recovers; switch when the current is
+    hyst more tired than the other. Pay-off habituates too: the food counts only when it looks brighter than lately (a baseline that jumps
+    up to the eye sum and sinks slowly, HAB=1), so walking back into the same corner is no pay-off. Frustration (a slow sum of no pay-off,
+    FR=1) widens hyst, so each failed round of tries lasts longer (longer back-ups). No scene knowledge."""
+    def __init__(self):
+        g = lambda k, d: float(os.environ.get(k, d))
+        self.tau, self.trec, self.hyst, self.payv, self.k, self.see = g('TAU', '2'), g('TREC', '4'), g('HYST', '1'), g('PAYV', '0.1'), g('TK', '0'), g('TSEE', '0.05')
+        self.hab, self.btau, self.fr, self.ftau, self.fmax = g('HAB', '1'), g('BTAU', '10'), g('FR', '1'), g('FTAU', '6'), g('FMAX', '4')
+        self.bcost = g('BCOST', '0'); self.T = [0.0, 0.0]; self.cur = 0; self.b = None; self.db = 0.0; self.B = 0.0; self.F = 0.0
+    def __call__(self, o):
+        b = float(o['eye'].sum())
+        if self.hab:                                                         # pay = brighter than the habituated baseline
+            pay = float(np.clip((b - self.B) / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+            self.B = b if b > self.B else self.B - (self.B - b) * C.DT / self.btau
+        else:
+            self.db += ((0.0 if self.b is None else (b - self.b) / C.DT) - self.db) * C.DT / 1.0; self.b = b
+            pay = float(np.clip(self.db / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+        if self.fr == 3:                                                     # goal frustration: rounds with no new best view of the food
+            if b > getattr(self, 'best', 0.0) + float(os.environ.get('BMARG', '0.05')): self.best = b; self.won = True; self.F = max(0.0, self.F - float(os.environ.get('FSTEP', '1')))
+            self.best = getattr(self, 'best', 0.0) - C.DT / self.btau * 0.1         # the best view fades slowly (food moves on)
+        if self.cur == 1: pay = min(pay, 1 - self.bcost)                     # backing up never fully pays: it has a cost (BCOST)
+        if self.fr == 1: self.F = float(np.clip(self.F + C.DT / self.ftau * (1 - 2 * pay), 0, self.fmax))
+        if self.fr == 2:                                                     # frustration counts failed rounds: +FSTEP per switch with no pay-off since the last one
+            self.paid = getattr(self, 'paid', 0.0) + pay * C.DT; self.F = max(0.0, self.F - pay * C.DT / self.ftau)
+        c = self.cur; self.T[c] += C.DT / self.tau * (1 - pay); self.T[1 - c] = max(0.0, self.T[1 - c] - C.DT / self.trec)
+        if self.T[c] > self.T[1 - c] + self.hyst * (1 + self.F):
+            self.cur = 1 - c; self.db = 0.0
+            if self.fr == 2:
+                if self.paid < 0.2: self.F = min(self.fmax, self.F + float(os.environ.get('FSTEP', '0.5')))
+                self.paid = 0.0
+            if self.fr == 3 and self.cur == 1:                               # starting a new back-up: longer if the last round won nothing
+                if not getattr(self, 'won', False): self.F = min(self.fmax, self.F + float(os.environ.get('FSTEP', '1')))
+                self.won = False
+        return (1.0, 1.0) if self.cur == 0 else (-1.0, self.k)
+
+
+class TireShelf(Tire):
+    """Tire with its three integrators (tiredness of go on, of back up, and frustration) as shelf two-way counters (decision thread,
+    PR 92: library/twoway.py, decide/integrator.Counter, power-on probe read-out). Rates become one UP or DOWN tick per brain tick at most
+    (pending count fires at +-0.5, as decide/integrator.Drives). Still hand-written: the pay-off with its habituated baseline, and the
+    comparison that switches (a comparator cell is the decision thread's next step)."""
+    def __init__(self, dens=None):
+        super().__init__(); import importlib
+        sys.path.insert(0, os.path.join(HERE, '..', 'decide')); IG = importlib.import_module('integrator')
+        m = float(os.environ.get('DENS', '1')) if dens is None else dens; part = os.environ.get('TPART', 'twoway_s1'); self.NSC = IG.NS
+        self.TS = float(os.environ.get('TSCALE', '3'))                       # tiredness at a full counter
+        self.cT = [IG.Counter(1, m, 31, part), IG.Counter(1, m, 37, part)]; self.cF = IG.Counter(1, m, 41, part); self.q = [0.0, 0.0, 0.0]; self.IG = IG
+    def _tick(self, c, i):
+        up = self.q[i] >= 0.5; dn = self.q[i] <= -0.5; c.tick(np.array([up]), np.array([up or dn])); self.q[i] += -1.0 * up + 1.0 * dn
+    def __call__(self, o):
+        b = float(o['eye'].sum())
+        pay = float(np.clip((b - self.B) / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+        self.B = b if b > self.B else self.B - (self.B - b) * C.DT / self.btau
+        n = self.NSC; c = self.cur
+        if self.fr == 2: self.paid = getattr(self, 'paid', 0.0) + pay * C.DT; self.q[2] -= n / self.fmax * pay * C.DT / self.ftau
+        else: self.q[2] += n / self.fmax * C.DT / self.ftau * (1 - 2 * pay)
+        self.q[c] += n / self.TS * C.DT / self.tau * (1 - pay); self.q[1 - c] -= n / self.TS * C.DT / self.trec
+        for i, ct in enumerate(self.cT): self._tick(ct, i)
+        self._tick(self.cF, 2)
+        T = [float(ct.level()[0]) * self.TS for ct in self.cT]; F = float(self.cF.level()[0]) * self.fmax; self.T, self.F = T, F
+        if T[c] > T[1 - c] + self.hyst * (1 + F):
+            self.cur = 1 - c
+            if self.fr == 2:                                                 # a failed round: a burst of UP ticks (one per brain tick, as pending)
+                if self.paid < 0.2: self.q[2] += n / self.fmax * float(os.environ.get('FSTEP', '0.5'))
+                self.paid = 0.0
+        return (1.0, 1.0) if self.cur == 0 else (-1.0, self.k)
+
+
 def obs(bug, eye, fl, s):
     e = bug.e; return dict(s=float(s), eye=eye, fl=fl, touch=float(max(fl.max(), e.touch[:2].max())), vf=bug.vs / VNORM, om=bug.om, b0=float(e.b[0] / M.BMAX), gear=bug.gear)
 
@@ -223,6 +293,8 @@ def wood_cmd():
 def policy_of(arm):
     if arm == 'fwd': return Fwd()
     if arm == 'hand': return Hand()
+    if arm == 'tire': return Tire()
+    if arm == 'tireshelf': return TireShelf()
     if arm.startswith('cell:'): return GearCell(arm[5:])
     raise ValueError(arm)
 
@@ -237,6 +309,32 @@ def scenes_cmd():
             rr = [r for r in res if r['kind'] == k and r['bug'] == b]
             print(f'{arm} ns{ns} bug {b} {k}: eaten {np.mean([r["eaten"] for r in rr]):.2f} time {np.mean([r["time"] for r in rr]):.1f} s reversing {np.mean([r["rev_share"] for r in rr]):.2f} ({N}) {time.time() - t0:.0f}s', flush=True)
     fn = f'{OUT}/scenes_{arm.replace(":", "_")}_ns{ns}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
+
+
+# ------------------------------------------------------------------ the early latch screen
+SCREEN_S0 = int(os.environ.get('SCREEN_S0', '700000'))                    # training-side scenes, never the fresh set (S0 950000)
+
+
+@torch.no_grad()
+def screen(policy_fn, n=3):
+    """a small closed-loop test of a gear policy (made fresh per episode by policy_fn) on n starts of each scene, bug A ->
+    the largest reverse share over the scenes (a latching cell backs up all the time once it starts), eaten per scene, latch flag"""
+    out = {}
+    for k in ('tight', 'wall', 'pocket', 'wedge'):
+        rr = [episode(k, SCREEN_S0 + i, 12, policy_fn(), 'A') for i in range(n)]
+        out[k] = dict(eaten=sum(r['eaten'] for r in rr), rev=round(float(np.mean([r['rev_share'] for r in rr])), 3), time=round(float(np.mean([r['time'] for r in rr])), 2))
+    out['rev_max'] = max(out[k]['rev'] for k in ('tight', 'wall', 'pocket', 'wedge')); out['latch'] = out['rev_max'] > 0.8   # a latched cell backs up ~all the time somewhere
+    out['score'] = out['pocket']['eaten'] + out['wedge']['eaten'] + (out['tight']['eaten'] + out['wall']['eaten']) / 2
+    out['cost'] = round(float(np.mean([out[k]['time'] for k in ('tight', 'wall', 'pocket', 'wedge')])), 2); return out   # mean time to food (30 s if not), the pick key
+
+
+def screen_cmd():
+    """CELLS=a,b,... [BEND] -> screen each cell -> results/reverse/screen_<TAG>.json"""
+    res = {}
+    for c in os.environ.get('CELLS', 'gear_avg_s1_r').split(','):
+        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
+        print(c, json.dumps(res[c]), f'{time.time() - t0:.0f}s', flush=True)
+    fn = f'{OUT}/screen_{BEND}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
 
 
 # ------------------------------------------------------------------ the trial school: the body tries, the outcome labels
@@ -320,7 +418,7 @@ def record_cmd():
                 seed = 500000 + 1000 * rnd + 37 * i + 7 * ns + kinds.index(k); rng = np.random.default_rng(seed + 1)
                 driver = GearCell(drv) if drv and rng.random() < 0.7 else Explore(rng)
                 F, L = record_wood(seed, ns, 'ABC'[i % 3], driver, cont) if k == 'wood' else record_episode(k, seed, ns, 'ABC'[i % 3], driver, cont)
-                eps.append(dict(kind=k, ns=ns, seed=seed, F=torch.tensor(F), L=torch.tensor(L)))
+                eps.append(dict(kind=k, ns=ns, seed=seed, bend=BEND, F=torch.tensor(F), L=torch.tensor(L)))
                 print(f'record r{rnd} shard {sh} {k} ns{ns} ep {i}: {len(F)} ticks, {len(L)} labels, back better at {np.mean((L[:, 2:].min(1) < L[:, 1] - MARGIN)) if len(L) else 0:.2f}  {time.time() - t0:.0f}s', flush=True)
     torch.save(eps, f'{OUT}/rec_r{rnd}_{sh}.pt')
 
@@ -366,6 +464,8 @@ def load_recs(rounds):
     eps = []
     for f in sorted(os.listdir(OUT)):
         if f.startswith('rec_r') and f.endswith('.pt') and int(f[5:].split('_')[0]) in rounds: eps += torch.load(f'{OUT}/{f}')
+    rb = os.environ.get('RBEND', 'all')                                  # labels from one bend board only (episodes before 12-09 13:47 are joint)
+    if rb != 'all': eps = [e for e in eps if e.get('bend', 'joint') == rb]
     if RULER:
         for e in eps: e['F'] = with_ruler(e['F'])
     return eps
@@ -381,7 +481,13 @@ def school_cmd():
     if LONG:
         XL, GL, WGL, KKL, WKL, EPL = long_windows(eps, LONG); trl = np.where(~np.isin(EPL.numpy(), held))[0]
     tr = np.where(~te.numpy())[0]; print(f'gear school s{seed}: {len(eps)} episodes, {len(tr)} train labels ({(G[tr] < 0).float().mean():.2f} back), {int(te.sum())} held out, {steps} steps', flush=True)
-    net = SC.Part(seed); opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.01'))); hist = []; t0 = time.time(); MS = [float(x) for x in os.environ.get('MS', '0.5,0.75,1,2,3').split(',')]
+    CKPT = [int(x) for x in os.environ.get('CKPT', '').split(',') if x]; screens = {}; snaps = {}
+    net = SC.Part(seed); init = os.environ.get('INIT')
+    if init:                                                                 # fine-tune a shelf gear cell (owner 12-09: small step, saved as its own entry)
+        q = lib.load(init); lg = lambda v: torch.log(v / (1 - v))
+        with torch.no_grad():
+            net.r_raw.copy_(lg(q['r'])); net.th.copy_(q['th']); net.z_raw.copy_(lg(q['z'])); net.B.copy_(q['B']); net.G.copy_(q['G']); net.A.copy_(q['A']); net.base.copy_(q['base'])
+    opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.01'))); hist = []; t0 = time.time(); MS = [float(x) for x in os.environ.get('MS', '0.5,0.75,1,2,3').split(',')]
     for step in range(1, steps + 1):
         i = torch.tensor(rng.choice(trl if LONG else tr, 24 if LONG else 48)); m = 1.0 if step <= curr else float(rng.choice(MS))
         st = DN.DenseStrip([None if x == 'F' else net.part() for x in LAY], m, True, rng)
@@ -397,12 +503,21 @@ def school_cmd():
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if step % 100 == 0 or step == 1:
             hist.append(dict(step=step, loss=round(loss.item(), 4))); print(f'gear s{seed} step {step} m {m:g} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
-    p = net.part(True); sc = gear_test(p, X[te], G[te], WG[te], KK[te], WK[te]); name = f'gear_avg_s{seed}{tag}'
+        if step in CKPT:                                                     # the early latch screen on a snapshot, in the body
+            pc = net.part(True); snaps[step] = pc; screens[step] = screen(lambda: GearCell(pc)); print(f'gear s{seed} screen at {step}: {json.dumps(screens[step])}', flush=True)
+    p = net.part(True); picked = steps
+    if CKPT:                                                                 # keep the best snapshot by the body screen (training-side scenes), latched ones never
+        screens[steps] = screen(lambda: GearCell(p)); snaps[steps] = p; print(f'gear s{seed} screen at {steps}: {json.dumps(screens[steps])}', flush=True)
+        if os.environ.get('PICK', '1') == '1':
+            ok = [st for st in screens if not screens[st]['latch']]
+            if ok: picked = min(ok, key=lambda st: (screens[st]['cost'], -st)); p = snaps[picked]
+        print(f'gear s{seed} picked snapshot {picked}', flush=True)
+    sc = gear_test(p, X[te], G[te], WG[te], KK[te], WK[te]); name = f'gear_avg_s{seed}{tag}'
     meta = dict(kind='cell', job='gear', seed=seed, port=dict(slots=LAY, out_slices=OUTS, fields=['eyes (eL-eR, eL+eR)', 'steer want (s, ruler: mean arrow of the distance-clocked relay chain)' if RULER else 'steer want (s, 0)', 'feelers (fl-fr, max)', 'body (turn rate/2, forward speed/2 m/s smoothed 0.5 s)'],
                 outputs=['gear (sign: >= 0 forward, < 0 backward)', 'back-steer scale k = clip((x+1)/2, 0, 1)'], pair='mirror pair, even outputs: (g(f) + g(mirror f)) / 2'),
-                school=dict(script='library/reverse.py school', env=dict(SEED=seed, STEPS=steps, CURR=curr, RECS=rounds, WIN=W, LOSS=LOSS, SHARP=SHARP, LONG=LONG, RULER=RULER, LR=os.environ.get('LR', '0.01')), labels=len(tr), avg=True, ms=MS,
+                school=dict(script='library/reverse.py school', env=dict(SEED=seed, STEPS=steps, CURR=curr, RECS=rounds, WIN=W, LOSS=LOSS, SHARP=SHARP, LONG=LONG, RULER=RULER, LR=os.environ.get('LR', '0.01'), INIT=os.environ.get('INIT')), labels=len(tr), avg=True, ms=MS,
                             teacher='none: trial labels (copies of the bug try go-on vs back 2/4/6 s straight/steering; outcome = time to the target)'),
-                scores=sc, ready=sc['m1']['acc'] >= 0.8, bar='gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x', hist=hist)
+                scores=sc, ready=sc['m1']['acc'] >= 0.8, bar='gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x', hist=hist, screens=screens, picked=picked, bend=os.environ.get('RBEND', 'all'), board=BEND)
     lib.save(name, p, meta); print(name, json.dumps(sc), flush=True)
 
 
@@ -450,4 +565,4 @@ def ref_cmd():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'scenes'
-    dict(scenes=scenes_cmd, record=record_cmd, school=school_cmd, wood=wood_cmd, ref=ref_cmd, export=export_cmd)[cmd]()
+    dict(scenes=scenes_cmd, record=record_cmd, school=school_cmd, wood=wood_cmd, ref=ref_cmd, export=export_cmd, screen=screen_cmd)[cmd]()

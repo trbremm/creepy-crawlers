@@ -1,0 +1,66 @@
+{
+ "seed": 3,
+ "gains": {
+  "CS": 7.25723,
+  "CE": 0.11785,
+  "KE_P": 0.60148,
+  "KE_A": 0.41956,
+  "KE_PD": 0.65613,
+  "KE_AD": 0.14629,
+  "KE_V": 0.22009
+ },
+ "best_eval": 0.808,
+ "hist": [
+  {
+   "gen": 3,
+   "f_center": 0.779,
+   "f_eval": 0.7396
+  },
+  {
+   "gen": 7,
+   "f_center": 0.7863,
+   "f_eval": 0.7633
+  },
+  {
+   "gen": 11,
+   "f_center": 0.7622,
+   "f_eval": 0.7929
+  },
+  {
+   "gen": 15,
+   "f_center": 0.83,
+   "f_eval": 0.7067
+  },
+  {
+   "gen": 19,
+   "f_center": 0.7165,
+   "f_eval": 0.7129
+  },
+  {
+   "gen": 23,
+   "f_center": 0.7837,
+   "f_eval": 0.7573
+  },
+  {
+   "gen": 27,
+   "f_center": 0.759,
+   "f_eval": 0.7382
+  },
+  {
+   "gen": 29,
+   "f_center": 0.7412,
+   "f_eval": 0.808
+  }
+ ],
+ "school": {
+  "adder": "noisy",
+  "gens": 30,
+  "pairs": 12,
+  "sig": 0.15,
+  "lr": 0.06,
+  "worlds": 6,
+  "secs": 12.0,
+  "walk_gains": "gains_walk_s3_r2.json"
+ },
+ "minutes": 8.8
+}

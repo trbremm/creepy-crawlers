@@ -278,6 +278,30 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   works for a part trained for both directions; check the drive against the truth before judging it on the board (the board did not feel
   a halving of the drive error).
 
+### 21. Plastic links: school the rule, not the weights (habituation, log 2026-12-09 15:39 and after)
+- **Owner:** "We are still missing unifying the reading and writing like real neurons do." Every link only read; memory lived in separate pieces.
+- **Shape first:** a link = frozen schooled weight x (1 + tanh s), with s written by the link's own traffic and fading back. The rule is five
+  numbers shared by every link of a class (Hebbian, use, listener, write speed, forget speed). Put it where the memory belongs: for
+  habituation, on the input links (one trace per sensor kind per point), so a tired link says *which* input tired it.
+- **Two stacked schools:** startle (report any touch, no plasticity; 1,500 steps) -> frozen; then only the 5 rule numbers (600 steps).
+  Joint training of part + rule gives the same (3/3), so stacking is free.
+- **Control that taught:** adapting points (tired neurons) were schooled to nearly off (0/5); hand-set, they tire every kind and place at
+  once, because points that rest above silence tire too. Memory in the neuron cannot be specific; memory in the link can.
+- **Lessons:** when a skill is "remember something about this input", put the trace on that input's links and school the rule's constants;
+  six runs found the same rule (depression + anti-Hebbian, recovery 52-62 ticks), a sign the rule is the task's, not the seed's.
+
+### 22. The choice dial: a head on a ring instead of a gate school (decision volume, log 2026-12-09 15:36)
+- **Owner:** "Could the head ribbon idea of the Turing machine help us with the decision making ... just be inspired by it" and
+  "overlapping heads like clockwork and different waves controlling them".
+- **Operation, no school:** the two-way relay (item 20) closed into a ring is a dial; its head (a half-ring domain) is turned one slice per
+  tick either way and holds between ticks. Options are places on the dial, urges are arrows pulling the hand, the gates are where it points.
+- **Failed first:** thin heads (1-3 slices) die on the ring within a few ticks: the TM's phantom/lost-head problem again. A half-ring head
+  (two fronts, what the counter was schooled on) lives 1,000 random moves at 1x-3x.
+- **Result:** 94% of the hand rule untuned, 97% with 6 urge strengths tuned by careful ES (ES gain within noise), above the trained gate
+  cells; ½x worse (heads die). Two hands (a slow act hand following a fast want hand): worse in this meadow.
+- **Lessons:** before schooling a selector, try a place: commitment can be a position that only moves when pushed; give a head the shape
+  its part was schooled on (a domain, not a bump); a slow second hand only helps where the world pays for patience.
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -302,6 +326,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Gating chain of shelf parts at 1 tick per join | caught 0.8/day | 0.4 s lag in a fast steering loop; run the chain 8 sub-ticks per tick (item 16) |
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
+| Thin heads (1-3 slices) on a closed two-way ring | die in 0-7 ticks (1 slice) | the part was schooled on runs (fronts), not bumps; a half-ring domain lives (item 22) |
+| Two-hand dial (slow act hand follows fast want hand) | 4.9-6.3 vs 6.8 | lag costs against a fast spider; nothing in the meadow pays for patience (item 22) |
 | Shelf relay run backwards (its G-flipped mirror) as an up/down counter | level off 13-17% | the relay's points sit upstream in each slice, so its mirror is another part; school one part both ways (item 20) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 | Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |
@@ -319,6 +345,23 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
+
+### 21. Effort: find the knob with an oracle, then school only the memory (biped on slopes, log 2026-12-09 effort)
+- **Owner:** "walking and other movements should have an effort training, for slopes and etc".
+- **World first:** a slope is gravity turned by the slope (a planar walker can't tell the difference), a load is mass on the torso: no new
+  terrain code. The baseline stalls at the foot of 3-6° ramps and runs away down 8°.
+- **Find the knob before any school:** an oracle (constant offsets switched on only on the ramp) showed effort = *lean in and step shorter*;
+  more asked speed and the ankle set point do nothing. Uphill and downhill need different strengths (two wirings, one level).
+- **Failed:** effort from the speed shortfall alone (an integral): it builds up only once the walker has stalled, and a stalled gait is a
+  second attractor that more lean does not leave; its gain school found no useful law. A gain school (ES) on the working law also did
+  not beat the hand-picked start on selection worlds (6 worlds per generation is too noisy for 7 numbers): the start was kept.
+- **What worked:** feed the felt slope forward (vestibular cue) plus the shortfall into one slow level E. The only *trained* thing is the
+  memory: a unit-gain low-pass cell (field part, ½x-3x), schooled alone on levels with a gait ripple and random starts (2 min a seed).
+  Its top came out compressed (.4 of .5): a one-number calibration probe restored the climb without retraining.
+- **Control:** a shelf adder fed back into itself is a low-pass too (no training), and climbs as well on average, but its seeds disagree
+  (one stalls at 6°): the trained cell is the steadier memory.
+- **Lessons:** find which knob the body needs with an oracle before schooling anything; anticipation (a cue) beats correction (an error)
+  when a failure has its own attractor; keep the trained part to the small thing that must be remembered.
 
 ### 17. Sleep probe and normalizer: recalibrate first, then make the fix a part (log 2026-12-09 07:59-10:10)
 
@@ -371,3 +414,6 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   crevice 21/24, wedge 18/24, tight turns unslowed. Rate: 2 of 8 seeds beat the hand rule, 6 of 8 beat forward only, 2 of 8 still latch.
 - **Lessons:** when no rule should teach, let the body try both ways from copies of itself; judge the cell in the body, not by label accuracy
   (.72 beat .85); a decision that must end needs a measure of how long it has lasted, and a travelling front on a relay chain is one.
+- **Screen in the body, early and often (12-09 PM):** 12 short runs on training-side scenes rank seeds as the 192-run fresh test does and flag
+  latching by step 1,000; a seed's snapshots swing in and out of latching, so screen every snapshot and keep the best clean one. Retraining
+  on the toy's newer bend board did not beat the old cell there (best tie): scenes that all start cold teach a start-up program, not a reading.

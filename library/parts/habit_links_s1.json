@@ -1,0 +1,131 @@
+{
+ "name": "habit_links_s1",
+ "kind": "ring + link rule",
+ "job": "habituation",
+ "seed": 1,
+ "ready": true,
+ "base": "habit_startle_s1",
+ "rule": {
+  "eta": 0.0783,
+  "lam": 0.0178,
+  "a": -1.6415,
+  "b": -0.802,
+  "c": -0.0709,
+  "recovery_ticks": 56.2
+ },
+ "rule_form": "w_eff = w (1 + tanh s); s <- (1 - lam) s + eta (a pre post + b pre + c post); on the input links",
+ "port": {
+  "reads": "2 sensor channels per column",
+  "writes": "startle bump, falling with repeats of the same (kind, place), recovering in ~55 ticks"
+ },
+ "runtime": "neurons/plastic.PlasticRing(rule=Rule) ; habit_school.load_mods",
+ "bar": "probe: 10th <= .35, other kind >= .7, other place >= .7, after rest >= .6",
+ "school": {
+  "script": "neurons/habit_school.py",
+  "env": {
+   "SEED": 1,
+   "STAGE": "rule",
+   "ARM": "links",
+   "BASE": "startle_s1",
+   "STEPS": 600,
+   "CURR": 300,
+   "LR": 0.03,
+   "HAB": 1,
+   "TAUH": 2.0,
+   "TAUR": 50.0,
+   "NS": [
+    12,
+    16
+   ],
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  }
+ },
+ "probe": {
+  "N12_m0.5": {
+   "tenth": 0.159,
+   "kind": 0.912,
+   "place": 0.937,
+   "again": 0.368,
+   "rested": 0.708,
+   "r1": 0.779,
+   "rmse_vs_teacher": 0.151,
+   "pass": true
+  },
+  "N12_m1": {
+   "tenth": 0.162,
+   "kind": 0.917,
+   "place": 0.91,
+   "again": 0.378,
+   "rested": 0.719,
+   "r1": 0.868,
+   "rmse_vs_teacher": 0.106,
+   "pass": true
+  },
+  "N16_m0.5": {
+   "tenth": 0.157,
+   "kind": 0.915,
+   "place": 0.894,
+   "again": 0.365,
+   "rested": 0.707,
+   "r1": 0.826,
+   "rmse_vs_teacher": 0.139,
+   "pass": true
+  },
+  "N16_m1": {
+   "tenth": 0.161,
+   "kind": 0.916,
+   "place": 0.911,
+   "again": 0.375,
+   "rested": 0.718,
+   "r1": 0.862,
+   "rmse_vs_teacher": 0.106,
+   "pass": true
+  },
+  "N16_m2": {
+   "tenth": 0.159,
+   "kind": 0.916,
+   "place": 0.908,
+   "again": 0.374,
+   "rested": 0.717,
+   "r1": 0.853,
+   "rmse_vs_teacher": 0.11,
+   "pass": true
+  },
+  "N16_m3": {
+   "tenth": 0.159,
+   "kind": 0.916,
+   "place": 0.911,
+   "again": 0.375,
+   "rested": 0.719,
+   "r1": 0.862,
+   "rmse_vs_teacher": 0.106,
+   "pass": true
+  },
+  "N24_m0.5": {
+   "tenth": 0.166,
+   "kind": 0.92,
+   "place": 0.923,
+   "again": 0.384,
+   "rested": 0.719,
+   "r1": 0.805,
+   "rmse_vs_teacher": 0.142,
+   "pass": true
+  },
+  "N24_m1": {
+   "tenth": 0.164,
+   "kind": 0.917,
+   "place": 0.909,
+   "again": 0.382,
+   "rested": 0.719,
+   "r1": 0.876,
+   "rmse_vs_teacher": 0.105,
+   "pass": true
+  }
+ }
+}

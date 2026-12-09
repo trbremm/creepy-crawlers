@@ -80,15 +80,30 @@ li{margin:.3em 0}
 <tr><td><b>gear cell + ruler, seed 1</b> (on the shelf)</td><td class="n"><b>21/24</b></td><td class="n"><b>18/24</b></td><td class="n">24/24, 10.4 s</td><td class="n">24/24, 3.5 s</td><td class="n">5.4, 13%</td></tr>
 <tr><td>gear cell + ruler, seed 7</td><td class="n">16/24</td><td class="n">14/24</td><td class="n">24/24, 8.7 s</td><td class="n">24/24, 10.2 s</td><td class="n">5.3, 27%</td></tr>
 <tr><td>seed 1 on the newer FOLLOW bend board (the critters toy's; forward only there: 1/24, 0/24)</td><td class="n">15/24</td><td class="n">15/24</td><td class="n">23/24, 9.9 s</td><td class="n">24/24, 1.9 s</td><td class="n">not run</td></tr>
+<tr><td>seed 1 fine-tuned on FOLLOW-board labels (held; best of 12 new cells there)</td><td class="n">15/24</td><td class="n">16/24</td><td class="n">24/24, 10.5 s</td><td class="n">24/24, 2.0 s</td><td class="n">5.1, 33% (FOLLOW board; seed 1: 4.9, 26%; forward only 5.0, 48%)</td></tr>
 <tr><td>seed 1 at 2× / 3× point density</td><td class="n">15 / 15</td><td class="n">12 / 14</td><td class="n">24 / 23</td><td class="n">24 / 13</td><td class="n">not run</td></tr>
 </table></div>
 <p><b>Rate over seeds (ruler cells, 8 seeds):</b> 2 of 8 beat the hand rule in both the crevice and the wedge (seeds 1 and 7). 6 of 8 beat forward only there. 2 of 8 still latch into reverse (seeds 2 and 4: 0/24). Held-out label accuracy is 66–79%; a small plain neural net reaches 79–82% on the same labels, so the labels themselves are noisy.</p>
+<h2>Tired of doing the same thing (habituation)</h2>
+<p>The owner asked how real animals decide this: they get tired of doing the same thing and try something else. So each action (go on, back up) gets a <b>tiredness</b> that rises while it doesn't pay off and recovers while the bug does the other one; the bug switches when the current action is clearly more tired. Nothing about crevices anywhere. Fresh starts on the FOLLOW board (the toy's), 24 per scene, wood arena 36 days:</p>
+<div class="scroll"><table>
+<tr><th>bug</th><th class="n">crevice</th><th class="n">wedge</th><th class="n">log wall</th><th class="n">wood: food / min, stuck</th></tr>
+<tr><td>forward only</td><td class="n">1</td><td class="n">0</td><td class="n">3.7 s</td><td class="n">6.5, 39%</td></tr>
+<tr><td>hand rule, 5 s straight back-up (yardstick)</td><td class="n"><b>16</b></td><td class="n">15</td><td class="n">7.3 s</td><td class="n"><b>8.3</b>, 9%</td></tr>
+<tr><td>trained gear cell (in the toy)</td><td class="n">15</td><td class="n">15</td><td class="n">9.9 s</td><td class="n">6.1, 24%</td></tr>
+<tr><td>tired of not seeing the food brighter than lately</td><td class="n">4</td><td class="n">17</td><td class="n">6.6 s</td><td class="n">4.9, 8% (18 days)</td></tr>
+<tr><td>the same, tiredness held in shelf up/down counters</td><td class="n">3</td><td class="n"><b>21</b></td><td class="n">6.2 s</td><td class="n">6.3, 23% (18 days)</td></tr>
+<tr><td>tired of pushing without moving (backing costs a little)</td><td class="n">2</td><td class="n">16</td><td class="n"><b>4.0 s</b></td><td class="n">7.6, 10%</td></tr>
+</table></div>
+<p><b>Reading:</b> tiredness makes the bug alternate short bouts (2&ndash;3 s) of going on and backing up. That is enough at walls, in wedges and in the wood piles' jams, but a deep crevice needs one long, committed back-up: backing out first makes the food look <i>worse</i>, so the bug tires of backing and walks back in. Two things were needed even to get this far: the pay-off itself must habituate (seeing the same view again doesn't count), and frustration must stretch the next round. The 5 s hand rule wins because it commits. Next: a back-up as one committed unit, lengthened by failing again at the same place, or a hold part (the memory bit) set by the switch and released by the counter.</p>
 <h2>What failed, and what's open</h2>
 <ul>
 <li>Squared-error school: 47–73% label accuracy; one seed always said "back". A loss on the sign only (logistic) plus a density-1 start fixed the learning (79–85%), but 3 of 4 seeds latched in the body.</li>
 <li>Longer training windows (6 s, every label in them) did not stop the latching (2 of 4 seeds still latched).</li>
 <li>The first cells read "standing still" as "stuck" and backed up for 5 s from every start. The DAgger rounds fixed that.</li>
-<li>Open: on the log wall it backs up more than it needs to (10.4 s vs 6.9 s forward only). In the wood arena the hand rule still eats a little more (5.7 vs 5.4). The gear was schooled on the relay bend board; on the newer FOLLOW board (the toy's) it still gets 15/24 in both, but it is worth retraining there. Next: screen seeds for latching early, and a version for the eye-ring bug.</li>
+<li>Retraining on the FOLLOW board (the toy's) did not beat seed 1 there. New labels: on that board backing up never wins in the open and only in 3% of log-wall moments (38% on the old board), so it turns well enough by itself. 8 new seeds and 4 fine-tunes of seed 1: the best ties it (crevice 15, wedge 16 vs 15, 15); one almost never gets stuck in the wood arena (5% vs 26%) but loses half the wedges. A look inside shows why: every scene starts cold, nose to the wall, and the cells learn "touching at a standstill: back up about 6 s", a start-up program rather than a reading of the situation.</li>
+<li>Learned how to screen: 12 short runs (20 s of computing) rank the seeds as the 192-run fresh test does and catch latching by step 1,000 of 4,000. Snapshots of one seed swing in and out of latching, so the school now keeps the best screened snapshot.</li>
+<li>Open: in the wood arena on the FOLLOW board the gear is stuck 26% of the time instead of 48%, but eats no more than forward only. Next: label moments from walking starts and more wood days; try the two-way counter chain as the ruler; a version for the eye-ring bug.</li>
 </ul>
 <p class="note">Code: <code>library/reverse.py</code> (scenes, trial school, cell, ruler, tests). Log 2026-12-09 08:44 (design) and the results entry. In the <a href="../critters/">critters toy</a>, choose the library bug and set Walk to <b>auto</b>.</p>
 </div>

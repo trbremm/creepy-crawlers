@@ -140,6 +140,7 @@ class Walk:
     def __init__(self, adders, g=None):
         self.A = adders; self.g = {**WALK, **GOTO, **(g or {})}; self.o = np.zeros((5, 2)); self.st = 0; self.ts = 0.0; self.steps = []; self.trace = {}
         self.speed = 0.0                                      # speed command (school 2): the placement law brakes toward it
+        self.effort = None                                    # effort layer (biped/effort.py): a slow body-layer level E from the speed shortfall
         self.target = None                                    # a mark to walk to (school 3): replaces the speed command
         self.legs = LEGS.get(os.environ.get('SWITCH', 'hand'), lambda g: None)(self.g)   # leg layer (log 2026-12-09 leg layer)
         # input scale per adder component (arrow per unit). PIN: the placement sum gets its own, larger scale, and the constant A0 is added
@@ -160,19 +161,22 @@ class Walk:
         d = s['comx'] - s['ank'][k]
         a = np.zeros((5, 2)); b = np.zeros((5, 2))
         cmd = self.speed if self.target is None else float(self.o[4, 0]) / 0.4      # the mark adder's arrow (scale 0.4)
-        a[0] = (A0in + g['CD'] * d, g['KT'] * (g['P0'] - s['pitch'])); b[0] = (g['CV'] * (s['comv'] - cmd), -g['KTD'] * s['pitchd'])
+        E = self.effort(s, cmd) if self.effort is not None else 0.0          # effort: asks for more speed (KE_V), leans into it (KE_P), steps shorter (KE_A)
+        up = E >= 0; kp = g.get('KE_P', 0.0) if up else g.get('KE_PD', g.get('KE_P', 0.0)); ka = g.get('KE_A', 0.0) if up else g.get('KE_AD', g.get('KE_A', 0.0))
+        cv = cmd + g.get('KE_V', 0.0) * E; p0 = g['P0'] + kp * E
+        a[0] = (A0in - ka * E + g['CD'] * d, g['KT'] * (p0 - s['pitch'])); b[0] = (g['CV'] * (s['comv'] - cv), -g['KTD'] * s['pitchd'])
         if self.legs is None: lift = self.ts < g['LIFT'] * g['TMIN'] * 2
         else: lift = self.lift[j] if hasattr(self, 'lift') else True          # leg layer: the swing leg's own unit says when the knee folds
         qsw = g['Q_LIFT'] if lift else g['Q_STAND']
         a[1] = (g['KH'] * (target - s['alpha'][j]), g['KK'] * (qsw - s['knee'][j])); b[1] = (-g['KHD'] * s['alphad'][j], -g['KKD'] * s['kneed'][j])
         flat = s['pitch'] - s['hip'][j] - s['knee'][j]
         a[2] = (g['KK'] * (g['Q_STAND'] - s['knee'][k]), g['KF'] * (flat - s['ankle'][j])); b[2] = (-g['KKD'] * s['kneed'][k], -g['KFD'] * s['ankled'][j])
-        a[3] = (g['KF'] * (0 - s['ankle'][k]), o[0, 1]); b[3] = (-g['KFD'] * s['ankled'][k], -o[1, 0])
+        a[3] = (g['KF'] * (g.get('KE_F', 0.0) * E - s['ankle'][k]), o[0, 1]); b[3] = (-g['KFD'] * s['ankled'][k], -o[1, 0])
         a, b = np.clip(self.S * a, -.5, .5), np.clip(self.S * b, -.5, .5)
         if self.target is not None: a[4, 0] = 0.4 * np.clip(g['GT'] * (self.target - s['comx']), -g['VMAX'], g['VMAX'])   # the mark's pull, capped at VMAX
         self.o = self.A.step(a, b); o = self.o / self.S
         u = np.zeros(6)
         u[3 * j + 0], u[3 * j + 1], u[3 * j + 2] = o[1, 0], o[1, 1], o[2, 1]
         u[3 * k + 0], u[3 * k + 1], u[3 * k + 2] = o[3, 1], o[2, 0], o[3, 0]
-        self.trace = dict(st=k, d=d, place=float((g['A0'] if self.pin else 0.0) + o[0, 0]), cmd=cmd)
+        self.trace = dict(st=k, d=d, place=float((g['A0'] if self.pin else 0.0) + o[0, 0]), cmd=cmd, E=E)
         return u

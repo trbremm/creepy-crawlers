@@ -1,0 +1,51 @@
+gear school s2: 64 episodes, 731 train labels (0.37 back), 114 held out, 4000 steps
+gear s2 step 1 m 1 loss 1.0446 0s
+gear s2 step 100 m 1 loss 0.8581 13s
+gear s2 step 200 m 1 loss 0.9563 25s
+gear s2 step 300 m 1 loss 0.9538 39s
+gear s2 step 400 m 1 loss 1.0326 52s
+gear s2 step 500 m 1 loss 0.8428 65s
+gear s2 step 600 m 1 loss 0.9112 78s
+gear s2 step 700 m 1 loss 0.8858 92s
+gear s2 step 800 m 1 loss 1.1095 104s
+gear s2 step 900 m 1 loss 0.9072 116s
+gear s2 step 1000 m 1 loss 0.9769 128s
+gear s2 screen at 1000: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 3, "rev": 0.304, "time": 3.27}, "pocket": {"eaten": 0, "rev": 0.488, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.484, "time": 30.0}, "rev_max": 0.488, "latch": false, "score": 3.0, "cost": 16.32}
+gear s2 step 1100 m 1 loss 0.9117 195s
+gear s2 step 1200 m 1 loss 0.8568 207s
+gear s2 step 1300 m 1 loss 0.8998 221s
+gear s2 step 1400 m 1 loss 0.9018 234s
+gear s2 step 1500 m 1 loss 0.8795 248s
+gear s2 screen at 1500: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 0, "rev": 0.993, "time": 30.0}, "pocket": {"eaten": 0, "rev": 0.971, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.995, "time": 30.0}, "rev_max": 0.995, "latch": true, "score": 1.5, "cost": 23.01}
+gear s2 step 1600 m 2 loss 0.9397 338s
+gear s2 step 1700 m 2 loss 0.9607 363s
+gear s2 step 1800 m 3 loss 1.0048 386s
+gear s2 step 1900 m 2 loss 0.9506 409s
+gear s2 step 2000 m 3 loss 0.9518 433s
+gear s2 screen at 2000: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 3, "rev": 0.388, "time": 4.39}, "pocket": {"eaten": 0, "rev": 0.511, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.49, "time": 30.0}, "rev_max": 0.511, "latch": false, "score": 3.0, "cost": 16.6}
+gear s2 step 2100 m 3 loss 0.9099 502s
+gear s2 step 2200 m 1.5 loss 0.9052 524s
+gear s2 step 2300 m 1 loss 0.8597 547s
+gear s2 step 2400 m 3 loss 0.9596 571s
+gear s2 step 2500 m 3 loss 0.9616 599s
+gear s2 screen at 2500: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 3, "rev": 0.218, "time": 3.18}, "pocket": {"eaten": 0, "rev": 0.481, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.489, "time": 30.0}, "rev_max": 0.489, "latch": false, "score": 3.0, "cost": 16.3}
+gear s2 step 2600 m 1 loss 0.8316 677s
+gear s2 step 2700 m 1.5 loss 0.8959 702s
+gear s2 step 2800 m 3 loss 1.0797 725s
+gear s2 step 2900 m 1 loss 0.8749 746s
+gear s2 step 3000 m 1 loss 0.9217 769s
+gear s2 screen at 3000: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 0, "rev": 0.994, "time": 30.0}, "pocket": {"eaten": 0, "rev": 0.991, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.997, "time": 30.0}, "rev_max": 0.997, "latch": true, "score": 1.5, "cost": 23.01}
+gear s2 step 3100 m 2 loss 0.9121 861s
+gear s2 step 3200 m 2 loss 0.8418 886s
+gear s2 step 3300 m 3 loss 0.9949 910s
+gear s2 step 3400 m 1 loss 0.9458 938s
+gear s2 step 3500 m 3 loss 0.8678 964s
+gear s2 screen at 3500: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 0, "rev": 0.987, "time": 30.0}, "pocket": {"eaten": 0, "rev": 0.993, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.997, "time": 30.0}, "rev_max": 0.997, "latch": true, "score": 1.5, "cost": 23.01}
+gear s2 step 3600 m 2 loss 0.9422 1053s
+gear s2 step 3700 m 3 loss 0.8184 1074s
+gear s2 step 3800 m 2 loss 0.8877 1097s
+gear s2 step 3900 m 1 loss 0.9063 1115s
+gear s2 step 4000 m 1 loss 0.9397 1133s
+gear s2 screen at 4000: {"tight": {"eaten": 3, "rev": 0.0, "time": 2.02}, "wall": {"eaten": 1, "rev": 0.665, "time": 20.99}, "pocket": {"eaten": 0, "rev": 0.991, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.995, "time": 30.0}, "rev_max": 0.995, "latch": true, "score": 2.0, "cost": 20.75}
+gear s2 picked snapshot 2500
+gear_avg_s2_f {"m0.5": {"acc": 0.559, "back_recall": 0.0, "k_acc": 0.731}, "m1": {"acc": 0.763, "back_recall": 0.5, "k_acc": 0.731}, "m2": {"acc": 0.729, "back_recall": 0.385, "k_acc": 0.577}, "m3": {"acc": 0.729, "back_recall": 0.385, "k_acc": 0.731}}

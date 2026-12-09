@@ -1,0 +1,80 @@
+{
+ "name": "effort_lp94_s1",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "effort low-pass",
+ "seed": 1,
+ "field": true,
+ "sheets": 1,
+ "H": 3,
+ "ready": true,
+ "lam": 0.94,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "arrow x = y, the low-pass of field arrow x"
+ },
+ "school": {
+  "script": "biped/effort_cell.py",
+  "env": {
+   "SEED": 1,
+   "LAM": 0.94,
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "steps": 3000,
+  "teacher": "y <- clip(LAM y + (1-LAM) u, +-.5), one tick late; u piecewise levels + gait ripple + noise; 30% random starts"
+ },
+ "scores": {
+  "m0.25": {
+   "rmse": 0.1774,
+   "rmse_worst_start": 0.1122,
+   "tau": 669.3333,
+   "final": 0.1984
+  },
+  "m0.5": {
+   "rmse": 0.0459,
+   "rmse_worst_start": 0.0341,
+   "tau": 15.3333,
+   "final": 0.3416
+  },
+  "m0.75": {
+   "rmse": 0.0303,
+   "rmse_worst_start": 0.0299,
+   "tau": 15.0,
+   "final": 0.35
+  },
+  "m1": {
+   "rmse": 0.0267,
+   "rmse_worst_start": 0.0302,
+   "tau": 12.6667,
+   "final": 0.3687
+  },
+  "m2": {
+   "rmse": 0.0266,
+   "rmse_worst_start": 0.028,
+   "tau": 13.3333,
+   "final": 0.3571
+  },
+  "m3": {
+   "rmse": 0.0255,
+   "rmse_worst_start": 0.0262,
+   "tau": 14.3333,
+   "final": 0.3462
+  }
+ },
+ "bar": "rmse < .05 at 1/2x-3x",
+ "minutes": 2.1,
+ "log": "log/2026-12-09 effort"
+}
