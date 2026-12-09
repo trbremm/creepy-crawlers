@@ -52,7 +52,10 @@ def main():
     add('legs', 'legs own clocks', 'Leg layer: no body-wide timer. Each leg times its own swing with a shelf relay chain (a travelling front, read like a ruler) and lands on touch; walking to the 4 m mark.', kind='walk', gains=gw, secs=12, target=4.0)
     os.environ['SWITCH'] = 'hand'
     add('dens3', 'density 3x', 'Every adder at 3x point density, nothing retrained: it walks as at 1x.', kind='walk', gains=gw, secs=10, speed=0.8, m=3.0)
-    add('dens05', 'density ½x', 'Every adder at half density: it falls within a second. Half density is the weak case of every shelf part.', kind='walk', gains=gw, secs=10, speed=0.8, m=0.5)
+    add('dens05', 'density ½x', 'Every adder at half density. Half density is the weak case of every 16-point shelf part (19-71% of fresh worlds still up).', kind='walk', gains=gw, secs=10, speed=0.8, m=0.5)
+    os.environ['SUMPART'] = 'fsum_L1H3_s{seed}'                                                           # field adders (log 2026-12-09 integration)
+    add('field05', 'field adders ½x', 'The same board at half density with field adders (each adder a field, resampled at any density): it walks (95-100% of fresh worlds up). At 1x these fall a little more than the old adders, so they are not the default yet.', kind='walk', gains=gw, secs=10, speed=0.8, m=0.5)
+    del os.environ['SUMPART']
     out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js')
     open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 
