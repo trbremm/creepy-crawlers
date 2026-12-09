@@ -6,7 +6,8 @@ Ports: eye ring read-outs -> arrow (geometric, eye.arrow) -> steer part's two in
 (the cord takes it on the next tick, as before). Nothing is trained here.
   python seebug.py arena           -> results/seebug_arena<OUT>.json   (env: NSS=4,8 WORLDS=30 SECS=60 N=12 BUGS=2222,3333,3111)
 Conditions: old (the bug with its own seek part, seeds as BUGS), see<b> (same wave/cord/leg seeds; bearing seed b, steer seed b),
-see<b>_N<n> (the same bearing part on an eye of n ommatidia), teacher (all hand rules, as bug.py)."""
+see<b>_N<n> (the same bearing part on an eye of n ommatidia),
+seeA<b>[_N<n>][_m<d>] (the bearing eye trained under the averaging rule, chiasm.py mirpair, at point density d), teacher (all hand rules, as bug.py)."""
 import os, sys, json, time, math
 import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'bug'))
@@ -33,6 +34,23 @@ class Seer:
         x = torch.tensor(b, dtype=torch.float32)[None, :, None]
         o = 0.5 * (self.eye.step(x)[..., 0] + self.eyem.step(x[:, self.mi])[..., 0][:, self.mi])     # mirror-paired eye (bearing v3)
         self.s = float(self.st.step(self.m[:, None].expand(1, ST.NSLICE, 2))[0, -1, 0]); self.m = E.arrow(o)   # steer hears last tick's arrow
+        return self.s
+
+
+class SeerA:
+    """the bearing eye trained under the averaging rule (chiasm.py ARM=mirpair, weights chi_mirpair_s<b>): one density-averaged ring run
+    mirror-paired (stack.Stack at density M, jittered when M != 1), arrow -> the same steer part as Seer"""
+    def __init__(self, bseed, sseed, N=12, m=1.0):
+        import stack as SK
+        p = E.load(f'chi_mirpair_s{bseed}', bseed); self.N = N; self.mi = E.mirror_idx(N)
+        self.eye = SK.Stack([p], N, m, np.random.default_rng(bseed)); self.state = self.eye.init(2)
+        self.st = V.Ribbon([ST.load(sseed)], [0] * ST.NSLICE); self.m = torch.zeros(1, 2); self.s = 0.0
+
+    @torch.no_grad()
+    def step(self, b):
+        x = torch.tensor(b, dtype=torch.float32)[None, :, None]; x = torch.cat([x, x[:, self.mi]], 0)   # the scene and its reflection
+        o, self.state = self.eye.step(x, self.state); o = o[:, 0]; o = 0.5 * (o[0:1] + o[1:2][:, self.mi])
+        self.s = float(self.st.step(self.m[:, None].expand(1, ST.NSLICE, 2))[0, -1, 0]); self.m = E.arrow(o)
         return self.s
 
 
@@ -64,7 +82,10 @@ def arena():
                     if cond == 'teacher': b, seer = BG.make(1, ns, hand=('seek', 'cord', 'clock', 'wave', 'leg')), None
                     else:
                         b = BG.make(None, ns, mix=dict(zip(('wave', 'cord', 'leg', 'seek'), map(int, bug)))); seer = None
-                        if cond.startswith('see'):
+                        if cond.startswith('seeA'):     # seeA<b>[_N<n>][_m<density>]: the averaged eye
+                            sd = int(cond[4]); N = int(cond.split('_N')[1].split('_')[0]) if '_N' in cond else 12
+                            mm = float(cond.split('_m')[1]) if '_m' in cond else 1.0; seer = SeerA(sd, sd, N, mm)
+                        elif cond.startswith('see'):
                             sd = int(cond[3]); N = int(cond.split('_N')[1]) if '_N' in cond else 12; seer = Seer(sd, sd, N)
                     r = day(b, seer, ns, 100000 + w); res.append(dict(ns=ns, cond=cond, bug=bug, world=w, **r))
                 e = [r['eaten'] for r in res if r['ns'] == ns and r['cond'] == cond and r['bug'] == bug]

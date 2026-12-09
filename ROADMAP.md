@@ -90,6 +90,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Plan revision 2 (12-08 14:30):** the eye as a stack of column layers like the insect optic lobe, a relay ribbon that keeps the map, a chiasm crossing as an operation. Next: lamina school, then medulla on the frozen lamina.
 - **Stack under the averaging rule (12-08 17:27):** lamina 3/3, medulla with relay 4/4, trained at 1x-3x density. Motion 0.89-0.95 at 2x (hand-input ring 0.93-0.97), 0.75-0.88 at 1x (ring 0.88-0.93); chance at ½x for both (known limit). Next: chiasm (step 3) or the relay ribbon.
 - **Chiasm test (12-08 18:56):** a mirror crossing between two layers does not remove the bearing eye's handedness (fails off N = 12 like one ring, 3/3; one shared part helps in 1-2/3). The mirror pair under the averaging rule is right at N = 8-32 in 3/3 (2-6 deg). Next: relay ribbon (step 4) or parallel maps (step 5).
+- **Seeing bug with the averaged eye (12-09):** drops in, about as much food at 12 units (-0.6 to +0.6), less at 8 and 24 units because its arrow is shorter. Open: a standard arrow length across eye sizes. Vision otherwise on hold (owner, 12-08).
 
 ### 3. Super bug and navigation (`walk/`): **paused since 12-06**
 - Done:
