@@ -54,7 +54,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="stage">
     <div class="fig"><canvas id="cv" aria-label="Isometric room with the flying fly, its path, its shadow and the fruit. Click the floor to drop a fruit."></canvas></div>
     <div class="side">
-      <div class="row"><span>Adders</span><button data-a="part" class="on">trained</button><button data-a="exact">exact (a + b)</button></div>
+      <div class="row"><span>Adders</span><button data-a="field" class="on">trained, field part</button><button data-a="part">trained, 16 points</button><button data-a="exact">exact (a + b)</button></div>
       <div class="row"><span>Landing brake</span><button data-b="on" class="on">on</button><button data-b="off">off</button></div>
       <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
       <div class="row"><span>Eye arrow</span><button data-c="norm" class="on">normalizer cell</button><button data-c="on">sleep probe</button><button data-c="off">as shelved</button></div>
@@ -113,6 +113,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <p><b>Gusts</b> of 0.3 × body weight, a new one every 0.3 s on average, are hard for every brain: the hand controller eats 5.4 and crashes 8 times in 5 worlds; the trained fly eats 6.4 / 12.0 / 10.2 with 11 / 1 / 6 crashes. Use the Knock button to spin the fly and watch the halteres catch it.</p>
   <p id="gusts"><b>School 3, wiring for gusts: nothing to find.</b> Every part stays frozen; only the gains on the joins move. A first try by evolution strategy did worse on new worlds (fewer fruit in 3 of 3 seeds, and half the fruit in calm air): the scores were so noisy that the steps were noise. A grid over the two gains that matter (halteres and optic flow, each ½× to 2×, 25 cells on the same 16 gusty worlds) found the hand-set gains already best. The limit in gusts is the body, not the wiring.</p>
   <p id="calib"><b>The sleep probe: the same parts, recalibrated, no retraining</b> (<a href="../calib/">The sleep probe</a>). The trained eye points the right way but its arrow is only 0.66&ndash;0.85 long, while the wiring expects a unit arrow. Showing the eye 72 still scenes offline and keeping one gain (1.17&ndash;1.52 at 1&times;&ndash;3&times;), and probing each adder copy against its own 1&times; answers, lifts the fly from 17.3&ndash;21.2 to <b>23.0&ndash;25.7 fruit per 20 s at 1&times;&ndash;3&times;</b>, in 9 of 9 seed &times; density cells (3 seeds &times; 10 worlds each), with no crashes: level with exact adders and a perfect eye (25.1), above the hand controller (23.7). The eye gain does almost all of it; the adder probe adds 0.1&ndash;0.7 at 2&times;&ndash;3&times;. At &frac12;&times; it does not help (seed 3 crashes more). With the landing brake, seeds 1 and 3 eat more and land softly more often, but seed 2 loses its soft landings (9.8 &rarr; 0 per 20 s): the brake was tuned around the short arrow. The switch "Eye arrow" above runs the probed parts (eye and adders; the loom and number-to-angle cells as shelved).</p>
+  <p id="field"><b>Field adders</b> (9 December, <a href="../density/">Density</a>). The arrow adder as a field part (its points a smooth field, resampled at any density) in all five board places, with the normalizer on the eye: 26.8 / 26.2 / 26.3 fruit per 20 s at 1&times; / 2&times; / 3&times;, the same as the 16-point adder (26.8 / 26.2 / 25.7; 3 seeds &times; 10 worlds each, the same worlds), and more at &frac12;&times; (16.6 against 13.8, 4 crashes against 6). At &frac12;&times; the eye is now the limit: with a perfect eye, field adders eat 21.5&ndash;24.0. The toy's default; the brake keeps the 16-point adder.</p>
   <p id="normalizer"><b>A normalizer cell instead of the probe</b> (<code>fly/normcell.py</code>, <a href="../calib/#normalizer">details</a>): one more small school that turns any arrow into a unit arrow. Between the eye and the board, it lifts the fly to <b>24.8&ndash;28.3 fruit at 1&times;</b> and 25.4&ndash;26.8 at 2&times;&ndash;3&times;, above the probe in 9 of 9 cells. It has 6 crashes in 90 worlds (seed 2, 1&times;) and misses its own precision bar. It is the default in the toy. With the landing brake, seeds 1 and 3 eat more and land softly more often (9.5 and 10.8 soft landings per 20 s), but seed 2 lands softly only 0.7 times (9.8 as shelved): its loom cell was fitted around the short arrow.</p>
   <h2>What is hand-written</h2>
   <div class="honest">The senses (what each eye column sees, the tilt, the haltere rates, the optic flow) and the wing hinge (arrow → stroke settings) are written by hand, as the bug's eyes and joints are. So are the eight wiring gains between parts. They were taken from the hand controller, with one change the fly forced: the wings have enormous authority over a 1 mg body, so the old hand controller's gains made the attitude chatter at any 1 ms delay. The hinge gains are about 30 times smaller now. The flight physics averages over each wingbeat; the wings on screen are drawn from the current stroke settings, not simulated.</div>
@@ -121,6 +122,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="fly_parts.js"></script>
 <script src="fly_calib.js"></script>
 <script src="fly_norm.js"></script>
+<script src="fly_field.js"></script>
 <script>
 'use strict';
 const P = window.FLY_PARTS, C = P.consts, W = P.W;
@@ -233,7 +235,8 @@ class Brain {
     this.eH = new Eye(S.eye, ge); this.eV = new Eye(S.eye, ge);
     if (cal === 'norm') { const nc = window.FLY_NORM.seeds[seed][m]; this.eH = new NormEye(this.eH, nc); this.eV = new NormEye(this.eV, nc); }   // sleep probe (fly/export_calib.py): eye scaled to a unit arrow, adders matched to their own 1x response
     this.B = brake ? new Brake(S, m, adder === 'exact', ga) : null; this.sc = [0, 0];
-    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : new Adder(S.adder[m], ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+    const FA = adder === 'field' ? window.FLY_FIELD.seeds[seed][m] : null;   // field adders (fly/export_field.py; log 2026-12-09 integration): the board's 5 adders; the brake keeps the shelf adder
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, 1) : new Adder(S.adder[m], ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
   call(fly, fruit) {
     const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
     const eyeIn = this.B ? sc(this.sc, 0.5) : this.eh;
@@ -250,7 +253,7 @@ class Brain {
 // ---------------------------------------------------------------- world
 let rngS = 12345; const rnd = () => (rngS = (rngS * 16807) % 2147483647) / 2147483647;
 const newFruit = () => [0.08 + rnd() * (ROOM - 0.16), 0.08 + rnd() * (ROOM - 0.16), 0.08 + rnd() * 0.32];
-const opt = {adder: 'part', seed: '1', m: '1', speed: 1, brake: 'on', cal: 'norm'};
+const opt = {adder: 'field', seed: '1', m: '1', speed: 1, brake: 'on', cal: 'norm'};
 let fly, brain, fruit, eaten, soft, lastSpeed, crashes, pause, u, trail, t0wall;
 function reset() {
   fly = new Fly([0.25, 0.25, 0.15], rnd() * 6.28); brain = new Brain(opt.seed, opt.adder, opt.m, opt.brake === 'on', opt.cal); fruit = newFruit(); eaten = 0; soft = 0; lastSpeed = null; crashes = 0; pause = 0; u = null; trail = [];
@@ -358,7 +361,7 @@ function frame(now) {
   drawScene(); drawBoard();
   document.getElementById('r1').textContent = `${eaten} fruit · ${soft} soft landings · ${crashes} crashes`;
   const tilt = Math.acos(Math.max(-1, Math.min(1, fly.R[2][2]))) / deg;
-  document.getElementById('r2').textContent = (lastSpeed == null ? '' : `last contact ${(lastSpeed * 100).toFixed(1)} cm/s · `) + (brain.B ? `brake g ${brain.B.g.toFixed(2)} · ` : '') + `height ${(fly.p[2] * 100).toFixed(1)} cm · tilt ${tilt.toFixed(0)}° · stroke L ${(fly.u.phiL / deg).toFixed(0)}° R ${(fly.u.phiR / deg).toFixed(0)}° · ${opt.adder === 'exact' ? 'exact adders' : 'trained adders, seed ' + opt.seed + ', density ' + opt.m + '×'}`;
+  document.getElementById('r2').textContent = (lastSpeed == null ? '' : `last contact ${(lastSpeed * 100).toFixed(1)} cm/s · `) + (brain.B ? `brake g ${brain.B.g.toFixed(2)} · ` : '') + `height ${(fly.p[2] * 100).toFixed(1)} cm · tilt ${tilt.toFixed(0)}° · stroke L ${(fly.u.phiL / deg).toFixed(0)}° R ${(fly.u.phiR / deg).toFixed(0)}° · ${opt.adder === 'exact' ? 'exact adders' : (opt.adder === 'field' ? 'field adders' : 'trained adders') + ', seed ' + opt.seed + ', density ' + opt.m + '×'}`;
   requestAnimationFrame(frame);
 }
 function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {

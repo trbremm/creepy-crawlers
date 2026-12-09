@@ -164,6 +164,13 @@ neurons placed in space that hear each other by distance, with structure that ca
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
 - **Terrain arena** (`docs/terrain/`, person 12-08 23:09: "bridges, ridges, canals"): a valley with a cliff ridge and pass, river, canal, three bridges, a berry hill, a moving food bloom. The danger eye (shelf bearing ring on water + half-turn seam + shelf arrow adder) cuts drownings ~85% and spreads under evolution in 3/3 runs (LOG 2026-12-09 00:40). Next: swimmers in the river (water thread), a cliff feeler, gaps for the grasshopper.
 
+### 6b. Integration (owner 12-09 10:24: "are we integrating well new developments?"): **active**
+- One thread checks every merge: which shelf parts each creature and toy runs, the best part on the shelf, and swaps judged on fresh worlds
+  (both arms on the same worlds; no worse at 1x). Table and results: log 2026-12-09 11:29.
+- Done: arena/vivarium copy rebuilt; fruit fly toy on field adders (½x 16.6 vs 13.8, equal at 1x-3x). Declined: field wave in the fish
+  (the fins limit ½x), field adders in the biped (1x falls a little more; re-school its gains first).
+- Next: field fin cell; field eye; regenerate stale generated files after each toy change.
+
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).
 - `rings/`: living rings for a camera stage (12-02, done).

@@ -287,6 +287,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
+| Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |
+| Field adders in the biped (gains tuned on the old adder) | ½x 95-100% up (from 19-71%), but 1x 5/105 falls vs 1/105 | a board's gains are tuned around one part's quirks; re-school the gains with the new part before judging it there |
 
 ## Checklist for a new school (copy into your log entry)
 

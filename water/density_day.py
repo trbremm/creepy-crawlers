@@ -17,7 +17,7 @@ for mus in MUS:
             for w in range(WORLDS):
                 rng = np.random.default_rng(100 * i + w + int(10 * m))
                 br = F.FishBrain(F.spec(i, mus), m=m, rng=rng) if CR == 'fish' else O.OctoBrain(F.spec(i, mus), m=m, rng=rng)
-                o = F.day(br, 2000 + w, None if CR == 'fish' else O.body()); res.append(dict(muscle=mus, m=m, mix=i, world=w, **o))
+                o = F.day(br, int(os.environ.get('WORLD0', '2000')) + w, None if CR == 'fish' else O.body()); res.append(dict(muscle=mus, m=m, mix=i, world=w, **o))
         e = [r['eaten'] for r in res if r['muscle'] == mus and r['m'] == m]
         print(f'{CR} {mus:12s} m {m:4.2f}: food/min {np.mean(e):5.1f} (sd {np.std(e):4.1f}, n {len(e)})  [{time.time() - t0:.0f}s]', flush=True)
 json.dump(res, open(f'{HERE}/results/density_{CR}{TAG}.json', 'w'), indent=1)

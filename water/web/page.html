@@ -68,6 +68,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="row"><span class="lab">Creatures</span>
         <button data-who="all" class="on">All three</button><button data-who="fish">Fish</button><button data-who="octo">Octopus</button><button data-who="crab">Crab</button></div>
       <div class="row"><span class="lab">Muscles</span><select id="mus" aria-label="Muscle at each joint (fish and octopus)"></select></div>
+      <div class="row"><span class="lab">Body wave</span><select id="wave" aria-label="Body-wave chain (fish and octopus)"><option value="avg">shelf chain (wave_body_avg_s2)</option><option value="field">field part (seed = mix; no gain in the pond)</option></select></div>
       <div class="row"><span class="lab">Eye seed</span><select id="mix" aria-label="Seed of the eye, steer and leg parts"><option value="1">mix 1</option><option value="2">mix 2</option><option value="3">mix 3</option></select></div>
       <div class="row"><span class="lab">Speed</span><button data-sp="1" class="on">1×</button><button data-sp="3">3×</button><button data-sp="8">8×</button><button id="pause">Pause</button><button id="restart">Restart</button></div>
       <div class="readout">
@@ -90,7 +91,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="parts">
     <div class="card"><h3>Fish</h3><ul>
       <li>clock ring (<code>wave_invert</code>, 7 slices, beats every 16 ticks)</li>
-      <li>body-wave chain (<code>wave_body_avg_s2</code>), one slice per joint: the beat runs tail-ward one tick per joint</li>
+      <li>body-wave chain (<code>wave_body_avg_s2</code>; the field part <code>wave_body_field_s1-3</code> is a switch: it holds the chain at ½× but the fish eats no more), one slice per joint: the beat runs tail-ward one tick per joint</li>
       <li>eye ring → bearing ring → steer part (vision thread, 3 seeds)</li>
       <li>cord (<code>relay_avg_s3</code>) carries the steer down the body</li>
       <li><span class="new">fin cell</span> at each of 8 joints: (wave, steer) → bend</li></ul></div>
@@ -152,7 +153,8 @@ musSel.innerHTML = '<option value="hand">hand glue</option>' + WA.parts.fins.map
 const pref = WA.parts.fins.filter(f => f.startsWith('fin_es')); musSel.value = (RES.best_fin && WA.parts.fins.includes(RES.best_fin)) ? RES.best_fin : (pref[0] || WA.parts.fins[0] || 'hand');
 const rand = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
 const newFood = () => { const r = R * Math.sqrt(rand()), a = 2 * Math.PI * rand(); return [r * Math.cos(a), r * Math.sin(a)]; };
-function spec(i, m) { return { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: `bearing_s${i}`, steer: `steer_s${i}`, muscle: m }; }
+const waveSel = document.getElementById('wave');
+function spec(i, m) { return { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: waveSel.value === 'avg' ? 'wave_body_avg_s2' : `wave_body_field_s${i}@1x`, cord: 'relay_avg_s3', bearing: `bearing_s${i}`, steer: `steer_s${i}`, muscle: m }; }
 function crabSpec(i) { const legs = [Array(7).fill('leg_s2').concat(['leg_s3']), ['leg_s3', 'leg_s2', 'leg_s3', 'leg_s2', 'leg_s3', 'leg_s2', 'leg_s3', 'leg_s2'], Array(7).fill('leg_s2').concat(['leg_s3'])][i - 1];
   return { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: ['wave_invert_s3'], seer: { bearing: `bearing_s${i}`, steer: `steer_s${i}`, N: 12 }, cord: ['relay_avg_s3'], legs, twist: ['angle_s3', 'angle_s2', 'angle_s3'][i - 1] }; }
 function build() {
@@ -239,7 +241,7 @@ cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), d = d
 document.querySelectorAll('[data-who]').forEach(b => b.onclick = () => { who = b.dataset.who; document.querySelectorAll('[data-who]').forEach(x => x.classList.toggle('on', x === b)); build(); });
 document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b)); });
 document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Run' : 'Pause'; };
-document.getElementById('restart').onclick = build; musSel.onchange = build; mixSel.onchange = build;
+document.getElementById('restart').onclick = build; musSel.onchange = build; mixSel.onchange = build; waveSel.onchange = build;
 // tables from the Python runs
 const tb = document.querySelector('#finTable tbody'), f3 = v => v == null ? '–' : (+v).toFixed(2), f4 = v => v == null ? '–' : (+v).toFixed(3);
 (RES.fins || []).forEach(r => { tb.insertAdjacentHTML('beforeend', `<tr><td>${r.name}</td><td>${r.seed}</td><td class="n">${r.rmse ? ['0.5', '1.0', '2.0', '3.0'].map(m => f4(r.rmse['rmse_m' + m])).join(' / ') : '–'}</td><td class="n">${['0.5', '1.0', '2.0', '3.0'].map(m => f3(r.course['m' + m])).join(' / ')}</td></tr>`); });
