@@ -43,3 +43,12 @@ Shelf parts that other threads can drop in come first.
    alternates and explores without a hand rule. For the decision dial and a TM-like head.
 3. **Association (backlog rung 5).** Cue then food: Hebbian links from a cue channel to a food/approach channel, rule schooled by
    consequences (worlds where a cue predicts food vs where it does not; the rule should learn only in the first).
+
+### Revision (owner 2026-12-09 19:39: "those will need to be stacked at different levels of the movements and behaviors, not just at the central controller")
+Job 0, before the trail ring: **plastic links as a wrapper for any shelf part**, not only the touch ring. `plastic.attach(part, rule,
+links='input'|'all')` for the strips the shelf uses (port.Strip / density.DenseStrip / fieldpart.CloudStrip), so habituation and tiredness
+can sit inside a reflex, a leg or muscle cell, a steering part and the choice dial alike. Each level keeps its own five constants, schooled
+by consequences at that level's time scale (a reflex in ticks, a gait in strides, steering in seconds, choice in bouts). First tests, one
+per level, each in its own small world: reflex (touch withdrawal, done: habit ring), muscle/gait (a leg cell whose drive tires with use, so
+the gait shifts load between legs), steering (a steer part that stops following a lure that never pays), choice (the dial, PR 98/109).
+The trail ring (job 1) then becomes one instance of the wrapper.
