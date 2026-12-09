@@ -51,7 +51,7 @@
     // the waterfall and the tree stand at the rim, on opposite sides
     const aw = hn(seed + 41) * TAU, at = aw + Math.PI * (0.75 + 0.5 * hn(seed + 43));
     // islets: small chunks drifting round the big one; one hangs upside down
-    const islets = [{ a: at, d: rimAt(at) * 1.16, z: -9, r: 15, bob: 0.8, w: 0.0008, inv: false, tree: true, big: true, seed: seed * 100 + 9 }];   // the tree's own rock, tied to the island by roots
+    const islets = [];   // (the tree's own rock was here; owner 08:23: the tree is not needed)
     for (let j = 0; j < 5; j++) { const a = j / 5 * TAU + hn(seed + j * 13) * 0.8, R0 = rimAt(a); islets.push({ a, d: R0 * (1.32 + 0.4 * hn(seed + j * 17)), z: -14 + 40 * hn(seed + j * 19), r: 5 + 8 * hn(seed + j * 23), bob: 1.5 + 2 * hn(seed + j * 29), w: 0.004 + 0.006 * hn(seed + j * 31), inv: j === 2, tree: hn(seed + j * 37) < 0.5, seed: seed * 100 + j }); }
     return { seed, NA, D, K, rim, rimAt, rings, drips, roots, crumbs, aw, at, islets, sky: null };
   }
@@ -218,6 +218,15 @@
     for (const I of isle.islets) if (depth(V, ...isletPos(I, t)) < 0) { g.globalAlpha = fade; islet(g, V, isle, P, I, t); g.globalAlpha = 1; }
   }
 
-  const api = { make, sky, below, back, front, proj };
+  // rings of soil under any outline: o.rim(a) = edge radius at angle a; o.depth (metres below the top); o.K rings; o.N points per ring
+  function ringsFor(o) {
+    const K = o.K ?? 8, N = o.N ?? 48, D = o.depth, seed = o.seed ?? 1, rings = [];
+    for (let k = 0; k <= K; k++) { const s = k / K, z = -D * Math.pow(s, 1.1), base = Math.pow(1 - s, 0.6), pts = [];
+      for (let i = 0; i < N; i++) { const a = i / N * TAU, j = 1 + (0.04 + 0.3 * s) * (Math.sin(a * 3 + seed + k) * 0.5 + (hn(seed * 31 + k * 977 + i) - 0.5) * 0.7); const r = Math.max(0.3, o.rim(a) * base * j); pts.push([r * Math.cos(a), r * Math.sin(a)]); }
+      rings.push({ z, pts, s }); }
+    return rings;
+  }
+  const chunkAt = (g, V, rings, ox, oy, oz, seed, t) => chunk(g, V, null, kitOf(g), rings, ox, oy, oz, seed, false, t || 0);
+  const api = { make, sky, below, back, front, proj, ringsFor, chunk: chunkAt, kit: kitOf, depth };
   if (typeof window !== 'undefined') window.Vivarium = api;
 })();
