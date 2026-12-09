@@ -1,0 +1,74 @@
+{
+ "seed": 1,
+ "gains": {
+  "LAM": 0.93753,
+  "K": 0.02053,
+  "KE_P": 0.32533,
+  "KE_A": 0.0907,
+  "KE_V": 0.45442
+ },
+ "best_eval": 0.7607,
+ "hist": [
+  {
+   "gen": 3,
+   "f_center": 0.6682,
+   "f_eval": 0.6945
+  },
+  {
+   "gen": 7,
+   "f_center": 0.7175,
+   "f_eval": 0.5417
+  },
+  {
+   "gen": 11,
+   "f_center": 0.7105,
+   "f_eval": 0.6693
+  },
+  {
+   "gen": 15,
+   "f_center": 0.632,
+   "f_eval": 0.7607
+  },
+  {
+   "gen": 19,
+   "f_center": 0.7132,
+   "f_eval": 0.6993
+  },
+  {
+   "gen": 23,
+   "f_center": 0.8022,
+   "f_eval": 0.6769
+  },
+  {
+   "gen": 27,
+   "f_center": 0.7512,
+   "f_eval": 0.5822
+  },
+  {
+   "gen": 31,
+   "f_center": 0.7137,
+   "f_eval": 0.6747
+  },
+  {
+   "gen": 35,
+   "f_center": 0.7247,
+   "f_eval": 0.6638
+  },
+  {
+   "gen": 39,
+   "f_center": 0.7118,
+   "f_eval": 0.559
+  }
+ ],
+ "school": {
+  "adder": "noisy",
+  "gens": 40,
+  "pairs": 12,
+  "sig": 0.15,
+  "lr": 0.06,
+  "worlds": 6,
+  "secs": 12.0,
+  "walk_gains": "gains_walk_s3_r2.json"
+ },
+ "minutes": 12.9
+}
