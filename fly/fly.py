@@ -245,10 +245,19 @@ def world(brain, seed, secs=20.0, record=0):
                 contact_cm_s=round(100 * float(np.mean(speeds)), 1) if speeds else None), tr
 
 
+class NormEye:
+    """NORM=1 (log 2026-12-09, normalizer school): the eye's arrow goes through a shelf normalizer cell (fly/normcell.py, NORM_PART
+    'norm_avg_s{seed}') before the board: same direction, about unit length, one more port tick."""
+    def __init__(self, eye, part, m, rng): self.e, self.c = eye, Cell(part, m, rng)
+    def step(self, b): return self.c.step(self.e.step(b))
+
+
 def make(adder, seed, m=1.0, eye='part', rng_seed=0, brake=None):
     if adder == 'hand': return Hand()
     rng = np.random.default_rng(1000 + rng_seed)
     eH, eV = (PerfectEye('h'), PerfectEye('v')) if eye == 'perfect' else (Eye(seed, m, rng), Eye(seed, m, rng))
+    if int(os.environ.get('NORM', '0')) and eye != 'perfect':
+        npart = lib.load(os.environ.get('NORM_PART', 'norm_avg_s{seed}').format(seed=seed)); eH, eV = NormEye(eH, npart, m, rng), NormEye(eV, npart, m, rng)
     A = ExactAdders(5) if adder == 'exact' else Adders(lib.load(f'sum_avg_s{seed}'), 5, m, rng)
     return Brain(A, eH, eV, Brake(brake, seed, m, rng) if brake else None)
 
