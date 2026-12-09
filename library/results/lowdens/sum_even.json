@@ -1,0 +1,305 @@
+{
+ "job": "sum",
+ "conds": {
+  "m1": [
+   "full",
+   "full",
+   0.0
+  ],
+  "half": [
+   "r8",
+   "r8",
+   0.05
+  ],
+  "half_fieldeven": [
+   "r8",
+   "e8",
+   0.05
+  ],
+  "fieldeven_only": [
+   "full",
+   "e8",
+   0.05
+  ],
+  "parteven_only": [
+   "e8",
+   "full",
+   0.05
+  ]
+ },
+ "rows": [
+  {
+   "part": "sum_avg_s1",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.0318,
+   "rmse_diff": 0.0312
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.2332,
+   "rmse_diff": 0.2293
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.1216,
+   "rmse_diff": 0.1223
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1159,
+   "rmse_diff": 0.1217
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_sum": 0.0956,
+   "rmse_diff": 0.0968
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_sum": 0.0843,
+   "rmse_diff": 0.0841
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_sum": 0.0943,
+   "rmse_diff": 0.0954
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_sum": 0.0707,
+   "rmse_diff": 0.0694
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_sum": 0.0552,
+   "rmse_diff": 0.0557
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_sum": 0.0481,
+   "rmse_diff": 0.0489
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_sum": 0.0618,
+   "rmse_diff": 0.0621
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_sum": 0.0786,
+   "rmse_diff": 0.079
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_sum": 0.0762,
+   "rmse_diff": 0.077
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.0267,
+   "rmse_diff": 0.026
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.3019,
+   "rmse_diff": 0.3009
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.2572,
+   "rmse_diff": 0.257
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1639,
+   "rmse_diff": 0.1633
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_sum": 0.1295,
+   "rmse_diff": 0.1299
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_sum": 0.0988,
+   "rmse_diff": 0.0979
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_sum": 0.0904,
+   "rmse_diff": 0.0927
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_sum": 0.0708,
+   "rmse_diff": 0.0697
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_sum": 0.0559,
+   "rmse_diff": 0.0561
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_sum": 0.0543,
+   "rmse_diff": 0.0554
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_sum": 0.0812,
+   "rmse_diff": 0.0801
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_sum": 0.069,
+   "rmse_diff": 0.0691
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_sum": 0.0986,
+   "rmse_diff": 0.0993
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.046,
+   "rmse_diff": 0.0455
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.2142,
+   "rmse_diff": 0.2094
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.1869,
+   "rmse_diff": 0.1854
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1431,
+   "rmse_diff": 0.1505
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_sum": 0.1784,
+   "rmse_diff": 0.177
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_sum": 0.1148,
+   "rmse_diff": 0.1162
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_sum": 0.1085,
+   "rmse_diff": 0.1095
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_sum": 0.1063,
+   "rmse_diff": 0.1059
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_sum": 0.0599,
+   "rmse_diff": 0.0611
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_sum": 0.0846,
+   "rmse_diff": 0.0858
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_sum": 0.1176,
+   "rmse_diff": 0.1175
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_sum": 0.1378,
+   "rmse_diff": 0.1388
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_sum": 0.0951,
+   "rmse_diff": 0.0973
+  }
+ ]
+}

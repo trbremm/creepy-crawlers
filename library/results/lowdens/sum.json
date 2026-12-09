@@ -1,0 +1,849 @@
+{
+ "job": "sum",
+ "conds": {
+  "m1": [
+   "full",
+   "full",
+   0.0
+  ],
+  "m1j": [
+   "full",
+   "full",
+   0.05
+  ],
+  "half": [
+   "r8",
+   "r8",
+   0.05
+  ],
+  "half_even": [
+   "e8",
+   "e8",
+   0.05
+  ],
+  "half_part_only": [
+   "r8",
+   "full",
+   0.05
+  ],
+  "half_field_only": [
+   "full",
+   "r8",
+   0.05
+  ],
+  "ids8_dens1": [
+   "id8x2",
+   "full",
+   0.05
+  ],
+  "ids8_dens3": [
+   "id8x6",
+   "x3",
+   0.05
+  ],
+  "boot16": [
+   "boot16",
+   "full",
+   0.05
+  ],
+  "m075": [
+   "r12",
+   "r12",
+   0.05
+  ],
+  "m2": [
+   "x2",
+   "x2",
+   0.05
+  ],
+  "m3": [
+   "x3",
+   "x3",
+   0.05
+  ],
+  "half_nojit": [
+   "r8",
+   "r8",
+   0.0
+  ]
+ },
+ "rows": [
+  {
+   "part": "sum_avg_s1",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.0318,
+   "rmse_diff": 0.0312
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m1j",
+   "draw": 0,
+   "rmse_sum": 0.0516,
+   "rmse_diff": 0.0508
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m1j",
+   "draw": 1,
+   "rmse_sum": 0.0543,
+   "rmse_diff": 0.0549
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m1j",
+   "draw": 2,
+   "rmse_sum": 0.048,
+   "rmse_diff": 0.0494
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.2332,
+   "rmse_diff": 0.2293
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.1216,
+   "rmse_diff": 0.1223
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1159,
+   "rmse_diff": 0.1217
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_even",
+   "draw": 0,
+   "rmse_sum": 0.0702,
+   "rmse_diff": 0.0693
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_even",
+   "draw": 1,
+   "rmse_sum": 0.0744,
+   "rmse_diff": 0.0734
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_even",
+   "draw": 2,
+   "rmse_sum": 0.0855,
+   "rmse_diff": 0.0858
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_part_only",
+   "draw": 0,
+   "rmse_sum": 0.1487,
+   "rmse_diff": 0.1478
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_part_only",
+   "draw": 1,
+   "rmse_sum": 0.1062,
+   "rmse_diff": 0.1071
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_part_only",
+   "draw": 2,
+   "rmse_sum": 0.1463,
+   "rmse_diff": 0.1492
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_field_only",
+   "draw": 0,
+   "rmse_sum": 0.2109,
+   "rmse_diff": 0.2078
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_field_only",
+   "draw": 1,
+   "rmse_sum": 0.088,
+   "rmse_diff": 0.0881
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_field_only",
+   "draw": 2,
+   "rmse_sum": 0.1095,
+   "rmse_diff": 0.1139
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens1",
+   "draw": 0,
+   "rmse_sum": 0.1069,
+   "rmse_diff": 0.1069
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens1",
+   "draw": 1,
+   "rmse_sum": 0.0756,
+   "rmse_diff": 0.0762
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens1",
+   "draw": 2,
+   "rmse_sum": 0.1351,
+   "rmse_diff": 0.1383
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens3",
+   "draw": 0,
+   "rmse_sum": 0.1356,
+   "rmse_diff": 0.134
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens3",
+   "draw": 1,
+   "rmse_sum": 0.1003,
+   "rmse_diff": 0.1007
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "ids8_dens3",
+   "draw": 2,
+   "rmse_sum": 0.1204,
+   "rmse_diff": 0.1231
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "boot16",
+   "draw": 0,
+   "rmse_sum": 0.1311,
+   "rmse_diff": 0.1291
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "boot16",
+   "draw": 1,
+   "rmse_sum": 0.0721,
+   "rmse_diff": 0.0726
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "boot16",
+   "draw": 2,
+   "rmse_sum": 0.0772,
+   "rmse_diff": 0.078
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m075",
+   "draw": 0,
+   "rmse_sum": 0.0902,
+   "rmse_diff": 0.089
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m075",
+   "draw": 1,
+   "rmse_sum": 0.116,
+   "rmse_diff": 0.1154
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m075",
+   "draw": 2,
+   "rmse_sum": 0.1126,
+   "rmse_diff": 0.1153
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m2",
+   "draw": 0,
+   "rmse_sum": 0.0688,
+   "rmse_diff": 0.0684
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m2",
+   "draw": 1,
+   "rmse_sum": 0.0454,
+   "rmse_diff": 0.046
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m2",
+   "draw": 2,
+   "rmse_sum": 0.0638,
+   "rmse_diff": 0.0651
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m3",
+   "draw": 0,
+   "rmse_sum": 0.0712,
+   "rmse_diff": 0.0708
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m3",
+   "draw": 1,
+   "rmse_sum": 0.0574,
+   "rmse_diff": 0.0581
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "m3",
+   "draw": 2,
+   "rmse_sum": 0.0668,
+   "rmse_diff": 0.0683
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_nojit",
+   "draw": 0,
+   "rmse_sum": 0.2315,
+   "rmse_diff": 0.2272
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_nojit",
+   "draw": 1,
+   "rmse_sum": 0.1198,
+   "rmse_diff": 0.1193
+  },
+  {
+   "part": "sum_avg_s1",
+   "cond": "half_nojit",
+   "draw": 2,
+   "rmse_sum": 0.1009,
+   "rmse_diff": 0.1066
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.0267,
+   "rmse_diff": 0.026
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m1j",
+   "draw": 0,
+   "rmse_sum": 0.0487,
+   "rmse_diff": 0.0486
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m1j",
+   "draw": 1,
+   "rmse_sum": 0.0374,
+   "rmse_diff": 0.0376
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m1j",
+   "draw": 2,
+   "rmse_sum": 0.056,
+   "rmse_diff": 0.0575
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.3019,
+   "rmse_diff": 0.3009
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.2572,
+   "rmse_diff": 0.257
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1639,
+   "rmse_diff": 0.1633
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_even",
+   "draw": 0,
+   "rmse_sum": 0.0565,
+   "rmse_diff": 0.0563
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_even",
+   "draw": 1,
+   "rmse_sum": 0.0639,
+   "rmse_diff": 0.0636
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_even",
+   "draw": 2,
+   "rmse_sum": 0.0889,
+   "rmse_diff": 0.0902
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_part_only",
+   "draw": 0,
+   "rmse_sum": 0.1236,
+   "rmse_diff": 0.1246
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_part_only",
+   "draw": 1,
+   "rmse_sum": 0.0686,
+   "rmse_diff": 0.0687
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_part_only",
+   "draw": 2,
+   "rmse_sum": 0.1299,
+   "rmse_diff": 0.1321
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_field_only",
+   "draw": 0,
+   "rmse_sum": 0.2118,
+   "rmse_diff": 0.2084
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_field_only",
+   "draw": 1,
+   "rmse_sum": 0.1333,
+   "rmse_diff": 0.1329
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_field_only",
+   "draw": 2,
+   "rmse_sum": 0.1335,
+   "rmse_diff": 0.1336
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens1",
+   "draw": 0,
+   "rmse_sum": 0.1203,
+   "rmse_diff": 0.1208
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens1",
+   "draw": 1,
+   "rmse_sum": 0.0489,
+   "rmse_diff": 0.049
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens1",
+   "draw": 2,
+   "rmse_sum": 0.1014,
+   "rmse_diff": 0.1036
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens3",
+   "draw": 0,
+   "rmse_sum": 0.0884,
+   "rmse_diff": 0.0862
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens3",
+   "draw": 1,
+   "rmse_sum": 0.067,
+   "rmse_diff": 0.0671
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "ids8_dens3",
+   "draw": 2,
+   "rmse_sum": 0.1114,
+   "rmse_diff": 0.1136
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "boot16",
+   "draw": 0,
+   "rmse_sum": 0.064,
+   "rmse_diff": 0.0634
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "boot16",
+   "draw": 1,
+   "rmse_sum": 0.0847,
+   "rmse_diff": 0.0857
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "boot16",
+   "draw": 2,
+   "rmse_sum": 0.1292,
+   "rmse_diff": 0.1314
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m075",
+   "draw": 0,
+   "rmse_sum": 0.0939,
+   "rmse_diff": 0.0932
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m075",
+   "draw": 1,
+   "rmse_sum": 0.1295,
+   "rmse_diff": 0.1274
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m075",
+   "draw": 2,
+   "rmse_sum": 0.1016,
+   "rmse_diff": 0.1035
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m2",
+   "draw": 0,
+   "rmse_sum": 0.0629,
+   "rmse_diff": 0.0622
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m2",
+   "draw": 1,
+   "rmse_sum": 0.0339,
+   "rmse_diff": 0.0342
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m2",
+   "draw": 2,
+   "rmse_sum": 0.0503,
+   "rmse_diff": 0.0528
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m3",
+   "draw": 0,
+   "rmse_sum": 0.0641,
+   "rmse_diff": 0.0641
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m3",
+   "draw": 1,
+   "rmse_sum": 0.0486,
+   "rmse_diff": 0.0487
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "m3",
+   "draw": 2,
+   "rmse_sum": 0.0561,
+   "rmse_diff": 0.0583
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_nojit",
+   "draw": 0,
+   "rmse_sum": 0.2795,
+   "rmse_diff": 0.2781
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_nojit",
+   "draw": 1,
+   "rmse_sum": 0.1703,
+   "rmse_diff": 0.1707
+  },
+  {
+   "part": "sum_avg_s2",
+   "cond": "half_nojit",
+   "draw": 2,
+   "rmse_sum": 0.1575,
+   "rmse_diff": 0.1588
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_sum": 0.046,
+   "rmse_diff": 0.0455
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m1j",
+   "draw": 0,
+   "rmse_sum": 0.0744,
+   "rmse_diff": 0.0744
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m1j",
+   "draw": 1,
+   "rmse_sum": 0.0836,
+   "rmse_diff": 0.0841
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m1j",
+   "draw": 2,
+   "rmse_sum": 0.0651,
+   "rmse_diff": 0.0657
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 0,
+   "rmse_sum": 0.2142,
+   "rmse_diff": 0.2094
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 1,
+   "rmse_sum": 0.1869,
+   "rmse_diff": 0.1854
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half",
+   "draw": 2,
+   "rmse_sum": 0.1431,
+   "rmse_diff": 0.1505
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_even",
+   "draw": 0,
+   "rmse_sum": 0.0821,
+   "rmse_diff": 0.0806
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_even",
+   "draw": 1,
+   "rmse_sum": 0.1013,
+   "rmse_diff": 0.1021
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_even",
+   "draw": 2,
+   "rmse_sum": 0.0829,
+   "rmse_diff": 0.085
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_part_only",
+   "draw": 0,
+   "rmse_sum": 0.1439,
+   "rmse_diff": 0.1405
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_part_only",
+   "draw": 1,
+   "rmse_sum": 0.1585,
+   "rmse_diff": 0.1587
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_part_only",
+   "draw": 2,
+   "rmse_sum": 0.2128,
+   "rmse_diff": 0.2104
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_field_only",
+   "draw": 0,
+   "rmse_sum": 0.2214,
+   "rmse_diff": 0.2193
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_field_only",
+   "draw": 1,
+   "rmse_sum": 0.1604,
+   "rmse_diff": 0.1586
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_field_only",
+   "draw": 2,
+   "rmse_sum": 0.1571,
+   "rmse_diff": 0.1608
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens1",
+   "draw": 0,
+   "rmse_sum": 0.1258,
+   "rmse_diff": 0.1227
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens1",
+   "draw": 1,
+   "rmse_sum": 0.1435,
+   "rmse_diff": 0.1435
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens1",
+   "draw": 2,
+   "rmse_sum": 0.1377,
+   "rmse_diff": 0.1396
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens3",
+   "draw": 0,
+   "rmse_sum": 0.1211,
+   "rmse_diff": 0.1185
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens3",
+   "draw": 1,
+   "rmse_sum": 0.1263,
+   "rmse_diff": 0.1266
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "ids8_dens3",
+   "draw": 2,
+   "rmse_sum": 0.1296,
+   "rmse_diff": 0.1344
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "boot16",
+   "draw": 0,
+   "rmse_sum": 0.1105,
+   "rmse_diff": 0.111
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "boot16",
+   "draw": 1,
+   "rmse_sum": 0.1829,
+   "rmse_diff": 0.1857
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "boot16",
+   "draw": 2,
+   "rmse_sum": 0.1085,
+   "rmse_diff": 0.1112
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m075",
+   "draw": 0,
+   "rmse_sum": 0.1415,
+   "rmse_diff": 0.1407
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m075",
+   "draw": 1,
+   "rmse_sum": 0.1071,
+   "rmse_diff": 0.1063
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m075",
+   "draw": 2,
+   "rmse_sum": 0.1731,
+   "rmse_diff": 0.176
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m2",
+   "draw": 0,
+   "rmse_sum": 0.0679,
+   "rmse_diff": 0.0681
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m2",
+   "draw": 1,
+   "rmse_sum": 0.0689,
+   "rmse_diff": 0.0695
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m2",
+   "draw": 2,
+   "rmse_sum": 0.0782,
+   "rmse_diff": 0.0802
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m3",
+   "draw": 0,
+   "rmse_sum": 0.0812,
+   "rmse_diff": 0.0821
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m3",
+   "draw": 1,
+   "rmse_sum": 0.0701,
+   "rmse_diff": 0.071
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "m3",
+   "draw": 2,
+   "rmse_sum": 0.0695,
+   "rmse_diff": 0.0723
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_nojit",
+   "draw": 0,
+   "rmse_sum": 0.2061,
+   "rmse_diff": 0.203
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_nojit",
+   "draw": 1,
+   "rmse_sum": 0.2014,
+   "rmse_diff": 0.1993
+  },
+  {
+   "part": "sum_avg_s3",
+   "cond": "half_nojit",
+   "draw": 2,
+   "rmse_sum": 0.1604,
+   "rmse_diff": 0.1607
+  }
+ ]
+}
