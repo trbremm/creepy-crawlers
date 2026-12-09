@@ -50,16 +50,16 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>A biped that balances on shelf parts</h1>
-  <p class="lede">A 1.75 m, 70 kg walker with arms, run by copies of the shelf's trained arrow adder. Pick a run; drag the picture to turn the view.</p>
+  <p class="lede">A 1.75 m, 70 kg walker with arms, run by copies of the shelf's trained arrow adder. Drag the picture to turn the view.</p>
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
     <div class="side">
-      <div class="row" id="scen"></div>
+      <div class="row" id="scen" style="display:none"></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.25">slow</button><button data-v="2">2×</button><button id="pause">pause</button></div>
       <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
-      <canvas id="meter" width="520" height="220" aria-label="Torso lean, speed and the foot-placement law over time"></canvas>
-      <p class="note">Recorded from the Python board (MuJoCo physics, shelf adders at 1×). Below: torso lean, speed (command dashed) and where the next foot goes.</p>
+      <canvas id="meter" style="display:none" width="520" height="220" aria-label="Torso lean, speed and the foot-placement law over time"></canvas>
+      <p class="note">Recorded from the Python board: MuJoCo physics, shelf adders at 1×.</p>
     </div>
   </div>
 </div>
