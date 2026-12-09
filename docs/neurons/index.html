@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron types: inhibition and a chooser ring</title>
+<meta name="description" content="Typed points for the volumes: inhibitory points that only quieten, a ring-wide inhibitory pool, slow inhibition. First test: a chooser ring that picks one of several near-equal options and holds it. Live ring from the trained part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:10/9;max-height:80vh;background:#ead6ab;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:100%}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#meter{width:100%;height:auto;display:block;background:#ead6ab;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Neuron types: inhibition and a chooser ring</h1>
+  <p class="lede">Until now every point in a volume was the same kind of unit. Brains use a few kinds, each with a fixed role. Here a part may <b>tag</b> some of its points with a type, and the school still learns everything else. Untyped points stay the default; a type stays only where it earns its place. The first type is <b>inhibition</b>, and its first job is the skill no school had made: <b>choosing</b> one of several near-equal options.</p>
+  <div class="stage">
+    <div class="fig" id="stageBox"><canvas id="cv" aria-label="The trained chooser ring seen from above: 16 columns of points at their learned places (small washes = excitatory points, ringed plum dots = inhibitory points), the options as a wavy thread outside, each column's read-out as a burnt tick inside, and the ring's arrow from the centre."></canvas></div>
+    <div class="side">
+      <h3>Give it options</h3>
+      <div class="row"><button id="sTwo">two equal</button><button id="sThree">three equal</button><button id="sRand">random</button><button id="rel">release</button></div>
+      <div class="row"><button id="flick" class="on">flicker</button><button id="noise">noise</button><button id="auto" class="on">new options after release</button></div>
+      <div class="row"><span>Density</span><button data-d="0" class="on">1×</button><button data-d="1">2×</button></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <p class="note">The wavy thread outside the ring is the field the ring hears: one bump per option (A, B, …). With <b>flicker</b> on, every option's height is redrawn within ±8% every 4 ticks, as in school, so near-equal options keep swapping first place. Inside, every point of the volume sits at its learned place: small washes are excitatory points (ember = up, ash = down), ringed plum dots are inhibitory points, darker when firing. The burnt ticks are each column's read-out and the arrow is the ring's answer. "Pool" is the ring-wide inhibition. This is part <code>chooser_i4pool_colsum_wta_s1_cont</code>, the best of the runs, rebuilt in JavaScript from its exported numbers; it matches Python's run to 5·10⁻⁵.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>The types</h2>
+  <ul>
+    <li><b>Inhibitory sign.</b> 4 of a part's 16 points are inhibitory. Their rate is never negative, and what they send never excites (Dale's law). They reach the rest in one of two ways: <b>local</b>, a learned bump of distance, negated, averaged like every link; or <b>pool</b>, a ring-wide inhibitory net that every point hears, scaled by its own learned gain.</li>
+    <li><b>Slow time constant.</b> Inhibitory points can leak three times slower than the rest (hysteresis, in theory).</li>
+    <li><b>Density-safe.</b> The pool is the sum over columns of each column's <i>mean</i> inhibitory rate: the same at any density, and it counts how many options are lit, at any ring size. Every link is still divided by density (the owner's rule).</li>
+  </ul>
+  <h2 id="results">Results</h2>
+  <p>The school (<code>neurons/chooser_school.py</code>): 3 scenes of 30 ticks of options then 10 ticks of nothing. 1–5 options; in 60% of scenes the top 2–3 are within 5%, and every height flickers ±8% every 4 ticks. Target: from tick 8, a bump on any one of the best options, the <i>same one</i> to the end; nothing after release. Rings of 12–20 columns, density ½×–3×, 3,000 steps. Scored on 288 fresh scenes (130 with ties) at 16 columns.</p>
+  <div class="scroll"><table>
+  <tr><th>Ring (seeds)</th><th class="n">Picks one, on ties</th><th class="n">Holds it every tick from 8, on ties</th></tr>
+  <tr><td>copy the field (reference)</td><td class="n">0.26</td><td class="n">0.16</td></tr>
+  <tr><td>argmax every tick (reference)</td><td class="n">0.67</td><td class="n">0.22</td></tr>
+  <tr><td>argmax with hysteresis (the hand rule)</td><td class="n">1.00</td><td class="n">0.97</td></tr>
+  <tr><td>untyped ring (1); the old CHOOSE rings (4, an easier school with no flicker)</td><td class="n">0.01; 0.17–0.29</td><td class="n">0.00; –</td></tr>
+  <tr><td>inhibitory, local / pool / slow pool, from a random start (7 runs over two versions)</td><td class="n">0.25–0.29</td><td class="n">0.13–0.20</td></tr>
+  <tr><td>untyped, from the hand winner-take-all start (1)</td><td class="n">0.23</td><td class="n">0.17</td></tr>
+  <tr><td>inhibitory pool, hand winner-take-all start, untrained</td><td class="n">0.34</td><td class="n">0.14</td></tr>
+  <tr><td><b>inhibitory pool, from that start, trained</b> (3)</td><td class="n"><b>0.74</b>, 0.28, 0.24</td><td class="n">0.33, 0.22, 0.20</td></tr>
+  <tr><td>… best seed trained 3,000 steps more</td><td class="n"><b>0.82</b></td><td class="n">0.35</td></tr>
+  <tr><td>… slow inhibition (3)</td><td class="n">0.55, 0.51, 0.25</td><td class="n">0.17, 0.15, 0.20</td></tr>
+  <tr><td>… smaller learning rate (3)</td><td class="n">0.28, 0.21, 0.27</td><td class="n">0.12, 0.20, 0.09</td></tr>
+  <tr><td>… flicker grown in over 1,500 steps (pick first, then hold) (3)</td><td class="n">0.67, 0.67, 0.31</td><td class="n">0.28, 0.26, 0.08</td></tr>
+  <tr><td>… its seed 2 trained 3,000 steps more</td><td class="n"><b>0.83</b></td><td class="n">0.35</td></tr>
+  </table></div>
+  <p class="note">"Picks one": the ring's arrow, averaged over the last 10 ticks, within half a column of one of the best options. "Holds": every tick from 8 to 30 within half a column of the same one. The best part picks at 0.80–0.82 from ½× to 3× density and 0.87 at 24 and 32 columns (trained on 12–20); the second lineage 0.80–0.83 and 0.82–0.89. Release works in every run (0.98–1.00).</p>
+  <div class="honest"><b>What holds and what does not.</b> Inhibitory points are needed: the same start without them fails (0.23), and every untyped ring failed. But the school does not find the chooser from a random start (0 of 4 arms); it needs a hand-set winner-take-all start (strong self-excitation, the pool), and then 1 of 3 seeds keeps it. Growing the flicker in slowly (pick first, then hold) makes it 2 of 3, and continuing the good seed of each recipe gives two lineages at 0.82–0.83. The <b>hold bar (0.8) is missed by every run</b>. The reason is speed, not switching: half the tie scenes have not settled by tick 8; counted from tick 20 the best part holds 0.75 of them. That count was made after seeing the results.</div>
+  <h2>Why a chooser needs inhibition</h2>
+  <p>A ring of the old points learns smooth maps of what it hears. With two equal options, the smooth answer is to light both a little, and the arrow then points between them, at nothing: the spider's bundled webs. To choose, the ring must be unstable at the tie and fall to one side, then stay. The classic shape is local self-excitation plus broad inhibition: each lit column feeds itself and, through the pool, quietens every other. The first lit column wins.</p>
+  <p>One detail mattered more than the rest: in round 1 the inhibitory points heard the old points' values, and a quiet old point sits at −1, so the losers made the inhibition <i>weaker</i>. Inhibitory points now hear <b>rates</b> (a quiet point is silent, not negative), and the pool sums over columns rather than averaging over the ring (one winner among 32 columns would otherwise be a 32nd of the inhibition).</p>
+  <h2>What is next</h2>
+  <ul><li><b>Speed up the settle</b> (a stronger start for the pool, a school that scores from tick 4), then the hold bar.</li>
+  <li>Try the part where choosing is needed: the spider's gap pick and the antennae's commit; the decision thread's selector; the memory bit's set and reset.</li>
+  <li>The next types: adaptation (release without a reset), pacemakers, modulatory gain (<a href="https://github.com/trbremm/creepy-crawlers/blob/main/neurons/PLAN.md">plan</a>).</li></ul>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="engine.js"></script>
+<script src="ring.js"></script>
+<script src="chooser.js"></script>
+<script src="../style/pin.js" data-pin="#stageBox"></script>
+</body>
+</html>
