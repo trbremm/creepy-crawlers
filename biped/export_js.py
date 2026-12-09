@@ -48,6 +48,9 @@ def main():
     add('speeds', 'slow, fast, stop', 'The speed command changes: 0.4, then 1.1, then 0 m/s. It speeds up and stops to step in place, but its top speed is about 0.6 m/s.', kind='walk', gains=gw, secs=12,
         speedfn=lambda t: 0.4 if t < 4 else (1.1 if t < 8 else 0.0))
     add('mark', 'walk to a mark', 'A mark 4 m ahead: commanded speed = 0.8 x distance to the mark, through a fifth adder. It slows and steps in place, here about 1 m past the mark (median miss on fresh worlds 0.4 m).', kind='walk', gains=gw, secs=12, target=4.0)
+    os.environ.update(SWITCH='clock', CLOCK='delay', CLOCKSEED='3')
+    add('legs', 'legs own clocks', 'Leg layer: no body-wide timer. Each leg times its own swing with a shelf relay chain (a travelling front, read like a ruler) and lands on touch; walking to the 4 m mark.', kind='walk', gains=gw, secs=12, target=4.0)
+    os.environ['SWITCH'] = 'hand'
     add('dens3', 'density 3x', 'Every adder at 3x point density, nothing retrained: it walks as at 1x.', kind='walk', gains=gw, secs=10, speed=0.8, m=3.0)
     add('dens05', 'density ½x', 'Every adder at half density: it falls within a second. Half density is the weak case of every shelf part.', kind='walk', gains=gw, secs=10, speed=0.8, m=0.5)
     out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js')

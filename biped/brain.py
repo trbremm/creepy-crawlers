@@ -43,15 +43,102 @@ class Stand:
         return u
 
 
-GOTO = dict(GT=0.8, VMAX=1.0)        # school 3: commanded speed = clip(GT (mark - x), +-VMAX), through one more adder (its arrow x = 0.4 per m/s)
+GOTO = dict(GT=0.8, VMAX=1.0, DQ=0.2, DA=0.3, C_MIN=0.40, C_MAX=0.14, C_LIFT=0.38)   # C_LIFT from a grid on worlds 911-912 with the delay clock (log)
+
+
+class LocalLegs:
+    """Leg layer, hand probe (scaffolding and teacher for the leg school). Each leg is a stance/swing unit that hears only its own
+    load (foot touch) and hip angle, and its neighbour's state and hip angle (Cruse-style coordination rules, no timer):
+      swing -> stance: my foot touches down at least DA rad ahead of the other leg (I landed in front)
+      stance -> swing: the other leg is in stance and is ahead of me (it took the load in front of me)"""
+    def __init__(self, g): self.g = g; self.s = np.array([1, 0])                # 1 = stance; start: right stands, left swings
+    def __call__(self, s, k):
+        a, t, st = s['alpha'], s['touch'], self.s.copy()
+        for i in (0, 1):
+            o = 1 - i
+            if st[i] == 0 and t[i] > 0 and a[i] - a[o] > self.g['DA']: self.s[i] = 1
+        for i in (0, 1):
+            o = 1 - i
+            if st[i] == 1 and self.s[o] == 1 and a[o] > a[i]: self.s[i] = 0
+        if self.s.sum() == 0: self.s[k] = 1                                     # never both in the air by decision
+        new = k if self.s[k] == 1 and (self.s[1 - k] == 0 or a[k] > a[1 - k]) else 1 - k
+        return new, [a[i] < self.g.get('A0', 0.45) - self.g['DQ'] for i in (0, 1)]
+
+
+LEGTICK = int(os.environ.get('LEGTICK', '5'))          # the leg layer ticks every LEGTICK physics steps (10 ms): a slower layer
+
+
+class HoldClock:
+    """one leg's swing clock: hm = max(m, 0.97 hm), ticked every LEGTICK steps. kind 'hand' = exact; 'part' = the shelf hold cell
+    hold_d97_avg_s<seed> run as its mirror pair at density m (library/commit.py, antscan PairCell)"""
+    def __init__(self, kind='hand', seed=2, m=1.0, rng=None):
+        self.kind, self.hm = kind, 0.0
+        if kind == 'part':
+            import torch, sys
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'library'))
+            import lib, density as DN
+            DN.KEEP_HEAR = False; name = f'hold_d97_avg_s{seed}'; meta = lib.meta(name); p = lib.load(name); self.torch = torch
+            self.st = DN.DenseStrip([None if x == 'F' else p for x in meta['port']['slots']], m, True, rng or np.random.default_rng(7)); self.h = self.st.zeros(2)
+    def step(self, x):
+        if self.kind == 'hand': self.hm = max(x, 0.97 * self.hm); return self.hm
+        t = self.torch
+        with t.no_grad():
+            f = t.tensor([[[x, 0.0]], [[-x, 0.0]]], dtype=t.float32); self.h, a = self.st.step(self.h, f); o = a[:, 1, 0]
+        self.hm = float(0.5 * (o[0] - o[1])); return self.hm
+
+
+class DelayClock:
+    """one leg's swing clock as a SHAPE, not a trained timer: the shelf relay chain (relay_avg_s3, a travelling signal) of N slices,
+    ticked every DTICK leg ticks. The swing flag enters at its head; the time since lift is how far the front has run: the number of
+    consecutive slices from the head whose arrow x > 0.5 (reading a ruler). Returned as 0.97^(slices x ticks per slice) so it
+    plugs into the same thresholds as the exact clock."""
+    def __init__(self, kind='part', seed=3, m=1.0, rng=None, n=None):
+        import torch, sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'library'))
+        import lib, density as DN
+        DN.KEEP_HEAR = False; self.torch = torch; self.n = n or int(os.environ.get('DELAYN', '34')); self.k = int(os.environ.get('DTICK', '2'))
+        p = lib.load(f'relay_avg_s{seed}' if kind == 'part' else kind)
+        self.st = DN.DenseStrip([None] + [p] * self.n, m, True, rng or np.random.default_rng(9)); self.h = self.st.zeros(1); self.i = 0; self.run = 0
+    def step(self, x):
+        if self.i % self.k == 0:
+            t = self.torch
+            with t.no_grad():
+                self.h, ar = self.st.step(self.h, t.tensor([[[x, 0.0]]], dtype=t.float32)); v = ar[0, 1:, 0].numpy()
+            on = v > 0.5; self.run = int(np.argmin(on)) if not on.all() else len(on)
+        self.i += 1
+        return 0.97 ** (self.run * self.k)
+
+
+class ClockLegs:
+    """Leg layer from shelf parts: each leg owns a swing clock (the shelf HOLD cell: set to 1 when the leg lifts, then it fades 3% per
+    leg tick). Local rules on its own clock and touch, and one message from the neighbour:
+      swing -> stance: my foot touches and my clock has faded below C_MIN (not a scuff right after lift-off), or it falls below C_MAX (timeout)
+      stance -> swing: my neighbour just became stance (it took the load)
+      knee folds while my clock is above C_LIFT.   Timescale: the leg layer ticks every 10 ms; the joints and adders every 2 ms."""
+    def __init__(self, g, kind='hand', seed=2, m=1.0):
+        mk = (lambda i: DelayClock('part', seed, m, np.random.default_rng(70 + i))) if kind == 'delay' else (lambda i: HoldClock(kind, seed, m, np.random.default_rng(70 + i)))
+        self.g = g; self.c = [mk(i) for i in (0, 1)]; self.n = 0; self.stance = 0; self.held = kind == 'delay'
+        self.pulse = [0.0, 1.0]; self.val = [0.0, 0.0]                         # the left leg starts in swing
+    def __call__(self, s, k):
+        if self.n % LEGTICK == 0:
+            if self.held: self.val = [self.c[i].step(1.0 if i != self.stance else 0.0) for i in (0, 1)]   # delay line: the flag is held while swinging
+            else: self.val = [self.c[i].step(self.pulse[i]) for i in (0, 1)]; self.pulse = [0.0, 0.0]
+        self.n += 1; g, j = self.g, 1 - self.stance
+        if (s['touch'][j] > 0 and self.val[j] < g['C_MIN']) or self.val[j] < g['C_MAX']:
+            self.stance = j; self.pulse[1 - j] = 1.0; self.val[1 - j] = 1.0   # the old stance leg lifts: its clock restarts
+        return self.stance, [v > g['C_LIFT'] for v in self.val]
+
+
+LEGS = dict(local=LocalLegs, clock=lambda g: ClockLegs(g, os.environ.get('CLOCK', 'hand'), int(os.environ.get('CLOCKSEED', '3')), float(os.environ.get('M', '1'))))        # school 3: commanded speed = clip(GT (mark - x), +-VMAX), through one more adder (its arrow x = 0.4 per m/s)
 
 
 class Walk:
     n = 5
     def __init__(self, adders, g=None):
-        self.A = adders; self.g = dict(WALK, **GOTO, **(g or {})); self.o = np.zeros((5, 2)); self.st = 0; self.ts = 0.0; self.steps = []; self.trace = {}
+        self.A = adders; self.g = {**WALK, **GOTO, **(g or {})}; self.o = np.zeros((5, 2)); self.st = 0; self.ts = 0.0; self.steps = []; self.trace = {}
         self.speed = 0.0                                      # speed command (school 2): the placement law brakes toward it
         self.target = None                                    # a mark to walk to (school 3): replaces the speed command
+        self.legs = LEGS.get(os.environ.get('SWITCH', 'hand'), lambda g: None)(self.g)   # leg layer (log 2026-12-09 leg layer)
         # input scale per adder component (arrow per unit). PIN: the placement sum gets its own, larger scale, and the constant A0 is added
         # after the adder (PIN=0 restores round 2's wiring: A0 inside the sum, scale IN). Same law; the part's error matters 8x less.
         self.S = np.full((5, 2), BD.IN); self.pin = float(os.environ.get('PIN', '2.0'))
@@ -61,13 +148,19 @@ class Walk:
         g, I = self.g, BD.IN; o = self.o / self.S; A0in = 0.0 if self.pin else g['A0']
         target = (g['A0'] if self.pin else 0.0) + o[0, 0]             # where to put the swing foot (rad), from the placement adder one tick ago
         k = self.st; j = 1 - k; self.ts += DT
-        if (self.ts > g['TMIN'] and s['touch'][j] > 0) or self.ts > g['TMAX']:
+        if self.legs is None:                                                   # hand rule: a timer and a touch, for the whole body
+            swap = (self.ts > g['TMIN'] and s['touch'][j] > 0) or self.ts > g['TMAX']
+        else:                                                                   # leg layer: each leg decides from its own load and hip angle
+            st_new, self.lift = self.legs(s, k); swap = st_new != k
+        if swap:
             self.steps.append((round(self.ts, 3), k)); self.st = k = j; j = 1 - k; self.ts = 0.0
         d = s['comx'] - s['ank'][k]
         a = np.zeros((5, 2)); b = np.zeros((5, 2))
         cmd = self.speed if self.target is None else float(self.o[4, 0]) / 0.4      # the mark adder's arrow (scale 0.4)
         a[0] = (A0in + g['CD'] * d, g['KT'] * (g['P0'] - s['pitch'])); b[0] = (g['CV'] * (s['comv'] - cmd), -g['KTD'] * s['pitchd'])
-        qsw = g['Q_LIFT'] if self.ts < g['LIFT'] * g['TMIN'] * 2 else g['Q_STAND']
+        if self.legs is None: lift = self.ts < g['LIFT'] * g['TMIN'] * 2
+        else: lift = self.lift[j] if hasattr(self, 'lift') else True          # leg layer: the swing leg's own unit says when the knee folds
+        qsw = g['Q_LIFT'] if lift else g['Q_STAND']
         a[1] = (g['KH'] * (target - s['alpha'][j]), g['KK'] * (qsw - s['knee'][j])); b[1] = (-g['KHD'] * s['alphad'][j], -g['KKD'] * s['kneed'][j])
         flat = s['pitch'] - s['hip'][j] - s['knee'][j]
         a[2] = (g['KK'] * (g['Q_STAND'] - s['knee'][k]), g['KF'] * (flat - s['ankle'][j])); b[2] = (-g['KKD'] * s['kneed'][k], -g['KFD'] * s['ankled'][j])

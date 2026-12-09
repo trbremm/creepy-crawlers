@@ -76,6 +76,15 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Walk to a mark</b> (one more adder): commanded speed = gain × (mark − position), capped. It slows as it arrives, and steps in place on the mark.</li>
     <li><b>Hand rules left</b> (scaffolding): which leg is the stance leg, and when they swap (the swing foot touches down after a minimum time, or a maximum time passes). The joint motors are physics, as the fly's wing hinge is.</li>
   </ul>
+  <h2 id="layers">Layers: each leg keeps its own time</h2>
+  <p>The next step (owner, 12-09: "more stratified, localized, integrated parts ... a multiscale integration") stacks the brain in layers, fast and local at the bottom, slow and global at the top: <b>joints</b> (every 2 ms), <b>legs</b> (every 10 ms), <b>body</b> (balance and foot placement, the adders above) and <b>goal</b> (speed, the mark). Each layer talks only to its neighbours.</p>
+  <p>The leg layer came first, because it holds the last hand rule: one timer for the whole body that said when the legs swap. Now each leg is its own stance/swing unit. It times its own swing, lands when its foot touches after a short refractory time (or gives up and lands at a timeout), folds its knee early in the swing, and tells its neighbour when it has taken the load.</p>
+  <ul>
+    <li><b>Rules without a clock fail.</b> Insect-style rules on position only ("land when my foot is ahead of the other") fall within 1–2 s in nearly every run (4 of 72 lasted). A balancing biped needs the step's timing.</li>
+    <li><b>The shelf's hold cell is not a clock.</b> Set by a pulse, it should fade 3% per tick; it peaks at 0.1–0.3 and is gone in ~20 ticks (3 seeds).</li>
+    <li><b>A new timer school failed</b> (0 of 3 seeds): a slow ramp over 30–60 ticks is beyond these small cells.</li>
+    <li><b>The shape answer works.</b> Each leg's clock is the shelf's relay chain (34 slices), the swing flag running down it as a travelling front; the time since lift-off is how far the front has got, read like a ruler. Walking to a mark on fresh worlds (body gains s3, 3 adder seeds × 2 worlds × 7 tests): up 98% / 95% / 98% at 1× / 2× / 3× against 100% / 95% / 100% with the hand timer; mark miss at 1× 0.11 m against 0.25 m. One threshold (when the knee straightens) was set by a grid on two other worlds. With the other body gains (s1) it walks slower than told.</li>
+  </ul>
   <h2 id="results">Results</h2>
   <div id="resultsBody">
   <p>Every school here keeps the shelf adders frozen and learns only the board's wiring gains (9 for standing, 16 for walking) by evolution, with exact sums plus noise standing in for the parts. The tests are fresh worlds with the real shelf adders (seeds 1, 2, 3) at ½×, 1×, 2× and 3× point density, never seen in a school.</p>
