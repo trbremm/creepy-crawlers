@@ -22,3 +22,18 @@ drive and memory parts that do not exist yet, behind the ports those parts will 
 | 9. A world that pays for patience, then the two-hand clockwork again (slow act hand, own waves per option) | open |
 | 10. Rest gate DAgger; latch set/reset comparators as a cell (the dial may make the latch unnecessary: test) | open |
 | 11. The choice in the critters toy (spider sense + rest) | open |
+
+## Next direction (owner 12-09 18:55-18:59): the clown exercise, pain, dopamine
+
+Owner: an actor reaches a goal guided only by the audience's warmer/colder reactions; people choose the GRAIN of each attempt (guess a
+whole action vs probe with small acts). "Memories with more complex abstraction levels vs more basic acts." "We might need pain." "And dopamine."
+Stacked by level (owner 18:39): each level gets its own tiredness/habituation; the reflex and chooser levels here (step 8, 8b failed
+in the meadow: nothing there pays for leaving or for ignoring the spider).
+
+| Step | Status |
+|---|---|
+| 12. Clown world (`decide/clown.py`): a hidden goal; the only guide is a noisy, late warmer/colder signal (the audience); thorn patches. Baselines by hand: always probe (small step, listen), always chunk (long committed runs), adaptive grain. The world must pay for adaptive grain, or it is the wrong world | next |
+| 13. Grain from a confidence counter (two-way counter, PR 92): ticks up on warmer, down on colder; its level sets the chunk length (ticks of commitment on the dial before listening again) | open |
+| 14. Dopamine: prediction error = feedback - expected (expected = a slow counter of recent feedback). It gates the plastic writes (learn only on surprise) and the confidence counter (better than expected -> bigger chunks; worse -> probes). Modulatory points with the neuron-types thread | open |
+| 15. Pain: a fast, strong body signal (thorn, bite, rim) on its own channel. It aborts the committed chunk (resets the dial's pending ticks), drops the grain to probing, and writes a slow-fading "not here" mark on plastic place links; it must not habituate (lam tiny, no use-dependent depression) | open |
+| 16. Chunks from memory: a remembered route or place (memory line / place map, ring bit) is one "big" act; a step is a basic act. Abstraction level = which one the dial commits to. Back in the meadow: return to a remembered food patch vs probe | open |

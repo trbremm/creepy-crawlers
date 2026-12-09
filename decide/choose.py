@@ -130,6 +130,10 @@ class Brain:
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         self.drives = None
+        fp = (self.part or {}).get('fplast') if isinstance(self.part, dict) else None
+        if fp is None and os.environ.get('FPLAST'):
+            v = os.environ['FPLAST']; fp = [lib.meta(v)['rule'][k] for k in ('eta', 'lam', 'a', 'b', 'c')] if not v[0].isdigit() and not v[0] == '-' else [float(x) for x in v.split(',')]
+        self.fplast = None if fp is None else np.broadcast_to(np.asarray(fp, float), (W, 5)).copy(); self.fs = np.zeros(W)
         if self.arm == 'dial':
             import dial as DL
             pl = self.part.get('plast') if self.part is not None else None
@@ -190,6 +194,9 @@ class Brain:
         # senses for the next tick
         self.vf, self.vd = self.eyes.step(o)
         strength = np.clip(self.fear_gain * np.hypot(*self.vd.T), 0, 1.5)
+        if self.fplast is not None:                                            # reflex-level habituation: a plastic eye -> fear link (neurons/plastic.py rule)
+            P = self.fplast; pre = strength; post = np.clip(self.fear, 0, 1); strength = pre * (1 + np.tanh(self.fs))
+            self.fs = (1 - P[:, 1]) * self.fs + P[:, 0] * (P[:, 2] * pre * post + P[:, 3] * pre + P[:, 4] * post)
         if self.hold is None: self.hm = np.maximum(strength, 0.97 * self.hm); self.fear = self.hm
         else: self.fear = np.clip(self.hold.step(np.stack([strength, np.zeros(W)], 1)[:, None])[:, 0], 0, 1.5)
         self.last = dict(gf=np.asarray(gf, float).copy(), gr=np.asarray(gr, float).copy(), fear=self.fear.copy(), held=held.copy())
