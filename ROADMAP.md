@@ -34,7 +34,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Plan | What | Status |
 |---|---|---|
-| [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
+| [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08; **§1–2 done 12-09** (`memory/`: ring close = bit and clock by operation; ring bit school, 1 part ready; site `docs/memory/`) |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
 | `library/calib.py` (log 2026-12-09 07:59) | Recalibrating frozen parts with no retraining (owner 12-09: "adjustments that don't need retraining ... eigen or other methods"; the "sleep probe"). | **started 12-09**: eigen/geometric calibrations fail (worse than averaging); the sleep probe (one gain from the part's own 1x answers, or the port's unit-arrow spec) lifts the fruit fly to 23.0-25.7 fruit at 1x-3x (from 17.3-21.2, 3 seeds x 10 worlds), the adder 2x-3x error by a quarter; ½x not a gain problem. **Normalizer cell** (12-09, owner "Do it"): misses its bar 0/6 but flies best (24.8-28.3 fruit at 1x, above the probe 9/9). Next: brake with the normalizer, normalizer for the grasshopper and seek, a probe per shelf part, probes for clocked chains |
 | `hopper/` (log 2026-12-09 00:16) | The grasshopper: walks on library parts, judges jumps by peering (shelf eye, relay as delay line, adders, seams) and one new range cell. | **started 12-09**: works at 1x density (as good as the true distance, 3 seeds); 2x-3x not yet. Next: fix the chain at 2x-3x, a "decide" school (walk or jump, how long to peer), landing |
@@ -114,6 +114,11 @@ neurons placed in space that hear each other by distance, with structure that ca
 - In the critters toy (Library bug, Scan s1-s3; JS = Python to 4e-6).
 - Next: the commit as a ring memory bit (`ribbon/PLAN_basic_volumes.md` section 1); a school that reads the scan's bearing of obstacles (go round, follow the wall).
 
+
+### 3d. Memory, the first rung of refined cognition (`memory/`, site `docs/memory/`; owner 12-09: "Yes, do that"): **started 12-09**
+- Goal (owner via the project chat): hold a choice, remember where things were, later choose between skills.
+- Done: ring close (shelf relay through one join) = memory bit, + one half-turn seam = clock, by operation (2 of 5 relays, n 4–32, ½×–3×); ring bit school, `bit_ring_b4_s2` ready (98.6–100% at 1×–3×, flicker-proof 3,000 ticks). Failed: override-fed relay latch (a ring is a delay line), analog arrow loop (drifts to fixed directions). Log 2026-12-09.
+- Next: place memory (a map of ring bits read through the shelf eye); the bit in front of the decision thread's selector and the antennae commit; the relay ring as a tape for sequences.
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.

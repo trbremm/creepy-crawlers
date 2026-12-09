@@ -36,8 +36,8 @@ class DenseStrip:
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Sx); self.th, self.base, self.A, self.sl = torch.cat(TH), torch.cat(BASE), torch.cat(A), torch.cat(SL)
         self.isf = torch.cat(ISF); B, G = torch.cat(Bc), torch.cat(Gc); N = len(x); self.N, self.S = N, S
         dsl = self.sl[:, None] - self.sl[None]
-        if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2
-        ok = dsl.abs() <= 2; ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)
+        if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2           # a ring (as port.Strip(loop=True)): slices wrap round
+        ok = dsl.abs() <= (1 if (loop and S < 5) else 2); ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)   # S < 5: no +-2 (port._pairs)
         dz = s[J] - s[I]
         if loop: dz = torch.remainder(dz + S / 2, S) - S / 2
         d = torch.sqrt((x[J] - x[I]) ** 2 + (y[J] - y[I]) ** 2 + dz ** 2 + 1e-9)
