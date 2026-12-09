@@ -24,6 +24,48 @@ function fromWorld(WORLD, seed) {      // world.js output -> chunks (CH) and ram
   return { CH, RAMPS };
 }
 
+// ---------- drawing order (owner 12-09: "inconsistent Z levels") ----------
+// Each piece is a vertical prism: a footprint P (world x, y), a top zt and a bottom zb. The camera looks down along +b (away)
+// and -z, so along any line of sight b grows. Two pieces whose footprints overlap: the higher one is nearer (drawn later).
+// Two pieces with separate footprints: in each column of a (screen across) the one with the smaller b is met first, whatever
+// their heights. Only pieces that overlap on screen get an edge; the edges are then sorted (Kahn); a cycle falls back to depth.
+function rampPiece(R, chunks, trim = 1.6) {     // a ramp's footprint without its ends: each end is cut back until it leaves the floor it rests on
+  const dx = R[3] - R[0], dy = R[4] - R[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = (R[6] || 1.6) / 2 + 0.3;
+  const cut = (x, y, z, sx) => { const C = (chunks || CH).find(C => Math.abs(C.z - z) < 3 && inside(C.P, x, y)); let t = Math.min(trim, L * 0.3);
+    if (C) while (t < L * 0.45 && inside(C.P, x + sx * ux * t, y + sx * uy * t)) t += 0.25; return t + (C ? 0.3 : 0); };
+  const t0 = cut(R[0], R[1], R[2], 1), t1 = cut(R[3], R[4], R[5], -1), a = [R[0] + ux * t0, R[1] + uy * t0], b = [R[3] - ux * t1, R[4] - uy * t1];
+  return { P: [[a[0] - uy * w, a[1] + ux * w], [b[0] - uy * w, b[1] + ux * w], [b[0] + uy * w, b[1] - ux * w], [a[0] + uy * w, a[1] - ux * w]],
+    zt: Math.max(R[2], R[5]) + 0.5, zb: Math.min(R[2], R[5]) - 1.5,
+    zAt: (x, y) => { const u = Math.max(0, Math.min(1, ((x - R[0]) * ux + (y - R[1]) * uy) / L)); return R[2] + (R[5] - R[2]) * u + 0.5; } };   // a ramp slopes: its top along its length
+}
+function chunkPiece(C) { return { P: C.P, zt: Math.max(C.z, ...C.levels.filter(L => !L.sunk).map(L => L.z)), zb: C.z - C.depth }; }
+function order(items, view) {          // items: [{ P, zt, zb, ... }] -> the same items, back to front
+  const W = view || V, ab = q => [W.RC * q[0] + W.RS * q[1], -W.RS * q[0] + W.RC * q[1]];
+  const n = items.length, A = items.map(it => it.P.map(ab));
+  const box = items.map((it, i) => { let a0 = 1e9, a1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of A[i]) { a0 = Math.min(a0, q[0]); a1 = Math.max(a1, q[0]);
+    for (const z of [it.zt, it.zb]) { const y = q[1] + z * W.TT; y0 = Math.min(y0, y); y1 = Math.max(y1, y); } } return { a0, a1, y0, y1 }; });
+  const segX = (Q, a) => { let lo = Infinity, hi = -Infinity; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const p = Q[j], q = Q[i];
+    if ((p[0] <= a) !== (q[0] <= a)) { const b = p[1] + (a - p[0]) / (q[0] - p[0]) * (q[1] - p[1]); lo = Math.min(lo, b); hi = Math.max(hi, b); } } return lo <= hi ? [lo, hi] : null; };
+  const overlapXY = (i, j) => { const pts = items[i].P.filter(q => inside(items[j].P, q[0], q[1])).concat(items[j].P.filter(q => inside(items[i].P, q[0], q[1]))); return pts.length ? pts : null; };
+  const before = Array.from({ length: n }, () => new Set());     // before[j]: pieces to draw before j
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const bi = box[i], bj = box[j]; if (bi.a1 <= bj.a0 || bj.a1 <= bi.a0 || bi.y1 <= bj.y0 || bj.y1 <= bi.y0) continue;
+    let front = 0;     // +1: j in front of i, -1: i in front of j
+    const sh = overlapXY(i, j); if (sh) { const zi = q => items[i].zAt ? items[i].zAt(q[0], q[1]) : items[i].zt, zj = q => items[j].zAt ? items[j].zAt(q[0], q[1]) : items[j].zt; let v = 0;
+      for (const q of sh) v += zj(q) - zi(q); front = v > 0 ? 1 : v < 0 ? -1 : 0; }   // stacked: the higher one where they overlap is nearer
+    else { const a0 = Math.max(bi.a0, bj.a0), a1 = Math.min(bi.a1, bj.a1); let v = 0;
+      for (let k = 1; k < 8; k++) { const a = a0 + (a1 - a0) * k / 8, si = segX(A[i], a), sj = segX(A[j], a); if (si && sj) v += (si[0] + si[1]) - (sj[0] + sj[1]); }
+      front = v > 0 ? 1 : v < 0 ? -1 : 0; }
+    if (front > 0) before[j].add(i); else if (front < 0) before[i].add(j); }
+  const fall = (i) => { const it = items[i], c = A[i].reduce((s, q) => [s[0] + q[0], s[1] + q[1]], [0, 0]); return c[1] / A[i].length - it.zt / W.TT; };   // plain depth, for ties and cycles
+  const out = [], done = new Array(n).fill(false);
+  while (out.length < n) { let pick = -1, best = -Infinity;
+    for (let i = 0; i < n; i++) if (!done[i] && [...before[i]].every(k => done[k])) { const d = fall(i); if (d > best) { best = d; pick = i; } }
+    if (pick < 0) for (let i = 0; i < n; i++) if (!done[i]) { const d = fall(i); if (d > best) { best = d; pick = i; } }    // a cycle: farthest first
+    done[pick] = true; out.push(items[pick]); }
+  return out;
+}
+
 // ---------- drawing ----------
 const pr = (x, y, z) => Vivarium.proj(V, x, y, z), dep = (x, y) => Vivarium.depth(V, x, y);
 const path = pts => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
@@ -132,5 +174,5 @@ function drawUpsideDown(C, t) {   // surreal: a meadow hanging grass-down, its s
   Vivarium.chunk(g, V, rings.slice().reverse().map((R, k, A) => ({ ...R, s: 1 - R.s })), C.c[0], C.c[1], C.z, C.seed, t);
 }
 
-root.VivDraw = { use, fromWorld, drawChunk, ramp, cliffs, texture, inside, polyOf, pr: (x, y, z) => pr(x, y, z), dep: (x, y) => dep(x, y) };
+root.VivDraw = { order, rampPiece, chunkPiece, use, fromWorld, drawChunk, ramp, cliffs, texture, inside, polyOf, pr: (x, y, z) => pr(x, y, z), dep: (x, y) => dep(x, y) };
 })(typeof window !== 'undefined' ? window : globalThis);
