@@ -223,6 +223,30 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   body than the shelf piece. Lesson: screen shelf parts in the board before schooling; a school's bar (piece hold error) need not predict the
   board.
 
+### 15. FOLLOW: a control told us which skill, and the bar had to be the chain
+- **Ask:** replace the hand follow-the-leader rule (item 14's board ate 14.0 food at 12 segments, the hand rule 17.2).
+- **Controls before any school:** keep the board, swap each relay piece for an *exact* rule. Exact delay 13.7, exact leaky follower 17.2.
+  The relay was doing its job; a delay was the wrong job. Item 14's guess (relay imprecision) was wrong, and two schools were spent on it.
+- **School:** one cell `[F, P, P]` taught a leak (out += (in − out)/5, one tick late), averaged links, ½×–3×, 3,000 steps (3.5 min).
+  3 seeds; 2 met the offline bar. In the board at 12 segments all three beat the relay board, seed 3 the hand rule.
+- **Failed at 16 segments:** each joint follows its neighbour's *real* bend, so the cells form a chain; a steady gain of 1.1–1.3 grows
+  joint by joint and coils the body (tail first 3.3 food). Offline single-cell error did not show it; a 16-cell chain test did.
+- **Fix: school it as the chain it will be.** Fine-tune each cell in chains of 2–6 copies, every cell scored against the teacher applied k
+  times (2,000 steps). Seed 3: 13.2 / 17.6 / 18.2 food at 6 / 12 / 16 segments head first (hand 13.6 / 17.2 / 18.3), ½×–3× 15.1–17.2.
+  Seeds 1, 2 fine at 12, still coil tail first at 16 (1 of 3 at every length). In the critters toy (LOG 12-09 09:08).
+- **Lessons:** (1) **an exact-rule control in the board** tells you which skill is missing before you school anything. (2) A part that
+  feeds itself through the body (chain, loop) must be schooled and scored in that chain.
+
+### 16. GAP and CHOOSE: picking one of several equals is not learned (yet)
+- **Ask:** replace the spider's gap pick (the middle of the widest gap between radii, and stop when none is wider than 36°).
+- **Tried:** a ring on the hub's touch (port columns `[F, P]`, three targets, with a hub channel); the vision eye's ring part (trained gain and
+  read-out per point). The eye part compares 2–3 gaps (1–4° error) but with many near-equal gaps lights several, its arrow points between,
+  and the webs bundle (24–52 radii, unevenness 0.4–1.5 against 0.06; 0 of 4 parts). Port columns learn only "emptiness" (0 of 6).
+- **The skill alone (CHOOSE):** light only one of several near-equal peaks. 0 of 4: none beats sharpening the field (one 0.10–0.50 vs 0.48),
+  on ties 0.17–0.29. The hub (a mean every column hears) did not help. Same failure as the antennae's commit (item 13) and the ring-attractor port.
+- **Lesson:** **breaking a symmetry (choosing) is the one skill our schools have not made.** Next tries: a bistable shape (even-seamed memory
+  ring), choosing by the body (turn until the first wide gap), noise in the school so ties must be broken (LOG 12-09 08:50).
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -243,6 +267,9 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
 | One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
 | Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
+| Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
+| FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
+| GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 
 ## Checklist for a new school (copy into your log entry)
 

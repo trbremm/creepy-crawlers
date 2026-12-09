@@ -130,7 +130,15 @@ neurons placed in space that hear each other by distance, with structure that ca
 - The owner's framing: hearing is a vehicle for general lessons.
 
 ### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
-- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). Open: close the gap to the hand follow-the-leader rule; give the seeing bug and the arena bugs the bend.
+- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). **Gap to the hand rule closed (LOG 12-09 09:08):** the FOLLOW cell (a trained leaky follower, schooled as a chain) eats as the hand rule at 6-16 segments (1 of 3 seeds holds at 16). Open: give the seeing bug and the arena bugs the bend.
+
+### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
+- Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
+- Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
+  is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing
+  by the body, noise in the school.
+- Left, in order: grasshopper sway (shelf clock is a pulse at period 24, not a sine; the range cell was trained on the sine), antenna commit,
+  sequencers (spider, grasshopper), field port.
 
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
 - Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).

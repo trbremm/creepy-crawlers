@@ -60,7 +60,7 @@ class Brain {
     this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null; if (this.bend) this.setBend(true); }
   setAntenna(name) { this.antenna = name; this.scan = name && P.scans && P.scans[name] ? new ScanAntenna(name) : null; this.ant = name && !this.scan ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
-  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCORD) : null; }       // turn by bending (library/bendsteer.py, arm joint)
+  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
   setReverse(on) { this.reverse = !!on; }
   reset() {}
   eyes(head, th, food) { return this.seer ? SB.ringEyes(head, th, food, this.seer.N) : V.eyes(head, th, food); }
@@ -87,14 +87,17 @@ class Brain {
 // The steer bends the leading joint; every other joint's target is what its neighbour on the leading side bent one segment of travel
 // ago, carried by a piece of the bend cord part (4 slices behind a field slice) that takes one tick per SEG / msub of travel. Walking
 // backwards the tail leads. The odometer, the head gain and the joint servo are the only hand-written pieces.
+// Since LOG 2026-12-09 09:08 (ARM=leaky) the piece is the trained FOLLOW cell (a leaky follower, library/follow_school.py), ticked
+// BENDRATE times per segment of travel; a relay piece name still gives the old board (ARM=joint).
 class JointCords {
-  constructor(nj, name) { const p = part(name); this.slots = [null, p, p, p, p]; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
-    this.out = new Array(nj).fill(0); this.odo = 0; this.msub = this.lag(); }
+  constructor(nj, name) { const p = part(name), cell = P.cells[name]; this.slots = cell ? cell.slots.map(c => c === 'F' ? null : p) : [null, p, p, p, p];
+    this.oi = cell ? cell.outs[0] : 4; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
+    this.out = new Array(nj).fill(0); this.odo = 0; this.msub = cell ? P.consts.BENDRATE : this.lag(); }
   lag() { const st = new SB.Strip(this.slots), h = st.state(); for (let t = 1; t < 40; t++) { const ar = st.step(h, [[0.8, 0]]); if (ar[4][0] > 0.4) return t; } return 5; }
   step(lead, b, fwd) {                                // lead: the leading joint's target / BMAX; b: bends / BMAX; fwd: signed travel (m) -> targets / BMAX
     this.odo += fwd; const d = P.consts.SEG / this.msub, nj = this.nj;
     while (Math.abs(this.odo) >= d) { const sg = this.odo > 0 ? 1 : -1; this.odo -= sg * d;
-      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[4][0]; } }
+      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[this.oi][0]; } }
     return this.out;
   }
 }
