@@ -34,10 +34,12 @@ import eye as E, stack as SK
 DN.KEEP_HEAR = False
 G = FL.G; DT = FL.DT; SUB = int(os.environ.get('SUB', '2'))                     # physics steps per brain tick (2 x 0.5 ms = 1 ms)
 GUST = float(os.environ.get('GUST', '0'))                                       # gusts: random pushes of GUST x weight, new every 0.3 s on average (walk/flight.py)
+SOFT = 0.05                                                                     # a soft landing: reach the fruit slower than 5 cm/s
 NOM = 12; ROOM = 0.5; EAT = 0.02; FR = 0.012                                    # ommatidia per ring; room; eating distance; fruit radius
 W = dict(GE=float(os.environ.get('GE', '0.37')), GF=float(os.environ.get('GF', '1.2')), GH=float(os.environ.get('GH', '0.04')),
          KP=float(os.environ.get('KP', '0.1')), KR=float(os.environ.get('KR', '0.022')), GZ=float(os.environ.get('GZ', '0.5')), GV=float(os.environ.get('GV', '0.6')),
          KZ=float(os.environ.get('KZ', '0.6')), GY=float(os.environ.get('GY', '0.5')), GR=float(os.environ.get('GR', '0.02')), KY=float(os.environ.get('KY', '1.0')))
+if os.environ.get('GAINS'): W.update(json.load(open(os.environ['GAINS']))['gains'])           # school 3's wiring gains (fly/gainschool.py)
 
 
 # ------------------------------------------------------------------ senses
@@ -53,16 +55,38 @@ def ring_dirs(n, plane):
 
 
 
-def ommatidia(fly, fruit, plane):
-    """brightness per eye column. Each column pools a strip of facets across the ring's plane (out to 75 deg from it), so a column sees the
-    fruit's direction projected onto the ring: a soft blob of width = acceptance angle (half the spacing) + the fruit's angular size, as
-    vision/bearing.py's scenes; contrast 0.6 on a dim floor 0.05. (A ring of single facets misses a fruit 40 deg above it.)"""
-    d = fruit - fly.p; dist = np.linalg.norm(d) + 1e-9; u = fly.Rm.T @ (d / dist)                   # fruit direction in the body frame
+def ring_brightness(u, dist, plane):
+    """brightness per eye column for a fruit in body direction u (unit) at distance dist. Each column pools a strip of facets across the
+    ring's plane (out to 75 deg from it), so a column sees the fruit's direction projected onto the ring: a soft blob of width = acceptance
+    angle (half the spacing) + the fruit's angular size, as vision/bearing.py's scenes; contrast 0.6 on a dim floor 0.05. (A ring of single
+    facets misses a fruit 40 deg above it.)"""
     a, c, off = (u[0], u[1], u[2]) if plane == 'h' else (u[0], u[2], u[1])
     az = math.atan2(c, a); out = math.asin(np.clip(off, -1, 1)); ph = 2 * np.pi * np.arange(NOM) / NOM
     dd = np.remainder(ph - az + np.pi, 2 * np.pi) - np.pi; acc = 0.5 * 2 * np.pi / NOM; size = np.arctan(FR / dist)
     vis = 1.0 if abs(out) < np.deg2rad(75) else 0.0
     return 0.05 + 0.6 * vis * np.exp(-dd ** 2 / (2 * (acc ** 2 + size ** 2)))
+
+
+def ommatidia(fly, fruit, plane):
+    d = fruit - fly.p; dist = np.linalg.norm(d) + 1e-9; return ring_brightness(fly.Rm.T @ (d / dist), dist, plane)
+
+
+def loom_input(bh, bv):
+    """the looming sense written to the loom cell's field: each ring's mean brightness, adapted to the far-away level (photoreceptors
+    adapt to the background) and amplified: 12 (mean - 0.114), clipped to [0, 1.2]. A near fruit is wide, so the whole ring brightens:
+    0 far, 0.06 at 10 cm, 0.18 at 6 cm, 0.36 at 4 cm, 0.96 at 2 cm (log 2026-12-09: the raw mean, 0.19-0.24 between 40 and 6 cm, was too
+    flat for the loom school)"""
+    f = lambda b: float(np.clip(12 * (np.mean(b) - 0.114), 0, 1.2))
+    return np.array([f(bh), f(bv)])
+
+
+D_NEAR, D_FAR = float(os.environ.get('D_NEAR', '0.01')), float(os.environ.get('D_FAR', '0.10'))
+
+
+def brake_teacher(dist):
+    """g = how much of the cruise speed to keep: 1 beyond D_FAR (10 cm), 0 at D_NEAR (1 cm), a ramp between. With the exact brake a
+    6 cm ramp still hit the fruit at 14-15 cm/s (attitude lag); 10 cm lands most contacts under 5 cm/s"""
+    return float(np.clip((dist - D_NEAR) / (D_FAR - D_NEAR), 0, 1))
 
 
 def senses(fly, fruit):
@@ -116,23 +140,61 @@ class ExactAdders:
 LEAN, LEVEL, STEADY, CLIMB, TURN = range(5)
 
 
+def turn(v, u):
+    """port.turn with a control arrow: v turned by the angle of u (the twist join)"""
+    ph = math.atan2(u[1], u[0]); c, s_ = math.cos(ph), math.sin(ph); return np.array([c * v[0] - s_ * v[1], s_ * v[0] + c * v[1]])
+
+
+class Cell:
+    """a shelf cell [F, P, P] on the field port (density m, averaged links); step(field arrow) -> slice 1's whole arrow"""
+    def __init__(self, part, m=1.0, rng=None):
+        self.st = DN.DenseStrip([None, part, part], m, True, rng or np.random.default_rng(0)); self.h = self.st.zeros(1)
+    @torch.no_grad()
+    def step(self, f):
+        self.h, ar = self.st.step(self.h, torch.tensor(np.asarray(f), dtype=torch.float32)[None, None]); return ar[0, 1].numpy().astype(float)
+
+
+class Brake:
+    """the landing skill (log 2026-12-09 00:20): loom cell (school 2) -> g; shelf number-to-angle cell -> control arrow u at arccos g;
+    two twist joins (+phi, and -phi = the control mirrored) into one more arrow adder: R(+phi) v + R(-phi) v = 2 g v, the eye arrow
+    scaled by g. kind 'part' = trained parts; 'exact' = g from the true distance, exact arrow, exact sum (same ticks)."""
+    def __init__(self, kind, seed, m=1.0, rng=None):
+        self.kind = kind; self.g, self.u, self.out = 1.0, np.array([1.0, 0.0]), np.zeros(2); self.dist = 1.0
+        if kind == 'part':
+            self.loom = Cell(lib.load(f'loom_avg_s{seed}'), m, rng); self.nang = Cell(lib.load(os.environ.get('NANGLE', 'nangle_avg3x_s2')), m, rng)
+            self.add = Adders(lib.load(f'sum_avg_s{seed}'), 1, m, rng)
+    def step(self, s, eh, dist):
+        g0, u0 = self.g, self.u; a, b = turn(eh, u0), turn(eh, np.array([u0[0], -u0[1]]))
+        if self.kind == 'part':
+            self.g = float(self.loom.step(loom_input(s['bh'], s['bv']))[0]); self.u = self.nang.step([np.clip(g0, -1, 1), 0.0]); self.out = self.add.step(a[None], b[None])[0]
+        else:
+            self.g = brake_teacher(self.dist); self.u = np.array([np.clip(g0, -1, 1), math.sqrt(max(0.0, 1 - min(1.0, g0 * g0)))]); self.out = a + b
+        self.dist = dist
+        return self.out
+
+
+
+
 class Brain:
-    def __init__(self, adders, eyeH, eyeV):
-        self.A, self.eH, self.eV = adders, eyeH, eyeV; self.o = np.zeros((5, 2)); self.eh = np.zeros(2); self.ev = np.zeros(2); self.trace = {}
+    def __init__(self, adders, eyeH, eyeV, brake=None):
+        self.A, self.eH, self.eV, self.B = adders, eyeH, eyeV, brake; self.sc = np.zeros(2); self.o = np.zeros((5, 2)); self.eh = np.zeros(2); self.ev = np.zeros(2); self.trace = {}
     def __call__(self, fly, fruit):
         s = senses(fly, fruit); o = self.o                                        # o: every adder's arrow of the previous tick (the port lag)
         a = np.zeros((5, 2)); b = np.zeros((5, 2))
-        a[LEAN], b[LEAN] = W['GE'] * self.eh, -W['GF'] * s['flow']
+        eye_in = self.eh if self.B is None else 0.5 * self.sc                     # with the brake: the eye arrow scaled by g (2 g v / 2)
+        a[LEAN], b[LEAN] = W['GE'] * eye_in, -W['GF'] * s['flow']
         a[LEVEL], b[LEVEL] = o[LEAN], -s['tilt']
         a[STEADY], b[STEADY] = o[LEVEL], -W['GH'] * s['halt']
         a[CLIMB], b[CLIMB] = (W['GZ'] * self.ev[1], 0), (-W['GV'] * s['vz'], 0)
+        if self.B is not None: a[CLIMB] = turn(a[CLIMB], self.B.u)                # one twist: x = g x eye-up
         a[TURN], b[TURN] = (W['GY'] * self.eh[1], 0), (-W['GR'] * s['r'], 0)
         self.o = self.A.step(a, b)
+        if self.B is not None: self.sc = self.B.step(s, self.eh, float(np.linalg.norm(fruit - fly.p))).copy()
         if isinstance(self.eH, PerfectEye): self.eh, self.ev = self.eH.step_true(fly, fruit), self.eV.step_true(fly, fruit)
         else: self.eh, self.ev = self.eH.step(s['bh']), self.eV.step(s['bv'])
         o = self.o; cz = max(float(np.dot(fly.Rm[:, 2], [0, 0, 1])), 0.3)
         phi = FL.PHI_HOVER * math.sqrt(max(1 + W['KZ'] * o[CLIMB, 0], 0) / cz); dr = -W['KR'] * o[STEADY, 1]
-        self.trace = dict(lean=o[LEAN].copy(), steady=o[STEADY].copy(), climb=float(o[CLIMB, 0]), turn=float(o[TURN, 0]), eh=self.eh.copy(), ev=self.ev.copy())
+        self.trace = dict(lean=o[LEAN].copy(), steady=o[STEADY].copy(), climb=float(o[CLIMB, 0]), turn=float(o[TURN, 0]), eh=self.eh.copy(), ev=self.ev.copy(), g=self.B.g if self.B else 1.0)
         return dict(phiL=float(np.clip(phi * (1 - dr), 0, 3.0)), phiR=float(np.clip(phi * (1 + dr), 0, 3.0)),
                     phi0=float(np.clip(-W['KP'] * o[STEADY, 0], -0.6, 0.6)), yaw=float(np.clip(W['KY'] * o[TURN, 0], -1, 1)))
 
@@ -149,38 +211,39 @@ def new_fruit(rng): return np.array([rng.uniform(0.08, ROOM - 0.08), rng.uniform
 def world(brain, seed, secs=20.0, record=0):
     rng = np.random.default_rng(seed); fly = FL.Fly((rng.uniform(0.1, 0.4), rng.uniform(0.1, 0.4), 0.15), seed)
     fly.Rm = FL.rot(np.array([0, 0, rng.uniform(-np.pi, np.pi)])); fruit = new_fruit(rng); eaten, crashes, tr, u, k = 0, 0, [], None, 0
-    pause = 0; dists = []
+    pause = 0; dists = []; speeds = []
     while fly.t < secs:
         if k % SUB == 0: u = brain(fly, fruit) if pause <= 0 else dict(phiL=FL.PHI_HOVER, phiR=FL.PHI_HOVER, phi0=0.0, yaw=0.0)
         fly.step(u, GUST); k += 1; pause -= 1
         if record and k % record == 0: tr.append(dict(t=round(fly.t, 4), p=fly.p.round(4).tolist(), R=fly.Rm.round(3).tolist(), u={a: round(b, 3) for a, b in u.items()},
                                                     fruit=fruit.round(3).tolist(), eaten=eaten, b={a: np.round(v, 3).tolist() for a, v in getattr(brain, 'trace', {}).items()}))
-        if np.linalg.norm(fly.p - fruit) < EAT: eaten += 1; fruit = new_fruit(rng)
+        if np.linalg.norm(fly.p - fruit) < EAT: eaten += 1; speeds.append(float(np.linalg.norm(fly.v))); fruit = new_fruit(rng)
         tilt = math.acos(np.clip(fly.Rm[2, 2], -1, 1))
         if fly.p[2] <= 0 or tilt > np.deg2rad(80) or np.any(fly.p < -0.02) or np.any(fly.p > ROOM + 0.02):
             crashes += 1; fly.p = np.clip(fly.p, 0.05, ROOM - 0.05); fly.p[2] = max(fly.p[2], 0.1); fly.v[:] = 0; fly.w[:] = 0
             fly.Rm = FL.rot(np.array([0, 0, heading(fly.Rm)[1]])); pause = int(0.5 / DT)
         if k % 200 == 0: dists.append(float(np.linalg.norm(fly.p - fruit)))
-    return dict(eaten=eaten, crashes=crashes, mean_dist_cm=round(100 * float(np.mean(dists)), 2)), tr
+    return dict(eaten=eaten, crashes=crashes, mean_dist_cm=round(100 * float(np.mean(dists)), 2), soft=int(sum(v < SOFT for v in speeds)),
+                contact_cm_s=round(100 * float(np.mean(speeds)), 1) if speeds else None), tr
 
 
-def make(adder, seed, m=1.0, eye='part', rng_seed=0):
+def make(adder, seed, m=1.0, eye='part', rng_seed=0, brake=None):
     if adder == 'hand': return Hand()
     rng = np.random.default_rng(1000 + rng_seed)
     eH, eV = (PerfectEye('h'), PerfectEye('v')) if eye == 'perfect' else (Eye(seed, m, rng), Eye(seed, m, rng))
     A = ExactAdders(5) if adder == 'exact' else Adders(lib.load(f'sum_avg_s{seed}'), 5, m, rng)
-    return Brain(A, eH, eV)
+    return Brain(A, eH, eV, Brake(brake, seed, m, rng) if brake else None)
 
 
 def evaluate():
-    ADD = os.environ.get('ADDERS', 'hand,exact,part').split(','); SEEDS = [int(s) for s in os.environ.get('SEEDS', '1,2,3').split(',')]
+    ADD = os.environ.get('ADDERS', 'hand,exact,part').split(','); BRK = os.environ.get('BRAKE') or None; SEEDS = [int(s) for s in os.environ.get('SEEDS', '1,2,3').split(',')]
     MS = [float(v) for v in os.environ.get('MS', '1').split(',')]; NW = int(os.environ.get('WORLDS', '10')); EYE = os.environ.get('EYE', 'part')
     SECS = float(os.environ.get('SECS', '20')); rows = []; t0 = time.time()
     for adder in ADD:
         for seed in (SEEDS if adder != 'hand' else [0]):
             for m in (MS if adder == 'part' or (adder == 'exact' and EYE == 'part') else [1.0]):
                 for wd in range(NW):
-                    r, _ = world(make(adder, seed, m, EYE, wd), 500 + wd, SECS); rows.append(dict(adder=adder, eye=EYE, seed=seed, m=m, world=wd, **r))
+                    r, _ = world(make(adder, seed, m, EYE, wd, BRK), 500 + wd, SECS); rows.append(dict(adder=adder, eye=EYE, brake=BRK, seed=seed, m=m, world=wd, gust=GUST, **r))
                     print(json.dumps(rows[-1]), f'{time.time() - t0:.0f}s', flush=True)
     out = f'{HERE}/results/fly_eval{os.environ.get("TAG", "")}.json'; json.dump(dict(W=W, secs=SECS, rows=rows), open(out, 'w'), indent=1); print('wrote', out)
 

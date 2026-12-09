@@ -1,0 +1,113 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.52449
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.01161
+  },
+  {
+   "step": 500,
+   "m": 3.0,
+   "loss": 0.01624
+  },
+  {
+   "step": 750,
+   "m": 0.5,
+   "loss": 0.01434
+  },
+  {
+   "step": 1000,
+   "m": 2.0,
+   "loss": 0.01334
+  },
+  {
+   "step": 1250,
+   "m": 0.5,
+   "loss": 0.04186
+  },
+  {
+   "step": 1500,
+   "m": 1.0,
+   "loss": 0.00709
+  },
+  {
+   "step": 1750,
+   "m": 1.0,
+   "loss": 0.00691
+  },
+  {
+   "step": 2000,
+   "m": 2.0,
+   "loss": 0.00753
+  },
+  {
+   "step": 2250,
+   "m": 0.75,
+   "loss": 0.00849
+  },
+  {
+   "step": 2500,
+   "m": 1.0,
+   "loss": 0.005
+  },
+  {
+   "step": 2750,
+   "m": 2.0,
+   "loss": 0.00623
+  },
+  {
+   "step": 3000,
+   "m": 1.0,
+   "loss": 0.0065
+  }
+ ],
+ "kind": "cell",
+ "job": "loom",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(loom horizontal ring, loom up-down ring): fly/fly.py loom_input"
+  ],
+  "outputs": [
+   "g: share of cruise speed to keep"
+  ]
+ },
+ "school": {
+  "script": "fly/loomcell.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "g = clip((d - 1 cm) / 9 cm, 0, 1), one tick late; fruit 0.5-40 cm, any direction"
+ },
+ "scores": {
+  "m0.5": 0.3288,
+  "m0.5_near": 0.3027,
+  "m1": 0.0803,
+  "m1_near": 0.0906,
+  "m2": 0.0907,
+  "m2_near": 0.1043,
+  "m3": 0.0888,
+  "m3_near": 0.1004
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
+ "minutes": 1.9,
+ "log": "log/2026-12-09 (landing school)"
+}
