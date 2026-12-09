@@ -1,0 +1,150 @@
+{
+ "name": "antscan_avg_s1",
+ "kind": "cell",
+ "job": "antscan",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "F",
+   "P",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(steer in, 0)",
+   "own (left) feeler arrow t(sin phi, cos phi)",
+   "other (right) feeler arrow"
+  ],
+  "outputs": [
+   "steer out"
+  ],
+  "pair": "mirror pair: steer = (g(x) - g(mirror x)) / 2"
+ },
+ "school": {
+  "script": "library/antscan.py school",
+  "env": {
+   "SEED": 1,
+   "STEPS": 2000
+  },
+  "windows": 1345,
+  "avg": true,
+  "ms": [
+   0.5,
+   0.75,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "teacher": "latch: at the first touch commit to turning away from the side of the summed touch arrows; hold while the held touch (decay .96/tick) > .04; steer (1-hm) s + d min(1, .3 + 1.4 hm)"
+ },
+ "scores": {
+  "m0.5": {
+   "rmse": 0.6837,
+   "sign_when_turning": 0.4043
+  },
+  "m1": {
+   "rmse": 0.6837,
+   "sign_when_turning": 0.415
+  },
+  "m2": {
+   "rmse": 0.6837,
+   "sign_when_turning": 0.4253
+  },
+  "m3": {
+   "rmse": 0.6837,
+   "sign_when_turning": 0.4193
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on held-out arena windows at 1x",
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.46069
+  },
+  {
+   "step": 100,
+   "loss": 0.58965
+  },
+  {
+   "step": 200,
+   "loss": 0.5264
+  },
+  {
+   "step": 300,
+   "loss": 0.46726
+  },
+  {
+   "step": 400,
+   "loss": 0.45665
+  },
+  {
+   "step": 500,
+   "loss": 0.55112
+  },
+  {
+   "step": 600,
+   "loss": 0.42867
+  },
+  {
+   "step": 700,
+   "loss": 0.49026
+  },
+  {
+   "step": 800,
+   "loss": 0.43801
+  },
+  {
+   "step": 900,
+   "loss": 0.49292
+  },
+  {
+   "step": 1000,
+   "loss": 0.53165
+  },
+  {
+   "step": 1100,
+   "loss": 0.4397
+  },
+  {
+   "step": 1200,
+   "loss": 0.51438
+  },
+  {
+   "step": 1300,
+   "loss": 0.39666
+  },
+  {
+   "step": 1400,
+   "loss": 0.45654
+  },
+  {
+   "step": 1500,
+   "loss": 0.35988
+  },
+  {
+   "step": 1600,
+   "loss": 0.347
+  },
+  {
+   "step": 1700,
+   "loss": 0.57018
+  },
+  {
+   "step": 1800,
+   "loss": 0.48793
+  },
+  {
+   "step": 1900,
+   "loss": 0.394
+  },
+  {
+   "step": 2000,
+   "loss": 0.47911
+  }
+ ]
+}

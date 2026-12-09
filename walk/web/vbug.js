@@ -122,8 +122,8 @@ function makeVMilli(Base) {
       const win = x => x.map((v, k) => v || (k > 0 && x[k - 1]) || (k < ns - 1 && x[k + 1]));
       const l = win(L), r = win(R); return l.map((v, k) => v && r[k]);
     }
-    step(act) {                            // milli.Millipede.step with no bending and no world
-      const n = this.n, a2 = [], h2 = [], b2 = this.q.slice();
+    step(act, bact) {                      // milli.Millipede.step with no world; bact: bend velocities in [-1, 1] (null: stiff body)
+      const n = this.n, a2 = [], h2 = [], b2 = this.q.map((q, k) => bact ? clip(q + MC.VB * clip(bact[k], -1, 1) * MC.DT, -MC.BMAX, MC.BMAX) : q);
       for (let i = 0; i < n; i++) { a2.push(clip(this.a[i] + MC.VA * clip(act[i][0], -1, 1) * MC.DT, -MC.AMAX, MC.AMAX)); h2.push(clip(this.h[i] + MC.VH * clip(act[i][1], -1, 1) * MC.DT, 0, 1)); }
       const f0 = this.feetAt(this.q, this.a), f1 = this.feetAt(b2, a2), w = this.grip();
       const am = this.a.map((v, i) => (v + a2[i]) / 2), bm = this.q.map((v, k) => (v + b2[k]) / 2), p = this.feetAt(bm, am), [c] = this.shape(bm), [c0] = this.shape(this.q), [c1] = this.shape(b2);
@@ -140,6 +140,9 @@ function makeVMilli(Base) {
       return this.obs(v, this.belly);
     }
     head() { return this.world([MC.SEG / 2, 0]); }
+    lead(rev) {                            // the leading end and the way it faces (library/bendsteer.py lead_pose): the head, or walking backwards the tail end facing back
+      if (!rev) return [this.head(), this.th]; const [c, psi] = this.shape(this.q), k = c.length - 1;
+      return [this.world([c[k][0] - MC.SEG / 2 * Math.cos(psi[k]), c[k][1] - MC.SEG / 2 * Math.sin(psi[k])]), this.th + psi[k] + Math.PI]; }
   };
 }
 let VMilli = null;

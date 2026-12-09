@@ -1,0 +1,34 @@
+bendcord f2 s2 start: piece mean 0.033 worst 0.119 | chain 12 mean 0.114 worst 0.408  2s
+bendcord f2 s2 step 1 slices 4 loss 0.00916 2s
+bendcord f2 s2 step 100 slices 8 loss 0.03605 12s
+bendcord f2 s2 step 200 slices 4 loss 0.00759 23s
+bendcord f2 s2 step 300 slices 4 loss 0.00185 34s
+bendcord f2 s2 step 400 slices 4 loss 0.00234 44s
+bendcord f2 s2 step 500 slices 8 loss 0.00411 53s
+bendcord f2 s2 step 500: piece mean 0.043 worst 0.071 | chain 12 mean 0.123 worst 0.417  54s
+bendcord f2 s2 step 600 slices 4 loss 0.00640 61s
+bendcord f2 s2 step 700 slices 4 loss 0.00128 70s
+bendcord f2 s2 step 800 slices 4 loss 0.00145 78s
+bendcord f2 s2 step 900 slices 4 loss 0.00116 89s
+bendcord f2 s2 step 1000 slices 4 loss 0.00583 99s
+bendcord f2 s2 step 1000: piece mean 0.055 worst 0.092 | chain 12 mean 0.144 worst 0.506  100s
+bendcord f2 s2 step 1100 slices 8 loss 0.00355 108s
+bendcord f2 s2 step 1200 slices 4 loss 0.00178 119s
+bendcord f2 s2 step 1300 slices 4 loss 0.01150 128s
+bendcord f2 s2 step 1400 slices 4 loss 0.00203 138s
+bendcord f2 s2 step 1500 slices 8 loss 0.00264 147s
+bendcord f2 s2 step 1500: piece mean 0.044 worst 0.077 | chain 12 mean 0.136 worst 0.443  147s
+bendcord f2 s2 piece_x0.5: mean 0.151 worst 0.247
+bendcord f2 s2 hold_12_x0.5: mean 0.206 worst 0.668
+bendcord f2 s2 hold_24_x0.5: mean 0.510 worst 1.841
+bendcord f2 s2 piece_x1: mean 0.044 worst 0.077
+bendcord f2 s2 hold_12_x1: mean 0.136 worst 0.443
+bendcord f2 s2 hold_24_x1: mean 0.372 worst 1.688
+bendcord f2 s2 piece_x2: mean 0.036 worst 0.093
+bendcord f2 s2 hold_12_x2: mean 0.148 worst 0.442
+bendcord f2 s2 hold_24_x2: mean 0.353 worst 1.678
+bendcord f2 s2 piece_x3: mean 0.034 worst 0.100
+bendcord f2 s2 hold_12_x3: mean 0.116 worst 0.340
+bendcord f2 s2 hold_24_x3: mean 0.316 worst 1.569
+bendcord f2 s2 relay tests: {'followed': 1.0, 'tail': True, 'rmse_tail': 0.13603344559669495, 'rmse_median': 0.08067605644464493, 'n': 12} {'followed': 1.0, 'tail': True, 'rmse_tail': 0.18875446915626526, 'rmse_median': 0.11480341106653214, 'n': 24}
+bendcord_avg_f2_s2: ready False (2.9 min)
