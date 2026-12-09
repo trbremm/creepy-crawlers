@@ -10,7 +10,7 @@ os.environ.setdefault('DRIVES', 'chain')
 import meadow as WD, choose as CH
 SEED = int(os.environ.get('SEED', '1')); os.environ.setdefault('DPART', f'twoway_s{SEED}')
 GENS, PAIRS, NW, SIG, LR, CHECK = int(os.environ.get('GENS', '14')), int(os.environ.get('PAIRS', '4')), int(os.environ.get('NW', '64')), float(os.environ.get('SIG', '0.1')), float(os.environ.get('LR', '0.05')), 2
-WHAT = os.environ.get('WHAT', 'urge')    # urge: the 6 urge strengths; plast: the 5 plastic-link rule numbers (eta, lam, a, b, c), urges fixed (URGE)
+WHAT = os.environ.get('WHAT', 'urge')    # urge: the 6 urge strengths; plast: the 5 plastic-link rule numbers (eta, lam, a, b, c), urges fixed (URGE); fplast: the same rule on the eye -> fear link
 X0 = np.array([float(x) for x in os.environ.get('URGE', '0.4,1,3,1,0.5,0.5').split(',')]) if WHAT == 'urge' else np.array([float(x) for x in os.environ.get('PLAST0', '0.05,0.02,0,0,0').split(',')])
 NP = len(X0); LO = np.array([0.0] * NP) if WHAT == 'urge' else np.array([0.0, 0.002, -6, -6, -6]); HI = np.array([6.0] * NP) if WHAT == 'urge' else np.array([1.0, 0.5, 6, 6, 6])
 

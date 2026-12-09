@@ -88,6 +88,15 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Two hands</b> (a slow "act" hand following a fast "want" hand, like a clock's hour and minute hands) did worse here: 6.2, 6.3 and 4.9 against 6.8 for one hand. This meadow has a fast spider and nothing that pays for patience.</li>
   </ul>
 
+  <h2 id="clown">The clown exercise: when does a big guess pay?</h2>
+  <p>The owner's clown exercise: reach a goal guided only by the audience, and watch how people choose the size of their attempts, a whole guessed act or small probes. Here a bug on a disc must find a hidden spot; the only guide is a crowd that gets warmer or colder, noisily and late. An attempt is a walk of some length, then a pause to hear the crowd.</p>
+  <ul>
+    <li><b>One trick per world: no.</b> On 256 fresh worlds one fixed attempt length (0.8&ndash;1.6 m) beats every rule that changes it (45 s against 65&ndash;90 s to the goal). Even a cheat that knows the true distance loses (49 s against 44). With no idea where the goal is, the hard part is the heading, and small corrections find it.</li>
+    <li><b>A show where tricks come back: yes.</b> 64 worlds &times; 12 tricks; the bug remembers where it found the goal before. When tricks repeat, one committed walk to the remembered spot takes 19 s, walking that way in small steps 31 s, no memory 43 s. When they rarely repeat the big guess costs almost nothing (39.8 s against 39.2), so &ldquo;always guess&rdquo; wins and a trust counter has nothing to save.</li>
+    <li><b>So pain comes next:</b> a wrong committed act has to cost something (a blind walk through thorns), or confidence and dopamine have no job.</li>
+  </ul>
+  <p class="note">Code: <code>decide/clown.py</code>, <code>decide/clown_show.py</code>, <code>decide/clown_oracle.py</code>; results <code>decide/results/clown_*</code>; log 2026-12-09 20:25.</p>
+
   <h2 id="effort">Hills and effort: fatigue counted from the push</h2>
   <p>The meadow can now have <b>hills</b> (the "Ground" switch; four round hills or hollows per meadow, grades up to about 0.4). Uphill the ground takes speed away, downhill it gives it. Between the brain's speed command and the legs sits an <b>effort body layer</b>: the shelf <b>effort cell</b> (the biped's trained slow low-pass, <a href="../biped/#effort">biped</a>) hears the grade under the bug and the speed it lacks, and the legs push harder uphill and hold back downhill. The body pays fatigue for the <b>push</b>, not for the ground speed. So the fatigue counter has to count the push: it now counts the legs' own copy of their drive (an efference copy), not the speed sense.</p>
   <p>On 256 fresh hilly meadows per row (worlds 9000&ndash;9255, hand-rule board with counted drives, 3 seeds each):</p>
