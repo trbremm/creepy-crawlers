@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink critters</title>
+<script src="../style/vivarium.js"></script>
 <style>
 /* VOICE: field notes from a sketchbook; short, plain labels. IDEA: tiny shared rules animating creatures you can poke.
    PICTURE: sepia ink on cream paper, like a pyrography board or pen drawing: outlined tubes for legs, stippled shading, hatching.
@@ -60,7 +61,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <div class="wrap">
   <div class="stage">
   <h1><a class="cc-home" href="https://trbremm.github.io/creepy-crawlers/" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>Ink critters toy</h1>
-  <div class="tankwrap"><canvas id="tank" width="800" height="500" aria-label="Ink drawing of the arena; tap another bug to watch it, tap the ground to drop a moth, tap a foot to pull off that leg"></canvas><div id="toast" role="status" aria-live="polite"></div><div class="zbox"><button class="g zb" id="zIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M10 14h8M14 10v8" class="b"/></svg></button><button class="g zb" id="zOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M10 14h8" class="b"/></svg></button><button class="g zb" id="follow" aria-label="Following the bug: tap to pan freely" title="Following the bug: tap to pan freely"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5" class="f"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" class="b"/></svg></button></div><button class="g wbtn" id="wPrev" aria-label="Watch the previous bug" title="Watch the previous bug"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="18" cy="16" r="6"/><path d="M9 9l-6 7 6 7" class="b"/></svg></button><button class="g wbtn" id="wNext" aria-label="Watch the next bug" title="Watch the next bug"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="16" r="6"/><path d="M23 9l6 7-6 7" class="b"/></svg></button></div>
+  <div class="tankwrap"><canvas id="tank" width="800" height="500" aria-label="Ink drawing of the arena; tap another bug to watch it, tap the ground to drop a moth, tap a foot to pull off that leg"></canvas><div id="toast" role="status" aria-live="polite"></div><div class="zbox"><button class="g zb" id="zIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M10 14h8M14 10v8" class="b"/></svg></button><button class="g zb" id="zOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M10 14h8" class="b"/></svg></button><button class="g zb" id="rL" aria-label="Turn the vivarium left" title="Turn left (Q)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13a9 9 0 1 1 1 9" /><path d="M4 8l4 5 5-3" class="b"/></svg></button><button class="g zb" id="rR" aria-label="Turn the vivarium right" title="Turn right (E)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 13a9 9 0 1 0-1 9" /><path d="M28 8l-4 5-5-3" class="b"/></svg></button><button class="g zb" id="zAll" aria-label="See the whole vivarium, or go back to the bug" title="Whole vivarium / back to the bug"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="12" rx="11" ry="5"/><path d="M5 12l11 15 11-15" /></svg></button><button class="g zb" id="follow" aria-label="Following the bug: tap to pan freely" title="Following the bug: tap to pan freely"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5" class="f"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" class="b"/></svg></button></div><button class="g wbtn" id="wPrev" aria-label="Watch the previous bug" title="Watch the previous bug"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="18" cy="16" r="6"/><path d="M9 9l-6 7 6 7" class="b"/></svg></button><button class="g wbtn" id="wNext" aria-label="Watch the next bug" title="Watch the next bug"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="16" r="6"/><path d="M23 9l6 7-6 7" class="b"/></svg></button></div>
   </div>
   <div class="dash">
   <div class="hud" aria-live="off">
@@ -1130,10 +1131,10 @@ function drawWood(Q) {            // one piece of wood on the ground: a hatched 
   g.lineWidth = 2.0 * px; g.strokeStyle = DK; g.stroke(G.tw1); g.lineWidth = 1.4 * px; g.stroke(G.tw2);
 }
 function drawMaze() {             // all the wood, from the back; a side branch is drawn just before the piece it grows from
-  const vw = W / sc / 2 + 10, vh = H / sc / CT / 2 + 10, all = logWood, vis = [];
+  const vw = VR + 10, vh = VR + 10, all = logWood, vis = [];
   if (litter && sc >= 11) { g.lineCap = 'round'; g.lineWidth = 1.7 * px; g.strokeStyle = 'rgba(52,32,16,0.8)'; g.stroke(litter[0]); g.lineWidth = 1.2 * px; g.stroke(litter[1]); }
   for (const Q of all) { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const q of Q.p) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
-    if (x1 > cam[0] - vw && x0 < cam[0] + vw && y1 > cam[1] - vh && y0 < cam[1] + vh) vis.push([y1, Q]); }
+    if (x1 > cam[0] - vw && x0 < cam[0] + vw && y1 > cam[1] - vh && y0 < cam[1] + vh) vis.push([Math.max(depthOf(x0, y0), depthOf(x1, y0), depthOf(x0, y1), depthOf(x1, y1)), Q]); }
   vis.sort((a, b) => b[0] - a[0]);
   const one = Q => { const m = Q.p[Q.p.length >> 1]; for (const K of Q.kids) one(K); lifted(m[0], m[1], () => drawWood(Q)); };
   for (const [, Q] of vis) one(Q);
@@ -1547,7 +1548,7 @@ function shoreNear(p, R0, out) {          // the shore as a row of posts just in
 // No walls and no maze. Wood lies where it fell: a few fallen trees (a bent trunk with branches), single branches, thick logs, one
 // tangle where many branches lie across each other, and loose twigs that are only drawn. Places and directions are random, thicker in a
 // few spots than elsewhere. Nothing is put in a bug's way on purpose.
-let woodGrid = new Map(), litter = null;
+let woodGrid = new Map(), litter = null, litterRaw = null, VIEW = null, ISLE = null;
 function woodNear(p, R0, out) { for (let i = Math.floor((p[0] - R0 - 1) / 8); i <= Math.floor((p[0] + R0 + 1) / 8); i++) for (let j = Math.floor((p[1] - R0 - 1) / 8); j <= Math.floor((p[1] + R0 + 1) / 8); j++) { const c = woodGrid.get(i * 1000 + j); if (c) for (const s of c) if (Math.abs(s[0] - p[0]) < R0 + s[2] && Math.abs(s[1] - p[1]) < R0 + s[2]) out.push(s); } }
 function woodHit(x, y, r) { const out = []; woodNear([x, y], r + 1, out); return out.some(s => Math.hypot(s[0] - x, s[1] - y) < r + s[2]); }
 function scatterWood(keep) {
@@ -1569,11 +1570,15 @@ function scatterWood(keep) {
   for (const Q of logWood) woodOut(Q, logPosts, segs);
   for (const s of logPosts) { const k = Math.floor(s[0] / 8) * 1000 + Math.floor(s[1] / 8); let c = woodGrid.get(k); if (!c) woodGrid.set(k, c = []); c.push(s); }
   pocketWalls = segs;
-  litter = [new Path2D(), new Path2D()];                                                                 // loose twigs: drawn, not felt; most lie near the wood
+  litterRaw = [];                                                                                         // loose twigs: drawn, not felt; most lie near the wood
   for (let k = 0, t = 0; k < 90 && t < 2000; t++) { let c; if (Math.random() < 0.65 && logPosts.length) { const s = logPosts[Math.floor(Math.random() * logPosts.length)], a = rnd(0, 6.283), d = rnd(0.8, 3); c = [s[0] + d * Math.cos(a), s[1] + d * Math.sin(a)]; } else { const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * 54; c = [d * Math.cos(a), d * Math.sin(a)]; }
-    if (!okPt(c) || woodHit(c[0], c[1], 0.3)) continue; k++; const a = rnd(0, 6.283), L = rnd(0.6, 1.7), bw = rnd(-0.25, 0.25) * L, z = HT(c[0], c[1]) * TT, e = [Math.cos(a), Math.sin(a)], p0 = [c[0] - e[0] * L / 2, c[1] - e[1] * L / 2 + z], p1 = [c[0] - e[1] * bw, c[1] + e[0] * bw + z], p2 = [c[0] + e[0] * L / 2, c[1] + e[1] * L / 2 + z];
-    litter[0].moveTo(p0[0], p0[1]); litter[0].quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]);
-    if (Math.random() < 0.7) { const f = rnd(0.3, 0.7), q = [p0[0] + (p2[0] - p0[0]) * f - e[1] * bw * 0.5, p0[1] + (p2[1] - p0[1]) * f + e[0] * bw * 0.5], b = a + (Math.random() < 0.5 ? 1 : -1) * rnd(0.5, 1), l2 = L * rnd(0.25, 0.45); litter[1].moveTo(q[0], q[1]); litter[1].lineTo(q[0] + l2 * Math.cos(b), q[1] + l2 * Math.sin(b)); } }
+    if (!okPt(c) || woodHit(c[0], c[1], 0.3)) continue; k++; const a = rnd(0, 6.283), L = rnd(0.6, 1.7), bw = rnd(-0.25, 0.25) * L, e = [Math.cos(a), Math.sin(a)], p0 = [c[0] - e[0] * L / 2, c[1] - e[1] * L / 2], p1 = [c[0] - e[1] * bw, c[1] + e[0] * bw], p2 = [c[0] + e[0] * L / 2, c[1] + e[1] * L / 2], T = { h: HT(c[0], c[1]), p: [p0, p1, p2], b: null }; litterRaw.push(T);
+    if (Math.random() < 0.7) { const f = rnd(0.3, 0.7), q = [p0[0] + (p2[0] - p0[0]) * f - e[1] * bw * 0.5, p0[1] + (p2[1] - p0[1]) * f + e[0] * bw * 0.5], b = a + (Math.random() < 0.5 ? 1 : -1) * rnd(0.5, 1), l2 = L * rnd(0.25, 0.45); T.b = [q, [q[0] + l2 * Math.cos(b), q[1] + l2 * Math.sin(b)]]; } }
+  buildLitter();
+}
+function buildLitter() {
+  if (!litterRaw) return; litter = [new Path2D(), new Path2D()];
+  for (const T of litterRaw) { const d = T.h * TT, L = p => [p[0] + UX * d, p[1] + UY * d], [p0, p1, p2] = T.p.map(L); litter[0].moveTo(...p0); litter[0].quadraticCurveTo(...p1, ...p2); if (T.b) { litter[1].moveTo(...L(T.b[0])); litter[1].lineTo(...L(T.b[1])); } }
 }
 // ---------- warm and cold (owner, 2026-12-06: "Including how the warm and cold are set. And cold should slow them down. Only in a few
 // small areas it should be too cold"). The island has a temperature at every point, 0 (freezing) to 1 (warm), that follows the land:
@@ -1659,7 +1664,8 @@ function makeIsland() {                   // called once the walls, the maze and
     for (let k = 0; k < 3; k++) { let b = null, bs = -1; for (let t = 0; t < 400; t++) { const a = rnd(0, 6.28), d = Math.sqrt(Math.random()) * 48, q = [d * Math.cos(a), d * Math.sin(a)]; if (!far(q) || !onLand(q, 8) || !dry(q)) continue; const v = wetAt(q[0], q[1]); if (v < TER.mud - 0.05 && v > bs) { bs = v; b = q; } }
       if (b) TER.coldP.push([b[0], b[1], 0.55, rnd(2.1, 2.6)]); } }                                             // the three coldest places are the three wettest short of mud (apart from each other, the warm places and the scoops)
   { const n = TG.n, G = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) G[i + j * n] = tRaw(TG.o + i, TG.o + j); TER.t = G; }
-  buildRelief();
+  buildRelief(); bakedROT = ROT; bakedFine = true;
+  ISLE = window.Vivarium && window.Pyro ? Vivarium.make({ rim: a => shoreR(a) + 14, seed: 3 + Math.floor(Math.random() * 1000), depth: 120 }) : null;
 }
 function groundMove(p0, p1, pace = 1) {   // the step from p0 to p1, as the ground lets it happen: the body's own cold (pace), mud, slope, shore
   let dx = (p1[0] - p0[0]) * pace, dy = (p1[1] - p0[1]) * pace; if (!TER) return p1;
@@ -1678,43 +1684,44 @@ function bankFeel(x) {                    // feelers feel a bank ahead, rising o
 // ---------- drawing the island: soft relief ----------
 // Everything on the ground is drawn lifted by the height under it (the same soft tilt as before), the land carries contour lines every
 // 0.4 m and short downhill strokes on steep banks, and the sea is a darker ground with broken wave lines.
-const LZ = (x, y) => TER ? HT(x, y) * TT : 0, PH = (x, y, z) => [x, y + z * TT + LZ(x, y)];
-function lifted(x, y, fn) { const dz = LZ(x, y); if (!dz) return fn(); g.translate(0, dz); try { fn(); } finally { g.translate(0, -dz); } }
-function buildRelief() {
+const LZ = (x, y) => TER ? HT(x, y) * TT : 0, PH = (x, y, z) => { const d = z * TT + LZ(x, y); return [x + UX * d, y + UY * d]; };
+const LP = (x, y, d = LZ(x, y)) => [x + UX * d, y + UY * d];      // a ground point lifted by its height, as drawn
+function lifted(x, y, fn) { const dz = LZ(x, y); if (!dz) return fn(); g.translate(UX * dz, UY * dz); try { fn(); } finally { g.translate(-UX * dz, -UY * dz); } }
+function buildRelief(washRes = 2) {
   const n = TG.n, G = TER.g, raw = new Map(), at = (x, y) => { const k = Math.floor(x / 16) * 1000 + Math.floor(y / 16); let t = raw.get(k); if (!t) raw.set(k, t = { c0: [], c1: [], h0: [], h1: [] }); return t; };
   for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = G[i + j * n], b = G[i + 1 + j * n], c = G[i + 1 + (j + 1) * n], d = G[i + (j + 1) * n], mn = Math.min(a, b, c, d), mx = Math.max(a, b, c, d); if (mx - mn < 1e-6) continue;
     const x = TG.o + i, y = TG.o + j;
     for (let L = Math.ceil((mn - 0.2) / 0.4); 0.2 + L * 0.4 < mx; L++) { const lv = 0.2 + L * 0.4; if (lv <= mn) continue; const pts = [];
-      const e = (p, q, x1, y1, x2, y2) => { if ((p < lv) !== (q < lv)) { const t = (lv - p) / (q - p); pts.push(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + lv * TT); } };
+      const e = (p, q, x1, y1, x2, y2) => { if ((p < lv) !== (q < lv)) { const t = (lv - p) / (q - p); pts.push(x1 + (x2 - x1) * t + UX * lv * TT, y1 + (y2 - y1) * t + UY * lv * TT); } };
       e(a, b, x, y, x + 1, y); e(b, c, x + 1, y, x + 1, y + 1); e(c, d, x + 1, y + 1, x, y + 1); e(d, a, x, y + 1, x, y);
       const dst = at(x, y)[(((L % 5) + 5) % 5) === 0 ? 'c1' : 'c0']; if (pts.length >= 4) dst.push(pts[0], pts[1], pts[2], pts[3]); if (pts.length === 8) dst.push(pts[4], pts[5], pts[6], pts[7]); } }
   for (let j = 2; j < n - 2; j++) for (let i = 2; i < n - 2; i++) { const x = TG.o + i + (WH(i, j) - 0.5) * 0.8, y = TG.o + j + (WH(j + 7, i) - 0.5) * 0.8, [gx, gy] = slopeAt(x, y), s = Math.hypot(gx, gy); if (s < 0.42) continue;
-    const ux = gx / s, uy = gy / s, yl = y + HT(x, y) * TT; let dx = -ux, dy = -uy - s * TT; const dl = Math.hypot(dx, dy), len = Math.min(0.85, 0.3 * dl + 0.2) / (dl || 1); dx *= len; dy *= len;   // downhill, as seen: a steep face turned away from the eye is foreshortened
-    at(x, y)[-ux * 0.61 + uy * 0.79 > 0 ? 'h1' : 'h0'].push(x - dx / 2, yl - dy / 2, x + dx / 2, yl + dy / 2); }
-  TER.gm = new Map(); buildWash();
+    const ux = gx / s, uy = gy / s, hl = HT(x, y) * TT, xl = x + UX * hl, yl = y + UY * hl; let dx = -ux - s * TT * UX, dy = -uy - s * TT * UY; const dl = Math.hypot(dx, dy), len = Math.min(0.85, 0.3 * dl + 0.2) / (dl || 1); dx *= len; dy *= len;   // downhill, as seen: a steep face turned away from the eye is foreshortened
+    at(x, y)[-ux * 0.61 + uy * 0.79 > 0 ? 'h1' : 'h0'].push(xl - dx / 2, yl - dy / 2, xl + dx / 2, yl + dy / 2); }
+  TER.gm = new Map(); buildWash(washRes);
   TER.tiles = new Map(); for (const [k, t] of raw) { const o = {}; for (const key of ['c0', 'c1', 'h0', 'h1']) { const p = new Path2D(), a = t[key]; for (let i = 0; i < a.length; i += 4) { p.moveTo(a[i], a[i + 1]); p.lineTo(a[i + 2], a[i + 3]); } o[key] = a.length ? p : null; } TER.tiles.set(k, o); }
   TER.shore = []; for (let k = 0; k < 240; k++) { const a = k * Math.PI / 120, r = shoreR(a); TER.shore.push([r * Math.cos(a), r * Math.sin(a)]); }
-  TER.sea = []; for (const d of [1.3, 2.9, 5, 8, 12, 17, 23]) { const da = (3.2 + d * 0.3) / RI; for (let a = 0; a < 6.283; a += da) { if (WH(a * 1000, d * 10) > 0.62) continue; const a1 = a + (WH(a * 999, d) - 0.5) * da, half = (0.7 + 1.1 * WH(a * 77, d * 3)) / RI, r = shoreR(a1) + d;
+  TER.sea = []; for (const d of [1.3, 2.9, 5, 8, 11]) { const da = (3.2 + d * 0.3) / RI; for (let a = 0; a < 6.283; a += da) { if (WH(a * 1000, d * 10) > 0.62) continue; const a1 = a + (WH(a * 999, d) - 0.5) * da, half = (0.7 + 1.1 * WH(a * 77, d * 3)) / RI, r = shoreR(a1) + d;
       TER.sea.push([r * Math.cos(a1 - half), r * Math.sin(a1 - half), (r + 0.25) * Math.cos(a1), (r + 0.25) * Math.sin(a1), r * Math.cos(a1 + half), r * Math.sin(a1 + half)]); } }
 }
 function drawSea() {
-  if (!TER || !TER.shore) return; const vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2; if (Math.hypot(cam[0], cam[1]) + Math.hypot(vw, vh) < RI - 6) return;
+  if (!TER || !TER.shore) return; const vw = VR + 2, vh = VR + 2; if (Math.hypot(cam[0], cam[1]) + Math.hypot(vw, vh) < RI - 6) return;
   const trace = () => { TER.shore.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
-  g.beginPath(); g.rect(cam[0] - vw, cam[1] - vh, 2 * vw, 2 * vh); trace(); g.fillStyle = 'rgba(84,64,46,0.30)'; g.fill('evenodd');
+  g.beginPath(); if (ISLE) ISLE.rings[0].pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); else g.rect(cam[0] - vw, cam[1] - vh, 2 * vw, 2 * vh); g.closePath(); trace(); g.fillStyle = ISLE ? 'rgba(52,110,120,0.20)' : 'rgba(84,64,46,0.30)'; g.fill('evenodd');   // the sea: a ring of water held on the floating chunk
   g.beginPath(); for (const w of TER.sea) if (Math.abs(w[2] - cam[0]) < vw + 2 && Math.abs(w[3] - cam[1]) < vh + 2) { g.moveTo(w[0], w[1]); g.quadraticCurveTo(w[2], w[3], w[4], w[5]); }
   g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,40,24,0.42)'; g.lineCap = 'round'; g.stroke();
   g.beginPath(); trace(); g.lineWidth = 2.4 * px; g.strokeStyle = 'rgba(60,36,16,0.8)'; g.lineJoin = 'round'; g.stroke();
 }
 function drawTerrain() {
-  if (!TER || !TER.tiles) return; const vw = W / sc / 2 + 4, vh = H / sc / CT / 2 + 8, vis = [];
+  if (!TER || !TER.tiles) return; const vw = VR + 4, vh = VR + 8, vis = [];
   for (let i = Math.floor((cam[0] - vw) / 16); i <= Math.floor((cam[0] + vw) / 16); i++) for (let j = Math.floor((cam[1] - vh) / 16); j <= Math.floor((cam[1] + vh) / 16); j++) { const t = TER.tiles.get(i * 1000 + j); if (t) vis.push(t); }
   g.lineCap = 'round';
   for (const [key, wd, col] of [['c0', 0.9, 'rgba(96,66,36,0.26)'], ['c1', 1.3, 'rgba(96,66,36,0.42)'], ['h0', 1.0, 'rgba(80,52,26,0.34)'], ['h1', 1.15, 'rgba(60,36,16,0.6)']]) { if (key[0] === 'h' && sc < 9) continue; g.lineWidth = wd * px; g.strokeStyle = col; for (const t of vis) if (t[key]) g.stroke(t[key]); }
 }
-function buildWash() {           // the land's wash: one soft picture of the fields (growth, stone, wet, warm, cold), drawn under the lines
-  const T = TER, res = 2, x0 = TG.o, y0 = TG.o - 3, wM = TG.n - 1, hM = TG.n + 6, Wp = wM * res, Hp = hM * res;
+function buildWash(res = 2) {           // the land's wash: one soft picture of the fields (growth, stone, wet, warm, cold), drawn under the lines
+  const T = TER, x0 = TG.o, y0 = TG.o - 3, wM = TG.n - 1, hM = TG.n + 6, Wp = wM * res, Hp = hM * res;
   const cv = document.createElement('canvas'); cv.width = Wp; cv.height = Hp; const c2 = cv.getContext('2d'), im = c2.createImageData(Wp, Hp), D = im.data;
-  for (let r = 0; r < Hp; r++) for (let q = 0; q < Wp; q++) { const x = x0 + (q + 0.5) / res, yl = y0 + (r + 0.5) / res; let y = yl; for (let k = 0; k < 4; k++) y = yl - HT(x, y) * TT;   /* the ground point drawn at this place (the land is drawn lifted by its height) */
+  for (let r = 0; r < Hp; r++) for (let q = 0; q < Wp; q++) { const xl = x0 + (q + 0.5) / res, yl = y0 + (r + 0.5) / res; let x = xl, y = yl; for (let k = 0; k < 4; k++) { const hz = HT(x, y) * TT; x = xl - UX * hz; y = yl - UY * hz; }   /* the ground point drawn at this place (the land is drawn lifted by its height) */
     const sh = shoreR(Math.atan2(y, x)) - Math.hypot(x, y); if (sh <= 0) continue;
     const w = FG(T.w, x, y), rk = FG(T.r, x, y), c = FG(T.c, x, y), t = tempAt(x, y); let R = 0, G2 = 0, B = 0, A = 0;
     for (const [r1, g1, b1, a1] of [[104, 104, 58, 0.15 * c], [124, 116, 112, 0.13 * sstep((rk - 0.45) / 0.5)], [70, 50, 34, 0.2 * sstep((w - 0.5) / 0.4)], [214, 120, 40, 0.3 * Math.max(0, Math.min(1, (t - 0.62) / 0.33)), 1], [70, 100, 150, 0.27 * Math.max(0, Math.min(1, (0.44 - t) / 0.42))]]) {
@@ -1731,17 +1738,17 @@ function groundTile(ti, tj) {
   const PP = [0, 1].map(() => ({ wet: new Path2D(), peb: new Path2D(), grass: new Path2D(), dot: new Path2D(), frost: new Path2D() })), S = 0.8, ponds = placed.filter(s => s[6] === 'pond'); let any = false;
   for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) { const P = PP[(a + b) & 1], gi = ti * 20 + a, gj = tj * 20 + b, x = (gi + WH(gi, gj)) * S, y = (gj + WH(gj + 31, gi + 7)) * S;
     if (!onLand([x, y], 0.5) || steepAt(x, y, 0.42) || ponds.some(p => Math.hypot(p[0] - x, p[1] - y) < p[2] * 0.97) || mouths.some(M => Math.hypot(M[0] - x, M[1] - y) < 1.2)) continue;
-    const u = WH(gi * 3 + 1, gj * 5 + 2), v = WH(gi + 11, gj * 7 + 3), w = wetAt(x, y), tm = tempAt(x, y), yl = y + HT(x, y) * TT;
+    const u = WH(gi * 3 + 1, gj * 5 + 2), v = WH(gi + 11, gj * 7 + 3), w = wetAt(x, y), tm = tempAt(x, y), hl = HT(x, y) * TT, M = (du, dv) => [x + UX * hl + du * VX + dv * UX, y + UY * hl + du * VY + dv * UY], mv = (P, du, dv) => P.moveTo(...M(du, dv)), ln = (P, du, dv) => P.lineTo(...M(du, dv));
     let dW = 0.95 * sstep((w - 0.5) / 0.35), dR = 0.75 * sstep((rockAt(x, y) - 0.38) / 0.5), dC = 0.95 * Math.pow(coverAt(x, y), 1.5); const tot = dW + dR + dC; if (tot > 1) { dW /= tot; dR /= tot; dC /= tot; }
-    if (WH(gi * 7 + 5, gj * 3 + 9) < sstep((0.26 - tm) / 0.2)) { const sz = 0.08 + 0.1 * v; for (let m = 0; m < 3; m++) { const b2 = m * Math.PI / 3 + u * 3; P.frost.moveTo(x - sz * Math.cos(b2), yl - sz * Math.sin(b2)); P.frost.lineTo(x + sz * Math.cos(b2), yl + sz * Math.sin(b2)); } any = true; continue; }
-    if (u < dW) { const l = 0.14 + 0.3 * v; P.wet.moveTo(x - l, yl); P.wet.quadraticCurveTo(x, yl + 0.07, x + l, yl); if (w > TER.mud) for (let m = 0; m < 3; m++) P.dot.rect(x + (WH(gi + m, gj) - 0.5) * 0.7, yl + (WH(gj, gi + m) - 0.5) * 0.5, 0.05, 0.05); any = true; }
-    else if (u < dW + dR) { const r = 0.045 + 0.1 * v * v, a0 = v * 6.283; P.peb.moveTo(x + r * Math.cos(a0), yl + 0.75 * r * Math.sin(a0)); P.peb.ellipse(x, yl, r, 0.75 * r, 0, a0, a0 + 5.3); any = true; }
-    else if (u < dW + dR + dC) { const hgt = 0.16 + 0.22 * v, lean = (WH(gi, gj + 77) - 0.5) * 0.16; for (let m = -1; m <= 1; m++) { if (m && WH(gi + m, gj + 5) < 0.3) continue; P.grass.moveTo(x + m * 0.06, yl); P.grass.quadraticCurveTo(x + m * 0.09, yl + hgt * 0.6, x + m * 0.17 + lean, yl + hgt * (m ? 0.8 : 1)); } any = true; }
-    else if (v < 0.06) { P.dot.rect(x, yl, 0.045, 0.045); any = true; } }
+    if (WH(gi * 7 + 5, gj * 3 + 9) < sstep((0.26 - tm) / 0.2)) { const sz = 0.08 + 0.1 * v; for (let m = 0; m < 3; m++) { const b2 = m * Math.PI / 3 + u * 3; mv(P.frost, -sz * Math.cos(b2), -sz * Math.sin(b2)); ln(P.frost, sz * Math.cos(b2), sz * Math.sin(b2)); } any = true; continue; }
+    if (u < dW) { const l = 0.14 + 0.3 * v; mv(P.wet, -l, 0); P.wet.quadraticCurveTo(...M(0, 0.07), ...M(l, 0)); if (w > TER.mud) for (let m = 0; m < 3; m++) { const q = M((WH(gi + m, gj) - 0.5) * 0.7, (WH(gj, gi + m) - 0.5) * 0.5); P.dot.rect(q[0], q[1], 0.05, 0.05); } any = true; }
+    else if (u < dW + dR) { const r = 0.045 + 0.1 * v * v, a0 = v * 6.283; mv(P.peb, r * Math.cos(a0), 0.75 * r * Math.sin(a0)); P.peb.ellipse(...M(0, 0), r, 0.75 * r, ROT, a0, a0 + 5.3); any = true; }
+    else if (u < dW + dR + dC) { const hgt = 0.16 + 0.22 * v, lean = (WH(gi, gj + 77) - 0.5) * 0.16; for (let m = -1; m <= 1; m++) { if (m && WH(gi + m, gj + 5) < 0.3) continue; mv(P.grass, m * 0.06, 0); P.grass.quadraticCurveTo(...M(m * 0.09, hgt * 0.6), ...M(m * 0.17 + lean, hgt * (m ? 0.8 : 1))); } any = true; }
+    else if (v < 0.06) { const q = M(0, 0); P.dot.rect(q[0], q[1], 0.045, 0.045); any = true; } }
   t = any ? PP : null; TER.gm.set(key, t); return t;
 }
 function drawGroundMarks() {
-  if (!TER || !TER.gm || sc < 9) return; const vw = W / sc / 2 + 1, vh = H / sc / CT / 2 + 4, vis = [], near = sc >= 22;   // from far off, every other mark
+  if (!TER || !TER.gm || sc < 9) return; const vw = VR + 1, vh = VR + 4, vis = [], near = sc >= 22;   // from far off, every other mark
   for (let i = Math.floor((cam[0] - vw) / 16); i <= Math.floor((cam[0] + vw) / 16); i++) for (let j = Math.floor((cam[1] - vh) / 16); j <= Math.floor((cam[1] + vh) / 16); j++) { const t = groundTile(i, j); if (t) vis.push(t); }
   g.lineCap = 'round';
   for (const [key, wd, col] of [['wet', 1.05, 'rgba(70,44,22,0.5)'], ['peb', 1.0, 'rgba(66,48,34,0.6)'], ['grass', 1.0, 'rgba(74,58,22,0.62)'], ['frost', 1.0, 'rgba(60,85,125,0.62)']]) { g.lineWidth = wd * px; g.strokeStyle = col; for (const t of vis) { g.stroke(t[0][key]); if (near) g.stroke(t[1][key]); } }
@@ -1763,7 +1770,7 @@ function drawPond(s, id) {
     for (let j = -1; j <= 1; j++) { const bx = q[0] + j * 0.14, top = P3(bx + 0.1 * j + sway, q[1], 0.7 + 0.25 * WH(id + 6, k * 3 + j)); stroke([P3(bx, q[1], 0), top], 1.2, 'rgba(70,45,22,0.8)', 4500 + k * 3 + j, 0.2); g.beginPath(); g.ellipse(top[0], top[1], 0.05, 0.13, 0, 0, 6.283); g.fillStyle = 'rgba(60,36,16,0.85)'; g.fill(); } }
 }
 function drawMouths() {
-  for (const M of mouths) if (Math.abs(M[0] - cam[0]) < W / sc / 2 + 3 && Math.abs(M[1] - cam[1]) < H / sc / CT / 2 + 3) lifted(M[0], M[1], () => { const [x, y] = M, id = (x * 7 + y * 3) | 0;
+  for (const M of mouths) if (Math.abs(M[0] - cam[0]) < VR + 3 && Math.abs(M[1] - cam[1]) < VR + 3) lifted(M[0], M[1], () => { const [x, y] = M, id = (x * 7 + y * 3) | 0;
     g.beginPath(); for (let k = 0; k < 16; k++) { const a = 0.25 + k * (Math.PI - 0.5) / 15, r0 = 1.0 + 0.1 * WH(id, k), r1 = r0 + 0.3 + 0.35 * WH(id + 1, k); g.moveTo(x + r0 * Math.cos(a), y + r0 * 0.85 * Math.sin(a)); g.lineTo(x + r1 * Math.cos(a), y + r1 * 0.85 * Math.sin(a)); }
     g.lineWidth = 1.1 * px; g.strokeStyle = 'rgba(60,36,16,0.6)'; g.lineCap = 'round'; g.stroke();                                                    // the thrown-up earth behind the hole
     g.beginPath(); g.ellipse(x, y, 0.95, 0.8, 0, 0, 6.283); g.fillStyle = 'rgba(38,22,10,0.93)'; g.fill();                                         // the hole itself: solid dark
@@ -1771,7 +1778,7 @@ function drawMouths() {
 }
 function drawBerries() {
   const seen = new Set();
-  for (const b of berries) { if (Math.abs(b[3] - cam[0]) > W / sc / 2 + 3 || Math.abs(b[4] - cam[1]) > H / sc / CT / 2 + 3) continue; const key = b[3] * 1000 + b[4];
+  for (const b of berries) { if (Math.abs(b[3] - cam[0]) > VR + 3 || Math.abs(b[4] - cam[1]) > VR + 3) continue; const key = b[3] * 1000 + b[4];
     if (!seen.has(key)) { seen.add(key); lifted(b[3], b[4], () => { const id = (b[3] * 13 + b[4] * 7) | 0; g.beginPath();
         for (let k = 0; k < 26; k++) { const a = WH(id, k) * 6.283, d = 0.95 * Math.pow(WH(id + 1, k), 0.7), cx = b[3] + d * Math.cos(a), cy = b[4] + 0.15 + d * 0.8 * Math.sin(a), rr = 0.07 + 0.09 * WH(id + 2, k), a0 = WH(id + 3, k) * 6.283; g.moveTo(cx + rr * Math.cos(a0), cy + rr * Math.sin(a0)); g.arc(cx, cy, rr, a0, a0 + 4.2); }
         g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(70,45,22,0.65)'; g.lineCap = 'round'; g.stroke(); }); }
@@ -2138,10 +2145,10 @@ function drawStone(s, k) {
   const [x0, y0, r, verts] = s, n = verts.length, hz = 0.45 * Math.min(r, 2.2), M = Math.max(28, Math.min(72, Math.round(r * 14))), LX = 0.61, LY = -0.79;
   const rv = a => { const f = (((a - s[4]) / (2 * Math.PI)) % 1 + 1) % 1 * n, i = Math.floor(f) % n, t = (1 - Math.cos(Math.PI * (f - Math.floor(f)))) / 2; return verts[i] * (1 - t) + verts[(i + 1) % n] * t; };
   const foot = [], top = [], sh = [];
-  for (let j = 0; j < M; j++) { const a = j / M * 2 * Math.PI + s[4], v = rv(a), fx = x0 + r * v * Math.cos(a), fy = y0 + r * v * Math.sin(a); foot.push([fx, fy]); top.push([fx, fy + hz * TT * (0.35 + 0.65 * Math.max(0, Math.sin(a)))]); sh.push(Math.max(0, Math.cos(a) * LX + Math.sin(a) * LY)); }
+  for (let j = 0; j < M; j++) { const a = j / M * 2 * Math.PI + s[4], v = rv(a), fx = x0 + r * v * Math.cos(a), fy = y0 + r * v * Math.sin(a); foot.push([fx, fy]); { const d = hz * TT * (0.35 + 0.65 * Math.max(0, Math.cos(a) * UX + Math.sin(a) * UY)); top.push([fx + UX * d, fy + UY * d]); } sh.push(Math.max(0, Math.cos(a) * LX + Math.sin(a) * LY)); }
   const trace = P => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
   const shP = foot.map(q => [q[0] + LIGHT[0] * 0.8, q[1] - LIGHT[1] * 0.8]); trace(shP); burnShade(shP);
-  const x = x0, y = y0 + hz * TT * 0.6;
+  const x = x0 + UX * hz * TT * 0.6, y = y0 + UY * hz * TT * 0.6;
   trace(top); g.fillStyle = PAPER2; g.fill();
   const gr = g.createRadialGradient(x - 0.3 * r, y + 0.3 * r, 0, x, y, r * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(150,105,60,0.12)'); gr.addColorStop(1, 'rgba(120,80,40,0.5)'); g.fillStyle = gr; g.fill();
   if (sc > 8) { const at = (j, f) => { const q = top[(j + M) % M]; return [x + (q[0] - x) * (1 - f), y + (q[1] - y) * (1 - f)]; }; g.beginPath();
@@ -2163,7 +2170,7 @@ function drawMoth(f, id) {
   oval(x, y, 0.36 * s, 0.1 * s, 0, id + 20, { fill: ink(0.85), w: 1.2, maxDots: 0 });
   for (const sd of [1, -1]) stroke([[x + 0.32 * s, y + sd * 0.04 * s], [x + 0.55 * s, y + sd * 0.16 * s], [x + 0.62 * s, y + sd * 0.1 * s]], 1, ink(0.9), id + 30 + sd, 0.2);
 }
-function onScreen(q, m = 18 * DPR) { const sx = W / 2 + (q[0] - cam[0]) * sc, sy = H / 2 - (q[1] - cam[1]) * sc * CT; return [sx > m && sy > m && sx < W - m && sy < H - m, sx, sy]; }
+function onScreen(q, m = 18 * DPR) { const dx = q[0] - cam[0], dy = q[1] - cam[1], sx = W / 2 + (RC * dx + RS * dy) * sc, sy = H / 2 - (-RS * dx + RC * dy) * sc * CT; return [sx > m && sy > m && sx < W - m && sy < H - m, sx, sy]; }
 function edgeArrow(q, a = 0.8) {
   const [ok, sx, sy] = onScreen(q); if (ok) return; const m = 18 * DPR, dx = sx - W / 2, dy = sy - H / 2, k = Math.min((W / 2 - m) / Math.abs(dx || 1e-9), (H / 2 - m) / Math.abs(dy || 1e-9)), ex = W / 2 + dx * k, ey = H / 2 + dy * k, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = ink(a); g.lineWidth = 2 * DPR; g.beginPath();
@@ -2176,14 +2183,14 @@ function drawGround() {           // warm spot and scent trail lie on the ground
     stroke([PH(x - 0.5, y, 0), PH(x + 0.5, y, 0)], 1, 'rgba(0,0,0,0)', 1); }
   if (trail.length) { g.fillStyle = 'rgba(110,70,120,0.45)';
     for (let i = 0; i < trail.length; i += 2) { const q = PH(trail[i][0] + 0.3 * Math.sin(i * 1.7), trail[i][1] + 0.3 * Math.cos(i * 2.3), 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(q[0] - d / 2, q[1] - d / 2, d, d); }
-    for (const e of [trail[0], trail[trail.length - 1]]) for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 0.15 + 0.12 * (k % 3); oval(e[0] + r * Math.cos(a), e[1] + LZ(e[0], e[1]) + 0.1 + r * Math.sin(a), 0.16, 0.1, a, 5100 + k, { fill: 'rgb(214,186,130)', maxDots: 3, w: 1.4 }); } }
+    for (const e of [trail[0], trail[trail.length - 1]]) for (let k = 0; k < 9; k++) { const a = k * 2.4, r = 0.15 + 0.12 * (k % 3); oval(...PH(e[0] + r * Math.cos(a), e[1] + 0.1 + r * Math.sin(a), 0), 0.16, 0.1, a, 5100 + k, { fill: 'rgb(214,186,130)', maxDots: 3, w: 1.4 }); } }
 }
 // Scribble clumps (2026-12-06): low growth on the ground drawn as the owner draws foliage, a mass of small loops, thicker on the side
 // away from the light. Decoration only: bugs walk over them. One clump at most per 6 m tile, likelier and larger where the cover field is high, fixed by the tile, kept clear of stones and walls.
 let tufts = new Map(), tuftsFor = null;
 function drawTufts() {
   if (sc < 10) return; if (tuftsFor !== pocketWalls) { tufts = new Map(); tuftsFor = pocketWalls; }
-  const T = 6, vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2;
+  const T = 6, vw = VR + 2, vh = VR + 2;
   for (let i = Math.floor((cam[0] - vw) / T); i <= Math.floor((cam[0] + vw) / T); i++) for (let j = Math.floor((cam[1] - vh) / T); j <= Math.floor((cam[1] + vh) / T); j++) {
     const key = i * 100003 + j; let tf = tufts.get(key);
     if (tf === undefined) { tf = null;
@@ -2192,9 +2199,9 @@ function drawTufts() {
           for (let q = 0; q < N * 2 && tf.length < N; q++) { const a = WH(key + q, 1) * 6.283, d = R * Math.pow(WH(key + q, 2), 0.7), dx = d * Math.cos(a), dy = d * Math.sin(a) * 0.8, dk = Math.max(0, (dx * 0.61 - dy * 0.79) / R);
             if (WH(key + q, 3) < 0.4 + 0.6 * dk) tf.push([c[0] + dx, c[1] + dy, 0.045 + 0.075 * WH(key + q, 4), WH(key + q, 5) * 6.283, 3.6 + 2.4 * WH(key + q, 6)]); } } }
       tufts.set(key, tf); }
-    if (!tf) continue; const dzF = LZ(tf.c[0], tf.c[1]); g.translate(0, dzF); g.beginPath();
+    if (!tf) continue; const dzF = LZ(tf.c[0], tf.c[1]); g.translate(UX * dzF, UY * dzF); g.beginPath();
     for (const [x, y, r, a0, sw] of tf) { g.moveTo(x + r * Math.cos(a0), y + r * Math.sin(a0)); g.arc(x, y, r, a0, a0 + sw); }
-    g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(70,45,22,0.6)'; g.lineCap = 'round'; g.stroke(); g.translate(0, -dzF); }
+    g.lineWidth = 1.05 * px; g.strokeStyle = 'rgba(70,45,22,0.6)'; g.lineCap = 'round'; g.stroke(); g.translate(-UX * dzF, -UY * dzF); }
 }
 function drawBusy() {
   for (const P of busy.patches) { g.fillStyle = 'rgba(110,70,120,0.45)'; P.forEach((q, i) => { if (i % 2) return; const s = PH(q[0], q[1], 0), d = 1.8 * px * (1 + (i % 3)); g.fillRect(s[0] - d / 2, s[1] - d / 2, d, d); }); }
@@ -2208,9 +2215,9 @@ function drawBusyAbove() {
     const ph = ((chirpT + busy.cph) % 0.45) / 0.45; if (ph < 0.4) for (let k = 0; k < 2; k++) { const rr = 0.6 + ph * 2 + k * 0.4, pts = []; for (let j = -5; j <= 5; j++) pts.push(PH(x + rr * Math.cos(j * Math.PI / 12 + Math.PI / 2), y + rr * Math.sin(j * Math.PI / 12 + Math.PI / 2) * 0.8, 0.3)); stroke(pts, 1, ink(0.35 * (1 - 2 * ph)), 5530 + k, 0.2); } }
 }
 function drawPantry() {
-  if (!pantry || !onScreen(pantry, -4 * sc)[0]) return; const [x, y] = pantry, dzP = LZ(x, y); g.translate(0, dzP);
+  if (!pantry || !onScreen(pantry, -4 * sc)[0]) return; const [x, y] = pantry, dzP = LZ(x, y); g.translate(UX * dzP, UY * dzP);
   for (let k = 0; k < 26; k++) { const a = k * 2.39996, r = 0.25 * Math.sqrt(k + 1); oval(x + r * Math.cos(a), y + 0.1 + r * Math.sin(a), 0.2, 0.12, a, 5300 + k, { fill: k % 3 ? 'rgb(214,186,130)' : 'rgb(190,150,90)', maxDots: 3, w: 1.4 }); }
-  g.translate(0, -dzP);
+  g.translate(-UX * dzP, -UY * dzP);
 }
 function drawMate() {
   if (!mate) return; const [ok] = onScreen(mate); if (!ok) return; const [x, y] = mate, z = 0.15, wig = Math.sin(frame * 0.4) * 0.05;
@@ -2228,15 +2235,15 @@ function drawMemCard() {          // the watched bug's own map: 60 m across, its
   m.fillStyle = 'rgba(40,30,20,0.95)'; m.beginPath(); m.arc(Sz / 2, Sz / 2, Sz * 0.022, 0, 7); m.fill(); m.strokeStyle = 'rgba(40,30,20,0.95)'; m.lineWidth = Sz * 0.014; m.beginPath(); m.moveTo(Sz / 2, Sz / 2); m.lineTo(Sz / 2 + Sz * 0.07 * Math.cos(env.th), Sz / 2 - Sz * 0.07 * Math.sin(env.th)); m.stroke();
 }
 function drawMarks() {            // the watched bug's marks, burnt into the ground where it believes they are (they slide a little as its reckoning drifts)
-  if (!mem.map || !have.has('mem')) return; const o = mapOff(), vw = W / sc / 2 + 2, vh = H / sc / CT / 2 + 2;
+  if (!mem.map || !have.has('mem')) return; const o = mapOff(), vw = VR + 2, vh = VR + 2;
   for (const [key, cl] of mem.map) { const v = markNow(cl); if (v < 0.2) continue; const x = (Math.floor(key / 4096) - 2048 + 0.5) * MCS - o[0], y = (key % 4096 - 2048 + 0.5) * MCS - o[1]; if (Math.abs(x - cam[0]) > vw || Math.abs(y - cam[1]) > vh) continue;
-    const dzM = LZ(x, y); dots(Math.round(3 + 6 * v), (a, b, s2) => [x + (a - 0.5) * MCS * 1.1, y + dzM + (b - 0.5) * MCS * 1.1, s2], key % 100003, `rgba(95,58,28,${(0.18 + 0.4 * Math.min(1, v)).toFixed(2)})`, 1.7); }
-  const pl = mem.place || {}; for (const id of ['warm', 'pantry']) if (pl[id]) { const x = pl[id][0] - o[0], y = pl[id][1] - o[1] + LZ(pl[id][0] - o[0], pl[id][1] - o[1]); for (const [dx, dy] of [[1, 1], [1, -1]]) stroke([[x - 0.45 * dx, y - 0.45 * dy], [x + 0.45 * dx, y + 0.45 * dy]], 1.6, ink(0.55), 7700 + dx + 3 * dy + (id === 'warm' ? 0 : 9), 0.5); }
+    const dzM = LZ(x, y); dots(Math.round(3 + 6 * v), (a, b, s2) => [x + UX * dzM + (a - 0.5) * MCS * 1.1, y + UY * dzM + (b - 0.5) * MCS * 1.1, s2], key % 100003, `rgba(95,58,28,${(0.18 + 0.4 * Math.min(1, v)).toFixed(2)})`, 1.7); }
+  const pl = mem.place || {}; for (const id of ['warm', 'pantry']) if (pl[id]) { const [x, y] = LP(pl[id][0] - o[0], pl[id][1] - o[1]); for (const [dx, dy] of [[1, 1], [1, -1]]) stroke([[x - 0.45 * dx, y - 0.45 * dy], [x + 0.45 * dx, y + 0.45 * dy]], 1.6, ink(0.55), 7700 + dx + 3 * dy + (id === 'warm' ? 0 : 9), 0.5); }
 }
 function drawRouteSheet() {       // the watched bug's route sheet while a trip is on: one tick per cell, pointing the way that cell would send it; a ring on the goal cell
   const R = mem.rt; if (!R || !have.has('mem') || steps - R.t > 40 || R.n < 16 || sc < 7) return; const o = mapOff(), sc4 = [0, 0, 0, 0], L = 0.62;
   g.beginPath();
-  for (let c = 0; c < RTC; c++) { if (R.blk[c]) continue; const x = (c % RTN + R.i0 + 0.5) * MCS - o[0], y0 = (Math.floor(c / RTN) + R.j0 + 0.5) * MCS - o[1]; if (!onLand([x, y0], 0)) continue; const y = y0 + LZ(x, y0);
+  for (let c = 0; c < RTC; c++) { if (R.blk[c]) continue; const x0R = (c % RTN + R.i0 + 0.5) * MCS - o[0], y0 = (Math.floor(c / RTN) + R.j0 + 0.5) * MCS - o[1]; if (!onLand([x0R, y0], 0)) continue; const [x, y] = LP(x0R, y0);
     if (c === R.g) { g.moveTo(x + 0.7, y); g.arc(x, y, 0.7, 0, 7); continue; }
     rtRead(R, c, sc4); let kb = -1, vb = -Infinity; for (let q = 0; q < 4; q++) if (sc4[q] > vb) { vb = sc4[q]; kb = q; } if (kb < 0) continue;
     const dx = RTDX[kb], dy = RTDY[kb]; g.moveTo(x - dx * L * 0.5, y - dy * L * 0.5); g.lineTo(x + dx * L, y + dy * L); g.moveTo(x + dx * L - (dx - dy) * 0.22, y + dy * L - (dy + dx) * 0.22); g.lineTo(x + dx * L, y + dy * L); g.lineTo(x + dx * L - (dx + dy) * 0.22, y + dy * L - (dy - dx) * 0.22); }
@@ -2250,7 +2257,7 @@ function drawMemRing() {          // the 24 ring units of the memory lobe, drawn
   pockets.forEach((P, j) => { g.fillText(`long-term · ${P.name}: ${P.lt ? (P.ltSide > 0 ? 'left' : 'right') : '–'}`, xr, cy + R0 + (36 + 13 * j) * DPR); }); g.restore();
 }
 function drawFood() {
-  for (const m of moths) if (onScreen(m)[0]) drawMoth([m[0], m[1] + 0.3 * TT + LZ(m[0], m[1])], 4000 + ((m[0] * 7) | 0));
+  for (const m of moths) if (onScreen(m)[0]) drawMoth(PH(m[0], m[1], 0.3), 4000 + ((m[0] * 7) | 0));
   if (food) edgeArrow(food);
 }
 function drawPred() {                              // draw the chasing spider with the same structure-driven drawing as any crawler
@@ -2259,7 +2266,7 @@ function drawPred() {                              // draw the chasing spider wi
 }
 function drawBurst() {
   burst = burst.filter(b => steps - b[2] < 30);
-  for (const b0 of burst) { const b = [b0[0], b0[1] + LZ(b0[0], b0[1]), b0[2], b0[3]], t = steps - b[2], r0 = 0.3 + t * 0.03, r1 = r0 + 0.25;
+  for (const b0 of burst) { const b = [...LP(b0[0], b0[1]), b0[2], b0[3]], t = steps - b[2], r0 = 0.3 + t * 0.03, r1 = r0 + 0.25;
     g.fillStyle = `rgba(50,30,14,${(0.75 * (1 - t / 30)).toFixed(2)})`; g.beginPath();        // a fan of dark rays widening outwards, as on the owner's ink page
     for (let k = 0; k < 11; k++) { const a = k * 2 * Math.PI / 11 + b[3], ra = r0 * 0.8, rb = r1 + 0.35, w = 0.1; g.moveTo(b[0] + ra * Math.cos(a), b[1] + ra * Math.sin(a)); g.lineTo(b[0] + rb * Math.cos(a - w), b[1] + rb * Math.sin(a - w)); g.lineTo(b[0] + rb * Math.cos(a + w), b[1] + rb * Math.sin(a + w)); g.closePath(); }
     g.fill(); }
@@ -2276,8 +2283,8 @@ function eyesAt(cx, cy, rot, size, id) {
 // the body outline is one smooth shape grown around the hips (a lobe per leg pair, plus head and abdomen, merged with a
 // soft maximum), each leg is two segments whose knee position comes from simple inverse kinematics between the hip on
 // the body edge and the simulated foot (lifted feet leave the ground), and grooves appear only where the outline pinches.
-const TILT = 0.62, CT = Math.cos(TILT), TT = Math.tan(TILT);
-const P3 = (x, y, z) => [x, y + z * TT];
+const TILT = 0.9553, CT = Math.cos(TILT), TT = Math.tan(TILT);   // the vivarium (owner, 2026-12-09): a true isometric angle (35.3 degrees above the ground; was 0.62)
+const P3 = (x, y, z) => [x + UX * z * TT, y + UY * z * TT];
 const LIGHT = [0.35, 0.45];
 function softMax(vals, p = 5) { let s = 0; for (const v of vals) if (v > 0) s += v ** p; return s ** (1 / p); }
 function outline(spine, nrm, rad, z) {            // closed outline from a spine (world xy), unit normals and radii
@@ -2688,20 +2695,39 @@ function drawBug() {
 }
 
 
-let zoomK = 1, follow = true, panLast = null;   // follow the watched bug, or pan freely by dragging
+// The view turns (owner, 2026-12-09: "the user should be able to rotate"): ROT is the camera's turn about the island's middle.
+// Ground point (x, y) is drawn at a = RC x + RS y (right) and b = -RS x + RC y (back, squashed by CT); height is drawn along U.
+let ROT = 0, ROTto = 0, RC = 1, RS = 0, UX = 0, UY = 1, VX = 1, VY = 0, VR = 30, bakedROT = 0, bakedFine = true;
+function setRot(r) { ROT = r; RC = Math.cos(r); RS = Math.sin(r); UX = -RS; UY = RC; VX = RC; VY = RS; }
+const depthOf = (x, y) => -RS * x + RC * y;         // larger = further from the eye
+function rebake(fine) {                              // shapes that carry the land's height in them are worked out again for the new turn
+  if (!TER || !TER.g) return; bakedROT = ROT; bakedFine = fine; buildRelief(fine ? 2 : 1); buildLitter();
+  const clr = Q => { Q.g = null; for (const K of Q.kids || []) clr(K); }; for (const Q of logWood) clr(Q);
+}
+let zoomK = 1, follow = true, panLast = null; const ISLE_DROP = 38;   // the whole vivarium is framed a little below the island's middle, to fit the soil underneath   // follow the watched bug, or pan freely by dragging
    // the owner's zoom: buttons, mouse wheel, pinch (0.4x to 4x)
-const setZoom = z => { zoomK = Math.max(0.4, Math.min(4, z)); };
+const setZoom = z => { zoomK = Math.max(0.08, Math.min(4, z)); introT = null; };
+let introT = -1;   // on arrival: the whole vivarium for a moment, then down to the watched bug
 function scale() { const cw = W / DPR, view = Math.max(20, Math.min(34, 20 + (cw - 390) / 610 * 12)) * (inMaze(env.pos, 6) ? 0.8 : 1); return W / view * zoomK; }   // about 20 m across on a phone, 32 m on a laptop: enough to see the neighbours
 
 function draw() {
   resize(); sc = scale(); px = 1 / sc; frame++;
-  g.setTransform(1, 0, 0, 1, 0, 0); K.ground(W, H); g.fillStyle = paperPat; g.save(); g.translate(-cam[0] * sc % 512, cam[1] * sc % 512); g.fillRect(-512, -512, W + 1024, H + 1024); g.restore();
-  g.setTransform(sc, 0, 0, -sc * CT, W / 2 - cam[0] * sc, H / 2 + cam[1] * sc * CT);
-  drawSea(); drawWash(); drawTerrain();
+  if (introT === -1 && ISLE) introT = performance.now();
+  if (introT !== null && introT !== -1 && ISLE) { const e = (performance.now() - introT) / 1000, u = Math.max(0, Math.min(1, (e - 3) / 3.5)); zoomK = 0.082 * Math.pow(1 / 0.082, u * u * (3 - 2 * u)); if (e > 6.5) introT = null; }
+  if (Math.abs(ROTto - ROT) > 1e-4) setRot(ROT + (ROTto - ROT) * 0.14); else if (ROT !== ROTto) setRot(ROTto);
+  if (Math.abs(ROT - bakedROT) > 0.05 || (!bakedFine && ROT === ROTto)) rebake(ROT === ROTto);
+  VR = Math.hypot(W / sc / 2, H / sc / CT / 2);
+  const ca = RC * cam[0] + RS * cam[1], cb = -RS * cam[0] + RC * cam[1];
+  VIEW = { sc, ca, cb, W, H, CT, TT, UX, UY, RC, RS, dpr: DPR, rot: ROT };
+  g.setTransform(1, 0, 0, 1, 0, 0); if (ISLE) Vivarium.sky(g, VIEW, ISLE, steps * 0.02); else { g.fillStyle = paperPat; g.fillRect(0, 0, W, H); }
+  if (ISLE) Vivarium.below(g, VIEW, ISLE, steps * 0.02);
+  g.setTransform(sc * RC, sc * CT * RS, sc * RS, -sc * CT * RC, W / 2 - ca * sc, H / 2 + cb * sc * CT);
+  drawSea(); if (ISLE) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); Vivarium.back(g, VIEW, ISLE, steps * 0.02); g.restore(); }
+  drawWash(); drawTerrain();
   const now = steps; prints = prints.filter(p => now - p[2] < 400);
-  for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); g.fillRect(p[0] - 1.2 * px, p[1] + LZ(p[0], p[1]) - 1.2 * px, 2.4 * px, 2.4 * px); }
+  for (const p of prints) { const a = 0.55 * (1 - (now - p[2]) / 400); g.fillStyle = ink(a); { const q = LP(p[0], p[1]); g.fillRect(q[0] - 1.2 * px, q[1] - 1.2 * px, 2.4 * px, 2.4 * px); }; }
   drawGround(); drawGroundMarks(); drawTufts(); drawBusy();
-  if (stonesOn) nearStones(cam, Math.max(W, H) / sc / CT).filter(s => !s[5]).sort((a, b) => (b[6] ? 1 : 0) - (a[6] ? 1 : 0) || b[1] - a[1]).forEach(s => { const id = (s[0] * 13 + s[1] * 7) | 0; lifted(s[0], s[1], () => s[6] === 'pond' ? drawPond(s, id) : drawStone(s, id)); });   // ponds first (they lie flat), then stones from the back
+  if (stonesOn) nearStones(cam, VR * 1.2).filter(s => !s[5]).sort((a, b) => (b[6] ? 1 : 0) - (a[6] ? 1 : 0) || depthOf(b[0], b[1]) - depthOf(a[0], a[1])).forEach(s => { const id = (s[0] * 13 + s[1] * 7) | 0; lifted(s[0], s[1], () => s[6] === 'pond' ? drawPond(s, id) : drawStone(s, id)); });   // ponds first (they lie flat), then stones from the back
   drawMouths();
   drawMaze();
   drawBerries(); drawFood(); drawCause(); drawPantry(); drawPits(); drawMarks(); drawRouteSheet(); drawOthers(); drawBusyAbove();
@@ -2709,6 +2735,7 @@ function draw() {
   if (!(WA && WA.under)) lifted(env.pos[0], env.pos[1], () => { const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') { drawBug(); if (CRE[cur].see || (ctl && ctl.seer)) drawEyeRing(); if (CRE[cur].lib) drawFeelers(); } else drawChain(); });
   drawBurst();
   g.setTransform(1, 0, 0, 1, 0, 0);
+  if (ISLE) Vivarium.front(g, VIEW, ISLE, steps * 0.02);
   g.font = `italic ${12 * DPR}px Georgia, serif`; g.fillStyle = ink(0.55); g.fillText('', 12 * DPR, H - 12 * DPR);
 }
 
@@ -2754,7 +2781,7 @@ function czStep() {
 function drawCause() {
   if (!cz || !causeOn) return; const Z = cz;
   for (const [x, y, t0] of Z.taps) { const a = (steps - t0) * 0.02; if (a < 0.7) { g.strokeStyle = ink(0.5 * (1 - a / 0.7)); g.lineWidth = 1.2 * px; g.beginPath(); g.arc(x, y, 0.6 + a * 4, 0, 6.283); g.stroke(); } }
-  for (const T of Z.things) { const dzT = LZ(T.pos[0], T.pos[1]); g.translate(0, dzT);
+  for (const T of Z.things) { const dzT = LZ(T.pos[0], T.pos[1]); g.translate(UX * dzT, UY * dzT);
     const [x, y] = T.pos, j = (steps - T.hopT) * 0.02, up = j < 0.35 ? Math.sin(j / 0.35 * Math.PI) * 0.45 : 0;
     if (T.p > 0.15) { g.strokeStyle = `rgba(164,67,28,${(0.15 + 0.6 * T.p).toFixed(2)})`; g.lineWidth = (1 + 2 * T.p) * px; g.beginPath(); g.arc(x, y, 0.9, 0, 6.283); g.stroke(); }
     if (T === Z.target) { g.setLineDash([3 * px, 3 * px]); g.strokeStyle = 'rgba(164,67,28,0.8)'; g.beginPath(); g.arc(x, y, 1.25, 0, 6.283); g.stroke(); g.setLineDash([]); }
@@ -2763,7 +2790,7 @@ function drawCause() {
       g.strokeStyle = ink(0.8); g.lineWidth = 1 * px; for (const s of [-1, 1]) for (const k of [-0.15, 0, 0.15]) { g.beginPath(); g.moveTo(x + k, y + up); g.lineTo(x + k * 1.6, y + up + s * 0.32); g.stroke(); } }
     else { g.fillStyle = 'rgba(150,110,60,0.9)'; g.beginPath(); g.ellipse(x, y + up, 0.26, 0.34, 0.3, 0, 6.283); g.fill(); g.strokeStyle = ink(0.7); g.lineWidth = 1 * px; g.stroke();
       g.beginPath(); g.moveTo(x, y + up + 0.34); g.lineTo(x + 0.08, y + up + 0.5); g.stroke(); }
-    g.translate(0, -dzT);
+    g.translate(-UX * dzT, -UY * dzT);
   }
 }
 function pitchCard() {
@@ -2991,13 +3018,13 @@ function hatch(alive) {
   AG.push(A); births++; burst.push([q[0], q[1], steps, Math.random()]);
 }
 function drawPits() {             // ant-lion pits: a faint funnel of sand, easy to miss (the bugs only feel them when close)
-  for (const P of pits) { if (Math.hypot(P[0] - cam[0], P[1] - cam[1]) > 60) continue; const dzP = LZ(P[0], P[1]); g.translate(0, dzP);
+  for (const P of pits) { if (Math.hypot(P[0] - cam[0], P[1] - cam[1]) > 60) continue; const dzP = LZ(P[0], P[1]); g.translate(UX * dzP, UY * dzP);
     for (let r = 0.4; r <= P[2]; r += 0.4) { g.beginPath(); g.arc(P[0], P[1], r, 0, 2 * Math.PI); g.lineWidth = 1 * px; g.strokeStyle = `rgba(110,85,55,${0.10 + 0.05 * (1 - r / P[2])})`; g.stroke(); }
-    dots(14, (a, b, s) => { const ang = a * 6.28, rr = 0.2 + b * P[2]; return [P[0] + rr * Math.cos(ang), P[1] + rr * Math.sin(ang), s]; }, (P[0] * 31 + P[1] * 17) | 0, 'rgba(110,85,55,0.25)', 1.4); g.translate(0, -dzP); }
+    dots(14, (a, b, s) => { const ang = a * 6.28, rr = 0.2 + b * P[2]; return [P[0] + rr * Math.cos(ang), P[1] + rr * Math.sin(ang), s]; }, (P[0] * 31 + P[1] * 17) | 0, 'rgba(110,85,55,0.25)', 1.4); g.translate(-UX * dzP, -UY * dzP); }
 }
 function drawOthers() {           // every other bug (and fresh bodies), drawn with its own body and look
   if (!WA) return; ctxSave(WA);
-  try { for (const B of AG) { if (B === WA || B.under) continue; const q = posOf(B); if (Math.abs(q[0] - cam[0]) > W / sc / 2 + 4 || Math.abs(q[1] - cam[1]) > H / sc / CT / 2 + 4) continue;
+  try { for (const B of AG) { if (B === WA || B.under) continue; const q = posOf(B); if (Math.abs(q[0] - cam[0]) > VR + 4 || Math.abs(q[1] - cam[1]) > VR + 4) continue;
       ctxLoad(B); g.globalAlpha = B.dead ? Math.max(0.1, 0.5 * (1 - (steps - B.dead.t) / 400)) : 1;
       lifted(q[0], q[1], () => { const k = CRE[cur].kind; if (k === 'crawl') drawCrawler(); else if (k === 'milli') drawMilli(); else if (k === 'bug') { drawBug(); if (CRE[cur].see || (ctl && ctl.seer)) drawEyeRing(); if (CRE[cur].lib) drawFeelers(); } else drawChain(); }); } }
   finally { g.globalAlpha = 1; ctxLoad(WA); }
@@ -3016,7 +3043,7 @@ function tick0(t) {
     }
   }
   const c = CRE[cur], p = c.kind === 'crawl' ? env.pos : c.kind === 'milli' || c.kind === 'bug' ? env.world(env.shape(env.q)[0][env.P >> 1]) : env.centre();
-  if (follow) { cam[0] += (p[0] - cam[0]) * 0.12; cam[1] += (p[1] - cam[1]) * 0.12; }
+  if (follow) { const wv = Math.max(0, Math.min(1, (0.55 - zoomK) / 0.35)), tx = p[0] * (1 - wv) + UX * -ISLE_DROP * wv, ty = p[1] * (1 - wv) + UY * -ISLE_DROP * wv; cam[0] += (tx - cam[0]) * 0.12; cam[1] += (ty - cam[1]) * 0.12; }
   hist.push([t, p[0], p[1]]); while (hist.length && t - hist[0][0] > 2000) hist.shift();
   const dist = Math.hypot(p[0] - x0[0], p[1] - x0[1]);
   $('kd').textContent = String(eaten + caches); $('km').textContent = String(mates); $('kc').textContent = String(WA ? WA.gen : 1);
@@ -3042,17 +3069,17 @@ function tick0(t) {
 
 const ptrs = new Map(); let pinch0 = null, tapOK = false;
 cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); panLast = ptrs.size === 1 && !follow ? [e.clientX, e.clientY] : null; if (panLast) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} } tapOK = ptrs.size === 1 ? [e.clientX, e.clientY] : false;
-  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = [Math.hypot(a[0] - b[0], a[1] - b[1]), zoomK]; } });
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = [Math.hypot(a[0] - b[0], a[1] - b[1]), zoomK, Math.atan2(b[1] - a[1], b[0] - a[0]), ROTto]; } });
 cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   if (tapOK && Math.hypot(e.clientX - tapOK[0], e.clientY - tapOK[1]) > 10) tapOK = false;
-  if (panLast && ptrs.size === 1 && !tapOK) { const r = cv.getBoundingClientRect(), k = W / r.width / scale(); cam[0] -= (e.clientX - panLast[0]) * k; cam[1] += (e.clientY - panLast[1]) * k / CT; panLast = [e.clientX, e.clientY]; } else if (panLast && ptrs.size === 1) panLast = panLast;
-  if (ptrs.size === 2 && pinch0) { const [a, b] = [...ptrs.values()]; setZoom(pinch0[1] * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(10, pinch0[0])); } });
+  if (panLast && ptrs.size === 1 && !tapOK) { const r = cv.getBoundingClientRect(), k = W / r.width / scale(); const da = -(e.clientX - panLast[0]) * k, db = (e.clientY - panLast[1]) * k / CT; cam[0] += da * VX + db * UX; cam[1] += da * VY + db * UY; panLast = [e.clientX, e.clientY]; } else if (panLast && ptrs.size === 1) panLast = panLast;
+  if (ptrs.size === 2 && pinch0) { const [a, b] = [...ptrs.values()]; setZoom(pinch0[1] * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(10, pinch0[0])); let dA = Math.atan2(b[1] - a[1], b[0] - a[0]) - pinch0[2]; dA = Math.atan2(Math.sin(dA), Math.cos(dA)); if (Math.abs(dA) > 0.08) ROTto = pinch0[3] + dA; } });
 const ptrEnd = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; if (!ptrs.size) panLast = null; };
 cv.addEventListener('pointercancel', e => { ptrEnd(e); tapOK = false; });
 cv.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoomK * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 cv.addEventListener('pointerup', e => { const was = tapOK; ptrEnd(e); tapOK = false; if (!was) return;
   const r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W, sy = (e.clientY - r.top) / r.height * H, s0 = scale();
-  const wx = cam[0] + (sx - W / 2) / s0, wy = cam[1] - (sy - H / 2) / (s0 * CT);
+  const da = (sx - W / 2) / s0, db = -(sy - H / 2) / (s0 * CT), wx = cam[0] + da * VX + db * UX, wy = cam[1] + da * VY + db * UY;
   if (CRE[cur].kind !== 'chain') {
     const ft = env.feet(); let best = -1, bd = 0.7;
     for (let i = 0; i < env.n; i++) { const [fx, fy] = footW(ft[i]), d = Math.hypot(fx - wx, fy - wy); if (d < bd) { bd = d; best = i; } }
@@ -3094,6 +3121,8 @@ function watchStep(d) { const al = AG.filter(B => !B.dead); if (al.length < 2) r
 function setFollow(f) { follow = f; const b = $('follow'); b.innerHTML = f ? '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5" class="f"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" class="b"/></svg>' : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v26M3 16h26M16 3l-4 4M16 3l4 4M16 29l-4-4M16 29l4-4M3 16l4-4M3 16l4 4M29 16l-4-4M29 16l-4 4" class="b"/></svg>'; const t = f ? 'Following the bug: tap to pan freely' : 'Panning: drag to look around, tap to follow the bug again'; b.title = t; b.setAttribute('aria-label', t); cv.style.cursor = f ? 'crosshair' : 'grab'; }
 $('follow').onclick = () => setFollow(!follow);
 $('zIn').onclick = () => setZoom(zoomK * 1.35); $('zOut').onclick = () => setZoom(zoomK / 1.35);
+$('rL').onclick = () => { ROTto -= Math.PI / 4; }; $('rR').onclick = () => { ROTto += Math.PI / 4; }; $('zAll').onclick = () => { setZoom(zoomK > 0.2 ? 0.082 : 1); setFollow(true); };
+document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (e.key === 'q' || e.key === 'Q') ROTto -= Math.PI / 12; else if (e.key === 'e' || e.key === 'E') ROTto += Math.PI / 12; });
 $('wPrev').onclick = () => watchStep(-1); $('wNext').onclick = () => watchStep(1);
 let glabT = 0; document.addEventListener('click', e => { const b = e.target.closest('button.g'); if (!b) return; setTimeout(() => { $('glab').textContent = b.getAttribute('aria-label'); }, 0); clearTimeout(glabT); glabT = setTimeout(() => { $('glab').textContent = ''; }, 2500); }, true);
 $('world').onclick = () => { newWorld(); cam = env.pos.slice(); x0 = env.pos.slice(); prints = []; };
