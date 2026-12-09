@@ -50,7 +50,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>A biped that balances on shelf parts</h1>
-  <p class="lede">The project's first creature was a two-legged walker, and it was too hard: every learned controller fell, limped or hopped. Here it is again, the same body in the same physics engine (MuJoCo), now built the way the fruit fly was. <b>Every control law is one copy of the shelf's trained arrow adder.</b> Only the wiring gains are schooled. It stands, takes pushes, walks at the speed it is told, walks to a mark and stops, and puts in effort on slopes.</p>
+  <p class="lede">A 1.75 m, 70 kg walker with arms, run by copies of the shelf's trained arrow adder. Pick a run; drag the picture to turn the view.</p>
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
     <div class="side">
@@ -59,12 +59,13 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
       <canvas id="meter" width="520" height="220" aria-label="Torso lean, speed and the foot-placement law over time"></canvas>
-      <p class="note">Recorded runs of the Python board (<code>python biped/export_js.py</code>): MuJoCo physics, the shelf adders at the density shown. Drag the picture to turn the view. A foot burnt dark is on the ground; the ember wash marks the stance leg. Below: torso lean, walking speed (with the command dashed) and the placement law's output.</p>
+      <p class="note">Recorded from the Python board (MuJoCo physics, shelf adders at 1×). Below: torso lean, speed (command dashed) and where the next foot goes.</p>
     </div>
   </div>
 </div>
 </section>
 <section class="band"><div class="wrap" style="max-width:900px">
+  <details><summary>How it was built, and the numbers</summary>
   <h2>What was wrong the first time</h2>
   <p>On 12-01 the biped was the standard Walker2d robot, and whole controllers were trained by evolution: an oscillator volume, a small neural net, open-loop sines. The volume fell after two or three seconds in all 3 seeds; the net stayed up but limped or hopped on one leg, with a different gait in each seed. The lesson then: <b>balance, not rhythm, was the bottleneck</b>.</p>
   <p>Looking again today showed a second reason. In Walker2d the hip can only swing the thigh <b>backward</b> from the torso line (its range is −150° to 0° about an axis that points that way). A foot could land ahead of the body only if the torso leaned back first. This biped is the same body with one change: the hip swings 120° forward and 45° back, as a leg should.</p>
@@ -121,9 +122,11 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="honest"><b>What does not work yet.</b> Speed obeys only roughly: commanded 0, 0.4, 0.8 m/s gives about 0.07, 0.27, 0.47 m/s on 1× adders (median of 18 worlds), and the top speed is about 0.6 m/s. Some adder and density pairs carry a bias that makes the walker drift backward at every command (adder seed 3 at 2×), so it misses the mark by 2–5 m. Half density falls more often (19&ndash;71% still up, depending on the worlds and on the even port rings of 9 December). A backward shove on a standing biped needs a step it cannot yet decide to take. And the swap of stance and swing legs is still a hand rule.</div>
   <p>Numbers and commands: <code>log/2026-12-09/</code> (biped entries), files in <code>biped/results/</code>.</p>
   </div>
+</details>
 </div></section>
 <script src="../style/pyro.js"></script>
 <script src="runs.js"></script>
+<script>{ const t = location.hash && document.querySelector(location.hash), d = t && t.closest('details'); if (d) { d.open = true; t.scrollIntoView(); } }</script>
 <script>
 {
 const RUNS = window.BIPED_RUNS || {}, NAMES = Object.keys(RUNS);
