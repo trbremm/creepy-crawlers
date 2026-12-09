@@ -50,7 +50,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <section class="band">
 <div class="wrap">
   <h1>A biped that balances on shelf parts</h1>
-  <p class="lede">The project's first creature was a two-legged walker, and it was too hard: every learned controller fell, limped or hopped. Here it is again, the same body in the same physics engine (MuJoCo), now built the way the fruit fly was. <b>Every control law is one copy of the shelf's trained arrow adder.</b> Only the wiring gains are schooled. It stands, takes pushes, walks at the speed it is told, and walks to a mark and stops.</p>
+  <p class="lede">The project's first creature was a two-legged walker, and it was too hard: every learned controller fell, limped or hopped. Here it is again, the same body in the same physics engine (MuJoCo), now built the way the fruit fly was. <b>Every control law is one copy of the shelf's trained arrow adder.</b> Only the wiring gains are schooled. It stands, takes pushes, walks at the speed it is told, walks to a mark and stops, and puts in effort on slopes.</p>
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
     <div class="side">
@@ -108,6 +108,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </table></div>
   <p><b>Against the first attempt.</b> On 12-01 no learned controller walked with alternating steps: the oscillator volume fell after 2–3 s in 3 of 3 seeds, and the net hopped or limped. Here every board stays up and alternates every step, on parts that were trained for the fruit fly and never saw a leg.</p>
   <p id="field"><b>Field adders</b> (9 December, run "field adders &frac12;x" above). The arrow adder as a field part (each adder a smooth field of points, resampled at any density) keeps the walker up at &frac12;&times;: 95&ndash;100% of fresh worlds against 19&ndash;71% for the shelf adder, and it stops nearer the mark at 2&times;&ndash;3&times; (median 0.10&ndash;0.15 m against 0.37&ndash;0.38). At 1&times; it falls a little more (5 of 105 runs against 1) and misses the mark by more (0.42 m against 0.08 on one set of worlds). The gains were tuned on the old adder, so the default stays; a gain school with field adders is the next step. (Gains s3, leg clocks, adder seeds 1&ndash;3, 2 + 3 worlds &times; 7 tests per cell; log 2026-12-09 11:29.)</p>
+  <p id="effort"><b>Effort: slopes and loads</b> (9 December, runs "ramp 5°" and "down 8°" above). On a ramp the old board stalls: asked for 0.6 m/s it reaches the foot of a 3–6° ramp and marks time there (0.00–0.13 m/s), and down an 8° ramp it runs away at 1.2 m/s. A new body-layer level, the <b>effort</b> E, fixes most of that. It is a slow memory (time constant about 0.8 s) of two cues: the slope the body feels (gravity against the floor under its feet) and the speed it lacks. Uphill E rises and the board leans into the hill and steps shorter; downhill E goes negative and it leans back and steps longer, a brake. The memory is a <b>trained field cell</b> (a unit-gain low-pass, schooled alone at &frac12;&times;&ndash;3&times; density; 2 of 3 seeds meet the bar at every density, the third at 1&times;&ndash;3&times;), read through a one-number calibration probe. On fresh worlds with every adder a shelf part at 1&times;&ndash;3&times;: up 3°, 5°, 6° at 0.40&ndash;0.60, 0.44&ndash;0.57, 0.39&ndash;0.47 m/s (no effort: 0.08&ndash;0.13, 0.01, 0.00); down 8° at 0.82&ndash;0.90 m/s (no effort 1.18&ndash;1.23); falls over all ramps 31 of 432 runs against 41 with no effort (4 worlds &times; 2 loads &times; 3 seeds per cell; log 2026-12-09 effort). An 8 kg backpack (a third of the body) does not slow it: the walker gets faster with weight, and the loaded descents are where it still falls (as without effort). Steeper than about 7° is out of reach of these hips: they already push at full torque a third of the time.</p>
   <div class="honest"><b>What does not work yet.</b> Speed obeys only roughly: commanded 0, 0.4, 0.8 m/s gives about 0.07, 0.27, 0.47 m/s on 1× adders (median of 18 worlds), and the top speed is about 0.6 m/s. Some adder and density pairs carry a bias that makes the walker drift backward at every command (adder seed 3 at 2×), so it misses the mark by 2–5 m. Half density falls more often (19&ndash;71% still up, depending on the worlds and on the even port rings of 9 December). A backward shove on a standing biped needs a step it cannot yet decide to take. And the swap of stance and swing legs is still a hand rule.</div>
   <p>Numbers and commands: <code>log/2026-12-09/</code> (biped entries), files in <code>biped/results/</code>.</p>
   </div>
@@ -138,18 +139,27 @@ function draw() {
   const R = RUNS[cur]; if (!R) return; const d = size(cv), W = cv.width, H = cv.height, f = at(R, t);
   camx += ((f[1]) - camx) * 0.08; if (t === 0) camx = f[1];
   const s = Math.min(W, H) * 0.40, cy = Math.cos(yaw), sy = Math.sin(yaw), ox = W * 0.5, oy = H * 0.66;
-  const P = (x, y, z) => [ox + ((x - camx) * cy - y * sy) * s, oy + ((x - camx) * sy + y * cy) * s * 0.42 - z * s];
+  // ramp runs: the floor bends up (or down) at R.ramp[0] by R.ramp[1] rad; the body's floor-frame points bend with it (log 2026-12-09 effort)
+  const rx0 = R.ramp ? R.ramp[0] : 1e9, rth = R.ramp ? R.ramp[1] : 0, rc = Math.cos(rth), rs = Math.sin(rth);
+  const bend = (x, z) => x <= rx0 ? [x, z] : [rx0 + (x - rx0) * rc - z * rs, (x - rx0) * rs + z * rc];
+  const camw = bend(camx, 0);
+  const P0 = (x, y, z) => [ox + ((x - camw[0]) * cy - y * sy) * s, oy + ((x - camw[0]) * sy + y * cy) * s * 0.42 - (z - camw[1]) * s];
+  const P = (x, y, z) => { const b = bend(x, z); return P0(b[0], y, b[1]); };
   PY.ground(W, H, 7);
   // the floating ledge: a long slab with a crumbling, root-hung underside
-  const x0 = R.x0 ?? -3, x1 = R.x1 ?? 12, wd = 0.4, th = 0.3;
-  const top = [P(x0, -wd, 0), P(x1, -wd, 0), P(x1, wd, 0), P(x0, wd, 0)];
-  const fw = [P(x0, wd, 0), P(x1, wd, 0), P(x1, wd, -th), P(x0, wd, -th)];
-  const fz = cy > 0 ? 1 : -1, sideF = [P(x0, fz * wd, 0), P(x1, fz * wd, 0), P(x1, fz * wd, -th), P(x0, fz * wd, -th)];
-  PY.wash(g => { sideF.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, 'clay', 0.28);
-  for (let x = Math.ceil(x0 * 4) / 4; x < x1; x += 0.25) { const h = 0.08 + 0.25 * Pyro.hn(Math.round(x * 40) + 3); const a = P(x, fz * wd, -th), b = P(x + 0.07, fz * wd, -th - h); PY.thread(a, b, { a: 0.35, sag: 2, seed: Math.round(x * 13) }); }
-  PY.line([...sideF, sideF[0]], { w: 1.3, a: 0.7, seed: 31, ends: false });
-  PY.wash(g => { top.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, 'moss', 0.22);
-  PY.line([...top, top[0]], { w: 1.4, a: 0.8, seed: 32, ends: false });
+  const x0 = R.x0 ?? -3, x1 = R.x1 ?? 12, wd = 0.4, th = 0.3, fz = cy > 0 ? 1 : -1;
+  const pieces = R.ramp ? [[x0, rx0], [rx0, x1]] : [[x0, x1]];
+  for (const [xa, xb] of pieces) {                      // one slab per piece of floor (flat, then the ramp)
+    const top = [P(xa, -wd, 0), P(xb, -wd, 0), P(xb, wd, 0), P(xa, wd, 0)];
+    const sideF = [P(xa, fz * wd, 0), P(xb, fz * wd, 0), P(xb, fz * wd, -th), P(xa, fz * wd, -th)];
+    PY.wash(g => { sideF.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, 'clay', 0.28);
+    for (let x = Math.ceil(xa * 4) / 4; x < xb; x += 0.25) { const h = 0.08 + 0.25 * Pyro.hn(Math.round(x * 40) + 3); const a = P(x, fz * wd, -th), b = P(x + 0.07, fz * wd, -th - h); PY.thread(a, b, { a: 0.35, sag: 2, seed: Math.round(x * 13) }); }
+    PY.line([...sideF, sideF[0]], { w: 1.3, a: 0.7, seed: 31, ends: false });
+    PY.wash(g => { top.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, R.ramp && xa === rx0 ? 'ochre' : 'moss', 0.22);
+    PY.line([...top, top[0]], { w: 1.4, a: 0.8, seed: 32, ends: false });
+  }
+  if (R.ramp) { const q = P(rx0 + 1.2, wd + 0.1, 0); PY.label((rth > 0 ? 'up ' : 'down ') + Math.abs(rth * 180 / Math.PI).toFixed(0) + '°', q[0], q[1] + 26 * d, { size: 12 * d, a: 0.7, align: 'center' }); }
+  if (R.load) { const q = P(f[2], 0, f[3]); PY.label('+' + R.load + ' kg', q[0] + 14 * d, q[1] + 6 * d, { size: 12 * d, a: 0.8 }); }
   for (let x = Math.ceil(x0); x <= x1; x++) { PY.thread(P(x, -wd, 0), P(x, wd, 0), { a: 0.22, sag: 0, seed: x + 50 }); const q = P(x, wd + 0.06, 0); if (x % 2 === 0) PY.label(x + ' m', q[0], q[1] + 14 * d, { size: 11 * d, a: 0.5, align: 'center' }); }
   // the body: far leg first, lighter
   const leg = (k, y) => { const o = 6 + 8 * k; return [[f[4], f[5]], [f[o], f[o + 1]], [f[o + 2], f[o + 3]], [f[o + 4], f[o + 5]], [f[o + 6], f[o + 7]]].map(p => P(p[0], y, p[1])); };
@@ -181,8 +191,10 @@ function drawMeterBg() { meterBg = null; }
 function drawMeter(R, tt) {
   const W = mt.width, H = mt.height; PM.ground(W, H, 3);
   const X = s => 30 + (W - 40) * s / R.T, rows = [['torso lean', 25, 0.5], ['speed m/s', 26, 1.6], ['foot place (rad)', 27, 1.0]];
+  if ((R.effort || R.ramp) && R.ie != null) rows.push(['effort E (up +, brake −)', R.ie + 1, 0.5]);
+  const nr = rows.length;
   rows.forEach(([lab, k, rng], j) => {
-    const y0 = 12 + j * (H - 18) / 3, hh = (H - 24) / 3 - 6, Y = v => y0 + hh / 2 - v / rng * hh / 2;
+    const y0 = 12 + j * (H - 18) / nr, hh = (H - 24) / nr - 6, Y = v => y0 + hh / 2 - v / rng * hh / 2;
     PM.thread([30, Y(0)], [W - 10, Y(0)], { a: 0.25, sag: 0 }); PM.label(lab, 34, y0 + 11, { size: 12, a: 0.7 });
     const pts = []; for (let i = 0; i < R.F.length; i += 2) { const f = R.F[i]; if (f[0] > tt) break; pts.push([X(f[0]), Y(Math.max(-rng, Math.min(rng, f[k])))]); }
     if (pts.length > 1) PM.line(pts, { w: 1.3, a: 0.85, seed: 70 + j, ends: false, wob: 0.3 });

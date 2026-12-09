@@ -1,0 +1,15 @@
+effort cell s3 step 1 m 1.0 rmse 0.2030 0s
+effort cell s3 step 250 m 1.0 rmse 0.0786 9s
+effort cell s3 step 500 m 0.75 rmse 0.0633 20s
+effort cell s3 step 750 m 0.5 rmse 0.0835 32s
+effort cell s3 step 1000 m 0.5 rmse 0.0768 42s
+effort cell s3 step 1250 m 0.5 rmse 0.0625 52s
+effort cell s3 step 1500 m 3.0 rmse 0.0367 64s
+effort cell s3 step 1750 m 1.0 rmse 0.0453 74s
+effort cell s3 step 2000 m 3.0 rmse 0.0446 83s
+effort cell s3 step 2250 m 1.0 rmse 0.0445 93s
+effort cell s3 step 2500 m 0.75 rmse 0.0527 105s
+effort cell s3 step 2750 m 1.0 rmse 0.0511 115s
+effort cell s3 step 3000 m 2.0 rmse 0.0363 126s
+test {"m0.25": {"rmse": 0.1295, "rmse_worst_start": 0.1241, "tau": 338.0, "final": 0.3121}, "m0.5": {"rmse": 0.0322, "rmse_worst_start": 0.039, "tau": 16.0, "final": 0.3408}, "m0.75": {"rmse": 0.03, "rmse_worst_start": 0.0264, "tau": 13.6667, "final": 0.3669}, "m1": {"rmse": 0.023, "rmse_worst_start": 0.0284, "tau": 13.6667, "final": 0.3683}, "m2": {"rmse": 0.0221, "rmse_worst_start": 0.025, "tau": 15.0, "final": 0.3634}, "m3": {"rmse": 0.0244, "rmse_worst_start": 0.0222, "tau": 15.3333, "final": 0.3621}}
+saved effort_lp94_s3 ready True

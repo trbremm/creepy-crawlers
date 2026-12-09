@@ -346,6 +346,23 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
 
+### 21. Effort: find the knob with an oracle, then school only the memory (biped on slopes, log 2026-12-09 effort)
+- **Owner:** "walking and other movements should have an effort training, for slopes and etc".
+- **World first:** a slope is gravity turned by the slope (a planar walker can't tell the difference), a load is mass on the torso: no new
+  terrain code. The baseline stalls at the foot of 3-6° ramps and runs away down 8°.
+- **Find the knob before any school:** an oracle (constant offsets switched on only on the ramp) showed effort = *lean in and step shorter*;
+  more asked speed and the ankle set point do nothing. Uphill and downhill need different strengths (two wirings, one level).
+- **Failed:** effort from the speed shortfall alone (an integral): it builds up only once the walker has stalled, and a stalled gait is a
+  second attractor that more lean does not leave; its gain school found no useful law. A gain school (ES) on the working law also did
+  not beat the hand-picked start on selection worlds (6 worlds per generation is too noisy for 7 numbers): the start was kept.
+- **What worked:** feed the felt slope forward (vestibular cue) plus the shortfall into one slow level E. The only *trained* thing is the
+  memory: a unit-gain low-pass cell (field part, ½x-3x), schooled alone on levels with a gait ripple and random starts (2 min a seed).
+  Its top came out compressed (.4 of .5): a one-number calibration probe restored the climb without retraining.
+- **Control:** a shelf adder fed back into itself is a low-pass too (no training), and climbs as well on average, but its seeds disagree
+  (one stalls at 6°): the trained cell is the steadier memory.
+- **Lessons:** find which knob the body needs with an oracle before schooling anything; anticipation (a cue) beats correction (an error)
+  when a failure has its own attractor; keep the trained part to the small thing that must be remembered.
+
 ### 17. Sleep probe and normalizer: recalibrate first, then make the fix a part (log 2026-12-09 07:59-10:10)
 
 - **Asked:** adjust frozen parts for new bodies and densities without retraining (owner: "using eigen or other methods we developed").

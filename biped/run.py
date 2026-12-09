@@ -5,16 +5,18 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import world as W, board as BD, brain as BR
 
 
-def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, push=None, g=None, record=0, speed=None, target=None):
+def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, push=None, g=None, record=0, speed=None, target=None, slope=0.0, load=0.0, effort=None):
     """push = (t0, force N, duration s); speed = command (m/s) or a function of time; target = x to walk to (school 3).
     Returns metrics and (if record) a pose every `record` ticks."""
-    w = W.World(world_seed)
+    w = W.World(world_seed, slope=slope, load=load)
     if push: w.set_push(*push)
     import layers as LY
     Br = BR.Stand if kind == 'stand' else (LY.Layered if kind == 'layers' else BR.Walk)
     os.environ['M'] = str(m)                                                  # the leg layer's clocks run at the same point density as the adders
     A = BD.make_adders(adder, Br.n, seed, m, np.random.default_rng(10_000 + world_seed))
-    b = Br(A, g); n = int(secs / W.DT); frames = []; x0 = w.senses()['comx']; vs = []; cs = []; tq = 0.0
+    b = Br(A, g)
+    if effort is not None and kind == 'walk': b.effort = effort                 # effort layer (biped/effort.py), None = the old board
+    n = int(secs / W.DT); frames = []; x0 = w.senses()['comx']; vs = []; cs = []; tq = 0.0
     for i in range(n):
         s = w.senses()
         if kind != 'stand':
@@ -26,7 +28,8 @@ def episode(kind='stand', adder='hand', seed=1, m=1.0, world_seed=0, secs=10.0, 
         if record and i % record == 0:
             top, hip, legs = w.pose(); frames.append(dict(t=round(w.t, 3), top=top.round(3).tolist(), hip=hip.round(3).tolist(),
                                                           legs=[[p.round(3).tolist() for p in L] for L in legs], touch=s['touch'].tolist(),
-                                                          st=int(getattr(b, 'st', -1)), comx=round(s['comx'], 3)))
+                                                          st=int(getattr(b, 'st', -1)), comx=round(s['comx'], 3), sl=round(s['slope'], 4),
+                                                          E=round(float(b.trace.get('E', 0.0)), 3) if kind == 'walk' else 0.0))
         if not ok: break
     s = w.senses(); T = (i + 1) * W.DT
     steps = getattr(b, 'steps', [])
