@@ -87,3 +87,28 @@ Reading: the field adders make the biped walk at ½x (95-100% up, from 19% / 71%
 a little more (5 of 105 vs 1 of 105) and miss the mark more (.42 vs .08 m in set B). The gains were schooled around exact sums and tuned
 on the shelf adder at 1x. Not "no worse at 1x", so the default stays `sum_avg`; handed to the biped thread (a gain school with field adders
 in the loop is the obvious next step there).
+
+## Fruit fly: field adders + normalizer together
+
+Run: `NORM=1 NORM_PART='norm_e05_avg_s{seed}' ADDERS=part WORLDS=10`, field arm `SUMPART='fsum_L1H3_s{seed}' SEEDS=k MS=0.5,1,2,3`
+(`fly/results/fly_eval_int_fsum_norm_s{1,2,3}.json`); shelf-adder arm at ½x `fly_eval_int_sum_norm_half.json`; shelf-adder arm at 1x-3x from
+PR 74's `fly_eval_norme05_s*.json` (same worlds 500-509, same code path). Fruit per 20 s (crashes in 10 worlds), seeds 1 / 2 / 3:
+
+| | ½x | 1x | 2x | 3x |
+|---|---|---|---|---|
+| shelf adder sum_avg | 18.6 / 14.2 / 8.7 (0/0/6) | 24.8 / 28.3 / 27.3 (0/6/0) | 25.7 / 26.8 / 26.0 (0) | 25.4 / 26.0 / 25.8 (0) |
+| **field adder fsum_L1H3** | 19.3 / 14.6 / 15.9 (3/0/1) | 26.4 / 27.8 / 26.1 (1/4/0) | 25.8 / 27.2 / 25.6 (1/0/0) | 26.0 / 27.5 / 25.3 (1/0/0) |
+| mean | 13.8 vs **16.6** | 26.8 vs 26.8 | 26.2 vs 26.2 | 25.7 vs 26.3 |
+
+No worse at 1x-3x (means equal; crashes 7 vs 6 over 90 worlds), better at ½x (seed 3 no longer crashes into 8.7). At ½x the eye is the limit
+now (field adders with a perfect eye eat 21.5-24.0, PR 81). **Adopted in the fly toy** (default "trained, field part"; the brake keeps the
+16-point adder): `python fly/export_field.py` -> `docs/fly/fly_field.js`; JS vs Python on 60 ticks of held arrows, 3 seeds x 1x/2x:
+max difference 1.2e-5 to 2.1e-5 (`node fly/field_check.js`). Python's default SUMPART is unchanged (other threads' scripts read it).
+
+## Not swapped, and why
+- Critters library bug cords (relay_s1-3, summed): the averaged relay ate the same in the bug (15.35 both, LOG 12-08), toy runs at 1x.
+- Grasshopper and spider eyes: a normalizer or probe changes the arrow length their trained downstream cells (range cell, steer, KEEP)
+  were schooled on; that needs a re-school, not a swap.
+- Arena/vivarium: the stale copy is rebuilt (twice: also after PR 83/85, when walk/web/index.html was behind docs/critters).
+
+Next: field fin cell (water ½x), field versions of the eye (fly ½x limit); re-check this table after each merge.
