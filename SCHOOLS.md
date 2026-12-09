@@ -300,6 +300,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
 
+### 17. Sleep probe and normalizer: recalibrate first, then make the fix a part (log 2026-12-09 07:59-10:10)
+
+- **Asked:** adjust frozen parts for new bodies and densities without retraining (owner: "using eigen or other methods we developed").
+- **Tried first, failed:** spectral-radius gain, per-point degree normalization, ring-mode read-out. All worse than plain averaging
+  (3 parts x 3 seeds x 3 clouds). Averaged parts already learned the scatter of averaged clouds, so correcting the geometry undoes it.
+- **Worked:** the *sleep probe* (owner's name): one gain per built copy, set offline so the part matches its own 1x answers (or its port's
+  spec). The fly's eye arrow was only 0.8 long; the probe took the fly from 17.3-21.2 to 23.0-25.7 fruit at 1x-3x.
+- **Then the fix became a part:** a normalizer cell [F, P, P] (unit arrow in a's direction), 3,000 steps, averaged, ½x-3x. It misses its
+  RMSE bar in 6 of 6 starts (jumps and tiny arrows), yet in the fly it beats the probe in 9 of 9 cells (24.8-28.3 at 1x).
+- **Lesson:** a calibration that works points at a missing part; and judge a part on the inputs it will really get. The school's
+  random jumps set a bar the job never asks for.
+
 ### 13. Memory bit: an operation first, then a school for the write
 - **Operation first** (`memory/latch.py`, log 2026-12-09): the shelf relay closed into a ring through one join already holds a bit, and a
   half-turn seam on the join makes it a clock of period 2(n + 1), at 4–32 slices and ½×–3× (2 of 5 averaged relays; nothing trained).
@@ -311,3 +323,16 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   and **flickers** flipped the bit. Round 4 (60% flickers, up to .2): one lineage holds 3,000 ticks of flicker in every row at 1×–3×.
 - **Lessons:** a ring's lap is its memory; to write a bit, reach every slice. Find where the last errors are (here: one-tick weak writes and
   flickers, not decay) before adding steps. Continue the best seed on the harder curriculum rather than restart; report the lineage.
+
+### 18. Field parts: find the cause with controls, then change what a part *is* (log 2026-12-09 10:29-11:02)
+
+- **Asked:** parts failed at ½x density (owner: "Scalability is the most fundamental thing for our project").
+- **Controls first:** 13 ways to sample a cloud (`library/lowdens.py`). Two causes, neither a gain: (1) port rings that keep a random 8 of
+  16 angles tilt the arrow (cells); (2) a part's 16 points are 16 different neurons, and ½x deleted half of them. Keeping 8 neurons at
+  full or triple density fails as badly as ½x; copies (2x, 3x) work because nothing is lost.
+- **Fix 1 (geometry, no training):** port rings are even at any density.
+- **Fix 2 (what a part is):** a field part: place and drive are smooth functions of angle, sampled afresh by every cloud. Same school,
+  same teacher. Adder and wave hold at ½x (3/3), relay 3/4; the free-point control in the same school sits between (the form matters).
+- **Did not work:** seek (field form less precise; the port fix alone is its ½x fix); ¼x for any part.
+- **Lesson:** when no scale fixes it, ask what is *missing*, and test identity and density separately (same count, fewer identities).
+

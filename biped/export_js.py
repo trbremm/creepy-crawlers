@@ -1,0 +1,61 @@
+"""Record biped runs for the toy page (docs/biped/runs.js). Every run is the Python board with the shelf adders (ADDER=part) unless said.
+  STAND_GAINS=... WALK_GAINS=... python biped/export_js.py
+Frame: 0 t, 1 comx, 2-3 torso top (x, z), 4-5 hip, 6-13 right knee/ankle/heel/toe, 14-21 left, 22 touchR, 23 touchL, 24 stance leg,
+25 pitch, 26 forward speed, 27 placement law output (rad)."""
+import os, sys, json
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import world as W, board as BD, brain as BR
+
+EVERY = 10                                                                 # one frame per 10 ticks = 20 ms
+
+
+def record(kind, gains, adder='part', seed=1, m=1.0, world=901, secs=10.0, push=None, speed=None, target=None, speedfn=None):
+    w = W.World(world)
+    if push: w.set_push(*push)
+    Br = BR.Stand if kind == 'stand' else BR.Walk
+    b = Br(BD.make_adders(adder, Br.n, seed, m, np.random.default_rng(10_000 + world)), gains)
+    if kind == 'walk':
+        if speed is not None: b.speed = speed
+        if target is not None: b.target = target
+    F, cmdline, fell = [], [], None
+    for i in range(int(secs / W.DT)):
+        s = w.senses()
+        if kind == 'walk' and speedfn: b.speed = speedfn(w.t)
+        u = b(s)
+        if i % EVERY == 0:
+            top, hip, legs = w.pose(); tr = b.trace
+            row = [round(w.t, 3), s['comx'], *top, *hip]
+            for L in legs: row += [v for p in L for v in p]
+            row += [*s['touch'], int(getattr(b, 'st', -1)), s['pitch'], s['comv'], tr.get('place', 0.0)]
+            F.append([round(float(v), 3) for v in row])
+            if kind == 'walk': cmdline.append(round(float(tr.get('cmd', b.speed)), 3))
+        if not w.step(u): fell = round(w.t, 2); break
+    return dict(F=F, dt=W.DT * EVERY, T=F[-1][0], fellAt=fell, cmdline=cmdline or None, push=list(push[:2]) if push else None, target=target,
+                x0=-3, x1=max(12, (target or 0) + 3))
+
+
+def main():
+    gs = json.load(open(os.environ.get('STAND_GAINS', f'{HERE}/results/gains_stand_s1.json')))['gains']
+    gw = json.load(open(os.environ.get('WALK_GAINS', f'{HERE}/results/gains_walk_s1.json')))['gains']
+    R = {}
+    def add(key, label, desc, **kw): r = record(**kw); r.update(label=label, desc=desc); R[key] = r; print(key, 'T', r['T'], 'fell', r['fellAt'], 'x', r['F'][-1][1])
+    add('stand', 'stand', 'Standing on shelf adders (seed 1, density 1). Ankles hold the centre of mass over the feet.', kind='stand', gains=gs, secs=6)
+    add('pushf', 'push forward', 'A 150 N shove forward for 0.1 s at 2 s. The ankles take it.', kind='stand', gains=gs, secs=6, push=(2.0, 150.0, 0.1))
+    add('pushb', 'push back (stand)', 'A 150 N shove backward. The ankle is at the heel, so standing feet cannot catch a backward fall.', kind='stand', gains=gs, secs=6, push=(2.0, -150.0, 0.1))
+    add('stepb', 'push while walking', 'Walking at 0.6 m/s, a 100 N shove backward at 4 s: the next steps land shorter and it walks on (93% of pushed fresh worlds held, 1x-3x).', kind='walk', gains=gw, secs=10, push=(4.0, -100.0, 0.1), speed=0.6)
+    add('walk', 'walk 0.8', 'Commanded 0.8 m/s: four shelf adders, and a hand rule only for when the legs swap. It walks slower than told (about 0.5 m/s).', kind='walk', gains=gw, secs=10, speed=0.8)
+    add('speeds', 'slow, fast, stop', 'The speed command changes: 0.4, then 1.1, then 0 m/s. It speeds up and stops to step in place, but its top speed is about 0.6 m/s.', kind='walk', gains=gw, secs=12,
+        speedfn=lambda t: 0.4 if t < 4 else (1.1 if t < 8 else 0.0))
+    add('mark', 'walk to a mark', 'A mark 4 m ahead: commanded speed = 0.8 x distance to the mark, through a fifth adder. It slows and steps in place, here about 1 m past the mark (median miss on fresh worlds 0.4 m).', kind='walk', gains=gw, secs=12, target=4.0)
+    os.environ.update(SWITCH='clock', CLOCK='delay', CLOCKSEED='3')
+    add('legs', 'legs own clocks', 'Leg layer: no body-wide timer. Each leg times its own swing with a shelf relay chain (a travelling front, read like a ruler) and lands on touch; walking to the 4 m mark.', kind='walk', gains=gw, secs=12, target=4.0)
+    os.environ['SWITCH'] = 'hand'
+    add('dens3', 'density 3x', 'Every adder at 3x point density, nothing retrained: it walks as at 1x.', kind='walk', gains=gw, secs=10, speed=0.8, m=3.0)
+    add('dens05', 'density ½x', 'Every adder at half density: it falls within a second. Half density is the weak case of every shelf part.', kind='walk', gains=gw, secs=10, speed=0.8, m=0.5)
+    out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js')
+    open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()

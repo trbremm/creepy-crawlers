@@ -73,7 +73,8 @@ def export():
     names = sorted(set(names) | {n for d in SCANS.values() for n in (d['hold'], d['override'])})
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
-    names = sorted(set(names) | {BENDCORD, BENDCELL})                        # the bend piece (library/bendsteer.py, turning by bending)
+    names = sorted(set(names) | {BENDCORD, BENDCELL})
+    names = sorted(set(names) | {'bit_ring_b4_s2'})                         # the place memory's ring bit (memory/bitschool.py; libbug.js MemMap)                        # the bend piece (library/bendsteer.py, turning by bending)
     cells[BENDCELL] = dict(slots=lib.meta(BENDCELL)['port']['slots'], outs=lib.meta(BENDCELL)['port']['out_slices'])
     out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, BENDCELL=BENDCELL, BENDRATE=BENDRATE, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')

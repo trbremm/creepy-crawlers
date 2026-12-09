@@ -137,7 +137,9 @@ class Adders:
     """n copies of one sum part (density m, own jitter draw each), run together; inputs [n, 2] arrows a, b -> outputs [n, 2] (one tick late)"""
     def __init__(self, part, n, m=1.0, rng=None):
         rng = rng or np.random.default_rng(0); cal = os.environ.get('CALIB')          # CALIB=avg+probe: library/calib.py self-calibration (no retraining)
-        if cal:
+        import fieldpart as FPT
+        if isinstance(part, FPT.FieldPart): self.st = [FPT.CloudStrip([None, part, None], m, rng) for _ in range(n)]   # field part (log 2026-12-09 low density)
+        elif cal:
             import calib as CB; self.st = [CB.CalibStrip([None, part, None], m, rng, cal) for _ in range(n)]
         else: self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
         self.h = [s.zeros(1) for s in self.st]; self.out = np.zeros((n, 2))
@@ -245,11 +247,28 @@ def world(brain, seed, secs=20.0, record=0):
                 contact_cm_s=round(100 * float(np.mean(speeds)), 1) if speeds else None), tr
 
 
+class NormEye:
+    """NORM=1 (log 2026-12-09, normalizer school): the eye's arrow goes through a shelf normalizer cell (fly/normcell.py, NORM_PART
+    'norm_avg_s{seed}') before the board: same direction, about unit length, one more port tick."""
+    def __init__(self, eye, part, m, rng): self.e, self.c = eye, Cell(part, m, rng)
+    def step(self, b): return self.c.step(self.e.step(b))
+
+
+def load_sum(seed):
+    """SUMPART (default sum_avg_s{seed}); a field part (fsum_L1H3_s{seed}, library/fieldpart.py) runs at any density without deleting neurons"""
+    name = os.environ.get('SUMPART', 'sum_avg_s{seed}').format(seed=seed)
+    if lib.meta(name).get('field'):
+        import fieldpart as FPT; return FPT.load(name)
+    return lib.load(name)
+
+
 def make(adder, seed, m=1.0, eye='part', rng_seed=0, brake=None):
     if adder == 'hand': return Hand()
     rng = np.random.default_rng(1000 + rng_seed)
     eH, eV = (PerfectEye('h'), PerfectEye('v')) if eye == 'perfect' else (Eye(seed, m, rng), Eye(seed, m, rng))
-    A = ExactAdders(5) if adder == 'exact' else Adders(lib.load(f'sum_avg_s{seed}'), 5, m, rng)
+    if int(os.environ.get('NORM', '0')) and eye != 'perfect':
+        npart = lib.load(os.environ.get('NORM_PART', 'norm_avg_s{seed}').format(seed=seed)); eH, eV = NormEye(eH, npart, m, rng), NormEye(eV, npart, m, rng)
+    A = ExactAdders(5) if adder == 'exact' else Adders(load_sum(seed), 5, m, rng)
     return Brain(A, eH, eV, Brake(brake, seed, m, rng) if brake else None)
 
 

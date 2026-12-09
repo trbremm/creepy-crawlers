@@ -1,0 +1,266 @@
+{
+ "job": "seek",
+ "conds": {
+  "m1": [
+   "full",
+   "full",
+   0.0
+  ],
+  "half": [
+   "r8",
+   "r8",
+   0.05
+  ],
+  "half_fieldeven": [
+   "r8",
+   "e8",
+   0.05
+  ],
+  "fieldeven_only": [
+   "full",
+   "e8",
+   0.05
+  ],
+  "parteven_only": [
+   "e8",
+   "full",
+   0.05
+  ]
+ },
+ "rows": [
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_late1": 0.1335
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half",
+   "draw": 0,
+   "rmse_late1": 0.2244
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half",
+   "draw": 1,
+   "rmse_late1": 0.5272
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half",
+   "draw": 2,
+   "rmse_late1": 0.1759
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_late1": 0.1705
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_late1": 0.2094
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_late1": 0.1585
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_late1": 0.1584
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_late1": 0.1566
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_late1": 0.1467
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_late1": 0.232
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_late1": 0.1851
+  },
+  {
+   "part": "seek_v3_avg_s1",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_late1": 0.1833
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_late1": 0.1408
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half",
+   "draw": 0,
+   "rmse_late1": 0.1802
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half",
+   "draw": 1,
+   "rmse_late1": 0.3033
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half",
+   "draw": 2,
+   "rmse_late1": 0.1506
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_late1": 0.1905
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_late1": 0.2378
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_late1": 0.1551
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_late1": 0.1568
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_late1": 0.1542
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_late1": 0.1534
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_late1": 0.1635
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_late1": 0.1757
+  },
+  {
+   "part": "seek_v3_avg_s2",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_late1": 0.161
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "m1",
+   "draw": 0,
+   "rmse_late1": 0.1188
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half",
+   "draw": 0,
+   "rmse_late1": 0.1271
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half",
+   "draw": 1,
+   "rmse_late1": 0.4003
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half",
+   "draw": 2,
+   "rmse_late1": 0.2146
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 0,
+   "rmse_late1": 0.1661
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 1,
+   "rmse_late1": 0.1849
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "half_fieldeven",
+   "draw": 2,
+   "rmse_late1": 0.1345
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 0,
+   "rmse_late1": 0.1652
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 1,
+   "rmse_late1": 0.1684
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "fieldeven_only",
+   "draw": 2,
+   "rmse_late1": 0.1314
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "parteven_only",
+   "draw": 0,
+   "rmse_late1": 0.1782
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "parteven_only",
+   "draw": 1,
+   "rmse_late1": 0.1704
+  },
+  {
+   "part": "seek_v3_avg_s3",
+   "cond": "parteven_only",
+   "draw": 2,
+   "rmse_late1": 0.1381
+  }
+ ]
+}

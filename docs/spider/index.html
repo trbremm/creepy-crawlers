@@ -20,12 +20,13 @@ a{color:var(--acc)}
 .mute{color:var(--mute)}.small{font-size:14.5px}
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px}
 .fig{background:#efe2c8;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:440px;color:#2b1d12}
-.fig canvas{width:100%;flex:1;min-height:300px;display:block}
+.fig .cvbox{position:relative;flex:1;min-height:300px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
 .ctl button{font:600 13.5px system-ui;padding:5px 10px;border-radius:8px;border:1px solid #cdbb9c;background:#fbf6ec;color:#2b1d12;cursor:pointer}
 .ctl button.on{background:#7a3b1e;color:#fbf6ec;border-color:#7a3b1e}
 .ctl label{display:inline-flex;gap:4px;align-items:center}
-.status{font:13.5px/1.4 ui-monospace,Consolas,monospace;color:#5a4330;min-height:2.8em}
+.status{font:13.5px/1.4 ui-monospace,Consolas,monospace;color:#5a4330;height:2.8em;overflow:hidden;flex:none}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px){.stage .fig{position:sticky;top:10px;align-self:start;height:calc(100vh - 20px);max-height:680px}}
 table{border-collapse:collapse;margin:10px 0 14px;font-size:14.5px}
@@ -54,7 +55,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   <div class="ctl" id="keepers"><span>Spiral by</span><button data-k="hand">hand rule</button></div>
   <div class="ctl"><label>Spacing (hand rule) <input id="d0" type="range" min="0.3" max="0.7" step="0.05" value="0.45"><span id="d0v">0.45 m</span></label>
     <label><input id="showwalk" type="checkbox"> walked path</label></div>
-  <canvas id="cv"></canvas>
+  <div class="cvbox" id="cvbox"><canvas id="cv"></canvas></div>
   <div class="status" id="status"></div>
 </div>
 
@@ -122,8 +123,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   document.getElementById('showwalk').onchange = e => { showWalk = e.target.checked; };
   reset();
 
-  function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
-  new ResizeObserver(size).observe(cv); size();
+  function size() { const r = cv.parentNode.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  new ResizeObserver(size).observe(cv.parentNode);   // observe the box, not the canvas: a canvas's own pixel size feeds back into its layout (12-09 flicker) size();
   const K = Pyro.kit(ctx);
   function draw() {
     const W = cv.width, H = cv.height, d = devicePixelRatio || 1; ctx.clearRect(0, 0, W, H); K.ground(W, H, 3);
@@ -168,7 +169,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   const names = { out: 'walking out along a new radius (shelf eye + steer)', home: 'walking home to the hub (shelf eye + steer)', toframe: 'going to the frame to start the spiral', spiral: 'laying the spiral', done: 'web finished', stuck: 'stuck (gave up after 30,000 ticks)' };
   function status() { const k = keeper === 'hand' ? 'hand rule' : parts.keep_meta[keeper].label;
     let laps = 0; if (sp.anch.length > 2) { let a0 = Math.atan2(sp.anch[0][1], sp.anch[0][0]), tot = 0; for (let i = 1; i < sp.anch.length; i++) { const a1 = Math.atan2(sp.anch[i][1], sp.anch[i][0]); let da = a1 - a0; da = ((da + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; tot += da; a0 = a1; } laps = tot / (2 * Math.PI); }
-    st.textContent = `frame ${seed} · tick ${sp.t} · ${names[sp.mode]}${sp.mode === 'spiral' ? ' by ' + k : ''}\nradii ${sp.rsegs.length} · glue points ${Math.max(0, sp.anch.length - 1)} · laps ${laps.toFixed(1)}`; st.style.whiteSpace = 'pre-line'; }
+    st.textContent = `frame ${seed} · tick ${sp.t} · ${names[sp.mode]}${sp.mode === 'spiral' ? ' by ' + k : ''}\nradii ${sp.rsegs.length} · glue points ${Math.max(0, sp.anch.length - 1)} · laps ${laps.toFixed(1)}`; st.style.whiteSpace = 'pre'; }
   function loop() {
     if (!paused) { const t0 = performance.now(); for (let i = 0; i < speed; i++) { if (!sp.step()) break; legT += 0.45 * (1 - 0.7 * Math.abs(sp.s)); if (performance.now() - t0 > 25) break; } }
     draw(); status(); requestAnimationFrame(loop);
@@ -176,6 +177,6 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   loop();
 })();
 </script>
-<script src="../style/pin.js" data-pin="#cv"></script>
+<script src="../style/pin.js" data-pin="#cvbox"></script>
 </body>
 </html>

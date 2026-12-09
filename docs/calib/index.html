@@ -92,6 +92,19 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
   <div class="honest"><b>Where it does not help.</b> At &frac12;&times; density no calibration saves the fly: seed 3 crashes 25&ndash;48 times in 10 worlds with the eye scaled (20 as shelved); seed 2 doubles its fruit (6.0 &rarr; 12.7&ndash;13.1). The adder probe alone changes little at 1&times; (it should not: the part is exact there) and adds 0.1 to 0.7 fruit at 2&times;&ndash;3&times;.</div>
 </div></section>
 <section class="band"><div class="wrap" style="max-width:900px">
+  <h2 id="normalizer">Then the fix became a part: the normalizer</h2>
+  <p>The sleep probe repaired the eye from outside. The owner asked for the part that keeps the promise by itself: a <b>normalizer cell</b> (<code>fly/normcell.py</code>), one small school on the field port. An arrow goes in; the same direction at unit length comes out, one tick later. Averaged links, &frac12;&times;&ndash;3&times; density, 3,000 steps, about a minute and a half per seed. In the fly, each eye ring's arrow passes through its own copy before the board.</p>
+  <div class="scroll"><table>
+    <tr><th>density</th><th>seed</th><th class="n">as shelved</th><th class="n">eye sleep probe</th><th class="n">normalizer v2</th><th class="n">normalizer v1</th></tr>
+    <tr><td>1&times;</td><td>1 / 2 / 3</td><td class="n">18.7 / 21.2 / 21.2</td><td class="n">23.0 / 25.4 / 25.4</td><td class="n">23.0 / 27.7 / 27.2</td><td class="n"><b>24.8 / 28.3 / 27.3</b></td></tr>
+    <tr><td>2&times;</td><td>1 / 2 / 3</td><td class="n">18.8 / 18.3 / 18.4</td><td class="n">24.2 / 22.8 / 25.3</td><td class="n">24.5 / 25.8 / 25.6</td><td class="n"><b>25.7 / 26.8 / 26.0</b></td></tr>
+    <tr><td>3&times;</td><td>1 / 2 / 3</td><td class="n">19.1 / 19.6 / 17.3</td><td class="n">23.9 / 22.8 / 24.5</td><td class="n">24.1 / 25.0 / 25.4</td><td class="n"><b>25.4 / 26.0 / 25.8</b></td></tr>
+  </table></div>
+  <p>Fruit per 20 s, 10 worlds per cell, the same worlds for every column. Normalizer v1 beats the sleep-probed eye in 9 of 9 cells (+0.8 to +4.0) and the board with exact adders and a perfect eye (25.1) in 8 of 9. It has 6 crashes in 90 worlds, all with seed 2 at 1&times;; the probe arms have none.</p>
+  <div class="honest"><b>It misses its own bar.</b> The school's error is 0.18&ndash;0.29 against a bar of 0.08, in 6 of 6 starts (two versions &times; 3 seeds). The direction is right to 2&ndash;4&deg; and the length is about 1, but the cell cannot flip a unit arrow in one tick (the leak lets a point move only half way) and it cannot follow the sharp knee at zero. The more precise version (v2, softer knee) flies worse. The bar tested jumps that a real eye never makes. At &frac12;&times; it fails, like everything else.</div>
+  <p>With the landing brake on (1&times;, 10 worlds per seed): seeds 1 and 3 eat more and land softly more often; seed 2 loses its soft landings (0.7 per 20 s, 9.8 as shelved), the same as with the probe. The fly toy now uses the normalizer by default (switch "Eye arrow"). Its JS matches Python to 0.08 mm.</p>
+</div></section>
+<section class="band"><div class="wrap" style="max-width:900px">
   <h2 id="hopper">The grasshopper: no help</h2>
   <p>The peering grasshopper (<a href="../hopper/">Grasshopper</a>) judges its jumps through a relay delay line, an adder and a range cell, and loses most of its leaves at 2&times;&ndash;3&times;. With every one of those parts sleep-probed (2 range seeds &times; 10 ponds per density): 1&times; unchanged (9.6 / 10.5 leaves per 90 s), 2&times; 6.4 &rarr; 6.6 and 5.4 &rarr; 5.8, 3&times; 6.6 &rarr; 5.4 and 8.5 &rarr; 7.8. No real change, slightly worse at 3&times;. Its loss is not in the parts' gains; the eye feeding the chain is not probed there (its wiring gain of 8 was set by hand at 1&times;), so that is the next place to look.</p>
 </div></section>
@@ -120,7 +133,7 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
   <h3 id="missing">Fundamental parts still missing</h3>
   <p>What the calibration work points at, in order of how much it would help (my reading; none of these is built yet):</p>
   <ul>
-    <li><b>A normalizer</b>: an arrow in, the same direction at unit length out. The eye's short arrow cost the fly a fifth of its speed, and the probe had to repair it from outside. A part (or a ring with self-excitation and side inhibition, which holds a bump of fixed size: a ring attractor) would make "unit arrow" a promise the port keeps by itself.</li>
+    <li><b>A normalizer</b> (<a href="#normalizer">now built</a>, 12-09: misses its bar, best in flight): an arrow in, the same direction at unit length out. The eye's short arrow cost the fly a fifth of its speed, and the probe had to repair it from outside. A part (or a ring with self-excitation and side inhibition, which holds a bump of fixed size: a ring attractor) would make "unit arrow" a promise the port keeps by itself.</li>
     <li><b>A dense enough ring</b>: &frac12;&times; fails everywhere, and no gain fixes it. Before more parts, a rule: a slice needs at least about 12 points, or parts must learn on a ring that keeps its angles evenly covered when thinned.</li>
     <li><b>An integrator</b>: a value that adds up its input over time (odometry, a home vector, how long since food). The shelf holds (max-hold) and delays (relay), but nothing accumulates.</li>
     <li><b>A switch that lets go</b>: commit-with-release, a bistable memory bit (planned in <code>ribbon/PLAN_basic_volumes.md</code>). The commit school failed 11 designs because it can hold but not release.</li>
