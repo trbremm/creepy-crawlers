@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing: a decision volume on drives</title>
+<meta name="description" content="A bug on a floating meadow chooses between foraging, fleeing and resting. Hunger, fatigue and fear feed two small trained gate cells; the senses, the fear and the memory bit are shelf parts. It runs live in the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:8px}
+p,li{max-width:72ch}
+p{margin:.5em 0}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;min-height:500px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.row>span{min-width:76px;color:var(--dim)}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+#board{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.readout{border-top:1px solid var(--line);padding-top:8px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Choosing: a decision volume on drives</h1>
+  <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover). Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger, fatigue and the rest latch's set and reset are hand-written stand-ins (scaffolds) until trained drive parts exist. Everything runs live from the trained numbers.</p>
+  <div class="stage">
+    <div class="fig"><canvas id="cv" aria-label="A floating round meadow seen from above at an angle, with food, a spider and the bug. The bug's colour wash shows what it chose."></canvas></div>
+    <div class="side">
+      <div class="row"><span>Brain</span><button data-a="trained" class="on">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
+      <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="hand">hand latch</button></div>
+      <div class="row"><span>Seed</span><button data-s="1" class="on">1</button><button data-s="2">2</button><button data-s="3">3</button></div>
+      <div class="row"><span>Speed</span><button data-v="1">1×</button><button data-v="3" class="on">3×</button><button data-v="10">10×</button><button id="nw">new meadow</button></div>
+      <canvas id="board" width="440" height="300" aria-label="The bug's drives, the two gates and its choice, drawn as gauges"></canvas>
+      <div class="readout"><div id="r1"></div><div id="r2" class="note"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>How it chooses</h2>
+  <p>The new part is a <b>gate cell</b>: three slices on the field port, <code>[F(hunger, fatigue), P, F(fear, held)]</code>, whose middle slice's arrow x is one gate. One copy learns <b>g_flee</b>, another <b>g_rest</b>. The skills are then mixed by the gates: steer = forage + g_flee × (flee − forage), speed = 1 − g_rest. A first try, one cell giving both gates as one arrow, failed in 4 of 4 seeds (its arrow could not reach the corners), so the job was split into two mini schools.</p>
+  <ul>
+    <li><b>Senses (shelf):</b> the mirror-paired bearing eye, once on the food and once on the spider. A <b>calibration probe</b> (no training) subtracts each eye's arrow on an empty scene. Without it, at 2× point density the eye "saw" a spider that was not there, and every board fled until exhausted.</li>
+    <li><b>Fear (shelf):</b> the hold cell from the antennae, on the danger arrow's length: a fading memory of the spider.</li>
+    <li><b>Held (shelf):</b> the memory thread's ring bit. It is set while fatigue is above 0.75 and reset below 0.15. The bit replaced the hand latch with <b>no retraining</b> of anything: the port was designed for it.</li>
+    <li><b>Scaffolds:</b> hunger (1 − energy), fatigue (the body's) and the latch's set and reset thresholds. Each enters through its own port slot, so a trained integrator part can take its place.</li>
+    <li><b>Teacher:</b> a hand rule (sums inside a squashing function) is the school's target, one tick late. It is scaffolding too.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <div id="results"><p class="note">Fresh meadows (worlds 9000 to 9255, never used for any choice), 256 per row, 120 s each. Points = food − 5 × dead.</p></div>
+  <div class="honest" id="honest"></div>
+  <p class="note">Code: <code>decide/</code> (meadow.py, choose.py, select_school.py, es_select.py, evaluate.py). Log: <code>log/2026-12-09/</code>, the decision volume entries. The browser brain matches Python to within 2e-4 on recorded senses (<code>decide/toy_test.js</code>).</p>
+</div>
+</section>
+
+<script src="../style/pyro.js"></script>
+<script src="decide_parts.js"></script>
+<script src="brain.js"></script>
+<script src="results.js"></script>
+<script>
+{
+const P = window.DECIDE_PARTS, C = P.consts, {Brain} = window.DecideBrain;
+// ---------------------------------------------------------------- the meadow (decide/meadow.py, one world; own random numbers)
+let rs = 1;
+const rnd = () => { rs |= 0; rs = rs + 0x6D2B79F5 | 0; let t = Math.imul(rs ^ rs >>> 15, 1 | rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+const disc = (r = C.R * 0.9) => { const a = rnd() * 2 * Math.PI, d = r * Math.sqrt(rnd()); return [d * Math.cos(a), d * Math.sin(a)]; };
+function ring(objs) {   // brightness per column from [[bearing, dist], ...]
+  const N = C.N, acc = 0.5 * 2 * Math.PI / N, b = new Array(N).fill(0);
+  for (const [ang, d] of objs) { const c = Math.max(0, 1 - d / C.SEE), sz = Math.atan(C.SIZE / Math.max(d, 0.05));
+    for (let i = 0; i < N; i++) { const dd = ((2 * Math.PI * i / N - ang + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; b[i] = Math.max(b[i], c * Math.exp(-dd * dd / (2 * (acc * acc + sz * sz)))); } }
+  return b.map(x => 0.05 + 0.6 * x);
+}
+const opt = {arm: 'trained', latch: 'bit', seed: '1', speed: 3};
+let W, brain, day = 1;
+function newWorld() {
+  rs = 7919 * day + 13; const p = disc(C.R * 0.3); let sp; do sp = disc(); while (Math.hypot(sp[0] - p[0], sp[1] - p[1]) < C.CHASE_D + 1.5);
+  W = {p, th: rnd() * 6.283, food: Array.from({length: C.NFOOD}, () => disc()), sp, sth: rnd() * 6.283, E: 0.7, F: 0.2, exh: false, alive: true, t: 0, eaten: 0,
+       chase: 0, tired: 0, v: 0, trail: [], strail: [], how: '', choice: 'forage'};
+  brain = new Brain(P, opt.seed, opt.arm, opt.latch);
+}
+function obs() {
+  const f = W.food.map(q => [Math.atan2(q[1] - W.p[1], q[0] - W.p[0]) - W.th, Math.hypot(q[0] - W.p[0], q[1] - W.p[1])]);
+  const s = [[Math.atan2(W.sp[1] - W.p[1], W.sp[0] - W.p[0]) - W.th, Math.hypot(W.sp[0] - W.p[0], W.sp[1] - W.p[1])]];
+  return {fe: ring(f), se: ring(s), hunger: 1 - W.E, fatigue: Math.min(1, Math.max(0, W.F))};
+}
+function tick() {
+  if (!W.alive) return;
+  const {arrow, speed} = brain.step(obs()), DT = C.DT;
+  const om = Math.max(-C.TURN_MAX, Math.min(C.TURN_MAX, C.TURN_K * Math.atan2(arrow[1], arrow[0])));
+  let v = C.VMAX * Math.max(0, Math.min(1, speed)); if (W.exh) v = Math.min(v, C.EXH_V); W.v = v;
+  W.th += om * DT; W.p = [W.p[0] + v * DT * Math.cos(W.th), W.p[1] + v * DT * Math.sin(W.th)];
+  const r = Math.hypot(...W.p); if (r > C.R) { W.p = W.p.map(x => x * C.R / r); W.th = Math.atan2(-W.p[1], -W.p[0]) + (rnd() * 2 - 1); }
+  W.E -= DT / C.STARVE; W.F += DT * C.TIRE * (v / C.VMAX) ** 2; if (v < C.STILL * C.VMAX) W.F -= DT * C.REST_F; W.F = Math.max(0, Math.min(1, W.F));
+  W.exh = W.F >= 1 ? true : W.F < C.EXH_OFF ? false : W.exh;
+  W.food.forEach((q, j) => { if (Math.hypot(q[0] - W.p[0], q[1] - W.p[1]) < C.EAT_D) { W.eaten++; W.E = Math.min(1, W.E + C.EAT_E); W.food[j] = disc(); } });
+  const sv = [W.p[0] - W.sp[0], W.p[1] - W.sp[1]], sd = Math.hypot(...sv), chasing = sd < C.CHASE_D && W.tired <= 0 && W.chase < C.CHASE_T;
+  W.chase = chasing ? W.chase + DT : sd > C.CHASE_D + 1 ? 0 : W.chase;
+  if (W.chase >= C.CHASE_T && W.tired <= 0) W.tired = C.TIRED_T; else W.tired -= DT; if (W.tired > 0) W.chase = 0;
+  W.sth = chasing ? Math.atan2(sv[1], sv[0]) : W.sth + gauss() * 0.6 * Math.sqrt(DT); W.chasing = chasing;
+  const sv2 = chasing ? C.SPIDER_V : C.WANDER_V; W.sp = [W.sp[0] + sv2 * DT * Math.cos(W.sth), W.sp[1] + sv2 * DT * Math.sin(W.sth)];
+  const rr = Math.hypot(...W.sp); if (rr > C.R) { W.sp = W.sp.map(x => x * C.R / rr); W.sth = Math.atan2(-W.sp[1], -W.sp[0]); }
+  if (Math.hypot(W.p[0] - W.sp[0], W.p[1] - W.sp[1]) < C.CATCH) { W.alive = false; W.how = 'caught by the spider'; }
+  if (W.E <= 0) { W.alive = false; W.how = 'starved'; }
+  W.t += DT; const L = brain.last; W.choice = opt.arm === 'blend' ? 'blend' : (L.gf > 0.5 ? 'flee' : L.gr > 0.5 ? 'rest' : 'forage');
+  if (W.t >= C.SECS) { W.alive = false; W.how = 'survived the day'; }
+}
+// ---------------------------------------------------------------- drawing (docs/style/pyro.js: the owner's pyrography style)
+const cv = document.getElementById('cv'), cx = cv.getContext('2d'), bd = document.getElementById('board'), bx = bd.getContext('2d');
+const PY = Pyro.kit(cx), PB = Pyro.kit(bx); let cw = 0, ch = 0, sc = 20, ox = 0, oy = 0;
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  cw = r.width; ch = r.height; sc = Math.min(cw / (2 * C.R * 1.25), ch / (2 * C.R * 0.95)); ox = cw / 2; oy = ch * 0.44; }
+const iso = (x, y, z = 0) => [ox + (x - y) * 0.72 * sc, oy + (x + y) * 0.40 * sc - z * sc];   // the floating meadow, seen at an angle
+const TINT = {forage: 'moss', flee: 'ember', rest: 'sea', blend: 'ochre'};
+function drawScene() {
+  PY.ground(cw, ch);
+  const rim = [], under = [];
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI; rim.push(iso(C.R * Math.cos(a), C.R * Math.sin(a))); under.push(iso(0.6 * C.R * Math.cos(a), 0.6 * C.R * Math.sin(a), -2.6 - 0.6 * Math.cos(3 * a))); }
+  // the underside: a hanging clump of soil and roots (a floating island), drawn first so the meadow covers its top
+  const base = iso(0, 0, -6.5), front = rim.filter(q => q[1] >= oy - 1).sort((a, b) => a[0] - b[0]);
+  cx.save(); cx.beginPath(); front.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]));
+  cx.quadraticCurveTo(base[0] + sc * 3, base[1] - sc * 0.5, base[0], base[1]); cx.quadraticCurveTo(base[0] - sc * 3, base[1] - sc * 0.5, front[0][0], front[0][1]);
+  cx.fillStyle = Pyro.tint('clay', 0.28); cx.fill(); cx.restore();
+  PY.stipple(base[0], (base[1] + oy) / 2 + sc * 1.6, sc * 4.6, {ry: sc * 1.6, n: 320, seed: 5, a: 0.6});
+  for (let k = 0; k < 9; k++) { const q = front[Math.round((k + 0.5) / 9 * (front.length - 1))], m = [(q[0] + base[0]) / 2 + (k - 4) * 4, (q[1] + base[1]) / 2 + 6];
+    PY.line([q, m, [base[0] + (k - 4) * 2, base[1] + 8 + (k % 3) * 6]], {w: 1.0, a: 0.65, seed: 40 + k}); }
+  PY.line(rim, {w: 1.6, a: 0.9, seed: 3, ends: false});
+  cx.save(); cx.beginPath(); rim.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = Pyro.tint('moss', 0.10); cx.fill(); cx.restore();
+  for (let k = 0; k < 40; k++) { const a = (k * 2.39996) % 6.283, d = C.R * 0.95 * Math.sqrt((k * 0.618) % 1), q = iso(d * Math.cos(a), d * Math.sin(a)); PY.line([[q[0] - 2, q[1]], [q[0], q[1] - 4], [q[0] + 2, q[1]]], {w: 0.8, a: 0.45, seed: 100 + k, ends: false}); }
+  // food
+  W.food.forEach((q, j) => { const s = iso(q[0], q[1]); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
+  // trails
+  if (W.trail.length > 1) PY.trail(W.trail.map(q => iso(q[0], q[1])), {w: 1.4, a: 0.5});
+  if (W.strail.length > 1) PY.trail(W.strail.map(q => iso(q[0], q[1])), {w: 1.2, a: 0.35, tint: 'plum'});
+  // spider: round body and eight legs
+  { const s = iso(W.sp[0], W.sp[1]); if (W.chasing) PY.smudge(s[0], s[1], 16, 9, {tint: 'ember', a: 0.25});
+    for (let k = 0; k < 8; k++) { const a = W.sth + (k < 4 ? 1 : -1) * (0.5 + (k % 4) * 0.45), l = 0.55, kn = 0.32;
+      const p1 = iso(W.sp[0] + kn * Math.cos(a), W.sp[1] + kn * Math.sin(a), 0.25), p2 = iso(W.sp[0] + l * Math.cos(a + (k < 4 ? 0.3 : -0.3)), W.sp[1] + l * Math.sin(a + (k < 4 ? 0.3 : -0.3)));
+      PY.leg([s, p1, p2], 0.9, {seed: 60 + k}); }
+    PY.ball(s[0], s[1] - 2, 5.5, {seed: 9}); PY.wash(g => { g.arc(s[0], s[1] - 2, 5.5, 0, 6.283); }, 'plum', 0.35); }
+  // the bug: a three-part body as an outlined tube, six short legs; a soft wash shows its choice
+  { const c = Math.cos(W.th), s_ = Math.sin(W.th), at = (u, w = 0) => iso(W.p[0] + u * c - w * s_, W.p[1] + u * s_ + w * c, 0.12);
+    const ph = W.t * 9 * (W.v / C.VMAX);
+    for (let k = 0; k < 6; k++) { const u = -0.12 + 0.12 * (k % 3), sd = k < 3 ? 1 : -1, sw = 0.08 * Math.sin(ph + k * 2.1); PY.leg([at(u), at(u + 0.08 + sw, sd * 0.18), at(u + 0.12 + sw, sd * 0.3)], 0.7, {seed: 80 + k}); }
+    const b = at(0); PY.smudge(b[0], b[1], 14, 9, {tint: TINT[W.choice], a: 0.45});
+    PY.tube([at(-0.4), at(-0.12), at(0.14), at(0.36)], [4.4, 6, 4.6, 3.2], {seed: 7});
+    PY.line([at(0.3), at(0.5, 0.12)], {w: 0.9, seed: 71}); PY.line([at(0.3), at(0.5, -0.12)], {w: 0.9, seed: 72});
+    if (W.choice === 'rest') PY.label('z', b[0] + 10, b[1] - 12, {a: 0.8}); }
+  if (!W.alive) PY.label(W.how + ' · press "new meadow"', 14, ch - 16, {a: 0.9});
+}
+function gauge(K, x, y, w, v, label, tint, seed) {
+  const vv = Math.max(0, Math.min(1, v || 0)); if (vv * w > 1) { K.wash(g => g.rect(x, y, vv * w, 10), tint, 0.55); K.hatch(x, y, vv * w, 10, {gap: 3, a: 0.5}); }
+  K.line([[x, y], [x + w, y], [x + w, y + 10], [x, y + 10]], {close: true, w: 1.1, a: 0.8, seed});
+  bx.fillStyle = Pyro.ink(0.9); bx.fillText(`${label} ${isNaN(v) ? '—' : v.toFixed(2)}`, x + w + 8, y + 9);
+}
+function drawBoard() {
+  const c = bx; PB.ground(440, 300); c.font = '14px "Alegreya Sans", system-ui, sans-serif'; c.fillStyle = Pyro.ink(0.9);
+  const L = brain.last, held = L.held ?? 0;
+  c.fillText('drives (into the gate cells)', 16, 22);
+  gauge(PB, 16, 34, 110, 1 - W.E, 'hunger · scaffold', 'ochre', 11);
+  gauge(PB, 16, 56, 110, W.F, 'fatigue · scaffold', 'clay', 12);
+  gauge(PB, 16, 78, 110, L.fear, 'fear · shelf hold cell', 'ember', 13);
+  gauge(PB, 16, 100, 110, held, opt.latch === 'bit' ? 'held · trained ring bit' : 'held · hand latch', 'sea', 14);
+  PB.arrow(220, 126, 220, 150, {w: 1.2});
+  c.fillText(opt.arm === 'trained' ? 'two trained gate cells' : opt.arm === 'hand' ? 'hand rule (the teacher)' : 'no gates: arrows summed', 16, 146);
+  if (opt.arm !== 'blend') { gauge(PB, 16, 160, 110, L.gf, 'g_flee', 'ember', 15); gauge(PB, 16, 182, 110, L.gr, 'g_rest', 'sea', 16); }
+  c.fillText('choice', 16, 226); PB.smudge(90, 222, 30, 12, {tint: TINT[W.choice], a: 0.5}); c.font = '18px Alegreya, Georgia, serif'; c.fillText(W.choice, 72, 228);
+  c.font = '13px "Alegreya Sans", system-ui, sans-serif'; c.fillStyle = Pyro.ink(0.75);
+  c.fillText('steer = forage + g_flee × (flee − forage) · speed = 1 − g_rest', 16, 258);
+  c.fillText(`energy ${W.E.toFixed(2)} · ${W.exh ? 'EXHAUSTED · ' : ''}t ${W.t.toFixed(0)} s of ${C.SECS}`, 16, 280);
+}
+// ---------------------------------------------------------------- loop and controls
+let last = performance.now(), debt = 0, frameN = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; debt += dt * opt.speed; let n = 0;
+  while (debt > C.DT && n < 60) { tick(); debt -= C.DT; n++; if (W.alive && (n % 2 === 0)) { W.trail.push(W.p.slice()); W.strail.push(W.sp.slice()); if (W.trail.length > 160) W.trail.shift(); if (W.strail.length > 160) W.strail.shift(); } }
+  if (n >= 60) debt = 0;
+  drawScene(); drawBoard();
+  document.getElementById('r1').textContent = `day ${day}: ${W.eaten} food eaten${W.alive ? '' : ' · ' + W.how}`;
+  document.getElementById('r2').textContent = `${opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'bit' ? 'trained ring bit' : 'hand latch'}`;
+  requestAnimationFrame(frame);
+}
+function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}]`).forEach(b => b.onclick = () => {
+  document.querySelectorAll(`button[data-${attr}]`).forEach(x => x.classList.toggle('on', x === b)); opt[key] = conv ? conv(b.dataset[attr]) : b.dataset[attr]; if (key !== 'speed') newWorld(); }); }
+group('a', 'arm'); group('l', 'latch'); group('s', 'seed'); group('v', 'speed', Number);
+document.getElementById('nw').onclick = () => { day++; newWorld(); };
+if (window.DECIDE_RESULTS) { document.getElementById('results').insertAdjacentHTML('beforeend', window.DECIDE_RESULTS.table); document.getElementById('honest').innerHTML = window.DECIDE_RESULTS.honest; }
+addEventListener('resize', size); size(); newWorld(); requestAnimationFrame(frame);
+}
+</script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>

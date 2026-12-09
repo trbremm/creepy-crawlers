@@ -1,0 +1,24 @@
+flee recorded (192, 1200, 4) 11s
+select s2 step 1 m 1.0 loss 0.1500 13s
+select s2 step 250 m 1.0 loss 0.0160 24s
+select s2 step 500 m 1.0 loss 0.0129 36s
+select s2 step 750 m 1.0 loss 0.0084 47s
+select s2 step 1000 m 1.0 loss 0.0052 58s
+select s2 step 1250 m 3.0 loss 0.0105 73s
+select s2 step 1500 m 1.0 loss 0.0088 87s
+select s2 step 1750 m 1.0 loss 0.0066 100s
+select s2 step 2000 m 3.0 loss 0.0080 115s
+select s2 step 2250 m 3.0 loss 0.0079 128s
+select s2 step 2500 m 3.0 loss 0.0091 140s
+select s2 step 2750 m 2.0 loss 0.0083 154s
+select s2 step 3000 m 1.0 loss 0.0050 171s
+select s2 step 3250 m 1.0 loss 0.0057 196s
+select s2 step 3500 m 3.0 loss 0.0072 211s
+select s2 step 3750 m 2.0 loss 0.0095 226s
+select s2 step 4000 m 1.0 loss 0.0053 239s
+select s2 step 4250 m 1.0 loss 0.0065 255s
+select s2 step 4500 m 2.0 loss 0.0066 268s
+select s2 step 4750 m 3.0 loss 0.0099 282s
+select s2 step 5000 m 2.0 loss 0.0115 303s
+select s2 test {"m0.5_rec": {"rmse": 0.4369, "agree": 0.632}, "m0.5_syn": {"rmse": 0.4255, "agree": 0.7901}, "m1_rec": {"rmse": 0.0487, "agree": 0.997}, "m1_syn": {"rmse": 0.0634, "agree": 0.9968}, "m2_rec": {"rmse": 0.065, "agree": 0.9893}, "m2_syn": {"rmse": 0.0872, "agree": 0.9885}, "m3_rec": {"rmse": 0.0795, "agree": 0.9978}, "m3_syn": {"rmse": 0.076, "agree": 0.9938}}
+gate_flee_v2_avg_s2: ready False (5.2 min)

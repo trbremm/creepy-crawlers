@@ -1,0 +1,79 @@
+{
+ "name": "gate_flee_avg_s3",
+ "kind": "cell",
+ "job": "gate_flee",
+ "seed": 3,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(hunger, fatigue)",
+   "(fear, held)"
+  ],
+  "outputs": [
+   "g_flee"
+  ]
+ },
+ "scaffolds": {
+  "hunger": "1 - energy (hand)",
+  "fatigue": "body fatigue (hand)",
+  "fear": "shelf hold_d97_avg_s1 on the shelf eye (a part)",
+  "held": "rest latch on fatigue .75 / .15 (hand; memory scaffold)"
+ },
+ "school": {
+  "script": "decide/select_school.py",
+  "env": {
+   "SEED": 3,
+   "STEPS": 3000,
+   "TAG": "",
+   "JOB": "flee"
+  },
+  "teacher": "decide/choose.py teacher (sums in sigmoids), one tick late",
+  "inputs": "half recorded meadow drives (hand / blend / random-gate drivers, worlds 100-291), half synthetic lines"
+ },
+ "scores": {
+  "m0.5_rec": {
+   "rmse": 0.2036,
+   "agree": 0.8211
+  },
+  "m0.5_syn": {
+   "rmse": 0.2605,
+   "agree": 0.804
+  },
+  "m1_rec": {
+   "rmse": 0.1149,
+   "agree": 0.9915
+  },
+  "m1_syn": {
+   "rmse": 0.1115,
+   "agree": 0.9888
+  },
+  "m2_rec": {
+   "rmse": 0.1433,
+   "agree": 0.9758
+  },
+  "m2_syn": {
+   "rmse": 0.1235,
+   "agree": 0.9812
+  },
+  "m3_rec": {
+   "rmse": 0.1574,
+   "agree": 0.9483
+  },
+  "m3_syn": {
+   "rmse": 0.1261,
+   "agree": 0.9824
+  }
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "minutes": 3.3
+}

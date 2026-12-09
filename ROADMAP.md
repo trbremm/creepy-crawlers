@@ -41,6 +41,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | `hopper/` (log 2026-12-09 00:16) | The grasshopper: walks on library parts, judges jumps by peering (shelf eye, relay as delay line, adders, seams) and one new range cell. | **started 12-09**: works at 1x density (as good as the true distance, 3 seeds); 2x-3x not yet. Next: fix the chain at 2x-3x, a "decide" school (walk or jump, how long to peer), landing |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); **12-09: the fruit fly flies on 5 copies of one trained part** (arrow adder, `fly/`; hover, steer to fruit, climb, turn; log 2026-12-09 00:03). Next: landing (looming), gust school for wiring gains |
 | [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); under the averaging rule (12-08 17:27, train 1x-3x): stack 0.89-0.95 at 2x vs hand-input ring 0.93-0.97, 5-7 points behind at 1x, both chance at ½x; step 3 (chiasm, 12-08 18:56): a crossing does not cure handedness (3/3 fail; tied 1-2/3 partial), mirror pair under the rule 3/3; step 4 or 5 next |
+| [`decide/PLAN.md`](decide/PLAN.md) | Decision volume (action selection): gate cells on scaffold drives choose forage / flee / rest; scaffolds sit behind the ports their trained parts will use. | **started 12-09**: steps 1-5 done (beats the summed blend 4/4; 80-97% of its hand teacher; ring bit drops into the memory slot); next: an integrator part for the drives |
 | [`spider/PLAN.md`](spider/PLAN.md) | A spider that spins an orb web: radii by the shelf eye, spiral by a KEEP school, then GAP and prey on the web. | **started** 12-08: hand probe 10/10, KEEP ready (1 of 3 seeds), toy `docs/spider/` |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
@@ -139,6 +140,11 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 ### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
 - Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). **Gap to the hand rule closed (LOG 12-09 09:08):** the FOLLOW cell (a trained leaky follower, schooled as a chain) eats as the hand rule at 6-16 segments (1 of 3 seeds holds at 16). Open: give the seeing bug and the arena bugs the bend.
+
+### 5b2. Backing out of tight spots (`library/reverse.py`, `docs/reverse/`): **first result 12-09, in the toy**
+- Owner 12-09: a school that teaches bugs their body's limits, so they reverse out of tight corners and make tight turns; no hand rules except scaffolding.
+- Trial school (copies of the bug try go on / back up; outcome labels) + gear cell + ruler (relay chain clocked by distance). Best seed: crevice 21/24, wedge 18/24 (forward only 0/24), wood arena stuck 48% → 13%; 2 of 8 seeds beat the hand yardstick, 2 latch (log 2026-12-09).
+- Next: screen seeds for latching early; retrain on the FOLLOW bend board the toy uses; a seeing bug (eye ring) version; fewer needless back-ups at walls.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).

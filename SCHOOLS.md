@@ -247,6 +247,21 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lesson:** **breaking a symmetry (choosing) is the one skill our schools have not made.** Next tries: a bistable shape (even-seamed memory
   ring), choosing by the body (turn until the first wide gap), noise in the school so ties must be broken (LOG 12-09 08:50).
 
+### 16. Choosing: gate cells on hand-written drives (decision volume, log 2026-12-09 09:14 and 11:17)
+- **Ask:** an integration volume that picks forage / flee / rest from drives, with hand-written stand-ins for the drive and memory parts
+  that do not exist yet, and ports such that trained parts can replace them later.
+- **Shape first:** the skills are arrows already (eye, half-turn seam for flee); the choice is a **gate** on them, and a gate is a number,
+  so the new part only maps drives to numbers. Steer = forage + g_flee (flee - forage), speed = 1 - g_rest.
+- **Tried:** one cell giving (g_flee, g_rest) as one whole arrow: 0/4 (g_rest never above .64). **Split into two cells, one gate each as
+  arrow x** (same 4-input port): flee learned, rest weaker. The KEEP recipe (1,000 steps at 1x, then 1x-3x only) cut flee's error 3-4x.
+- **Board first, bar second:** the hand rule beats the blend by 2.5-4.5 points and the gate cells beat the blend in 4/4 seeds although only
+  2 of 8 met their RMSE bar. Careful ES on the outcome added 0.2-0.8 points (within noise per seed); it did not beat the teacher.
+- **Scaffold ports work:** the memory thread's ring bit replaced the hand latch with no retraining and no loss.
+- **Two board bugs found by checks, not learning:** the shelf eye gives an arrow on an empty scene away from 1x (a phantom spider; a
+  calibration probe fixes it), and a chain of 4 joins is 0.4 s of lag, too slow for a steering loop (8 sub-ticks per brain tick fix it).
+- **Lessons:** one gate per cell; put the scaffold behind the same port its trained replacement will use; time the lag of a parts chain
+  against the loop it sits in; and a hand teacher caps what a supervised part can reach; the outcome must do the rest.
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -267,6 +282,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
 | One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
 | Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
+| One selector cell for two gates (decision) | 0/4 | one slice's arrow cannot hold two independent numbers near 1; one gate per cell works (item 16) |
+| Gating chain of shelf parts at 1 tick per join | caught 0.8/day | 0.4 s lag in a fast steering loop; run the chain 8 sub-ticks per tick (item 16) |
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
@@ -321,3 +338,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Did not work:** seek (field form less precise; the port fix alone is its ½x fix); ¼x for any part.
 - **Lesson:** when no scale fixes it, ask what is *missing*, and test identity and density separately (same count, fewer identities).
 
+### 19. Gear: a trial school (the body is the teacher) and a ruler that lets go (log 2026-12-09, reverse)
+- **Owner:** "train the bugs to understand the limitations on their bodies ... reversing should be a strategy ... No hand written rules unless to scaffold."
+- **Operation first:** walking backwards is the legs' front-to-back mirror; the bend board already follows the tail; and the same steer turns
+  the head the same way in both gears, so a three-point turn needs no rule. Only *when* to back up is new.
+- **Teacher = trials, not a rule.** Every second the bug is copied; one copy goes on, six back up (2/4/6 s, straight or steering) then go on;
+  the copy that reaches the food sooner (by > 1 s) labels the state. Round 0 driver: random back-up bouts; rounds 1-3: the cells drive (DAgger).
+  The hand back-up rule was only a yardstick (14/24, 12/24 in crevice and wedge).
+- **Failed:** squared error to ±1 (47-73% label accuracy, a seed stuck on "back"). Fixed by a loss on the sign (logistic), density 1 for
+  1,500 steps, 1×-3× only (the KEEP recipe): 79-85%. **But in the body 3 of 4 seeds latched**: once backing they never stopped (the antenna
+  commit's "can't let go"). Longer windows (6 s): still 2 of 4 latched. DAgger on the latching cells alone: not enough.
+- **Fix by shape (owner: "the integrator research might be needed"):** a ruler. The shelf relay chain, ticked by the bug's own travel and fed
+  its speed sense, carries the front of a change of direction down the chain; its mean arrow says how far it has backed. With it, seed 1:
+  crevice 21/24, wedge 18/24, tight turns unslowed. Rate: 2 of 8 seeds beat the hand rule, 6 of 8 beat forward only, 2 of 8 still latch.
+- **Lessons:** when no rule should teach, let the body try both ways from copies of itself; judge the cell in the body, not by label accuracy
+  (.72 beat .85); a decision that must end needs a measure of how long it has lasted, and a travelling front on a relay chain is one.
