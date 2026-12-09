@@ -1,0 +1,144 @@
+{
+ "name": "bendcord_avg_f2_s1",
+ "kind": "chain",
+ "job": "bendcord",
+ "seed": 1,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "ready": false,
+ "from_part": "relay_avg_s2",
+ "school": {
+  "script": "library/bendcord_school.py",
+  "env": {
+   "FROM": 2,
+   "SEED": 1,
+   "STEPS": 1500
+  },
+  "steps": 1500,
+  "slices": "4 or 8 (one or two pieces), joins every 4",
+  "loss": "steady ticks weighted 1, moving 0.1 (STEADY_W)",
+  "signal": "values held 20-200 ticks, ramps 0-15",
+  "start": "relay_avg_s2"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "piece_x0.5": {
+   "mean": 0.16996290450472204,
+   "worst": 0.2607722282409668
+  },
+  "hold_12_x0.5": {
+   "mean": 0.1659741997718811,
+   "worst": 0.6462880969047546
+  },
+  "hold_24_x0.5": {
+   "mean": 0.4961915910243988,
+   "worst": 1.826282024383545
+  },
+  "piece_x1": {
+   "mean": 0.06239640917850744,
+   "worst": 0.10224264860153198
+  },
+  "hold_12_x1": {
+   "mean": 0.15140455961227417,
+   "worst": 0.5621224045753479
+  },
+  "hold_24_x1": {
+   "mean": 0.4428938925266266,
+   "worst": 1.7913743257522583
+  },
+  "piece_x2": {
+   "mean": 0.047005241891990075,
+   "worst": 0.07836055755615234
+  },
+  "hold_12_x2": {
+   "mean": 0.1524575799703598,
+   "worst": 0.5431073904037476
+  },
+  "hold_24_x2": {
+   "mean": 0.3903064727783203,
+   "worst": 1.7622745037078857
+  },
+  "piece_x3": {
+   "mean": 0.042663882644237226,
+   "worst": 0.06942200660705566
+  },
+  "hold_12_x3": {
+   "mean": 0.1266108900308609,
+   "worst": 0.45595496892929077
+  },
+  "hold_24_x3": {
+   "mean": 0.3794872462749481,
+   "worst": 1.6779743432998657
+  },
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_tail": 0.15867175161838531,
+   "rmse_median": 0.07724014669656754,
+   "n": 12
+  },
+  "joins_every4_24": {
+   "followed": 0.9583333134651184,
+   "tail": false,
+   "rmse_tail": 0.2676127552986145,
+   "rmse_median": 0.13460059463977814,
+   "n": 24
+  }
+ },
+ "hist": [
+  {
+   "step": 0,
+   "piece": {
+    "mean": 0.03282013892063073,
+    "worst": 0.11906778812408447
+   },
+   "n12": {
+    "mean": 0.11406213790178299,
+    "worst": 0.40848177671432495
+   }
+  },
+  {
+   "step": 500,
+   "loss": 0.0010294702369719744,
+   "piece": {
+    "mean": 0.055882265791296924,
+    "worst": 0.09949600696563721
+   },
+   "n12": {
+    "mean": 0.1683734506368637,
+    "worst": 0.5248494744300842
+   }
+  },
+  {
+   "step": 1000,
+   "loss": 0.003681959817185998,
+   "piece": {
+    "mean": 0.041562309375564946,
+    "worst": 0.07120180130004883
+   },
+   "n12": {
+    "mean": 0.11653399467468262,
+    "worst": 0.38079768419265747
+   }
+  },
+  {
+   "step": 1500,
+   "loss": 0.006319501902908087,
+   "piece": {
+    "mean": 0.06239640917850744,
+    "worst": 0.10224264860153198
+   },
+   "n12": {
+    "mean": 0.15140455961227417,
+    "worst": 0.5621224045753479
+   }
+  }
+ ],
+ "bar": "piece test (one piece of 4 slices behind a field slice, input held 60 ticks at 21 levels in [-1, 1]) at 1x: mean |error| < 0.015, worst < 0.04 (the shelf relay s1, summed, has 0.013 / 0.025)",
+ "log": "LOG 2026-12-09 00:13",
+ "minutes": 3.0
+}

@@ -21,7 +21,10 @@ BUGS = {'A': dict(clock='wave_invert_s2', wave=['wave_invert_s3'], seek='seek_v3
                   legs=[L2] * 4 + [L3] * 7 + [L2] * 3 + [L3] * 2, src='arena_DT_ns8 mix 6: 8.3 food'),
         'C': dict(clock='wave_invert_s3', wave=['wave_invert_s2'], seek='seek_v3_s3', cord=['relay_s2'], twist='angle_s2', legs=[L3, L2] * 3 + [L3, L3], src='arena_DT_ns4 mix 4: 13.7 food')}
 ANTENNAE = ['antenna_v3_s1', 'antenna_v3_s2', 'antenna_v3_s3']
+# scanning antennae (library/antscan.py, LOG 2026-12-09): a board of shelf parts per seed set: HOLD -> hand commit -> OVERRIDE
+SCANS = {f'scan_s{k}': dict(hold=f'hold_d97_avg_s{k}', override=f'override_avg_s{k}', decay=0.97, scan=0.8, base=0.5, flen=1.5) for k in (1, 2, 3)}
 CLOCK_N, PIECE = 7, 4
+BENDCORD = 'relay_avg_s2'                       # bend piece of the bending board (library/bendsteer.py ARM=joint, LOG 2026-12-09)
 
 
 def spec(b, ns, antenna=None):
@@ -66,9 +69,11 @@ def part(p): return {k: (v.reshape(-1).tolist() if v.dim() < 2 else v.tolist()) 
 
 def export():
     names = sorted({n for d in BUGS.values() for n in [d['clock'], d['seek'], d['twist']] + d['wave'] + d['cord'] + d['legs']} | set(ANTENNAE))
+    names = sorted(set(names) | {n for d in SCANS.values() for n in (d['hold'], d['override'])})
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
-    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE,
+    names = sorted(set(names) | {BENDCORD})                                  # the bend piece (library/bendsteer.py, turning by bending)
+    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')
     path = os.path.join(HERE, '..', 'walk', 'web', 'libbug_parts.json'); json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes')
 
@@ -99,8 +104,21 @@ def reference(b, ns, steps, antenna=None, world_seed=100000):
     print(f'reference library bug {b} ns {ns}{" antenna " + antenna if antenna else ""}: {steps} ticks, ate {eaten}; wrote {path}', flush=True)
 
 
+@torch.no_grad()
+def reference_scan(k=1, world_seed=300002, steps=3000):
+    """the scanning antenna board alone, tick by tick, inside a wood-pile day (inputs: seek steer, feeler arrows; output: steer)"""
+    import antscan as AS
+    AS.REC = 1; os.environ['DECAY'] = '0.97'; d = SCANS[f'scan_s{k}']; sp = spec('A', 4)
+    r = AS.day_wood(CP.Brain(sp), 4, world_seed, f"board:hand:{d['override']}:hold={d['hold']}")
+    rec = dict(scan=f'scan_s{k}', ticks=[dict(s=float(a), ar=np.asarray(b, float).tolist(), out=float(c)) for a, b, c in r['rec'][:steps]], eaten=r['eaten'])
+    path = os.path.join(HERE, 'results', f'js_ref_scan_s{k}.json'); json.dump(rec, open(path, 'w')); print('wrote', path, 'touch ticks', sum(1 for t in rec['ticks'] if np.abs(t['ar']).sum() > 0))
+
+
 if __name__ == '__main__':
     export()
+    if '--scan' in sys.argv:
+        for k in (1, 2, 3): reference_scan(k)
+        sys.exit()
     if '--mixes' not in sys.argv:
         for b, ns, steps, ant in (('A', 4, 3000, None), ('B', 8, 3000, None), ('C', 6, 1500, None), ('A', 4, 3000, 'antenna_v3_s3')): reference(b, ns, steps, ant)
     for name, ns in (('VDT', 4), ('Cold', 5), ('Dlib', 6)): reference_mix(name, ns, 1500)

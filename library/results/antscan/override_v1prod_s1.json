@@ -1,0 +1,127 @@
+{
+ "name": "override_avg_s1",
+ "kind": "cell",
+ "job": "override",
+ "seed": 1,
+ "pair": "mirror pair: out = (g(x) - g(mirror x)) / 2",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(s, 0)",
+   "(c, 0)"
+  ],
+  "outputs": [
+   "steer"
+  ]
+ },
+ "school": {
+  "script": "library/commit.py",
+  "env": {
+   "JOB": "override",
+   "SEED": 1,
+   "STEPS": 1500
+  },
+  "avg": true,
+  "ms": [
+   0.5,
+   0.75,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "teacher": "clip((1 - |c|) s + c)",
+  "hist": [
+   {
+    "step": 1,
+    "loss": 0.28534
+   },
+   {
+    "step": 100,
+    "loss": 0.03647
+   },
+   {
+    "step": 200,
+    "loss": 0.03196
+   },
+   {
+    "step": 300,
+    "loss": 0.04858
+   },
+   {
+    "step": 400,
+    "loss": 0.08094
+   },
+   {
+    "step": 500,
+    "loss": 0.04064
+   },
+   {
+    "step": 600,
+    "loss": 0.14106
+   },
+   {
+    "step": 700,
+    "loss": 0.0258
+   },
+   {
+    "step": 800,
+    "loss": 0.03679
+   },
+   {
+    "step": 900,
+    "loss": 0.0355
+   },
+   {
+    "step": 1000,
+    "loss": 0.02658
+   },
+   {
+    "step": 1100,
+    "loss": 0.03966
+   },
+   {
+    "step": 1200,
+    "loss": 0.02534
+   },
+   {
+    "step": 1300,
+    "loss": 0.02638
+   },
+   {
+    "step": 1400,
+    "loss": 0.12057
+   },
+   {
+    "step": 1500,
+    "loss": 0.03796
+   }
+  ]
+ },
+ "scores": {
+  "m0.5": {
+   "rmse": 0.3786,
+   "sign": 0.9252
+  },
+  "m1": {
+   "rmse": 0.1701,
+   "sign": 0.9888
+  },
+  "m2": {
+   "rmse": 0.1797,
+   "sign": 0.9827
+  },
+  "m3": {
+   "rmse": 0.1748,
+   "sign": 0.9886
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 at 1x"
+}

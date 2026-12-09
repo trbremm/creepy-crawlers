@@ -209,6 +209,9 @@ const SHELVES = [
   {key: 'leg_s', seeds: [1, 2, 3, 4, 5, 6], draw: 'leg', name: 'Leg', kind: 'cell, one per leg',
    what: 'Makes a leg\'s swing and lift from the wave and steer it hears, and from its own angle and lift. Right legs read through a half turn.',
    nums: 'Walks straight in 3 of 6 seeds (100, 108, 71% of the teacher), turns in 1 of 6 (seed 3: 89%). The weak part: in a bug it halves the food, 7.1 against 15.6 a minute with the old legs.', code: 'library/school.py JOB=leg'},
+  {key: 'fin_es_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Fin', kind: 'cell, one per joint · averaged links',
+   what: 'Turns the wave and steer a swimmer\'s joint hears into its bend. Schooled on the hand glue, then fine-tuned in the water (careful ES) with the shelf\'s clock, wave and cord frozen. The fish has 8, the octopus 48.',
+   nums: 'Ready 3 of 3: on fresh courses 9–19% faster than the hand glue at 1×–3× density (4.26–4.56 m/s against 3.76–4.13). In the pond the fish eats 29–33 a minute, the octopus 12.6–13.2 (hand glue 11.5–12.1).', code: 'water/finschool.py'},
   {key: 'angle_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Angle', kind: 'cell · for the twist join',
    what: 'Writes a gain as a turn: from the steer s, the arrow at angle arccos(g), g = 1 − 1.5·max(0, s). A join turned by that arrow multiplies the wave by g.',
    nums: 'Gain within RMSE 0.05 in 2 of 3 seeds (0.050, 0.046); seed 1 at 0.63. Joined into the twisted-leg bug of the critters toy.', code: 'library/school.py JOB=angle'},
@@ -222,13 +225,25 @@ const SHELVES = [
    what: 'Tried to make a·b from two field slices with tanh units alone, no twist.',
    nums: 'RMSE 0.36, 0.38, 0.10 against a·b (bar 0.10): 0 of 3; where |a| and |b| are both above 0.8, 0.28–0.94. The twist above does the job 3 to 19 times better.', code: 'library/school.py JOB=mult'},
  ]],
- ['Senses and steering', 'Seek and antenna are field-port cells. Bearing and steer come from the vision thread: older ribbon parts with trained input gains and read-outs, whose output still crosses as a field-port arrow.', [
+ ['Senses and steering', 'Seek, keep and antenna are field-port cells. Bearing and steer come from the vision thread: older ribbon parts with trained input gains and read-outs, whose output still crosses as a field-port arrow.', [
   {key: 'seek_v3_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Seek', kind: 'cell · version 3',
    what: 'Turns towards food: from a left and a right eye, a steer value.',
    nums: 'RMSE 0.078, 0.081, 0.090 against its teacher one tick late (bar 0.10): 3 of 3. With old legs, a library bug eats 15.6 a minute (hand rules 13.8). Versions 1 and 2 are superseded. Averaged retrains (9 tries, up to 12,000 steps) reach only 0.107–0.14 and halve the bug\'s food (10.0 a minute), so these stay.', code: 'library/school.py JOB=seek'},
+  {key: 'keep_c13_avg_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Keep a spacing (KEEP)', kind: 'cell · averaged links',
+   what: 'Holds a fixed spacing from a thread on its right, from two feelers. Run on its own trail it lays an orb web\'s capture spiral.',
+   nums: 'Seed 3: 10 of 10 good webs on fresh frames, 9 of 10 at double density, 7 at triple. Seed 2: 8 of 10; seed 1 fails. Schooled at density 1 first, then 1×–3×; from ½× at the start 0 of 9 averaged seeds passed, while summed links at one density pass 2 of 2.', code: 'spider/keep_school.py MSV=1,2,3 CURR=1500', link: '../spider/'},
   {key: 'antenna_v3_s', seeds: [1, 2, 3], draw: 'cellFPF', name: 'Antenna', kind: 'cell · version 3',
    what: 'Turns away from the touched side, left when both feelers touch, and passes the steer on otherwise.',
-   nums: 'RMSE 0.141, 0.111, 0.121 one tick late: none under the 0.10 bar, and versions 1 and 2 none either. Being tried in a log arena anyway.', code: 'library/school.py JOB=antenna'},
+   nums: 'RMSE 0.141, 0.111, 0.121 one tick late: none under the 0.10 bar, and versions 1 and 2 none either. In the wood-pile arena it raises food from 4.0 to 5.6–7.3 (64 days each); the scanning board below does 10.8–12.6.', code: 'library/school.py JOB=antenna'},
+  {key: 'hold_d97_avg_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Hold', kind: 'cell · mirror pair · averaged links',
+   what: 'Keeps a fading memory of a signal: each tick the larger of the new value and 0.97 × the held one. In the antenna board it holds the touch.',
+   nums: 'RMSE 0.084 and 0.087 one tick late (bar 0.10) in seeds 2 and 3, 0.103 in seed 1; 0.087–0.12 at 2× and 3× density, weak at ½×. Trained on made-up signals only.', code: 'library/commit.py JOB=hold'},
+  {key: 'override_avg_s', seeds: [1, 2, 3], draw: 'cellFPF', name: 'Override', kind: 'cell · mirror pair · averaged links',
+   what: 'Lets a held turn take over from the steer, then hands it back: clip(steer + 2 × turn). A priority switch for any two steers.',
+   nums: 'RMSE 0.079, 0.099, 0.071 one tick late: 3 of 3; 0.08–0.12 at 2× and 3× density. A product version, (1 − |turn|) steer + turn, missed (0.17): sums suit a volume, products do not.', code: 'library/commit.py JOB=override'},
+  {key: 'commit_big8k_avg_s', seeds: [1, 2, 3], draw: 'cell3', name: 'Commit (not ready)', kind: 'cell · mirror pair · failed school',
+   what: 'Should pick a side at the first touch and keep turning that way while the touch lasts, then let go. The antenna board still uses a hand rule for it.',
+   nums: 'RMSE 0.30–0.34 in 3 of 3 (8,000 steps; 11 designs tried, none under 0.30). Parts learn to hold a side forever but not to let go, nor to ignore a side that flips. A ring memory bit is the next try.', code: 'library/commit.py JOB=commit HELD=1 CLAY=big'},
   {key: 'bearing_s', seeds: [1, 2, 3], draw: 'eyes', name: 'Bearing', kind: 'eye ring · mirror-paired',
    what: 'From the brightness seen round a ring of eyes, an arrow pointing at the light. The right half is the left half reflected.',
    nums: 'Ring of 8, one light: median error 3°, all within 45°, 3 of 3. A ring of 6 fails (37–124°). In the seeing bug: 13.45 a minute at 4 segments, 10.8 at 8, the best bug at 8 so far (16 seed mixes).', code: 'vision/bearing.py'},
@@ -240,6 +255,11 @@ const SHELVES = [
   {key: 'sum_avg_s', seeds: [1, 2, 3], draw: 'cellFPF', name: 'Arrow adder', kind: 'cell · averaged links',
    what: 'Adds two arrows: inputs in the two end slices, the middle slice\'s arrow is a + b one tick later. A half-turn seam on the second join makes it a − b.',
    nums: 'Within 0.03–0.05 at 1× and 0.04–0.07 at 2×–3× density (2 of 3 seeds under the 0.06 bar; seed 3 at 0.066 at 3×), 0.09–0.19 at ½×. In the fly: 18.7–21.2 fruit per 20 s against 23.7 for the hand controller.', code: 'fly/sumcell.py'},
+ ]],
+ ['Grasshopper', 'The grasshopper\'s one new part. It sits at the end of a peering chain made of shelf parts (bearing eye, relay as a delay line, arrow adder) and turns the parallax of a swaying head into a jump distance.', [
+  {key: 'range_avg_v3_s', seeds: [1, 2, 3, 4], draw: 'cell3', name: 'Range from parallax', kind: 'cell · averaged links',
+   what: 'Hears the rectified parallax (now minus half a sway ago) and holds a distance of 2–10 m as its middle slice\'s arrow. Seed k stands on eye seed k (seed 4 on eye 2).',
+   nums: 'Seed 1: median error 0.32–0.45 m at 1×–2× (90% within 0.8–1.2 m); seed 3 at 1× only; seed 2 stuck, seed 4 weak; none holds at 3× upstream or ½×. In the pond at 1×: 9.6–10.5 leaves per 90 s against 10.0 with the true distance (3 seeds × 10 worlds).', code: 'hopper/range_school.py'},
  ]],
  ['Tentacle', 'Parts that meet at the tentacle\'s field ring: 16 points per segment whose arrow says where along the arm and on which side it was touched. They are small ordinary networks around that ring, not volume slices.', [
   {key: 'tentacle_touch_s', seeds: [1, 2, 3], draw: 'touch', name: 'Touch, 8 segments', kind: 'sender',
@@ -277,7 +297,7 @@ const SHELVES = [
 
 function seedSvg(e, draw, k = 1) {
   const [W, H, inner] = DRAW[draw](e);
-  return `<svg width="${(W * k).toFixed(0)}" height="${(H * k).toFixed(0)}" viewBox="0 0 ${W} ${H}" role="img">${inner}</svg>`;
+  return `<svg width="${(W * k).toFixed(0)}" height="${(H * k).toFixed(0)}" viewBox="0 0 ${W} ${H}" role="img" class="pyro">${inner}</svg>`;
 }
 function product(P) {
   const ok = P.ok || P.seeds.filter(s => PT[P.key + s] && PT[P.key + s].ready);
@@ -302,6 +322,7 @@ document.getElementById('shelves').innerHTML = html;
 document.getElementById('keyP').innerHTML = slice(null, 23, 15, PT.seek_v3_s1, 13);
 document.getElementById('keyF').innerHTML = field(10, 15, 13);
 </script>
+<script src="../style/pyro.js"></script>
 <script src="twist_parts.js"></script>
 <script src="twist.js"></script>
 <script>
@@ -316,6 +337,7 @@ document.getElementById('keyF').innerHTML = field(10, 15, 13);
   const val = id => +$(id).value;
   const cv = $('twc'), ctx = cv.getContext('2d'), css = getComputedStyle(document.documentElement);
   const col = n => css.getPropertyValue(n).trim() || '#888';
+  const PK = Pyro.kit(ctx), INK = Pyro.ink;   // the bench is drawn in the owner's pyrography style (docs/style/pyro.js)
   function tick() {
     let a = val('twa'), b = val('twb'), c = val('twcc');
     if ($('tww').checked) { b = 0.95 * Math.sin(t / 37); c = 0.95 * Math.cos(t / 23); $('twb').value = b; $('twcc').value = c; }
@@ -329,39 +351,34 @@ document.getElementById('keyF').innerHTML = field(10, 15, 13);
     return { a, b, c, u1, u2, aPrev, abIn, exact };
   }
   function dial(x0, y0, R, inArrow, u, label, inName, outName) {
-    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0, y0, R, 0, 2 * Math.PI); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x0 - R - 6, y0); ctx.lineTo(x0 + R + 6, y0); ctx.stroke();
+    PK.circle(x0, y0, R, { w: 1.2, a: 0.55, seed: x0 }); PK.thread([x0 - R - 6, y0], [x0 + R + 6, y0], { a: 0.4, sag: 0 });
     const ph = Math.atan2(u[1], u[0]), m = Math.hypot(u[0], u[1]);
-    ctx.strokeStyle = col('--acc'); ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x0, y0, R * 0.32, 0, -ph, ph > 0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = 0.45; arrow(x0, y0, x0 + R * m * Math.cos(ph), y0 - R * m * Math.sin(ph), col('--acc'), 1.5); ctx.globalAlpha = 1;
-    arrow(x0, y0, x0 + R * inArrow, y0, col('--mute'), 3);
+    ctx.strokeStyle = Pyro.tint('ember', 0.8); ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(x0, y0, R * 0.32, 0, -ph, ph > 0); ctx.stroke(); ctx.setLineDash([]);
+    arrow(x0, y0, x0 + R * m * Math.cos(ph), y0 - R * m * Math.sin(ph), Pyro.tint('ember', 0.5), 1.4);
+    arrow(x0, y0, x0 + R * inArrow, y0, INK(0.45), 3);
     const o = TWISTJS.turn([inArrow, 0], u), ox = x0 + R * o[0], oy = y0 - R * o[1];
-    arrow(x0, y0, ox, oy, col('--ink'), 3);
-    ctx.strokeStyle = col('--ink'); ctx.setLineDash([2, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, y0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = col('--ok'); ctx.beginPath(); ctx.arc(ox, y0, 4.5, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = col('--mute'); ctx.font = '12px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(label, x0, y0 + R + 18); ctx.fillText(`in: ${inName}   out (green): ${outName}`, x0, y0 - R - 8);
+    arrow(x0, y0, ox, oy, INK(0.92), 3);
+    ctx.setLineDash([2, 3]); PK.thread([ox, oy], [ox, y0], { a: 0.6, sag: 0 }); ctx.setLineDash([]);
+    PK.ball(ox, y0, 4.5, { seed: 3, wash: Pyro.tint('moss', 0.6), n: 8 });
+    PK.label(label, x0, y0 + R + 18, { align: 'center', size: 12, a: 0.7 }); PK.label(`in: ${inName}   out (green): ${outName}`, x0, y0 - R - 8, { align: 'center', size: 12, a: 0.7 });
   }
   function arrow(x0, y0, x1, y1, c, w) {
-    ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    const a = Math.atan2(y1 - y0, x1 - x0), L = 5 + w * 1.5; if (Math.hypot(x1 - x0, y1 - y0) < 3) return;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - L * Math.cos(a - 0.4), y1 - L * Math.sin(a - 0.4)); ctx.lineTo(x1 - L * Math.cos(a + 0.4), y1 - L * Math.sin(a + 0.4)); ctx.fill();
+    if (Math.hypot(x1 - x0, y1 - y0) < 3) { PK.knot(x0, y0, w * 0.7); return; }
+    PK.arrow(x0, y0, x1, y1, { col: c, w, head: 5 + w * 1.5, seed: Math.round(w * 10) });
   }
   function draw(s) {
     const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    ctx.setTransform(dpr * W / 520, 0, 0, dpr * H / 380, 0, 0); ctx.clearRect(0, 0, 520, 380);
+    ctx.setTransform(dpr * W / 520, 0, 0, dpr * H / 380, 0, 0); ctx.clearRect(0, 0, 520, 380); PK.ground(520, 380, 8);
     dial(130, 118, 84, s.aPrev, s.u1, `turned by arccos b  (b = ${s.b.toFixed(2)})`, 'a', 'a·b');
     dial(390, 118, 84, s.abIn, s.u2, `turned by arccos c  (c = ${s.c.toFixed(2)})`, 'a·b', 'a·b·c');
-    // trace
+    // trace: a burnt line over a pale smear of the exact value
     const x0 = 30, x1 = 505, y0 = 300, A = 58;
-    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1; ctx.strokeRect(x0, y0 - A, x1 - x0, 2 * A);
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
-    ctx.fillStyle = col('--mute'); ctx.font = '11px system-ui'; ctx.textAlign = 'right'; ctx.fillText('1', x0 - 4, y0 - A + 9); ctx.fillText('−1', x0 - 4, y0 + A); ctx.fillText('0', x0 - 4, y0 + 4);
-    for (const [k, c, w] of [[1, col('--mute'), 4], [0, col('--ink'), 1.6]]) {
-      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.globalAlpha = k ? 0.5 : 1; ctx.beginPath();
-      hist.forEach((h, i) => { const x = x1 - (hist.length - 1 - i) * (x1 - x0) / 239, y = y0 - A * h[k]; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.globalAlpha = 1; }
-    ctx.textAlign = 'left'; ctx.fillStyle = col('--mute'); ctx.fillText('a·b·c from the two turns (dark) and exact (wide pale), last 240 ticks', x0, y0 + A + 16);
+    PK.line([[x0, y0 - A], [x1, y0 - A], [x1, y0 + A], [x0, y0 + A]], { close: true, w: 1, a: 0.4, seed: 4 }); PK.thread([x0, y0], [x1, y0], { a: 0.3, sag: 0 });
+    PK.label('1', x0 - 4, y0 - A + 9, { align: 'right', size: 11, a: 0.6 }); PK.label('−1', x0 - 4, y0 + A, { align: 'right', size: 11, a: 0.6 }); PK.label('0', x0 - 4, y0 + 4, { align: 'right', size: 11, a: 0.6 });
+    const pts = k => hist.map((h, i) => [x1 - (hist.length - 1 - i) * (x1 - x0) / 239, y0 - A * h[k]]);
+    if (hist.length > 1) { PK.line(pts(1), { w: 5, col: Pyro.tint('ochre', 0.35), ends: false, wob: 0 }); PK.line(pts(0), { w: 1.6, a: 0.9, ends: false, seed: 6, wob: 0.2 }); }
+    PK.label('a·b·c from the two turns (dark) and exact (wide pale), last 240 ticks', x0, y0 + A + 16, { size: 12, a: 0.7 });
   }
   const errs = [];
   function frame() {

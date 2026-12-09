@@ -36,8 +36,10 @@ neurons placed in space that hear each other by distance, with structure that ca
 |---|---|---|
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08, **next proposed** |
 | [`ribbon/tree/PLAN_twist.md`](ribbon/tree/PLAN_twist.md) | The twist tree (OR + NOT by shape). | section 3 (mirror-paired motif) **done** 12-08; its other threads are listed below |
+| `hopper/` (log 2026-12-09 00:16) | The grasshopper: walks on library parts, judges jumps by peering (shelf eye, relay as delay line, adders, seams) and one new range cell. | **started 12-09**: works at 1x density (as good as the true distance, 3 seeds); 2x-3x not yet. Next: fix the chain at 2x-3x, a "decide" school (walk or jump, how long to peer), landing |
 | [`walk/PLAN_flight.md`](walk/PLAN_flight.md) | Flight (fruit-fly scale, stroke-averaged forces). | milestone 1 done 12-05 (physics checks, hand flight); **12-09: the fruit fly flies on 5 copies of one trained part** (arrow adder, `fly/`; hover, steer to fruit, climb, turn; log 2026-12-09 00:03). Next: landing (looming), gust school for wiring gains |
 | [`vision/PLAN.md`](vision/PLAN.md) | Vision schools on an eye ring: bearing, motion, edges, looming; seeking, fleeing and wall-following as boards sharing one steer part. | **started** 12-08: bearing, motion, steer, seeing bug done (PR 36). **Revision 2** (12-08 14:30): the eye as a column stack (lamina -> medulla -> lobula), a map-preserving relay ribbon as port, chiasm as an operation; steps 1-2 done (lamina 3/4, medulla on it 2/3, 88%); under the averaging rule (12-08 17:27, train 1x-3x): stack 0.89-0.95 at 2x vs hand-input ring 0.93-0.97, 5-7 points behind at 1x, both chance at ½x; step 3 (chiasm, 12-08 18:56): a crossing does not cure handedness (3/3 fail; tied 1-2/3 partial), mirror pair under the rule 3/3; step 4 or 5 next |
+| [`spider/PLAN.md`](spider/PLAN.md) | A spider that spins an orb web: radii by the shelf eye, spiral by a KEEP school, then GAP and prey on the web. | **started** 12-08: hand probe 10/10, KEEP ready (1 of 3 seeds), toy `docs/spider/` |
 | [`tissue/PLAN.md`](tissue/PLAN.md) | Tissue classification by counting nuclei with a frozen counter. | **paused** since 12-02 (datasets outside the folder) |
 
 ## Lines of work
@@ -100,6 +102,17 @@ neurons placed in space that hear each other by distance, with structure that ca
   - the damage lesson repaired in 2 of 3 runs only with separate hearing (log/2026-12-06 17:10–17:55);
   - on the looping point cloud, holding barely fades (.95 at 8× the trained wait, log/2026-12-07 10:10).
 
+### 3b. Water creatures (`water/`, owner 12-08 22:28): **started 12-08, first round done**
+- Drag-only pond; fish, octopus and crab composed from shelf parts; one new school, the **fin cell** (supervised, then careful ES in the water; ready 3/3).
+- Fish 29–33 food per minute, octopus 12–13, crab 5–9 with claws (3 eye mixes × 10 worlds). Live page `docs/water/`.
+- Open: the crab's claws cost 2–4 food per minute against the bug's mouth (a claw-reach school?); the crab's feet push from the bug's places, so its turning is the bug's; a real crab body (legs reaching along the walking line) would need its own leg school; ½× density halves the fish's food.
+### 3c. Antennae that pivot and scan (`library/antscan.py`, `library/commit.py`, site `docs/antennae/`): **done 12-09, one open school**
+- Owner 12-08 23:11: "They should be able to pivot and scan"; 23:31: "mini skill schools that compound".
+- Feelers swept by the bug's own gait clock; touch read as an arrow at the feeler's angle; a board of mini schools: hold (2/3 ready), commit (hand rule; school 0/3 in 11 designs), override (3/3).
+- Wood-pile arena, fresh worlds, 64 days per arm: board 10.8-12.6 food, stuck 2-5%; no antenna 4.0, 61%; shelf antenna 5.6-7.3. The commit does the work; the scan adds nothing yet (fixed feelers 11.9), and without the commit scanning is worse (48% stuck). LOG 2026-12-09 00:51.
+- In the critters toy (Library bug, Scan s1-s3; JS = Python to 4e-6).
+- Next: the commit as a ring memory bit (`ribbon/PLAN_basic_volumes.md` section 1); a school that reads the scan's bearing of obstacles (go round, follow the wall).
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
@@ -107,13 +120,22 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Touch skin** (`walk/tentskin.py`, LOG 12-08 13:56, 14:44): touch cells at their own spacing (2.5 cm), separate from the muscle segments, read by each segment at its centre through the field port. One skin serves 8–24 segments; on 24 it matches the designed field (old senders lose 20–40 points). Fails at untrained spacings (false touches). **Fixed by the drum skin** (`walk/tentskin_drum.py`, LOG 12-08 15:13): spread by the chain's own heat kernel (eigen decomposition, links in metres), trained cell local only; keeps its score from 1.25 to 8 cm (3/3). Twist join to carry where along the segment the touch is: **failed** (LOG 12-08 16:29): the cells use the angle but hold less, and the ES fine-tune barely took. Plain arrow + drum skin stays.
 - Learned averaged spreading in place of the hand kernel (`walk/tentskin_avg.py`, LOG 12-08 16:48–17:41): matches it within its trained density band in 2 of 3 seeds (summed links fail); runs away outside the band. Hand kernel kept.
 
+### 4b. The web spinner (`spider/`, plan `spider/PLAN.md`): **active, started 12-08**
+- An orb web from small parts: shelf eye + steer walk the radii (unchanged), a new **KEEP** cell lays the capture spiral by feel, threads pulled taut.
+- Hand-rule probe 10/10 webs; KEEP on the shelf from 1 of 3 seeds (curriculum, 1×–3×): 10/10 at 1×, 9/10 at 2× (LOG 12-09 00:44). Summed control 10/10 in 2/2: the density school costs cells precision.
+- Toy `docs/spider/`. Next: GAP school (a ring part that lights the widest gap, replacing the last radius hand rule), prey on the web (the web as a drum skin), legs on threads.
+
 ### 5. Cognition schools (`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`): **done 12-05; results in each folder**
 - Rhythm, pitch with Doppler, same-or-different, prediction and object permanence, extrapolation, orientation, small-world shortcuts, folding.
 - The owner's framing: hearing is a vehicle for general lessons.
 
+### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
+- Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). Open: close the gap to the hand follow-the-leader rule; give the seeing bug and the arena bugs the bend.
+
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
 - Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
+- **Terrain arena** (`docs/terrain/`, person 12-08 23:09: "bridges, ridges, canals"): a valley with a cliff ridge and pass, river, canal, three bridges, a berry hill, a moving food bloom. The danger eye (shelf bearing ring on water + half-turn seam + shelf arrow adder) cuts drownings ~85% and spreads under evolution in 3/3 runs (LOG 2026-12-09 00:40). Next: swimmers in the river (water thread), a cliff feeler, gaps for the grasshopper.
 
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).

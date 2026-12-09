@@ -1,0 +1,154 @@
+{
+ "name": "range_avg_v2_s1",
+ "kind": "cell",
+ "job": "range",
+ "seed": 1,
+ "eye": "chi_mirpair_s1",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "runtime": "library/density.py DenseStrip(norm=True)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (arrow x)",
+  "fields": [
+   "rectified parallax (D, 0) from hopper/peer.py"
+  ],
+  "outputs": [
+   "range code c = (d - 6 m) / 5 m"
+  ]
+ },
+ "stands_on": {
+  "eye": "chi_mirpair_s1 (N 24)",
+  "delay": "relay_avg_s3 x 11",
+  "diff": "sum_avg_s1",
+  "GY": 8.0,
+  "SEAMLAG": -2,
+  "sway": {
+   "period_brain_ticks": 24,
+   "subp": 3,
+   "amp_m": 0.6
+  }
+ },
+ "school": {
+  "script": "hopper/range_school.py",
+  "env": {
+   "SEED": 1,
+   "EYE": 1,
+   "STEPS": 8000,
+   "BATCH": 64,
+   "TAG": "_v2"
+  },
+  "steps": 8000,
+  "teacher": "range code of the true distance, every tick from 27 on (one tick late is the same constant)",
+  "scenes": "leaf 2-10 m, bearing offset +-0.1 rad, sway +-0.6 m, period 1.44 s; upstream parts at density 1, 2 and 3"
+ },
+ "scores": {
+  "up1.0_m0.5": {
+   "med_last": 2.035,
+   "p90_last": 2.705,
+   "med_mean6": 1.888,
+   "p90_mean6": 2.528
+  },
+  "up1.0_m1": {
+   "med_last": 0.403,
+   "p90_last": 1.057,
+   "med_mean6": 0.471,
+   "p90_mean6": 0.932
+  },
+  "up1.0_m2": {
+   "med_last": 0.415,
+   "p90_last": 0.944,
+   "med_mean6": 0.344,
+   "p90_mean6": 0.863
+  },
+  "up1.0_m3": {
+   "med_last": 0.462,
+   "p90_last": 1.024,
+   "med_mean6": 0.349,
+   "p90_mean6": 0.886
+  },
+  "up2.0_m0.5": {
+   "med_last": 1.566,
+   "p90_last": 2.898,
+   "med_mean6": 1.379,
+   "p90_mean6": 2.444
+  },
+  "up2.0_m1": {
+   "med_last": 0.641,
+   "p90_last": 1.632,
+   "med_mean6": 0.726,
+   "p90_mean6": 1.538
+  },
+  "up2.0_m2": {
+   "med_last": 0.576,
+   "p90_last": 1.63,
+   "med_mean6": 0.638,
+   "p90_mean6": 1.448
+  },
+  "up2.0_m3": {
+   "med_last": 0.596,
+   "p90_last": 1.68,
+   "med_mean6": 0.616,
+   "p90_mean6": 1.449
+  },
+  "up3.0_m0.5": {
+   "med_last": 2.352,
+   "p90_last": 3.166,
+   "med_mean6": 2.138,
+   "p90_mean6": 2.881
+  },
+  "up3.0_m1": {
+   "med_last": 0.771,
+   "p90_last": 1.608,
+   "med_mean6": 0.462,
+   "p90_mean6": 1.236
+  },
+  "up3.0_m2": {
+   "med_last": 0.894,
+   "p90_last": 1.492,
+   "med_mean6": 0.584,
+   "p90_mean6": 1.158
+  },
+  "up3.0_m3": {
+   "med_last": 0.952,
+   "p90_last": 1.6,
+   "med_mean6": 0.604,
+   "p90_mean6": 1.247
+  },
+  "up0.5_m0.5": {
+   "med_last": 2.019,
+   "p90_last": 3.779,
+   "med_mean6": 2.104,
+   "p90_mean6": 4.377
+  },
+  "up0.5_m1": {
+   "med_last": 1.051,
+   "p90_last": 3.655,
+   "med_mean6": 1.507,
+   "p90_mean6": 3.544
+  },
+  "up0.5_m2": {
+   "med_last": 1.02,
+   "p90_last": 3.403,
+   "med_mean6": 1.501,
+   "p90_mean6": 3.324
+  },
+  "up0.5_m3": {
+   "med_last": 1.007,
+   "p90_last": 3.389,
+   "med_mean6": 1.452,
+   "p90_mean6": 3.264
+  }
+ },
+ "ready": false,
+ "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
+ "minutes": 4.7,
+ "log": "log/2026-12-09/0016 (design)",
+ "superseded": "range_avg_v3 (eye settled before peering; log 2026-12-09 00:42)"
+}

@@ -93,7 +93,7 @@ class Brain:
         if spec.get('twist'): self.twist = Cell(spec['twist'], 2 * ns)
 
     @torch.no_grad()
-    def step(self, eye, a, h, side, sg, feel=None):
+    def step(self, eye, a, h, side, sg, feel=None, steer=None):
         ns = self.ns; self.t += 1
         # seek: eyes -> steer
         if self.seer is not None: s0 = self.seer.step(eye)                          # eye = ring brightness (vision.ring_eyes)
@@ -103,24 +103,27 @@ class Brain:
         if self.ant is not None:
             fl = feel if feel is not None else (0.0, 0.0)
             s0 = float(self.ant.step(torch.tensor([[[s0, 0.0], list(fl)]], dtype=torch.float32))[0, 0])
+        if steer is not None: s0 = float(steer)                                       # a steer from outside (turn test, library/bendsteer.py)
         # cord
         if 'cord' in self.old:
             x = torch.zeros(1, ns, 2); x[:, :, 1] = 1.0; x[:, 0, 0] = self.so; s_seg = self.old['cord'].step(x)[0, :, 0]; self.so = torch.tensor(s0)
         else: s_seg = self.cord.step(self.s_prev)[0]; self.s_prev = torch.tensor([[s0, 0.0]])
         # clock and wave
         c = self.clock.step(); y = self.wave.step(self.c_prev)[0]; self.c_prev = torch.stack([c, torch.zeros_like(c)], 1)
-        yl, sl = y.numpy()[sg], s_seg.numpy()[sg]
+        yl, sl = y.numpy()[sg], s_seg.numpy()[sg] * self.spec.get('leg_steer', 1.0) * (-1.0 if self.spec.get('reverse') else 1.0)   # reverse: the steer the legs hear is mirrored too        # leg_steer 0: legs walk straight, the body bends to turn (library/bendsteer.py)
         if 'legs' in self.old:
             LG = self.LG; xt = torch.tensor(LG.leg_inputs(yl, sl, a, h), dtype=torch.float32); L, R = self.old['legs']
             ol = L.step(xt[0::2][:, None].expand(-1, LG.NSLICE, -1))[:, -1]; orr = R.step(xt[1::2][:, None].expand(-1, LG.NSLICE, -1))[:, -1]
             act = np.zeros((2 * ns, 2)); act[0::2] = ol.numpy(); act[1::2] = orr.numpy(); return act, s0
         ws = np.stack([yl, sl], 1) * side[:, None]                                   # right legs: (wave, steer) through a half turn
-        own = np.stack([a / C.AMAX, 2 * h - 1], 1); f = torch.tensor(np.stack([ws, own], 1), dtype=torch.float32)
+        rv = -1.0 if self.spec.get('reverse') else 1.0                              # reverse: each leg mirrored front to back (own swing in, swing out)
+        own = np.stack([rv * a / C.AMAX, 2 * h - 1], 1); f = torch.tensor(np.stack([ws, own], 1), dtype=torch.float32)
         act = np.zeros((2 * ns, 2))
         for n, ix in self.groups.items(): act[ix] = self.cells[n].step(f[ix]).numpy()
         if self.twist is not None:
             tw = self.twist; tw.h, ar = tw.st.step(tw.h, torch.tensor(np.stack([sl * side, np.zeros_like(sl)], 1)[:, None], dtype=torch.float32))
             m = torch.tensor(np.stack([act[:, 0], np.zeros(2 * ns)], 1), dtype=torch.float32); act[:, 0] = PT.turn(m, ar[:, tw.outs[0]])[:, 0].numpy()
+        if rv < 0: act[:, 0] = -act[:, 0]
         return act, s0
 
 

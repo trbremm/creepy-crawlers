@@ -1,0 +1,154 @@
+{
+ "name": "commit_d90lv0_avg_s1",
+ "kind": "cell",
+ "job": "commit",
+ "seed": 1,
+ "pair": "mirror pair: out = (g(x) - g(mirror x)) / 2",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(side, strength)"
+  ],
+  "outputs": [
+   "held turn"
+  ]
+ },
+ "school": {
+  "script": "library/commit.py",
+  "env": {
+   "JOB": "commit",
+   "SEED": 1,
+   "STEPS": 2000,
+   "DECAY": 0.9,
+   "LEVEL": 0,
+   "LR": 0.003
+  },
+  "avg": true,
+  "ms": [
+   0.5,
+   0.75,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "teacher": "d * min(1, .3 + 1.4 hm), hm = max(m, .99 hm), d = sign(side) at onset, kept while hm >= .04",
+  "hist": [
+   {
+    "step": 1,
+    "loss": 0.52881
+   },
+   {
+    "step": 100,
+    "loss": 0.44747
+   },
+   {
+    "step": 200,
+    "loss": 0.46517
+   },
+   {
+    "step": 300,
+    "loss": 0.50252
+   },
+   {
+    "step": 400,
+    "loss": 0.45339
+   },
+   {
+    "step": 500,
+    "loss": 0.4303
+   },
+   {
+    "step": 600,
+    "loss": 0.50227
+   },
+   {
+    "step": 700,
+    "loss": 0.49085
+   },
+   {
+    "step": 800,
+    "loss": 0.47482
+   },
+   {
+    "step": 900,
+    "loss": 0.46612
+   },
+   {
+    "step": 1000,
+    "loss": 0.45398
+   },
+   {
+    "step": 1100,
+    "loss": 0.43037
+   },
+   {
+    "step": 1200,
+    "loss": 0.39905
+   },
+   {
+    "step": 1300,
+    "loss": 0.46858
+   },
+   {
+    "step": 1400,
+    "loss": 0.34672
+   },
+   {
+    "step": 1500,
+    "loss": 0.32646
+   },
+   {
+    "step": 1600,
+    "loss": 0.55636
+   },
+   {
+    "step": 1700,
+    "loss": 0.45073
+   },
+   {
+    "step": 1800,
+    "loss": 0.359
+   },
+   {
+    "step": 1900,
+    "loss": 0.84073
+   },
+   {
+    "step": 2000,
+    "loss": 0.50035
+   }
+  ]
+ },
+ "scores": {
+  "m0.5": {
+   "rmse": 0.6333,
+   "sign": 0.7115
+  },
+  "m1": {
+   "rmse": 0.5083,
+   "sign": 0.7959
+  },
+  "m2": {
+   "rmse": 0.5288,
+   "sign": 0.6937
+  },
+  "m3": {
+   "rmse": 0.5018,
+   "sign": 0.7568
+  },
+  "m1_long3x": {
+   "rmse": 0.5776,
+   "sign": 0.8205
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 at 1x"
+}

@@ -1,0 +1,60 @@
+{
+ "name": "keep_sum_s1",
+ "kind": "cell",
+ "job": "keep",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(side feeler, front-right feeler), touch = 1 - distance / 1.2 m"
+  ],
+  "outputs": [
+   "steer (s > 0 = left, away from the thread)"
+  ]
+ },
+ "school": {
+  "script": "spider/keep_school.py",
+  "env": {
+   "SEED": 1,
+   "VER": "",
+   "AVG": "0",
+   "LAYV": "",
+   "STEPS": 3000,
+   "ROUNDS": 3
+  },
+  "steps": 3000,
+  "rounds": 3,
+  "teacher": "spider/web.py keep_teacher one tick late; DAgger on spiral laps"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "rmse_late1": 0.08621197938919067,
+  "webs": {
+   "m1.0": {
+    "good": 10,
+    "full": 10,
+    "of": 10,
+    "spacing": [
+     0.479,
+     0.51
+    ],
+    "cv": [
+     0.059,
+     0.121
+    ]
+   }
+  }
+ },
+ "ready": false,
+ "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
+ "log": "LOG 2026-12-08 23:39",
+ "minutes": 8.2,
+ "held": "summed-links control arm (breaks the averaging rule); kept for the comparison, not for boards"
+}

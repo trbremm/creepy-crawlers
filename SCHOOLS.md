@@ -13,6 +13,8 @@ Site version, with an animated diagram: `docs/schools/`. Datasheets of finished 
 - **Computers:** Roland and FP-WORKSTN-007 are both free for runs (owner, 22:32).
 - **Every success goes into a toy** in the same work: an existing toy page (critters, tentacle, arena, shelves bench, vision, Turing
   machine) or a new one, checked against Python. Keep the site and journal up to date as you go.
+- **Toys are drawn in the owner's style** (owner, 2026-12-09): pale wood, burnt sepia lines, outlined tubes with knotted joints,
+  stippling. Use the shared kit `docs/style/pyro.js` (`Pyro.kit(ctx)`; see `docs/style/STYLE.md`), never a new palette.
 
 ## The idea in one paragraph
 
@@ -162,11 +164,59 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lesson:** a linear cell is an easy school, even under the averaging rule; find the generic operation inside a controller and school
   that, not the controller.
 
-### 11. Older schools (before the shelf)
+### 11. KEEP: a spiral from a wall-follower, and what the density school costs a cell
+- **Skill** (`spider/keep_school.py`): cell [F(side, front-right feeler), P, P] keeps a spacing from a thread on its right; teacher =
+  the line through the two touch points (slant and distance), one tick late; DAgger on spiral laps. Running it on its own trail lays
+  the orb web's capture spiral: nobody tells it to spiral. **Bar in the board**: >= 9/10 good webs on fresh frames.
+- **Tried, averaged links at ½×–3× from step 1:** 1 of 3 seeds near (8/10), RMSE 0.10–0.19. Teacher-mixed DAgger (4 seeds) and a bigger
+  cell (2 seeds): no better. **Summed control** at density 1: RMSE 0.025–0.086, 10/10 in 2 of 2: the job is easy; the mixed-density school
+  costs the precision, and a spiral copies each lap's error into the next.
+- **Fix inside the rule:** curriculum (density 1 for 1,500 steps) then 1×–3× only: 2 of 3 seeds at RMSE 0.08; seed 3 10/10 at 1×, 9/10 at 2×.
+- **Lesson:** for a precision cell in a loop that compounds errors, use the curriculum and drop ½× from the mixture; judge it in the board,
+  not by RMSE alone (0.10 made 8/10 webs, 0.077 made 10/10). Log 2026-12-09 00:04, 00:44.
+
+### 12. Older schools (before the shelf)
 - 10 of 11 creature skills learned in 3/3 seeds, each in its own world (isolate, grade easy to hard, transplant frozen); 27/27 memory lobes;
   a steering brain schooled on a **dot** that only imitates a legged body drove real legs in 9/9 pairs (`docs/method/#school`).
 - The neighbour-counting **feature school** (`ca/counter.py`): only a part trained on a general sub-skill plugged into every rule with a
   new read-out. A general sub-skill is worth more on the shelf than a special one.
+
+### 11. Fin cell and the water creatures: one small school, three animals
+- **Shelf first:** the fish needed a clock, a travelling wave, an eye, a steer and a cord: all on the shelf. The only missing skill was the
+  muscle at each joint, (wave, steer) → bend. The octopus (8 arms) and the crab (claws) needed no new skill at all: a **mirror join** makes the
+  left arms beat as mirror images, and a **twist join** on the bearing arrow aims the claws.
+- **Two stages:** supervised on the hand glue (bend = 0.4 y − 0.12 s, one tick late; 2,000 steps, averaged links, ½×–3×): ready 3/3 at 1×–3×
+  (RMSE 0.013–0.043). Then **careful ES in the water** (σ 0.005, lr 0.002, 12 pairs, keep best on a fixed check set; density drawn per
+  generation) on a heading course. On fresh courses 3/3 seeds swim 9–19% faster than the hand glue at 1×–3× (LOG 12-09 water final).
+- **The first ES launch used σ 0.02 / lr 0.01** (stopped at generation 20 after reading this file): no trend in 20 generations. Not a clean
+  comparison, but it agrees with the bend cell's lesson.
+- **Composition choice, not a part:** octopus arms of 6 pieces with one tick of lag per piece push too little (0.4–0.5 m/s); reading every
+  second slice of the wave chain (two ticks per piece) gives 1.0–1.6 m/s.
+- **Lesson:** a muscle cell that is trained on the outcome, with everything upstream frozen, lifts every creature that reuses it (fish and octopus).
+
+### 13. Antennae: three mini schools on made-up signals, one still a hand rule
+- **Shape first:** the scan needs no part. The feelers are swept by the gait's own clock ring. Each touch is written as an arrow at the
+  feeler's current angle (a field slice). Averaging the two arrows through a **mirror join** gives (side, strength) with no left or right bias.
+- **Split until each bar fits one line:** hold (a fading memory of the touch), commit (pick a side at the first touch, keep it, let go),
+  override (a held turn wins over the steer). Each was trained alone on made-up signals as a mirror pair with averaged links, ½×–3×, target one tick late.
+- **Results:** override 3/3, hold 2/3. Commit 0/3 in 11 designs (best RMSE 0.30–0.34). One cell trained end to end on arena recordings: 0/2 (0.62–0.68).
+  The board (trained hold + override, hand commit) triples the bug's food in a wood-pile arena (10.8–12.6 against 4.0; 64 days per arm; LOG 12-09 00:51).
+- **Lessons:** (1) write the job as a **sum**: override as a product missed (0.17), as a saturating sum it passed 3/3. (2) Score against the teacher
+  **one tick late**: the override's error fell from 0.17 to 0.07. (3) A **latch with a reset** is hard for a cell. It learns to hold a side forever,
+  but not to let go, nor to ignore a flip. A shape that is a bit (the even-seamed ring of `ribbon/PLAN_basic_volumes.md`) is the next try.
+  (4) A hand-rule **ablation** first told us which skill mattered: without the commit, scanning feelers made things worse (stuck 48%).
+
+### 14. Turning by bending: an operation on a shelf part, and a school that did not help
+- **Ask:** long bugs turned like a tank (stiff body, legs striding harder on one side). Wanted: the head's bend travelling down the body.
+- **Operation, not a school:** the shelf relay piece copies its input one piece-lag later. Tick it by **distance** (one tick per 1/5
+  segment walked) instead of time, and one piece per joint hearing its neighbour's bend sensor carries a bend one segment per segment
+  walked. Reverse walking was a **mirror** of every leg (swing in and out), no training. Result: 3x the food at 12 segments, 7x at 16, tail
+  first too (LOG 12-09 00:54).
+- **Failed first:** one long relay chain clocked by distance (60-120 slices) drifts and overshoots; the averaged relays were schooled on
+  12 slices. Short pieces fed from the body's real bends fixed it.
+- **Failed school:** two "bend cord" fine-tunes (long holds; single-piece holds), 4 starts each, did not reach their bar and did worse in the
+  body than the shelf piece. Lesson: screen shelf parts in the board before schooling; a school's bar (piece hold error) need not predict the
+  board.
 
 ## Failures that teach (keep them in mind)
 
@@ -174,13 +224,17 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 |---|---|---|
 | Varied density from step 1 (medulla) | 0/7 | too hard at the start; curriculum fixes it |
 | Flat multiplier cell | 0/3 | tanh units cannot make a product; a twist can |
-| Averaged seek and leg cells | 0/9, 0/6 | cells lose precision under the rule; no recipe yet |
+| Averaged seek and leg cells | 0/9, 0/6 | cells lose precision under the rule; for KEEP a curriculum + 1×–3× worked in 2/3 (item 11) |
+| KEEP averaged from step 1, ½×–3× | 0/9 ready (best 8/10 webs) | summed control 10/10: the mixed school costs precision (item 11) |
 | Leg school | 1/6 ready | turning must run through links with no input gain; bar too easy |
 | Live learning in the bug | no arm reaches the bar | biases cannot buy turning; whole-part steps unstable |
 | Moiré eye for motion (space, time) | 0/3, 1/6 | the seed decides; no gain over a fixed lag |
 | Chiasm crossing for handedness | 3/3 fail | symmetry must be in the shape (mirror pair) |
 | Twist join on the tentacle skin | cells hold less, ES barely took | (LOG 16:29) |
 | ES with σ 0.02 | 2/3 worse | σ larger than the part can bear |
+| Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
+| One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
+| Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
 
 ## Checklist for a new school (copy into your log entry)
 
@@ -191,5 +245,5 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Predictions logged before running; ≥ 3 seeds; early screen written down
 - [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
-- [ ] Journal line and page update on the site; the part in a toy
+- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)

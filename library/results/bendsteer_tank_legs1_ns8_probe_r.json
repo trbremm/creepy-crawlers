@@ -1,0 +1,48 @@
+{
+ "arm": "tank",
+ "legs": 1.0,
+ "ns": 8,
+ "G": 1.0,
+ "msub": null,
+ "relay": "relay_avg_s3",
+ "steer": 0.5,
+ "turn": [],
+ "arena": [
+  {
+   "bug": "A",
+   "world": 0,
+   "rev": false,
+   "eaten": 12,
+   "dist": 7.016006722752403,
+   "sideways": 0.14338840402173952,
+   "follow_err": 0.4711352678818908
+  },
+  {
+   "bug": "A",
+   "world": 1,
+   "rev": false,
+   "eaten": 10,
+   "dist": 14.353987498677622,
+   "sideways": 0.1576322124159589,
+   "follow_err": 0.4705117196610184
+  },
+  {
+   "bug": "A",
+   "world": 0,
+   "rev": true,
+   "eaten": 8,
+   "dist": 16.962882854866624,
+   "sideways": 0.15122425136349735,
+   "follow_err": 0.4265825305948874
+  },
+  {
+   "bug": "A",
+   "world": 1,
+   "rev": true,
+   "eaten": 9,
+   "dist": 28.611563300359744,
+   "sideways": 0.1372517185021398,
+   "follow_err": 0.47041187472233736
+  }
+ ]
+}

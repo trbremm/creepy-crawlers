@@ -1,0 +1,235 @@
+{
+ "hist": [
+  {
+   "round": 0,
+   "step": 1,
+   "loss": 0.21117
+  },
+  {
+   "round": 0,
+   "step": 250,
+   "loss": 0.06781
+  },
+  {
+   "round": 0,
+   "step": 500,
+   "loss": 0.02823
+  },
+  {
+   "round": 0,
+   "step": 750,
+   "loss": 0.03128
+  },
+  {
+   "round": 0,
+   "step": 1000,
+   "loss": 0.02271
+  },
+  {
+   "round": 0,
+   "step": 1250,
+   "loss": 0.05578
+  },
+  {
+   "round": 0,
+   "step": 1500,
+   "loss": 0.02218
+  },
+  {
+   "round": 0,
+   "step": 1750,
+   "loss": 0.03711
+  },
+  {
+   "round": 0,
+   "step": 2000,
+   "loss": 0.01938
+  },
+  {
+   "round": 0,
+   "step": 2250,
+   "loss": 0.03034
+  },
+  {
+   "round": 0,
+   "step": 2500,
+   "loss": 0.05683
+  },
+  {
+   "round": 0,
+   "step": 2750,
+   "loss": 0.09647
+  },
+  {
+   "round": 0,
+   "step": 3000,
+   "loss": 0.02635
+  },
+  {
+   "round": 1,
+   "step": 1,
+   "loss": 0.10256
+  },
+  {
+   "round": 1,
+   "step": 250,
+   "loss": 0.02153
+  },
+  {
+   "round": 1,
+   "step": 500,
+   "loss": 0.01702
+  },
+  {
+   "round": 1,
+   "step": 750,
+   "loss": 0.02065
+  },
+  {
+   "round": 1,
+   "step": 1000,
+   "loss": 0.0302
+  },
+  {
+   "round": 1,
+   "step": 1250,
+   "loss": 0.01752
+  },
+  {
+   "round": 1,
+   "step": 1500,
+   "loss": 0.02106
+  },
+  {
+   "round": 1,
+   "step": 1750,
+   "loss": 0.02807
+  },
+  {
+   "round": 1,
+   "step": 2000,
+   "loss": 0.01479
+  },
+  {
+   "round": 1,
+   "step": 2250,
+   "loss": 0.01965
+  },
+  {
+   "round": 1,
+   "step": 2500,
+   "loss": 0.10835
+  },
+  {
+   "round": 1,
+   "step": 2750,
+   "loss": 0.0427
+  },
+  {
+   "round": 1,
+   "step": 3000,
+   "loss": 0.02889
+  },
+  {
+   "round": 2,
+   "step": 1,
+   "loss": 0.02721
+  },
+  {
+   "round": 2,
+   "step": 250,
+   "loss": 0.18914
+  },
+  {
+   "round": 2,
+   "step": 500,
+   "loss": 0.02465
+  },
+  {
+   "round": 2,
+   "step": 750,
+   "loss": 0.17216
+  },
+  {
+   "round": 2,
+   "step": 1000,
+   "loss": 0.03629
+  },
+  {
+   "round": 2,
+   "step": 1250,
+   "loss": 0.04961
+  },
+  {
+   "round": 2,
+   "step": 1500,
+   "loss": 0.01722
+  },
+  {
+   "round": 2,
+   "step": 1750,
+   "loss": 0.01514
+  },
+  {
+   "round": 2,
+   "step": 2000,
+   "loss": 0.03323
+  },
+  {
+   "round": 2,
+   "step": 2250,
+   "loss": 0.0355
+  },
+  {
+   "round": 2,
+   "step": 2500,
+   "loss": 0.07521
+  },
+  {
+   "round": 2,
+   "step": 2750,
+   "loss": 0.11003
+  },
+  {
+   "round": 2,
+   "step": 3000,
+   "loss": 0.05055
+  }
+ ],
+ "kind": "cell",
+ "job": "keep",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(side feeler, front-right feeler), touch = 1 - distance / 1.2 m"
+  ],
+  "outputs": [
+   "steer (s > 0 = left, away from the thread)"
+  ]
+ },
+ "school": {
+  "script": "spider/keep_school.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "rounds": 3,
+  "teacher": "spider/web.py keep_teacher one tick late; DAgger on spiral laps"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "scores": {
+  "rmse_late1": 0.10108861327171326
+ },
+ "ready": null,
+ "bar": "closed loop: builds the capture spiral on 10 fresh frames with no crossings and spacing within 20% of the hand rule (spider/keep_eval.py)",
+ "log": "LOG 2026-12-08 23:39",
+ "minutes": 9.1
+}
