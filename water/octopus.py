@@ -18,7 +18,7 @@ class OctoBrain:
     def __init__(self, spec, m=1.0, rng=None):
         rng = rng or np.random.default_rng(0); self.spec = spec; self.drive = FS.ShelfDrive(2 * NP, m, rng, dict(clock=spec['clock'], wave=spec['wave'], cord=spec['cord']))
         self.seer = VI.Seer(spec['bearing'], spec['steer'], F.NEYE); ang = np.linspace(-SPREAD, SPREAD, ARMS); self.left = np.repeat(ang > 0, NP)
-        mus = spec['muscle']; self.mus = FS.FinMuscles(mus if mus == 'hand' else lib.load(mus), ARMS * NP, m, rng)
+        mus = spec['muscle']; self.mus = FS.FinMuscles(mus if mus == 'hand' else FS.get(mus), ARMS * NP, m, rng)
 
     @torch.no_grad()
     def step(self, eye):

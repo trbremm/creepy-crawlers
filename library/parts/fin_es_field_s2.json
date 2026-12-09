@@ -1,0 +1,63 @@
+{
+ "name": "fin_es_field_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "fin",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(wave y, steer s) at the joint"
+  ],
+  "outputs": [
+   "bend / 0.533 rad"
+  ]
+ },
+ "school": {
+  "script": "water/finschool.py",
+  "env": {
+   "STAGE": "es",
+   "SEED": 2,
+   "FIELD": 1
+  },
+  "gens": 100,
+  "pop": 12,
+  "sigma": 0.005,
+  "start": "fin_sup_field_s2",
+  "reward": "m/s along a turning target heading, fish of shelf clock/wave/cord + fins, density drawn per generation"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per generation",
+ "scores": {
+  "es": {
+   "m0.5": 4.276,
+   "m1.0": 4.356,
+   "m2.0": 4.459,
+   "m3.0": 4.447
+  },
+  "sup": {
+   "m0.5": 3.84,
+   "m1.0": 3.909,
+   "m2.0": 3.838,
+   "m3.0": 3.788
+  },
+  "hand": {
+   "m0.5": 3.791,
+   "m1.0": 4.128,
+   "m2.0": 3.881,
+   "m3.0": 3.762
+  }
+ },
+ "ready": true,
+ "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
+ "minutes": 36.9,
+ "field": true,
+ "held": true,
+ "held_why": "meets the course bar but eats 17-25 food/min in the pond at 1x vs 28-29 for fin_es_s1-3 (log 2026-12-09 13:52)"
+}

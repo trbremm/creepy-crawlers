@@ -288,6 +288,7 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 | Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |
+| Field fin cell, ES on the heading course | course bar 3/3, pond 1x 17-25 vs 28-29 food/min | the teacher stage matched the old fin in the pond; the ES judge (true heading fed every tick) did not test the eye's slower steer, and the field form let ES drift further (bend offset, steep steer). Judge ES in the world the part will live in (log 2026-12-09 13:52) |
 | Field adders in the biped (gains tuned on the old adder) | ½x 95-100% up (from 19-71%), but 1x 5/105 falls vs 1/105 | a board's gains are tuned around one part's quirks; re-school the gains with the new part before judging it there |
 
 ## Checklist for a new school (copy into your log entry)
