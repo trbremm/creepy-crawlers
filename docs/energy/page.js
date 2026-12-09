@@ -132,8 +132,8 @@ function findings() {
 function balance() {
   const F = window.ENERGY_TEXT || {}, B = E.balance || {}; let h = '';
   for (const [name, tab] of Object.entries(B)) {
-    const fly = tab[0] && tab[0].fruit !== undefined, arms = [...new Set(tab.map(r => r.arm))], ms = [...new Set(tab.map(r => r.m))].sort((a, b) => a - b), seeds = [...new Set(tab.map(r => r.seed))];
-    h += `<h3>${fly ? 'Fruit fly' : 'Biped'} (${name.replace('balance_', '')})</h3><div class="scroll"><table><tr><th>density</th><th>seed</th>${arms.map(a => `<th class="n" colspan="${fly ? 1 : 3}">${a}</th>`).join('')}</tr>`;
+    const fly = tab[0] && tab[0].fruit !== undefined, arms = ['shelf', 'flat', 'sleep', 'heat'].filter(a => tab.some(r => r.arm === a)), ms = [...new Set(tab.map(r => r.m))].sort((a, b) => a - b), seeds = [...new Set(tab.map(r => r.seed))];
+    h += `<h3>${fly ? 'Fruit fly: fruit per 20 s' : 'Biped'}</h3><div class="scroll"><table><tr><th>density</th><th>seed</th>${arms.map(a => `<th class="n" colspan="${fly ? 1 : 3}">${a}</th>`).join('')}</tr>`;
     if (!fly) h += `<tr><td></td><td></td>${arms.map(() => th('up') + th('speed at .4') + th('mark miss m')).join('')}</tr>`;
     ms.forEach(m => seeds.forEach(s => {
       h += `<tr><td>${m === 0.5 ? '½' : m}×</td><td>${s}</td>` + arms.map(a => { const r = tab.find(x => x.arm === a && x.m === m && x.seed === s); if (!r) return fly ? '<td></td>' : '<td></td><td></td><td></td>';

@@ -100,3 +100,36 @@ their precision optimum** (0 crashes at .6-.9, 3-7 at 1.0-1.4); seed 1 keeps gai
 the smallest error against a + b (its own definition; no task teacher). Prediction from the map: seed 2 cools (k .8-.95) and stops
 crashing at 1x (+0 to +1 fruit), seeds 1 and 3 change by less than 1 fruit; at 2x-3x (DC gain .92-.97) it warms the adders by 5-10%
 and gains 0-1 fruit; ½x is not fixed. Fresh worlds 700-709, the same as the shelf arm above.
+
+**Heat sleep results** (`CREATURE=fly SEEDS=1,2,3 MS=0.5,1,2,3 ARMS=heat ETAG=_heat python energy/balance.py eval`; per instance each
+adder replays 2,000 ticks x 3 calibration worlds of its traffic at link scales .8-1.2 and keeps the k with the smallest error against
+a + b; raw `energy/results/balance_fly_heat.json`; the shelf arm is `balance_fly.json`, the same worlds 700-709 and clouds):
+
+| density | seed 1 shelf / heat | seed 2 | seed 3 | paired difference (30 worlds) | crashes shelf -> heat | median k per adder |
+|---|---|---|---|---|---|---|
+| ½x | 18.0 / 17.9 | 13.8 / 14.2 | 12.1 / 12.6 | +0.27 ± 0.32 | 36 -> 16 | .80-.90 (cools) |
+| 1x | 22.8 / 23.0 | 27.8 / 27.2 | 25.8 / 25.4 | **-0.27 ± 0.10** | 2 -> 1 | .80-1.05 |
+| 2x | 23.6 / 24.4 | 25.4 / 26.5 | 25.4 / 25.4 | **+0.63 ± 0.15** | 0 -> 0 | .95-1.10 (warms) |
+| 3x | 23.7 / 24.2 | 24.7 / 25.5 | 24.1 / 24.4 | **+0.53 ± 0.14** | 0 -> 2 | .90-1.10 (warms) |
+
+Prediction (2x-3x warm by 5-10% and gain 0-1 fruit): right. Seed 2 at 1x (cools, stops crashing, +0-1 fruit): half right (2 -> 1 crash,
+-0.6 fruit). ½x not fixed but crashes fall by more than half. The k a copy picks varies from world to world (.8-1.2: each world draws a
+new cloud), so the choice is noisy. **Verdict: small and mixed (~).** A real effect at 2x-3x (the adders' 5% under-gain is restored
+from their own replayed traffic, no teacher) and at ½x for crashes, a small loss at 1x. Not adopted into the toys: the fly toy runs field
+adders at 1x since the integration pass, where this would not help.
+
+**Seeing bug** (`CREATURE=bug SEEDS=1,2,3 BODIES=4,8 EYES=8,12,24 WORLDS=100000,100001 ETAG=_shelf`, 36 runs, 60 s;
+`results/bug_shelf.json`, `summary_bug_shelf.md`): food 11.0-13.2 a minute with 4 segments, 7.0-8.8 with 8. The eye arrow carries
+.77-1.24 bits about the nearest food's bearing, the steer line .22-.62: **the eye -> steer join loses most of it** (prediction 4 right).
+The steer is hot: a one-tick eye nudge of .05 moves it x3.6-5.7; 9-17% of its points saturate (it was schooled to turn hard to the side).
+The cord passes the steer's bits head to tail with no loss (.40 -> .41), no saturation, slow (rho .84-.92, 10-15 ticks). Eye arrow median
+length .11-.26 with 24 ommatidia, .40-.70 with 12, .28-.37 with 8 (the 8-segment bug with the 24-eye eats least, 7.0).
+Clock, wave and legs saturate 48-58% (rhythm is bang-bang).
+
+**Site:** new page `docs/energy/` (live view: each creature's volumes as stippled balls, settling rings, saturation hatching, threads by
+bits; a recorded twin run replayed as a burnt glow, `CURVES=1` runs `results/*_curves.json`), landing button, journal line.
+Traffic recordings (`results/traffic_*.npz`, 17 MB) are not committed: `python energy/balance.py record` rebuilds them.
+
+**Next ideas:** a standard arrow length in front of the bug's steer (the fly's normalizer cell); judge balances by the body's own
+sensitivity (which error components the twin runs say matter, e.g. the placement offset) instead of the join's RMS; heat sleep on the
+field adders; temperature as a tool for the chooser's slow settling (decision thread).
