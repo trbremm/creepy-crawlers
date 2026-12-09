@@ -28,7 +28,10 @@
   function grow(seed, o = {}) {
     const r = rng(seed), U = (a, b) => a + (b - a) * r(), pick = A => A[Math.floor(r() * A.length)];
     const floors = [], links = [];
-    const F0 = { id: 0, c: [0, 0], z: 0, R: U(18, 23), rel: 'ground', parent: -1 }; F0.rad = rimOf(F0.R, r); F0.depth = U(26, 34); floors.push(F0);
+    // o.base: a given ground floor (the critters toy's own island: { rad, R, depth, gap }); the grown floors then sit round and over it
+    const B = o.base, k = o.scale ?? 1;
+    const F0 = B ? { id: 0, c: [0, 0], z: 0, R: B.R, rad: B.rad, depth: B.depth, rel: 'ground', parent: -1, base: true, ground: 'grass' } : { id: 0, c: [0, 0], z: 0, R: U(18, 23), rel: 'ground', parent: -1 };
+    if (!B) { F0.rad = rimOf(F0.R, r); F0.depth = U(26, 34); } floors.push(F0);
     // does a new floor's volume (top z, down to z - depth) collide with another's?
     const clash = (G) => floors.some(F => { const d = Math.hypot(G.c[0] - F.c[0], G.c[1] - F.c[1]), apart = d > G.R * 1.15 + F.R * 1.15 + 3;
       if (apart) return false; const gTop = G.z, gBot = G.z - G.depth, fTop = F.z, fBot = F.z - F.depth;
@@ -37,12 +40,12 @@
       return true; });
     const n = o.n ?? 4 + Math.floor(r() * 3);
     for (let tries = 0; floors.length < n + 1 && tries < 400; tries++) {
-      const P = floors[Math.floor(r() * floors.length)], rel = P.z > 14 ? pick(['beside', 'below']) : pick(['beside', 'beside', 'above', 'above', 'below']), a = r() * TAU, R = U(6, 12);
+      const P = floors[Math.floor(r() * floors.length)], rel = P.z > 14 ? pick(['beside', 'below']) : pick(['beside', 'beside', 'above', 'above', 'below']), a = r() * TAU, R = U(6, 12) * k, gap = P.base ? B.gap || 0 : 0;
       let c, z, depth;
       if (rel === 'above') { const d = U(0.25, 0.75) * P.R; c = [P.c[0] + d * Math.cos(a), P.c[1] + d * Math.sin(a)]; z = P.z + U(13, 18); depth = Math.min(U(8, 12), z - P.z - 4.5); }
-      else { const d = radAt(P.rad, a) + R + U(3, 9); c = [P.c[0] + d * Math.cos(a), P.c[1] + d * Math.sin(a)]; z = P.z + (rel === 'below' ? -U(6, 13) : U(-4, 9)); depth = U(R * 1.1, R * 1.8); }
+      else { const d = radAt(P.rad, a) + gap + R + U(3, 9); c = [P.c[0] + d * Math.cos(a), P.c[1] + d * Math.sin(a)]; z = P.z + (rel === 'below' ? -U(6, 13) : U(-4, 9)); depth = U(R * 1.1, R * 1.8); }
       const G = { id: floors.length, c, z, R, rel, parent: P.id, depth }; G.rad = rimOf(R, r, 0.16);
-      if (Math.hypot(c[0], c[1]) > 46 || z > 30 || z < -16 || clash(G)) continue;
+      if (Math.hypot(c[0], c[1]) > (B ? B.R + B.gap + 40 * k : 46) || z > 30 || z < -16 || clash(G)) continue;
       floors.push(G);
     }
     // links: every floor to its parent; a floor above gets floating stairs (or a long ramp), one beside a bridge or a ramp
@@ -50,14 +53,14 @@
       if (G.rel === 'above') { const b = a + Math.PI * U(0.6, 1.4) * (r() < 0.5 ? 1 : -1), e = edgePt(G, b, 1.2), s = [e[0] + Math.cos(b) * 5, e[1] + Math.sin(b) * 5];
         const kind = insideF(P, s[0], s[1], 2) ? (r() < 0.6 ? 'stairs' : 'ramp') : 'stairs';
         links.push({ a: P.id, b: G.id, kind, from: [...(insideF(P, s[0], s[1], 2) ? s : edgePt(P, a + 0.4, 2.5)), P.z], to: [...e, G.z], w: kind === 'stairs' ? 1.4 : 2 }); }
-      else { const pa = edgePt(P, a, 1), gb = edgePt(G, a + Math.PI, 1), dz = Math.abs(G.z - P.z), L = Math.hypot(gb[0] - pa[0], gb[1] - pa[1]);
+      else { const pa = edgePt(P, a, P.base ? 2 : 1), gb = edgePt(G, a + Math.PI, 1), dz = Math.abs(G.z - P.z), L = Math.hypot(gb[0] - pa[0], gb[1] - pa[1]);
         const kind = dz / Math.max(1, L) > 0.9 ? 'stairs' : L < 5 && dz < 3 ? 'ramp' : 'bridge';
         links.push({ a: P.id, b: G.id, kind, from: [...pa, P.z], to: [...gb, G.z], w: kind === 'bridge' ? 2.2 : 2 }); } }
     // grounds by a small collapse: wetness from height (lower = wetter), ground must agree with linked floors; most constrained first
     const zs = floors.map(F => F.z), zmin = Math.min(...zs), zmax = Math.max(...zs), nb = floors.map(() => []);
     for (const L of links) { nb[L.a].push(L.b); nb[L.b].push(L.a); }
     const jit = floors.map(() => r()), wetWant = F => 0.65 * (zmax > zmin ? 1 - (F.z - zmin) / (zmax - zmin) : 0.5) + 0.35 * jit[F.id];
-    const todo = floors.map(F => F.id);
+    const todo = floors.filter(F => !F.ground).map(F => F.id);
     while (todo.length) {
       const opts = id => GROUNDS.filter(gr => nb[id].every(j => !floors[j].ground || OK[floors[j].ground].includes(gr) && OK[gr].includes(floors[j].ground)));
       todo.sort((p, q) => opts(p).length - opts(q).length); const id = todo.shift(), F = floors[id], O = opts(id).length ? opts(id) : ['stone'];
@@ -65,7 +68,7 @@
       let t = r() * w.reduce((s, v) => s + v, 0), k = 0; while (k < O.length - 1 && (t -= w[k]) > 0) k++; F.ground = O[k]; F.material = MATERIAL[F.ground];
     }
     // features on each floor: a raised terrace (cliffs of the floor's material) and/or a sunken pond (wet grounds)
-    for (const F of floors) { F.levels = [];
+    for (const F of floors) { F.levels = []; if (F.base) continue;
       const free = (c, R0) => links.every(L => { for (const p of [L.from, L.to]) if (Math.abs(p[2] - F.z) < 0.5 && Math.hypot(p[0] - c[0], p[1] - c[1]) < R0 + 3) return false; return true; });
       if (F.R > 9 && r() < 0.8) for (let t = 0; t < 20; t++) { const a = r() * TAU, d = U(0.2, 0.5) * F.R, c = [F.c[0] + d * Math.cos(a), F.c[1] + d * Math.sin(a)], R0 = U(0.25 * F.R, 0.4 * F.R);
         if (!free(c, R0)) continue; const T = { c, z: F.z + U(1.8, 3.6), R: R0, kind: 'terrace', ground: F.ground === 'mud' ? 'moss' : F.ground === 'sand' ? 'clay' : 'stone', material: F.material }; T.rad = rimOf(R0, r, 0.2, 32);
