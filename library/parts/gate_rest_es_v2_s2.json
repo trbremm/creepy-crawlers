@@ -1,0 +1,301 @@
+{
+ "name": "gate_rest_es_v2_s2",
+ "kind": "cell",
+ "job": "gate_rest",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(hunger, fatigue)",
+   "(fear, held)"
+  ],
+  "outputs": [
+   "g_rest"
+  ]
+ },
+ "scaffolds": {
+  "hunger": "1 - energy (hand)",
+  "fatigue": "body fatigue (hand)",
+  "fear": "shelf hold_d97_avg_s1 on the shelf eye (a part)",
+  "held": "rest latch on fatigue .75 / .15 (hand; memory scaffold)"
+ },
+ "school": {
+  "script": "decide/es_select.py",
+  "start": "gate_rest_v2_avg_s2",
+  "env": {
+   "SEED": 2,
+   "V": "_v2",
+   "GENS": 30,
+   "PAIRS": 8,
+   "NW": 48,
+   "SIG": 0.005,
+   "LR": 0.002
+  },
+  "judge": "meadow points, careful ES, keep best on check worlds 30000-30127 at 1x and 2x",
+  "hist": [
+   {
+    "gen": 0,
+    "check": 8.137
+   },
+   {
+    "gen": 1,
+    "m": 2.0,
+    "centre": 8.708,
+    "cand_mean": 8.169,
+    "spread": 0.972
+   },
+   {
+    "gen": 2,
+    "m": 3.0,
+    "centre": 8.0,
+    "cand_mean": 7.548,
+    "spread": 0.895
+   },
+   {
+    "gen": 3,
+    "m": 3.0,
+    "centre": 7.062,
+    "cand_mean": 8.078,
+    "spread": 1.102
+   },
+   {
+    "gen": 4,
+    "m": 3.0,
+    "centre": 8.771,
+    "cand_mean": 7.962,
+    "spread": 0.783
+   },
+   {
+    "gen": 5,
+    "m": 1.0,
+    "centre": 8.917,
+    "cand_mean": 8.441,
+    "spread": 0.535,
+    "check": 7.625
+   },
+   {
+    "gen": 6,
+    "m": 1.0,
+    "centre": 7.438,
+    "cand_mean": 7.885,
+    "spread": 0.699
+   },
+   {
+    "gen": 7,
+    "m": 1.0,
+    "centre": 8.25,
+    "cand_mean": 7.595,
+    "spread": 1.113
+   },
+   {
+    "gen": 8,
+    "m": 1.0,
+    "centre": 7.271,
+    "cand_mean": 7.87,
+    "spread": 0.825
+   },
+   {
+    "gen": 9,
+    "m": 2.0,
+    "centre": 7.833,
+    "cand_mean": 7.766,
+    "spread": 0.868
+   },
+   {
+    "gen": 10,
+    "m": 2.0,
+    "centre": 8.542,
+    "cand_mean": 8.566,
+    "spread": 0.953,
+    "check": 7.812
+   },
+   {
+    "gen": 11,
+    "m": 3.0,
+    "centre": 7.708,
+    "cand_mean": 7.704,
+    "spread": 0.833
+   },
+   {
+    "gen": 12,
+    "m": 2.0,
+    "centre": 9.125,
+    "cand_mean": 9.366,
+    "spread": 0.814
+   },
+   {
+    "gen": 13,
+    "m": 3.0,
+    "centre": 8.792,
+    "cand_mean": 7.872,
+    "spread": 1.01
+   },
+   {
+    "gen": 14,
+    "m": 2.0,
+    "centre": 8.208,
+    "cand_mean": 7.871,
+    "spread": 1.01
+   },
+   {
+    "gen": 15,
+    "m": 2.0,
+    "centre": 8.771,
+    "cand_mean": 8.701,
+    "spread": 1.206,
+    "check": 8.25,
+    "kept": true
+   },
+   {
+    "gen": 16,
+    "m": 1.0,
+    "centre": 7.146,
+    "cand_mean": 8.124,
+    "spread": 0.552
+   },
+   {
+    "gen": 17,
+    "m": 1.0,
+    "centre": 5.708,
+    "cand_mean": 7.699,
+    "spread": 0.691
+   },
+   {
+    "gen": 18,
+    "m": 1.0,
+    "centre": 9.438,
+    "cand_mean": 8.828,
+    "spread": 0.552
+   },
+   {
+    "gen": 19,
+    "m": 3.0,
+    "centre": 7.958,
+    "cand_mean": 7.344,
+    "spread": 1.031
+   },
+   {
+    "gen": 20,
+    "m": 2.0,
+    "centre": 8.042,
+    "cand_mean": 8.346,
+    "spread": 0.962,
+    "check": 7.824
+   },
+   {
+    "gen": 21,
+    "m": 2.0,
+    "centre": 7.167,
+    "cand_mean": 7.674,
+    "spread": 1.114
+   },
+   {
+    "gen": 22,
+    "m": 2.0,
+    "centre": 8.167,
+    "cand_mean": 8.758,
+    "spread": 0.685
+   },
+   {
+    "gen": 23,
+    "m": 2.0,
+    "centre": 10.583,
+    "cand_mean": 8.203,
+    "spread": 1.117
+   },
+   {
+    "gen": 24,
+    "m": 1.0,
+    "centre": 7.583,
+    "cand_mean": 7.638,
+    "spread": 0.668
+   },
+   {
+    "gen": 25,
+    "m": 3.0,
+    "centre": 8.771,
+    "cand_mean": 8.421,
+    "spread": 0.654,
+    "check": 7.852
+   },
+   {
+    "gen": 26,
+    "m": 1.0,
+    "centre": 7.854,
+    "cand_mean": 8.443,
+    "spread": 0.801
+   },
+   {
+    "gen": 27,
+    "m": 2.0,
+    "centre": 9.0,
+    "cand_mean": 9.126,
+    "spread": 0.939
+   },
+   {
+    "gen": 28,
+    "m": 3.0,
+    "centre": 8.896,
+    "cand_mean": 7.714,
+    "spread": 0.893
+   },
+   {
+    "gen": 29,
+    "m": 2.0,
+    "centre": 8.562,
+    "cand_mean": 7.927,
+    "spread": 1.083
+   },
+   {
+    "gen": 30,
+    "m": 3.0,
+    "centre": 6.729,
+    "cand_mean": 7.376,
+    "spread": 0.704,
+    "check": 7.484
+   }
+  ]
+ },
+ "scores": {
+  "check_start": 8.137,
+  "check_best": 8.25
+ },
+ "ready": true,
+ "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
+ "minutes": 5.1,
+ "board_scores": {
+  "meadow_m1": {
+   "points": 7.875,
+   "blend": 5.574,
+   "hand": 8.664
+  },
+  "meadow_m2": {
+   "points": 7.344,
+   "blend": 5.102,
+   "hand": 8.387
+  },
+  "meadow_m3": {
+   "points": 8.102,
+   "blend": 5.098,
+   "hand": 7.832
+  },
+  "meadow_m0.5": {
+   "points": -3.887,
+   "blend": 2.84,
+   "hand": 3.02
+  }
+ },
+ "pair_with": "gate_flee_es_v2_s2",
+ "eye": "chi_mirpair_s2",
+ "hold": "hold_d97_avg_s2",
+ "note": "trails the hand rule (the school teacher) by 3-20% at 1x-3x; \u00bdx fails for seed 2 (the eye)"
+}

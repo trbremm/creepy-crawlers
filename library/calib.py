@@ -56,6 +56,7 @@ class CalibStrip:
             else: idx = np.sort(rng.choice(K, max(1, int(round(m * K))), replace=False))
             jit = torch.tensor(sigma * rng.standard_normal((len(idx), 3)) if (m != 1 or DN.JIT1) else np.zeros((len(idx), 3)), dtype=torch.float32)
             it = torch.tensor(idx); r, th, z = q['r'][it], q['th'][it], q['z'][it]
+            if p is None and m < 1 and DN.EVEN_FIELD: n = len(it); th = (float(rng.uniform(0, 2 * math.pi)) + 2 * math.pi * torch.arange(n) / n).float()
             X.append(r * torch.cos(th) + jit[:, 0]); Y.append(r * torch.sin(th) + jit[:, 1]); Z.append(i + z + jit[:, 2])
             TH.append(th.detach()); SL.append(torch.full((len(it),), i)); IDX.append(it); ISF.append(torch.full((len(it),), p is None))
             BASE.append(torch.zeros(len(it)) if p is None else p['base'][it]); A.append((torch.zeros(()) if p is None else p['A'].reshape(())).expand(len(it)))

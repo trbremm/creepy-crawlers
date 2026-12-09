@@ -21,7 +21,11 @@ def lib(name):
     p = torch.load(ROOT / "library" / "parts" / f"{name}.pt", weights_only=False)
     m = json.loads((ROOT / "library" / "parts" / f"{name}.json").read_text())
     e = dict(n=nparams(p), ready=bool(m.get("ready")) and not m.get("held"))           # held: an averaged retrain kept off the shelf (LOG 2026-12-08)
-    if "r" in p: e.update(kind="slice", r=r2(p["r"]), th=r2(p["th"]), z=r2(p["z"]))
+    if m.get("field"):                                                # field part (library/fieldpart.py): drawn as one even 16-point sample of its field
+        import sys, numpy as np; sys.path.insert(0, str(ROOT / "library")); import fieldpart as FP
+        f = FP.load(name); th, r, z, _ = f.sample(16, np.random.default_rng(0))
+        e.update(n=int(sum(v.numel() for v in p["state"].values())), kind="slice", field=True, r=r2(r), th=r2(th), z=r2(z))
+    elif "r" in p: e.update(kind="slice", r=r2(p["r"]), th=r2(p["th"]), z=r2(p["z"]))
     elif "th" in p: e.update(kind="ring", th=r2(p["th"]))           # tentacle touch: a ring of 16 points at learned angles, driven by a small net
     else: e.update(kind="dense")                                      # tentacle bend: a two-layer net, no places
     return e

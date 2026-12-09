@@ -1,0 +1,34 @@
+{
+ "name": "fsum_free_s2",
+ "kind": "cell",
+ "job": "sum",
+ "seed": 2,
+ "ready": false,
+ "control": "16 free points in the field school (even field slices)",
+ "scores": {
+  "m0.25": {
+   "rmse_sum": 0.3539,
+   "rmse_diff": 0.4004
+  },
+  "m0.5": {
+   "rmse_sum": 0.1348,
+   "rmse_diff": 0.1229
+  },
+  "m0.75": {
+   "rmse_sum": 0.0695,
+   "rmse_diff": 0.0653
+  },
+  "m1": {
+   "rmse_sum": 0.0488,
+   "rmse_diff": 0.0447
+  },
+  "m2": {
+   "rmse_sum": 0.0412,
+   "rmse_diff": 0.045
+  },
+  "m3": {
+   "rmse_sum": 0.0417,
+   "rmse_diff": 0.0459
+  }
+ }
+}
