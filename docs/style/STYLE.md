@@ -30,3 +30,43 @@ lab, schools, volume viewer, seams and history pages, bestiary schematics, landi
 - 2026-12-05: flight world view = minimalist isometric "room" like a 3-D chart (owner); close-up side-view inset of a simple geometric fly (owner);
   wings as soft blurs and cartoon trails (owner); rendering style = this pyrography drawing (owner).
 - 2026-12-09: every toy on the site in this style, through one shared kit (`pyro.js`, `pyro.css`) (owner: "All toys should have my drawing style").
+
+## Ink drawings (owner's sketchbooks, 2026-12-09)
+
+The owner showed about 30 of their pen, ink and pencil drawings as a reference. **They are not in the repo and must not be**: no copies, crops, traces or textures from them (owner's rule).
+What follows is what was read from them, written down so that it can be drawn by code. The one exception is the owner's **critters doodle page**
+([`owner_critters_doodle.jpg`](owner_critters_doodle.jpg), added at the owner's request): a notebook page of a centipede, scorpion, flies, beetles, an ant and a mosquito, all drawn from memory. It is the reference for how our creatures should be inked.
+
+**Line**
+- Black (here burnt sepia) ink line, never ruled. Contours are *nervous*: the pen goes back over a shape two or three times, each pass a little off (`P.nervous`).
+- Lines break and restart; the gaps let the paper breathe. Long hatching strokes are slightly curved.
+- Line weight carries form: the shadow side and the ground contact are heavier.
+
+**Dark masses**
+- Dark is built from hatching, never from a flat fill: parallel strokes first, then a second layer across them where it is darkest (`P.hatchPoly`, `cross`).
+- The darkest masses (soil in a grave, a beetle's shell, a bat's body) go almost solid black from layered, scribbled hatching; a rim of light is left as bare paper.
+- Hatching follows the form where it can (around a segmented abdomen, down a soil face), and is denser away from the light (upper left).
+
+**Texture**
+- Scribbled loops for foliage, soil crumbs, nests, fur and flower heads (`P.scribble`).
+- Crumbling edges: things break into fragments at their borders (eggshell, soil, a page torn into bits). A floating island sheds crumbs.
+- Stippling for soft shade and grain.
+
+**Creatures** (the doodle page; also a fly ridden by a little winged man and a rhinoceros beetle on a skull)
+- Bodies are dense, scribbled black masses, segmented by gaps in the scribble, with a highlight left as paper.
+- Legs are thin, spiky and jointed, with small barbs; they splay out wide. Antennae and feelers are single fast strokes.
+- Wings are loose outlines with a few veins, transparent: what is behind shows through.
+- A scribbled cast shadow anchors a creature to the ground.
+
+**Colour**
+- Mostly monochrome. Colour comes as a sparse spot (a red apple, yellow flowers, a ladybird) or as soft coloured pencil on an animal; the rest stays ink on paper.
+
+**Surreal touches** (for platforms, levels and props)
+- Familiar things in impossible arrangements: a man pulling a giant face like a balloon, owls living inside a head, an apple with a mouth, an egg hatching a falling man, a person resting under a grave lid.
+- Radial speed lines for a sudden event. Small framed panels for a sequence.
+
+## The vivarium and the aquarium (owner, 2026-12-09)
+
+The owner's painting of a floating island (a chunk of land with a wind-blown yellow tree, dark soil underneath, roots and crumbs falling into a brushed blue sky) sets the look of the toys' worlds, but seen from an **isometric angle** that the reader can **turn**:
+the land toys are a vivarium, the water toy an aquarium, each a small floating universe. `vivarium.js` draws it with the kit: the brushed sky, the chunk's underside hatched in layers (darker with depth and away from the light),
+the rings' front halves as broken strata lines, hanging roots, falling crumbs, a waterfall that frays into spray before it lands, islets drifting round (one upside down), and the tree on its own rock tied to the island by roots. The painting itself is not in the repo either.
