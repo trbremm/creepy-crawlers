@@ -1,0 +1,125 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 1.12393
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.09644
+  },
+  {
+   "step": 500,
+   "m": 3.0,
+   "loss": 0.08344
+  },
+  {
+   "step": 750,
+   "m": 0.75,
+   "loss": 0.20114
+  },
+  {
+   "step": 1000,
+   "m": 2.0,
+   "loss": 0.07302
+  },
+  {
+   "step": 1250,
+   "m": 1.0,
+   "loss": 0.08582
+  },
+  {
+   "step": 1500,
+   "m": 0.75,
+   "loss": 0.09529
+  },
+  {
+   "step": 1750,
+   "m": 3.0,
+   "loss": 0.0905
+  },
+  {
+   "step": 2000,
+   "m": 0.75,
+   "loss": 0.11152
+  },
+  {
+   "step": 2250,
+   "m": 1.0,
+   "loss": 0.07688
+  },
+  {
+   "step": 2500,
+   "m": 3.0,
+   "loss": 0.08925
+  },
+  {
+   "step": 2750,
+   "m": 0.75,
+   "loss": 0.16476
+  },
+  {
+   "step": 3000,
+   "m": 2.0,
+   "loss": 0.07784
+  }
+ ],
+ "kind": "cell",
+ "job": "norm",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow",
+  "fields": [
+   "arrow a"
+  ],
+  "outputs": [
+   "a / sqrt(|a|^2 + 0.05^2): unit arrow, same direction"
+  ]
+ },
+ "school": {
+  "script": "fly/normcell.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "a / sqrt(|a|^2 + 0.05^2), one tick late; |a| <= 1.2"
+ },
+ "scores": {
+  "m0.5": {
+   "rmse": 0.5817,
+   "len_over_0p2": 0.865,
+   "angle_med_deg": 19.72
+  },
+  "m1": {
+   "rmse": 0.2712,
+   "len_over_0p2": 1.079,
+   "angle_med_deg": 1.74
+  },
+  "m2": {
+   "rmse": 0.2836,
+   "len_over_0p2": 1.045,
+   "angle_med_deg": 2.26
+  },
+  "m3": {
+   "rmse": 0.2858,
+   "len_over_0p2": 1.041,
+   "angle_med_deg": 2.73
+  }
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 at 1x-3x",
+ "minutes": 1.2,
+ "log": "log/2026-12-09 normalizer (design)"
+}
