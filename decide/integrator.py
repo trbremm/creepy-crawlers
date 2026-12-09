@@ -22,6 +22,7 @@ import lib, twoway as TW
 import meadow as WD
 NS = int(os.environ.get('INS', '16')); FULL = TW.FULL
 IPART = os.environ.get('IPART', 'twoway_s1')
+FEED = os.environ.get('FEED', 'speed')         # what the fatigue counter counts: the speed sense (old) or the motor's drive copy (log 2026-12-09 effort)
 LEVEL = os.environ.get('ILEVEL', 'probe')     # read-out: mean (fixed +-FULL scale), probe (power-on calibration probe), count (slices with x > 0)
 
 
@@ -68,9 +69,9 @@ class Drives:
         up = q >= 0.5; dn = q <= -0.5; c.tick(up, up | dn); return q - up + dn
 
     def step(self, o):
-        al = o['alive']; dt = WD.DT; v = o['speed']
+        al = o['alive']; dt = WD.DT; v = o['speed']; w = o.get('drive', v) if FEED == 'drive' else v   # FEED=drive: effort (the drive copy) into fatigue
         self.qh += np.where(al, NS * dt / WD.STARVE, 0) - NS * WD.EAT_E * o.get('ate', np.zeros(self.W))
-        self.qf += np.where(al, NS * dt * WD.TIRE * v ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
+        self.qf += np.where(al, NS * dt * WD.TIRE * w ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
         self.qh = self._spike(self.hc, self.qh); self.qf = self._spike(self.fc, self.qf)
         return self.hc.level(), self.fc.level()
 

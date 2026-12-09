@@ -9,7 +9,9 @@ CHASE_T s, then wanders TIRED_T s. Within CATCH of the bug: caught (dead).
 Eyes: two rings of N columns (food, spider), brightness 0.05 + 0.6 c exp(-dphi^2 / 2(acc^2 + size^2)), c = closeness clip(1 - d / SEE).
 One brain tick = DT s. A brain gets obs and returns (arrow in the body frame [W, 2], speed command [W] in 0-1).
 The body glue (hand): turn rate = TURN_K * angle(arrow), clipped; speed = VMAX * command (capped when exhausted)."""
+import os
 import numpy as np
+HILLS = int(os.environ.get('HILLS', '0')); EFFORT = os.environ.get('EFFORT', 'none')   # hilly meadow + effort body layer (decide/effort_body.py)
 R, NFOOD, DT, SECS = 8.0, 5, 0.1, 120.0
 VMAX, TURN_K, TURN_MAX = 1.0, 3.0, 3.0
 STARVE, EAT_E, EAT_D = 50.0, 0.35, 0.45
@@ -43,24 +45,35 @@ class Meadow:
         self.E = np.full(W, 0.7); self.F = np.full(W, 0.2); self.exh = np.zeros(W, bool); self.alive = np.ones(W, bool); self.t = 0.0
         self.eaten = np.zeros(W, int); self.caught = np.zeros(W, bool); self.starved = np.zeros(W, bool); self.exh_time = np.zeros(W); self.life = np.zeros(W)
         self.chase = np.zeros(W); self.tired = np.zeros(W); self.v = np.zeros(W); self.ate = np.zeros(W)
+        import effort_body as EB; self.EB = EB
+        self.H = np.stack([EB.hills(np.random.default_rng(int(s) + 77_777), R) for s in seeds]) if HILLS else None
+        self.eff = EB.Effort(W, EFFORT, float(os.environ.get('EM', '1')), int(os.environ.get('ESEED', '1')), np.random.default_rng(int(seeds[0]) + 5)) if HILLS else None
+        self.grade = np.zeros(W); self.drive = np.zeros(W); self.D = np.ones(W); self.cmdv = np.zeros(W)
 
     def obs(self):
         dv = self.food - self.p[:, None]; d = np.hypot(dv[..., 0], dv[..., 1]); a = np.arctan2(dv[..., 1], dv[..., 0]) - self.th[:, None]
         sv = self.sp - self.p; sd = np.hypot(sv[:, 0], sv[:, 1]); sa = np.arctan2(sv[:, 1], sv[:, 0]) - self.th
         food_eye = ring(a, d); spider_eye = ring(sa[:, None], sd[:, None] if self.spider_on else np.full((self.W, 1), 99.0))
         return dict(food_eye=food_eye, spider_eye=spider_eye, hunger=1 - self.E, fatigue=np.clip(self.F, 0, 1), exhausted=self.exh.copy(),
-                    speed=self.v / VMAX, alive=self.alive.copy(), spider_d=sd, food_d=d.min(1), ate=self.ate.copy())
+                    speed=self.v / VMAX, drive=self.drive / VMAX, grade=self.grade.copy(), effort=self.D - 1, alive=self.alive.copy(), spider_d=sd, food_d=d.min(1), ate=self.ate.copy())
 
     def step(self, arrow, speed):
         W, al = self.W, self.alive
         ang = np.arctan2(arrow[:, 1], arrow[:, 0]); om = np.clip(TURN_K * ang, -TURN_MAX, TURN_MAX)
-        v = VMAX * np.clip(speed, 0, 1); v = np.where(self.exh, np.minimum(v, EXH_V), v); v = np.where(al, v, 0.0); self.v = v
-        self.th = self.th + np.where(al, om, 0) * DT; self.p = self.p + (v * DT)[:, None] * np.stack([np.cos(self.th), np.sin(self.th)], 1)
+        v = VMAX * np.clip(speed, 0, 1); v = np.where(self.exh, np.minimum(v, EXH_V), v); v = np.where(al, v, 0.0)
+        self.th = self.th + np.where(al, om, 0) * DT; drv = v
+        if self.H is not None:                                          # hills: the effort layer scales the drive; the grade slows or speeds the ground
+            hd = np.stack([np.cos(self.th), np.sin(self.th)], 1); self.grade = (self.EB.grad(self.H, self.p) * hd).sum(1)
+            E = self.eff.step(np.clip(self.EB.CS * self.grade + self.EB.CE * (v - self.v) / VMAX, -.5, .5))
+            self.D = np.clip(1 + self.EB.KD * E, 0.4, 1.8); drv = v * self.D; drv = np.where(self.exh, np.minimum(drv, EXH_V), drv)
+            v = np.clip(drv * (1 - self.EB.KG * self.grade), 0, 1.6 * VMAX)
+        self.v = v; self.drive = drv
+        self.p = self.p + (v * DT)[:, None] * np.stack([np.cos(self.th), np.sin(self.th)], 1)
         r = np.hypot(*self.p.T); out = r > R
         if out.any():                                                   # the rim: put back on the disc, turn inward
             self.p[out] *= (R / r[out])[:, None]; self.th[out] = np.arctan2(-self.p[out, 1], -self.p[out, 0]) + np.array([g.uniform(-1, 1) for g, o in zip(self.rngs, out) if o])
         # body
-        self.E = self.E - np.where(al, DT / STARVE, 0); self.F = self.F + np.where(al, DT * TIRE * (v / VMAX) ** 2, 0)
+        self.E = self.E - np.where(al, DT / STARVE, 0); self.F = self.F + np.where(al, DT * TIRE * (drv / VMAX) ** 2, 0)   # paid for the drive (= the speed on a flat meadow)
         self.F = self.F - np.where(al & (v < STILL * VMAX), DT * REST_F, 0); self.F = np.clip(self.F, 0, 1.0)
         self.exh = np.where(self.F >= 1.0, True, np.where(self.F < EXH_OFF, False, self.exh)); self.exh_time += np.where(al & self.exh, DT, 0)
         # food
