@@ -25,6 +25,8 @@ CURR, LR, BATCH, TAG, INIT = E('CURR', 500), E('LR', 0.01), E('BATCH', 32), E('T
 NS = [int(v) for v in os.environ.get('NS', '12,16,20').split(',')]
 MS = [float(v) for v in os.environ.get('MS', '0.5,0.75,1,2,3').split(',')]
 NSC, TON, TOFF, SET, FLICK, FL, TIE, TIEP, SIG = 3, 30, 10, 8, 4, 0.08, 0.9, 0.6, 0.6
+SET_TRAIN = E('SET_TRAIN', SET)
+WIDE = E('WIDE', 0)    # round 8: options up to 5 columns wide, a third flat-topped, and a whole-scene scale 0.15-1 (faint scenes)        # first scored tick in TRAINING (the test window stays from SET = 8)
 FL0, FLCURR = FL, E('FLCURR', 0)
 os.makedirs(f'{HERE}/runs', exist_ok=True); os.makedirs(f'{HERE}/results', exist_ok=True)
 
@@ -52,10 +54,12 @@ def episodes(B, N, rng):
     for b in range(B):
         ys = []
         for j in range(NSC):
-            k = int(rng.integers(1, 6)); c = rng.uniform(0, 2 * np.pi, k); w = rng.uniform(0.6, 2.0, k) * 2 * np.pi / N; h = rng.uniform(0.25, 1.0, k)
+            k = int(rng.integers(1, 6)); c = rng.uniform(0, 2 * np.pi, k); w = rng.uniform(0.6, 5.0 if WIDE else 2.0, k) * 2 * np.pi / N; h = rng.uniform(0.25, 1.0, k)
             if k > 1 and rng.random() < TIEP:
                 n = min(k, int(rng.integers(2, 4))); top = rng.uniform(0.5, 1.0); h[:n] = top * (1 - 0.05 * rng.random(n))
+            if WIDE: h = h * rng.uniform(0.15, 1.0)
             dd = np.remainder(ph[None] - c[:, None] + np.pi, 2 * np.pi) - np.pi; shape = np.exp(-dd ** 2 / (2 * w[:, None] ** 2))
+            if WIDE: flat = rng.random(k) < 0.33; shape = np.where(flat[:, None], np.minimum(1.0, 1.6 * shape), shape)
             near = np.argmin(np.abs(dd), 1); P0 = h[:, None] * shape; f0 = P0.max(0)
             win = [(float(c[i]), float(h[i])) for i in range(k) if P0[i, near[i]] >= f0[near[i]] - 1e-6 and h[i] >= TIE * h.max()]
             if not win: win = [(float(ph[int(np.argmax(f0))]), float(f0.max()))]
@@ -78,7 +82,7 @@ def run(p, F, N, m, rng, noise=0.0):
 def loss_fn(o, Y, N):
     tot = 0.0; B = o.shape[0]
     for j in range(NSC):
-        t0 = j * (TON + TOFF); on = o[:, t0 + SET:t0 + TON]; off = o[:, t0 + TON + 3:t0 + TON + TOFF]
+        t0 = j * (TON + TOFF); on = o[:, t0 + SET_TRAIN:t0 + TON]; off = o[:, t0 + TON + 3:t0 + TON + TOFF]
         tot = tot + (off ** 2).mean() * B
         for b in range(B):
             pat = patterns(Y[b][j], N); tot = tot + ((on[b][None] - pat[:, None]) ** 2).mean((1, 2)).min()
@@ -143,7 +147,7 @@ def main():
     opt = torch.optim.Adam(net.parameters(), lr=LR); t0 = time.time(); hist = []
     for step in range(1, STEPS + 1):
         N = int(rng.choice(NS)); m = 1.0 if step <= CURR else float(rng.choice(MS))
-        global FL
+        global FL, WIDE
         if FLCURR: FL = FL0 * min(1.0, step / FLCURR)    # FLCURR: flicker grows from 0 over the first FLCURR steps (pick first, then hold)
         F, Y = episodes(BATCH, N, rng)
         o = run(net.params(), F, N, m, rng, TY.W2.NOISE); loss = loss_fn(o, Y, N)
@@ -152,11 +156,15 @@ def main():
             hist.append(dict(step=step, N=N, m=m, loss=round(loss.item(), 5))); print(f'{name} step {step} N {N} m {m} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
         if step % 500 == 0: torch.save(net.params(True), f'{HERE}/runs/{name}.pt')
     p = net.params(True); torch.save(p, f'{HERE}/runs/{name}.pt'); sc = {}
+    global WIDE
+    w0 = WIDE; WIDE = 1
+    for m in (1.0, 2.0): sc[f'wide_N16_m{m:g}'] = score(p, 16, m, 991); print(f'{name} wide test N 16 m {m}: {sc[f"wide_N16_m{m:g}"]}', flush=True)
+    WIDE = w0
     for N in (12, 16, 24, 32):
         for m in (0.5, 1.0, 2.0, 3.0):
             if N != 16 and m != 1.0: continue
             sc[f'N{N}_m{m:g}'] = score(p, N, m, 777 + N); print(f'{name} test N {N} m {m}: {sc[f"N{N}_m{m:g}"]}', flush=True)
-    json.dump(dict(name=name, env=dict(SEED=SEED, STEPS=STEPS, KI=KI, IMODE=IMODE, TAUI=TAUI, POOLNORM=TY.POOLNORM, INIT=INIT, FLCURR=FLCURR, CURR=CURR, NS=NS, MS=MS), hist=hist, scores=sc,
+    json.dump(dict(name=name, env=dict(SEED=SEED, STEPS=STEPS, KI=KI, IMODE=IMODE, TAUI=TAUI, POOLNORM=TY.POOLNORM, INIT=INIT, FLCURR=FLCURR, SET_TRAIN=SET_TRAIN, WIDE=WIDE, CURR=CURR, NS=NS, MS=MS), hist=hist, scores=sc,
                    minutes=round((time.time() - t0) / 60, 1)), open(f'{HERE}/results/{name}.json', 'w'), indent=1)
 
 
