@@ -16,18 +16,19 @@ const env = new Function(lib + '\n' + sq + '\nfunction squishXml(xml) { return x
 const mj = await loadMujoco(), R = JSON.parse(fs.readFileSync(new URL('../../../docs/tentacle/tent.json', import.meta.url)));
 let rs = SEED * 2654435761 >>> 0; const rnd = () => { rs = (rs * 1664525 + 1013904223) >>> 0; return rs / 4294967296; };
 const fish = PREY !== 'objects', tot = { eaten: 0, points: 0, lost: 0, passed: 0, faded: 0, escaped: 0, fishTouched: 0, dropped: 0, fishFear: 0, spawned: 0 }, per = [];
-const t0 = performance.now();
+const t0 = performance.now(), slotEat = [0, 0, 0, 0, 0, 0], slotIn = [0, 0, 0, 0, 0, 0];
 for (let g = 0; g < G; g++) {
-  const S = env.makeSim(mj, R, 16, 'hand', 'hunt', 'musc24', { selfCollide: true, shapes: true, water: MED === 'water', fish: fish ? TFISH : null, fishGain: process.env.GAIN ? +process.env.GAIN : undefined, fishF: process.env.FISHF ? +process.env.FISHF : undefined, fishK: process.env.FISHK ? +process.env.FISHK : undefined });
+  const S = env.makeSim(mj, R, 16, 'hand', 'hunt', 'musc24', { selfCollide: true, shapes: true, water: MED === 'water', fish: fish ? TFISH : null, fishGain: process.env.GAIN ? +process.env.GAIN : undefined, fishF: process.env.FISHF ? +process.env.FISHF : undefined, fishK: process.env.FISHK ? +process.env.FISHK : undefined, rnd, fishShapes: process.env.SAME ? [0, 1, 2, 3, 4, 5].map(() => ({ n: 8, scl: 0.06 })) : undefined });
   S.kpost = 0.03; S.twoMouths = false; S.kick((rnd() * 1e9) | 0); let lastSpawn = -9;
   while (S.t < TSIM) {
     if (S.ball.filter(b => b.on).length < 3 && S.t - lastSpawn > 2) { const side = rnd() < 0.5 ? -1 : 1;
       if (fish) S.dropFish(side * 1.95, 0.8 + rnd() * 1.1, -side, 0.8 + rnd() * 1.1, 1 + ((rnd() * 3) | 0), PREY === 'flee');
       else { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, 0.8 + rnd() * 1.1, -side * SPEED, kd.k, rnd() * 6.28); }
       lastSpawn = S.t; tot.spawned++; }
-    S.step();
+    const h0 = S.held, e0 = S.eaten; S.step(); if (fish && S.eaten > e0 && h0 >= 0) slotEat[h0]++;
+    if (fish) S.ball.forEach((b, i) => { if (b.on && b.fish && b.seen !== b.fish) { b.seen = b.fish; slotIn[i]++; } });
   }
   for (const k in tot) if (k !== 'spawned') tot[k] += S[k] || 0; per.push(S.eaten); S.free();
 }
-const out = { prey: PREY, medium: MED, games: G, seed: SEED, tsim: TSIM, gain: process.env.GAIN || null, fishF: process.env.FISHF || null, per, ...Object.fromEntries(Object.entries(tot).map(([k, v]) => [k, +(v / G).toFixed(2)])), secs: +((performance.now() - t0) / 1000).toFixed(0) };
+const out = { prey: PREY, medium: MED, games: G, seed: SEED, tsim: TSIM, gain: process.env.GAIN || null, fishF: process.env.FISHF || null, per, slotIn, slotEat, same: !!process.env.SAME, ...Object.fromEntries(Object.entries(tot).map(([k, v]) => [k, +(v / G).toFixed(2)])), secs: +((performance.now() - t0) / 1000).toFixed(0) };
 console.log(JSON.stringify(out));
