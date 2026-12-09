@@ -278,6 +278,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   works for a part trained for both directions; check the drive against the truth before judging it on the board (the board did not feel
   a halving of the drive error).
 
+### 21. The choice dial: a head on a ring instead of a gate school (decision volume, log 2026-12-09 15:36)
+- **Owner:** "Could the head ribbon idea of the Turing machine help us with the decision making ... just be inspired by it" and
+  "overlapping heads like clockwork and different waves controlling them".
+- **Operation, no school:** the two-way relay (item 20) closed into a ring is a dial; its head (a half-ring domain) is turned one slice per
+  tick either way and holds between ticks. Options are places on the dial, urges are arrows pulling the hand, the gates are where it points.
+- **Failed first:** thin heads (1-3 slices) die on the ring within a few ticks: the TM's phantom/lost-head problem again. A half-ring head
+  (two fronts, what the counter was schooled on) lives 1,000 random moves at 1x-3x.
+- **Result:** 94% of the hand rule untuned, 97% with 6 urge strengths tuned by careful ES (ES gain within noise), above the trained gate
+  cells; ½x worse (heads die). Two hands (a slow act hand following a fast want hand): worse in this meadow.
+- **Lessons:** before schooling a selector, try a place: commitment can be a position that only moves when pushed; give a head the shape
+  its part was schooled on (a domain, not a bump); a slow second hand only helps where the world pays for patience.
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -302,6 +314,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Gating chain of shelf parts at 1 tick per join | caught 0.8/day | 0.4 s lag in a fast steering loop; run the chain 8 sub-ticks per tick (item 16) |
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
+| Thin heads (1-3 slices) on a closed two-way ring | die in 0-7 ticks (1 slice) | the part was schooled on runs (fronts), not bumps; a half-ring domain lives (item 21) |
+| Two-hand dial (slow act hand follows fast want hand) | 4.9-6.3 vs 6.8 | lag costs against a fast spider; nothing in the meadow pays for patience (item 21) |
 | Shelf relay run backwards (its G-flipped mirror) as an up/down counter | level off 13-17% | the relay's points sit upstream in each slice, so its mirror is another part; school one part both ways (item 20) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 | Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |

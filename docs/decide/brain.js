@@ -80,13 +80,37 @@
     }
   }
 
+  class Dial {   // decide/dial.Chooser: the two-way relay closed into a ring; its head (a half-ring domain) is pulled by the urges
+    constructor(d, rate) {
+      this.s = d.fw; this.Wf = new Sparse(d.fw.W); this.Wb = new Sparse(d.Wb); this.n = d.n; this.rate = rate; this.q = 0; this.tmp = new Float64Array(d.fw.n);
+      const s = this.s; this.h = new Float64Array(s.n);
+      for (let k = 0; k < s.n; k++) { const a = 2 * Math.PI * s.sl[k] / this.n, th = Math.atan2(s.rd[k][1], s.rd[k][0]); this.h[k] = (Math.cos(a) > 1e-6 ? 0.8 : -0.8) * Math.cos(th); }
+      this.ar = this.arrows(); this.phi = [0, 2 * Math.PI / 3, 4 * Math.PI / 3];
+    }
+    arrows() { const s = this.s, ar = Array.from({length: this.n}, () => [0, 0]); for (let k = 0; k < s.n; k++) { ar[s.sl[k]][0] += this.h[k] * s.rd[k][0]; ar[s.sl[k]][1] += this.h[k] * s.rd[k][1]; } return ar; }
+    turn(up) { const s = this.s, h = this.h; (up ? this.Wf : this.Wb).mul(h, this.tmp);
+      for (let k = 0; k < s.n; k++) h[k] = (1 - AL0) * h[k] + AL0 * Math.tanh(s.A[k] * h[k] + this.tmp[k] + s.base[k]); this.ar = this.arrows(); }
+    vec() { let x = 0, y = 0; for (let i = 0; i < this.n; i++) { const a = 2 * Math.PI * i / this.n; x += this.ar[i][0] * Math.cos(a); y += this.ar[i][0] * Math.sin(a); } const k = Math.PI / this.n; return [x * k, y * k]; }
+    step(u) {   // u: urges [forage, flee, rest] -> [g_flee, g_rest, head angle]
+      let Ux = 0, Uy = 0; for (let i = 0; i < 3; i++) { Ux += u[i] * Math.cos(this.phi[i]); Uy += u[i] * Math.sin(this.phi[i]); }
+      const v = this.vec(), L = Math.max(Math.hypot(v[0], v[1]), 1e-6), torque = (v[0] * Uy - v[1] * Ux) / L;
+      this.q += this.rate * torque; let d = this.q >= 0.5 ? 1 : this.q <= -0.5 ? -1 : 0; this.own = d;
+      if (this.force !== undefined) { d = this.force; this.force = undefined; }          // the parity test can force Python's tick (a threshold)
+      this.q = clip(this.q - d, -1, 1);
+      if (d) this.turn(d > 0);
+      const w = this.vec(), a = Math.atan2(w[1], w[0]);
+      return [clip(Math.cos(a - this.phi[1]), 0, 1), clip(Math.cos(a - this.phi[2]), 0, 1), a];
+    }
+  }
+
   const sig = x => 1 / (1 + Math.exp(-x)), clip = (x, a, b) => Math.max(a, Math.min(b, x));
   function teacher(h, f, fear, held) {   // the hand selector (scaffold teacher), as decide/choose.py
     return [sig(12 * (fear - 0.2 - 0.35 * h)), sig(10 * (f + 0.5 * held - 1.0 * h - 2.0 * fear - 0.4))];
   }
 
   class Brain {
-    /* arm: 'blend' (today's board: arrows summed, full speed), 'hand' (hand selector), 'trained' (the two trained gate cells)
+    /* arm: 'blend' (today's board: arrows summed, full speed), 'hand' (hand selector), 'trained' (the two trained gate cells),
+       'dial' (the choice dial: a head on a two-way ring pulled by the urges; decide/dial.py)
        latch: 'hand' (the scaffold) or 'bit' (the memory thread's trained ring bit, no retraining) */
     constructor(P, seed, arm, latch, drives) {
       const C = P.consts, S = P.seeds[seed]; this.C = C; this.arm = arm; this.latchKind = latch; this.AL = C.ALPHA; AL0 = C.ALPHA;
@@ -95,6 +119,7 @@
       { const e = new Eye(S.eye, C.N, C.ALPHA), b = new Array(C.N).fill(0.05); let a; for (let t = 0; t < 40; t++) a = e.step(b); this.off = [a[0] * C.GEYE, a[1] * C.GEYE]; }  // calibration probe
       this.hold = new Strip(S.hold, C.ALPHA, true);
       this.gates = arm === 'trained' ? [new Strip(S.gates.flee, C.ALPHA, false), new Strip(S.gates.rest, C.ALPHA, false)] : null;
+      this.dial = arm === 'dial' ? new Dial(S.dial, P.dialRate) : null; this.urge = arm === 'dial' ? S.dial.urge : null; this.head = 0;
       this.bit = latch === 'bit' ? new Strip(P.bit, C.ALPHA, true) : null; this.bt = 0; this.held = 0;
       this.vf = [0, 0]; this.vd = [0, 0]; this.fear = 0; this.g = [0, 0]; this.last = {};
     }
@@ -112,6 +137,7 @@
       if (this.arm === 'blend') { arrow = [vF[0] + vX[0], vF[1] + vX[1]]; speed = 1; }
       else {
         if (this.arm === 'hand') [gf, gr] = teacher(hunger, fatigue, fear, held);
+        else if (this.arm === 'dial') { const k = this.urge, u = [k[0] + k[1] * hunger, k[2] * fear, k[3] * fatigue + k[4] * held - k[5] * hunger].map(x => Math.max(0, x)); [gf, gr, this.head] = this.dial.step(u); }
         else { [gf, gr] = this.g; const F = [[hunger, fatigue], [fear, held]]; this.g = [this.gates[0].step(F)[0][0], this.gates[1].step(F)[0][0]]; }
         const k = clip(gf, 0, 1); arrow = [vF[0] + k * (vX[0] - vF[0]), vF[1] + k * (vX[1] - vF[1])]; speed = 1 - clip(gr, 0, 1);
       }
@@ -119,9 +145,9 @@
       this.vf = [a[0] * C.GEYE - this.off[0], a[1] * C.GEYE - this.off[1]]; this.vd = [d[0] * C.GEYE - this.off[0], d[1] * C.GEYE - this.off[1]];
       const strength = clip(Math.hypot(this.vd[0], this.vd[1]), 0, 1.5);
       this.fear = clip(this.hold.step([[strength, 0]])[0][0], 0, 1.5);
-      this.last = {gf, gr, fear: this.fear, held, hunger, fatigue, vf: this.vf, vd: this.vd, arrow, speed}; return {arrow, speed};
+      this.last = {gf, gr, fear: this.fear, held, hunger, fatigue, head: this.head, vf: this.vf, vd: this.vd, arrow, speed}; return {arrow, speed};
     }
   }
-  const api = {Brain, Eye, Strip, Tape, Counter, Drives, teacher};
+  const api = {Brain, Eye, Strip, Tape, Counter, Drives, Dial, teacher};
   if (typeof module !== 'undefined') module.exports = api; else root.DecideBrain = api;
 })(typeof window !== 'undefined' ? window : globalThis);

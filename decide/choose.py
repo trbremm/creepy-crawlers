@@ -130,6 +130,10 @@ class Brain:
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         self.drives = None
+        if self.arm == 'dial':
+            import dial as DL; self.dial = (DL.Clockwork if os.environ.get('HANDS', '1') == '2' else DL.Chooser)(W, self.m, self.seed, os.environ.get('DPART', DL.DPART)); self.head = np.zeros(W)
+            k = np.array([float(x) for x in os.environ.get('URGE', '0.4,1,3,1,0.5,0.5').split(',')]) if self.part is None or 'urge' not in self.part else np.asarray(self.part['urge'], float)
+            self.urge_k = np.broadcast_to(k, (W, 6)).copy()                     # [W, 6]: one urge set per world (ES runs candidates side by side)
         if os.environ.get('DRIVES', 'scaffold') == 'chain':                 # hunger and fatigue from decide/integrator.py (log 2026-12-09 13:54)
             import integrator as IG; self.drives = IG.Drives(W, self.m, self.seed, os.environ.get('IPART', IG.IPART))
         a = self.arm.split(':')
@@ -163,6 +167,9 @@ class Brain:
             arrow, speed = vF + vX, np.ones(W); gf = gr = np.full(W, np.nan)
         else:
             if self.arm == 'hand': gf, gr = teacher(hunger, fatigue, fear, held); gf0, gr0 = gf, gr
+            elif self.arm == 'dial':                                           # the choice dial (decide/dial.py): urges pull a head on a ring
+                k = self.urge_k.T; u = np.stack([k[0] + k[1] * hunger, k[2] * fear, k[3] * fatigue + k[4] * held - k[5] * hunger], 1)
+                gf, gr, self.head = self.dial.step(np.clip(u, 0, None)); gf0, gr0 = gf, gr
             else:
                 gf0, gr0 = self.g[:, 0], self.g[:, 1]
                 f = np.stack([np.stack([hunger, fatigue], 1), np.stack([fear, held], 1)], 1)
@@ -183,4 +190,5 @@ class Brain:
         if self.hold is None: self.hm = np.maximum(strength, 0.97 * self.hm); self.fear = self.hm
         else: self.fear = np.clip(self.hold.step(np.stack([strength, np.zeros(W)], 1)[:, None])[:, 0], 0, 1.5)
         self.last = dict(gf=np.asarray(gf, float).copy(), gr=np.asarray(gr, float).copy(), fear=self.fear.copy(), held=held.copy())
+        if self.arm == 'dial': self.last['head'] = self.head.copy()
         return arrow, speed
