@@ -23,3 +23,5 @@ Owner (07:00, thread "Turn toys into floating isometric vivarium and aquarium"):
 - Waiting for the owner's look at the screenshots before converting the terrain arena and the water toy (aquarium).
 - Bugs are still drawn the old way; inking them like the doodle page (scribbled black bodies, spiky legs, loose wings) is a separate step.
 - At the whole-island zoom the stones read as dark rings; could simplify the far drawing.
+
+**Merge note (08:20).** `main` meanwhile made `walk/web/page.html` the source of the toy (`build.py` -> `out/index.html`, which inlines `docs/terrain/adders.js`; LOG 2026-12-09 07:53). The vivarium changes were applied to `page.html` (patch, 25 of 27 hunks clean, the `draw()` block by hand), the page rebuilt, and `out/index.html` copied to both `docs/critters/index.html` and `walk/web/index.html`. Re-checked in Playwright after the merge: no page errors, whole view and turned views as before, the library bug's eye ring + danger eye still on.
