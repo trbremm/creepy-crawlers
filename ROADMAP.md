@@ -118,7 +118,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 3d. Memory, the first rung of refined cognition (`memory/`, site `docs/memory/`; owner 12-09: "Yes, do that"): **started 12-09**
 - Goal (owner via the project chat): hold a choice, remember where things were, later choose between skills.
 - Done: ring close (shelf relay through one join) = memory bit, + one half-turn seam = clock, by operation (2 of 5 relays, n 4–32, ½×–3×); ring bit school, `bit_ring_b4_s2` ready (98.6–100% at 1×–3×, flicker-proof 3,000 ticks). Failed: override-fed relay latch (a ring is a delay line), analog arrow loop (drifts to fixed directions). Log 2026-12-09.
-- Next: place memory (a map of ring bits read through the shelf eye); the bit in front of the decision thread's selector and the antennae commit; the relay ring as a tape for sequences.
+- Failed (12-09, 6 arms x 48 worlds): place memory as a map of ring bits in the critters toy (Memory: map button): no food gain (+0.9 ± 1.8 at best); remembered food is gone on return. Needs a WHEN (clock ring beside the bit) or lasting places.
+- Next: the bit in front of the decision thread's selector and the antennae commit; the relay ring as a tape for sequences.
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
