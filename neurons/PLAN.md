@@ -31,3 +31,15 @@ Design and predictions: LOG 2026-12-09 15:39. Startle school (report any touch, 
 Result: 6/6 runs pass every probe (stacked 3/3, joint 3/3), ½x-3x, N 12-24; learned rule = depression + anti-Hebbian, recovery 52-62 ticks.
 Control: adapting points (neuron fatigue) 0/5 schooled; hand-set fatigue tires every kind and place at once. Next: links between points
 (`RecTrace`): association (rung 5), the "tired of this action" switch (library/twoway.py), a head that marks where it has been; sensitisation.
+
+## Next jobs for plastic links (pass of 2026-12-09 18:51, after PRs 98, 102, 103)
+Shelf parts that other threads can drop in come first.
+1. **Trail ring (place tiredness).** Input: where the head/body is, as a bump on a ring (any width: a coarse place code); output per
+   column: how tired that place is (built while the head sits there, fading with time). Schooled by consequences like habit_world
+   (a forager that pays for revisiting). Users: reversing (failing again at the same spot -> longer back-up; PR 103 found the old ring
+   built up too slowly because the heading drifts, so train with wide and drifting bumps), decision dial (PR 98: tiredness where the head
+   sits). A shelf part with a one-call runtime (`step(place_angle, width) -> tiredness per column`).
+2. **Head that marks where it has been** (RecTrace on the ring's recurrent links): a bump that is pushed off tired places, so it
+   alternates and explores without a hand rule. For the decision dial and a TM-like head.
+3. **Association (backlog rung 5).** Cue then food: Hebbian links from a cue channel to a food/approach channel, rule schooled by
+   consequences (worlds where a cue predicts food vs where it does not; the rule should learn only in the first).

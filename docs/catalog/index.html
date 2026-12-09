@@ -283,10 +283,16 @@ const SHELVES = [
    what: 'Hears the rectified parallax (now minus half a sway ago) and holds a distance of 2–10 m as its middle slice\'s arrow. Seed k stands on eye seed k (seed 4 on eye 2).',
    nums: 'Seed 1: median error 0.32–0.45 m at 1×–2× (90% within 0.8–1.2 m); seed 3 at 1× only; seed 2 stuck, seed 4 weak; none holds at 3× upstream or ½×. In the pond at 1×: 9.6–10.5 leaves per 90 s against 10.0 with the true distance (3 seeds × 10 worlds).', code: 'hopper/range_school.py'},
  ]],
- ['Memory', 'The first memory parts. The shelf relay closed into a ring is already a bit (and a clock with a half-turn seam); this part is the bit that any write can set.', [
+ ['Memory', 'The first memory parts. The shelf relay closed into a ring is already a bit (and a clock with a half-turn seam); this part is the bit that any write can set; the habituating rings forget on purpose.', [
   {key: 'bit_ring_b4_s', seeds: [1, 2], draw: 'bitring', name: 'Ring bit', kind: 'ring · mirror pair · averaged links',
    what: 'One write slice inside a ring of part slices. A write of two ticks or more sets every slice to its sign (±0.8); the ring keeps it, and weak flickers on the write line are ignored.',
    nums: 'Seed 2: sign right 98.6–100% at 1×–3× density, rings of 3–16 slices (trained on 3–6), holds 60–400 ticks; every row still right after 3,000 ticks with flicker. Seed 1: flickers flip it at 2×–3× with 3 slices. ½× fails. 6 fresh starts did not reach the bar.', code: 'memory/bitschool.py'},
+  {key: 'habit_links_s', seeds: [1, 2, 3], draw: 'bitring', name: 'Habituating touch ring', kind: 'ring · plastic links',
+   what: 'A startle ring whose links change with their own traffic (the first plastic links): the startle to the same touch at the same place fades with repeats and comes back after a rest; a new kind or a new place still startles.',
+   nums: 'Tenth touch 0.16–0.19 of the first; other kind, same place 0.90–0.94; other place 0.89–0.97; after an 80-tick rest 0.71–0.75 (24 runs per setting, rings of 12–24, ½×–3×). Used by the reversing bug to stretch its back-ups where it keeps failing.', code: 'neurons/habit_school.py'},
+  {key: 'habit_world_t300_cb6_s', seeds: [1, 2, 3], draw: 'bitring', name: 'Habituation taught by the world', kind: 'ring · plastic links · taught by consequences',
+   what: 'The same ring, but the link rule is taught by what happens after each touch, not by a target curve: harmless repeats fade, touches that matter keep their startle.',
+   nums: 'Ready 3 of 3; see the habituation page for the rule following the world.', code: 'neurons/habit_school.py'},
  ]],
  ['Choosing', 'The first decision parts. The gates read the drives (hunger and fatigue, now counted by the two-way chain; fear from the hold cell; a held rest bit) and each gives one gate that mixes shelf skills.', [
   {key: 'gate_flee_es_v2_s', seeds: [1, 2, 3, 4], draw: 'cellFPF', name: 'Flee gate', kind: 'cell · averaged links · ES on the outcome',

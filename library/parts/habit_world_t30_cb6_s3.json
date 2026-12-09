@@ -1,0 +1,66 @@
+{
+ "name": "habit_world_t30_cb6_s3",
+ "kind": "ring + link rule",
+ "job": "habituation schooled by consequences (twigs ~30 ticks, bite 6x startle)",
+ "seed": 3,
+ "ready": true,
+ "base": "habit_startle_s3",
+ "rule": {
+  "eta": 0.2522,
+  "lam": 0.0546,
+  "a": -2.2178,
+  "b": -2.4569,
+  "c": 0.1111,
+  "recovery_ticks": 18.3
+ },
+ "runtime": "neurons/plastic.PlasticRing(rule=Rule); habit_school.load_mods",
+ "school": {
+  "script": "neurons/habit_world.py",
+  "env": {
+   "SEED": 3,
+   "TWIG": 30.0,
+   "PP": 0.12,
+   "CB": 6.0,
+   "CS": 1.0,
+   "STEPS": 600,
+   "LR": 0.03,
+   "T": 400
+  }
+ },
+ "scores": {
+  "home_N16_m1": {
+   "cost": 0.32,
+   "bitten": 0.157,
+   "wasted": 0.416,
+   "predator_share": 0.128
+  },
+  "home_N16_m0.5": {
+   "cost": 0.3216,
+   "bitten": 0.157,
+   "wasted": 0.413,
+   "predator_share": 0.128
+  },
+  "home_N16_m3": {
+   "cost": 0.3203,
+   "bitten": 0.162,
+   "wasted": 0.412,
+   "predator_share": 0.128
+  },
+  "home_N24_m1": {
+   "cost": 0.2802,
+   "bitten": 0.067,
+   "wasted": 0.416,
+   "predator_share": 0.111
+  },
+  "probe_N16_m1": {
+   "tenth": 0.023,
+   "kind": 1.187,
+   "place": 1.187,
+   "again": 0.767,
+   "rested": 1.164,
+   "r1": 0.554,
+   "rmse_vs_teacher": 0.819,
+   "pass": true
+  }
+ }
+}

@@ -1,0 +1,8686 @@
+{
+"env": {
+"BODIES": "4,8",
+"SEEDS": "1,2,3",
+"CREATURE": "bug",
+"EYES": "8,12,24"
+},
+"rows": [
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 16.5,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.4974,
+"energy": 0.3365,
+"saturated": 0.0513,
+"silent": 0.0222,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.4985,
+"energy": 0.3377,
+"saturated": 0.0507,
+"silent": 0.0224,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.653,
+"energy": 0.518,
+"saturated": 0.1857,
+"silent": 0.0126,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2686,
+"energy": 0.102,
+"saturated": 0.0,
+"silent": 0.043,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7185,
+"energy": 0.6075,
+"saturated": 0.5617,
+"silent": 0.0178,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7202,
+"energy": 0.6099,
+"saturated": 0.5704,
+"silent": 0.0186,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.4178,
+"p95": 0.5629,
+"rms": 0.3988
+},
+"steer": {
+"median": 0.4322,
+"p95": 1.0311,
+"rms": 0.6016
+},
+"cord": {
+"median": 0.5825,
+"p95": 1.0112,
+"rms": 0.6541
+},
+"legs": {
+"median": 1.0442,
+"p95": 1.0832,
+"rms": 1.0261
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.4421,
+"p95": 1.0087,
+"rms": 0.5992
+},
+"cordmid": {
+"median": 0.4679,
+"p95": 0.9917,
+"rms": 0.6051
+},
+"cordlast": {
+"median": 0.4741,
+"p95": 0.972,
+"rms": 0.6012
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.916,
+"rho_max": 0.9961,
+"tau_median": 11.4,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9147,
+"rho_max": 0.9873,
+"tau_median": 11.22,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7956,
+"rho_max": 0.9067,
+"tau_median": 4.4,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.8665,
+"rho_max": 0.9437,
+"tau_median": 7.04,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6735,
+"rho_max": 1.0988,
+"tau_median": 2.53,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6513,
+"rho_max": 0.8492,
+"tau_median": 2.33,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.2751,
+"lag": 3
+},
+"bear->steer": {
+"bits": 0.3591,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.3593,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.3546,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.3517,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.1771,
+"steer->cord0": 1.873,
+"cord0->cordlast": 1.0491
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.4852,
+"latency": 100
+},
+"steer": {
+"gain": 4.2811,
+"latency": 0
+},
+"cord": {
+"gain": 7.1258,
+"latency": 61
+},
+"legs": {
+"gain": 5.4811,
+"latency": 129
+},
+"state": {
+"gain": 1.508,
+"latency": 61,
+"half_life": 4.5,
+"end_over_peak": 0.0859
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0364,
+"latency": 77
+},
+"steer": {
+"gain": 0.2282,
+"latency": 79
+},
+"cord": {
+"gain": 0.842,
+"latency": 3
+},
+"legs": {
+"gain": 0.6261,
+"latency": 2
+},
+"state": {
+"gain": 0.1614,
+"latency": 26,
+"half_life": 5.0,
+"end_over_peak": 0.1107
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 15.8,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5346,
+"energy": 0.3723,
+"saturated": 0.0384,
+"silent": 0.0154,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.535,
+"energy": 0.3729,
+"saturated": 0.0382,
+"silent": 0.0161,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.6372,
+"energy": 0.5002,
+"saturated": 0.1835,
+"silent": 0.009,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2306,
+"energy": 0.0845,
+"saturated": 0.0,
+"silent": 0.0622,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7171,
+"energy": 0.6049,
+"saturated": 0.5551,
+"silent": 0.0178,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7229,
+"energy": 0.6133,
+"saturated": 0.5788,
+"silent": 0.0187,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.4259,
+"p95": 0.6426,
+"rms": 0.4133
+},
+"steer": {
+"median": 0.2363,
+"p95": 1.0327,
+"rms": 0.5223
+},
+"cord": {
+"median": 0.2688,
+"p95": 1.0109,
+"rms": 0.5516
+},
+"legs": {
+"median": 1.0438,
+"p95": 1.0821,
+"rms": 1.0288
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 1.0096,
+"rms": 0.517
+},
+"cordmid": {
+"median": 0.2625,
+"p95": 0.9932,
+"rms": 0.5214
+},
+"cordlast": {
+"median": 0.2688,
+"p95": 0.9732,
+"rms": 0.5177
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9224,
+"rho_max": 1.0328,
+"tau_median": 12.38,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.917,
+"rho_max": 1.0175,
+"tau_median": 11.56,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7707,
+"rho_max": 1.0141,
+"tau_median": 3.84,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.8819,
+"rho_max": 0.9469,
+"tau_median": 9.08,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6707,
+"rho_max": 1.0121,
+"tau_median": 2.5,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6459,
+"rho_max": 0.8878,
+"tau_median": 2.29,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.0901,
+"lag": 3
+},
+"bear->steer": {
+"bits": 0.3697,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.3789,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.3898,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.3939,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.1242,
+"steer->cord0": 2.0114,
+"cord0->cordlast": 1.0542
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.027,
+"latency": 79
+},
+"steer": {
+"gain": 0.314,
+"latency": 0
+},
+"cord": {
+"gain": 0.3139,
+"latency": 2
+},
+"legs": {
+"gain": 0.2051,
+"latency": 12
+},
+"state": {
+"gain": 0.0363,
+"latency": 13,
+"half_life": 4.5,
+"end_over_peak": 0.044
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0871,
+"latency": 79
+},
+"steer": {
+"gain": 0.5592,
+"latency": 76
+},
+"cord": {
+"gain": 1.2808,
+"latency": 16
+},
+"legs": {
+"gain": 0.8471,
+"latency": 62
+},
+"state": {
+"gain": 0.2188,
+"latency": 78,
+"half_life": 4.5,
+"end_over_peak": 0.0503
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.6,
+"score": {
+"eaten": 11
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5662,
+"energy": 0.408,
+"saturated": 0.0481,
+"silent": 0.0159,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5655,
+"energy": 0.4075,
+"saturated": 0.0476,
+"silent": 0.016,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.6706,
+"energy": 0.547,
+"saturated": 0.2622,
+"silent": 0.0065,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1907,
+"energy": 0.0599,
+"saturated": 0.0,
+"silent": 0.0759,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7133,
+"energy": 0.6005,
+"saturated": 0.5536,
+"silent": 0.0179,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7235,
+"energy": 0.6141,
+"saturated": 0.5784,
+"silent": 0.0187,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.752,
+"p95": 1.0164,
+"rms": 0.7024
+},
+"steer": {
+"median": 0.2362,
+"p95": 0.9845,
+"rms": 0.4256
+},
+"cord": {
+"median": 0.2688,
+"p95": 0.9793,
+"rms": 0.4663
+},
+"legs": {
+"median": 1.041,
+"p95": 1.0812,
+"rms": 1.0295
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 0.9685,
+"rms": 0.4261
+},
+"cordmid": {
+"median": 0.2625,
+"p95": 0.9603,
+"rms": 0.4354
+},
+"cordlast": {
+"median": 0.2688,
+"p95": 0.9447,
+"rms": 0.4346
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8958,
+"rho_max": 0.9305,
+"tau_median": 9.09,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8982,
+"rho_max": 0.9284,
+"tau_median": 9.31,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.727,
+"rho_max": 0.9065,
+"tau_median": 3.14,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9223,
+"rho_max": 0.9428,
+"tau_median": 12.36,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6642,
+"rho_max": 1.0929,
+"tau_median": 2.44,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6496,
+"rho_max": 0.9123,
+"tau_median": 2.32,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5638,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.1252,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.1269,
+"lag": 8
+},
+"bear->cordmid": {
+"bits": 0.1287,
+"lag": 10
+},
+"bear->cordlast": {
+"bits": 0.1294,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.0902,
+"steer->cord0": 2.0471,
+"cord0->cordlast": 1.1401
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.002,
+"latency": 5
+},
+"steer": {
+"gain": 7.6446,
+"latency": 0
+},
+"cord": {
+"gain": 5.229,
+"latency": 4
+},
+"legs": {
+"gain": 2.8352,
+"latency": 3
+},
+"state": {
+"gain": 0.8469,
+"latency": 5,
+"half_life": 5.0,
+"end_over_peak": 0.0972
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0029,
+"latency": 5
+},
+"steer": {
+"gain": 0.0135,
+"latency": 4
+},
+"cord": {
+"gain": 0.7629,
+"latency": 3
+},
+"legs": {
+"gain": 0.5894,
+"latency": 3
+},
+"state": {
+"gain": 0.1721,
+"latency": 4,
+"half_life": 4.0,
+"end_over_peak": 0.0646
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 15.6,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5526,
+"energy": 0.3936,
+"saturated": 0.0501,
+"silent": 0.0168,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5512,
+"energy": 0.3923,
+"saturated": 0.0493,
+"silent": 0.0172,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.6962,
+"energy": 0.5787,
+"saturated": 0.3055,
+"silent": 0.0062,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.214,
+"energy": 0.0731,
+"saturated": 0.0,
+"silent": 0.0641,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.716,
+"energy": 0.6039,
+"saturated": 0.5571,
+"silent": 0.0177,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7226,
+"energy": 0.613,
+"saturated": 0.5757,
+"silent": 0.0188,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.9209,
+"p95": 1.0343,
+"rms": 0.7819
+},
+"steer": {
+"median": 0.2362,
+"p95": 1.0212,
+"rms": 0.4699
+},
+"cord": {
+"median": 0.2688,
+"p95": 1.0011,
+"rms": 0.5081
+},
+"legs": {
+"median": 1.0408,
+"p95": 1.0809,
+"rms": 1.0297
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 1.0005,
+"rms": 0.4699
+},
+"cordmid": {
+"median": 0.2625,
+"p95": 0.9838,
+"rms": 0.4779
+},
+"cordlast": {
+"median": 0.2688,
+"p95": 0.9657,
+"rms": 0.476
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.915,
+"rho_max": 0.962,
+"tau_median": 11.28,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9006,
+"rho_max": 0.9636,
+"tau_median": 9.64,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7437,
+"rho_max": 0.9065,
+"tau_median": 3.38,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9223,
+"rho_max": 0.9472,
+"tau_median": 12.36,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6574,
+"rho_max": 1.0404,
+"tau_median": 2.38,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6606,
+"rho_max": 0.9413,
+"tau_median": 2.41,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.4479,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.3907,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.3937,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.3957,
+"lag": 10
+},
+"bear->cordlast": {
+"bits": 0.3962,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.1007,
+"steer->cord0": 1.7487,
+"cord0->cordlast": 1.1216
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0771,
+"latency": 25
+},
+"steer": {
+"gain": 5.6527,
+"latency": 0
+},
+"cord": {
+"gain": 3.7885,
+"latency": 4
+},
+"legs": {
+"gain": 2.5076,
+"latency": 4
+},
+"state": {
+"gain": 0.6266,
+"latency": 5,
+"half_life": 5.0,
+"end_over_peak": 0.0448
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0294,
+"latency": 25
+},
+"steer": {
+"gain": 0.1782,
+"latency": 17
+},
+"cord": {
+"gain": 0.8485,
+"latency": 3
+},
+"legs": {
+"gain": 0.526,
+"latency": 4
+},
+"state": {
+"gain": 0.1329,
+"latency": 4,
+"half_life": 5.0,
+"end_over_peak": 0.0654
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 20.3,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5622,
+"energy": 0.404,
+"saturated": 0.0512,
+"silent": 0.0214,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5634,
+"energy": 0.4056,
+"saturated": 0.052,
+"silent": 0.0212,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.6478,
+"energy": 0.5106,
+"saturated": 0.162,
+"silent": 0.0119,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2204,
+"energy": 0.0729,
+"saturated": 0.0,
+"silent": 0.0558,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7156,
+"energy": 0.6042,
+"saturated": 0.5585,
+"silent": 0.0176,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7198,
+"energy": 0.6097,
+"saturated": 0.5715,
+"silent": 0.0188,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3562,
+"p95": 0.6056,
+"rms": 0.3846
+},
+"steer": {
+"median": 0.317,
+"p95": 0.994,
+"rms": 0.4939
+},
+"cord": {
+"median": 0.3886,
+"p95": 0.9786,
+"rms": 0.5332
+},
+"legs": {
+"median": 1.0419,
+"p95": 1.0845,
+"rms": 1.0313
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.3262,
+"p95": 0.9777,
+"rms": 0.4968
+},
+"cordmid": {
+"median": 0.3529,
+"p95": 0.9682,
+"rms": 0.5092
+},
+"cordlast": {
+"median": 0.3613,
+"p95": 0.9514,
+"rms": 0.5086
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9033,
+"rho_max": 1.0013,
+"tau_median": 9.84,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8962,
+"rho_max": 0.928,
+"tau_median": 9.13,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7912,
+"rho_max": 0.9065,
+"tau_median": 4.3,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9335,
+"rho_max": 0.9447,
+"tau_median": 14.53,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6562,
+"rho_max": 1.0816,
+"tau_median": 2.37,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6569,
+"rho_max": 0.8746,
+"tau_median": 2.38,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.6343,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.3318,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.3366,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.3418,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.3434,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.1616,
+"steer->cord0": 1.4614,
+"cord0->cordlast": 0.9839
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.3611,
+"latency": 44
+},
+"steer": {
+"gain": 5.2456,
+"latency": 0
+},
+"cord": {
+"gain": 4.028,
+"latency": 4
+},
+"legs": {
+"gain": 2.6245,
+"latency": 4
+},
+"state": {
+"gain": 0.6609,
+"latency": 80,
+"half_life": 7.0,
+"end_over_peak": 0.3628
+}
+},
+"steer": {
+"eye": {
+"gain": 0.014,
+"latency": 79
+},
+"steer": {
+"gain": 0.0884,
+"latency": 28
+},
+"cord": {
+"gain": 0.747,
+"latency": 1
+},
+"legs": {
+"gain": 0.6798,
+"latency": 2
+},
+"state": {
+"gain": 0.1624,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.1866
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 18.1,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5737,
+"energy": 0.4139,
+"saturated": 0.0383,
+"silent": 0.0178,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.571,
+"energy": 0.4112,
+"saturated": 0.0399,
+"silent": 0.0173,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.6321,
+"energy": 0.4925,
+"saturated": 0.171,
+"silent": 0.0103,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2264,
+"energy": 0.0799,
+"saturated": 0.0,
+"silent": 0.0612,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7164,
+"energy": 0.6045,
+"saturated": 0.5574,
+"silent": 0.0178,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7235,
+"energy": 0.6141,
+"saturated": 0.5767,
+"silent": 0.0185,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3265,
+"p95": 0.5919,
+"rms": 0.3658
+},
+"steer": {
+"median": 0.2363,
+"p95": 0.9812,
+"rms": 0.5002
+},
+"cord": {
+"median": 0.2688,
+"p95": 0.9753,
+"rms": 0.5288
+},
+"legs": {
+"median": 1.0416,
+"p95": 1.0834,
+"rms": 1.0315
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 0.9741,
+"rms": 0.5022
+},
+"cordmid": {
+"median": 0.2625,
+"p95": 0.9652,
+"rms": 0.5123
+},
+"cordlast": {
+"median": 0.2688,
+"p95": 0.9509,
+"rms": 0.5105
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.898,
+"rho_max": 0.9717,
+"tau_median": 9.31,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9015,
+"rho_max": 0.9546,
+"tau_median": 9.64,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8417,
+"rho_max": 0.9065,
+"tau_median": 5.92,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.903,
+"rho_max": 0.9451,
+"tau_median": 10.22,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6709,
+"rho_max": 1.0883,
+"tau_median": 2.51,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6585,
+"rho_max": 0.9571,
+"tau_median": 2.39,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.2676,
+"lag": 8
+},
+"bear->steer": {
+"bits": 0.38,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.3815,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.3834,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.384,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.2052,
+"steer->cord0": 1.3617,
+"cord0->cordlast": 0.9123
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0652,
+"latency": 23
+},
+"steer": {
+"gain": 4.08,
+"latency": 0
+},
+"cord": {
+"gain": 3.1103,
+"latency": 4
+},
+"legs": {
+"gain": 1.4701,
+"latency": 4
+},
+"state": {
+"gain": 0.4308,
+"latency": 5,
+"half_life": 4.0,
+"end_over_peak": 0.0378
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0122,
+"latency": 17
+},
+"steer": {
+"gain": 0.0798,
+"latency": 18
+},
+"cord": {
+"gain": 0.7995,
+"latency": 3
+},
+"legs": {
+"gain": 0.3732,
+"latency": 2
+},
+"state": {
+"gain": 0.1079,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.0247
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.1,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.509,
+"energy": 0.3485,
+"saturated": 0.048,
+"silent": 0.0212,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5099,
+"energy": 0.3495,
+"saturated": 0.0478,
+"silent": 0.0207,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.6834,
+"energy": 0.5526,
+"saturated": 0.2261,
+"silent": 0.0085,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3094,
+"energy": 0.1296,
+"saturated": 0.0,
+"silent": 0.032,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7222,
+"energy": 0.6117,
+"saturated": 0.5599,
+"silent": 0.0161,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7245,
+"energy": 0.6154,
+"saturated": 0.5756,
+"silent": 0.0168,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.4074,
+"p95": 0.5637,
+"rms": 0.3865
+},
+"steer": {
+"median": 0.5451,
+"p95": 1.0372,
+"rms": 0.6795
+},
+"cord": {
+"median": 0.7616,
+"p95": 1.0146,
+"rms": 0.7401
+},
+"legs": {
+"median": 1.0686,
+"p95": 1.0915,
+"rms": 1.066
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.5561,
+"p95": 1.0138,
+"rms": 0.6744
+},
+"cordmid": {
+"median": 0.6241,
+"p95": 0.999,
+"rms": 0.6925
+},
+"cordlast": {
+"median": 0.6758,
+"p95": 0.9805,
+"rms": 0.7007
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9142,
+"rho_max": 0.961,
+"tau_median": 11.15,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9127,
+"rho_max": 0.9706,
+"tau_median": 10.94,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7669,
+"rho_max": 0.9065,
+"tau_median": 3.77,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.824,
+"rho_max": 0.9687,
+"tau_median": 5.17,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6513,
+"rho_max": 0.964,
+"tau_median": 2.33,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6467,
+"rho_max": 0.9278,
+"tau_median": 2.29,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.6185,
+"lag": 3
+},
+"bear->steer": {
+"bits": 0.7688,
+"lag": 7
+},
+"bear->cord0": {
+"bits": 0.7731,
+"lag": 10
+},
+"bear->cordmid": {
+"bits": 0.7716,
+"lag": 15
+},
+"bear->cordlast": {
+"bits": 0.7644,
+"lag": 19
+}
+},
+"te": {
+"eye->steer": 0.1372,
+"steer->cord0": 1.795,
+"cord0->cordlast": 0.2982
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 2.222,
+"latency": 140
+},
+"steer": {
+"gain": 11.2832,
+"latency": 27
+},
+"cord": {
+"gain": 9.4877,
+"latency": 85
+},
+"legs": {
+"gain": 8.385,
+"latency": 32
+},
+"state": {
+"gain": 2.6657,
+"latency": 88,
+"half_life": 8.0,
+"end_over_peak": 0.0343
+}
+},
+"steer": {
+"eye": {
+"gain": 1.8861,
+"latency": 142
+},
+"steer": {
+"gain": 6.9934,
+"latency": 144
+},
+"cord": {
+"gain": 7.7707,
+"latency": 37
+},
+"legs": {
+"gain": 4.4183,
+"latency": 39
+},
+"state": {
+"gain": 1.2105,
+"latency": 98,
+"half_life": 7.0,
+"end_over_peak": 0.0334
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 16.4,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5155,
+"energy": 0.3541,
+"saturated": 0.0466,
+"silent": 0.0199,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5144,
+"energy": 0.3529,
+"saturated": 0.0461,
+"silent": 0.0201,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.6602,
+"energy": 0.5281,
+"saturated": 0.2238,
+"silent": 0.0095,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3413,
+"energy": 0.149,
+"saturated": 0.0,
+"silent": 0.0233,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7187,
+"energy": 0.6076,
+"saturated": 0.5602,
+"silent": 0.0167,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7319,
+"energy": 0.6238,
+"saturated": 0.5766,
+"silent": 0.0158,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3927,
+"p95": 0.5779,
+"rms": 0.3866
+},
+"steer": {
+"median": 0.7021,
+"p95": 1.0372,
+"rms": 0.7169
+},
+"cord": {
+"median": 0.8688,
+"p95": 1.0241,
+"rms": 0.7931
+},
+"legs": {
+"median": 1.0701,
+"p95": 1.0925,
+"rms": 1.0674
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.7219,
+"p95": 1.0141,
+"rms": 0.7141
+},
+"cordmid": {
+"median": 0.7834,
+"p95": 0.9997,
+"rms": 0.7339
+},
+"cordlast": {
+"median": 0.8142,
+"p95": 0.9881,
+"rms": 0.7435
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9153,
+"rho_max": 1.0541,
+"tau_median": 11.37,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9129,
+"rho_max": 1.1002,
+"tau_median": 11.02,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8212,
+"rho_max": 0.9669,
+"tau_median": 5.08,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.7374,
+"rho_max": 0.974,
+"tau_median": 3.37,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.649,
+"rho_max": 1.0928,
+"tau_median": 2.31,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6418,
+"rho_max": 0.9989,
+"tau_median": 2.25,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.2796,
+"lag": 4
+},
+"bear->steer": {
+"bits": 0.5187,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.5165,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.4987,
+"lag": 11
+},
+"bear->cordlast": {
+"bits": 0.4826,
+"lag": 14
+}
+},
+"te": {
+"eye->steer": 0.1174,
+"steer->cord0": 1.916,
+"cord0->cordlast": 0.2321
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0263,
+"latency": 86
+},
+"steer": {
+"gain": 1.5966,
+"latency": 0
+},
+"cord": {
+"gain": 0.9051,
+"latency": 43
+},
+"legs": {
+"gain": 0.8453,
+"latency": 47
+},
+"state": {
+"gain": 0.1625,
+"latency": 46,
+"half_life": 8.5,
+"end_over_peak": 0.0572
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0172,
+"latency": 63
+},
+"steer": {
+"gain": 0.1727,
+"latency": 86
+},
+"cord": {
+"gain": 0.6659,
+"latency": 3
+},
+"legs": {
+"gain": 0.5848,
+"latency": 5
+},
+"state": {
+"gain": 0.138,
+"latency": 6,
+"half_life": 8.0,
+"end_over_peak": 0.0622
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 16.8,
+"score": {
+"eaten": 6
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6004,
+"energy": 0.4399,
+"saturated": 0.0249,
+"silent": 0.0096,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5991,
+"energy": 0.4384,
+"saturated": 0.0246,
+"silent": 0.0091,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.5864,
+"energy": 0.4412,
+"saturated": 0.1555,
+"silent": 0.0034,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.188,
+"energy": 0.056,
+"saturated": 0.0,
+"silent": 0.0542,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7074,
+"energy": 0.5923,
+"saturated": 0.5436,
+"silent": 0.0181,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7291,
+"energy": 0.6217,
+"saturated": 0.5881,
+"silent": 0.0185,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 1.0039,
+"rms": 0.4624
+},
+"steer": {
+"median": 0.2362,
+"p95": 0.9719,
+"rms": 0.3636
+},
+"cord": {
+"median": 0.3268,
+"p95": 0.9935,
+"rms": 0.4335
+},
+"legs": {
+"median": 1.0677,
+"p95": 1.0953,
+"rms": 1.0649
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 0.9717,
+"rms": 0.3663
+},
+"cordmid": {
+"median": 0.2901,
+"p95": 0.9756,
+"rms": 0.3976
+},
+"cordlast": {
+"median": 0.3268,
+"p95": 0.9732,
+"rms": 0.42
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8762,
+"rho_max": 0.9307,
+"tau_median": 7.57,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8762,
+"rho_max": 0.9354,
+"tau_median": 7.57,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.9065,
+"rho_max": 0.9065,
+"tau_median": 10.19,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9474,
+"rho_max": 0.9783,
+"tau_median": 18.5,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6765,
+"rho_max": 1.0057,
+"tau_median": 2.56,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6451,
+"rho_max": 0.9,
+"tau_median": 2.28,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.7381,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.3124,
+"lag": 3
+},
+"bear->cord0": {
+"bits": 0.3193,
+"lag": 5
+},
+"bear->cordmid": {
+"bits": 0.34,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.3571,
+"lag": 12
+}
+},
+"te": {
+"eye->steer": 0.0422,
+"steer->cord0": 1.882,
+"cord0->cordlast": 0.1954
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0002,
+"latency": 42
+},
+"steer": {
+"gain": 7.5964,
+"latency": 0
+},
+"cord": {
+"gain": 5.7964,
+"latency": 8
+},
+"legs": {
+"gain": 6.1446,
+"latency": 9
+},
+"state": {
+"gain": 1.5967,
+"latency": 15,
+"half_life": 5.5,
+"end_over_peak": 0.0681
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0021,
+"latency": 15
+},
+"steer": {
+"gain": 0.0149,
+"latency": 16
+},
+"cord": {
+"gain": 1.1964,
+"latency": 12
+},
+"legs": {
+"gain": 1.0397,
+"latency": 21
+},
+"state": {
+"gain": 0.2565,
+"latency": 13,
+"half_life": 5.5,
+"end_over_peak": 0.0314
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 15.7,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5317,
+"energy": 0.3731,
+"saturated": 0.0556,
+"silent": 0.0188,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5306,
+"energy": 0.3714,
+"saturated": 0.054,
+"silent": 0.0188,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.7253,
+"energy": 0.6164,
+"saturated": 0.3528,
+"silent": 0.0073,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3499,
+"energy": 0.1585,
+"saturated": 0.0,
+"silent": 0.0247,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7216,
+"energy": 0.6108,
+"saturated": 0.5624,
+"silent": 0.0164,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7326,
+"energy": 0.6249,
+"saturated": 0.5766,
+"silent": 0.0158,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.8326,
+"p95": 1.0194,
+"rms": 0.7729
+},
+"steer": {
+"median": 0.7631,
+"p95": 1.052,
+"rms": 0.752
+},
+"cord": {
+"median": 0.9059,
+"p95": 1.0392,
+"rms": 0.8046
+},
+"legs": {
+"median": 1.0694,
+"p95": 1.09,
+"rms": 1.0662
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.7797,
+"p95": 1.029,
+"rms": 0.7457
+},
+"cordmid": {
+"median": 0.8331,
+"p95": 1.0107,
+"rms": 0.7557
+},
+"cordlast": {
+"median": 0.8618,
+"p95": 0.9973,
+"rms": 0.7591
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9058,
+"rho_max": 0.9591,
+"tau_median": 10.22,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9092,
+"rho_max": 0.9676,
+"tau_median": 10.59,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7049,
+"rho_max": 1.0118,
+"tau_median": 2.86,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.7871,
+"rho_max": 0.9602,
+"tau_median": 5.34,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6539,
+"rho_max": 0.9475,
+"tau_median": 2.35,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6401,
+"rho_max": 0.9748,
+"tau_median": 2.24,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.5143,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.5146,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.5104,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.4876,
+"lag": 11
+},
+"bear->cordlast": {
+"bits": 0.469,
+"lag": 14
+}
+},
+"te": {
+"eye->steer": 0.0673,
+"steer->cord0": 1.7543,
+"cord0->cordlast": 0.2803
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0068,
+"latency": 100
+},
+"steer": {
+"gain": 0.6419,
+"latency": 0
+},
+"cord": {
+"gain": 0.39,
+"latency": 108
+},
+"legs": {
+"gain": 0.2698,
+"latency": 97
+},
+"state": {
+"gain": 0.0555,
+"latency": 82,
+"half_life": 8.0,
+"end_over_peak": 0.0518
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0277,
+"latency": 99
+},
+"steer": {
+"gain": 0.1258,
+"latency": 79
+},
+"cord": {
+"gain": 0.6785,
+"latency": 8
+},
+"legs": {
+"gain": 0.5135,
+"latency": 12
+},
+"state": {
+"gain": 0.18,
+"latency": 56,
+"half_life": 6.0,
+"end_over_peak": 0.0407
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 21.1,
+"score": {
+"eaten": 6
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6144,
+"energy": 0.4532,
+"saturated": 0.0177,
+"silent": 0.0082,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.6139,
+"energy": 0.4525,
+"saturated": 0.0173,
+"silent": 0.0076,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.5433,
+"energy": 0.3871,
+"saturated": 0.0904,
+"silent": 0.0071,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1772,
+"energy": 0.0467,
+"saturated": 0.0,
+"silent": 0.0616,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7081,
+"energy": 0.593,
+"saturated": 0.5459,
+"silent": 0.0179,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.725,
+"energy": 0.6171,
+"saturated": 0.5841,
+"silent": 0.0191,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.5109,
+"rms": 0.2045
+},
+"steer": {
+"median": 0.2363,
+"p95": 0.7194,
+"rms": 0.3182
+},
+"cord": {
+"median": 0.3268,
+"p95": 0.8559,
+"rms": 0.4032
+},
+"legs": {
+"median": 1.0678,
+"p95": 1.0953,
+"rms": 1.0661
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2397,
+"p95": 0.7404,
+"rms": 0.3246
+},
+"cordmid": {
+"median": 0.2901,
+"p95": 0.8026,
+"rms": 0.3667
+},
+"cordlast": {
+"median": 0.3268,
+"p95": 0.8389,
+"rms": 0.3968
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8804,
+"rho_max": 0.9115,
+"tau_median": 7.85,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8804,
+"rho_max": 0.9167,
+"tau_median": 7.85,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.9065,
+"rho_max": 0.9065,
+"tau_median": 10.19,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9474,
+"rho_max": 0.9782,
+"tau_median": 18.5,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6762,
+"rho_max": 1.0412,
+"tau_median": 2.56,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6441,
+"rho_max": 0.9006,
+"tau_median": 2.27,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5029,
+"lag": 11
+},
+"bear->steer": {
+"bits": 0.3623,
+"lag": 2
+},
+"bear->cord0": {
+"bits": 0.3695,
+"lag": 3
+},
+"bear->cordmid": {
+"bits": 0.389,
+"lag": 8
+},
+"bear->cordlast": {
+"bits": 0.4044,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.0712,
+"steer->cord0": 1.3184,
+"cord0->cordlast": 0.1899
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0068,
+"latency": 14
+},
+"steer": {
+"gain": 8.5514,
+"latency": 0
+},
+"cord": {
+"gain": 5.7694,
+"latency": 1
+},
+"legs": {
+"gain": 3.6289,
+"latency": 1
+},
+"state": {
+"gain": 1.1705,
+"latency": 9,
+"half_life": 6.0,
+"end_over_peak": 0.0283
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0021,
+"latency": 16
+},
+"steer": {
+"gain": 0.018,
+"latency": 17
+},
+"cord": {
+"gain": 1.1809,
+"latency": 12
+},
+"legs": {
+"gain": 1.0891,
+"latency": 22
+},
+"state": {
+"gain": 0.2611,
+"latency": 19,
+"half_life": 4.5,
+"end_over_peak": 0.031
+}
+}
+}
+},
+{
+"job": {
+"seed": 1,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 20.2,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5493,
+"energy": 0.3916,
+"saturated": 0.0548,
+"silent": 0.0231,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5481,
+"energy": 0.3902,
+"saturated": 0.0548,
+"silent": 0.022,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.6598,
+"energy": 0.5274,
+"saturated": 0.2243,
+"silent": 0.0122,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3678,
+"energy": 0.1672,
+"saturated": 0.0,
+"silent": 0.0215,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7181,
+"energy": 0.6079,
+"saturated": 0.5645,
+"silent": 0.0167,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.736,
+"energy": 0.6286,
+"saturated": 0.5737,
+"silent": 0.0147,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3482,
+"p95": 0.594,
+"rms": 0.3776
+},
+"steer": {
+"median": 0.8334,
+"p95": 1.0496,
+"rms": 0.7694
+},
+"cord": {
+"median": 0.9251,
+"p95": 1.0362,
+"rms": 0.8258
+},
+"legs": {
+"median": 1.0704,
+"p95": 1.0918,
+"rms": 1.0676
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.8425,
+"p95": 1.0362,
+"rms": 0.7687
+},
+"cordmid": {
+"median": 0.8828,
+"p95": 1.018,
+"rms": 0.787
+},
+"cordlast": {
+"median": 0.8992,
+"p95": 1.0022,
+"rms": 0.7951
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9051,
+"rho_max": 0.9578,
+"tau_median": 10.03,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9203,
+"rho_max": 0.9662,
+"tau_median": 12.07,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7866,
+"rho_max": 0.9105,
+"tau_median": 4.17,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.6434,
+"rho_max": 0.9735,
+"tau_median": 2.27,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6512,
+"rho_max": 1.0972,
+"tau_median": 2.33,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6398,
+"rho_max": 1.0041,
+"tau_median": 2.24,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.9161,
+"lag": 9
+},
+"bear->steer": {
+"bits": 0.3316,
+"lag": 9
+},
+"bear->cord0": {
+"bits": 0.3321,
+"lag": 10
+},
+"bear->cordmid": {
+"bits": 0.3313,
+"lag": 15
+},
+"bear->cordlast": {
+"bits": 0.3289,
+"lag": 19
+}
+},
+"te": {
+"eye->steer": 0.157,
+"steer->cord0": 1.2122,
+"cord0->cordlast": 0.3107
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0361,
+"latency": 86
+},
+"steer": {
+"gain": 2.5692,
+"latency": 0
+},
+"cord": {
+"gain": 1.6155,
+"latency": 2
+},
+"legs": {
+"gain": 1.1504,
+"latency": 7
+},
+"state": {
+"gain": 0.2888,
+"latency": 12,
+"half_life": 8.0,
+"end_over_peak": 0.0362
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0183,
+"latency": 32
+},
+"steer": {
+"gain": 0.1029,
+"latency": 41
+},
+"cord": {
+"gain": 1.0113,
+"latency": 7
+},
+"legs": {
+"gain": 0.8933,
+"latency": 8
+},
+"state": {
+"gain": 0.2912,
+"latency": 11,
+"half_life": 7.0,
+"end_over_peak": 0.0293
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 21.0,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5139,
+"energy": 0.3568,
+"saturated": 0.0638,
+"silent": 0.0137,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5145,
+"energy": 0.3576,
+"saturated": 0.0636,
+"silent": 0.0134,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.268,
+"energy": 0.1348,
+"saturated": 0.0384,
+"silent": 0.0462,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1449,
+"energy": 0.0375,
+"saturated": 0.0,
+"silent": 0.088,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7137,
+"energy": 0.601,
+"saturated": 0.5517,
+"silent": 0.0177,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7226,
+"energy": 0.6128,
+"saturated": 0.5806,
+"silent": 0.0188,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.165,
+"p95": 0.7087,
+"rms": 0.4127
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.9023,
+"rms": 0.3132
+},
+"cord": {
+"median": 0.2201,
+"p95": 0.9345,
+"rms": 0.3391
+},
+"legs": {
+"median": 1.0418,
+"p95": 1.0761,
+"rms": 1.0288
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.901,
+"rms": 0.3126
+},
+"cordmid": {
+"median": 0.2147,
+"p95": 0.9054,
+"rms": 0.3198
+},
+"cordlast": {
+"median": 0.2201,
+"p95": 0.8951,
+"rms": 0.3193
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.845,
+"rho_max": 0.9651,
+"tau_median": 6.01,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8301,
+"rho_max": 0.9281,
+"tau_median": 5.37,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8533,
+"rho_max": 0.8638,
+"tau_median": 6.3,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9365,
+"rho_max": 0.9471,
+"tau_median": 15.39,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6677,
+"rho_max": 1.0728,
+"tau_median": 2.48,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6543,
+"rho_max": 0.8654,
+"tau_median": 2.36,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5169,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.1964,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.2038,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.2157,
+"lag": 10
+},
+"bear->cordlast": {
+"bits": 0.2212,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.1003,
+"steer->cord0": 2.3353,
+"cord0->cordlast": 0.7908
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0001,
+"latency": 5
+},
+"steer": {
+"gain": 8.7497,
+"latency": 0
+},
+"cord": {
+"gain": 6.2977,
+"latency": 4
+},
+"legs": {
+"gain": 3.3472,
+"latency": 3
+},
+"state": {
+"gain": 1.0181,
+"latency": 5,
+"half_life": 4.5,
+"end_over_peak": 0.1683
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0033,
+"latency": 5
+},
+"steer": {
+"gain": 0.026,
+"latency": 5
+},
+"cord": {
+"gain": 0.7825,
+"latency": 3
+},
+"legs": {
+"gain": 0.4842,
+"latency": 2
+},
+"state": {
+"gain": 0.1339,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.0805
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 22.5,
+"score": {
+"eaten": 9
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5013,
+"energy": 0.3406,
+"saturated": 0.0545,
+"silent": 0.0142,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5023,
+"energy": 0.3428,
+"saturated": 0.0568,
+"silent": 0.0142,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.2897,
+"energy": 0.1531,
+"saturated": 0.0455,
+"silent": 0.0443,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1706,
+"energy": 0.051,
+"saturated": 0.0,
+"silent": 0.0733,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7151,
+"energy": 0.6026,
+"saturated": 0.5544,
+"silent": 0.0175,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7224,
+"energy": 0.6125,
+"saturated": 0.5782,
+"silent": 0.0189,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3811,
+"p95": 0.7396,
+"rms": 0.4528
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.9352,
+"rms": 0.3582
+},
+"cord": {
+"median": 0.2201,
+"p95": 0.9334,
+"rms": 0.3864
+},
+"legs": {
+"median": 1.0407,
+"p95": 1.0792,
+"rms": 1.0297
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.9253,
+"rms": 0.3582
+},
+"cordmid": {
+"median": 0.2147,
+"p95": 0.9256,
+"rms": 0.3669
+},
+"cordlast": {
+"median": 0.2201,
+"p95": 0.914,
+"rms": 0.3665
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9126,
+"rho_max": 1.0102,
+"tau_median": 11.07,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9028,
+"rho_max": 0.9875,
+"tau_median": 12.47,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8623,
+"rho_max": 0.8658,
+"tau_median": 6.75,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9303,
+"rho_max": 0.9437,
+"tau_median": 13.84,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6617,
+"rho_max": 1.0725,
+"tau_median": 2.42,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6541,
+"rho_max": 0.8528,
+"tau_median": 2.36,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.0774,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.3669,
+"lag": 7
+},
+"bear->cord0": {
+"bits": 0.3773,
+"lag": 8
+},
+"bear->cordmid": {
+"bits": 0.3918,
+"lag": 10
+},
+"bear->cordlast": {
+"bits": 0.3982,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.2703,
+"steer->cord0": 2.298,
+"cord0->cordlast": 1.0299
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0194,
+"latency": 91
+},
+"steer": {
+"gain": 1.8791,
+"latency": 0
+},
+"cord": {
+"gain": 1.3122,
+"latency": 4
+},
+"legs": {
+"gain": 0.7974,
+"latency": 4
+},
+"state": {
+"gain": 0.1972,
+"latency": 5,
+"half_life": 5.5,
+"end_over_peak": 0.0687
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0175,
+"latency": 68
+},
+"steer": {
+"gain": 0.063,
+"latency": 54
+},
+"cord": {
+"gain": 0.7363,
+"latency": 1
+},
+"legs": {
+"gain": 0.3583,
+"latency": 1
+},
+"state": {
+"gain": 0.1005,
+"latency": 4,
+"half_life": 5.0,
+"end_over_peak": 0.034
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 19.2,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5257,
+"energy": 0.3698,
+"saturated": 0.0668,
+"silent": 0.0101,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5265,
+"energy": 0.3708,
+"saturated": 0.0672,
+"silent": 0.0105,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.3045,
+"energy": 0.1678,
+"saturated": 0.0486,
+"silent": 0.0463,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1516,
+"energy": 0.041,
+"saturated": 0.0,
+"silent": 0.0791,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7129,
+"energy": 0.5999,
+"saturated": 0.5505,
+"silent": 0.0175,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7243,
+"energy": 0.6147,
+"saturated": 0.5827,
+"silent": 0.0189,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.1583,
+"p95": 1.0098,
+"rms": 0.6339
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.9135,
+"rms": 0.332
+},
+"cord": {
+"median": 0.2201,
+"p95": 0.9412,
+"rms": 0.3599
+},
+"legs": {
+"median": 1.0392,
+"p95": 1.0768,
+"rms": 1.029
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.9146,
+"rms": 0.3318
+},
+"cordmid": {
+"median": 0.2147,
+"p95": 0.9111,
+"rms": 0.3391
+},
+"cordlast": {
+"median": 0.2201,
+"p95": 0.901,
+"rms": 0.3386
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8662,
+"rho_max": 0.9879,
+"tau_median": 6.96,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8634,
+"rho_max": 0.9832,
+"tau_median": 6.81,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8638,
+"rho_max": 0.8695,
+"tau_median": 6.83,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9303,
+"rho_max": 0.9473,
+"tau_median": 13.84,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6711,
+"rho_max": 1.0921,
+"tau_median": 2.51,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.659,
+"rho_max": 0.8741,
+"tau_median": 2.4,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5151,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.1331,
+"lag": 4
+},
+"bear->cord0": {
+"bits": 0.1338,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.1353,
+"lag": 8
+},
+"bear->cordlast": {
+"bits": 0.136,
+"lag": 9
+}
+},
+"te": {
+"eye->steer": 0.0664,
+"steer->cord0": 1.7279,
+"cord0->cordlast": 1.1118
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0005,
+"latency": 10
+},
+"steer": {
+"gain": 7.8762,
+"latency": 0
+},
+"cord": {
+"gain": 5.4089,
+"latency": 2
+},
+"legs": {
+"gain": 2.7098,
+"latency": 3
+},
+"state": {
+"gain": 0.7923,
+"latency": 4,
+"half_life": 4.0,
+"end_over_peak": 0.1003
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0023,
+"latency": 11
+},
+"steer": {
+"gain": 0.0036,
+"latency": 11
+},
+"cord": {
+"gain": 0.7825,
+"latency": 3
+},
+"legs": {
+"gain": 0.389,
+"latency": 3
+},
+"state": {
+"gain": 0.1045,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.0852
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 20.0,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5079,
+"energy": 0.3482,
+"saturated": 0.0628,
+"silent": 0.0153,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5078,
+"energy": 0.3486,
+"saturated": 0.0621,
+"silent": 0.0164,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.3988,
+"energy": 0.2517,
+"saturated": 0.0839,
+"silent": 0.0329,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2388,
+"energy": 0.0906,
+"saturated": 0.0,
+"silent": 0.058,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7176,
+"energy": 0.6059,
+"saturated": 0.5576,
+"silent": 0.0174,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7252,
+"energy": 0.6159,
+"saturated": 0.5775,
+"silent": 0.0179,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.8732,
+"p95": 1.007,
+"rms": 0.7603
+},
+"steer": {
+"median": 0.1938,
+"p95": 1.031,
+"rms": 0.5394
+},
+"cord": {
+"median": 0.2649,
+"p95": 1.0127,
+"rms": 0.5659
+},
+"legs": {
+"median": 1.0426,
+"p95": 1.0803,
+"rms": 1.0291
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 1.0109,
+"rms": 0.5373
+},
+"cordmid": {
+"median": 0.2147,
+"p95": 0.9948,
+"rms": 0.5416
+},
+"cordlast": {
+"median": 0.2201,
+"p95": 0.9763,
+"rms": 0.5374
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8953,
+"rho_max": 0.9923,
+"tau_median": 9.05,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8999,
+"rho_max": 1.0252,
+"tau_median": 9.49,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8256,
+"rho_max": 0.8638,
+"tau_median": 5.25,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.924,
+"rho_max": 0.9459,
+"tau_median": 12.74,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6842,
+"rho_max": 1.0705,
+"tau_median": 2.63,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6526,
+"rho_max": 0.9278,
+"tau_median": 2.34,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.8175,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.292,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.289,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.2844,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.2822,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.0902,
+"steer->cord0": 1.7728,
+"cord0->cordlast": 1.0918
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0816,
+"latency": 60
+},
+"steer": {
+"gain": 3.1879,
+"latency": 0
+},
+"cord": {
+"gain": 3.3142,
+"latency": 4
+},
+"legs": {
+"gain": 1.4619,
+"latency": 4
+},
+"state": {
+"gain": 0.3869,
+"latency": 4,
+"half_life": 5.5,
+"end_over_peak": 0.0437
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0292,
+"latency": 55
+},
+"steer": {
+"gain": 0.0924,
+"latency": 72
+},
+"cord": {
+"gain": 0.851,
+"latency": 3
+},
+"legs": {
+"gain": 0.4857,
+"latency": 2
+},
+"state": {
+"gain": 0.1191,
+"latency": 3,
+"half_life": 5.5,
+"end_over_peak": 0.0294
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 18.3,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5176,
+"energy": 0.3612,
+"saturated": 0.0633,
+"silent": 0.0139,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5169,
+"energy": 0.3603,
+"saturated": 0.0624,
+"silent": 0.0136,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.2766,
+"energy": 0.1355,
+"saturated": 0.0347,
+"silent": 0.0511,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1955,
+"energy": 0.0592,
+"saturated": 0.0,
+"silent": 0.0601,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7124,
+"energy": 0.6005,
+"saturated": 0.5548,
+"silent": 0.018,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7217,
+"energy": 0.6119,
+"saturated": 0.5743,
+"silent": 0.0187,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.2266,
+"p95": 0.4415,
+"rms": 0.2732
+},
+"steer": {
+"median": 0.2451,
+"p95": 0.9432,
+"rms": 0.434
+},
+"cord": {
+"median": 0.3128,
+"p95": 0.9465,
+"rms": 0.4787
+},
+"legs": {
+"median": 1.0432,
+"p95": 1.0847,
+"rms": 1.031
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2542,
+"p95": 0.936,
+"rms": 0.4392
+},
+"cordmid": {
+"median": 0.2754,
+"p95": 0.934,
+"rms": 0.4544
+},
+"cordlast": {
+"median": 0.2817,
+"p95": 0.9212,
+"rms": 0.4556
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.9065,
+"rho_max": 1.0173,
+"tau_median": 10.2,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9204,
+"rho_max": 1.0088,
+"tau_median": 12.69,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8475,
+"rho_max": 0.8684,
+"tau_median": 6.04,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9272,
+"rho_max": 0.947,
+"tau_median": 13.25,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6506,
+"rho_max": 1.0675,
+"tau_median": 2.33,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.655,
+"rho_max": 0.8793,
+"tau_median": 2.36,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.7149,
+"lag": 10
+},
+"bear->steer": {
+"bits": 0.2799,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.2838,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.2896,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.2919,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.4116,
+"steer->cord0": 1.8776,
+"cord0->cordlast": 1.2329
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.2629,
+"latency": 77
+},
+"steer": {
+"gain": 8.037,
+"latency": 0
+},
+"cord": {
+"gain": 6.9557,
+"latency": 4
+},
+"legs": {
+"gain": 4.8929,
+"latency": 4
+},
+"state": {
+"gain": 1.7031,
+"latency": 10,
+"half_life": 5.0,
+"end_over_peak": 0.1738
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0294,
+"latency": 73
+},
+"steer": {
+"gain": 0.245,
+"latency": 84
+},
+"cord": {
+"gain": 0.7546,
+"latency": 1
+},
+"legs": {
+"gain": 0.7185,
+"latency": 1
+},
+"state": {
+"gain": 0.1704,
+"latency": 22,
+"half_life": 5.0,
+"end_over_peak": 0.0793
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 18.1,
+"score": {
+"eaten": 15
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5129,
+"energy": 0.355,
+"saturated": 0.0591,
+"silent": 0.0161,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5129,
+"energy": 0.3539,
+"saturated": 0.0593,
+"silent": 0.015,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.3162,
+"energy": 0.1688,
+"saturated": 0.0462,
+"silent": 0.044,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2352,
+"energy": 0.0891,
+"saturated": 0.0,
+"silent": 0.0734,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7207,
+"energy": 0.6108,
+"saturated": 0.5681,
+"silent": 0.0176,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.721,
+"energy": 0.6106,
+"saturated": 0.5674,
+"silent": 0.0175,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3322,
+"p95": 0.4199,
+"rms": 0.3092
+},
+"steer": {
+"median": 0.2464,
+"p95": 1.0458,
+"rms": 0.5424
+},
+"cord": {
+"median": 0.3433,
+"p95": 1.0324,
+"rms": 0.5734
+},
+"legs": {
+"median": 1.0428,
+"p95": 1.0826,
+"rms": 1.0292
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2607,
+"p95": 1.0324,
+"rms": 0.543
+},
+"cordmid": {
+"median": 0.2818,
+"p95": 1.0116,
+"rms": 0.5489
+},
+"cordlast": {
+"median": 0.2891,
+"p95": 0.9935,
+"rms": 0.5453
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.929,
+"rho_max": 0.9823,
+"tau_median": 13.58,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9123,
+"rho_max": 0.9929,
+"tau_median": 10.9,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8482,
+"rho_max": 0.8698,
+"tau_median": 6.08,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9193,
+"rho_max": 0.9465,
+"tau_median": 11.89,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6511,
+"rho_max": 1.0899,
+"tau_median": 2.33,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6553,
+"rho_max": 0.8582,
+"tau_median": 2.37,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.277,
+"lag": 4
+},
+"bear->steer": {
+"bits": 0.6305,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.6364,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.639,
+"lag": 8
+},
+"bear->cordlast": {
+"bits": 0.6384,
+"lag": 9
+}
+},
+"te": {
+"eye->steer": 0.375,
+"steer->cord0": 1.6638,
+"cord0->cordlast": 1.2454
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.083,
+"latency": 39
+},
+"steer": {
+"gain": 2.5129,
+"latency": 0
+},
+"cord": {
+"gain": 2.8064,
+"latency": 2
+},
+"legs": {
+"gain": 2.5276,
+"latency": 3
+},
+"state": {
+"gain": 0.5894,
+"latency": 4,
+"half_life": 5.5,
+"end_over_peak": 0.0428
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0211,
+"latency": 45
+},
+"steer": {
+"gain": 0.1932,
+"latency": 58
+},
+"cord": {
+"gain": 0.6272,
+"latency": 1
+},
+"legs": {
+"gain": 0.4925,
+"latency": 17
+},
+"state": {
+"gain": 0.1521,
+"latency": 27,
+"half_life": 5.5,
+"end_over_peak": 0.0332
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 16.8,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5268,
+"energy": 0.3702,
+"saturated": 0.0629,
+"silent": 0.0053,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5272,
+"energy": 0.3711,
+"saturated": 0.0626,
+"silent": 0.0057,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.209,
+"energy": 0.0909,
+"saturated": 0.0202,
+"silent": 0.0549,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1692,
+"energy": 0.0467,
+"saturated": 0.0,
+"silent": 0.0549,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7084,
+"energy": 0.5935,
+"saturated": 0.5403,
+"silent": 0.0193,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7283,
+"energy": 0.6205,
+"saturated": 0.5907,
+"silent": 0.0181,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.6842,
+"rms": 0.2297
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.9102,
+"rms": 0.3201
+},
+"cord": {
+"median": 0.2689,
+"p95": 0.9693,
+"rms": 0.3791
+},
+"legs": {
+"median": 1.0661,
+"p95": 1.0909,
+"rms": 1.0644
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.9145,
+"rms": 0.3202
+},
+"cordmid": {
+"median": 0.2378,
+"p95": 0.9369,
+"rms": 0.3461
+},
+"cordlast": {
+"median": 0.2689,
+"p95": 0.9425,
+"rms": 0.3657
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8105,
+"rho_max": 0.9063,
+"tau_median": 4.76,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8105,
+"rho_max": 0.9106,
+"tau_median": 4.76,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8638,
+"rho_max": 0.8638,
+"tau_median": 6.83,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9573,
+"rho_max": 0.9783,
+"tau_median": 22.9,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6756,
+"rho_max": 1.0771,
+"tau_median": 2.55,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6418,
+"rho_max": 0.9027,
+"tau_median": 2.25,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5536,
+"lag": 3
+},
+"bear->steer": {
+"bits": 0.3237,
+"lag": 0
+},
+"bear->cord0": {
+"bits": 0.3366,
+"lag": 0
+},
+"bear->cordmid": {
+"bits": 0.3694,
+"lag": 0
+},
+"bear->cordlast": {
+"bits": 0.3958,
+"lag": 0
+}
+},
+"te": {
+"eye->steer": 0.1088,
+"steer->cord0": 2.4667,
+"cord0->cordlast": 0.2135
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0051,
+"latency": 47
+},
+"steer": {
+"gain": 8.5162,
+"latency": 0
+},
+"cord": {
+"gain": 6.0632,
+"latency": 8
+},
+"legs": {
+"gain": 3.8582,
+"latency": 9
+},
+"state": {
+"gain": 1.0556,
+"latency": 9,
+"half_life": 6.5,
+"end_over_peak": 0.0507
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0023,
+"latency": 7
+},
+"steer": {
+"gain": 0.0148,
+"latency": 9
+},
+"cord": {
+"gain": 1.3263,
+"latency": 16
+},
+"legs": {
+"gain": 1.1079,
+"latency": 20
+},
+"state": {
+"gain": 0.2366,
+"latency": 17,
+"half_life": 4.0,
+"end_over_peak": 0.0194
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 19.4,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.4886,
+"energy": 0.3273,
+"saturated": 0.0585,
+"silent": 0.0183,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.4864,
+"energy": 0.3247,
+"saturated": 0.0577,
+"silent": 0.0188,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.4016,
+"energy": 0.2533,
+"saturated": 0.0858,
+"silent": 0.0314,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.322,
+"energy": 0.1402,
+"saturated": 0.0,
+"silent": 0.0317,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7191,
+"energy": 0.6082,
+"saturated": 0.56,
+"silent": 0.0169,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7312,
+"energy": 0.6231,
+"saturated": 0.5769,
+"silent": 0.0159,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.5233,
+"p95": 0.7254,
+"rms": 0.515
+},
+"steer": {
+"median": 0.5885,
+"p95": 1.0413,
+"rms": 0.6843
+},
+"cord": {
+"median": 0.7816,
+"p95": 1.029,
+"rms": 0.7494
+},
+"legs": {
+"median": 1.0685,
+"p95": 1.0914,
+"rms": 1.0659
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.5994,
+"p95": 1.0288,
+"rms": 0.6809
+},
+"cordmid": {
+"median": 0.67,
+"p95": 1.0134,
+"rms": 0.6979
+},
+"cordlast": {
+"median": 0.7147,
+"p95": 0.9995,
+"rms": 0.706
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8927,
+"rho_max": 0.9931,
+"tau_median": 8.87,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8951,
+"rho_max": 1.0333,
+"tau_median": 9.04,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7805,
+"rho_max": 0.8677,
+"tau_median": 4.08,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.7224,
+"rho_max": 0.9745,
+"tau_median": 3.21,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6529,
+"rho_max": 1.0602,
+"tau_median": 2.35,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6348,
+"rho_max": 1.0039,
+"tau_median": 2.2,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.6039,
+"lag": 5
+},
+"bear->steer": {
+"bits": 0.6771,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.6708,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.6402,
+"lag": 12
+},
+"bear->cordlast": {
+"bits": 0.6173,
+"lag": 15
+}
+},
+"te": {
+"eye->steer": 0.1814,
+"steer->cord0": 2.1063,
+"cord0->cordlast": 0.1604
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0205,
+"latency": 177
+},
+"steer": {
+"gain": 0.7648,
+"latency": 0
+},
+"cord": {
+"gain": 1.2005,
+"latency": 5
+},
+"legs": {
+"gain": 0.8092,
+"latency": 39
+},
+"state": {
+"gain": 0.1881,
+"latency": 8,
+"half_life": 5.0,
+"end_over_peak": 0.3149
+}
+},
+"steer": {
+"eye": {
+"gain": 0.016,
+"latency": 121
+},
+"steer": {
+"gain": 0.0796,
+"latency": 122
+},
+"cord": {
+"gain": 0.5997,
+"latency": 0
+},
+"legs": {
+"gain": 0.4344,
+"latency": 5
+},
+"state": {
+"gain": 0.1196,
+"latency": 5,
+"half_life": 7.5,
+"end_over_peak": 0.1525
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.3,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5306,
+"energy": 0.3745,
+"saturated": 0.0637,
+"silent": 0.004,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.5307,
+"energy": 0.3749,
+"saturated": 0.0626,
+"silent": 0.0041,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.2237,
+"energy": 0.1051,
+"saturated": 0.0263,
+"silent": 0.053,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1694,
+"energy": 0.0478,
+"saturated": 0.0,
+"silent": 0.0524,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.708,
+"energy": 0.593,
+"saturated": 0.5389,
+"silent": 0.0193,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7299,
+"energy": 0.6223,
+"saturated": 0.5925,
+"silent": 0.018,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.9937,
+"rms": 0.3439
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.9239,
+"rms": 0.3256
+},
+"cord": {
+"median": 0.2689,
+"p95": 0.9742,
+"rms": 0.3807
+},
+"legs": {
+"median": 1.0661,
+"p95": 1.0909,
+"rms": 1.0644
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.9294,
+"rms": 0.3259
+},
+"cordmid": {
+"median": 0.2378,
+"p95": 0.9475,
+"rms": 0.3504
+},
+"cordlast": {
+"median": 0.2689,
+"p95": 0.9513,
+"rms": 0.3689
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8385,
+"rho_max": 0.9634,
+"tau_median": 5.68,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8385,
+"rho_max": 0.9684,
+"tau_median": 5.68,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8638,
+"rho_max": 0.8638,
+"tau_median": 6.83,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9573,
+"rho_max": 0.9781,
+"tau_median": 22.9,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6756,
+"rho_max": 1.0155,
+"tau_median": 2.55,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6421,
+"rho_max": 0.9015,
+"tau_median": 2.26,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5764,
+"lag": 5
+},
+"bear->steer": {
+"bits": 0.3395,
+"lag": 0
+},
+"bear->cord0": {
+"bits": 0.3487,
+"lag": 0
+},
+"bear->cordmid": {
+"bits": 0.3755,
+"lag": 0
+},
+"bear->cordlast": {
+"bits": 0.3963,
+"lag": 0
+}
+},
+"te": {
+"eye->steer": 0.0257,
+"steer->cord0": 1.6165,
+"cord0->cordlast": 0.2218
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0017,
+"latency": 13
+},
+"steer": {
+"gain": 4.6063,
+"latency": 0
+},
+"cord": {
+"gain": 3.2048,
+"latency": 5
+},
+"legs": {
+"gain": 1.6784,
+"latency": 9
+},
+"state": {
+"gain": 0.5072,
+"latency": 7,
+"half_life": 7.0,
+"end_over_peak": 0.0503
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0025,
+"latency": 20
+},
+"steer": {
+"gain": 0.0135,
+"latency": 21
+},
+"cord": {
+"gain": 1.1887,
+"latency": 10
+},
+"legs": {
+"gain": 0.7654,
+"latency": 18
+},
+"state": {
+"gain": 0.2736,
+"latency": 12,
+"half_life": 6.5,
+"end_over_peak": 0.0312
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 17.1,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.4875,
+"energy": 0.3242,
+"saturated": 0.0543,
+"silent": 0.0198,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.4868,
+"energy": 0.3234,
+"saturated": 0.0545,
+"silent": 0.0196,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.4674,
+"energy": 0.3087,
+"saturated": 0.1042,
+"silent": 0.0243,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3429,
+"energy": 0.1582,
+"saturated": 0.0,
+"silent": 0.0371,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7177,
+"energy": 0.6072,
+"saturated": 0.5646,
+"silent": 0.0168,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7372,
+"energy": 0.6299,
+"saturated": 0.5749,
+"silent": 0.0148,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.6986,
+"p95": 1.0104,
+"rms": 0.7179
+},
+"steer": {
+"median": 0.7464,
+"p95": 1.0588,
+"rms": 0.7453
+},
+"cord": {
+"median": 0.9105,
+"p95": 1.0434,
+"rms": 0.7886
+},
+"legs": {
+"median": 1.0675,
+"p95": 1.09,
+"rms": 1.0644
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.7618,
+"p95": 1.0434,
+"rms": 0.741
+},
+"cordmid": {
+"median": 0.8181,
+"p95": 1.0216,
+"rms": 0.7482
+},
+"cordlast": {
+"median": 0.8439,
+"p95": 1.0046,
+"rms": 0.7502
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.917,
+"rho_max": 1.0316,
+"tau_median": 11.55,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.9298,
+"rho_max": 0.9963,
+"tau_median": 13.74,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7617,
+"rho_max": 0.8435,
+"tau_median": 3.67,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.6943,
+"rho_max": 0.9783,
+"tau_median": 2.91,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6489,
+"rho_max": 1.0017,
+"tau_median": 2.31,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6416,
+"rho_max": 0.9415,
+"tau_median": 2.25,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.267,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.461,
+"lag": 4
+},
+"bear->cord0": {
+"bits": 0.4594,
+"lag": 5
+},
+"bear->cordmid": {
+"bits": 0.451,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.443,
+"lag": 12
+}
+},
+"te": {
+"eye->steer": 0.0493,
+"steer->cord0": 1.3957,
+"cord0->cordlast": 0.274
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0047,
+"latency": 127
+},
+"steer": {
+"gain": 0.1181,
+"latency": 0
+},
+"cord": {
+"gain": 0.1136,
+"latency": 2
+},
+"legs": {
+"gain": 0.0979,
+"latency": 45
+},
+"state": {
+"gain": 0.0301,
+"latency": 101,
+"half_life": 9.0,
+"end_over_peak": 0.043
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0243,
+"latency": 191
+},
+"steer": {
+"gain": 0.0839,
+"latency": 144
+},
+"cord": {
+"gain": 0.616,
+"latency": 0
+},
+"legs": {
+"gain": 0.5095,
+"latency": 43
+},
+"state": {
+"gain": 0.1534,
+"latency": 46,
+"half_life": 8.0,
+"end_over_peak": 0.0455
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 18.0,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5249,
+"energy": 0.3684,
+"saturated": 0.0606,
+"silent": 0.0075,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5246,
+"energy": 0.3682,
+"saturated": 0.0608,
+"silent": 0.0074,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.2309,
+"energy": 0.104,
+"saturated": 0.0186,
+"silent": 0.0519,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2131,
+"energy": 0.0682,
+"saturated": 0.0,
+"silent": 0.0412,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7107,
+"energy": 0.5971,
+"saturated": 0.5445,
+"silent": 0.0186,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7265,
+"energy": 0.6183,
+"saturated": 0.5865,
+"silent": 0.0179,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.3542,
+"rms": 0.1539
+},
+"steer": {
+"median": 0.1938,
+"p95": 0.947,
+"rms": 0.446
+},
+"cord": {
+"median": 0.2689,
+"p95": 0.9666,
+"rms": 0.5195
+},
+"legs": {
+"median": 1.0698,
+"p95": 1.0955,
+"rms": 1.0673
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 0.9436,
+"rms": 0.4497
+},
+"cordmid": {
+"median": 0.2378,
+"p95": 0.9541,
+"rms": 0.4849
+},
+"cordlast": {
+"median": 0.2689,
+"p95": 0.9493,
+"rms": 0.507
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8385,
+"rho_max": 0.9902,
+"tau_median": 5.68,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8385,
+"rho_max": 0.9554,
+"tau_median": 5.68,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8638,
+"rho_max": 0.8677,
+"tau_median": 6.83,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9573,
+"rho_max": 0.9573,
+"tau_median": 22.9,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6569,
+"rho_max": 0.9546,
+"tau_median": 2.38,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6416,
+"rho_max": 0.8945,
+"tau_median": 2.25,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.1289,
+"lag": 5
+},
+"bear->steer": {
+"bits": 0.6273,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.6423,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.6959,
+"lag": 11
+},
+"bear->cordlast": {
+"bits": 0.7406,
+"lag": 14
+}
+},
+"te": {
+"eye->steer": 0.3974,
+"steer->cord0": 1.5436,
+"cord0->cordlast": 0.1585
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0445,
+"latency": 86
+},
+"steer": {
+"gain": 2.7791,
+"latency": 0
+},
+"cord": {
+"gain": 1.722,
+"latency": 2
+},
+"legs": {
+"gain": 1.5248,
+"latency": 3
+},
+"state": {
+"gain": 0.4078,
+"latency": 6,
+"half_life": 6.0,
+"end_over_peak": 0.0194
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0081,
+"latency": 79
+},
+"steer": {
+"gain": 0.0407,
+"latency": 107
+},
+"cord": {
+"gain": 0.6299,
+"latency": 0
+},
+"legs": {
+"gain": 0.5723,
+"latency": 0
+},
+"state": {
+"gain": 0.1344,
+"latency": 4,
+"half_life": 7.0,
+"end_over_peak": 0.0521
+}
+}
+}
+},
+{
+"job": {
+"seed": 2,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 19.4,
+"score": {
+"eaten": 3
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5214,
+"energy": 0.3636,
+"saturated": 0.061,
+"silent": 0.0075,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.5207,
+"energy": 0.3631,
+"saturated": 0.0609,
+"silent": 0.0079,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.2324,
+"energy": 0.1071,
+"saturated": 0.0189,
+"silent": 0.0516,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2283,
+"energy": 0.0821,
+"saturated": 0.0,
+"silent": 0.0413,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7152,
+"energy": 0.6021,
+"saturated": 0.5478,
+"silent": 0.0181,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7266,
+"energy": 0.6184,
+"saturated": 0.5853,
+"silent": 0.0177,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.3526,
+"rms": 0.143
+},
+"steer": {
+"median": 0.1938,
+"p95": 1.0578,
+"rms": 0.5244
+},
+"cord": {
+"median": 0.2689,
+"p95": 1.0396,
+"rms": 0.5645
+},
+"legs": {
+"median": 1.0674,
+"p95": 1.0909,
+"rms": 1.0657
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.1953,
+"p95": 1.0396,
+"rms": 0.5204
+},
+"cordmid": {
+"median": 0.2378,
+"p95": 1.0192,
+"rms": 0.5362
+},
+"cordlast": {
+"median": 0.2689,
+"p95": 1.0001,
+"rms": 0.5458
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8385,
+"rho_max": 0.9873,
+"tau_median": 5.68,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8385,
+"rho_max": 0.9769,
+"tau_median": 5.68,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.8638,
+"rho_max": 0.8796,
+"tau_median": 6.83,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9573,
+"rho_max": 0.9752,
+"tau_median": 22.9,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6573,
+"rho_max": 0.9901,
+"tau_median": 2.38,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6418,
+"rho_max": 1.0043,
+"tau_median": 2.26,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.2811,
+"lag": 2
+},
+"bear->steer": {
+"bits": 0.1977,
+"lag": 0
+},
+"bear->cord0": {
+"bits": 0.2049,
+"lag": 0
+},
+"bear->cordmid": {
+"bits": 0.2307,
+"lag": 0
+},
+"bear->cordlast": {
+"bits": 0.2522,
+"lag": 0
+}
+},
+"te": {
+"eye->steer": 0.3422,
+"steer->cord0": 1.0694,
+"cord0->cordlast": 0.1474
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0528,
+"latency": 133
+},
+"steer": {
+"gain": 1.683,
+"latency": 0
+},
+"cord": {
+"gain": 1.0985,
+"latency": 1
+},
+"legs": {
+"gain": 1.052,
+"latency": 3
+},
+"state": {
+"gain": 0.3419,
+"latency": 5,
+"half_life": 8.5,
+"end_over_peak": 0.1864
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0344,
+"latency": 147
+},
+"steer": {
+"gain": 0.1647,
+"latency": 144
+},
+"cord": {
+"gain": 0.7925,
+"latency": 3
+},
+"legs": {
+"gain": 0.8156,
+"latency": 11
+},
+"state": {
+"gain": 0.2072,
+"latency": 8,
+"half_life": 8.0,
+"end_over_peak": 0.2268
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.6,
+"score": {
+"eaten": 11
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6363,
+"energy": 0.4674,
+"saturated": 0.0675,
+"silent": 0.007,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.6358,
+"energy": 0.4674,
+"saturated": 0.067,
+"silent": 0.0074,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.4628,
+"energy": 0.3044,
+"saturated": 0.1122,
+"silent": 0.0234,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1709,
+"energy": 0.0506,
+"saturated": 0.0,
+"silent": 0.0743,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7147,
+"energy": 0.6021,
+"saturated": 0.5549,
+"silent": 0.0178,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7221,
+"energy": 0.6123,
+"saturated": 0.5784,
+"silent": 0.019,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3678,
+"p95": 0.5563,
+"rms": 0.3568
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.9655,
+"rms": 0.3861
+},
+"cord": {
+"median": 0.2459,
+"p95": 0.9602,
+"rms": 0.42
+},
+"legs": {
+"median": 1.0416,
+"p95": 1.079,
+"rms": 1.0284
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.9516,
+"rms": 0.3843
+},
+"cordmid": {
+"median": 0.24,
+"p95": 0.9473,
+"rms": 0.3913
+},
+"cordlast": {
+"median": 0.2459,
+"p95": 0.9322,
+"rms": 0.3901
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8467,
+"rho_max": 0.9061,
+"tau_median": 6.01,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8535,
+"rho_max": 0.9072,
+"tau_median": 6.32,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6552,
+"rho_max": 0.7931,
+"tau_median": 2.37,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9262,
+"rho_max": 0.9472,
+"tau_median": 13.05,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6609,
+"rho_max": 1.0911,
+"tau_median": 2.41,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6547,
+"rho_max": 0.8626,
+"tau_median": 2.36,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.6334,
+"lag": 3
+},
+"bear->steer": {
+"bits": 0.1383,
+"lag": 3
+},
+"bear->cord0": {
+"bits": 0.1441,
+"lag": 5
+},
+"bear->cordmid": {
+"bits": 0.154,
+"lag": 7
+},
+"bear->cordlast": {
+"bits": 0.1584,
+"lag": 8
+}
+},
+"te": {
+"eye->steer": 0.165,
+"steer->cord0": 2.2203,
+"cord0->cordlast": 0.8188
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0003,
+"latency": 3
+},
+"steer": {
+"gain": 9.2981,
+"latency": 0
+},
+"cord": {
+"gain": 6.601,
+"latency": 4
+},
+"legs": {
+"gain": 3.6386,
+"latency": 3
+},
+"state": {
+"gain": 1.1367,
+"latency": 5,
+"half_life": 5.0,
+"end_over_peak": 0.177
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0009,
+"latency": 3
+},
+"steer": {
+"gain": 0.007,
+"latency": 4
+},
+"cord": {
+"gain": 0.7766,
+"latency": 3
+},
+"legs": {
+"gain": 0.5558,
+"latency": 3
+},
+"state": {
+"gain": 0.1329,
+"latency": 4,
+"half_life": 4.0,
+"end_over_peak": 0.0875
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 17.5,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.5635,
+"energy": 0.3947,
+"saturated": 0.0651,
+"silent": 0.0141,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.5614,
+"energy": 0.3941,
+"saturated": 0.0703,
+"silent": 0.0131,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.5662,
+"energy": 0.4178,
+"saturated": 0.1836,
+"silent": 0.0135,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.333,
+"energy": 0.1479,
+"saturated": 0.0,
+"silent": 0.0375,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.723,
+"energy": 0.6128,
+"saturated": 0.5662,
+"silent": 0.0173,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7272,
+"energy": 0.6178,
+"saturated": 0.5729,
+"silent": 0.017,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.4417,
+"p95": 0.6451,
+"rms": 0.449
+},
+"steer": {
+"median": 0.7703,
+"p95": 1.0402,
+"rms": 0.7391
+},
+"cord": {
+"median": 0.8661,
+"p95": 1.026,
+"rms": 0.7685
+},
+"legs": {
+"median": 1.0446,
+"p95": 1.0828,
+"rms": 1.0264
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.7708,
+"p95": 1.0251,
+"rms": 0.7317
+},
+"cordmid": {
+"median": 0.7822,
+"p95": 1.0056,
+"rms": 0.729
+},
+"cordlast": {
+"median": 0.7778,
+"p95": 0.9878,
+"rms": 0.72
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8851,
+"rho_max": 0.9576,
+"tau_median": 8.19,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.886,
+"rho_max": 0.9286,
+"tau_median": 8.26,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6499,
+"rho_max": 0.6874,
+"tau_median": 2.32,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.779,
+"rho_max": 0.9468,
+"tau_median": 4.86,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6609,
+"rho_max": 0.986,
+"tau_median": 2.42,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6491,
+"rho_max": 0.9151,
+"tau_median": 2.31,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.3053,
+"lag": 2
+},
+"bear->steer": {
+"bits": 0.4618,
+"lag": 4
+},
+"bear->cord0": {
+"bits": 0.4646,
+"lag": 5
+},
+"bear->cordmid": {
+"bits": 0.4637,
+"lag": 7
+},
+"bear->cordlast": {
+"bits": 0.4626,
+"lag": 8
+}
+},
+"te": {
+"eye->steer": 0.1202,
+"steer->cord0": 2.3496,
+"cord0->cordlast": 1.0454
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0513,
+"latency": 113
+},
+"steer": {
+"gain": 0.1283,
+"latency": 1
+},
+"cord": {
+"gain": 0.2449,
+"latency": 80
+},
+"legs": {
+"gain": 0.2028,
+"latency": 136
+},
+"state": {
+"gain": 0.069,
+"latency": 87,
+"half_life": 5.0,
+"end_over_peak": 0.2905
+}
+},
+"steer": {
+"eye": {
+"gain": 0.2047,
+"latency": 122
+},
+"steer": {
+"gain": 0.51,
+"latency": 132
+},
+"cord": {
+"gain": 1.0978,
+"latency": 80
+},
+"legs": {
+"gain": 0.6842,
+"latency": 93
+},
+"state": {
+"gain": 0.2624,
+"latency": 83,
+"half_life": 5.0,
+"end_over_peak": 0.329
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.1,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6632,
+"energy": 0.4968,
+"saturated": 0.0668,
+"silent": 0.0056,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.6615,
+"energy": 0.4949,
+"saturated": 0.067,
+"silent": 0.0054,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.4861,
+"energy": 0.3391,
+"saturated": 0.1488,
+"silent": 0.0248,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1775,
+"energy": 0.0514,
+"saturated": 0.0,
+"silent": 0.0616,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7139,
+"energy": 0.6013,
+"saturated": 0.5541,
+"silent": 0.0177,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7215,
+"energy": 0.6117,
+"saturated": 0.577,
+"silent": 0.0189,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.5787,
+"p95": 1.0236,
+"rms": 0.6722
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.9359,
+"rms": 0.391
+},
+"cord": {
+"median": 0.2459,
+"p95": 0.9376,
+"rms": 0.4311
+},
+"legs": {
+"median": 1.0421,
+"p95": 1.082,
+"rms": 1.0298
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.9272,
+"rms": 0.3945
+},
+"cordmid": {
+"median": 0.24,
+"p95": 0.9258,
+"rms": 0.4069
+},
+"cordlast": {
+"median": 0.2459,
+"p95": 0.9138,
+"rms": 0.4074
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8402,
+"rho_max": 0.8788,
+"tau_median": 5.74,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.842,
+"rho_max": 0.8752,
+"tau_median": 5.82,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6311,
+"rho_max": 0.7931,
+"tau_median": 2.17,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9262,
+"rho_max": 0.9449,
+"tau_median": 13.05,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6624,
+"rho_max": 1.0423,
+"tau_median": 2.43,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6657,
+"rho_max": 0.8449,
+"tau_median": 2.46,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.4686,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.0776,
+"lag": 7
+},
+"bear->cord0": {
+"bits": 0.0793,
+"lag": 8
+},
+"bear->cordmid": {
+"bits": 0.0826,
+"lag": 19
+},
+"bear->cordlast": {
+"bits": 0.0843,
+"lag": 19
+}
+},
+"te": {
+"eye->steer": 0.1178,
+"steer->cord0": 2.0124,
+"cord0->cordlast": 0.888
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.001,
+"latency": 10
+},
+"steer": {
+"gain": 9.2981,
+"latency": 0
+},
+"cord": {
+"gain": 6.601,
+"latency": 4
+},
+"legs": {
+"gain": 3.6383,
+"latency": 4
+},
+"state": {
+"gain": 1.1367,
+"latency": 6,
+"half_life": 5.0,
+"end_over_peak": 0.1298
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0032,
+"latency": 5
+},
+"steer": {
+"gain": 0.0149,
+"latency": 5
+},
+"cord": {
+"gain": 0.7715,
+"latency": 3
+},
+"legs": {
+"gain": 0.5557,
+"latency": 2
+},
+"state": {
+"gain": 0.1643,
+"latency": 4,
+"half_life": 4.0,
+"end_over_peak": 0.1187
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 17.5,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6251,
+"energy": 0.4596,
+"saturated": 0.0687,
+"silent": 0.0088,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.6257,
+"energy": 0.4591,
+"saturated": 0.0691,
+"silent": 0.0086,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.5559,
+"energy": 0.4171,
+"saturated": 0.2013,
+"silent": 0.0192,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2731,
+"energy": 0.1042,
+"saturated": 0.0,
+"silent": 0.0312,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.718,
+"energy": 0.6072,
+"saturated": 0.5603,
+"silent": 0.0178,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.722,
+"energy": 0.6122,
+"saturated": 0.5722,
+"silent": 0.0184,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.9113,
+"p95": 1.0344,
+"rms": 0.7983
+},
+"steer": {
+"median": 0.4269,
+"p95": 1.0168,
+"rms": 0.5835
+},
+"cord": {
+"median": 0.5531,
+"p95": 1.0,
+"rms": 0.6253
+},
+"legs": {
+"median": 1.0451,
+"p95": 1.0839,
+"rms": 1.03
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.4434,
+"p95": 0.9999,
+"rms": 0.5853
+},
+"cordmid": {
+"median": 0.4739,
+"p95": 0.9856,
+"rms": 0.5953
+},
+"cordlast": {
+"median": 0.4834,
+"p95": 0.9676,
+"rms": 0.5928
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8656,
+"rho_max": 0.8924,
+"tau_median": 6.93,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8592,
+"rho_max": 0.9665,
+"tau_median": 6.59,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6053,
+"rho_max": 0.7931,
+"tau_median": 1.99,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.8286,
+"rho_max": 0.9262,
+"tau_median": 5.36,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6911,
+"rho_max": 1.0565,
+"tau_median": 2.71,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.646,
+"rho_max": 0.8518,
+"tau_median": 2.29,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.8347,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.2888,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.2853,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.2789,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.276,
+"lag": 10
+}
+},
+"te": {
+"eye->steer": 0.0981,
+"steer->cord0": 1.6351,
+"cord0->cordlast": 1.1107
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0097,
+"latency": 19
+},
+"steer": {
+"gain": 0.3878,
+"latency": 0
+},
+"cord": {
+"gain": 0.2207,
+"latency": 2
+},
+"legs": {
+"gain": 0.1352,
+"latency": 3
+},
+"state": {
+"gain": 0.0401,
+"latency": 6,
+"half_life": 5.5,
+"end_over_peak": 0.0802
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0203,
+"latency": 14
+},
+"steer": {
+"gain": 0.1002,
+"latency": 19
+},
+"cord": {
+"gain": 0.618,
+"latency": 0
+},
+"legs": {
+"gain": 0.575,
+"latency": 0
+},
+"state": {
+"gain": 0.1252,
+"latency": 3,
+"half_life": 5.5,
+"end_over_peak": 0.0482
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 18.9,
+"score": {
+"eaten": 10
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6838,
+"energy": 0.5157,
+"saturated": 0.0629,
+"silent": 0.0034,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.6843,
+"energy": 0.5161,
+"saturated": 0.0626,
+"silent": 0.0037,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.4232,
+"energy": 0.2615,
+"saturated": 0.0832,
+"silent": 0.027,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1426,
+"energy": 0.0352,
+"saturated": 0.0,
+"silent": 0.0848,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7136,
+"energy": 0.6007,
+"saturated": 0.5543,
+"silent": 0.0175,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7223,
+"energy": 0.6125,
+"saturated": 0.5786,
+"silent": 0.0189,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.1104,
+"p95": 0.4211,
+"rms": 0.2344
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.7988,
+"rms": 0.3081
+},
+"cord": {
+"median": 0.2459,
+"p95": 0.8468,
+"rms": 0.3372
+},
+"legs": {
+"median": 1.0406,
+"p95": 1.0783,
+"rms": 1.0298
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.8036,
+"rms": 0.3113
+},
+"cordmid": {
+"median": 0.24,
+"p95": 0.8259,
+"rms": 0.3228
+},
+"cordlast": {
+"median": 0.2459,
+"p95": 0.8191,
+"rms": 0.3242
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8274,
+"rho_max": 0.8799,
+"tau_median": 5.28,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8216,
+"rho_max": 0.8651,
+"tau_median": 5.1,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7361,
+"rho_max": 0.7931,
+"tau_median": 3.28,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9262,
+"rho_max": 0.9463,
+"tau_median": 13.05,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6662,
+"rho_max": 1.0748,
+"tau_median": 2.46,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6591,
+"rho_max": 0.9235,
+"tau_median": 2.4,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.4597,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.2082,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 0.2129,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 0.2193,
+"lag": 9
+},
+"bear->cordlast": {
+"bits": 0.222,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.341,
+"steer->cord0": 1.5979,
+"cord0->cordlast": 0.7443
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0229,
+"latency": 13
+},
+"steer": {
+"gain": 7.9888,
+"latency": 0
+},
+"cord": {
+"gain": 5.2069,
+"latency": 3
+},
+"legs": {
+"gain": 4.5691,
+"latency": 2
+},
+"state": {
+"gain": 1.1035,
+"latency": 5,
+"half_life": 4.0,
+"end_over_peak": 0.0831
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0065,
+"latency": 12
+},
+"steer": {
+"gain": 0.0499,
+"latency": 8
+},
+"cord": {
+"gain": 0.7716,
+"latency": 3
+},
+"legs": {
+"gain": 0.613,
+"latency": 2
+},
+"state": {
+"gain": 0.1521,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.0473
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 4,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 20.6,
+"score": {
+"eaten": 14
+},
+"budget": {
+"eye": {
+"mean_abs": 0.653,
+"energy": 0.4851,
+"saturated": 0.0624,
+"silent": 0.0058,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.6506,
+"energy": 0.4829,
+"saturated": 0.0629,
+"silent": 0.0062,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.4685,
+"energy": 0.3076,
+"saturated": 0.094,
+"silent": 0.0242,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.2368,
+"energy": 0.0872,
+"saturated": 0.0,
+"silent": 0.0539,
+"n": 64
+},
+"wave": {
+"mean_abs": 0.5306,
+"energy": 0.3575,
+"saturated": 0.1004,
+"silent": 0.0167,
+"n": 96
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7186,
+"energy": 0.6076,
+"saturated": 0.562,
+"silent": 0.0177,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7227,
+"energy": 0.613,
+"saturated": 0.5723,
+"silent": 0.0179,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.2267,
+"p95": 0.4125,
+"rms": 0.2537
+},
+"steer": {
+"median": 0.2273,
+"p95": 1.0142,
+"rms": 0.5317
+},
+"cord": {
+"median": 0.3021,
+"p95": 1.0044,
+"rms": 0.5621
+},
+"legs": {
+"median": 1.0431,
+"p95": 1.0825,
+"rms": 1.0305
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2388,
+"p95": 1.0044,
+"rms": 0.5335
+},
+"cordmid": {
+"median": 0.2613,
+"p95": 0.9897,
+"rms": 0.5423
+},
+"cordlast": {
+"median": 0.2679,
+"p95": 0.9734,
+"rms": 0.5397
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8344,
+"rho_max": 0.8629,
+"tau_median": 5.52,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.842,
+"rho_max": 0.8957,
+"tau_median": 5.82,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6787,
+"rho_max": 0.7931,
+"tau_median": 2.58,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.8927,
+"rho_max": 0.9433,
+"tau_median": 9.47,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7884,
+"rho_max": 1.0439,
+"tau_median": 4.25,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6642,
+"rho_max": 0.8513,
+"tau_median": 2.44,
+"pairs": 56
+},
+"legR": {
+"rho_median": 0.6557,
+"rho_max": 0.8964,
+"tau_median": 2.37,
+"pairs": 56
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.9799,
+"lag": 6
+},
+"bear->steer": {
+"bits": 0.3238,
+"lag": 4
+},
+"bear->cord0": {
+"bits": 0.3231,
+"lag": 5
+},
+"bear->cordmid": {
+"bits": 0.3194,
+"lag": 7
+},
+"bear->cordlast": {
+"bits": 0.3172,
+"lag": 8
+}
+},
+"te": {
+"eye->steer": 0.4619,
+"steer->cord0": 1.4042,
+"cord0->cordlast": 0.9563
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.043,
+"latency": 28
+},
+"steer": {
+"gain": 2.7067,
+"latency": 0
+},
+"cord": {
+"gain": 2.1555,
+"latency": 3
+},
+"legs": {
+"gain": 1.1922,
+"latency": 3
+},
+"state": {
+"gain": 0.3601,
+"latency": 5,
+"half_life": 5.5,
+"end_over_peak": 0.0386
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0111,
+"latency": 27
+},
+"steer": {
+"gain": 0.078,
+"latency": 28
+},
+"cord": {
+"gain": 0.7277,
+"latency": 1
+},
+"legs": {
+"gain": 0.5498,
+"latency": 0
+},
+"state": {
+"gain": 0.1224,
+"latency": 4,
+"half_life": 4.5,
+"end_over_peak": 0.0313
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.2,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6911,
+"energy": 0.5215,
+"saturated": 0.0645,
+"silent": 0.003,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.6917,
+"energy": 0.5217,
+"saturated": 0.062,
+"silent": 0.0025,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.4076,
+"energy": 0.2489,
+"saturated": 0.0889,
+"silent": 0.0277,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1829,
+"energy": 0.0521,
+"saturated": 0.0,
+"silent": 0.0397,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7069,
+"energy": 0.5916,
+"saturated": 0.5401,
+"silent": 0.0191,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7287,
+"energy": 0.621,
+"saturated": 0.5904,
+"silent": 0.0183,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.5017,
+"rms": 0.1954
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.9722,
+"rms": 0.3498
+},
+"cord": {
+"median": 0.2997,
+"p95": 0.9956,
+"rms": 0.4179
+},
+"legs": {
+"median": 1.068,
+"p95": 1.0934,
+"rms": 1.0663
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.9695,
+"rms": 0.3504
+},
+"cordmid": {
+"median": 0.2655,
+"p95": 0.9761,
+"rms": 0.3814
+},
+"cordlast": {
+"median": 0.2997,
+"p95": 0.9738,
+"rms": 0.4047
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8008,
+"rho_max": 0.914,
+"tau_median": 4.5,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8008,
+"rho_max": 0.8944,
+"tau_median": 4.5,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7931,
+"rho_max": 0.7931,
+"tau_median": 4.31,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9523,
+"rho_max": 0.9695,
+"tau_median": 20.45,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6746,
+"rho_max": 1.0789,
+"tau_median": 2.54,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6394,
+"rho_max": 0.8822,
+"tau_median": 2.24,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.5291,
+"lag": 5
+},
+"bear->steer": {
+"bits": 0.3082,
+"lag": 4
+},
+"bear->cord0": {
+"bits": 0.3186,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.3439,
+"lag": 11
+},
+"bear->cordlast": {
+"bits": 0.3638,
+"lag": 14
+}
+},
+"te": {
+"eye->steer": 0.157,
+"steer->cord0": 2.4652,
+"cord0->cordlast": 0.1782
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0141,
+"latency": 23
+},
+"steer": {
+"gain": 7.352,
+"latency": 0
+},
+"cord": {
+"gain": 4.9651,
+"latency": 5
+},
+"legs": {
+"gain": 4.4153,
+"latency": 6
+},
+"state": {
+"gain": 1.1472,
+"latency": 9,
+"half_life": 6.5,
+"end_over_peak": 0.0308
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0064,
+"latency": 20
+},
+"steer": {
+"gain": 0.0363,
+"latency": 25
+},
+"cord": {
+"gain": 1.029,
+"latency": 12
+},
+"legs": {
+"gain": 0.9485,
+"latency": 24
+},
+"state": {
+"gain": 0.253,
+"latency": 14,
+"half_life": 5.5,
+"end_over_peak": 0.0342
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 8,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 15.9,
+"score": {
+"eaten": 9
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6396,
+"energy": 0.4707,
+"saturated": 0.0686,
+"silent": 0.0074,
+"n": 128
+},
+"eye_mirror": {
+"mean_abs": 0.642,
+"energy": 0.4732,
+"saturated": 0.0661,
+"silent": 0.0067,
+"n": 128
+},
+"steer": {
+"mean_abs": 0.5058,
+"energy": 0.3557,
+"saturated": 0.1589,
+"silent": 0.0175,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.27,
+"energy": 0.1081,
+"saturated": 0.0,
+"silent": 0.0315,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7154,
+"energy": 0.6027,
+"saturated": 0.549,
+"silent": 0.0174,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7305,
+"energy": 0.6227,
+"saturated": 0.5854,
+"silent": 0.0168,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3402,
+"p95": 0.6287,
+"rms": 0.3695
+},
+"steer": {
+"median": 0.2162,
+"p95": 1.0177,
+"rms": 0.5937
+},
+"cord": {
+"median": 0.2997,
+"p95": 1.01,
+"rms": 0.6368
+},
+"legs": {
+"median": 1.0681,
+"p95": 1.0934,
+"rms": 1.0661
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 1.0096,
+"rms": 0.5903
+},
+"cordmid": {
+"median": 0.2655,
+"p95": 1.0016,
+"rms": 0.6069
+},
+"cordlast": {
+"median": 0.2997,
+"p95": 0.9914,
+"rms": 0.6155
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8503,
+"rho_max": 0.9038,
+"tau_median": 6.21,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8448,
+"rho_max": 0.9025,
+"tau_median": 5.95,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6854,
+"rho_max": 0.7984,
+"tau_median": 2.65,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9507,
+"rho_max": 0.9682,
+"tau_median": 19.81,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6625,
+"rho_max": 0.9512,
+"tau_median": 2.43,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6364,
+"rho_max": 0.9225,
+"tau_median": 2.21,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.8686,
+"lag": 2
+},
+"bear->steer": {
+"bits": 1.1002,
+"lag": 6
+},
+"bear->cord0": {
+"bits": 1.1034,
+"lag": 7
+},
+"bear->cordmid": {
+"bits": 1.1165,
+"lag": 12
+},
+"bear->cordlast": {
+"bits": 1.1266,
+"lag": 15
+}
+},
+"te": {
+"eye->steer": 0.0724,
+"steer->cord0": 1.8129,
+"cord0->cordlast": 0.2582
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.1064,
+"latency": 131
+},
+"steer": {
+"gain": 1.525,
+"latency": 0
+},
+"cord": {
+"gain": 1.4537,
+"latency": 6
+},
+"legs": {
+"gain": 1.599,
+"latency": 7
+},
+"state": {
+"gain": 0.4803,
+"latency": 22,
+"half_life": 7.5,
+"end_over_peak": 0.1869
+}
+},
+"steer": {
+"eye": {
+"gain": 0.024,
+"latency": 87
+},
+"steer": {
+"gain": 0.1134,
+"latency": 88
+},
+"cord": {
+"gain": 0.6309,
+"latency": 0
+},
+"legs": {
+"gain": 0.5572,
+"latency": 18
+},
+"state": {
+"gain": 0.1584,
+"latency": 19,
+"half_life": 6.0,
+"end_over_peak": 0.0362
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 15.8,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.7027,
+"energy": 0.534,
+"saturated": 0.0643,
+"silent": 0.002,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.6998,
+"energy": 0.5305,
+"saturated": 0.0638,
+"silent": 0.002,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.4176,
+"energy": 0.2629,
+"saturated": 0.1044,
+"silent": 0.0283,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1809,
+"energy": 0.0512,
+"saturated": 0.0,
+"silent": 0.0433,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7063,
+"energy": 0.5908,
+"saturated": 0.5386,
+"silent": 0.0191,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7296,
+"energy": 0.6222,
+"saturated": 0.5921,
+"silent": 0.0183,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.9545,
+"rms": 0.3361
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.9716,
+"rms": 0.34
+},
+"cord": {
+"median": 0.2997,
+"p95": 0.9895,
+"rms": 0.4032
+},
+"legs": {
+"median": 1.068,
+"p95": 1.0934,
+"rms": 1.0661
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.9705,
+"rms": 0.3412
+},
+"cordmid": {
+"median": 0.2655,
+"p95": 0.9764,
+"rms": 0.3712
+},
+"cordlast": {
+"median": 0.2997,
+"p95": 0.9733,
+"rms": 0.3934
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.7888,
+"rho_max": 0.8742,
+"tau_median": 4.22,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.7888,
+"rho_max": 0.8621,
+"tau_median": 4.22,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7931,
+"rho_max": 0.7931,
+"tau_median": 4.31,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9523,
+"rho_max": 0.9777,
+"tau_median": 20.45,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6764,
+"rho_max": 0.9941,
+"tau_median": 2.56,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6413,
+"rho_max": 0.8965,
+"tau_median": 2.25,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.4528,
+"lag": 5
+},
+"bear->steer": {
+"bits": 0.2829,
+"lag": 2
+},
+"bear->cord0": {
+"bits": 0.2867,
+"lag": 4
+},
+"bear->cordmid": {
+"bits": 0.2977,
+"lag": 8
+},
+"bear->cordlast": {
+"bits": 0.3069,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.0743,
+"steer->cord0": 2.1906,
+"cord0->cordlast": 0.1481
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0002,
+"latency": 37
+},
+"steer": {
+"gain": 8.4611,
+"latency": 0
+},
+"cord": {
+"gain": 5.6487,
+"latency": 5
+},
+"legs": {
+"gain": 5.9295,
+"latency": 6
+},
+"state": {
+"gain": 1.5046,
+"latency": 13,
+"half_life": 6.5,
+"end_over_peak": 0.0437
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0022,
+"latency": 7
+},
+"steer": {
+"gain": 0.0069,
+"latency": 8
+},
+"cord": {
+"gain": 1.3545,
+"latency": 17
+},
+"legs": {
+"gain": 1.2195,
+"latency": 24
+},
+"state": {
+"gain": 0.3579,
+"latency": 21,
+"half_life": 5.0,
+"end_over_peak": 0.0351
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 12,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 14.9,
+"score": {
+"eaten": 12
+},
+"budget": {
+"eye": {
+"mean_abs": 0.6184,
+"energy": 0.4534,
+"saturated": 0.0709,
+"silent": 0.0098,
+"n": 192
+},
+"eye_mirror": {
+"mean_abs": 0.6175,
+"energy": 0.4519,
+"saturated": 0.0685,
+"silent": 0.0096,
+"n": 192
+},
+"steer": {
+"mean_abs": 0.5915,
+"energy": 0.4587,
+"saturated": 0.2393,
+"silent": 0.0172,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3531,
+"energy": 0.1565,
+"saturated": 0.0,
+"silent": 0.02,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7211,
+"energy": 0.6108,
+"saturated": 0.5634,
+"silent": 0.0166,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7303,
+"energy": 0.6221,
+"saturated": 0.5736,
+"silent": 0.0156,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.8406,
+"p95": 1.041,
+"rms": 0.7774
+},
+"steer": {
+"median": 0.6687,
+"p95": 1.0397,
+"rms": 0.7321
+},
+"cord": {
+"median": 0.8231,
+"p95": 1.0263,
+"rms": 0.7999
+},
+"legs": {
+"median": 1.07,
+"p95": 1.0934,
+"rms": 1.0673
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.6833,
+"p95": 1.0242,
+"rms": 0.7302
+},
+"cordmid": {
+"median": 0.7503,
+"p95": 1.0095,
+"rms": 0.7513
+},
+"cordlast": {
+"median": 0.7899,
+"p95": 0.9959,
+"rms": 0.7614
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8532,
+"rho_max": 0.9251,
+"tau_median": 6.31,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8489,
+"rho_max": 0.924,
+"tau_median": 6.12,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.5982,
+"rho_max": 0.8005,
+"tau_median": 1.95,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.6916,
+"rho_max": 0.9653,
+"tau_median": 2.77,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6509,
+"rho_max": 0.9833,
+"tau_median": 2.33,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6352,
+"rho_max": 1.0055,
+"tau_median": 2.2,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.6186,
+"lag": 7
+},
+"bear->steer": {
+"bits": 0.5026,
+"lag": 5
+},
+"bear->cord0": {
+"bits": 0.5006,
+"lag": 6
+},
+"bear->cordmid": {
+"bits": 0.4848,
+"lag": 11
+},
+"bear->cordlast": {
+"bits": 0.4703,
+"lag": 14
+}
+},
+"te": {
+"eye->steer": 0.1012,
+"steer->cord0": 1.6436,
+"cord0->cordlast": 0.3012
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0177,
+"latency": 123
+},
+"steer": {
+"gain": 0.2995,
+"latency": 0
+},
+"cord": {
+"gain": 0.2394,
+"latency": 76
+},
+"legs": {
+"gain": 0.28,
+"latency": 64
+},
+"state": {
+"gain": 0.0885,
+"latency": 62,
+"half_life": 9.0,
+"end_over_peak": 0.1301
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0585,
+"latency": 91
+},
+"steer": {
+"gain": 0.1871,
+"latency": 116
+},
+"cord": {
+"gain": 0.6121,
+"latency": 0
+},
+"legs": {
+"gain": 0.5239,
+"latency": 85
+},
+"state": {
+"gain": 0.1539,
+"latency": 116,
+"half_life": 9.0,
+"end_over_peak": 0.0856
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100000
+},
+"ticks": 3000,
+"secs": 17.9,
+"score": {
+"eaten": 5
+},
+"budget": {
+"eye": {
+"mean_abs": 0.7087,
+"energy": 0.5396,
+"saturated": 0.0628,
+"silent": 0.0013,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.7085,
+"energy": 0.5392,
+"saturated": 0.0625,
+"silent": 0.0013,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.3856,
+"energy": 0.2256,
+"saturated": 0.0755,
+"silent": 0.0309,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.1727,
+"energy": 0.0447,
+"saturated": 0.0,
+"silent": 0.0457,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.708,
+"energy": 0.5927,
+"saturated": 0.5419,
+"silent": 0.0189,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7261,
+"energy": 0.6183,
+"saturated": 0.5881,
+"silent": 0.0187,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.0,
+"p95": 0.3554,
+"rms": 0.1187
+},
+"steer": {
+"median": 0.2162,
+"p95": 0.7081,
+"rms": 0.3095
+},
+"cord": {
+"median": 0.2997,
+"p95": 0.8441,
+"rms": 0.3868
+},
+"legs": {
+"median": 1.068,
+"p95": 1.0934,
+"rms": 1.0663
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.2187,
+"p95": 0.7307,
+"rms": 0.314
+},
+"cordmid": {
+"median": 0.2655,
+"p95": 0.7948,
+"rms": 0.352
+},
+"cordlast": {
+"median": 0.2997,
+"p95": 0.8311,
+"rms": 0.3801
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8008,
+"rho_max": 0.8459,
+"tau_median": 4.5,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8008,
+"rho_max": 0.8456,
+"tau_median": 4.5,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.7931,
+"rho_max": 0.7931,
+"tau_median": 4.31,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.9523,
+"rho_max": 0.9761,
+"tau_median": 20.45,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6764,
+"rho_max": 1.0552,
+"tau_median": 2.56,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6394,
+"rho_max": 0.9011,
+"tau_median": 2.24,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 0.4045,
+"lag": 4
+},
+"bear->steer": {
+"bits": 0.373,
+"lag": 0
+},
+"bear->cord0": {
+"bits": 0.3834,
+"lag": 0
+},
+"bear->cordmid": {
+"bits": 0.4126,
+"lag": 0
+},
+"bear->cordlast": {
+"bits": 0.4351,
+"lag": 0
+}
+},
+"te": {
+"eye->steer": 0.1858,
+"steer->cord0": 1.4641,
+"cord0->cordlast": 0.0983
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0152,
+"latency": 16
+},
+"steer": {
+"gain": 7.9074,
+"latency": 0
+},
+"cord": {
+"gain": 5.2462,
+"latency": 4
+},
+"legs": {
+"gain": 5.1192,
+"latency": 6
+},
+"state": {
+"gain": 1.2265,
+"latency": 9,
+"half_life": 6.0,
+"end_over_peak": 0.0381
+}
+},
+"steer": {
+"eye": {
+"gain": 0.0057,
+"latency": 11
+},
+"steer": {
+"gain": 0.0388,
+"latency": 10
+},
+"cord": {
+"gain": 1.1009,
+"latency": 17
+},
+"legs": {
+"gain": 1.1077,
+"latency": 20
+},
+"state": {
+"gain": 0.2461,
+"latency": 21,
+"half_life": 4.5,
+"end_over_peak": 0.0197
+}
+}
+}
+},
+{
+"job": {
+"seed": 3,
+"ns": 8,
+"N": 24,
+"bug": "2222",
+"world": 100001
+},
+"ticks": 3000,
+"secs": 16.5,
+"score": {
+"eaten": 11
+},
+"budget": {
+"eye": {
+"mean_abs": 0.641,
+"energy": 0.4747,
+"saturated": 0.0668,
+"silent": 0.007,
+"n": 384
+},
+"eye_mirror": {
+"mean_abs": 0.6432,
+"energy": 0.4774,
+"saturated": 0.0672,
+"silent": 0.0075,
+"n": 384
+},
+"steer": {
+"mean_abs": 0.5123,
+"energy": 0.3511,
+"saturated": 0.1116,
+"silent": 0.0188,
+"n": 32
+},
+"cord": {
+"mean_abs": 0.3696,
+"energy": 0.1671,
+"saturated": 0.0,
+"silent": 0.0219,
+"n": 128
+},
+"wave": {
+"mean_abs": 0.573,
+"energy": 0.4066,
+"saturated": 0.1605,
+"silent": 0.0099,
+"n": 160
+},
+"clock": {
+"mean_abs": 0.7482,
+"energy": 0.6297,
+"saturated": 0.4791,
+"silent": 0.0143,
+"n": 176
+},
+"legL": {
+"mean_abs": 0.7344,
+"energy": 0.6266,
+"saturated": 0.572,
+"silent": 0.015,
+"n": 32
+},
+"legR": {
+"mean_abs": 0.7201,
+"energy": 0.6102,
+"saturated": 0.5671,
+"silent": 0.0163,
+"n": 32
+}
+},
+"ports": {
+"eye": {
+"median": 0.3384,
+"p95": 0.462,
+"rms": 0.3178
+},
+"steer": {
+"median": 0.8242,
+"p95": 1.0509,
+"rms": 0.7848
+},
+"cord": {
+"median": 0.9189,
+"p95": 1.0255,
+"rms": 0.8321
+},
+"legs": {
+"median": 1.0698,
+"p95": 1.091,
+"rms": 1.0669
+},
+"bear": {
+"median": 1.0,
+"p95": 1.0,
+"rms": 1.0
+},
+"cord0": {
+"median": 0.8307,
+"p95": 1.0255,
+"rms": 0.7783
+},
+"cordmid": {
+"median": 0.8747,
+"p95": 1.0062,
+"rms": 0.7943
+},
+"cordlast": {
+"median": 0.8897,
+"p95": 0.9853,
+"rms": 0.7988
+}
+},
+"spectra": {
+"eye": {
+"rho_median": 0.8478,
+"rho_max": 0.9011,
+"tau_median": 6.06,
+"pairs": 14
+},
+"eye_mirror": {
+"rho_median": 0.8495,
+"rho_max": 0.8804,
+"tau_median": 6.13,
+"pairs": 14
+},
+"steer": {
+"rho_median": 0.6793,
+"rho_max": 0.8062,
+"tau_median": 2.59,
+"pairs": 14
+},
+"cord": {
+"rho_median": 0.6677,
+"rho_max": 0.9565,
+"tau_median": 2.48,
+"pairs": 14
+},
+"wave": {
+"rho_median": 0.7445,
+"rho_max": 1.0505,
+"tau_median": 3.39,
+"pairs": 14
+},
+"clock": {
+"rho_median": 0.6775,
+"rho_max": 0.6775,
+"tau_median": 2.57,
+"pairs": 14
+},
+"legL": {
+"rho_median": 0.6506,
+"rho_max": 0.8563,
+"tau_median": 2.33,
+"pairs": 112
+},
+"legR": {
+"rho_median": 0.6344,
+"rho_max": 1.0049,
+"tau_median": 2.2,
+"pairs": 112
+}
+},
+"mi": {
+"bear->eye": {
+"bits": 1.3804,
+"lag": 2
+},
+"bear->steer": {
+"bits": 0.4124,
+"lag": 3
+},
+"bear->cord0": {
+"bits": 0.4114,
+"lag": 4
+},
+"bear->cordmid": {
+"bits": 0.4071,
+"lag": 8
+},
+"bear->cordlast": {
+"bits": 0.4023,
+"lag": 11
+}
+},
+"te": {
+"eye->steer": 0.3074,
+"steer->cord0": 1.4579,
+"cord0->cordlast": 0.2171
+},
+"twin": {
+"eye": {
+"eye": {
+"gain": 0.0032,
+"latency": 97
+},
+"steer": {
+"gain": 0.7398,
+"latency": 0
+},
+"cord": {
+"gain": 0.4036,
+"latency": 1
+},
+"legs": {
+"gain": 0.3962,
+"latency": 2
+},
+"state": {
+"gain": 0.0513,
+"latency": 5,
+"half_life": 6.5,
+"end_over_peak": 0.036
+}
+},
+"steer": {
+"eye": {
+"gain": 0.009,
+"latency": 95
+},
+"steer": {
+"gain": 0.0372,
+"latency": 61
+},
+"cord": {
+"gain": 0.5687,
+"latency": 0
+},
+"legs": {
+"gain": 0.3489,
+"latency": 0
+},
+"state": {
+"gain": 0.0905,
+"latency": 4,
+"half_life": 8.0,
+"end_over_peak": 0.1009
+}
+}
+}
+}
+]
+}

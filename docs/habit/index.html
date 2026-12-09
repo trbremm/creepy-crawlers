@@ -59,6 +59,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="row"><span>Kind</span><button data-k="0" class="on">puff</button><button data-k="1">prod</button></div>
       <div class="row"><button id="keep" class="on">keep tapping</button><button id="once">tap once</button><button id="move">new place</button><button id="reset">fresh ring</button></div>
       <div class="row"><span>Gap</span><button data-g="4">short</button><button data-g="7" class="on">medium</button><button data-g="14">long</button></div>
+      <div class="row"><span>Rule</span><button data-r="hand curve" class="on">hand curve</button><button data-r="short twigs">short-twig world</button><button data-r="long twigs">long-twig world</button></div>
       <div class="row"><span>Density</span><button data-d="0" class="on">1×</button><button data-d="1">2×</button></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
@@ -89,9 +90,30 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="honest"><b>What holds and what does not.</b> Plastic input links habituate in every run: 6 of 6 (3 stacked on the frozen startle part, 3 trained together with the part), at every density from ½× to 3× and at 24 columns (trained on 12 and 16), 48 of 48 probe settings. All six runs learned nearly the same rule: use-dependent depression (b −0.8 to −1.3) plus anti-Hebbian depression (a −0.2 to −1.6), almost no listener term (c ≈ −0.05), and a recovery time of 52–62 ticks (the teacher's is 50). Stacking costs nothing: the five numbers learn in 600 steps on top of a frozen part.<br><br>
 The control did not fail the way I predicted. I expected adapting points (a neuron that tires) to habituate but to tire for both kinds of touch. Schooled, they do not habituate at all (0 of 32 probe settings, 5 runs): the school turns the fatigue nearly off. Hand-set fatigue strong enough to habituate (10th touch 0.20–0.26) also kills the startle to the <i>other</i> kind (0.25–0.32) and spreads: other places (0.39–0.50) and recovery (0.38–0.50) suffer too, because points that rest above silence tire as well. So a tired neuron cannot tell which input tired it; a tired link can. That is the reason for putting the memory in the link.<br><br>
 Caveats: this is the easiest place for the rule (sensor links, where depression alone is enough), and the teacher's curve is hand-written. Nothing here yet tests links between points, association, or a real creature.</div>
+  <h2 id="world">Without the hand curve: the world as teacher</h2>
+  <p>The rule above learned from a hand-written curve. Here nobody writes the curve (<code>neurons/habit_world.py</code>). Touches come from two hidden kinds of source: <b>twigs</b>, harmless, which sit at one place for a while and touch again and again, and <b>predators</b>, which touch once at a fresh place and bite unless the bug startles. The only teacher is the price of mistakes: a bite costs 6, a startle at a twig costs 1 (scored as a proper scoring rule, so the best startle is the chance that this touch is a predator). The same frozen startle part; only the five rule numbers learn. Two worlds: twigs that stay about 30 ticks, and twigs that stay about 300.</p>
+  <div class="scroll"><table>
+  <tr><th>Who decides how much to startle</th><th class="n">cost per touch, short-twig world</th><th class="n">cost per touch, long-twig world</th><th class="n">predators missed (short / long)</th></tr>
+  <tr><td>always startle</td><td class="n">0.87–0.89</td><td class="n">0.87–0.88</td><td class="n">0.00 / 0.00</td></tr>
+<tr><td>never startle</td><td class="n">0.65–0.76</td><td class="n">0.72–0.78</td><td class="n">1.00 / 1.00</td></tr>
+<tr><td>frozen part, no plasticity</td><td class="n">0.76–0.81</td><td class="n">0.75–0.82</td><td class="n">0.00 / 0.00</td></tr>
+<tr><td>rule from the hand curve (rung 2)</td><td class="n">0.39–0.42</td><td class="n">0.26–0.28</td><td class="n">0.02 / 0.04–0.07</td></tr>
+<tr><td><b>rule schooled in the short-twig world</b></td><td class="n">0.28–0.29</td><td class="n">0.20–0.24</td><td class="n">0.08–0.11 / 0.10–0.18</td></tr>
+<tr><td><b>rule schooled in the long-twig world</b></td><td class="n">0.32–0.36</td><td class="n">0.15–0.18</td><td class="n">0.10–0.16 / 0.09–0.16</td></tr>
+<tr><td>rule schooled with bites priced like startles (round 1)</td><td class="n">0.65–0.75</td><td class="n">0.71–0.78</td><td class="n">1.00 / 1.00</td></tr>
+</table></div>
+  <p class="note">Fresh worlds, 48 per seed, 3 seeds (one value where one run), ring of 16 at 1×; ½× gives the same order (own world 0.28–0.29 and 0.16–0.18).</p>
+  <ul>
+  <li><b>The rule follows the world.</b> Schooled where twigs stay 30 ticks, the links recover in 18–20 ticks (3 seeds); where twigs stay 300, in 58–72 ticks (3 seeds). Nobody wrote either number.</li>
+  <li><b>Each rule is cheapest at home</b>, in 3 of 3 seeds, and both beat the hand-curve rule there by 30–40%.</li>
+  <li><b>It follows the prices.</b> Bites at 3×, 6×, 12× the price of a startle (short twigs, 1 seed each at 3× and 12×): predators missed 56%, 8–11%, 4%.</li>
+  <li>The rule changed shape: the same use-dependent depression, but faster (η 0.20–0.29), and the listener term turned positive. After the ring has habituated, a new kind or place now gets a <i>bigger</i> startle than the first touch (1.1–1.5×): something like sensitisation, which nobody asked for.</li>
+  </ul>
+  <div class="honest"><b>What failed first.</b> With bites priced like startles, all 4 runs learned to switch the startle off: predators were only 13% of touches, so never startling was nearly cheapest, and the school found that corner. A bite must cost about as much as all the startles it is worth (here 6×) before habituating pays. The prices are still a choice made by hand; the curve no longer is. The toy's "Rule" buttons switch between the hand-curve rule and the two world rules (seed 3, same frozen part).</div>
   <h2>What is next</h2>
   <ul>
   <li>Put the same rule on links between points: association (cue then food, rung 5), the "tired of this action" switch for the reverse thread, a head that marks where it has been.</li>
+  <li>The reverse thread now reuses the habit part for its "tired of this action" switch.</li>
   <li>Harmful versus harmless: a second drive (a modulatory point) that turns depression into facilitation (sensitisation).</li>
   <li>Use it in a creature: a bug that stops flinching at a twig that keeps brushing its antenna, but still flinches at a new one.</li>
   </ul>
