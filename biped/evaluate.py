@@ -18,14 +18,17 @@ def cases():
     if JOB == 'stand': return [dict(push=(3.0, f, 0.1) if f else None, speed=None, secs=8.0, f=f) for f in (0, 50, -50, 100, -100, 150, -150)]
     return ([dict(push=None, speed=v, secs=10.0, f=0, target=None) for v in (0.0, 0.4, 0.8)] +
             [dict(push=(5.0, f, 0.1), speed=0.6, secs=10.0, f=f, target=None) for f in (100, -100)] +
-            [dict(push=None, speed=None, secs=12.0, f=0, target=x) for x in (2.0, 4.0)])
+            [dict(push=None, speed=None, secs=12.0, f=0, target=x) for x in (2.0, 4.0)] +
+            # STILL=1: shoves while told to stand (cmd 0), the case the first board always lost backward
+            ([dict(push=(5.0, f, 0.1), speed=0.0, secs=10.0, f=f, target=None, still=1) for f in (100, -100, 150, -150)]
+             if os.environ.get('STILL') == '1' else []))
 
 
 def one(a):
     gfile, adder, seed, m, w, c = a
     g = json.load(open(gfile))['gains'] if gfile else None
     r, _ = RN.episode(JOB, adder, seed, m, w, c['secs'], c['push'], g, speed=c['speed'], target=c.get('target'))
-    r.update(gains=os.path.basename(gfile) if gfile else 'default', push_N=c['f'], cmd=c['speed'], target=c.get('target')); return r
+    r.update(gains=os.path.basename(gfile) if gfile else 'default', push_N=c['f'], cmd=c['speed'], target=c.get('target'), still=c.get('still', 0)); return r
 
 
 def main():
@@ -45,10 +48,10 @@ def main():
     for r in rows: S[(r['gains'], r['adder'], r['seed'], r['m'])].append(r)
     for k, rs in S.items():
         up = np.mean([not r['fell'] for r in rs]); bypush = defaultdict(list)
-        for r in rs: bypush[r['push_N']].append(not r['fell'])
+        for r in rs: bypush[('still ' if r.get('still') else '') + str(r['push_N'])].append(not r['fell'])
         if JOB == 'stand': extra = ''
         else:
-            sp = {v: np.mean([r['speed'] for r in rs if r['cmd'] == v and r['push_N'] == 0 and not r['fell']] or [np.nan]) for v in (0.0, 0.4, 0.8)}
+            sp = {v: np.mean([r['speed'] for r in rs if r['cmd'] == v and r['push_N'] == 0 and not r.get('still') and not r['fell']] or [np.nan]) for v in (0.0, 0.4, 0.8)}
             mk = [abs(r['dist'] - r['target']) for r in rs if r['target'] is not None and not r['fell']]
             extra = (' speed@0/.4/.8 ' + '/'.join(f'{v:.2f}' for v in sp.values()) + f" mark miss {np.median(mk) if mk else np.nan:.2f} m ({len(mk)} up of {sum(r['target'] is not None for r in rs)})"
                      + f" alt {np.mean([r['alt'] for r in rs]):.2f}")

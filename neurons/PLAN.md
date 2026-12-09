@@ -16,6 +16,8 @@ Types to try, in this order:
 3. **Adapting**: a rate that tires (a second slow variable subtracts) for novelty and release without a reset input.
 4. **Pacemaker**: a point with its own rhythm (instead of a clock made by a ring), for comparison with the clock-by-operation.
 5. **Modulatory**: a point whose rate multiplies the gain of its neighbours (drives, attention; for the decision volume).
+6. **Plastic links** (owner 12-09 14:34, "unifying the reading and writing like real neurons do"): not a point type but a link type. w_eff = w (1 + tanh s);
+   s <- (1 - lam) s + eta (a pre post + b pre + c post), five constants schooled, the fast weight frozen. `neurons/plastic.py`.
 
 ## Rung 1: the chooser (`neurons/typed.py`, `neurons/chooser_school.py`)
 Design, arms, bar and predictions: LOG 2026-12-09 10:32. Consumers if it works: spider gap pick (spider/), antenna commit (library/commit.py),
@@ -23,3 +25,9 @@ the decision volume's selector (decide/), the memory bit's set/reset source (mem
 
 ## Rules kept
 Averaged links and mixed density (½x-3x), 3 seeds per arm, fresh test scenes, report every seed. No Game of Life.
+
+## Rung 2: habituation with plastic links (`neurons/plastic.py`, `neurons/habit_school.py`; site `docs/habit/`)
+Design and predictions: LOG 2026-12-09 15:39. Startle school (report any touch, 2 kinds) -> frozen; rule school (5 numbers on the input links).
+Result: 6/6 runs pass every probe (stacked 3/3, joint 3/3), ½x-3x, N 12-24; learned rule = depression + anti-Hebbian, recovery 52-62 ticks.
+Control: adapting points (neuron fatigue) 0/5 schooled; hand-set fatigue tires every kind and place at once. Next: links between points
+(`RecTrace`): association (rung 5), the "tired of this action" switch (library/twoway.py), a head that marks where it has been; sensitisation.

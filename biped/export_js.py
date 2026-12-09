@@ -13,23 +13,26 @@ EVERY = 10                                                                 # one
 def record(kind, gains, adder='part', seed=1, m=1.0, world=901, secs=10.0, push=None, speed=None, target=None, speedfn=None):
     w = W.World(world)
     if push: w.set_push(*push)
-    Br = BR.Stand if kind == 'stand' else BR.Walk
+    import layers as LY
+    Br = BR.Stand if kind == 'stand' else (LY.Layered if kind == 'layers' else BR.Walk)
+    os.environ['M'] = str(m)
     b = Br(BD.make_adders(adder, Br.n, seed, m, np.random.default_rng(10_000 + world)), gains)
-    if kind == 'walk':
+    if kind != 'stand':
         if speed is not None: b.speed = speed
         if target is not None: b.target = target
     F, cmdline, fell = [], [], None
     for i in range(int(secs / W.DT)):
         s = w.senses()
-        if kind == 'walk' and speedfn: b.speed = speedfn(w.t)
+        if kind != 'stand' and speedfn: b.speed = speedfn(w.t)
         u = b(s)
         if i % EVERY == 0:
             top, hip, legs = w.pose(); tr = b.trace
             row = [round(w.t, 3), s['comx'], *top, *hip]
             for L in legs: row += [v for p in L for v in p]
             row += [*s['touch'], int(getattr(b, 'st', -1)), s['pitch'], s['comv'], tr.get('place', 0.0)]
+            for A in getattr(w, 'arms_pose', []): row += [v for p in A for v in p]          # 28-35: right shoulder, hand, left shoulder, hand
             F.append([round(float(v), 3) for v in row])
-            if kind == 'walk': cmdline.append(round(float(tr.get('cmd', b.speed)), 3))
+            if kind != 'stand': cmdline.append(round(float(tr.get('cmd', b.speed)), 3))
         if not w.step(u): fell = round(w.t, 2); break
     return dict(F=F, dt=W.DT * EVERY, T=F[-1][0], fellAt=fell, cmdline=cmdline or None, push=list(push[:2]) if push else None, target=target,
                 x0=-3, x1=max(12, (target or 0) + 3))
@@ -60,5 +63,23 @@ def main():
     open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 
 
+def layers_extra():
+    """ONLY=layers: add the joint-layer scenarios to the existing runs.js (run once with ARMS=0, once with ARMS=1; ARMS is read at import)."""
+    from world import ARMS
+    out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js'); txt = open(out).read()
+    R = json.loads(txt[txt.index('=') + 1:txt.rindex(';')])
+    os.environ.update(CLOCK='delay', CLOCKSEED='3', JOINTS='shared')
+    def add(key, label, desc, **kw): r = record(**kw); r.update(label=label, desc=desc); R[key] = r; print(key, 'T', r['T'], 'fell', r['fellAt'], 'x', r['F'][-1][1])
+    if ARMS:
+        ga = json.load(open(f'{HERE}/results/gains_layers_s1_arms2.json'))['gains']
+        add('armsback', 'arms: shove back', 'Told to stand (command 0), a 150 N shove backward at 5 s. The arms swing to make up and it steps back and stays up (backward shoves on a standing biped: 43% of fresh worlds up with arms, 12% without, 3 seeds).', kind='layers', gains=ga, secs=10, push=(5.0, -150.0, 0.1), speed=0.0)
+        g3 = json.load(open(f'{HERE}/results/gains_layers_s3_arms2.json'))['gains']
+        add('armswalk', 'arms: walk 0.8', 'Layered board with arms (gains seed 3): the body layer sends target angles; one servo form drives every joint, shoulders included. Told 0.8 m/s it walks only about 0.3: the arm boards balance better but follow speed worse.', kind='layers', gains=g3, secs=10, speed=0.8)
+    else:
+        gl = json.load(open(f'{HERE}/results/gains_layers_s1_shared.json'))['gains']
+        add('noarmsback', 'no arms: shove back', 'The same shove on the layered board without arms (its own school): it falls.', kind='layers', gains=gl, secs=10, push=(5.0, -150.0, 0.1), speed=0.0)
+    open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+
+
 if __name__ == '__main__':
-    main()
+    layers_extra() if os.environ.get('ONLY') == 'layers' else main()
