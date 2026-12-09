@@ -17,5 +17,8 @@ drive and memory parts that do not exist yet, behind the ports those parts will 
 | 5. Gating by shelf parts (number-to-angle, twists, adders) | done 12-09: needs 8 sub-ticks per tick (lag); equal at 1x in 3/4 |
 | 6. Integrator part for hunger and fatigue (owner: "the better integrator will solve a lot of things") | **done** (log 2026-12-09 13:54, 14:40): two-way relay `twoway_s1-3` as an up/down counter (`decide/integrator.py`, `DRIVES=chain`); counted drives = body numbers on the board at 1x-3x (21 boards); ½x a little worse; spike makers still hand |
 | 6b. Choice dial (owner: TM head ribbon as inspiration): a head on a two-way ring replaces the gate cells | **done** (log 2026-12-09 15:36): 97% of the hand rule at 1x-3x, above the gate cells; ½x loses heads; two hands worse here |
-| 7. Rest gate school on board states (DAgger); set/reset comparators as a cell | open |
-| 8. The choice in the critters toy (spider sense + rest) | open |
+| 7. Dial with inhibition: inhibitory points (neurons/ chooser, PRs 86/91) in the dial ring, so two equal pulls pick one side instead of summing to a point between (fails the spider's gap pick, integration pass), and so heads stop dying at ½x (energy analysis PR 101: parts run hot and settle slowly at ½x). Bars: gap-pick ties resolved, heads alive at ½x, meadow points kept at 1x-3x | **next** (re-plan 12-09 18:00) |
+| 8. Tiredness where the head sits: plastic links (PRs 96/102) on the dial's urge links, written by the head's own dwell without progress, recovery learned from the world; the head leaves a mark. Fatigue counter fed by effort (`FEED=drive`, PR 104, RMSE .06 vs .16) as the default | open |
+| 9. A world that pays for patience, then the two-hand clockwork again (slow act hand, own waves per option) | open |
+| 10. Rest gate DAgger; latch set/reset comparators as a cell (the dial may make the latch unnecessary: test) | open |
+| 11. The choice in the critters toy (spider sense + rest) | open |
