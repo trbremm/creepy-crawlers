@@ -131,7 +131,10 @@ class Brain:
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         self.drives = None
         if self.arm == 'dial':
-            import dial as DL; self.dial = (DL.Clockwork if os.environ.get('HANDS', '1') == '2' else DL.Chooser)(W, self.m, self.seed, os.environ.get('DPART', DL.DPART)); self.head = np.zeros(W)
+            import dial as DL
+            pl = self.part.get('plast') if self.part is not None else None
+            self.dial = DL.Clockwork(W, self.m, self.seed, os.environ.get('DPART', DL.DPART)) if os.environ.get('HANDS', '1') == '2' else DL.Chooser(W, self.m, self.seed, os.environ.get('DPART', DL.DPART), plast=pl)
+            self.head = np.zeros(W)
             k = np.array([float(x) for x in os.environ.get('URGE', '0.4,1,3,1,0.5,0.5').split(',')]) if self.part is None or 'urge' not in self.part else np.asarray(self.part['urge'], float)
             self.urge_k = np.broadcast_to(k, (W, 6)).copy()                     # [W, 6]: one urge set per world (ES runs candidates side by side)
         if os.environ.get('DRIVES', 'scaffold') == 'chain':                 # hunger and fatigue from decide/integrator.py (log 2026-12-09 13:54)

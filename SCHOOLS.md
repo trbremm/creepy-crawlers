@@ -327,6 +327,7 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
 | Thin heads (1-3 slices) on a closed two-way ring | die in 0-7 ticks (1 slice) | the part was schooled on runs (fronts), not bumps; a half-ring domain lives (item 22) |
+| Plastic pull links on the dial (one tiredness rule for forage, flee, rest) | hand rule halves points; ES keeps "off" 3/3 | flee must never tire, and nothing in the meadow pays for leaving; needs a rule per option or a world with patches that run dry (log 2026-12-09 18:54) |
 | Two-hand dial (slow act hand follows fast want hand) | 4.9-6.3 vs 6.8 | lag costs against a fast spider; nothing in the meadow pays for patience (item 22) |
 | Shelf relay run backwards (its G-flipped mirror) as an up/down counter | level off 13-17% | the relay's points sit upstream in each slice, so its mirror is another part; school one part both ways (item 20) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
