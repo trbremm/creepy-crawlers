@@ -223,6 +223,30 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   body than the shelf piece. Lesson: screen shelf parts in the board before schooling; a school's bar (piece hold error) need not predict the
   board.
 
+### 15. FOLLOW: a control told us which skill, and the bar had to be the chain
+- **Ask:** replace the hand follow-the-leader rule (item 14's board ate 14.0 food at 12 segments, the hand rule 17.2).
+- **Controls before any school:** keep the board, swap each relay piece for an *exact* rule. Exact delay 13.7, exact leaky follower 17.2.
+  The relay was doing its job; a delay was the wrong job. Item 14's guess (relay imprecision) was wrong, and two schools were spent on it.
+- **School:** one cell `[F, P, P]` taught a leak (out += (in − out)/5, one tick late), averaged links, ½×–3×, 3,000 steps (3.5 min).
+  3 seeds; 2 met the offline bar. In the board at 12 segments all three beat the relay board, seed 3 the hand rule.
+- **Failed at 16 segments:** each joint follows its neighbour's *real* bend, so the cells form a chain; a steady gain of 1.1–1.3 grows
+  joint by joint and coils the body (tail first 3.3 food). Offline single-cell error did not show it; a 16-cell chain test did.
+- **Fix: school it as the chain it will be.** Fine-tune each cell in chains of 2–6 copies, every cell scored against the teacher applied k
+  times (2,000 steps). Seed 3: 13.2 / 17.6 / 18.2 food at 6 / 12 / 16 segments head first (hand 13.6 / 17.2 / 18.3), ½×–3× 15.1–17.2.
+  Seeds 1, 2 fine at 12, still coil tail first at 16 (1 of 3 at every length). In the critters toy (LOG 12-09 09:08).
+- **Lessons:** (1) **an exact-rule control in the board** tells you which skill is missing before you school anything. (2) A part that
+  feeds itself through the body (chain, loop) must be schooled and scored in that chain.
+
+### 16. GAP and CHOOSE: picking one of several equals is not learned (yet)
+- **Ask:** replace the spider's gap pick (the middle of the widest gap between radii, and stop when none is wider than 36°).
+- **Tried:** a ring on the hub's touch (port columns `[F, P]`, three targets, with a hub channel); the vision eye's ring part (trained gain and
+  read-out per point). The eye part compares 2–3 gaps (1–4° error) but with many near-equal gaps lights several, its arrow points between,
+  and the webs bundle (24–52 radii, unevenness 0.4–1.5 against 0.06; 0 of 4 parts). Port columns learn only "emptiness" (0 of 6).
+- **The skill alone (CHOOSE):** light only one of several near-equal peaks. 0 of 4: none beats sharpening the field (one 0.10–0.50 vs 0.48),
+  on ties 0.17–0.29. The hub (a mean every column hears) did not help. Same failure as the antennae's commit (item 13) and the ring-attractor port.
+- **Lesson:** **breaking a symmetry (choosing) is the one skill our schools have not made.** Next tries: a bistable shape (even-seamed memory
+  ring), choosing by the body (turn until the first wide gap), noise in the school so ties must be broken (LOG 12-09 08:50).
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -243,6 +267,9 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
 | One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
 | Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
+| Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
+| FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
+| GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |
 
 ## Checklist for a new school (copy into your log entry)
 
@@ -255,3 +282,27 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
+
+### 17. Sleep probe and normalizer: recalibrate first, then make the fix a part (log 2026-12-09 07:59-10:10)
+
+- **Asked:** adjust frozen parts for new bodies and densities without retraining (owner: "using eigen or other methods we developed").
+- **Tried first, failed:** spectral-radius gain, per-point degree normalization, ring-mode read-out. All worse than plain averaging
+  (3 parts x 3 seeds x 3 clouds). Averaged parts already learned the scatter of averaged clouds, so correcting the geometry undoes it.
+- **Worked:** the *sleep probe* (owner's name): one gain per built copy, set offline so the part matches its own 1x answers (or its port's
+  spec). The fly's eye arrow was only 0.8 long; the probe took the fly from 17.3-21.2 to 23.0-25.7 fruit at 1x-3x.
+- **Then the fix became a part:** a normalizer cell [F, P, P] (unit arrow in a's direction), 3,000 steps, averaged, ½x-3x. It misses its
+  RMSE bar in 6 of 6 starts (jumps and tiny arrows), yet in the fly it beats the probe in 9 of 9 cells (24.8-28.3 at 1x).
+- **Lesson:** a calibration that works points at a missing part; and judge a part on the inputs it will really get. The school's
+  random jumps set a bar the job never asks for.
+
+### 13. Memory bit: an operation first, then a school for the write
+- **Operation first** (`memory/latch.py`, log 2026-12-09): the shelf relay closed into a ring through one join already holds a bit, and a
+  half-turn seam on the join makes it a clock of period 2(n + 1), at 4–32 slices and ½×–3× (2 of 5 averaged relays; nothing trained).
+- **Composed write failed** (87–95%): feeding the join through the shelf override makes a set/reset latch of shelf parts, but a ring written
+  at one join is a delay line; a write shorter than a lap leaves a packet going round. A bit needs the write to reach the whole ring.
+- **School** (`memory/bitschool.py`): a write slice inside a ring of part slices; every slice shows the sign of the last write.
+  Round 1 taught "0 before any write" as a third state: far slices stayed 0 (89–95%). Round 2 dropped it (95–99%). Round 3 from scratch
+  with ½× in the mixture: 3 of 4 starts stuck at a constant output; continued at 1×–3× only: 98.5–99.5% at 1×, but quiet holds were perfect
+  and **flickers** flipped the bit. Round 4 (60% flickers, up to .2): one lineage holds 3,000 ticks of flicker in every row at 1×–3×.
+- **Lessons:** a ring's lap is its memory; to write a bit, reach every slice. Find where the last errors are (here: one-tick weak writes and
+  flickers, not decay) before adding steps. Continue the best seed on the harder curriculum rather than restart; report the lineage.

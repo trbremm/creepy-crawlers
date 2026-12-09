@@ -16,6 +16,9 @@ Arms (ARM):
   arc     every joint bends to the head's target at once (time, not distance): a coil, the control for the distance clock
   hand    the hand follow-the-leader rule of the critters Millipede (b_k += r (b_{k-1} - b_k), r = forward speed * DT / SEG)
   follow  the relay chain clocked by distance (the new board)
+  joint   one relay piece per joint, clocked by distance (PR 62's board)
+  xdelay, xleak  controls (2026-12-09): joint's odometer and wiring with an exact delay / an exact leaky follower in place of each piece
+  leaky   joint's wiring with the trained FOLLOW cell (library/follow_school.py; FOLLOW=<shelf name>) in place of each relay piece
 LEGS=0: legs hear no steer (they walk straight; only the body turns). LEGS=1: legs still steer too.
 
 Tests: (1) turn test: walk straight 4 s, then steer held at +-STEER for 8 s; head path radius, sideways slip of every segment
@@ -35,6 +38,7 @@ ARM, LEGS, NS = os.environ.get('ARM', 'joint'), float(os.environ.get('LEGS', '0'
 BUGS = os.environ.get('BUGS', 'A,B,C').split(','); WORLDS = int(os.environ.get('WORLDS', '6')); OUT = os.environ.get('OUT', '')
 G, MSUB, STEER = float(os.environ.get('G', '1.0')), int(os.environ.get('MSUB', '0')) or None, float(os.environ.get('STEER', '0.5'))
 RELAY = os.environ.get('RELAY', 'relay_avg_s2'); PIECE = int(os.environ.get('PIECE', '4')); DENS = float(os.environ.get('DENS', '1'))   # DENS: point density of the relay (port strips are 1x; see note)
+FOLLOW = os.environ.get('FOLLOW', 'follow_avg_s1')                     # ARM=leaky: the shelf FOLLOW cell
 TURN = int(os.environ.get('TURN', '1')); ARENA = int(os.environ.get('ARENA', '1'))
 
 
@@ -74,8 +78,12 @@ class JointCords:
     the bend of joint k-1 (the head joint hears the steer); walking backward, joint k's piece hears joint k+1 (the last joint hears the
     steer): the leading end leads either way, and a change of direction starts from the body's real shape (the pieces hear the bend
     sensors, not each other). Joint k's target is the last slice of its piece; one piece = MSUB relay ticks per segment of travel."""
-    def __init__(self, nj, relay=RELAY):
-        self.nj = nj; p = lib.load(relay); self.slots = [None] + [p] * PIECE; self.st = PT.Strip(self.slots); self.msub = self._lag()
+    def __init__(self, nj, relay=RELAY, follow=None):
+        self.nj = nj; self.oi = -1
+        if follow:                                                            # ARM=leaky: the trained leaky follower cell (library/follow_school.py)
+            mt = lib.meta(follow); p = lib.load(follow); self.slots = [None if c == 'F' else p for c in mt['port']['slots']]; self.oi = mt['port']['out_slices'][0]
+            self.st = PT.Strip(self.slots); self.msub = int(round(mt['school']['env']['RATE']))   # one segment of travel = RATE odometer ticks
+        else: p = lib.load(relay); self.slots = [None] + [p] * PIECE; self.st = PT.Strip(self.slots); self.msub = self._lag()
         if DENS != 1:                                                         # the piece at another point density (jitter 0.05), averaged links
             import density as DN; self.st = DN.DenseStrip(self.slots, DENS, True, np.random.default_rng(int(DENS * 100) + nj))
         self.h = self.st.zeros(nj); self.out = np.zeros(nj); self.odo = 0.0
@@ -96,14 +104,32 @@ class JointCords:
             sg = 1.0 if self.odo > 0 else -1.0; self.odo -= sg * d
             src = np.concatenate([[lead], b[:-1]]) if sg > 0 else np.concatenate([b[1:], [lead]])
             f = torch.zeros(self.nj, 1, 2); f[:, 0, 0] = torch.tensor(src, dtype=torch.float32)
-            self.h, ar = self.st.step(self.h, f); self.out = ar[:, -1, 0].numpy().copy()
+            self.h, ar = self.st.step(self.h, f); self.out = ar[:, self.oi, 0].numpy().copy()
+        return self.out
+
+
+class ExactCords(JointCords):
+    """controls for the follow school (2026-12-09): the same odometer and wiring as JointCords, but each joint's piece replaced by an exact
+    rule. EXACT=delay: the leading neighbour's bend MSUB odometer ticks ago (what the relay piece approximates); EXACT=leak: a leaky
+    follower, out += (src - out) / MSUB per odometer tick (the hand follow-the-leader rule on the odometer clock)."""
+    def __init__(self, nj, mode):
+        self.nj, self.mode, self.msub = nj, mode, PIECE + 1; self.out = np.zeros(nj); self.odo = 0.0; self.buf = [np.zeros(nj) for _ in range(self.msub)]
+
+    def step(self, lead, b, fwd):
+        self.odo += fwd; d = M.SEG / self.msub
+        while abs(self.odo) >= d:
+            sg = 1.0 if self.odo > 0 else -1.0; self.odo -= sg * d
+            src = np.concatenate([[lead], b[:-1]]) if sg > 0 else np.concatenate([b[1:], [lead]])
+            if self.mode == 'delay': self.buf.append(src.copy()); self.out = self.buf.pop(0)
+            else: self.out = self.out + (src - self.out) / self.msub
         return self.out
 
 
 class Bender:
     def __init__(self, arm, nj):
         self.arm, self.nj = arm, nj; self.tgt = np.zeros(nj); self.fc = FollowCord(nj) if arm == 'follow' else None
-        self.jc = JointCords(nj) if arm == 'joint' else None
+        self.jc = JointCords(nj) if arm == 'joint' else JointCords(nj, follow=FOLLOW) if arm == 'leaky' else ExactCords(nj, arm[1:]) if arm in ('xdelay', 'xleak') else None
+        if arm in ('xdelay', 'xleak', 'leaky'): self.arm = 'joint'
 
     def act(self, s0, b, vf):
         """steer s0 (> 0 = left), current bends b, forward speed vf -> bend action in [-1, 1]"""

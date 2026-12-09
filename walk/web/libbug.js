@@ -60,8 +60,9 @@ class Brain {
     this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null; if (this.bend) this.setBend(true); }
   setAntenna(name) { this.antenna = name; this.scan = name && P.scans && P.scans[name] ? new ScanAntenna(name) : null; this.ant = name && !this.scan ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
-  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCORD) : null; }       // turn by bending (library/bendsteer.py, arm joint)
+  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
   setReverse(on) { this.reverse = !!on; }
+  setMemory(on) { this.mem = on && P.parts.bit_ring_b4_s2 ? new MemMap() : null; return !!this.mem; }   // the place memory (MemMap below)
   setDanger(adderSeed, gain = 1.5) { this.danger = this.seer && adderSeed ? new DangerSeer(this.seer, adderSeed, gain) : null; return !!this.danger; }   // the danger eye (needs the eye ring)
   reset() {}
   eyes(head, th, food) { return this.seer ? SB.ringEyes(head, th, food, this.seer.N) : V.eyes(head, th, food); }
@@ -88,14 +89,17 @@ class Brain {
 // The steer bends the leading joint; every other joint's target is what its neighbour on the leading side bent one segment of travel
 // ago, carried by a piece of the bend cord part (4 slices behind a field slice) that takes one tick per SEG / msub of travel. Walking
 // backwards the tail leads. The odometer, the head gain and the joint servo are the only hand-written pieces.
+// Since LOG 2026-12-09 09:08 (ARM=leaky) the piece is the trained FOLLOW cell (a leaky follower, library/follow_school.py), ticked
+// BENDRATE times per segment of travel; a relay piece name still gives the old board (ARM=joint).
 class JointCords {
-  constructor(nj, name) { const p = part(name); this.slots = [null, p, p, p, p]; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
-    this.out = new Array(nj).fill(0); this.odo = 0; this.msub = this.lag(); }
+  constructor(nj, name) { const p = part(name), cell = P.cells[name]; this.slots = cell ? cell.slots.map(c => c === 'F' ? null : p) : [null, p, p, p, p];
+    this.oi = cell ? cell.outs[0] : 4; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
+    this.out = new Array(nj).fill(0); this.odo = 0; this.msub = cell ? P.consts.BENDRATE : this.lag(); }
   lag() { const st = new SB.Strip(this.slots), h = st.state(); for (let t = 1; t < 40; t++) { const ar = st.step(h, [[0.8, 0]]); if (ar[4][0] > 0.4) return t; } return 5; }
   step(lead, b, fwd) {                                // lead: the leading joint's target / BMAX; b: bends / BMAX; fwd: signed travel (m) -> targets / BMAX
     this.odo += fwd; const d = P.consts.SEG / this.msub, nj = this.nj;
     while (Math.abs(this.odo) >= d) { const sg = this.odo > 0 ? 1 : -1; this.odo -= sg * d;
-      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[4][0]; } }
+      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[this.oi][0]; } }
     return this.out;
   }
 }
@@ -137,6 +141,27 @@ class DangerSeer {                                   // wraps an SB.Seer: food r
     const [o, m] = this.ring(s.he, s.hm, b), [, mw] = this.ring(this.he2, this.hm2, this.danger); s.o = o; s.m = m; this.mw = mw;
     return st; }
 }
+// ---------- the place memory (memory/bitschool.py, docs/memory/; thread "Build memory skills", log 2026-12-09) ----------
+// A map of trained RING BITS (bit_ring_b4_s2: a write slice inside a ring of 3 part slices, a mirror pair), one per 4 m cell, made when
+// first written. Eating in a cell writes + for 3 ticks; arriving in a + cell and finding no food within 3 m writes - (hand rules: when to
+// write). The bits hold by themselves; a cell is stepped only until it has settled (60 quiet ticks; it is then a fixed point to 1e-7).
+// It is read back through the eye: every + cell farther than 4 m shines as dim food (MEM_G x (1 - d / MEM_R)) into the same eye ring.
+class MemMap {
+  constructor(name = 'bit_ring_b4_s2', cell = 4, n = 3) { this.cell = cell; this.n = n; this.st = new SB.Strip([null].concat(new Array(n).fill(part(name))), true); this.cells = new Map(); this.writes = 0; }
+  key(x, y) { return Math.floor(x / this.cell) + ',' + Math.floor(y / this.cell); }
+  at(x, y) { return this.cells.get(this.key(x, y)); }
+  write(x, y, v, ticks = 3) { const k = this.key(x, y); let r = this.cells.get(k);
+    if (!r) { r = { ha: this.st.state(), hb: this.st.state(), x: 0, w: 0, v: 0, quiet: 0, cx: (Math.floor(x / this.cell) + 0.5) * this.cell, cy: (Math.floor(y / this.cell) + 0.5) * this.cell }; this.cells.set(k, r); }
+    r.w = ticks; r.v = v; r.quiet = 0; this.writes++; }
+  step() { for (const r of this.cells.values()) { if (r.quiet >= 60) continue; const c = r.w > 0 ? r.v : 0;
+    const a = this.st.step(r.ha, [[c, 0]]), b = this.st.step(r.hb, [[-c, 0]]); let m = 0; for (let i = 1; i <= this.n; i++) m += 0.5 * (a[i][0] - b[i][0]); r.x = m / this.n;
+    if (r.w > 0) r.w--; else r.quiet++; } }
+  eyes(head, th, N, R, g, near = 4) { const acc = 0.5 * 2 * Math.PI / N, out = new Array(N).fill(0);
+    for (const r of this.cells.values()) { if (r.x < 0.3) continue; const dx = r.cx - head[0], dy = r.cy - head[1], d = Math.hypot(dx, dy); if (d < near || d > R) continue;
+      const b = g * (1 - d / R) * Math.min(1, r.x / 0.8), ang = Math.atan2(dy, dx) - th;
+      for (let k = 0; k < N; k++) { let dd = 2 * Math.PI * k / N - ang + Math.PI; dd = ((dd % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; out[k] = Math.max(out[k], b * Math.exp(-dd * dd / (2 * acc * acc))); } }
+    return out; }
+}
 function dangerEyes(head, th, pts, N, see) {         // vision.ring_eyes with its own range (terrain ringEyesR)
   const acc = 0.5 * 2 * Math.PI / N, out = new Array(N).fill(0);
   for (const f of pts) { const dx = f[0] - head[0], dy = f[1] - head[1], near = Math.max(0, 1 - Math.hypot(dx, dy) / see), ang = Math.atan2(dy, dx) - th; if (!near) continue;
@@ -144,6 +169,6 @@ function dangerEyes(head, th, pts, N, see) {         // vision.ring_eyes with it
   return out;
 }
 function load(parts) { P = parts; }
-root.LIBBUG = { load, Brain, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, Adder, DangerSeer, dangerEyes, get parts() { return P; } };
+root.LIBBUG = { load, Brain, MemMap, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, Adder, DangerSeer, dangerEyes, get parts() { return P; } };
 if (typeof module !== 'undefined') module.exports = root.LIBBUG;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,61 @@
+{
+ "name": "norm_avg_s2",
+ "kind": "cell",
+ "job": "norm",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow",
+  "fields": [
+   "arrow a"
+  ],
+  "outputs": [
+   "a / sqrt(|a|^2 + 0.05^2): unit arrow, same direction"
+  ]
+ },
+ "school": {
+  "script": "fly/normcell.py",
+  "env": {
+   "SEED": 2
+  },
+  "steps": 3000,
+  "teacher": "a / sqrt(|a|^2 + 0.15^2), one tick late; |a| <= 1.2"
+ },
+ "scores": {
+  "m0.5": {
+   "rmse": 0.4998,
+   "len_over_0p2": 0.893,
+   "angle_med_deg": 23.22
+  },
+  "m1": {
+   "rmse": 0.2179,
+   "len_over_0p2": 1.011,
+   "angle_med_deg": 1.61
+  },
+  "m2": {
+   "rmse": 0.2285,
+   "len_over_0p2": 0.959,
+   "angle_med_deg": 1.92
+  },
+  "m3": {
+   "rmse": 0.2282,
+   "len_over_0p2": 0.954,
+   "angle_med_deg": 1.95
+  }
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 at 1x-3x",
+ "minutes": 1.3,
+ "log": "log/2026-12-09 normalizer (design)",
+ "version": "v2 EPS .15",
+ "flight": "fruit fly eye -> this cell -> board: v1 24.8-28.3 fruit/20 s at 1x, 25.4-26.8 at 2x-3x (3 seeds x 10 worlds), above the sleep-probed eye in 9/9 cells; v2 23.0-27.7 (log 2026-12-09 normalizer results)"
+}

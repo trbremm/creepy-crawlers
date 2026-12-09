@@ -99,6 +99,10 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   </div>
   <div class="row"><span class="lab">Arms feel</span><span id="squish"></span></div>
   <div id="fourUI" hidden>
+  <div class="row"><span class="lab">View</span><span id="hview"></span></div>
+  <div class="row"><span class="lab">Prey</span><span id="prey"></span></div>
+  <div class="row"><span class="lab">Brain</span><span id="hbrain"></span></div>
+  <div class="row"><span class="lab">Stream</span><span id="speeds"></span></div>
   <div class="row"><span class="lab">Arms</span><span id="narms"></span></div>
   <div class="row"><span class="lab">Grip</span><span id="grips"></span></div>
   <div class="row"><span class="lab">Touch</span><span id="skins"></span></div>
@@ -123,7 +127,6 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <canvas id="spark" width="900" height="70" aria-label="Score of each training window"></canvas>
     <div style="font-size:12px">Each mark is one 30 s window: grey = the current best settings, rust = a variation being tried (filled if it won).</div>
   </div>
-  <div class="row"><span class="lab">Stream</span><span id="speeds"></span></div>
   <div class="row"><span class="lab">World</span><span id="dims"></span></div>
   <div class="row"><span class="lab">Medium</span><span id="media"></span></div>
   <div class="row"><span class="lab">Length</span><span id="lens"></span></div>
@@ -140,6 +143,9 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <p><b>Feel, then grab with the drum skin (2026-12-08, the default now).</b> The Skin buttons swap the touch cells for the <b>drum skin</b> of the arms-from-holes game (walk/tentskin_drum.py): skin cells every 2.5 cm (or 1.25 or 5 cm; it was trained at 2.5 cm only), separate from the 16 muscle segments, each with a small trained cell (178 numbers) that reads 4 pressure points a side and says only "pressed, and on which side". The spread into a 10 cm spot is not trained: it is the heat kernel of the skin chain, from the eigen decomposition of its links in metres. During the press the small rust dots on the skin are its squeezed points and the larger dots 13 cm out are its field, one per skin cell. At the end of the press each segment reads that field at its centre and the same field-port bend cell grabs. The drum skin guesses no shape or size, so there is no inset. <b>Held, on the same 300 test touches (16 segments, the page's bend cell):</b> port at once, drum skin 88.0% at 2.5 cm, 87.0% at 1.25 cm, 86.7% at 5 cm, against 82.7% with the old touch cells; port 0.4 s late, drum skin 90.0 / 90.7 / 91.3%, against 92.3% with the old cells. So the drum skin is about 5 points better at once and about 2 points worse late, where the late old cells gain 10 points and the drum skin only 2–5. In Python, all 3 drum skins × 3 bend cells agree: at once 82–88% against 79–85% for the 3 old touch schools; late 85–91% against 86–94%. Why late helps the drum skin less is not known yet. Checked against Python: the page's game code holds the same as Python at all three spacings, at once and late, with the same verdict on 298 to 300 of the 300 touches (feeldrum.mjs).</p>
     <p><b>More about the field port (2026-12-08).</b> All 9 seed pairs join (16 segments: 67% at once, 89% late before fine-tuning). A ring turned 90° or 180° holds 0–4%, so the code really is carried by the geometry. Fine-tuning lifts 16 segments at once from 69 / 65 / 68% to 84 / 82 / 81% (3 bend seeds). On 24 segments, which they never trained on, late holds 82 / 88 / 75% but at once only 46 / 61 / 35%.</p>
     <p>The tentacle is the MuJoCo model from the tentacle branch with the redesigned muscles: 8 or 16 segments, 1.6 m long, an antagonist muscle pair on every joint and a sucker on every segment. It runs live in your browser.</p>
+    <p><b>One feeding game (2026-12-09).</b> The page had drifted into separate games with separate arms: a hand-written arm hanging from the roof (the old feeding game, in 2-D and in a 3-D world with two hinges per joint) and learned arms from holes, each with its own upgrades. They are now one game: arms from holes in the back wall, 1 to 8 of them, every one with the same body (squishy, solid, strong tip suckers) and the same choice of brain: the learned cells (stretched reach cell, drum skin, felt hook) or the hand-written one. The prey are the fish or the old objects. It is drawn in 3-D by default (drag to turn), with the side view one button away. The learned cells bend in a plane, so the arms still move in the plane in front of the wall; only the fish beat their tails in depth. Feel, then grab and the touch school stay as lessons: each trains one skill the game uses. The old one-arm game's code stays in the page for the offline checks. In games of 2 minutes with this page's code (8 games per line, <code>walk/tentacle_toy/fish/holesfish.mjs</code>): one arm with learned cells ate 35.0 fleeing fish and 48.9 objects; one arm with the hand-written brain 18.8 fish and 23.3 objects. Four arms eat nearly all that comes (55 to 59 of the 60 that arrive in 2 minutes) with either brain, so four arms no longer tell the brains apart; one arm does. Fish rarely get away from these arms (under 1 in a game), unlike from the old roof arm (about 20).</p>
+    <p><b>Fish as prey (2026-12-09, the default).</b> The feeding game's prey are now the aquarium's fish (<a href="../water/">water creatures</a>), shrunk to 15 cm: the shelf clock, the body-wave chain and a trained fin cell at every joint swim the body; the eye ring, bearing and steer parts aim it at a lure on the far side of the tank (that goal is hand-written). Nothing was trained for this. A fish swims about 0.24 m/s. In the physics it is a capsule that the fish's own swimming carries while it is free; once the arm touches it, the physics takes over and the fish keeps swimming as a force of at most 0.5 N, so it wriggles and can slip away (it swims off again after 1 s without a touch). <b>Fear</b>, again with no new training: the terrain page's danger eye. A second copy of the fish's own bearing ring looks at the arm's joints and at the floor and roof within 60 cm, its arrow goes through a half-turn seam into the fruit fly's trained arrow adder, and that sum steers. Against a still arm across their path, 15 of 15 fish without fear swim into it; with the danger eye 5 of 15 (gain 1.5) and 1 of 15 (gain 3, the page's setting). Against the hunting arm the fear costs it little, because the arm is faster than the fish. In games of 2 minutes (16 segments, hand-written brain, 8 games per line; single games range from 7 to 47): in water, objects 24.5 eaten, fish without fear 35.9, fish that flee 30.3 (gain 1.5) and 30.6 (gain 3); in air, objects 36.3, fish 31.5, fleeing fish 30.9. About 2 in 5 touched fish get away; no fish is ever "knocked away", since a fish that escapes swims on. Headless check with this page's code: <code>walk/tentacle_toy/fish/feedfish.mjs</code>. The Prey buttons go back to objects.</p>
+    <p><b>Fish of different sizes, swimming sideways (2026-12-09).</b> Six shapes of the same fish: 5, 6, 8, 10 or 12 joints and 10 to 19 cm long. The shelf's body-wave and cord chains run on any number of joints, so nothing was retrained; short fish swim slower (0.11 m/s for 5 joints against 0.28 m/s for the big 8-joint fish). The fish's body wave now beats sideways, in depth, as a real fish's does: from its swim only the push along its mean heading and the turn of that heading (smoothed over half a second) move it in the picture, so its brain's left and right turns become up and down, as a fish's fins do. Seen from the side, the body shortens and widens where it bends towards you, and the tail fin turns edge-on and back. Fear is stronger this way: against a still arm 0 to 2 of 15 fish of every shape run into it, against 15 of 15 without fear; most turn back. In games (8 of 2 minutes each, water, fear on): mixed sizes 24.1 eaten, all fish the same size 34.6, mixed sizes without fear 35.8. Small and slim fish get away most: 64–79% of them are eaten against 88–95% for the 15 cm fish.</p>
     <p><b>Squishy arms (2026-12-08, on by default in the feeding games).</b> The arms' skin gives: every arm segment's contacts use a soft MuJoCo constraint (a slower spring, and a surface that yields over about 1.5 cm before it stiffens), and the arm's softness wins in every contact it is part of. Objects press into the arm by 1–2 cm typically (median) and up to about 6 cm at worst (a big object, hard). Squishy arms keep hold of more: in quick headless checks (games of 30–60 s, 3 to 5 games per line, so rough) the one-arm feeding game ate 17–23 per minute squishy against 6–12 hard, and four arms from holes 17–24 against 3–6; with hard arms most first touches slipped off again. The switch "Arms feel" goes back to hard. "Feel, then grab" and the touch school keep the hard contacts they were trained with: with squishy contacts the trained grab held 61–73 of 100 touches instead of 79 (Node check, three softness settings).</p>
     <p><b>Arms from holes (learned cells, changed by operations).</b> 16-segment arms come out of holes in the back wall, in water, and feed one mouth in the centre. It starts with four; the Arms buttons add or remove arms (1 to 8 holes), and the game restarts with the new count. More arms is not more food: in a quick headless check (2 games of 60 s per count, so rough), 1 arm ate 7 and 7, 2 arms 6 and 4, 4 arms 6 and 3, 6 arms 4 and 4, 8 arms 3 and 0. The arms crowd the mouth and get in each other's way. Each arm lies at its own depth, so the arms pass over and under each other and cannot knot; all of them touch the food. Every arm runs the same learned reach cell (196 numbers, one copy per segment). It was trained only to curl one way, hanging in air, on 8 segments. Nothing was retrained for this; three operations were applied. <b>Reflect:</b> for a target on its other side the same numbers are used mirrored (angle, speed and sideways error negated, the two muscles swapped). <b>Re-anchor:</b> the root joint has no limit, and the root muscle's rest angle creeps after the joint, so the arm can face any way round its hole; the cell is told its root angle from that rest. <b>Touch:</b> when an arm touches something, it reads its skin once. By default that skin is the <b>drum skin</b> (walk/tentskin_drum.py): skin cells every 2.5 cm along the arm, separate from the 16 muscle segments, each with a small trained cell (178 numbers) that says only "pressed, and on which side". The spreading into a 10 cm spot is not trained: it is the heat kernel of the skin chain itself, from the eigen decomposition of its links measured in metres. Each segment reads that field at its centre through the field port, and the field-port bend cell curls the arm below the touch round the object (with "felt hook" on), while the reach cell above the touch carries it. The rust dots beside the arm are the skin's field; the bracket is the segment where it peaks. The Touch buttons lay the same skin with cells every 1.25 or 5 cm (it was trained at 2.5 cm only), or go back to the old touch cells (one per segment, replayed as if a whole trained press, read by the older bend cell). Checked against Python: the skin's field to 6e-7, and the grab it drives held 88% in both on the same 300 test touches, with the same verdict on every one. In games of 2 minutes (four arms, squishy, 4 games per setting, 8 at 2.5 cm; rough, single games range from 9 to 24): 18.5 eaten a minute with the old touch cells, 19.4 with the drum skin at 2.5 cm, 19.4 at 1.25 cm, 22.1 at 5 cm; side right 94–99% either way. With squishy arms the hanging grab holds less with either sense (drum skin 79% instead of 88%), as the trained grab was trained on hard contacts. Who goes for which object (the nearest free pair first), the sucker reflex and the stream are hand-written.</p>
     <p><b>Solid arms and a shorter reach (2026-12-08, from two of the owner's one-arm screenshots).</b> (1) An arm could cross over itself into a loop near its hole: its segments met other arms but not each other. Measured with the page's code (1 arm, 16 games of 2 minutes), an arm lay crossed over itself 7–18% of the time. Now each arm has its own collision bit, so its segments meet each other (MuJoCo still skips neighbouring segments) and never another arm: crossed 0%, and it eats the same (21.7 against 22.4 in 2 minutes; 4 arms 41 against 39, 4 games each). The switch "Own body" goes back. (2) An arm stretched for objects at the very edge of its reach, mostly boxes and big balls that sink to the floor, and curled its tip short of them instead of reaching with it (the reach cell was trained to curl, not to stretch). 22–33% of the sinkers were eaten against 73–82% of the floaters. An arm now goes only for objects within 1.45 m of its hole instead of 1.6 m (its length): one arm ate 25.6 in 2 minutes instead of 21.7 (16 games each; 1.3 m gave 27.1). This is a hand-written rule; teaching the reach cell to stretch is the real fix and is next.</p>
@@ -155,6 +161,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   </details>
   </div>
 </div>
+<script src="fishkit.js"></script>
 <script type="module">
 // Tentacle toy core: MuJoCo model + the shared segment cell (tentskill.py, motor, 356 numbers) + hand-written controllers.
 // Python parity of the cell path checked in Node (parity.mjs). Plain script: the page inlines it; Node evaluates it.
@@ -171,7 +178,9 @@ var WATER_RHO_STRONG = { small: 600, ball: 1000, big: 1300, rod: 800, box: 1500 
 var WATER_RHO = WATER_RHO_MILD;   // mild by default: things drift up or down slowly
 function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
   const L = 1.6, BASEZ = 2.2, JMAX = 1.2, M = 3, H = 12, NI = 20, NO = 8, TICK = 10, sl = L / n;
-  const POOL = []; if (opts.shapes) { for (const kd of KINDS2) for (let c = 0; c < 3; c++) POOL.push(kd); } else for (let c = 0; c < R.K; c++) POOL.push(KINDS2[1]);
+  const FISH = opts.fish || null, FSH = FISH ? (opts.fishShapes || FISH.TF.SHAPES).map(FISH.TF.shapeOf) : [];   // prey fish (tfish.js): a capsule in the physics, the pond fish's brain and body outside it; one shape per pool slot
+  const FISHK = FISH ? FSH.map(h => ({ k: 'fish', geom: `type="capsule" fromto="${(-h.len / 2 + h.r).toFixed(4)} 0 0 ${(h.len / 2 - h.r).toFixed(4)} 0 0" size="${h.r.toFixed(4)}"`, mass: +h.mass.toFixed(4), pts: 2, r: h.r, half: h.len / 2, w: 1, sh: h })) : null;
+  const POOL = []; if (FISH) { for (const fk of FISHK) POOL.push(fk); } else if (opts.shapes) { for (const kd of KINDS2) for (let c = 0; c < 3; c++) POOL.push(kd); } else for (let c = 0; c < R.K; c++) POOL.push(KINDS2[1]);
   const K = POOL.length;
   const MOUTHS = [[0.75, 1.45], [-0.75, 1.45]];   // moved out from (±0.32, 1.88): 3-4x more eaten over 30 games;   // a mouth on either side of the base (owner, 2026-12-05)
   const MUS = body !== 'motor', na = MUS ? 2 * n : n;   // muscle bodies: 2 actuators per joint (R pulls one way, L the other), then the suckers
@@ -179,7 +188,7 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
   let xml = MUS ? R.xml[body + '_' + n] : R.xml[String(n)];
   xml = xml.replace('<geom name="ceiling" type="box" pos="0 0 2.31" size="10 10 0.05" contype="2" conaffinity="1" rgba="0.3 0.3 0.3 1"/>', '<geom name="ceiling" type="box" pos="0 0 2.31" size="10 10 0.05" contype="7" conaffinity="7" rgba="0.3 0.3 0.3 1"/><geom name="floor" type="plane" pos="0 0 0.4" size="10 10 0.1" contype="7" conaffinity="7" rgba="0.4 0.3 0.2 1"/>');   // balls hit the roof and a floor at 0.4 m (owner, 2026-12-05); before, the roof's bits let balls pass through
   if (opts.water) { if (opts.waterDrag !== false) xml = xml.replace('integrator="implicitfast"/>', 'integrator="implicitfast" density="1000" viscosity="0.0009"/>'); xml = xml.replace(/<body name="(s\d+)" pos/g, '<body name="$1" gravcomp="1" pos'); }
-  if (opts.shapes) { const i0 = xml.indexOf('<body name="f0"'), i1 = xml.indexOf('</worldbody>'); let objs = '';
+  if (opts.shapes || FISH) { const i0 = xml.indexOf('<body name="f0"'), i1 = xml.indexOf('</worldbody>'); let objs = '';
     POOL.forEach((kd, i) => { objs += `<body name="f${i}" pos="${30 + i} 0 1.2" gravcomp="1"><joint name="fj${i}" type="free" damping="0.6"/><geom name="fg${i}" ${kd.geom} mass="${kd.mass}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001"/></body>`; });
     xml = xml.slice(0, i0) + objs + xml.slice(i1); }
   if (ROOT !== 'fixed') xml = xml.replace('<body name="base" pos="0 0 2.2">', '<body name="base" pos="0 0 2.2" mocap="true">');
@@ -196,7 +205,7 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
   let up = Array.from({ length: n }, () => [0, 0, 0]), down = Array.from({ length: n }, () => [0, 0, 0]);
   const S = { water: !!opts.water, n, m, d, t: 0, tgt: [0.5, 1.2], ball: [], held: -1, eaten: 0, stage: 'reach', suck: new Array(n).fill(0), touch: new Array(n).fill(0), P: [], tq: new Array(n).fill(0), MOUTH: MOUTHS[0], MOUTHS, twoMouths: true, mode, brain, grip: 0, stageT: 0 };
   for (let i = 0; i < K; i++) S.ball.push({ on: false, x: 30 + i, z: 1.2, kind: POOL[i].k, r: POOL[i].r, half: POOL[i].half || 0, pts: POOL[i].pts, ax: [0, 1] });
-  S.points = 0; S.eatenBy = {}; S.kinds = KINDS2;
+  S.points = 0; S.eatenBy = {}; S.kinds = FISH ? FISHK : KINDS2; S.escaped = 0; S.fishTouched = 0; S.fishFear = 0;
   for (let k = n >> 1; k < n; k++) m.geom_contype[gid[k]] = 5;
   if (opts.selfCollide) for (let k = 0; k < n; k++) { m.geom_conaffinity[gid[k]] |= 1; m.body_conaffinity[bid[k]] |= 1; }   // MuJoCo also filters by body-level bits, set when the model is compiled   // segments touch each other (MuJoCo skips parent-child pairs): no passing through itself
   S.crossFix = true;
@@ -243,7 +252,15 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
     if (opts.water) m.body_gravcomp[fb[i]] = 1000 / WATER_RHO[S.ball[i].kind];
     Object.assign(S.ball[i], { on: true, flow: vx, touched: false }); mj.mj_forward(m, d); return i;
   };
-  function park(i) { if (opts.water) m.body_gravcomp[fb[i]] = 1;   // parked objects off-stage neither rise nor sink
+  S.dropFish = function (x, z, dir, goalZ, mix = 1, fear = true) {   // a prey fish swims in from x towards the far side
+    let i = -1; for (let t = 0, j0 = (opts.rnd ? opts.rnd() : Math.random()) * K | 0; t < K; t++) if (!S.ball[(j0 + t) % K].on) { i = (j0 + t) % K; break; } if (i < 0) return -1;   // a free slot, from a random start: its shape
+    const P = new FISH.Prey(x, z, dir, goalZ, mix, fear, opts.fishGain ?? FISH.TF.GAIN, 1, FSH[i]), c = P.centre(), th = P.th;
+    const a = m.jnt_qposadr[mj.mj_name2id(m, 3, 'fj' + i)], v = fdof[i];
+    d.qpos[a] = c[0]; d.qpos[a + 1] = 0; d.qpos[a + 2] = c[1]; d.qpos[a + 3] = Math.cos(-th / 2); d.qpos[a + 4] = 0; d.qpos[a + 5] = Math.sin(-th / 2); d.qpos[a + 6] = 0;
+    for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; m.body_gravcomp[fb[i]] = 1;
+    Object.assign(S.ball[i], { on: true, flow: 0, touched: false, fish: P, free: true, lastC: -9, vx: 0, vz: 0, th }); mj.mj_forward(m, d); return i;
+  };
+  function park(i) { if (opts.water) m.body_gravcomp[fb[i]] = 1; for (let k = 0; k < 6; k++) d.xfrc_applied[6 * fb[i] + k] = 0; S.ball[i].fish = null;   // parked objects off-stage neither rise nor sink
     const a = m.jnt_qposadr[mj.mj_name2id(m, 3, 'fj' + i)], v = m.jnt_dofadr[mj.mj_name2id(m, 3, 'fj' + i)];
     d.qpos[a] = 30 + i; d.qpos[a + 1] = 0; d.qpos[a + 2] = 1.2; for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; S.ball[i].on = false;
   }
@@ -260,11 +277,18 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
     for (let i = 0; i < K; i++) if (S.ball[i].on) { const p = ballPos(i); S.ball[i].x = p[0]; S.ball[i].z = p[1]; { const f2 = fb[i]; S.ball[i].ax = [d.xmat[9 * f2 + 2], d.xmat[9 * f2 + 8]]; } if (Math.abs(p[0]) > 3 || p[1] < -0.5 || p[1] > 2.6) park(i); }
     // streaming balls (owner, 2026-12-05): a ball drifts across until the tentacle touches it, then it is an ordinary ball. A streaming ball that
     // leaves the far side is gone (passed); a touched ball knocked beyond the arm's reach is gone too (lost: the punished event).
-    for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on) continue;
+    for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || b.fish) continue;
       if (ballTouch[i]) { b.flow = 0; b.touched = true; b.tt = S.t; }
       if (b.flow && Math.abs(b.x) > STREAMX) { park(i); S.passed++; if (S.held === i) S.held = -1; }
       else if (b.touched && Math.hypot(b.x - S.piv[0], b.z - S.piv[1]) > LOSTR && S.held !== i) { S.lostAt = [b.x, b.z]; park(i); S.lost++; S.lostT = S.t; }
       else if (b.touched && S.held !== i && S.t - b.tt > FADE) { park(i); S.faded++; } }   // left alone for 10 s after a touch: it fades (not punished)
+    if (FISH) for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || !b.fish) continue;   // prey fish: swim while free; struggle against the physics when touched
+      const bb = fb[i], th = Math.atan2(d.xmat[9 * bb + 6], d.xmat[9 * bb]);
+      if (ballTouch[i]) { if (b.free) S.fishTouched++; b.free = false; b.touched = true; b.lastC = S.t; }
+      else if (!b.free && S.held !== i && S.t - b.lastC > (opts.fishCalm ?? 1)) { b.free = true; S.escaped++; }
+      if (!b.free) b.fish.sync(b.x, b.z, th);
+      const f0 = b.fish.fearN, o = b.fish.step(P); if (b.fish.fearN > f0) S.fishFear += 0.02; b.want = o; b.vx = o.v[0]; b.vz = o.v[1]; b.th = th;
+      if (b.free && (Math.abs(b.x) > STREAMX || b.z < 0.3 || b.z > 2.4)) { park(i); S.passed++; if (S.held === i) S.held = -1; } }
     // goal (hunt: the hand-written ladder; the cell only ever sees a target point)
     let reflex = false;
     if (S.mode === 'hunt') {
@@ -286,7 +310,7 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
       if (S.held < 0) {
         let best = -1, bd = 1e9; const tip = P[n];
         for (let i = 0; i < K; i++) if (S.ball[i].on && Math.hypot(S.ball[i].x - S.piv[0], S.ball[i].z - S.piv[1]) < S.reachR) { const dd = Math.hypot(S.ball[i].x - tip[0], S.ball[i].z - tip[1]); if (dd < bd) { bd = dd; best = i; } }
-        if (best >= 0) { S.stage = S.stage === 'eat' && S.stageT < 40 ? 'eat' : 'reach'; S.tgt = [S.ball[best].x + (S.ball[best].flow || 0) * (S.lead ?? 0.4), S.ball[best].z]; }
+        if (best >= 0) { S.stage = S.stage === 'eat' && S.stageT < 40 ? 'eat' : 'reach'; { const bb = S.ball[best], ld = S.lead ?? 0.4; S.tgt = bb.fish ? [bb.x + bb.vx * ld, bb.z + bb.vz * ld] : [bb.x + (bb.flow || 0) * ld, bb.z]; } }
         else S.stage = 'idle';
       }
       S.stageT++;
@@ -322,6 +346,10 @@ function makeSim(mj, R, n, brain, mode, body = 'motor', opts = {}) {
       S.act = Array.from({ length: n }, (_, k) => [d.ctrl[k], d.ctrl[n + k]]);
     } else for (let k = 0; k < n; k++) { d.ctrl[k] = tq[k]; d.ctrl[n + k] = sk[k]; }
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (b.on && b.flow) { const v = fdof[i]; d.qvel[v] = b.flow; if (!opts.water) for (let k = 1; k < 6; k++) d.qvel[v + k] = 0; else d.qvel[v + 1] = 0; } }   // in water a drifting object still rises or sinks
+    if (FISH) for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || !b.fish || !b.want) continue; const v = fdof[i], bb = fb[i], DT = TICK * 0.002, w = b.want;
+      if (b.free) { d.qvel[v] = (w.x - b.x) / DT; d.qvel[v + 1] = 0; d.qvel[v + 2] = (w.z - b.z) / DT; d.qvel[v + 3] = 0; d.qvel[v + 4] = -FISH.wrap(w.th - b.th) / DT; d.qvel[v + 5] = 0; for (let k = 0; k < 6; k++) d.xfrc_applied[6 * bb + k] = 0; }
+      else { const ms = FSH[i].mass / 0.1, KF = (opts.fishK ?? 2) * ms, FM = (opts.fishF ?? 0.5) * ms; let fx = KF * (w.v[0] - d.qvel[v]), fz = KF * (w.v[1] - d.qvel[v + 2]); const f = Math.hypot(fx, fz); if (f > FM) { fx *= FM / f; fz *= FM / f; }
+        d.xfrc_applied[6 * bb] = fx; d.xfrc_applied[6 * bb + 1] = 0; d.xfrc_applied[6 * bb + 2] = fz; } }   // struggling: the fish's own swim, as a force of at most fishF newtons
     if (ROOT === 'fixed') for (let i = 0; i < TICK; i++) mj.mj_step(m, d);
     else { const calm = opts.calm && (Math.hypot(tip[0] - tgt[0], tip[1] - tgt[1]) < 0.35 || (S.held >= 0 && S.stageT < 40));   // post-hoc: hold the root still near the target and while the grip sets
       const goal = calm ? [S.piv[0], S.piv[1]] : rootPlan(tgt, TICK * 0.002), a0 = [S.piv[0], S.piv[1]];
@@ -958,7 +986,9 @@ var WATER_RHO_H = { small: 920, ball: 1000, big: 1080, rod: 950, box: 1120 };
 //             and the cell is told the root angle from that rest. The arm can so face any way round its hole.
 function makeHoles(mj, R, n, opts = {}) {
   const L = 1.6, BASEZ = 2.2, TICK = 10, sl = L / n;
-  const POOL = []; if (opts.shapes) { for (const kd of KINDS_H) for (let c = 0; c < 3; c++) POOL.push(kd); } else for (let c = 0; c < R.K; c++) POOL.push(KINDS_H[1]);
+  const FISH = opts.fish || null, FSH = FISH ? (opts.fishShapes || FISH.TF.SHAPES).map(FISH.TF.shapeOf) : [];   // prey fish (tfish.js), as in makeSim: one shape per pool slot
+  const FISHK = FISH ? FSH.map(h => ({ k: 'fish', geom: `type="capsule" fromto="${(-h.len / 2 + h.r).toFixed(4)} 0 0 ${(h.len / 2 - h.r).toFixed(4)} 0 0" size="${h.r.toFixed(4)}"`, mass: +h.mass.toFixed(4), pts: 2, r: h.r, half: h.len / 2, w: 1, sh: h })) : null;
+  const POOL = []; if (FISH) { for (const fk of FISHK) POOL.push(fk); } else if (opts.shapes) { for (const kd of KINDS_H) for (let c = 0; c < 3; c++) POOL.push(kd); } else for (let c = 0; c < R.K; c++) POOL.push(KINDS_H[1]);
   const K = POOL.length;
   const SPEC = opts.armSpec || (opts.arms || [-0.6, 0.6]).map(x => ({ x, z: BASEZ, up: false })), ARMX = SPEC.map(a => a.x), NA = SPEC.length, MOUTH = opts.mouth || (NA === 1 ? [0.75, 1.45] : [0, 1.5]);
   const STREAMX = 2.0, LOSTR = 1.6, FADE = 10, CARRYMAX = 300, OPS = opts.ops || { reflect: true, anchor: true }, RATE = opts.rate || 2, FLH = opts.feel || null, TOUCH = FLH ? (opts.touch || 'feel') : 'reflex', SKIN = FLH && FLH.DRUM ? opts.skin || null : null, RLIKE = TOUCH === 'reflex' || TOUCH === 'wrap';   // TOUCH: 'reflex' (outer suckers on at first contact, as before) | 'feel' (touch cells + bend cell, suckers only where it feels the object) | 'hook' (the same, no suckers at all) | 'wrap' (the reflex suckers as before, and the touch cells + bend cell curl the arm below the touch round the object)
@@ -980,7 +1010,7 @@ function makeHoles(mj, R, n, opts = {}) {
   let xml = X.slice(0, t0) + trees + X.slice(t1, a0) + acts + X.slice(a1);
   xml = xml.replace('<geom name="ceiling" type="box" pos="0 0 2.31" size="10 10 0.05" contype="2" conaffinity="1" rgba="0.3 0.3 0.3 1"/>', '<geom name="ceiling" type="box" pos="0 0 2.31" size="10 10 0.05" contype="7" conaffinity="7" rgba="0.3 0.3 0.3 1"/><geom name="floor" type="plane" pos="0 0 0.4" size="10 10 0.1" contype="7" conaffinity="7" rgba="0.4 0.3 0.2 1"/>');   // balls hit the roof and a floor at 0.4 m (owner, 2026-12-05); before, the roof's bits let balls pass through
   if (opts.water) xml = xml.replace('integrator="implicitfast"/>', 'integrator="implicitfast" density="1000" viscosity="0.0009"/>');
-  if (opts.shapes) { const i0 = xml.indexOf('<body name="f0"'), i1 = xml.indexOf('</worldbody>'); let objs = '';
+  if (opts.shapes || FISH) { const i0 = xml.indexOf('<body name="f0"'), i1 = xml.indexOf('</worldbody>'); let objs = '';
     POOL.forEach((kd, i) => { objs += `<body name="f${i}" pos="${30 + i} 0 1.2" gravcomp="1"><joint name="fj${i}" type="free" damping="0.6"/><geom name="fg${i}" ${kd.geom} mass="${kd.mass}" contype="2" conaffinity="1" condim="3" friction="1 0.01 0.001"/></body>`; });
     xml = xml.slice(0, i0) + objs + xml.slice(i1); }
   const m = mj.MjModel.from_xml_string(typeof squishXml === 'function' ? squishXml(xml) : xml), d = new mj.MjData(m);   // squishXml: the page's soft-arm switch (absent in Node: hard, as trained)
@@ -1000,7 +1030,7 @@ function makeHoles(mj, R, n, opts = {}) {
     arms.push(A);
   }
   const gArm = new Map(); arms.forEach(A => A.gid.forEach((g, k) => gArm.set(g, [A.i, k])));
-  const S = { water: !!opts.water, cell: opts.cell || null, kpost: 0.03, points: 0, eatenBy: {}, touchStat: { n: 0, side: 0, near: 0, exact: 0, noskin: 0 }, touchMode: TOUCH, skin: SKIN, kinds: KINDS_H, n, m, d, t: 0, arms, ball: [], eaten: 0, lost: 0, passed: 0, faded: 0, dropped: 0, clash: 0, MOUTH, policy: opts.policy || 'claim', kp: 40, kd: 10, cc: 0.2, lead: 0.4, decideEvery: 25, horizon: 50, imagSteps: 0, lostAt: null, lostT: -9 };
+  const S = { water: !!opts.water, cell: opts.cell || null, kpost: 0.03, points: 0, eatenBy: {}, touchStat: { n: 0, side: 0, near: 0, exact: 0, noskin: 0 }, touchMode: TOUCH, skin: SKIN, kinds: FISH ? FISHK : KINDS_H, escaped: 0, fishTouched: 0, n, m, d, t: 0, arms, ball: [], eaten: 0, lost: 0, passed: 0, faded: 0, dropped: 0, clash: 0, MOUTH, policy: opts.policy || 'claim', kp: 40, kd: 10, cc: 0.2, lead: 0.4, decideEvery: 25, horizon: 50, imagSteps: 0, lostAt: null, lostT: -9 };
   for (let i = 0; i < K; i++) S.ball.push({ on: false, x: 30 + i, z: 1.2, flow: 0, touched: false, tt: 0, noCatch: 0, kind: POOL[i].k, r: POOL[i].r, half: POOL[i].half || 0, pts: POOL[i].pts, ax: [0, 1] });
   function points(A) { const P = A.bid.map(b => [d.xpos[3 * b], d.xpos[3 * b + 2]]), lb = A.bid[n - 1]; P.push([d.xpos[3 * lb] - d.xmat[9 * lb + 2] * sl, d.xpos[3 * lb + 2] - d.xmat[9 * lb + 8] * sl]); return P; }
   function sense() {
@@ -1036,7 +1066,14 @@ function makeHoles(mj, R, n, opts = {}) {
     G.seg = Math.min(n - (opts.tipWrap || 2), G.seg); return G;
   }
   function ballPos(i) { const b = fb[i]; return [d.xpos[3 * b], d.xpos[3 * b + 2]]; }
-  function park(i) { if (opts.water) m.body_gravcomp[fb[i]] = 1; const a = m.jnt_qposadr[m.body_jntadr[fb[i]]], v = fdof[i]; d.qpos[a] = 30 + i; d.qpos[a + 1] = 0; d.qpos[a + 2] = 1.2; for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; S.ball[i].on = false; }
+  S.dropFish = function (x, z, dir, goalZ, mix = 1, fear = true) {   // a prey fish swims in from x towards the far side (as makeSim)
+    let i = -1; for (let t = 0, j0 = (opts.rnd ? opts.rnd() : Math.random()) * K | 0; t < K; t++) if (!S.ball[(j0 + t) % K].on) { i = (j0 + t) % K; break; } if (i < 0) return -1;
+    const P = new FISH.Prey(x, z, dir, goalZ, mix, fear, opts.fishGain ?? FISH.TF.GAIN, 1, FSH[i]), c = P.centre(), th = P.th, a = m.jnt_qposadr[m.body_jntadr[fb[i]]], v = fdof[i];
+    d.qpos[a] = c[0]; d.qpos[a + 1] = 0; d.qpos[a + 2] = c[1]; d.qpos[a + 3] = Math.cos(-th / 2); d.qpos[a + 4] = 0; d.qpos[a + 5] = Math.sin(-th / 2); d.qpos[a + 6] = 0;
+    for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; m.body_gravcomp[fb[i]] = 1;
+    Object.assign(S.ball[i], { on: true, flow: 0, touched: false, x: c[0], z: c[1], noCatch: 0, fish: P, free: true, lastC: -9, vx: 0, vz: 0, th, want: null }); mj.mj_forward(m, d); return i;
+  };
+  function park(i) { if (opts.water) m.body_gravcomp[fb[i]] = 1; for (let k = 0; k < 6; k++) d.xfrc_applied[6 * fb[i] + k] = 0; S.ball[i].fish = null; const a = m.jnt_qposadr[m.body_jntadr[fb[i]]], v = fdof[i]; d.qpos[a] = 30 + i; d.qpos[a + 1] = 0; d.qpos[a + 2] = 1.2; for (let k = 0; k < 6; k++) d.qvel[v + k] = 0; S.ball[i].on = false; }
   S.dropBall = function (x, z, vx = 0, kind = null, ang = 0) {
     let i = S.ball.findIndex(b => !b.on && (!kind || b.kind === kind)); if (i < 0) return -1;
     const a = m.jnt_qposadr[m.body_jntadr[fb[i]]], v = fdof[i];
@@ -1105,9 +1142,17 @@ function makeHoles(mj, R, n, opts = {}) {
   // ---------- one control tick (0.02 s) ----------
   S.step = function () {
     for (const A of arms) A.P = points(A);
+    const armPts = FISH ? arms.flatMap(A => A.P) : null;
     const { segBall, touch, ballTouch, clash } = sense(); if (clash) S.clash++;
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on) continue; const p = ballPos(i); b.x = p[0]; b.z = p[1]; { const f2 = fb[i]; b.ax = [d.xmat[9 * f2 + 2], d.xmat[9 * f2 + 8]]; }
       if (Math.abs(p[0]) > 3 || p[1] < -0.5 || p[1] > 2.6) { park(i); continue; }
+      if (b.fish) { const th = Math.atan2(d.xmat[9 * fb[i] + 6], d.xmat[9 * fb[i]]);   // prey fish: swim while free; struggle against the physics when touched
+        if (ballTouch[i]) { if (b.free) S.fishTouched++; b.free = false; b.touched = true; b.lastC = S.t; }
+        else if (!b.free && !heldBy(i) && S.t - b.lastC > (opts.fishCalm ?? 1)) { b.free = true; S.escaped++; }
+        if (!b.free) b.fish.sync(b.x, b.z, th);
+        const o = b.fish.step(armPts); b.want = o; b.vx = o.v[0]; b.vz = o.v[1]; b.th = th;
+        if (b.free && (Math.abs(b.x) > STREAMX || b.z < 0.3 || b.z > 2.4)) { park(i); S.passed++; }
+        continue; }
       if (ballTouch[i]) { b.flow = 0; b.touched = true; b.tt = S.t; }
       if (b.flow && Math.abs(b.x) > STREAMX) { park(i); S.passed++; }
       else if (b.touched && !heldBy(i) && arms.every(A => Math.hypot(b.x - A.piv[0], b.z - A.piv[1]) > LOSTR)) { S.lostAt = [b.x, b.z]; S.lostT = S.t; park(i); S.lost++; }
@@ -1131,7 +1176,7 @@ function makeHoles(mj, R, n, opts = {}) {
         else { A.stage = 'mouth'; const tp = P[n]; let gx = tp[0] + MOUTH[0] - b.x, gz = tp[1] + MOUTH[1] - b.z; const r = Math.hypot(gx - A.piv[0], gz - A.piv[1]); if (r > 1.45) { gx = A.piv[0] + (gx - A.piv[0]) * 1.45 / r; gz = A.piv[1] + (gz - A.piv[1]) * 1.45 / r; } A.tgt = [gx, gz]; reflex = true; }
       }
       if (A.held < 0) {
-        if (A.job >= 0 && S.ball[A.job].on) { const b = S.ball[A.job]; A.stage = A.stage === 'eat' && A.stageT < 40 ? 'eat' : 'reach'; A.tgt = [b.x + (b.flow || 0) * S.lead, b.z]; if (opts.overshoot) { const q = A.P[n - 4], ux = A.tgt[0] - q[0], uz = A.tgt[1] - q[1], ul = Math.hypot(ux, uz) || 1; A.tgt = [A.tgt[0] + opts.overshoot * ux / ul, A.tgt[1] + opts.overshoot * uz / ul]; } }   // overshoot: aim past the object, so it meets the arm's side, not its end
+        if (A.job >= 0 && S.ball[A.job].on) { const b = S.ball[A.job]; A.stage = A.stage === 'eat' && A.stageT < 40 ? 'eat' : 'reach'; A.tgt = b.fish ? [b.x + b.vx * S.lead, b.z + b.vz * S.lead] : [b.x + (b.flow || 0) * S.lead, b.z]; if (opts.overshoot) { const q = A.P[n - 4], ux = A.tgt[0] - q[0], uz = A.tgt[1] - q[1], ul = Math.hypot(ux, uz) || 1; A.tgt = [A.tgt[0] + opts.overshoot * ux / ul, A.tgt[1] + opts.overshoot * uz / ul]; } }   // overshoot: aim past the object, so it meets the arm's side, not its end
         else { A.stage = 'wait'; const ux = MOUTH[0] - A.piv[0], uz = MOUTH[1] - A.piv[1], ul = Math.hypot(ux, uz) || 1; const wa = opts.waitA ?? 0.6, wr = opts.waitR ?? 1.25, cw = Math.cos(wa), sw = Math.sin(wa); A.tgt = [A.piv[0] + wr * (ux * cw - uz * sw) / ul, A.piv[1] + wr * (ux * sw + uz * cw) / ul]; }   // waiting: stretched out loosely past one side of the mouth (all arms turned the same way, like a pinwheel)
       }
       A.stageT++;
@@ -1170,6 +1215,10 @@ function makeHoles(mj, R, n, opts = {}) {
     }
     ballBits();
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (b.on && b.flow) { const v = fdof[i]; d.qvel[v] = b.flow; if (!opts.water) for (let k = 1; k < 6; k++) d.qvel[v + k] = 0; else d.qvel[v + 1] = 0; } }
+    if (FISH) for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || !b.fish || !b.want) continue; const v = fdof[i], bb = fb[i], DT = TICK * 0.002, w = b.want;
+      if (b.free) { d.qvel[v] = (w.x - b.x) / DT; d.qvel[v + 1] = 0; d.qvel[v + 2] = (w.z - b.z) / DT; d.qvel[v + 3] = 0; d.qvel[v + 4] = -FISH.wrap(w.th - b.th) / DT; d.qvel[v + 5] = 0; for (let k = 0; k < 6; k++) d.xfrc_applied[6 * bb + k] = 0; }
+      else { const ms = FSH[i].mass / 0.1, KF = (opts.fishK ?? 2) * ms, FM = (opts.fishF ?? 0.5) * ms; let fx = KF * (w.v[0] - d.qvel[v]), fz = KF * (w.v[1] - d.qvel[v + 2]); const f = Math.hypot(fx, fz); if (f > FM) { fx *= FM / f; fz *= FM / f; }
+        d.xfrc_applied[6 * bb] = fx; d.xfrc_applied[6 * bb + 1] = 0; d.xfrc_applied[6 * bb + 2] = fz; } }   // struggling: the fish's own swim, as a force of at most fishF newtons (per 0.1 kg)
     for (let i = 0; i < TICK; i++) mj.mj_step(m, d);
     S.t += TICK * 0.002; for (const A of arms) A.P = points(A);
     return S;
@@ -1200,7 +1249,7 @@ const $ = id => document.getElementById(id);
 const cv = $('cave'), g = cv.getContext('2d'), W = cv.width, Hh = cv.height;
 const X0 = -1.7, Z1 = 2.4, SC = W / 3.4;   // metres → pixels
 const px = x => (x - X0) * SC, pz = z => (Z1 - z) * SC;
-let game = 'feed', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', skinS = 0.025, hSolid = true, hTip = true, hStretch = true, opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78], [-1.5, 1.34], [1.5, 1.34], [0, 2.05], [0, 0.6]], ARMS_MAX = HOLES.length; let nArms = 4; /* holes in the back wall, in the order arms are added */
+let game = 'four', FLD = null, FL = null, feelSpeed = 1, grip = 'wrap', skinS = 0.025, hSolid = true, hTip = true, hStretch = true, opRef = true, opAnc = true; const HOLES = [[-0.95, 1.9], [0.95, 1.9], [-0.95, 0.78], [0.95, 0.78], [-1.5, 1.34], [1.5, 1.34], [0, 2.05], [0, 0.6]], ARMS_MAX = HOLES.length; let nArms = 4, view3 = true, hBrain = 'cell';   /* unified feeding game (owner 2026-12-09: "the tentacle toys are diverging. Unify them", "And have it 3D by default") */ /* holes in the back wall, in the order arms are added */
 // Squishy arms (owner, 2026-12-08: "softer collision on the tentacles, they should be squishy"): every arm segment's contacts get a soft
 // MuJoCo constraint (a slower spring, and an impedance that lets the surface give a centimetre or so before it stiffens); priority 1 makes the
 // arm's softness win in every contact it is part of (objects, the other arms, its own segments, roof and floor). The learned grab of
@@ -1213,7 +1262,7 @@ const JOIN_NAME = { fnow: 'field port, at once', flate: 'field port, 0.4 s late'
 const fkey = F => { const S = F.p ? F.S : F.skinS; return !F.sense ? 'off' : S ? `d${S * 100}_${F.join === 'flate' ? 'flate' : 'fnow'}` : F.join; };   // F.S: the skin of the touch now running
 const fname = k => k === 'off' ? 'touch sense off' : k[0] === 'd' ? `drum skin ${k.slice(1, k.indexOf('_'))} cm, ${JOIN_NAME[k.slice(k.indexOf('_') + 1)]}` : 'old touch cells, ' + JOIN_NAME[k];
 const fstat = k => FG.stat[k] || (FG.stat[k] = [0, 0, [0, 0, 0], [0, 0, 0]]);
-let mj, R, S = null, T = null, n = 16, brain = 'hand', mouths = 1, speed = 0.3, slow = false, fast = false, train = true, selfC = true, dims = 2, medium = 'air', duo = false, wFloor = 0.25, acc = 0, last = 0, lastSpawn = -9, rngS = (Math.random() * 1e9) | 0, trail = [];
+let mj, R, S = null, T = null, n = 16, brain = 'hand', mouths = 1, speed = 0.3, slow = false, fast = false, train = true, selfC = true, dims = 2, medium = 'water', prey = 'flee', duo = true, wFloor = 0.25, acc = 0, last = 0, lastSpawn = -9, rngS = (Math.random() * 1e9) | 0, trail = [];
 const PUN = 2; $('kPun').textContent = PUN;
 const rnd = () => { rngS = (rngS * 1664525 + 1013904223) >>> 0; return rngS / 4294967296; };
 function group(el, items, get, set) {
@@ -1223,13 +1272,15 @@ function group(el, items, get, set) {
 function newTuner() { T = makeTuner((rnd() * 1e9) | 0, PUN, 30); if (S) T.start(S); }
 function build() {
   if (S) S.free();
-  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.slice(0, nArms).map(h => ({ x: h[0], z: h[1], brain: 'cell' })), water: true, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from((hStretch ? CELL_STRETCH : CELL).p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', skin: skinS, selfSolid: hSolid, reachR: hStretch ? 1.6 : 1.45, tipGrip: hTip ? 40 : 0, ops: { reflect: opRef, anchor: opAnc } });
+  if (duo) S = makeHoles(mj, R, 16, { armSpec: HOLES.slice(0, nArms).map(h => ({ x: h[0], z: h[1], brain: hBrain })), water: true, fish: prey !== 'objects' && window.TFISH ? window.TFISH : null, fishGain: FISH_GAIN, rnd, shapes: true, policy: 'claim', mouth: [0, 1.33], cell: { p: Float64Array.from((hStretch ? CELL_STRETCH : CELL).p), v: CELL.v }, feel: FL, touch: FL ? grip : 'reflex', skin: skinS, selfSolid: hSolid, reachR: hStretch ? 1.6 : 1.45, tipGrip: hTip ? 40 : 0, ops: { reflect: opRef, anchor: opAnc } });
   else if (dims === 3) S = makeSim3(mj, R, n, { limp: brain === 'limp', water: medium === 'water' });
-  else { S = makeSim(mj, R, n, brain, 'hunt', 'musc24', { selfCollide: selfC, shapes: true, water: medium === 'water' }); S.kpost = 0.03; S.twoMouths = mouths === 2; }
+  else { S = makeSim(mj, R, n, brain, 'hunt', 'musc24', { selfCollide: selfC, shapes: true, water: medium === 'water', fish: prey !== 'objects' && window.TFISH ? window.TFISH : null, fishGain: FISH_GAIN }); S.kpost = 0.03; S.twoMouths = mouths === 2; }
   if (S.kick) S.kick((rnd() * 1e9) | 0); lastSpawn = -9; trail = [];
   if (!T) newTuner(); T.start(S); if (!train) Object.assign(S, T.champ);
 }
-function spawn() { const side = rnd() < 0.5 ? -1 : 1; if (duo) { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, 0.7 + rnd() * 1.3, -side * speed, kd.k, rnd() * 6.28); } else if (dims === 3) { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, (rnd() * 2 - 1) * 0.8, 0.8 + rnd() * 1.1, -side * speed, kd.k, rnd() * 6.28); } else { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, 0.8 + rnd() * 1.1, -side * speed, kd.k, rnd() * 6.28); } lastSpawn = S.t; }
+function spawn() { const side = rnd() < 0.5 ? -1 : 1; if (duo) { if (S.dropFish && prey !== 'objects') S.dropFish(side * 1.95, 0.7 + rnd() * 1.3, -side, 0.7 + rnd() * 1.3, 1 + ((rnd() * 3) | 0), prey === 'flee'); else { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, 0.7 + rnd() * 1.3, -side * speed, kd.k, rnd() * 6.28); } } else if (dims === 3) { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, (rnd() * 2 - 1) * 0.8, 0.8 + rnd() * 1.1, -side * speed, kd.k, rnd() * 6.28); } else if (S.dropFish && prey !== 'objects') S.dropFish(side * 1.95, 0.8 + rnd() * 1.1, -side, 0.8 + rnd() * 1.1, 1 + ((rnd() * 3) | 0), prey === 'flee'); else { const KS = S.kinds, Wt = KS.reduce((a, k) => a + k.w, 0); let u = rnd() * Wt, kd = KS[0]; for (const k of KS) { if (u < k.w) { kd = k; break; } u -= k.w; } S.dropBall(side * 1.95, 0.8 + rnd() * 1.1, -side * speed, kd.k, rnd() * 6.28); } lastSpawn = S.t; }
+const FISH_GAIN = 3;   // the danger eye's gain (fish/feedfish.mjs: 1.5 and 3 tried)
+group($('prey'), [['flee', 'Fish that flee the arm'], ['fish', 'Fish (no fear)'], ['objects', 'Objects (as before)']], () => prey, k => { prey = k; newTuner(); build(); });
 group($('speeds'), [[0.15, 'Slow'], [0.3, 'Normal'], [0.5, 'Fast']], () => speed, k => { speed = k; for (const b of S.ball) if (b.on && b.flow) b.flow = Math.sign(b.flow) * k; });
 group($('lens'), [[8, '8 segments'], [16, '16 segments']], () => n, k => { n = k; newTuner(); build(); });
 group($('mouths'), [[1, 'One'], [2, 'Two (either side)']], () => mouths, k => { mouths = k; if (S) S.twoMouths = k === 2; });
@@ -1282,6 +1333,22 @@ function inkObj(b, x, y, sc, ax2) {   // one object at screen x, y; ax2 = its lo
   g.fillStyle = 'rgba(244,228,196,.92)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   dots(x, y, r, Math.round(16 + r * r * 1.1), seed);
   circleW(x, y, r, seed, b.kind === 'big' ? 1.8 : 1.4);
+}
+function fishInk(b) {   // a prey fish (tfish.js) seen from the side: its sideways wave beats in depth, so the body shortens and widens where it
+  // bends towards us (near half wider, far half narrower) and the tail fin turns edge-on and back; burnt ticks over it while it is afraid
+  const F = b.fish, sh = F.shape3(), [cx, cz] = F.centre(), ph = F.th, c = Math.cos(ph), s = Math.sin(ph), seed = 300 + (F.mix || 1) * 7 + F.sh.n, len = F.sh.len;
+  const P = sh.map(([u]) => [px(cx + u * c), pz(cz + u * s)]), N = P.length, half = F.sh.r * 1.25 * SC;
+  const wid = i => half * (i === 0 ? 0.2 : i < 3 ? 1 : Math.max(0.25, 1 - (i - 2) / (N - 3) * 0.8)) * Math.max(0.6, 1 + 1.5 * sh[i][1] / len), L = [], Rr = [];
+  for (let i = 0; i < N; i++) { const a = P[Math.max(0, i - 1)], e = P[Math.min(N - 1, i + 1)], tx = e[0] - a[0], ty = e[1] - a[1], l = Math.hypot(tx, ty) || 1, w = wid(i);
+    L.push([P[i][0] - ty / l * w, P[i][1] + tx / l * w]); Rr.push([P[i][0] + ty / l * w, P[i][1] - tx / l * w]); }
+  g.fillStyle = 'rgba(244,228,196,.93)'; g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (const p of L) g.lineTo(p[0], p[1]); for (let i = N - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath(); g.fill();
+  g.fillStyle = BURN2 + '.6)'; for (let j = 0; j < 26; j++) { const i = 1 + Math.floor(hn(seed + j) * (N - 2)), u = hn(seed + j * 3); if (hn(seed + j * 5) > u) continue; g.fillRect(P[i][0] + (Rr[i][0] - P[i][0]) * u, P[i][1] + (Rr[i][1] - P[i][1]) * u, 1.1, 1.1); }
+  wline(L, 1.3, 0.9, seed, false); wline(Rr, 1.3, 0.9, seed + 1, false);
+  const t = P[N - 1], q = P[N - 2], d1 = sh[N - 1][1] - sh[N - 2][1], d0 = sh[N - 1][0] - sh[N - 2][0], open = Math.abs(d0) / (Math.hypot(d0, d1) || 1);   // the tail fin: full when it faces us, a sliver edge-on
+  const tx = t[0] - q[0], ty = t[1] - q[1], l = Math.hypot(tx, ty) || 1, fx = tx / l * half * 1.6, fy = ty / l * half * 1.6, nx = -ty / l * half * 1.5 * open, ny = tx / l * half * 1.5 * open;
+  wline([[t[0] + fx + nx, t[1] + fy + ny], t, [t[0] + fx - nx, t[1] + fy - ny]], 1.3, 0.9, seed + 2, false); wline([[t[0] + fx + nx, t[1] + fy + ny], [t[0] + fx * 0.6, t[1] + fy * 0.6], [t[0] + fx - nx, t[1] + fy - ny]], 1, 0.6, seed + 3, false);
+  const e = P[1], ex = e[0] + (P[0][0] - e[0]) * 0.1 + s * half * 0.3, ey = e[1] + (P[0][1] - e[1]) * 0.1 - c * half * 0.3; g.fillStyle = BURN; g.beginPath(); g.arc(ex, ey, 1.8, 0, 7); g.fill();
+  if (F.danger && F.danger.danger.some(v => v > 0.3)) for (let j = 0; j < 3; j++) wline([[P[1][0] - 6 + 6 * j, P[1][1] - half - 5], [P[1][0] - 8 + 6 * j, P[1][1] - half - 10]], 1.1, 0.7, seed + 9 + j, false);
 }
 function tube(P, rad, opt = {}) {   // the tentacle: an outlined tube drawn as a smooth curve through its joints (owner, 2026-12-06: "render with curves instead of lines"), knots at the joints, stippled shadow side, hatching where a muscle pulls
   const N = P.length, SUB = 6, pt = i => i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : i >= N ? [2 * P[N - 1][0] - P[N - 2][0], 2 * P[N - 1][1] - P[N - 2][1]] : P[i];
@@ -1367,14 +1434,14 @@ function draw() {
   for (const M of (S.twoMouths ? S.MOUTHS : [S.MOUTHS[0]])) mouthInk(px(M[0]), pz(M[1]), 1, S.held >= 0 && M === S.MOUTH);
   // drifting objects leave smudged trails; then the objects
   for (const b of S.ball) if (b.on && b.flow) { const dd = -Math.sign(b.flow); for (let j = 0; j < 4; j++) wline([[px(b.x + dd * (b.r + 0.03 + j * 0.05)), pz(b.z) + (j - 1.5) * 3], [px(b.x + dd * (b.r + 0.06 + j * 0.05)), pz(b.z) + (j - 1.5) * 3]], 1.2, 0.45 - j * 0.08, 70 + j, false); }
-  for (const b of S.ball) if (b.on) inkObj(b, px(b.x), pz(b.z), SC, [b.ax[0], -b.ax[1]]);
+  for (const b of S.ball) if (b.on) { if (b.fish) fishInk(b); else inkObj(b, px(b.x), pz(b.z), SC, [b.ax[0], -b.ax[1]]); }
   // the tentacle
   const P = S.P.map(p => [px(p[0]), pz(p[1])]), rad = P.map((_, i) => (0.05 - 0.028 * i / S.n) * SC);
   tube(P, rad, { act: S.act, suck: S.suck });
   g.fillStyle = BURN; g.beginPath(); g.arc(P[0][0], P[0][1], 6, 0, 7); g.fill();
   if (S.stage === 'reach' || S.stage === 'mouth') { const tx = px(S.tgt[0]), tz = pz(S.tgt[1]); wline([[tx - 6, tz - 6], [tx + 6, tz + 6]], 1.6, 0.8, 91, false); wline([[tx + 6, tz - 6], [tx - 6, tz + 6]], 1.6, 0.8, 92, false); }
   waterInk(); lostInk();
-  caption(`${S.water ? 'water · ' : ''}${brain === 'hand' ? 'hand-written brain' : 'limp'} · side view · ${S.n} segments${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
+  caption(`${S.water ? 'water · ' : ''}${S.dropFish && prey !== 'objects' ? (prey === 'flee' ? 'fish that flee the arm' : 'fish') + ` (${S.escaped} got away) · ` : ''}${brain === 'hand' ? 'hand-written brain' : 'limp'} · side view · ${S.n} segments${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
 }
 // ----- two arms: roof and floor, in water (learned cells)
 function drawDuo() {
@@ -1393,10 +1460,10 @@ function drawDuo() {
   caption(`water · learned cells · roof arm original, floor arm w = ${S.arms[1].w.toFixed(2)} mirrored · 8 segments`);
 }
 // ----- 3-D: an angled room, drag to turn it
-let yaw = -0.55; const EL = 0.42, SC3 = 205, CX = 480, CY = 566, cE = Math.cos(EL), sE = Math.sin(EL);
+let yaw = -0.55, SC3 = 205, CY = 566; const EL = 0.42, CX = 480, cE = Math.cos(EL), sE = Math.sin(EL);
 function prj(p) { const c = Math.cos(yaw), s = Math.sin(yaw), x = p[0] * c - p[1] * s, y = p[0] * s + p[1] * c; return [CX + SC3 * x, CY - SC3 * ((p[2] - 0.4) * cE + y * sE), y * cE - (p[2] - 0.4) * sE]; }
 { let drag = null; cv.addEventListener('pointerdown', e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (drag === null || dims !== 3) return; yaw += (e.clientX - drag) * 0.008 * (W / cv.clientWidth); drag = e.clientX; });
+  cv.addEventListener('pointermove', e => { if (drag === null || !(duo ? view3 : dims === 3)) return; yaw += (e.clientX - drag) * 0.008 * (W / cv.clientWidth); drag = e.clientX; });
   cv.addEventListener('pointerup', () => { drag = null; }); cv.addEventListener('pointercancel', () => { drag = null; }); }
 function thread(a, b, seed, alpha = 0.3) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 4 + hn(seed) * 4]; g.strokeStyle = BURN2 + alpha + ')'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(m[0], m[1], b[0], b[1]); g.stroke(); }
 function draw3() {
@@ -1521,10 +1588,10 @@ function feelHud() {
   const pc = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–', parts = Object.keys(F.stat).filter(k => F.stat[k][0]).map(k => { const v = F.stat[k]; return `${fname(k)} ${v[1]} of ${v[0]} held (${pc(v[1], v[0])}; round ${pc(v[3][0], v[2][0])}, square ${pc(v[3][1], v[2][1])}, long ${pc(v[3][2], v[2][2])})`; });
   $('fNote').textContent = `This session: ${parts.length ? parts.join('; ') : 'nothing yet'}.` + (F.S ? ' Drum skin: small rust dots on the skin are its pressure points being squeezed; the larger dots 13 cm out are its field, one per skin cell, on the side it says (bigger = stronger), faint until the port is on.' : '') + ' Rust dots: pressure points being squeezed. Small rust rings beside the arm (field port): each segment\'s clean ring of 16 points, as the port slice writes it from the field the touch cell drew (darker points = higher; the arrow = the field, longer = surer the touch is here, pointing to the touched side), faint until the port is on. Rust ticks along the arm (two-number port): what each segment\'s touch cell writes into its own slot, faint until the port is switched on. Rust bracket (hand-written glue only): the one segment and side the glue passes on. Rust patch and the inset: what the touch cells imagine is there.';
 }
-function setGame(k) { const was = duo; game = k; duo = k === 'four'; $('feelUI').hidden = k !== 'feel'; $('touchUI').hidden = k !== 'touch'; $('feedUI').hidden = k === 'feel' || k === 'touch'; $('soloUI').hidden = k === 'four'; $('fourUI').hidden = k !== 'four'; $('found').textContent = k === 'touch' ? FOUND_TOUCH : k === 'feel' ? FOUND_FEEL : k === 'four' ? FOUND_FOUR : FOUND_FEED;
+function setGame(k) { const was = duo; game = k; duo = k === 'four'; $('feelUI').hidden = k !== 'feel'; $('touchUI').hidden = k !== 'touch'; $('feedUI').hidden = k === 'feel' || k === 'touch'; $('soloUI').hidden = true; $('fourUI').hidden = k !== 'four'; $('found').textContent = k === 'touch' ? FOUND_TOUCH : k === 'feel' ? FOUND_FEEL : k === 'four' ? FOUND_FOUR : FOUND_FEED;
   if (was !== duo && mj) { newTuner(); build(); }
   cv.setAttribute('aria-label', k === 'touch' ? 'Pyrography-style drawing of a tentacle hanging in water: an object drifts into it and the tentacle pushes it, wraps round it or holds it against a pull, by touch alone' : k === 'feel' ? 'Pyrography-style drawing of a tentacle hanging from a cave roof: a hand presses an object into it, the tentacle feels it, then bends to hold it' : k === 'four' ? 'Pyrography-style drawing of four tentacles coming out of holes in the back wall, catching objects that drift past and bringing them to a mouth in the centre' : 'Pyrography-style drawing of a tentacle hanging from a cave roof, catching objects that drift past and bringing them to its mouth');
-  $('status').textContent = k === 'feel' ? 'A hand presses an object into the arm. The arm feels where, then bends to hold it when the hand lets go. Both steps are learned cells; suckers are off.' : k === 'four' ? 'Arms come out of holes in the back wall and feed the mouth in the centre; add or remove arms below (1 to 8). Learned cells, changed by operations, nothing retrained.' : 'A tentacle on a cave roof catches what drifts past and learns live: knocking something out of reach costs points. Settings below.'; }
+  $('status').textContent = k === 'feel' ? 'A hand presses an object into the arm. The arm feels where, then bends to hold it when the hand lets go. Both steps are learned cells; suckers are off.' : k === 'four' ? 'The feeding game: arms come out of holes in the back wall and bring what they catch to the mouth in the centre. 1 to 8 arms, learned cells or hand-written brains, fish or objects; 3-D, drag to turn. The two lessons teach single skills.' : 'A tentacle on a cave roof catches what drifts past and learns live: knocking something out of reach costs points. Settings below.'; }
 
 // ----- touch school (owner, 2026-12-06/07): no eye, no clock, no teacher; one shared cell per segment feels its joint, the pressure on its two sides and its neighbours
 // Contact school in the browser: the same world and cell as walk/tentcontact.py (lessons 5-7), on MuJoCo WASM.
@@ -1692,7 +1759,7 @@ function drawHoles() {
   mouthInk(px(S.MOUTH[0]), pz(S.MOUTH[1]), 1, S.arms.some(A => A.held >= 0), 1.5);
   for (const A of S.arms) holeInk(px(A.piv[0]), pz(A.piv[1]));
   const N = S.n, held = new Set(S.arms.filter(A => A.held >= 0).map(A => A.held));
-  const ball = b => { if (b.flow) { const dd = -Math.sign(b.flow); for (let j = 0; j < 4; j++) wline([[px(b.x + dd * (b.r + 0.03 + j * 0.05)), pz(b.z) + (j - 1.5) * 3], [px(b.x + dd * (b.r + 0.06 + j * 0.05)), pz(b.z) + (j - 1.5) * 3]], 1.2, 0.45 - j * 0.08, 70 + j, false); } inkObj(b, px(b.x), pz(b.z), SC, [b.ax[0], -b.ax[1]]); };
+  const ball = b => { if (b.flow) { const dd = -Math.sign(b.flow); for (let j = 0; j < 4; j++) wline([[px(b.x + dd * (b.r + 0.03 + j * 0.05)), pz(b.z) + (j - 1.5) * 3], [px(b.x + dd * (b.r + 0.06 + j * 0.05)), pz(b.z) + (j - 1.5) * 3]], 1.2, 0.45 - j * 0.08, 70 + j, false); } if (b.fish) fishInk(b); else inkObj(b, px(b.x), pz(b.z), SC, [b.ax[0], -b.ax[1]]); };
   const arm = (A, depth) => { const P = A.P.map(p => [px(p[0]), pz(p[1])]), rad = P.map((_, i) => (0.05 - 0.03 * Math.min(i, N - 1) / (N - 1)) * SC), off = 5 + 4 * depth;
     g.strokeStyle = BURN2 + '.11)'; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 2 * rad[5]; g.beginPath(); P.forEach((p, i) => { const u = Math.min(1, i / 5), x = p[0] + off * 0.7 * u, y = p[1] + off * u; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();   // its shadow on the wall: it stands off the wall, more the nearer it is to us
     if (A.held >= 0 && S.ball[A.held].on) ball(S.ball[A.held]);
@@ -1707,6 +1774,44 @@ function drawHoles() {
   S.arms.forEach((A, i) => { if (A.piv[1] <= 1.3) arm(A, i); });
   waterInk(); lostInk();
   caption(`water · ${ARM_WORD[S.arms.length]} from ${S.arms.length === 1 ? 'a hole' : 'holes'} in the back wall, each at its own depth · learned reach cell${opRef || opAnc ? ' with ' + [opRef ? 'reflect' : '', opAnc ? 're-anchor' : ''].filter(Boolean).join(' + ') : ', as trained'} · ${S.touchMode === 'wrap' ? 'sucker reflex + felt hook' : S.touchMode === 'hook' ? 'felt hook only' : 'sucker reflex'}${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
+}
+// ----- the feeding game in 3-D (owner, 2026-12-09: "And have it 3D by default"): the same world drawn from an angle, drag to turn. The arms'
+// learned cells bend in a plane, so every arm moves in the plane in front of the back wall; the fish beat their tails in depth, out of it.
+const WALLY = 0.16;   // the back wall, behind the arms' plane (y = 0)
+function fishInk3(b) {   // a prey fish in 3-D: its body chain with the sideways wave in depth
+  const F = b.fish, sh = F.shape3(), [cx, cz] = F.centre(), ph = F.th, c = Math.cos(ph), s = Math.sin(ph), seed = 300 + (F.mix || 1) * 7 + F.sh.n, N = sh.length;
+  const Q = sh.map(([u, v]) => prj([cx + u * c, -v, cz + u * s])), half = F.sh.r * 1.25 * SC3, L = [], Rr = [];
+  for (let i = 0; i < N; i++) { const a = Q[Math.max(0, i - 1)], e = Q[Math.min(N - 1, i + 1)], tx = e[0] - a[0], ty = e[1] - a[1], l = Math.hypot(tx, ty) || 1, w = half * (i === 0 ? 0.2 : i < 3 ? 1 : Math.max(0.25, 1 - (i - 2) / (N - 3) * 0.8));
+    L.push([Q[i][0] - ty / l * w, Q[i][1] + tx / l * w]); Rr.push([Q[i][0] + ty / l * w, Q[i][1] - tx / l * w]); }
+  g.fillStyle = 'rgba(244,228,196,.93)'; g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (const p of L) g.lineTo(p[0], p[1]); for (let i = N - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath(); g.fill();
+  g.fillStyle = BURN2 + '.6)'; for (let j = 0; j < 22; j++) { const i = 1 + Math.floor(hn(seed + j) * (N - 2)), u = hn(seed + j * 3); if (hn(seed + j * 5) > u) continue; g.fillRect(Q[i][0] + (Rr[i][0] - Q[i][0]) * u, Q[i][1] + (Rr[i][1] - Q[i][1]) * u, 1.1, 1.1); }
+  wline(L, 1.2, 0.9, seed, false); wline(Rr, 1.2, 0.9, seed + 1, false);
+  const t = Q[N - 1], q = Q[N - 2], tx = t[0] - q[0], ty = t[1] - q[1], l = Math.hypot(tx, ty) || 1, fx = tx / l * half * 1.6, fy = ty / l * half * 1.6, nx = -ty / l * half * 1.4, ny = tx / l * half * 1.4;
+  wline([[t[0] + fx + nx, t[1] + fy + ny], [t[0], t[1]], [t[0] + fx - nx, t[1] + fy - ny]], 1.2, 0.9, seed + 2, false);
+  g.fillStyle = BURN; g.beginPath(); g.arc(Q[1][0] + (Q[0][0] - Q[1][0]) * 0.2, Q[1][1] + (Q[0][1] - Q[1][1]) * 0.2 - half * 0.25, 1.6, 0, 7); g.fill();
+  if (F.danger && F.danger.danger.some(v => v > 0.3)) for (let j = 0; j < 3; j++) wline([[Q[1][0] - 6 + 6 * j, Q[1][1] - half - 5], [Q[1][0] - 8 + 6 * j, Q[1][1] - half - 10]], 1.1, 0.7, seed + 9 + j, false);
+}
+function drawHoles3() {
+  const sc0 = SC3, cy0 = CY; SC3 = 185; CY = 450;   // this scene is taller than the one-arm 3-D world: its own scale
+  g.drawImage(BG, 0, 0);
+  for (let i = -4; i <= 4; i++) thread(prj([i * 0.5, -1.2, 0.4]), prj([i * 0.5, WALLY, 0.4]), i + 10); for (let i = 0; i <= 4; i++) thread(prj([-2, WALLY - i * 0.34, 0.4]), prj([2, WALLY - i * 0.34, 0.4]), i + 30);   // the floor, like a web
+  for (let i = -4; i <= 4; i++) thread(prj([i * 0.5, WALLY, 0.4]), prj([i * 0.5, WALLY, 2.3]), i + 60, 0.22); for (let i = 0; i <= 4; i++) thread(prj([-2, WALLY, 0.4 + i * 0.475]), prj([2, WALLY, 0.4 + i * 0.475]), i + 70, 0.22);   // the back wall
+  const rf = [[-2, -1.2], [-2, WALLY], [2, WALLY], [2, -1.2]].map(q => prj([q[0], q[1], 2.3])); for (let i = 0; i < 3; i++) thread(rf[i], rf[i + 1], 50 + i, 0.4);   // the roof's edges
+  for (const A of S.arms) { const h = prj([A.piv[0], WALLY, A.piv[1]]); g.save(); g.translate(h[0], h[1]); g.scale(0.85, 1); holeInk(0, 0); g.restore(); }
+  // stippled shadows on the floor, under the arms and what floats
+  g.fillStyle = BURN2 + '.35)'; for (const A of S.arms) for (let k = 0; k < A.P.length - 1; k += 2) for (let j = 0; j < 6; j++) { const q = prj([A.P[k][0], 0, 0.4]); g.fillRect(q[0] + (hn(j * 5 + k) - 0.5) * 12, q[1] + (hn(j * 9 + k) - 0.5) * 4, 1.2, 1.2); }
+  for (const b of S.ball) if (b.on) { const q = prj([b.x, 0, 0.4]); for (let j = 0; j < 18; j++) { const a = hn(j * 3.3) * 6.283, r = Math.sqrt(hn(j * 7.1)); g.fillRect(q[0] + Math.cos(a) * r * (6 + b.r * 80), q[1] + Math.sin(a) * r * (2 + b.r * 30), 1.2, 1.2); } }
+  const items = [], N = S.n, M = S.MOUTH, mq = prj([M[0], 0, M[1]]);
+  items.push({ z: mq[2] + 0.05, f: () => { const fq = prj([M[0], 0, 0.4]); thread([mq[0], mq[1] + 18], fq, 77, 0.35); mouthInk(mq[0], mq[1], 0.9, S.arms.some(A => A.held >= 0), 1.3); } });
+  for (const b of S.ball) if (b.on) { const q = prj([b.x, 0, b.z]); items.push({ z: q[2], f: () => {
+    const fq = prj([b.x, 0, 0.4]); g.strokeStyle = BURN2 + '.25)'; g.lineWidth = 0.9; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(fq[0], fq[1]); g.stroke(); g.setLineDash([]);
+    if (b.fish) fishInk3(b); else { let ax2 = [1, 0]; if (b.kind === 'rod') { const e1 = prj([b.x + b.ax[0], 0, b.z + b.ax[1]]); ax2 = [(e1[0] - q[0]) / SC3, (e1[1] - q[1]) / SC3]; } inkObj(b, q[0], q[1], SC3, ax2); } } }); }
+  S.arms.forEach((A, a) => { const Pp = A.P.map(p => prj([p[0], 0, p[1]])), h = prj([A.piv[0], WALLY, A.piv[1]]); items.push({ z: Pp.reduce((s2, q) => s2 + q[2], 0) / Pp.length - 0.01 * a, f: () => {
+    const rad = Pp.map((_, i) => (0.05 - 0.03 * Math.min(i, N - 1) / (N - 1)) * SC3); tube([[h[0], h[1]], ...Pp.map(q => [q[0], q[1]])], [rad[0], ...rad], { act: A.act ? [[0, 0], ...A.act] : null, suck: A.suck ? [0, ...A.suck] : null }); } }); });
+  items.sort((p, q) => q.z - p.z).forEach(it => it.f());
+  waterInk(); lostInk();
+  caption(`water · ${ARM_WORD[S.arms.length]} from the back wall · ${hBrain === 'hand' ? 'hand-written brains' : 'learned reach cell + ' + (S.skin ? 'drum skin' : 'touch')} · ${prey === 'objects' ? 'objects' : prey === 'flee' ? 'fish that flee' : 'fish'}${S.escaped ? ` (${S.escaped} got away)` : ''} · 3-D, drag to turn${fast ? ' · fast ×8' : slow ? ' · slow motion' : ''}`);
+  SC3 = sc0; CY = cy0;
 }
 const ARM_WORD = ['no arms', 'one arm', 'two arms', 'three arms', 'four arms', 'five arms', 'six arms', 'seven arms', 'eight arms'];
 function fourHud() { const T2 = S.touchStat, ok = T2.n - T2.noskin, pc = v => ok ? Math.round(100 * v / ok) + '%' : '–';
@@ -1754,7 +1859,7 @@ function loop(ts) {
       if (S.P) { trail.push(S.P[S.n].slice()); if (trail.length > 120) trail.shift(); }
     }
     if (k === cap) acc = 0;
-    if (duo) { drawHoles(); hud(); fourHud(); } else { if (dims === 3) draw3(); else draw(); hud(); trainHud(); spark(); }
+    if (duo) { if (view3) drawHoles3(); else drawHoles(); hud(); fourHud(); } else { if (dims === 3) draw3(); else draw(); hud(); trainHud(); spark(); }
   }
   requestAnimationFrame(loop);
 }
@@ -1770,7 +1875,7 @@ const FOUND_FEEL = 'Feel, then grab, 16 segments, suckers off. With the drum ski
 try {
   const [{ default: loadMujoco }, data, fdata, cdata] = await Promise.all([import('./mujoco.js'), fetch('tent.json').then(r => r.json()), fetch('feel.json').then(r => r.json()).catch(() => null), fetch('contact.json').then(r => r.json()).catch(() => null)]);
   R = data; FLD = fdata; mj = await loadMujoco(); if (FLD) FL = makeFeel(mj, FLD); if (cdata) CT = makeContact(mj, cdata);
-  const games = FL ? [['feel', 'Feel, then grab (learned cells)'], ['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']] : [['four', 'Arms from holes (learned cells)'], ['feed', 'Feeding (hand-written brain)']];
+  const games = FL ? [['four', 'Feeding'], ['feel', 'Feel, then grab (lesson)']] : [['four', 'Feeding']];   // one game since 2026-12-09 (the old one-arm feeding game's code stays for the Node checks)
   group($('grips'), FL ? [['wrap', 'Sucker reflex + felt hook'], ['reflex', 'Sucker reflex only'], ['hook', 'Felt hook only']] : [['reflex', 'Sucker reflex only']], () => FL ? grip : 'reflex', k => { grip = k; build(); });
   group($('skins'), FL && FL.DRUM ? [[0.025, 'Drum skin, cells every 2.5 cm'], [0.0125, '1.25 cm'], [0.05, '5 cm'], [0, 'Old touch cells (one per segment)']] : [[0, 'Old touch cells (one per segment)']], () => FL && FL.DRUM ? skinS || 0 : 0, k => { skinS = k || null; build(); });
   group($('hstretch'), [[true, 'Stretched (stretch school, goes for anything within 1.6 m)'], [false, 'Curl only (as before, within 1.45 m)']], () => hStretch, k => { hStretch = k; build(); });
@@ -1778,7 +1883,9 @@ try {
   group($('hsolid'), [[true, 'Solid (cannot pass through itself)'], [false, 'Passes through itself (as before)']], () => hSolid, k => { hSolid = k; build(); });
   const opsUI = () => { const el = $('opsel'); el.innerHTML = ''; for (const [k, label, get, set] of [['r', 'Reflect', () => opRef, v => { opRef = v; }], ['a', 'Re-anchoring root (full turn)', () => opAnc, v => { opAnc = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); build(); opsUI(); }; el.appendChild(b); } }; opsUI();
   group($('gspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => fast ? 8 : slow ? 0.25 : 1, k => { fast = k === 8; slow = k === 0.25; $('fast').setAttribute('aria-pressed', String(fast)); $('slow').setAttribute('aria-pressed', String(slow)); });
-  if (CT) games.unshift(['touch', 'Touch school (learned cells)']);
+  if (CT) games.push(['touch', 'Touch school (lesson)']);
+  group($('hview'), [[true, '3-D (drag to turn)'], [false, 'Side view']], () => view3, k => { view3 = k; });
+  group($('hbrain'), [['cell', 'Learned cells'], ['hand', 'Hand-written']], () => hBrain, k => { hBrain = k; build(); });
   group($('games'), games, () => game, k => { setGame(k); acc = 0; });
   group($('squish'), [[true, 'Squishy'], [false, 'Hard (as before)']], () => squish, k => { squish = k; build(); });
   const armsUI = () => { const el = $('narms'); el.innerHTML = ''; for (const [label, dn] of [['− Remove an arm', -1], ['+ Add an arm', 1]]) { const b = document.createElement('button'); b.textContent = label; b.disabled = nArms + dn < 1 || nArms + dn > ARMS_MAX; b.onclick = () => { nArms = Math.max(1, Math.min(ARMS_MAX, nArms + dn)); if (duo) build(); armsUI(); }; el.appendChild(b); }
@@ -1794,7 +1901,7 @@ try {
     group($('tless'), les, () => TG.lesson, k => { TG.lesson = k; TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); });
     const topsUI = () => { const el = $('tops'); el.innerHTML = ''; for (const [label, get, set] of [['Mirror the touch', () => TG.mirror, v => { TG.mirror = v; }], ['Suckers on', () => TG.suckOn, v => { TG.suckOn = v; }]]) { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(get())); b.onclick = () => { set(!get()); TG.sess = { obj: 0, self: 0, ticks: 0, tin: 0, tn: 0 }; touchNew(); topsUI(); }; el.appendChild(b); } }; topsUI();
     group($('tspeed'), [[1, 'Normal'], [0.25, 'Slow motion'], [8, 'Fast ×8']], () => touchSpeed, k => { touchSpeed = k; }); }
-  build(); setGame(CT ? 'touch' : FL ? 'feel' : 'feed'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
+  build(); setGame('four'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
 } catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
 </script>
 </body>

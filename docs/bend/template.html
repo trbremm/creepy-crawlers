@@ -55,7 +55,8 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <h1>Turning by bending</h1>
 <p class="lede">Long library bugs used to turn like a tank: a stiff body, the legs on one side striding harder, the tail sliding sideways.
 Now the steer bends the leading joint, and the bend travels down the body as the body walks, so every segment turns where the head turned.
-Walking backwards, the tail leads and the bend travels forwards. No new training: the travelling bend is a shelf relay part clocked by distance.</p>
+Walking backwards, the tail leads and the bend travels forwards. Since 9 December the bend is passed on by a small trained cell, a <b>leaky follower</b>
+(the FOLLOW school), and the bug eats as well as with the hand-written follow-the-leader rule it replaces.</p>
 
 <div class="stage">
 <div class="live" id="live">
@@ -75,9 +76,11 @@ Walking backwards, the tail leads and the bend travels forwards. No new training
 
 <div class="text">
 <h2>How it works</h2>
-<p><b>The steer bends the leading joint</b> (bend = −steer × 0.5 rad). <b>Every other joint copies the bend of its neighbour on the leading side, one segment of travel later.</b> The copy goes through a piece of the shelf relay part (4 slices behind a field slice; the field slice hears the neighbour's bend sensor). The pieces are not ticked by time but by distance: one tick per 1/5 segment walked, counted from the body's forward-speed sense. A piece passes its input on in 5 ticks, so a bend reaches the next joint when the body has walked one segment: each segment turns where the one ahead turned (follow the leader). A bug that stands still keeps its shape.</p>
+<p><b>The steer bends the leading joint</b> (bend = −steer × 0.5 rad). <b>Every other joint follows the bend of its neighbour on the leading side, catching up over about one segment of travel.</b> Each joint has its own FOLLOW cell (a field slice that hears the neighbour's bend sensor, then two part slices; the joint's target is the arrow of the last one). The cells are not ticked by time but by distance: one tick per 1/5 segment walked, counted from the body's forward-speed sense. Each tick the cell moves a fifth of the way toward what it hears, so a bend reaches the next joint smoothly as the body walks one segment: each segment turns where the one ahead turned (follow the leader). A bug that stands still keeps its shape.</p>
+<p><b>Why a leak and not a delay.</b> The first board (PR 62) used shelf relay pieces, which pass the bend on unchanged one segment later. It ate 14.0 food where the hand rule ate 17.2. With the same odometer, an <i>exact</i> delay eats 13.7 and an <i>exact</i> leaky follower 17.2: the relay was doing its job well, but a delay is the wrong job. So a new school taught one cell to leak (teacher: out += (in − out)/5, one tick late; averaged links, ½×–3× density).</p>
+<p><b>Schooled as a chain.</b> Cells trained alone were good at 12 segments but failed at 16: their steady gain was 0.9–1.3 instead of 1, and since every joint follows its neighbour's real bend, a gain above 1 grows from joint to joint and coils the body. Fine-tuning each cell in a chain of 2–6 copies (each hears the one before, every cell scored against the teacher applied that many times) fixed it for seed 3; seeds 1 and 2 still fail tail first at 16 segments.</p>
 <p><b>Backwards.</b> Mirroring every leg front to back (its own swing in, its swing out) makes the same trained legs walk tail first at the same speed, a geometric operation, no training. The odometer then runs backwards, so the pieces hear the neighbour on the tail side, and the steer bends the last joint. The eyes go to the leading end.</p>
-<p>Hand-written: the odometer, the head gain and the joint servo (bend speed = gap to the target, clipped), like the other port conventions. Trained: the relay piece (shelf part <code>relay_avg_s2</code>, density-averaged links).</p>
+<p>Hand-written: the odometer, the head gain and the joint servo (bend speed = gap to the target, clipped), like the other port conventions. Trained: the FOLLOW cell (shelf part <code>follow_chain_avg_s3</code>, density-averaged links). The relay board stays in the table for comparison.</p>
 
 <h2>Results</h2>
 <div id="results">/*RESULTS*/</div>
@@ -85,8 +88,9 @@ Walking backwards, the tail leads and the bend travels forwards. No new training
 <h2>What failed</h2>
 <p><b>A long relay chain.</b> The first board carried the bend down one long relay chain (pieces of 4, joined). The averaged shelf relays drift when they must hold a value for hundreds of ticks over 60–120 slices: mean error 0.16–0.23 of full bend at 12–24 joints, and <code>relay_avg_s3</code> overshoots (−0.6 in, −0.87 at the tail), which coils the body (turn radius 2.1 m instead of 3.3 m). Reading each joint's input from the real bend of its neighbour instead keeps the pieces short and lets the body turn either way.</p>
 <p><b>Two "bend cord" schools</b> tried to make the relay hold better, both standing on the averaged shelf relays and schooled at ½×–3× density: on long chains (500 steps, 4 starts: no gain), then a single piece holding 21 levels (1,500 steps, 4 starts: 0.04–0.06 mean error at 1×, the bar was 0.015; the old summed relay has 0.013). In the body the schooled pieces did worse than the shelf piece. The shelf piece stays; these parts are on the shelf as not ready.</p>
-<p><b>Still short of the hand rule.</b> The hand-written follow-the-leader rule of the critters millipede keeps the tail a little closer to the head's path (see the table). The gap is the relay piece's imprecision: each joint copies its neighbour with an error of about 0.03, and errors add up along the body.</p>
-<p class="note">Code: <code>library/bendsteer.py</code> (board, tests), <code>library/bendcord_school.py</code> (the failed schools), <code>walk/web/libbug.js</code> (Bender, JointCords). Log: 2026-12-09 00:13 and after.</p>
+<p><b>The relay board was short of the hand rule</b> (14.0 against 17.2 food at 12 segments). We first blamed the relay's imprecision; the exact-delay control showed the cause was the job itself (a delay), not the precision. Fixed by the FOLLOW cell (above).</p>
+<p><b>FOLLOW cells trained alone</b> (seeds 1–3): fine at 12 segments (15.3–17.9 food head first), but at 16 segments tail first two of three coiled (3.3 and 10.2 food): gain above 1, growing down the body. Chain schooling fixed seed 3 only (seeds 1 and 2: 9.7 and 8.4 tail first at 16).</p>
+<p class="note">Code: <code>library/bendsteer.py</code> (board, tests), <code>library/follow_school.py</code> (the FOLLOW school), <code>library/bendcord_school.py</code> (the failed bend cord schools), <code>walk/web/libbug.js</code> (Bender, JointCords). Log: 2026-12-09 00:13 and after; FOLLOW 2026-12-09 09:08.</p>
 </div>
 </div>
 </div></div>

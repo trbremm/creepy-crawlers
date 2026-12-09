@@ -1,0 +1,72 @@
+{
+ "name": "follow_chain_avg_s2",
+ "kind": "cell",
+ "job": "follow",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(leading neighbour bend / BMAX, 0)"
+  ],
+  "outputs": [
+   "own bend target / BMAX"
+  ],
+  "lag": 1
+ },
+ "school": {
+  "script": "library/follow_school.py",
+  "env": {
+   "SEED": 2,
+   "STEPS": 2000,
+   "RATE": 5.0,
+   "OUT": 2,
+   "CHAIN": 6
+  },
+  "steps": 2000,
+  "start": "follow_avg_s2",
+  "teacher": "leaky follower y += (x - y) / 5, one tick late; input bug/cord.line"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per batch with jitter 0.05",
+ "scores": {
+  "m0.5": {
+   "rmse": 0.18652263283729553,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.08879551291465759,
+   "rmse_cell8": 0.19978715479373932,
+   "rmse_cell16": 0.21215465664863586
+  },
+  "m1": {
+   "rmse": 0.06568296998739243,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.058849137276411057,
+   "rmse_cell8": 0.2410476803779602,
+   "rmse_cell16": 0.38727664947509766
+  },
+  "m2": {
+   "rmse": 0.06201350688934326,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.05898236110806465,
+   "rmse_cell8": 0.20466800034046173,
+   "rmse_cell16": 0.3360458016395569
+  },
+  "m3": {
+   "rmse": 0.06847625970840454,
+   "rmse_copy": 0.20519450306892395,
+   "rmse_cell1": 0.05863087996840477,
+   "rmse_cell8": 0.19762857258319855,
+   "rmse_cell16": 0.31891536712646484
+  }
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
+ "minutes": 2.6,
+ "held": "tail first at 16 segments the body coils (8.4 food; 12 segments 18.3 / 16.9)",
+ "log": "LOG 2026-12-09 09:08"
+}

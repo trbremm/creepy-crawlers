@@ -1,0 +1,103 @@
+{
+ "name": "gap_eye_avg_s2",
+ "kind": "ring",
+ "job": "gap",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "loop": true,
+  "fields": [
+   "touch per column (radius felt at the hub, 0.8 exp(-dphi^2/2acc^2))"
+  ],
+  "outputs": [
+   "column output o_i = arrow x of its P slice; the answer is the ring arrow (2/N) sum o_i (cos phi_i, sin phi_i)"
+  ]
+ },
+ "school": {
+  "script": "spider/gap_school.py",
+  "env": {
+   "SEED": 2,
+   "STEPS": 3000,
+   "LAYV": "FP",
+   "NS": [
+    12,
+    16,
+    20
+   ],
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "TAG": "_eye",
+   "ARCH": "eye",
+   "TARGET": "bump",
+   "HUB": 0
+  },
+  "scenes": "3 x 40 ticks, state carried"
+ },
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05, ring sizes 12,16,20",
+ "scores": {
+  "N12_m1": {
+   "ang_med": 10.917339878614193,
+   "within15": 0.5625,
+   "within30": 0.71875,
+   "len_err": 0.4999372444285067,
+   "stop_ok": 0.3125
+  },
+  "N16_m0.5": {
+   "ang_med": 29.294449583833273,
+   "within15": 0.296875,
+   "within30": 0.5052083333333334,
+   "len_err": 0.40648333576492807,
+   "stop_ok": 0.5
+  },
+  "N16_m1": {
+   "ang_med": 12.898590364712764,
+   "within15": 0.5364583333333334,
+   "within30": 0.7239583333333334,
+   "len_err": 0.4575978393949434,
+   "stop_ok": 0.2864583333333333
+  },
+  "N16_m2": {
+   "ang_med": 13.814571587066453,
+   "within15": 0.5208333333333334,
+   "within30": 0.7395833333333334,
+   "len_err": 0.4486199186668986,
+   "stop_ok": 0.3072916666666667
+  },
+  "N16_m3": {
+   "ang_med": 13.595150870708117,
+   "within15": 0.5260416666666666,
+   "within30": 0.71875,
+   "len_err": 0.44553276015039905,
+   "stop_ok": 0.3125
+  },
+  "N24_m1": {
+   "ang_med": 14.495499368159537,
+   "within15": 0.5052083333333334,
+   "within30": 0.6875,
+   "len_err": 0.41674488918855923,
+   "stop_ok": 0.4479166666666667
+  },
+  "N32_m1": {
+   "ang_med": 15.203954028925128,
+   "within15": 0.4895833333333333,
+   "within30": 0.6614583333333334,
+   "len_err": 0.3601686226440725,
+   "stop_ok": 0.5208333333333334
+  }
+ },
+ "ready": false,
+ "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
+ "minutes": 9.4,
+ "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks"
+}
