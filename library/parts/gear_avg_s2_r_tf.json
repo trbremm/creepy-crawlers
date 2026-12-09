@@ -1,0 +1,312 @@
+{
+ "name": "gear_avg_s2_r_tf",
+ "kind": "cell",
+ "job": "gear",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "F",
+   "P",
+   "P",
+   "F",
+   "F"
+  ],
+  "out_slices": [
+   2,
+   3
+  ],
+  "fields": [
+   "eyes (eL-eR, eL+eR)",
+   "steer want (s, ruler: mean arrow of the distance-clocked relay chain)",
+   "feelers (fl-fr, max)",
+   "body (turn rate/2, forward speed/2 m/s smoothed 0.5 s)"
+  ],
+  "outputs": [
+   "gear (sign: >= 0 forward, < 0 backward)",
+   "back-steer scale k = clip((x+1)/2, 0, 1)"
+  ],
+  "pair": "mirror pair, even outputs: (g(f) + g(mirror f)) / 2"
+ },
+ "school": {
+  "script": "library/reverse.py school",
+  "env": {
+   "SEED": 2,
+   "STEPS": 1500,
+   "CURR": 0,
+   "RECS": [
+    20,
+    21,
+    22
+   ],
+   "WIN": 100,
+   "LOSS": "logit",
+   "SHARP": 6.0,
+   "LONG": 0,
+   "RULER": 1,
+   "LR": "0.002",
+   "INIT": "gear_avg_s1_r"
+  },
+  "labels": 731,
+  "avg": true,
+  "ms": [
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "teacher": "none: trial labels (copies of the bug try go-on vs back 2/4/6 s straight/steering; outcome = time to the target)"
+ },
+ "scores": {
+  "m0.5": {
+   "acc": 0.458,
+   "back_recall": 0.885,
+   "k_acc": 0.731
+  },
+  "m1": {
+   "acc": 0.763,
+   "back_recall": 0.538,
+   "k_acc": 0.731
+  },
+  "m2": {
+   "acc": 0.78,
+   "back_recall": 0.577,
+   "k_acc": 0.731
+  },
+  "m3": {
+   "acc": 0.559,
+   "back_recall": 0.769,
+   "k_acc": 0.692
+  }
+ },
+ "ready": false,
+ "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.8684
+  },
+  {
+   "step": 100,
+   "loss": 0.8957
+  },
+  {
+   "step": 200,
+   "loss": 0.8546
+  },
+  {
+   "step": 300,
+   "loss": 0.9119
+  },
+  {
+   "step": 400,
+   "loss": 0.8912
+  },
+  {
+   "step": 500,
+   "loss": 0.9908
+  },
+  {
+   "step": 600,
+   "loss": 1.077
+  },
+  {
+   "step": 700,
+   "loss": 0.9741
+  },
+  {
+   "step": 800,
+   "loss": 0.9646
+  },
+  {
+   "step": 900,
+   "loss": 0.8003
+  },
+  {
+   "step": 1000,
+   "loss": 0.905
+  },
+  {
+   "step": 1100,
+   "loss": 0.936
+  },
+  {
+   "step": 1200,
+   "loss": 0.9349
+  },
+  {
+   "step": 1300,
+   "loss": 0.9346
+  },
+  {
+   "step": 1400,
+   "loss": 0.8817
+  },
+  {
+   "step": 1500,
+   "loss": 0.9665
+  }
+ ],
+ "screens": {
+  "250": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 3,
+    "rev": 0.396,
+    "time": 5.39
+   },
+   "pocket": {
+    "eaten": 1,
+    "rev": 0.455,
+    "time": 25.99
+   },
+   "wedge": {
+    "eaten": 3,
+    "rev": 0.557,
+    "time": 10.21
+   },
+   "rev_max": 0.557,
+   "latch": false,
+   "score": 7.0,
+   "cost": 10.9
+  },
+  "500": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 3,
+    "rev": 0.541,
+    "time": 10.49
+   },
+   "pocket": {
+    "eaten": 3,
+    "rev": 0.575,
+    "time": 11.12
+   },
+   "wedge": {
+    "eaten": 3,
+    "rev": 0.573,
+    "time": 11.19
+   },
+   "rev_max": 0.575,
+   "latch": false,
+   "score": 9.0,
+   "cost": 8.71
+  },
+  "750": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 2,
+    "rev": 0.66,
+    "time": 20.53
+   },
+   "pocket": {
+    "eaten": 3,
+    "rev": 0.556,
+    "time": 12.03
+   },
+   "wedge": {
+    "eaten": 3,
+    "rev": 0.539,
+    "time": 14.35
+   },
+   "rev_max": 0.66,
+   "latch": false,
+   "score": 8.5,
+   "cost": 12.24
+  },
+  "1000": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 3,
+    "rev": 0.546,
+    "time": 10.69
+   },
+   "pocket": {
+    "eaten": 1,
+    "rev": 0.54,
+    "time": 23.59
+   },
+   "wedge": {
+    "eaten": 3,
+    "rev": 0.525,
+    "time": 15.92
+   },
+   "rev_max": 0.546,
+   "latch": false,
+   "score": 7.0,
+   "cost": 13.06
+  },
+  "1250": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 0,
+    "rev": 0.968,
+    "time": 30.0
+   },
+   "pocket": {
+    "eaten": 0,
+    "rev": 0.99,
+    "time": 30.0
+   },
+   "wedge": {
+    "eaten": 0,
+    "rev": 0.986,
+    "time": 30.0
+   },
+   "rev_max": 0.99,
+   "latch": true,
+   "score": 1.5,
+   "cost": 23.01
+  },
+  "1500": {
+   "tight": {
+    "eaten": 3,
+    "rev": 0.01,
+    "time": 2.03
+   },
+   "wall": {
+    "eaten": 0,
+    "rev": 0.985,
+    "time": 30.0
+   },
+   "pocket": {
+    "eaten": 0,
+    "rev": 0.995,
+    "time": 30.0
+   },
+   "wedge": {
+    "eaten": 0,
+    "rev": 0.995,
+    "time": 30.0
+   },
+   "rev_max": 0.995,
+   "latch": true,
+   "score": 1.5,
+   "cost": 23.01
+  }
+ },
+ "picked": 500,
+ "bend": "all",
+ "board": "leaky",
+ "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board"
+}

@@ -150,7 +150,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 5b2. Backing out of tight spots (`library/reverse.py`, `docs/reverse/`): **first result 12-09, in the toy**
 - Owner 12-09: a school that teaches bugs their body's limits, so they reverse out of tight corners and make tight turns; no hand rules except scaffolding.
 - Trial school (copies of the bug try go on / back up; outcome labels) + gear cell + ruler (relay chain clocked by distance). Best seed: crevice 21/24, wedge 18/24 (forward only 0/24), wood arena stuck 48% → 13%; 2 of 8 seeds beat the hand yardstick, 2 latch (log 2026-12-09).
-- Next: screen seeds for latching early; retrain on the FOLLOW bend board the toy uses; a seeing bug (eye ring) version; fewer needless back-ups at walls.
+- 12-09 PM: latch screen (12 short runs rank seeds like the fresh test; the latch shows by step 1,000 and snapshots swing in and out of it, so keep the best screened snapshot). Retrain + fine-tune on the FOLLOW board: no cell beats gear_avg_s1_r there (best ties, 15/16 vs 15/15); on that board backing never wins in the open and 3% at walls; wood arena food equal to forward only, stuck 26% vs 48% (log 2026-12-09 15:14).
+- Next: labels from walking (warm) starts and more wood days; the two-way counter chain (PR 92) as the ruler; a seeing bug version.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
