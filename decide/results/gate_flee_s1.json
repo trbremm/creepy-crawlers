@@ -1,0 +1,145 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.17028
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.02647
+  },
+  {
+   "step": 500,
+   "m": 0.75,
+   "loss": 0.02835
+  },
+  {
+   "step": 750,
+   "m": 2.0,
+   "loss": 0.01522
+  },
+  {
+   "step": 1000,
+   "m": 1.0,
+   "loss": 0.01488
+  },
+  {
+   "step": 1250,
+   "m": 0.5,
+   "loss": 0.03008
+  },
+  {
+   "step": 1500,
+   "m": 0.75,
+   "loss": 0.0188
+  },
+  {
+   "step": 1750,
+   "m": 2.0,
+   "loss": 0.01385
+  },
+  {
+   "step": 2000,
+   "m": 0.5,
+   "loss": 0.05564
+  },
+  {
+   "step": 2250,
+   "m": 2.0,
+   "loss": 0.01306
+  },
+  {
+   "step": 2500,
+   "m": 2.0,
+   "loss": 0.01357
+  },
+  {
+   "step": 2750,
+   "m": 2.0,
+   "loss": 0.01351
+  },
+  {
+   "step": 3000,
+   "m": 2.0,
+   "loss": 0.01543
+  }
+ ],
+ "kind": "cell",
+ "job": "gate_flee",
+ "seed": 1,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(hunger, fatigue)",
+   "(fear, held)"
+  ],
+  "outputs": [
+   "g_flee"
+  ]
+ },
+ "scaffolds": {
+  "hunger": "1 - energy (hand)",
+  "fatigue": "body fatigue (hand)",
+  "fear": "shelf hold_d97_avg_s1 on the shelf eye (a part)",
+  "held": "rest latch on fatigue .75 / .15 (hand; memory scaffold)"
+ },
+ "school": {
+  "script": "decide/select_school.py",
+  "env": {
+   "SEED": 1,
+   "STEPS": 3000,
+   "TAG": "",
+   "JOB": "flee"
+  },
+  "teacher": "decide/choose.py teacher (sums in sigmoids), one tick late",
+  "inputs": "half recorded meadow drives (hand / blend / random-gate drivers, worlds 100-291), half synthetic lines"
+ },
+ "scores": {
+  "m0.5_rec": {
+   "rmse": 0.2717,
+   "agree": 0.6748
+  },
+  "m0.5_syn": {
+   "rmse": 0.1881,
+   "agree": 0.9432
+  },
+  "m1_rec": {
+   "rmse": 0.124,
+   "agree": 0.9914
+  },
+  "m1_syn": {
+   "rmse": 0.1141,
+   "agree": 0.9878
+  },
+  "m2_rec": {
+   "rmse": 0.129,
+   "agree": 0.9854
+  },
+  "m2_syn": {
+   "rmse": 0.1163,
+   "agree": 0.9927
+  },
+  "m3_rec": {
+   "rmse": 0.1493,
+   "agree": 0.9382
+  },
+  "m3_syn": {
+   "rmse": 0.1205,
+   "agree": 0.9803
+  }
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "minutes": 3.3
+}

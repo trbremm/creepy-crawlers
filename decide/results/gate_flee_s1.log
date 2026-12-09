@@ -1,0 +1,16 @@
+flee recorded (192, 1200, 4) 12s
+select s1 step 1 m 1.0 loss 0.1703 13s
+select s1 step 250 m 1.0 loss 0.0265 30s
+select s1 step 500 m 0.75 loss 0.0283 49s
+select s1 step 750 m 2.0 loss 0.0152 62s
+select s1 step 1000 m 1.0 loss 0.0149 75s
+select s1 step 1250 m 0.5 loss 0.0301 89s
+select s1 step 1500 m 0.75 loss 0.0188 102s
+select s1 step 1750 m 2.0 loss 0.0138 117s
+select s1 step 2000 m 0.5 loss 0.0556 131s
+select s1 step 2250 m 2.0 loss 0.0131 145s
+select s1 step 2500 m 2.0 loss 0.0136 158s
+select s1 step 2750 m 2.0 loss 0.0135 172s
+select s1 step 3000 m 2.0 loss 0.0154 188s
+select s1 test {"m0.5_rec": {"rmse": 0.2717, "agree": 0.6748}, "m0.5_syn": {"rmse": 0.1881, "agree": 0.9432}, "m1_rec": {"rmse": 0.124, "agree": 0.9914}, "m1_syn": {"rmse": 0.1141, "agree": 0.9878}, "m2_rec": {"rmse": 0.129, "agree": 0.9854}, "m2_syn": {"rmse": 0.1163, "agree": 0.9927}, "m3_rec": {"rmse": 0.1493, "agree": 0.9382}, "m3_syn": {"rmse": 0.1205, "agree": 0.9803}}
+gate_flee_avg_s1: ready False (3.3 min)

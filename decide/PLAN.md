@@ -1,0 +1,20 @@
+# Decision volume (action selection): plan
+
+Owner 12-09 09:05: "Can we train an integration volume with handwritten inputs?" Cognition backlog item 7 (action selection), asked for now.
+
+**Goal.** A part that chooses between shelf skills from the creature's drives, trained now on hand-written stand-ins (scaffolds) for the
+drive and memory parts that do not exist yet, behind the ports those parts will use, so they can replace the scaffolds with no retraining.
+
+**World:** `meadow.py` (forage, flee a spider, rest; energy and fatigue). **Board:** `choose.py`. **Schools:** `select_school.py`
+(gate cells), `es_select.py` (careful ES on the outcome). **Tests:** `evaluate.py` on fresh worlds 9000+, `summary.py`. **Toy:** `docs/decide/`.
+
+| Step | Status |
+|---|---|
+| 1. Hand selector vs today's blend (does choosing matter here?) | done 12-09: 7.8-9.3 vs 4.6-5.6 points, catches .66 -> .07-.16 |
+| 2. Gate cells (flee, rest) on scaffold drives; one cell for both failed | done 12-09: beat the blend at 1x-3x 4/4; 80-97% of the hand rule |
+| 3. Careful ES on the outcome | done 12-09: +0.2-0.8 points, does not beat the teacher |
+| 4. Memory slot: the ring bit (memory thread) in place of the hand latch | done 12-09: no retraining, no loss |
+| 5. Gating by shelf parts (number-to-angle, twists, adders) | done 12-09: needs 8 sub-ticks per tick (lag); equal at 1x in 3/4 |
+| 6. Integrator part for hunger and fatigue (owner: "the better integrator will solve a lot of things") | next |
+| 7. Rest gate school on board states (DAgger); set/reset comparators as a cell | open |
+| 8. The choice in the critters toy (spider sense + rest) | open |
