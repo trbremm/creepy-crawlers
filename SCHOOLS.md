@@ -239,6 +239,7 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | ES with σ 0.02 | 2/3 worse | σ larger than the part can bear |
 | Loom cell on raw ring brightness | 0/3 | input nearly flat over the range that matters; adapt and amplify the sense |
 | Wiring-gain ES with steps divided by the score spread (fly, v1) | worse on fresh worlds | noisy scores still made full-size steps; gains random-walked |
+| Wiring gains for gusts, any method (fly, v1-v3) | nothing to find | a 5x5 grid on fixed worlds showed the hand-set gains were already best; grid first, ES second |
 | Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
 | One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
 | Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
