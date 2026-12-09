@@ -1,0 +1,65 @@
+{
+ "name": "timer_avg_s3",
+ "kind": "cell",
+ "job": "timer",
+ "seed": 3,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(flag, 0): 1 while on"
+  ],
+  "outputs": [
+   "y = 1 - 0.985^n, n ticks since the flag came on; 0 while off"
+  ]
+ },
+ "school": {
+  "script": "biped/timer_school.py",
+  "env": {
+   "SEED": 3,
+   "DEC": 0.985,
+   "T": 160
+  },
+  "steps": 2500,
+  "teacher": "y one tick late; on/off stretches 5-90 ticks"
+ },
+ "scores": {
+  "m0.5": 0.1707,
+  "m1": 0.1298,
+  "m2": 0.1309,
+  "m3": 0.1369,
+  "cross_m0.5": [
+   -1,
+   -1,
+   -1
+  ],
+  "cross_m1": [
+   -1,
+   -1,
+   -1
+  ],
+  "cross_m2": [
+   -1,
+   -1,
+   -1
+  ],
+  "cross_m3": [
+   -1,
+   -1,
+   -1
+  ]
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.06 at 1x-3x, 300-tick sequences",
+ "minutes": 2.5,
+ "log": "log/2026-12-09 (biped leg layer)"
+}

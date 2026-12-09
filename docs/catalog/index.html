@@ -266,6 +266,14 @@ const SHELVES = [
    what: 'One write slice inside a ring of part slices. A write of two ticks or more sets every slice to its sign (±0.8); the ring keeps it, and weak flickers on the write line are ignored.',
    nums: 'Seed 2: sign right 98.6–100% at 1×–3× density, rings of 3–16 slices (trained on 3–6), holds 60–400 ticks; every row still right after 3,000 ticks with flicker. Seed 1: flickers flip it at 2×–3× with 3 slices. ½× fails. 6 fresh starts did not reach the bar.', code: 'memory/bitschool.py'},
  ]],
+ ['Choosing', 'The first decision parts. Each reads the drives (hunger and fatigue, still hand-written stand-ins; fear from the hold cell; a held rest bit) and gives one gate that mixes shelf skills.', [
+  {key: 'gate_flee_es_v2_s', seeds: [1, 2, 3, 4], draw: 'cellFPF', name: 'Flee gate', kind: 'cell · averaged links · ES on the outcome',
+   what: 'Fields (hunger, fatigue) and (fear, held); the middle slice\'s arrow x is g_flee. The board turns from forage to flee by it: steer = forage + g_flee (flee − forage).',
+   nums: 'Schooled on a hand rule: RMSE 0.03–0.05 at 1×. With the rest gate in the meadow: 5.5–8.9 points a day at 1×, above the summed blend (4.6–5.6) at 1×–3× in 4 of 4 seeds; 80–97% of the hand rule.', code: 'decide/select_school.py'},
+  {key: 'gate_rest_es_v2_s', seeds: [1, 2, 3, 4], draw: 'cellFPF', name: 'Rest gate', kind: 'cell · averaged links · ES on the outcome',
+   what: 'The same port; the middle slice\'s arrow x is g_rest, and the bug\'s speed is 1 − g_rest.',
+   nums: 'The weak half: RMSE 0.10–0.13 at 1× (0 of 4 met the bar); the trained bugs starve more often than with the hand rule (0.20–0.37 vs 0.16–0.25 a day).', code: 'decide/es_select.py'},
+ ]],
  ['Tentacle', 'Parts that meet at the tentacle\'s field ring: 16 points per segment whose arrow says where along the arm and on which side it was touched. They are small ordinary networks around that ring, not volume slices.', [
   {key: 'tentacle_touch_s', seeds: [1, 2, 3], draw: 'touch', name: 'Touch, 8 segments', kind: 'sender',
    what: 'Feels the skin and writes the touch onto the ring: a spot along the arm, signed by the side.',

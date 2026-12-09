@@ -1,0 +1,164 @@
+{
+ "name": "gear_avg_s2",
+ "kind": "cell",
+ "job": "gear",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "F",
+   "P",
+   "P",
+   "F",
+   "F"
+  ],
+  "out_slices": [
+   2,
+   3
+  ],
+  "fields": [
+   "eyes (eL-eR, eL+eR)",
+   "steer want (s, 0)",
+   "feelers (fl-fr, max)",
+   "body (turn rate/2, forward speed/2 m/s smoothed 0.5 s)"
+  ],
+  "outputs": [
+   "gear (sign: >= 0 forward, < 0 backward)",
+   "back-steer scale k = clip((x+1)/2, 0, 1)"
+  ],
+  "pair": "mirror pair, even outputs: (g(f) + g(mirror f)) / 2"
+ },
+ "school": {
+  "script": "library/reverse.py school",
+  "env": {
+   "SEED": 2,
+   "STEPS": 2000,
+   "CURR": 1000,
+   "ROUNDS": [
+    0
+   ],
+   "WIN": 100
+  },
+  "labels": 450,
+  "avg": true,
+  "ms": [
+   0.5,
+   0.75,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "teacher": "none: trial labels (copies of the bug try go-on vs back 2/4/6 s straight/steering; outcome = time to the target)"
+ },
+ "scores": {
+  "m0.5": {
+   "acc": 0.551,
+   "back_recall": 0.588,
+   "k_acc": 0.706
+  },
+  "m1": {
+   "acc": 0.464,
+   "back_recall": 0.941,
+   "k_acc": 0.794
+  },
+  "m2": {
+   "acc": 0.594,
+   "back_recall": 0.706,
+   "k_acc": 0.735
+  },
+  "m3": {
+   "acc": 0.551,
+   "back_recall": 0.824,
+   "k_acc": 0.794
+  }
+ },
+ "ready": false,
+ "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
+ "hist": [
+  {
+   "step": 1,
+   "loss": 1.5036
+  },
+  {
+   "step": 100,
+   "loss": 1.1814
+  },
+  {
+   "step": 200,
+   "loss": 1.5466
+  },
+  {
+   "step": 300,
+   "loss": 1.3606
+  },
+  {
+   "step": 400,
+   "loss": 1.573
+  },
+  {
+   "step": 500,
+   "loss": 1.3445
+  },
+  {
+   "step": 600,
+   "loss": 1.2112
+  },
+  {
+   "step": 700,
+   "loss": 1.2747
+  },
+  {
+   "step": 800,
+   "loss": 1.0665
+  },
+  {
+   "step": 900,
+   "loss": 1.2616
+  },
+  {
+   "step": 1000,
+   "loss": 1.3866
+  },
+  {
+   "step": 1100,
+   "loss": 1.2657
+  },
+  {
+   "step": 1200,
+   "loss": 1.2692
+  },
+  {
+   "step": 1300,
+   "loss": 1.4896
+  },
+  {
+   "step": 1400,
+   "loss": 1.2174
+  },
+  {
+   "step": 1500,
+   "loss": 1.1151
+  },
+  {
+   "step": 1600,
+   "loss": 1.3083
+  },
+  {
+   "step": 1700,
+   "loss": 1.3898
+  },
+  {
+   "step": 1800,
+   "loss": 1.3328
+  },
+  {
+   "step": 1900,
+   "loss": 1.4755
+  },
+  {
+   "step": 2000,
+   "loss": 1.3029
+  }
+ ],
+ "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)"
+}

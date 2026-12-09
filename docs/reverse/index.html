@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backing out of tight spots</title>
+<meta name="description" content="A long bug that turns by bending learns when to walk backwards, taught only by trying both ways from copies of itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:2/1.15;min-height:300px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.note{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.text{max-width:78ch}
+li{margin:.3em 0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Backing out of tight spots</h1>
+  <p class="lede">A 12-segment bug turns by bending its body. Its head's tightest turn is a circle 3.6–4.4 m wide, and its body is 9.6 m long. Walk it nose first into a crevice or a wedge of logs and it pushes against the wood and stays there. Here it learns when to walk backwards. There's no hand-written rule: copies of the bug tried both ways, and whatever reached the food sooner taught the gear. Left: the bug today, forward only. Right: the same bug with the trained gear. These are recorded Python runs, not a new simulation.</p>
+  <div class="stage">
+    <div class="fig" id="figbox"><canvas id="cv" aria-label="Two copies of the same bug in the same scene: forward only on the left, with the trained gear on the right"></canvas></div>
+    <div class="side">
+      <div class="row" role="group" aria-label="Scene" id="scenes"></div>
+      <div class="row"><button id="play" class="on">pause</button><button id="restart">restart</button><button id="fast">speed 1×</button></div>
+      <div class="readout" id="ro"></div>
+      <p class="note">Ember wash: the bug is walking backwards. Green: the food it wants (it eats within 1.5 m of its head). Bug A, 12 segments, 30 s at most.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap text">
+<h2>How it works</h2>
+<ul>
+<li><b>Walking backwards is an operation, not a part.</b> Each leg is mirrored front to back (the same trained legs walk tail first). The gear only flips that mirror. The bending board already follows the tail when it walks backwards, and with the same steer the head swings the same way in both gears. So backing up while still steering gives a three-point turn for free.</li>
+<li><b>The trial school.</b> While a bug drives through a scene, every second it's copied. One copy goes on, and six copies back up for 2, 4 or 6 s, straight or still steering, then walk forward. Horizon 14 s. Whichever copy reaches the food sooner by more than 1 s gives the label. No hand rule says when to back up.</li>
+<li><b>The gear cell</b> (<code>gear_avg_s1_r</code>, 6 slices: 4 field, 2 part) hears only its own body's senses: its two eyes, how hard it wants to turn, its feelers, its turn rate and its speed. It's run as a mirror pair, so left and right corners are one skill. Averaged links, schooled at 1×–3× density.</li>
+<li><b>The ruler: an integrator made by shape.</b> The first cells could not let go. Once they backed up, they kept backing up forever (the same failure as the antenna commit). The fix was a ruler. It's the shelf relay chain (48 slices), ticked once per 16 cm of the bug's own walking and fed its speed sense. A change of direction travels down the chain as the bug walks, so the chain's mean arrow says how far, and which way, it has walked lately. It's the biped's relay timer clocked by distance instead of time. No new part is trained for it.</li>
+<li><b>DAgger.</b> Rounds 1–3 let the cells drive (including the ones that latched), and the trials labelled the states the cells really reach. That's 2,828 labels in all, from 182 episodes.</li>
+</ul>
+<h2>Results</h2>
+<p>Fresh starts the school never saw: 24 per scene (bugs A, B and C × 8), 12 segments. Numbers are food reached / 24 and mean time (30 s if not reached).</p>
+<div class="scroll"><table>
+<tr><th>bug</th><th class="n">crevice</th><th class="n">wedge</th><th class="n">log wall</th><th class="n">open tight turn</th><th class="n">wood arena: food / min, time stuck</th></tr>
+<tr><td>forward only (the board today)</td><td class="n">0/24</td><td class="n">0/24</td><td class="n">24/24, 6.9 s</td><td class="n">24/24, 3.6 s</td><td class="n">4.3, 48%</td></tr>
+<tr><td>hand back-up rule, 5 s straight (scaffold for comparison, never shipped)</td><td class="n">14/24</td><td class="n">12/24</td><td class="n">24/24, 9.9 s</td><td class="n">24/24, 7.4 s</td><td class="n">5.7, 0.5%</td></tr>
+<tr><td><b>gear cell + ruler, seed 1</b> (on the shelf)</td><td class="n"><b>21/24</b></td><td class="n"><b>18/24</b></td><td class="n">24/24, 10.4 s</td><td class="n">24/24, 3.5 s</td><td class="n">5.4, 13%</td></tr>
+<tr><td>gear cell + ruler, seed 7</td><td class="n">16/24</td><td class="n">14/24</td><td class="n">24/24, 8.7 s</td><td class="n">24/24, 10.2 s</td><td class="n">5.3, 27%</td></tr>
+<tr><td>seed 1 on the newer FOLLOW bend board (the critters toy's; forward only there: 1/24, 0/24)</td><td class="n">15/24</td><td class="n">15/24</td><td class="n">23/24, 9.9 s</td><td class="n">24/24, 1.9 s</td><td class="n">not run</td></tr>
+<tr><td>seed 1 at 2× / 3× point density</td><td class="n">15 / 15</td><td class="n">12 / 14</td><td class="n">24 / 23</td><td class="n">24 / 13</td><td class="n">not run</td></tr>
+</table></div>
+<p><b>Rate over seeds (ruler cells, 8 seeds):</b> 2 of 8 beat the hand rule in both the crevice and the wedge (seeds 1 and 7). 6 of 8 beat forward only there. 2 of 8 still latch into reverse (seeds 2 and 4: 0/24). Held-out label accuracy is 66–79%; a small plain neural net reaches 79–82% on the same labels, so the labels themselves are noisy.</p>
+<h2>What failed, and what's open</h2>
+<ul>
+<li>Squared-error school: 47–73% label accuracy; one seed always said "back". A loss on the sign only (logistic) plus a density-1 start fixed the learning (79–85%), but 3 of 4 seeds latched in the body.</li>
+<li>Longer training windows (6 s, every label in them) did not stop the latching (2 of 4 seeds still latched).</li>
+<li>The first cells read "standing still" as "stuck" and backed up for 5 s from every start. The DAgger rounds fixed that.</li>
+<li>Open: on the log wall it backs up more than it needs to (10.4 s vs 6.9 s forward only). In the wood arena the hand rule still eats a little more (5.7 vs 5.4). The gear was schooled on the relay bend board; on the newer FOLLOW board (the toy's) it still gets 15/24 in both, but it is worth retraining there. Next: screen seeds for latching early, and a version for the eye-ring bug.</li>
+</ul>
+<p class="note">Code: <code>library/reverse.py</code> (scenes, trial school, cell, ruler, tests). Log 2026-12-09 08:44 (design) and the results entry. In the <a href="../critters/">critters toy</a>, choose the library bug and set Walk to <b>auto</b>.</p>
+</div>
+</section>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#figbox"></script>
+<script>
+(async function () {
+const D = await (await fetch('days.json')).json();
+const cv = document.getElementById('cv'), g = cv.getContext('2d'); let P = Pyro.kit(g);
+const NAMES = { pocket: 'crevice', wedge: 'wedge', wall: 'log wall', tight: 'open tight turn' };
+let sc = 0, f = 0, playing = true, speed = 1, last = 0, acc = 0;
+const box = document.getElementById('scenes');
+D.scenes.forEach((s, i) => { const b = document.createElement('button'); b.textContent = NAMES[s.kind] + ' ' + (s.seed % 10); b.onclick = () => { sc = i; f = 0; mark(); }; box.appendChild(b); });
+function mark() { [...box.children].forEach((b, i) => b.classList.toggle('on', i === sc)); }
+mark();
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'pause' : 'play'; e.target.classList.toggle('on', playing); };
+document.getElementById('restart').onclick = () => { f = 0; };
+document.getElementById('fast').onclick = e => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; e.target.textContent = 'speed ' + speed + '×'; };
+function bounds(s) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+  s.posts.forEach(p => add(p[0], p[1])); add(s.tgt[0], s.tgt[1]);
+  for (const r of Object.values(s.runs)) for (const q of r.path) for (let k = 0; k < q.length - 1; k += 2) add(q[k], q[k + 1]);
+  const m = 1.5; return [x0 - m, x1 + m, y0 - m, y1 + m];
+}
+function lane(s, run, ox, w, h, title) {
+  const [x0, x1, y0, y1] = bounds(s), k = Math.min(w / (x1 - x0), (h - 30) / (y1 - y0)), cx = ox + w / 2, cy = 30 + (h - 30) / 2, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const T = (x, y) => [cx + (x - mx) * k, cy - (y - my) * k];
+  for (const p of s.posts) { const [a, b] = T(p[0], p[1]); P.ball(a, b, p[2] * k, { wash: 'clay' }); }
+  const [tx, ty] = T(s.tgt[0], s.tgt[1]); P.circle(tx, ty, 1.5 * k, { a: 0.35, w: 1 }); P.ball(tx, ty, Math.max(4, 0.35 * k), { wash: 'moss' });
+  const i = Math.min(f, run.path.length - 1), q = run.path[i], pts = []; for (let j = 0; j < q.length - 1; j += 2) pts.push(T(q[j], q[j + 1]));
+  const trail = []; for (let j = Math.max(0, i - 60); j <= i; j += 3) trail.push(T(run.path[j][0], run.path[j][1])); if (trail.length > 1) P.trail(trail);
+  if (q[q.length - 1]) { const t = pts[pts.length - 1]; g.save(); g.fillStyle = Pyro.tint('ember', 0.25); g.beginPath(); g.arc(t[0], t[1], 0.9 * k, 0, 7); g.fill(); g.restore(); }
+  P.tube(pts, Math.max(2.5, 0.3 * k)); P.ball(pts[0][0], pts[0][1], Math.max(3, 0.32 * k));
+  const done = i >= run.path.length - 1; P.label(title + (done ? (run.eaten ? '  · reached in ' + run.time.toFixed(1) + ' s' : '  · stuck') : (q[q.length - 1] ? '  · backing' : '')), ox + 12, 22);
+}
+function draw() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; P = Pyro.kit(g); }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); const w = r.width, h = r.height; P.ground(w, h);
+  const s = D.scenes[sc]; P.thread([w / 2, 8], [w / 2, h - 8]);
+  lane(s, s.runs.fwd, 0, w / 2, h, 'forward only'); lane(s, s.runs.gear, w / 2, w / 2, h, 'trained gear');
+  const t = (f * 0.1).toFixed(1), G = s.runs.gear, F = s.runs.fwd;
+  document.getElementById('ro').innerHTML = `<b>${NAMES[s.kind]}</b>, t = ${t} s<br>forward only: ${F.eaten ? 'reached the food in ' + F.time.toFixed(1) + ' s' : 'did not reach it in 30 s'}<br>trained gear: ${G.eaten ? 'reached it in ' + G.time.toFixed(1) + ' s' : 'did not reach it'}, walking backwards ${(100 * G.rev).toFixed(0)}% of the time`;
+}
+function frame(ts) {
+  const s = D.scenes[sc], n = Math.max(s.runs.fwd.path.length, s.runs.gear.path.length);
+  if (playing) { acc += Math.min(100, ts - (last || ts)) * speed; while (acc >= 100) { acc -= 100; f++; } if (f > n + 15) f = 0; }
+  last = ts; draw(); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.07443
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.01491
+  },
+  {
+   "step": 500,
+   "m": 0.5,
+   "loss": 0.03219
+  },
+  {
+   "step": 750,
+   "m": 2.0,
+   "loss": 0.01851
+  },
+  {
+   "step": 1000,
+   "m": 0.75,
+   "loss": 0.02001
+  },
+  {
+   "step": 1250,
+   "m": 0.75,
+   "loss": 0.01722
+  },
+  {
+   "step": 1500,
+   "m": 1.0,
+   "loss": 0.02011
+  },
+  {
+   "step": 1750,
+   "m": 0.5,
+   "loss": 0.01717
+  },
+  {
+   "step": 2000,
+   "m": 3.0,
+   "loss": 0.02045
+  },
+  {
+   "step": 2250,
+   "m": 1.0,
+   "loss": 0.01859
+  },
+  {
+   "step": 2500,
+   "m": 1.0,
+   "loss": 0.01585
+  }
+ ],
+ "kind": "cell",
+ "job": "timer",
+ "seed": 1,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
+ "runtime": "library/density.py DenseStrip(norm=True) (= port.Strip at m = 1)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(flag, 0): 1 while on"
+  ],
+  "outputs": [
+   "y = 1 - 0.985^n, n ticks since the flag came on; 0 while off"
+  ]
+ },
+ "school": {
+  "script": "biped/timer_school.py",
+  "env": {
+   "SEED": 1,
+   "DEC": 0.985,
+   "T": 160
+  },
+  "steps": 2500,
+  "teacher": "y one tick late; on/off stretches 5-90 ticks"
+ },
+ "scores": {
+  "m0.5": 0.1504,
+  "m1": 0.1262,
+  "m2": 0.128,
+  "m3": 0.13,
+  "cross_m0.5": [
+   8,
+   -1,
+   -1
+  ],
+  "cross_m1": [
+   -1,
+   -1,
+   -1
+  ],
+  "cross_m2": [
+   -1,
+   -1,
+   -1
+  ],
+  "cross_m3": [
+   -1,
+   -1,
+   -1
+  ]
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.06 at 1x-3x, 300-tick sequences",
+ "minutes": 2.5,
+ "log": "log/2026-12-09 (biped leg layer)"
+}

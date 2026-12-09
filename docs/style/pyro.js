@@ -198,6 +198,36 @@
       g.fillStyle = o.fill || 'rgba(244,230,200,.7)'; g.fillRect(x, y, w, h);
       K.line([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { close: true, w: o.w ?? 1.2, a: o.a ?? 0.7, seed: o.seed ?? 5, wob: 0.6 });
     };
+
+    // ---- ink-drawing tools (owner's pen-and-ink sketchbooks, 2026-12-09; see STYLE.md "Ink drawings"): ----
+    // hatching clipped to any outline: parallel strokes that break now and then and wobble, a second layer across them where it is dark.
+    // o.gap (spacing, px), o.ang (radians), o.cross (0..1: share of the area that gets the crossing layer), o.a, o.w, o.seed, o.broken (0..1)
+    K.hatchPoly = (poly, o = {}) => {
+      if (!poly || poly.length < 3) return;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of poly) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+      if (o.view) { x0 = Math.max(x0, -4); y0 = Math.max(y0, -4); x1 = Math.min(x1, o.view[0] + 4); y1 = Math.min(y1, o.view[1] + 4); }   // only what can be seen
+      if (x1 - x0 < 1 || y1 - y0 < 1) return;
+      const gap = Math.max(1.2, o.gap ?? 5), seed = o.seed ?? 1, br = o.broken ?? 0.25;
+      g.save(); g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.clip();
+      g.strokeStyle = o.col || ink(o.a ?? 0.6); g.lineWidth = o.w ?? 0.9; g.lineCap = 'round';
+      const layer = (ang, sd, frac) => { const dx = Math.cos(ang), dy = Math.sin(ang), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + 2, n = Math.ceil(2 * R / gap);
+        if (n > 900) return; g.beginPath();
+        for (let i = 0; i <= n; i++) { const s0 = -R + i * gap + (hn(sd + i) - 0.5) * gap * 0.5, px = cx - dy * s0, py = cy + dx * s0; let t = -R - hn(sd + i * 3) * gap * 2;
+          while (t < R) { const L = gap * (3 + 10 * hn(sd + i * 7 + t)), e = Math.min(R, t + L), wj = (hn(sd + i * 11 + t) - 0.5) * gap * 0.35;
+            if (hn(sd + i * 5 + t * 1.7) < frac) { g.moveTo(px + dx * t, py + dy * t); g.quadraticCurveTo(px + dx * (t + e) / 2 - dy * wj, py + dy * (t + e) / 2 + dx * wj, px + dx * e, py + dy * e); }
+            t = e + gap * br * 4 * hn(sd + i * 13 + t); } }
+        g.stroke(); };
+      layer(o.ang ?? -0.9, seed, 1);
+      if ((o.cross ?? 0) > 0) layer((o.ang ?? -0.9) + 1.25, seed + 500, o.cross);
+      g.restore();
+    };
+    // a nervous contour: the same line burnt two or three times, each pass a little off, as a pen goes back over a shape
+    K.nervous = (pts, o = {}) => { const n = o.passes ?? 2, j = o.jit ?? 1.2; for (let k = 0; k < n; k++) K.line(pts.map((p, i) => [p[0] + (hn((o.seed ?? 1) * 7 + k * 31 + i) - 0.5) * j * (k ? 1 : 0.3), p[1] + (hn((o.seed ?? 1) * 13 + k * 17 + i) - 0.5) * j * (k ? 1 : 0.3)]), { ...o, a: (o.a ?? 0.9) * (k ? 0.55 : 1), w: (o.w ?? 1.3) * (k ? 0.7 : 1), seed: (o.seed ?? 1) + k * 3, ends: k === 0 && o.ends !== false }); };
+    // scribbled loops (foliage, soil crumbs, nests): small overlapping loops along a path or inside a disc
+    K.scribble = (cx, cy, r, o = {}) => { const n = o.n ?? Math.round(6 + r * 0.8), seed = o.seed ?? 1; g.strokeStyle = o.col || ink(o.a ?? 0.7); g.lineWidth = o.w ?? 0.9; g.beginPath();
+      for (let k = 0; k < n; k++) { const a = hn(seed + k * 3.1) * 6.283, d = r * Math.sqrt(hn(seed + k * 5.3)), x = cx + d * Math.cos(a), y = cy + d * Math.sin(a) * (o.flat ?? 1), rr = r * (0.12 + 0.2 * hn(seed + k * 7.7)), a0 = hn(seed + k) * 6.283;
+        g.moveTo(x + rr * Math.cos(a0), y + rr * Math.sin(a0)); g.ellipse(x, y, rr, rr * (0.6 + 0.4 * hn(seed + k * 9)), a0, a0, a0 + 5 + hn(seed + k * 2)); }
+      g.stroke(); };
     return K;
   }
 

@@ -1,0 +1,63 @@
+{
+ "name": "wave_body_field_H1q_s1",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "chain",
+ "job": "body",
+ "seed": 1,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "wave_body",
+   "SEED": 1,
+   "AVG": 0
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.15717767179012299,
+   "amp_tail": 0.859
+  },
+  "alone_24": {
+   "followed": 0.5416666865348816,
+   "tail": false,
+   "rmse_median": 0.16969074308872223,
+   "amp_tail": 0.273
+  },
+  "ports_every6_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.17704683542251587,
+   "amp_tail": 0.865
+  },
+  "alone_96": {
+   "followed": 0.125,
+   "tail": false,
+   "rmse_median": 0.7021210789680481,
+   "amp_tail": 0.012
+  },
+  "ports_every6_96": {
+   "followed": 0.3229166567325592,
+   "tail": false,
+   "rmse_median": 0.4004914462566376,
+   "amp_tail": 0.413
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 5.4,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05"
+}

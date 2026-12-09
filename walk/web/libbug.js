@@ -62,6 +62,8 @@ class Brain {
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
   setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
   setReverse(on) { this.reverse = !!on; }
+  setGear(name) { this.gear = name ? new Gear(name) : null; if (!name) this.reverse = false; this.gearK = 1; }   // the trained gear picks the direction (eyes stay at the head)
+  get tailLeads() { return !!this.reverse && !this.gear; }
   setMemory(on) { this.mem = on && P.parts.bit_ring_b4_s2 ? new MemMap() : null; return !!this.mem; }   // the place memory (MemMap below)
   setDanger(adderSeed, gain = 1.5) { this.danger = this.seer && adderSeed ? new DangerSeer(this.seer, adderSeed, gain) : null; return !!this.danger; }   // the danger eye (needs the eye ring)
   reset() {}
@@ -168,7 +170,32 @@ function dangerEyes(head, th, pts, N, see) {         // vision.ring_eyes with it
     for (let k = 0; k < N; k++) { let dd = 2 * Math.PI * k / N - ang + Math.PI; dd = ((dd % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; out[k] = Math.max(out[k], near * Math.exp(-dd * dd / (2 * acc * acc))); } }
   return out;
 }
+// ---------- the gear (library/reverse.py, log 2026-12-09): walking backwards out of tight spots ----------
+// A trial school taught a gear cell, with no hand teacher: copies of the bug tried "go on" or "back up 2/4/6 s, straight or steering" and
+// the outcome labelled which was better. The cell hears four field arrows: eyes (eL - eR, eL + eR), steer want (s, ruler), feelers
+// (fl - fr, max), body (turn rate / 2, smoothed forward speed / 2 m/s), and is run as a mirror pair with even outputs. Its first output's
+// sign switches the legs' mirror operation (reverse); the second scales the steer the bend board hears while backing.
+// The RULER is the shelf relay chain (12 pieces of 4 slices) clocked by the bug's own speed sense, one tick per SEG/5 of travel, its head
+// fed 0.8 x the speed sense: its mean arrow says how far, and which way, the bug has walked lately (an integrator made by shape).
+class Ruler {
+  constructor() { const n = P.consts.RULER_PIECES; this.ch = new Chain(new Array(n).fill([P.consts.GEAR_RULER, 4])); this.odo = 0; this.r = 0; }
+  step(vs) { this.odo += Math.abs(vs) * P.consts.VNORM * P.consts.DT; const d = P.consts.SEG / 5;
+    while (this.odo >= d) { this.odo -= d; const x = this.ch.step([0.8 * Math.max(-1, Math.min(1, vs)), 0]); this.r = x.reduce((a, b) => a + b, 0) / x.length; }
+    return this.r; }
+}
+class Gear {
+  constructor(name) { this.name = name; this.c = new Cell(name); this.h = [this.c.state(), this.c.state()]; this.ruler = new Ruler(); this.y = [1, 1]; this.vs = 0; }
+  fields(eye, s, fl, om, vs) { return [[eye[0] - eye[1], eye[0] + eye[1]], [s, this.ruler.r], [fl[0] - fl[1], Math.max(fl[0], fl[1])], [om / 2, vs]]; }
+  stepFields(f, vs) {                                // f: the four field arrows (steer field's y = the ruler, filled here) -> [gear sign, back-steer scale k]
+    f = f.map(a => a.slice()); f[1][1] = this.ruler.r; this.ruler.step(vs);
+    const m = f.map(a => [-a[0], a[1]]), A = this.c.step(this.h[0], f), B = this.c.step(this.h[1], m), o = this.c.outs;
+    this.y = [0.5 * (A[o[0]][0] + B[o[0]][0]), 0.5 * (A[o[1]][0] + B[o[1]][0])];
+    return [this.y[0] >= 0 ? 1 : -1, Math.max(0, Math.min(1, (this.y[1] + 1) / 2))]; }
+  step(eye, s, fl, om, vfRaw) {                      // raw senses: two eyes at the head, last steer want, fixed feelers, turn rate, forward speed (m/s)
+    this.vs += (vfRaw - this.vs) * P.consts.DT / 0.5; const vs = this.vs / P.consts.VNORM;
+    return this.stepFields(this.fields(eye, s, fl, om, vs), vs); }
+}
 function load(parts) { P = parts; }
-root.LIBBUG = { load, Brain, MemMap, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, Adder, DangerSeer, dangerEyes, get parts() { return P; } };
+root.LIBBUG = { load, Brain, Gear, Ruler, MemMap, Cell, Chain, Ring, turn, PairCell, ScanAntenna, Bender, JointCords, Adder, DangerSeer, dangerEyes, get parts() { return P; } };
 if (typeof module !== 'undefined') module.exports = root.LIBBUG;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,16 @@
+recorded (192, 1200, 4) 13s
+select s2 step 1 m 1.0 loss 0.1946 14s
+select s2 step 250 m 1.0 loss 0.0408 25s
+select s2 step 500 m 3.0 loss 0.0370 39s
+select s2 step 750 m 0.75 loss 0.0571 54s
+select s2 step 1000 m 2.0 loss 0.0281 68s
+select s2 step 1250 m 3.0 loss 0.0460 82s
+select s2 step 1500 m 1.0 loss 0.0292 97s
+select s2 step 1750 m 2.0 loss 0.0336 112s
+select s2 step 2000 m 0.5 loss 0.0820 126s
+select s2 step 2250 m 2.0 loss 0.0422 143s
+select s2 step 2500 m 3.0 loss 0.0310 158s
+select s2 step 2750 m 3.0 loss 0.0315 173s
+select s2 step 3000 m 0.5 loss 0.0914 186s
+select s2 test {"m0.5_rec": {"rmse": 0.2874, "agree": 0.7377}, "m0.5_syn": {"rmse": 0.2876, "agree": 0.8197}, "m1_rec": {"rmse": 0.1761, "agree": 0.9533}, "m1_syn": {"rmse": 0.1744, "agree": 0.9703}, "m2_rec": {"rmse": 0.2021, "agree": 0.8655}, "m2_syn": {"rmse": 0.1918, "agree": 0.9573}, "m3_rec": {"rmse": 0.1894, "agree": 0.9067}, "m3_syn": {"rmse": 0.1887, "agree": 0.9648}}
+select_avg_s2: ready False (3.3 min)

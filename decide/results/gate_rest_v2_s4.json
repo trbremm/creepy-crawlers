@@ -1,0 +1,191 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.15938
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.02032
+  },
+  {
+   "step": 500,
+   "m": 1.0,
+   "loss": 0.01601
+  },
+  {
+   "step": 750,
+   "m": 1.0,
+   "loss": 0.01371
+  },
+  {
+   "step": 1000,
+   "m": 1.0,
+   "loss": 0.0104
+  },
+  {
+   "step": 1250,
+   "m": 2.0,
+   "loss": 0.02508
+  },
+  {
+   "step": 1500,
+   "m": 3.0,
+   "loss": 0.01572
+  },
+  {
+   "step": 1750,
+   "m": 2.0,
+   "loss": 0.01975
+  },
+  {
+   "step": 2000,
+   "m": 1.0,
+   "loss": 0.01662
+  },
+  {
+   "step": 2250,
+   "m": 3.0,
+   "loss": 0.01069
+  },
+  {
+   "step": 2500,
+   "m": 3.0,
+   "loss": 0.01496
+  },
+  {
+   "step": 2750,
+   "m": 2.0,
+   "loss": 0.01959
+  },
+  {
+   "step": 3000,
+   "m": 3.0,
+   "loss": 0.01318
+  },
+  {
+   "step": 3250,
+   "m": 1.0,
+   "loss": 0.01204
+  },
+  {
+   "step": 3500,
+   "m": 2.0,
+   "loss": 0.02265
+  },
+  {
+   "step": 3750,
+   "m": 2.0,
+   "loss": 0.02284
+  },
+  {
+   "step": 4000,
+   "m": 2.0,
+   "loss": 0.02472
+  },
+  {
+   "step": 4250,
+   "m": 1.0,
+   "loss": 0.01064
+  },
+  {
+   "step": 4500,
+   "m": 3.0,
+   "loss": 0.01239
+  },
+  {
+   "step": 4750,
+   "m": 1.0,
+   "loss": 0.01117
+  },
+  {
+   "step": 5000,
+   "m": 2.0,
+   "loss": 0.01988
+  }
+ ],
+ "kind": "cell",
+ "job": "gate_rest",
+ "seed": 4,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(hunger, fatigue)",
+   "(fear, held)"
+  ],
+  "outputs": [
+   "g_rest"
+  ]
+ },
+ "scaffolds": {
+  "hunger": "1 - energy (hand)",
+  "fatigue": "body fatigue (hand)",
+  "fear": "shelf hold_d97_avg_s1 on the shelf eye (a part)",
+  "held": "rest latch on fatigue .75 / .15 (hand; memory scaffold)"
+ },
+ "school": {
+  "script": "decide/select_school.py",
+  "env": {
+   "SEED": 4,
+   "STEPS": 5000,
+   "TAG": "_v2",
+   "JOB": "rest",
+   "MS": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "CURR": 1000
+  },
+  "teacher": "decide/choose.py teacher (sums in sigmoids), one tick late",
+  "inputs": "half recorded meadow drives (hand / blend / random-gate drivers, worlds 100-291), half synthetic lines"
+ },
+ "scores": {
+  "m0.5_rec": {
+   "rmse": 0.4012,
+   "agree": 0.6113
+  },
+  "m0.5_syn": {
+   "rmse": 0.352,
+   "agree": 0.8204
+  },
+  "m1_rec": {
+   "rmse": 0.1028,
+   "agree": 0.9595
+  },
+  "m1_syn": {
+   "rmse": 0.0901,
+   "agree": 0.9872
+  },
+  "m2_rec": {
+   "rmse": 0.1972,
+   "agree": 0.865
+  },
+  "m2_syn": {
+   "rmse": 0.1456,
+   "agree": 0.9562
+  },
+  "m3_rec": {
+   "rmse": 0.1526,
+   "agree": 0.9313
+  },
+  "m3_syn": {
+   "rmse": 0.1334,
+   "agree": 0.9556
+  }
+ },
+ "ready": false,
+ "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "minutes": 5.1
+}

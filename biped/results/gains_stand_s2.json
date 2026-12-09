@@ -1,0 +1,91 @@
+{
+ "job": "stand",
+ "seed": 2,
+ "gains": {
+  "FOOT_MID": 0.05524,
+  "KA": 2.3764,
+  "KAV": 0.33324,
+  "KT": 2.63163,
+  "KTD": 0.2085,
+  "P0": -0.00558,
+  "KK": 1.83733,
+  "KKD": 0.32345,
+  "Q_STAND": -0.07089,
+  "KS": 2.02656
+ },
+ "best_eval": 0.8265,
+ "hist": [
+  {
+   "gen": 4,
+   "f_center": 0.0263,
+   "f_eval": -0.0495
+  },
+  {
+   "gen": 9,
+   "f_center": 0.6988,
+   "f_eval": 0.5533
+  },
+  {
+   "gen": 14,
+   "f_center": 0.4032,
+   "f_eval": 0.3508
+  },
+  {
+   "gen": 19,
+   "f_center": 0.2632,
+   "f_eval": 0.5534
+  },
+  {
+   "gen": 24,
+   "f_center": 0.1669,
+   "f_eval": 0.8265
+  },
+  {
+   "gen": 29,
+   "f_center": 0.7616,
+   "f_eval": 0.244
+  },
+  {
+   "gen": 34,
+   "f_center": 0.6849,
+   "f_eval": 0.7554
+  },
+  {
+   "gen": 39,
+   "f_center": 0.4635,
+   "f_eval": 0.3756
+  },
+  {
+   "gen": 44,
+   "f_center": 0.9473,
+   "f_eval": 0.5898
+  },
+  {
+   "gen": 49,
+   "f_center": 0.9748,
+   "f_eval": 0.4552
+  },
+  {
+   "gen": 54,
+   "f_center": 0.3626,
+   "f_eval": 0.5294
+  },
+  {
+   "gen": 59,
+   "f_center": 0.6644,
+   "f_eval": 0.3388
+  }
+ ],
+ "school": {
+  "adder": "noisy",
+  "anoise": 0.02,
+  "gens": 60,
+  "pairs": 12,
+  "sig": 0.1,
+  "lr": 0.05,
+  "worlds": 4,
+  "secs": 8.0,
+  "fmax": 150.0
+ },
+ "minutes": 9.8
+}

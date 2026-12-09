@@ -1,0 +1,69 @@
+{
+ "name": "fsum_L1H3_s1",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "sum",
+ "seed": 1,
+ "field": true,
+ "sheets": 1,
+ "H": 3,
+ "ready": true,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow"
+ },
+ "school": {
+  "script": "library/field_school.py",
+  "env": {
+   "JOB": "sum",
+   "SEED": 1,
+   "SHEETS": 1,
+   "H": 3,
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "steps": 3000
+ },
+ "scores": {
+  "m0.25": {
+   "rmse_sum": 0.2867,
+   "rmse_diff": 0.3234
+  },
+  "m0.5": {
+   "rmse_sum": 0.0554,
+   "rmse_diff": 0.063
+  },
+  "m0.75": {
+   "rmse_sum": 0.0322,
+   "rmse_diff": 0.0356
+  },
+  "m1": {
+   "rmse_sum": 0.0376,
+   "rmse_diff": 0.0345
+  },
+  "m2": {
+   "rmse_sum": 0.0294,
+   "rmse_diff": 0.0323
+  },
+  "m3": {
+   "rmse_sum": 0.0314,
+   "rmse_diff": 0.0276
+  }
+ },
+ "minutes": 2.3,
+ "log": "log/2026-12-09/1102",
+ "bar_density": "RMSE <= .08 at \u00bdx, <= .06 at 1x-3x",
+ "density_test": "library/results/fieldpart/test_fsum_L1H3_s1.json"
+}

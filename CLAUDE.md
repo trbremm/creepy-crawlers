@@ -72,6 +72,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
 11. **Volumes must average, not sum** (12-08, PR 42). A part that sums over its neighbours only works at its trained point density and point places. A mean over neighbours plus a school at mixed density fixes it (relay: 100% followed from ¾× to 3× density, 3/3 seeds).
+12. **A part should be a field, not 16 neurons** (12-09). ½x failed because thinning deleted a part's unique points and left port rings uneven. Even port rings plus field parts (place and drive smooth in angle, resampled at any density; `library/fieldpart.py`) hold the adder and wave at ½x (3/3 seeds), relay 3/4; seek and ¼x still fail.
 
 ## Working agreement: mini skill schools that compound (owner, 2026-12-08)
 

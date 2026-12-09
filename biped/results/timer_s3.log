@@ -1,0 +1,13 @@
+timer s3 step 1 m 1.0 loss 0.3731 0s
+timer s3 step 250 m 1.0 loss 0.0087 14s
+timer s3 step 500 m 2.0 loss 0.0185 29s
+timer s3 step 750 m 1.0 loss 0.0171 44s
+timer s3 step 1000 m 2.0 loss 0.0176 59s
+timer s3 step 1250 m 2.0 loss 0.0164 74s
+timer s3 step 1500 m 1.0 loss 0.0151 89s
+timer s3 step 1750 m 2.0 loss 0.0169 105s
+timer s3 step 2000 m 1.0 loss 0.0165 120s
+timer s3 step 2250 m 2.0 loss 0.0170 134s
+timer s3 step 2500 m 0.75 loss 0.0205 150s
+timer s3 test {'m0.5': 0.1707, 'm1': 0.1298, 'm2': 0.1309, 'm3': 0.1369, 'cross_m0.5': [-1, -1, -1], 'cross_m1': [-1, -1, -1], 'cross_m2': [-1, -1, -1], 'cross_m3': [-1, -1, -1]}
+timer_avg_s3: ready False (2.5 min)
