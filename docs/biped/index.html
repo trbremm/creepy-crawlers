@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A biped that balances on shelf parts</title>
+<meta name="description" content="The project's first creature, a two-legged walker, tried again with the tools built since: every control law is a copy of the shelf's trained arrow adder, and only the wiring gains are schooled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:4/3;max-height:80vh;background:#ead6ab;border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;cursor:grab}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:100%}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#meter{width:100%;height:auto;display:block;background:#ead6ab;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>A biped that balances on shelf parts</h1>
+  <p class="lede">The project's first creature was a two-legged walker, and it was too hard: every learned controller fell, limped or hopped. Here it is again, the same body in the same physics engine (MuJoCo), now built the way the fruit fly was. <b>Every control law is one copy of the shelf's trained arrow adder.</b> Only the wiring gains are schooled. It stands, takes pushes, walks at the speed it is told, and walks to a mark and stops.</p>
+  <div class="stage">
+    <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
+    <div class="side">
+      <div class="row" id="scen"></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real time</button><button data-v="0.25">slow</button><button data-v="2">2×</button><button id="pause">pause</button></div>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <canvas id="meter" width="520" height="220" aria-label="Torso lean, speed and the foot-placement law over time"></canvas>
+      <p class="note">Recorded runs of the Python board (<code>python biped/export_js.py</code>): MuJoCo physics, the shelf adders at the density shown. Drag the picture to turn the view. A foot burnt dark is on the ground; the ember wash marks the stance leg. Below: torso lean, walking speed (with the command dashed) and the placement law's output.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>What was wrong the first time</h2>
+  <p>On 12-01 the biped was the standard Walker2d robot, and whole controllers were trained by evolution: an oscillator volume, a small neural net, open-loop sines. The volume fell after two or three seconds in all 3 seeds; the net stayed up but limped or hopped on one leg, with a different gait in each seed. The lesson then: <b>balance, not rhythm, was the bottleneck</b>.</p>
+  <p>Looking again today showed a second reason. In Walker2d the hip can only swing the thigh <b>backward</b> from the torso line (its range is −150° to 0° about an axis that points that way). A foot could land ahead of the body only if the torso leaned back first. This biped is the same body with one change: the hip swings 120° forward and 45° back, as a leg should.</p>
+  <h2>How it is built</h2>
+  <p>A control law here is always a sum of two terms: "how far off" times a gain, plus "how fast" times a gain through a half-turn seam (a minus sign). That is exactly what the arrow adder does, one tick late. An adder adds two whole arrows, so two laws share one adder (one in x, one in y).</p>
+  <ul>
+    <li><b>Stand</b> (3 adders): the ankles keep the centre of mass over the middle of the feet; a torso servo keeps it upright and the hips deliver its torque; the knees stay straight.</li>
+    <li><b>Walk</b> (4 adders), a gait in the style of SIMBICON (Yin, Loken and van de Panne, 2007): <b>where to put the swing foot</b> = A0 + CD × (how far the body is ahead of the stance foot) + CV × (speed − commanded speed). One adder. The swing hip steers to that angle, the knee lifts and then straightens, the stance hip holds the torso and cancels the swing hip's kick (a seam).</li>
+    <li><b>Walk to a mark</b> (one more adder): commanded speed = gain × (mark − position), capped. It slows as it arrives, and steps in place on the mark.</li>
+    <li><b>Hand rules left</b> (scaffolding): which leg is the stance leg, and when they swap (the swing foot touches down after a minimum time, or a maximum time passes). The joint motors are physics, as the fly's wing hinge is.</li>
+  </ul>
+  <h2 id="results">Results</h2>
+  <div id="resultsBody">
+  <p>Every school here keeps the shelf adders frozen and learns only the board's wiring gains (9 for standing, 16 for walking) by evolution, with exact sums plus noise standing in for the parts. The tests are fresh worlds with the real shelf adders (seeds 1, 2, 3) at ½×, 1×, 2× and 3× point density, never seen in a school.</p>
+  <div class="scroll"><table>
+  <tr><th>Test</th><th>Exact sums</th><th>Shelf adders 1×</th><th>2×</th><th>3×</th><th>½×</th></tr>
+  <tr><td>Standing, no push (3 gain seeds × 3 worlds)</td><td class="n">100%</td><td class="n" colspan="3">100% at every density 1×–3×</td><td class="n">74%</td></tr>
+  <tr><td>Standing, 100–150 N shove forward</td><td class="n">100%</td><td class="n" colspan="3">86–90%</td><td class="n">11–33%</td></tr>
+  <tr><td>Standing, 100–150 N shove backward</td><td class="n">0%</td><td class="n" colspan="3">0%: the ankle is at the heel, a planted foot cannot stop a backward fall</td><td class="n">0%</td></tr>
+  <tr><td>Walking 10 s (commands 0, 0.4, 0.8 m/s, ±100 N shoves, marks; 3 gain seeds × 2 worlds × 7 tests)</td><td class="n">95%</td><td class="n">98%</td><td class="n">96%</td><td class="n">96%</td><td class="n">17%</td></tr>
+  <tr><td>Steps alternate left, right, left</td><td class="n">always</td><td class="n" colspan="3">always (alternation 1.00)</td><td class="n">&nbsp;</td></tr>
+  <tr><td>Walk to a mark 2 or 4 m away: median miss</td><td class="n">0.15 m</td><td class="n">0.38 m</td><td class="n">0.56 m</td><td class="n">0.57 m</td><td class="n">falls</td></tr>
+  </table></div>
+  <p><b>Against the first attempt.</b> On 12-01 no learned controller walked with alternating steps: the oscillator volume fell after 2–3 s in 3 of 3 seeds, and the net hopped or limped. Here every board stays up and alternates every step, on parts that were trained for the fruit fly and never saw a leg.</p>
+  <div class="honest"><b>What does not work yet.</b> Speed obeys only roughly: commanded 0, 0.4, 0.8 m/s gives about 0.07, 0.27, 0.47 m/s on 1× adders (median of 18 worlds), and the top speed is about 0.6 m/s. Some adder and density pairs carry a bias that makes the walker drift backward at every command (adder seed 3 at 2×), so it misses the mark by 2–5 m. Half density falls, as with every shelf part. A backward shove on a standing biped needs a step it cannot yet decide to take. And the swap of stance and swing legs is still a hand rule.</div>
+  <p>Numbers and commands: <code>log/2026-12-09/</code> (biped entries), files in <code>biped/results/</code>.</p>
+  </div>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="runs.js"></script>
+<script>
+{
+const RUNS = window.BIPED_RUNS || {}, NAMES = Object.keys(RUNS);
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), mt = document.getElementById('meter'), mx = mt.getContext('2d');
+const PY = Pyro.kit(ctx), PM = Pyro.kit(mx), INK = Pyro.ink;
+let cur = NAMES[0], t = 0, rate = 1, paused = false, yaw = -0.32, last = null, drag = null, camx = 0;
+const sc = document.getElementById('scen');
+for (const n of NAMES) { const b = document.createElement('button'); b.textContent = RUNS[n].label; b.dataset.s = n; if (n === cur) b.className = 'on'; sc.appendChild(b); }
+sc.onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.s; t = 0; camx = 0; for (const x of sc.children) x.classList.toggle('on', x === b); drawMeterBg(); };
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { rate = +b.dataset.v; document.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); });
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.classList.toggle('on', paused); };
+const scrub = document.getElementById('scrub'); scrub.oninput = () => { const R = RUNS[cur]; t = scrub.value / 1000 * R.T; };
+const box = document.getElementById('stageBox');
+box.onpointerdown = e => { drag = [e.clientX, yaw]; box.setPointerCapture(e.pointerId); box.style.cursor = 'grabbing'; };
+box.onpointermove = e => { if (drag) yaw = drag[1] + (e.clientX - drag[0]) * 0.006; };
+box.onpointerup = () => { drag = null; box.style.cursor = 'grab'; };
+function size(c) { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(r.width * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); } return d; }
+// frame layout: 0 t, 1 comx, 2-3 top, 4-5 hip, 6-13 right knee/ankle/heel/toe (x, z), 14-21 left, 22 touchR, 23 touchL, 24 stance leg, 25 pitch, 26 v, 27 place
+function fr(R, i) { const f = R.F[Math.max(0, Math.min(R.F.length - 1, i))]; return f; }
+function at(R, tt) { const i = tt / R.dt, i0 = Math.floor(i), a = i - i0, f0 = fr(R, i0), f1 = fr(R, i0 + 1); return f0.map((v, k) => k >= 22 && k <= 24 ? f0[k] : v + (f1[k] - v) * a); }
+function draw() {
+  const R = RUNS[cur]; if (!R) return; const d = size(cv), W = cv.width, H = cv.height, f = at(R, t);
+  camx += ((f[1]) - camx) * 0.08; if (t === 0) camx = f[1];
+  const s = Math.min(W, H) * 0.40, cy = Math.cos(yaw), sy = Math.sin(yaw), ox = W * 0.5, oy = H * 0.66;
+  const P = (x, y, z) => [ox + ((x - camx) * cy - y * sy) * s, oy + ((x - camx) * sy + y * cy) * s * 0.42 - z * s];
+  PY.ground(W, H, 7);
+  // the floating ledge: a long slab with a crumbling, root-hung underside
+  const x0 = R.x0 ?? -3, x1 = R.x1 ?? 12, wd = 0.4, th = 0.3;
+  const top = [P(x0, -wd, 0), P(x1, -wd, 0), P(x1, wd, 0), P(x0, wd, 0)];
+  const fw = [P(x0, wd, 0), P(x1, wd, 0), P(x1, wd, -th), P(x0, wd, -th)];
+  const fz = cy > 0 ? 1 : -1, sideF = [P(x0, fz * wd, 0), P(x1, fz * wd, 0), P(x1, fz * wd, -th), P(x0, fz * wd, -th)];
+  PY.wash(g => { sideF.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, 'clay', 0.28);
+  for (let x = Math.ceil(x0 * 4) / 4; x < x1; x += 0.25) { const h = 0.08 + 0.25 * Pyro.hn(Math.round(x * 40) + 3); const a = P(x, fz * wd, -th), b = P(x + 0.07, fz * wd, -th - h); PY.thread(a, b, { a: 0.35, sag: 2, seed: Math.round(x * 13) }); }
+  PY.line([...sideF, sideF[0]], { w: 1.3, a: 0.7, seed: 31, ends: false });
+  PY.wash(g => { top.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); }, 'moss', 0.22);
+  PY.line([...top, top[0]], { w: 1.4, a: 0.8, seed: 32, ends: false });
+  for (let x = Math.ceil(x0); x <= x1; x++) { PY.thread(P(x, -wd, 0), P(x, wd, 0), { a: 0.22, sag: 0, seed: x + 50 }); const q = P(x, wd + 0.06, 0); if (x % 2 === 0) PY.label(x + ' m', q[0], q[1] + 14 * d, { size: 11 * d, a: 0.5, align: 'center' }); }
+  // the body: far leg first, lighter
+  const leg = (k, y) => { const o = 6 + 8 * k; return [[f[4], f[5]], [f[o], f[o + 1]], [f[o + 2], f[o + 3]], [f[o + 4], f[o + 5]], [f[o + 6], f[o + 7]]].map(p => P(p[0], y, p[1])); };
+  const yR = -0.13, yL = 0.13, farFirst = cy * 1 > 0 ? [[0, yR], [1, yL]] : [[1, yL], [0, yR]];
+  const sh = P(f[1], 0, 0); PY.smudge(sh[0], sh[1], 0.35 * s, 0.08 * s, { a: 0.25 });
+  const order = (Math.cos(yaw) > 0) ? [[0, yR], [1, yL]] : [[1, yL], [0, yR]];
+  const drawLeg = ([k, y], far) => { const p = leg(k, y), st = f[24] === k, touch = f[22 + k] > 0.5;
+    PY.leg([p[0], p[1], p[2]], 0.045 * s, { seed: 200 + k, a: far ? 0.55 : 0.92, wash: st ? Pyro.tint('ember', 0.35) : null });
+    PY.tube([p[3], p[4]], 0.03 * s, { seed: 210 + k, a: far ? 0.6 : 0.95, knots: false, cap: false, wash: touch ? Pyro.ink(0.55) : null });
+    PY.knot(p[2][0], p[2][1], 2.2 * d); };
+  drawLeg(order[0], true);
+  const tp = P(f[2], 0, f[3]), hp = P(f[4], 0, f[5]);
+  PY.tube([hp, tp], 0.06 * s, { seed: 220, wash: Pyro.tint('ochre', 0.3) });
+  const dx = tp[0] - hp[0], dy = tp[1] - hp[1], L = Math.hypot(dx, dy) || 1; PY.ball(tp[0] + dx / L * 0.09 * s, tp[1] + dy / L * 0.09 * s, 0.075 * s, { seed: 230 });
+  drawLeg(order[1], false);
+  if (R.target != null) { const b = P(R.target, 0, 0), tp = P(R.target, 0, 0.5); PY.seg(b[0], b[1], tp[0], tp[1], { w: 1.6 * d, a: 0.9, seed: 61 }); PY.wash(g => { g.moveTo(tp[0], tp[1]); g.lineTo(tp[0] + 22 * d, tp[1] + 7 * d); g.lineTo(tp[0], tp[1] + 14 * d); g.closePath(); }, 'ember', 0.6); PY.label('mark', tp[0] + 4 * d, tp[1] - 6 * d, { size: 12 * d }); }
+  if (R.push && t >= R.push[0] && t < R.push[0] + 0.35) { const m = (tp[0] + hp[0]) / 2, n = (tp[1] + hp[1]) / 2, sg = Math.sign(R.push[1]) * Math.sign(cy || 1); PY.arrow(m - sg * 0.55 * s, n, m - sg * 0.12 * s, n, { w: 2.4 * d, head: 10 * d, seed: 240 }); PY.label(Math.abs(R.push[1]) + ' N', m - sg * 0.55 * s, n - 8 * d, { size: 13 * d, align: 'center' }); }
+  if (R.fellAt != null && t >= R.fellAt) PY.label('fell', tp[0], tp[1] - 22 * d, { size: 18 * d, bold: true, align: 'center' });
+  document.getElementById('r1').textContent = R.label + ': ' + t.toFixed(1) + ' s, ' + (f[1] - R.F[0][1]).toFixed(2) + ' m';
+  document.getElementById('r2').textContent = R.desc;
+  drawMeter(R, t);
+  scrub.value = Math.round(t / R.T * 1000);
+}
+let meterBg = null;
+function drawMeterBg() { meterBg = null; }
+function drawMeter(R, tt) {
+  const W = mt.width, H = mt.height; PM.ground(W, H, 3);
+  const X = s => 30 + (W - 40) * s / R.T, rows = [['torso lean', 25, 0.5], ['speed m/s', 26, 1.6], ['foot place (rad)', 27, 1.0]];
+  rows.forEach(([lab, k, rng], j) => {
+    const y0 = 12 + j * (H - 18) / 3, hh = (H - 24) / 3 - 6, Y = v => y0 + hh / 2 - v / rng * hh / 2;
+    PM.thread([30, Y(0)], [W - 10, Y(0)], { a: 0.25, sag: 0 }); PM.label(lab, 34, y0 + 11, { size: 12, a: 0.7 });
+    const pts = []; for (let i = 0; i < R.F.length; i += 2) { const f = R.F[i]; if (f[0] > tt) break; pts.push([X(f[0]), Y(Math.max(-rng, Math.min(rng, f[k])))]); }
+    if (pts.length > 1) PM.line(pts, { w: 1.3, a: 0.85, seed: 70 + j, ends: false, wob: 0.3 });
+    if (k === 26 && R.cmdline) { const c = []; for (let i = 0; i < R.F.length; i += 6) { const f = R.F[i]; c.push([X(f[0]), Y(Math.max(-rng, Math.min(rng, R.cmdline[Math.min(R.cmdline.length - 1, Math.round(f[0] / R.dt / 6))])))]); }
+      mx.setLineDash([4, 4]); PM.line(c, { w: 1, a: 0.5, seed: 77, ends: false, wob: 0.2 }); mx.setLineDash([]); }
+  });
+  PM.seg(X(tt), 6, X(tt), H - 6, { w: 1, a: 0.4, seed: 90 });
+}
+function loop(ts) {
+  const R = RUNS[cur];
+  if (last != null && R && !paused) { t += Math.min(0.05, (ts - last) / 1000) * rate; if (t > R.T + 1.0) { t = 0; camx = R.F[0][1]; } }
+  last = ts; if (R) { const tt = t; t = Math.min(t, R.T); draw(); t = tt; } requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+if (window.BIPED_RESULTS) document.getElementById('resultsBody').innerHTML = window.BIPED_RESULTS;
+}
+</script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>
