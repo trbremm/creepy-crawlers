@@ -1,0 +1,16 @@
+gap s1 step 1 N 12 m 1.0 loss 0.0756 0s
+gap s1 step 100 N 12 m 1.0 loss 0.0473 28s
+gap s1 step 200 N 12 m 1.0 loss 0.0470 56s
+gap s1 step 300 N 12 m 1.0 loss 0.0475 85s
+gap s1 step 400 N 12 m 1.0 loss 0.0470 115s
+gap s1 step 500 N 12 m 1.0 loss 0.0478 144s
+gap s1 step 600 N 12 m 1.0 loss 0.0468 173s
+gap s1 step 700 N 12 m 1.0 loss 0.0475 201s
+gap s1 step 800 N 12 m 1.0 loss 0.0469 228s
+gap s1 test N 12 m 1.0: {'ang_med': 178.86811472625243, 'within15': 0.026041666666666668, 'within30': 0.041666666666666664, 'len_err': 0.7999976644813884, 'stop_ok': 0.0}
+gap s1 test N 16 m 0.5: {'ang_med': 80.99901726996572, 'within15': 0.11979166666666667, 'within30': 0.25, 'len_err': 0.158394087316608, 'stop_ok': 1.0}
+gap s1 test N 16 m 1.0: {'ang_med': 178.6941102167703, 'within15': 0.020833333333333332, 'within30': 0.026041666666666668, 'len_err': 0.7999975524674574, 'stop_ok': 0.0}
+gap s1 test N 16 m 2.0: {'ang_med': 168.09682250905394, 'within15': 0.0, 'within30': 0.0, 'len_err': 0.7999975056513731, 'stop_ok': 0.0}
+gap s1 test N 16 m 3.0: {'ang_med': 159.11399879715447, 'within15': 0.026041666666666668, 'within30': 0.03125, 'len_err': 0.7999971993190033, 'stop_ok': 0.0}
+gap s1 test N 24 m 1.0: {'ang_med': 179.28222316366066, 'within15': 0.005208333333333333, 'within30': 0.005208333333333333, 'len_err': 0.7999972250695914, 'stop_ok': 0.0}
+gap s1 test N 32 m 1.0: {'ang_med': 178.35285396797406, 'within15': 0.010416666666666666, 'within30': 0.015625, 'len_err': 0.7999971506610223, 'stop_ok': 0.0}
