@@ -132,5 +132,22 @@ def human_extra():
     open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
 
 
+def toy():
+    """ONLY=toy BODY=human ARMS=1: the toy shows only the human body with arms (owner 12-09: "too much going on ... just keep the human
+    with arms"). Writes runs.js from scratch: gain seed 3 (gains_layers_s3_human_arms), shelf adders s1 at 1x, leg clocks = relay chains."""
+    from world import ARMS, BODY
+    assert BODY == 'human' and ARMS
+    os.environ.update(CLOCK='delay', CLOCKSEED='3', JOINTS='shared')
+    g = json.load(open(f'{HERE}/results/gains_layers_s3_human_arms.json'))['gains']; R = {}
+    def add(key, label, desc, **kw): r = record(kind='layers', gains=g, **kw); r.update(label=label, desc=desc); R[key] = r; print(key, 'T', r['T'], 'fell', r['fellAt'], 'x', r['F'][-1][1])
+    add('walk', 'walk', 'Told to walk at 0.8 m/s.', secs=10, speed=0.8)
+    add('speeds', 'slow, fast, stop', 'The speed command changes: 0.4, then 1.1, then 0 m/s.', secs=12, speedfn=lambda t: 0.4 if t < 4 else (1.1 if t < 8 else 0.0))
+    add('mark', 'walk to a mark', 'It walks to a mark 4 m ahead and stops there.', secs=12, target=4.0)
+    add('back', 'shove back', 'Standing still, a 150 N shove backward at 5 s. It steps back and stays up.', secs=10, push=(5.0, -150.0, 0.1), speed=0.0)
+    add('fwd', 'shove forward', 'Standing still, a 150 N shove forward at 5 s. It steps forward and stays up.', secs=10, push=(5.0, 150.0, 0.1), speed=0.0)
+    out = os.path.join(HERE, '..', 'docs', 'biped', 'runs.js')
+    open(out, 'w').write('window.BIPED_RUNS=' + json.dumps(R, separators=(',', ':')) + ';\n'); print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+
+
 if __name__ == '__main__':
-    {'human': human_extra, 'layers': layers_extra, 'effort': effort_extra}.get(os.environ.get('ONLY'), main)()
+    {'toy': toy, 'human': human_extra, 'layers': layers_extra, 'effort': effort_extra}.get(os.environ.get('ONLY'), main)()
