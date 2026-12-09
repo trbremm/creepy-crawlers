@@ -6,15 +6,15 @@
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined';
-  const WW = node ? require('./world.js') : root.VivWorld, FL = node ? require('./floors.js') : root.VivFloors;
+  const WW = node ? require('./world.js') : root.VivWorld, FL = node ? require('./floors.js') : root.VivFloors, SM = node ? require('./smell.js') : root.VivSmell;
   const T = node ? require('../terrain/terrain.js') : root.TERRAIN, AR = root.ARENA, V = root.VBUG, SB = root.SEEBUG;
-  const DEF = { food: 40, season: 3000, bloom: 750, bloomShare: 0.6, eat: 0.9, seeD: 4, drop: true, window: 0, shore: null, wgain: 1.5, start: 'spread' };
+  const DEF = { food: 40, season: 3000, bloom: 750, bloomShare: 0.6, eat: 0.9, seeD: 4, drop: true, window: 0, smell: 0, smellL: 12, antA: 0.5, antL: 1.2, smellG: 5, smellW: 0.8, shore: null, wgain: 1.5, start: 'spread' };
 
   class Vivland {
     constructor(o = {}) {
       this.o = Object.assign({}, DEF, o); this.world = WW.grow(this.o.island ?? 1); this.F = FL.make(this.world, { drop: !!this.o.drop, slide: this.o.slide !== 0 });
       this.rnd = AR.rngOf(this.o.seed ?? 1); this.t = 0; this.gen = 0; this.history = [];
-      this.areas = this.F.regs.map(r => this.F.area(r)); this.order = this.F.regs.map(r => r.id).sort((a, b) => this.rnd() - 0.5);
+      this.areas = this.F.regs.map(r => this.F.area(r)); this.S = this.o.smell ? SM.make(this.F, { L: this.o.smellL }) : null; this.order = this.F.regs.map(r => r.id).sort((a, b) => this.rnd() - 0.5);
       this.genomes = this.o.fixed; this.start();
     }
     bloomReg() { return this.order[Math.floor(this.t / this.o.bloom) % this.order.length]; }
@@ -38,6 +38,10 @@
           const near = L.a === A.reg ? L.from : L.b === A.reg ? L.to : null; if (!near) continue; const far = near === L.from ? L.to : L.from, other = near === L.from ? L.b : L.a;
           if (this.food.some(f => f[2] === other && Math.hypot(f[0] - far[0], f[1] - far[1]) < o.window)) seen.push([near[0], near[1], A.reg]); }
         const eye = SB.ringEyes(h, e.th, seen, N);
+        if (this.S) {   // two antennae smell left and right; the stronger side lights the eye ring at that antenna's bearing (log smell: Weber's law)
+          const l = [1, -1].map(sd => { const a = e.th + sd * o.antA; return Math.log(this.S.at(A, h[0] + o.antL * Math.cos(a), h[1] + o.antL * Math.sin(a)) + 1e-3); });
+          for (const sd of [0, 1]) { const v = Math.max(0, Math.min(1, o.smellG * (l[sd] - l[1 - sd]))) * o.smellW; if (v <= 0) continue; const ph = (sd ? -1 : 1) * o.antA, acc = Math.PI / N;
+            for (let k = 0; k < N; k++) { let dd = 2 * Math.PI * k / N - ph; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); eye[k] = Math.max(eye[k], v * Math.exp(-dd * dd / (2 * acc * acc))); } } }
         if (B.b.shoreOn) B.b.seer.danger = T.ringEyesR(h, e.th, this.F.dangerNear(A, h[0], h[1], o.seeD), N, o.seeD);
         const old = e.pos.slice(); e.step(B.b.step(eye.map(v => v * B.g.gain), e.a, e.h));
         e.pos = this.F.move(A, old, e.pos);
@@ -47,6 +51,7 @@
           if (this.F.sees(A, f[2]) && Math.hypot(f[0] - h2[0], f[1] - h2[1]) < o.eat) { B.food++; this.food[i] = this.placeFood(); } }
         if (this.t % 25 === 0) { B.path.push([e.pos[0], e.pos[1], A.z]); if (B.path.length > 24) B.path.shift(); }
       }
+      if (this.S) this.S.step(this.food);
       this.t++;
       if (this.t >= o.season) { this.endSeason(); return true; }
       return false;

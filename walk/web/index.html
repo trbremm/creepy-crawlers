@@ -2764,17 +2764,28 @@ function scale() { const cw = W / DPR, view = Math.max(20, Math.min(34, 20 + (cw
 
 // ---------- drawing the grown floors: each floor baked once per turn and zoom (an image at its own scale), then placed every frame
 function flView(V, a0, a1, b0, b1, scB) { const w = Math.ceil((a1 - a0) * scB), h = Math.ceil((b1 - b0) * V.CT * scB); return Object.assign({}, V, { sc: scB, ca: (a0 + a1) / 2, cb: (b0 + b1) / 2, W: w, H: h }); }
-function flChunk(C, V) {
+function flChunk(C, V, alpha = 1, only = false) {   // only: bake and place, do not draw
   let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
   for (const z of [C.z + 3, C.z - C.depth - 4]) for (const p of C.P) { const a = V.RC * p[0] + V.RS * p[1], b = -V.RS * p[0] + V.RC * p[1] + z * V.TT; a0 = Math.min(a0, a - 1.5); a1 = Math.max(a1, a + 1.5); b0 = Math.min(b0, b); b1 = Math.max(b1, b + 1); }
   const scB = Math.min(V.sc, 3600 / (a1 - a0), 3600 / ((b1 - b0) * V.CT)), key = C.id;
   let B = FLBAKE.get(key);
   if (!B || Math.abs(B.rot - V.rot) > 0.01 || Math.abs(B.scB / scB - 1) > 0.2) {
     const VB = flView(V, a0, a1, b0, b1, scB), cv2 = B && B.cv.width === VB.W && B.cv.height === VB.H ? B.cv : document.createElement('canvas'); cv2.width = VB.W; cv2.height = VB.H;
-    const g2 = cv2.getContext('2d'); g2.clearRect(0, 0, VB.W, VB.H); VivDraw.use(g2, VB, Vivarium.kit(g2), FLD.CH, FLD.RAMPS); VivDraw.drawChunk(C, 0);
+    const g2 = cv2.getContext('2d', { willReadFrequently: true }); g2.clearRect(0, 0, VB.W, VB.H); VivDraw.use(g2, VB, Vivarium.kit(g2), FLD.CH, FLD.RAMPS); VivDraw.drawChunk(C, 0);
     B = { cv: cv2, rot: V.rot, scB, a0, a1, b0, b1 }; FLBAKE.set(key, B); }
-  const k = V.sc / B.scB, X = V.W / 2 + V.sc * (B.a0 - V.ca), Y = V.H / 2 - V.sc * V.CT * (B.b1 - V.cb);
-  g.drawImage(B.cv, X, Y, B.cv.width * k, B.cv.height * k);
+  const k = V.sc / B.scB, X = V.W / 2 + V.sc * (B.a0 - V.ca), Y = V.H / 2 - V.sc * V.CT * (B.b1 - V.cb); B.k = k; B.X = X; B.Y = Y;
+  if (only) return B; g.globalAlpha = alpha; g.drawImage(B.cv, X, Y, B.cv.width * k, B.cv.height * k); g.globalAlpha = 1; return B;
+}
+// Seeing through (owner, 2026-12-09: "we need to be able to see through barriers"): a floor that hides the watched bug is drawn faint,
+// and any other bug hidden by a floor (or by the island itself) is drawn again on top as a faint ghost.
+function flCovers(B, sx, sy) { const x = Math.floor((sx - B.X) / B.k), y = Math.floor((sy - B.Y) / B.k); if (x < 0 || y < 0 || x >= B.cv.width || y >= B.cv.height) return false;
+  return B.cv.getContext('2d', { willReadFrequently: true }).getImageData(x, y, 1, 1).data[3] > 60; }
+function bugScreen(e) { const V = VIEW, z = e.vf && offBase(e.vf) ? e.vf.z : (() => { const s = FLZ; FLZ = null; const h = HT(e.pos[0], e.pos[1]); FLZ = s; return h; })();
+  const a = V.RC * e.pos[0] + V.RS * e.pos[1], b = -V.RS * e.pos[0] + V.RC * e.pos[1]; return [V.W / 2 + V.sc * (a - V.ca), V.H / 2 - V.sc * V.CT * (b - V.cb + (z + 0.3) * V.TT)]; }
+function islandCovers(sx, sy) {           // is a screen point inside the island's drawn shape (its top or its soil underneath)?
+  if (!ISLE) return false; const V = VIEW, inside = VivDraw.inside;
+  for (const R of ISLE.rings) { const S = R.pts.map(p => Vivarium.proj(V, p[0], p[1], R.z)); if (inside(S, sx, sy)) return true; }
+  return false;
 }
 function flItems(V) {                     // the floors and the ramps between them, each with its depth, split into the ones behind the island and the ones over or before it
   const CH = FLD.CH, dep = (x, y) => -V.RS * x + V.RC * y, items = [], host = R => CH.find(C => VivDraw.inside(C.P, R[0], R[1]) && VivDraw.inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6);
@@ -2793,14 +2804,25 @@ function drawFloorItems(back, worldT) {
   if (!FLD) return; const V = VIEW, items = flItems(V).filter(it => it.back === back);
   const bugs = new Map(); const add = (B, key) => { if (!bugs.has(key)) bugs.set(key, []); bugs.get(key).push(B); };
   if (WA) { ctxSave(WA); for (const B of AG) { if (B.under || !B.c || !B.c.env) continue; const key = flWho(B.c.env.vf); if (key) add(B, key); } } else if (env && env.vf) { const key = flWho(env.vf); if (key) add(null, key); }
+  // where every bug sits in the drawing order (-1: drawn with the island), and which floors would hide it
+  const layer = B => { const key = flWho(B ? B.c.env.vf : env.vf); if (!key) return back ? -2 : -1; const i = items.findIndex(it => (it.C ? 'c' + it.C.id : 'r' + it.k) === key); return i >= 0 ? i : -2; };   // -2: drawn in the other group
+  const all = WA ? AG.filter(B => !B.under && !B.dead && B.c && B.c.env) : [];
+  if (WA) ctxSave(WA);
+  const placed2 = items.map(it => it.C ? flChunk(it.C, V, 1, true) : null), hidden = new Map();
+  for (const B of all) { const Lb = layer(B); if (Lb === -2) continue; const q = bugScreen(B.c.env); const by = placed2.findIndex((P, j) => P && j > Lb && flCovers(P, q[0], q[1])); if (by >= 0) hidden.set(B, by); }
+  const wHide = new Set(); if (WA && hidden.has(WA)) { const q = bugScreen(WA.c.env), Lw = layer(WA); placed2.forEach((P, j) => { if (P && j > Lw && flCovers(P, q[0], q[1])) wHide.add(j); }); }
+  items.forEach((it, j) => it.j = j);
   for (const it of items) {
     g.setTransform(1, 0, 0, 1, 0, 0);
-    if (it.C) flChunk(it.C, V); else { VivDraw.use(g, V, Vivarium.kit(g), FLD.CH, FLD.RAMPS); VivDraw.ramp(it.R, 700 + it.k * 31); }
+    if (it.C) flChunk(it.C, V, wHide.has(it.j) ? 0.3 : 1); else { VivDraw.use(g, V, Vivarium.kit(g), FLD.CH, FLD.RAMPS); VivDraw.ramp(it.R, 700 + it.k * 31); }
     const key = it.C ? 'c' + it.C.id : 'r' + it.k; worldT();
     if (it.C) for (const m of moths) if (m.fl && FLO.regs[m.fl].floor === it.C.id) { FLZ = FLO.regs[m.fl].z; drawMoth(PH(m[0], m[1], 0.3), 4000 + ((m[0] * 7) | 0)); FLZ = null; }
     for (const B of bugs.get(key) || []) { if (B) ctxLoad(B); g.globalAlpha = B && B.dead ? Math.max(0.1, 0.5 * (1 - (steps - B.dead.t) / 400)) : 1;
       withFloor(env, () => lifted(env.pos[0], env.pos[1], drawBugHere)); g.globalAlpha = 1; }
   }
+  // ghosts: bugs a floor hid (not the watched one, whose floor was drawn faint), and, after the island, bugs the island hides
+  if (!back) { worldT(); const ghost = all.filter(B => (hidden.has(B) && B !== WA) || (layer(B) === -2 && (q => islandCovers(q[0], q[1]))(bugScreen(B.c.env))));
+    for (const B of ghost) { ctxLoad(B); g.globalAlpha = 0.32; withFloor(env, () => lifted(env.pos[0], env.pos[1], drawBugHere)); g.globalAlpha = 1; } }
   if (WA) ctxLoad(WA); worldT();
 }
 function draw() {
