@@ -1,0 +1,248 @@
+{
+ "name": "habit_adapt_on_startle_s1_s1",
+ "env": {
+  "SEED": 1,
+  "STAGE": "rule",
+  "ARM": "adapt",
+  "BASE": "startle_s1",
+  "STEPS": 600,
+  "CURR": 300,
+  "LR": 0.03,
+  "HAB": 1,
+  "TAUH": 2.0,
+  "TAUR": 50.0,
+  "NS": [
+   12,
+   16
+  ],
+  "MS": [
+   0.5,
+   0.75,
+   1.0,
+   2.0,
+   3.0
+  ]
+ },
+ "rule": null,
+ "adapt": {
+  "eta": 0.0174,
+  "lam": 0.0622,
+  "g": 0.4429,
+  "recovery_ticks": 16.1
+ },
+ "hist": [
+  {
+   "step": 1,
+   "N": 16,
+   "m": 1.0,
+   "loss": 0.01796,
+   "eta": 0.0486,
+   "lam": 0.0206,
+   "g": 0.9811,
+   "recovery_ticks": 48.5
+  },
+  {
+   "step": 50,
+   "N": 16,
+   "m": 1.0,
+   "loss": 0.00596,
+   "eta": 0.0228,
+   "lam": 0.0442,
+   "g": 0.5657,
+   "recovery_ticks": 22.6
+  },
+  {
+   "step": 100,
+   "N": 16,
+   "m": 2.0,
+   "loss": 0.00528,
+   "eta": 0.0195,
+   "lam": 0.0522,
+   "g": 0.493,
+   "recovery_ticks": 19.2
+  },
+  {
+   "step": 150,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.00868,
+   "eta": 0.0179,
+   "lam": 0.0575,
+   "g": 0.4551,
+   "recovery_ticks": 17.4
+  },
+  {
+   "step": 200,
+   "N": 16,
+   "m": 2.0,
+   "loss": 0.00425,
+   "eta": 0.0177,
+   "lam": 0.0583,
+   "g": 0.451,
+   "recovery_ticks": 17.2
+  },
+  {
+   "step": 250,
+   "N": 12,
+   "m": 3.0,
+   "loss": 0.00839,
+   "eta": 0.0181,
+   "lam": 0.0572,
+   "g": 0.4603,
+   "recovery_ticks": 17.5
+  },
+  {
+   "step": 300,
+   "N": 12,
+   "m": 2.0,
+   "loss": 0.0064,
+   "eta": 0.018,
+   "lam": 0.0579,
+   "g": 0.457,
+   "recovery_ticks": 17.3
+  },
+  {
+   "step": 350,
+   "N": 12,
+   "m": 0.5,
+   "loss": 0.0097,
+   "eta": 0.0171,
+   "lam": 0.0613,
+   "g": 0.4361,
+   "recovery_ticks": 16.3
+  },
+  {
+   "step": 400,
+   "N": 12,
+   "m": 0.75,
+   "loss": 0.00798,
+   "eta": 0.0169,
+   "lam": 0.0625,
+   "g": 0.4308,
+   "recovery_ticks": 16.0
+  },
+  {
+   "step": 450,
+   "N": 12,
+   "m": 2.0,
+   "loss": 0.00608,
+   "eta": 0.017,
+   "lam": 0.0623,
+   "g": 0.434,
+   "recovery_ticks": 16.1
+  },
+  {
+   "step": 500,
+   "N": 12,
+   "m": 0.5,
+   "loss": 0.01429,
+   "eta": 0.0173,
+   "lam": 0.0617,
+   "g": 0.4404,
+   "recovery_ticks": 16.2
+  },
+  {
+   "step": 550,
+   "N": 12,
+   "m": 1.0,
+   "loss": 0.00745,
+   "eta": 0.0178,
+   "lam": 0.0602,
+   "g": 0.453,
+   "recovery_ticks": 16.6
+  },
+  {
+   "step": 600,
+   "N": 12,
+   "m": 3.0,
+   "loss": 0.00666,
+   "eta": 0.0174,
+   "lam": 0.0622,
+   "g": 0.4429,
+   "recovery_ticks": 16.1
+  }
+ ],
+ "probe": {
+  "N12_m0.5": {
+   "tenth": 0.975,
+   "kind": 0.972,
+   "place": 1.014,
+   "again": 0.978,
+   "rested": 0.982,
+   "r1": 0.835,
+   "rmse_vs_teacher": 0.48,
+   "pass": false
+  },
+  "N12_m1": {
+   "tenth": 0.967,
+   "kind": 0.971,
+   "place": 0.982,
+   "again": 0.979,
+   "rested": 0.982,
+   "r1": 0.925,
+   "rmse_vs_teacher": 0.532,
+   "pass": false
+  },
+  "N16_m0.5": {
+   "tenth": 0.97,
+   "kind": 0.967,
+   "place": 0.962,
+   "again": 0.972,
+   "rested": 0.977,
+   "r1": 0.884,
+   "rmse_vs_teacher": 0.514,
+   "pass": false
+  },
+  "N16_m1": {
+   "tenth": 0.967,
+   "kind": 0.97,
+   "place": 0.982,
+   "again": 0.979,
+   "rested": 0.982,
+   "r1": 0.919,
+   "rmse_vs_teacher": 0.527,
+   "pass": false
+  },
+  "N16_m2": {
+   "tenth": 0.965,
+   "kind": 0.969,
+   "place": 0.98,
+   "again": 0.978,
+   "rested": 0.981,
+   "r1": 0.908,
+   "rmse_vs_teacher": 0.517,
+   "pass": false
+  },
+  "N16_m3": {
+   "tenth": 0.964,
+   "kind": 0.969,
+   "place": 0.981,
+   "again": 0.978,
+   "rested": 0.982,
+   "r1": 0.918,
+   "rmse_vs_teacher": 0.524,
+   "pass": false
+  },
+  "N24_m0.5": {
+   "tenth": 0.966,
+   "kind": 0.968,
+   "place": 0.989,
+   "again": 0.972,
+   "rested": 0.975,
+   "r1": 0.858,
+   "rmse_vs_teacher": 0.491,
+   "pass": false
+  },
+  "N24_m1": {
+   "tenth": 0.967,
+   "kind": 0.971,
+   "place": 0.982,
+   "again": 0.979,
+   "rested": 0.982,
+   "r1": 0.933,
+   "rmse_vs_teacher": 0.538,
+   "pass": false
+  }
+ },
+ "minutes": 2.1
+}

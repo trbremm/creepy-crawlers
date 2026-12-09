@@ -42,14 +42,14 @@ class Meadow:
             self.sth[i] = g.uniform(0, 2 * np.pi)
         self.E = np.full(W, 0.7); self.F = np.full(W, 0.2); self.exh = np.zeros(W, bool); self.alive = np.ones(W, bool); self.t = 0.0
         self.eaten = np.zeros(W, int); self.caught = np.zeros(W, bool); self.starved = np.zeros(W, bool); self.exh_time = np.zeros(W); self.life = np.zeros(W)
-        self.chase = np.zeros(W); self.tired = np.zeros(W); self.v = np.zeros(W)
+        self.chase = np.zeros(W); self.tired = np.zeros(W); self.v = np.zeros(W); self.ate = np.zeros(W)
 
     def obs(self):
         dv = self.food - self.p[:, None]; d = np.hypot(dv[..., 0], dv[..., 1]); a = np.arctan2(dv[..., 1], dv[..., 0]) - self.th[:, None]
         sv = self.sp - self.p; sd = np.hypot(sv[:, 0], sv[:, 1]); sa = np.arctan2(sv[:, 1], sv[:, 0]) - self.th
         food_eye = ring(a, d); spider_eye = ring(sa[:, None], sd[:, None] if self.spider_on else np.full((self.W, 1), 99.0))
         return dict(food_eye=food_eye, spider_eye=spider_eye, hunger=1 - self.E, fatigue=np.clip(self.F, 0, 1), exhausted=self.exh.copy(),
-                    speed=self.v / VMAX, alive=self.alive.copy(), spider_d=sd, food_d=d.min(1))
+                    speed=self.v / VMAX, alive=self.alive.copy(), spider_d=sd, food_d=d.min(1), ate=self.ate.copy())
 
     def step(self, arrow, speed):
         W, al = self.W, self.alive
@@ -64,9 +64,9 @@ class Meadow:
         self.F = self.F - np.where(al & (v < STILL * VMAX), DT * REST_F, 0); self.F = np.clip(self.F, 0, 1.0)
         self.exh = np.where(self.F >= 1.0, True, np.where(self.F < EXH_OFF, False, self.exh)); self.exh_time += np.where(al & self.exh, DT, 0)
         # food
-        d = np.hypot(*(self.food - self.p[:, None]).transpose(2, 0, 1)); hit = (d < EAT_D) & al[:, None]
+        d = np.hypot(*(self.food - self.p[:, None]).transpose(2, 0, 1)); hit = (d < EAT_D) & al[:, None]; self.ate = np.zeros(W)
         for i, j in zip(*np.nonzero(hit)):
-            self.eaten[i] += 1; self.E[i] = min(1.0, self.E[i] + EAT_E); self.food[i, j] = disc(self.rngs[i], 1)[0]
+            self.eaten[i] += 1; self.ate[i] += 1; self.E[i] = min(1.0, self.E[i] + EAT_E); self.food[i, j] = disc(self.rngs[i], 1)[0]
         # spider
         if self.spider_on:
             sv = self.p - self.sp; sd = np.hypot(*sv.T)

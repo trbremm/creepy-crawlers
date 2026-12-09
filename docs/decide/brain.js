@@ -1,6 +1,7 @@
 /* The meadow bug's brain in the browser (decide/choose.py Brain at density 1), stepped from the exported trained numbers (decide_parts.js).
    Shelf parts: the mirror-paired bearing eye (food ring and spider ring), the hold cell (fear), the two gate cells (flee, rest), and the
    memory thread's ring bit. Scaffolds (hand-written, labelled): hunger = 1 - energy, fatigue = the body's fatigue, the rest latch.
+   Or (drives 'chain'): hunger and fatigue counted by two up/down integrators made of the two-way chain part (library/twoway.py).
    Works in the page and in node (decide/toy_test.js checks it against Python). */
 (function (root) {
   class Sparse { constructor(W) { this.i = Int32Array.from(W.i); this.j = Int32Array.from(W.j); this.w = Float64Array.from(W.w); }
@@ -41,6 +42,44 @@
     }
   }
 
+  class Tape {   // library/twoway.Tape at density 1: one chain, two link sets (forward = the part, backward = G negated), the same state
+    constructor(t) { this.s = t.fw; this.Wf = new Sparse(t.fw.W); this.Wb = new Sparse(t.Wb); this.h = new Float64Array(t.fw.n); this.tmp = new Float64Array(t.fw.n);
+      this.S = Math.max(...t.fw.sl) + 1; this.ar = Array.from({length: this.S}, () => [0, 0]); }
+    step(up, val) {   // up: forward tick (val in at the head) or backward tick (val in at the tail); fields are set BEFORE the step
+      const s = this.s, h = this.h, S = this.S, F = up ? [[val, 0], this.ar[S - 2]] : [this.ar[1], [val, 0]];
+      for (let k = 0; k < s.n; k++) if (s.isf[k]) { const f = F[s.fi[k]]; h[k] = f[0] * s.fc[k][0] + f[1] * s.fc[k][1]; }
+      (up ? this.Wf : this.Wb).mul(h, this.tmp);
+      for (let k = 0; k < s.n; k++) {
+        if (s.isf[k]) { const f = F[s.fi[k]]; h[k] = f[0] * s.fc[k][0] + f[1] * s.fc[k][1]; }
+        else h[k] = (1 - AL0) * h[k] + AL0 * Math.tanh(s.A[k] * h[k] + this.tmp[k] + s.base[k]);
+      }
+      const ar = Array.from({length: S}, () => [0, 0]); for (let k = 0; k < s.n; k++) { ar[s.sl[k]][0] += h[k] * s.rd[k][0]; ar[s.sl[k]][1] += h[k] * s.rd[k][1]; } this.ar = ar;
+    }
+  }
+  let AL0 = 0.5;
+
+  class Counter {   // decide/integrator.Counter: a thermometer code in the two-way chain; level = mean arrow x rescaled 0..1
+    constructor(t, start, FULL) { this.tp = new Tape(t); this.FULL = FULL; const ns = this.tp.S - 2;
+      for (let i = 0; i < ns + 2; i++) this.tp.step(false, -FULL);
+      this.lo = this.mean(); for (let i = 0; i < ns + 2; i++) this.tp.step(true, FULL);    // power-on calibration probe: read empty and full
+      this.hi = this.mean(); for (let i = 0; i < ns + 2; i++) this.tp.step(false, -FULL);
+      for (let i = 0; i < Math.round(start * ns); i++) this.tp.step(true, FULL); }
+    tick(up) { this.tp.step(up, up ? this.FULL : -this.FULL); }
+    mean() { const S = this.tp.S; let x = 0; for (let i = 1; i < S - 1; i++) x += this.tp.ar[i][0]; return x / (S - 2); }
+    level() { return clip((this.mean() - this.lo) / (this.hi - this.lo), 0, 1); }
+  }
+
+  class Drives {   // decide/integrator.Drives: hunger from a clock (up) and meals (down), fatigue from effort (up) and stillness (down)
+    constructor(t, C) { this.C = C; this.ns = t.ns; this.hc = new Counter(t, 0.3, t.FULL); this.fc = new Counter(t, 0.2, t.FULL); this.qh = 0; this.qf = 0; }
+    spike(c, q) { if (q >= 0.5) { c.tick(true); return q - 1; } if (q <= -0.5) { c.tick(false); return q + 1; } return q; }   // rounding
+    step(o) {   // o: {speed (v / VMAX), ate (foods eaten last tick), alive}
+      const C = this.C, n = this.ns, dt = C.DT, al = o.alive !== false, v = o.speed;
+      this.qh += (al ? n * dt / C.STARVE : 0) - n * C.EAT_E * (o.ate || 0);
+      this.qf += (al ? n * dt * C.TIRE * v * v : 0) - (al && v < C.STILL ? n * dt * C.REST_F : 0);
+      this.qh = this.spike(this.hc, this.qh); this.qf = this.spike(this.fc, this.qf); return [this.hc.level(), this.fc.level()];
+    }
+  }
+
   const sig = x => 1 / (1 + Math.exp(-x)), clip = (x, a, b) => Math.max(a, Math.min(b, x));
   function teacher(h, f, fear, held) {   // the hand selector (scaffold teacher), as decide/choose.py
     return [sig(12 * (fear - 0.2 - 0.35 * h)), sig(10 * (f + 0.5 * held - 1.0 * h - 2.0 * fear - 0.4))];
@@ -49,8 +88,9 @@
   class Brain {
     /* arm: 'blend' (today's board: arrows summed, full speed), 'hand' (hand selector), 'trained' (the two trained gate cells)
        latch: 'hand' (the scaffold) or 'bit' (the memory thread's trained ring bit, no retraining) */
-    constructor(P, seed, arm, latch) {
-      const C = P.consts, S = P.seeds[seed]; this.C = C; this.arm = arm; this.latchKind = latch; this.AL = C.ALPHA;
+    constructor(P, seed, arm, latch, drives) {
+      const C = P.consts, S = P.seeds[seed]; this.C = C; this.arm = arm; this.latchKind = latch; this.AL = C.ALPHA; AL0 = C.ALPHA;
+      this.dr = drives === 'chain' ? new Drives(P.tape, C) : null;   // drives: 'body' (scaffolds) or 'chain' (the two-way chain integrators)
       this.ef = new Eye(S.eye, C.N, C.ALPHA); this.ed = new Eye(S.eye, C.N, C.ALPHA); this.off = [0, 0];
       { const e = new Eye(S.eye, C.N, C.ALPHA), b = new Array(C.N).fill(0.05); let a; for (let t = 0; t < 40; t++) a = e.step(b); this.off = [a[0] * C.GEYE, a[1] * C.GEYE]; }  // calibration probe
       this.hold = new Strip(S.hold, C.ALPHA, true);
@@ -65,22 +105,23 @@
       const out = this.held, a = this.bit.step([[c, 0]], [1, 2, 3, 4]); const x = (a[0][0] + a[1][0] + a[2][0] + a[3][0]) / 4;
       this.held = clip((x / 0.8 + 1) / 2, 0, 1); return out;     // one tick late (the port)
     }
-    step(o) {   // o: {fe: food ring [N], se: spider ring [N], hunger, fatigue} -> {arrow, speed}
+    step(o) {   // o: {fe: food ring [N], se: spider ring [N], hunger, fatigue, speed, ate, alive} -> {arrow, speed}
       const C = this.C, vf = this.vf, vd = this.vd, vF = [vf[0] + C.EXPLORE, vf[1]], vX = [-vd[0], -vd[1]];
-      const held = this.latch(o.fatigue), fear = this.fear; let arrow, speed, gf = NaN, gr = NaN;
+      let hunger = o.hunger, fatigue = o.fatigue; if (this.dr) [hunger, fatigue] = this.dr.step(o);
+      const held = this.latch(fatigue), fear = this.fear; let arrow, speed, gf = NaN, gr = NaN;
       if (this.arm === 'blend') { arrow = [vF[0] + vX[0], vF[1] + vX[1]]; speed = 1; }
       else {
-        if (this.arm === 'hand') [gf, gr] = teacher(o.hunger, o.fatigue, fear, held);
-        else { [gf, gr] = this.g; const F = [[o.hunger, o.fatigue], [fear, held]]; this.g = [this.gates[0].step(F)[0][0], this.gates[1].step(F)[0][0]]; }
+        if (this.arm === 'hand') [gf, gr] = teacher(hunger, fatigue, fear, held);
+        else { [gf, gr] = this.g; const F = [[hunger, fatigue], [fear, held]]; this.g = [this.gates[0].step(F)[0][0], this.gates[1].step(F)[0][0]]; }
         const k = clip(gf, 0, 1); arrow = [vF[0] + k * (vX[0] - vF[0]), vF[1] + k * (vX[1] - vF[1])]; speed = 1 - clip(gr, 0, 1);
       }
       const a = this.ef.step(o.fe), d = this.ed.step(o.se);
       this.vf = [a[0] * C.GEYE - this.off[0], a[1] * C.GEYE - this.off[1]]; this.vd = [d[0] * C.GEYE - this.off[0], d[1] * C.GEYE - this.off[1]];
       const strength = clip(Math.hypot(this.vd[0], this.vd[1]), 0, 1.5);
       this.fear = clip(this.hold.step([[strength, 0]])[0][0], 0, 1.5);
-      this.last = {gf, gr, fear: this.fear, held, vf: this.vf, vd: this.vd, arrow, speed}; return {arrow, speed};
+      this.last = {gf, gr, fear: this.fear, held, hunger, fatigue, vf: this.vf, vd: this.vd, arrow, speed}; return {arrow, speed};
     }
   }
-  const api = {Brain, Eye, Strip, teacher};
+  const api = {Brain, Eye, Strip, Tape, Counter, Drives, teacher};
   if (typeof module !== 'undefined') module.exports = api; else root.DecideBrain = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -47,14 +47,14 @@ const inside = VivDraw.inside, pr = (x, y, z) => Vivarium.proj(V, x, y, z), dep 
 const drawChunk = (C, t) => { VivDraw.use(g, V, P, CH, RAMPS); VivDraw.drawChunk(C, t); }, ramp = (R, s) => { VivDraw.use(g, V, P, CH, RAMPS); VivDraw.ramp(R, s); };
 // ---------- the live vivarium: the island is baked once per view (one layer per piece), bugs walk between the layers ----------
 // Bugs: the same 24 seeing bugs as the terrain trials (shelf parts, eye ring), walking the floors engine (floors.js): stairs, bridges
-// and ramps carry them between floors, they drift down off an edge when another floor lies below, a link's foot shows food near its
-// far end ("window", log 2026-12-09 floors entry). Food blooms on one floor at a time; under an overhang it grows as mushrooms.
+// and ramps carry them between floors, they drift down off an edge when another floor lies below, and they follow food by smell (smell.js: two antennae; the
+// smell carries up stairs and over bridges). The older "window" lure (a link's foot shows food near its far end) is on with ?window. Food blooms on one floor at a time; under an overhang it grows as mushrooms.
 const Q = new URLSearchParams(location.search), still = Q.has('still');
 let FRAME = 0, LIVE = null, ITEMS = [], BAKED = null, SKYC = null, LINKITEM = [], ZOOM = 1, PAN = [0, 0];
 function startLive() {
   const rnd = ARENA.rngOf(7), T = TERRAIN;
   const fixed = Array.from({ length: +(Q.get('bugs') || 24) }, (_, i) => Object.assign(T.randomGenome(rnd, Object.assign({}, T.DEF, { allSeer: 1, startShore: 0 })), { id: i + 1, wgain: 0.5 }));
-  LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: Q.has('nowindow') ? 0 : 10, smell: Q.has('nosmell') ? 0 : 1, smellG: 15, smellW: 1, shore: Q.has('shore') ? 1 : null });
+  LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: Q.has('window') ? 10 : 0, smell: Q.has('nosmell') ? 0 : 1, smellG: 15, smellW: 1, smellLc: 40, smellFoot: 2.5, smellPatch: 2, shore: Q.has('shore') ? 1 : null });
   LIVE.eaten = 0; LIVE.linkN = 0;
 }
 function itemsOf() {          // every chunk and free ramp as a prism, put back to front by VivDraw.order

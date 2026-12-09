@@ -47,6 +47,21 @@ class Stack:
         o = torch.zeros(h.shape[0], self.L * self.N).index_add_(1, self.lay * self.N + self.col, h * self.ro * self.rw)
         return o.reshape(-1, self.L, self.N) + self.c[None, :, None]
 
+    def init(self, B):
+        """fresh state for step(): (h [B, n], last read-outs [B, L, N])"""
+        return torch.zeros(B, self.n), torch.zeros(B, self.L, self.N)
+
+    def step(self, xt, state, noise=0.0):
+        """one tick: xt [B, N, C0] layer-0 input; state from init() or the last step -> (read-outs [B, L, N], new state)"""
+        h, prev = state; B = xt.shape[0]
+        inp = torch.zeros(B, self.L, self.N, self.C); inp[:, 0, :, :xt.shape[-1]] = xt
+        for k in range(1, self.L):
+            if self.ports[k]: inp[:, k, :, 0] = prev[:, k - 1]
+        drive = (inp[:, self.lay, self.col] * self.gin).sum(-1) + self.bias
+        h = (1 - W2.ALPHA) * h + W2.ALPHA * torch.tanh(self.A * h + h @ self.W.T + drive)
+        if noise: h = h + noise * torch.randn_like(h)
+        o = self.readout(h); return o, (h, o)
+
     def run(self, x, noise=0.0):
         """x [B, T, N, C0] inputs of layer 0 (brightness channels) -> read-outs [B, T, L, N]"""
         B, T = x.shape[:2]; h = torch.zeros(B, self.n); prev = torch.zeros(B, self.L, self.N); out = []
