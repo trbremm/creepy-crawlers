@@ -1,0 +1,121 @@
+{
+ "name": "habit_startle_s3",
+ "kind": "ring",
+ "job": "startle (report any touch)",
+ "seed": 3,
+ "ready": true,
+ "port": {
+  "layout": "ring of N columns of one untyped part (neurons/typed.TypedRing, KI=0)",
+  "reads": "2 sensor channels per column (two kinds of touch)",
+  "writes": "per column a read-out: a bump at the touch, height 1"
+ },
+ "runtime": "neurons/plastic.PlasticRing (rule=None)",
+ "school": {
+  "script": "neurons/habit_school.py",
+  "env": {
+   "SEED": 3,
+   "STAGE": "startle",
+   "ARM": "links",
+   "BASE": "",
+   "STEPS": 1500,
+   "CURR": 300,
+   "LR": 0.01,
+   "HAB": 0,
+   "TAUH": 2.0,
+   "TAUR": 50.0,
+   "NS": [
+    12,
+    16
+   ],
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  }
+ },
+ "probe": {
+  "N12_m0.5": {
+   "tenth": 1.002,
+   "kind": 1.0,
+   "place": 1.016,
+   "again": 0.999,
+   "rested": 0.999,
+   "r1": 0.927,
+   "rmse_vs_teacher": 0.087,
+   "pass": false
+  },
+  "N12_m1": {
+   "tenth": 1.003,
+   "kind": 1.001,
+   "place": 0.999,
+   "again": 0.999,
+   "rested": 0.999,
+   "r1": 0.949,
+   "rmse_vs_teacher": 0.065,
+   "pass": false
+  },
+  "N16_m0.5": {
+   "tenth": 1.005,
+   "kind": 0.997,
+   "place": 1.007,
+   "again": 0.999,
+   "rested": 0.998,
+   "r1": 0.929,
+   "rmse_vs_teacher": 0.077,
+   "pass": false
+  },
+  "N16_m1": {
+   "tenth": 1.003,
+   "kind": 1.001,
+   "place": 0.999,
+   "again": 0.999,
+   "rested": 0.999,
+   "r1": 0.942,
+   "rmse_vs_teacher": 0.065,
+   "pass": false
+  },
+  "N16_m2": {
+   "tenth": 0.999,
+   "kind": 1.0,
+   "place": 1.0,
+   "again": 1.0,
+   "rested": 1.0,
+   "r1": 0.93,
+   "rmse_vs_teacher": 0.077,
+   "pass": false
+  },
+  "N16_m3": {
+   "tenth": 0.998,
+   "kind": 1.001,
+   "place": 1.0,
+   "again": 1.0,
+   "rested": 1.0,
+   "r1": 0.929,
+   "rmse_vs_teacher": 0.08,
+   "pass": false
+  },
+  "N24_m0.5": {
+   "tenth": 1.004,
+   "kind": 0.994,
+   "place": 0.989,
+   "again": 0.999,
+   "rested": 0.999,
+   "r1": 0.947,
+   "rmse_vs_teacher": 0.073,
+   "pass": false
+  },
+  "N24_m1": {
+   "tenth": 1.003,
+   "kind": 1.001,
+   "place": 0.999,
+   "again": 0.999,
+   "rested": 0.999,
+   "r1": 0.958,
+   "rmse_vs_teacher": 0.058,
+   "pass": false
+  }
+ }
+}

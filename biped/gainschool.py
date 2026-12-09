@@ -13,10 +13,13 @@ import run as RN, brain as BR
 JOB, SEED, GENS, PAIRS = os.environ.get('JOB', 'stand'), int(os.environ.get('SEED', '1')), int(os.environ.get('GENS', '60')), int(os.environ.get('PAIRS', '12'))
 SIG, LR, NW, SECS, FMAX = float(os.environ.get('SIG', '0.1')), float(os.environ.get('LR', '0.05')), int(os.environ.get('NW', '4')), float(os.environ.get('SECS', '8')), float(os.environ.get('FMAX', '150'))
 ADD = os.environ.get('SCHOOL_ADDER', 'noisy'); WORKERS = int(os.environ.get('WORKERS', '4'))
-BASE = dict(BR.STAND if JOB == 'stand' else BR.WALK)
+import layers as LY
+BASE = dict(BR.STAND if JOB == 'stand' else (BR.WALK if JOB == 'walk' else {k: v for k, v in LY.LAYERS.items() if k not in (('KH', 'DH', 'KK', 'DK', 'KA', 'DA_', 'KS', 'DS') if LY.JOINTS == 'shared' else ('K', 'D', 'GH', 'GK', 'GA', 'GS')) + ('GT', 'VMAX')
+                                                                                   + (() if LY.ARMS else ('GS', 'KS', 'DS', 'ASW', 'AV', 'AP'))}))
 if os.environ.get('INIT'): BASE.update(json.load(open(os.environ['INIT']))['gains'])
-ADDITIVE = {'P0', 'FOOT_MID', 'A0', 'Q_STAND', 'Q_LIFT', 'LIFT', 'TMIN', 'TMAX'}
-KEYS = [k for k in BASE]; SCALE = {k: (0.1 if k in ADDITIVE else 1.0) for k in KEYS}
+ADDITIVE = {'P0', 'FOOT_MID', 'A0', 'Q_STAND', 'Q_LIFT', 'LIFT', 'TMIN', 'TMAX', 'PUSH', 'PUSH_A', 'C_MIN', 'C_MAX', 'C_LIFT', 'ASW', 'AV', 'AP'}
+ARMK = {'ASW', 'AV', 'AP'}
+KEYS = [k for k in BASE]; SCALE = {k: (1.0 if k in ARMK else 0.1 if k in ADDITIVE else 1.0) for k in KEYS}  # arm gains act at a scale of ~1 (probe 12-09), not 0.1
 
 
 def decode(th):
@@ -41,7 +44,7 @@ def worlds(gen):
     for k in range(NW):
         push = (float(rng.uniform(1.5, SECS - 2)), float(rng.uniform(-FMAX, FMAX)), 0.1) if JOB == 'stand' or k % 2 else None
         speed = None
-        if JOB == 'walk':                                  # round 2: speeds 0-1.2 m/s, changed once mid-world (stopping included)
+        if JOB != 'stand':                                 # round 2: speeds 0-1.2 m/s, changed once mid-world (stopping included)
             v1, v2, tc = float(rng.choice([0.0, rng.uniform(0, 1.2)])), float(rng.choice([0.0, rng.uniform(0, 1.2)])), float(rng.uniform(2, SECS - 2))
             speed = (v1, v2, tc)
         out.append((int(rng.integers(1_000_000)), push, speed))
