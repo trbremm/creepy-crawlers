@@ -1,0 +1,86 @@
+{
+ "name": "frelay_L1H3_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "chain",
+ "job": "relay",
+ "seed": 2,
+ "field": true,
+ "sheets": 1,
+ "H": 3,
+ "ready": false,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/field_school.py",
+  "env": {
+   "JOB": "relay",
+   "SEED": 2,
+   "SHEETS": 1,
+   "H": 3,
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "steps": 4000
+ },
+ "scores": {
+  "m0.25": {
+   "followed_12": 0.0833,
+   "rmse_12": 0.4487,
+   "followed_24": 0.0417,
+   "rmse_24": 0.5138,
+   "followed_j4_24": 0.0556,
+   "rmse_j4_24": 0.5755
+  },
+  "m0.5": {
+   "followed_12": 0.4167,
+   "rmse_12": 0.2624,
+   "followed_24": 0.2083,
+   "rmse_24": 0.3656,
+   "followed_j4_24": 0.2083,
+   "rmse_j4_24": 0.3506
+  },
+  "m0.75": {
+   "followed_12": 0.6389,
+   "rmse_12": 0.2374,
+   "followed_24": 0.3889,
+   "rmse_24": 0.2853,
+   "followed_j4_24": 0.3333,
+   "rmse_j4_24": 0.2671
+  },
+  "m1": {
+   "followed_12": 0.8333,
+   "rmse_12": 0.2213,
+   "followed_24": 0.4444,
+   "rmse_24": 0.2618,
+   "followed_j4_24": 0.4167,
+   "rmse_j4_24": 0.2593
+  },
+  "m2": {
+   "followed_12": 0.8333,
+   "rmse_12": 0.2046,
+   "followed_24": 0.4583,
+   "rmse_24": 0.2511,
+   "followed_j4_24": 0.4583,
+   "rmse_j4_24": 0.2539
+  },
+  "m3": {
+   "followed_12": 0.8333,
+   "rmse_12": 0.2144,
+   "followed_24": 0.4583,
+   "rmse_24": 0.2552,
+   "followed_j4_24": 0.4167,
+   "rmse_j4_24": 0.256
+  }
+ },
+ "minutes": 9.3,
+ "log": "log/2026-12-09 low density"
+}

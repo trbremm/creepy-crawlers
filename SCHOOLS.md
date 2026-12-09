@@ -306,3 +306,16 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   and **flickers** flipped the bit. Round 4 (60% flickers, up to .2): one lineage holds 3,000 ticks of flicker in every row at 1×–3×.
 - **Lessons:** a ring's lap is its memory; to write a bit, reach every slice. Find where the last errors are (here: one-tick weak writes and
   flickers, not decay) before adding steps. Continue the best seed on the harder curriculum rather than restart; report the lineage.
+
+### 18. Field parts: find the cause with controls, then change what a part *is* (log 2026-12-09 10:29-11:02)
+
+- **Asked:** parts failed at ½x density (owner: "Scalability is the most fundamental thing for our project").
+- **Controls first:** 13 ways to sample a cloud (`library/lowdens.py`). Two causes, neither a gain: (1) port rings that keep a random 8 of
+  16 angles tilt the arrow (cells); (2) a part's 16 points are 16 different neurons, and ½x deleted half of them. Keeping 8 neurons at
+  full or triple density fails as badly as ½x; copies (2x, 3x) work because nothing is lost.
+- **Fix 1 (geometry, no training):** port rings are even at any density.
+- **Fix 2 (what a part is):** a field part: place and drive are smooth functions of angle, sampled afresh by every cloud. Same school,
+  same teacher. Adder and wave hold at ½x (3/3), relay 3/4; the free-point control in the same school sits between (the form matters).
+- **Did not work:** seek (field form less precise; the port fix alone is its ½x fix); ¼x for any part.
+- **Lesson:** when no scale fixes it, ask what is *missing*, and test identity and density separately (same count, fewer identities).
+

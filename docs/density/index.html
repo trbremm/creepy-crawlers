@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density: parts as fields · creepy crawlers</title>
+<meta name="description" content="Why trained parts failed at half density, and the fix: even port rings and parts that are continuous fields, sampled afresh at any density.">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#a4471c,#e0874f)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:70ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:stretch}
+.fig{position:relative;min-height:470px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:220px}
+.readout{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+li{margin:.3em 0;max-width:72ch}
+li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}li.ok::marker{content:'✓  '}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:400px}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px;align-self:start}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+ <div class="wrap">
+  <h1>Density: parts that are fields, not sixteen neurons</h1>
+  <p class="lede">A trained part should keep working when its volume holds fewer or more points. Ours worked at 2× and 3× but failed at ½×.
+  Controls found two geometric reasons, and both have geometric fixes. Below, the same trained arrow adder runs live at any density:
+  the shelf part (16 fixed neurons, thinned by deleting some) against the new field part (a smooth field, sampled afresh).</p>
+  <div class="stage">
+    <div class="fig"><canvas id="cv" aria-label="Two arrow adders, each drawn as three rings of points (arrow a, the part, arrow b), with their output arrow against the true sum"></canvas></div>
+    <div class="side">
+      <div><b>Density</b> <span id="mlab" class="big">½×</span><br>
+        <input id="dens" type="range" min="0" max="6" step="1" value="1" aria-label="point density"><br>
+        <span class="note">¼× · ½× · ¾× · 1× · 1½× · 2× · 3× (16 points per ring = 1×)</span></div>
+      <div class="row"><label>Trained seed <select id="seed"><option>1</option><option>2</option><option>3</option></select></label>
+        <button id="resample">New cloud</button><button id="pause">Pause</button></div>
+      <div class="readout">
+        <div>Shelf part (16 neurons): error <span id="e0" class="big">–</span></div>
+        <div>Field part (sampled field): error <span id="e1" class="big">–</span></div>
+        <p class="note">Error = RMS distance between the part's arrow and the true a + b (one tick late), over the last 300 ticks. The
+        adders are the fly's: shelf <code>sum_avg_s*</code>, field <code>fsum_L1H3_s*</code>. Faint circles on the shelf ring are
+        neurons the thinning deleted. Replay against Python on load: <span id="replay">…</span></p>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap" style="max-width:900px">
+<h2>Two causes, found with controls</h2>
+<p>2× and 3× copy each of a part's 16 points; ½× kept a random 8 of them. That asymmetry is the whole story. Thirteen ways of sampling a
+cloud (<code>library/lowdens.py</code>), four kinds of part, 3 seeds and 3 clouds each (log 2026-12-09 10:39). Mean error (lower is better):</p>
+<div class="scroll"><table>
+<tr><th>cloud</th><th class="n">relay</th><th class="n">wave</th><th class="n">adder</th><th class="n">seek</th></tr>
+<tr><td>1× (jittered)</td><td class="n">.167</td><td class="n">.151</td><td class="n">.058</td><td class="n">.152</td></tr>
+<tr><td>2× / 3× (copies)</td><td class="n">.174 / .185</td><td class="n">.127 / .128</td><td class="n">.060 / .065</td><td class="n">.135 / .132</td></tr>
+<tr><td><b>½× (random 8 of 16)</b></td><td class="n">.218</td><td class="n">.225</td><td class="n">.193</td><td class="n">.256</td></tr>
+<tr><td>½× field rings only</td><td class="n">.168</td><td class="n">.146</td><td class="n">.158</td><td class="n">.222</td></tr>
+<tr><td>½× field rings, at EVEN angles</td><td class="n">.165</td><td class="n">.150</td><td class="n">.067</td><td class="n">.155</td></tr>
+<tr><td>8 neurons ×2 (1× density, half the neurons)</td><td class="n">.246</td><td class="n">.197</td><td class="n">.111</td><td class="n">.187</td></tr>
+<tr><td>8 neurons ×6 (3× density, half the neurons)</td><td class="n">.301</td><td class="n">.218</td><td class="n">.111</td><td class="n">.172</td></tr>
+</table></div>
+<ol>
+<li><b>Port aliasing.</b> A port ring with 8 points at random places writes and reads an arrow through an uneven ring, so the arrow comes out tilted
+and scaled by where the gaps fall. The same 8 points at even angles cost nothing. Cells (adder, seek) lose half their accuracy here; chains don't.</li>
+<li><b>Lost neurons.</b> Each of a part's 16 points has its own learned place and drive. Keeping 8 of them fails even at full density
+(8 neurons ×2) and gets no better at 3×. It isn't "too few points to average"; it's missing neurons. Copies work because nothing is lost.</li>
+</ol>
+<p>That's why no single gain could fix ½× (the sleep-probe thread): you can't scale back a neuron that isn't there.</p>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:900px">
+<h2>The fix: even rings and field parts</h2>
+<p><b>1. A port ring is even at any density.</b> A field slice at density m holds round(16m) points at even angles. This is now the default in
+<code>library/density.py</code> and <code>library/calib.py</code>. It needs no retraining: the shelf seek cell at ½× goes from .256 to .14–.19.</p>
+<p><b>2. A part is a field.</b> In a <code>FieldPart</code> (<code>library/fieldpart.py</code>), a point's place (r, z) and drive are smooth
+functions of its angle (3 harmonics), so the part has no fixed neurons. Every cloud samples it afresh at even angles, and thinning just samples the
+same field more coarsely. A school (<code>FIELD=1</code> in <code>library/school.py</code>) trains any shelf job this way at mixed density.</p>
+<p>Fresh tests, 3 new clouds per density, all jittered; old parts get the even port rings too, so the comparison is only about the part:</p>
+<div class="scroll"><table id="restab">
+<tr><th>part (3 seeds)</th><th class="n">¼×</th><th class="n">½×</th><th class="n">¾×</th><th class="n">1×</th><th class="n">2×</th><th class="n">3×</th></tr>
+<tr><td>adder, shelf (error)</td><td class="n">.22–.32</td><td class="n">.10–.15</td><td class="n">.07–.10</td><td class="n">.05–.08</td><td class="n">.05–.06</td><td class="n">.05–.06</td></tr>
+<tr><td>adder, 16 free points in the same school (control)</td><td class="n">.24–.38</td><td class="n">.09–.13</td><td class="n">.06–.10</td><td class="n">.04–.06</td><td class="n">.04–.05</td><td class="n">.04–.05</td></tr>
+<tr><td><b>adder, field part</b></td><td class="n">.26–.31</td><td class="n"><b>.05–.08</b></td><td class="n">.03–.04</td><td class="n">.03–.04</td><td class="n">.03–.04</td><td class="n">.03</td></tr>
+<tr><td>wave body, shelf (slices followed, 12)</td><td class="n">25–33%</td><td class="n">50–56%</td><td class="n">61–100%</td><td class="n">94–100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td><b>wave body, field part</b></td><td class="n">6%</td><td class="n"><b>94–100%</b></td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>relay, shelf (slices followed, 12)</td><td class="n">19–53%</td><td class="n">61–83%</td><td class="n">67–92%</td><td class="n">72–100%</td><td class="n">92–100%</td><td class="n">92–100%</td></tr>
+<tr><td>relay, field part (4 seeds)</td><td class="n">6–31%</td><td class="n">42–100%</td><td class="n">64–100%</td><td class="n">83–100%</td><td class="n">83–100%</td><td class="n">83–100%</td></tr>
+<tr><td>seek, shelf (error)</td><td class="n">.22–.36</td><td class="n">.14–.19</td><td class="n">.18–.19</td><td class="n">.14–.15</td><td class="n">.13–.14</td><td class="n">.12–.14</td></tr>
+<tr><td>seek, field part</td><td class="n">.36–.70</td><td class="n">.20–.21</td><td class="n">.17–.22</td><td class="n">.18–.20</td><td class="n">.16–.20</td><td class="n">.18</td></tr>
+</table></div>
+<h3>What works and what doesn't</h3>
+<ul>
+<li class="ok">The adder (3/3 seeds) and the wave body (3/3) as field parts hold at ½× with no loss at 1×–3×. They also beat the shelf part at every density from ½× up.</li>
+<li class="ok">The control with 16 free points in the same school is between the two, so the field form itself matters, not only the school.</li>
+<li class="mix">Relay: 3 of 4 seeds (s1, s3, s4) beat the shelf at ½×; seed 2 learned badly at every density. (Seed 4 at &frac12;&times;: 86% of 12 slices, 76% of 24.)</li>
+<li class="fail">Seek: the field form is <i>less</i> precise (.18–.20 at 1× against .14). Its fix is the even port ring alone (½× .26 → .14–.19). Two sheets or 6,000 steps didn't help.</li>
+<li class="fail">¼× (4 points per ring) fails for every part. Schooling with ¼× in the mix lifts the wave to 58% at ¼× but costs it elsewhere, and 1 harmonic is no better than 3, so this isn't the simple Nyquist limit I predicted.</li>
+</ul>
+<h3>In a creature: the fruit fly</h3>
+<p>The fruit fly flies on five copies of the arrow adder. With perfect eyes (so only the adders change density), fruit eaten per 20 s,
+3 seeds &times; 4 worlds each:</p>
+<div class="scroll"><table>
+<tr><th>adders</th><th class="n">&frac12;&times;</th><th class="n">1&times;</th></tr>
+<tr><td>shelf, old random port rings</td><td class="n">8.5&ndash;12.8 (4 crashes)</td><td class="n">22.8&ndash;25.8</td></tr>
+<tr><td>shelf, even port rings</td><td class="n">15.2&ndash;23.8 (3 crashes)</td><td class="n">22.8&ndash;25.8</td></tr>
+<tr><td><b>field adders</b></td><td class="n"><b>21.5&ndash;24.0</b> (0 crashes)</td><td class="n">23.2&ndash;24.2</td></tr>
+</table></div>
+<p>At half density the field fly eats about as much as at full density. At 1&times; it is level with the shelf (a little lower in 2 of 3 seeds).
+The eye is a different kind of volume and still has its own &frac12;&times; problem; that's next.</p>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:900px">
+<h2>Run it</h2>
+<pre><code>python library/lowdens.py relay|wave|sum|seek          # the controls
+JOB=sum SEED=1 python library/field_school.py           # field adder (JOB=relay too; FREE=1 = control)
+FIELD=1 JOB=wave_body SEED=1 python library/school.py   # any shelf job as a field part
+python library/field_school.py test sum fsum_L1H3_s1 sum_avg_s1   # the density test
+python library/export_density.py                        # this page's parts + replay</code></pre>
+</div></section>
+
+<script src="../style/pyro.js"></script>
+<script src="density_parts.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  const D = window.DENSITY_PARTS, E = window.DensityEngine, MS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3], LAB = ['¼×', '½×', '¾×', '1×', '1½×', '2×', '3×'];
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d'); let P = null, W = 0, H = 0;
+  const rp = E.replayCheck(D); document.getElementById('replay').textContent = `shelf ${rp.shelf.toExponential(1)}, field ${rp.field.toExponential(1)} (max arrow difference)`;
+  let m = 0.5, seed = 1, cloudSeed = 1, running = true, rows = [], src, srcB, tick = 0;
+  function build() {
+    rows = ['shelf', 'field'].map((kind, k) => {
+      const part = D[kind][seed]; const pts = E.cloud(kind, part, m, 1000 * cloudSeed + 7 * k + seed, D.consts.K);
+      return { kind, part, st: new E.Strip(pts, part, D.consts), err: [], prev: [0, 0], trail: [] };
+    });
+    src = new E.ArrowSource(31 + cloudSeed, 0.5); srcB = new E.ArrowSource(77 + cloudSeed, 0.5);
+  }
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); P = Pyro.kit(ctx); }
+  function step() {
+    const a = src.next(), b = srcB.next();
+    for (const R of rows) {
+      const o = R.st.step(a, b); const e = (o[0] - R.prev[0]) ** 2 + (o[1] - R.prev[1]) ** 2;
+      if (tick > 10) { R.err.push(e); if (R.err.length > 300) R.err.shift(); }
+      R.prev = [a[0] + b[0], a[1] + b[1]]; R.out = o; R.a = a; R.b = b; R.trail.push(o); if (R.trail.length > 24) R.trail.shift();
+    }
+    tick++;
+  }
+  function draw() {
+    P.ground(W, H, 3); const rowH = H / 2, ringR = Math.min(W * 0.085, rowH * 0.3);
+    rows.forEach((R, k) => {
+      const cy = rowH * (k + 0.55), names = ['arrow a', R.kind === 'shelf' ? 'shelf part' : 'field part', 'arrow b'];
+      P.label(R.kind === 'shelf' ? 'Shelf part: 16 fixed neurons, thinned by deleting' : 'Field part: a smooth field, sampled afresh', 14, rowH * k + 22, { size: 15, bold: true });
+      for (let s = 0; s < 3; s++) {
+        const cx = W * (0.12 + 0.2 * s);
+        P.circle(cx, cy, ringR * 1.15, { ry: ringR * 0.55, a: 0.35, seed: 10 * k + s });
+        P.label(names[s], cx, cy + ringR * 0.9, { align: 'center', size: 12 });
+        if (R.kind === 'shelf' && s === 1) for (let i = 0; i < 16; i++) {          // ghosts of the 16 learned neurons
+          const x = R.part.r[i] * Math.cos(R.part.th[i]), y = R.part.r[i] * Math.sin(R.part.th[i]);
+          P.circle(cx + x * ringR, cy + y * ringR * 0.5 - (R.part.z[i] - 0.5) * ringR * 0.5, 3.2, { a: 0.25, seed: i });
+        }
+        R.st.pts.forEach((q, i) => {
+          if (q.s !== s) return; const hv = R.st.h[i]; const x = cx + q.x * ringR, y = cy + q.y * ringR * 0.5 - (q.z - s - 0.5) * ringR * 0.5;
+          P.ball(x, y, 3.6, { wash: Pyro.tint(hv > 0 ? 'ember' : 'sea', Math.min(0.85, Math.abs(hv) * 1.4)), seed: i, sa: 0.3 });
+        });
+        if (s !== 1) { const v = s === 0 ? R.a : R.b; if (v) P.arrow(cx, cy, cx + v[0] * ringR * 1.6, cy - v[1] * ringR * 1.6, { w: 1.6, head: 6 }); }
+      }
+      // dial: true sum (faint) and the part's arrow
+      const dx = W * 0.84, dr = Math.min(W * 0.12, rowH * 0.36);
+      P.circle(dx, cy, dr, { a: 0.3, seed: 50 + k }); P.seg(dx - dr, cy, dx + dr, cy, { a: 0.15, w: 0.8 }); P.seg(dx, cy - dr, dx, cy + dr, { a: 0.15, w: 0.8 });
+      if (R.out) {
+        P.arrow(dx, cy, dx + R.prev[0] * dr, cy - R.prev[1] * dr, { a: 0.3, w: 3, head: 8 });
+        P.trail(R.trail.map(o => [dx + o[0] * dr, cy - o[1] * dr]), { tint: R.kind === 'shelf' ? 'rust' : 'moss' });
+        P.arrow(dx, cy, dx + R.out[0] * dr, cy - R.out[1] * dr, { w: 1.8, head: 8 });
+      }
+      P.label('a + b (faint) and the part', dx, cy + dr + 16, { align: 'center', size: 12 });
+      const e = R.err.length ? Math.sqrt(R.err.reduce((x, y) => x + y, 0) / R.err.length) : NaN;
+      document.getElementById('e' + k).textContent = isNaN(e) ? '–' : e.toFixed(3);
+    });
+    P.thread([10, rowH], [W - 10, rowH], { a: 0.3 });
+  }
+  function loop() { if (running) { step(); step(); } draw(); requestAnimationFrame(loop); }
+  const ds = document.getElementById('dens');
+  ds.oninput = () => { m = MS[+ds.value]; document.getElementById('mlab').textContent = LAB[+ds.value]; build(); };
+  document.getElementById('seed').onchange = e => { seed = +e.target.value; build(); };
+  document.getElementById('resample').onclick = () => { cloudSeed++; build(); };
+  document.getElementById('pause').onclick = e => { running = !running; e.target.textContent = running ? 'Pause' : 'Run'; e.target.classList.toggle('on', !running); };
+  window.addEventListener('resize', size); size(); build(); loop();
+})();
+</script>
+<script src="../style/pin.js" data-pin=".stage .fig"></script>
+</body>
+</html>

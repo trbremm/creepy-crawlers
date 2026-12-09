@@ -1,0 +1,70 @@
+{
+ "name": "fsum_L1H3_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "sum",
+ "seed": 2,
+ "field": true,
+ "sheets": 1,
+ "H": 3,
+ "ready": false,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "whole arrow"
+ },
+ "school": {
+  "script": "library/field_school.py",
+  "env": {
+   "JOB": "sum",
+   "SEED": 2,
+   "SHEETS": 1,
+   "H": 3,
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "steps": 3000
+ },
+ "scores": {
+  "m0.25": {
+   "rmse_sum": 0.3054,
+   "rmse_diff": 0.3162
+  },
+  "m0.5": {
+   "rmse_sum": 0.0819,
+   "rmse_diff": 0.0854
+  },
+  "m0.75": {
+   "rmse_sum": 0.0399,
+   "rmse_diff": 0.0444
+  },
+  "m1": {
+   "rmse_sum": 0.0476,
+   "rmse_diff": 0.0424
+  },
+  "m2": {
+   "rmse_sum": 0.0344,
+   "rmse_diff": 0.0376
+  },
+  "m3": {
+   "rmse_sum": 0.0383,
+   "rmse_diff": 0.0306
+  }
+ },
+ "minutes": 2.3,
+ "log": "log/2026-12-09/1102",
+ "bar_density": "RMSE <= .08 at \u00bdx, <= .06 at 1x-3x",
+ "density_test": "library/results/fieldpart/test_fsum_L1H3_s2.json",
+ "note": "misses the \u00bdx bar: .082/.085 (sum/diff) against .08"
+}
