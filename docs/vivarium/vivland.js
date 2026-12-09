@@ -14,7 +14,7 @@
     constructor(o = {}) {
       this.o = Object.assign({}, DEF, o); this.world = WW.grow(this.o.island ?? 1); this.F = FL.make(this.world, { drop: !!this.o.drop, slide: this.o.slide !== 0 });
       this.rnd = AR.rngOf(this.o.seed ?? 1); this.t = 0; this.gen = 0; this.history = [];
-      this.areas = this.F.regs.map(r => this.F.area(r)); this.S = this.o.smell ? SM.make(this.F, { L: this.o.smellL }) : null; this.order = this.F.regs.map(r => r.id).sort((a, b) => this.rnd() - 0.5);
+      this.areas = this.F.regs.map(r => this.F.area(r)); this.S = this.o.smell ? SM.make(this.F, { L: this.o.smellL, Lc: this.o.smellLc || 0, foot: this.o.smellFoot || 1, patch: this.o.smellPatch || 0 }) : null; this.order = this.F.regs.map(r => r.id).sort((a, b) => this.rnd() - 0.5);
       this.genomes = this.o.fixed; this.start();
     }
     bloomReg() { return this.order[Math.floor(this.t / this.o.bloom) % this.order.length]; }
