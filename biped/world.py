@@ -32,7 +32,76 @@ ARM_XML = '''
       </body>'''
 
 
+# BODY=human (owner 12-09: "why are the proportions so weird" -> "Rebuild with human proportions"): a 1.75 m, 70 kg person from
+# Winter's body-segment tables (Biomechanics and Motor Control of Human Movement): segment lengths as fractions of height, masses as
+# fractions of body mass. Same joints, names and order as Walker2d (feet are still geoms 4 and 7), so every brain runs unchanged.
+# Walker2d: 23.7 kg, legs 0.95 m of a 1.45 m body, a 4 kg torso on 12 kg of legs, heel at the ankle. Human: legs 0.93 of 1.75 m,
+# trunk + head 40 kg (+7 kg of arms when ARMS=0), heel 6 cm behind the ankle. Motors scaled for the heavier body (gears below).
+BODY = os.environ.get('BODY', 'walker')
+H, M = 1.75, 70.0
+HU = dict(hip=0.530 * H, knee=0.285 * H, ankle=0.039 * H, shoulder=0.818 * H, head=0.93 * H,
+          m_trunk=0.497 * M, m_head=0.081 * M, m_arm=0.050 * M, m_thigh=0.100 * M, m_shank=0.0465 * M, m_foot=0.0145 * M,
+          heel=0.06, toe=0.20, arm=0.44 * H, g_hip=300, g_knee=300, g_ankle=200, g_sh=60)
+TORSO_Z = (HU['hip'] + HU['shoulder']) / 2 if BODY == 'human' else 1.25
+TORSO_HALF = (HU['shoulder'] - HU['hip']) / 2 if BODY == 'human' else 0.2
+THIGH_L = HU['hip'] - HU['knee'] if BODY == 'human' else 0.45
+SHANK_L = HU['knee'] - HU['ankle'] if BODY == 'human' else 0.5
+ARM_L = HU['arm'] if BODY == 'human' else 0.5
+FALL_Z = TORSO_Z - 0.45                                                              # same drop as Walker2d's 0.8 m threshold
+
+
+def human_xml():
+    h = HU; m_trunk = h['m_trunk'] + (0 if ARMS else 2 * h['m_arm'])                       # no arms: their mass rides on the trunk
+    def leg(n, rgba):
+        return f'''
+      <body name="thigh{n}" pos="0 0 {-TORSO_HALF:.4f}">
+        <joint axis="0 -1 0" name="thigh{n}_joint" pos="0 0 0" range="{HIP_RANGE}" type="hinge"/>
+        <geom friction="0.9" fromto="0 0 0 0 0 {-THIGH_L:.4f}" name="thigh{n}_geom" size="0.07" mass="{h['m_thigh']:.3f}" type="capsule" rgba="{rgba}"/>
+        <body name="leg{n}" pos="0 0 {-THIGH_L:.4f}">
+          <joint axis="0 -1 0" name="leg{n}_joint" pos="0 0 0" range="-150 0" type="hinge"/>
+          <geom friction="0.9" fromto="0 0 0 0 0 {-SHANK_L:.4f}" name="leg{n}_geom" size="0.05" mass="{h['m_shank']:.3f}" type="capsule" rgba="{rgba}"/>
+          <body name="foot{n}" pos="0 0 {-SHANK_L:.4f}">
+            <joint axis="0 -1 0" name="foot{n}_joint" pos="0 0 0" range="-45 45" type="hinge"/>
+            <geom friction="1.9" fromto="{-h['heel']:.3f} 0 {0.04 - h['ankle']:.4f} {h['toe']:.3f} 0 {0.04 - h['ankle']:.4f}" name="foot{n}_geom" size="0.04" mass="{h['m_foot']:.3f}" type="capsule" rgba="{rgba}"/>
+          </body>
+        </body>
+      </body>'''
+    arm = lambda n: f'''
+      <body name="arm{n}" pos="0 0 {TORSO_HALF - 0.03:.4f}">
+        <joint axis="0 -1 0" name="shoulder{n}" pos="0 0 0" range="-180 180" type="hinge" damping="0.2"/>
+        <geom contype="0" conaffinity="0" fromto="0 0 0 0 0 {-ARM_L:.4f}" name="arm{n}_geom" size="0.04" mass="{h['m_arm']:.3f}" type="capsule" rgba=".6 .5 .4 1"/>
+      </body>'''
+    head = f'''
+      <body name="head" pos="0 0 {h['head'] - TORSO_Z:.4f}">
+        <geom contype="0" conaffinity="0" name="head_geom" size="0.1" mass="{h['m_head']:.3f}" type="sphere"/>
+      </body>'''
+    acts = ''.join(f'    <motor ctrllimited="true" ctrlrange="-1.0 1.0" gear="{g}" joint="{j}"/>\n' for j, g in
+                   (('thigh_joint', h['g_hip']), ('leg_joint', h['g_knee']), ('foot_joint', h['g_ankle']),
+                    ('thigh_left_joint', h['g_hip']), ('leg_left_joint', h['g_knee']), ('foot_left_joint', h['g_ankle']))
+                   + ((('shoulder', h['g_sh']), ('shoulder_left', h['g_sh'])) if ARMS else ()))
+    return f'''<mujoco model="human_biped">
+  <compiler angle="degree" inertiafromgeom="true"/>
+  <default>
+    <joint armature="0.01" damping=".1" limited="true"/>
+    <geom conaffinity="0" condim="3" contype="1" density="1000" friction=".7 .1 .1" rgba="0.8 0.6 .4 1"/>
+  </default>
+  <option integrator="RK4" timestep="0.002"/>
+  <worldbody>
+    <geom conaffinity="1" condim="3" name="floor" pos="0 0 0" size="40 40 40" type="plane"/>
+    <body name="torso" pos="0 0 {TORSO_Z:.4f}">
+      <joint armature="0" axis="1 0 0" damping="0" limited="false" name="rootx" pos="0 0 0" stiffness="0" type="slide"/>
+      <joint armature="0" axis="0 0 1" damping="0" limited="false" name="rootz" pos="0 0 0" ref="{TORSO_Z:.4f}" stiffness="0" type="slide"/>
+      <joint armature="0" axis="0 1 0" damping="0" limited="false" name="rooty" pos="0 0 0" stiffness="0" type="hinge"/>
+      <geom friction="0.9" name="torso_geom" size="0.12 {TORSO_HALF - 0.12:.4f}" mass="{m_trunk:.3f}" type="capsule"/>{leg('', '0.8 0.6 .4 1')}{leg('_left', '.7 .3 .6 1')}{head}{arm('') + arm('_left') if ARMS else ''}
+    </body>
+  </worldbody>
+  <actuator>
+{acts}  </actuator>
+</mujoco>'''
+
+
 def xml():
+    if BODY == 'human': return human_xml()
     s = open(SRC).read()
     if ARMS:
         s = s.replace('    </body>\n  </worldbody>', ARM_XML.format(n='') + ARM_XML.format(n='_left') + '\n    </body>\n  </worldbody>')   # after the legs: leg indices unchanged
@@ -86,7 +155,7 @@ class World:
             mujoco.mj_step(self.m, self.d); self.t += DT_PHYS
         if callable(self.slope): self.set_slope(self.d.qpos[0])
         z, p = self.d.qpos[1], self.d.qpos[2]
-        if z < 0.8 or abs(p) > 1.0: self.fallen = True
+        if z < FALL_Z or abs(p) > 1.0: self.fallen = True
         return not self.fallen
 
     def contacts(self):
@@ -114,16 +183,20 @@ class World:
 
     def pose(self):
         """segment end points (x, z) for drawing: torso top/hip, per leg hip-knee-ankle-heel-toe"""
-        d = self.d; top = d.xpos[1] + d.xmat[1].reshape(3, 3) @ [0, 0, 0.2]; hip = d.xpos[1] + d.xmat[1].reshape(3, 3) @ [0, 0, -0.2]
+        d = self.d; top = d.xpos[1] + d.xmat[1].reshape(3, 3) @ [0, 0, TORSO_HALF]; hip = d.xpos[1] + d.xmat[1].reshape(3, 3) @ [0, 0, -TORSO_HALF]
         legs = []
         for k, (th, lg, ft) in enumerate(((2, 3, 4), (5, 6, 7))):
-            knee = d.xpos[th] + d.xmat[th].reshape(3, 3) @ [0, 0, -0.45]; ankle = d.xpos[lg] + d.xmat[lg].reshape(3, 3) @ [0, 0, -0.25]
-            R = d.xmat[ft].reshape(3, 3); toe = d.xpos[ft] + R @ [0.0, 0, 0.1]; heel = d.xpos[ft] + R @ [-0.2, 0, 0.1]   # foot runs from the ankle (heel) 0.2 m forward
+            if BODY == 'human':
+                knee = d.xpos[lg].copy(); ankle = d.xpos[ft].copy(); R = d.xmat[ft].reshape(3, 3)
+                fz = 0.04 - HU['ankle']; toe = d.xpos[ft] + R @ [HU['toe'], 0, fz]; heel = d.xpos[ft] + R @ [-HU['heel'], 0, fz]
+            else:
+                knee = d.xpos[th] + d.xmat[th].reshape(3, 3) @ [0, 0, -0.45]; ankle = d.xpos[lg] + d.xmat[lg].reshape(3, 3) @ [0, 0, -0.25]
+                R = d.xmat[ft].reshape(3, 3); toe = d.xpos[ft] + R @ [0.0, 0, 0.1]; heel = d.xpos[ft] + R @ [-0.2, 0, 0.1]   # foot runs from the ankle (heel) 0.2 m forward
             legs.append([knee[[0, 2]], ankle[[0, 2]], heel[[0, 2]], toe[[0, 2]]])
         arms = []
         if ARMS:
             for name in ('arm', 'arm_left'):
                 bid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, name); R = d.xmat[bid].reshape(3, 3)
-                arms.append([d.xpos[bid][[0, 2]], (d.xpos[bid] + R @ [0, 0, -0.5])[[0, 2]]])
+                arms.append([d.xpos[bid][[0, 2]], (d.xpos[bid] + R @ [0, 0, -ARM_L])[[0, 2]]])
         self.arms_pose = arms
         return top[[0, 2]], hip[[0, 2]], legs
