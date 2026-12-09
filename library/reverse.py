@@ -177,8 +177,48 @@ class TireShelf(Tire):
         return (1.0, 1.0) if self.cur == 0 else (-1.0, self.k)
 
 
+class HabitPlace:
+    """the shelf habituation part (PR 96: habit_links_s*, a ring whose input links tire of a repeated (kind, place) and recover in ~55 ticks)
+    used as "I have failed here before": a failed attempt is a 3-tick pulse at the ring column of the bug's compass heading; the ring's
+    response to it falls with each repeat at the same heading and is fresh at a new one. Ticked at HHZ per second (recovery ~ 55 / HHZ s)."""
+    def __init__(self, name=None, N=None, m=None):
+        N = int(os.environ.get('HN', '16')) if N is None else N
+        sys.path.insert(0, os.path.join(HERE, '..', 'neurons')); import plastic as PL
+        q = torch.load(os.path.join(HERE, 'parts', (name or os.environ.get('HPART', 'habit_links_s1')) + '.pt'))
+        rule = PL.Rule(); rule.load_state_dict({k[5:]: v for k, v in q.items() if k.startswith('rule_')}); p = {k: v for k, v in q.items() if not k.startswith('rule_')}
+        m = float(os.environ.get('DENS', '1')) if m is None else m
+        self.ring = PL.PlasticRing(p, N, m, np.random.default_rng(5), 1, rule=rule); self.N = N; self.every = max(1, int(round(1 / (float(os.environ.get('HHZ', '5')) * C.DT)))); self.t = 0; self.q = []
+        self.h0 = None
+    def _bump(self, ang):
+        ph = 2 * np.pi * np.arange(self.N) / self.N; d = np.remainder(ph - ang + np.pi, 2 * np.pi) - np.pi; return np.exp(-(d / (2 * np.pi / self.N)) ** 2 / (2 * 0.6 ** 2))
+    @torch.no_grad()
+    def fail(self, th):
+        """a failed attempt at compass heading th: run the pulse now (3 ticks on + 3 read) -> response height relative to a fresh place"""
+        b = torch.tensor(self._bump(th), dtype=torch.float32); x = torch.zeros(1, self.N, 2); x[0, :, 0] = b; col = int(np.argmax(b)); r = []
+        for i in range(6): y = self.ring.step(x if i < 3 else torch.zeros(1, self.N, 2)); r.append(float(y[0, col]))
+        h = max(r[1:5])
+        if self.h0 is None: self.h0 = max(h, 1e-3)
+        return float(np.clip(h / self.h0, 0, 1.5))
+    @torch.no_grad()
+    def tick(self):
+        self.t += 1
+        if self.t % self.every == 0: self.ring.step(torch.zeros(1, self.N, 2))
+
+
+class TireHabit(Tire):
+    """Tire whose back-ups grow longer where the bug has failed before: at each switch to backing up, the habit ring hears a failed attempt
+    at the compass heading; its fading response h (1 fresh place, -> 0 after repeats) stretches the next back-up: hyst x (1 + HG (1 - h))"""
+    def __init__(self):
+        super().__init__(); self.hab_ring = HabitPlace(); self.hg = float(os.environ.get('HG', '3')); self.stretch = 1.0
+    def __call__(self, o):
+        self.hab_ring.tick(); c0 = self.cur; hy = self.hyst
+        self.hyst = hy * (self.stretch if self.cur == 1 else 1.0); g, k = Tire.__call__(self, o); self.hyst = hy
+        if c0 == 0 and self.cur == 1: h = self.hab_ring.fail(o['th']); self.stretch = 1 + self.hg * max(0.0, 1 - h); self.last_h = h
+        return g, k
+
+
 def obs(bug, eye, fl, s):
-    e = bug.e; return dict(s=float(s), eye=eye, fl=fl, touch=float(max(fl.max(), e.touch[:2].max())), vf=bug.vs / VNORM, om=bug.om, b0=float(e.b[0] / M.BMAX), gear=bug.gear)
+    e = bug.e; return dict(th=float(e.th), s=float(s), eye=eye, fl=fl, touch=float(max(fl.max(), e.touch[:2].max())), vf=bug.vs / VNORM, om=bug.om, b0=float(e.b[0] / M.BMAX), gear=bug.gear)
 
 
 @torch.no_grad()
@@ -295,6 +335,7 @@ def policy_of(arm):
     if arm == 'hand': return Hand()
     if arm == 'tire': return Tire()
     if arm == 'tireshelf': return TireShelf()
+    if arm == 'tirehabit': return TireHabit()
     if arm.startswith('cell:'): return GearCell(arm[5:])
     raise ValueError(arm)
 
@@ -332,7 +373,7 @@ def screen_cmd():
     """CELLS=a,b,... [BEND] -> screen each cell -> results/reverse/screen_<TAG>.json"""
     res = {}
     for c in os.environ.get('CELLS', 'gear_avg_s1_r').split(','):
-        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
+        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: TireHabit()) if c == 'tirehabit' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
         print(c, json.dumps(res[c]), f'{time.time() - t0:.0f}s', flush=True)
     fn = f'{OUT}/screen_{BEND}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
 
