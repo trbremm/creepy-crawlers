@@ -61,7 +61,7 @@
     const L = Math.hypot(...out), err = Math.abs(Math.atan2(Math.sin(Math.atan2(out[1], out[0]) - az), Math.cos(Math.atan2(out[1], out[0]) - az))) * 180 / Math.PI;
     // length trace along the bottom
     const bx = 30, bw = w - 60, by = h - 16, bh = 44; K.seg(bx, by, bx + bw, by, { w: 0.8, a: 0.4, seed: 9 }); K.seg(bx, by - bh, bx + bw, by - bh, { w: 0.6, a: 0.25, seed: 10 });
-    K.label('1.1', bx - 22, by - bh + 4, { size: 12, a: 0.6 }); K.label('0.5', bx - 22, by + 4, { size: 12, a: 0.6 }); K.seg(bx, by - bh * 0.5 / 0.6, bx + bw, by - bh * 0.5 / 0.6, { w: 0.6, a: 0.35, seed: 11 }); K.label('1', bx - 14, by - bh * 0.5 / 0.6 + 4, { size: 12, a: 0.6 }); K.label('arrow length over time: raw (ink), calibrated (rust)', bx, by - bh - 6, { size: 12, a: 0.6 });
+    K.label('0.5', bx - 22, by + 4, { size: 12, a: 0.6 }); K.seg(bx, by - bh * 0.5 / 0.6, bx + bw, by - bh * 0.5 / 0.6, { w: 0.6, a: 0.35, seed: 11 }); K.label('1', bx - 14, by - bh * 0.5 / 0.6 + 4, { size: 12, a: 0.6 }); K.label('arrow length over time: raw (ink), calibrated (rust)', bx, by - bh - 6, { size: 12, a: 0.6 });
     if (hist.length > 1) { K.trail(hist.map((v, i) => [bx + bw * i / 239, by - bh * Math.max(0, Math.min(1.2, v) - 0.5) / 0.6]), { w: 1.4 }); K.trail(hist.map((v, i) => [bx + bw * i / 239, by - bh * Math.max(0, Math.min(1.2, g * v) - 0.5) / 0.6]), { w: 2, tint: 'rust' }); }
     $('er1').textContent = `raw length ${L.toFixed(2)} · gain ${g.toFixed(2)} · calibrated ${(g * L).toFixed(2)}`;
     $('er2').textContent = `bearing error ${err.toFixed(1)}° (the gain does not change the direction)`;
