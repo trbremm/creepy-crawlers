@@ -75,8 +75,12 @@ class Clockwork:
 
 class Chooser:
     """urges -> torque -> ticks -> the dial; gates read from the head. step(u) with u [W, 3] urges (forage, flee, rest) -> (g_flee, g_rest)"""
-    def __init__(self, W, m=1.0, seed=0, part=DPART, rate=None):
+    def __init__(self, W, m=1.0, seed=0, part=DPART, rate=None, plast=None):
         self.d = Dial(W, m, seed, part); self.q = np.zeros(W); self.rate = float(os.environ.get('DRATE', '1.5')) if rate is None else rate
+        # plastic pull links (neurons/plastic.py Rule, here on the 3 urge links): u_eff = u (1 + tanh s), s <- (1 - lam) s + eta (a u post + b u + c post),
+        # post = how much the head sits on that option (clip cos). plast [W, 5] = (eta, lam, a, b, c); None or eta 0: off
+        if plast is None and os.environ.get('PLAST'): plast = [float(x) for x in os.environ['PLAST'].split(',')]
+        self.plast = None if plast is None else np.broadcast_to(np.asarray(plast, float), (W, 5)).copy(); self.s = np.zeros((W, 3))
         self.e = np.array([[math.cos(PHI[k]), math.sin(PHI[k])] for k in ('forage', 'flee', 'rest')])
 
     def read(self):
@@ -87,6 +91,10 @@ class Chooser:
         return self.step(None, U)
 
     def step(self, u, U=None):
+        if u is not None and self.plast is not None:
+            ph = self.d.angle(); post = np.clip(np.cos(ph[:, None] - np.array([PHI['forage'], PHI['flee'], PHI['rest']])[None]), 0, 1)
+            P = self.plast; ue = u * (1 + np.tanh(self.s))
+            self.s = (1 - P[:, 1:2]) * self.s + P[:, 0:1] * (P[:, 2:3] * u * post + P[:, 3:4] * u + P[:, 4:5] * post); u = ue
         U = u @ self.e if U is None else U; hd = self.d.vec(); hn = hd / np.maximum(np.hypot(*hd.T), 1e-6)[:, None]
         torque = hn[:, 0] * U[:, 1] - hn[:, 1] * U[:, 0]                 # |U| sin(angle(U) - head)
         self.q += self.rate * torque; dirn = np.where(self.q >= 0.5, 1, np.where(self.q <= -0.5, -1, 0))
