@@ -19,7 +19,8 @@ K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.g
 
 class DenseStrip:
     """differentiable in the part's tensors (positions, curves, drive), so it can also school a part (library/density_school.py)"""
-    def __init__(self, slots, m, norm, rng, sigma=None):
+    def __init__(self, slots, m, norm, rng, sigma=None, loop=False):
+        """loop=True closes the strip into a ring (as port.Strip(loop=True)): slice distances wrap round S"""
         sigma = SIGMA if sigma is None else sigma; S = len(slots); X, Y, Sx, TH, BASE, A, SL, ISF, Bc, Gc = [], [], [], [], [], [], [], [], [], []
         anyp = next(x for x in slots if x is not None)
         for i, p in enumerate(slots):
@@ -34,8 +35,12 @@ class DenseStrip:
             q2 = anyp if p is None else p; Bc.append(q2['B'][None].expand(len(idx), 4)); Gc.append(q2['G'][None].expand(len(idx), 4))
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Sx); self.th, self.base, self.A, self.sl = torch.cat(TH), torch.cat(BASE), torch.cat(A), torch.cat(SL)
         self.isf = torch.cat(ISF); B, G = torch.cat(Bc), torch.cat(Gc); N = len(x); self.N, self.S = N, S
-        ok = (self.sl[:, None] - self.sl[None]).abs() <= 2; ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)
-        dz = s[J] - s[I]; d = torch.sqrt((x[J] - x[I]) ** 2 + (y[J] - y[I]) ** 2 + dz ** 2 + 1e-9)
+        dsl = self.sl[:, None] - self.sl[None]
+        if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2
+        ok = dsl.abs() <= 2; ok.fill_diagonal_(False); I, J = ok.nonzero(as_tuple=True)
+        dz = s[J] - s[I]
+        if loop: dz = torch.remainder(dz + S / 2, S) - S / 2
+        d = torch.sqrt((x[J] - x[I]) ** 2 + (y[J] - y[I]) ** 2 + dz ** 2 + 1e-9)
         win = torch.clamp(1 - (d / PT.REACH) ** 2, min=0) ** 2; bd = win[:, None] * torch.exp(-((d[:, None] - PT.CENTRES) / PT.BW) ** 2)
         w = (bd * B[I]).sum(1) + (bd * G[I]).sum(1) * dz / d
         if norm: w = w / m
