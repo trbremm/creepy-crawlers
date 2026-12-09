@@ -46,7 +46,19 @@ class Part(torch.nn.Module):                                   # as library/scho
             self.B.copy_(p['B']); self.G.copy_(p['G']); self.A.copy_(p['A']); self.base.copy_(p['base'])
 
 
-def strip(slots, m, rng): return PT.Strip(slots) if m == 1 else DN.DenseStrip(slots, m, True, rng)
+def strip(slots, m, rng):
+    import fieldpart as FPT
+    if any(isinstance(x, FPT.FieldPart) for x in slots): return FPT.CloudStrip(slots, m, rng)   # field part (library/fieldpart.py): sampled afresh at any density
+    return PT.Strip(slots) if m == 1 else DN.DenseStrip(slots, m, True, rng)
+
+
+def get(name):
+    """a shelf part by name: field parts (meta field=True) as fieldpart.FieldPart, others as part dicts"""
+    if name.endswith('@1x'):                                                   # a field part baked at 1x (fieldpart.bake): what the browser toy runs
+        import fieldpart as FPT; return FPT.bake(FPT.load(name[:-3]))
+    if lib.meta(name).get('field'):
+        import fieldpart as FPT; return FPT.load(name)
+    return lib.load(name)
 
 
 def teacher(y, s): return 0.75 * (y - GTEACH * s)
@@ -108,7 +120,7 @@ class FinMuscles:
 class ShelfDrive:
     """clock ring -> wave chain -> y per joint; steer s0 -> cord chain -> s per joint (shelf parts; wave and cord at density m)"""
     def __init__(self, n, m=1.0, rng=None, parts=SHELF_FISH):
-        rng = rng or np.random.default_rng(0); get = lib.load
+        rng = rng or np.random.default_rng(0)
         self.clock = CP.Ring(get(parts['clock']), 7)
         self.wave = DChain(get(parts['wave']), n, m, rng); self.cord = DChain(get(parts['cord']), n, m, rng); self.c_prev = torch.zeros(1, 2); self.s_prev = torch.zeros(1, 2)
 

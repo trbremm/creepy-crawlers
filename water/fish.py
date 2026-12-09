@@ -38,7 +38,7 @@ class FishBrain:
         rng = rng or np.random.default_rng(0); self.spec = spec; self.t = 0
         self.drive = FS.ShelfDrive(nj, m, rng, dict(clock=spec['clock'], wave=spec['wave'], cord=spec['cord']))
         self.seer = VI.Seer(spec['bearing'], spec['steer'], NEYE); mus = spec['muscle']
-        self.mus = Muscles('hand', nj) if mus == 'hand' else FS.FinMuscles(lib.load(mus), nj, m, rng)
+        self.mus = Muscles('hand', nj) if mus == 'hand' else FS.FinMuscles(lib.load(mus), nj, float(os.environ.get('FINM', m)), rng)   # FINM: fins at their own density (diagnostic, log 2026-12-09 integration)
 
     @torch.no_grad()
     def step(self, eye):
@@ -70,7 +70,9 @@ def day(brain, world_seed, body=None, secs=W.SECS, track=False):
 
 def spec(i, muscle='hand'):
     """mix i (1-3): seer seed i, clock and wave from the shelf"""
-    return dict(clock=['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave='wave_body_avg_s2', cord='relay_avg_s3',
+    pk = lambda v: (v.split(',')[(i - 1) % len(v.split(','))]).format(i=i)
+    wave = pk(os.environ.get('WAVE', 'wave_body_avg_s2')); cord = pk(os.environ.get('CORD', 'relay_avg_s3'))   # WAVE / CORD: one name, or a comma list per mix (e.g. WAVE=wave_body_field_s{i}; field parts, log 2026-12-09 11:29)
+    return dict(clock=['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave=wave, cord=cord,
                 bearing=f'bearing_s{i}', steer=f'steer_s{i}', muscle=muscle)
 
 

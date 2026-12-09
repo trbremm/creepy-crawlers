@@ -97,8 +97,11 @@ class DelayClock:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'library'))
         import lib, density as DN
         DN.KEEP_HEAR = False; self.torch = torch; self.n = n or int(os.environ.get('DELAYN', '34')); self.k = int(os.environ.get('DTICK', '2'))
-        p = lib.load(f'relay_avg_s{seed}' if kind == 'part' else kind)
-        self.st = DN.DenseStrip([None] + [p] * self.n, m, True, rng or np.random.default_rng(9)); self.h = self.st.zeros(1); self.i = 0; self.run = 0
+        name = os.environ.get('RELAYPART', f'relay_avg_s{seed}' if kind == 'part' else kind)   # RELAYPART=frelay_L1H3_s3: field relay (log 2026-12-09 integration)
+        if lib.meta(name).get('field'):
+            import fieldpart as FPT; self.st = FPT.CloudStrip([None] + [FPT.load(name)] * self.n, m, rng or np.random.default_rng(9))
+        else: self.st = DN.DenseStrip([None] + [lib.load(name)] * self.n, m, True, rng or np.random.default_rng(9))
+        self.h = self.st.zeros(1); self.i = 0; self.run = 0
     def step(self, x):
         if self.i % self.k == 0:
             t = self.torch

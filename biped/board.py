@@ -41,7 +41,9 @@ class PartAdders:
     def __init__(self, part, n, m=1.0, rng=None):
         import torch, density as DN
         DN.KEEP_HEAR = False; self.torch = torch; torch.set_num_threads(int(os.environ.get('THREADS', '1')))
-        rng = rng or np.random.default_rng(0); self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
+        rng = rng or np.random.default_rng(0); import fieldpart as FPT
+        if isinstance(part, FPT.FieldPart): self.st = [FPT.CloudStrip([None, part, None], m, rng) for _ in range(n)]   # field part (library/fieldpart.py): sampled afresh at any density
+        else: self.st = [DN.DenseStrip([None, part, None], m, True, rng) for _ in range(n)]
         # one big block-diagonal strip: stack every copy's matrices so a tick is one matmul
         Ns = [s.N for s in self.st]; N = sum(Ns); off = np.cumsum([0] + Ns)
         W = torch.zeros(N, N); self.base = torch.cat([s.base for s in self.st]); self.A = torch.cat([s.A for s in self.st])
@@ -69,4 +71,7 @@ def make_adders(kind, n, seed=1, m=1.0, rng=None):
     if kind == 'exact': return ExactAdders(n)
     if kind == 'noisy': return ExactAdders(n, float(os.environ.get('ANOISE', '0.02')), rng)
     import lib
-    return PartAdders(lib.load(f'sum_avg_s{seed}'), n, m, rng)
+    name = os.environ.get('SUMPART', 'sum_avg_s{seed}').format(seed=seed)   # SUMPART=fsum_L1H3_s{seed}: field adders (log 2026-12-09 integration)
+    if lib.meta(name).get('field'):
+        import fieldpart as FPT; return PartAdders(FPT.load(name), n, m, rng)
+    return PartAdders(lib.load(name), n, m, rng)

@@ -35,7 +35,7 @@ def main():
             for seed in (SEEDS if adder == 'part' else [0]):
                 for m in (MS if adder == 'part' else [1.0]):
                     for w in range(NWORLD):
-                        for c in cases(): jobs.append((gf, adder, seed, m, 900 + w, c))
+                        for c in cases(): jobs.append((gf, adder, seed, m, int(os.environ.get('W0', '900')) + w, c))
     t0 = time.time()
     with Pool(WORKERS) as p: rows = p.map(one, jobs, chunksize=2)
     out = f'{HERE}/results/eval_{JOB}{os.environ.get("TAG", "")}.json'; json.dump(rows, open(out, 'w'), indent=0)

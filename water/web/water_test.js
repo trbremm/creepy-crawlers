@@ -15,9 +15,9 @@ for (const f of fs.readdirSync(REF).filter(f => /^js_ref_.*\.json$/.test(f)).sor
       eP = Math.max(eP, Math.hypot(e.pos[0] - k.pos[0], e.pos[1] - k.pos[1])); cl.tips.forEach((p, i) => eT = Math.max(eT, Math.hypot(p[0] - k.tips[i][0], p[1] - k.tips[i][1]))); });
     console.log(`${f}: brain alone max |act diff| ${eA.toExponential(2)}; closed loop max pos diff ${eP.toExponential(2)} m, claw tip ${eT.toExponential(2)} m`); continue; }
   const name = r.name, octo = name.startsWith('octo'), body = octo ? WA.octopus() : WA.fish();
-  const spec = { fish_hand: { i: 1, m: 'hand' }, fish_fin: { i: 2, m: null }, octo_hand: { i: 3, m: 'hand' } }[name];
+  const spec = { fish_hand: { i: 1, m: 'hand' }, fish_fin: { i: 2, m: null }, fish_fin_avgwave: { i: 2, m: null }, octo_hand: { i: 3, m: 'hand' } }[name];
   const i = spec.i, mus = spec.m || WA.parts.fins[WA.parts.fins.length - 1];
-  const sp = { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: `bearing_s${i}`, steer: `steer_s${i}`, muscle: mus };
+  const sp = { clock: ['wave_invert_s2', 'wave_invert_s3', 'wave_invert_s2'][i - 1], wave: r.wave || 'wave_body_avg_s2', cord: 'relay_avg_s3', bearing: `bearing_s${i}`, steer: `steer_s${i}`, muscle: mus };
   let br = octo ? new WA.OctoBrain(sp) : new WA.FishBrain(sp), eB = 0;
   for (const k of r.ticks) { const b = br.step(k.eye); b.forEach((x, c) => x.forEach((v, j) => eB = Math.max(eB, Math.abs(v - k.bends[c][j])))); }
   br = octo ? new WA.OctoBrain(sp) : new WA.FishBrain(sp); body.reset(0, 0, r.th0); let eP = 0;

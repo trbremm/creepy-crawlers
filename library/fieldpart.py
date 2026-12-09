@@ -100,6 +100,15 @@ class CloudStrip:
     def arrows(self, h): return torch.zeros(h.shape[0], self.S, 2).index_add_(1, self.sl, h[:, :, None] * self.rd[None])
 
 
+def bake(fp, n=None, seed=0):
+    """a field part sampled ONCE at 1x (K points at even angles, rotation from seed, no jitter) as an ordinary part dict, so the plain
+    port.Strip and the browser's libbug.js run it unchanged (toys run at 1x; log 2026-12-09 integration). Same as a CloudStrip at m = 1
+    with SIGMA = 0 and that rotation."""
+    th, r, z, base = fp.sample(n or K, np.random.default_rng(seed))
+    return dict(r=r.detach().clone(), th=th.detach().clone(), z=z.detach().clone(), B=fp.B.detach().clone(), G=fp.G.detach().clone(),
+                A=fp.A.detach().clone(), base=base.detach().clone())
+
+
 _Plain = PT.Strip
 
 
