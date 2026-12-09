@@ -47,6 +47,10 @@ class DenseStrip:
         for j, i in enumerate(self.fidx):
             sel = self.sl == i; self.fw[sel, j] = torch.stack([torch.cos(self.th[sel]), torch.sin(self.th[sel])], 1)
         self.hear = []                       # mean |W h| per point, for the loudness report
+        self.cal = 1.0
+        if os.environ.get('CALIB') and norm and not any(torch.is_tensor(v) and v.requires_grad for v in anyp.values()):
+            import calib                     # CALIB=probe (or probeg): library/calib.py self-calibration, no retraining (log 2026-12-09)
+            self.cal = calib.probe(self, slots, 'g' if os.environ['CALIB'] == 'probeg' else 'o')
 
     def zeros(self, B): return torch.zeros(B, self.N)
 
