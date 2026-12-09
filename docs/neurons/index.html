@@ -60,7 +60,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="row"><span>Density</span><button data-d="0" class="on">1×</button><button data-d="1">2×</button></div>
       <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
-      <p class="note">The wavy thread outside the ring is the field the ring hears: one bump per option (A, B, …). With <b>flicker</b> on, every option's height is redrawn within ±8% every 4 ticks, as in school, so near-equal options keep swapping first place. Inside, every point of the volume sits at its learned place: small washes are excitatory points (ember = up, ash = down), ringed plum dots are inhibitory points, darker when firing. The burnt ticks are each column's read-out and the arrow is the ring's answer. "Pool" is the ring-wide inhibition. This is part <code>chooser_i4pool_colsum_wta_s1_cont</code>, the best of the runs, rebuilt in JavaScript from its exported numbers; it matches Python's run to 5·10⁻⁵.</p>
+      <p class="note">The wavy thread outside the ring is the field the ring hears: one bump per option (A, B, …). With <b>flicker</b> on, every option's height is redrawn within ±8% every 4 ticks, as in school, so near-equal options keep swapping first place. Inside, every point of the volume sits at its learned place: small washes are excitatory points (ember = up, ash = down), ringed plum dots are inhibitory points, darker when firing. The burnt ticks are each column's read-out and the arrow is the ring's answer. "Pool" is the ring-wide inhibition. This is part <code>chooser_i4pool_colsum_wta_s1_cont_cont_set4_cont_more</code>, the best of the runs (picks 0.88 of tie scenes, holds 0.51), rebuilt in JavaScript from its exported numbers; it matches Python's run to 3·10⁻⁵.</p>
     </div>
   </div>
 </div>
@@ -89,14 +89,29 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <tr><td>… smaller learning rate (3)</td><td class="n">0.28, 0.21, 0.27</td><td class="n">0.12, 0.20, 0.09</td></tr>
   <tr><td>… flicker grown in over 1,500 steps (pick first, then hold) (3)</td><td class="n">0.67, 0.67, 0.31</td><td class="n">0.28, 0.26, 0.08</td></tr>
   <tr><td>… its seed 2 trained 3,000 steps more</td><td class="n"><b>0.83</b></td><td class="n">0.35</td></tr>
+  <tr><td>both lineages trained again, scored from tick 4 (test still from tick 8)</td><td class="n">0.85, 0.85</td><td class="n">0.45, 0.46</td></tr>
+  <tr><td>… and 3,000 steps more</td><td class="n"><b>0.88</b>, 0.86</td><td class="n"><b>0.51</b>, 0.45</td></tr>
+  <tr><td>fresh seeds 4, 5 with the flicker curriculum, scored from tick 4</td><td class="n">0.25, 0.65</td><td class="n">0.18, 0.30</td></tr>
   </table></div>
   <p class="note">"Picks one": the ring's arrow, averaged over the last 10 ticks, within half a column of one of the best options. "Holds": every tick from 8 to 30 within half a column of the same one. The best part picks at 0.80–0.82 from ½× to 3× density and 0.87 at 24 and 32 columns (trained on 12–20); the second lineage 0.80–0.83 and 0.82–0.89. Release works in every run (0.98–1.00).</p>
   <div class="honest"><b>What holds and what does not.</b> Inhibitory points are needed: the same start without them fails (0.23), and every untyped ring failed. But the school does not find the chooser from a random start (0 of 4 arms); it needs a hand-set winner-take-all start (strong self-excitation, the pool), and then 1 of 3 seeds keeps it. Growing the flicker in slowly (pick first, then hold) makes it 2 of 3, and continuing the good seed of each recipe gives two lineages at 0.82–0.83. The <b>hold bar (0.8) is missed by every run</b>. The reason is speed, not switching: half the tie scenes have not settled by tick 8; counted from tick 20 the best part holds 0.75 of them. That count was made after seeing the results.</div>
+  <h2 id="spider">First use: the spider's radii</h2>
+  <p>The spider decides where its next radius goes. The shelf's gap ring lights every gap that is nearly the widest, so alone it points between them and webs bundle. Here the chooser hears the gap ring's columns and picks one; the spider's stop rule stays the hand one, so only "where" is tested (10 webs per row, frames 500–509).</p>
+  <div class="scroll"><table>
+  <tr><th>Who picks the next radius</th><th class="n">Radii (median, 1× / 2×)</th><th class="n">Gap unevenness (median cv)</th></tr>
+  <tr><td>hand rule</td><td class="n">16</td><td class="n">0.07</td></tr>
+  <tr><td>gap ring + a plain argmax (reference)</td><td class="n">17 / 17</td><td class="n">0.27 / 0.29</td></tr>
+  <tr><td>gap ring alone</td><td class="n">31 / 34</td><td class="n">0.71 / 0.91</td></tr>
+  <tr><td>gap ring + chooser (two lineages)</td><td class="n">37–42 / 30–34</td><td class="n">0.89–0.99 / 0.72–0.89</td></tr>
+  <tr><td>gap ring + chooser taught wide and faint options (two lineages)</td><td class="n">29–31 / 27–30</td><td class="n">0.81–0.82 / 0.74–0.76</td></tr>
+  </table></div>
+  <div class="honest"><b>The chooser does not help the spider yet.</b> The gap ring's field is fine: a plain argmax on it builds almost the hand web. The chooser fails for three reasons found here: the spider's options are wide (a 90° gap spans four columns) and faint late in the web (narrow gaps), neither of which the school showed it; and it picks a lesser option in 10–15% of scenes, which a web of 16 radii in a row cannot absorb. Teaching wide and faint options helped on its own test (ties 0.70–0.74, the hand hysteresis rule 0.74) and a little in the web, but cost the narrow test and ½× density.</div>
   <h2>Why a chooser needs inhibition</h2>
   <p>A ring of the old points learns smooth maps of what it hears. With two equal options, the smooth answer is to light both a little, and the arrow then points between them, at nothing: the spider's bundled webs. To choose, the ring must be unstable at the tie and fall to one side, then stay. The classic shape is local self-excitation plus broad inhibition: each lit column feeds itself and, through the pool, quietens every other. The first lit column wins.</p>
   <p>One detail mattered more than the rest: in round 1 the inhibitory points heard the old points' values, and a quiet old point sits at −1, so the losers made the inhibition <i>weaker</i>. Inhibitory points now hear <b>rates</b> (a quiet point is silent, not negative), and the pool sums over columns rather than averaging over the ring (one winner among 32 columns would otherwise be a 32nd of the inhibition).</p>
   <h2>What is next</h2>
-  <ul><li><b>Speed up the settle</b> (a stronger start for the pool, a school that scores from tick 4), then the hold bar.</li>
+  <ul><li><b>Hold</b>: scoring from tick 4 lifted it from 0.35 to 0.51; still short of 0.8.</li>
+  <li><b>Pick the best, not any good one</b>: for the spider the chooser must be as sure as an argmax when one option is clearly widest, and handle wide, faint options at every density.</li>
   <li>Try the part where choosing is needed: the spider's gap pick and the antennae's commit; the decision thread's selector; the memory bit's set and reset.</li>
   <li>The next types: adaptation (release without a reset), pacemakers, modulatory gain (<a href="https://github.com/trbremm/creepy-crawlers/blob/main/neurons/PLAN.md">plan</a>).</li></ul>
 </div></section>
