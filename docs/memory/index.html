@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory rings: a bit and a clock from one relay</title>
+<meta name="description" content="The first rung of memory for the creepy crawlers: a shelf relay closed into a ring holds a bit, and one half-turn seam makes the same ring a clock. A small school then makes a bit that any write sets. Live rings run the trained parts in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0e2c6,#1a120c);--panel:light-dark(#f7ecd6,#241911);--ink:light-dark(#3a2415,#f1dfc0);--dim:light-dark(#7b5a3e,#bfa17e);--line:light-dark(#d6bf99,#4a3626);--ember:light-dark(#c2410c,#ff8a4c);--ash:light-dark(#2f5f8a,#86b6e3);--ok:light-dark(#4d6b1f,#a9cf6a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-top:18px}
+p{margin:.5em 0;max-width:72ch}
+a{color:inherit}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:72ch;font-size:17px;color:var(--dim);margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:start}
+.fig{position:relative;aspect-ratio:10/9;max-height:80vh;background:#ead6ab;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ember);width:100%}
+.readout{border-top:1px solid var(--line);padding-top:8px}
+.big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
+.note{font-size:14px;color:var(--dim)}
+#meter{width:100%;height:auto;display:block;background:#ead6ab;border:1px solid var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin:12px 0;padding:10px 14px;border-left:3px solid var(--dim);background:var(--panel);max-width:72ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.stage .fig{position:sticky;top:10px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<section class="band">
+<div class="wrap">
+  <h1>Memory rings: a bit and a clock from one relay</h1>
+  <p class="lede">Memory is the first rung of finer thinking for the crawlers: holding a choice, remembering where things were, later choosing between skills. The first rung turned out to be almost free. The shelf's <b>relay</b> (a chain that passes a signal one slice on per tick) closed into a <b>ring</b> through one join keeps what it was given: a <b>memory bit</b>. Put a <b>half-turn seam</b> on that join and the same ring becomes a <b>clock</b> whose beat is set by the ring's length. Nothing new was trained for either. The rings on the left run the trained parts live in your browser.</p>
+  <div class="stage">
+    <div class="fig" id="stageBox"><canvas id="cv" aria-label="Two rings seen from above. Left: the shelf relay closed through one join (memory or clock). Right: the bit school's ring with its write slice. Under each, the last 300 ticks of one slice."></canvas></div>
+    <div class="side">
+      <h3>Left: the relay ring (no training)</h3>
+      <div class="row"><span>Join</span><button data-seam="0" class="on">plain: memory</button><button data-seam="1">half-turn seam: clock</button></div>
+      <div class="row"><span>Relay</span><button data-relay="relay_avg_s3" class="on">shelf seed 3</button><button data-relay="relay_dens_norm_s2">density school seed 2</button><button data-relay="relay_avg_s2">seed 2 (fails)</button></div>
+      <label class="note" for="nR">Slices in the ring: <b id="nRv">8</b></label><input type="range" id="nR" min="2" max="32" value="8">
+      <div class="row"><button id="wRp">write +</button><button id="wRm">write −</button><span class="note">(forces the join for 12 ticks)</span></div>
+      <h3>Right: the bit school's ring</h3>
+      <div class="row"><button id="wBp">write +</button><button id="wBm">write −</button><button id="wBf">flicker</button></div>
+      <label class="note" for="nB">Slices in the ring: <b id="nBv">6</b> (trained on 3–6)</label><input type="range" id="nB" min="3" max="16" value="6">
+      <div class="row"><span>Write lasts</span><button data-wd="1">1 tick</button><button data-wd="3" class="on">3 ticks</button><button data-wd="8">8 ticks</button></div>
+      <div class="row"><span>Speed</span><button data-v="1" class="on">real</button><button data-v="0.25">slow</button><button data-v="4">4×</button><button id="pause">pause</button></div>
+      <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
+      <p class="note">Each ring is drawn from above: one bead per slice, its burn and wash showing the slice's arrow (ash blue = +, ember = −; the stronger, the darker). The knot with the tick marks is the join (left) or the write slice (right); a crossed band on it is the half-turn seam. The parts are the shelf's trained numbers, rebuilt in JavaScript from their learned point places; they match Python to within 1e-5 (<code>node docs/memory/check.js</code>).</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band"><div class="wrap" style="max-width:900px">
+  <h2>Why a ring remembers, and why a seam makes it tick</h2>
+  <p>A relay slice copies the slice before it one tick later. In a ring, what goes round comes back to the start and is copied again. If the relay slightly restores what it passes on (pulls weak values towards ±0.9), the ring has two resting states, all + and all −, and keeps one forever. A <b>half-turn seam</b> turns the arrow over at the join. Now every lap the sign flips, so no state can rest: the ring rings, with a period of two laps, 2(n + 1) ticks for n slices. That is the ring oscillator of electronics (an odd number of inverters in a loop), made by a seam instead of a part. One trained rule plus a choice of seam count gives either part: <b>adding a seam turns a memory into a clock</b>.</p>
+  <h2 id="results">Results</h2>
+  <p>All numbers come from Python runs of the same parts (<code>memory/latch.py</code>, <code>memory/bitschool.py</code>); the log entries of 9 December hold the details.</p>
+  <h3>The relay ring, by operation (no training)</h3>
+  <div class="scroll"><table>
+  <tr><th>Relay (shelf or trained earlier)</th><th class="n">Bit kept (of 16 runs)</th><th class="n">Clock right (of 16)</th></tr>
+  <tr><td><b>relay_avg_s3</b> (on the shelf)</td><td class="n"><b>16</b></td><td class="n">12</td></tr>
+  <tr><td><b>relay_dens_norm_s2</b></td><td class="n"><b>16</b></td><td class="n">15</td></tr>
+  <tr><td>relay_dens_norm_s3</td><td class="n">11</td><td class="n">10</td></tr>
+  <tr><td>relay_avg_s2</td><td class="n">5</td><td class="n">5</td></tr>
+  <tr><td>relay_dens_norm_s1</td><td class="n">5</td><td class="n">5</td></tr>
+  </table></div>
+  <p class="note">16 runs = rings of 4, 8, 16, 32 slices × density ½, 1, 2, 3 (points copied and jittered, links averaged). Bit kept = every strong write (±0.6, ±1) kept its sign for 800 ticks. Clock right = period within 10% of 2(n + 1) with amplitude over 0.5: 10, 18.7, 36, 71 ticks for 4, 8, 16, 32 slices (shelf relay, 1×). So 2 of 5 averaged relays are a bit and a clock at every size and density tried.</p>
+  <h3>The bit school</h3>
+  <p>To write a bit you have to reach the whole ring at once. The bit school puts a write slice inside a ring of part slices (slices wrap round, every slice hears its neighbours both ways) and teaches every slice to show the sign of the last write and keep it. Mirror pair (so + and − are the same skill), averaged links, density varied per batch, trained on rings of 3–6 slices and holds of 10–200 ticks.</p>
+  <div class="scroll"><table>
+  <tr><th>Test (part <code>bit_ring_b4_s2</code>, no retraining)</th><th class="n">1×</th><th class="n">2×</th><th class="n">3×</th><th class="n">½×</th></tr>
+  <tr><td>Sign right, rings of 3 / 4 / 8 / 16 slices, writes of 2+ ticks, holds 60–400 ticks (up to 2× the longest trained)</td><td class="n">100 / 100 / 99.7 / 98.9%</td><td class="n">99.7 / 100 / 99.5 / 98.7%</td><td class="n">100 / 100 / 99.5 / 98.6%</td><td class="n">96 / 70 / 80 / 98%</td></tr>
+  <tr><td>Rows still right after 3,000 quiet ticks (32 rows; 3, 8, 16 slices)</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">–</td></tr>
+  <tr><td>… after 3,000 ticks with a weak flicker (|c| ≤ 0.15) on the write line every 20–60 ticks</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">–</td></tr>
+  </table></div>
+  <p class="note">The part refuses a write of one tick weaker than about 0.8 (it takes 43–67% of them at 1×): that is the price of ignoring flickers. Missing 1% at 16 slices is the far side of the ring being read before the bit has spread there (about one slice per two ticks). <b>One part is ready</b>, and it rests on one lineage: of 3 first-round seeds, one (seed 2) was continued through two more rounds; its sibling (seed 1) holds at 1× but flickers flip it at 2×–3× with 3 slices; 6 fresh starts in rounds 3–4 did not reach the bar (4 stuck at a constant output).</p>
+  <h2>What failed, and what it taught</h2>
+  <ul><li><b>The relay ring cannot be written from one join.</b> Feeding the ring's join through the shelf's override cell (s + 2c) gives a set/reset latch of two shelf parts, but only 87–95% right. A ring is a <b>delay line</b>: it stores the last lap of what entered at the join. A write shorter than one lap leaves a packet of the new sign travelling round a ring that still holds the old one, and at 8 slices two packets of opposite sign kept circling. That is how the mercury delay-line memories of early computers worked; it is a memory of a <b>sequence</b>, not of a bit.</li>
+  <li><b>"Nothing written yet" as a third state stops the bit from spreading.</b> Round 1 taught 0 before any write: slices far from the write slice then sat at 0 forever (89–95%). Two states only fixed the spread (round 2: 95–99%).</li>
+  <li><b>Half density breaks the school.</b> Every round with ½× in its density mixture had batches that threw the part off (loss jumping to the target's variance). Trained at 1×–3× only, as the spider's KEEP cell and the eye stack were; ½× stays a known limit.</li>
+  <li><b>Flickers flipped the bit.</b> Quiet, the round-3 part held 3,000 ticks in every case; a weak flicker every 20–60 ticks flipped it in 20–80% of rows. More and stronger flickers in school (round 4) fixed it for one lineage.</li>
+  <li><b>An analog memory is not free.</b> The arrow adder looped on itself, as a store for a direction, shrank the stored arrow and pulled it to a few fixed directions (7 of 8 runs). A memory of places will need a code of bits, not one analog loop.</li></ul>
+  <h2>What is next</h2>
+  <ul><li><b>Remember where things were</b>: a map of bit rings, one per place, written by what the bug meets there and read back through the shelf's eye as if it were something seen.</li>
+  <li><b>Hold a choice</b>: the bit in front of the decision thread's selector (its rest latch) and the antennae's commit, replacing hand latches.</li>
+  <li><b>A tape</b>: the relay ring as a delay line holds the last lap of a signal; a sequence memory for rhythms and routes.</li></ul>
+</div></section>
+<script src="../style/pyro.js"></script>
+<script src="engine.js"></script>
+<script src="parts.js"></script>
+<script src="memory.js"></script>
+<script src="../style/pin.js" data-pin="#stageBox"></script>
+</body>
+</html>
