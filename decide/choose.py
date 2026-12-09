@@ -28,7 +28,8 @@ torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 import density as DN, lib, port as PT
 DN.KEEP_HEAR = False
 import meadow as WD
-GEYE, EXPLORE, LATCH_ON, LATCH_OFF = 9.0, 0.3, 0.75, 0.15
+GEYE, EXPLORE, LATCH_ON, LATCH_OFF, GSH = 9.0, 0.3, 0.75, 0.15, 0.3
+SUBG = int(os.environ.get('SUBG', '1'))
 LAY, OUT = ['F', 'P', 'F'], 1
 
 
@@ -48,6 +49,21 @@ class Latch:
     def __init__(self, W): self.v = np.zeros(W)
     def step(self, fatigue):
         self.v = np.where(fatigue > LATCH_ON, 1.0, np.where(fatigue < LATCH_OFF, 0.0, self.v)); return self.v
+
+
+class BitLatch:
+    """the memory thread's trained ring memory bit (library/parts/bit_ring_b4_s2, memory/bitschool.py; PR 72) in the latch's place, no
+    retraining anywhere: a ring of NBIT part slices + one write field slice, mirror pair. Write c = +1 while fatigue > LATCH_ON, -1 while
+    fatigue < LATCH_OFF (and for 3 ticks at power-on), 0 otherwise: the set/reset comparators stay hand-written. held = (x / 0.8 + 1) / 2."""
+    def __init__(self, W, m=1.0, rng=None, name='bit_ring_b4_s2', n=4):
+        p = lib.load(name); self.W = W; self.t = 0
+        self.st = DN.DenseStrip([None] + [p] * n, m, True, rng or np.random.default_rng(0), loop=True); self.h = self.st.zeros(2 * W); self.v = np.zeros(W)
+    @torch.no_grad()
+    def step(self, fatigue):
+        c = np.where(fatigue > LATCH_ON, 1.0, np.where(fatigue < LATCH_OFF, -1.0, 0.0)) if self.t >= 3 else -np.ones(self.W); self.t += 1
+        f = torch.tensor(np.stack([c, np.zeros(self.W)], 1), dtype=torch.float32)[:, None]
+        self.h, ar = self.st.step(self.h, torch.cat([f, f * torch.tensor([-1.0, 1.0])], 0)); x = ar[:, 1:, 0].mean(1)
+        x = 0.5 * (x[:self.W] - x[self.W:]).numpy(); out = self.v; self.v = np.clip((x / 0.8 + 1) / 2, 0, 1); return out      # one tick late (the port)
 
 
 class Eyes:
@@ -109,7 +125,7 @@ class Brain:
 
     def reset(self, W):
         rng = np.random.default_rng(1000 + self.seed + int(10 * self.m)); self.W = W; self.rng = rng
-        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = Latch(W)
+        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = BitLatch(W, self.m, rng) if os.environ.get('LATCH') == 'bit' else Latch(W)
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         a = self.arm.split(':')
@@ -146,10 +162,12 @@ class Brain:
                 f = np.stack([np.stack([hunger, fatigue], 1), np.stack([fear, held], 1)], 1)
                 self.g = self.sel[0].step(f) if len(self.sel) == 1 else np.stack([c.step(f)[:, 0] for c in self.sel], 1); gf, gr = gf0, gr0
             if self.shelf:                                                     # v = v_F + g (v_X - v_F), every operation a shelf part or a join
-                D = self._adder(0, vX, -vF)                                    # half-turn seam on v_F
-                u = self.u; G = self._adder(1, rot(D, u), rot(D, u * np.array([1.0, -1.0])))   # 2 g D
-                self.u = self.nang.step(np.stack([np.clip(gf0, -1, 1), np.zeros(W)], 1)[:, None])
-                arrow = self._adder(2, vF, 0.5 * G)
+                vF, vX = GSH * vF, GSH * vX                                    # wiring gain: the adders were schooled on arrows |a| <= 0.5 (at 1.0 they saturate; log)
+                for _ in range(SUBG):                                          # SUBG sub-ticks per brain tick (inputs held): the chain's 4 joins of lag fit in one tick
+                    D = self._adder(0, vX, -vF)                                # half-turn seam on v_F
+                    u = self.u; G = self._adder(1, rot(D, u), rot(D, u * np.array([1.0, -1.0])))   # 2 g D
+                    self.u = self.nang.step(np.stack([np.clip(gf0, -1, 1), np.zeros(W)], 1)[:, None])
+                    arrow = self._adder(2, vF, 0.5 * G)
             else:
                 arrow = vF + np.clip(gf, 0, 1)[:, None] * (vX - vF)
             speed = 1 - np.clip(gr, 0, 1)

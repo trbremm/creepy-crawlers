@@ -247,6 +247,21 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Lesson:** **breaking a symmetry (choosing) is the one skill our schools have not made.** Next tries: a bistable shape (even-seamed memory
   ring), choosing by the body (turn until the first wide gap), noise in the school so ties must be broken (LOG 12-09 08:50).
 
+### 16. Choosing: gate cells on hand-written drives (decision volume, log 2026-12-09 09:14 and 11:17)
+- **Ask:** an integration volume that picks forage / flee / rest from drives, with hand-written stand-ins for the drive and memory parts
+  that do not exist yet, and ports such that trained parts can replace them later.
+- **Shape first:** the skills are arrows already (eye, half-turn seam for flee); the choice is a **gate** on them, and a gate is a number,
+  so the new part only maps drives to numbers. Steer = forage + g_flee (flee - forage), speed = 1 - g_rest.
+- **Tried:** one cell giving (g_flee, g_rest) as one whole arrow: 0/4 (g_rest never above .64). **Split into two cells, one gate each as
+  arrow x** (same 4-input port): flee learned, rest weaker. The KEEP recipe (1,000 steps at 1x, then 1x-3x only) cut flee's error 3-4x.
+- **Board first, bar second:** the hand rule beats the blend by 2.5-4.5 points and the gate cells beat the blend in 4/4 seeds although only
+  2 of 8 met their RMSE bar. Careful ES on the outcome added 0.2-0.8 points (within noise per seed); it did not beat the teacher.
+- **Scaffold ports work:** the memory thread's ring bit replaced the hand latch with no retraining and no loss.
+- **Two board bugs found by checks, not learning:** the shelf eye gives an arrow on an empty scene away from 1x (a phantom spider; a
+  calibration probe fixes it), and a chain of 4 joins is 0.4 s of lag, too slow for a steering loop (8 sub-ticks per brain tick fix it).
+- **Lessons:** one gate per cell; put the scaffold behind the same port its trained replacement will use; time the lag of a parts chain
+  against the loop it sits in; and a hand teacher caps what a supervised part can reach; the outcome must do the rest.
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
@@ -267,6 +282,8 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Commit (latch with reset) cell | 0/3, 11 designs | holds a side forever, cannot let go; try a ring memory bit (item 13) |
 | One end-to-end antenna cell | 0/2 | too many skills in one bar; split into mini schools (item 13) |
 | Override as a product | 0/1 (0.17) | products again; the sum version passes 3/3 |
+| One selector cell for two gates (decision) | 0/4 | one slice's arrow cannot hold two independent numbers near 1; one gate per cell works (item 16) |
+| Gating chain of shelf parts at 1 tick per join | caught 0.8/day | 0.4 s lag in a fast steering loop; run the chain 8 sub-ticks per tick (item 16) |
 | Relay pieces for follow-the-leader | 14.0 vs hand 17.2 | a delay is the wrong job; exact-rule controls showed a leak was needed (item 15) |
 | FOLLOW cells trained alone, in a 16-joint body | 2/3 coil | gain above 1 grows down the chain; school it as a chain (item 15) |
 | GAP rings (4 designs), CHOOSE ring | 0/8 | no ring learns to pick one of several equal peaks (item 16) |

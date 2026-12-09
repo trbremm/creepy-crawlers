@@ -1,0 +1,16 @@
+rest recorded (192, 1200, 4) 11s
+select s1 step 1 m 1.0 loss 0.1618 13s
+select s1 step 250 m 1.0 loss 0.0466 24s
+select s1 step 500 m 0.75 loss 0.1300 37s
+select s1 step 750 m 2.0 loss 0.0959 52s
+select s1 step 1000 m 1.0 loss 0.0616 66s
+select s1 step 1250 m 0.5 loss 0.1260 80s
+select s1 step 1500 m 0.75 loss 0.0974 94s
+select s1 step 1750 m 2.0 loss 0.0434 106s
+select s1 step 2000 m 0.5 loss 0.1047 120s
+select s1 step 2250 m 2.0 loss 0.0622 135s
+select s1 step 2500 m 2.0 loss 0.0477 147s
+select s1 step 2750 m 2.0 loss 0.0485 159s
+select s1 step 3000 m 2.0 loss 0.0486 173s
+select s1 test {"m0.5_rec": {"rmse": 0.3332, "agree": 0.6413}, "m0.5_syn": {"rmse": 0.3041, "agree": 0.836}, "m1_rec": {"rmse": 0.2011, "agree": 0.9452}, "m1_syn": {"rmse": 0.2052, "agree": 0.9779}, "m2_rec": {"rmse": 0.1962, "agree": 0.8462}, "m2_syn": {"rmse": 0.2084, "agree": 0.9634}, "m3_rec": {"rmse": 0.2241, "agree": 0.8369}, "m3_syn": {"rmse": 0.237, "agree": 0.8963}}
+gate_rest_avg_s1: ready False (3.1 min)

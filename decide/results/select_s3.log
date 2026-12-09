@@ -1,0 +1,16 @@
+recorded (192, 1200, 4) 12s
+select s3 step 1 m 1.0 loss 0.4694 13s
+select s3 step 250 m 1.0 loss 0.0294 25s
+select s3 step 500 m 3.0 loss 0.0356 39s
+select s3 step 750 m 3.0 loss 0.0321 53s
+select s3 step 1000 m 3.0 loss 0.0303 70s
+select s3 step 1250 m 2.0 loss 0.0371 84s
+select s3 step 1500 m 0.75 loss 0.0451 97s
+select s3 step 1750 m 1.0 loss 0.0308 111s
+select s3 step 2000 m 2.0 loss 0.0280 124s
+select s3 step 2250 m 2.0 loss 0.0331 139s
+select s3 step 2500 m 3.0 loss 0.0294 153s
+select s3 step 2750 m 3.0 loss 0.0355 165s
+select s3 step 3000 m 3.0 loss 0.0224 179s
+select s3 test {"m0.5_rec": {"rmse": 0.262, "agree": 0.8036}, "m0.5_syn": {"rmse": 0.3544, "agree": 0.709}, "m1_rec": {"rmse": 0.1765, "agree": 0.9237}, "m1_syn": {"rmse": 0.1752, "agree": 0.9686}, "m2_rec": {"rmse": 0.2052, "agree": 0.8889}, "m2_syn": {"rmse": 0.1846, "agree": 0.9679}, "m3_rec": {"rmse": 0.1935, "agree": 0.8965}, "m3_syn": {"rmse": 0.1848, "agree": 0.9608}}
+select_avg_s3: ready False (3.2 min)
