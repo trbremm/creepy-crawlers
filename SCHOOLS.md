@@ -278,6 +278,18 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   works for a part trained for both directions; check the drive against the truth before judging it on the board (the board did not feel
   a halving of the drive error).
 
+### 21. Plastic links: school the rule, not the weights (habituation, log 2026-12-09 15:39 and after)
+- **Owner:** "We are still missing unifying the reading and writing like real neurons do." Every link only read; memory lived in separate pieces.
+- **Shape first:** a link = frozen schooled weight x (1 + tanh s), with s written by the link's own traffic and fading back. The rule is five
+  numbers shared by every link of a class (Hebbian, use, listener, write speed, forget speed). Put it where the memory belongs: for
+  habituation, on the input links (one trace per sensor kind per point), so a tired link says *which* input tired it.
+- **Two stacked schools:** startle (report any touch, no plasticity; 1,500 steps) -> frozen; then only the 5 rule numbers (600 steps).
+  Joint training of part + rule gives the same (3/3), so stacking is free.
+- **Control that taught:** adapting points (tired neurons) were schooled to nearly off (0/5); hand-set, they tire every kind and place at
+  once, because points that rest above silence tire too. Memory in the neuron cannot be specific; memory in the link can.
+- **Lessons:** when a skill is "remember something about this input", put the trace on that input's links and school the rule's constants;
+  six runs found the same rule (depression + anti-Hebbian, recovery 52-62 ticks), a sign the rule is the task's, not the seed's.
+
 ## Failures that teach (keep them in mind)
 
 | What | Result | Why, as far as we know |
