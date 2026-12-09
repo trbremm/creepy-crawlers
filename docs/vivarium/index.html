@@ -6,17 +6,26 @@
 <title>Vivarium: layered floating islands, grown from a seed</title>
 <script src="../style/pyro.js"></script>
 <script src="../style/vivarium.js"></script>
+<script src="../arena/parts.js"></script>
+<script>VBUG.load(VBUG.parts);</script>
+<script src="../arena/arena.js"></script>
+<script src="../terrain/adders.js"></script>
+<script src="../terrain/terrain.js"></script>
 <script src="world.js"></script>
+<script src="floors.js"></script>
+<script src="vivland.js"></script>
 <style>html,body{margin:0;background:#16130f}canvas{display:block;width:100vw;height:100vh}</style>
 </head>
 <body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:fixed;top:0;left:0;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <canvas id="c"></canvas>
 <script>
 /* A concept sketch (owner, 2026-12-09 08:23: "I want ramps connecting different chunks of the island, with cliffs, different ground
    textures, etc. Make a sketch to show you understand"). Not a simulation: a drawing of the level layout the vivarium could have.
    A few floating chunks at different heights, each with its own soil underneath; terraces on them end in cliffs; ramps join levels
    and chunks; each surface has its own ground (grass, stone, sand, mud, moss, cracked clay, water). Drawn with pyro.js + vivarium.js. */
-const cv = document.getElementById('c'), g = cv.getContext('2d');
+const cv = document.getElementById('c'), g0 = cv.getContext('2d'); let g = g0;
 const hn = Pyro.hn, TAU = Math.PI * 2;
 let ROT = +(new URLSearchParams(location.search).get('rot') || 0.55);
 function view() {
@@ -153,24 +162,85 @@ function drawUpsideDown(C, t) {   // surreal: a meadow hanging grass-down, its s
   Vivarium.chunk(g, V, rings.slice().reverse().map((R, k, A) => ({ ...R, s: 1 - R.s })), C.c[0], C.c[1], C.z, C.seed, t);
 }
 
-function frame(t) {
-  V = view(); P = Vivarium.kit(g);
-  g.setTransform(1, 0, 0, 1, 0, 0); Vivarium.sky(g, V, SKY, t);
+// ---------- the live vivarium: the island is baked once per view (one layer per piece), bugs walk between the layers ----------
+// Bugs: the same 24 seeing bugs as the terrain trials (shelf parts, eye ring), walking the floors engine (floors.js): stairs, bridges
+// and ramps carry them between floors, they drift down off an edge when another floor lies below, a link's foot shows food near its
+// far end ("window", log 2026-12-09 floors entry). Food blooms on one floor at a time; under an overhang it grows as mushrooms.
+const Q = new URLSearchParams(location.search), still = Q.has('still');
+let LIVE = null, ITEMS = [], BAKED = null, SKYC = null, LINKITEM = [], ZOOM = 1, PAN = [0, 0];
+function startLive() {
+  const rnd = ARENA.rngOf(7), T = TERRAIN;
+  const fixed = Array.from({ length: +(Q.get('bugs') || 24) }, (_, i) => Object.assign(T.randomGenome(rnd, Object.assign({}, T.DEF, { allSeer: 1, startShore: 0 })), { id: i + 1, wgain: 0.5 }));
+  LIVE = new VIVLAND.Vivland({ island: SEED, seed: 100 + SEED, fixed, window: 10, shore: Q.has('shore') ? 1 : null });
+  LIVE.eaten = 0; LIVE.linkN = 0;
+}
+function itemsOf() {
   const items = [];
-  for (const C of CH) items.push({ d: dep(C.c[0], C.c[1]) - C.z * 3, f: () => drawChunk(C, t) });
-  RAMPS.forEach((R, k) => !CH.some(C => inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6) && items.push({ d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - Math.max(R[2], R[5]) * 3 + 0.5, f: () => ramp(R, 700 + k * 31) }));
-  items.sort((a, b) => b.d - a.d); for (const it of items) it.f();
-  // ponds under a floor rain upwards into it
+  CH.forEach(C => items.push({ key: 'c' + C.id, d: dep(C.c[0], C.c[1]) - C.z * 3, f: () => drawChunk(C, 0) }));
+  RAMPS.forEach((R, k) => { const host = CH.find(C => inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6);
+    if (!host) items.push({ key: 'r' + k, d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - Math.max(R[2], R[5]) * 3 + 0.5, f: () => ramp(R, 700 + k * 31) }); });
+  items.sort((a, b) => b.d - a.d); return items;
+}
+function bake() {
+  V = view(); V.sc *= ZOOM; V.ca += PAN[0]; V.cb += PAN[1];
+  ITEMS = itemsOf(); const mk = () => { const c = document.createElement('canvas'); c.width = V.W; c.height = V.H; return c; };
+  SKYC = SKYC && SKYC.width === V.W && SKYC.height === V.H ? SKYC : mk(); g = SKYC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, V.W, V.H); Vivarium.sky(g, V, SKY, 0);
+  for (const it of ITEMS) { it.cv = mk(); g = it.cv.getContext('2d'); P = Vivarium.kit(g); it.f(); }
+  g = g0; P = Vivarium.kit(g);
+  // which layer a bug on region r or link L is drawn with: floors and terraces with their chunk; a link with its own layer or its host chunk
+  const idx = key => ITEMS.findIndex(it => it.key === key), F = LIVE.F, nT = F.links.length - WORLD.links.length;
+  LINKITEM = F.links.map((L, j) => { if (j < nT) return idx('c' + F.regs[L.a].floor); const k = j - nT, own = idx('r' + k); if (own >= 0) return own;
+    return idx('c' + F.regs[L.from[2] >= L.to[2] ? L.a : L.b].floor); });
+  BAKED = { rot: ROT, W: V.W, H: V.H, seed: SEED, zoom: ZOOM, pan: PAN.join() };
+}
+const layerOf = A => { const F = LIVE.F; if (A.link) return LINKITEM[F.links.indexOf(A.link)]; const r = F.regs[A.fall ? A.fall.id : A.reg]; return ITEMS.findIndex(it => it.key === 'c' + r.floor); };
+function drawFood(f) { const z = LIVE.F.regs[f[2]].z, q = pr(f[0], f[1], z), s = V.sc, px = V.dpr;
+  if (f[3]) { P.line([q, [q[0], q[1] - 0.5 * s]], { w: 1 * px, a: 0.8, seed: f[0] * 9 | 0, ends: false }); g.beginPath(); g.ellipse(q[0], q[1] - 0.5 * s, 0.35 * s, 0.2 * s, 0, Math.PI, 0); g.fillStyle = Pyro.tint('plum', 0.5); g.fill(); g.strokeStyle = Pyro.ink(0.8); g.lineWidth = px; g.stroke(); return; }
+  const bloom = f[2] === LIVE.bloomReg(); g.beginPath(); g.arc(q[0], q[1] - 0.15 * s, Math.max(1.8 * px, 0.17 * s), 0, TAU); g.fillStyle = bloom ? Pyro.tint('ember', 0.85) : Pyro.tint('ochre', 0.7); g.fill(); g.strokeStyle = Pyro.ink(0.8); g.lineWidth = 0.8 * px; g.stroke(); }
+function drawBug(B) {
+  const e = B.e, z = B.A.z + 0.05, s = V.sc, px = V.dpr, W = p => e.world(p), [c, psi] = e.shape(e.q), segs = c.map(W), hips = e.hips().map(W), feet = e.feet().map(W);
+  // shadow, then legs (outlined tubes with a knee), body tube head first, head ball with two feelers
+  const sh = segs.map(p => pr(p[0], p[1], B.A.fall ? B.A.fall.z : B.A.z)); g.fillStyle = Pyro.ink(0.13); for (const p of sh) { g.beginPath(); g.ellipse(p[0], p[1], 0.5 * s, 0.32 * s, 0, 0, TAU); g.fill(); }
+  // legs: hip, a knee lifted a little and pushed outward, the foot on the ground (lifted when the leg swings)
+  for (let i = 0; i < hips.length; i++) { const h = hips[i], f = feet[i], up = e.h[i] > 0.5 ? 0 : 0.18, k = [h[0] + (f[0] - h[0]) * 0.6, h[1] + (f[1] - h[1]) * 0.6];
+    P.line([pr(h[0], h[1], z + 0.25), pr(k[0], k[1], z + 0.42 + up), pr(f[0], f[1], z + up * 0.5)], { w: Math.max(0.8 * px, 0.06 * s), a: 0.85, seed: i + B.g.id * 31, ends: false }); }
+  // body: one stippled bead per segment, back to front, a darker head with two feelers
+  const tint = Pyro.tint(['ochre', 'rust', 'moss', 'clay', 'plum', 'sea'][B.g.id % 6], 0.35);
+  for (let k = segs.length - 1; k >= 0; k--) { const q = pr(segs[k][0], segs[k][1], z + 0.32), r = Math.max(1.5 * px, 0.34 * s);
+    P.ball(q[0], q[1], r, { ry: r * 0.78, rot: -Math.atan2(Math.sin(e.th + psi[k]) * 1, Math.cos(e.th + psi[k])) * 0, seed: B.g.id * 7 + k, wash: tint, n: 10, w: Math.max(0.8 * px, 0.05 * s) }); }
+  const hd = W([0.5, 0]), hq = pr(hd[0], hd[1], z + 0.36), hr = Math.max(1.4 * px, 0.24 * s); P.ball(hq[0], hq[1], hr, { fill: Pyro.ink(0.82), seed: B.g.id });
+  for (const sd of [-1, 1]) { const a1 = W([1.0, sd * 0.3]), a2 = W([1.4, sd * 0.7]); P.line([hq, pr(a1[0], a1[1], z + 0.75), pr(a2[0], a2[1], z + 0.65)], { w: Math.max(0.7 * px, 0.04 * s), a: 0.8, seed: B.g.id + sd, ends: false }); }
+}
+function frame(t) {
+  const Vn = view(); if (!BAKED || BAKED.rot !== ROT || BAKED.W !== Vn.W || BAKED.H !== Vn.H || BAKED.seed !== SEED || BAKED.zoom !== ZOOM || BAKED.pan !== PAN.join()) bake();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, V.W, V.H); g.drawImage(SKYC, 0, 0);
+  const per = ITEMS.map(() => ({ bugs: [], food: [] }));
+  for (const B of LIVE.bugs) { const k = layerOf(B.A); if (k >= 0) per[k].bugs.push(B); }
+  for (const f of LIVE.food) { const k = ITEMS.findIndex(it => it.key === 'c' + LIVE.F.regs[f[2]].floor); if (k >= 0) per[k].food.push(f); }
+  ITEMS.forEach((it, k) => { g.drawImage(it.cv, 0, 0); per[k].food.forEach(drawFood); per[k].bugs.sort((a, b) => dep(b.e.pos[0], b.e.pos[1]) - dep(a.e.pos[0], a.e.pos[1])).forEach(drawBug); });
   for (const C of CH) for (const L of C.levels) if (L.rainsTo !== undefined) { const U = CH[L.rainsTo]; for (let k = 0; k < 50; k++) { const u = (t * 0.08 + hn(k * 3.3)) % 1, x = L.c[0] + (hn(k) - 0.5) * 4, y = L.c[1] + (hn(k + 9) - 0.5) * 4, z = L.z + u * (U.z - U.depth * 0.4 - L.z), q = pr(x, y, z);
     g.fillStyle = Pyro.tint('sea', 0.75 * Math.sin(u * Math.PI)); g.beginPath(); g.ellipse(q[0], q[1], 1.6 * V.dpr, 3 * V.dpr, 0, 0, TAU); g.fill(); } }
-  P.label('seed ' + SEED + '  ·  n / p: another island  ·  q / e: turn', 16 * V.dpr, V.H - 16 * V.dpr, { size: 15 * V.dpr });
+  const h = LIVE.history[LIVE.history.length - 1], eat = LIVE.bugs.reduce((a, B) => a + B.food, 0), lk = LIVE.bugs.reduce((a, B) => a + B.A.st.links, 0), fl = LIVE.bugs.reduce((a, B) => a + B.A.st.falls, 0);
+  P.label(`seed ${SEED}  ·  season ${LIVE.gen + 1}, ${(LIVE.t / 50).toFixed(0)} s  ·  eaten ${eat}  ·  stairs and bridges taken ${lk}  ·  drifted down ${fl}` + (h ? `  ·  last season ${h.mean.toFixed(1)} each` : ''), 16 * V.dpr, V.H - 40 * V.dpr, { size: 14 * V.dpr });
+  P.label('drag: turn  ·  wheel: zoom  ·  n / p: another island  ·  q / e: turn  ·  space: pause', 16 * V.dpr, V.H - 16 * V.dpr, { size: 14 * V.dpr });
   g.globalAlpha = 1;
 }
 const SKY = { seed: 5, sky: null };
-const still = new URLSearchParams(location.search).has('still');
-function loop(ts) { frame(ts / 1000); if (!still) requestAnimationFrame(loop); }
+let paused = false, last = 0, acc = 0;
+function loop(ts) { const dt = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;
+  if (!paused) { acc += dt * 50 * +(Q.get('speed') || 1); let n = 0; while (acc >= 1 && n++ < 8) { LIVE.step(); acc -= 1; } if (acc > 4) acc = 0; }
+  frame(ts / 1000); if (!still) requestAnimationFrame(loop); }
+startLive();
+if (Q.get('ticks')) for (let k = 0; k < +Q.get('ticks'); k++) LIVE.step();
 requestAnimationFrame(loop);
-addEventListener('keydown', e => { if (e.key === 'q') ROT -= 0.2; if (e.key === 'e') ROT += 0.2; if (e.key === 'n' || e.key === 'p') { SEED = Math.max(1, SEED + (e.key === 'n' ? 1 : -1)); build(SEED); } if (still) frame(0); });
+addEventListener('keydown', e => { if (e.key === 'q') ROT -= 0.2; if (e.key === 'e') ROT += 0.2; if (e.key === ' ') paused = !paused;
+  if (e.key === 'n' || e.key === 'p') { SEED = Math.max(1, SEED + (e.key === 'n' ? 1 : -1)); build(SEED); startLive(); BAKED = null; ZOOM = 1; PAN = [0, 0]; } if (still) frame(0); });
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, rot: ROT, moved: 0 }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { ROT = drag.rot + dx * 0.008; } });
+cv.addEventListener('pointerup', () => { drag = null; });
+cv.addEventListener('wheel', e => { e.preventDefault(); ZOOM = Math.max(1, Math.min(5, ZOOM * Math.exp(-e.deltaY * 0.0015)));
+  if (ZOOM > 1) { const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * V.dpr - V.W / 2, my = (e.clientY - r.top) * V.dpr - V.H / 2; PAN = [mx / V.sc * 0.3 + PAN[0] * 0.7, -my / (V.sc * V.CT) * 0.3 + PAN[1] * 0.7]; } else PAN = [0, 0]; }, { passive: false });
 </script>
 </body>
 </html>
