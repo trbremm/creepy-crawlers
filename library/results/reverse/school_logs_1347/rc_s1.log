@@ -1,0 +1,49 @@
+gear school s1: 182 episodes, 2363 train labels (0.38 back), 465 held out, 4000 steps
+gear s1 step 1 m 1 loss 1.0291 0s
+gear s1 step 100 m 1 loss 0.9027 14s
+gear s1 step 200 m 1 loss 1.1462 27s
+gear s1 step 300 m 1 loss 1.0535 39s
+gear s1 step 400 m 1 loss 1.0449 53s
+gear s1 step 500 m 1 loss 0.8532 66s
+gear s1 screen at 500: {"tight": {"eaten": 3, "rev": 0.508, "time": 7.97}, "wall": {"eaten": 3, "rev": 0.509, "time": 8.01}, "pocket": {"eaten": 1, "rev": 0.488, "time": 26.33}, "wedge": {"eaten": 1, "rev": 0.304, "time": 27.87}, "rev_max": 0.509, "latch": false, "score": 5.0}
+gear s1 step 600 m 1 loss 1.1276 129s
+gear s1 step 700 m 1 loss 0.9700 142s
+gear s1 step 800 m 1 loss 0.9337 155s
+gear s1 step 900 m 1 loss 0.9306 168s
+gear s1 step 1000 m 1 loss 1.0301 180s
+gear s1 screen at 1000: {"tight": {"eaten": 3, "rev": 0.532, "time": 8.15}, "wall": {"eaten": 3, "rev": 0.53, "time": 8.25}, "pocket": {"eaten": 2, "rev": 0.507, "time": 15.96}, "wedge": {"eaten": 3, "rev": 0.471, "time": 14.43}, "rev_max": 0.532, "latch": false, "score": 8.0}
+gear s1 step 1100 m 1 loss 0.9679 223s
+gear s1 step 1200 m 1 loss 1.0451 235s
+gear s1 step 1300 m 1 loss 0.9185 247s
+gear s1 step 1400 m 1 loss 0.7995 260s
+gear s1 step 1500 m 1 loss 0.9996 273s
+gear s1 screen at 1500: {"tight": {"eaten": 3, "rev": 0.536, "time": 9.23}, "wall": {"eaten": 3, "rev": 0.537, "time": 9.35}, "pocket": {"eaten": 3, "rev": 0.549, "time": 10.17}, "wedge": {"eaten": 3, "rev": 0.533, "time": 11.03}, "rev_max": 0.549, "latch": false, "score": 9.0}
+gear s1 step 1600 m 3 loss 0.9690 330s
+gear s1 step 1700 m 2 loss 0.8374 354s
+gear s1 step 1800 m 3 loss 0.9552 376s
+gear s1 step 1900 m 1 loss 0.9221 397s
+gear s1 step 2000 m 3 loss 1.0395 424s
+gear s1 screen at 2000: {"tight": {"eaten": 3, "rev": 0.547, "time": 10.5}, "wall": {"eaten": 3, "rev": 0.543, "time": 10.07}, "pocket": {"eaten": 3, "rev": 0.548, "time": 11.09}, "wedge": {"eaten": 3, "rev": 0.551, "time": 11.08}, "rev_max": 0.551, "latch": false, "score": 9.0}
+gear s1 step 2100 m 1 loss 1.0631 475s
+gear s1 step 2200 m 1 loss 0.9536 498s
+gear s1 step 2300 m 2 loss 0.8960 520s
+gear s1 step 2400 m 1 loss 1.0010 543s
+gear s1 step 2500 m 2 loss 1.1374 565s
+gear s1 screen at 2500: {"tight": {"eaten": 3, "rev": 0.082, "time": 5.83}, "wall": {"eaten": 1, "rev": 0.499, "time": 27.29}, "pocket": {"eaten": 0, "rev": 0.486, "time": 30.0}, "wedge": {"eaten": 0, "rev": 0.515, "time": 30.0}, "rev_max": 0.515, "latch": false, "score": 2.0}
+gear s1 step 2600 m 3 loss 1.0466 652s
+gear s1 step 2700 m 1.5 loss 0.9951 675s
+gear s1 step 2800 m 1.5 loss 0.9825 700s
+gear s1 step 2900 m 1.5 loss 0.8904 724s
+gear s1 step 3000 m 1.5 loss 0.7878 749s
+gear s1 screen at 3000: {"tight": {"eaten": 3, "rev": 0.009, "time": 4.39}, "wall": {"eaten": 3, "rev": 0.454, "time": 11.89}, "pocket": {"eaten": 1, "rev": 0.562, "time": 26.84}, "wedge": {"eaten": 0, "rev": 0.494, "time": 30.0}, "rev_max": 0.562, "latch": false, "score": 4.0}
+gear s1 step 3100 m 1.5 loss 0.9706 825s
+gear s1 step 3200 m 3 loss 0.9425 849s
+gear s1 step 3300 m 1 loss 0.8923 869s
+gear s1 step 3400 m 1 loss 0.8229 891s
+gear s1 step 3500 m 2 loss 0.9882 914s
+gear s1 step 3600 m 2 loss 1.0132 937s
+gear s1 step 3700 m 2 loss 0.8340 959s
+gear s1 step 3800 m 3 loss 0.7608 981s
+gear s1 step 3900 m 1 loss 0.7998 1002s
+gear s1 step 4000 m 3 loss 0.8707 1023s
+gear_avg_s1_rc {"m0.5": {"acc": 0.418, "back_recall": 0.356, "k_acc": 0.391}, "m1": {"acc": 0.716, "back_recall": 0.644, "k_acc": 0.665}, "m2": {"acc": 0.692, "back_recall": 0.588, "k_acc": 0.348}, "m3": {"acc": 0.754, "back_recall": 0.768, "k_acc": 0.67}}

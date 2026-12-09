@@ -353,3 +353,6 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   crevice 21/24, wedge 18/24, tight turns unslowed. Rate: 2 of 8 seeds beat the hand rule, 6 of 8 beat forward only, 2 of 8 still latch.
 - **Lessons:** when no rule should teach, let the body try both ways from copies of itself; judge the cell in the body, not by label accuracy
   (.72 beat .85); a decision that must end needs a measure of how long it has lasted, and a travelling front on a relay chain is one.
+- **Screen in the body, early and often (12-09 PM):** 12 short runs on training-side scenes rank seeds as the 192-run fresh test does and flag
+  latching by step 1,000; a seed's snapshots swing in and out of latching, so screen every snapshot and keep the best clean one. Retraining
+  on the toy's newer bend board did not beat the old cell there (best tie): scenes that all start cold teach a start-up program, not a reading.

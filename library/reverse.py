@@ -239,6 +239,32 @@ def scenes_cmd():
     fn = f'{OUT}/scenes_{arm.replace(":", "_")}_ns{ns}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
 
 
+# ------------------------------------------------------------------ the early latch screen
+SCREEN_S0 = int(os.environ.get('SCREEN_S0', '700000'))                    # training-side scenes, never the fresh set (S0 950000)
+
+
+@torch.no_grad()
+def screen(policy_fn, n=3):
+    """a small closed-loop test of a gear policy (made fresh per episode by policy_fn) on n starts of each scene, bug A ->
+    the largest reverse share over the scenes (a latching cell backs up all the time once it starts), eaten per scene, latch flag"""
+    out = {}
+    for k in ('tight', 'wall', 'pocket', 'wedge'):
+        rr = [episode(k, SCREEN_S0 + i, 12, policy_fn(), 'A') for i in range(n)]
+        out[k] = dict(eaten=sum(r['eaten'] for r in rr), rev=round(float(np.mean([r['rev_share'] for r in rr])), 3), time=round(float(np.mean([r['time'] for r in rr])), 2))
+    out['rev_max'] = max(out[k]['rev'] for k in ('tight', 'wall', 'pocket', 'wedge')); out['latch'] = out['rev_max'] > 0.8   # a latched cell backs up ~all the time somewhere
+    out['score'] = out['pocket']['eaten'] + out['wedge']['eaten'] + (out['tight']['eaten'] + out['wall']['eaten']) / 2
+    out['cost'] = round(float(np.mean([out[k]['time'] for k in ('tight', 'wall', 'pocket', 'wedge')])), 2); return out   # mean time to food (30 s if not), the pick key
+
+
+def screen_cmd():
+    """CELLS=a,b,... [BEND] -> screen each cell -> results/reverse/screen_<TAG>.json"""
+    res = {}
+    for c in os.environ.get('CELLS', 'gear_avg_s1_r').split(','):
+        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
+        print(c, json.dumps(res[c]), f'{time.time() - t0:.0f}s', flush=True)
+    fn = f'{OUT}/screen_{BEND}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
+
+
 # ------------------------------------------------------------------ the trial school: the body tries, the outcome labels
 OPTS = [(1.0, 1.0, 0.0)] + [(-1.0, k, d) for k in (0.0, 1.0) for d in (2.0, 4.0, 6.0)]   # (gear, back-steer scale, seconds): go on; back 2, 4 or 6 s, straight or steering
 LOSS, SHARP, LONG = os.environ.get('LOSS', 'mse'), float(os.environ.get('SHARP', '6')), int(os.environ.get('LONG', '0'))
@@ -320,7 +346,7 @@ def record_cmd():
                 seed = 500000 + 1000 * rnd + 37 * i + 7 * ns + kinds.index(k); rng = np.random.default_rng(seed + 1)
                 driver = GearCell(drv) if drv and rng.random() < 0.7 else Explore(rng)
                 F, L = record_wood(seed, ns, 'ABC'[i % 3], driver, cont) if k == 'wood' else record_episode(k, seed, ns, 'ABC'[i % 3], driver, cont)
-                eps.append(dict(kind=k, ns=ns, seed=seed, F=torch.tensor(F), L=torch.tensor(L)))
+                eps.append(dict(kind=k, ns=ns, seed=seed, bend=BEND, F=torch.tensor(F), L=torch.tensor(L)))
                 print(f'record r{rnd} shard {sh} {k} ns{ns} ep {i}: {len(F)} ticks, {len(L)} labels, back better at {np.mean((L[:, 2:].min(1) < L[:, 1] - MARGIN)) if len(L) else 0:.2f}  {time.time() - t0:.0f}s', flush=True)
     torch.save(eps, f'{OUT}/rec_r{rnd}_{sh}.pt')
 
@@ -366,6 +392,8 @@ def load_recs(rounds):
     eps = []
     for f in sorted(os.listdir(OUT)):
         if f.startswith('rec_r') and f.endswith('.pt') and int(f[5:].split('_')[0]) in rounds: eps += torch.load(f'{OUT}/{f}')
+    rb = os.environ.get('RBEND', 'all')                                  # labels from one bend board only (episodes before 12-09 13:47 are joint)
+    if rb != 'all': eps = [e for e in eps if e.get('bend', 'joint') == rb]
     if RULER:
         for e in eps: e['F'] = with_ruler(e['F'])
     return eps
@@ -381,7 +409,13 @@ def school_cmd():
     if LONG:
         XL, GL, WGL, KKL, WKL, EPL = long_windows(eps, LONG); trl = np.where(~np.isin(EPL.numpy(), held))[0]
     tr = np.where(~te.numpy())[0]; print(f'gear school s{seed}: {len(eps)} episodes, {len(tr)} train labels ({(G[tr] < 0).float().mean():.2f} back), {int(te.sum())} held out, {steps} steps', flush=True)
-    net = SC.Part(seed); opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.01'))); hist = []; t0 = time.time(); MS = [float(x) for x in os.environ.get('MS', '0.5,0.75,1,2,3').split(',')]
+    CKPT = [int(x) for x in os.environ.get('CKPT', '').split(',') if x]; screens = {}; snaps = {}
+    net = SC.Part(seed); init = os.environ.get('INIT')
+    if init:                                                                 # fine-tune a shelf gear cell (owner 12-09: small step, saved as its own entry)
+        q = lib.load(init); lg = lambda v: torch.log(v / (1 - v))
+        with torch.no_grad():
+            net.r_raw.copy_(lg(q['r'])); net.th.copy_(q['th']); net.z_raw.copy_(lg(q['z'])); net.B.copy_(q['B']); net.G.copy_(q['G']); net.A.copy_(q['A']); net.base.copy_(q['base'])
+    opt = torch.optim.Adam(net.parameters(), lr=float(os.environ.get('LR', '0.01'))); hist = []; t0 = time.time(); MS = [float(x) for x in os.environ.get('MS', '0.5,0.75,1,2,3').split(',')]
     for step in range(1, steps + 1):
         i = torch.tensor(rng.choice(trl if LONG else tr, 24 if LONG else 48)); m = 1.0 if step <= curr else float(rng.choice(MS))
         st = DN.DenseStrip([None if x == 'F' else net.part() for x in LAY], m, True, rng)
@@ -397,12 +431,21 @@ def school_cmd():
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if step % 100 == 0 or step == 1:
             hist.append(dict(step=step, loss=round(loss.item(), 4))); print(f'gear s{seed} step {step} m {m:g} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
-    p = net.part(True); sc = gear_test(p, X[te], G[te], WG[te], KK[te], WK[te]); name = f'gear_avg_s{seed}{tag}'
+        if step in CKPT:                                                     # the early latch screen on a snapshot, in the body
+            pc = net.part(True); snaps[step] = pc; screens[step] = screen(lambda: GearCell(pc)); print(f'gear s{seed} screen at {step}: {json.dumps(screens[step])}', flush=True)
+    p = net.part(True); picked = steps
+    if CKPT:                                                                 # keep the best snapshot by the body screen (training-side scenes), latched ones never
+        screens[steps] = screen(lambda: GearCell(p)); snaps[steps] = p; print(f'gear s{seed} screen at {steps}: {json.dumps(screens[steps])}', flush=True)
+        if os.environ.get('PICK', '1') == '1':
+            ok = [st for st in screens if not screens[st]['latch']]
+            if ok: picked = min(ok, key=lambda st: (screens[st]['cost'], -st)); p = snaps[picked]
+        print(f'gear s{seed} picked snapshot {picked}', flush=True)
+    sc = gear_test(p, X[te], G[te], WG[te], KK[te], WK[te]); name = f'gear_avg_s{seed}{tag}'
     meta = dict(kind='cell', job='gear', seed=seed, port=dict(slots=LAY, out_slices=OUTS, fields=['eyes (eL-eR, eL+eR)', 'steer want (s, ruler: mean arrow of the distance-clocked relay chain)' if RULER else 'steer want (s, 0)', 'feelers (fl-fr, max)', 'body (turn rate/2, forward speed/2 m/s smoothed 0.5 s)'],
                 outputs=['gear (sign: >= 0 forward, < 0 backward)', 'back-steer scale k = clip((x+1)/2, 0, 1)'], pair='mirror pair, even outputs: (g(f) + g(mirror f)) / 2'),
-                school=dict(script='library/reverse.py school', env=dict(SEED=seed, STEPS=steps, CURR=curr, RECS=rounds, WIN=W, LOSS=LOSS, SHARP=SHARP, LONG=LONG, RULER=RULER, LR=os.environ.get('LR', '0.01')), labels=len(tr), avg=True, ms=MS,
+                school=dict(script='library/reverse.py school', env=dict(SEED=seed, STEPS=steps, CURR=curr, RECS=rounds, WIN=W, LOSS=LOSS, SHARP=SHARP, LONG=LONG, RULER=RULER, LR=os.environ.get('LR', '0.01'), INIT=os.environ.get('INIT')), labels=len(tr), avg=True, ms=MS,
                             teacher='none: trial labels (copies of the bug try go-on vs back 2/4/6 s straight/steering; outcome = time to the target)'),
-                scores=sc, ready=sc['m1']['acc'] >= 0.8, bar='gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x', hist=hist)
+                scores=sc, ready=sc['m1']['acc'] >= 0.8, bar='gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x', hist=hist, screens=screens, picked=picked, bend=os.environ.get('RBEND', 'all'), board=BEND)
     lib.save(name, p, meta); print(name, json.dumps(sc), flush=True)
 
 
@@ -450,4 +493,4 @@ def ref_cmd():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'scenes'
-    dict(scenes=scenes_cmd, record=record_cmd, school=school_cmd, wood=wood_cmd, ref=ref_cmd, export=export_cmd)[cmd]()
+    dict(scenes=scenes_cmd, record=record_cmd, school=school_cmd, wood=wood_cmd, ref=ref_cmd, export=export_cmd, screen=screen_cmd)[cmd]()
