@@ -6,6 +6,7 @@
 <title>Vivarium: layered floating islands, grown from a seed</title>
 <script src="../style/pyro.js"></script>
 <script src="../style/vivarium.js"></script>
+<script src="../style/inkbug.js"></script>
 <script src="../arena/parts.js"></script>
 <script>VBUG.load(VBUG.parts);</script>
 <script src="../arena/arena.js"></script>
@@ -167,7 +168,7 @@ function drawUpsideDown(C, t) {   // surreal: a meadow hanging grass-down, its s
 // and ramps carry them between floors, they drift down off an edge when another floor lies below, a link's foot shows food near its
 // far end ("window", log 2026-12-09 floors entry). Food blooms on one floor at a time; under an overhang it grows as mushrooms.
 const Q = new URLSearchParams(location.search), still = Q.has('still');
-let LIVE = null, ITEMS = [], BAKED = null, SKYC = null, LINKITEM = [], ZOOM = 1, PAN = [0, 0];
+let FRAME = 0, LIVE = null, ITEMS = [], BAKED = null, SKYC = null, LINKITEM = [], ZOOM = 1, PAN = [0, 0];
 function startLive() {
   const rnd = ARENA.rngOf(7), T = TERRAIN;
   const fixed = Array.from({ length: +(Q.get('bugs') || 24) }, (_, i) => Object.assign(T.randomGenome(rnd, Object.assign({}, T.DEF, { allSeer: 1, startShore: 0 })), { id: i + 1, wgain: 0.5 }));
@@ -197,21 +198,15 @@ const layerOf = A => { const F = LIVE.F; if (A.link) return LINKITEM[F.links.ind
 function drawFood(f) { const z = LIVE.F.regs[f[2]].z, q = pr(f[0], f[1], z), s = V.sc, px = V.dpr;
   if (f[3]) { P.line([q, [q[0], q[1] - 0.5 * s]], { w: 1 * px, a: 0.8, seed: f[0] * 9 | 0, ends: false }); g.beginPath(); g.ellipse(q[0], q[1] - 0.5 * s, 0.35 * s, 0.2 * s, 0, Math.PI, 0); g.fillStyle = Pyro.tint('plum', 0.5); g.fill(); g.strokeStyle = Pyro.ink(0.8); g.lineWidth = px; g.stroke(); return; }
   const bloom = f[2] === LIVE.bloomReg(); g.beginPath(); g.arc(q[0], q[1] - 0.15 * s, Math.max(1.8 * px, 0.17 * s), 0, TAU); g.fillStyle = bloom ? Pyro.tint('ember', 0.85) : Pyro.tint('ochre', 0.7); g.fill(); g.strokeStyle = Pyro.ink(0.8); g.lineWidth = 0.8 * px; g.stroke(); }
-function drawBug(B) {
-  const e = B.e, z = B.A.z + 0.05, s = V.sc, px = V.dpr, W = p => e.world(p), [c, psi] = e.shape(e.q), segs = c.map(W), hips = e.hips().map(W), feet = e.feet().map(W);
-  // shadow, then legs (outlined tubes with a knee), body tube head first, head ball with two feelers
-  const sh = segs.map(p => pr(p[0], p[1], B.A.fall ? B.A.fall.z : B.A.z)); g.fillStyle = Pyro.ink(0.13); for (const p of sh) { g.beginPath(); g.ellipse(p[0], p[1], 0.5 * s, 0.32 * s, 0, 0, TAU); g.fill(); }
-  // legs: hip, a knee lifted a little and pushed outward, the foot on the ground (lifted when the leg swings)
-  for (let i = 0; i < hips.length; i++) { const h = hips[i], f = feet[i], up = e.h[i] > 0.5 ? 0 : 0.18, k = [h[0] + (f[0] - h[0]) * 0.6, h[1] + (f[1] - h[1]) * 0.6];
-    P.line([pr(h[0], h[1], z + 0.25), pr(k[0], k[1], z + 0.42 + up), pr(f[0], f[1], z + up * 0.5)], { w: Math.max(0.8 * px, 0.06 * s), a: 0.85, seed: i + B.g.id * 31, ends: false }); }
-  // body: one stippled bead per segment, back to front, a darker head with two feelers
-  const tint = Pyro.tint(['ochre', 'rust', 'moss', 'clay', 'plum', 'sea'][B.g.id % 6], 0.35);
-  for (let k = segs.length - 1; k >= 0; k--) { const q = pr(segs[k][0], segs[k][1], z + 0.32), r = Math.max(1.5 * px, 0.34 * s);
-    P.ball(q[0], q[1], r, { ry: r * 0.78, rot: -Math.atan2(Math.sin(e.th + psi[k]) * 1, Math.cos(e.th + psi[k])) * 0, seed: B.g.id * 7 + k, wash: tint, n: 10, w: Math.max(0.8 * px, 0.05 * s) }); }
-  const hd = W([0.5, 0]), hq = pr(hd[0], hd[1], z + 0.36), hr = Math.max(1.4 * px, 0.24 * s); P.ball(hq[0], hq[1], hr, { fill: Pyro.ink(0.82), seed: B.g.id });
-  for (const sd of [-1, 1]) { const a1 = W([1.0, sd * 0.3]), a2 = W([1.4, sd * 0.7]); P.line([hq, pr(a1[0], a1[1], z + 0.75), pr(a2[0], a2[1], z + 0.65)], { w: Math.max(0.7 * px, 0.04 * s), a: 0.8, seed: B.g.id + sd, ends: false }); }
+function drawBug(B) {   // the critters toy's own bug drawing (docs/style/inkbug.js, from walk/web/page.html), in world metres
+  const z = B.A.z; B.look = B.look || InkBug.lookOf(B.g.id * 97 + 13);
+  g.save(); g.setTransform(V.sc * V.RC, V.sc * V.CT * V.RS, V.sc * V.RS, -V.sc * V.CT * V.RC, V.W / 2 - V.ca * V.sc, V.H / 2 + V.cb * V.sc * V.CT);
+  g.translate(V.UX * z * V.TT, V.UY * z * V.TT);
+  InkBug.bug(g, B.e, { sc: V.sc, frame: FRAME, lift: [V.UX * V.TT, V.UY * V.TT], look: B.look });
+  g.restore();
 }
 function frame(t) {
+  FRAME++;
   const Vn = view(); if (!BAKED || BAKED.rot !== ROT || BAKED.W !== Vn.W || BAKED.H !== Vn.H || BAKED.seed !== SEED || BAKED.zoom !== ZOOM || BAKED.pan !== PAN.join()) bake();
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, V.W, V.H); g.drawImage(SKYC, 0, 0);
   const per = ITEMS.map(() => ({ bugs: [], food: [] }));
