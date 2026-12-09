@@ -1,0 +1,117 @@
+{
+ "name": "twoway_s3",
+ "kind": "chain",
+ "job": "twoway",
+ "seed": 3,
+ "ready": false,
+ "port": {
+  "layout": "chain: [field] [part] x n [field]",
+  "reads": "forward tick: the slice before (head field at the head); backward tick (G negated): the slice after (tail field at the tail)",
+  "writes": "own arrow x",
+  "lag": 1,
+  "ops": "forward = the part; backward = the same points with G -> -G (end-for-end mirror); not stepped between ticks: holds"
+ },
+ "runtime": "library/twoway.py Tape (DenseStrip, averaged links, any density)",
+ "bar": "counter level RMSE < 0.05 at 16 slices, density 0.5-3x",
+ "school": {
+  "script": "library/twoway.py",
+  "env": {
+   "SEED": 3,
+   "STEPS": 3000,
+   "CURR": 800,
+   "LR": 0.003,
+   "NS": 12,
+   "INIT": "relay_avg_s3"
+  },
+  "steps": 3000,
+  "slices": 12,
+  "signal": "shift-register strings in runs (switch p .3): half thermometer +-0.8, half random values; density 1x for CURR steps then 0.5-3x"
+ },
+ "scores": {
+  "n12_m0.5_d0": {
+   "level": 0.1524,
+   "tape": 0.3808
+  },
+  "n12_m0.5_d1": {
+   "level": 0.1038,
+   "tape": 0.2668
+  },
+  "n12_m1.0_d0": {
+   "level": 0.0402,
+   "tape": 0.2053
+  },
+  "n12_m2.0_d0": {
+   "level": 0.0458,
+   "tape": 0.2261
+  },
+  "n12_m2.0_d1": {
+   "level": 0.0453,
+   "tape": 0.2289
+  },
+  "n12_m3.0_d0": {
+   "level": 0.0427,
+   "tape": 0.2301
+  },
+  "n12_m3.0_d1": {
+   "level": 0.0418,
+   "tape": 0.231
+  },
+  "n16_m0.5_d0": {
+   "level": 0.1369,
+   "tape": 0.3144
+  },
+  "n16_m0.5_d1": {
+   "level": 0.0512,
+   "tape": 0.4749
+  },
+  "n16_m1.0_d0": {
+   "level": 0.0402,
+   "tape": 0.2308
+  },
+  "n16_m2.0_d0": {
+   "level": 0.0423,
+   "tape": 0.2813
+  },
+  "n16_m2.0_d1": {
+   "level": 0.0349,
+   "tape": 0.2761
+  },
+  "n16_m3.0_d0": {
+   "level": 0.0323,
+   "tape": 0.2354
+  },
+  "n16_m3.0_d1": {
+   "level": 0.0379,
+   "tape": 0.272
+  },
+  "n24_m0.5_d0": {
+   "level": 0.0253,
+   "tape": 0.4557
+  },
+  "n24_m0.5_d1": {
+   "level": 0.0388,
+   "tape": 0.517
+  },
+  "n24_m1.0_d0": {
+   "level": 0.0327,
+   "tape": 0.3079
+  },
+  "n24_m2.0_d0": {
+   "level": 0.0213,
+   "tape": 0.3672
+  },
+  "n24_m2.0_d1": {
+   "level": 0.0184,
+   "tape": 0.3733
+  },
+  "n24_m3.0_d0": {
+   "level": 0.0254,
+   "tape": 0.3609
+  },
+  "n24_m3.0_d1": {
+   "level": 0.0259,
+   "tape": 0.3443
+  }
+ },
+ "log": "LOG 2026-12-09 (decision volume: integrator)"
+}
