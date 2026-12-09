@@ -20,29 +20,28 @@ const hn = Pyro.hn, TAU = Math.PI * 2;
 let ROT = +(new URLSearchParams(location.search).get('rot') || 0.55);
 function view() {
   const dpr = Math.min(2, devicePixelRatio || 1), W = cv.width = Math.round(innerWidth * dpr), H = cv.height = Math.round(innerHeight * dpr);
-  const CT = Math.cos(0.9553), TT = Math.tan(0.9553), sc = Math.min(W / 120, H / 80);
-  return { sc, ca: 0, cb: -2, W, H, CT, TT, RC: Math.cos(ROT), RS: Math.sin(ROT), UX: -Math.sin(ROT), UY: Math.cos(ROT), dpr, rot: ROT };
+  const CT = Math.cos(0.9553), TT = Math.tan(0.9553), sc = Math.min(W / 80, H / 62);
+  return { sc, ca: -3, cb: 8, W, H, CT, TT, RC: Math.cos(ROT), RS: Math.sin(ROT), UX: -Math.sin(ROT), UY: Math.cos(ROT), dpr, rot: ROT };
 }
 const blob = (r, seed, k = 0.12) => a => r * (1 + k * Math.sin(3 * a + seed) + 0.6 * k * Math.sin(5 * a + seed * 2) + 0.4 * k * Math.sin(9 * a + seed * 3));
 const polyOf = (cx, cy, rim, n = 40) => { const P = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, r = rim(a); P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return P; };
 const inside = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 
 // ---------- the world: chunks (floating pieces) with terraces (raised or sunken levels) and ramps ----------
-const CH = [
-  { name: 'meadow', c: [0, 0], z: 0, rim: blob(21, 1), tex: 'grass', depth: 34, seed: 11,
-    levels: [ { name: 'stone mesa', c: [-6, 7], z: 5, rim: blob(8, 4, 0.18), tex: 'stone' }, { name: 'boulder top', c: [-8, 9], z: 8.5, rim: blob(3.6, 9, 0.2), tex: 'stone' },
-              { name: 'pond', c: [8, -5], z: -1.6, rim: blob(5.5, 6, 0.15), tex: 'water', sunk: true }, { name: 'mud', c: [9, -4.5], z: -0.4, rim: blob(8, 6, 0.12), tex: 'mud', sunk: true, under: true } ] },
-  { name: 'dune', c: [36, 16], z: 9, rim: blob(12, 2), tex: 'sand', depth: 22, seed: 23, levels: [ { name: 'clay shelf', c: [38, 19], z: 12.5, rim: blob(6, 8, 0.2), tex: 'clay' } ] },
-  { name: 'fen', c: [-34, -12], z: -7, rim: blob(13, 3), tex: 'mud', depth: 20, seed: 37, levels: [ { name: 'pool', c: [-35, -13], z: -8, rim: blob(5, 5, 0.2), tex: 'water', sunk: true } ] },
-  { name: 'moss knoll', c: [6, -36], z: 3, rim: blob(9, 5), tex: 'moss', depth: 16, seed: 41, levels: [ { name: 'knoll', c: [6, -36], z: 6, rim: blob(5, 7, 0.15), tex: 'moss' } ] },
+const CH = [   // stacked: chunks float over other chunks, so there is ground under ground (owner 08:26: "levels, overlaps")
+  { name: 'meadow', c: [0, 0], z: 0, rim: blob(22, 1), tex: 'grass', depth: 30, seed: 11,
+    levels: [ { c: [-11, 9], z: 4, rim: blob(6, 4, 0.18), tex: 'stone' }, { c: [9, -9], z: -1.6, rim: blob(4.5, 6, 0.15), tex: 'water', sunk: true }, { c: [9.5, -8.5], z: -0.4, rim: blob(6.8, 6, 0.12), tex: 'mud', sunk: true, under: true } ] },
+  { name: 'dune', c: [7, 7], z: 12, rim: blob(10, 2), tex: 'sand', depth: 9, seed: 23, levels: [ { c: [9, 9], z: 15, rim: blob(5, 8, 0.2), tex: 'clay' } ] },
+  { name: 'moss top', c: [-2, 16], z: 24, rim: blob(5.5, 5), tex: 'moss', depth: 6, seed: 41, levels: [] },
+  { name: 'fen', c: [-24, -16], z: -13, rim: blob(12, 3), tex: 'mud', depth: 14, seed: 37, levels: [ { c: [-25, -17], z: -14, rim: blob(4.5, 5, 0.2), tex: 'water', sunk: true } ] },
+  { name: 'ledge', c: [-19, 2], z: 7, rim: blob(6, 9), tex: 'stone', depth: 5, seed: 53, levels: [] },
 ];
-const RAMPS = [   // [x0, y0, z0, x1, y1, z1, width, kind]: earth ramps up a level, plank bridges across the sky
-  [-0.5, 5.5, 0, 0.6, 12.5, 5, 2.2, 'earth'],
-  [-6.3, 7.5, 5, -8, 9.3, 8.5, 1.3, 'steps'],
-  [16, 6, 0, 27, 12, 9, 2.4, 'bridge'],
-  [-16, -8, 0, -24, -11, -7, 3.2, 'earth-bridge'],
-  [3, -18, 0, 5, -28.5, 3, 2.2, 'bridge'],
-  [8, -33.5, 3, 7.5, -38, 6, 1.4, 'earth'],
+const RAMPS = [   // [x0, y0, z0, x1, y1, z1, width, kind]
+  [-4.5, 6, 0, -8.5, 7.5, 4, 2.0, 'earth'],                  // meadow up to the stone step
+  [-14, 7, 4, -16.5, 4, 7, 1.6, 'earth'],                    // stone step up to the ledge
+  [-15, -1, 7, -6, -1.5, 12, 2.0, 'bridge'],                 // ledge across to the dune, over the meadow
+  [3, 15, 15, 0, 13, 24, 1.4, 'float'],                      // floating stairs: dune up to the moss top, no support
+  [-14, -12, 0, -20, -10, -13, 2.6, 'earth'],                // down the meadow's side to the fen
 ];
 for (const C of CH) { C.P = polyOf(C.c[0], C.c[1], C.rim); for (const L of C.levels) L.P = polyOf(L.c[0], L.c[1], L.rim); C.rings = Vivarium.ringsFor({ rim: C.rim, depth: C.depth, K: 9, N: 48, seed: C.seed }); }
 
@@ -101,6 +100,9 @@ function banks(Q, z0, z1, seed) {   // the inside of a hollow: the walls that fa
 function ramp(R, seed) {
   const [x0, y0, z0, x1, y1, z1, w, kind] = R, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
   const top = [pr(x0 + nx, y0 + ny, z0), pr(x1 + nx, y1 + ny, z1), pr(x1 - nx, y1 - ny, z1), pr(x0 - nx, y0 - ny, z0)];
+  if (kind === 'float') { const n = 9; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, cx = x0 + dx * u + Math.sin(u * 5) * 1.5, cy = y0 + dy * u + Math.cos(u * 5) * 1.5, z = z0 + (z1 - z0) * u, r = 0.9;
+      const stone = Vivarium.ringsFor({ rim: () => r, depth: 1.2, K: 3, N: 12, seed: seed + k }); Vivarium.chunk(g, V, stone, cx, cy, z, seed + k, 0);
+      const S = stone[0].pts.map(p => pr(cx + p[0], cy + p[1], z)); path(S); g.fillStyle = 'rgb(236,222,190)'; g.fill(); P.line(S.concat([S[0]]), { w: 1 * V.dpr, a: 0.85, seed: seed + k, ends: false }); } return; }
   const bridge = kind.includes('bridge'), th = bridge ? (kind === 'bridge' ? 0.5 : 1.6) : 0;
   // the side that faces the eye
   const sd = dep(nx, ny) < 0 ? 1 : -1, sx = nx * sd, sy = ny * sd;
@@ -125,7 +127,10 @@ function drawChunk(C, t) {
     banks(L.P, L.z, top, C.seed + 5); texture(L.P, L.z, L.tex, C.seed + 7, null); }
   for (const L of lv) { if (L.sunk) continue; const base = lv.filter(M => !M.sunk && M.z < L.z && inside(M.P, L.c[0], L.c[1])).reduce((m, M) => Math.max(m, M.z), C.z);
     cliffs(L.P, base, L.z, C.seed + 13, false); texture(L.P, L.z, L.tex, C.seed + 17, lv.filter(M => !M.sunk && M.z > L.z).map(M => M.P)); }
-  RAMPS.forEach((R, k) => { if (inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4])) ramp(R, 700 + k * 31); });
+  RAMPS.forEach((R, k) => { if (R[2] === C.z && R[5] !== C.z && false) return; if (inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6) ramp(R, 700 + k * 31); });
+  // shade: every chunk that floats above this one throws its outline down on it, straight down, as a hatched patch
+  for (const U of CH) if (U !== C && U.z > C.z + 2) { const Q = U.P.map(q => pr(q[0] - 0.12 * (U.z - C.z), q[1] + 0.08 * (U.z - C.z), C.z)); g.save(); path(C.P.map(q => pr(q[0], q[1], C.z))); g.clip();
+    path(Q); g.fillStyle = Pyro.ink(0.1); g.fill(); P.hatchPoly(Q, { gap: 4 * V.dpr, ang: -0.6, a: 0.35, w: 0.8 * V.dpr, seed: U.seed + C.seed, broken: 0.5, view: [V.W, V.H] }); g.restore(); }
 }
 function drawUpsideDown(C, t) {   // surreal: a meadow hanging grass-down, its soil pointing at the sky
   const rings = C.rings.map(R => ({ ...R, z: -R.z }));
@@ -137,14 +142,16 @@ function frame(t) {
   V = view(); P = Vivarium.kit(g);
   g.setTransform(1, 0, 0, 1, 0, 0); Vivarium.sky(g, V, SKY, t);
   const items = [];
-  for (const C of CH) items.push({ d: dep(C.c[0], C.c[1]) + (C.inv ? 30 : 0), f: () => C.inv ? drawUpsideDown(C, t) : drawChunk(C, t) });
-  RAMPS.forEach((R, k) => !CH.some(C => inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4])) && items.push({ d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - 0.5, f: () => ramp(R, 700 + k * 31) }));
+  for (const C of CH) items.push({ d: dep(C.c[0], C.c[1]) - C.z * 3, f: () => drawChunk(C, t) });
+  RAMPS.forEach((R, k) => !CH.some(C => inside(C.P, R[0], R[1]) && inside(C.P, R[3], R[4]) && Math.abs(R[2] - C.z) < 6 && Math.abs(R[5] - C.z) < 6) && items.push({ d: dep((R[0] + R[3]) / 2, (R[1] + R[4]) / 2) - Math.max(R[2], R[5]) * 3 + 0.5, f: () => ramp(R, 700 + k * 31) }));
   items.sort((a, b) => b.d - a.d); for (const it of items) it.f();
-  // labels, as notes on the sketch
-  g.globalAlpha = 0.85;
+  // the pond rains upwards: drops leave the water and rise into the dune's soil
+  for (let k = 0; k < 60; k++) { const u = (t * 0.08 + hn(k * 3.3)) % 1, x = 9 + (hn(k) - 0.5) * 6, y = -9 + (hn(k + 9) - 0.5) * 5 + u * 12, z = -1.6 + u * 11, q = pr(x, y, z);
+    g.fillStyle = Pyro.tint('sea', 0.75 * Math.sin(u * Math.PI)); g.beginPath(); g.ellipse(q[0], q[1], 1.6 * V.dpr, 3 * V.dpr, 0, 0, TAU); g.fill(); }
+  g.globalAlpha = 0.9;
   const lab = (s, x, y, z) => { const q = pr(x, y, z); g.font = `700 italic ${17 * V.dpr}px Georgia, serif`; const w = g.measureText(s).width; g.fillStyle = 'rgba(244,230,200,.75)'; g.fillRect(q[0] - w / 2 - 4 * V.dpr, q[1] - 15 * V.dpr, w + 8 * V.dpr, 20 * V.dpr); P.label(s, q[0], q[1], { size: 17 * V.dpr, align: 'center', bold: true }); };
-  lab('meadow', -9, -10, 0.5); lab('stone mesa, cliffs', -5, 5.5, 9); lab('pond + mud', 11, -9, 0.4); lab('dune: sand, clay shelf', 36, 11, 13.5); lab('fen: mud, pool', -34, -20, -6.5); lab('moss knoll', 6, -42, 6);
-  lab('rope bridge', 21, 6, 8); lab('earth ramp', -21, -5, -1); lab('ramp', 4, 9, 4);
+  lab('meadow (ground floor)', -8, -12, 0.5); lab('dune, floating over the meadow', 9, 3, 19); lab('moss top', -2, 16, 28); lab('floating stairs', 5, 15, 21);
+  lab('fen, below', -24, -24, -12); lab('ledge', -20, 0, 10); lab('bridge over the meadow', -11, -4, 13); lab('the pond rains upwards', 13, -13, 2); lab('shade of the dune', 6, 0, 0.5);
   g.globalAlpha = 1;
 }
 const SKY = { seed: 5, sky: null };
