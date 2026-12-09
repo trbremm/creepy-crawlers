@@ -107,6 +107,76 @@ class Hand:
         return 1.0, 1.0
 
 
+class Tire:
+    """habituation (owner 12-09 15:29: "they get cognitively tired of doing the same thing and explore different actions"), exact control:
+    each action (go on, back up) has a tiredness; the current one rises unless it pays off, the other recovers; switch when the current is
+    hyst more tired than the other. Pay-off habituates too: the food counts only when it looks brighter than lately (a baseline that jumps
+    up to the eye sum and sinks slowly, HAB=1), so walking back into the same corner is no pay-off. Frustration (a slow sum of no pay-off,
+    FR=1) widens hyst, so each failed round of tries lasts longer (longer back-ups). No scene knowledge."""
+    def __init__(self):
+        g = lambda k, d: float(os.environ.get(k, d))
+        self.tau, self.trec, self.hyst, self.payv, self.k, self.see = g('TAU', '2'), g('TREC', '4'), g('HYST', '1'), g('PAYV', '0.1'), g('TK', '0'), g('TSEE', '0.05')
+        self.hab, self.btau, self.fr, self.ftau, self.fmax = g('HAB', '1'), g('BTAU', '10'), g('FR', '1'), g('FTAU', '6'), g('FMAX', '4')
+        self.bcost = g('BCOST', '0'); self.T = [0.0, 0.0]; self.cur = 0; self.b = None; self.db = 0.0; self.B = 0.0; self.F = 0.0
+    def __call__(self, o):
+        b = float(o['eye'].sum())
+        if self.hab:                                                         # pay = brighter than the habituated baseline
+            pay = float(np.clip((b - self.B) / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+            self.B = b if b > self.B else self.B - (self.B - b) * C.DT / self.btau
+        else:
+            self.db += ((0.0 if self.b is None else (b - self.b) / C.DT) - self.db) * C.DT / 1.0; self.b = b
+            pay = float(np.clip(self.db / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+        if self.fr == 3:                                                     # goal frustration: rounds with no new best view of the food
+            if b > getattr(self, 'best', 0.0) + float(os.environ.get('BMARG', '0.05')): self.best = b; self.won = True; self.F = max(0.0, self.F - float(os.environ.get('FSTEP', '1')))
+            self.best = getattr(self, 'best', 0.0) - C.DT / self.btau * 0.1         # the best view fades slowly (food moves on)
+        if self.cur == 1: pay = min(pay, 1 - self.bcost)                     # backing up never fully pays: it has a cost (BCOST)
+        if self.fr == 1: self.F = float(np.clip(self.F + C.DT / self.ftau * (1 - 2 * pay), 0, self.fmax))
+        if self.fr == 2:                                                     # frustration counts failed rounds: +FSTEP per switch with no pay-off since the last one
+            self.paid = getattr(self, 'paid', 0.0) + pay * C.DT; self.F = max(0.0, self.F - pay * C.DT / self.ftau)
+        c = self.cur; self.T[c] += C.DT / self.tau * (1 - pay); self.T[1 - c] = max(0.0, self.T[1 - c] - C.DT / self.trec)
+        if self.T[c] > self.T[1 - c] + self.hyst * (1 + self.F):
+            self.cur = 1 - c; self.db = 0.0
+            if self.fr == 2:
+                if self.paid < 0.2: self.F = min(self.fmax, self.F + float(os.environ.get('FSTEP', '0.5')))
+                self.paid = 0.0
+            if self.fr == 3 and self.cur == 1:                               # starting a new back-up: longer if the last round won nothing
+                if not getattr(self, 'won', False): self.F = min(self.fmax, self.F + float(os.environ.get('FSTEP', '1')))
+                self.won = False
+        return (1.0, 1.0) if self.cur == 0 else (-1.0, self.k)
+
+
+class TireShelf(Tire):
+    """Tire with its three integrators (tiredness of go on, of back up, and frustration) as shelf two-way counters (decision thread,
+    PR 92: library/twoway.py, decide/integrator.Counter, power-on probe read-out). Rates become one UP or DOWN tick per brain tick at most
+    (pending count fires at +-0.5, as decide/integrator.Drives). Still hand-written: the pay-off with its habituated baseline, and the
+    comparison that switches (a comparator cell is the decision thread's next step)."""
+    def __init__(self, dens=None):
+        super().__init__(); import importlib
+        sys.path.insert(0, os.path.join(HERE, '..', 'decide')); IG = importlib.import_module('integrator')
+        m = float(os.environ.get('DENS', '1')) if dens is None else dens; part = os.environ.get('TPART', 'twoway_s1'); self.NSC = IG.NS
+        self.TS = float(os.environ.get('TSCALE', '3'))                       # tiredness at a full counter
+        self.cT = [IG.Counter(1, m, 31, part), IG.Counter(1, m, 37, part)]; self.cF = IG.Counter(1, m, 41, part); self.q = [0.0, 0.0, 0.0]; self.IG = IG
+    def _tick(self, c, i):
+        up = self.q[i] >= 0.5; dn = self.q[i] <= -0.5; c.tick(np.array([up]), np.array([up or dn])); self.q[i] += -1.0 * up + 1.0 * dn
+    def __call__(self, o):
+        b = float(o['eye'].sum())
+        pay = float(np.clip((b - self.B) / self.payv, 0, 1)) if b > self.see else float(np.clip(abs(o['vf']) * VNORM / 0.5, 0, 1))
+        self.B = b if b > self.B else self.B - (self.B - b) * C.DT / self.btau
+        n = self.NSC; c = self.cur
+        if self.fr == 2: self.paid = getattr(self, 'paid', 0.0) + pay * C.DT; self.q[2] -= n / self.fmax * pay * C.DT / self.ftau
+        else: self.q[2] += n / self.fmax * C.DT / self.ftau * (1 - 2 * pay)
+        self.q[c] += n / self.TS * C.DT / self.tau * (1 - pay); self.q[1 - c] -= n / self.TS * C.DT / self.trec
+        for i, ct in enumerate(self.cT): self._tick(ct, i)
+        self._tick(self.cF, 2)
+        T = [float(ct.level()[0]) * self.TS for ct in self.cT]; F = float(self.cF.level()[0]) * self.fmax; self.T, self.F = T, F
+        if T[c] > T[1 - c] + self.hyst * (1 + F):
+            self.cur = 1 - c
+            if self.fr == 2:                                                 # a failed round: a burst of UP ticks (one per brain tick, as pending)
+                if self.paid < 0.2: self.q[2] += n / self.fmax * float(os.environ.get('FSTEP', '0.5'))
+                self.paid = 0.0
+        return (1.0, 1.0) if self.cur == 0 else (-1.0, self.k)
+
+
 def obs(bug, eye, fl, s):
     e = bug.e; return dict(s=float(s), eye=eye, fl=fl, touch=float(max(fl.max(), e.touch[:2].max())), vf=bug.vs / VNORM, om=bug.om, b0=float(e.b[0] / M.BMAX), gear=bug.gear)
 
@@ -223,6 +293,8 @@ def wood_cmd():
 def policy_of(arm):
     if arm == 'fwd': return Fwd()
     if arm == 'hand': return Hand()
+    if arm == 'tire': return Tire()
+    if arm == 'tireshelf': return TireShelf()
     if arm.startswith('cell:'): return GearCell(arm[5:])
     raise ValueError(arm)
 
@@ -260,7 +332,7 @@ def screen_cmd():
     """CELLS=a,b,... [BEND] -> screen each cell -> results/reverse/screen_<TAG>.json"""
     res = {}
     for c in os.environ.get('CELLS', 'gear_avg_s1_r').split(','):
-        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
+        t0 = time.time(); res[c] = screen((lambda c=c: Fwd()) if c == 'fwd' else (lambda c=c: Tire()) if c == 'tire' else (lambda c=c: TireShelf()) if c == 'tireshelf' else (lambda c=c: GearCell(c)), int(os.environ.get('N', '3')))
         print(c, json.dumps(res[c]), f'{time.time() - t0:.0f}s', flush=True)
     fn = f'{OUT}/screen_{BEND}{os.environ.get("TAG", "")}.json'; json.dump(res, open(fn, 'w'), indent=1); print('wrote', fn)
 
