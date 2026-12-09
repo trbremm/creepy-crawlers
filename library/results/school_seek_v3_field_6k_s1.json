@@ -1,0 +1,144 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.25846
+  },
+  {
+   "step": 250,
+   "loss": 0.0681
+  },
+  {
+   "step": 500,
+   "loss": 0.05111
+  },
+  {
+   "step": 750,
+   "loss": 0.06138
+  },
+  {
+   "step": 1000,
+   "loss": 0.05322
+  },
+  {
+   "step": 1250,
+   "loss": 0.03973
+  },
+  {
+   "step": 1500,
+   "loss": 0.03733
+  },
+  {
+   "step": 1750,
+   "loss": 0.04471
+  },
+  {
+   "step": 2000,
+   "loss": 0.07818
+  },
+  {
+   "step": 2250,
+   "loss": 0.03069
+  },
+  {
+   "step": 2500,
+   "loss": 0.04066
+  },
+  {
+   "step": 2750,
+   "loss": 0.03685
+  },
+  {
+   "step": 3000,
+   "loss": 0.03762
+  },
+  {
+   "step": 3250,
+   "loss": 0.03392
+  },
+  {
+   "step": 3500,
+   "loss": 0.04933
+  },
+  {
+   "step": 3750,
+   "loss": 0.08846
+  },
+  {
+   "step": 4000,
+   "loss": 0.07548
+  },
+  {
+   "step": 4250,
+   "loss": 0.03779
+  },
+  {
+   "step": 4500,
+   "loss": 0.03181
+  },
+  {
+   "step": 4750,
+   "loss": 0.03998
+  },
+  {
+   "step": 5000,
+   "loss": 0.04546
+  },
+  {
+   "step": 5250,
+   "loss": 0.03178
+  },
+  {
+   "step": 5500,
+   "loss": 0.03005
+  },
+  {
+   "step": 5750,
+   "loss": 0.03405
+  },
+  {
+   "step": 6000,
+   "loss": 0.07968
+  }
+ ],
+ "kind": "cell",
+ "job": "seek",
+ "seed": 1,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "fields": [
+   "(left eye, right eye)"
+  ],
+  "outputs": [
+   "steer (s > 0 = turn left)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "seek",
+   "SEED": 1
+  },
+  "steps": 6000,
+  "teacher": "bug/seek.py teacher, eyes_seq with dark stretches (DARK 0.5)"
+ },
+ "scores": {
+  "rmse": 0.21110516786575317,
+  "sign": 0.7777788639068604,
+  "dark": 0.11305836588144302
+ },
+ "ready": false,
+ "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
+ "minutes": 7.1,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v3",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05"
+}

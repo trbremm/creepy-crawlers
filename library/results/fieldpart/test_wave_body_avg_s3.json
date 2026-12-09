@@ -1,0 +1,54 @@
+{
+ "part": "wave_body_avg_s3",
+ "job": "wave",
+ "rows": {
+  "m0.25": {
+   "followed_alone_12": 0.25,
+   "rmse_alone_12": 0.3731,
+   "followed_alone_24": 0.1528,
+   "rmse_alone_24": 0.4911,
+   "followed_ports_every6_24": 0.1528,
+   "rmse_ports_every6_24": 0.3753
+  },
+  "m0.5": {
+   "followed_alone_12": 0.5278,
+   "rmse_alone_12": 0.2185,
+   "followed_alone_24": 0.3056,
+   "rmse_alone_24": 0.3454,
+   "followed_ports_every6_24": 0.3889,
+   "rmse_ports_every6_24": 0.3146
+  },
+  "m0.75": {
+   "followed_alone_12": 0.6111,
+   "rmse_alone_12": 0.2111,
+   "followed_alone_24": 0.3056,
+   "rmse_alone_24": 0.3643,
+   "followed_ports_every6_24": 0.2917,
+   "rmse_ports_every6_24": 0.3698
+  },
+  "m1": {
+   "followed_alone_12": 0.9444,
+   "rmse_alone_12": 0.1462,
+   "followed_alone_24": 0.5417,
+   "rmse_alone_24": 0.2319,
+   "followed_ports_every6_24": 0.4722,
+   "rmse_ports_every6_24": 0.2644
+  },
+  "m2": {
+   "followed_alone_12": 1.0,
+   "rmse_alone_12": 0.0966,
+   "followed_alone_24": 0.9444,
+   "rmse_alone_24": 0.1668,
+   "followed_ports_every6_24": 0.9583,
+   "rmse_ports_every6_24": 0.1776
+  },
+  "m3": {
+   "followed_alone_12": 1.0,
+   "rmse_alone_12": 0.0874,
+   "followed_alone_24": 1.0,
+   "rmse_alone_24": 0.1465,
+   "followed_ports_every6_24": 1.0,
+   "rmse_ports_every6_24": 0.1674
+  }
+ }
+}

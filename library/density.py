@@ -14,7 +14,8 @@ import port as PT, lib
 for p in (os.path.join(HERE, '..', 'bug'),):
     if p not in sys.path: sys.path.insert(0, p)
 torch.set_num_threads(int(os.environ.get('THREADS', '1')))
-K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.get('JIT1', '0')); KEEP_HEAR = True   # JIT1=1: jitter at m = 1 too (control)
+K, SIGMA = PT.K, float(os.environ.get('SIGMA', '0.05')); JIT1 = int(os.environ.get('JIT1', '0')); KEEP_HEAR = True
+EVEN_FIELD = int(os.environ.get('EVEN_FIELD', '1'))   # 0: the old random-keep field slices below 1x (before log 2026-12-09)   # JIT1=1: jitter at m = 1 too (control)
 
 
 class DenseStrip:
@@ -29,6 +30,8 @@ class DenseStrip:
             else: idx = np.sort(rng.choice(K, max(1, int(round(m * K))), replace=False))
             jit = torch.tensor(sigma * rng.standard_normal((len(idx), 3)) if (m != 1 or JIT1) else np.zeros((len(idx), 3)), dtype=torch.float32)
             idx = torch.tensor(idx); r, th, z = q['r'][idx], q['th'][idx], q['z'][idx]
+            if p is None and m < 1 and EVEN_FIELD:      # a field slice is a ring at EVEN angles at any density (log 2026-12-09 1039: random gaps tilt the arrow)
+                n = len(idx); th = (float(rng.uniform(0, 2 * math.pi)) + 2 * math.pi * torch.arange(n) / n).float()
             X.append(r * torch.cos(th) + jit[:, 0]); Y.append(r * torch.sin(th) + jit[:, 1]); Sx.append(i + z + jit[:, 2])
             TH.append(th.detach()); SL.append(torch.full((len(idx),), i)); ISF.append(torch.full((len(idx),), p is None))
             BASE.append(torch.zeros(len(idx)) if p is None else p['base'][idx]); A.append((torch.zeros(()) if p is None else p['A'].reshape(())).expand(len(idx)))

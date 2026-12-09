@@ -1,0 +1,131 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "loss": 0.50554
+  },
+  {
+   "step": 250,
+   "loss": 0.08488
+  },
+  {
+   "step": 500,
+   "loss": 0.02545
+  },
+  {
+   "step": 750,
+   "loss": 0.02101
+  },
+  {
+   "step": 1000,
+   "loss": 0.02217
+  },
+  {
+   "step": 1250,
+   "loss": 0.02221
+  },
+  {
+   "step": 1500,
+   "loss": 0.01709
+  },
+  {
+   "step": 1750,
+   "loss": 0.01085
+  },
+  {
+   "step": 2000,
+   "loss": 0.01179
+  },
+  {
+   "step": 2250,
+   "loss": 0.02285
+  },
+  {
+   "step": 2500,
+   "loss": 0.01489
+  },
+  {
+   "step": 2750,
+   "loss": 0.01371
+  },
+  {
+   "step": 3000,
+   "loss": 0.01438
+  },
+  {
+   "step": 3250,
+   "loss": 0.01932
+  },
+  {
+   "step": 3500,
+   "loss": 0.01176
+  },
+  {
+   "step": 3750,
+   "loss": 0.01341
+  },
+  {
+   "step": 4000,
+   "loss": 0.0248
+  }
+ ],
+ "kind": "chain",
+ "job": "body",
+ "seed": 3,
+ "port": {
+  "layout": "chain: [field] [part] x n",
+  "reads": "arrow x of the slice before (a field slice at a join)",
+  "writes": "own arrow x (dip code)",
+  "lag": 1
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "wave_body",
+   "SEED": 3,
+   "AVG": 0
+  },
+  "steps": 4000,
+  "slices": 12,
+  "signal": "sine, period 12-24 ticks, 0-3 field slices at random joins"
+ },
+ "scores": {
+  "alone_12": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.1134306937456131,
+   "amp_tail": 1.019
+  },
+  "alone_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.11931958794593811,
+   "amp_tail": 0.969
+  },
+  "ports_every6_24": {
+   "followed": 1.0,
+   "tail": true,
+   "rmse_median": 0.13505162298679352,
+   "amp_tail": 0.872
+  },
+  "alone_96": {
+   "followed": 0.5104166865348816,
+   "tail": false,
+   "rmse_median": 0.24270571768283844,
+   "amp_tail": 0.515
+  },
+  "ports_every6_96": {
+   "followed": 0.8541666865348816,
+   "tail": false,
+   "rmse_median": 0.14774078130722046,
+   "amp_tail": 0.736
+  }
+ },
+ "ready": true,
+ "bar": "all 12 training slices followed (RMSE < 0.25)",
+ "minutes": 7.1,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05"
+}
