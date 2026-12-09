@@ -140,6 +140,11 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 5b. Turning by bending (`library/bendsteer.py`, `docs/bend/`): **done 12-09, board in the toys**
 - Owner 12-09: long animals turned like a tank; and should do it in reverse. Bend board (relay pieces ticked by distance) + mirrored legs for reverse (LOG 12-09 00:13, 00:54). **Gap to the hand rule closed (LOG 12-09 09:08):** the FOLLOW cell (a trained leaky follower, schooled as a chain) eats as the hand rule at 6-16 segments (1 of 3 seeds holds at 16). Open: give the seeing bug and the arena bugs the bend.
 
+### 5b2. Backing out of tight spots (`library/reverse.py`, `docs/reverse/`): **first result 12-09, in the toy**
+- Owner 12-09: a school that teaches bugs their body's limits, so they reverse out of tight corners and make tight turns; no hand rules except scaffolding.
+- Trial school (copies of the bug try go on / back up; outcome labels) + gear cell + ruler (relay chain clocked by distance). Best seed: crevice 21/24, wedge 18/24 (forward only 0/24), wood arena stuck 48% → 13%; 2 of 8 seeds beat the hand yardstick, 2 latch (log 2026-12-09).
+- Next: screen seeds for latching early; retrain on the FOLLOW bend board the toy uses; a seeing bug (eye ring) version; fewer needless back-ups at walls.
+
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
 - Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options

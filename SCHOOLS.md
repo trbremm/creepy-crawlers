@@ -306,3 +306,19 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
   and **flickers** flipped the bit. Round 4 (60% flickers, up to .2): one lineage holds 3,000 ticks of flicker in every row at 1×–3×.
 - **Lessons:** a ring's lap is its memory; to write a bit, reach every slice. Find where the last errors are (here: one-tick weak writes and
   flickers, not decay) before adding steps. Continue the best seed on the harder curriculum rather than restart; report the lineage.
+
+### 18. Gear: a trial school (the body is the teacher) and a ruler that lets go (log 2026-12-09, reverse)
+- **Owner:** "train the bugs to understand the limitations on their bodies ... reversing should be a strategy ... No hand written rules unless to scaffold."
+- **Operation first:** walking backwards is the legs' front-to-back mirror; the bend board already follows the tail; and the same steer turns
+  the head the same way in both gears, so a three-point turn needs no rule. Only *when* to back up is new.
+- **Teacher = trials, not a rule.** Every second the bug is copied; one copy goes on, six back up (2/4/6 s, straight or steering) then go on;
+  the copy that reaches the food sooner (by > 1 s) labels the state. Round 0 driver: random back-up bouts; rounds 1-3: the cells drive (DAgger).
+  The hand back-up rule was only a yardstick (14/24, 12/24 in crevice and wedge).
+- **Failed:** squared error to ±1 (47-73% label accuracy, a seed stuck on "back"). Fixed by a loss on the sign (logistic), density 1 for
+  1,500 steps, 1×-3× only (the KEEP recipe): 79-85%. **But in the body 3 of 4 seeds latched**: once backing they never stopped (the antenna
+  commit's "can't let go"). Longer windows (6 s): still 2 of 4 latched. DAgger on the latching cells alone: not enough.
+- **Fix by shape (owner: "the integrator research might be needed"):** a ruler. The shelf relay chain, ticked by the bug's own travel and fed
+  its speed sense, carries the front of a change of direction down the chain; its mean arrow says how far it has backed. With it, seed 1:
+  crevice 21/24, wedge 18/24, tight turns unslowed. Rate: 2 of 8 seeds beat the hand rule, 6 of 8 beat forward only, 2 of 8 still latch.
+- **Lessons:** when no rule should teach, let the body try both ways from copies of itself; judge the cell in the body, not by label accuracy
+  (.72 beat .85); a decision that must end needs a measure of how long it has lasted, and a travelling front on a relay chain is one.

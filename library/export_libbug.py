@@ -24,6 +24,7 @@ ANTENNAE = ['antenna_v3_s1', 'antenna_v3_s2', 'antenna_v3_s3']
 # scanning antennae (library/antscan.py, LOG 2026-12-09): a board of shelf parts per seed set: HOLD -> hand commit -> OVERRIDE
 SCANS = {f'scan_s{k}': dict(hold=f'hold_d97_avg_s{k}', override=f'override_avg_s{k}', decay=0.97, scan=0.8, base=0.5, flen=1.5) for k in (1, 2, 3)}
 CLOCK_N, PIECE = 7, 4
+GEARS, GEAR_RULER = ['gear_avg_s1_r', 'gear_avg_s7_r'], 'relay_avg_s3'   # gear cells (library/reverse.py, log 2026-12-09): walk backwards out of tight spots
 BENDCORD = 'relay_avg_s2'                       # bend piece of the bending board (library/bendsteer.py ARM=joint, LOG 2026-12-09)
 BENDCELL, BENDRATE = 'follow_chain_avg_s3', 5   # since LOG 2026-12-09 09:08: the trained leaky follower cell replaces the relay piece (ARM=leaky)
 
@@ -74,9 +75,11 @@ def export():
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
     names = sorted(set(names) | {BENDCORD, BENDCELL})
-    names = sorted(set(names) | {'bit_ring_b4_s2'})                         # the place memory's ring bit (memory/bitschool.py; libbug.js MemMap)                        # the bend piece (library/bendsteer.py, turning by bending)
+    names = sorted(set(names) | {'bit_ring_b4_s2'})
+    names = sorted(set(names) | set(GEARS) | {GEAR_RULER})                  # the gear cells and the ruler's relay part (library/reverse.py; libbug.js Gear)                         # the place memory's ring bit (memory/bitschool.py; libbug.js MemMap)                        # the bend piece (library/bendsteer.py, turning by bending)
+    for g in GEARS: cells[g] = dict(slots=lib.meta(g)['port']['slots'], outs=lib.meta(g)['port']['out_slices'])
     cells[BENDCELL] = dict(slots=lib.meta(BENDCELL)['port']['slots'], outs=lib.meta(BENDCELL)['port']['out_slices'])
-    out = dict(consts=dict(CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, BENDCELL=BENDCELL, BENDRATE=BENDRATE, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
+    out = dict(gears=GEARS, consts=dict(GEAR_RULER=GEAR_RULER, RULER_PIECES=12, VNORM=2.0, CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, BENDCELL=BENDCELL, BENDRATE=BENDRATE, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')
     path = os.path.join(HERE, '..', 'walk', 'web', 'libbug_parts.json'); json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes')
 
