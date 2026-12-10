@@ -75,6 +75,7 @@ h2.grp{font-size:20px;margin:34px 0 10px;color:var(--mute);font-family:system-ui
 a.card{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 a.card:hover,a.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
 a.card svg{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px;--ink:#3a2210;--mute:#6b4c33;--acc:#8a3b1e;--part:#8a5a12;--ok:#4d6b1f;--bg:#f1e0bb;--panel:#f4e4c4;--line:#c9ab7c;background:radial-gradient(ellipse at 50% 45%,#efdcb2 35%,#dcc193 100%);color:#3a2210;filter:url(#pyro-wobble)}   /* schematics on the wood board in burnt ink: the owner's pyrography style (style/pyro.js) */
+a.card img{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:8px;margin-bottom:6px}
 a.card b{font:600 17px/1.25 Georgia,"Iowan Old Style",serif;color:var(--acc)}
 a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 .card .ln{fill:none;stroke:var(--mute);stroke-width:1.5}.card .ln.thin{stroke-width:1;opacity:.7}
@@ -170,6 +171,10 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
   <circle cx="88" cy="83" r="13" style="fill:none;stroke:#5b93c7;stroke-width:1.2;stroke-dasharray:3 2"/>
   <circle cx="180" cy="92" r="16" style="fill:var(--line);opacity:.8"/><circle cx="176" cy="90" r="3.5" class="food"/><circle cx="186" cy="96" r="3.5" class="food"/><circle cx="170" cy="28" r="3.5" class="food" style="fill:#5d7a2a"/><circle cx="44" cy="40" r="3.5" class="food" style="fill:#5d7a2a"/></svg>
   <b>Terrain arena</b><span>A valley with a cliff ridge, a river, a canal and three bridges. A danger eye made of shelf parts and a half-turn seam keeps bugs out of the water.</span></a>
+
+<a class="card" href="sphero/">
+  <img src="sphero/thumbnail.jpg" alt="" loading="lazy">
+  <b>Sphero twin</b><span>A rolling beetle for replaying and measuring impacts with still or moving targets.</span></a>
 
 <a class="card" href="tentacle/"><svg viewBox="0 0 240 120" aria-hidden="true">
   <line x1="40" y1="10" x2="200" y2="10" class="ln"/>

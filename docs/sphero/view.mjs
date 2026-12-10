@@ -1,0 +1,186 @@
+import { makeBumpTrial, record, TARGET_MODES } from './twin.mjs';
+
+const $ = id => document.getElementById(id);
+const canvas = $('world');
+const ctx = canvas.getContext('2d');
+const P = Pyro.kit(ctx);
+const W = canvas.width, H = canvas.height;
+const inset = 25, arenaTop = 42, arenaBottom = 382, arenaWidth = W - 2 * inset;
+const chartTop = 429, chartBottom = 485;
+const modes = Object.keys(TARGET_MODES);
+let runs = {}, mode = 'still', elapsed = 0, playing = false, previousFrame;
+
+function redraw() {
+  const run = runs[mode];
+  if (!run) return;
+  const i = Math.min(run.telemetry.length - 1, Math.round(elapsed / 0.02));
+  const pose = run.truth.poses[i];
+  const sample = run.telemetry[i];
+  const hit = run.truth.impacts.find(event => event.kind === 'target');
+  const sx = arenaWidth / run.parameters.width;
+  const sy = (arenaBottom - arenaTop) / run.parameters.height;
+  const point = ([x, y]) => [inset + sx * x, arenaBottom - sy * y];
+
+  P.ground(W, H);
+  P.label('Rolling arena', inset + 1, 25, { size: 19, bold: true });
+  P.label(`${run.parameters.width.toFixed(1)} m × ${run.parameters.height.toFixed(2)} m`, W - inset, 25, { size: 13, align: 'right' });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(inset, arenaTop, arenaWidth, arenaBottom - arenaTop);
+  ctx.clip();
+  P.grid(inset, arenaTop, arenaWidth, arenaBottom - arenaTop, 42);
+  if (i > 0) P.trail(run.truth.poses.slice(Math.max(0, i - 42), i + 1).map(row => point(row.robot.position)),
+                    { w: 2, a: 0.56 });
+  const [tx, ty] = point(pose.target.position);
+  P.ball(tx, ty, pose.target.radius * sx, { ry: pose.target.radius * sy, seed: 33, fill: Pyro.tint('moss', 0.22) });
+  if (pose.target.velocity[0]) {
+    P.arrow(tx, ty + 35, tx + 160 * pose.target.velocity[0], ty + 35, { a: 0.7 });
+  }
+
+  const [x, y] = point(pose.robot.position);
+  const heading = sample.command.speed > 0 ? sample.command.heading : Number($('angle').value) * Math.PI / 180;
+  beetle(x, y, -heading, pose.robot.radius * sx, pose.t, Math.hypot(...pose.robot.velocity));
+  if (hit && Math.abs(pose.t - hit.t) < 0.09) {
+    P.circle(x, y, 22, { col: Pyro.tint('rust', 0.9), w: 2 });
+  }
+  ctx.restore();
+  P.line([[inset, arenaTop], [W - inset, arenaTop], [W - inset, arenaBottom],
+          [inset, arenaBottom]], { close: true, w: 1.65, seed: 8 });
+
+  const peaks = run.telemetry.map(row => Math.hypot(...row.acceleration));
+  const scale = Math.max(4, ...peaks);
+  const timeX = t => inset + t * arenaWidth / 4;
+  P.label('Sampled acceleration', inset, 409, { size: 16, bold: true });
+  P.label(`${scale.toFixed(1)} m/s²`, W - inset, 409, { size: 13, align: 'right' });
+  P.seg(inset, chartBottom, W - inset, chartBottom, { a: 0.32, ends: false });
+  if (hit) P.seg(timeX(hit.t), chartTop, timeX(hit.t), chartBottom, { col: Pyro.tint('rust', 0.56), ends: false });
+  P.line(peaks.map((a, k) => [timeX(run.telemetry[k].t), chartBottom - a / scale * (chartBottom - chartTop)]),
+         { w: 1.45, wob: 0.2, ends: false });
+  P.seg(timeX(sample.t), chartTop - 2, timeX(sample.t), chartBottom + 4, { a: 0.67, ends: false });
+  for (let t = 0; t <= 4; t++) P.label(`${t} s`, timeX(t), H - 11, { size: 13, align: 'center' });
+  $('time').value = sample.t;
+  $('time-value').textContent = `${sample.t.toFixed(2)} s`;
+}
+
+function beetle(x, y, rotation, radius, time, speed) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  const bodyX = -radius - 14;
+  for (let pair = 0; pair < 3; pair++) {
+    for (const sign of [-1, 1]) {
+      const knee = bodyX + (pair - 1) * 8;
+      const swing = 3.5 * Math.min(1, speed * 2) * Math.sin(time * 32 + pair * Math.PI + sign);
+      const points = [[knee, 4 * sign], [knee - 4 + swing, 11 * sign],
+                      [knee - 10 + swing, 17 * sign], [knee - 13 + swing, 16 * sign]];
+      P.line(points, { w: 1.8, wob: 0.55, seed: 17 + pair, ends: false });
+      P.knot(points[1][0], points[1][1], 1.2);
+    }
+  }
+  P.ball(bodyX - 2, 0, 15, { ry: 10, seed: 30, fill: Pyro.tint('clay', 0.58), sa: 0.64 });
+  P.seg(bodyX - 15, 0, bodyX + 8, 0, { w: 1.3, a: 0.8 });
+  P.ball(bodyX + 10, 0, 6, { ry: 6.5, seed: 28, fill: Pyro.tint('ember', 0.5) });
+  for (const sign of [-1, 1]) {
+    P.curve([[bodyX + 11, sign * 2.5], [bodyX + 17, sign * 5], [bodyX + 21, sign * 7]],
+            { w: 1.2, a: 0.9, seed: 22 });
+  }
+  P.ball(0, 0, radius, { seed: 11, fill: Pyro.tint('ochre', 0.21), sa: 0.55 });
+  const spin = time * speed / Math.max(0.01, radius / 240);
+  for (let k = 0; k < 3; k++) {
+    const a = spin + k * 2 * Math.PI / 3;
+    P.knot(Math.cos(a) * radius * 0.65, Math.sin(a) * radius * 0.61, 0.95);
+  }
+  ctx.restore();
+}
+
+function setPlaying(on) {
+  playing = on;
+  previousFrame = undefined;
+  $('play').textContent = on ? 'Pause' : elapsed >= 4 ? 'Replay' : 'Play';
+}
+
+function prepare() {
+  try {
+    const speed = Number($('speed').value);
+    const heading = Number($('angle').value) * Math.PI / 180;
+    const restitution = Number($('bounce').value);
+    const noise = $('noise').checked ? { positionNoise: 0.002, velocityNoise: 0.012, accelerationNoise: 0.1 } : {};
+    $('speed-value').textContent = `${speed.toFixed(2)} m/s`;
+    $('angle-value').textContent = `${$('angle').value}°`;
+    $('bounce-value').textContent = restitution.toFixed(2);
+    runs = Object.fromEntries(modes.map(key => [
+      key, record(makeBumpTrial({ mode: key, speed, heading, parameters: { restitution, ...noise } })),
+    ]));
+    $('results').replaceChildren(...modes.map(key => {
+      const label = document.querySelector(`[data-mode="${key}"]`).textContent;
+      const event = runs[key].truth.impacts.find(impact => impact.kind === 'target');
+      const row = document.createElement('tr');
+      for (const [k, value] of [label, event?.t.toFixed(2) ?? 'Miss', event?.impulse.toFixed(3) ?? '—'].entries()) {
+        const cell = document.createElement(k === 0 ? 'th' : 'td');
+        if (k === 0) cell.scope = 'row';
+        cell.textContent = value;
+        row.append(cell);
+      }
+      return row;
+    }));
+    $('status').textContent = '';
+    $('export').disabled = false;
+    redraw();
+  } catch (error) {
+    setPlaying(false);
+    runs = {};
+    $('export').disabled = true;
+    $('results').replaceChildren();
+    $('status').textContent = error.message;
+    P.ground(W, H);
+  }
+}
+
+for (const button of document.querySelectorAll('[data-mode]')) {
+  button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    for (const item of document.querySelectorAll('[data-mode]')) {
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    redraw();
+  });
+}
+for (const id of ['speed', 'angle', 'bounce', 'noise']) {
+  $(id).addEventListener('input', prepare);
+}
+$('play').addEventListener('click', () => {
+  if (!runs[mode]) return;
+  if (elapsed >= 4) elapsed = 0;
+  setPlaying(!playing);
+});
+$('reset').addEventListener('click', () => {
+  elapsed = 0;
+  setPlaying(false);
+  redraw();
+});
+$('time').addEventListener('input', () => {
+  elapsed = Number($('time').value);
+  setPlaying(false);
+  redraw();
+});
+$('export').addEventListener('click', () => {
+  const file = new Blob([JSON.stringify({ format: 1, results: Object.values(runs) })], { type: 'application/json' });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'sphero-trials.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+function animate(now) {
+  if (playing) {
+    if (previousFrame !== undefined) elapsed = Math.min(4, elapsed + (now - previousFrame) / 1000);
+    previousFrame = now;
+    redraw();
+    if (elapsed >= 4) setPlaying(false);
+  }
+  requestAnimationFrame(animate);
+}
+prepare();
+requestAnimationFrame(animate);
