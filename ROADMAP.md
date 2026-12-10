@@ -187,6 +187,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 ## Cross-cutting questions worth keeping in view
 
+- **Volume descriptors (prototype 12-10).** Typed nested circuits compile to a flat schedule, with an exact Python reference and interpreted or specialized JavaScript. Examples reproduce the fundamental reflex and insulation bench. Next: port one shelf relay and one multi-input field part before shelf-wide conversion. [Method](volumes/README.md) · [Verification](log/2026-12-10/2223-descriptor-engine-checks-exact-circuits-across.md)
+
 - **"Off" fades with height** in trained trees. The hand-built tree carries it exactly. What does training miss?
 - **The seed picks the solution.** Three seeds gave three different motifs, and the arm (e.g. the direction term) barely changes it. A screen at step 1,000 is a fair recipe; a designed start might be better (designed layouts did not help the seamed loop, 12-07 14:09).
 - **Shape-made parts versus trained parts.** The sphere's shape focuses at every size, but the trained rule does not keep that. Starting from the hand-built wave or the hand-built tree is untested.

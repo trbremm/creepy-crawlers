@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "description": "Supercritical reflex with a delayed signed relief socket.",
+  "entry": "bench",
+  "modules": {
+    "bench": {
+      "inputs": {
+        "stimulus": "scalar",
+        "enabled": "flag"
+      },
+      "parameters": {
+        "return_ticks": 1
+      },
+      "nodes": {
+        "trace": {
+          "use": "reflex",
+          "inputs": {
+            "stimulus": "@stimulus",
+            "relief": "relief.out"
+          }
+        },
+        "plant": {
+          "use": "actuator",
+          "inputs": {
+            "command": "trace.command",
+            "enabled": "@enabled"
+          }
+        },
+        "relief": {
+          "op": "half",
+          "inputs": [
+            {
+              "from": "plant.realized",
+              "delay": {
+                "param": "return_ticks"
+              }
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "trace": {
+          "type": "scalar",
+          "source": "trace.trace"
+        },
+        "action": {
+          "type": "scalar",
+          "source": "trace.command"
+        },
+        "realized": {
+          "type": "scalar",
+          "source": "plant.realized"
+        },
+        "returned": {
+          "type": "scalar",
+          "source": "relief.out"
+        },
+        "armed": {
+          "type": "flag",
+          "source": "trace.armed"
+        }
+      }
+    },
+    "reflex": {
+      "inputs": {
+        "stimulus": "scalar",
+        "relief": "scalar"
+      },
+      "nodes": {
+        "clip": {
+          "op": "clip",
+          "inputs": [
+            "add_relief.out",
+            {
+              "value": 12
+            }
+          ]
+        },
+        "work": {
+          "op": "threshold",
+          "inputs": [
+            "clip.out",
+            {
+              "value": 8
+            },
+            {
+              "value": 8
+            }
+          ]
+        },
+        "grow": {
+          "op": "mul",
+          "inputs": [
+            {
+              "from": "clip.out",
+              "delay": 1
+            },
+            "gain.out"
+          ]
+        },
+        "add_stimulus": {
+          "op": "add",
+          "inputs": [
+            "grow.out",
+            "@stimulus"
+          ]
+        },
+        "add_relief": {
+          "op": "add",
+          "inputs": [
+            "add_stimulus.out",
+            "@relief"
+          ]
+        },
+        "set": {
+          "op": "nonzero",
+          "inputs": [
+            "@stimulus"
+          ]
+        },
+        "reset": {
+          "op": "nonzero",
+          "inputs": [
+            "@relief"
+          ]
+        },
+        "armed": {
+          "op": "latch",
+          "inputs": [
+            {
+              "from": "armed.out",
+              "delay": 1,
+              "initial": true
+            },
+            "set.out",
+            "reset.out"
+          ]
+        },
+        "gain": {
+          "op": "select",
+          "inputs": [
+            "armed.out",
+            {
+              "value": "9/8"
+            },
+            {
+              "value": "1/2"
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "trace": {
+          "type": "scalar",
+          "source": "clip.out"
+        },
+        "command": {
+          "type": "scalar",
+          "source": "work.out"
+        },
+        "armed": {
+          "type": "flag",
+          "source": "armed.out"
+        }
+      }
+    },
+    "actuator": {
+      "inputs": {
+        "command": "scalar",
+        "enabled": "flag"
+      },
+      "nodes": {
+        "gate": {
+          "op": "select",
+          "inputs": [
+            "@enabled",
+            "@command",
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "realized": {
+          "type": "scalar",
+          "source": "gate.out"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "short_return",
+      "ticks": 120,
+      "inputs": {
+        "stimulus": {
+          "default": 0,
+          "at": {
+            "0": 4
+          }
+        },
+        "enabled": {
+          "default": true
+        }
+      },
+      "checks": [
+        {
+          "tick": 0,
+          "port": "trace",
+          "equals": 4
+        },
+        {
+          "tick": 6,
+          "port": "realized",
+          "equals": 8
+        },
+        {
+          "tick": 7,
+          "port": "returned",
+          "equals": -8
+        },
+        {
+          "tick": 7,
+          "port": "armed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "name": "late_return",
+      "ticks": 120,
+      "inputs": {
+        "stimulus": {
+          "default": 0,
+          "at": {
+            "0": 4
+          }
+        },
+        "enabled": {
+          "default": true
+        }
+      },
+      "checks": [
+        {
+          "tick": 6,
+          "port": "realized",
+          "equals": 8
+        },
+        {
+          "tick": 7,
+          "port": "realized",
+          "equals": 8
+        },
+        {
+          "tick": 9,
+          "port": "returned",
+          "equals": -8
+        }
+      ],
+      "parameters": {
+        "return_ticks": 3
+      }
+    },
+    {
+      "name": "blocked_then_released",
+      "ticks": 120,
+      "inputs": {
+        "stimulus": {
+          "default": 0,
+          "at": {
+            "0": -4
+          }
+        },
+        "enabled": {
+          "default": true,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 40,
+              "value": false
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "tick": 6,
+          "port": "action",
+          "equals": -8
+        },
+        {
+          "tick": 6,
+          "port": "realized",
+          "equals": 0
+        },
+        {
+          "tick": 40,
+          "port": "realized",
+          "equals": -8
+        },
+        {
+          "tick": 41,
+          "port": "returned",
+          "equals": 8
+        }
+      ]
+    }
+  ]
+}
