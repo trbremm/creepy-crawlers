@@ -227,21 +227,38 @@ def prepare(program, timeline):
     return len(program["names"]), program["depth"], steps, inputs, outputs
 
 
-def run_prepared(prepared):
-    """Run exact rational and boolean signals with bounded delay storage."""
-    width, depth, steps, inputs, outputs = prepared
-    states = [[None] * width for _ in range(depth)]
-    trace = []
-    for tick, external in enumerate(inputs):
-        current = states[tick % depth]
+class Runner:
+    """Bounded-delay state for streaming observations through a prepared graph."""
+
+    def __init__(self, width, depth, steps, outputs):
+        self.depth = depth
+        self.steps = steps
+        self.outputs = outputs
+        self.states = [[None] * width for _ in range(depth)]
+        self.tick = 0
+
+    @classmethod
+    def from_program(cls, program):
+        width, depth, steps, _, outputs = prepare(program, [])
+        return cls(width, depth, steps, outputs)
+
+    def step(self, external):
+        tick, depth = self.tick, self.depth
+        current = self.states[tick % depth]
         for slot, value in external:
             current[slot] = value
-        for dest, fn, args in steps:
+        for dest, fn, args in self.steps:
             current[dest] = fn(*(initial if slot < 0 or tick < delay
-                                 else states[(tick - delay) % depth][slot]
+                                 else self.states[(tick - delay) % depth][slot]
                                  for slot, delay, initial in args))
-        trace.append([encoded(current[slot]) for slot in outputs])
-    return trace
+        self.tick += 1
+        return [encoded(current[slot]) for slot in self.outputs]
+
+
+def run_prepared(prepared):
+    width, depth, steps, inputs, outputs = prepared
+    runner = Runner(width, depth, steps, outputs)
+    return [runner.step(external) for external in inputs]
 
 
 def run(program, timeline):
