@@ -188,6 +188,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 ## Cross-cutting questions worth keeping in view
 
 - **Volume descriptors (prototype 12-10).** Typed nested circuits compile to a flat schedule, with an exact Python reference and interpreted or specialized JavaScript. Examples reproduce the fundamental reflex and insulation bench. Next: port one shelf relay and one multi-input field part before shelf-wide conversion. [Method](volumes/README.md) · [Verification](log/2026-12-10/2223-descriptor-engine-checks-exact-circuits-across.md)
+- **Spatial tentacle feeding (live toy).** Two physical bend axes per link and independent collision switches let the arms move in depth. In three matched games, the capacitor input cut the schooled reflex's motor pulses from 834 to 500. The depth servo had the least inter-arm contact. [Body and controller comparison](docs/tentacle/index.html#spatial-feeding)
 - **Sphero bump attribution (virtual twin running, hardware pending).** The planar twin runs matched still, approaching and receding targets with the same browser and headless physics. It supplies motion and command observations to controllers and saves contact truth for scoring. In the first physical check, hold or move the same obstacle at known speeds, then hold out approach speeds and directions. [Controller interface and verification](sphero/README.md)
 
 - **"Off" fades with height** in trained trees. The hand-built tree carries it exactly. What does training miss?
