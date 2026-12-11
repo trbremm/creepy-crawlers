@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast, delay and hold memory · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main, .experiment { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main, .experiment { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  select { font: inherit; }
+  #capacitor { margin-top: 48px; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Volume viewer</a> · <a href="zeta.html">Zeta loops</a></nav>
+<h1>Fast, delay and hold memory</h1>
+<main>
+  <div class="stage">
+    <canvas id="board" width="640" height="395" aria-label="Recorded fast bit, delay returns and gated hold bit for an example cue change"></canvas>
+    <div class="controls">
+      <label>Density <select id="density"><option value="0">1×</option><option value="1">2×</option></select></label>
+      <label>Delay lengths <select id="layout"><option value="zeta">8, 24, 24</option><option value="doubling">8, 16, 32</option></select></label>
+      <label>Relay <select id="relay"><option value="0">Average seed 2</option><option value="1" selected>Average seed 3</option><option value="2">Density seed 2</option></select></label>
+    </div>
+    <p id="status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>Two six-tick cues arrive 12 ticks apart. The fast bit accepts both. Each delay ring returns the earlier cue after traversing its slices. The gated bit keeps the first cue and accepts the second only at the explicit write at tick 342. The chart shows one recorded input pair.</p>
+    <p>Every relay checkpoint returned A on schedule at its configured delay. For four equally weighted query ages, both layouts answered 592 of 768 reads across the two densities. The layouts trade a reliable 24-tick read against a reliable 32-tick read.</p>
+    <p>The gated bit held A and overwrote it with B in all 64 matched runs per checkpoint across the two densities. The open analog arm was sensitive to its initial state and its far tip did not reliably recall a root-only write.</p>
+    <p><a href="results/memory_tiers_20261211_board.json">Raw data and recorded examples</a></p>
+  </section>
+</main>
+<h2 id="capacitor">Capacitor write gate</h2>
+<div class="experiment" aria-labelledby="capacitor">
+  <div class="stage">
+    <canvas id="capacitor-board" width="640" height="395" aria-label="Recorded cue, capacitor charge and hold-bit outputs on a shared time axis"></canvas>
+    <div class="controls">
+      <label>Cue <select id="capacitor-scene"></select></label>
+      <label>Density <select id="capacitor-density"><option value="1">1×</option><option value="2">2×</option></select></label>
+    </div>
+    <p id="capacitor-status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>The hold bit starts with A. The gate accumulates 25% of each incoming cue and carries over 75% of the previous charge. Crossing either threshold opens a six-tick write. The raw gate uses the same write pulse but takes its threshold directly from the incoming cue. The native bit receives the cue unchanged.</p>
+    <p>The reset variant clears the charge after two silent ticks. Its charge is drawn in sea ink on the capacitor row.</p>
+    <p>Across both densities, both capacitors blocked all isolated one- and two-tick pulses and accepted all 192 sustained six-tick cues. Rapid two-on/two-off pulses changed 162 of 192 bits through the plain capacitor. The reset blocked all 192.</p>
+    <p>The drawing shows one matched trial. The score below it pools all three point placements at the selected density. It counts which bits recall B at 320 ticks.</p>
+    <p><a href="results/capacitor_gate_20261211_reset.json">Raw capacitor trials</a></p>
+  </section>
+</div>
+<script src="../style/pyro.js"></script>
+<script src="memory_tiers_view.js"></script>
+<script type="module" src="capacitor_gate_view.js"></script>
+<script src="../style/pin.js" data-pin="#board, #capacitor-board"></script>
+</body>
+</html>
