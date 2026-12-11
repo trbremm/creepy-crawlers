@@ -8,6 +8,10 @@ Scalar circuits and the trained fly board share typed graph expansion and schedu
 
 ## First milestone — one build and verification workflow
 
+The exact scalar latch can now be built and verified using Python alone.
+See the [latch quickstart and artifact contract](README.md#build-and-verify-the-exact-latch).
+The existing fly runner is the next consumer to bring into this workflow.
+
 | Order | Work | Acceptance check |
 |---|---|---|
 | 1 | Specify the public artifact contract. Document how to recognize each version, ordered ports and shapes, numeric precision, tick and reset behavior, delayed initial values, and trained-weight identity. | A reader can predict the latch’s first two outputs and identify which fly input reads the previous tick. An unsupported artifact version produces a useful error. |
