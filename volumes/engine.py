@@ -322,12 +322,12 @@ def check_trace(program, trace, checks):
         require(type(tick) is int and 0 <= tick < len(trace) and key in outputs,
                 f"Invalid trace check {check!r}")
         port, type_ = outputs[key]
-        require(trace[tick][port] == encoded(value_as(check["equals"], type_)),
-                f"Tick {tick}, {key}: got {trace[tick][port]!r}, expected {check['equals']!r}")
+        observed = trace[tick][port]
+        require(observed == encoded(value_as(check["equals"], type_)),
+                f"tick {tick}, port {key}: expected {check['equals']!r}, observed {observed!r}")
 
 
-def execute(descriptor, *, prune_dead=False):
-    runs = []
+def compile_cases(descriptor, *, prune_dead=False):
     names = set()
     for case in descriptor["cases"]:
         key = name(case["name"])
@@ -336,13 +336,27 @@ def execute(descriptor, *, prune_dead=False):
         try:
             program = Compiler(descriptor).build(case.get("parameters"), prune_dead=prune_dead)
             timeline = inputs_for(program, case)
-            trace = run(program, timeline)
-            check_trace(program, trace, case.get("checks", []))
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             raise ValueError(f"{key}: {exc}") from exc
-        runs.append(dict(name=key, program=program, timeline=timeline, trace=trace,
-                         checks=case.get("checks", [])))
-    require(runs, "A descriptor needs at least one case")
+        yield dict(name=key, program=program, timeline=timeline, checks=case.get("checks", []))
+    require(names, "A descriptor needs at least one case")
+
+
+def replay_case(case):
+    try:
+        trace = run(case["program"], case["timeline"])
+        check_trace(case["program"], trace, case["checks"])
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, ZeroDivisionError) as exc:
+        raise ValueError(f"case {case['name']}: {exc}") from exc
+    return trace
+
+
+def execute(descriptor, *, prune_dead=False):
+    runs = []
+    for case in compile_cases(descriptor, prune_dead=prune_dead):
+        trace = replay_case(case)
+        runs.append(dict(name=case["name"], program=case["program"],
+                         timeline=case["timeline"], trace=trace, checks=case["checks"]))
     return dict(version=1, runs=runs)
 
 

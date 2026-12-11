@@ -2,6 +2,64 @@
 
 For choosing a volume's shape, wiring, and training controls, start with [How to develop a new volume](../DEVELOP_VOLUMES.md).
 
+## Build and verify the exact latch
+
+From a clean checkout, run these commands at the repository root with Python
+3.10 or later. They use only the standard library. Choose a fresh output path.
+
+```sh
+python -m volumes build volumes/examples/latch.json --out latch-artifact.json
+python -m volumes verify latch-artifact.json
+```
+
+Verification reports `early_write, tick 0, held = false` and
+`early_write, tick 1, held = true`. The write arrives at tick 0. The set
+connection reads the pulse from the previous tick, so it sees its initial
+`false` on tick 0 and sees the write on tick 1. In `quiet_history` the first
+two outputs are both false. For a same-tick comparison, copy the descriptor,
+change the `state` input `set` to `"pulse.out"`, and change the
+`early_write` tick 0 expectation to `true`. Build to a new path and verify.
+
+Build compiles the schedule and expands the input timeline. Verify executes
+that timeline from fresh state and compares the declared expectations with the
+observed outputs. A failed comparison identifies the case, zero-based tick,
+port, expected value, and observed value, and exits nonzero. The artifact
+contains everything needed for replay with the exact runner.
+
+### Public artifact version 1
+
+The top-level JSON object has `"format": "volumes-artifact"`,
+`"version": 1`, `"kind": "exact-scalar"`, and a nonempty `cases` array.
+The artifact version is independent of the descriptor and execution schedule
+versions. Verify rejects unsupported artifact or schedule versions.
+
+| Field | Version 1 meaning |
+|---|---|
+| `cases` | Ordered records with a unique `name`, a `program`, an input `timeline`, and `checks`. Each case can have a separately compiled schedule after applying its parameter overrides. |
+| `program` | Version 1 flat schedule. `names` lists the internal slot names in slot-index order. `inputs` and `outputs` are ordered arrays of `[port, slot, type]` rows in entry declaration order. Output traces follow the output array order. JSON object member order has no effect on replay. |
+| `program.steps` | Runnable steps in dependency order, each `[destinationSlot, operation, operands]`. An operand is `[sourceSlot, delay, initial]`. A source slot of `-1` supplies the constant stored in `initial`. Otherwise the operand reads that slot at tick `t - delay`, with `initial` used for every tick where `t < delay`. |
+| `program.depth` | Number of retained tick frames, equal to one plus the largest scheduled delay. |
+| `timeline` | One row per tick, starting at tick 0. Each row assigns every input slot once using `[slot, value]` pairs. External slot assignments happen before the scheduled operations. Outputs are sampled after the operations for that tick. |
+| `checks` | Array of `{tick, port, equals}` records from the descriptor. Verify compares exact values at those named ports and ticks. A case with an empty array replays without output assertions. |
+
+Both port types are single values with shape `[]`. A `scalar` is an exact
+rational. Compiled values are decimal integer or reduced fraction strings,
+such as `"-2"` or `"9/8"`. A scalar expectation may also be a JSON integer.
+A `flag` is a JSON Boolean. Each case starts at tick 0 with empty history.
+Before a delayed source has history, each link uses its own initial value.
+The compiler supplies zero or false when the descriptor omits it. The latch's
+feedback and delayed set links both start false. Its reset input is active
+on the current tick and overrides both set and hold.
+
+The existing fly runner consumes the separate `field-board-v1` bundle described
+below. Its `arrow64` port shape is `[2]` with binary64 components. The
+bundle identifies the selected weights by kernel, seed and density and carries
+the actual weight arrays and integration constant `alpha`. The fly's
+`level` reads `lean` from the previous tick and `steady` reads `level`
+from the previous tick, each starting with a zero arrow.
+
+## Descriptor scripts
+
 An experiment consists of a typed circuit and a set of input schedules and checks. A descriptor can be edited without editing the runner. Start with [the reflex](examples/reflex.json) or [the insulation comparison](examples/insulation.json). The examples compose smaller modules and reuse them across cases.
 
 ```sh
