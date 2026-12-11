@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · Memory arena</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px clamp(14px,4vw,36px) 48px}a{color:var(--acc)}
+h1,h2,p{margin:0}h1{font:600 clamp(2.4rem,7vw,4.6rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:24px 0 8px}h2{font:600 1.35rem Georgia,serif}
+.intro{max-width:64ch}.bench{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}
+header,.transport,.settings,.custom,footer{padding:14px clamp(12px,3vw,24px)}header,.settings,.custom,.transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line)}label{display:flex;align-items:center;gap:8px}select,button,input{font:inherit}
+button,select{background:var(--panel);color:var(--ink);border:1px solid var(--mute);border-radius:6px;padding:7px 11px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ash);outline-offset:2px}
+.primary{background:var(--ink);color:var(--bg);font-weight:650}button[aria-pressed=true]{background:var(--acc);color:var(--bg)}.transport{border-top:1px solid var(--line)}.transport input{flex:1;min-width:80px;accent-color:var(--acc)}output,.num{font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:clamp(210px,32vw,300px);background:#f4ead5}.readouts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.readouts div{padding:10px clamp(8px,2vw,20px);border-right:1px solid var(--line)}.readouts div:last-child{border:0}.readouts small{display:block;color:var(--mute)}.readouts strong{font-size:clamp(.9rem,2.4vw,1.3rem)}
+.settings{border-top:1px solid var(--line)}footer{padding-top:0;color:var(--mute)}.custom[hidden]{display:none}details{margin-top:16px}summary{cursor:pointer}details p{margin:8px 0}.custom{background:var(--bg)}
+@media(max-width:550px){.settings label{width:100%;justify-content:space-between}.transport{gap:6px}.transport button{padding:7px}.readouts div{padding:7px}.readouts small{font-size:.77rem}}
+</style></head>
+<body><main>
+<nav><a href="index.html">← BOLT twin</a> · <a href="senses.html">Sensor bench</a></nav>
+<h1>Memory arena</h1>
+<p class="intro">Watch a curved tree recall two experiences of grip. Swap what the branches remember and see how the same cue changes BOLT’s motor command.</p>
+<section class="bench" aria-label="Interactive BOLT recall circuit">
+<header><h2>Curved fork</h2><label>Trial <select id="scene">
+<option value="school">Cue switch &amp; silence</option><option value="loss">Rolling · lose grip</option><option value="recovery">Rolling · regain grip</option><option value="custom">Build a cue sequence</option>
+</select></label></header>
+<div id="custom" class="custom" hidden><span>Add one tick</span><button data-cue="0">Firm cue</button><button data-cue="1">Slick cue</button><button data-cue="missing">Silence</button><button id="clear">Clear sequence</button></div>
+<canvas id="diagram" role="img" aria-label="Recall circuit"></canvas>
+<div class="readouts"><div><small>Acceleration</small><strong id="acc"></strong></div><div><small>Net arena goal</small><strong id="goal"></strong></div><div><small>Left / right power</small><strong id="power"></strong></div></div>
+<div class="transport"><button class="primary" id="play">Play</button><button id="next">Step</button><input id="time" type="range" min="0" value="0" aria-label="Replay tick"><output id="tick" for="time"></output></div>
+<div class="settings"><label>Recall <select id="mode"><option value="temporal">Learned · with memory</option><option value="current">Learned · current cue only</option></select></label>
+<label>Seed <select id="seed"><option>11</option><option>29</option><option>47</option></select></label>
+<button id="swap" aria-pressed="false">Swap outcomes here</button></div>
+<footer><span id="context"></span> <span id="effect"></span></footer>
+</section>
+<details><summary>How to read this toy</summary><p>The percentages are each branch’s share of the received activity. The two stored outcomes say how much continued drive helped compared with coasting. Their signed contributions and a fixed forward beacon form the arena goal. The motor receives only that goal and a fixed pose.</p>
+<p>The cue-switch trial uses held-out school inputs. Rolling trials replay accelerometer packets from the twin; their floor labels are shown for scoring. The motor display is a replay at a fixed forward speed of 0.18 m/s. Moving the robot would change its next cue in a closed-loop trial.</p>
+<p>Swapping exchanges the outcomes from the selected tick onward. The cue, recall activity, and earlier motor state stay paired. Build a cue sequence to send the same missing input after different histories.</p></details>
+<noscript>This toy requires JavaScript.</noscript>
+</main><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script><script type="module" src="recall/view.js"></script></body></html>

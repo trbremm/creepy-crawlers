@@ -13,8 +13,8 @@ const forkWeights = JSON.parse(readFileSync(new URL('../ribbon/tree/results/rout
 const floorNames = ['nominal', 'slick'];
 const drive = 160, cueTick = 14, price = 0.35;
 const mean = xs => xs.reduce((a,b) => a+b,0)/xs.length;
-const sigmoid = x => 1/(1+Math.exp(-x));
-const axes = Array.from({length: 12}, (_,i) => [Math.cos(i*Math.PI/6), Math.sin(i*Math.PI/6)]);
+import { makeSockets } from '../docs/bolt/recall/core.js';
+import { arena } from '../docs/bolt/recall/arena.js';
 
 function episode(floor, seed, power) {
   const b = new RollingBall(floors[floor]), rig = new sensors.SensorRig({seed,noisy:true});
@@ -43,20 +43,7 @@ function acquire(seed) {
   });
 }
 
-// Full-reach depth-one layout from ribbon/tree/geom.py: both child centers are
-// tanh(ell/2) from the origin. Each emitter sits at its child's center. Use
-// the trained distance filter, gate and receiver. Soft cue matches replace
-// the downward school's mutually exclusive externally supplied address bits.
-export function curvedSockets(seed) {
-  const w = forkWeights['hyp:'+seed], r = Math.tanh(0.5);
-  const chord = 2*r*Math.sin(0.7);
-  const crossDistance = 2*Math.asinh(chord/(1-r*r));
-  const links = [0,crossDistance].map(d => sigmoid(32*(w.radius-d)));
-  return match => {
-    const emit = match.map(m => sigmoid(w.gate[0]+w.gate[1]+w.gate[2]*m));
-    return emit.map((e,i) => sigmoid(w.read_bias+w.read_gain*(e*links[0]+emit[1-i]*links[1])));
-  };
-}
+export function curvedSockets(seed) { return makeSockets(forkWeights['hyp:'+seed]); }
 
 export function fork(seed) {
   const sockets = curvedSockets(seed);
@@ -65,14 +52,6 @@ export function fork(seed) {
 }
 
 export { acquire, episode, response };
-
-function arena(activity,outcomes,enabled) {
-  const contributions = outcomes.map((v,i) => enabled[i] ? activity[i]*v*8 : 0);
-  // A fixed forward beacon and two independent signed writes to the same ring.
-  const cells = axes.map(([x]) => 0.12*x + contributions[0]*x + contributions[1]*x);
-  const goal = [0,1].map(k => 2*mean(cells.map((v,i) => v*axes[i][k])));
-  return {contributions,goal};
-}
 
 function response(model,body,stages,outcomes,enabled=[true,true]) {
   const motor = new motorModel.MotorVolume(model,{delay:[60,40]});

@@ -6,17 +6,16 @@ import { pathToFileURL } from 'node:url';
 import plant from '../docs/bolt/twin.js';
 import sensors from '../docs/bolt/sensors.js';
 import motors from '../docs/bolt/motor-volume-weights.js';
+import { units, head, gate, size, sigmoid, step } from '../docs/bolt/recall/core.js';
 import { acquire, episode, response, curvedSockets, fork } from './check-tree-memory.mjs';
 
 const seeds = [11,29,47], floors = ['nominal','slick'];
-const units = 8, head = units*4, gate = head+units+1, size = gate+2;
-const sigmoid = x => 1/(1+Math.exp(-x));
 function rng(seed) {
   let s = seed;
   return () => { s=(Math.imul(s,1664525)+1013904223)>>>0; return (s+0.5)/2**32; };
 }
 
-function dataset(seed, records, held) {
+export function dataset(seed, records, held) {
   const rand = rng(seed);
   const pool = floors.map((f,i) => Array.from({length:160},(_,j) =>
     episode(f,seed*401+j*3+i,held ? 140+Math.round(rand()*40) : 144+Math.round(rand()*32)).cue));
@@ -41,22 +40,6 @@ function dataset(seed, records, held) {
     append(second,held?6:1+Math.floor(rand()*4),false);
     return {id,keys,order,first,second,onset,frames};
   });
-}
-
-// One trainable update gate and a tanh network per socket. Both sockets share
-// all coefficients. The current-only control uses the same update with zero
-// previous state; no distances or similarity features are supplied.
-function step(w,key,cue,previous) {
-  const present=Number(cue!==null), value=cue??0;
-  let proposal=w[head+units];
-  const hidden=[];
-  for(let i=0;i<units;i++) {
-    const a=4*i;
-    const u=Math.tanh(w[a]*key+w[a+1]*value+w[a+2]*present+w[a+3]);
-    hidden.push(u); proposal+=u*w[head+i];
-  }
-  const update=sigmoid(w[gate]+w[gate+1]*present);
-  return {state:previous+update*(proposal-previous),previous,hidden,update,proposal,value,present};
 }
 
 function train(data,seed,temporal) {

@@ -68,3 +68,5 @@ Run `node sphero/check-arrival-probe.mjs` for the follow-up reverse/forward exci
 Run `node sphero/check-tree-memory.mjs` to replay the two-memory curved fork, signals arena and frozen motor with exchanged outcomes, silenced branches and reversed cues. The [swap report](../log/2026-12-11/1714-bolt-motor-replay-follows-the-stored-branch.md) gives the causal controls and physical stroke measurements.
 
 Run `node sphero/school-tree-recall.mjs` to train the curved fork's shared recall input with the arena and motor frozen. The [school report](../log/2026-12-11/1719-local-bolt-recall-switches-on-cue-but-misses.md) covers missing samples, contradictory evidence and floor transitions during rolling.
+
+Open the [interactive memory arena](../docs/bolt/recall.html) to play held-out cue histories, compare the stateful and current-only recall rules, or swap outcomes at a chosen tick. The two rolling traces show loss and recovery of grip. Rebuild the compact browser inputs from the archived school with `node sphero/export-recall-toy.mjs`.
