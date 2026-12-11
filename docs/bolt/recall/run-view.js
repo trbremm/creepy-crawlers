@@ -84,8 +84,8 @@ function tick(now){
   }else frame=requestAnimationFrame(tick);
 }
 
-function board(name,p){
-  const canvas=$(name),ctx=canvas.getContext('2d'), w=canvas.width,h=canvas.height,scale=w/ports.arena.width;
+function board(){
+  const canvas=$('arena'),ctx=canvas.getContext('2d'), w=canvas.width,h=canvas.height,scale=w/ports.arena.width;
   const px=pos=>pos.map(v=>v*scale);
   const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);};
   ctx.fillStyle='#efe3c9';ctx.fillRect(0,0,w,h);
@@ -98,28 +98,45 @@ function board(name,p){
   ctx.beginPath();course.forEach((g,i)=>{const [x,y]=px(g);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
   ctx.strokeStyle='#938575';ctx.setLineDash([4,8]);ctx.stroke();ctx.setLineDash([]);
   for(const [i,g] of course.entries()){
-    const [x,y]=px(g),active=i===p.index;
+    const [x,y]=px(g),active=pilots.some(p=>i===p.index),cleared=pilots.every(p=>i<p.index);
     const r=active?0.105*scale:15;
-    circle(x,y,r);ctx.fillStyle=active?'#ffde8dbb':i<p.index?'#56786d':'#e6d9bf';ctx.fill();
+    circle(x,y,r);ctx.fillStyle=active?'#ffde8dbb':cleared?'#56786d':'#e6d9bf';ctx.fill();
     ctx.strokeStyle=active?'#aa5729':'#918371';ctx.lineWidth=active?3:1.5;ctx.stroke();
-    ctx.fillStyle=i<p.index?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=cleared?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y);
   }
-  const tone=p===pilots[0]?'#296558':'#596c80';
-  ctx.beginPath();for(const [i,pos] of p.path.entries()){const [x,y]=px(pos);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
-  ctx.lineWidth=3;ctx.strokeStyle=tone;ctx.stroke();
-  const [x,y]=px(p.ball.pos),r=ports.arena.radius*scale;
-  const paint=ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,p===pilots[0]?'#8bb2a0':'#c2cfdb');paint.addColorStop(1,tone);
-  circle(x,y,r);ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle='#44382c';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.save();ctx.translate(x,y);ctx.rotate(p.ball.th);ctx.fillStyle=tone;
-  ctx.beginPath();ctx.moveTo(r*2,0);ctx.lineTo(r*.8,-4);ctx.lineTo(r*.8,4);ctx.fill();ctx.restore();
+  for(const [i,p] of pilots.entries()){
+    const ghost=i===1;
+    const tone=ghost?'#395774':'#296558';
+    ctx.save();
+    ctx.strokeStyle=tone;ctx.lineWidth=ghost?2:3;
+    if(ghost){ctx.globalAlpha=.8;ctx.setLineDash([6,5]);}
+    ctx.beginPath();for(const [j,pos] of p.path.entries()){const [x,y]=px(pos);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+    ctx.stroke();ctx.restore();
+  }
+  for(const [i,p] of pilots.entries()){
+    const ghost=i===1,name=ghost?'baseline':'auto';
+    const [x,y]=px(p.ball.pos),r=ports.arena.radius*scale;
+    ctx.save();ctx.translate(x,y);ctx.rotate(p.ball.th);
+    if(ghost){
+      ctx.globalAlpha=.82;ctx.strokeStyle='#395774';ctx.lineWidth=2;
+      circle(0,0,r+3);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(r+3,-2);ctx.lineTo(r+9,0);ctx.lineTo(r+3,2);ctx.stroke();
+    }else{
+      const paint=ctx.createRadialGradient(-r*.35,-r*.45,0,0,0,r);
+      paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,'#8bb2a0');paint.addColorStop(1,'#296558');
+      circle(0,0,r);ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle='#44382c';ctx.stroke();
+      ctx.fillStyle='#296558';ctx.beginPath();ctx.moveTo(r*2,0);ctx.lineTo(r*.8,-4);ctx.lineTo(r*.8,4);ctx.fill();
+    }
+    ctx.restore();
   $(name+'-count').textContent=p.index+' / '+course.length;
-  $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
+  $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
     ' · Motors '+p.applied.join(' / ');
+  }
 }
 function draw(){
   $('calibration').textContent='Learned response · Left '+Math.round(100*pilots[0].tuner.response[0])+'% · Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
-  board('auto',pilots[0]);board('baseline',pilots[1]);
+  board();
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
   $('bar').style.width=percent+'%';
@@ -157,7 +174,7 @@ $('swap').onclick=()=>{
   const p=pilots[0];p.swap=!p.swap;
   $('swap').setAttribute('aria-pressed',String(p.swap));$('swap').textContent=p.swap?'Restore outcomes':'Swap outcomes';
 };
-for(const name of ['auto','baseline'])$(name).onclick=e=>{
+$('arena').onclick=e=>{
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(.15,Math.min(limit-.15,v));
   course.push([inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)]);
