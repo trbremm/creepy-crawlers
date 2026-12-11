@@ -18,11 +18,11 @@ class Sparse {
 
 // library/density.DenseStrip [field a, sum part, field b], averaged links.
 class Adder {
-  constructor(a, alpha, gain = 1) {
+  constructor(a, alpha, gain = 1, sparseWeights = new Sparse(a.n, a.W)) {
     this.a = a;
     this.alpha = alpha;
     this.gain = gain;
-    this.W = new Sparse(a.n, a.W);
+    this.W = sparseWeights;
     this.h = new Float64Array(a.n);
     this.tmp = new Float64Array(a.n);
     this.out = [0, 0];
@@ -52,4 +52,4 @@ class Adder {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = {Adder};
+if (typeof module !== 'undefined') module.exports = {Adder, Sparse};
