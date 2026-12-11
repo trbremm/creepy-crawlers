@@ -13,3 +13,9 @@ Require all 18 lateral baseline trials to be primed, experience an outward first
 ### Amendment after the baseline-only coarse screen
 
 Both mirrors exited safely and recovered at 0.75 m/s per component. At 0.50 m/s neither exited. At 1.00 m/s both exceeded the altitude guardrail. The single qualifying point shows recovery is possible and the coarse screen could not bound a usable interval. Before any held-out or anticipation run, repeat the same development fixture at 0.625, 0.750 and 0.875 m/s per component. Use the same qualification and contiguous-interval rule. If neither midpoint qualifies, close this combination. The held-out poses, frozen controllers, metrics and decision bars stay as registered above.
+
+### Frozen held-out fixture
+
+Both mirrors qualified at 0.625 and 0.750 m/s per component. The midpoint at 0.875 m/s failed qualification. Freeze 0.625–0.750 m/s, with held-out components of 0.65625, 0.68750 and 0.71875 m/s on each checkpoint and side. The receding control uses those radial components with zero tangent. The stable control uses zero impulse.
+
+[Coarse screen](../../fly/pair_assembly/rejoin_disturbance_development.json) · [Midpoint screen](../../fly/pair_assembly/rejoin_disturbance_refinement.json) · [Frozen fixture](../../fly/pair_assembly/rejoin_disturbance_fixtures.json)
