@@ -123,6 +123,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="fly_calib.js"></script>
 <script src="fly_norm.js"></script>
 <script src="fly_field.js"></script>
+<script src="adder.js"></script>
 <script>
 'use strict';
 const P = window.FLY_PARTS, C = P.consts, W = P.W;
@@ -180,8 +181,6 @@ function senses(fly, fruit) {
   return {tilt: [up[0], up[1]], halt: [w[1], -w[0]], r: w[2], flow: [v[0], v[1]], vz: v[2], bh: ommatidia(fly, fruit, 'h'), bv: ommatidia(fly, fruit, 'v')};
 }
 // ---------------------------------------------------------------- parts
-class Sparse { constructor(n, W) { this.n = n; this.i = Int32Array.from(W.i); this.j = Int32Array.from(W.j); this.w = Float64Array.from(W.w); }
-  mul(h, out) { out.fill(0); const I = this.i, J = this.j, w = this.w; for (let k = 0; k < w.length; k++) out[I[k]] += w[k] * h[J[k]]; return out; } }
 class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
   constructor(e, gain = 1) { this.e = e; this.gain = gain; this.W = new Sparse(e.n, e.W); this.h = [new Float64Array(e.n), new Float64Array(e.n)]; this.tmp = new Float64Array(e.n);
     this.mi = [...Array(NOM).keys()].map(i => (NOM - i) % NOM); this.o = new Float64Array(NOM); }
@@ -198,20 +197,8 @@ class Eye {   // vision/stack.Stack at density 1, run as a mirror pair
     return [this.gain * ax * 2 / NOM, this.gain * ay * 2 / NOM];   // gain: the sleep probe's eye calibration (fly_calib.js), 1 = as shelved
   }
 }
-class Adder {  // library/density.DenseStrip [field a, sum part, field b], averaged links
-  constructor(a, gain = 1) { this.a = a; this.gain = gain; this.W = new Sparse(a.n, a.W); this.h = new Float64Array(a.n); this.tmp = new Float64Array(a.n); this.out = [0, 0]; this.inp = [[0,0],[0,0]]; }
-  step(x, y) {
-    const a = this.a, h = this.h; this.W.mul(h, this.tmp); this.inp = [x.slice(), y.slice()];
-    for (let k = 0; k < a.n; k++) {
-      if (a.isf[k]) h[k] = x[0] * a.fa[k][0] + x[1] * a.fa[k][1] + y[0] * a.fb[k][0] + y[1] * a.fb[k][1];
-      else h[k] = (1 - AL) * h[k] + AL * Math.tanh(a.A[k] * h[k] + this.tmp[k] + a.base[k]);
-    }
-    let ox = 0, oy = 0; for (let k = 0; k < a.n; k++) if (a.sl[k] === 1) { ox += h[k] * a.rd[k][0]; oy += h[k] * a.rd[k][1]; }
-    this.out = [this.gain * ox, this.gain * oy]; return this.out;
-  }
-}
 class NormEye {  // fly/fly.py NormEye: the eye's arrow through a shelf normalizer cell (norm_e05_avg, fly_norm.js), one more port tick
-  constructor(eye, c) { this.e = eye; this.c = new Adder(c); }
+  constructor(eye, c) { this.e = eye; this.c = new Adder(c, AL); }
   step(b) { return this.c.step(this.e.step(b), [0, 0]).slice(); }
 }
 class Exact { constructor() { this.out = [0, 0]; this.inp = [[0,0],[0,0]]; } step(x, y) { this.inp = [x.slice(), y.slice()]; this.out = [x[0] + y[0], x[1] + y[1]]; return this.out; } }
@@ -222,7 +209,7 @@ const loomIn = b => { let m = 0; for (const x of b) m += x; m /= b.length; retur
 const teacherG = d => Math.max(0, Math.min(1, (d - P.D_NEAR) / (P.D_FAR - P.D_NEAR)));
 class Brake {  // fly/fly.py Brake: loom cell -> g; number-to-angle cell -> u; two opposite twists into one more adder = 2 g v
   constructor(S, m, exact, ga = 1) { this.exact = exact; this.g = 1; this.u = [1, 0]; this.out = [0, 0]; this.dist = 1;
-    if (!exact) { this.loom = new Adder(S.loom[m]); this.nang = new Adder(S.nangle[m]); this.add = new Adder(S.adder[m], ga); } else this.add = new Exact(); }
+    if (!exact) { this.loom = new Adder(S.loom[m], AL); this.nang = new Adder(S.nangle[m], AL); this.add = new Adder(S.adder[m], AL, ga); } else this.add = new Exact(); }
   step(s, eh, dist) {
     const g0 = this.g, u0 = this.u, a = turnA(eh, u0), b = turnA(eh, [u0[0], -u0[1]]), gc = Math.max(-1, Math.min(1, g0));
     if (!this.exact) { this.g = this.loom.step([loomIn(s.bh), loomIn(s.bv)], [0, 0])[0]; this.u = this.nang.step([gc, 0], [0, 0]).slice(); }
@@ -236,7 +223,7 @@ class Brain {
     if (cal === 'norm') { const nc = window.FLY_NORM.seeds[seed][m]; this.eH = new NormEye(this.eH, nc); this.eV = new NormEye(this.eV, nc); }   // sleep probe (fly/export_calib.py): eye scaled to a unit arrow, adders matched to their own 1x response
     this.B = brake ? new Brake(S, m, adder === 'exact', ga) : null; this.sc = [0, 0];
     const FA = adder === 'field' ? window.FLY_FIELD.seeds[seed][m] : null;   // field adders (fly/export_field.py; log 2026-12-09 integration): the board's 5 adders; the brake keeps the shelf adder
-    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, 1) : new Adder(S.adder[m], ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
+    this.A = NAMES.map(() => adder === 'exact' ? new Exact() : FA ? new Adder(FA, AL) : new Adder(S.adder[m], AL, ga)); this.o = NAMES.map(() => [0, 0]); this.eh = [0, 0]; this.ev = [0, 0]; this.s = null; }
   call(fly, fruit) {
     const s = senses(fly, fruit), o = this.o, sc = (v, g) => [g * v[0], g * v[1]]; this.s = s;
     const eyeIn = this.B ? sc(this.sc, 0.5) : this.eh;

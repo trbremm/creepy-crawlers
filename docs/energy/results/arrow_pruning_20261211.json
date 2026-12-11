@@ -1,0 +1,268 @@
+{
+  "design": {
+    "compilation": {
+      "sums": [
+        -0.25,
+        0,
+        0.25
+      ],
+      "splits": [
+        -0.1875,
+        0,
+        0.1875
+      ]
+    },
+    "validation": {
+      "sums": [
+        -0.1875,
+        0,
+        0.1875
+      ],
+      "splits": [
+        -0.15625,
+        0,
+        0.15625
+      ]
+    },
+    "trialsPerGrid": 81,
+    "ticks": 32,
+    "width": 0.0625,
+    "maxComponentError": 0.09
+  },
+  "originalCircuit": {
+    "units": [
+      {
+        "id": "duplicate-adder",
+        "kind": "adder",
+        "seed": 1,
+        "density": 1,
+        "port": "mean",
+        "prunable": true
+      },
+      {
+        "id": "main-adder",
+        "kind": "adder",
+        "seed": 1,
+        "density": 1,
+        "port": "mean",
+        "prunable": true
+      },
+      {
+        "id": "sum-split-path",
+        "kind": "split",
+        "gain": 0.3,
+        "port": "bias",
+        "prunable": true
+      },
+      {
+        "id": "monitor-split-path",
+        "kind": "split",
+        "gain": 1,
+        "port": "monitor",
+        "prunable": true
+      }
+    ]
+  },
+  "circuit": {
+    "units": [
+      {
+        "id": "main-adder",
+        "kind": "adder",
+        "seed": 1,
+        "density": 1,
+        "port": "mean",
+        "prunable": true
+      }
+    ]
+  },
+  "before": {
+    "jointLeakedBits": 3.169925,
+    "sumLeakedBits": 3.169925,
+    "monitorLeakedBits": 3.169925,
+    "sumLostBits": 0,
+    "sumRmse": 0.05140405,
+    "maxComponentError": 0.05192285001355956,
+    "violations": 0
+  },
+  "after": {
+    "jointLeakedBits": 0,
+    "sumLeakedBits": 0,
+    "monitorLeakedBits": 0,
+    "sumLostBits": 0,
+    "sumRmse": 0.01443933,
+    "maxComponentError": 0.019389430575187716,
+    "violations": 0
+  },
+  "rounds": [
+    {
+      "candidates": [
+        {
+          "cut": "duplicate-adder",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 3.169925,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 0,
+            "sumRmse": 0.05140405,
+            "maxComponentError": 0.05192285001355956,
+            "violations": 0
+          }
+        },
+        {
+          "cut": "main-adder",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 3.169925,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 0,
+            "sumRmse": 0.05140405,
+            "maxComponentError": 0.05192285001355956,
+            "violations": 0
+          }
+        },
+        {
+          "cut": "sum-split-path",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 0,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 0,
+            "sumRmse": 0.01443933,
+            "maxComponentError": 0.019389430575187716,
+            "violations": 0
+          }
+        },
+        {
+          "cut": "monitor-split-path",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 3.169925,
+            "monitorLeakedBits": 0,
+            "sumLostBits": 0,
+            "sumRmse": 0.05140405,
+            "maxComponentError": 0.05192285001355956,
+            "violations": 0
+          }
+        }
+      ],
+      "accepted": "duplicate-adder"
+    },
+    {
+      "candidates": [
+        {
+          "cut": "main-adder",
+          "reason": "task contract",
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 3.169925,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 3.169925,
+            "sumRmse": 0.29589201,
+            "maxComponentError": 0.30625,
+            "violations": 72
+          }
+        },
+        {
+          "cut": "sum-split-path",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 0,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 0,
+            "sumRmse": 0.01443933,
+            "maxComponentError": 0.019389430575187716,
+            "violations": 0
+          }
+        },
+        {
+          "cut": "monitor-split-path",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 3.169925,
+            "monitorLeakedBits": 0,
+            "sumLostBits": 0,
+            "sumRmse": 0.05140405,
+            "maxComponentError": 0.05192285001355956,
+            "violations": 0
+          }
+        }
+      ],
+      "accepted": "sum-split-path"
+    },
+    {
+      "candidates": [
+        {
+          "cut": "main-adder",
+          "reason": "task contract",
+          "metrics": {
+            "jointLeakedBits": 3.169925,
+            "sumLeakedBits": 0,
+            "monitorLeakedBits": 3.169925,
+            "sumLostBits": 3.169925,
+            "sumRmse": 0.28867513,
+            "maxComponentError": 0.25,
+            "violations": 72
+          }
+        },
+        {
+          "cut": "monitor-split-path",
+          "reason": null,
+          "metrics": {
+            "jointLeakedBits": 0,
+            "sumLeakedBits": 0,
+            "monitorLeakedBits": 0,
+            "sumLostBits": 0,
+            "sumRmse": 0.01443933,
+            "maxComponentError": 0.019389430575187716,
+            "violations": 0
+          }
+        }
+      ],
+      "accepted": "monitor-split-path"
+    },
+    {
+      "candidates": [
+        {
+          "cut": "main-adder",
+          "reason": "task contract",
+          "metrics": {
+            "jointLeakedBits": 0,
+            "sumLeakedBits": 0,
+            "monitorLeakedBits": 0,
+            "sumLostBits": 3.169925,
+            "sumRmse": 0.28867513,
+            "maxComponentError": 0.25,
+            "violations": 72
+          }
+        }
+      ],
+      "accepted": null
+    }
+  ],
+  "validation": {
+    "before": {
+      "jointLeakedBits": 3.169925,
+      "sumLeakedBits": 3.07115957,
+      "monitorLeakedBits": 3.169925,
+      "sumLostBits": 0,
+      "sumRmse": 0.04270752,
+      "maxComponentError": 0.04421963527124334,
+      "violations": 0
+    },
+    "after": {
+      "jointLeakedBits": 0,
+      "sumLeakedBits": 0,
+      "monitorLeakedBits": 0,
+      "sumLostBits": 0,
+      "sumRmse": 0.01221816,
+      "maxComponentError": 0.017570668916763565,
+      "violations": 0
+    }
+  }
+}

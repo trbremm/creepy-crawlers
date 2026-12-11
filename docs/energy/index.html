@@ -79,6 +79,46 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
   </ul>
   <div id="findings"></div>
 
+  <h2 id="leakage">Can the output reveal how its inputs were split?</h2>
+  <p>Give an arrow adder nine possible sums and, for each sum, nine different ways to split it between the two inputs. Start from zero state for each of the 81 pairs and hold the inputs. The readout is the two output components snapped to the selected bin width in arrow units.</p>
+  <p><b>Sum lost</b> is the uncertainty about the intended sum left after seeing the readout, H(T | Y). <b>Split leaked</b> is how many bits the readout reveals about the input split once the sum is known, I(D; Y | T). The sum starts with 3.17 bits. Arrow error checks numerical accuracy even when every sum is distinguishable.</p>
+  <p>After 32 ticks, all 12 tested adders preserved all nine sums at every resolution shown. With bins of width 0.25, the split stayed hidden. With bins of width 0.0625, the output revealed up to 1.15 bits about the split across the three training seeds and two exported densities of each adder family.</p>
+  <div class="row">
+    <label for="leakage-tick">Read after</label>
+    <select id="leakage-tick" disabled><option value="2">2 ticks</option><option value="8">8 ticks</option><option value="32" selected>32 ticks</option></select>
+    <label for="leakage-width">Bin width</label>
+    <select id="leakage-width" disabled><option value="0.25">0.25</option><option value="0.125">0.125</option><option value="0.0625" selected>0.0625</option></select>
+  </div>
+  <p id="leakage-status" class="note" role="status"></p>
+  <div class="scroll">
+    <table id="leakage-table" hidden>
+      <thead><tr><th scope="col">Adder</th><th scope="col">Seed</th><th scope="col">Density</th><th scope="col" class="n">Sum lost (bits)</th><th scope="col" class="n">Split leaked (bits)</th><th scope="col" class="n">Arrow RMSE</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">These values are for held inputs on this finite grid, with a fixed starting state and one output read per trial. Measurements from a running creature include different inputs, state histories and timing. <a id="leakage-report" href="results/arrow_leakage_20261211.json">Download the probe results</a>.</p>
+
+  <h2 id="pruning">Pruning a leaky volume circuit</h2>
+  <p>Two identical trained adders feed a mean at the sum port. A third path adds a small copy of the input split to that port, and a fourth sends the split to a monitor. Given the intended sum, either split path is enough to identify all nine splits on the compilation grid.</p>
+  <p>Test each removable unit against the current circuit. A cut must keep every sum component within 0.09 of its target, preserve all sum bits, and avoid increasing the joint leakage from reading both ports together. Apply the eligible cut with the lowest joint leakage and test the remaining cuts again. Ties use the declared unit order.</p>
+  <div class="row">
+    <label for="pruning-stage">Circuit stage</label>
+    <select id="pruning-stage" disabled>
+      <option value="0">Original circuit</option>
+      <option value="1">Remove duplicate adder</option>
+      <option value="2">Remove split path to sum</option>
+      <option value="3" selected>Remove split path to monitor</option>
+    </select>
+  </div>
+  <p id="pruning-status" class="note" role="status"></p>
+  <div class="scroll">
+    <table id="pruning-table" hidden>
+      <thead><tr><th scope="col">Readout</th><th scope="col" class="n">Split leaked (bits)</th><th scope="col" class="n">Sum lost (bits)</th><th scope="col" class="n">Arrow RMSE</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p>Cutting both split paths took joint leakage from 3.17 bits to zero on the 81-pair compilation grid and a separate 81-pair validation grid, at a bin width of 0.0625 after 32 ticks. Cutting the last adder failed the sum contract on 72 compilation pairs. <a id="pruning-report" href="results/arrow_pruning_20261211.json">Download the circuit and every tested cut</a>.</p>
+
   <h2 id="sleep">The sleep balance</h2>
   <p>Each arrow adder sits behind a scale S on its inputs: out = part(S a, S b) / S. For an exact adder this is the same sum at any S, so the board's law does not change. A trained part is only precise over some range of arrow lengths, so S moves the traffic to where the part is best. The creature records a day of its join traffic on calibration worlds; when a new creature is built, each of its adders replays that traffic through <b>its own</b> points (its own cloud, at its density) at a grid of scales and keeps the one with the smallest error against a + b. No task teacher, no training: one number per adder component. Judged on fresh worlds against the toy's wiring.</p>
   <div id="balance"></div>
@@ -94,6 +134,8 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
 <script src="energy_data.js"></script>
 <script src="text.js"></script>
 <script src="page.js"></script>
+<script src="leakage.js"></script>
+<script src="pruning.js"></script>
 <script src="../style/pin.js" data-pin=".stage .fig"></script>
 </body>
 </html>
