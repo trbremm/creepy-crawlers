@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · Creepy Crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+  body { background: var(--bg); color: var(--ink); }
+  a { color: var(--acc); }
+  main { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  canvas { display: block; width: 100%; height: auto; margin: .8rem 0; border: 1px solid currentColor; }
+  .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+  .controls[hidden] { display: none; }
+  label { display: grid; gap: .25rem; }
+  button, select, input { font: inherit; }
+  input { width: 6rem; }
+  pre { font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../sphero/">Sphero impact bench</a> · <a href="../arena/">Arena</a> · <a href="../catalog/">Parts shelf</a></nav>
+  <h1>BOLT</h1>
+  <p>Drive the shell with signed left and right motor power. In beacon trials, the Arena’s <code>bearing_s3</code> and <code>steer_s1</code> parts run in an external controller with simulated tracking.</p>
+  <div class="controls">
+    <label>Trial
+      <select id="trial">
+        <option value="right">Beacon right</option>
+        <option value="left">Beacon left</option>
+        <option value="straight">Beacon straight ahead</option>
+        <option value="side">Beacon to the side</option>
+        <option value="rear">Beacon behind</option>
+        <option value="pulse">Raw motor pulse</option>
+      </select>
+    </label>
+    <label>Floor
+      <select id="floor">
+        <option value="nominal">Nominal grip</option>
+        <option value="slick">Very low grip</option>
+      </select>
+    </label>
+    <label>Observation delay (ms)
+      <input id="delay" type="number" value="80" min="0" max="300" step="20" required>
+    </label>
+    <label>Motor command delay (ms)
+      <input id="motor-delay" type="number" value="80" min="0" max="300" step="20" required>
+    </label>
+    <label>Controller
+      <select id="feedback">
+        <option value="prediction">Direct shelf · predicted pose</option>
+        <option value="delayed">Direct shelf · delayed observation</option>
+        <option value="trials-three">Action trials · three shelf pairs</option>
+        <option value="trials-one">Action trials · one shelf pair</option>
+        <option value="trials-effort">Action trials · lower effort</option>
+        <option value="trials-zero">Action trials · primitive actions</option>
+      </select>
+    </label>
+    <button id="run" type="button">Run trial</button>
+    <button id="stop" type="button" disabled>Stop</button>
+  </div>
+  <div class="controls" id="pulse-controls" hidden>
+    <label>Left power
+      <input id="left-power" type="number" value="64" min="-255" max="255" step="1" required>
+    </label>
+    <label>Right power
+      <input id="right-power" type="number" value="64" min="-255" max="255" step="1" required>
+    </label>
+  </div>
+  <canvas id="arena" width="720" height="540" role="img" aria-label="Two by one and a half metre arena with BOLT, beacon and its route"></canvas>
+  <p id="status" role="status">Ready</p>
+  <p id="telemetry" aria-label="Telemetry"></p>
+  <p id="energy" aria-label="Motor effort and simulated mechanical energy"></p>
+  <p id="forecast-key">The dashed circle shows the predicted position when the latest command arrives. The predictor assumes nominal grip.</p>
+  <p id="trial-key" hidden>Action trials compare 0.4-second rollouts of the same predicted body. The readout shows which shelf pair or primitive proposed the selected motor command.</p>
+  <details>
+    <summary>Raw motor calibration</summary>
+    <pre id="program"></pre>
+    <p>Start with the preset low-power pulse on a clear, flat floor. Record the start, release and stop times, distance and heading. Save those measurements to fit the motor response and drag. The program uses the preset pulse regardless of the simulator’s power settings.</p>
+    <p>The model assumes a flat floor and an equivalent yaw response. Its parameters are estimates. Carriage pitch, jumps, and firmware timing need hardware measurements.</p>
+  </details>
+</main>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
+<script src="twin.js"></script>
+<script>
+  const { Twin, arena, pulseProgram, dt, start, reach } = BoltTwin;
+  const byId = (id) => document.getElementById(id);
+  const trial = byId('trial');
+  const floor = byId('floor');
+  const delay = byId('delay');
+  const motorDelay = byId('motor-delay');
+  const feedback = byId('feedback');
+  const forecastKey = byId('forecast-key');
+  const trialKey = byId('trial-key');
+  const left = byId('left-power');
+  const right = byId('right-power');
+  const pulseControls = byId('pulse-controls');
+  const run = byId('run');
+  const stop = byId('stop');
+  const status = byId('status');
+  const telemetry = byId('telemetry');
+  const energy = byId('energy');
+  const canvas = byId('arena');
+  const ctx = canvas.getContext('2d');
+  const goals = {
+    right: [1.35, 0.32], left: [0.65, 0.32], straight: [1, 0.25],
+    side: [1.58, 0.97], rear: [1.28, 1.29], pulse: null
+  };
+  const shelfCounts = { 'trials-zero': 0, 'trials-one': 1, 'trials-three': 3, 'trials-effort': 1 };
+  const messages = { reached: 'Stopped inside the beacon radius', pulseComplete: 'Pulse and coast complete', wall: 'Trial ended at wall contact', timeout: 'Trial timed out' };
+  const scale = canvas.width / arena.width;
+  let model = new Twin();
+  let goal = goals[trial.value];
+  let trail = [start];
+  let frame = 0;
+  let started;
+
+  byId('program').textContent = pulseProgram(64, 64);
+
+  function circle(pos, radius) {
+    ctx.beginPath();
+    ctx.arc(pos[0] * scale, pos[1] * scale, radius * scale, 0, Math.PI * 2);
+  }
+
+  function draw() {
+    const { ball } = model;
+    ctx.fillStyle = '#f2e7d4';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#c9baa1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0.25; x < arena.width; x += 0.25) {
+      ctx.moveTo(x * scale, 0);
+      ctx.lineTo(x * scale, canvas.height);
+    }
+    for (let y = 0.25; y < arena.height; y += 0.25) {
+      ctx.moveTo(0, y * scale);
+      ctx.lineTo(canvas.width, y * scale);
+    }
+    ctx.stroke();
+    if (goal) {
+      circle(goal, reach);
+      ctx.strokeStyle = '#945628';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      circle(goal, 0.012);
+      ctx.fillStyle = '#945628';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(start[0] * scale, start[1] * scale);
+    for (const [x, y] of trail) ctx.lineTo(x * scale, y * scale);
+    ctx.strokeStyle = '#2c6571';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    circle(ball.pos, arena.radius);
+    ctx.fillStyle = '#2c6571';
+    ctx.fill();
+    const [x, y] = ball.pos;
+    ctx.beginPath();
+    ctx.moveTo(x * scale, y * scale);
+    ctx.lineTo((x + 0.055 * Math.cos(ball.th)) * scale, (y + 0.055 * Math.sin(ball.th)) * scale);
+    ctx.strokeStyle = '#211b15';
+    ctx.stroke();
+    const [vx, vy] = ball.velocity;
+    ctx.beginPath();
+    ctx.moveTo(x * scale, y * scale);
+    ctx.lineTo((x + vx * 0.45) * scale, (y + vy * 0.45) * scale);
+    ctx.strokeStyle = '#945628';
+    ctx.stroke();
+    if (model.forecast) {
+      ctx.save();
+      ctx.strokeStyle = '#945628';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      circle(model.forecast.pos, arena.radius * 1.18);
+      ctx.stroke();
+      ctx.restore();
+    }
+    const values = [
+      model.time.toFixed(2) + ' s', ball.distance.toFixed(2) + ' m travelled',
+      ball.speed.toFixed(2) + ' m/s speed', ball.heading.toFixed(0) + '° heading',
+      ball.shellRate.toFixed(1) + ' rad/s shell', model.peakSlip.toFixed(2) + ' m/s peak slip',
+      'motors ' + model.applied.join(' / ')
+    ];
+    if (model.releaseDistance !== null) values.push((ball.distance - model.releaseDistance).toFixed(2) + ' m after release');
+    if (model.trials?.choice) values.push('Action · ' + model.trials.choice);
+    telemetry.textContent = values.join(' · ');
+    energy.textContent = [
+      'Sustained motor load ' + (100 * model.sustainedLoad).toFixed(0) + '%',
+      'Motor effort ' + ball.effort.toFixed(2) + ' full-power s',
+      'Drive work ' + (1000 * ball.driveWork).toFixed(1) + ' mJ',
+      'Active braking ' + (1000 * ball.brakeWork).toFixed(1) + ' mJ',
+      'Kinetic energy ' + (1000 * ball.kineticEnergy).toFixed(1) + ' mJ'
+    ].join(' · ');
+  }
+
+  function finish(message) {
+    cancelAnimationFrame(frame);
+    run.disabled = false;
+    stop.disabled = true;
+    for (const control of [trial, floor, delay, motorDelay, feedback, left, right]) control.disabled = false;
+    status.textContent = message;
+  }
+
+  function tick(now) {
+    const due = Math.floor((now - started) / (dt * 1000));
+    while (model.ticks < due && model.status === 'running') {
+      model.step(goal);
+      trail.push(model.ball.pos);
+    }
+    draw();
+    if (model.status === 'running') frame = requestAnimationFrame(tick);
+    else finish(messages[model.status]);
+  }
+
+  trial.addEventListener('change', () => {
+    goal = goals[trial.value];
+    pulseControls.hidden = goal !== null;
+    model = new Twin();
+    trail = [start];
+    status.textContent = 'Ready';
+    draw();
+  });
+  function showControllerDetails() {
+    forecastKey.hidden = feedback.value === 'delayed';
+    trialKey.hidden = goal === null || !Object.hasOwn(shelfCounts, feedback.value);
+    trialKey.textContent = feedback.value === 'trials-effort'
+      ? 'Lower-effort trials also price motor load and mechanical work. The displayed energy comes from the simulated body.'
+      : 'Action trials compare 0.4-second rollouts of the same predicted body. The readout shows which shelf pair or primitive proposed the selected motor command.';
+  }
+  trial.addEventListener('change', showControllerDetails);
+  feedback.addEventListener('change', showControllerDetails);
+  run.addEventListener('click', () => {
+    const fields = goal ? [delay, motorDelay] : [delay, motorDelay, left, right];
+    if (!fields.every((field) => field.reportValidity())) return;
+    model = new Twin({
+      floor: floor.value, observationDelayMs: delay.valueAsNumber, commandDelayMs: motorDelay.valueAsNumber,
+      predict: feedback.value !== 'delayed', left: left.valueAsNumber, right: right.valueAsNumber,
+      trialShelfCount: shelfCounts[feedback.value] ?? null,
+      energyWeight: feedback.value === 'trials-effort' ? 0.5 : 0
+    });
+    trail = [start];
+    started = performance.now();
+    run.disabled = true;
+    stop.disabled = false;
+    for (const control of [trial, floor, delay, motorDelay, feedback, left, right]) control.disabled = true;
+    status.textContent = 'Running';
+    draw();
+    frame = requestAnimationFrame(tick);
+  });
+  stop.addEventListener('click', () => finish('Stopped'));
+  showControllerDetails();
+  draw();
+</script>
+</body>
+</html>

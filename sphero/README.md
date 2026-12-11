@@ -16,6 +16,8 @@ Pass a module exporting `createController()`. It returns a function called at th
 
 ## What to compare
 
+The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [raw-motor BOLT bench](../docs/bolt/index.html) retains the shelf controller, lag forecast and mechanical work measurements.
+
 For a straight drive in the default presets, all three trials match contact location and pre-impact robot speed. The approach velocity of the target changes the normal closing speed. The sampled acceleration includes motor drive, drag and the contact impulse averaged over the observation interval. It is an arena-frame estimate with optional noise. Target speed, contact normal, true poses, and impulse are stored under `truth` for scoring. Controllers see telemetry only.
 
 The disk model uses generic parameters. It omits shell spin, floor slip, surface-dependent contact duration and proprietary sensor or motor behavior. When the hardware is available, estimate motor lag and drag from unimpeded rolls, then profile the available telemetry and compare stop and impact traces before fitting contact parameters.
