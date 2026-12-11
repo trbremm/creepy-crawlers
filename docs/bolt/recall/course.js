@@ -1,4 +1,5 @@
 import { LiveRecall } from './live.js';
+import { DriveCalibration } from './drive-calibration.js';
 
 export const start = [0.50, 1.18];
 export const gates = [[0.56,0.83], [0.93,0.52], [1.50,0.75], [1.43,1.15]];
@@ -8,17 +9,22 @@ const pose = b => ({pos:b.pos.slice(),th:b.th,velocity:b.velocity.slice(),yawRat
 const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
 
 export class Runner {
-  constructor(ports, learned) {
+  constructor(ports, learned, response=[1,1]) {
     this.ports=ports;
     this.learned=learned;
+    this.bodyResponse=[1,1];
+    this.calibrate=false;
+    this.tuner=new DriveCalibration(response);
     this.index=0;
     this.time=0;
     this.hits=0;
     this.swap=false;
+    this.acquired=[0,0];
     this.checkpoint=start;
     this.respawn(start);
   }
   respawn(pos) {
+    this.tuner.clearTransient();
     this.ball=new this.ports.RollingBall();
     this.ball.pos=pos.slice();
     this.queue=Array.from({length:4},()=>[0,0]);
@@ -44,13 +50,17 @@ export class Runner {
     this.observations.push(pose(b));
     const observation=this.observations.shift();
     if(this.learned){
-      this.recall.receive(this.rig.capture(b));
+      const packets=this.rig.capture(b);
+      this.recall.receive(packets);
+      if(this.calibrate && !this.freezeCalibration)this.tuner.observe(packets);
       this.recall.swapped=this.swap;
+      this.recall.acquired=this.acquired;
       this.command=this.recall.step(observation,course[this.index],this.command);
     }else this.command=manual.slice();
-    this.queue.push(this.command);
+    this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
     this.applied=this.queue.shift();
-    b.step(...this.applied);
+    this.tuner.applied(this.applied,this.ports.dt);
+    b.step(...this.applied.map((v,i)=>v*this.bodyResponse[i]));
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
     if(b.hitWall){this.hits++;this.wait=30;}
     else if(distance(b.pos,course[this.index])<=0.105){
