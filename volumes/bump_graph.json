@@ -1,0 +1,9 @@
+{
+  "inputs": ["contact", "motion"],
+  "paths": [
+    {"source": "contact", "delay": 1, "half_turns": 0},
+    {"source": "motion", "delay": 1, "half_turns": 1}
+  ],
+  "join": "add",
+  "return": {"delay": 1, "gain": 0.65}
+}

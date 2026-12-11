@@ -1,5 +1,7 @@
 # Volumetric networks: handoff
 
+**Before designing or training a volume, read [How to develop a new volume](DEVELOP_VOLUMES.md).** It covers choosing the shape and topology, testing both with controls, and reusing the extrapolation school's findings.
+
 This folder continues a long research thread (claude.ai project "Moire AI research"). The owner's stubborn idea is that emergent, regular, multiscale patterns (like moiré) can be turned into tools for machine learning. It has since grown into **volumetric networks**: neurons laid out in space, wired only to their neighbours, with structure (clusters, modules) that can be seen, cut and combined.
 
 The owner wants to understand and *see* the complexity, not ship a product. Explain results plainly and be honest about what fails. Report results with numbers and how many runs/seeds they rest on. Single-seed results have misled us before.
@@ -88,6 +90,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: the site (owner, 2026-12-08)
 
+- When a toy is pushed, include its runnable page and assets under `docs/`. Verify the live GitHub Pages route and the assets it loads after deployment.
 - **Update the site after every good result or interesting failure.** In the same PR as the result:
   - add a line to that day in `docs/journal/index.html` (newest day first; ✓ worked, ✗ failed and taught something, ~ partly; say how many runs it rests on; link the page it belongs to);
   - update the page the result belongs to (its numbers, claims table or schematic), or add a page if it deserves one;

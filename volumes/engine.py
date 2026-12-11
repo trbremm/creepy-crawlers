@@ -242,7 +242,7 @@ class Runner:
         width, depth, steps, _, outputs = prepare(program, [])
         return cls(width, depth, steps, outputs)
 
-    def step(self, external):
+    def step(self, external, *, encode_output=True):
         tick, depth = self.tick, self.depth
         current = self.states[tick % depth]
         for slot, value in external:
@@ -252,7 +252,9 @@ class Runner:
                                  else self.states[(tick - delay) % depth][slot]
                                  for slot, delay, initial in args))
         self.tick += 1
-        return [encoded(current[slot]) for slot in self.outputs]
+        if encode_output:
+            return [encoded(current[slot]) for slot in self.outputs]
+        return [current[slot] for slot in self.outputs]
 
 
 def run_prepared(prepared):

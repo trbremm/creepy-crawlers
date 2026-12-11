@@ -8,6 +8,8 @@ components. The aim is to design a brain on purpose and to *see* what each part 
 
 Every claim below says how many independent runs (seeds) it rests on, because single runs have misled us before.
 
+**Developing a volume?** Start with [How to develop a new volume](DEVELOP_VOLUMES.md). It covers choosing geometry and wiring, testing a shape against controls, and taking a part from an exact reference to a trained volume.
+
 ## Seams: change what a volume computes by changing its shape
 
 The clearest result so far. A looping volume adds numbers one bit per slice; the carry runs round the loop as activity, not along a
@@ -27,9 +29,8 @@ Animated explainer, running the real trained weights in the browser:
 ## The method in five steps
 
 1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
-2. **A volume.** The same rule at every place, with no wires: each neuron is a point placed by training, and how strongly two points
-   act on each other follows their distance through one curve shared by the whole volume. (Early volumes sat on fixed grids with links
-   to their neighbours; the method has since dropped wiring.)
+2. **A volume.** Points share a local rule. Their layout and connections decide what each point can hear. Some volumes use distance to
+   weight nearby points. Others use explicit neighbor links or ports where a signal must follow a particular path or cross a seam.
 3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
    easy cases first. Then it is frozen.
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,

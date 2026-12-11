@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparison volumes · Creepy Crawlers</title>
+  <style>
+    :root{color-scheme:light dark;--paper:light-dark(#f5eee2,#19140f);--panel:light-dark(#fffbf1,#231b14);--ink:light-dark(#352317,#f5e5ce);--line:light-dark(#ddc8ad,#513a27);--accent:light-dark(#863c1e,#e5a078)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1060px;margin:auto;padding:24px clamp(15px,4vw,48px) 55px}
+    h1,h2{font-family:Georgia,serif;line-height:1.15}
+    h1{font-size:clamp(2rem,4vw,3.2rem);margin:.35em 0}
+    h2{margin:0 0 .45em}
+    p{margin:0 0 .7em;max-width:70ch}
+    a{color:var(--accent)}
+    figure{margin:18px 0}
+    img,canvas{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#f5ead6}
+    figcaption{font-size:.875rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;margin:21px 0}
+    .layout canvas{position:sticky;top:10px}
+    .panel{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:17px}
+    .fields{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+    .fields label{display:grid;gap:3px}
+    input[type=number]{width:8em}
+    button,select,input{font:inherit}
+    button{padding:4px 11px;cursor:pointer}
+    output,td{font-variant-numeric:tabular-nums}
+    :is(#t-equality,#leaky-funnel) th,:is(#t-equality,#leaky-funnel) td{text-align:left;padding:3px 14px 3px 0}
+    @media(max-width:680px){.layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="../">← Home</a>
+  <h1>Greater than and equal</h1>
+  <p>Two input fields carry <i>a</i> and the half-turned <i>b</i>. Where those fields meet determines how reliably the volume can compare them.</p>
+  <figure><img src="comparison-clouds.png" alt="Six 3-D plots of three field adder seeds at full and half density, showing the input rings and strongest links to the middle adder"><figcaption>Actual sampled points. Each comparison fits a readout on top of a frozen shelf adder.</figcaption></figure>
+  <figure><img src="comparison-sockets.png" alt="Split inputs feed separate rings. Paired inputs meet before their sum is written to both rings."></figure>
+  <div class="layout">
+    <section class="panel">
+      <h2>Try a pair</h2>
+      <div class="fields">
+        <label>a <input id="a" type="number" step="0.0078125" value="0.5"></label>
+        <label>b <input id="b" type="number" step="0.0078125" value="0.5"></label>
+        <label>Shelf adder <select id="seed"><option value="1">Seed 1</option><option value="2">Seed 2</option><option value="3">Seed 3</option></select></label>
+      </div>
+      <p><label><input id="late" type="checkbox"> Start from a held 0.75 vs −0.75 pair</label></p>
+      <output id="pair-reading" aria-live="polite">Loading frozen parts.</output>
+    </section>
+    <section class="panel">
+      <h2>Sort by neighbor swaps</h2>
+      <p>Each tile keeps its original ID. Two neighboring tiles swap only if their keys are out of order.</p>
+      <p><button id="step" disabled>Next pass</button> <button id="reset" disabled>Reset tiles</button></p>
+      <output id="pass" aria-live="polite"></output>
+    </section>
+    <canvas id="sort-canvas" width="760" height="172" role="img" aria-label="Eight key and ID tiles with arcs showing the next neighbor comparisons"></canvas>
+  </div>
+  <p>With a clean reset, strict paired comparison passed all 17,952 ordinary and fine-gap queries. All 2,880 sorting runs preserved ties and payloads up to 64 positions. The trained band recognized ties after earlier activity and under read noise, and grouped every tested fine gap with those ties.</p>
+  <h2 id="chevron">Chevron seam and split tip ring</h2>
+  <p>The two arms meet at opposing local sockets. Either tip port can light on its own. In a separate hand-built probe, clean fine comparisons passed 1,020/1,020 with the seam and 132/1,020 when the arms were moved out of reach. Parallel arms with the same connections produced identical traces.</p>
+  <p>Under contact noise the closed ring passed 1,010/1,020, open arcs passed 999/1,020, and direct sockets passed 984/1,020. The ring met the planned improvement threshold in 8 of 12 worlds, one short of the bar. Clean input changes settled in 19–21 ticks. With fixed arm gain mismatch, the ring left just 74/204 ties quiet.</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>Replay the tip ports</h2>
+      <p>Recorded traces from seed 11 at full density. Quiet means both outputs are below the activity threshold.</p>
+      <div class="fields">
+        <label>Input condition <select id="chevron-exam"><option value="stream">Changed input</option><option value="noise">Contact noise</option><option value="mismatch">Fixed gain mismatch</option></select></label>
+        <label>Target <select id="chevron-case"><option value="0">Tie</option><option value="1">Small A lead</option></select></label>
+        <label>Wiring <select id="chevron-arm"><option value="ring">Closed rings</option><option value="open">Open arcs</option><option value="direct">Direct sockets</option><option value="separated">Arms out of reach</option><option value="parallel">Parallel arms</option></select></label>
+        <label>Tick <input id="chevron-tick" type="range" min="1" max="24" value="12"></label>
+      </div>
+      <output id="chevron-reading" aria-live="polite">Loading recorded traces.</output>
+    </section>
+    <canvas id="chevron-plot" width="640" height="270" role="img" aria-label="Recorded output traces for both tip ports, with the activity threshold and selected tick"></canvas>
+  </div>
+  <section class="panel" id="t-equality">
+    <h2>Equality through a T junction</h2>
+    <p>Presence on both arms permits a signal down the stem. Activity at either opposed socket inhibits it. The leaky stem suppressed all 432 one-tick false pulses seen with the direct stem across 648 reversals. When both values arrived six ticks apart, only 168 of 408 ties were active by tick 24, and all 408 were active by tick 26.</p>
+    <p>Faster arm relays moved a simultaneous tie onset from tick 11 to tick 8. With a fixed six-tick skew, an extension on the earlier route raised recognition by tick 24 from 168/408 to 408/408. The same extension on the later route yielded 24/408.</p>
+    <div class="fields">
+      <label>Recorded fixture <select id="t-fixture"><option value="reversal">Unequal reversal</option><option value="to_tie">Change to a tie</option><option value="missing">Missing inputs</option><option value="lost">Input loss</option><option value="staggered">Staggered arrival</option><option value="noise">Contact noise</option><option value="mismatch">Fixed gain mismatch</option></select></label>
+      <label>Tick <input id="t-tick" type="range" min="1" max="24" value="6"></label>
+    </div>
+    <p><output id="t-inputs" aria-live="polite">Loading recorded traces.</output></p>
+    <table>
+      <thead><tr><th scope="col">Stem</th><th scope="col">Activity</th><th scope="col">Equality port</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Direct</th><td id="t-direct-level"></td><td id="t-direct-state"></td></tr>
+        <tr><th scope="row">Leaky</th><td id="t-leaky-level"></td><td id="t-leaky-state"></td></tr>
+        <tr><th scope="row">Delay only</th><td id="t-delay-level"></td><td id="t-delay-state"></td></tr>
+        <tr><th scope="row">Presence bypassed</th><td id="t-no_presence-level"></td><td id="t-no_presence-state"></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="panel" id="leaky-funnel">
+    <h2>Flow through a sorting neck</h2>
+    <p>A fixed delay reduced wrong exits from 63 to 5 at nominal load under combined stress, with all 216 payloads delivered. Under fixed gain mismatch, the leaky neck sometimes held a 6-of-8 majority forever because its release threshold required more than 80% agreement.</p>
+    <h3 id="eigen-dial">Separating lead duration from vote strength</h3>
+    <p>All nine tested decay settings cleared the gain-mismatch queues. A four-tick dial delivered 216/216 under nominal combined stress with two wrong exits. Both wrong leads vanished on the next tick in a recorded contact replay. Five ticks eliminated wrong exits but delivered only 205/216 by the cutoff. The sweep qualified no setting for training.</p>
+    <h3 id="junction-sphere">A shelf sphere inside the junction</h3>
+    <p>The frozen radius-two sphere fixed both contacts in isolated replay, but signaled at all 18 tested read ports even with no write pulse. Under nominal varied skew it completed 297 of 648 payloads by cutoff. The direct receiving-write signal completed 621 with zero wrong exits and drained all 648.</p>
+    <h3 id="write-phase">Phase-marked receiving seam</h3>
+    <p>With value and phase on a matched path, a local reader confirmed all 108 repeated values at nominal load and corrected both recorded wrong routes. The varying-skew stream delivered 207 of 216 by cutoff and drained all 216 with zero wrong exits. Separating the phase path caused 82 early confirmations at nominal load.</p>
+    <p>Two fixed-delay necks delivered all 216 nominal combined-stress payloads with 5 in the wrong band. Direct release through the same two necks gave 92 wrong bands. The replay shows seed 11 from the three-seed experiment.</p>
+    <div class="fields">
+      <label>Recorded stream <select id="funnel-stream"><option value="nominal">Nominal combined stress</option><option value="blocked">Fixed gain mismatch</option><option value="pressure">High load</option><option value="cascade">Two-neck handoff</option></select></label>
+      <label>Tick <input id="funnel-tick" type="range" min="0" max="479" value="431"></label>
+    </div>
+    <p><output id="funnel-status" aria-live="polite">Loading the stream.</output></p>
+    <table>
+      <thead><tr><th scope="col">Release</th><th scope="col">Correct</th><th scope="col">Wrong</th><th scope="col">Pending</th><th scope="col">In first neck</th></tr></thead>
+      <tbody id="funnel-results"></tbody>
+    </table>
+  </section>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../style/pin.js" data-pin="#sort-canvas, #chevron-plot"></script>
+<script type="module" src="comparison-view.mjs"></script>
+<script type="module" src="chevron-view.mjs"></script>
+<script type="module" src="t-equality-view.mjs"></script>
+<script type="module" src="leaky-funnel-view.mjs"></script>
+</body>
+</html>

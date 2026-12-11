@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "description": "Opposed scalar sockets implement strict comparison and move payloads on a strict inversion.",
+  "entry": "compare",
+  "modules": {
+    "compare": {
+      "inputs": {"a": "scalar", "b": "scalar", "payload_a": "scalar", "payload_b": "scalar"},
+      "nodes": {
+        "negative_b": {"op": "half", "inputs": ["@b"]},
+        "difference": {"op": "add", "inputs": ["@a", "negative_b.out"]},
+        "different": {"op": "nonzero", "inputs": ["difference.out"]},
+        "sign": {"op": "threshold", "inputs": ["difference.out", {"value": 0}, {"value": 1}]},
+        "positive": {"op": "add", "inputs": ["sign.out", {"value": 1}]},
+        "strict": {"op": "select", "inputs": ["different.out", "positive.out", {"value": 0}]},
+        "greater": {"op": "nonzero", "inputs": ["strict.out"]},
+        "negative": {"op": "add", "inputs": ["sign.out", {"value": -1}]},
+        "less": {"op": "nonzero", "inputs": ["negative.out"]},
+        "zero": {"op": "select", "inputs": ["different.out", {"value": 0}, {"value": 1}]},
+        "equal": {"op": "nonzero", "inputs": ["zero.out"]},
+        "left": {"op": "select", "inputs": ["greater.out", "@b", "@a"]},
+        "right": {"op": "select", "inputs": ["greater.out", "@a", "@b"]},
+        "left_payload": {"op": "select", "inputs": ["greater.out", "@payload_b", "@payload_a"]},
+        "right_payload": {"op": "select", "inputs": ["greater.out", "@payload_a", "@payload_b"]}
+      },
+      "outputs": {
+        "greater": {"type": "flag", "source": "greater.out"},
+        "equal": {"type": "flag", "source": "equal.out"},
+        "less": {"type": "flag", "source": "less.out"},
+        "left": {"type": "scalar", "source": "left.out"},
+        "right": {"type": "scalar", "source": "right.out"},
+        "left_payload": {"type": "scalar", "source": "left_payload.out"},
+        "right_payload": {"type": "scalar", "source": "right_payload.out"}
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "order_and_tie",
+      "ticks": 3,
+      "inputs": {
+        "a": {"default": "-1/4", "at": {"1": "1/128", "2": "-3/4"}},
+        "b": {"default": "-1/4", "at": {"1": 0, "2": "-1/4"}},
+        "payload_a": {"default": 1},
+        "payload_b": {"default": 2}
+      },
+      "checks": [
+        {"tick": 0, "port": "equal", "equals": true},
+        {"tick": 0, "port": "greater", "equals": false},
+        {"tick": 0, "port": "left_payload", "equals": 1},
+        {"tick": 1, "port": "greater", "equals": true},
+        {"tick": 1, "port": "left_payload", "equals": 2},
+        {"tick": 1, "port": "right_payload", "equals": 1},
+        {"tick": 2, "port": "less", "equals": true},
+        {"tick": 2, "port": "left", "equals": "-3/4"}
+      ]
+    }
+  ]
+}

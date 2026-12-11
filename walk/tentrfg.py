@@ -221,8 +221,9 @@ class Switch:
     """the scaffold: reach until the arm touches the object, keep reaching (pressing) for TP s while the touch school reads, then latch
     the feel and run the bend skill. info: 'guess' (touch school) | 'true' (the contacted segment nearest the base and its side) |
     'reach' (never switch). bend: 'cell' (tcomb_bend, frozen) | 'rule' (tentcomb.ScaleRule, exact)."""
-    def __init__(self, W, seed, info='guess', bend=E('BEND', 'wrap')):
+    def __init__(self, W, seed, info='guess', bend=E('BEND', 'wrap'), wrap_factory=None):
         n = W.n; self.net = bend_net(seed); self.info, self.bendkind = info, bend
+        self.wrap_factory = WrapRule if wrap_factory is None else wrap_factory
         if E('REACH', 'pose') == 'exact': self.reach = ExactReach(W)
         elif E('REACH') == 'hang': self.reach = HangReach(W)
         elif E('REACH', 'pose') == 'pose': self.reach = PoseReach(W)
@@ -235,7 +236,7 @@ class Switch:
         if self.t_touch is None and ks and getattr(self.reach, 'ready', True): self.t_touch = t   # touches while still swinging into place do not count
         if self.bend is None and self.info != 'reach' and self.t_touch is not None and t - self.t_touch >= int(TP / DTT):
             self.latched = g if self.info == 'guess' else self.last_true
-            self.bend = C.BendCell(self.net, self.latched) if self.bendkind == 'cell' else C.ScaleRule(self.latched) if self.bendkind == 'rule' else WrapRule(W, self.latched)
+            self.bend = C.BendCell(self.net, self.latched) if self.bendkind == 'cell' else C.ScaleRule(self.latched) if self.bendkind == 'rule' else self.wrap_factory(W, self.latched)
         ar = self.reach(W, own, P, t)
         if self.bend is None: return ar
         ab = self.bend(W, own, P, t); n = W.n; g = (np.arange(n) > self.latched['seg']).astype(float)   # per joint: curl below the touch, reach above

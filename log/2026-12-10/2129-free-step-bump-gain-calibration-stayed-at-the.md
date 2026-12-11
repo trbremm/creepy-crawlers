@@ -1,0 +1,11 @@
+## 2026-12-10 21:29 — Free-step bump gain calibration stayed at the fixed gain
+
+[Fixed protocol](2128-pre-run-glancing-bump-gain-calibration.md). Cloud command: `FEEL=ray /workspace/work/motor-venv/bin/python walk/bump_gain_probe.py`.
+
+All 72 calibration pulse pairs completed. The nine training medians (pooled/low-grip/loaded × three held-controller folds) ranged from 0.07864 to 0.18415 rad per unit steering, below the 0.20 confidence floor. All nine gains fell back to 0.5. Separately, per-controller calibration medians were 0.20757, 0.09638 and 0.03227, with nonpositive responses in 4/24, 4/24 and 10/24 pairs. The held-controller folds share the same nominal pool but use different mixes of bodies. Their calibrated arms collapsed to the fixed arm. This tests where the pre-logged rule declines to calibrate. It provides no comparison of distinct gain settings.
+
+All three arms returned identical measurements on the 36 held-out open pulse groups (108 arm rows). Mean absolute error against the common bench readout was 0.20219, and response was nonpositive in 8/36 pairs. Six of those eight were from controller 3. Controller medians were 0.11732, 0.06063 and −0.01064. A positive gain cannot change the sign of a negative local response.
+
+Fresh bump set: 47/48 obstacle starts touched and were comparable after matching first-contact histories. The one remaining obstacle start did not touch. All 12 clear controls had zero added steer. All three active arms improved away yaw by at least 0.02 rad in 19/47 cases (controller breakdown 11/16, 7/15, 1/16), with median added yaw +0.01217 rad. No distinct fitted gain was turned on, and no dead-end trial was run. The useful next test is a sign-and-magnitude response map by full gait phase per controller, with coverage for weak, positive and negative responses. Grip alone is an untested tuning key until its calibration bins actually admit a gain.
+
+[Raw output](../../walk/results/soft_bump_gain_20261210T202903023102Z.json), SHA-256 `89da1b273d5a23bbca1ec3c6e1c5427a16f2266726568ca316a2b7c22a431ac2`. Recomputed all nine gains, and checked three exact held-out pulse replays, three matched bump groups, and three original fixed-gain recordings.

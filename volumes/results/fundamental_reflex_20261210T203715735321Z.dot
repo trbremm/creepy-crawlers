@@ -1,0 +1,25 @@
+digraph bump {
+  "stimulus[t]";
+  "trace[t-1]";
+  "armed[t-1]";
+  "realized[t-delay]";
+  "plant_enabled[t]";
+  "relief[t]";
+  "realized[t-delay]" -> "relief[t]";
+  "armed[t]";
+  "armed[t-1]" -> "armed[t]";
+  "stimulus[t]" -> "armed[t]";
+  "relief[t]" -> "armed[t]";
+  "gain[t]";
+  "armed[t]" -> "gain[t]";
+  "trace[t]";
+  "stimulus[t]" -> "trace[t]";
+  "trace[t-1]" -> "trace[t]";
+  "relief[t]" -> "trace[t]";
+  "gain[t]" -> "trace[t]";
+  "action[t]";
+  "trace[t]" -> "action[t]";
+  "realized[t]";
+  "action[t]" -> "realized[t]";
+  "plant_enabled[t]" -> "realized[t]";
+}

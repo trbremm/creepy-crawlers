@@ -61,7 +61,7 @@ export function updateDepthReflex(reflex, angle, signedLoad, load) {
   return { action: reflex.last, accepted, relieved: !!relief, limited: load >= 120 };
 }
 
-export function driveDepth(sim, arm, tip, target, contactLoad, signedLoad) {
+export function driveDepth(sim, arm, tip, target, contactLoad, signedLoad, feedback = null) {
   const {m, d} = sim;
   const axis = arm.depth;
   const J = axis.joints.map(joint => jacobian(d, joint, tip)[1]);
@@ -75,8 +75,16 @@ export function driveDepth(sim, arm, tip, target, contactLoad, signedLoad) {
     const load = contactLoad[k];
     let offset = 0;
     if (axis.reflex) {
-      const result = updateDepthReflex(axis.reflex[k], q, signedLoad[k], load);
-      offset = gain * 0.28 * result.action;
+      const input = feedback?.gains ? signedLoad[k] * feedback.gains[k] : signedLoad[k];
+      const reflex = axis.reflex[k];
+      const previous = feedback?.recruit ? {action: reflex.last, angle: reflex.angle, load: reflex.load} : null;
+      const result = updateDepthReflex(reflex, q, input, load);
+      feedback?.observe?.(result, load);
+      const assistance = previous ? feedback.recruit(k, {
+        ...result, previous, angle: q, load,
+        lever: jacobian(d, axis.joints[k], arm.P3[k + 1])[1],
+      }) : 0;
+      offset = gain * 0.28 * (result.action || assistance);
       if (result.action) sim.depthStats.acts++;
       if (result.accepted) sim.depthStats.accepted++;
       if (result.relieved) sim.depthStats.relief++;

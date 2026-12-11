@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "description": "Exact nested write sockets, including independent simultaneous writes.",
+  "entry": "outer",
+  "modules": {
+    "outer": {
+      "inputs": {
+        "a_enable": "flag",
+        "a_write": "scalar",
+        "b_enable": "flag",
+        "b_write": "scalar"
+      },
+      "nodes": {
+        "inner_a": {
+          "use": "ring",
+          "inputs": {
+            "enable": {
+              "from": "@a_enable",
+              "delay": 1
+            },
+            "write": {
+              "from": "@a_write",
+              "delay": 1
+            }
+          }
+        },
+        "inner_b": {
+          "use": "ring",
+          "inputs": {
+            "enable": {
+              "from": "@b_enable",
+              "delay": 1
+            },
+            "write": {
+              "from": "@b_write",
+              "delay": 1
+            }
+          }
+        }
+      },
+      "outputs": {
+        "a0": {
+          "type": "scalar",
+          "source": "inner_a.site0"
+        },
+        "a1": {
+          "type": "scalar",
+          "source": "inner_a.site1"
+        },
+        "a2": {
+          "type": "scalar",
+          "source": "inner_a.site2"
+        },
+        "a3": {
+          "type": "scalar",
+          "source": "inner_a.site3"
+        },
+        "b0": {
+          "type": "scalar",
+          "source": "inner_b.site0"
+        },
+        "b1": {
+          "type": "scalar",
+          "source": "inner_b.site1"
+        },
+        "b2": {
+          "type": "scalar",
+          "source": "inner_b.site2"
+        },
+        "b3": {
+          "type": "scalar",
+          "source": "inner_b.site3"
+        }
+      }
+    },
+    "ring": {
+      "inputs": {
+        "enable": "flag",
+        "write": "scalar"
+      },
+      "nodes": {
+        "head": {
+          "op": "select",
+          "inputs": [
+            "@enable",
+            "@write",
+            {
+              "from": "s3.out",
+              "delay": 1
+            }
+          ]
+        },
+        "s1": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "head.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s2": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s1.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s3": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s2.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "site0": {
+          "type": "scalar",
+          "source": "head.out"
+        },
+        "site1": {
+          "type": "scalar",
+          "source": "s1.out"
+        },
+        "site2": {
+          "type": "scalar",
+          "source": "s2.out"
+        },
+        "site3": {
+          "type": "scalar",
+          "source": "s3.out"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "sequential_write",
+      "ticks": 21,
+      "inputs": {
+        "a_enable": {
+          "default": false,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 4,
+              "value": true
+            }
+          ]
+        },
+        "a_write": {
+          "default": "4/5"
+        },
+        "b_enable": {
+          "default": false,
+          "spans": [
+            {
+              "start": 4,
+              "stop": 8,
+              "value": true
+            },
+            {
+              "start": 12,
+              "stop": 16,
+              "value": true
+            }
+          ]
+        },
+        "b_write": {
+          "default": 0,
+          "spans": [
+            {
+              "start": 4,
+              "stop": 8,
+              "value": "-3/5"
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "tick": 4,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 8,
+          "port": "b0",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 8,
+          "port": "b1",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 8,
+          "port": "b2",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 8,
+          "port": "b3",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 16,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "b0",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b1",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b2",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b3",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "b0",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b1",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b2",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b3",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "name": "simultaneous_write",
+      "ticks": 21,
+      "inputs": {
+        "a_enable": {
+          "default": false,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 4,
+              "value": true
+            }
+          ]
+        },
+        "a_write": {
+          "default": "4/5"
+        },
+        "b_enable": {
+          "default": false,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 4,
+              "value": true
+            },
+            {
+              "start": 12,
+              "stop": 16,
+              "value": true
+            }
+          ]
+        },
+        "b_write": {
+          "default": 0,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 4,
+              "value": "-3/5"
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "tick": 4,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 4,
+          "port": "b0",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 4,
+          "port": "b1",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 4,
+          "port": "b2",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 4,
+          "port": "b3",
+          "equals": "-3/5"
+        },
+        {
+          "tick": 16,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 16,
+          "port": "b0",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b1",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b2",
+          "equals": 0
+        },
+        {
+          "tick": 16,
+          "port": "b3",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "a0",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a1",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a2",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "a3",
+          "equals": "4/5"
+        },
+        {
+          "tick": 20,
+          "port": "b0",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b1",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b2",
+          "equals": 0
+        },
+        {
+          "tick": 20,
+          "port": "b3",
+          "equals": 0
+        }
+      ]
+    }
+  ]
+}

@@ -107,6 +107,34 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Points.</b> No clear change: 7.3&ndash;7.9 with effort against 7.3&ndash;8.2 without (seed spread about &plusmn;0.8). Braking downhill gives up speed the hills offered for free.</li>
   </ul>
   <p class="note">Code: <code>decide/effort_body.py</code>, <code>decide/meadow.py</code> (HILLS, EFFORT), <code>decide/integrator.py</code> (FEED=drive), <code>decide/effort_meadow.py</code>; table <code>decide/results/effort/summary.md</code>; log 2026-12-09 effort into fatigue.</p>
+  <h2 id="motion-shortfall">Local motion shortfall and the effort ledger</h2>
+  <p>Zero movement at rest and zero movement while pushing have the same speed signal. The probe subtracts signed movement from the motor command before filtering. The shelf effort cell passed all 36 configurations across three part seeds and ½× to 3× density.</p>
+  <p>Each motor kept its own signal. Pooling first let one motor moving faster than commanded cancel the other motor’s stall. The global command-effort proxy was identical in the balanced and both split cases. This bench used prescribed motion and a fixed ledger.</p>
+  <label for="shortfall-case">Recorded bench case</label>
+  <select id="shortfall-case">
+    <option value="split_a">A stalled, B moving faster</option>
+    <option value="split_b">B stalled, A moving faster</option>
+    <option value="balanced">Both following their commands</option>
+    <option value="rest">Rest</option>
+    <option value="forward_stall">Forward command, no motion</option>
+    <option value="reverse_stall">Reverse command, no motion</option>
+    <option value="following">Single motor following its command</option>
+    <option value="wrong_way">Single motor moving the wrong way</option>
+  </select>
+  <p id="shortfall-readout" class="note" aria-live="polite"></p>
+  <script>
+  (() => {
+    const rows = {"rest":[0.0,0.0,0.0,0.0],"forward_stall":[0.428,0.0,0.276,81.0],"reverse_stall":[0.428,0.0,0.276,81.0],"following":[0.0,0.0,0.0,81.0],"wrong_way":[0.501,0.0,0.428,81.0],"split_a":[0.335,0.0,0.0,72.0],"balanced":[0.0,0.0,0.0,72.0],"split_b":[0.0,0.335,0.0,72.0]};
+    const select = document.getElementById('shortfall-case');
+    const readout = document.getElementById('shortfall-readout');
+    function show() {
+      const [a, b, pooled, effort] = rows[select.value];
+      readout.textContent = `Local A ${a.toFixed(3)} · Local B ${b.toFixed(3)} · Pooled ${pooled.toFixed(3)} · Effort proxy ${effort}`;
+    }
+    select.addEventListener('change', show);
+    show();
+  })();
+  </script>
   <h2>Results</h2>
   <div id="results"><p class="note">Fresh meadows (worlds 9000 to 9255, never used for any choice), 256 per row, 120 s each. Points = food − 5 × dead.</p></div>
   <div class="honest" id="honest"></div>

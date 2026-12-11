@@ -31,6 +31,7 @@ button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);bord
 button:hover{background:var(--bg)}
 button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 button.on{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
 .readout{border-top:1px solid var(--line);padding-top:8px}
 .note{font-size:14px;color:var(--dim)}
 .scroll{overflow-x:auto}
@@ -49,14 +50,19 @@ li{margin:.3em 0}
 <section class="band">
 <div class="wrap">
   <h1>Backing out of tight spots</h1>
-  <p class="lede">A 12-segment bug turns by bending its body. Its head's tightest turn is a circle 3.6–4.4 m wide, and its body is 9.6 m long. Walk it nose first into a crevice or a wedge of logs and it pushes against the wood and stays there. Here it learns when to walk backwards. There's no hand-written rule: copies of the bug tried both ways, and whatever reached the food sooner taught the gear. Left: the bug today, forward only. Right: the same bug with the trained gear. These are recorded Python runs, not a new simulation.</p>
+  <p class="lede">A 12-segment bug turns by bending its body. Its head's tightest turn is a circle 3.6–4.4 m wide, and its body is 9.6 m long. Walk it nose first into a crevice or a wedge of logs and it pushes against the wood and stays there. Here it learns when to walk backwards. There's no hand-written rule: copies of the bug tried both ways, and whatever reached the food sooner taught the gear. The shelf comparison shows forward-only walking beside the trained gear. The short-pulse probe compares that gear with four ways to repeat a brief reverse. Both play back Python recordings.</p>
   <div class="stage">
-    <div class="fig" id="figbox"><canvas id="cv" aria-label="Two copies of the same bug in the same scene: forward only on the left, with the trained gear on the right"></canvas></div>
+    <div class="fig" id="figbox"><canvas id="cv" aria-label="Side-by-side crawler recordings on matched starts"></canvas></div>
     <div class="side">
+      <div class="row" role="group" aria-label="Recording set">
+        <button id="shelf-mode" aria-pressed="true">Shelf comparison</button>
+        <button id="motor-mode" aria-pressed="false">Short-pulse probe</button>
+      </div>
+      <div class="row" role="group" aria-label="Short-pulse controller" id="arms" hidden></div>
       <div class="row" role="group" aria-label="Scene" id="scenes"></div>
       <div class="row"><button id="play" class="on">pause</button><button id="restart">restart</button><button id="fast">speed 1×</button></div>
       <div class="readout" id="ro"></div>
-      <p class="note">Ember wash: the bug is walking backwards. Green: the food it wants (it eats within 1.5 m of its head). Bug A, 12 segments, 30 s at most.</p>
+      <p class="note">Ember wash: the bug is walking backwards. Green: the food it wants (it eats within 1.5 m of its head). <span id="recording-note"></span></p>
     </div>
   </div>
 </div>
@@ -109,7 +115,14 @@ li{margin:.3em 0}
 <tr><td>Both</td><td>3/4</td><td>24/32</td><td>3.69 s</td><td>5.06 s</td><td>8.06 s</td><td>37/72</td></tr>
 </table>
 <p>Recovery means two consecutive half-seconds of productive forward motion or yaw. Recovery times average successful recoveries. Reverse and wasted times average all 36 initially stalled starts, with waste counting stalled forward time and scored unsuccessful reverse time. Shelf reversals did not yield the two complete forward windows and preceding stall evidence needed to score a bout. The open fixture yielded zero reversals in 18 starts per controller. One variant had zero initial push stalls.</p>
-<p>The adaptive arms reversed less and accumulated more stalled forward time, missing the pre-run effort criterion. Short pulses restored turning more often than the shelf gear, while the shelf reached 24 of 36 food targets in crevices and wedges. The four short-pulse arms reached 0, 1, 0 and 1 there. The recording above shows the original shelf comparison.</p>
+<p>The adaptive arms reversed less and accumulated more stalled forward time, missing the pre-run effort criterion. Short pulses restored turning more often than the shelf gear, while the shelf reached 24 of 36 food targets in crevices and wedges. The four short-pulse arms reached 0, 1, 0 and 1 there. Choose <b>Short-pulse probe</b> above to replay both controllers on the same recorded start.</p>
+<h2 id="passive-shortfall">Does the shortfall signal work on the crawler?</h2>
+<p>On 72 fresh forward-only worlds, the passive push signal detected 808 of 816 contact-confirmed stalled blocks and gave zero alarms in 77 clear open blocks. Only two push clearing events were observed, so recovery coverage fell short. The turn signal detected 609 of 611 stalls and also alarmed on 56 of 61 clear open turns. Its nominal yaw reference was roughly twice the observed median yaw in open turns. Both signals remain passive.</p>
+<p>The average squared leg action was close across fixtures. Mean frictional slip loss in the wedge was about three times the open-turn value. These measurements leave the energy budget unchanged.</p>
+<h2 id="reflex-seam">A half-turn seam beside the leg reflex</h2>
+<p>On the six-legged obstacle crawler, we recorded the front-left leg’s ray response, grip, command and motion. The half-turn seam reduced the joined signal on aligned intervals in 70–72 of 72 recordings at each density. Rotating the same inputs exposed directional bias in the frozen relay, and the closed return produced an offset even in a silent control.</p>
+<p>The smaller soft-bump bench used an exact leaky touch trace and the existing steer input. The seam pointed the added steer away on all 2,258 eligible ticks and was silent on all 12 clear starts. The body turned at least 0.02 radians farther away in 26 of 48 matched bumps, short of the pre-run bar. The probe stopped at glancing bumps.</p>
+<p>A free-walking gain bench tried pooled and grip-dependent calibration. All nine fitted groups fell below the pre-run response floor and kept the original gain. Eight of 36 held-out pulse pairs produced zero or opposite yaw, so increasing a positive gain would leave an unresolved direction problem.</p>
 <h2>What failed, and what's open</h2>
 <ul>
 <li>Squared-error school: 47–73% label accuracy; one seed always said "back". A loss on the sign only (logistic) plus a density-1 start fixed the learning (79–85%), but 3 of 4 seeds latched in the body.</li>
@@ -126,22 +139,79 @@ li{margin:.3em 0}
 <script src="../style/pin.js" data-pin="#figbox"></script>
 <script>
 (async function () {
-const D = await (await fetch('days.json')).json();
+const read = async url => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Could not load ' + url);
+  return response.json();
+};
+const D = await read('days.json');
 const cv = document.getElementById('cv'), g = cv.getContext('2d'); let P = Pyro.kit(g);
 const NAMES = { pocket: 'crevice', wedge: 'wedge', wall: 'log wall', tight: 'open tight turn' };
-let sc = 0, f = 0, playing = true, speed = 1, last = 0, acc = 0;
-const box = document.getElementById('scenes');
-D.scenes.forEach((s, i) => { const b = document.createElement('button'); b.textContent = NAMES[s.kind] + ' ' + (s.seed % 10); b.onclick = () => { sc = i; f = 0; mark(); }; box.appendChild(b); });
-function mark() { [...box.children].forEach((b, i) => b.classList.toggle('on', i === sc)); }
-mark();
+const TITLES = { fwd: 'forward only', gear: 'trained gear', shelf: 'shelf gear',
+                 fixed: 'fixed pulse', fading: 'fading only', dopamine: 'dopamine only', both: 'both' };
+let sc = 0, f = 0, playing = true, speed = 1, last = 0, acc = 0, motor = false, arm = 'fixed';
+let probe;
+const box = document.getElementById('scenes'), arms = document.getElementById('arms');
+const shelfMode = document.getElementById('shelf-mode'), motorMode = document.getElementById('motor-mode');
+const readout = document.getElementById('ro');
+const activeScene = () => (motor ? probe : D).scenes[sc];
+const activeArms = () => motor ? ['shelf', arm] : ['fwd', 'gear'];
+const reset = () => { f = 0; acc = 0; };
+function pressed(button, selected) {
+  button.classList.toggle('on', selected);
+  button.setAttribute('aria-pressed', selected);
+}
+function mark(group, selected) {
+  [...group.children].forEach((button, i) => pressed(button, selected === i));
+}
+function addButton(group, label, action) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.onclick = action;
+  group.appendChild(button);
+}
+function showMode(isMotor) {
+  motor = isMotor; sc = 0; reset();
+  pressed(shelfMode, !motor);
+  pressed(motorMode, motor);
+  arms.hidden = !motor;
+  document.getElementById('recording-note').textContent = motor
+    ? 'Python recordings. Both crawlers start forward, then the controllers take over.'
+    : 'Bug A, 12 segments, 30 s at most.';
+  box.replaceChildren();
+  (motor ? probe : D).scenes.forEach((s, i) => {
+    const label = motor ? NAMES[s.kind] + (s.stall ? ' · ' + s.stall + ' stall' : '')
+      : NAMES[s.kind] + ' ' + (s.seed % 10);
+    addButton(box, label, () => { sc = i; reset(); mark(box, i); });
+  });
+  mark(box, 0);
+}
+['fixed', 'fading', 'dopamine', 'both'].forEach((key, i) => {
+  addButton(arms, TITLES[key], () => { arm = key; reset(); mark(arms, i); });
+});
+mark(arms, 0);
+showMode(false);
+shelfMode.onclick = () => showMode(false);
+motorMode.disabled = true;
+try {
+  probe = await read('motor.json');
+  motorMode.onclick = () => showMode(true);
+  motorMode.disabled = false;
+} catch (error) {
+  motorMode.textContent = 'Probe recordings unavailable';
+  console.error(error);
+}
 document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'pause' : 'play'; e.target.classList.toggle('on', playing); };
-document.getElementById('restart').onclick = () => { f = 0; };
+document.getElementById('restart').onclick = reset;
 document.getElementById('fast').onclick = e => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; e.target.textContent = 'speed ' + speed + '×'; };
+const sceneBounds = new WeakMap();
 function bounds(s) {
+  if (sceneBounds.has(s)) return sceneBounds.get(s);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
   s.posts.forEach(p => add(p[0], p[1])); add(s.tgt[0], s.tgt[1]);
   for (const r of Object.values(s.runs)) for (const q of r.path) for (let k = 0; k < q.length - 1; k += 2) add(q[k], q[k + 1]);
-  const m = 1.5; return [x0 - m, x1 + m, y0 - m, y1 + m];
+  const m = 1.5, result = [x0 - m, x1 + m, y0 - m, y1 + m];
+  sceneBounds.set(s, result); return result;
 }
 function lane(s, run, ox, w, h, title) {
   const [x0, x1, y0, y1] = bounds(s), k = Math.min(w / (x1 - x0), (h - 30) / (y1 - y0)), cx = ox + w / 2, cy = 30 + (h - 30) / 2, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
@@ -152,24 +222,41 @@ function lane(s, run, ox, w, h, title) {
   const trail = []; for (let j = Math.max(0, i - 60); j <= i; j += 3) trail.push(T(run.path[j][0], run.path[j][1])); if (trail.length > 1) P.trail(trail);
   if (q[q.length - 1]) { const t = pts[pts.length - 1]; g.save(); g.fillStyle = Pyro.tint('ember', 0.25); g.beginPath(); g.arc(t[0], t[1], 0.9 * k, 0, 7); g.fill(); g.restore(); }
   P.tube(pts, Math.max(2.5, 0.3 * k)); P.ball(pts[0][0], pts[0][1], Math.max(3, 0.32 * k));
-  const done = i >= run.path.length - 1; P.label(title + (done ? (run.eaten ? '  · reached in ' + run.time.toFixed(1) + ' s' : '  · stuck') : (q[q.length - 1] ? '  · backing' : '')), ox + 12, 22);
+  const done = i >= run.path.length - 1; P.label(title + (done ? (run.eaten ? '  · reached in ' + run.time.toFixed(1) + ' s' : '  · time ended') : (q[q.length - 1] ? '  · backing' : '')), ox + 12, 22);
 }
 function draw() {
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; P = Pyro.kit(g); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); const w = r.width, h = r.height; P.ground(w, h);
-  const s = D.scenes[sc]; P.thread([w / 2, 8], [w / 2, h - 8]);
-  lane(s, s.runs.fwd, 0, w / 2, h, 'forward only'); lane(s, s.runs.gear, w / 2, w / 2, h, 'trained gear');
-  const t = (f * 0.1).toFixed(1), G = s.runs.gear, F = s.runs.fwd;
-  document.getElementById('ro').innerHTML = `<b>${NAMES[s.kind]}</b>, t = ${t} s<br>forward only: ${F.eaten ? 'reached the food in ' + F.time.toFixed(1) + ' s' : 'did not reach it in 30 s'}<br>trained gear: ${G.eaten ? 'reached it in ' + G.time.toFixed(1) + ' s' : 'did not reach it'}, walking backwards ${(100 * G.rev).toFixed(0)}% of the time`;
+  const s = activeScene(), keys = activeArms();
+  P.thread([w / 2, 8], [w / 2, h - 8]);
+  keys.forEach((key, i) => lane(s, s.runs[key], i * w / 2, w / 2, h, TITLES[key]));
+  const t = Math.min(f * 0.1, Math.max(...keys.map(key => s.runs[key].time)));
+  const heading = motor ? `<b>${NAMES[s.kind]}</b> · bug ${s.bug} · seed ${s.seed} · ${t.toFixed(1)} s`
+    + (s.release === null ? '' : `<br>Controller release at ${s.release.toFixed(1)} s`)
+    : `<b>${NAMES[s.kind]}</b> · ${t.toFixed(1)} s`;
+  const lines = keys.map(key => {
+    const run = s.runs[key];
+    const food = run.eaten ? 'food reached in ' + run.time.toFixed(2) + ' s' : 'food not reached';
+    if (!motor) return `${TITLES[key]} · ${food} · ${(100 * run.rev).toFixed(0)}% in reverse`;
+    const recovery = s.stall ? (run.recovery === null ? 'stall recovery not recorded'
+      : `motor recovery ${run.recovery.toFixed(1)} s after release`) : 'no initial stall';
+    return `${TITLES[key]} · ${recovery} · ${run.reverse.toFixed(2)} s in reverse across ${run.bouts} bouts · ${food}`;
+  });
+  const result = [heading, ...lines].join('<br>');
+  if (result !== displayed) { readout.innerHTML = result; displayed = result; }
 }
+let displayed = '';
 function frame(ts) {
-  const s = D.scenes[sc], n = Math.max(s.runs.fwd.path.length, s.runs.gear.path.length);
+  const s = activeScene(), n = Math.max(...activeArms().map(key => s.runs[key].path.length));
   if (playing) { acc += Math.min(100, ts - (last || ts)) * speed; while (acc >= 100) { acc -= 100; f++; } if (f > n + 15) f = 0; }
   last = ts; draw(); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-})();
+})().catch(error => {
+  document.getElementById('ro').textContent = 'Recordings unavailable';
+  console.error(error);
+});
 </script>
 </body>
 </html>

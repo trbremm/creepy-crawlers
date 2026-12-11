@@ -114,7 +114,7 @@ class ShortReverse:
 
 
 @torch.no_grad()
-def episode(kind, name, seed, arm):
+def episode(kind, name, seed, arm, path=None):
     world, target = rev.scene(kind, np.random.default_rng(seed), 12)
     body_seed = seed + 100_000
     bug = rev.Bug(name, 12, world, body_seed)
@@ -156,6 +156,9 @@ def episode(kind, name, seed, arm):
 
         if probe is not None:
             probe.tick(active.channel if active is not None else None)
+        if path is not None and tick % 5 == 0:
+            centers = bug.e.to_world(bug.e.shape()[0])
+            path.append([*centers.round(3).ravel().tolist(), int(gear < 0)])
         steer = bug.step(eye, gear, scale)
         w.add(bug, steer, gear)
         elapsed = tick + 1

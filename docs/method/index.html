@@ -49,6 +49,11 @@ th{color:var(--mute);font-weight:600}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .schem{margin:14px 0 8px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
 .schem svg{display:block;width:100%;min-width:720px;height:auto}
+.fit-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.fit-stage{position:sticky;top:12px;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.fit-controls label,.fit-controls output{display:block}
+.fit-controls output{min-height:3em;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.fit-layout{grid-template-columns:1fr}}
 .s-h{font:600 15px Georgia,"Iowan Old Style",serif;fill:var(--ink)}
 .s-t{font-size:13px;fill:var(--ink)}
 .s-small{font-size:11px;fill:var(--mute)}
@@ -79,6 +84,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="num">Volumetric networks · the method</p>
 <h1>How it works</h1>
 <p class="lede">Neurons laid out in space as points that hear only what is near them, one small rule shared by all of them, each skill trained alone, and the trained parts joined at standard ports. This page is the short version; the <a href="../journal/">journal</a> has what happened day by day.</p>
+<p>First ask what a part would do on its own and what it can do when its inputs, wiring, or training change. Observe those behaviors in a small test. Then ask what it should do in the assembled system and test how well the discovered behavior serves that role.</p>
 <section id="method-glance" style="margin:28px 0 0">
 <h2>The method at a glance</h2>
 <div class="schem" role="img" aria-label="Schematic of the method in five steps: one small rule; the rule repeated over neurons laid out in space, forming a volume; each volume trained alone in a school; the result kept as a part with a datasheet and standard ports; parts joined into a creature, partly by hand.">
@@ -239,6 +245,28 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="ch" id="training">
 <p class="num">7 · Tools</p>
+<h2 id="reflex-evidence">Keep the evidence and the completed act separate</h2>
+<p>In the learned abstract reflex, actuator acceptance has a separate socket from delayed relief. Training charge, arming, retry and completion independently produced a part that matched the reference with the acceptance socket disconnected. With acceptance available, it avoided repeat and opposite acts on every matched single and two-request fixture. <a href="../memory/#trained-reflex">Run the frozen parts</a>.</p>
+<p>A local reflex can use one volume to remember recent load and travel, a second to hold that an act completed, and a clock to mark when an attempt began. Test those roles separately before connecting them. Insulated boundaries and explicit socket delays keep the paired histories readable.</p>
+<p>On the two-spring plant, a rolling history forgot the confirming travel sample and restarted the drive after all 216 successful requests. Holding completion until a fresh request removed all 216 repeats and preserved all 108 successful second requests. A separate load limit stopped the jammed cases. This benchmark uses a hand-built completion bit and a dynamic spring fixture. The next comparison replaces only the bit with a volume. <a href="../memory/#held-completion">Replay the spring benchmark</a>.</p>
+<div id="curve-fit">
+<h2>Fit a curve from a stream</h2>
+<p>Product traces accumulate evidence from each sample. Coefficient registers settle through repeated residual updates. In this hand-wired scalar benchmark, all 3,105 held-out predictions across 189 streams were within 0.0001 of the corresponding least-squares fit. Reversing the samples left all 27 fixed fits unchanged. Generating the square inside the graph reproduced all 63 runs that received it at a socket.</p>
+<div class="fit-layout">
+<canvas class="fit-stage" id="curve-fit-stage" width="520" height="300" role="img" aria-label="Observed samples, fixed and fading fits, and the known curve"></canvas>
+<div class="fit-controls">
+<label for="fit-basis">Curve</label>
+<select id="fit-basis" disabled><option value="1">Line</option><option value="2" selected>Quadratic</option></select>
+<label for="fit-fixture">Stream</label>
+<select id="fit-fixture" disabled><option value="switch">Curve changes after sample 32</option><option value="stationary">Same curve throughout</option></select>
+<label for="fit-checkpoint">Sample checkpoint</label>
+<input id="fit-checkpoint" type="range" min="0" max="4" value="0" disabled>
+<output for="fit-basis fit-fixture fit-checkpoint" aria-live="polite">Loading the recorded fits.</output>
+<p class="small">The dark line is the fixed fit, the rust line is the fading fit, and the dashed line is the known curve. Larger rings mark samples after 32. Replay uses draw 0 of seed 11.</p>
+</div>
+</div>
+<p>At sample 64 after a change, fading lowered error in all 9 line streams and all 9 quadratic streams. On stationary noisy data it raised mean error for both degrees. Each readout used 96 quiet solver ticks in a well-spread input range. Point-cloud fitting and variable-rate streaming remain open.</p>
+</div>
 <h2>How the numbers are found</h2>
 <p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
 <p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Where possible the prediction is written down before the run.</p>
@@ -277,5 +305,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Numbers come from the result files and the dated lab notebook in the repository, <a href="https://github.com/trbremm/creepy-crawlers">github.com/trbremm/creepy-crawlers</a>; each claim says how many seeds it rests on.</p>
 </footer>
 </div>
+<script src="../style/pyro.js"></script>
+<script src="curve-fit.js"></script>
+<script src="../style/pin.js" data-pin="#curve-fit-stage"></script>
 </body>
 </html>

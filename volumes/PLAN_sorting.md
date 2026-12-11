@@ -1,0 +1,25 @@
+# Sorting volume
+
+The first school checks greater-than and equality independently, using an exact scalar reference and a density-averaged field adder with a fitted readout. The strict paired rule passes from reset. Its equality response to late input and noise remains open. See the [interactive bench and sampled clouds](../docs/volume/comparison.html).
+
+Start with a two-input compare-and-exchange cell that routes the smaller value to one port and the larger to the other. Compare this with a baseline that simply passes values through. Test repeated values, signed values, unseen magnitudes and both input orders. If equal keys carry separate payloads, require stable order when keys tie.
+
+Join frozen copies on adjacent positions in a line. Alternate the two matching patterns of neighbor pairs so information can travel past the first pair. Verify that every value survives and that each output is in order, and report how many passes it takes as the line grows. At the exact stage use the standard sorted sequence as the independent check. At the trained stage hold out lengths, value ranges and density. Keep the compare-and-exchange part separate from the clock or routing that schedules it.
+
+The [chevron seam probe](../log/2026-12-11/0827-the-chevron-seam-compares-while-the-split-ring.md) tested continuous local comparison independently of the sorter. Contact reach mattered, while straightening the same graph changed no output. Closing the tip ring fell one world short of its planned noise bar. The next local question is whether facing sockets can stay balanced under unequal path gains and distinguish quiet ties from missing input. [Recorded replay](../docs/volume/comparison.html#chevron)
+
+The [T equality stem](../log/2026-12-11/0834-t-equality-stem-catches-reversals-and-misses.md) adds an affirmative output with presence carriers at the junction. A leaky stem suppressed all reversal pulses seen with direct or delay-only wiring. It missed the 24-tick deadline on delayed arrivals and struggled with noise and unequal gains. [Recorded replay](../docs/volume/comparison.html#t-equality)
+
+## Leaky funnel
+
+The lab separation analogy suggests a flow geometry. A wide mouth feeds local contacts, a narrow neck holds an item or pair while its routes compete, and side outlets collect material that clears each contact. Start with two outlet bands and repeated keys. Test sorting quality, residence time, throughput, and payload conservation together. Any outlet should be driven by local socket activity. Hold the source drive fixed while moving the receiving seam, lengthening the neck, and opening a competing outlet. Compare with a straight channel and with the current scheduled neighbor-swap reference. A pass at separating bands gives a basis for a second experiment on total ordering and tie stability.
+
+The [comparator timing test](../log/2026-12-11/0837-t-comparator-timing-follows-local-relay-and.md) gives working knobs for the neck. Relay decay changes settling time and a matched socket extension aligns known path delay. The leaky stem rejects some transient agreements. Retain the identity of every payload while local activity builds or leaks out of the junction.
+
+The [first flow test](../log/2026-12-11/0850-a-fixed-delay-funnel-passes-while-the-leaky.md) found that a short fixed delay improved separation at full nominal throughput and survived a second neck. The leaky neck could hold a 6-of-8 steady majority below its 0.8 release threshold, blocking the remaining stream. A next test can accumulate the duration of a direction separately from its strength, while keeping the poorly matched contact cases in the exam. [Recorded streams](../docs/volume/comparison.html#leaky-funnel)
+
+The [eigen dial sweep](../log/2026-12-11/0854-eigen-dial-clears-blocked-items-but-misses-the.md) converted a majority into unit drive and tuned only the decay pole. This cleared the fixed-gain blocks. Four lead ticks could still release on residual activity from the preceding input, and five ticks cut throughput below the gate. A local value-arrival confirmation is a candidate for telling a new contact from a persistent old one before starting the dwell.
+
+The [nested shelf sphere probe](../log/2026-12-11/0858-shelf-sphere-at-the-junction-confirms-late-and.md) compared a frozen antipodal spot relay with matched delay and a direct receiving-write confirmation. The sphere's first positive read was also present without a cue. The direct receiving contact fixed both exact wrong-lead histories and drained the nominal varied-skew streams without misroutes. A future relay would need a quiet resting state and renewed output after repeated values.
+
+The [phase-marked receiving seam](../log/2026-12-11/0906-a-phase-marked-seam-confirms-fresh-writes-with.md) supplies a local write acknowledgement without exposing the simulator's write flag to the release rule. Paired transport confirmed repeated values and matched the reference at nominal load. Splitting the paths exposed early confirmations, and a missing phase safely held the queue for the duration of the probe.

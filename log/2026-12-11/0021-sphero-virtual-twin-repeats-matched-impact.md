@@ -6,4 +6,4 @@ Across sensor noise seeds 11, 29 and 47, at a robot pre-impact speed of 0.59023 
 
 `node --test sphero/check.mjs` passed all six checks, including the collision law, finite-mass momentum balance, swept contact with target and walls, seeded observations, and the controller interface. The example controller was exercised with `node sphero/run.mjs --controller sphero/brake-on-bump.mjs --mode approaching --seed 29`. Chromium checked playback, scrubbing, missed targets, reset, export and mobile layout. Downloaded browser trials matched the CLI trials exactly.
 
-The twin uses provisional mass, radius and motor parameters with a 2-D disk and world-frame motion sensors. The planned calibration needs measured open-floor rolls and impact traces from the physical unit.
+The twin uses provisional mass, radius and motor parameters with a 2-D disk and world-frame motion sensors. The planned calibration needs measured open-floor rolls and impact traces from the physical unit. The separate tentacle follow-up now records 3-D mechanical controls with local stretch, shear and near-constant volume before training.

@@ -1,5 +1,7 @@
 # Schools: how to design and run one
 
+Start with [How to develop a new volume](DEVELOP_VOLUMES.md) for geometry, topology, and matched controls. This page gives the training recipe and the results of past schools.
+
 Written 2026-12-08 at the owner's request ("get the workers to think like I have been thinking to come up with mini skill schools that
 compound"; "a document in the repo to instruct workers, with examples of how we reached the currently working ones").
 Site version, with an animated diagram: `docs/schools/`. Datasheets of finished parts: `PARTS.md`. Numbers: the log entries cited as LOG.
@@ -26,6 +28,7 @@ readable, and every school that passes makes the next one smaller. That is what 
 
 ## Think like this
 
+- **Ask what the part would and can do.** Observe its existing behavior, then vary its local signals, wiring, or training to find what the mechanism supports. Use what it should do in an assembled circuit to set the transfer test. [Volume development guide](DEVELOP_VOLUMES.md)
 - **Smallest skill that can be judged alone.** If you cannot write its bar in one line ("every slice follows the line one tick later",
   "RMSE to the teacher under 0.10"), it is too big. Split it.
 - **Shape first, training last.** Ask what geometry or an operation already gives you (a ring makes a clock, a twist multiplies, a seam

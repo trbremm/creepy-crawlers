@@ -152,6 +152,8 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <canvas id="bend-replay" width="720" height="300" aria-label="Two matched tentacle bend recordings, rolling history on the left and held completion on the right"></canvas>
     <p class="mute" id="bend-reading" aria-live="polite"></p>
   </details>
+  <h2 id="buffered-wrap">Completion during a continuing wrap</h2>
+  <p>In the stock reach-and-wrap fixture the held buffer stopped all joint curl restarts. It held 65 of 108 objects after the post was removed, compared with 67 for rolling contact and 64 for the existing first-touch latch. The rolling controller restarted curl 30 times across 17 worlds. The held buffer missed the pre-run holding criterion. A finished curl can stay complete while a separate contact-loss signal requests a new grasp.</p>
   <h2 id="spatial-feeding">The spatial feeding body</h2>
   <p>Each segment has two driven hinges. The viewer reads the actual depth of segments and prey, so an arm can move around another arm in the water. Self-contact and between-arm contact have separate switches. Use <b>Nudge arms</b> to perturb the joints and <b>Planar body</b> to compare with the earlier mechanics.</p>
   <p>The existing reach and skin cells work through the side projection. A depth servo handles the transverse muscles. The optional schooled contact reflex reads signed arm-on-arm force at each joint, and the capacitor mode lets that input accumulate and fade. A pulse receives an acceptance report when the joint moves in the issued direction. A later pressure drop supplies relief. The segments have rigid geometry and compliant contacts.</p>
@@ -165,6 +167,42 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
       <tr><th scope="row">Spatial, capacitor and reflex</th><td>8.46 s</td><td>500</td><td>6 / 24</td></tr>
     </tbody>
   </table>
+  <h2 id="tissue-topology">How contact activity spreads</h2>
+  <p>Three tissue layouts received the same recorded inputs from the four-arm spatial body. At 64 patches, seams brought median source-arm retention from 35% to 53% for self and object contact. They reduced response overlap for that pair, while overlap increased for inter-arm and object contact.</p>
+  <div class="row"><label for="tissue-event">Recorded contact pair</label>
+    <select id="tissue-event"><option value="self_object">Self and object</option><option value="between_object">Inter-arm and object</option></select>
+    <label for="tissue-time">Replay tick</label><input id="tissue-time" type="range" min="1" max="64" value="8">
+  </div>
+  <canvas id="tissue-plot" width="716" height="322" role="img" aria-label="Three tissue response maps by arm and patch, comparing continuous, seamed and rewired tissue"></canvas>
+  <p id="tissue-reading" aria-live="polite">Loading the recorded contact pair.</p>
+  <h3 id="tissue-feedback">Tissue feedback in the moving body</h3>
+  <p>In 30 fresh simulations we used each patch’s activity to modulate the local depth reflex. Local seams reduced combined arm contact impulse relative to continuous tissue in zero of three four-arm worlds and one of three eight-arm worlds. Eight-arm deliveries totaled 6 with local seams, 9 with continuous tissue, and 11 with the stock reflex. The tissue replay above shows what spreads before closing this feedback loop.</p>
+  <h3 id="reflex-cascade">Recruitment after a measured reflex movement</h3>
+  <p>In seven matched contact scenes, no cascaded pulse rooted on the contacting pair landed more than two ticks into a relief interval. Along-arm recruitment sent 6 extra pulses to the object-touch arm, all from that arm’s own reflexes, while rewired routes sent 23, including 22 from the contacting pair. Object contact duration matched stock in every scene. The along-arm cascade reduced contact impulse in three of seven scenes.</p>
+  <div class="row"><label for="cascade-scene">Recorded overlap</label><select id="cascade-scene"></select>
+    <label for="cascade-layout">Recruitment</label><select id="cascade-layout"><option value="cascade_stock">Stock local reflex</option><option value="cascade_local">Along the arm</option><option value="cascade_rewired">Rewired</option></select>
+    <label for="cascade-tick">Tick</label><input id="cascade-tick" type="range" min="0" max="63" value="0">
+    <button id="cascade-play" type="button" disabled>Play</button>
+    <button id="cascade-next" type="button" disabled>Next pulse</button>
+  </div>
+  <canvas id="cascade-plot" width="716" height="216" role="img" aria-label="Contact force and recruitment over time"></canvas>
+  <p id="cascade-reading" aria-live="polite">Loading the recorded cascade.</p>
+  <ul id="cascade-events"></ul>
+  <h2 id="arm-collisions">The earlier planar collision comparison</h2>
+  <p>The Feeding controls switch self contact and between-arm contact independently. The 48 matched one-minute runs kept the learned controller fixed and replayed the same fleeing fish in all four modes.</p>
+  <table>
+    <caption>Fish delivered across six worlds per fixture and mode</caption>
+    <thead><tr><th scope="col">Contact</th><th scope="col">Four arms, regular</th><th scope="col">Eight arms, crowded and disturbed</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Neither</th><td>87 / 90</td><td>133 / 174</td></tr>
+      <tr><th scope="row">Self only</th><td>87 / 90</td><td>144 / 174</td></tr>
+      <tr><th scope="row">Between arms only</th><td>69 / 90</td><td>29 / 174</td></tr>
+      <tr><th scope="row">Both</th><td>68 / 90</td><td>27 / 174</td></tr>
+    </tbody>
+  </table>
+  <p>In the crowded fixture at least one pair of arms was in contact for nearly all 58 seconds after the first fish arrived. The planar arms shared a motion plane, started aimed toward the mouth, and were already touching. With a fixed controller, those contacts made feeding harder. The local school uses contact as evidence to study what an arm can learn about the effects of its own movement.</p>
+  <h2 id="self-touch-training">Can an arm predict its own touch?</h2>
+  <p>In the first offline school, a cell shared across segments predicted future pressure from recent motor, motion, and skin signals. Its prediction error fell from 0.437–0.446 with motor command alone to 0.181–0.200 with local state across three model seeds and 24 held-out worlds. Only seven worlds met the external pressure matching criterion. On those worlds, direct subtraction preserved 28–34% of external pressure, below the 80% target. The feeding controller still uses its existing reflex.</p>
   <h2>What I found offline</h2>
   <p id="found"></p>
   <details>
@@ -1092,6 +1130,8 @@ function makeHoles(mj, R, n, opts = {}) {
     const segBall = arms.map(() => new Array(n).fill(-1)), touch = arms.map(() => new Array(n).fill(0)), ballTouch = new Array(K).fill(false); let clash = false, selfClash = false;
     const depthLoad = spatial && arms.map(() => new Float64Array(n));
     const depthCurrent = spatial && arms.map(() => new Float64Array(n));
+    const contactParts = opts.observe && arms.map(() => Array.from({ length: n }, () => [0, 0, 0, 0]));
+    const contactDetails = opts.contactDetails ? [] : null;
     // MuJoCo's WASM binding returns a native vector copy for d.contact.
     const contacts = d.ncon ? d.contact : null;
     for (let i = 0; i < d.ncon; i++) {
@@ -1099,6 +1139,18 @@ function makeHoles(mj, R, n, opts = {}) {
       for (let k = 0; k < 2 * (c.dim - 1); k++) f += d.efc_force[c.efc_address + k];
       const s1 = gArm.get(g1), s2 = gArm.get(g2), b1 = fg.indexOf(g1), b2 = fg.indexOf(g2);
       if (s1) touch[s1[0]][s1[1]] += Math.abs(f); if (s2) touch[s2[0]][s2[1]] += Math.abs(f);
+      if (contactDetails && c.efc_address >= 0 && (s1 || s2)) {
+        if (s1 && s2 && s1[0] !== s2[0]) contactDetails.push({arms: [s1[0], s2[0]], force: Math.abs(f)});
+        else if (s1 && b2 >= 0) contactDetails.push({arm: s1[0], ball: b2, force: Math.abs(f)});
+        else if (s2 && b1 >= 0) contactDetails.push({arm: s2[0], ball: b1, force: Math.abs(f)});
+      }
+      if (contactParts && c.efc_address >= 0) {
+        for (const [site, otherSite, otherBall] of [[s1, s2, b2], [s2, s1, b1]]) {
+          if (!site) continue;
+          const kind = otherSite ? Number(site[0] !== otherSite[0]) : otherBall >= 0 ? 2 : 3;
+          contactParts[site[0]][site[1]][kind] += Math.abs(f);
+        }
+      }
       if (s1 && b2 >= 0) { ballTouch[b2] = true; segBall[s1[0]][s1[1]] = b2; } if (s2 && b1 >= 0) { ballTouch[b1] = true; segBall[s2[0]][s2[1]] = b1; }
       if (s1 && s2 && c.efc_address >= 0) {
         if (spatial) {
@@ -1116,7 +1168,7 @@ function makeHoles(mj, R, n, opts = {}) {
       if (c.delete) c.delete();
     }
     contacts?.delete?.();
-    return { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent };
+    return { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent, contactParts, contactDetails };
   }
   function ballDist(i) {      // signed distance to object i, for the skin
     const b = S.ball[i], f2 = fb[i], cx = d.xpos[3 * f2], cz = d.xpos[3 * f2 + 2], az = [d.xmat[9 * f2 + 2], d.xmat[9 * f2 + 8]], ax = [az[1], -az[0]];
@@ -1217,7 +1269,7 @@ function makeHoles(mj, R, n, opts = {}) {
   S.step = function () {
     for (const A of arms) A.P = points(A);
     const armPts = FISH ? arms.flatMap(A => A.P) : null;
-    const { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent } = sense();
+    const { segBall, touch, ballTouch, clash, selfClash, depthLoad, depthCurrent, contactParts, contactDetails } = sense();
     if (clash) S.clash++;
     if (selfClash) S.selfClash++;
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on) continue; const p = ballPos(i); b.x = p[0]; b.z = p[1]; b.y = d.xpos[3 * fb[i] + 1]; { const f2 = fb[i]; b.ax = [d.xmat[9 * f2 + 2], d.xmat[9 * f2 + 8]]; }
@@ -1297,6 +1349,12 @@ function makeHoles(mj, R, n, opts = {}) {
       }
       A.act = Array.from({ length: n }, (_, k) => [d.ctrl[A.R[k]], d.ctrl[A.Lm[k]]]); A.touch = touch[A.i];
     }
+    if (opts.observe) opts.observe(arms.map(A => A.qa.map((q, k) => {
+      const bend = Math.hypot(d.qpos[q], A.depth ? d.qpos[A.depth.qa[k]] : 0);
+      const drive = Math.hypot(d.ctrl[A.R[k]] - d.ctrl[A.Lm[k]],
+        A.depth ? d.ctrl[A.depth.pos[k]] - d.ctrl[A.depth.neg[k]] : 0) / Math.SQRT2;
+      return [...contactParts[A.i][k], bend, drive];
+    })), contactDetails);
     ballBits();
     for (let i = 0; i < K; i++) { const b = S.ball[i]; if (b.on && b.flow) { const v = fdof[i]; d.qvel[v] = b.flow; if (!opts.water) for (let k = 1; k < 6; k++) d.qvel[v + k] = 0; else if (!spatial) d.qvel[v + 1] = 0; } }
     if (FISH) for (let i = 0; i < K; i++) { const b = S.ball[i]; if (!b.on || !b.fish || !b.want) continue; const v = fdof[i], bb = fb[i], DT = TICK * 0.002, w = b.want;
@@ -2013,5 +2071,8 @@ try {
   build(); setGame('four'); group($('games'), games, () => game, k => { setGame(k); acc = 0; }); requestAnimationFrame(loop);
 } catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
 </script>
+<script type="module" src="tissue-view.mjs"></script>
+<script src="../style/pin.js" data-pin="#tissue-plot, #cascade-plot"></script>
+<script type="module" src="cascade-view.mjs"></script>
 </body>
 </html>
