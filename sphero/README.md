@@ -64,3 +64,5 @@ In the browser's experimental motor-volume mode the field writes use delayed pos
 Run `node sphero/check-motion-confidence.mjs` to compare a 120 ms probe with continuing beacon pursuit from matched states. Run `node volumes/check-bolt-confirmation.mjs` for the separate bounded-confirmation compiler check. The [experiment report](../log/2026-12-11/1658-bolt-motion-confidence-and-the-value-of-probing.md) includes the held-out outcomes and training decision.
 
 Run `node sphero/check-arrival-probe.mjs` for the follow-up reverse/forward excitation tested against two competing motion forecasts. The [command-arrival report](../log/2026-12-11/1704-bolt-arrival-probe-resolves-traction-before.md) compares diagnostic accuracy with the value of confidence to the chooser.
+
+Run `node sphero/check-tree-memory.mjs` to replay the two-memory curved fork, signals arena and frozen motor with exchanged outcomes, silenced branches and reversed cues. The [swap report](../log/2026-12-11/1714-bolt-motor-replay-follows-the-stored-branch.md) gives the causal controls and physical stroke measurements.
