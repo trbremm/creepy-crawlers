@@ -30,5 +30,5 @@ def _run(st, us):
 if __name__ == '__main__':
     D = {k: one(k) for k in (1, 2, 3)}; D['ALPHA'] = PT.ALPHA
     out = os.path.join(ROOT, 'docs', 'style', 'effortcell_parts.js')
-    open(out, 'w').write('window.EFFORT_PARTS=' + json.dumps(D, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = window.EFFORT_PARTS;\n')
+    open(out, 'w').write('globalThis.EFFORT_PARTS=' + json.dumps(D, separators=(',', ':')) + ';\nif (typeof module !== "undefined") module.exports = globalThis.EFFORT_PARTS;\n')
     print('wrote', out, os.path.getsize(out) // 1024, 'KB', {k: D[k]['scale'] for k in (1, 2, 3)})

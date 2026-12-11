@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createTwin, DEFAULT, makeBumpTrial, record } from '../docs/sphero/twin.mjs';
+import { runShortfallBench } from './check-motion-shortfall.mjs';
 
 const near = (a, b, tolerance = 1e-8) => assert(Math.abs(a - b) <= tolerance, `${a} vs ${b}`);
 const seeds = [11, 29, 47];
@@ -90,5 +91,20 @@ test('controller sees only sampled observations and cannot mutate the plant', ()
 test('save verification rows when requested', () => {
   if (process.env.SPHERO_CHECK_OUT) {
     writeFileSync(process.env.SPHERO_CHECK_OUT, JSON.stringify({ rows }) + '\n', { flag: 'wx' });
+  }
+});
+
+test('motion shortfall separates sustained wall contact from free rolls and finite impacts', () => {
+  const rows = runShortfallBench();
+  assert.equal(rows.length, 27);
+  for (const row of rows) {
+    assert(!row.impactBeforeContact);
+    if (row.mode === 'wall') {
+      assert(row.impulseDelay !== null && row.impulseDelay <= 0.02);
+      assert(row.shortfallDelay !== null && row.shortfallDelay > 0 && row.shortfallDelay < 0.4);
+    } else {
+      assert.equal(row.contacts, row.mode === 'free' ? 0 : 1);
+      assert.equal(row.sustainedAt, null);
+    }
   }
 });
