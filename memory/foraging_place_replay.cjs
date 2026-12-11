@@ -26,10 +26,12 @@ class PlaceRecall {
     this.#tick = tick;
   }
 
-  observe({ position, seconds, event }) {
+  observe({ position, seconds, event, sourceSeen }) {
     this.advanceTo(seconds);
     const key = this.#map.key(...position);
-    const recent = [...(this.#recent.get(key) ?? []), { event, seconds }].slice(-3);
+    const observation = { event, seconds };
+    if (sourceSeen !== undefined) observation.sourceSeen = sourceSeen;
+    const recent = [...(this.#recent.get(key) ?? []), observation].slice(-3);
     this.#recent.set(key, recent);
     this.#map.write(...position, event === 'harvest' ? 1 : -1);
   }
@@ -40,7 +42,7 @@ class PlaceRecall {
     const recent = this.#recent.get(this.#map.key(...position));
     return {
       ring: bit.x,
-      visits: recent.map(({ event, seconds }) => ({ event, age: this.#tick / 50 - seconds })),
+      visits: recent.map(({ seconds, ...observation }) => ({ ...observation, age: this.#tick / 50 - seconds })),
     };
   }
 }
@@ -85,30 +87,43 @@ const placements = [
   { cell: [6, -2], seconds: 487 },
 ];
 
-function replay({ cell, seconds }) {
+function requestAt({ cell, seconds, secondsToArrival = 2 }) {
   const position = cell.map(index => 4 * index + 2);
-  const query = { position: [position[0] + 1, position[1]], seconds, secondsToArrival: 2 };
+  return { position, query: { position: [position[0] + 1, position[1]], seconds, secondsToArrival } };
+}
+
+function replayCase({ position, query }, visits) {
+  const memory = new PlaceRecall();
+  // A positive adjacent address should never supply evidence to this query.
+  memory.observe({ position: [position[0] + 4, position[1]], seconds: query.seconds - 90, event: 'harvest' });
+  const writes = visits.map(({ offset, ...observation }) => ({ position, seconds: query.seconds + offset, ...observation }));
+  for (const write of writes) memory.observe(write);
+  memory.advanceTo(query.seconds);
+  const facts = memory.read(query.position);
+
+  assert.deepEqual(memory.read(query.position), facts, 'resampling is read-only');
+  if (visits.length) {
+    assert.equal(facts.ring >= 0.3, visits.at(-1).event === 'harvest');
+    assert.deepEqual(facts.visits, visits.slice(-3).map(({ offset, ...observation }) => ({
+      ...observation, age: -offset,
+    })));
+  } else {
+    assert.equal(facts, null, 'the query is for an unwritten address');
+  }
+  return { writes, facts };
+}
+
+function replay(placement) {
+  const request = requestAt(placement);
+  const { query } = request;
   const rows = cases.map(({ name, visits, ready, removed = null }) => {
-    const memory = new PlaceRecall();
-    // A positive adjacent address should never supply evidence to this query.
-    memory.observe({ position: [position[0] + 4, position[1]], seconds: seconds - 90, event: 'harvest' });
-    const writes = visits.map(({ offset, event }) => ({ position, seconds: seconds + offset, event }));
-    for (const write of writes) memory.observe(write);
-    memory.advanceTo(query.seconds);
-    const facts = memory.read(query.position);
+    const { writes, facts } = replayCase(request, visits);
     const returned = { none: null, timeless: facts && { ring: facts.ring }, annotated: facts };
     const admitted = Object.fromEntries(arms.map(arm => [arm, admit(arm, returned[arm], query.secondsToArrival)]));
     // The future label is computed only after all arms have answered.
     const available = ready !== null && ready <= query.secondsToArrival &&
       (removed === null || query.secondsToArrival < removed);
 
-    assert.deepEqual(memory.read(query.position), facts, 'resampling is read-only');
-    if (visits.length) {
-      assert.equal(facts.ring >= 0.3, visits.at(-1).event === 'harvest', name);
-      assert.deepEqual(facts.visits, visits.slice(-3).map(({ offset, event }) => ({ event, age: -offset })));
-    } else {
-      assert.equal(facts, null, 'the query is for an unwritten address');
-    }
     return { name, writes, returned, admitted, available };
   });
 
@@ -140,19 +155,24 @@ function tally(rows, arm) {
   };
 }
 
-const runs = placements.map(replay);
-const summary = Object.fromEntries(arms.map(arm => [arm, tally(runs.flatMap(run => run.rows), arm)]));
-const liveGate = runs.map(({ query, rows }) => {
-  const timely = tally(rows, 'annotated');
-  const timeless = tally(rows, 'timeless');
-  const visitedRecall = timely.useful / (timely.useful + timely.missedVisited);
-  const halvesFalseRevisits = 2 * timely.falseRevisits <= timeless.falseRevisits;
-  const admitsRipeControl = rows.find(row => row.name === 'steady ripe').admitted.annotated;
-  return {
-    position: query.position, visitedRecall, halvesFalseRevisits, admitsRipeControl,
-    pass: halvesFalseRevisits && admitsRipeControl && visitedRecall >= 0.75,
-  };
-});
+function main() {
+  const runs = placements.map(replay);
+  const summary = Object.fromEntries(arms.map(arm => [arm, tally(runs.flatMap(run => run.rows), arm)]));
+  const liveGate = runs.map(({ query, rows }) => {
+    const timely = tally(rows, 'annotated');
+    const timeless = tally(rows, 'timeless');
+    const visitedRecall = timely.useful / (timely.useful + timely.missedVisited);
+    const halvesFalseRevisits = 2 * timely.falseRevisits <= timeless.falseRevisits;
+    const admitsRipeControl = rows.find(row => row.name === 'steady ripe').admitted.annotated;
+    return {
+      position: query.position, visitedRecall, halvesFalseRevisits, admitsRipeControl,
+      pass: halvesFalseRevisits && admitsRipeControl && visitedRecall >= 0.75,
+    };
+  });
 
-console.log(JSON.stringify({ summary, liveGate }, null, 2));
-if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify({ summary, liveGate, runs }, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ summary, liveGate }, null, 2));
+  if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify({ summary, liveGate, runs }, null, 2) + '\n', { flag: 'wx' });
+}
+
+if (require.main === module) main();
+module.exports = { admit, requestAt, replayCase, recoveryHypothesis, tally };
