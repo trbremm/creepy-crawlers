@@ -6,7 +6,7 @@ const clip = (x, a, b) => Math.min(b, Math.max(a, x));
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
 function run(makePilot, scene, observeGap) {
-  const {gap, angle, yaw, skew, seed, kick} = scene;
+  const {gap, angle, yaw, skew, seed, kick, impulse} = scene;
   const offset = [Math.cos(angle) * gap / 2, Math.sin(angle) * gap / 2];
   const bodies = [-1, 1].map(sign => new Fly([sign * offset[0], sign * offset[1], 0.20], yaw + sign * skew));
   const starts = bodies.map(b => b.p.slice());
@@ -17,8 +17,16 @@ function run(makePilot, scene, observeGap) {
   let commands;
   for (let tick = 0; tick < Math.round(2.5 / DT); tick++) {
     if (tick === Math.round(1 / DT)) {
-      bodies[0].v[0] -= Math.sin(yaw) * kick;
-      bodies[0].v[1] += Math.cos(yaw) * kick;
+      if (impulse) {
+        // Use the live line of centres as the outward axis for the first fly.
+        const dx = bodies[0].p[0] - bodies[1].p[0], dy = bodies[0].p[1] - bodies[1].p[1];
+        const h = Math.hypot(dx, dy), x = dx / h, y = dy / h;
+        bodies[0].v[0] += x * impulse.radial - y * impulse.tangent;
+        bodies[0].v[1] += y * impulse.radial + x * impulse.tangent;
+      } else {
+        bodies[0].v[0] -= Math.sin(yaw) * kick;
+        bodies[0].v[1] += Math.cos(yaw) * kick;
+      }
     }
     if (tick % 2 === 0) commands = bodies.map((b, i) => {
       const peer = bodies[1-i], board = boards[i], [frame, az] = heading(b.R);
@@ -34,7 +42,7 @@ function run(makePilot, scene, observeGap) {
     });
     bodies.forEach((b, i) => b.step(commands[i]));
     const gapNow = Math.hypot(...bodies[0].p.map((x,k) => x-bodies[1].p[k]));
-    observeGap?.(gapNow);
+    observeGap?.(gapNow, Math.atan2(bodies[0].p[1] - bodies[1].p[1], bodies[0].p[0] - bodies[1].p[0]));
     minimum = Math.min(minimum,gapNow);
     for (const b of bodies) {
       zError = Math.max(zError, Math.abs(b.p[2]-0.20));
