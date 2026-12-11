@@ -69,3 +69,45 @@ The two runners consume a checksum from the same pulse sequence. C++ reuses a ca
 ## Shelf migration boundary
 
 The prototype runs exact scalar primitives. Trained shelf parts still need a small adapter contract covering field shape and type, frame, density and weight identity, state layout, and numeric precision. A calibrated socket should carry a separate measured record (gain, delay, angular bias, silence and test range). Start with one relay and one multi-input field part, comparing against the existing Python and JavaScript reference runs before attempting a shelf-wide conversion.
+
+## Compiler backlog
+
+### Sanity checks for descriptor compilation
+
+- **Static checks and Lean proofs.** Start with the exact scalar subset. Formalize tick and delay semantics in Lean and prove that flattening modules, resolving same-tick aliases, and dropping unreachable nodes preserve the declared output trace under the same initial conditions. Include delayed feedback, initial values, and mode assumptions in the statements. Reuse the [compiler conformance cases](check_engine.py) as executable examples.
+- **Backend parity.** Compare tick-by-tick against the exact Python reference for rational and Boolean circuits. Declare tolerances for numeric backends and exercise thresholds, startup, reset, delayed feedback, and mode changes. Preserve field shape, frame, density, weight identity, and state layout when adapting trained parts.
+- **Energy balance and calibration.** Compare activity, saturation, silent points, settling time, DC gain, port amplitudes, and error against the intended join. Check declared density and input ranges. Use twin runs with matched worlds and a one-tick nudge to compare propagation, latency, and recovery. Set bounds per task, including parts that deliberately retain state. [Energy diagnostics](../docs/energy/index.html)
+- **Task ports and closed-loop behavior.** Name the signals a cut must preserve for each mode. For the fly, include `lean → level → steady` as well as the lift and yaw commands. Compare unquantized output curves, including gain and curvature, at multiple levels with the nuisance input held fixed. Check trajectories and task scores on held-out worlds.
+- **Resource accounting.** Report which readout edges, recurrent blocks, and delay buffers the generated schedule removes. Record the change in executed updates and retained state. Credit runtime or memory savings when the emitted runner confirms them.
+
+### Information-guided pruning
+
+Use joint conditional leakage across the watched ports to rank declared cuts. Hold the intended signal fixed and vary the nuisance input. Record the probe grid, initial state, read times, and quantization widths. Separately measure intended information loss and check the task-port curves and closed-loop behavior.
+
+Evaluate each cut on the current circuit, accept equal-leakage cuts that meet the task contract, and remeasure after each accepted cut. A surviving leak path can hide the effect of removing another. Validate the selected circuit on held-out runs before emitting it. Keep the original circuit available if validation fails. Record accepted and rejected cuts, their measurements, and the task mode each decision covers.
+
+Acceptance cases:
+
+- The four-path bench drops both split paths and one duplicate adder. It keeps the last adder even though removing it would also give zero measured leakage.
+- A straight-line replacement can preserve all target bits while losing the original curvature. It fails the unquantized response check when that curvature is part of the task contract.
+- The fly drops the unused lateral climb and turn readouts while preserving the measured task curves and trajectories. The fixed-speed biped drops the mark volume, while walk-to-mark retains it. The seeing bug retains the mirrored eye pass.
+
+Report zero detected leakage with its tested ports, inputs, resolution, and timing. A proof about the exact descriptor semantics and a measured result for a trained volume each have their own scope. [Pruning bench](../docs/energy/index.html#pruning) · [Creature trials](../docs/energy/index.html#creature-cuts)
+
+### Memory contracts for mini-schools
+
+Define each school by its input and output ports, their timing and precision, and the lengths or nesting depths the task must handle. Choose the simplest model that can implement that contract. A school receiving velocity can use it directly, while a school receiving position samples may need the previous sample to estimate velocity.
+
+| What the task requires | Reference model | Example |
+|---|---|---|
+| The current input determines the output. | Stateless mapping | Add two arrows presented together. |
+| A fixed set of states summarizes the relevant history. | Finite-state transducer | A serial binary adder stores a single carry bit at any input length. |
+| Pending items must be recovered in reverse order at arbitrary depth. | Pushdown transducer | Match nested calls and returns of two distinct types. |
+
+Use a transducer for streaming outputs. For recognition tasks, regular languages allow finite memory, and pushdown automata recognize context-free languages. When the input explicitly marks calls and returns, use a visibly pushdown model. [Myhill–Nerode guide](https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/guide_to_myhill_nerode) · [Visibly Pushdown Languages](https://www.cis.upenn.edu/~alur/Stoc04.pdf)
+
+- **Test the need for memory.** Feed two different legal histories followed by the same continuation. If the task demands different outputs during the continuation, the school must distinguish those histories. One pair can rule out a stateless mapping. To rule out a fixed state count for arbitrary input lengths, give an unbounded family of pairwise distinguishable histories.
+- **Test the claimed scale.** A bracket matcher with a fixed maximum depth can use finite state. Hold out deeper nesting for a stack school and document the family of histories that requires growing memory. Use the reference model to check traces at reset, at the declared output times, and at the boundaries of the input contract.
+- **Enforce the school contract at compilation.** Record the reference model and its state interface in the descriptor. Keep required state and delays explicit. For exact artifacts, check conformance against the reference semantics. For trained volumes, compare held-out traces and unquantized output curves within declared tolerances. Use the entropy probe to look for sensitivity to histories the task treats as equivalent.
+
+First acceptance cases are a stateless gate, a one-bit latch, and a two-type bracket matcher. Use paired histories in all three. The gate must give the same answer when only the prior history changes, the latch must distinguish the last write, and the bracket matcher must preserve nested type order at held-out depths.
