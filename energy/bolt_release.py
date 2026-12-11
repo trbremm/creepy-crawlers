@@ -52,7 +52,7 @@ class LiveSensor:
             self.store.pay(demand)
         self.unit = float(skin.qs(torch.tensor([[[math.log1p(5)]*4 + [0.]*4]]))[0].item())
 
-    def field(self, world, points):
+    def sense(self, world, points):
         # Carry the trained skin's eight pressure points per patch with each rigid segment.
         axis = np.diff(points, axis=0)/feel.SL
         normal = np.stack([-axis[:, 1], axis[:, 0]], axis=1)
@@ -67,7 +67,11 @@ class LiveSensor:
         penetration = np.maximum(0, -np.maximum(radial, axial))
         pressure = np.log1p(1000*penetration).reshape(1, len(pos), 8)
         q, side = self.skin.qs(torch.from_numpy(pressure).float())
-        paid = self.store.pay(q.numpy()/self.unit)
+        return q.numpy()/self.unit, side
+
+    def field(self, world, points):
+        demand, side = self.sense(world, points)
+        paid = self.store.pay(demand)
         field = self.skin.field(torch.as_tensor(paid*self.unit).float(), side, budget.SPACING)
         return budget.drum.K.to_segments(field.numpy(), budget.SPACING, feel.N)[0]
 
@@ -76,7 +80,7 @@ FIXTURES = [(1, 24, .06), (1, 24, .10), (1, 48, .10), (2, 24, .06),
             (2, 24, .10), (3, 24, .06), (3, 24, .10)]
 
 
-def episode(obj, net, sensor, switch):
+def episode(obj, net, sensor, switch, at_release=None):
     steady = bend.field_spot(feel.N, obj)
     field = steady
     cell = bend.RingCell(net, lambda tick: field)
@@ -84,6 +88,8 @@ def episode(obj, net, sensor, switch):
     trace = []
     def control(world, own, points, tick):
         nonlocal field
+        if at_release is not None and tick == release:
+            at_release(world, points, cell)
         if switch and tick >= release:
             field = sensor.field(world, points)
         action = cell(world, own, points, tick)
