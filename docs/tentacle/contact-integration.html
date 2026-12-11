@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live contact integration · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  .controls, .choices { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  select { font: inherit; }
+  [hidden] { display: none; }
+  th, td { padding: .2em .45em; text-align: right; }
+  th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Tentacle</a> · <a href="sensory-capacitor.html">Original sensor replay</a></nav>
+<h1>Live contact integration</h1>
+<main>
+  <div class="stage">
+    <canvas id="board" width="640" height="385" aria-label="Recorded feeding and contact-integration traces"></canvas>
+    <div class="controls">
+      <label>Trial <select id="view"><option value="game">Feeding game</option><option value="fixture">Contact fixture</option></select></label>
+      <div id="game-controls" class="choices">
+        <label>World <select id="seed"><option>11</option><option>29</option><option>47</option></select></label>
+        <label>Touch <select id="dropout"><option value="false">Native</option><option value="true">With gaps</option></select></label>
+      </div>
+      <div id="fixture-controls" class="choices" hidden>
+        <label>Contact <select id="scene">
+          <option value="gap_release">Gap and release</option><option value="slide">Sliding sphere</option>
+          <option value="separated_taps">Separated taps</option><option value="adjacent_taps">Adjacent taps</option>
+          <option value="opposite_taps">Opposite taps</option>
+        </select></label>
+      </div>
+    </div>
+    <p id="status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>Four versions of the same frozen reflex drove the feeding arms. The game used matched prey and perturbations. The second condition masked short spans of touch input. The reflex only saw the remaining touch signal and the estimated joint load.</p>
+    <p>Raw touch delivered 13 objects with normal touch and 10 with masked gaps, out of 24 offered per condition. Touch-confirmed load cut arm contact from 6.22 to 4.72 seconds with normal touch and from 9.44 to 5.66 seconds with gaps. It delivered four and seven objects, respectively. All figures pool three matched worlds.</p>
+    <p>The bench replay uses matched MuJoCo traces and leaves fixture motion unchanged. The gap-and-release trial plots the sensory charge for each rule. The other fixtures plot the middle hinge's charge and mark its first command.</p>
+    <p>The falling-load rule bridged both masked ticks and cleared the sensory charge at release in all six fixtures. The motor reflex still emitted four post-release pulses in the replay. Requiring overlapping contact avoided handoff between adjacent same-direction taps and preserved the one-tick gain on four of six slides.</p>
+    <p><a href="sheared-skin.html">Compare sensory patches on shearing capsules</a></p>
+  </section>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="contact_integration_view.js"></script>
+<script src="../style/pin.js" data-pin="#board"></script>
+</body>
+</html>

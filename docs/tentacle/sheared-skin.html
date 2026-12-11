@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensory volumes on shearing capsules · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  label { display: inline-flex; gap: 5px; align-items: center; }
+  select, button { font: inherit; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Tentacle</a> · <a href="contact-integration.html">Contact integration</a></nav>
+<h1>Sensory volumes on shearing capsules</h1>
+<main>
+  <div class="stage">
+    <canvas id="board" width="640" height="420" aria-label="Deformed capsules, active skin patches and contact handoffs"></canvas>
+    <div class="controls">
+      <label>Contact <select id="scene">
+        <option value="slide">Sliding sphere</option>
+        <option value="adjacent_taps">Adjacent taps</option>
+        <option value="opposite_taps">Opposite-side taps</option>
+        <option value="folded_taps">Folded independent taps</option>
+      </select></label>
+      <label>Shear <select id="strain"><option value="0">Zero</option><option value="1">Positive</option><option value="2" selected>Negative</option></select></label>
+      <label>Skin <select id="mode">
+        <option value="rigid">Rigid patches</option><option value="positions">Positions follow shear</option>
+        <option value="material" selected>Positions and normals follow shear</option><option value="spatial">Spatial neighbours</option>
+      </select></label>
+      <label>Tick <input id="tick" type="range" min="0" max="45" value="15"></label>
+      <button id="play" type="button" aria-pressed="false">Play</button>
+    </div>
+    <p id="status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>A sphere presses against sheared capsules. Each mode receives the same MuJoCo collision trace and uses the same frozen reflex. Pale dots show sensor positions, larger marks show the strongest patch on each section, and the short arrow shows that patch’s normal. A line between sections marks a charge handoff.</p>
+    <p>On eight sheared slides, rigid patches missed 38 of 187 contact ticks. Moving their positions with the surface reduced misses to one. Carrying the normals as well reduced mean angular error from 16.1° for rigid patches to 5.9°.</p>
+    <p>Spatial neighbours added no benefit on the slides. They linked separate touches in 11 of 12 folded trials, and fixed tissue neighbours linked none. The experiment replays requested commands on shared physical traces.</p>
+  </section>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="sheared_skin_view.js"></script>
+<script src="../style/pin.js" data-pin="#board"></script>
+</body>
+</html>
