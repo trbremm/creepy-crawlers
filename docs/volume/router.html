@@ -26,7 +26,7 @@
   <div class="stage">
     <canvas id="tree" width="640" height="330" aria-label="Matched tree routing diagrams"></canvas>
     <div class="controls">
-      <label>Router <select id="router-model"><option value="direction">Half-length sockets</option><option value="school">Trained</option><option value="hand">Hand-built</option></select></label>
+      <label>Router <select id="router-model"><option value="field">Unpaired field</option><option value="direction">Half-length sockets</option><option value="school">Trained</option><option value="hand">Hand-built</option></select></label>
       <label>From <select id="start"><option value="8">Blank</option></select></label>
       <label>To <select id="target"></select></label>
       <button id="restart">Restart</button>
@@ -42,12 +42,16 @@
     <p>A second training run varied the socket positions. Its three curved models remained exact when sockets reached only 75% of the way to each child. Removing phase labels after training also worked at full and 75% reach in new 128-leaf placements. Training without the labels at shorter reaches fell short of the three-seed target.</p>
     <p>At half reach without phase labels, a competing socket was at least as close as the intended one in 458 of 1,524 receiver checks. With phase labels, the intended sockets stayed separate. Widening the filter recovered all 2,304 fresh addresses and 9,216 tested changes at half reach with the labels present.</p>
     <p>The half-length replay compares two curved trees with phase labels removed. An oriented pair of points and a hand-written angle rule let each directional socket send along its branch. The radial socket sends equally in every direction. With a 25° or 40° emission half-angle, each directional arm got all 4,608 fresh routes and 18,432 live changes right at 128 leaves. The 15° cone missed some intended receivers.</p>
+    <h2 id="field-transfer">Unpaired field receivers</h2>
+    <p>A single emitter uses its local orientation and a 25° aperture. Each receiver averages independently jittered points. With three frozen checkpoints, both the unpaired and paired sockets routed all 4,608 fresh addresses and 18,432 live changes and cleared all 4,608 withdrawals at 128 leaves. The phase-masked control also passed those tree tests.</p>
+    <p>Both directional sockets rejected all same-phase rivals at eight and 32 leaves. At 128, one placement at half density moved a rival inside both cones, causing three misses in 9,144 checks per arm. The phase mask let through the rivals in every isolated check. The unpaired replay shows one eight-leaf placement alongside the radial control. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/0007-unpaired-directional-routing-meets-the-tree-bar.md">Run and controls</a></p>
   </div>
 </main>
 <script src="../style/pyro.js"></script>
 <script src="router_replay.js"></script>
 <script src="router_school_replay.js"></script>
 <script src="router_direction_replay.js"></script>
+<script src="router_field_replay.js"></script>
 <script src="router_view.js"></script>
 <script src="../style/pin.js" data-pin="#tree"></script>
 </body>
