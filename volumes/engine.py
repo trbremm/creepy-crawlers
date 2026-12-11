@@ -8,6 +8,8 @@ from graphlib import TopologicalSorter
 import json
 from pathlib import Path
 import re
+from types import MappingProxyType
+from typing import Mapping
 
 
 SCALAR = "scalar"
@@ -74,14 +76,20 @@ class Link:
     initial: Fraction | bool
 
 
+@dataclass(frozen=True)
+class CircuitGraph:
+    inputs: Mapping[str, str]
+    outputs: Mapping[str, str]
+    types: Mapping[str, str]
+    nodes: Mapping[str, tuple[str, tuple[Link, ...]]]
+
+
 class Compiler:
     def __init__(self, descriptor):
         keys(descriptor, ("version", "entry", "modules", "cases"), ("description",))
         require(type(descriptor["version"]) is int and descriptor["version"] == 1, "Expected descriptor version 1")
         self.modules = descriptor["modules"]
         self.entry = descriptor["entry"]
-        self.types = {}
-        self.nodes = {}
 
     def add(self, path, type_):
         require(type_ in TYPES, f"{path}: unknown port type {type_!r}")
@@ -156,32 +164,66 @@ class Compiler:
         for k, out in spec["outputs"].items():
             self.nodes[outputs[k]] = ("copy", [self.link(out["source"], out["type"], scope, params)])
 
-    def build(self, overrides=None):
+    def elaborate(self, overrides=None):
+        """Expand modules and type-check links while retaining named ports."""
+        self.types = {}
+        self.nodes = {}
         ins, outs = self.declare(self.entry, "root")
         self.expand(self.entry, "root", ins, outs, overrides or {}, ())
-        dependencies = {node: [r.source for r in args if r.source is not None and not r.delay]
-                        for node, (_, args) in self.nodes.items()}
-        order = list(TopologicalSorter(dependencies).static_order())
-        aliases = {}
-        for dest in order:
-            if dest in self.nodes:
-                op, operands = self.nodes[dest]
-                if op == "copy" and operands[0].source is not None and not operands[0].delay:
-                    source = operands[0].source
-                    aliases[dest] = aliases.get(source, source)
-        slots = {key: i for i, key in enumerate(k for k in self.types if k not in aliases)}
-        slot = lambda key: slots[aliases.get(key, key)]
-        steps = []
-        for dest in order:
-            if dest not in self.nodes or dest in aliases:
-                continue
-            op, operands = self.nodes[dest]
-            steps.append([slot(dest), op, [[slot(r.source) if r.source is not None else -1, r.delay,
-                                            encoded(r.initial)] for r in operands]])
-        delay = max((x[1] for _, _, args in steps for x in args), default=0)
-        return dict(version=1, names=list(slots), depth=delay + 1,
-                    inputs={k: [slots[v], self.types[v]] for k, v in ins.items()},
-                    outputs={k: [slot(v), self.types[v]] for k, v in outs.items()}, steps=steps)
+        nodes = {dest: (op, tuple(operands)) for dest, (op, operands) in self.nodes.items()}
+        return CircuitGraph(MappingProxyType(ins), MappingProxyType(outs),
+                            MappingProxyType(self.types.copy()), MappingProxyType(nodes))
+
+    def build(self, overrides=None, *, prune_dead=False):
+        return schedule(self.elaborate(overrides), prune_dead=prune_dead)
+
+
+def live_ports(graph):
+    """Keep the input interface and every dependency of an observable output."""
+    live = set(graph.inputs.values())
+    pending = list(graph.outputs.values())
+    while pending:
+        dest = pending.pop()
+        if dest in live:
+            continue
+        live.add(dest)
+        if dest in graph.nodes:
+            _, operands = graph.nodes[dest]
+            # A delayed read still makes its producer live on earlier ticks.
+            pending.extend(link.source for link in operands if link.source is not None)
+    return live
+
+
+def schedule(graph, *, prune_dead=False):
+    """Lower the typed graph to the existing version-1 execution schedule."""
+    dependencies = {node: [link.source for link in args if link.source is not None and not link.delay]
+                    for node, (_, args) in graph.nodes.items()}
+    # Validate the entire graph, including any branch that may be pruned.
+    order = list(TopologicalSorter(dependencies).static_order())
+    live = live_ports(graph) if prune_dead else graph.types
+    aliases = {}
+    steps = []
+    scheduled = [dest for dest in order if dest in live and dest in graph.nodes]
+    for dest in scheduled:
+        op, operands = graph.nodes[dest]
+        if op == "copy" and operands[0].source is not None and not operands[0].delay:
+            source = operands[0].source
+            aliases[dest] = aliases.get(source, source)
+    slots = {key: i for i, key in enumerate(k for k in graph.types if k in live and k not in aliases)}
+
+    def slot(key):
+        return slots[aliases.get(key, key)]
+
+    for dest in scheduled:
+        if dest in aliases:
+            continue
+        op, operands = graph.nodes[dest]
+        steps.append([slot(dest), op, [[slot(link.source) if link.source is not None else -1,
+                                        link.delay, encoded(link.initial)] for link in operands]])
+    delay = max((link[1] for _, _, args in steps for link in args), default=0)
+    return dict(version=1, names=list(slots), depth=delay + 1,
+                inputs={k: [slots[v], graph.types[v]] for k, v in graph.inputs.items()},
+                outputs={k: [slot(v), graph.types[v]] for k, v in graph.outputs.items()}, steps=steps)
 
 
 def encoded(value):
@@ -279,7 +321,7 @@ def check_trace(program, trace, checks):
                 f"Tick {tick}, {key}: got {trace[tick][port]!r}, expected {check['equals']!r}")
 
 
-def execute(descriptor):
+def execute(descriptor, *, prune_dead=False):
     runs = []
     names = set()
     for case in descriptor["cases"]:
@@ -287,7 +329,7 @@ def execute(descriptor):
         require(key not in names, f"Duplicate case {key}")
         names.add(key)
         try:
-            program = Compiler(descriptor).build(case.get("parameters"))
+            program = Compiler(descriptor).build(case.get("parameters"), prune_dead=prune_dead)
             timeline = inputs_for(program, case)
             trace = run(program, timeline)
             check_trace(program, trace, case.get("checks", []))
@@ -304,9 +346,10 @@ def main():
     parser.add_argument("descriptor", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--emit-js", type=Path, help="Optional specialized Number backend (.mjs)")
+    parser.add_argument("--prune-dead", action="store_true", help="Drop operations that cannot reach an output")
     args = parser.parse_args()
     try:
-        result = execute(json.loads(args.descriptor.read_text(encoding="utf-8")))
+        result = execute(json.loads(args.descriptor.read_text(encoding="utf-8")), prune_dead=args.prune_dead)
     except (ValueError, KeyError, TypeError, AttributeError) as exc:
         parser.error(str(exc))
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -318,7 +361,7 @@ def main():
         from emit_js import emit
         with args.emit_js.open("x", encoding="utf-8") as file:
             file.write(emit(result))
-    print(f"{len(result['runs'])} cases passed → {destination}")
+    print(f"{len(result['runs'])} cases passed. Wrote {destination}")
 
 
 if __name__ == "__main__":
