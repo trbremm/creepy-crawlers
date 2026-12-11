@@ -59,7 +59,7 @@ neurons placed in space that hear each other by distance, with structure that ca
   - AND/OR tree with gate labels.
 - **Next, in proposed order:**
   1. the ring memory bit / clock (`PLAN_basic_volumes.md` §1–2);
-  2. tree router (§3);
+  2. tree router (§3): 8-leaf school exact through 128 leaves in three seeds (12-11); mixed-reach training works down to 75%, including phase-free inference at the tested densities;
   3. flat torus (§4).
 - **A small Turing machine from our parts** (owner, 12-07) has been picked up another way, outside this folder's plans (owner, 12-08). The local plan file was removed.
   - **Imprecise Turing machine (`tm/`, branch `claude/project-thread-mpeauu`, 12-08):** a binary counter run tick by tick by one local point-cloud volume. It is exact for 20,000 ticks at 4–64 bits in 9 of 9 seeds, and main's OR tree reads it as a halt light with no retraining (108 of 108). It is clocked: the tape is the read-out fed back, not a memory ribbon. LOG 12-08 07:39.
@@ -175,7 +175,12 @@ neurons placed in space that hear each other by distance, with structure that ca
   (both arms on the same worlds; no worse at 1x). Table and results: log 2026-12-09 11:29.
 - Done: arena/vivarium copy rebuilt; fruit fly toy on field adders (½x 16.6 vs 13.8, equal at 1x-3x). Declined: field wave in the fish
   (the fins limit ½x), field adders in the biped (1x falls a little more; re-school its gains first).
-- Next: field fin cell; field eye; regenerate stale generated files after each toy change.
+- Earlier queue: field fin cell, field eye, and regenerating stale toy files.
+- **Integration backlog (11 December)**
+  1. **Tentacle completion with deformable contact.** Put held completion and a separate contact-loss regrasp request into the spatial arm. Compare rigid and sheared capsules on matched starts with the same controller. Score deliveries, repeated drive, premature stops, and successful regrasp after slip. The isolated bend removed 48 of 48 repeat drives, but the held wrap missed its holding criterion. [Completion tests](docs/tentacle/index.html#buffered-wrap) and [capsule feeding](docs/tentacle/index.html#capsule-feeding).
+  2. **Compile cuts by task.** Use the exact descriptor engine to express the fly's two unused lateral readouts and the biped's optional mark volume. Keep the mark volume in walk-to-mark mode and keep both seeing-bug eye passes. Replay paired worlds and verify trajectories, raw response curves, and both entropy resolutions before a default swap. [Descriptor engine](volumes/README.md) and [creature trials](docs/energy/index.html#creature-cuts).
+  3. **Transfer directional sockets to a local field port.** Combine the half-length router's orientation signal with an unpaired, density-averaged point-cloud port. Compare against paired-marker, phase-masked and radial controls on fresh jitter, live address changes and competing receivers at 8, 32 and 128 leaves before using it as a shelf route. [Router replay](docs/volume/router.html) and [mixed-reach plan](ribbon/PLAN_basic_volumes.md#3-the-curved-tree-run-downward-decoder--router).
+  4. **Test motion shortfall in the Sphero twin.** Adapt the crawler's local command-versus-motion signal to rolling telemetry. Compare impulse-only and shortfall signals on matched free rolls, impacts and sustained obstructions before attaching a reverse controller. Measure false triggers and detection delay, then score resumed motion and escape separately if a controller is tested. [Virtual twin](sphero/README.md) and [reverse probe](log/2026-12-10/1933-short-motor-reversals-restore-motion-but.md).
 
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).
