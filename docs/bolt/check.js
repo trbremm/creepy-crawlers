@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const { RollingBall, Twin, arena, dt, reach, start } = require('./twin.js');
+const { MotorVolume } = require('./motor-volume.js');
 
 function run(options, goal = null) {
   const trial = new Twin(options);
@@ -109,6 +110,28 @@ const lowerWork = run({ ...onePair, energyWeight: 0.5 }, [1.35, 0.32]);
 assert.equal(lowerWork.status, 'reached');
 assert.ok(lowerWork.ball.effort < normalWork.ball.effort);
 assert.ok(lowerWork.ball.driveWork < normalWork.ball.driveWork);
+
+const motorVolume = new MotorVolume({
+  anchors: 4, recurrent: true, field: new Array(64).fill(0), links: new Array(32).fill(0),
+  motor: new Array(16).fill(0), bias: [Math.atanh(0.2), Math.atanh(-0.2)]
+});
+const pure = new Twin({ delayMs: 0, motorController: motorVolume.step.bind(motorVolume) });
+pure.step(start);
+assert.deepEqual(pure.applied, [51, -51]);
+assert.equal(pure.controller, null);
+assert.equal(pure.predictor, null);
+assert.equal(pure.trials, null);
+
+const relieved = new MotorVolume({
+  anchors: 4, recurrent: true, field: new Array(64).fill(0), links: new Array(32).fill(0),
+  motor: new Array(16).fill(0), bias: [Math.atanh(0.2), Math.atanh(-0.2)],
+  relief: require('../../sphero/school-settle.cjs').trainRelief()
+});
+const atRest = { pos: start, th: 0, velocity: [0, 0], yawRate: 0 };
+let power;
+for (let tick = 0; tick < 60; tick++) power = relieved.step(atRest, start, [0, 0]);
+assert.deepEqual(power.map(Math.abs), [0, 0]);
+assert.deepEqual(relieved.step(atRest, [1.5, 0.9], [0, 0]), [51, -51]);
 
 console.log('PASS motor delay, motor lag, coast, reverse, differential turn, grip and wall contact');
 console.log('PASS command-arrival forecasting, asymmetric delay, and zero-delay equivalence');

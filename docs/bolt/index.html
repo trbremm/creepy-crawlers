@@ -20,7 +20,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="../sphero/">Sphero impact bench</a> · <a href="../arena/">Arena</a> · <a href="../catalog/">Parts shelf</a></nav>
+  <nav><a href="../sphero/">Sphero impact bench</a> · <a href="../arena/">Arena</a> · <a href="../catalog/">Parts shelf</a> · <a href="place-memory.html">Place memory</a> · <a href="senses.html">Senses</a></nav>
   <h1>BOLT</h1>
   <p>Drive the shell with signed left and right motor power. In beacon trials, the Arena’s <code>bearing_s3</code> and <code>steer_s1</code> parts run in an external controller with simulated tracking.</p>
   <div class="controls">
@@ -49,6 +49,7 @@
     <label>Controller
       <select id="feedback">
         <option value="prediction">Direct shelf · predicted pose</option>
+        <option value="motor-volume">Learned motor volume · experimental</option>
         <option value="delayed">Direct shelf · delayed observation</option>
         <option value="trials-three">Action trials · three shelf pairs</option>
         <option value="trials-one">Action trials · one shelf pair</option>
@@ -84,6 +85,8 @@
 <script src="../style/effortcell_parts.js"></script>
 <script src="../style/effortcell.js"></script>
 <script src="twin.js"></script>
+<script src="motor-volume.js"></script>
+<script src="motor-volume-weights.js"></script>
 <script>
   const { Twin, arena, pulseProgram, dt, start, reach } = BoltTwin;
   const byId = (id) => document.getElementById(id);
@@ -109,6 +112,7 @@
     side: [1.58, 0.97], rear: [1.28, 1.29], pulse: null
   };
   const shelfCounts = { 'trials-zero': 0, 'trials-one': 1, 'trials-three': 3, 'trials-effort': 1 };
+  const learned = globalThis.BoltMotorWeights?.find(model => model.recurrent && model.seed === 11);
   const messages = { reached: 'Stopped inside the beacon radius', pulseComplete: 'Pulse and coast complete', wall: 'Trial ended at wall contact', timeout: 'Trial timed out' };
   const scale = canvas.width / arena.width;
   let model = new Twin();
@@ -225,8 +229,13 @@
     draw();
   });
   function showControllerDetails() {
-    forecastKey.hidden = feedback.value === 'delayed';
-    trialKey.hidden = goal === null || !Object.hasOwn(shelfCounts, feedback.value);
+    const volume = feedback.value === 'motor-volume';
+    forecastKey.hidden = feedback.value === 'delayed' || volume;
+    trialKey.hidden = goal === null || (!volume && !Object.hasOwn(shelfCounts, feedback.value));
+    if (volume) {
+      trialKey.textContent = 'The learned volume sends left and right motor power directly. A calibrated piece of the volume lets go of the motors when distance, speed and turn cues stay quiet.';
+      return;
+    }
     trialKey.textContent = feedback.value === 'trials-effort'
       ? 'Lower-effort trials also price motor load and mechanical work. The displayed energy comes from the simulated body.'
       : 'Action trials compare 0.4-second rollouts of the same predicted body. The readout shows which shelf pair or primitive proposed the selected motor command.';
@@ -236,11 +245,20 @@
   run.addEventListener('click', () => {
     const fields = goal ? [delay, motorDelay] : [delay, motorDelay, left, right];
     if (!fields.every((field) => field.reportValidity())) return;
+    const learnedMode = feedback.value === 'motor-volume';
+    if (learnedMode && !learned) {
+      status.textContent = 'Trained motor volume weights are unavailable.';
+      return;
+    }
+    const motorVolume = learnedMode ? new BoltMotorVolume.MotorVolume(learned, {
+      delay: [delay.valueAsNumber, motorDelay.valueAsNumber]
+    }) : null;
     model = new Twin({
       floor: floor.value, observationDelayMs: delay.valueAsNumber, commandDelayMs: motorDelay.valueAsNumber,
-      predict: feedback.value !== 'delayed', left: left.valueAsNumber, right: right.valueAsNumber,
+      predict: feedback.value !== 'delayed' && !learnedMode, left: left.valueAsNumber, right: right.valueAsNumber,
       trialShelfCount: shelfCounts[feedback.value] ?? null,
-      energyWeight: feedback.value === 'trials-effort' ? 0.5 : 0
+      energyWeight: feedback.value === 'trials-effort' ? 0.5 : 0,
+      motorController: motorVolume ? motorVolume.step.bind(motorVolume) : null
     });
     trail = [start];
     started = performance.now();

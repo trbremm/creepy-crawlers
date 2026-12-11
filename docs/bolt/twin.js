@@ -227,7 +227,7 @@
     constructor({
       floor = 'nominal', delayMs = 80, observationDelayMs = delayMs,
       commandDelayMs = delayMs, predict = false, predictionFloor = 'nominal', left = 64, right = 64,
-      trialShelfCount = null, energyWeight = 0
+      trialShelfCount = null, energyWeight = 0, motorController = null
     } = {}) {
       if (!Object.hasOwn(floors, floor)) throw new RangeError('Choose a supported floor.');
       if (!Object.hasOwn(floors, predictionFloor)) throw new RangeError('Choose a supported prediction floor.');
@@ -238,10 +238,14 @@
         throw new RangeError('Action trials require prediction and zero, one, or three shelf pairs.');
       }
       if (!Number.isFinite(energyWeight) || energyWeight < 0) throw new RangeError('Energy weight must be nonnegative.');
+      if (motorController !== null && (typeof motorController !== 'function' || predict || trialShelfCount !== null)) {
+        throw new TypeError('An external motor controller receives observations directly.');
+      }
       this.ball = new RollingBall(floors[floor]);
+      this.motorController = motorController;
       this.effortCell = new EffortCell();
       this.sustainedLoad = 0;
-      this.controller = new ShelfController();
+      this.controller = motorController ? null : new ShelfController();
       this.trials = trialShelfCount === null ? null : new TrialController(trialShelfCount, energyWeight);
       this.ticks = 0;
       this.status = 'running';
@@ -265,9 +269,12 @@
       if (this.status !== 'running') return;
       this.observations.push(observationOf(this.ball));
       const observation = this.observations.shift();
+      this.lastObservation = observation;
       const predictedBall = this.predictor?.forecast(observation);
       this.forecast = predictedBall ? observationOf(predictedBall) : null;
-      if (goal) {
+      if (goal && this.motorController) {
+        this.command = this.motorController(observation, goal, this.command);
+      } else if (goal) {
         const estimate = this.forecast ?? observation;
         const range = Math.hypot(estimate.pos[0] - goal[0], estimate.pos[1] - goal[1]);
         this.coastingAtGoal = range <= reach && norm(estimate.velocity) < stoppedSpeed * 2;
@@ -298,7 +305,7 @@
       }
       if (goal) {
         const withinReach = Math.hypot(goal[0] - ball.pos[0], goal[1] - ball.pos[1]) <= reach;
-        if (this.coastingAtGoal && settled && withinReach) this.status = 'reached';
+        if ((this.motorController || this.coastingAtGoal) && settled && withinReach) this.status = 'reached';
       } else if (this.releaseDistance !== null && settled) {
         this.status = 'pulseComplete';
       }
@@ -307,7 +314,7 @@
   }
 
   const pulseProgram = (left, right) => 'async function startProgram() {\n  await rawMotor(' + left + ', ' + right + ', ' + pulseSeconds + ');\n}';
-  const api = { Twin, RollingBall, ShelfController, LagPredictor, arena, floors, pulseProgram, dt, start, reach };
+  const api = { Twin, RollingBall, ShelfController, TrialController, LagPredictor, arena, floors, pulseProgram, dt, start, reach };
   if (typeof module !== 'undefined') module.exports = api;
   else root.BoltTwin = api;
 })(typeof window !== 'undefined' ? window : globalThis);

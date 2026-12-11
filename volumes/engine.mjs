@@ -39,18 +39,17 @@ export function prepare(program, timeline) {
   };
 }
 
-export function run({ width, depth, outputs, steps, timeline }) {
+export function createStepper({ width, depth, outputs, steps }) {
   const states = Array.from({length: depth}, () => new Array(width));
-  const trace = [];
   let tick = 0;
   let current;
   const read = ([slot, delay, initial]) => {
     if (slot < 0 || tick < delay) return initial;
     return delay ? states[(tick - delay) % depth][slot] : current[slot];
   };
-  for (; tick < timeline.length; tick++) {
+  return row => {
     current = states[tick % depth];
-    for (const [slot, value] of timeline[tick]) current[slot] = value;
+    for (const [slot, value] of row) current[slot] = value;
     for (const [dest, invoke, args] of steps) {
       switch (args.length) {
         case 1: current[dest] = invoke(read(args[0])); break;
@@ -59,9 +58,13 @@ export function run({ width, depth, outputs, steps, timeline }) {
         default: throw new Error('Unsupported operation arity in schedule');
       }
     }
-    trace.push(outputs.map(slot => current[slot]));
-  }
-  return trace;
+    tick++;
+    return outputs.map(slot => current[slot]);
+  };
+}
+
+export function run(prepared) {
+  return prepared.timeline.map(createStepper(prepared));
 }
 
 export function verify(data) {

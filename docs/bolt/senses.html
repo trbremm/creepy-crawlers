@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOLT · Senses</title>
+  <link rel="stylesheet" href="../style/pyro.css">
+  <style>
+    body { background: var(--bg, #f3ead8); color: var(--ink, #32251e); }
+    main { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    a { color: var(--acc, #843913); }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    .controls label:first-child { display: grid; gap: .3rem; }
+    button, select, input { font: inherit; }
+    #time { width: 100%; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { padding: .35rem; border-bottom: 1px solid currentColor; text-align: left; }
+    canvas { display: block; width: 100%; height: auto; margin: 1rem 0 .4rem; border: 1px solid currentColor; }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">BOLT twin</a> · <a href="place-memory.html">Place memory</a></nav>
+  <h1>BOLT senses</h1>
+  <p>Run the same push on normal and slippery floors. Watch what the motor encoders report and compare it with the movement inferred from the accelerometer and gyro.</p>
+  <div class="controls">
+    <label>Trial
+      <select id="fixture">
+        <option value="normal">Normal floor</option>
+        <option value="slick">Slippery floor</option>
+        <option value="turn">Turn in place</option>
+        <option value="magnet">Magnetic disturbance</option>
+        <option value="tilt">Stationary tilt</option>
+      </select>
+    </label>
+    <label><input id="noise" type="checkbox"> Noise and bias</label>
+    <label><input id="truth" type="checkbox"> Show ground truth for scoring</label>
+    <button id="play" type="button">Play</button>
+  </div>
+  <canvas id="chart" width="700" height="245" role="img" aria-label="Encoder and inertial distance estimates plotted against acquisition time"></canvas>
+  <label for="time">Received through <output id="time-readout" for="time"></output></label>
+  <input id="time" type="range" min="0" max="85" step="1" value="85">
+  <p id="comparison"></p>
+  <table>
+    <caption>Latest readings received by the controller</caption>
+    <thead><tr><th scope="col">Sensor</th><th scope="col">Reading</th><th scope="col">Sample age</th></tr></thead>
+    <tbody id="packets"></tbody>
+  </table>
+  <p>Rolling uses a planar body. Stationary tilt supplies scripted pitch and roll so you can see how gravity changes the accelerometer reading. Rates, delays and sensor errors are simulated.</p>
+</main>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
+<script src="twin.js"></script>
+<script src="sensors.js"></script>
+<script src="senses-view.js"></script>
+</body>
+</html>

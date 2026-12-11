@@ -1,0 +1,9 @@
+# Prediction for the first live compiled BOLT circuit
+
+The same timestamped packet source will drive the frozen learned motor volume in both arms. One arm lets the compiled disagreement circuit limit the motor request. The other lets it observe. Each motor request is a pair of signed powers. The estimator starts from a known stationary origin and aim, with no simulator pose updates after launch.
+
+The compiled reflex will compare aligned instantaneous encoder and inertial velocities. The old displacement comparison retains past differences even after the surface changes. Start with a provisional 200 mm/s threshold, three fresh samples, and a 35% power gain while the disagreement is current. The historical latch remains observable after present evidence clears. In a separate fault run, an expired or incomplete observation should zero the outgoing command within eight ticks of the last aligned sample.
+
+Run paired nominal, slick, changing-floor and telemetry-loss trials over sensor seeds 11, 23 and 47 and the three frozen recurrent motor seeds, with two command delays. Expect lower drive work and peak slip on slick runs and little intervention on nominal ground. Compare target completion, recovery on firm ground, motor work and repeated reflex activations. A reflex that reduces slip can also reduce progress. Compare the same run with the reflex disconnected to distinguish those effects. Use these as twin predictions only.
+
+The initial paired run showed about 30 cm of pose error at the end of the noisy nominal runs. As a follow-up, predict that clean packets will reduce timestamp-matched pose error substantially. Repeat the nominal control with the same motor seeds and delays to see whether goal settling also recovers. The clean sensor seeds repeat the same trace for each motor seed and delay.
