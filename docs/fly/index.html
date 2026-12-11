@@ -126,6 +126,20 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       </div>
     </div>
   </section>
+  <section id="rejoin-bearing" data-pair-replay="rejoin_bearing_20261212.json">
+    <h3>Aiming the urge at a moving neighbour</h3>
+    <div class="stage pair-stage">
+      <canvas id="rejoin-bearing-plot" data-replay-plot width="520" height="250" aria-label="Top-down flight paths for the bearing anticipation trial"></canvas>
+      <div class="side">
+        <p>Two earlier bearings gave a 40 ms lead for the direction of attraction. The shelf still took its strength from the present gap. On 12 moving replay tracks, mean bearing error fell from 4.46° to 0.29°. Six stable tracks agreed to numerical precision.</p>
+        <p>All six separated starts rejoined at the same time with either bearing, with a median of 423 ms. All six lateral gust cases stayed inside the spacing band. Both controllers passed all 12 live cases and their closest separation was 6.80 cm. The fixed lead stays an experiment.</p>
+        <label>Attraction direction <select data-replay-arm><option value="method">Present bearing</option><option value="anticipated">40 ms bearing lead</option></select></label>
+        <label>Case <select data-replay-case></select></label>
+        <label>Time <input type="range" min="0" max="49" value="49" data-replay-time></label>
+        <output data-replay-readout aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
   <section id="social-range">
     <h3>What the fly can see about distance</h3>
     <p>The existing landing cell’s output varies little between 9.5 and 20.7 cm and becomes constant at half contrast. With a stationary target and a known sideways translation, two of the three frozen eyes gave bearings accurate enough to recover range at both tested contrasts.</p>
@@ -184,7 +198,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div></section>
 <script src="../style/pyro.js"></script>
 <script src="pair_replay.js"></script>
-<script src="../style/pin.js" data-pin="#rejoin-plot"></script>
+<script src="../style/pin.js" data-pin="#rejoin-plot, #rejoin-bearing-plot"></script>
 <script src="fly_parts.js"></script>
 <script src="fly_calib.js"></script>
 <script src="fly_norm.js"></script>

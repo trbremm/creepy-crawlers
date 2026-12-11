@@ -11,13 +11,14 @@ function makeReaction(Adder, model, alpha) {
   return (cue, need) => twistUrge(angle.step([cue, 0], [0, 0]), need);
 }
 
-function makePilot() {
+function makePilot(steerRejoin) {
   const arm = process.env.FLY_REJOIN_ARM;
   if (arm === 'neutral') return makeMethod(() => 0);
   const {Adder} = require(process.env.FLY_REJOIN_ADDER);
   const {alpha, models} = require(process.env.FLY_REJOIN_MODEL);
   const react = makeReaction(Adder, models[arm], alpha);
-  return makeMethod(gap => 1.8 * react(Math.min(1, Math.max(0, (gap - 0.095) / 0.20)), 1));
+  return makeMethod(gap => 1.8 * react(Math.min(1, Math.max(0, (gap - 0.095) / 0.20)), 1),
+                    steerRejoin);
 }
 
 module.exports = makePilot;

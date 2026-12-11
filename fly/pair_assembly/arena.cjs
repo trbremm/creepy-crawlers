@@ -5,7 +5,7 @@ const {Fly, Brain, DT, heading, mv} = require('./body.cjs');
 const clip = (x, a, b) => Math.min(b, Math.max(a, x));
 const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
-function run(makePilot, scene) {
+function run(makePilot, scene, observeGap) {
   const {gap, angle, yaw, skew, seed, kick} = scene;
   const offset = [Math.cos(angle) * gap / 2, Math.sin(angle) * gap / 2];
   const bodies = [-1, 1].map(sign => new Fly([sign * offset[0], sign * offset[1], 0.20], yaw + sign * skew));
@@ -25,7 +25,7 @@ function run(makePilot, scene) {
       const rel = mv(frame, peer.p.map((x, k) => x - b.p[k]));
       const peerYaw = heading(peer.R)[1] - az;
       const command = pilots[i]({relative:rel, flow:mv(frame,b.v), bearing:board.eh.slice(),
-        peerHeading:[Math.cos(peerYaw),Math.sin(peerYaw)], height:b.p[2], dt:2*DT});
+        peerHeading:[Math.cos(peerYaw),Math.sin(peerYaw)], height:b.p[2], dt:2*DT, yaw:az});
       if (!Array.isArray(command) || command.length !== 3 || !command.every(Number.isFinite))
         throw Error('Pilot must return three finite numbers');
       board.eh = command.slice(0,2).map(x => clip(x,-1,1));
@@ -34,6 +34,7 @@ function run(makePilot, scene) {
     });
     bodies.forEach((b, i) => b.step(commands[i]));
     const gapNow = Math.hypot(...bodies[0].p.map((x,k) => x-bodies[1].p[k]));
+    observeGap?.(gapNow);
     minimum = Math.min(minimum,gapNow);
     for (const b of bodies) {
       zError = Math.max(zError, Math.abs(b.p[2]-0.20));
@@ -53,6 +54,8 @@ function run(makePilot, scene) {
     metrics.band >= .9 && metrics.alignment >= .8 && travel >= .12;
   return {scene,metrics,pass,trace};
 }
+
+module.exports = {run, DT};
 
 if (require.main === module) {
   const pilot = require(path.resolve(process.argv[2] || './pilot.cjs'));
