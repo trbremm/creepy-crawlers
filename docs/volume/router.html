@@ -7,9 +7,9 @@
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0 auto; max-width: 1050px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
-  main { display: grid; gap: 24px; }
+  main, #routed-ring .comparison { display: grid; gap: 24px; }
   @media (min-width: 820px) {
-    main { grid-template-columns: 3fr 2fr; }
+    main, #routed-ring .comparison { grid-template-columns: 3fr 2fr; }
     .stage { position: sticky; top: 12px; align-self: start; }
   }
   canvas { width: 100%; display: block; border-radius: 8px; }
@@ -44,11 +44,46 @@
     <p>The half-length replay compares two curved trees with phase labels removed. An oriented pair of points and a hand-written angle rule let each directional socket send along its branch. The radial socket sends equally in every direction. With a 25° or 40° emission half-angle, each directional arm got all 4,608 fresh routes and 18,432 live changes right at 128 leaves. The 15° cone missed some intended receivers.</p>
   </div>
 </main>
+<section id="routed-ring">
+  <h2>One target and one rival</h2>
+  <div class="comparison">
+    <div class="stage">
+      <canvas id="ring-trace" width="640" height="270" aria-label="Recorded exact and shelf memory responses over time"></canvas>
+      <p id="ring-status" role="status"></p>
+    </div>
+    <div>
+      <div class="controls">
+        <label>Fixture <select id="ring-fixture">
+          <option value="stale_route">Lone stale route</option>
+          <option value="payload_first">Payload first</option>
+          <option value="address_first">Address first</option>
+          <option value="withdrawal">Withdrawal</option>
+          <option value="repeat_overwrite">Repeat and overwrite</option>
+        </select></label>
+        <label>Write permission <select id="ring-arm">
+          <option value="bound">Both arrivals + address match</option>
+          <option value="unbound">Both arrivals</option>
+          <option value="marker_only">Address marker only + match</option>
+          <option value="payload_only">Payload only + match</option>
+          <option value="direct">Direct memory drive</option>
+        </select></label>
+        <label>Read <select id="ring-sink"><option value="0">Target</option><option value="1">Rival</option></select></label>
+        <label>Tick <input id="ring-tick" type="range" min="0" max="97" value="0"></label>
+        <button id="ring-deadline" type="button">Go to read deadline</button>
+      </div>
+      <p>The warm router changes from leaf 000 to leaf 100 at tick 0. Both memories start negative. The graph shows the selected sink's signed output after each tick. Vertical lines mark the reference consumer's read deadlines. A ring sign counts only beyond ±0.3.</p>
+      <p>The address match uses the current request's explicit identity to veto the still-active old leaf. The exact latch receives a single command. The frozen shelf ring receives a signed field drive of ±0.5 for one or two ticks.</p>
+      <p>Across three router checkpoints and three fresh placements at 1×–3×, the exact latch passed all 2,160 address-bound trials. The ring missed all 1,728 trials with a write at the same deadline. A two-tick pulse gave the correct sign in all 1,728 at the later shelf read. Direct drive produced the same result.</p>
+    </div>
+  </div>
+</section>
 <script src="../style/pyro.js"></script>
 <script src="router_replay.js"></script>
 <script src="router_school_replay.js"></script>
 <script src="router_direction_replay.js"></script>
 <script src="router_view.js"></script>
-<script src="../style/pin.js" data-pin="#tree"></script>
+<script src="routed_ring_replay.js"></script>
+<script src="routed_ring_view.js"></script>
+<script src="../style/pin.js" data-pin="#tree, #ring-trace"></script>
 </body>
 </html>
