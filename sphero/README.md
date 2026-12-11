@@ -26,7 +26,7 @@ The [BOLT velocity school](../log/2026-12-11/bolt-motion-school.md) independentl
 
 The [motion mini-exams](../log/2026-12-11/bolt-motion-mini-exams.md) isolate packet timing, stationary bias, tilt and shell ambiguity with exact controls.
 
-The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [raw-motor BOLT bench](../docs/bolt/index.html) retains the shelf controller, lag forecast and mechanical work measurements.
+The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [BOLT twin run](../docs/bolt/index.html) puts the live memory pilot beside a manually driven sphere. Both use the same floor patch, checkpoint course, physics and motor queue.
 
 For a straight drive in the default presets, all three trials match contact location and pre-impact robot speed. The approach velocity of the target changes the normal closing speed. The sampled acceleration includes motor drive, drag and the contact impulse averaged over the observation interval. It is an arena-frame estimate with optional noise. Target speed, contact normal, true poses, and impulse are stored under `truth` for scoring. Controllers see telemetry only.
 
@@ -57,7 +57,7 @@ node sphero/school-settle.cjs /tmp/bolt-motor-recovery.js /tmp/bolt-motor-relief
 node sphero/check-motor-volume.cjs /tmp/bolt-motor-relief.js /tmp/bolt-relief-check.json relief /tmp/bolt-motor-recovery.js
 ```
 
-In the browser's experimental motor-volume mode the field writes use delayed pose and velocity, goal and configured delay. The recovery school disables the direct input from the previous motor command. The two outputs convert directly to raw motor powers. The separate trained relief port combines distance, speed and yaw cues over time, and reopens the motor output when a cue changes. The outside bench scores arrival, timeouts and walls. The teacher and predictor are offline references for this mode, and the body still measures effort and work in simulation.
+In the side-by-side course the seed-11 recall sockets receive noisy forward acceleration after 60 ms. The two stored outcomes write along the body axis, scaled by the remaining distance (up to 1 m); the beacon supplies the two-dimensional goal. The frozen motor reads this combined goal and delayed pose. Both spheres apply commands after 80 ms. Use arrows, WASD, or the on-screen pad to control the manual sphere, move a checkpoint by clicking a course, and swap the pilot's stored outcomes during a run.
 
 ## Motion confidence and probing
 

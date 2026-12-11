@@ -1,0 +1,41 @@
+import data from './data.js';
+import { makeSockets, sigmoid, step } from './core.js';
+import { arena } from './arena.js';
+
+// Pose is the twin's delayed tracking observation; only delivered acceleration
+// reaches the recall sockets. Memory writes along the sphere's forward axis.
+export class LiveRecall {
+  constructor(motor, seed = 11) {
+    this.motor = motor;
+    this.school = data[seed];
+    this.sockets = makeSockets(this.school.router);
+    this.state = [0, 0];
+    this.activity = [0, 0];
+    this.outcomes = this.school.records.map(record => record[1]);
+    this.swapped = false;
+  }
+
+  receive(packets) {
+    const packet = packets.find(p => p.sensor === 'accelerometer');
+    this.cue = packet ? packet.values.y * 9.80665 : null;
+    this.activity = this.sockets(this.school.records.map(([key], i) => {
+      this.state[i] = step(this.school.temporal, key, this.cue, this.state[i]).state;
+      return sigmoid(this.state[i]);
+    }));
+  }
+
+  step(pose, goal, previous) {
+    const c = Math.cos(pose.th), s = Math.sin(pose.th);
+    const dx = goal[0] - pose.pos[0], dy = goal[1] - pose.pos[1];
+    const target = [dx*c + dy*s, -dx*s + dy*c];
+    const outcomes = this.swapped ? this.outcomes.slice().reverse() : this.outcomes;
+    // Scale the longitudinal recall write with remaining beacon distance so a
+    // stored displacement does not leave a permanent offset at a checkpoint.
+    const reach = Math.min(1, Math.hypot(dx,dy));
+    const field = arena(this.activity, outcomes.map(v=>v*reach), [true, true], target);
+    const [x,y] = field.goal;
+    this.motorGoal = [pose.pos[0] + x*c - y*s, pose.pos[1] + x*s + y*c];
+    this.write = field.contributions[0] + field.contributions[1];
+    return this.motor.step(pose, this.motorGoal, previous);
+  }
+}
