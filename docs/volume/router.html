@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downward tree router · creepy crawlers</title>
+<link rel="stylesheet" href="../style/pyro.css">
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0 auto; max-width: 1050px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
@@ -15,6 +16,11 @@
   canvas { width: 100%; display: block; border-radius: 8px; }
   select, button { font: inherit; }
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  #routed-write { margin-top: 32px; }
+  .write-trace { overflow-x: auto; margin: 12px 0; border-radius: 8px; padding: 10px; }
+  .write-trace table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  .write-trace th, .write-trace td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .write-trace td { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -44,11 +50,35 @@
     <p>The half-length replay compares two curved trees with phase labels removed. An oriented pair of points and a hand-written angle rule let each directional socket send along its branch. The radial socket sends equally in every direction. With a 25° or 40° emission half-angle, each directional arm got all 4,608 fresh routes and 18,432 live changes right at 128 leaves. The 15° cone missed some intended receivers.</p>
   </div>
 </main>
+<section id="routed-write" aria-labelledby="write-title">
+  <h2 id="write-title">Eight leaves into an exact latch</h2>
+  <p>A lit leaf gives a destination. The unpaired arm waits for a payload-valid pulse. The paired arm waits for a phase change launched with the payload. Every arm requires a single active receiver. An accepted write reaches its latch one tick later.</p>
+  <div class="controls">
+    <label>Fixture <select id="write-fixture">
+      <option value="late_payload">Late payload</option>
+      <option value="early_address">Address only</option>
+      <option value="withdrawal">Withdrawal before payload</option>
+      <option value="repeat">Repeat, then clear</option>
+      <option value="competitor">Competing receiver</option>
+    </select></label>
+    <label>Tick <input id="write-tick" type="range" min="0" max="21" value="6"> <output id="write-time" for="write-tick">6</output></label>
+  </div>
+  <p id="write-input" role="status"></p>
+  <div class="pyro-plate write-trace">
+    <table aria-label="Recorded receiver activity and latch state">
+      <thead><tr><th scope="col">Arm</th><th scope="col">Active receivers</th><th scope="col">Accepted command</th><th scope="col">Held bits (0–7)</th></tr></thead>
+      <tbody id="write-rows"></tbody>
+    </table>
+  </div>
+  <p>The gated arms each passed 1,440 of 1,440 fixed-input cases across three checkpoints, three placements, four densities and all eight addresses. The ungated arm wrote early in all 1,152 uncontested cases. All arms rejected the co-located receiver challenge. This replay shows checkpoint 1, placement 6121, 1× density, leaf 3. The clock, confirmation and one-hot receiver decision still run in the test adapter.</p>
+</section>
 <script src="../style/pyro.js"></script>
 <script src="router_replay.js"></script>
 <script src="router_school_replay.js"></script>
 <script src="router_direction_replay.js"></script>
 <script src="router_view.js"></script>
-<script src="../style/pin.js" data-pin="#tree"></script>
+<script src="routed_latch_replay.js"></script>
+<script src="routed_latch_view.js"></script>
+<script src="../style/pin.js" data-pin="#tree, .write-trace"></script>
 </body>
 </html>
