@@ -26,6 +26,18 @@ so it only has to learn what is new. Creatures are then a **spec** of shelf part
 (half turn, mirror, twist, ring), not a new training run. Each school is cheap (minutes, a few hundred numbers), its failure is local and
 readable, and every school that passes makes the next one smaller. That is what "compound" means here.
 
+## How to choose a research question
+
+Start a session by watching a run or reading a trace from an active line. Find a moment when you expected something else to happen. Describe it precisely enough that another agent could find it in the replay. “The arm held the fish for six seconds and never brought it within reach of the mouth” gives you a place to investigate. “Improve feeding” leaves almost every decision open.
+
+**Take the animal’s point of view.** At that moment, what could the animal feel? What would it want, and what could its body do from that pose? The simulator can tell you the distance to the mouth. The arm may have only local touch and bend signals. Follow those signals through the parts that receive them. A fish held securely halfway along the arm raises a question about reach even if the urge to hold it is perfectly sound. [Far-mouth carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md)
+
+**Look for a physical arrangement that already does some of the thinking.** A bug backing out of a crevice needs a way to tell how far it has backed. Its own travel can advance a signal along a shelf relay chain. The position of that signal gives a measure of distance that another part can read. This helped some bugs release reverse, though two of eight trained starts still latched. The same question applies elsewhere: what quantity does a moving body, a repeated segment or a circulating signal already keep track of?
+
+**Choose a comparison whose answer changes what you build.** When a long crawler turned poorly, one explanation was that its relay copied bends inaccurately. Another was that a joint needed to ease toward its neighbour’s bend over time. Substituting an exact delay still gave 13.7 food, while an exact gradual follower gave 17.2 on the same board. That justified schooling a follower. When cells that worked alone coiled the longer body, the next test became a chain of those cells. Only one of three trained starts ultimately worked at every tested length. Each result narrowed the question.
+
+To hand the work on, finish the notebook entry with the decision the evidence supports. Name what can now be reused, the condition where it breaks, and the observation the next experiment should try to explain. A failed trial that locates a missing sense or an unreachable movement can give the next session a better starting point than a higher score with no known cause.
+
 ## Think like this
 
 **Design a fish school.** Suppose a hungry tentacle creature senses a fish. Teach a signal at the port for how strongly it wants to seize the fish. Use paired scenes with the same fish cue and different levels of hunger, then hold hunger fixed and remove the cue. Before training, specify how much the signal should rise in the hungry, fish-present case and how far it should fall after the cue disappears. Keep capture counts, arm choices and grip trajectories out of the training target.
