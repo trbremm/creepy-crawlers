@@ -421,3 +421,11 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Screen in the body, early and often (12-09 PM):** 12 short runs on training-side scenes rank seeds as the 192-run fresh test does and flag
   latching by step 1,000; a seed's snapshots swing in and out of latching, so screen every snapshot and keep the best clean one. Retraining
   on the toy's newer bend board did not beat the old cell there (best tie): scenes that all start cold teach a start-up program, not a reading.
+
+## Testing a mirror seam
+
+When two copies of a part should have opposite effects, draw each local frame and the frame in which their outputs meet. Mark the component that reverses on crossing the join. For BOLT, equal forward motor pulses add in translation and cancel in yaw. Each motor's effectiveness stays positive, and each socket can learn a different value. Crossing the terminals of one yaw connection gives the reversal while both sockets run the same update.
+
+Hold the local rule, initial state and stimulus fixed. Compare a straight join, one mirror seam and two successive mirror seams. For a reflection, one crossing reverses the selected component and two restore it. Check the other components too. Then mirror the whole experiment, including the body's asymmetry and the sensor frame. Predict which measured signals reverse, which stay unchanged and which learned states exchange places. For BOLT, moving a weak motor to the opposite side should exchange the two learned responses and reverse the turn at every tick.
+
+The [ribbon seam kit](ribbon/kit.py) tests this principle by moving joins around a spatial loop. A two-terminal socket can establish the same orientation law at a scalar port. A claim about spatial geometry needs a spatial realization and its own controls. If the mirrored body fails the test, inspect port orientation, timing and unmatched physical asymmetries before training a separate rule for each side.
