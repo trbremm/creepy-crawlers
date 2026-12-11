@@ -11,6 +11,8 @@ REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROA
 
 The sphere showed that these can differ a lot.
 
+Identify any handwritten scaffold on which a result depends, including ideal senses and decision rules around the part. Record its port and whether the scaffold was active in the reported trial. List a handwritten reference as a scaffold even when it passes every fixture.
+
 ## Exact and schooled reference parts
 
 These are reusable at their documented interfaces. Readiness on the spatial shelf also requires a standard field port and density transfer.

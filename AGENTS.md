@@ -1,6 +1,10 @@
 # Working on Creepy Crawlers
 
+Use handwritten parts as [scaffolding](SCHOOLS.md#build-with-scaffolding). Give a missing capability a working stand-in so the rest of the board can be built and tested. Name what the scaffold supplies, which port its replacement will inherit, and what evidence would let you retire it. Apply this to code written by an agent as well.
+
 When deciding what to pursue, read [How to choose a research question](SCHOOLS.md#how-to-choose-a-research-question). It follows a surprising observation through competing explanations to an experiment whose result determines the next move.
+
+When a new problem resembles a shelf part, [test the abstraction](SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism). Name the operations the map preserves and look for two states it merges that respond differently to the same event.
 
 Start with the decisions in [ROADMAP.md](ROADMAP.md) and the working agreements in [CLAUDE.md](CLAUDE.md). Use [SCHOOLS.md](SCHOOLS.md) when designing an experiment.
 

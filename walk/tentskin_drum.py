@@ -50,7 +50,12 @@ class Local(nn.Module):
         return o[..., 0].abs(), torch.tanh(4 * o[..., 1])
 
     def forward(self, skin, S):        # skin (B, T, nc, 2KT): only the last tick is used -> field (B, nc, 2)
-        q, sd = self.qs(skin[:, -1]); Kt, s, _ = kernel(S); src = q * s; M = src.sum(1, keepdim=True) + 1e-6
+        q, sd = self.qs(skin[:, -1])
+        return self.field(q, sd, S)
+
+    @staticmethod
+    def field(q, sd, S):
+        Kt, s, _ = kernel(S); src = q * s; M = src.sum(1, keepdim=True) + 1e-6
         fx = math.sqrt(2 * math.pi) * W * (src * sd) @ Kt.T / M / s
         return torch.stack([fx, torch.zeros_like(fx)], -1)
 

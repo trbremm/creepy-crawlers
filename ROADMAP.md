@@ -33,6 +33,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 ## Plans on file
 
+[Local touch adaptation](energy/PLAN_local_touch.md) proposes replacing the per-patch energy scaffold. The first experiment asks whether the frozen bend circuit uses the measured change in relative touch strength.
+
 | Plan | What | Status |
 |---|---|---|
 | [`ribbon/PLAN_basic_volumes.md`](ribbon/PLAN_basic_volumes.md) | Next basic parts: one ring that is a memory bit (even seams) or a clock (odd seams); the curved tree run downward as a router; a flat torus for position memory; a delay line. | written 12-08; **§1–2 done 12-09** (`memory/`: ring close = bit and clock by operation; ring bit school, 1 part ready; site `docs/memory/`) |
