@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeta loops and hold arms · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  select { font: inherit; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px; text-align: right; border-bottom: 1px solid currentColor; }
+  th:first-child { text-align: left; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Volume viewer</a></nav>
+<h1>Zeta loops and hold arms</h1>
+<main>
+  <div class="stage">
+    <canvas id="layout" width="640" height="420" aria-label="Zeta arc, read sockets and open hold arms"></canvas>
+    <div class="controls">
+      <label>Arc <select id="arc"></select></label>
+      <label>Placement <select id="placement"></select></label>
+      <label>Socket <select id="mode">
+        <option value="2">25° cone</option><option value="1">Radial</option><option value="0">Ideal</option>
+      </select></label>
+      <label>Wait <select id="wait"><option>20</option><option selected>320</option></select></label>
+      <label>Seed <select id="seed"><option>1</option><option>2</option><option>3</option></select></label>
+    </div>
+    <p id="status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>Each ring follows the zeta trace between two consecutive critical-line zeros. The two branches read from separate slices near a close approach. Shifting both sockets around the same ring preserves their spacing along the ring. Lines to a socket show how much each slice contributes. Ember and sea tints distinguish the two arms.</p>
+    <p>Each socket reads the frozen travel volume after one lap, then a fixed encoder writes a pattern into an open hold volume. The last two dots show the recalled field at the arm tip for one stored pattern. They show activity at the tip after the selected wait. The write covers the whole arm and the reader takes its sample from a copy of the ring state.</p>
+    <table id="scores" hidden>
+      <thead><tr><th scope="col">Socket</th><th scope="col">Tap error (RMS)</th><th scope="col">Tip score</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>Scores average both arms over 24 patterns for the selected seed. Tap error measures deviation from a clean read of the intended slice. The tip score is one minus squared error divided by target power. A score of one is exact.</p>
+    <h2>What changed</h2>
+    <p>The 25° cone read the intended slice at all 42 sockets across three arcs, including the shifted controls. At 320 ticks, the mean tip score across the three frozen seeds was .802–.821 with these cones at the close approaches and .718–.748 with radial sockets. One of the three travel seeds carried almost no usable one-lap signal.</p>
+    <p>In a second check, two or three sources shared one point. With position and heading jitter, the 25° cone isolated 594 of 768 two-source reads and 453 of 1,152 three-source reads at the zeta angles. Even angular spacing isolated all reads at both sizes.</p>
+    <p><a href="results/zeta_layout_20261211.json">Raw data and recorded examples</a></p>
+    <p><a href="results/zeta_crossing_20261211.json">Raw crossing results</a></p>
+  </section>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="zeta_view.js"></script>
+<script src="../style/pin.js" data-pin="#layout"></script>
+</body>
+</html>
