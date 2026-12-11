@@ -1,0 +1,26 @@
+name: Volume quickstart
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and verify the exact latch
+        run: |
+          python -m volumes build volumes/examples/latch.json --out latch-artifact.json
+          python -m volumes verify latch-artifact.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify the frozen fly
+        run: |
+          python -m volumes build volumes/boards/fly-frozen.json --out fly-artifact.json
+          python -m volumes verify fly-artifact.json
