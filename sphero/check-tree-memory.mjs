@@ -47,17 +47,24 @@ function acquire(seed) {
 // tanh(ell/2) from the origin. Each emitter sits at its child's center. Use
 // the trained distance filter, gate and receiver. Soft cue matches replace
 // the downward school's mutually exclusive externally supplied address bits.
-function fork(seed) {
+export function curvedSockets(seed) {
   const w = forkWeights['hyp:'+seed], r = Math.tanh(0.5);
   const chord = 2*r*Math.sin(0.7);
   const crossDistance = 2*Math.asinh(chord/(1-r*r));
   const links = [0,crossDistance].map(d => sigmoid(32*(w.radius-d)));
-  return (records,cue) => {
-    const match = records.map(record => cue === null ? 0.5 : Math.exp(-0.5*((cue-record.cue)/0.35)**2));
+  return match => {
     const emit = match.map(m => sigmoid(w.gate[0]+w.gate[1]+w.gate[2]*m));
     return emit.map((e,i) => sigmoid(w.read_bias+w.read_gain*(e*links[0]+emit[1-i]*links[1])));
   };
 }
+
+export function fork(seed) {
+  const sockets = curvedSockets(seed);
+  return (records,cue) => sockets(records.map(record =>
+    cue === null ? 0.5 : Math.exp(-0.5*((cue-record.cue)/0.35)**2)));
+}
+
+export { acquire, episode, response };
 
 function arena(activity,outcomes,enabled) {
   const contributions = outcomes.map((v,i) => enabled[i] ? activity[i]*v*8 : 0);
