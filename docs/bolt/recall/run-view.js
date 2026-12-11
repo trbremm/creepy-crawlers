@@ -49,7 +49,7 @@ function message(text){$('status').textContent=text;}
 function reset(){
   stop();
   if(pilots)save();
-  pilots=[new Runner(ports,true,savedResponse),new Runner(ports,true)];
+  pilots=[new Runner(ports,true,savedResponse),new Runner(ports,false)];
   configureDrive();
   applyHistory();
   course=[];debt=0;
@@ -72,7 +72,7 @@ function tick(now){
     for(const pilot of pilots){
       const before=pilot.index;
       pilot.step(course);
-      if(before!==pilot.index)message((pilot===pilots[0]?'Memory pilot':'Baseline')+
+      if(before!==pilot.index)message((pilot===pilots[0]?'Memory pilot':'Ghost')+
         (pilot.index===course.length?' finished in '+pilot.time.toFixed(2)+' s':' cleared beacon '+pilot.index));
     }
     debt-=ports.dt;
@@ -105,11 +105,11 @@ function board(name,p){
     ctx.fillStyle=i<p.index?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y);
   }
-  const tone=p===pilots[0]?'#296558':'#a74d29';
+  const tone=p===pilots[0]?'#296558':'#596c80';
   ctx.beginPath();for(const [i,pos] of p.path.entries()){const [x,y]=px(pos);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
   ctx.lineWidth=3;ctx.strokeStyle=tone;ctx.stroke();
   const [x,y]=px(p.ball.pos),r=ports.arena.radius*scale;
-  const paint=ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,p===pilots[0]?'#8bb2a0':'#e5af78');paint.addColorStop(1,tone);
+  const paint=ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,p===pilots[0]?'#8bb2a0':'#c2cfdb');paint.addColorStop(1,tone);
   circle(x,y,r);ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle='#44382c';ctx.lineWidth=1.5;ctx.stroke();
   ctx.save();ctx.translate(x,y);ctx.rotate(p.ball.th);ctx.fillStyle=tone;
   ctx.beginPath();ctx.moveTo(r*2,0);ctx.lineTo(r*.8,-4);ctx.lineTo(r*.8,4);ctx.fill();ctx.restore();

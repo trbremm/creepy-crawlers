@@ -56,7 +56,7 @@ export class Runner {
       this.recall.swapped=this.swap;
       this.recall.acquired=this.acquired;
       this.command=this.recall.step(observation,course[this.index],this.command);
-    }else this.command=manual.slice();
+    }else this.command=manual ? manual.slice() : ghostPursuit(b,course[this.index]);
     this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
     this.applied=this.queue.shift();
     this.tuner.applied(this.applied,this.ports.dt);
@@ -72,4 +72,17 @@ export class Runner {
 
 export function drive(forward, turn) {
   return [forward*175+turn*115, forward*175-turn*115].map(x=>Math.max(-255,Math.min(255,x)));
+}
+
+// Exact state provides the reference pilot's bearing and stopping feedback.
+function ghostPursuit(ball,goal){
+  const dx=goal[0]-ball.pos[0],dy=goal[1]-ball.pos[1];
+  const bearing=Math.atan2(dy,dx)-ball.th;
+  const angle=Math.atan2(Math.sin(bearing),Math.cos(bearing));
+  const forward=ball.velocity[0]*Math.cos(ball.th)+ball.velocity[1]*Math.sin(ball.th);
+  const targetSpeed=Math.min(0.31,1.8*Math.hypot(dx,dy))*Math.max(0,Math.cos(angle));
+  const clamp=(v,max)=>Math.max(-max,Math.min(max,v));
+  const thrust=clamp(0.60*targetSpeed+1.7*(targetSpeed-forward),0.65);
+  const steer=clamp(0.8*angle-0.16*ball.yawRate,0.62);
+  return [thrust+steer,thrust-steer].map(v=>Math.round(255*clamp(v,1)));
 }
