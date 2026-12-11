@@ -39,3 +39,5 @@ Disconnect the budget teacher from the live path and repeat the same receiver tr
 [Original touch replay](../log/2026-12-11/2245-local-touch-budgets-change-competition-between.md) · [Frozen skin and bend board](../walk/tentskin_drum.py) · [School recipe](../SCHOOLS.md#the-recipe)
 
 The [placement replay](../docs/energy/results/bolt_touch_placement_20261211.json) moved the earlier touch between two independent BOLT capacitors. Only one of the eleven lookup-only cases exceeded the 0.05 command tolerance. In fresh16 at checkpoint 2 the more strongly bending segment switched. This resolves the fixed-probe placement question. Grip retention requires a live comparison on a fixture that can hold with fresh sensing.
+
+In the [release comparison](../log/2026-12-11/2349-two-wrapped-grips-survive-switching-to-live.md), two of seven wrapped grips survived switching to live sensing. Both held for every tested swap between the original skin cells. Those swaps gave identical fields on the first free step. Compare conditioning at the loaded skin patch on the wrapped arm against a quiet patch before interpreting any hold-rate difference.
