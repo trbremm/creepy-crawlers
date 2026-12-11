@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import unittest
 
-from engine import execute
+from engine import Compiler, Link, execute, schedule
 
 
 HERE = Path(__file__).resolve().parent
@@ -53,6 +53,41 @@ class EngineTests(unittest.TestCase):
         d = execute(descriptor("insulation"))
         self.assertEqual(d["runs"][0]["trace"], [["1", "-1"]] * 13)
         self.assertEqual(d["runs"][1]["trace"][-1], ["282429536481/68719476736"] * 2)
+
+    def test_latch_graph_retains_named_delayed_connections(self):
+        compiler = Compiler(descriptor("latch"))
+        graph = compiler.elaborate()
+        self.assertEqual(graph.outputs["held"], "root/!held")
+        self.assertEqual(graph.types["root/state/@set"], "flag")
+        self.assertEqual(graph.nodes["root/state/@set"], ("copy", (Link("root/pulse", 1, False),)))
+        self.assertEqual(graph.nodes["root/state/bit"][1][0], Link("root/state/bit", 1, False))
+        self.assertEqual(compiler.build(), schedule(graph))
+
+    def test_pruning_preserves_latch_and_delayed_producer(self):
+        spec = descriptor("latch")
+        expected = (
+            [False, True, True, False, False, False, False, True, True],
+            [False, False, False, False, False, False, False, True, True],
+        )
+        original = execute(spec)["runs"]
+        pruned = execute(spec, prune_dead=True)["runs"]
+        for before, after, trace in zip(original, pruned, expected, strict=True):
+            self.assertEqual(after["trace"], [[value] for value in trace])
+            self.assertEqual(after["trace"], before["trace"])
+            full, smaller = before["program"], after["program"]
+            self.assertEqual(full["depth"], 6)
+            self.assertEqual(smaller["depth"], 2)
+            self.assertEqual(smaller["inputs"], full["inputs"])
+            self.assertEqual(smaller["names"], [port for port in full["names"] if port != "root/unused"])
+            self.assertIn("root/pulse", smaller["names"])
+            self.assertIn("root/state/bit", smaller["names"])
+            self.assertEqual(len(smaller["steps"]), len(full["steps"]) - 1)
+
+    def test_pruning_rejects_a_cycle_in_an_unused_branch(self):
+        spec = descriptor("latch")
+        spec["modules"]["bench"]["nodes"]["unused"]["inputs"][0] = "unused.out"
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            execute(spec, prune_dead=True)
 
     def test_wrong_port_type(self):
         d = descriptor("reflex")
