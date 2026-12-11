@@ -8,7 +8,7 @@ import {centerMotor} from '../docs/bolt/recall/center-motor.js';
 import {VelocitySockets} from './velocity-motor-sockets.mjs';
 export const horizon=JSON.parse(readFileSync(new URL('./results/bolt-shear-disk.json',import.meta.url))).horizon;
 const ports={...twin,...sensors,...motors,weights:centerMotor(models.find(v=>v.seed===11&&v.recurrent&&v.relief))};
-export function race(tap,side,event,mode,policy=null,calibrate=true){
+export function race(tap,side,event,mode,policy=null,calibrate=true,observe=null){
   const r=new Runner(ports,true);r.calibrate=calibrate;
   const d=()=>Math.hypot(...tap.map((v,i)=>v-r.ball.pos[i]));
   for(let t=0;event!=='fromLaunch' && t<750 && d()>.18;t++)r.step([tap]);
@@ -26,7 +26,7 @@ export function race(tap,side,event,mode,policy=null,calibrate=true){
     const m=r.recall.motor,step=m.step.bind(m),capture=r.rig.capture.bind(r.rig);
     let sample;
     r.rig.capture=b=>{const packets=capture(b);sample=packets.find(p=>p.sensor==='accelerometer');return packets;};
-    m.step=(pose,goal,prev)=>{volume.sense(pose,sample);return volume.step(m,step,pose,goal,prev);};
+    m.step=(pose,goal,prev)=>{if(observe)observe(pose);volume.sense(pose,sample);return volume.step(m,step,pose,goal,prev);};
   }
   connect();
   let ticks=0;
