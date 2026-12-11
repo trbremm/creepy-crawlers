@@ -1,3 +1,5 @@
+import { centerMotor } from './center-motor.js';
+import { targetTolerance } from './target.js';
 import { Runner, patch, onIce } from './course.js';
 import experience from './experience-school.js';
 import { approachScene, practiceOnce, randomStream } from './experience.js';
@@ -9,7 +11,7 @@ let practicing=false;
 
 const $ = id=>document.getElementById(id);
 const ports = {...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
-  weights:BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11)};
+  weights:centerMotor(BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11))};
 let pilots, course, running=false, last=0, debt=0, frame;
 const storageKey='bolt.drive-and-practice.v1';
 let savedResponse=[1,1],lastSavedAt=0, storageAvailable=true;
@@ -19,9 +21,9 @@ try{
   if(saved){
     if(validPair(saved.response,0.45,1.3))savedResponse=saved.response;
     for(const side of ['ahead','behind']){
-      if(validPair(saved.banks?.[side],-0.3,0.3))banks[side]=saved.banks[side];
-      if(Number.isFinite(saved.baselines?.[side]))baselines[side]=saved.baselines[side];
-      if(Number.isSafeInteger(saved.count?.[side])&&saved.count[side]>=0)practiceCount[side]=saved.count[side];
+      if(saved.centerPractice && validPair(saved.banks?.[side],-0.3,0.3))banks[side]=saved.banks[side];
+      if(saved.centerPractice && Number.isFinite(saved.baselines?.[side]))baselines[side]=saved.baselines[side];
+      if(saved.centerPractice && Number.isSafeInteger(saved.count?.[side])&&saved.count[side]>=0)practiceCount[side]=saved.count[side];
     }
     if(['balanced','left','right'].includes(saved.body))$('drive-body').value=saved.body;
     if(['learn','freeze','off'].includes(saved.mode))$('drive-mode').value=saved.mode;
@@ -32,7 +34,7 @@ function save(){
   if(!pilots)return;
   savedResponse=pilots[0].tuner.response.slice();
   try{
-    localStorage.setItem(storageKey,JSON.stringify({response:savedResponse,banks,baselines,count:practiceCount,
+    localStorage.setItem(storageKey,JSON.stringify({centerPractice:true,response:savedResponse,banks,baselines,count:practiceCount,
       body:$('drive-body').value,mode:$('drive-mode').value,history:$('history').value}));
   }catch{storageAvailable=false;}
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
@@ -99,11 +101,11 @@ function board(){
   ctx.strokeStyle='#938575';ctx.setLineDash([4,8]);ctx.stroke();ctx.setLineDash([]);
   for(const [i,g] of course.entries()){
     const [x,y]=px(g),active=pilots.some(p=>i===p.index),cleared=pilots.every(p=>i<p.index);
-    const r=active?0.105*scale:15;
+    const r=targetTolerance*scale;
     circle(x,y,r);ctx.fillStyle=active?'#ffde8dbb':cleared?'#56786d':'#e6d9bf';ctx.fill();
     ctx.strokeStyle=active?'#aa5729':'#918371';ctx.lineWidth=active?3:1.5;ctx.stroke();
     ctx.fillStyle=cleared?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y);
+    ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y-r-10);
   }
   for(const [i,p] of pilots.entries()){
     const ghost=i===1;
@@ -176,7 +178,7 @@ $('swap').onclick=()=>{
 };
 $('arena').onclick=e=>{
   const bounds=e.currentTarget.getBoundingClientRect();
-  const inside=(v,limit)=>Math.max(.15,Math.min(limit-.15,v));
+  const inside=(v,limit)=>Math.max(ports.arena.radius,Math.min(limit-ports.arena.radius,v));
   course.push([inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)]);
   const idle=$('run').disabled;
   $('run').disabled=false;

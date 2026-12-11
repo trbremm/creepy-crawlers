@@ -1,3 +1,4 @@
+import { targetTolerance } from './target.js';
 import { LiveRecall } from './live.js';
 
 export function randomStream(seed) {
@@ -38,8 +39,8 @@ export class Satisfaction {
   }
   tick(distance) {
     this.clock*=this.retention;
-    if(this.samples || distance<=0.105) {
-      this.value+=this.clock*Math.exp(-this.offset*(distance/0.1)**2);
+    if(this.samples || distance<=targetTolerance) {
+      this.value+=this.clock*Math.exp(-this.offset*(distance/targetTolerance)**2);
       this.samples++;
     }
   }

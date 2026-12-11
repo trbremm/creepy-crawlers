@@ -1,3 +1,4 @@
+import { targetTolerance } from './target.js';
 import { LiveRecall } from './live.js';
 import { DriveCalibration } from './drive-calibration.js';
 
@@ -63,7 +64,7 @@ export class Runner {
     b.step(...this.applied.map((v,i)=>v*this.bodyResponse[i]));
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
     if(b.hitWall){this.hits++;this.wait=30;}
-    else if(distance(b.pos,course[this.index])<=0.105){
+    else if(distance(b.pos,course[this.index])<=targetTolerance){
       this.checkpoint=course[this.index].slice();
       this.index++;
     }

@@ -22,6 +22,7 @@
   class MotorVolume {
     constructor(model, { delay = [80, 80], density = 1, jitter = 0 } = {}) {
       this.delay = delay;
+      this.centerField = model.centerField;
       this.recurrent = model.recurrent;
       this.useMotorHistory = model.useMotorHistory !== false;
       this.relief = model.relief;
@@ -55,6 +56,11 @@
 
     step(observation, goal, previous) {
       const f = localFields(observation, goal, previous, this.delay);
+      if (this.centerField) {
+        const { sensitivity, reach } = this.centerField;
+        const gain = 1 + (sensitivity - 1) / (1 + (f[2] / reach) ** 2);
+        for (let i = 0; i < 3; i++) f[i] *= gain;
+      }
       const h = this.state, next = this.next;
       let left = 0, right = 0;
       for (let i = 0; i < next.length; i++) {
