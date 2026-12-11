@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch, joint load and the capacitor · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1080px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  select { font: inherit; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Tentacle</a> · <a href="../volume/memory-tiers.html#capacitor">Memory capacitor</a></nav>
+<h1>Touch, joint load and the capacitor</h1>
+<main>
+  <div class="stage">
+    <canvas id="board" width="640" height="355" aria-label="Recorded touch and joint load, filtered charge and reflex commands"></canvas>
+    <div class="controls">
+      <label>Contact <select id="scene"></select></label>
+      <label>Indentation <select id="strength"><option value="0">5 mm</option><option value="1" selected>9 mm</option><option value="2">14 mm</option></select></label>
+      <label>Sensors <select id="source"><option value="touch">Touch</option><option value="effort">Joint load</option><option value="fused">Average</option><option value="confirmed" selected>Touch-confirmed load</option></select></label>
+      <label>Filter <select id="filter"><option value="raw">Raw</option><option value="capacitor" selected>Capacitor</option><option value="reset">Reset</option></select></label>
+    </div>
+    <p id="status" role="status">Loading recorded trials…</p>
+  </div>
+  <section>
+    <p>A sphere presses against a capsule on a hinge. The first row shows normal touch force in ember and estimated joint load in sea. The second row shows the selected filter's state and the last row shows commands from the frozen tentacle reflex. The status summarizes all 18 fixtures for the selected contact.</p>
+    <p>The plain capacitor cut glancing responses from 18 to 8. All 18 intermittent obstacles still elicited an away response. The median rose from four to six ticks. The reset needed eight ticks with the two signals averaged.</p>
+    <p>During touch dropout, the capacitor took a median of 13 ticks with touch alone, six with the unguarded average and ten with touch-confirmed load. The unguarded average also reacted to all 18 joint disturbances with the sphere clear. Touch-confirmed load ignored every one.</p>
+    <p>The fixture replay compares requested reflex commands with the same physical sensor traces. It leaves motion and task performance to a closed-loop test.</p>
+  </section>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="sensory_capacitor_view.js"></script>
+<script src="../style/pin.js" data-pin="#board"></script>
+</body>
+</html>
