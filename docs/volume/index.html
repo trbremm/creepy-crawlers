@@ -34,6 +34,7 @@
 <a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <main>
   <h1>Volume viewer: points and one distance curve</h1>
+  <p><a href="router.html">Replay the downward tree router</a></p>
   <p class="dim">This is how a volume is built now: <b>points, not wires</b>. Each point is a neuron at a place that training chose. Nothing says which point talks to which: how strongly two points act on each other is read off <b>one curve shared by the whole volume</b>, from how far apart they are (right), plus, in most of these volumes, a part that depends on whether the other point lies up or down the axis. Move a point and its neighbours change. Here the volume is a loop of slices, 16 points per slice, one slice per bit, as in the wrap-round adders. Drag to turn.</p>
   <p class="dim">Separate volumes meet at <b>ports</b>, where one volume's activity is read by the next; there are no wires there either. The <a href="../bestiary/">bestiary</a> draws each working join, and <a href="seams.html">how seams work</a> runs these weights live. Older pages, kept as history: <a href="lattice.html">early lattice volumes</a> · <a href="passes.html">clustering passes</a>.</p>
 
