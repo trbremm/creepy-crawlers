@@ -59,7 +59,7 @@ neurons placed in space that hear each other by distance, with structure that ca
   - AND/OR tree with gate labels.
 - **Next, in proposed order:**
   1. the ring memory bit / clock (`PLAN_basic_volumes.md` §1–2);
-  2. tree router (§3);
+  2. tree router (§3): 8-leaf school exact through 128 leaves in three seeds (12-11); mixed-reach training works down to 75%, including phase-free inference at the tested densities;
   3. flat torus (§4).
 - **A small Turing machine from our parts** (owner, 12-07) has been picked up another way, outside this folder's plans (owner, 12-08). The local plan file was removed.
   - **Imprecise Turing machine (`tm/`, branch `claude/project-thread-mpeauu`, 12-08):** a binary counter run tick by tick by one local point-cloud volume. It is exact for 20,000 ticks at 4–64 bits in 9 of 9 seeds, and main's OR tree reads it as a halt light with no retraining (108 of 108). It is clocked: the tape is the read-out fed back, not a memory ribbon. LOG 12-08 07:39.

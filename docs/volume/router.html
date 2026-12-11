@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downward tree router · creepy crawlers</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 1050px; padding: 18px; font: 16px/1.5 system-ui, sans-serif; }
+  main { display: grid; gap: 24px; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 3fr 2fr; }
+    .stage { position: sticky; top: 12px; align-self: start; }
+  }
+  canvas { width: 100%; display: block; border-radius: 8px; }
+  select, button { font: inherit; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<nav><a href="../">Home</a> · <a href="./">Volume viewer</a></nav>
+<h1>Downward tree router</h1>
+<main>
+  <div class="stage">
+    <canvas id="tree" width="640" height="330" aria-label="Curved and flat tree routing diagrams"></canvas>
+    <div class="controls">
+      <label>Router <select id="router-model"><option value="direction">Half-length sockets</option><option value="school">Trained</option><option value="hand">Hand-built</option></select></label>
+      <label>From <select id="start"><option value="8">Blank</option></select></label>
+      <label>To <select id="target"></select></label>
+      <button id="restart">Restart</button>
+      <button id="advance">Next tick</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <div>
+    <p>The root sends a signal down the tree. Each node uses its address bit to select an output socket. The hand-built router listens to the nearest socket in the preceding phase. The trained router learns a gate and a distance filter shared across the tree.</p>
+    <p>Choose a router and an address, then step through recorded Python runs. Start from another address to see its old activity clear. The ring marks the requested leaf. Heavy lines mark active receivers and connect them to their strongest input.</p>
+    <p>All three curved models trained at eight leaves and routed every fresh address and tested live change at 8, 32, and 128 leaves, at ½×, 1×, 2× and 3× emitter density. At 128 leaves that is 1,536 fresh trials and 6,144 changes. The trained flat models reached zero exact addresses at 128 leaves.</p>
+    <p>Both routers use geometric output sockets and phase labels. The hand-built curved baseline passed all 48,768 ordered address changes at 128 leaves. The trained router’s large-tree check used four changes per address and varied the unused address bits independently.</p>
+    <p>A second training run varied the socket positions. Its three curved models remained exact when sockets reached only 75% of the way to each child. Removing phase labels after training also worked at full and 75% reach in new 128-leaf placements. Training without the labels at shorter reaches fell short of the three-seed target.</p>
+    <p>At half reach without phase labels, a competing socket was at least as close as the intended one in 458 of 1,524 receiver checks. With phase labels, the intended sockets stayed separate. Widening the filter recovered all 2,304 fresh addresses and 9,216 tested changes at half reach with the labels present.</p>
+    <p>The half-length replay compares two curved trees with phase labels removed. An oriented pair of points lets each directional socket send along its branch. The radial socket sends equally in every direction. With a 25° or 40° emission half-angle, each directional arm got all 4,608 fresh routes and 18,432 live changes right at 128 leaves. The 15° cone missed some intended receivers.</p>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="router_replay.js"></script>
+<script src="router_school_replay.js"></script>
+<script src="router_direction_replay.js"></script>
+<script src="router_view.js"></script>
+<script src="../style/pin.js" data-pin="#tree"></script>
+</body>
+</html>
