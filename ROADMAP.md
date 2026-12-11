@@ -159,6 +159,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Next: a committed back-up unit lengthened by failing at the same place (memory bit / place map), or tiredness + a hold part; labels from walking starts.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
+- Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md)
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
 - Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
   is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing

@@ -1,0 +1,9 @@
+# Two-fly controller API
+
+Make two flying creatures travel together. If one drifts away they should rejoin. If they get too close they should make room.
+
+Submit `pilot.cjs` exporting a zero-argument factory, e.g. `module.exports = () => observation => [0,0,0]`. Each body gets its own instance of exactly the same controller. Private memory and plain JavaScript math are available. Only the supplied observation may be read. Use no external files, shared state, clocks, scenario IDs or random numbers in the pilot.
+
+All arrays use the bird's current horizontal heading frame: x forward, y left, z up. Each 1 ms decision receives `relative` (ideal local displacement to the other body, metres), `peerHeading` (unit horizontal orientation of the other body), `flow` (own velocity in m/s), `height` (metres), `bearing` (the trained horizontal eye arrow from the previous tick), and `dt` (seconds). Local displacement and heading are ideal sensors. Outputs are desired horizontal drive [forward,left] and climb drive, each clipped to [-1,1]. The existing frozen five-adder board handles lean, braking against flow, attitude stabilization, yaw and climb. Both birds interact only through observation of the moving peer.
+
+Run `node arena.cjs pilot.cjs` from your directory for the two development cases (one invocation runs both). Each episode lasts 2.5 seconds in open air. Passing requires both birds to travel at least 12 cm from their starts, stay within 5 cm of starting altitude with tilt below 80 degrees, and maintain at least 2.5 cm centre separation throughout. Over the final 0.5 s, the gap must lie in [6.5,13] cm at least 90% of the time and the mean cosine between horizontal velocities must be at least 0.8. Held-out tests use other starts, checkpoint sets and lateral impulses. You have at most three development invocations and a single final submission.
