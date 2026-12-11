@@ -50,6 +50,17 @@ The compiler checks reachable module interfaces, parameter wiring, port types, d
 
 Python uses exact rational arithmetic as the reference. Both JavaScript backends use `Number`. Compare traces when a threshold depends on values close to its boundary. The interpreter is useful for inspecting a portable artifact; the specialized backend removes per-operation interpretation on the tick loop.
 
+### Graph and scheduling
+
+`Compiler.elaborate()` returns a typed graph with named ports, link delays, and initial values. `schedule(graph)` lowers it to the existing version-1 execution schedule. Use `--prune-dead` to drop operations outside the dependency closure of the declared outputs. The pass follows delayed links, validates same-tick cycles across the full graph, and keeps the declared input interface.
+
+The [one-bit latch](examples/latch.json) compares two histories followed by identical input. Its write pulse reaches the latch one tick later. Pruning keeps that pulse and the stored bit, removes one unused delayed operation, and shrinks the schedule's history depth from six ticks to two.
+
+```sh
+python volumes/engine.py volumes/examples/latch.json --prune-dead --out latch-pruned.json --emit-js latch-pruned.mjs
+node volumes/engine.mjs latch-pruned.json
+```
+
 ## Optional native smoke test
 
 This benchmark generates C++20 for the scalar examples and checks its outputs against the saved Python traces. It uses GNU C++ for the recorded benchmark and leaves the main runner independent of a native compiler.
