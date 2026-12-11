@@ -25,6 +25,11 @@ def development_worlds():
             for step in range(1, 11) for side in (-1, 1)]
 
 
+def refinement_worlds():
+    return [world('lateral', (2, 0.94, 1.03, 0.19), side, speed)
+            for speed in (0.625, 0.750, 0.875) for side in (-1, 1)]
+
+
 def held_out_worlds(low, high):
     poses = ((1, 0.37, 1.36, 0.22), (2, 1.87, 0.72, 0.14), (3, 2.71, 1.19, 0.29))
     for pose in poses:
@@ -137,16 +142,17 @@ def fly(worlds, phase):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('development', 'held-out'))
+    parser.add_argument('phase', choices=('development', 'refinement', 'held-out'))
     parser.add_argument('fixtures', type=Path, help='Frozen held-out fixture output or input, respectively')
     parser.add_argument('results', type=Path)
     args = parser.parse_args()
-    if args.results.exists() or (args.phase == 'development' and
+    if args.results.exists() or (args.phase != 'held-out' and
             (args.fixtures.exists() or args.fixtures.resolve() == args.results.resolve())):
         parser.error('provide distinct new output paths')
 
-    if args.phase == 'development':
-        rows, parity = fly(development_worlds(), args.phase)
+    if args.phase != 'held-out':
+        worlds = development_worlds() if args.phase == 'development' else refinement_worlds()
+        rows, parity = fly(worlds, 'development')
         interval = select_range(rows['method'])
         summary = dict(selectedRange=interval)
         if interval:
