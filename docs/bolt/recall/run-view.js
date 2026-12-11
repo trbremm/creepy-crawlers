@@ -10,7 +10,7 @@ const baselines={ahead:0,behind:0};
 let practicing=false;
 
 const $ = id=>document.getElementById(id);
-const ports = {...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
+const ports = {anticipate:true, ...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
   weights:centerMotor(BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11))};
 let pilots, course, running=false, last=0, debt=0, frame;
 const storageKey='bolt.drive-and-practice.v1';
