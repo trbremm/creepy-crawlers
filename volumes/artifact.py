@@ -1,6 +1,8 @@
-"""The public versioned artifact for exact scalar circuits."""
+"""The public versioned artifact for exact scalar circuits and the frozen fly."""
 
 from .engine import TYPES, compile_cases, keys, name, replay_case, require
+
+from . import fly_artifact
 
 
 FORMAT = "volumes-artifact"
@@ -9,15 +11,18 @@ KIND = "exact-scalar"
 
 
 def build_artifact(descriptor):
-    cases = list(compile_cases(descriptor))
-    for case in cases:
+    if isinstance(descriptor, dict) and "part" in descriptor:
+        artifact = fly_artifact.build_fly(descriptor)
+    else:
+        artifact = dict(kind=KIND, cases=list(compile_cases(descriptor)))
+    for case in artifact["cases"]:
         program = case["program"]
         for direction in ("inputs", "outputs"):
             program[direction] = [[port, slot, type_] for port, (slot, type_) in program[direction].items()]
-    return dict(format=FORMAT, version=VERSION, kind=KIND, cases=cases)
+    return dict(format=FORMAT, version=VERSION, **artifact)
 
 
-def load_program(program):
+def load_program(program, *, types=TYPES):
     keys(program, ("version", "names", "depth", "steps", "inputs", "outputs"))
     require(type(program["version"]) is int and program["version"] == 1,
             f"Unsupported execution schedule version {program['version']!r}. Expected version 1.")
@@ -30,7 +35,7 @@ def load_program(program):
             require(name(port) not in ports, f"Duplicate {direction} port {port}")
             require(type(slot) is int and 0 <= slot < len(program["names"]),
                     f"{direction} port {port}: invalid slot {slot!r}")
-            require(type_ in TYPES, f"{direction} port {port}: unknown type {type_!r}")
+            require(type_ in types, f"{direction} port {port}: unknown type {type_!r}")
             ports[port] = [slot, type_]
         loaded[direction] = ports
     return loaded
@@ -42,8 +47,11 @@ def verify_artifact(artifact):
     version = artifact.get("version")
     require(type(version) is int and version == VERSION,
             f"Unsupported artifact version {version!r}. Expected version {VERSION}.")
+    kind = artifact.get("kind")
+    if kind == fly_artifact.KIND:
+        return fly_artifact.verify_fly(artifact, load_program)
+    require(kind == KIND, f"Unsupported artifact kind {kind!r}. Expected {KIND!r} or {fly_artifact.KIND!r}.")
     keys(artifact, ("format", "version", "kind", "cases"))
-    require(artifact["kind"] == KIND, f"Unsupported artifact kind {artifact['kind']!r}. Expected {KIND!r}.")
     cases = artifact["cases"]
     require(isinstance(cases, list) and cases, "An artifact needs at least one case")
     names = set()

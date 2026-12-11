@@ -10,7 +10,7 @@ from .artifact import build_artifact, verify_artifact
 def main():
     parser = argparse.ArgumentParser(prog="python -m volumes", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="Compile an exact scalar descriptor")
+    build = commands.add_parser("build", help="Compile an exact scalar or frozen fly descriptor")
     build.add_argument("descriptor", type=Path)
     build.add_argument("--out", required=True, type=Path, help="Write to a fresh artifact path")
     verify = commands.add_parser("verify", help="Replay an artifact and check its expected outputs")
@@ -27,10 +27,13 @@ def main():
             print(f"Wrote {args.out} ({len(artifact['cases'])} cases)")
         else:
             artifact = json.loads(args.artifact.read_text(encoding="utf-8"))
-            verify_artifact(artifact)
-            for case in artifact["cases"]:
-                for check in case["checks"]:
-                    print(f"{case['name']}, tick {check['tick']}, {check['port']} = {json.dumps(check['equals'])}")
+            summary = verify_artifact(artifact)
+            if summary:
+                print(summary)
+            else:
+                for case in artifact["cases"]:
+                    for check in case["checks"]:
+                        print(f"{case['name']}, tick {check['tick']}, {check['port']} = {json.dumps(check['equals'])}")
             print(f"Verified {len(artifact['cases'])} cases")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         parser.error(str(exc))

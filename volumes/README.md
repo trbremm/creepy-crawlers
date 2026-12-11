@@ -58,6 +58,44 @@ the actual weight arrays and integration constant `alpha`. The fly's
 `level` reads `lean` from the previous tick and `steady` reads `level`
 from the previous tick, each starting with a zero arrow.
 
+## Build and verify the frozen fly
+
+Run from the repository root with Python 3.10+ and Node.js 22 on PATH.
+Choose a fresh artifact path.
+
+```sh
+python -m volumes build volumes/boards/fly-frozen.json --out fly-artifact.json
+python -m volumes verify fly-artifact.json
+python volumes/check_artifact.py
+```
+
+The version 1 `trained-fly` artifact carries the ordered board schedule,
+selected `part` (kernel, seed, density, alpha and weights), `weight_sha256`,
+`atol` and one replay case. Verify checks SHA-256 over Python's UTF-8 compact
+JSON encoding of `part` with sorted keys and no non-finite numbers. The
+declared digest and the computed digest must both match the pinned checkpoint.
+The frozen example is seed 1 at 1× density. The existing `boards/fly.json`
+is the 2× deployment example for the separate field-board commands.
+
+The replay uses named `arrow64` inputs and outputs, each an array of two
+binary64 values. Each timeline row provides `inputs` and a Boolean `reset`.
+Tick numbers in checks are zero-based across the case. Verify checks both
+components of every output per tick against the recorded arrows, with an
+absolute tolerance of `1e-12` and no relative tolerance. Before tick 12, an
+explicit reset discards the board's delayed arrows and all five cells'
+recurrent state. `level` reads the previous tick's `lean`, and `steady` reads
+the previous tick's `level`. Both delayed links start at `[0, 0]` after reset.
+
+Build uses the field-board compiler from main's backend work
+(`fce220d5`). Verify runs the full two-axis CPU emitter from `0105355b` in
+Node. It emits locally from the checked weights. The replay stores independent
+stock-toy outputs for the first 12 ticks of each of the measured worlds 751
+and 787. To reproduce the fixture, run
+`node volumes/bench/capture_fly_artifact.mjs <new-fixture.json>`.
+The capture checks the original 20,000-tick input fingerprint for each
+world before saving its prefix. See the [compiler backlog](BACKLOG.md)
+for the remaining quickstart work.
+
 ## Descriptor scripts
 
 An experiment consists of a typed circuit and a set of input schedules and checks. A descriptor can be edited without editing the runner. Start with [the reflex](examples/reflex.json) or [the insulation comparison](examples/insulation.json). The examples compose smaller modules and reuse them across cases.

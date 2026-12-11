@@ -8,9 +8,10 @@ Scalar circuits and the trained fly board share typed graph expansion and schedu
 
 ## First milestone — one build and verification workflow
 
-The exact scalar latch can now be built and verified using Python alone.
-See the [latch quickstart and artifact contract](README.md#build-and-verify-the-exact-latch).
-The existing fly runner is the next consumer to bring into this workflow.
+The [exact latch](README.md#build-and-verify-the-exact-latch) and
+[frozen fly](README.md#build-and-verify-the-frozen-fly) now use the same
+build and verify commands. The next step is the two-example root quickstart
+and clean-checkout CI for it.
 
 | Order | Work | Acceptance check |
 |---|---|---|
@@ -19,7 +20,7 @@ The existing fly runner is the next consumer to bring into this workflow.
 | 3 | Expose `python -m volumes verify <artifact>`. Reuse exact scalar checks and ship a short fly replay with the reference outputs, tolerance, and reset point. | Both artifacts pass. Changing an expected output makes verification exit unsuccessfully and identify the case, tick, port, expected value, and observed value. |
 | 4 | Put a two-example quickstart in the root README and run its commands in clean-checkout CI. List dependencies per example. | A newcomer runs the latch with Python alone, sees a write take effect one tick later, changes the delay, and observes the difference. The fly example verifies on CPU without training, calibration, or a GPU. |
 
-Use the [latch descriptor](examples/latch.json) and [fly board](boards/fly.json) as the first public examples.
+Use the [latch descriptor](examples/latch.json) and [frozen fly board](boards/fly-frozen.json) as the first public examples.
 
 ## Next — deployment and part reuse
 
