@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volume-preserving capsule shear</title>
+  <link rel="stylesheet" href="../style/pyro.css">
+  <style>
+    main { max-width: 62rem; margin: auto; padding: 1.25rem; }
+    .bench { display: grid; grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr); gap: 1.25rem; align-items: start; }
+    canvas { display: block; width: 100%; height: auto; border-radius: .25rem; }
+    label { display: block; margin-top: .75rem; }
+    input { width: 100%; }
+    output { display: block; margin-top: .8rem; font-variant-numeric: tabular-nums; }
+    @media (max-width: 38rem) { .bench { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="./#shear-compliance">Tentacles</a></nav>
+  <h1>Volume-preserving capsule shear</h1>
+  <div class="bench">
+    <canvas id="capsule" width="640" height="360" aria-label="Two views of one capsule shearing in perpendicular directions"></canvas>
+    <div>
+      <p>Move the paddles to push the distal end sideways. The bands are material cross-sections of the same capsule. The band at the clamp stays fixed.</p>
+      <label for="platen-x">X paddle (mm)</label>
+      <input id="platen-x" type="range" min="0" max="15" step="0.5" value="8">
+      <label for="platen-y">Y paddle (mm)</label>
+      <input id="platen-y" type="range" min="0" max="15" step="0.5" value="5">
+      <button id="release" type="button">Release both paddles</button>
+      <output id="measurements" for="platen-x platen-y"></output>
+      <p>Each cross-section slides within its plane. Its area and axial position stay fixed, so the entire capsule keeps its volume. The paddles and elastic response are evaluated at equilibrium.</p>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="./capsule-shear-view.mjs"></script>
+<script src="../style/pin.js" data-pin="#capsule"></script>
+</body>
+</html>

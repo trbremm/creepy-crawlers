@@ -1,8 +1,62 @@
 /** Spatial joint and contact bridges for the feeding tentacles. */
 import { makeSchooledReflex } from '../memory/local-reflex.mjs';
+import { capsuleCollisionShape, capsuleMesh, capsuleVolume, shearPoint } from './capsule-shear.mjs';
 
 export const WALL_DEPTH = 0.16;
 export const MOUTH_DEPTH = -0.12;
+
+export function makeCapsuleShear(model, geom) {
+  const radius = model.geom_size[3 * geom], length = 2 * model.geom_size[3 * geom + 1];
+  const section = { geom, radius, length, strain: [0, 0], load: [0, 0] };
+  section.volume = capsuleVolume(section);
+  section.stiffness = 16000 * section.volume;
+  // The compiler caches the undeformed geom's alignment and bounds.
+  model.geom_sameframe[geom] = 0;
+  model.geom_rbound[geom] = length / 2 * Math.hypot(1, 0.3) + radius;
+  model.geom_aabb[6 * geom + 5] = model.geom_rbound[geom];
+  const body = model.geom_bodyid[geom], start = model.body_bvhadr[body];
+  for (let i = 0; i < model.body_bvhnum[body]; i++) {
+    for (let axis = 0; axis < 3; axis++) model.bvh_aabb[6 * (start + i) + 3 + axis] += 0.3 * length;
+  }
+  return section;
+}
+
+export function capsuleSurfaceRings(section, data, body) {
+  section.rings ??= capsuleMesh(section, 12, 4).rings;
+  const origin = 3 * body, frame = 9 * body;
+  return section.rings.map(ring => ring.map(([x, y, z]) => {
+    const material = shearPoint([x, y, -z], section.strain);
+    return [0, 1, 2].map(axis => data.xpos[origin + axis] +
+      material.reduce((sum, value, k) => sum + value * data.xmat[frame + 3 * axis + k], 0));
+  }));
+}
+
+export function readCapsuleLoad(section, data, body, point, normal, force) {
+  const origin = 3 * body, frame = 9 * body;
+  let z = 0, xforce = 0, yforce = 0;
+  for (let i = 0; i < 3; i++) {
+    z += (point[i] - data.xpos[origin + i]) * data.xmat[frame + 3 * i + 2];
+    xforce += normal[i] * data.xmat[frame + 3 * i];
+    yforce += normal[i] * data.xmat[frame + 3 * i + 1];
+  }
+  section.load[0] += force * z * xforce;
+  section.load[1] += force * z * yforce;
+}
+
+export function applyCapsuleShear(model, section, stats) {
+  const { geom, length, strain, load } = section;
+  const target = load.map(value => value / section.stiffness);
+  const scale = 0.3 / Math.max(0.3, Math.hypot(...target));
+  for (let k = 0; k < 2; k++) strain[k] = 0.65 * strain[k] + target[k] * scale * 0.3;
+  const shape = capsuleCollisionShape(section, strain);
+  model.geom_pos[3 * geom] = -length * strain[0] / 2;
+  model.geom_pos[3 * geom + 1] = -length * strain[1] / 2;
+  model.geom_quat.set(shape.quat, 4 * geom);
+  model.geom_size[3 * geom] = shape.radius;
+  model.geom_size[3 * geom + 1] = shape.length / 2;
+  stats.peak = Math.max(stats.peak, length * Math.hypot(...strain));
+  stats.volumeError = Math.max(stats.volumeError, Math.abs(capsuleVolume(shape) / section.volume - 1));
+}
 
 export function addDepthJoints(tree) {
   return tree.replace(/(<joint name="j(\d+)" type="hinge" axis="0 1 0"([^>]*)\/>)/g,
@@ -12,6 +66,88 @@ export function addDepthJoints(tree) {
 export function depthMuscles(act) {
   return act.replace(/<general name="m([RL])(\d+)" joint="j\d+"([^>]*)\/>|<adhesion[^>]*\/>/g,
     (_, side, k, parameters) => !side ? '' : `<general name="m${side === 'R' ? 'F' : 'B'}${k}" joint="k${k}"${parameters}/>`);
+}
+
+export function addTwistJoints(tree, first) {
+  return tree.replace(/(<joint name="k(\d+)"[^>]*\/>)/g,
+    (joint, _, k) => Number(k) < first ? joint : joint +
+      `<joint name="t${k}" type="hinge" axis="0 0 1" damping="0.025" armature="0.002"/>`);
+}
+
+export function addShearJoints(tree, first) {
+  return tree.replace(/(<joint name="k(\d+)"[^>]*\/>)/g, (joint, _, k) => {
+    if (Number(k) < first) return joint;
+    // Transverse slip between rigid cross-sections, with no axial extension.
+    const slide = (name, axis) => `<joint name="${name}${k}" type="slide" axis="${axis}" range="-0.012 0.012" limited="true" stiffness="600" damping="4" solreflimit="0.004 1" solimplimit="0.99 0.999 0.001"/>`;
+    return joint + slide('u', '1 0 0') + slide('v', '0 1 0');
+  });
+}
+
+export function twistMuscles(first, n) {
+  let xml = '';
+  for (let k = first; k < n; k++) {
+    for (const [side, gear] of [['C', 1], ['D', -1]]) {
+      xml += `<general name="m${side}${k}" joint="t${k}" gear="${gear}" gaintype="affine" gainprm="0.5 0 -0.025" biastype="none" ctrlrange="0 1" ctrllimited="true"/>`;
+    }
+  }
+  return xml;
+}
+
+// The same frozen DenseStrip update and field-port readout used by the fly adder.
+export function makeTwistCell({ part: a, alpha, gains }) {
+  const h = new Float64Array(a.n), sum = new Float64Array(a.n);
+  return {
+    reset() { h.fill(0); },
+    step(angle, speed) {
+      sum.fill(0);
+      for (let k = 0; k < a.W.w.length; k++) sum[a.W.i[k]] += a.W.w[k] * h[a.W.j[k]];
+      const p = gains[0] * angle / Math.PI, v = -gains[1] * clamp(speed / 8, 1);
+      let out = 0;
+      for (let k = 0; k < a.n; k++) {
+        h[k] = a.isf[k] ? p * a.fa[k][0] + v * a.fb[k][0]
+          : (1 - alpha) * h[k] + alpha * Math.tanh(a.A[k] * h[k] + sum[k] + a.base[k]);
+        if (a.sl[k] === 1) out += h[k] * a.rd[k][0];
+      }
+      return out;
+    },
+  };
+}
+
+export function driveTwist(sim, arm, contacts) {
+  const { d, ball, twistStats } = sim;
+  const target = ball[arm.held];
+  for (const joint of arm.twist) {
+    const { k, qa, dof, pos, neg, cell } = joint;
+    const q = d.qpos[qa], v = d.qvel[dof];
+    let command = -0.7 * q - 0.1 * v;
+    joint.target = false;
+    if (target && k === contacts.lastIndexOf(arm.held)) {
+      const a = arm.P3[k], b = arm.P3[k + 1];
+      const delta = [target.x, target.y, target.z].map((x, i) => x - (a[i] + b[i]) / 2);
+      const frame = 9 * arm.bid[k];
+      const along = axis => delta.reduce((sum, x, i) => sum + x * d.xmat[frame + 3 * i + axis], 0);
+      const x = along(0), y = along(1);
+      if (Math.hypot(x, y) > 0.005) {
+        const error = Math.atan2(y, x);
+        joint.target = true;
+        twistStats.samples++;
+        twistStats.error += Math.abs(error);
+        if (Math.abs(error) <= Math.PI / 12) twistStats.aligned++;
+        if (cell) {
+          if (!joint.engaged) cell.reset();
+          // Two adder updates per 20 ms control tick, with the observed input held.
+          cell.step(error, v);
+          command = cell.step(error, v);
+        }
+      }
+    }
+    joint.engaged = joint.target;
+    twistStats.maxRoll = Math.max(twistStats.maxRoll, Math.abs(q));
+    const differential = clamp(command, 1);
+    const tension = Math.max(0.25, Math.abs(differential));
+    d.ctrl[pos] = (tension + differential) / 2;
+    d.ctrl[neg] = (tension - differential) / 2;
+  }
 }
 
 export function points3(data, arm, segmentLength) {
