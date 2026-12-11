@@ -8,6 +8,8 @@ components. The aim is to design a brain on purpose and to *see* what each part 
 
 Every claim below says how many independent runs (seeds) it rests on, because single runs have misled us before.
 
+Creature mini schools train emotional reactions. A hungry animal can learn to want a fish, then use its existing senses and limbs to reach for it. Start with the [agent guide](AGENTS.md) and the [worked school design](SCHOOLS.md#think-like-this).
+
 **Developing a volume?** Start with [How to develop a new volume](DEVELOP_VOLUMES.md). It covers choosing geometry and wiring, testing a shape against controls, and taking a part from an exact reference to a trained volume.
 
 ## Seams: change what a volume computes by changing its shape
@@ -31,8 +33,7 @@ Animated explainer, running the real trained weights in the browser:
 1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
 2. **A volume.** Points share a local rule. Their layout and connections decide what each point can hear. Some volumes use distance to
    weight nearby points. Others use explicit neighbor links or ports where a signal must follow a particular path or cross a seam.
-3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
-   easy cases first. Then it is frozen.
+3. **A school.** For behavior, vary a sensed cue and a need, then measure the urge they elicit. For a supporting part, test the operation its consumer needs. Freeze the part and test its contribution in the assembled board on fresh cases.
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,
    standard interfaces that fix what a signal means. Some changes need no retraining: a seam, a twist (NOT on a tree branch), a
    negated twin, a mirror for the other side of the body. See [`PARTS.md`](PARTS.md).
@@ -51,7 +52,7 @@ Animated explainer, running the real trained weights in the browser:
 | Ports join parts | with a labelled port, random boards of parts ≥ 90% exact | 40/40 at 16 and 32 bits, 39/40 at 64 |
 | Skills compose | under a hand-written chooser, each skill seeing only its own senses; a learned chooser matched it but didn't beat it | 3 seeds |
 
-What fails or is still by hand is on the site's method page (section 8) and in the notes.
+The [method page](docs/method/index.html#limits) describes current limits. The [experiment guide](SCHOOLS.md#choosing-the-next-test) pairs recent results with the next comparison to make.
 
 ## Where things are
 

@@ -20,13 +20,17 @@ Site version, with an animated diagram: `docs/schools/`. Datasheets of finished 
 
 ## The idea in one paragraph
 
-Do not train creatures. Train **small skills**, each alone, each in its own small world (a **school**), against a **standard port**.
+For creature behavior, train **one emotional reaction** in a small world. A reaction is a felt tendency, such as the desire to seize sensed prey. Its strength can change with hunger and with what the animal senses. Downstream parts and the body turn that tendency into movement. Supporting parts such as a relay or an adder still learn their own measurable operation at a standard port.
 Freeze what passes, put it on the **shelf** with a datasheet, and let the next school stand on it: its inputs are frozen shelf parts,
 so it only has to learn what is new. Creatures are then a **spec** of shelf parts, joined by the port and by geometric operations
 (half turn, mirror, twist, ring), not a new training run. Each school is cheap (minutes, a few hundred numbers), its failure is local and
 readable, and every school that passes makes the next one smaller. That is what "compound" means here.
 
 ## Think like this
+
+**Design a fish school.** Suppose a hungry tentacle creature senses a fish. Teach a signal at the port for how strongly it wants to seize the fish. Use paired scenes with the same fish cue and different levels of hunger, then hold hunger fixed and remove the cue. Before training, specify how much the signal should rise in the hungry, fish-present case and how far it should fall after the cue disappears. Keep capture counts, arm choices and grip trajectories out of the training target.
+
+Freeze the reaction and present the fish on either side in fresh scenes. Read the urge at the port before movement, then observe which arm reaches and whether it catches the fish. Replay the same scenes with the urge held neutral. If the urge tracks hunger but neutralizing it leaves reaching unchanged, investigate the connection to the movement parts. If the urge stays high after the cue disappears, revisit the reaction school. These are proposed tests. The worked examples below record earlier experiments.
 
 - **Ask what the part would and can do.** Observe its existing behavior, then vary its local signals, wiring, or training to find what the mechanism supports. Use what it should do in an assembled circuit to set the transfer test. [Volume development guide](DEVELOP_VOLUMES.md)
 - **Smallest skill that can be judged alone.** If you cannot write its bar in one line ("every slice follows the line one tick later",
@@ -36,23 +40,31 @@ readable, and every school that passes makes the next one smaller. That is what 
 - **Stand on the shelf.** Before writing a teacher, look at `python library/lib.py`: can a frozen part be the new school's input or world?
 - **Fix the interface before the part.** Inputs arrive in field slices; outputs are arrows read from the part's own points (`library/port.py`).
   No trained read-out, no input gains. A part that only works with its own private read-out cannot be stacked.
-- **A part must follow its current input** (one resting state per input). Test it late or from its worst start.
+- **Specify what should persist.** A relay should follow a changed input even from a poor starting state. For an urge, specify how long it should last and what releases it. For memory, write A, hold through interference, overwrite with B while the part is live, and read at the times its consumer will query it.
 - **Average, do not sum** (owner rule 12-08): links are divided by density, and the school varies density, so the part learns a rule over a field.
 - **The seed picks the solution.** Report the rate over every seed you tried, never a pick. Screen bad starts early.
 
+## Choosing the next test
+
+| What is uncertain? | Smallest informative comparison | What the project has seen |
+|---|---|---|
+| Does the animal have the cue? | Replay the same contact with one change to the sensor. Measure pickup, sign, direction and latency before movement. | Across eight sheared slides, carrying the patches with the skin reduced missed section-ticks from 38/187 to 1/187. Carrying their normals also reduced bearing error from 12.6° to 5.9°. [Matched sensory fixtures](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/2059-shearing-sensory-patches-preserves-pickup.md) |
+| Does a stronger or quieter signal help the body? | Freeze the downstream board and compare live runs in the same worlds. Record the port trace and the animal's outcome separately. | Filtering native touch reduced motor pulses in all three variants. The raw reflex still delivered 13 prey across three worlds, versus 4–7 with filtering. [Live feeding trials](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md) |
+| Can the body express the reaction? | Give the movement part a known drive and measure what it can reach from the actual pose. If it stalls, examine the grip and workspace before changing the reaction. | Two carry controllers each maintained contact in 24/24 far-mouth trials and delivered in 0/24. Reachability from those grips was still open. [Carry trials](log/2026-12-11/0932-coupled-carry-stalls-with-the-learned-spatial.md) |
+| Does the shape supply the required timing? | Give competing layouts the same budget and test the actual query times. For stored state, include a second write without a reset. | Two 56-slice layouts tied at 592/768 overall and succeeded at different query ages. An explicit write gate retained and replaced a bit in 64/64 paired cases using one checkpoint. [Memory comparisons](https://github.com/trbremm/creepy-crawlers/blob/c2c21c4a118dcb732e0ee3cb4d45397d4d59dd8b/log/2026-12-11/1408-fast-and-gated-memory-separate-and-delay.md) |
+
+For the fish proposal, the counted hunger drive in worked example 20 is a candidate input. Its three checkpoints counted within 2.5–4% at 1×–3× density. That establishes a source of internal state. Whether hunger changes the urge elicited by a fish, and whether that urge helps the body seize it, are the two open questions.
+
 ## The recipe
 
-1. **Name the skill and its bar** (one line each). The bar is what the board will need: test the inputs the part will really get.
-2. **Write the design and predictions as a log entry** (`python log/new.py "..."`) before running. Name the arms and the seeds.
+1. **Name the reaction or supporting operation and its bar** (one line each). For behavior, identify the sensed cue, internal need, reaction output and downstream part that can use it. Give the reaction its own measurable pass condition.
+2. **Write the design and predictions as a log entry** (`python log/new.py "..."`) before running. Name the baseline, the one change, the pass condition and the result that would change your next step. Keep world conditions matched across arms. Reserve fresh cases for the final test after choosing a checkpoint, threshold or readout phase.
 3. **Layout on the port.** Choose slices: a *chain* (one slice repeated, one per segment), a *ring* (chain closed on itself), or a *cell*
    (a few part slices between field slices, e.g. `[F, P, P]`). Write it in `LAYOUT` in `library/school.py`.
-4. **The world.** As small as possible: only this skill scores, only the senses it needs. The target comes from a hand teacher, a designed
-   signal, or a frozen shelf part. **Count the port's lag**: a field slice is heard one tick after it is written, so the target is the
-   teacher one tick late (`late()` in `school.py`).
+4. **The world.** Supply the cues available to the deployed part. For a reaction, vary the cue and the internal need independently and score the resulting urge. For a supporting operation, a hand teacher or frozen part can supply a reference signal. Measure the input-to-output delay at the consumer. The field slice in `library/school.py` has a one-tick delay (`late()`).
 5. **Train with averaged links at mixed density** (`AVG=1`, `MS_AVG` ½×–3×, jitter 0.05; `library/density.py` `DenseStrip(norm=True)`).
    If nothing learns, use a **curriculum**: density 1 for the first ~1,000 steps, then mixed (`CURR=1000` in `vision/gap.py`).
-6. **3 seeds per arm at least.** If a seed is stuck at a constant output (loss at the target's variance) by step ~1,000, it is a bad start;
-   say so and report it in the rate.
+6. **Use at least three independent training seeds per learned arm.** Count every attempted start, including early stops. For a frozen or geometric probe, say which checkpoints, placements, worlds and cue pairs varied. Replaying a checkpoint across 32 worlds still tests one trained solution.
 7. **Test off the trained point:** ½×, 2×, 3× density with jitter; other sizes (more slices, other eye sizes); unseen scenes; late input or
    worst start; and **in the board** that will use it.
 8. **Shelve:** `lib.save(name, part, meta)` writes `library/parts/<name>.{pt,json}` with layout, school settings, scores and `ready`.
@@ -60,8 +72,7 @@ readable, and every school that passes makes the next one smaller. That is what 
    the shelf is saved with `held`.
 9. **Stack:** the next school loads the frozen part (`lib.load`) as its input or world and trains only the new part.
 10. **Compose:** a spec in `library/compose.py`. Prefer an operation to a new part. If the board falls short, find the weak part (swap
-    parts one at a time against the old ones), fix its school or its bar, and only then **fine-tune that one part on the outcome**
-    with careful ES (below), everything else frozen.
+    parts one at a time against the old ones) and fix its school or its bar. For a supporting motor part, careful ES (below) can tune that part with everything else frozen. For a reaction, the whole-task outcome is a transfer test. Keep its training objective tied to the reaction.
 11. **Site, toy and log:** the result line in the journal, the page it belongs to, the numbers with seed counts (`CLAUDE.md`); put the
     working part into a toy (existing or new), replayed against Python. Then merge your PR if the result holds.
 
@@ -72,9 +83,23 @@ lr 0.002 (lr 0.01 moved every number by more than σ in the first step and wreck
 **keep the best on a fixed check set** and judge on other touches. Check that perturbed candidates stay near the centre's score; if
 they average far below it, σ is too large.
 
+## Checklist for a new school (copy into your log entry)
+
+- [ ] Principle behind this experiment and the observation that would change the next step
+- [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
+- [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
+- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+- [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite
+- [ ] `AVG=1`, density ½×–3× (or curriculum density 1 first); jitter 0.05
+- [ ] Prediction, baseline and early screen logged before running. Report training seeds separately from placements and worlds. Keep selection cases separate from fresh tests.
+- [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
+- [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
+- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
+- [ ] PR merged by you if the result holds (fetch and merge main first)
+
 ## Worked examples: how the working parts were reached
 
-Each says what was tried, what failed, and what fixed it. Seeds and dates point into the log.
+These are dated accounts of the objectives used at the time. The earlier seek, gear and gate schools used steering or action labels. Use their controls and transfer tests when designing a reaction school. The reaction objective and current recipe are above.
 
 ### 1. Relay chain (the steer cord): the clean case
 - **School:** `JOB=relay`. A chain of 12 slices; the head field gets a slow steps-and-ramps line; every slice must copy the slice before
@@ -263,7 +288,7 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 - **Two board bugs found by checks, not learning:** the shelf eye gives an arrow on an empty scene away from 1x (a phantom spider; a
   calibration probe fixes it), and a chain of 4 joins is 0.4 s of lag, too slow for a steering loop (8 sub-ticks per brain tick fix it).
 - **Lessons:** one gate per cell; put the scaffold behind the same port its trained replacement will use; time the lag of a parts chain
-  against the loop it sits in; and a hand teacher caps what a supervised part can reach; the outcome must do the rest.
+  against the loop it sits in. In this gate experiment, outcome tuning gave a small change within the per-seed noise.
 
 ### 20. Two-way relay: an integrator that counts both ways (decision volume, log 2026-12-09 13:54, 14:40)
 - **Owner:** "the better integrator will solve a lot of things". The drives were scaffolds read from the body; a drive should be *counted*.
@@ -337,18 +362,6 @@ Each says what was tried, what failed, and what fixed it. Seeds and dates point 
 | Swapping in a part that wins alone (field wave chain in the fish) | no gain on fresh worlds (½x 18.9 vs 20.7) | the creature was limited by another part (the fins, thinned at ½x); a per-part density control (`FINM=1`) found it. Swap on fresh worlds, and find the limiting part first (log 2026-12-09 11:29) |
 | Field fin cell, ES on the heading course | course bar 3/3, pond 1x 17-25 vs 28-29 food/min | the teacher stage matched the old fin in the pond; the ES judge (true heading fed every tick) did not test the eye's slower steer, and the field form let ES drift further (bend offset, steep steer). Judge ES in the world the part will live in (log 2026-12-09 13:52) |
 | Field adders in the biped (gains tuned on the old adder) | ½x 95-100% up (from 19-71%), but 1x 5/105 falls vs 1/105 | a board's gains are tuned around one part's quirks; re-school the gains with the new part before judging it there |
-
-## Checklist for a new school (copy into your log entry)
-
-- [ ] Skill and bar in one line each; bar tests the inputs the board gives
-- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
-- [ ] Layout on the field port; target one tick late per join
-- [ ] `AVG=1`, density ½×–3× (or curriculum density 1 first); jitter 0.05
-- [ ] Predictions logged before running; ≥ 3 seeds; early screen written down
-- [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
-- [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
-- [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
-- [ ] PR merged by you if the result holds (fetch and merge main first)
 
 ### 21. Effort: find the knob with an oracle, then school only the memory (biped on slopes, log 2026-12-09 effort)
 - **Owner:** "walking and other movements should have an effort training, for slopes and etc".

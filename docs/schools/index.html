@@ -50,7 +50,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <div class="wrap">
 <p class="num">Volumetric networks · the method · schools</p>
 <h1>Mini schools that compound</h1>
-<p class="lede">We do not train creatures. We train small skills, each alone in its own small world, freeze what passes, put it on a shelf, and let the next school stand on it. Each school then has less to learn, and a creature is a list of shelf parts joined at a standard port. This page is how that is done, with the real cases: what was tried, what failed and what fixed it.</p>
+<p class="lede">A creature mini school trains one emotional reaction. A hungry animal that senses a fish can learn the urge to seize it. The urge passes through a standard port to parts that can turn it into movement. Those parts have schools of their own and can be reused across creatures.</p>
 <p class="small mute">The same method as a working guide for the sessions that run the experiments: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/SCHOOLS.md"><code>SCHOOLS.md</code></a> in the repository. Background: <a href="../method/#school">the method</a>, <a href="../catalog/">the parts shelves</a>.</p>
 
 <div class="stage">
@@ -58,6 +58,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 <section class="st" data-focus="*" data-mode="cycle">
 <h2>What a school is</h2>
+<p>In a fish school, show the same fish cue when the animal is hungry and when it is full. Measure the urge before the arm moves and again after the fish disappears. Freeze the learned reaction and move the fish to the other side. Does the animal reach with a different arm? Replay the scene with the urge held neutral to see how much the reaction contributed.</p>
 <p>A <b>school</b> is a training run for one skill, small enough to judge in one line: "every slice copies the slice before it one tick later", or "the steer is within 0.10 of the teacher's". It has:</p>
 <ul>
 <li>a <b>part</b>: one slice of points (a ring of 16 neurons) repeated as a chain, closed as a ring, or a few slices as a cell;</li>
@@ -82,20 +83,20 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <section class="st" data-focus="relay" data-mode="cycle">
 <h2>The recipe</h2>
 <ol class="recipe">
-<li><b>Name the skill and its bar</b>, one line each. The bar must test the inputs the board will really give.</li>
+<li><b>Name the reaction or operation.</b> State the inputs, the expected port response and when it should rise, persist or release.</li>
 <li><b>Check the shelf</b> (<code>python library/lib.py</code>): which frozen parts can be this school's input or world? Can an operation do the job with no school at all?</li>
-<li><b>Write the design and predictions</b> in the log before running.</li>
+<li><b>Write the design and predictions</b> in the log before running. Identify the matched baseline and set aside fresh cases for the final test.</li>
 <li><b>Lay the part on the port</b>: inputs arrive in field slices, outputs are arrows read from the part's own points. No trained read-out.</li>
 <li><b>Train with averaged links at mixed density</b> (½× to 3× points, jittered). If nothing learns, density 1 first.</li>
 <li><b>Test off the trained point</b>: other densities, other sizes, unseen inputs, late input, and in the board that will use it.</li>
-<li><b>Shelve</b> the frozen part with its datasheet, or mark it failed. Then the next school stands on it.</li>
+<li><b>Report the port and board results separately.</b> For a reaction, compare the live body on matched worlds with the urge active and held neutral. Record the checkpoint’s shelf status and how many independent training starts passed. Then the next school stands on it.</li>
 </ol>
 <p class="small mute">The strip under the picture runs these steps for the part in focus: points sampled at a new density each batch, the loss falling, the test at other densities, the lock.</p>
 </section>
 
 <section class="st" data-focus="relay,wave" data-mode="density">
 <h2>Average, do not sum; vary the density</h2>
-<p>A trained part used to <b>sum</b> what each point hears. Packed 2× or 3× denser, or with its points moved by 2–5%, the shelf relay then followed only 8–42% of slices (3 seeds). Since 8 December every part divides what it hears by the point density, and every batch of its school samples a new density: ½×, ¾×, 1×, 2× or 3× copies of each point, each copy jittered by 0.05.</p>
+<p>A trained part used to <b>sum</b> what each point hears. Packed 2× or 3× denser, or with its points moved by 2–5%, the shelf relay then followed only 8–42% of slices (3 seeds). New volume schools divide incoming contributions by density and vary density during training. The relay school sampled ½×, ¾×, 1×, 2× or 3× copies of each point, each copy jittered by 0.05.</p>
 <p>The relay schooled this way follows 100% of slices from ¾× to 3×, in 3 of 3 seeds. The same school with plain sums fails (8–100%), so the averaging, not the variety alone, does it. Chains take the rule well: the averaged body wave follows 96 slices alone, against 26–30% before.</p>
 <p class="honest"><b>Not for every part yet.</b> Cells lose precision under the rule: the averaged seek is 0 of 9 under its bar even with 6× the steps, and in the bug it costs a third of the food. The old seek stays on the shelf. A recipe for cells is open.</p>
 </section>
@@ -166,14 +167,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <tr><td>A part that wins alone, swapped into a creature (the field wave chain in the fish)</td><td class="fail">no gain on fresh worlds</td><td>The fish was limited by another part: its fin cells lose the most at ½×. Hold every part but one at 1× to find the part that limits, and judge a swap on worlds it was not picked on.</td></tr>
 <tr><td>Field fin cell, evolved on a heading course</td><td class="fail">course bar 3 of 3, pond 17&ndash;25 food a minute against 28&ndash;29</td><td>Before evolution the field fin swam as well as the old one. The course fed the true heading in every tick, so it never tested turning on the eye's slower steer. Judge an evolution stage in the world the part will live in.</td></tr>
 <tr><td>Field adders in the biped</td><td class="fail">½× walks (95–100% up), 1× falls a little more</td><td>A board's gains were tuned around the old part. Re-school the gains with the new part before judging it there.</td></tr>
-<tr><td>Spider's gap pick (GAP rings), and CHOOSE alone</td><td class="fail">0 of 8</td><td>No ring learned to pick one of several near-equal peaks; its arrow points between them. Choosing is the skill our schools have not made.</td></tr>
+<tr><td>Spider's gap pick (GAP rings), and CHOOSE alone</td><td class="fail">0 of 8</td><td>No ring learned to pick one of several near-equal peaks; its arrow points between them. This gap-picking test remains distinct from choosing among forage, flee and rest drives.</td></tr>
 </table>
 </section>
 
 <section class="st" data-focus="*" data-mode="cycle">
 <h2>How the work runs now</h2>
 <p>Every session that runs experiments follows <a href="https://github.com/trbremm/creepy-crawlers/blob/main/SCHOOLS.md"><code>SCHOOLS.md</code></a>: the recipe, the checklist and these worked examples. Since 8 December the sessions pick their own next school, merge their own results when they hold on fresh tests, log failures as plainly as successes, and put every working part into a toy you can play with (the <a href="../critters/">critters</a>, the <a href="../tentacle/">tentacle</a>, the <a href="../arena/">arena</a>, the <a href="../catalog/#bench">shelves bench</a>, or a new one). They ask before changing direction.</p>
-<p>Numbers on this page come from the dated log entries in the repository (12-08 09:52 to 18:56); each says how many seeds it rests on.</p>
+<p>The examples record the dated experiments. The fish school is a proposed design.</p>
 </section>
 
 </div>

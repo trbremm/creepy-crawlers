@@ -83,7 +83,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="wrap">
 <p class="num">Volumetric networks · the method</p>
 <h1>How it works</h1>
-<p class="lede">Neurons laid out in space as points that hear only what is near them, one small rule shared by all of them, each skill trained alone, and the trained parts joined at standard ports. This page is the short version; the <a href="../journal/">journal</a> has what happened day by day.</p>
+<p class="lede">Nearby neurons share a local rule. Their layout gives each part some of its behavior, and ports let parts work together. In a creature, a mini school trains how a sensation changes what the animal wants. The assembled body shows what it can do with that urge. <a href="../schools/">School design and examples</a></p>
 <p>First ask what a part would do on its own and what it can do when its inputs, wiring, or training change. Observe those behaviors in a small test. Then ask what it should do in the assembled system and test how well the discovered behavior serves that role.</p>
 <section id="method-glance" style="margin:28px 0 0">
 <h2>The method at a glance</h2>
@@ -109,7 +109,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   </g>
   <text x="270" y="122" class="s-small" text-anchor="middle">the same rule everywhere</text>
   <!-- 3 school -->
-  <text x="455" y="62" class="s-small" text-anchor="middle">one skill, its own world,</text><text x="455" y="78" class="s-small" text-anchor="middle">its own senses only,</text><text x="455" y="94" class="s-small" text-anchor="middle">easy first, then harder</text>
+  <text x="455" y="62" class="s-small" text-anchor="middle">one reaction or operation,</text><text x="455" y="78" class="s-small" text-anchor="middle">a measurable response,</text><text x="455" y="94" class="s-small" text-anchor="middle">a test in the board</text>
   <text x="455" y="122" class="s-small" text-anchor="middle">trained, then frozen</text>
   <!-- 4 part -->
   <rect x="605" y="50" width="70" height="44" rx="5" class="s-half"/>
@@ -155,7 +155,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   <li><a href="#volume">Neurons in space</a></li>
   <li><a href="#shared">One rule, shared everywhere</a></li>
   <li><a href="#shape">Shape does part of the work</a></li>
-  <li><a href="#school">Train each skill alone</a></li>
+  <li><a href="#school">School a reaction or supporting part</a></li>
   <li><a href="#parts">Parts, ports and operations</a></li>
   <li><a href="#compose">Putting parts together</a></li>
   <li><a href="#training">How the numbers are found</a></li>
@@ -198,8 +198,10 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section class="ch" id="school">
 <p class="num">4 · Training</p>
-<h2>Train each skill alone, in a school</h2>
-<p>A creature that has to seek food, flee, dodge and remember all at once is hard to train. So each skill gets its own <b>school</b>:</p>
+<h2>What a mini school trains</h2>
+<p>For creature behavior, a mini school trains one emotional reaction. A hungry animal sensing a fish should want to seize it. Measure the urge while varying hunger and the fish cue, then let the assembled body find a way to act. A relay, eye or movement part can have its own school for the operation it contributes.</p>
+<p>Judge the port and its consumer separately. Across three matched feeding worlds with native touch, a confirmed-load filter cut motor pulses from 609 to 374 while deliveries fell from 13 to 4. A quieter reflex alone gave the wrong answer about feeding. <a href="https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/1715-live-integration-trades-reflex-pulses-for.md">Contact trials</a></p>
+<p>The earlier skill schools used the following recipe.</p>
 <ul class="facts">
 <li><b>Isolate:</b> a small world where this skill is the only way to score, and where the brain sees only the senses this skill needs.</li>
 <li><b>Grade:</b> easy cases first (food in front), then harder ones (food anywhere).</li>
@@ -269,13 +271,13 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 </div>
 <h2>How the numbers are found</h2>
 <p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
-<p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Where possible the prediction is written down before the run.</p>
+<p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Record the prediction before running. Report independent training seeds separately from checkpoints, worlds and repeated readings.</p>
 </section>
 
 <section class="ch" id="density">
 <p class="num">8 · Normalization</p>
-<h2>Sums, not means: what happens when a volume gets denser</h2>
-<p>Every point adds up what it hears from its neighbours. Nothing divides by how many neighbours there are. A part with twice as many points in the same space therefore hears about twice as loud. Today this does no harm, because parts are only ever grown in <b>length</b> (more slices, bigger rings, deeper curved trees), never in <b>density</b>: the middle of a long chain hears exactly what the middle of the trained chain heard. Where density did change, things failed. Flat trees crowd and fail where curved trees keep every node's surroundings the same. The touch skin laid at a new spacing writes false touches.</p>
+<h2>Why new parts average their neighbours</h2>
+<p>New volume parts divide incoming neighbour contributions by density and train across jittered densities. Test density and length separately. A longer chain adds slices, while a denser slice changes each point’s neighbourhood. The original summed parts below show why that distinction matters.</p>
 <p>A test on two shelf parts, with no retraining (relay chain and seek cell, 3 seeds each): every point copied 2× or 3×, or half the points dropped.</p>
 <table>
 <tr><th>points per slice</th><th>relay, summed</th><th>relay, mean (÷ density)</th><th>seek RMSE, summed</th><th>seek RMSE, mean</th></tr>
@@ -296,7 +298,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><b>Glue is hand-written.</b> The chooser in the creature, the plumbing that asks a memory lobe and uses its answer, and the "lag organ" that lets the feet hear thumps in order are built by hand. Feet without the lag organ heard nothing (0 of 9).</li>
 <li><b>Not every part is exact.</b> A tree that does logic from its own twisted shape reaches at best 97% of nodes right at 8 inputs, in one seed; others 80–90%.</li>
 <li><b>Traps.</b> Asked to learn HighLife, a small variant of Life, every network learned plain Life and stayed there. Only a part trained first on a general sub-skill (counting neighbours) escaped.</li>
-<li><b>Parts do not survive a change of density.</b> Shelf parts break with more or fewer points per slice, or with their points moved by a few percent; a mean over neighbours plus a school at varied density fixes the relay (3 of 3 seeds). <a href="#density">Normalization</a></li>
+<li><b>Transfer depends on the part and range.</b> With averaged links and mixed-density training, all three relay seeds followed 12 slices from ¾× to 3×. Report where precision breaks down for each part. <a href="#density">Normalization</a></li>
 <li><b>No gait switching by itself.</b> A leg rule that changes its gait when the body changes was not found (0 of 3; 1 of 3 with shape-dependent links).</li>
 </ul>
 </section>

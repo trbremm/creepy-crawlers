@@ -1,5 +1,9 @@
 # Working on Creepy Crawlers
 
-Read [How to develop a new volume](DEVELOP_VOLUMES.md) before designing or training a volume. It explains how to choose geometry and wiring, set up controls, and decide whether a trained part is ready to reuse.
+Start with the decisions in [ROADMAP.md](ROADMAP.md) and the working agreements in [CLAUDE.md](CLAUDE.md). Use [SCHOOLS.md](SCHOOLS.md) when designing an experiment.
 
-Read [CLAUDE.md](CLAUDE.md) for the project handoff and working agreements, [SCHOOLS.md](SCHOOLS.md) for the training recipe, and [ROADMAP.md](ROADMAP.md) for active experiments.
+For creature behavior, ask what the animal senses, what it needs, and what it should come to want. A mini school trains that reaction. The body chooses how to act on it. For example, a hungry animal sensing a fish may want to seize it. Which arm reaches depends on where the fish is and what the body can do.
+
+Choose the next experiment by finding the first uncertain link between sensation, reaction and action. Check [PARTS.md](PARTS.md) for a sense or movement you can reuse and ask what the geometry already supplies. In the prediction log, name the principle behind your choice and an observation that would change your mind. Use the result to pick the next link to investigate. The [comparison guide](SCHOOLS.md#choosing-the-next-test) gives examples for an uncertain cue, movement, or memory. State whether your evidence comes from an isolated part, a replay on fixed inputs, or a live body where movement changes the next sensation.
+
+Read [How to develop a new volume](DEVELOP_VOLUMES.md) before designing or training a volume. It explains how to choose geometry and wiring, set up controls, and decide whether a trained part is ready to reuse.

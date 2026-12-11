@@ -3,7 +3,7 @@
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
 the way one designs a circuit board: parts with a known job, joined at standard interfaces. Each entry says what the part takes in, what
 it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`log/<day>/` from 2026-12-08, `log/<day>.md` earlier) and
-REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROADMAP.md`. A part is **ready** when it is exact at its trained size in every seed.
+REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROADMAP.md`. For exact operations, the design goal is exactness at trained size across seeds. For graded outputs, record the error tolerance, timing and operating range the consumer requires. A shelf checkpoint’s **ready** flag applies to that checkpoint under its school’s bar. Record how many starts passed and the result of the assembled-board test separately.
 
 **Two kinds of entry:**
 - **Shape:** the geometry does the job, checked by hand with no training.
