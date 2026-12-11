@@ -58,3 +58,7 @@ node sphero/check-motor-volume.cjs /tmp/bolt-motor-relief.js /tmp/bolt-relief-ch
 ```
 
 In the browser's experimental motor-volume mode the field writes use delayed pose and velocity, goal and configured delay. The recovery school disables the direct input from the previous motor command. The two outputs convert directly to raw motor powers. The separate trained relief port combines distance, speed and yaw cues over time, and reopens the motor output when a cue changes. The outside bench scores arrival, timeouts and walls. The teacher and predictor are offline references for this mode, and the body still measures effort and work in simulation.
+
+## Motion confidence and probing
+
+Run `node sphero/check-motion-confidence.mjs` to compare a 120 ms probe with continuing beacon pursuit from matched states. Run `node volumes/check-bolt-confirmation.mjs` for the separate bounded-confirmation compiler check. The [experiment report](../log/2026-12-11/1658-bolt-motion-confidence-and-the-value-of-probing.md) includes the held-out outcomes and training decision.
