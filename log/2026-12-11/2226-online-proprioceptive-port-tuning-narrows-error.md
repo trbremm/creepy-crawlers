@@ -1,0 +1,14 @@
+## 2026-12-11 22:26 — Online proprioceptive port tuning narrows error
+
+Ran `python biped/proprio_online_probe.py` under [the pre-run design](2224-prediction-for-online-tuning-of-proprioceptive.md). This is an isolated fixed-input replay into one frozen field relay volume per run, with an online scalar plastic output-link reference. It is not the Bolt motor volume, a spatial realization of the tuning rule, or a live biped. Three frozen relay seeds x four densities x three fresh point placements = 36 settings. Each 20-tick held block updates the scalar on its final five samples with `gain += raw * (known_input - gain*raw)`, bounded .2-2; zero and low excitation do not update. The reference input is the same known local rate that drives the field port. The score uses new held input amplitudes, freezes adaptation, and compares raw versus corrected outputs from the same trace. One unmodified continuation checks drift. A separate arm multiplies raw output by .75 after initial tuning, then re-excites, retunes and freezes. This gain change is synthetic, not a physical actuator lesion.
+
+| Density | Initial all-held-input settings with corrected max error < .1 | Mean per-setting max error raw -> corrected | Retuning reduced max error after change | Largest intact error increase |
+|---|---:|---:|---:|---:|
+| 0.5x | 9/9 | .1057 -> .0283 | 9/9 | .000261 |
+| 1x | 8/9 | .1126 -> .0328 | 9/9 | .000206 |
+| 2x | 8/9 | .1105 -> .0264 | 9/9 | .000167 |
+| 3x | 9/9 | .0955 -> .0215 | 9/9 | .000177 |
+
+Initial worst corrected errors per density were .0937, .1453, .1021 and .0784. Mean per-setting maximum error immediately after the 25% attenuation versus after retuning was .0841 -> .0293 at 0.5x, .0929 -> .0332 at 1x, .0834 -> .0271 at 2x, .0791 -> .0226 at 3x. The strict initial all-setting bar therefore missed at 1x and 2x. The loss of gain was reversible in this synthetic fixture, but neither a changed sensor bias nor time delays, noise, fast inputs, bounded motor actions, lack of independent excitation or a live biped was evaluated. Treating the known rate as a reference is a calibration assumption; using it cannot establish that the raw sensor is correct. The gain is an external scalar, not a trained or physically implemented volume, and this trial does not satisfy the all-volume self-map requirement. [Code](../../biped/proprio_online_probe.py) · [all outputs](../../biped/results/proprio_online_20261211.json).
+
+The result supports continuing with a local adaptive link, but the two outlier clouds need inspection and any all-volume implementation needs its own density school. Next test offset, time alignment and missing excitation independently, then embody the adaptation in a plastic field link/volume and compare frozen versus live tuning on matched dynamically moving biped trials. The initial proposed offline fit was superseded before running at the owner's correction.

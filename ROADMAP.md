@@ -1,9 +1,9 @@
 # Roadmap: goals, decisions, lines of work and plans
 
-The one page that says where the project stands and what could come next. Kept by Claude in VS Code; last checked 2026-12-08.
+The one page that says where the project stands and what could come next. The decisions below guide new work. Dates on individual work lines identify their last reported results.
 Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry from 2026-12-08, `log/<day>.md` earlier; `python log/show.py` for the index), finished parts in `PARTS.md`, and each plan in its own file
 (table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
-The owner picks what runs next; the order below is a proposal.
+Agents choose experiments within active lines. The owner decides changes of direction.
 
 ## The goal
 
@@ -17,13 +17,14 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-11 | **Creature mini schools train emotional reactions.** Measure how a sensed cue and a need change what the animal wants. Test the resulting action in the assembled body. | [School design and fish example](SCHOOLS.md#think-like-this) |
 | 12-08 | **Volumes average, not sum.** New parts are trained with density-averaged links and varied density, and tested at other densities. Shelf parts stay until next touched. | LOG 12-08 15:09; `CLAUDE.md` |
-| 12-07 19:23 | **The bar for a part:** exact at its trained size in every seed. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
+| 12-07 19:23 | **For an exact operation**, the design goal is exact at trained size in every seed. For a graded port, declare its tolerance and timing from the consumer’s needs. Report both the passing checkpoints and the rate over all starts. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
 | 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
 | 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
 | 12-08 | **No reviewer step.** `REVIEW.md` and `review/` are kept as history; nothing in them is an open item. | `CLAUDE.md` |
 | 12-08 | **Game of Life is no longer a target.** A flat-grid rule gains nothing from shape. Its lessons are carried to shape-matched parts. | LOG 12-08 05:34 |
-| 12-07 / 12-08 | **A part that joins others must follow its current input** (one resting state per input). It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
+| 12-07 / 12-08 | **A stateless part must follow its current input.** For intentional memory, specify what writes, holds and releases it. It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
 | 12-06 | **Every hand rule gets a school eventually.** Hand-built parts are probes and the bar a school must reach. | log/2026-12-06 |
 | 12-06 | **Render every new volume** for the owner (`docs/volume/` viewer). | log/2026-12-06 |
 | 12-05 | **Main creature goal: the "super bug"**, assembled from catalog units, walking (a fruit fly as blueprint); a grasshopper later. | log/2026-12-05 |
@@ -101,7 +102,7 @@ neurons placed in space that hear each other by distance, with structure that ca
   - route (done);
   - **wiring** (round 1: the rules learn to doubt but do not beat one fixed fading speed);
   - **food timing** (not started);
-  - then whole-bug tuning.
+  - the earlier plan ended with whole-bug tuning. If this line resumes, identify the missing reaction and test its contribution in the frozen board.
 - Memory on raw activity (owner: "more fundamental working memory"):
   - the memory school held its patterns with a latch in each neuron;
   - the damage lesson repaired in 2 of 3 runs only with separate hearing (log/2026-12-06 17:10–17:55);
@@ -158,6 +159,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Next: a committed back-up unit lengthened by failing at the same place (memory bit / place map), or tiredness + a hold part; labels from walking starts.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
+- Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md)
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
 - Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
   is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing
@@ -192,7 +194,9 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 ## Cross-cutting questions worth keeping in view
 
-- **Volume descriptors (prototype 12-10).** Typed nested circuits compile to a flat schedule, with an exact Python reference and interpreted or specialized JavaScript. Examples reproduce the fundamental reflex and insulation bench. Next: port one shelf relay and one multi-input field part before shelf-wide conversion. [Method](volumes/README.md) · [Verification](log/2026-12-10/2223-descriptor-engine-checks-exact-circuits-across.md)
+- **Spatial biped foundation (12-11):** free pelvis, two three-axis spine joints, steerable hips and named joint interfaces. All 54 isolated actuator direction checks passed; neutral hand PD stood for 3 seconds in only 1/3 perturbed starts. Head-mounted vestibular sensors and a 24-channel relay-volume sensory map have been screened; matching tilt/acceleration inputs exposed the need for temporal fusion and uncertainty. Next: a spatial balance layer after the sensory uncertainty problem. [Body and limits](biped/SPATIAL.md) ? [Tilt cue test](log/2026-12-11/2151-tilt-acceleration-ambiguity-in-relay-volumes.md).
+
+- **Volume compiler.** Typed circuits compile to a flat schedule. The scalar examples have an exact Python reference, and the trained five-adder fly board has CPU and CUDA runners checked on recorded inputs. The proposed next milestone is one build and verification workflow for both kinds of circuit. [Compiler backlog](volumes/BACKLOG.md) · [Method](volumes/README.md) · [Scalar verification](log/2026-12-10/2223-descriptor-engine-checks-exact-circuits-across.md)
 - **Streamed curve fitting (exact circuit passed 12-10).** Product traces and repeated residual updates matched least-squares predictions in 189 line and quadratic streams. Fading reduced lag after a change and raised stationary error under noise. Next, choose and test the shape and topology for one trained product trace using controls from the extrapolation school, then challenge the readout with poorly spread samples and shorter settling. [Port notes](volumes/README.md#shape-and-topology-for-the-trained-port) · [Reproduction](volumes/README.md#streamed-curve-fitting) · [Replay source](docs/method/index.html#curve-fit)
 
 - **Socket tuning (backlog, 12-10).** Make the socket the unit of calibration in a compiled volume. Record its field mode, frame conversion, seam and delay. First test shared mode, opposed arrows through a half-turn, and separate modes at a fixed gain. Measure cancellation and cross-talk across rotations and densities. Then test bounded gains per mode using small signed probes, and check them on held-out amplitudes, orientations and parts. Keep the topological checks in Lean and the measured response with the compiled graph. [Compiled join bench](log/2026-12-10/2125-compiled-bump-graph-checks-and-bayesian-results.md).

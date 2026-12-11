@@ -1,0 +1,3 @@
+## 2026-12-11 21:23 — Prediction for relay ring sequence tape
+
+Design: inject a 16-tick balanced random +/-1 word into the join of an 8-slice shelf relay ring, then close the join and observe 10 cycles. Test three independent words/placement seeds, three shelf relays and densities 0.5, 1, 2, 3. Score each later cycle against the written word at a fixed delay chosen from the first observed cycle; report whole-word accuracy and bit accuracy, including the first cycle. This is a serial, externally controlled write and read, not independently addressable storage. Prediction: the low-pass relay blurs rapid changes; long runs survive better than alternating bits, and exact 16-bit words will rarely persist. Command: python memory/sequence_tape.py. Save raw results separately.

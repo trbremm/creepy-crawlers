@@ -1,0 +1,206 @@
+{
+  "target": {
+    "kernel": "dense-f64-host-io-v1",
+    "board": "2723dc294562fd426459208b02cc936e20f20199b5648dcf1ae23cd9230f71f1",
+    "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 1,
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "capability": [
+      7,
+      5
+    ],
+    "memory": 4294639616,
+    "driver": "581.29"
+  },
+  "min_batch": 1,
+  "max_batch": 256,
+  "samples_ms": {
+    "1": [
+      {
+        "cuda": 2.7223,
+        "native": 0.0723,
+        "cpu": 0.4917
+      },
+      {
+        "native": 0.0445,
+        "cpu": 0.4105,
+        "cuda": 2.0172
+      },
+      {
+        "cpu": 0.1924,
+        "cuda": 2.413,
+        "native": 0.0577
+      }
+    ],
+    "8": [
+      {
+        "cuda": 4.0922,
+        "native": 0.3433,
+        "cpu": 1.4998
+      },
+      {
+        "native": 0.1519,
+        "cpu": 0.3233,
+        "cuda": 1.3968
+      },
+      {
+        "cpu": 0.4735,
+        "cuda": 1.7434,
+        "native": 0.1417
+      }
+    ],
+    "64": [
+      {
+        "cuda": 2.6624,
+        "native": 1.3551,
+        "cpu": 2.0095
+      },
+      {
+        "native": 1.181,
+        "cpu": 1.3439,
+        "cuda": 1.9203
+      },
+      {
+        "cpu": 8.7099,
+        "cuda": 13.0101,
+        "native": 3.225
+      }
+    ],
+    "72": [
+      {
+        "cuda": 2.4182,
+        "native": 1.7169,
+        "cpu": 4.27
+      },
+      {
+        "native": 1.4893,
+        "cpu": 3.5217,
+        "cuda": 2.275
+      },
+      {
+        "cpu": 2.1581,
+        "cuda": 1.9757,
+        "native": 1.6578
+      }
+    ],
+    "76": [
+      {
+        "cuda": 2.9705,
+        "native": 2.6983,
+        "cpu": 4.2781
+      },
+      {
+        "native": 1.4117,
+        "cpu": 1.1456,
+        "cuda": 1.6515
+      },
+      {
+        "cpu": 9.2411,
+        "cuda": 10.2992,
+        "native": 6.5236
+      }
+    ],
+    "80": [
+      {
+        "cuda": 3.1188,
+        "native": 2.6918,
+        "cpu": 4.1538
+      },
+      {
+        "native": 1.534,
+        "cpu": 2.2357,
+        "cuda": 1.5399
+      },
+      {
+        "cpu": 1.514,
+        "cuda": 1.4384,
+        "native": 1.4509
+      }
+    ],
+    "88": [
+      {
+        "cuda": 3.1106,
+        "native": 1.8457,
+        "cpu": 4.1942
+      },
+      {
+        "native": 1.5816,
+        "cpu": 1.3982,
+        "cuda": 1.7331
+      },
+      {
+        "cpu": 2.0293,
+        "cuda": 1.2534,
+        "native": 1.3819
+      }
+    ],
+    "96": [
+      {
+        "cuda": 3.1895,
+        "native": 2.2096,
+        "cpu": 2.7459
+      },
+      {
+        "native": 1.5427,
+        "cpu": 2.0963,
+        "cuda": 0.9505
+      },
+      {
+        "cpu": 11.4803,
+        "cuda": 9.6577,
+        "native": 4.7574
+      }
+    ],
+    "128": [
+      {
+        "cuda": 3.1563,
+        "native": 3.4284,
+        "cpu": 4.7684
+      },
+      {
+        "native": 2.4704,
+        "cpu": 6.4968,
+        "cuda": 2.0043
+      },
+      {
+        "cpu": 2.0943,
+        "cuda": 1.5327,
+        "native": 2.0148
+      }
+    ],
+    "256": [
+      {
+        "cuda": 3.7573,
+        "native": 5.2929,
+        "cpu": 6.3233
+      },
+      {
+        "native": 5.6184,
+        "cpu": 5.9155,
+        "cuda": 1.6517
+      },
+      {
+        "cpu": 7.2949,
+        "cuda": 2.4199,
+        "native": 4.0894
+      }
+    ]
+  },
+  "native_digest": "d7fcc74c14cb30d90f0b3cf21c70b5a6d3f37f95d4251bd0580dda5fdd3170ae",
+  "native_max_replay_error": 3.0010716134398763e-16,
+  "choices": {
+    "1": "native",
+    "8": "native",
+    "64": "native",
+    "72": "native",
+    "76": "native",
+    "80": "cuda",
+    "88": "cuda",
+    "96": "cuda",
+    "128": "cuda",
+    "256": "cuda"
+  }
+}

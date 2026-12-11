@@ -7,6 +7,7 @@ from pathlib import Path
 import unittest
 
 from engine import Compiler, Link, execute, schedule
+from schedule_report import analyze
 
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +40,26 @@ def direct_reflex(delay, blocked, sign):
 
 
 class EngineTests(unittest.TestCase):
+    def test_schedule_report_tracks_weighted_join_after_pruning(self):
+        program = Compiler(descriptor("insulation")).build(prune_dead=True)
+        costs = {"copy": 1, "add": 1, "mul": 1, "root/right/leak": 20}
+        report = analyze(program, costs)
+        self.assertEqual(report["serial_work"], 33)
+        self.assertEqual(report["critical_path_cost"], 24)
+        self.assertEqual(report["critical_path"], [
+            "root/right/@other", "root/right/leak", "root/right/sum",
+            "root/right/gain", "root/right/result"])
+        self.assertEqual(report["nodes"]["root/right/@other"]["predecessors"], [])
+        self.assertEqual(set(report["nodes"]["root/right/sum"]["predecessors"]),
+                         {"root/right/leak", "root/right/keep"})
+        with self.assertRaisesRegex(ValueError, "cost"):
+            analyze(program, {"copy": 1})
+
+    def test_schedule_report_handles_empty_tick(self):
+        report = analyze({"steps": [], "names": []})
+        self.assertEqual(report["critical_path_cost"], 0)
+        self.assertEqual(report["levels"], [])
+
     def test_reflex_matches_independent_loop(self):
         result = execute(descriptor("reflex"))
         conditions = ((1, False, 1), (3, False, 1), (1, True, -1))

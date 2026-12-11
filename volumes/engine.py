@@ -85,6 +85,10 @@ class CircuitGraph:
 
 
 class Compiler:
+    types_allowed = TYPES
+    operations = OPS
+    literal = staticmethod(value_as)
+
     def __init__(self, descriptor):
         keys(descriptor, ("version", "entry", "modules", "cases"), ("description",))
         require(type(descriptor["version"]) is int and descriptor["version"] == 1, "Expected descriptor version 1")
@@ -92,7 +96,7 @@ class Compiler:
         self.entry = descriptor["entry"]
 
     def add(self, path, type_):
-        require(type_ in TYPES, f"{path}: unknown port type {type_!r}")
+        require(type_ in self.types_allowed, f"{path}: unknown port type {type_!r}")
         require(path not in self.types, f"Duplicate port {path}")
         self.types[path] = type_
         return path
@@ -102,7 +106,7 @@ class Compiler:
             raw = {"from": raw}
         if "value" in raw:
             keys(raw, ("value",))
-            return Link(None, 0, value_as(parameter(raw["value"], params), expected))
+            return Link(None, 0, self.literal(parameter(raw["value"], params), expected))
         keys(raw, ("from",), ("delay", "initial"))
         origin = raw["from"]
         require(origin in scope, f"Unknown socket {origin!r}")
@@ -112,7 +116,7 @@ class Compiler:
         require(type(delay) is int and delay >= 0, f"{origin}: invalid delay")
         require(delay or "initial" not in raw, f"{origin}: initial value requires a delayed link")
         default = False if expected == FLAG else 0
-        return Link(source, delay, value_as(parameter(raw.get("initial", default), params), expected))
+        return Link(source, delay, self.literal(parameter(raw.get("initial", default), params), expected))
 
     def declare(self, module, prefix):
         require(module in self.modules, f"Unknown module {module!r}")
@@ -143,8 +147,8 @@ class Compiler:
             else:
                 keys(node, ("op", "inputs"))
                 op = node["op"]
-                require(op in OPS, f"{location}: unknown operation {op!r}")
-                scope[f"{k}.out"] = self.add(location, OPS[op][1])
+                require(op in self.operations, f"{location}: unknown operation {op!r}")
+                scope[f"{k}.out"] = self.add(location, self.operations[op][1])
 
         for k, node in spec["nodes"].items():
             if k in children:
@@ -158,9 +162,10 @@ class Compiler:
             else:
                 op = node["op"]
                 args = node["inputs"]
-                require(isinstance(args, list) and len(args) == len(OPS[op][0]), f"{k}: wrong number of operands")
+                signature = self.operations[op][0]
+                require(isinstance(args, list) and len(args) == len(signature), f"{k}: wrong number of operands")
                 self.nodes[scope[f"{k}.out"]] = (op, [self.link(a, t, scope, params)
-                                                       for a, t in zip(args, OPS[op][0], strict=True)])
+                                                       for a, t in zip(args, signature, strict=True)])
         for k, out in spec["outputs"].items():
             self.nodes[outputs[k]] = ("copy", [self.link(out["source"], out["type"], scope, params)])
 

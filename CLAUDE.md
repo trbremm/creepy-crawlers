@@ -8,9 +8,9 @@ The owner wants to understand and *see* the complexity, not ship a product. Expl
 
 ## Machine
 
-ASUS TUF FX505DT, Windows 11: Ryzen 7 3750H (4 cores / 8 threads), usually a GTX 1650 (4 GB). The scripts currently run on the CPU with 1 thread per process (`torch.set_num_threads(1)`), so the fastest route is **several processes in parallel**.
+ASUS TUF FX505DT, Windows 11: Ryzen 7 3750H (4 cores / 8 threads), usually a GTX 1650 (4 GB). Many training scripts use one CPU thread per process. Independent seeds can run in parallel.
 
-Adding CUDA support (`.to(device)` for the model and batches) is worthwhile for the larger runs. Check `torch.cuda.is_available()` first.
+For deployment, verify a backend against reference outputs at startup and after reset, then measure the target board, batch size and hardware. The compiled fly timings cover board execution with host-visible outputs. Physics and sensing need separate timing. [Fly replay and calibration](log/2026-12-11/2136-native-fly-replay-and-three-way-deployment.md)
 
 ## Setup (PowerShell, in this folder)
 
@@ -71,14 +71,14 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
    - Bending in ordinary space does not scale; topology and built-in curvature do.
 7. **Seams are operations** (12-07). A seam turns a loop's carry over wherever it is placed, and several seams multiply out, in volumes trained with one seam. A twisted tree branch is a NOT.
 8. **Parts join through a standard port** (12-07). With the labelled port, separately trained adders and subtractors form random boards exact to 64 bits.
-9. **A part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
+9. **A stateless part must follow its current input** (12-07, two threads). Trained parts latch on what they saw first, which breaks joins. Training on late input or from the worst start cures it.
 10. **The seed picks the solution** (12-08). In the twist tree, 3 of 9 seeds fall into one failing family that shows by step 1,000.
 11. **Volumes must average, not sum** (12-08, PR 42). A part that sums over its neighbours only works at its trained point density and point places. A mean over neighbours plus a school at mixed density fixes it (relay: 100% followed from ¾× to 3× density, 3/3 seeds).
 12. **A part should be a field, not 16 neurons** (12-09). ½x failed because thinning deleted a part's unique points and left port rings uneven. Even port rings plus field parts (place and drive smooth in angle, resampled at any density; `library/fieldpart.py`) hold the adder and wave at ½x (3/3 seeds), relay 3/4; seek and ¼x still fail.
 
 ## Working agreement: mini skill schools that compound (owner, 2026-12-08)
 
-- **Think in schools.** Break every goal into small skills, each trained alone in its own small world against the standard port, frozen, put on the shelf (`library/parts/`, `PARTS.md`), and reused. Each new school stands on shelf parts and trains only what is new; creatures stack shelf skills (a spec in `library/compose.py`) instead of training monoliths. Prefer a geometric operation (ring, twist, mirror, seam, half turn) to a new school.
+- **Start creature schools from an emotional reaction.** Identify what the animal senses, what it needs, and what it should want as a result. Train that reaction at the standard port and test how frozen movement parts use it in the body. Prefer an existing shelf part or geometric operation wherever it already supplies a sense, computation or movement. See [AGENTS.md](AGENTS.md) for choosing the next experiment.
 - **Read `SCHOOLS.md` before designing a school.** It has the recipe, the checklist, and worked examples of how every working part was reached (what was tried, what failed, what fixed it). Site version: `docs/schools/`.
 
 ## Working agreement: autonomy and toys (owner, 2026-12-08 23:32)
@@ -122,7 +122,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Do not append to `LOG.md`.** It is now a fixed header. Sessions that started before the change may still append there; that is harmless (`.gitattributes` union-merges it). `python log/rotate.py`, run by anyone at the start of a new day, moves such entries into `log/<day>/` files; it makes the same change on any branch, so two sessions that both run it merge cleanly.
 - **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
-- Prefer several seeds over one. Say how many runs a claim rests on.
+- Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
 - **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
 - **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
 - **One shared `main` branch:** other sessions push to it. Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
