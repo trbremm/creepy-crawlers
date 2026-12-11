@@ -182,6 +182,15 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
       <tr><th scope="row">Spatial, capacitor and reflex</th><td>8.46 s</td><td>500</td><td>6 / 24</td></tr>
     </tbody>
   </table>
+  <section id="another-way-replay">
+    <h2>When a tentacle tries another way</h2>
+    <p>These are recorded live-body trials: movement changed the next sensation. A frozen shelf twist combines supplied wanting with a handwritten history of poor progress. The active arm uses a fixed hand-selected alternative when the reaction crosses a threshold; the neutral arm computes the same reaction without applying it.</p>
+    <p>Across 24 matched pairs, the active arm delivered once, lost contact 12 times and timed out 11 times. The neutral arm timed out in all 24. This shows a shared reaction port can influence both bug and tentacle bodies, not that it has learned to recognize a dead end or choose a successful tactic. Goal distance, evidence history and the motor alternative remain scaffolds.</p>
+    <label>Matched case <select data-case></select></label>
+    <label>Sample <input data-time type="range" min="0" max="0" value="0" step="1"></label>
+    <p><output data-reading aria-live="polite">Loading recordings…</output></p>
+    <p>Distance is from the simulator; urge is the shelf reaction. The two recordings may end at different times after intervention. <a href="../bolt/senses.html#bolt-evidence">Compare BOLT evidence memories</a>.</p>
+  </section>
   <h2 id="tissue-topology">How contact activity spreads</h2>
   <p>Three tissue layouts received the same recorded inputs from the four-arm spatial body. At 64 patches, seams brought median source-arm retention from 35% to 53% for self and object contact. They reduced response overlap for that pair, while overlap increased for inter-arm and object contact.</p>
   <div class="row"><label for="tissue-event">Recorded contact pair</label>
@@ -2172,5 +2181,6 @@ try {
 <script type="module" src="tissue-view.mjs"></script>
 <script src="../style/pin.js" data-pin="#tissue-plot, #cascade-plot"></script>
 <script type="module" src="cascade-view.mjs"></script>
+<script src="another-way-replay.js"></script>
 </body>
 </html>
