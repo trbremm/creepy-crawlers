@@ -119,6 +119,20 @@ li.win::marker{content:'✓  '}li.fail::marker{content:'✗  '}li.mix::marker{co
   </div>
   <p>Cutting both split paths took joint leakage from 3.17 bits to zero on the 81-pair compilation grid and a separate 81-pair validation grid, at a bin width of 0.0625 after 32 ticks. Cutting the last adder failed the sum contract on 72 compilation pairs. <a id="pruning-report" href="results/arrow_pruning_20261211.json">Download the circuit and every tested cut</a>.</p>
 
+  <h3 id="creature-cuts">Cuts inside running creatures</h3>
+  <p>The same pass screened readout cuts in the fruit fly, biped, and seeing bug. For each setup, three shelf seeds ran in one world for selection and a second world for validation. A cut had to preserve the measured trajectory and scores and keep the intended port information at both tested resolutions.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Creature and task</th><th scope="col">Decision</th><th scope="col">Matched trajectories</th><th scope="col">Candidate leakage at 0.0625 (bits)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fruit fly in flight</th><td>Disconnect the lateral climb and turn readouts</td><td>6/6</td><td>0.056 → 0</td></tr>
+      <tr><th scope="row">Biped at fixed speed</th><td>Remove the unused mark volume from recurrent updates</td><td>6/6</td><td>0 → 0</td></tr>
+      <tr><th scope="row">Biped walking to a mark</th><td>Keep the mark volume</td><td>0/6 for the cut</td><td>0.056 → 0</td></tr>
+      <tr><th scope="row">Seeing bug</th><td>Keep the mirrored eye pass</td><td>0/6 for the cut</td><td>1.141 → 1.585</td></tr>
+    </tbody>
+  </table></div>
+  <p>Leakage is the mean over the three seeds. The reset probes hold the sum or bearing fixed and vary the input split or target distance. The fly cuts disconnect wires at the readout. Both recurrent adders still run.</p>
+  <p><b>The response curve matters.</b> A straight-line replacement through the endpoints removed all measured curvature from the fly's climb and turn responses while preserving all target bits at both resolutions. The accepted fly cuts preserved the actual curves and trajectories. The pruning check compares unquantized output at five target levels for each nuisance input. <a href="results/creature_prune_20261211.json">Download the creature results and curve comparisons</a>.</p>
+
   <h2 id="sleep">The sleep balance</h2>
   <p>Each arrow adder sits behind a scale S on its inputs: out = part(S a, S b) / S. For an exact adder this is the same sum at any S, so the board's law does not change. A trained part is only precise over some range of arrow lengths, so S moves the traffic to where the part is best. The creature records a day of its join traffic on calibration worlds; when a new creature is built, each of its adders replays that traffic through <b>its own</b> points (its own cloud, at its density) at a grid of scales and keeps the one with the smallest error against a + b. No task teacher, no training: one number per adder component. Judged on fresh worlds against the toy's wiring.</p>
   <div id="balance"></div>
