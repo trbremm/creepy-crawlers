@@ -1,47 +1,86 @@
-import { Runner, drive, gates, patch, onIce } from './course.js';
+import { Runner, patch, onIce } from './course.js';
+import experience from './experience-school.js';
+import { approachScene, practiceOnce, randomStream } from './experience.js';
+
+const banks={fresh:[0,0],ahead:experience.memories.ahead.slice(),behind:experience.memories.behind.slice()};
+const practiceCount={ahead:0,behind:0};
+const baselines={ahead:0,behind:0};
+let practicing=false;
 
 const $ = id=>document.getElementById(id);
 const ports = {...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
   weights:BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11)};
-const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',
-  w:'up',s:'down',a:'left',d:'right'};
-const presses=new Map();
 let pilots, course, running=false, last=0, debt=0, frame;
+const storageKey='bolt.drive-and-practice.v1';
+let savedResponse=[1,1],lastSavedAt=0, storageAvailable=true;
+const validPair=(v,min,max)=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isFinite(n)&&n>=min&&n<=max);
+try{
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved){
+    if(validPair(saved.response,0.45,1.3))savedResponse=saved.response;
+    for(const side of ['ahead','behind']){
+      if(validPair(saved.banks?.[side],-0.3,0.3))banks[side]=saved.banks[side];
+      if(Number.isFinite(saved.baselines?.[side]))baselines[side]=saved.baselines[side];
+      if(Number.isSafeInteger(saved.count?.[side])&&saved.count[side]>=0)practiceCount[side]=saved.count[side];
+    }
+    if(['balanced','left','right'].includes(saved.body))$('drive-body').value=saved.body;
+    if(['learn','freeze','off'].includes(saved.mode))$('drive-mode').value=saved.mode;
+    if(Object.hasOwn(banks,saved.history))$('history').value=saved.history;
+  }
+}catch{ /* Missing or unreadable storage starts a fresh session. */ }
+function save(){
+  if(!pilots)return;
+  savedResponse=pilots[0].tuner.response.slice();
+  try{
+    localStorage.setItem(storageKey,JSON.stringify({response:savedResponse,banks,baselines,count:practiceCount,
+      body:$('drive-body').value,mode:$('drive-mode').value,history:$('history').value}));
+  }catch{storageAvailable=false;}
+  $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
+}
+function configureDrive(){
+  const body=$('drive-body').value;
+  for(const pilot of pilots)pilot.bodyResponse=[body==='left'?0.65:1,body==='right'?0.65:1];
+  pilots[0].calibrate=$('drive-mode').value!=='off';
+  pilots[0].freezeCalibration=$('drive-mode').value==='freeze';
+}
+for(const id of ['drive-body','drive-mode'])$(id).onchange=()=>{configureDrive();save();draw();};
+window.addEventListener('pagehide',save);
 function message(text){$('status').textContent=text;}
 function reset(){
   stop();
-  pilots=[new Runner(ports,true),new Runner(ports,false)];
-  course=gates.map(p=>p.slice());debt=0;
+  if(pilots)save();
+  pilots=[new Runner(ports,true,savedResponse),new Runner(ports,false)];
+  configureDrive();
+  applyHistory();
+  course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
-  $('run').textContent='Start run';message('Ready');draw();
+  $('run').textContent='Start run';$('run').disabled=true;message('Choose a target');draw();
 }
 function stop(){
-  running=false;cancelAnimationFrame(frame);presses.clear();
-  document.querySelectorAll('.held').forEach(el=>el.classList.remove('held'));
+  running=false;cancelAnimationFrame(frame);
 }
 function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
-  if(pilots.every(p=>p.index===course.length))reset();
+  if(pilots.every(p=>p.index===course.length))return;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
 function tick(now){
   if(!running)return;
   debt+=Math.min(0.1,(now-last)/1000);last=now;
-  const held=new Set(presses.values());
-  const powers=drive(Number(held.has('up'))-Number(held.has('down')),Number(held.has('right'))-Number(held.has('left')));
   while(debt>=ports.dt){
     for(const pilot of pilots){
       const before=pilot.index;
-      pilot.step(course,powers);
-      if(before!==pilot.index)message((pilot.learned?'Memory pilot':'Your sphere')+
+      pilot.step(course);
+      if(before!==pilot.index)message((pilot===pilots[0]?'Memory pilot':'Ghost')+
         (pilot.index===course.length?' finished in '+pilot.time.toFixed(2)+' s':' cleared beacon '+pilot.index));
     }
     debt-=ports.dt;
   }
   draw();
+  if(now-lastSavedAt>=1000){save();lastSavedAt=now;}
   if(pilots.every(p=>p.index===course.length)){
-    stop();$('run').textContent='Run again';message('Both finished · Memory '+pilots[0].time.toFixed(2)+' s · You '+pilots[1].time.toFixed(2)+' s');
+    stop();$('run').disabled=true;$('run').textContent='Start run';message('Both arrived. Choose another target.');
   }else frame=requestAnimationFrame(tick);
 }
 
@@ -66,11 +105,11 @@ function board(name,p){
     ctx.fillStyle=i<p.index?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y);
   }
-  const tone=p.learned?'#296558':'#a74d29';
+  const tone=p===pilots[0]?'#296558':'#596c80';
   ctx.beginPath();for(const [i,pos] of p.path.entries()){const [x,y]=px(pos);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
   ctx.lineWidth=3;ctx.strokeStyle=tone;ctx.stroke();
   const [x,y]=px(p.ball.pos),r=ports.arena.radius*scale;
-  const paint=ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,p.learned?'#8bb2a0':'#e5af78');paint.addColorStop(1,tone);
+  const paint=ctx.createRadialGradient(x-r*.35,y-r*.45,0,x,y,r);paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,p===pilots[0]?'#8bb2a0':'#c2cfdb');paint.addColorStop(1,tone);
   circle(x,y,r);ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle='#44382c';ctx.lineWidth=1.5;ctx.stroke();
   ctx.save();ctx.translate(x,y);ctx.rotate(p.ball.th);ctx.fillStyle=tone;
   ctx.beginPath();ctx.moveTo(r*2,0);ctx.lineTo(r*.8,-4);ctx.lineTo(r*.8,4);ctx.fill();ctx.restore();
@@ -79,7 +118,8 @@ function board(name,p){
     ' · Motors '+p.applied.join(' / ');
 }
 function draw(){
-  board('auto',pilots[0]);board('manual',pilots[1]);
+  $('calibration').textContent='Learned response · Left '+Math.round(100*pilots[0].tuner.response[0])+'% · Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
+  board('auto',pilots[0]);board('baseline',pilots[1]);
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
   $('bar').style.width=percent+'%';
@@ -87,37 +127,44 @@ function draw(){
   $('signal').textContent=r.write===undefined?'Waiting for motion.':
     (r.cue==null?'Awaiting acceleration':r.cue.toFixed(2)+' m/s² forward')+' · Recall '+(r.write>=0?'+':'')+(100*r.write).toFixed(1)+' cm along heading';
 }
+function applyHistory(){
+  const bank=$('history').value;
+  pilots[0].acquired=banks[bank].slice();
+  $('writes').textContent='Acquired socket writes: '+banks[bank].map(v=>(v*100).toFixed(2)+' cm').join(' / ');
+  $('practice').disabled=practicing || bank==='fresh';
+}
+$('history').onchange=()=>{applyHistory();save();};
+$('practice').onclick=async()=>{
+  const side=$('history').value;
+  if(practicing || side==='fresh')return;
+  practicing=true;applyHistory();
+  try{
+    const random=randomStream(2101+practiceCount[side]++);
+    let writes=banks[side].slice();
+    for(let i=0;i<16;i++){
+      $('practice-status').textContent='Practicing targets '+side+' ('+(i+1)+' / 16)';
+      await new Promise(resolve=>setTimeout(resolve,0));
+      const next=practiceOnce(ports,approachScene(random,side),writes,baselines[side],random,experience.school);
+      writes=next.writes;baselines[side]=next.baseline;
+    }
+    banks[side]=writes;
+    save();
+    $('practice-status').textContent='Updated the '+side+' history from 16 individual approaches.';
+  }finally{practicing=false;applyHistory();}
+};
 $('run').onclick=toggle;$('reset').onclick=reset;
 $('swap').onclick=()=>{
   const p=pilots[0];p.swap=!p.swap;
   $('swap').setAttribute('aria-pressed',String(p.swap));$('swap').textContent=p.swap?'Restore outcomes':'Swap outcomes';
 };
-for(const [i,name] of ['auto','manual'].entries())$(name).onclick=e=>{
-  const index=pilots[i].index;if(index>=course.length)return;
+for(const name of ['auto','baseline'])$(name).onclick=e=>{
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(.15,Math.min(limit-.15,v));
-  course[index]=[inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)];
-  draw();message('Moved beacon '+(index+1)+' on both courses');
+  course.push([inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)]);
+  const idle=$('run').disabled;
+  $('run').disabled=false;
+  if(idle)toggle();
+  draw();message('Target '+course.length+' placed');
 };
-function press(id,direction){
-  if(pilots[1].index===course.length)return;
-  if(!running)toggle();
-  presses.set(id,direction);
-  document.querySelector('[data-key="'+direction+'"]').classList.add('held');
-}
-function release(id){
-  const direction=presses.get(id);presses.delete(id);
-  if(direction&&![...presses.values()].includes(direction))document.querySelector('[data-key="'+direction+'"]').classList.remove('held');
-}
-window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return;
-  const key=e.key.length===1?e.key.toLowerCase():e.key;
-  if(keys[key]){e.preventDefault();if(!e.repeat)press('k'+e.code,keys[key]);}
-});
-window.addEventListener('keyup',e=>release('k'+e.code));
-for(const button of document.querySelectorAll('[data-key]')){
-  button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);press(e.pointerId,button.dataset.key);});
-  button.addEventListener('lostpointercapture',e=>release(e.pointerId));
-}
 window.addEventListener('blur',()=>{if(running)toggle();});
 reset();
