@@ -1,4 +1,5 @@
 import { makeBumpTrial, record, TARGET_MODES } from './twin.mjs';
+import { traceMotionShortfall } from './shortfall.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('world');
@@ -16,6 +17,7 @@ function redraw() {
   const i = Math.min(run.telemetry.length - 1, Math.round(elapsed / 0.02));
   const pose = run.truth.poses[i];
   const sample = run.telemetry[i];
+  const motion = run.motionShortfall[i];
   const hit = run.truth.impacts.find(event => event.kind === 'target');
   const sx = arenaWidth / run.parameters.width;
   const sy = (arenaBottom - arenaTop) / run.parameters.height;
@@ -58,6 +60,9 @@ function redraw() {
          { w: 1.45, wob: 0.2, ends: false });
   P.seg(timeX(sample.t), chartTop - 2, timeX(sample.t), chartBottom + 4, { a: 0.67, ends: false });
   for (let t = 0; t <= 4; t++) P.label(`${t} s`, timeX(t), H - 11, { size: 13, align: 'center' });
+  $('shortfall').textContent = 'Forward speed ' + motion.measuredSpeed.toFixed(2) + ' / ' +
+    motion.expectedSpeed.toFixed(2) + ' m/s expected · Shortfall ' + motion.shortfall.toFixed(2) +
+    (motion.sustained ? ' · Sustained' : '') + (motion.impact ? ' · Acceleration spike' : '');
   $('time').value = sample.t;
   $('time-value').textContent = `${sample.t.toFixed(2)} s`;
 }
@@ -111,6 +116,9 @@ function prepare() {
     runs = Object.fromEntries(modes.map(key => [
       key, record(makeBumpTrial({ mode: key, speed, heading, parameters: { restitution, ...noise } })),
     ]));
+    for (const run of Object.values(runs)) {
+      run.motionShortfall = traceMotionShortfall(run.telemetry, run.parameters, new globalThis.EffortCell());
+    }
     $('results').replaceChildren(...modes.map(key => {
       const label = document.querySelector(`[data-mode="${key}"]`).textContent;
       const event = runs[key].truth.impacts.find(impact => impact.kind === 'target');
@@ -132,6 +140,7 @@ function prepare() {
     $('export').disabled = true;
     $('results').replaceChildren();
     $('status').textContent = error.message;
+    $('shortfall').textContent = '';
     P.ground(W, H);
   }
 }
