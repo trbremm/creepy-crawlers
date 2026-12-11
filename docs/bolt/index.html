@@ -4,22 +4,29 @@
 <title>BOLT · Twin run</title><link rel="stylesheet" href="../style/pyro.css"><link rel="stylesheet" href="course.css">
 </head><body><main>
 <nav><a href="../">← Creepy Crawlers</a></nav>
-<header><div><h1>BOLT twin run</h1><p>Race the curved tree through four beacons. The striped patch has low grip.</p></div>
+<header><div><h1>BOLT twin run</h1><p>Click or tap to place a target. Both spheres steer themselves. The striped patch has low grip.</p></div>
 <div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></header>
 <div class="boards">
-<section aria-labelledby="auto-title"><div class="heading"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 4</output></div>
-<canvas id="auto" width="600" height="450" aria-label="Memory pilot course. Click to move its next beacon."></canvas>
+<section aria-labelledby="auto-title"><div class="heading"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output></div>
+<canvas id="auto" width="600" height="450" aria-label="Memory pilot course. Tap to add a target."></canvas>
 <p id="auto-stats" class="stats"></p>
 <div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
 <div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
-<p id="signal"></p></div></section>
-<section aria-labelledby="manual-title"><div class="heading"><h2 id="manual-title">Your sphere</h2><output id="manual-count">0 / 4</output></div>
-<canvas id="manual" width="600" height="450" aria-label="Manual course. Click to move your next beacon."></canvas>
-<p id="manual-stats" class="stats"></p>
-<div class="panel"><strong>Drive</strong><div class="pad" aria-label="Manual motor controls">
-<button data-key="up" aria-label="Forward">↑</button><button data-key="left" aria-label="Turn left">←</button><button data-key="down" aria-label="Reverse">↓</button><button data-key="right" aria-label="Turn right">→</button></div>
-<p>Hold arrows or WASD to drive. Release to coast.</p></div></section></div>
-<div class="foot"><output id="status" role="status">Ready</output><span>Click either course to move its next beacon for both pilots.</span></div>
+<p id="signal"></p>
+<label for="drive-body">Drive condition (both spheres)</label>
+<select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
+<label for="drive-mode">Motor calibration</label>
+<select id="drive-mode"><option value="learn">Learn while rolling</option><option value="freeze">Use frozen calibration</option><option value="off">Bypass calibration</option></select>
+<p id="calibration"></p><small id="save-status"></small>
+<label for="history">Transplant a practice history</label>
+<select id="history"><option value="fresh">Before practice</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
+<button id="practice" disabled>Practice again</button>
+<p id="writes"></p><p id="practice-status" role="status">Both histories start with 64 pairs of practice runs. Switch histories while rolling, or reset to compare the same start.</p></div></section>
+<section aria-labelledby="baseline-title"><div class="heading"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output></div>
+<canvas id="baseline" width="600" height="450" aria-label="Handwritten ghost course. Tap to add a target."></canvas>
+<p id="baseline-stats" class="stats"></p>
+<div class="panel"><p>The ghost steers from exact position, heading and velocity. Both spheres face the same floor, motor condition and command delay.</p></div></section></div>
+<div class="foot"><output id="status" role="status">Ready</output><span>Tap either course to queue another target.</span></div>
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="twin.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>

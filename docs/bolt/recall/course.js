@@ -1,4 +1,5 @@
 import { LiveRecall } from './live.js';
+import { DriveCalibration } from './drive-calibration.js';
 
 export const start = [0.50, 1.18];
 export const gates = [[0.56,0.83], [0.93,0.52], [1.50,0.75], [1.43,1.15]];
@@ -8,17 +9,22 @@ const pose = b => ({pos:b.pos.slice(),th:b.th,velocity:b.velocity.slice(),yawRat
 const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
 
 export class Runner {
-  constructor(ports, learned) {
+  constructor(ports, learned, response=[1,1]) {
     this.ports=ports;
     this.learned=learned;
+    this.bodyResponse=[1,1];
+    this.calibrate=false;
+    this.tuner=new DriveCalibration(response);
     this.index=0;
     this.time=0;
     this.hits=0;
     this.swap=false;
+    this.acquired=[0,0];
     this.checkpoint=start;
     this.respawn(start);
   }
   respawn(pos) {
+    this.tuner.clearTransient();
     this.ball=new this.ports.RollingBall();
     this.ball.pos=pos.slice();
     this.queue=Array.from({length:4},()=>[0,0]);
@@ -44,13 +50,17 @@ export class Runner {
     this.observations.push(pose(b));
     const observation=this.observations.shift();
     if(this.learned){
-      this.recall.receive(this.rig.capture(b));
+      const packets=this.rig.capture(b);
+      this.recall.receive(packets);
+      if(this.calibrate && !this.freezeCalibration)this.tuner.observe(packets);
       this.recall.swapped=this.swap;
+      this.recall.acquired=this.acquired;
       this.command=this.recall.step(observation,course[this.index],this.command);
-    }else this.command=manual.slice();
-    this.queue.push(this.command);
+    }else this.command=manual ? manual.slice() : ghostPursuit(b,course[this.index]);
+    this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
     this.applied=this.queue.shift();
-    b.step(...this.applied);
+    this.tuner.applied(this.applied,this.ports.dt);
+    b.step(...this.applied.map((v,i)=>v*this.bodyResponse[i]));
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
     if(b.hitWall){this.hits++;this.wait=30;}
     else if(distance(b.pos,course[this.index])<=0.105){
@@ -62,4 +72,17 @@ export class Runner {
 
 export function drive(forward, turn) {
   return [forward*175+turn*115, forward*175-turn*115].map(x=>Math.max(-255,Math.min(255,x)));
+}
+
+// Exact state provides the reference pilot's bearing and stopping feedback.
+function ghostPursuit(ball,goal){
+  const dx=goal[0]-ball.pos[0],dy=goal[1]-ball.pos[1];
+  const bearing=Math.atan2(dy,dx)-ball.th;
+  const angle=Math.atan2(Math.sin(bearing),Math.cos(bearing));
+  const forward=ball.velocity[0]*Math.cos(ball.th)+ball.velocity[1]*Math.sin(ball.th);
+  const targetSpeed=Math.min(0.31,1.8*Math.hypot(dx,dy))*Math.max(0,Math.cos(angle));
+  const clamp=(v,max)=>Math.max(-max,Math.min(max,v));
+  const thrust=clamp(0.60*targetSpeed+1.7*(targetSpeed-forward),0.65);
+  const steer=clamp(0.8*angle-0.16*ball.yawRate,0.62);
+  return [thrust+steer,thrust-steer].map(v=>Math.round(255*clamp(v,1)));
 }

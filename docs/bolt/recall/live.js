@@ -12,6 +12,7 @@ export class LiveRecall {
     this.state = [0, 0];
     this.activity = [0, 0];
     this.outcomes = this.school.records.map(record => record[1]);
+    this.acquired = [0, 0];
     this.swapped = false;
   }
 
@@ -28,7 +29,8 @@ export class LiveRecall {
     const c = Math.cos(pose.th), s = Math.sin(pose.th);
     const dx = goal[0] - pose.pos[0], dy = goal[1] - pose.pos[1];
     const target = [dx*c + dy*s, -dx*s + dy*c];
-    const outcomes = this.swapped ? this.outcomes.slice().reverse() : this.outcomes;
+    const outcomes = this.outcomes.map((v,i)=>v+this.acquired[i]);
+    if(this.swapped)outcomes.reverse();
     // Scale the longitudinal recall write with remaining beacon distance so a
     // stored displacement does not leave a permanent offset at a checkpoint.
     const reach = Math.min(1, Math.hypot(dx,dy));
