@@ -56,6 +56,10 @@ Python uses exact rational arithmetic as the reference. Both JavaScript backends
 
 The [one-bit latch](examples/latch.json) compares two histories followed by identical input. Its write pulse reaches the latch one tick later. Pruning keeps that pulse and the stored bit, removes one unused delayed operation, and shrinks the schedule's history depth from six ticks to two.
 
+Run `python volumes/schedule_report.py volumes/examples/insulation.json` for a deployment report on each pruned case. Each node lists its immediate same-tick predecessors. Nodes in a level can run together, and each node may start as soon as its own predecessors finish. This assumes one tick at a time with previous history available throughout the tick.
+
+By default the report counts operations. Pass `--costs target.json` to weight the critical path with measured nanoseconds. Supply a positive cost for every emitted operation, optionally overriding individual node paths (for example `{"copy": 1, "mul": 3, "add": 2, "root/right/leak": 5}` contains illustrative weights for insulation). The weighted path estimates an ideal latency floor with unlimited workers and no dispatch or contention. To measure two independent deployed fly field kernels locally, run `node volumes/bench/field_pair.cjs`. It checks both output traces and prints per-seed p99 tick times.
+
 ```sh
 python volumes/engine.py volumes/examples/latch.json --prune-dead --out latch-pruned.json --emit-js latch-pruned.mjs
 node volumes/engine.mjs latch-pruned.json
@@ -82,6 +86,70 @@ The two runners consume a checksum from the same pulse sequence. C++ reuses a ca
 The prototype runs exact scalar primitives. Trained shelf parts still need a small adapter contract covering field shape and type, frame, density and weight identity, state layout, and numeric precision. A calibrated socket should carry a separate measured record (gain, delay, angular bias, silence and test range). Start with one relay and one multi-input field part, comparing against the existing Python and JavaScript reference runs before attempting a shelf-wide conversion.
 
 ## Compiler backlog
+
+See the [prioritized compiler backlog](BACKLOG.md) for milestones and acceptance checks.
+
+## Deployment
+
+### Deploy the fly's five trained field adders
+
+The [fly board](boards/fly.json) selects one exported weight set by seed and density. Each `fly_field_adder` takes two `arrow64` inputs (two binary64 components each) and emits one arrow. A cell owns one recurrent binary64 value per neuron. Reset zeros that state and the delayed port history. All five cells share the trained weights. The board accepts the eight scaled drive vectors from the controller and exposes the five named outputs. The eyes, optional brake, sensor scaling and wing controls run in the host.
+
+From the repository root, choose unused output paths and run:
+
+```sh
+python volumes/field_board.py volumes/boards/fly.json board.json
+python volumes/schedule_report.py volumes/boards/fly.json
+node volumes/bench/fly_replay.cjs board.json replay.json
+python volumes/bench/fly_torch.py board.json replay.json
+```
+
+In Node, instantiate `new FieldRunner(board)` from `volumes/field_runner.cjs` with the parsed bundle. Call `step(drives)` once per controller tick and `reset()` for a new flight. The bundle includes all selected weights. The replay compares every named output against the shipped browser controller, then times the Node CPU runner. The PyTorch benchmark exercises the same one-tick board with matching CPU-resident drives and host-visible outputs.
+
+### Select a backend for a batched PyTorch board
+
+Use the replay from the fly-board example to calibrate the deployment machine. The following commands measure p99 from CPU-resident input through CPU-visible output. Each batch size gets three paired runs with 50 warmup and 200 measured ticks per backend per run. Calibration uses one CPU thread.
+
+```sh
+python volumes/bench/fly_crossover.py board.json replay.json calibration.json
+python volumes/bench/fly_crossover.py board.json replay.json validation.json --validate calibration.json --sizes 64 72 88 104 120 136 152 168 184 200 216 232 248 256
+```
+
+In a Python application with `volumes` on its import path:
+
+```python
+import json
+from pathlib import Path
+import torch
+from torch_board import BatchedBoard
+
+torch.set_num_threads(1)
+board = json.loads(Path("board.json").read_text())
+profile = json.loads(Path("calibration.json").read_text())
+runner = BatchedBoard.deploy(board, batch=128, profile=profile)
+with torch.inference_mode():
+    outputs = runner.step(drives)  # CPU float64 [batch, declared inputs, 2]
+```
+
+The picker selects once when the batch starts, so recurrent state stays on one device. The cutoff is the lowest sampled size in the consecutive upper range where CUDA wins a majority of rounds and its median paired p99 is at least 10% lower. CPU is the fallback outside the calibrated range, when CUDA is unavailable, or when the board, host or runtime fingerprint differs. Recalibrate after changing the kernel, hardware, precision, thread settings or transfer pattern.
+
+### Deploy the sparse native CPU runner
+
+The [C++ runner](native/field_board.cpp) compiles the trained board into a shared library. Every fly owns separate state for its five cells. The library stores one copy of the binary64 weights and walks the incoming connections of each recurrent neuron in export order. Field-input neurons take their values directly from the drives. Each tick reads delayed arrows from the previous output buffer.
+
+Run these commands from the repository root. On Windows, use an x64 Visual Studio developer shell. On Linux or macOS, set `CXX` to a C++17 compiler or use the default `c++`.
+
+```sh
+python volumes/native_board.py board.json
+python volumes/bench/fly_crossover.py board.json replay.json three-way.json --native --sizes 1 4 8 16 32 48 64 80 96 128 192 256
+python volumes/bench/fly_crossover.py board.json replay.json three-way-check.json --native --validate three-way.json --sizes 1 8 24 48 56 64 72 80 88 96 112 128 192 256
+```
+
+Pass the loaded three-way profile to `BatchedBoard.deploy` as above. The picker uses native at a sampled batch size when its median paired p99 is at least 10% lower than each PyTorch backend. Below the CUDA cutoff it retains an established native choice while native p99 stays within 5% of PyTorch CPU. This avoids switching CPU implementations for a near tie. Between sampled sizes both neighbors must qualify. Otherwise it applies the calibrated PyTorch CPU/CUDA rule. The profile checks the native library digest at startup. After rebuilding the library, recalibrate to use the new binary. Earlier two-backend profiles still work.
+
+The [Ryzen 7 3750H / GTX 1650 deployment profile](results/fly_deployment_3750h_gtx1650.json) combines the first two sweeps on the seed-1 density-2 board. With the matching library and thread settings, it selects C++ for 1–79 flies and CUDA for 80–256. With the same host profile and a missing or different native binary it uses PyTorch CPU below 80. Selection happens once at board construction.
+
+Python callers may also instantiate `NativeBoard(board, batch)` from `volumes/native_board.py`. The library itself has a [C interface](native/field_board.h) and accepts caller-owned host buffers. The Python wrapper passes a contiguous CPU float64 tensor and allocates an independent output tensor per tick. Both the wrapper call and output allocation are included in p99.
 
 ### Sanity checks for descriptor compilation
 
