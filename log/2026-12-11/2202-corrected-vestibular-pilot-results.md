@@ -1,0 +1,18 @@
+## 2026-12-11 22:02 — Corrected vestibular pilot results
+
+Ran `python biped/vestibular_school.py` using the [initial design](2158-prediction-for-temporal-vestibular-volume-school.md) and the [corrected control protocol](2200-prediction-for-corrected-vestibular-reset.md). Isolated, synthetic sensor replay only: known level start, a finite gyro pulse with varied sign/start/duration and optional missing samples; no accelerometer, physical head movement, learned balance or closed-loop body. Two independently learned FieldPart point-cloud volumes encode tilt and validity with field inputs for rate and sample presence. Each learned arm has 3 independent seeds, 200 updates, 1x curriculum followed by 0.5x/1x/2x/3x, fresh clouds and jitter 0.05. Fresh exam: 128 generated sequences per seed and a fresh placement at each density. Per-seed examination sets differ, but each arm uses the same held-out data for that seed. No checkpoint selection or trained part promoted.
+
+| Arm | Seed | Known-sample tilt RMSE (radians), 0.5x / 1x / 2x / 3x | Fraction of missing-history samples marked unknown, 0.5x / 1x / 2x / 3x |
+|---|---:|---|---|
+| Recurrent | 11 | .147 / .132 / .143 / .134 | 0 / 0 / 0 / 0 |
+| Recurrent | 29 | .127 / .129 / .130 / .127 | 0 / 0 / 0 / 0 |
+| Recurrent | 47 | .120 / .122 / .122 / .159 | .412 / .952 / .060 / .270 |
+| Current-only | 11 | .131 / .135 / .132 / .133 | 0 / 0 / 0 / 0 |
+| Current-only | 29 | .126 / .126 / .125 / .126 | 0 / 0 / 0 / 0 |
+| Current-only | 47 | .116 / .115 / .116 / .115 | 0 / 0 / 0 / 0 |
+
+A constant zero-tilt prediction gives .130 / .126 / .116 rad RMSE on the three seed-specific exams, which includes initial and pre-gap known samples. None of the recurrent models met the predefined .08 rad error at any density. At 1x seed 47 met the .95 missing-unknown fraction, but not the angle criterion or the density criterion. Current-only uses two updates on the same present record after reset, and has no access to prior records; this fixes the original one-step port flaw but is not a matched computation budget. The values above are aggregate over all known or unknown ticks, not balanced per episode, nor a latency test.
+
+Identical-input ambiguity control: the same supplied +0.4 rad/s gyro pulse corresponds either to a true +0.32 rad rotation or a level head with an identical hidden bias. The two inputs and each model's outputs are identical. In 11/12 recurrent seed-density settings the validity output said known; angle outputs on the pair ranged from -.043 to .124 rad. Thus these settings are confidently more than .08 rad wrong for the true-rotation case. The one remaining setting said unknown. This is a deliberately constructed non-identifiability witness; the pre-run simultaneous requirement to both recover clean tilt and reject identical hidden bias is impossible without an independent cue or trusted assumption and is not an achievable standalone pass bar. No inference about real bias statistics follows.
+
+Prediction that the recurrent field would beat the current-only control is not supported; neither learned reliable integration or loss of validity. Do not shelf the models. Next first isolate a bounded gyro integration volume against the exact accumulator with known clean gyro and no missing samples, including opposite rate histories and a zero-rate suffix, then school a separate validity/expiry volume using explicit presence before joining them. Use the already-tested Bolt timing and calibration contracts; only then add bias or another independent orientation cue. [Code](../../biped/vestibular_school.py) · [all weights and scores](../../biped/results/vestibular_school_20261211_corrected.json) · [original invalid control](../../biped/results/vestibular_school_20261211.json).
