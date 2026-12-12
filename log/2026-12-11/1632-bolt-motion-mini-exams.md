@@ -1,6 +1,6 @@
 # Four small exams for BOLT motion sensing
 
-The local packet and leveling references pass their clean checks. Stationary calibration handles constant bias, and a bias change after calibration still contaminates the acceleration reading. The shell test makes the hardest part explicit. Identical current encoder and accelerometer packets can correspond to different ground velocities. A fresh, independently valid reference velocity resolves this constructed ambiguity for as long as that reference remains valid. [Pre-run prediction](bolt-motion-mini-exams-pre-run.md)
+The local packet and leveling references pass their clean checks. Stationary calibration handles constant bias, and a bias change after calibration still contaminates the acceleration reading. The shell test makes the hardest part explicit. Identical current encoder and accelerometer packets can correspond to different ground velocities. A fresh, independently valid reference velocity resolves this constructed ambiguity for as long as that reference remains valid. [Pre-run prediction](1632-bolt-motion-mini-exams-pre-run.md)
 
 | Mini-exam | Input and output | Observed result |
 |---|---|---|
