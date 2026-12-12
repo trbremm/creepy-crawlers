@@ -84,9 +84,9 @@ function validate(settings, start, velocity, target) {
   }
 }
 
-export function freeRollVelocity(velocity, command, config) {
+export function freeRollVelocity(velocity, command, config, surfaceDrag = 0) {
   const desired = scale(direction(command.heading), clamp(command.speed, 0, config.maxSpeed));
-  const drive = sub(scale(sub(desired, velocity), 1 / config.motorTau), scale(velocity, config.rollingDrag));
+  const drive = sub(scale(sub(desired, velocity), 1 / config.motorTau), scale(velocity, config.rollingDrag + surfaceDrag));
   const magnitude = length(drive);
   const applied = magnitude > config.traction ? scale(drive, config.traction / magnitude) : drive;
   return add(velocity, scale(applied, config.dt));
@@ -127,12 +127,16 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     };
   }
 
-  function step(next = command) {
+  // Surface drag is local to this physics tick and measured in inverse seconds.
+  function step(next = command, { surfaceDrag = 0 } = {}) {
     if (!Number.isFinite(next?.speed) || !Number.isFinite(next?.heading)) {
       throw new TypeError('Expected a command with finite speed and heading');
     }
+    if (!Number.isFinite(surfaceDrag) || surfaceDrag < 0) {
+      throw new RangeError('Surface drag must be finite and nonnegative');
+    }
     command = { speed: clamp(next.speed, 0, config.maxSpeed), heading: next.heading };
-    robot.velocity = freeRollVelocity(robot.velocity, command, config);
+    robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag);
     let remaining = config.dt;
     let impacts = 0;
     while (remaining > EPS) {
