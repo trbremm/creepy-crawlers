@@ -54,18 +54,19 @@
       });
     }
 
-    step(observation, goal, previous) {
+    step(observation, goal, previous, socketField) {
       const f = localFields(observation, goal, previous, this.delay);
       if (this.centerField) {
         const { sensitivity, reach } = this.centerField;
         const gain = 1 + (sensitivity - 1) / (1 + (f[2] / reach) ** 2);
         for (let i = 0; i < 3; i++) f[i] *= gain;
       }
+      if (socketField) f[2] = socketField.range;
       const h = this.state, next = this.next;
       let left = 0, right = 0;
       for (let i = 0; i < next.length; i++) {
         const p = this.ports[i], w = p.field, r = p.links;
-        const goalArrow = f[0] * p.c + f[1] * p.s;
+        const goalArrow = socketField ? socketField.arrow[i] : f[0] * p.c + f[1] * p.s;
         const velocityArrow = f[3] * p.c + f[4] * p.s;
         const motorArrow = this.useMotorHistory ? f[6] * p.c + f[7] * p.s : 0;
         let drive = w[0] * goalArrow + w[1] * velocityArrow + w[2] * f[2] +

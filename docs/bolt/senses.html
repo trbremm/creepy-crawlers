@@ -47,6 +47,21 @@
     <tbody id="packets"></tbody>
   </table>
   <p>Rolling uses a planar body. Stationary tilt supplies scripted pitch and roll so you can see how gravity changes the accelerometer reading. Rates, delays and sensor errors are simulated.</p>
+  <section id="bolt-evidence">
+    <h2>How evidence accumulates</h2>
+    <p>These are fixed-input replays, not a live BOLT controller. The archived twin compares encoder and inertial movement using a handwritten threshold. Its exact counter and a frozen trained effort field receive the same evidence; a repeated packet advances neither.</p>
+    <p>The field is a leaky memory, not a replacement for the exact three-consecutive-sample latch. In the separated burst it carries evidence across a quiet sample; on reset the exact event clears but the field has no reset input. The field’s 0.08 comparison level is a diagnostic, not an action trigger.</p>
+    <label>Recording <select>
+      <option value="normal_noisy_11">Twin: normal floor, noise</option>
+      <option value="slick_noisy_11">Twin: slippery floor, noise</option>
+      <option value="brief">Synthetic: brief burst</option>
+      <option value="separated">Synthetic: separated bursts</option>
+      <option value="reset">Synthetic: explicit reset</option>
+    </select></label>
+    <label>Recorded tick <input type="range" min="0" max="1" value="0" step="1"></label>
+    <p><output aria-live="polite">Loading recording…</output></p>
+    <p>Across 30 archived streams, all six slippery streams crossed the diagnostic level in all nine checkpoint and placement combinations at each tested density; the 24 quiet streams did not. These combinations reuse the same streams. Comparator, timing and exact latch are reference scaffolds; no learned prediction or action was tested.</p>
+  </section>
 </main>
 <script src="../arena/parts.js"></script>
 <script src="../style/effortcell_parts.js"></script>
@@ -54,5 +69,7 @@
 <script src="twin.js"></script>
 <script src="sensors.js"></script>
 <script src="senses-view.js"></script>
+<script src="effort-view.js"></script>
+<script src="../style/pin.js" data-pin="#chart"></script>
 </body>
 </html>
