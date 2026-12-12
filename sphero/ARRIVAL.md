@@ -1,5 +1,7 @@
 # First listen with a stationary BOLT
 
+For a separate shade trial or compass reference, use [Light and direction](LIGHT.md).
+
 ## Before the robot arrives
 
 Run these commands from the repository root with Node. The checkout uses the [same tap detector](../docs/bolt/taps.js) and [same five-pin receiver](../docs/bolt/thumper.js) as the browser toy.
