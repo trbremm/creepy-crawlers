@@ -77,7 +77,7 @@
       return gain/(1+4*distance);
     };
   }
-  function probe(ball,target) {
+  function probe(ball,target,onTick) {
     // Handwritten low-speed waypoint servo in the twin, using exact own pose.
     for (let t=0;t<300;t++) {
       const dx=target[0]-ball.pos[0], dy=target[1]-ball.pos[1], r=Math.hypot(dx,dy);
@@ -86,40 +86,41 @@
       const turn=r<.012 ? 0 : Math.max(-130,Math.min(130,160*error-20*ball.yawRate));
       const drive=r>.012 && Math.abs(error)<.35 ? Math.max(-65,Math.min(85,900*r+12-410*ball.speed)) : 0;
       ball.step(drive+turn,drive-turn);
+      if (onTick) onTick();
       if (ball.hitWall) return false;
       if (r<.012 && ball.speed<.003 && Math.abs(ball.yawRate)<.04) return true;
     }
     return false;
   }
-  function follow(ball,measure) {
+  function follow(ball,measure,onTick,rounds=9) {
     const log=[];
     let goal='listen';
     const record=()=>{
       const pos=ball.pos.slice();
       const heard=measure(pos);
       if (heard.goal!=='listen') goal=heard.goal;
-      const strength=heard.peaks[0]?.value ?? 0;
+      const strength=heard.score ?? heard.peaks[0]?.value ?? 0;
       log.push({pos,strength,goal});
-      return {pos,strength};
+      return {pos,strength,heard:heard.score!==undefined || strength>0};
     };
     let best=record();
     if (goal!=='follow') return log;
     const directions=[[1,0],[0,1],[-1,0],[0,-1]];
     let step=.16;
-    for (let round=0;round<9;round++) {
+    for (let round=0;round<rounds;round++) {
       const origin=best;
       for (const [dx,dy] of directions) {
         const x=origin.pos[0]+step*dx, y=origin.pos[1]+step*dy;
         if (x<.06 || x>1.94 || y<.06 || y>1.44) continue;
-        if (!probe(ball,[x,y])) return log;
+        if (!probe(ball,[x,y],onTick)) return log;
         const current=record();
-        if (goal!=='follow' || !current.strength) return log;
+        if (goal!=='follow' || !current.heard) return log;
         if (current.strength>best.strength) best=current;
       }
       if (best===origin) step*=.5;
       if (step<.05) break;
     }
-    if (probe(ball,best.pos)) record();
+    if (probe(ball,best.pos,onTick)) record();
     return log;
   }
   function simulate(source,surface) {
@@ -138,7 +139,7 @@
       return analyze(rows);
     });
   }
-  const api={parse,analyze,simulate,follow};
+  const api={parse,analyze,simulate,follow,field};
   if (typeof module!=='undefined') module.exports=api;
   else root.TapLab=api;
 })(globalThis);

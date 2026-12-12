@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOLT · Follow the tapping</title>
+<title>BOLT · The little sandworm</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="../style/pyro.css">
 <style>
@@ -14,10 +14,25 @@ h1,h2,p{margin:0 0 .65rem}
 h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin-top:1.25rem}
 h2{font-size:1.38rem}
 nav,a{color:var(--acc)}
-.columns{display:grid;grid-template-columns:1.18fr 1fr;gap:1em;align-items:start;margin-top:1.4em}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:1em;align-items:start;margin-top:1.4em}
 section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,2vw,24px)}
 canvas{display:block;width:100%;height:auto;border-radius:10px;margin:.7em 0;touch-action:manipulation}
-#map{cursor:crosshair}
+#map{cursor:crosshair;outline-offset:3px}
+#arena{background:var(--panel)}
+#seek{width:100%;accent-color:var(--ember);min-height:26px;margin:0;padding:0}
+#beat{color:var(--acc);font-weight:bold;font-variant-numeric:tabular-nums}
+#signal{height:5px;border-radius:4px;background:var(--line);margin:8px 0;position:relative}
+#signal i{display:block;position:absolute;top:-4px;left:50%;width:5px;height:13px;border-radius:5px;background:var(--ember)}
+#signal:after{content:'';position:absolute;left:50%;top:-2px;height:9px;border-left:1px solid var(--dim)}
+#listen{margin-top:1em}
+#listen>summary{font-size:1.15rem;font-weight:bold}
+#start,#end,#example{font-size:14px}
+input[type=checkbox]{min-height:0;accent-color:var(--acc)}
+label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+select{max-width:100%}
+h2{font-weight:normal;font-size:1.6rem}
+#result{min-height:1.6em}
+#cue{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.6em 0}
 button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--dim);border-radius:8px;max-width:100%;padding:.4em .65em;min-height:44px}
 button,select{cursor:pointer}
@@ -37,11 +52,40 @@ summary{cursor:pointer}
 <body>
 <main>
 <nav><a href="index.html">BOLT twin</a> &nbsp;·&nbsp; <a href="senses.html">Sensor bench</a></nav>
-<h1>Follow the tapping</h1>
-<p>Could a ball hear you through a tabletop? Try a rhythm, then see how moving might tell it where to go.</p>
+<h1>The little sandworm</h1>
+<p>Plant a thumper anywhere in the sand. BOLT feels one vibrating signal. Can it find you when every place sounds equally loud?</p>
 <div class="columns">
+<section id="arena">
+<div id="cue"><h2>Thumper field</h2><output id="beat">Listening</output></div>
+<div id="signal"><i></i></div>
+<canvas id="map" width="960" height="720" tabindex="0" aria-label="Two by one and a half metre sand field. Tap to plant a thumper or use arrow keys to place and move it."></canvas>
+<output id="result" role="status">Tap the sand to plant a thumper.</output>
+<input id="seek" type="range" min="0" max="1" value="0" disabled aria-label="Scrub the hunt">
+<div class="row"><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button>
+<select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="4">4×</option><option selected value="12">12×</option><option value="30">30×</option></select>
+<button id="clear" disabled>Lift thumper</button></div>
+<p class="small">The dial tracks the shift in frequency. The trail follows the rolling twin. Dots mark the places it stopped to compare signals.</p>
+</section>
+<div>
 <section>
-<h2>1 &nbsp; Hear a rhythm</h2>
+<h2>What can it feel?</h2>
+<div class="row"><label>Sense <select id="sense"><option value="phase">Doppler · phase drift</option><option value="amplitude">Loudness only</option></select></label></div>
+<div class="row"><label>Sand <select id="surface"><option value="flat">Equal loudness</option><option value="uneven">Uneven loudness</option><option value="smooth">Smooth falloff</option></select></label></div>
+<div class="row"><label>Thumper <select id="pitch"><option value="switch">9.95 → 10.05 Hz at 17 s</option><option value="0">10 Hz</option><option value="-.05">9.95 Hz</option><option value=".05">10.05 Hz</option></select></label></div>
+<div class="row"><label>Tuning <select id="tune"><option value="adaptive">Learn at each pause</option><option value="startup">Listen once at startup</option><option value="always">Update even while rolling</option><option value="off">Fixed clock</option></select></label></div>
+<output id="estimate">Clock estimate · waiting</output>
+<canvas id="bands" width="720" height="186" aria-label="Five Fourier chains from 8 to 12 Hz. Arrow angle shows phase and length shows strength."></canvas>
+<p class="small">Each row of cells winds at a different rate. The arrows show the last second of vibration, one frequency per dial. The worm steers from the fifth cell of the 10 Hz chain.</p>
+<div class="row"><label><input id="delay" type="checkbox" checked> Sound takes time to travel</label></div>
+<p class="small">At 17 seconds the thumper changes pitch. Watch the worm catch up when it goes still. Try the same spot with startup tuning or loudness alone.</p>
+<details class="small"><summary>Inside the sand</summary>
+<p>The thumper pulses once a second over a continuous vibration. BOLT mixes 50 samples per second with its own 10 Hz rhythm. It adds up the signed phase changes during each excursion, then keeps the best place it remembers. With matched clocks a rising phase means it gained ground.</p>
+<p>At each pause the adaptive rule measures a second of phase drift and corrects 95% of the remaining clock error. Continuous tuning also absorbs motion. Choose a steady 10 Hz tone and turn off travel time to remove the Doppler clue.</p>
+<p>The pilot knows its own pose and chooses nearby probes. Only the simulated field and the display know your placement. The wave speed of 4 m/s, stable clock and clean carrier are invented for play. Real surfaces can distort both phase and loudness. This page sends no motor commands.</p>
+</details>
+</section>
+<section id="listen"><details><summary>Call the worm with phone taps</summary>
+<p class="small">Place a thumper first. Phone taps can start or pause the simulated hunt. The vibration in the sand is synthetic.</p>
 <p>Two quick taps mean <b>follow</b>. Two spaced taps mean <b>stop</b>. A single tap gives no command.</p>
 <div class="row"><button id="start" class="primary">Use phone motion</button><button id="end" disabled>End capture</button><button id="example">Example</button></div>
 <p class="small">Lay the phone flat, leave it still for the first second, then tap the surface nearby. Capture lasts up to 30 seconds. Data stays in this tab.</p>
@@ -56,17 +100,7 @@ summary{cursor:pointer}
 <p>The circles mark detected peaks. The dashed line marks the threshold in the recording’s own units. The handwritten rule hears a quick pair at 0.18–0.46 s and a spaced pair at 0.65–1.10 s. Expect missed taps and false alarms. No robot receives commands from this page.</p>
 <label>Threshold <input type="number" id="threshold" min="0" step="any" placeholder="Auto"></label>
 </details>
-</section>
-<section>
-<h2>2 &nbsp; Find the tapping</h2>
-<p>Tap the board to move the ripple. Watch the simulated BOLT roll, pause and compare repeated taps.</p>
-<div class="row"><select id="surface" aria-label="Simulated signal field"><option value="smooth">Smooth falloff</option><option value="uneven">Uneven surface</option><option value="flat">Same strength everywhere</option></select><button id="replay">Replay</button></div>
-<canvas id="map" width="960" height="720" tabindex="0" aria-label="Rolling BOLT on a simulated two by one and a half metre board. Use arrow keys to move the tapping source."></canvas>
-<output id="result"></output>
-<p class="small">Dots mark listening stops. A single strength reading gives no direction. Repeated taps can suggest a direction if the surface carries a stronger pulse as the ball gets closer.</p>
-<p class="small">During phone capture, a quick pair starts a new search and a spaced pair pauses the animation. Only the goal crosses over. You set the ripple location. Each simulated stop gets another synthetic tap of equal force. Try the flat field to take the clue away.</p>
-</section>
-</div>
+</details></section></div></div>
 </main>
 <script src="../style/pyro.js"></script>
 <script src="../arena/parts.js"></script>
@@ -74,6 +108,9 @@ summary{cursor:pointer}
 <script src="../style/effortcell.js"></script>
 <script src="twin.js"></script>
 <script src="taps.js"></script>
+<script src="winding.js"></script>
+<script src="thumper.js"></script>
+<script src="thumper-view.js"></script>
 <script>
 'use strict';
 (() => {
@@ -174,7 +211,7 @@ summary{cursor:pointer}
       if (typeof DeviceMotionEvent.requestPermission==='function' && await DeviceMotionEvent.requestPermission()!=='granted') throw Error('Motion permission denied.');
       if (id!==captureId) return;
       rows=[];active=true;lastEvent=-1;$('end').disabled=false;
-      clearTimeout(timer);
+      sand.pause();
       $('result').textContent='Listening for a quick pair…';
       $('status').textContent='Waiting for motion data…';show();
       window.addEventListener('devicemotion',receive);
@@ -184,13 +221,11 @@ summary{cursor:pointer}
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden && active) stop();});
   sample();
-  const board=$('map'), c=board.getContext('2d'), ink=Pyro.kit(c);
-  c.scale(2,2);
-  let source=[1.65,.4], timer;
+  const sand=mountThumper();
   function applyGoal(goal) {
-    if (goal==='follow') run();
+    if (goal==='follow') sand.run();
     if (goal==='stop') {
-      clearTimeout(timer);
+      sand.pause();
       $('result').textContent='Stop heard · animation paused';
     }
   }
@@ -203,45 +238,6 @@ summary{cursor:pointer}
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
-  function run() {
-    clearTimeout(timer);
-    const stops=TapLab.simulate(source,$('surface').value);
-    const [x,y]=source.map(n=>240*n);
-    const point=p=>p.pos.map(n=>240*n);
-    const paint=i=>{
-      ink.ground(480,360);
-      ink.grid(0,0,480,360,60);
-      ink.smudge(x,y,30,30,{tint:'ember'});
-      for (const r of [6,14,24]) ink.circle(x,y,r);
-      ink.knot(x,y);
-      const path=stops.slice(0,i+1).map(point);
-      if (path.length>1) ink.line(path,{w:1.6,a:.7});
-      for (const p of path) ink.knot(...p);
-      const [u,v]=path.at(-1), stop=stops[i];
-      ink.smudge(u,v,17,17,{tint:'sea'});
-      ink.ball(u,v,10);
-      ink.circle(u,v,4);
-      $('result').textContent='Stop '+(i+1)+' of '+stops.length+' · '+stop.goal+' · strength '+stop.strength.toFixed(3);
-      if (i<stops.length-1) timer=setTimeout(()=>paint(i+1),240);
-      else $('result').textContent+=' · finished '+(Math.hypot(u-x,v-y)/2.4).toFixed(0)+' cm away';
-    };
-    paint(matchMedia('(prefers-reduced-motion: reduce)').matches ? stops.length-1 : 0);
-  }
-  $('surface').onchange=run;
-  $('replay').onclick=run;
-  board.onclick=e=>{
-    const rect=board.getBoundingClientRect();
-    source=[2*(e.clientX-rect.left)/rect.width,1.5*(e.clientY-rect.top)/rect.height];
-    run();
-  };
-  board.onkeydown=e=>{
-    const delta={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];
-    if (!delta) return;
-    e.preventDefault();
-    source=source.map((v,i)=>Math.max(0,Math.min(i?1.5:2,v+delta[i])));
-    run();
-  };
-  run();
 })();
 </script>
 </body>
