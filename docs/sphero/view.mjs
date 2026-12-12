@@ -44,7 +44,10 @@ function redraw() {
 
   const [x, y] = point(pose.robot.position);
   const heading = sample.command.speed > 0 ? sample.command.heading : Number($('angle').value) * Math.PI / 180;
-  beetle(x, y, -heading, pose.robot.radius * sx, pose.t, Math.hypot(...pose.robot.velocity));
+  const radius = pose.robot.radius * sx;
+  P.ball(x, y, radius, { seed: 11, wash: Pyro.tint('ochre', 0.25) });
+  P.arrow(x, y, x + Math.cos(heading) * radius * 1.5, y - Math.sin(heading) * radius * 1.5,
+          { head: 5, w: 1.4 });
   if (hit && Math.abs(pose.t - hit.t) < 0.09) {
     P.circle(x, y, 22, { col: Pyro.tint('rust', 0.9), w: 2 });
   }
@@ -102,37 +105,6 @@ function drawHardware() {
   P.seg(timeX(sample.t), chartTop, timeX(sample.t), chartBottom, { ends: false });
   $('time').value = elapsed;
   $('time-value').textContent = `${sample.t.toFixed(2)} s`;
-}
-
-function beetle(x, y, rotation, radius, time, speed) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  const bodyX = -radius - 14;
-  for (let pair = 0; pair < 3; pair++) {
-    for (const sign of [-1, 1]) {
-      const knee = bodyX + (pair - 1) * 8;
-      const swing = 3.5 * Math.min(1, speed * 2) * Math.sin(time * 32 + pair * Math.PI + sign);
-      const points = [[knee, 4 * sign], [knee - 4 + swing, 11 * sign],
-                      [knee - 10 + swing, 17 * sign], [knee - 13 + swing, 16 * sign]];
-      P.line(points, { w: 1.8, wob: 0.55, seed: 17 + pair, ends: false });
-      P.knot(points[1][0], points[1][1], 1.2);
-    }
-  }
-  P.ball(bodyX - 2, 0, 15, { ry: 10, seed: 30, fill: Pyro.tint('clay', 0.58), sa: 0.64 });
-  P.seg(bodyX - 15, 0, bodyX + 8, 0, { w: 1.3, a: 0.8 });
-  P.ball(bodyX + 10, 0, 6, { ry: 6.5, seed: 28, fill: Pyro.tint('ember', 0.5) });
-  for (const sign of [-1, 1]) {
-    P.curve([[bodyX + 11, sign * 2.5], [bodyX + 17, sign * 5], [bodyX + 21, sign * 7]],
-            { w: 1.2, a: 0.9, seed: 22 });
-  }
-  P.ball(0, 0, radius, { seed: 11, fill: Pyro.tint('ochre', 0.21), sa: 0.55 });
-  const spin = time * speed / Math.max(0.01, radius / 240);
-  for (let k = 0; k < 3; k++) {
-    const a = spin + k * 2 * Math.PI / 3;
-    P.knot(Math.cos(a) * radius * 0.65, Math.sin(a) * radius * 0.61, 0.95);
-  }
-  ctx.restore();
 }
 
 function setPlaying(on) {

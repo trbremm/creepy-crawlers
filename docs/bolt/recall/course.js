@@ -1,4 +1,4 @@
-import { targetTolerance } from './target.js';
+import { forwardProjection, targetTolerance } from './target.js';
 import { LiveRecall } from './live.js';
 import { DriveCalibration } from './drive-calibration.js';
 
@@ -21,6 +21,9 @@ export class Runner {
     this.hits=0;
     this.swap=false;
     this.acquired=[0,0];
+    this.frontHistory=null;
+    this.approachGoal=null;
+    this.approachSide=null;
     this.checkpoint=start;
     this.respawn(start);
   }
@@ -50,22 +53,27 @@ export class Runner {
     b.floor=onIce(b.pos)?this.ports.floors.slick:this.ports.floors.nominal;
     this.observations.push(pose(b));
     const observation=this.observations.shift();
+    const goal=course[this.index];
     if(this.learned){
+      if(this.approachGoal!==goal){
+        this.approachGoal=goal;
+        this.approachSide=forwardProjection(observation,goal)>=0?'ahead':'behind';
+      }
       const packets=this.rig.capture(b);
       this.recall.receive(packets);
       if(this.calibrate && !this.freezeCalibration)this.tuner.observe(packets);
       this.recall.swapped=this.swap;
-      this.recall.acquired=this.acquired;
-      this.command=this.recall.step(observation,course[this.index],this.command);
-    }else this.command=manual ? manual.slice() : ghostPursuit(b,course[this.index]);
+      this.recall.acquired=this.frontHistory && this.approachSide==='ahead' ? this.frontHistory : this.acquired;
+      this.command=this.recall.step(observation,goal,this.command);
+    }else this.command=manual ? manual.slice() : ghostPursuit(b,goal);
     this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
     this.applied=this.queue.shift();
     this.tuner.applied(this.applied,this.ports.dt);
     b.step(...this.applied.map((v,i)=>v*this.bodyResponse[i]));
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
     if(b.hitWall){this.hits++;this.wait=30;}
-    else if(distance(b.pos,course[this.index])<=targetTolerance){
-      this.checkpoint=course[this.index].slice();
+    else if(distance(b.pos,goal)<=targetTolerance){
+      this.checkpoint=goal.slice();
       this.index++;
     }
   }

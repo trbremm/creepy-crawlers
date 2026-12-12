@@ -1,6 +1,6 @@
 # Sphero virtual twin
 
-Run the browser bench from the repository root with `python -m http.server 3000 --directory docs`, then open `/sphero/`. The beetle pushes the simulated ball. Choose a stationary, approaching, or receding target, vary launch speed, heading, or restitution, and scrub the sampled acceleration trace. Export saves the three trials with telemetry and simulator truth.
+Run the browser bench from the repository root with `python -m http.server 3000 --directory docs`, then open `/sphero/impacts.html`. The diagnostic shows the rolling sphere and its target. Choose a stationary, approaching, or receding target, vary launch speed, heading, or restitution, and scrub the sampled acceleration trace. Export saves the three trials with telemetry and simulator truth.
 
 ## Run shelf controllers headless
 
@@ -26,7 +26,7 @@ The [BOLT velocity school](../log/2026-12-11/bolt-motion-school.md) independentl
 
 The [motion mini-exams](../log/2026-12-11/bolt-motion-mini-exams.md) isolate packet timing, stationary bias, tilt and shell ambiguity with exact controls.
 
-The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [BOLT twin run](../docs/bolt/index.html) puts the live memory pilot beside a manually driven sphere. Both use the same floor patch, checkpoint course, physics and motor queue.
+The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [BOLT twin run](../docs/bolt/index.html) puts the live memory pilot beside a handwritten controller. Both use the same floor patch, checkpoint course, physics and motor queue.
 
 For a straight drive in the default presets, all three trials match contact location and pre-impact robot speed. The approach velocity of the target changes the normal closing speed. The sampled acceleration includes motor drive, drag and the contact impulse averaged over the observation interval. It is an arena-frame estimate with optional noise. Target speed, contact normal, true poses, and impulse are stored under `truth` for scoring. Controllers see telemetry only.
 
@@ -100,7 +100,7 @@ Next, clear a level floor area and commission one robot at a time. The pulse is 
 & $spheroPython sphero/hardware.py pulse --arm --address $bolt --out bolt-pulse.jsonl
 ```
 
-Open the files under **Robot recording** in the [Sphero twin](../docs/sphero/index.html) served as described above. The JSON Lines log keeps raw sensor fields, host timestamps, requested and sent commands, and a stop record if the SDK call returns. Each output file is created exclusively.
+Open the files under **Robot recording** in the [Sphero impact diagnostics](../docs/sphero/impacts.html#hardware) served as described above. The JSON Lines log keeps raw sensor fields, host timestamps, requested and sent commands, and a stop record if the SDK call returns. Each output file is created exclusively.
 
 After measuring direction and drive response, use `controller --arm --address ADDRESS --gain UNITS_PER_MPS --out RUN.jsonl MODULE.mjs`. Set `--heading-zero` if a known device heading other than zero corresponds to the locator's forward axis. The module uses the same `createController()` entry point as the twin. Use independent addresses and output paths for separate controllers. Timing with both robots connected still needs a physical check.
 

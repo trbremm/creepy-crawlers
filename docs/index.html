@@ -93,6 +93,10 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 .card .wire,.card .wire line{stroke:var(--mute);stroke-width:1.6;fill:none}
 .card .plank{fill:var(--acc);opacity:.45}.card .fdk circle{fill:none;stroke:var(--acc);stroke-width:1.2}
 .card .tile rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.card .tile rect.hl{stroke:var(--acc);stroke-width:2}
+a.bolt-feature{margin:0 0 14px;padding:clamp(16px,4vw,30px);border-color:var(--acc);border-width:2px;gap:6px}
+a.bolt-feature b{font-size:clamp(32px,7vw,58px);letter-spacing:-.035em}
+a.bolt-feature span{max-width:54ch;font-size:1rem}
+a.bolt-feature .feature-action{font-weight:650;color:var(--acc);margin-top:4px}
 </style>
 </head>
 <body>
@@ -102,6 +106,11 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 <p class="lede">Brains built from small learned parts: neurons laid out in space, one shared local rule, each skill trained alone, parts joined at standard ports. Pick a page.</p>
 
 <h2 class="grp">Watch it run</h2>
+<a class="card bolt-feature" href="bolt/">
+  <b>BOLT</b>
+  <span>Race the live memory pilot, place your own targets, and replay how remembered approaches change the run.</span>
+  <span class="feature-action">Open BOLT →</span>
+</a>
 <div class="cards">
 <a class="card" href="volume/seams.html"><svg viewBox="0 0 240 120" aria-hidden="true">
   <ellipse cx="120" cy="60" rx="80" ry="38" class="ln"/><ellipse cx="120" cy="60" rx="46" ry="18" class="ln"/>
@@ -171,10 +180,6 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
   <circle cx="88" cy="83" r="13" style="fill:none;stroke:#5b93c7;stroke-width:1.2;stroke-dasharray:3 2"/>
   <circle cx="180" cy="92" r="16" style="fill:var(--line);opacity:.8"/><circle cx="176" cy="90" r="3.5" class="food"/><circle cx="186" cy="96" r="3.5" class="food"/><circle cx="170" cy="28" r="3.5" class="food" style="fill:#5d7a2a"/><circle cx="44" cy="40" r="3.5" class="food" style="fill:#5d7a2a"/></svg>
   <b>Terrain arena</b><span>A valley with a cliff ridge, a river, a canal and three bridges. A danger eye made of shelf parts and a half-turn seam keeps bugs out of the water.</span></a>
-
-<a class="card" href="sphero/">
-  <img src="sphero/thumbnail.jpg" alt="" loading="lazy">
-  <b>Sphero twin</b><span>A rolling beetle for replaying and measuring impacts with still or moving targets.</span></a>
 
 <a class="card" href="tentacle/"><svg viewBox="0 0 240 120" aria-hidden="true">
   <line x1="40" y1="10" x2="200" y2="10" class="ln"/>
