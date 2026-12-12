@@ -34,6 +34,11 @@ class DoorTests(unittest.TestCase):
             self.assertEqual(len(D.board_warnings(half, folder)), 1)
         self.assertTrue(D.board_warnings(dict(part=dict(kernel="fly_field_adder", seed=1, density=1))))
 
+    def test_board_report(self):
+        report = D.board_report()
+        self.assertIn("relay.json", report)
+        self.assertEqual(report["relay.json"], [])
+
     def test_strict_exit(self):
         self.assertEqual(D.main(["--json"]), 0)
 
