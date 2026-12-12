@@ -34,18 +34,19 @@ details{margin-top:16px}summary{cursor:pointer}
 <aside>
 <h2 id="pass"></h2>
 <label>Room<select id="scene"><option value="steady">Fixed lights</option><option value="outage">One lamp off on pass two</option><option value="detour">Take a detour</option><option value="pace">Change pace</option><option value="uniform">Uniform light</option></select></label>
-<label>Match using<select id="mode"><option value="learned">Learned · 12 readings</option><option value="trail">Handwritten · 12 readings</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
+<label>Memory and correction<select id="mode"><option value="trust">Learned match + learned trust</option><option value="learned">Learned match + fixed rules</option><option value="trail">Handwritten · 12 readings</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
 <label>Heading drift per 10 m · <output id="rate"></output><input id="drift" type="range" min="0" max="30" value="12"></label>
 <canvas id="light" width="520" height="150" aria-label="Brightness history of survey and return"></canvas>
 <small>Brown · first survey &nbsp; Blue · current pass</small>
-<dl><dt>Light</dt><dd id="lux"></dd><dt>Current guess</dt><dd id="guess"></dd><dt>Corrections</dt><dd id="count"></dd><dt>Over 40 cm from match</dt><dd id="bad"></dd></dl>
-<div class="row"><button id="new">Next room</button><button id="failure">See a false match</button></div>
+<dl><dt>Light</dt><dd id="lux"></dd><dt>Current guess</dt><dd id="guess"></dd><dt>Position / heading applied</dt><dd id="gains"></dd><dt>Corrections</dt><dd id="count"></dd><dt>Over 40 cm from match</dt><dd id="bad"></dd></dl>
+<div class="row"><button id="new">Next room</button><button id="failure">False match</button><button id="recover">Light returns</button></div>
 <small id="case"></small>
 </aside></div>
 <p id="message"></p>
 <details><summary>What is remembered?</summary>
-<p>On the first pass BOLT stores light readings along its estimated path. A trained network compares the last twelve readings with every stretch of that survey. Each stretch gets a vote. A second learned vote uses the whole survey to say “unfamiliar”. Motion and heading checks can still reject a guess, and corrections are spaced at least eight samples apart.</p>
-<p>Across 32 simulated rooms with steady lighting, median third-pass error was 84 cm with drift alone, 30 cm with handwritten matching and 27–28 cm for three trained networks. The first network runs here. It made two distant corrections in 762 under steady lights and 63 in 386 on detours. Try “See a false match” and switch between matchers. The learned one slips at sample 119 and the handwritten one at 124.</p>
+<p>On the first pass BOLT stores light readings along its estimated path. A trained network compares the last twelve readings with every stretch of that survey. Each stretch gets a vote. A second learned vote uses the whole survey to say “unfamiliar”. A second network compares the bends, steps and light along both paths. It decides whether to act and what fraction of the position and heading differences to apply. Fixed rules instead impose a distance and angle limit, an eight-sample wait and fixed gains.</p>
+<p>Try <b>False match</b>. With one lamp dark, the recognizer suggests survey sample 13. Switch between learned trust and fixed rules at the same instant. Then choose <b>Light returns</b> to see what the ball does with a similar suggestion after the room brightens.</p>
+<p>In 48 simulated rooms, learned trust cut distant corrections on detours from 90 to 9, but median third-pass error rose from 42 to 48 cm. With steady lights it fell from 26 to 24 cm. These are results for the model running here.</p>
 <p>The first survey itself drifts. It stays frozen here, so even good matches can inherit its mistakes. The graph aligns passes for your inspection. The estimator searches the entire survey with no pass index. Lamp powers, heights, noise and drift are illustrative. This is a localization experiment on simulated observations, with no autonomous navigation or hardware connection.</p>
 </details></main>
 <script src="../style/pyro.js"></script><script src="../style/pin.js" data-pin="#room"></script><script type="module" src="light-loop-view.js"></script></body></html>

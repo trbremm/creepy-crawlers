@@ -1,4 +1,6 @@
 import {recognize} from './light-place.js';
+import {evidence,trust} from './light-trust.js';
+import {controllers} from './light-trust-weights.js';
 
 const tau=2*Math.PI;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -67,40 +69,55 @@ function referenceMatcher(mode){
   };
 }
 
-export function localizer(mode='learned',model){
-  const map=[],surveyLux=[],recent=[];
+function handMotion(){
+  let cooldown=0;
+  return (distance,turn)=>{
+    cooldown--;
+    if(distance===undefined)return;
+    const use=cooldown<=0&&distance<1.2&&Math.abs(turn)<.7;
+    if(use)cooldown=8;
+    return {use,position:.65,heading:.4};
+  };
+}
+
+export function localizer(mode='trust',model,controller=controllers[0]){
+  const map=[],surveyLux=[],recent=[],walk=[];
   const n=mode==='single'||mode==='strict'?1:12;
-  const choose=mode==='learned'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
-  let pos=[0,0],bias=0,cooldown=0;
+  const choose=mode==='learned'||mode==='trust'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
+  const hand=mode==='trust'?null:handMotion();
+  let pos=[0,0],bias=0;
   return function observe({step,yaw,lux},survey){
     pos=move(pos,step,yaw+bias);
     if(survey){
-      map.push({pos,yaw});
+      map.push({pos,yaw,step,lux});
       surveyLux.push(lux);
       return {pos,bias};
     }
     recent.push(lux);
+    walk.push({step,yaw,lux});
+    if(walk.length>n)walk.shift();
     if(recent.length>n)recent.shift();
     if(mode==='dead'||recent.length<n)return {pos,bias};
     const index=choose(surveyLux,recent);
-    let match;
-    cooldown--;
-    if(index>=0&&cooldown<=0){
+    let match,decision;
+    if(index>=0){
       const candidate=map[index];
       const correction=wrap(candidate.yaw-yaw-bias);
-      if(dist(pos,candidate.pos)<1.2&&Math.abs(correction)<.7){
-        pos=add(pos,candidate.pos.map((v,k)=>(v-pos[k])*.65));
-        bias+=.4*correction;
+      const gap=dist(pos,candidate.pos);
+      decision=hand?hand(gap,correction):
+        trust(evidence(map.slice(index-n+1,index+1),walk,gap,correction),controller);
+      if(decision.use){
+        pos=add(pos,candidate.pos.map((v,k)=>(v-pos[k])*decision.position));
+        bias+=decision.heading*correction;
         match=index;
-        cooldown=8;
       }
-    }
-    return {pos,bias,match,index};
+    }else if(hand)hand();
+    return {pos,bias,match,index,decision};
   };
 }
 
-export function replay(options,mode='learned',model){
-  const room=apartment(options),estimate=localizer(mode,model),dead=localizer('dead');
+export function replay(options,mode='trust',model,controller){
+  const room=apartment(options),estimate=localizer(mode,model,controller),dead=localizer('dead');
   for(const frame of room.path){
     const scan=frame.pass===0;
     const r=estimate(frame.reading,scan);
@@ -109,6 +126,8 @@ export function replay(options,mode='learned',model){
     frame.error=dist(frame.fixed,frame.pos);
     frame.before=dist(frame.raw,frame.pos);
     frame.nomination=r.index;
+    frame.decision=r.decision;
+    frame.bias=r.bias;
     frame.match=r.match;
     if(r.match!==undefined)frame.alias=dist(frame.pos,room.path[r.match].pos)>.4;
   }

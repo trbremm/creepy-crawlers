@@ -65,7 +65,7 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
-**Light memory.** [Recognition](docs/bolt/light-place.js) is learned in the room replay. Survey timing, stored poses, motion gates, cooldown and pose gains remain handwritten. The next port takes a nominated place and motion history and returns how much to correct position and heading. Retire the gates and gains when fresh detours and lamp outages produce fewer distant corrections without losing steady-route accuracy or uniform-light silence. Keep the drifting first survey fixed for this comparison.
+**Light memory.** [Recognition](docs/bolt/light-place.js) and [trust](docs/bolt/light-trust.js) are learned in the room replay. Survey timing and storage of drifting poses remain handwritten. Before changing the map, test whether detour error comes from withholding good matches or from pulling toward an old route. Replay the same nominations with separate position and heading corrections disabled in turn. A future write decision should improve revisits without overwriting reliable memories during an outage.
 
 [Self-mark](log/2026-12-12/1607-bolt-startle.md) separates the last corrective request from obstacle warnings. Test requested versus delivered corrections when the body cannot carry them out. The current trace records the request.
 
