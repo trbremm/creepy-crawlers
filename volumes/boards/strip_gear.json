@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "description": "The gear cell of the reversing bug (library/reverse.py GearCell) as a wiring file: one shelf part with two outputs (gear on slice 2, back-steer on slice 3), run as a mirror pair with even outputs (g(f) + g(mirror f)) / 2, where the mirror negates every field's x. Outputs: gear (its sign picks forward or backward in the body) and k = clip((x + 1) / 2, 0, 1). The ruler in steer.y and the sign decision stay in the body.",
+ "parts": {
+  "g": {
+   "kernel": "strip",
+   "id": "gear_avg_s1_r",
+   "density": 1,
+   "out": 2
+  },
+  "k": {
+   "kernel": "strip",
+   "id": "gear_avg_s1_r",
+   "density": 1,
+   "out": 3
+  }
+ },
+ "entry": "gear",
+ "modules": {
+  "gear": {
+   "inputs": {
+    "eyes": "arrow64",
+    "steer": "arrow64",
+    "feelers": "arrow64",
+    "body": "arrow64"
+   },
+   "nodes": {
+    "neg_eyes": {
+     "op": "scale",
+     "inputs": [
+      "@eyes",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "mir_eyes": {
+     "op": "mirror_y",
+     "inputs": [
+      "neg_eyes.out"
+     ]
+    },
+    "neg_steer": {
+     "op": "scale",
+     "inputs": [
+      "@steer",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "mir_steer": {
+     "op": "mirror_y",
+     "inputs": [
+      "neg_steer.out"
+     ]
+    },
+    "neg_feelers": {
+     "op": "scale",
+     "inputs": [
+      "@feelers",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "mir_feelers": {
+     "op": "mirror_y",
+     "inputs": [
+      "neg_feelers.out"
+     ]
+    },
+    "neg_body": {
+     "op": "scale",
+     "inputs": [
+      "@body",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "mir_body": {
+     "op": "mirror_y",
+     "inputs": [
+      "neg_body.out"
+     ]
+    },
+    "g_f": {
+     "op": "g",
+     "inputs": [
+      "@eyes",
+      "@steer",
+      "@feelers",
+      "@body"
+     ]
+    },
+    "g_m": {
+     "op": "g",
+     "inputs": [
+      "mir_eyes.out",
+      "mir_steer.out",
+      "mir_feelers.out",
+      "mir_body.out"
+     ]
+    },
+    "g_sum": {
+     "op": "plus",
+     "inputs": [
+      "g_f.out",
+      "g_m.out"
+     ]
+    },
+    "g_avg": {
+     "op": "scale",
+     "inputs": [
+      "g_sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "g_x": {
+     "op": "x_of",
+     "inputs": [
+      "g_avg.out"
+     ]
+    },
+    "k_f": {
+     "op": "k",
+     "inputs": [
+      "@eyes",
+      "@steer",
+      "@feelers",
+      "@body"
+     ]
+    },
+    "k_m": {
+     "op": "k",
+     "inputs": [
+      "mir_eyes.out",
+      "mir_steer.out",
+      "mir_feelers.out",
+      "mir_body.out"
+     ]
+    },
+    "k_sum": {
+     "op": "plus",
+     "inputs": [
+      "k_f.out",
+      "k_m.out"
+     ]
+    },
+    "k_avg": {
+     "op": "scale",
+     "inputs": [
+      "k_sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "k_x": {
+     "op": "x_of",
+     "inputs": [
+      "k_avg.out"
+     ]
+    },
+    "k_clip": {
+     "op": "clip_dip",
+     "inputs": [
+      "k_x.out",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "k_up": {
+     "op": "shift_dip",
+     "inputs": [
+      "k_clip.out",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "k_scale": {
+     "op": "scale_dip",
+     "inputs": [
+      "k_up.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "gear": {
+     "type": "dip64",
+     "source": "g_x.out"
+    },
+    "k": {
+     "type": "dip64",
+     "source": "k_scale.out"
+    }
+   }
+  }
+ }
+}
