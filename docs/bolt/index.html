@@ -16,9 +16,9 @@
 <div class="bolt-panels">
 <div class="boards bolt-tab-panel" id="live-arena" role="tabpanel" aria-labelledby="arena-tab">
 <section class="arena-panel" aria-label="Live arena">
-<div class="arena-head"><div><h2>Live arena</h2><p>Tap to place a target.</p></div>
-<div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
-<div class="arena-viewbox"><canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots."></canvas></div>
+<div class="arena-head"><div><h2>Live arena</h2><p id="arena-hint">Tap to place a target.</p></div>
+<div class="commands"><button id="edit-stones" aria-pressed="false">Edit obstacles</button><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
+<div class="arena-viewbox"><canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots. In obstacle mode tap to add or remove a stone."></canvas></div>
 <div class="scoreboard">
 <div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="auto-energy"></a></div>
 <div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="baseline-energy"></a></div>
@@ -32,15 +32,19 @@
 <label class="energy-option"><input id="axis" type="checkbox" checked> Choose either end from experience</label>
 <label class="energy-option"><input id="axis-swap" type="checkbox"> Swap remembered approach costs</label>
 <output id="axis-choice"></output>
-<label class="energy-option"><input id="stones" type="checkbox"> Add three stones</label>
+<label class="energy-option"><input id="stones" type="checkbox" checked> Show obstacles</label>
 <label class="energy-option"><input id="remember-contact" type="checkbox" checked> Remember blocked attempts</label>
 <output id="stone-state"></output>
 <label for="terrain-level">Terrain memory · arena overlay</label>
 <select id="terrain-level"><option value="0">Places · 6.25 cm</option><option value="1">Patches · 12.5 cm</option><option value="2">Regions · 25 cm</option><option value="-1">Hide overlay</option></select>
 <div class="row"><output id="terrain-count"></output><button id="forget-terrain">Forget terrain</button></div>
 <p id="terrain-state"></p>
+<label for="tree-mode">Curved tree · recall experiment</label>
+<select id="tree-mode"><option value="both">Both directions</option><option value="quiet-up">Silence regional warnings</option><option value="quiet-down">Silence downward queries</option></select>
+<output id="tree-state"></output>
+<p>Only the touched place keeps a warning. On the next trip the tree rebuilds patch and region warnings from those places. Reset and silence one direction to try the same target with the memories still stored.</p>
 <p>Green marks explored ground. Rust marks a bump somewhere inside the cell. The three scales share evidence. Reset keeps this map for the next trip in this tab. Changing the stones clears it.</p>
-<p>Turn on stones and tap above the nearest one. After the detour, reset and try a nearby target. Watch for a detour before contact. The marker comes from a geometric rule. Turn off “Remember blocked attempts” to bypass the map and retries.</p>
+<p>Tap above the nearest one. After the detour, reset and try a nearby target. Watch for a detour before contact. The marker comes from a geometric rule. Turn off “Remember blocked attempts” to bypass the map and retries.</p>
 <label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
 <label for="drive-body">Drive condition (both spheres)</label>
 <select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
@@ -98,6 +102,7 @@
 </div>
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
+<script src="../volume/moire_data.js"></script><script src="../volume/tree_core.js"></script>
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
 <script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>

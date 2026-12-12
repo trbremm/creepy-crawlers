@@ -74,8 +74,25 @@ export function arenaView(canvas, arena) {
     for(const center of pilots[0].stones){
       const [x,y]=point(center), r=stoneRadius*scale;
       pen.smudge(x+3,y+6,r*1.3,r,{a:.42});
-      pen.ball(x,y,r,{wash:Pyro.tint('ash',.68),seed:19,w:2.5,sa:.8});
-      pen.circle(x,y,r-5,{col:ghostInk,seed:14,w:1.3});
+      // A dark, faceted rock with a scored face, distinct from both pilots.
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(.28*Math.sin(x+y));
+      ctx.scale(r,r);
+      ctx.beginPath();
+      for(const [u,v] of [[-.94,-.35],[-.5,-.88],[.24,-.96],[.87,-.47],[.98,.24],[.48,.88],[-.36,.94],[-.9,.45]])ctx.lineTo(u,v);
+      ctx.closePath();
+      ctx.fillStyle='#755443'; ctx.fill();
+      ctx.strokeStyle='#402b20'; ctx.lineWidth=.09; ctx.stroke();
+      ctx.clip();
+      ctx.fillStyle='#b1906b';
+      ctx.beginPath(); ctx.moveTo(-1,-1);ctx.lineTo(.9,-1);ctx.lineTo(.39,.1);
+      ctx.lineTo(-.56,.33);ctx.lineTo(-1,-.15);ctx.fill();
+      ctx.strokeStyle='rgba(46,27,17,.56)';ctx.lineWidth=.04;
+      for(let u=-2;u<2;u+=.18){
+        ctx.beginPath();ctx.moveTo(u,.26);ctx.lineTo(u-.62,1);ctx.stroke();
+      }
+      ctx.restore();
     }
     if(cells)for(const cell of cells.values()){
       if(cell.signal<=.3)continue;

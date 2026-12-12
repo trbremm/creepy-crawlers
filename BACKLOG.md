@@ -65,6 +65,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+[Curved terrain](log/2026-12-12/1548-bolt-curved.md) now uses the shelf OR volume and listening router. Reset the OR field between queries. Reusing the previous hidden state failed 191/266 switches. Only place warnings persist after the [memory reduction](log/2026-12-12/1553-bolt-memory-space.md). Contact location, address requests and detour scoring remain supplied.
+
 [Terrain cascade](log/2026-12-12/1531-bolt-terrain.md) recalls a contacted place across trips. Test shifting an obstacle without clearing the map. What evidence should retire an old warning? The contact centre and choice of waypoint still come from geometry.
 
 [Approach experience](log/2026-12-12/1523-bolt-approach-experience.md) changes the leading end with motion on 3/36 paired bearings. Next test whether past contact predicts which flank to try. The current waypoint and reset are scaffolds.
