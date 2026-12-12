@@ -15,6 +15,8 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 
 ## Rules for every page (owner, 2026-12-08)
 
+- **Keep toys for play (owner, 2026-12-12).** Run the most complete current version. Keep controls for direct interaction with the toy. Keep version choices, component switches and comparisons in the lab.
+
 - **After a good result or an interesting failure, update the site:** a line in `journal/`, the page the result belongs to, and, for a new page, a button with a schematic on the landing page.
 - **Every sub-page has the Home button** (the `cc-home` snippet at the top of `<body>`; copy it from any sub-page).
 - **The animated or interactive part stays in view while text and controls scroll.** Make it a sticky column beside the text on wide screens, and load `style/pin.js` with `data-pin="<selector>"`: once the reader scrolls past the view, it floats in a corner pane, still running and clickable, with a button to put it away. Pages that size their canvas from its box redraw sharp, because the pane is resized, not scaled. Full-screen demos keep the stage fixed and scroll only their panel.
