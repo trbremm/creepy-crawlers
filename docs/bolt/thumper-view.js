@@ -3,6 +3,42 @@ function mountThumper() {
   const $=id=>document.getElementById(id);
   const board=$('map'), c=board.getContext('2d'), ink=Pyro.kit(c);
   const seek=$('seek'), pauseButton=$('pause'), result=$('result');
+  const tube=$('sleeve').getContext('2d'), etch=Pyro.kit(tube);
+  tube.scale(2,2);
+  let ear=Helix.steering();
+  const notes={
+    wound:'Every delayed sample lands one rail farther around the ring. Try reflecting the spiral.',
+    mirror:'One reflection reverses phase. A step toward the thumper now sounds like a step away.',
+    twice:'Two reflections restore the original wiring. Compare the stops with Spiral.',
+    straight:'All five samples meet on one rail. A steady 10 Hz cycle cancels here.'
+  };
+  function drawEar(f) {
+    etch.ground(480,126);
+    const side=({x,y},z)=>[35+z*67+14*x,51-34*y];
+    const end=({x,y})=>[406+35*x,51-35*y];
+    const load=k=>f?.pressure[k]??0;
+    for (const z of [0,1,2,3,4]) etch.circle(...side({x:0,y:0},z),14,{ry:34,a:.29});
+    etch.circle(406,51,35);
+    ear.rails.forEach((rail,k)=>{
+      const v=load(k),col=v<0?'#ab4315':'#205b6c';
+      etch.line([side(rail,0),side(rail,4)],{w:1.2,a:.4});
+      etch.ball(...end(rail),3+Math.min(6,Math.abs(v)*9),{fill:v?col:'#f7ecd6'});
+    });
+    const pins=ear.pins.map(p=>side(p,p.z));
+    etch.line(pins,{w:2.6});
+    pins.forEach(([x,y],j)=>{
+      const k=ear.pickup.contacts[j],v=load(k);
+      etch.ball(x,y,5,{fill:v===0?'#f7ecd6':v<0?'#ab4315':'#205b6c'});
+    });
+    if (f) {
+      const {i,q}=f.arrow, gain=29/Math.max(.35,Math.hypot(i,q));
+      if (Math.hypot(i,q)*gain>2) etch.arrow(406,51,406+i*gain,51-q*gain,{w:2});
+    }
+    etch.knot(406,51,2);
+    tube.fillStyle='#552d16';tube.textAlign='center';tube.font='15px Georgia';
+    for(let j=0;j<5;j++) tube.fillText(j?20*j+' ms':'Now',35+j*67,111);
+    tube.fillText('End view',406,111);
+  }
   const scope=$('spectrum').getContext('2d'), paper=Pyro.kit(scope);
   scope.scale(2,2);
   const examples={
@@ -115,6 +151,7 @@ function mountThumper() {
     ink.seg(x-7,y+side*(23+lift),x+7,y+side*(23+lift),{w:3});
   }
   function paint() {
+    drawEar(frames[Math.floor(cursor)]);
     spectrum();
     c.drawImage(backdrop,0,0,480,360);
     if (!source) {
@@ -168,7 +205,7 @@ function mountThumper() {
     const switching=$('pitch').value==='switch';
     const sound=Thumper.wave(source,$('surface').value,{delay:$('delay').checked,
       offset:switching?-.05:+$('pitch').value,changeAt:switching?17:Infinity});
-    frames=Thumper.hunt(sound,$('sense').value,$('tune').value,13,true).frames;
+    frames=Thumper.hunt(sound,$('sense').value,$('tune').value,13,true,$('shape').value).frames;
     seek.max=frames.length-1;
     for(const id of ['seek','pause','replay','clear']) $(id).disabled=false;
     cursor=matchMedia('(prefers-reduced-motion: reduce)').matches ? frames.length-1 : 0;
@@ -203,6 +240,12 @@ function mountThumper() {
   seek.oninput=()=>{ pause(); cursor=+seek.value; paint(); };
   pauseButton.onclick=()=>request?pause():play();
   $('replay').onclick=run;
+  $('shape').onchange=()=>{
+    ear=Helix.steering($('shape').value);
+    $('shape-note').textContent=notes[$('shape').value];
+    if (source) run(); else paint();
+  };
+  $('shape-note').textContent=notes.wound;
   paint();
   return {run,pause};
 }

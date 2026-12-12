@@ -21,6 +21,7 @@ These are reusable at their documented interfaces. Readiness on the spatial shel
 
 | Part | Interface and evidence |
 |---|---|
+| **Shape · [BOLT helical pickup](docs/bolt/helix.js)** | One signed sample per 20 ms. Delayed pins contact angular rails, whose first spatial moment gives the two-component output in the newest sample's frame. Five pins at 10 Hz steer the worm. 24 sleeves share a 50-sample delay for 1–24 Hz. [Mirror, cut, replay and live checks](log/2026-12-12/1618-the-bolt-ear-follows-its-contacts.md). Regular discrete geometry only. No density or physical transfer claim. |
 | [Paired actuator response calibration](docs/catalog/calibration/paired-response.js) | Two signed unit-effect traces and one timestamped scalar observation yield two persistent actuator effectiveness estimates. The local update is supplied. Frozen estimates transferred on 6/6 parallel-drive carriage fixtures with a five-tick sensor delay, and BOLT reproduced all 18 archived race runs. Independent excitation is needed to distinguish the drives. [Port and limits](log/2026-12-11/2210-shelf-transfer-for-two-local-actuator-response.md) |
 | [Capacitor](volumes/README.md#capacitor-volume) | Signed current and drain gate give stored charge, release, leakage and spill. The exact descriptor passed 2,304 store-ticks. |
 | [Streamed curve fitters](volumes/README.md#streamed-curve-fitting) | Sample a line or quadratic and query the fitted curve. All 3,105 held-out predictions across 189 streams passed against least squares. The descriptor uses a paused settling phase. |

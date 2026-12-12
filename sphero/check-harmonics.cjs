@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const Winding=require('../docs/bolt/winding.js');
+const Winding=require('./reference-winding.cjs');
 const {Bank,lattice,example}=require('../docs/bolt/harmonics.js');
 const bank=new Bank(), chains=Array.from({length:24},(_,j)=>new Winding(j+1));
 let worst=0;

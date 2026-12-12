@@ -101,6 +101,8 @@ The first observed bearing selected the matching experience and reproduced fixed
 
 ### 4.3 BOLT shell taps
 
+- **[Helical pickup](log/2026-12-12/1618-the-bolt-ear-follows-its-contacts.md).** The live sandworm now routes scalar samples through geometric contacts. Pitch, sample timing and the moment readout are designed. A straight ear can still score an accidental arrival. Test loss of coherence under reflections and timing jitter before letting the pilot trust a weak phase estimate.
+
 - **A placed thumper.** In the [rolling simulation](log/2026-12-12/1556-the-sandworm-listens-between-steps.md) updating the receiver clock at each stop tracked a mid-hunt frequency change. Try reflected waves and jitter before hardware transfer. For a learned replacement, feed phase increments and motion context to the drift estimator. Require signed motion to survive and equal or better tracking on unseen frequency changes with the same search.
 
 - **Surface taps as a goal.** The [listening bench](log/2026-12-12/1533-the-bolt-tap-goal-and-the-surface-it-follows.md) separates rhythm from direction. Start with passive BOLT packets on a table and a couch. Can fresh surface recordings distinguish quick pairs, spaced pairs, isolated knocks and quiet? Vary tap force independently at each distance. If strength fails to order distances, try a human giving warmer and colder rhythms instead of following amplitude. Keep the motor boundary until the cues survive motion controls.

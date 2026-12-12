@@ -1,0 +1,8 @@
+## 2026-12-12 16:13 — Prediction for a shape driven BOLT ear
+
+
+Base 6212bec6. The current short steering chain and spectrum both set the rotation numerically. Harmonic expectations use an explicit prime list. Can one geometry provide both ears and a second geometry supply the expectation graph?
+
+Wind an axial sequence of sample taps around a cylinder. Each tap contacts a fixed angular rail by proximity. Shift real samples one step per tick, add them on the connected rails and read the first spatial moment. Frequency is encoded as winding pitch. Separating a shape from the readout requires a cut: straighten, reflect once, reflect twice, swap physical sides and move a single tap. Expect a straight line to lose the 10 Hz signal, reflection to conjugate signed phase with invariant amplitude, and two reflections to restore the path. Cutting one contact must remove only its impulse age. Check proximity under perturbations either side of the nearest rail boundary. Compare 1–24 Hz and signed five-sample steering against the old reference with error below 1e-10, flush to zero, then repeat closed hunts including fresh bearings and the same controls. Reject a replacement whose wiring changes have no effect on the worm.
+
+For harmonic families compare nesting of evenly spaced marks on a common circle with the old divisibility graph. All 276 paired templates must still invert, including the original hidden-tone and cancellation failures. Treat this as a designed geometric operation. No training. The chosen pitch, moment readout, frequency grid, template model, handwritten tuner and probe motion remain explicit.
