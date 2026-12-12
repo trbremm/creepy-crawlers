@@ -1,6 +1,7 @@
 import {recognize} from './light-place.js';
 import {evidence,trust} from './light-trust.js';
 import {controllers} from './light-trust-weights.js';
+import {makeMood} from './light-mood.js';
 
 const tau=2*Math.PI;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -40,7 +41,8 @@ export function apartment({seed=11,scene='steady',drift=12}={}){
     const extra=(middle&&scene==='extra')||(pass>0&&scene==='permanent');
     const sun=middle&&scene==='day'&&i<200?Math.sin(Math.PI*(i-100)/100)**2:
       middle&&scene==='window'?1:0;
-    const daylight=scene==='diffuse'&&middle?100:sun*(80+420*Math.exp(-pos[0]/2));
+    const cloud=scene==='cloud'&&middle ? (i>=131&&i<161 ? .12 : 1) : 0;
+    const daylight=scene==='diffuse'&&middle?100:(sun+cloud)*(80+420*Math.exp(-pos[0]/2));
     const sources=extra?[...lamps,extraLamp]:lamps;
     const lux=scene==='uniform'?310:dark?2+daylight:sources.reduce((s,[x,y,p],j)=>{
       if(off&&j===0)return s;
@@ -50,7 +52,7 @@ export function apartment({seed=11,scene='steady',drift=12}={}){
     const angle=Math.atan2(pos[1]-prev[1],pos[0]-prev[0]);
     const reading={step:stride*(scale+.02*noise()),
       yaw:angle+sign*travel*drift*Math.PI/1800+.022*noise(),lux:Math.max(0,lux+3*noise())};
-    path.push({pos,pass,off,reading,dark,extra,sun,daylight});
+    path.push({pos,pass,off,reading,dark,extra,sun:sun+cloud,daylight});
     prev=pos;
   }
   return {lamps,extraLamp,path,start};
@@ -89,11 +91,12 @@ function handMotion(){
   };
 }
 
-export function localizer(mode='trust',model,controller=controllers[0]){
+export function localizer(mode='trust',model,controller=controllers[0],start=0){
   const map=[],surveyLux=[],recent=[],walk=[];
   const n=mode==='single'||mode==='strict'?1:12;
-  const choose=mode==='learned'||mode==='trust'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
-  const hand=mode==='trust'?null:handMotion();
+  const mood=['mood','instant','relative','pilot','reactive'].includes(mode)?makeMood(mode,start):null;
+  const choose=mood||mode==='learned'||mode==='trust'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
+  const hand=mood||mode==='trust'?null:handMotion();
   let pos=[0,0],bias=0;
   return function observe({step,yaw,lux},survey){
     pos=move(pos,step,yaw+bias);
@@ -107,26 +110,28 @@ export function localizer(mode='trust',model,controller=controllers[0]){
     if(walk.length>n)walk.shift();
     if(recent.length>n)recent.shift();
     if(mode==='dead'||recent.length<n)return {pos,bias};
-    const index=choose(surveyLux,recent);
+    const raw=()=>choose(surveyLux,recent);
+    const feeling=mood?.(map,walk,raw);
+    const index=feeling?feeling.index:raw();
     let match,decision;
     if(index>=0){
       const candidate=map[index];
       const correction=wrap(candidate.yaw-yaw-bias);
       const gap=dist(pos,candidate.pos);
       decision=hand?hand(gap,correction):
-        trust(evidence(map.slice(index-n+1,index+1),walk,gap,correction),controller);
+        trust(evidence(map.slice(index-n+1,index+1),feeling?.adjusted??walk,gap,correction),controller);
       if(decision.use){
         pos=add(pos,candidate.pos.map((v,k)=>(v-pos[k])*decision.position));
         bias+=decision.heading*correction;
         match=index;
       }
     }else if(hand)hand();
-    return {pos,bias,match,index,decision};
+    return {pos,bias,match,index,decision,feeling};
   };
 }
 
-export function replay(options,mode='trust',model,controller){
-  const room=apartment(options),estimate=localizer(mode,model,controller),dead=localizer('dead');
+export function replay(options,mode='trust',model,controller,start=0){
+  const room=apartment(options),estimate=localizer(mode,model,controller,start),dead=localizer('dead');
   for(const frame of room.path){
     const scan=frame.pass===0;
     const r=estimate(frame.reading,scan);
@@ -136,6 +141,7 @@ export function replay(options,mode='trust',model,controller){
     frame.before=dist(frame.raw,frame.pos);
     frame.nomination=r.index;
     frame.decision=r.decision;
+    frame.feeling=r.feeling;
     frame.bias=r.bias;
     frame.match=r.match;
     if(r.match!==undefined)frame.alias=dist(frame.pos,room.path[r.match].pos)>.4;

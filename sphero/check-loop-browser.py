@@ -65,6 +65,22 @@ with sync_playwright() as pw:
     p.click("#restart")
     p.wait_for_function("Number(document.querySelector('#step').value)>2",timeout=3000)
     assert not errors,errors
+    p.goto(url+"?mood=1")
+    p.wait_for_function("document.querySelector('#action').textContent==='Investigating'")
+    assert p.input_value("#step")=="187" and "33 cm" in p.inner_text("#fixed")
+    assert p.inner_text("#bad")=="0"
+    p.click("#compare")
+    assert p.input_value("#step")=="187" and "113 cm" in p.inner_text("#fixed")
+    p.click("#compare")
+    p.select_option("#scene","dark")
+    assert p.inner_text("#action")=="Resting" and p.inner_text("#work")=="0 survey scans"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click("#recover")
+    assert p.input_value("#step")=="217" and "used" in p.inner_text("#guess")
+    p.select_option("#scene","cloud")
+    p.select_option("#mode","reactive")
+    assert p.is_visible("#mind")
+    print("Light mood and baseline replay OK")
     p.goto(url+"?shared=1")
     p.wait_for_function("document.querySelector('#actual').textContent==='Hidden'")
     assert p.inner_text("#expected")=="+102.7 lx"
