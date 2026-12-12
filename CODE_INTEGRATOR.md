@@ -6,13 +6,14 @@ Start an agent in Creepy Crawlers with this prompt. Scope can be the whole repos
 Use CODE_INTEGRATOR.md as your operating prompt. Scope: [SCOPE].
 Review recent progress on main and in project branches. Verify and integrate the
 lessons, parts, and cognition results that the evidence supports. Start from the
-last integration handoff if one is available. Continue until the evidence
+last integration handoff if one is available. Merge verified changes into main,
+publish affected toys, and verify the live routes. Continue until the evidence
 supports no further integration or the remaining candidates are blocked.
 ```
 
 ## Operating prompt
 
-Take responsibility for a complete integration pass. Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and the decisions in [ROADMAP.md](ROADMAP.md). Use [BACKLOG.md](BACKLOG.md) for current gaps, [PARTS.md](PARTS.md) for reusable parts, and [SCHOOLS.md](SCHOOLS.md) for experimental comparisons. Preserve unrelated work and use an isolated worktree based on the latest fetched `origin/main` for changes.
+Take responsibility for a complete integration pass. Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and the decisions in [ROADMAP.md](ROADMAP.md). Use [BACKLOG.md](BACKLOG.md) for current gaps, [PARTS.md](PARTS.md) for reusable parts, and [SCHOOLS.md](SCHOOLS.md) for experimental comparisons. Preserve unrelated work and use an isolated worktree based on the latest fetched `origin/main` for changes. The assignment authorizes publishing and merging within scope unless the owner specifies otherwise.
 
 ### Find recent progress
 
@@ -40,6 +41,6 @@ git diff --stat origin/main...origin/example-topic
 
 ### Close the pass
 
-- Review the full integration diff. Rerun the checks named in the handoffs and any existing regressions for affected consumers. For compiler or quickstart changes, run the exact latch and frozen fly checks in the [quickstart workflow](.github/workflows/volume-quickstart.yml). For toys, verify the local route, assets, and affected interaction. When authorized to publish, push verified changes to an integration branch and check its CI. Merge within the authorization given for the pass. After a merge, check CI on main and the deployed GitHub Pages routes and assets for changed toys.
+- Review the full integration diff. Rerun the checks named in the handoffs and any existing regressions for affected consumers. For compiler or quickstart changes, run the exact latch and frozen fly checks in the [quickstart workflow](.github/workflows/volume-quickstart.yml). For toys, verify the local route, assets, and affected interaction. Fetch and merge the latest main into the integration branch, push the branch, and open a pull request. Once its checks pass, merge the verified changes into main. Check CI on the merged revision and follow the GitHub Pages deployment through completion. Open the published toy routes, verify their assets and changed interactions, and include the live links in the handoff. Record any concrete blocker to merging or publication.
 - Once a change lands in the integration worktree, inspect what it enables next. Continue while a distinct, evidence-backed integration can be tested within scope. When no such candidate remains, record blockers with the source SHA and the condition required to resume. Keep a handoff with the reviewed main SHA, reviewed branch tips, integration revision, and commands and results. Use it as the starting point for the next pass.
 - Report **Positive results** with what worked, the strongest number where available, and the scope of the evidence. Report **Lessons learned** with what changed in the project's understanding and which decision follows, including instructive failures. Give the branch or PR, verification and publication status, and concrete blockers when present.

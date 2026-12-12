@@ -7,11 +7,11 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Prompt | Guide | Responsibility |
 | --- | --- | --- |
 | Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Turn a high-level request into a verified outcome by coordinating the roles needed to deliver it. |
-| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Review recent work on main and other branches, verify it, and integrate what the evidence supports. |
+| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, and publish and check the affected toys. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
 
-When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. A role name alone does not grant delegation, publishing, or merge permissions.
+When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. An Integrator assignment authorizes publishing and merging within its scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
 ## Research working agreements
 
