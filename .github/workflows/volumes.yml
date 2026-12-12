@@ -17,7 +17,8 @@ jobs:
       - name: Build, replay and compile on CPU
         run: |
           python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
-          python -m unittest volumes.test_shelves
+          python -m unittest volumes.test_shelves volumes.test_door
+          python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json

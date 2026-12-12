@@ -49,6 +49,9 @@ def build(descriptor_path,out,reference=None,descriptor=None):
     """Compile a version 1 descriptor into a DrFrankenstein artifact and write it to a new file"""
     descriptor = api.read(descriptor_path) if descriptor is None else descriptor
     artifact = api.build(descriptor,api.read(reference) if reference else None)
+    from .door import board_warnings  # shelf door, warning only (volumes/PLAN_ir.md)
+    for line in board_warnings(descriptor):
+        print("door warning:",line,file=sys.stderr)
     api.write(out,artifact)
     print(f"Built {out} | {artifact['payload']['kind']} | {artifact['sha256']}")
     return artifact
