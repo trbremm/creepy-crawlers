@@ -9,3 +9,5 @@ Change:
 - `compiler-replay` and `toy-boards` now run on every pull request (path filters kept for pushes). A required check that does not run on a PR would leave it pending forever.
 - AGENTS.md "Merge gate on main" + CLAUDE.md pointer: PR only, self-merge when green, merge `main` in when out of date, never skip a red check.
 - Ruleset on `main`: see the next entry or the debt item for whether it could be set from the cloud session.
+
+**Ruleset (21:20).** Creating it from this cloud session fails (HTTP 403 from the GitHub proxy, as with branch deletion), so it is written as `.github/rulesets/merge-gate-main.json` with apply steps in `.github/rulesets/README.md` for the owner. PR 187's run had all five named jobs green (quickstart, compiler-replay, toy-boards, density, repo-checks, which now includes `pool.py check --strict`). Until the owner applies it, the gate is only a written rule.

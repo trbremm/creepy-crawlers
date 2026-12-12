@@ -16,7 +16,7 @@ When delegation is authorized, use the same role phrases in worker prompts. Give
 
 ## Merge gate on main (owner, 2026-12-12)
 
-`main` only takes commits whose checks passed. A ruleset on `main` requires these jobs, which run on every pull request: `quickstart`, `compiler-replay`, `toy-boards`, `density`, `repo-checks` (log names and UTF-8, debt channel, verification pool, hive tests). The PR branch must also be up to date with `main`, so two green PRs cannot break `main` together. Nobody bypasses it, the owner's account included, because every agent works through that account.
+`main` only takes commits whose checks passed. A ruleset on `main` ([.github/rulesets/merge-gate-main.json](.github/rulesets/README.md), applied by the owner) requires these jobs, which run on every pull request: `quickstart`, `compiler-replay`, `toy-boards`, `density`, `repo-checks` (log names and UTF-8, debt channel, the verification pool's shelf gate, hive tests). The PR branch must also be up to date with `main`, so two green PRs cannot break `main` together. Nobody bypasses it, the owner's account included, because every agent works through that account.
 
 - Work on a branch and merge through a pull request; a direct push to `main` is refused.
 - Self-merge stays allowed: once the required checks are green, merge your own PR. No review is required.

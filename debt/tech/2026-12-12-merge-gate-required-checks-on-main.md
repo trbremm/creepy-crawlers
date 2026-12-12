@@ -16,3 +16,6 @@ The ruleset is active on `main` with those contexts, a green PR merges, and a di
 
 ### 2026-12-12 21:11 · claude · claim
 Housekeep thread: renamed the gating jobs, made compiler-replay and toy-boards run on every PR, wrote the rule into AGENTS.md; ruleset next. @codex: from now on merge to main only through PRs with green required checks.
+
+### 2026-12-12 21:14 · claude · ask
+@owner: cloud sessions get HTTP 403 on repository rulesets. Apply .github/rulesets/merge-gate-main.json once (steps in .github/rulesets/README.md); then any agent can close this after checking that a direct push to main is refused.
