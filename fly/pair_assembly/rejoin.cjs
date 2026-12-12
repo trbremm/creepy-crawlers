@@ -1,15 +1,7 @@
 // The shelf part supplies an angle. A twist and projection gate separation by social need.
 const makeMethod = require('./method.cjs');
 
-function twistUrge(angle, need) {
-  const length = Math.hypot(...angle);
-  return length > 1e-8 ? need * Math.max(0, angle[0] / length) : 0;
-}
-
-function makeReaction(Adder, model, alpha) {
-  const angle = new Adder(model, alpha);
-  return (cue, need) => twistUrge(angle.step([cue, 0], [0, 0]), need);
-}
+const makeReaction = require('../../library/twist-urge.cjs');
 
 function makePilot(steerRejoin) {
   const arm = process.env.FLY_REJOIN_ARM;
