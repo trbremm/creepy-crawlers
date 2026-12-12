@@ -15,7 +15,7 @@ function extract(start, end) {
 }
 const controllerSource = extract('var CELL_NIN', '\nconst $ = id =>')
   .replace(/(spatial\.driveDepth[\s\S]+?)(      A\.act =)/,
-    '$1      opts.probeGrip?.(S, A, segBall[A.i]);\n$2');
+    '$1      opts.probeGrip?.(S, A, segBall[A.i], touch[A.i]);\n$2');
 const { makeHoles, makeFeel, CELL_STRETCH } = new Function(
   `${controllerSource}
   ${extract('const SQUISH_ATTR =', ';')};
@@ -99,7 +99,7 @@ export function trial(segment, degrees, mode, farther, recordTouch = null) {
     spatial: Spatial, water: true, selfSolid: true, shapes: true,
     cell: { p: Float64Array.from(CELL_STRETCH.p), v: CELL_STRETCH.v },
     feel, touch: 'wrap', skin: 0.025, tipGrip: 40,
-    probeGrip(world, arm, contacts) {
+    probeGrip(world, arm, contacts, touch) {
       if (prey < 0) return;
       if (carryOnly || recordTouch) {
         const { x, y, z } = world.ball[prey];
@@ -111,7 +111,10 @@ export function trial(segment, degrees, mode, farther, recordTouch = null) {
           trace.push({ tick, distance, contact: contacts.includes(prey) });
         }
         if (mode === 'coupled' && arm.held === prey && arm.G) driveCarry(world, arm, point, mouth);
-        recordTouch?.samples.push({ tick, distance, contact: contacts.includes(prey) });
+        if (recordTouch) {
+          recordTouch.samples.push({ tick, distance, contact: contacts.includes(prey), touch: Math.max(...touch) });
+          recordTouch.observe?.(world, arm, prey, contacts, tick);
+        }
       }
       const hit = contacts.lastIndexOf(prey);
       if (hit >= 0) {
@@ -141,7 +144,7 @@ export function trial(segment, degrees, mode, farther, recordTouch = null) {
     assert(prey >= 0);
     for (; tick < 325; tick++) {
       world.step();
-      if (recordTouch) {
+      if (recordTouch && !recordTouch.observe) {
         recordTouch.samples.at(-1).touch = Math.max(...arm.touch);
       }
       if (world.eaten || world.slipped || world.dropped || !world.ball[prey].on) break;
