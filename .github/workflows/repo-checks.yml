@@ -17,8 +17,8 @@ jobs:
         run: python log/check.py
       - name: Debt channel parses
         run: python debt/show.py
-      - name: Verification pool (verdicts independent; shelf gate warns)
-        run: python debt/pool.py check
+      - name: Verification pool (verdicts independent; new ready parts need a verified lead)
+        run: python debt/pool.py check --strict
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |
