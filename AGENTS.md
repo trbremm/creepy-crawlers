@@ -21,7 +21,7 @@ When delegation is authorized, use the same role phrases in worker prompts. Give
 - Work on a branch and merge through a pull request; a direct push to `main` is refused.
 - Self-merge stays allowed: once the required checks are green, merge your own PR. No review is required.
 - If GitHub says the branch is out of date, merge `main` into it (`git fetch origin main && git merge origin/main`, or `gh api -X PUT repos/trbremm/creepy-crawlers/pulls/<n>/update-branch`), push, and wait for the checks again. Never force-push.
-- A red required check is fixed in a PR, never skipped. Warning-only reports (the shelf door, `python -m volumes.door`) do not fail their job.
+- A red required check is fixed in a PR, never skipped. Warning-only reports (the shelf door's part report, `python -m volumes.door`) do not fail their job; the door's board check does fail `compiler-replay` for `volumes/boards/strip_*.json` whose parts miss a condition (owner decision, 12-12; `volumes/PLAN_ir.md`).
 - CI never commits to `main`; generated files (toy bundles) are rebuilt in a PR.
 - When you add a workflow job that should gate, give it a `name:`, run it on every `pull_request` (no path filter), and ask the owner to add it to the ruleset (record the ask in `debt/tech/`).
 

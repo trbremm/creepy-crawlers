@@ -24,3 +24,5 @@ The conjecture is that a zeta function could reveal a bottleneck in looping or r
 4. Test whether a creature can choose between levels to predict the consequences of an action. Check which choices change when the summary misses a relevant distinction.
 
 The [relay scaling observation](../log/2026-12-12/1955-relay-depth-similarity-and-finite-zeta-weights.md) motivates the question. Similar first-arrival curves in a feedforward chain leave recurrence and later behavior open. See the [abstraction test](../SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism) and [DrFrankenstein backlog](../volumes/DRF_BACKLOG.md).
+
+Tested 12-12 as counting rather than as a curve ([log](../log/2026-12-12/2137-zeta-functions-as-compiler-tools-results-loop.md), `zeta/`, `docs/zeta/`): the shelf zeta adds nothing over counting; of the loop zetas only the dynamical zeta at 1 carries signal, about as much as spectral radius. The level-jump question above is still untested.

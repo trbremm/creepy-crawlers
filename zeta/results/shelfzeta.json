@@ -1,0 +1,180 @@
+{
+ "primes": {
+  "steer": 122,
+  "nangle": 73,
+  "sum": 31,
+  "gear": 73,
+  "fin": 31,
+  "hold": 73,
+  "seek": 73,
+  "startle (report any touch)": 146,
+  "habituation schooled by consequences (twigs ~30 ticks, bite 6x startle)": 151,
+  "gate_flee": 73,
+  "bearing": 106,
+  "habituation": 151,
+  "override": 73,
+  "tentacle bend": 632,
+  "body": 19,
+  "angle": 73,
+  "tentacle touch_n16": 1072,
+  "invert": 73,
+  "habituation schooled by consequences (twigs ~300 ticks, bite 6x startle)": 151,
+  "tentacle touch": 1072,
+  "effort low-pass": 31,
+  "relay": 73,
+  "gate_rest": 73,
+  "bit": 73,
+  "leg": 73,
+  "keep": 73,
+  "follow": 73
+ },
+ "n_primes": 27,
+ "cost_counts": {
+  "19": 1,
+  "31": 3,
+  "73": 14,
+  "106": 1,
+  "122": 1,
+  "146": 1,
+  "151": 3,
+  "632": 1,
+  "1072": 2
+ },
+ "declared_composites": {
+  "habituation schooled by consequences (twigs ~30 ticks, bite 6x startle)": [
+   "base",
+   "base",
+   "base"
+  ],
+  "habituation": [
+   "base",
+   "base",
+   "base"
+  ],
+  "habituation schooled by consequences (twigs ~300 ticks, bite 6x startle)": [
+   "base",
+   "base",
+   "base"
+  ]
+ },
+ "euler_equals_brute": true,
+ "holes": {
+  "n": 113,
+  "largest": 178,
+  "below_min": 19,
+  "list_head": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   39,
+   40,
+   41,
+   42,
+   43
+  ]
+ },
+ "growth": [
+  {
+   "B": 100,
+   "exact": 74.0,
+   "poly": 2.815804134591395e-28,
+   "poly_ratio": 3.805140722420804e-30,
+   "saddle": 81.93975685110892,
+   "saddle_ratio": 1.107294011501472,
+   "growth_per_point": 0.046593644315926205
+  },
+  {
+   "B": 155,
+   "exact": 635.0,
+   "poly": 3.8775579128402656e-23,
+   "poly_ratio": 6.106390413921678e-26,
+   "saddle": 616.9299693238728,
+   "saddle_ratio": 0.9715432587777524,
+   "growth_per_point": 0.03836769089441251
+  },
+  {
+   "B": 250,
+   "exact": 12193.0,
+   "poly": 1.5630852915289902e-17,
+   "poly_ratio": 1.2819529988755763e-21,
+   "saddle": 11485.889445072298,
+   "saddle_ratio": 0.9420068436867299,
+   "growth_per_point": 0.03066920287163781
+  },
+  {
+   "B": 500,
+   "exact": 4117672.0,
+   "poly": 2.097937564992433e-09,
+   "poly_ratio": 5.094960368364535e-16,
+   "saddle": 4090659.249778996,
+   "saddle_ratio": 0.9934398003966796,
+   "growth_per_point": 0.021430379737205747
+  },
+  {
+   "B": 1000,
+   "exact": 13944062762.0,
+   "poly": 0.28158041345913487,
+   "poly_ratio": 2.0193570429594632e-11,
+   "saddle": 14014785996.757738,
+   "saddle_ratio": 1.0050719245864606,
+   "growth_per_point": 0.014188713685461981
+  },
+  {
+   "B": 2000,
+   "exact": 518870505202819.0,
+   "poly": 37793083.343785994,
+   "poly_ratio": 7.28372165402102e-08,
+   "saddle": 521474073208161.25,
+   "saddle_ratio": 1.0050177606536423,
+   "growth_per_point": 0.00880657157078768
+  }
+ ],
+ "same_family": [
+  [
+   "habituation schooled by consequences (twigs ~30 ticks, bite 6x startle)",
+   "habituation",
+   "habituation schooled by consequences (twigs ~300 ticks, bite 6x startle)"
+  ],
+  [
+   "gate_flee",
+   "gate_rest"
+  ],
+  [
+   "tentacle bend",
+   "tentacle touch_n16",
+   "tentacle touch"
+  ]
+ ]
+}

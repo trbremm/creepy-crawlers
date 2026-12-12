@@ -212,6 +212,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - `arith/`: long addition with a gated 1-D volume (1 of 5 runs learned; superseded by the ribbon loops).
 - `swarm/`: learning a flock's hidden rule.
 - Flight and tissue: see Plans.
+- `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
 
 ## Cross-cutting questions worth keeping in view
 
