@@ -44,6 +44,14 @@ until contact. First impact distinguishes front normal load from sole-up
 support load. The signed incline check uses a diagnostic gravity reference.
 See the [results and evidence limits](../log/2026-12-12/0635-spatial-soles-distinguish-loaded-slope-and-edge-impact.md).
 
+### Turn cue and yaw geometry
+
+`python biped/human_turn_probe.py --out PATH` measures prescribed yaw poses and replays ideal head-frame goal rays through `human_turn.py`. Use a fresh report path. At neutral pitch and roll, hip yaw turns that foot, upper-spine yaw turns the head and chest, and free pelvis yaw turns both feet and the trunk together. There is no ankle yaw motor.
+
+In the replay the geometric reaction uses spine and neck joint angles to resolve the head ray in the pelvis frame. One sagittal seam flips the signed bearing and turn wish. Two seams restore them. Physical reflection does the same as one seam while swapping limbs and preserving sagittal geometry. All 144 comparisons passed across three seeded compound poses. A separate head swivel put the raw cue 12° right while the corrected cue was 8° left. See the [experiment](../log/2026-12-12/0626-human-turn-wish-follows-the-pelvis-relative.md) and [raw replay](results/human_turn_reference_20261212.json).
+
+The ideal ray and the need-times-lateral projection are reference scaffolds for a sensed head-frame bearing and a turn reaction. The optional heading bridge takes a caller-supplied diagnostic world heading and sends an absolute angle in radians to the gait port. The first-lift core at `6050ba44` reserves heading but has no heading consumer or recurring gait. No foot-placement command or live turning is exercised here.
+
 ## Foundation benchmark
 
 `SpatialBody()` selects the 18-actuator benchmark used in the original spatial standing and body-map experiments. It has a free pelvis, two three-axis spine joints, three-axis hips, knees and two-axis ankles. `SpatialBody.drive()` accepts a dictionary of joint torques in N m. `angles()`, `velocities()` and `contacts()` expose local measurements. The walking controller in `world.py` uses its own planar model.
