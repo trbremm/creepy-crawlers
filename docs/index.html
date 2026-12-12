@@ -93,7 +93,9 @@ a.card span{font-size:14px;line-height:1.45;color:var(--mute)}
 .card .wire,.card .wire line{stroke:var(--mute);stroke-width:1.6;fill:none}
 .card .plank{fill:var(--acc);opacity:.45}.card .fdk circle{fill:none;stroke:var(--acc);stroke-width:1.2}
 .card .tile rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.card .tile rect.hl{stroke:var(--acc);stroke-width:2}
-a.bolt-feature{margin:0 0 14px;padding:clamp(16px,4vw,30px);border-color:var(--acc);border-width:2px;gap:6px}
+a.bolt-feature{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;margin:0 0 14px;padding:clamp(14px,4vw,30px);border-color:var(--acc);border-width:2px;gap:clamp(12px,3vw,26px)}
+a.bolt-feature img{width:clamp(58px,15vw,108px);height:auto;aspect-ratio:1;margin:0}
+.bolt-feature-copy{display:grid;gap:6px}
 a.bolt-feature b{font-size:clamp(32px,7vw,58px);letter-spacing:-.035em}
 a.bolt-feature span{max-width:54ch;font-size:1rem}
 a.bolt-feature .feature-action{font-weight:650;color:var(--acc);margin-top:4px}
@@ -107,9 +109,12 @@ a.bolt-feature .feature-action{font-weight:650;color:var(--acc);margin-top:4px}
 
 <h2 class="grp">Watch it run</h2>
 <a class="card bolt-feature" href="bolt/">
-  <b>BOLT</b>
-  <span>Race the live memory pilot, place your own targets, and replay how remembered approaches change the run.</span>
-  <span class="feature-action">Open BOLT →</span>
+  <img src="bolt/icon.png" width="192" height="192" alt="">
+  <div class="bolt-feature-copy">
+    <b>BOLT</b>
+    <span>Race the live memory pilot, place your own targets, and replay how remembered approaches change the run.</span>
+    <span class="feature-action">Open BOLT →</span>
+  </div>
 </a>
 <div class="cards">
 <a class="card" href="volume/seams.html"><svg viewBox="0 0 240 120" aria-hidden="true">
