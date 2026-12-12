@@ -30,4 +30,4 @@ All 231 valid requests that repeated the immediately preceding valid payload arr
 
 Stock reproduced the prior deliveries at all three seeds. Regrasp improved deliveries relative to held alone in only one world, with an aggregate 16 versus 12. It tied stock at 16, with two lower counts and one higher count. Keep the existing live feeding controller as the baseline. This transfer held the bend cell's muscle commands after confirmation. The wrap fixture instead held joint targets with gravity compensation, so the two experiments test the same event logic with different actuator control.
 
-[Raw spatial feeding results](../../walk/results/tentacle_spatial_20261211T142021760Z_11-29-47.json.gz.
+[Raw spatial feeding results](../../walk/results/tentacle_spatial_20261211T142021760Z_11-29-47.json.gz).
