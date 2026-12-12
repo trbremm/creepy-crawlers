@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The listening tree · Creepy Crawlers</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8ecd5;color:#422915;max-width:1180px;margin:0 auto;padding:1.2rem 4vw 3rem;font:17px/1.48 Georgia,serif}
+header,label,button,select,output,small,.readings,.legend{font:600 14px/1.45 system-ui}
+header{border-bottom:1px solid #ae906c;padding:0 0 11px;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);font-weight:400;line-height:1.04;margin:17px 0 7px}
+main{display:grid;grid-template-columns:1.34fr 1fr;gap:4%;margin-top:19px}
+#stage{align-self:start;position:sticky;top:10px}
+canvas{display:block;width:100%;border-radius:12px}
+#tree{width:min(100%, max(365px, calc(100vh - 122px)));margin:auto;cursor:crosshair;touch-action:manipulation}
+button,select{background:#fff7e6;color:inherit;border:1px solid #98714c;border-radius:6px;padding:8px 11px;cursor:pointer}
+button:hover,select:hover{background:#eddbb9}
+#run,button[aria-pressed=true]{background:#50311b;color:#fff4db;border-color:#50311b}
+input{accent-color:#934624}input[type=range]{width:100%;margin:7px 0 12px}
+.row,nav,header,.readings{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row,.readings,nav{margin:11px 0}
+nav button,.modes button{flex:auto}
+.modes{margin:0 0 15px}
+p{margin:8px 0 15px}details{margin:16px 0;border-top:1px solid #bca47d;padding-top:12px}summary{cursor:pointer}
+small{font-weight:400}a{color:inherit}output{color:#8e3915}aside{min-width:0}
+#status{font:26px/1.16 Georgia;color:#77421e}
+meter{width:100%;height:14px;accent-color:#92512b}
+meter::-webkit-meter-optimum-value{background:#92512b}
+[hidden]{display:none!important}
+@media(max-width:820px){main{display:block}aside{margin-top:14px}#stage{position:static}body{padding:12px}header,.legend{font-size:12px}main{margin-top:14px}nav{gap:4px}button,select{padding:8px}}
+</style>
+</head>
+<body>
+<header><a href="../">Home</a><span>Curved volumes · 128 leaves</span></header>
+<h1>The listening tree</h1>
+<div id="intro">Tap the rim to move the firefly. Can two rhythms find it and hold it in place?</div>
+<main>
+<div id="stage">
+<canvas id="tree" width="1280" height="1280" aria-label="Radial tree with an amber trail of recent arrivals. Tap the rim or use the leaf slider to move the firefly."></canvas>
+<div class="readings"><span id="time"></span><span id="leaf"></span><span id="hit"></span></div>
+<nav aria-label="Playback"><button id="run">Play</button><button id="step">One sample</button><button id="reset">Reset</button>
+<select id="rate" aria-label="Playback speed"><option value="4">Slow</option><option value="11" selected>Normal</option><option value="44">Fast</option></select></nav>
+</div>
+<aside>
+<div class="row modes"><button id="guided" aria-pressed="true">Firefly</button><button id="manual" aria-pressed="false">Free play</button></div>
+<div id="cue">
+<div class="row"><output id="status"></output><button id="remove">Remove firefly</button></div>
+<label for="target">Firefly at leaf <output id="number"></output></label>
+<input id="target" type="range" min="0" max="127" value="12">
+<div class="row"><button id="blink">Blink for 3 samples</button><label><input id="instant" type="checkbox"> Bypass relay &amp; reset</label></div>
+<div class="row"><label for="reserve" id="source">Signal held by the relay</label><output id="level"></output></div>
+<meter id="reserve" min="0" max="1"></meter>
+<p id="guide"></p>
+</div>
+<canvas id="waves" width="880" height="340" aria-label="Two root waves and the difference in power at the two sockets"></canvas>
+<small id="caption"></small>
+<div id="free" hidden>
+<div class="row"><label for="speed">Cycles per 128 ticks</label>
+<select id="speed"><option value="1">16 &amp; 17 · forward</option><option value="0">16 &amp; 16 · hold</option><option value="-1">16 &amp; 15 · reverse</option></select></div>
+<label for="phase">Shift both waves &nbsp; <output id="degrees"></output></label>
+<input id="phase" type="range" min="0" max="360" value="0">
+<label for="drift">Shift only the second &nbsp; <output id="offset"></output></label>
+<input id="drift" type="range" min="0" max="127" value="0">
+<div class="row"><label><input id="solo" type="checkbox"> Mute second wave</label>
+<label><input id="hold" type="checkbox"> Skip doubling</label></div>
+<p>Match the frequencies. Slide both phases together, then move just the second one. Give the last signals seven ticks to reach the rim.</p>
+</div>
+<details><summary>How the tree listens</summary>
+<p>One sample takes seven hops from the root to the rim. Only the leaf reached by the waves can report a firefly. Each hit nudges a frozen two-way relay up. Each miss nudges it down.</p>
+<p>The relay comes from the meadow bug’s drive counter. A rule we wrote closes the frequency gap while its level is at least 3%. After removing the firefly, watch how long the meter takes to fall below that mark. Until then the tree keeps looking at the same spot.</p></details>
+<details><summary>What happened in the experiment?</summary>
+<p>Three frozen router and relay pairs each tried all 128 firefly positions on fresh layouts. All 384 trials held through three dark samples, left when the light stayed off and found another light. With the relay bypassed, all 384 found the first light and none held through the blink.</p>
+<p>Try it yourself. Let the meter fill, then blink the firefly. Bypass the relay, wait for the tree to find the light again and blink once more. This tests a simulated feedback loop with a single stationary light at a time.</p></details>
+<details><summary>Inside a fork</summary>
+<p>Two angular waves overlap at two sockets. Power above half opens a socket through a frozen gate. Each hop doubles both phases so a finer part of the same relative phase decides the next fork.</p>
+<p>The radial drawing spreads out the hyperbolic tree for legibility. The gate and distance filter come from checkpoint 1. The 25° cone, phase rule, threshold and common clock were designed. We supply the waves.</p>
+<small id="check"></small></details>
+<a href="router.html">Compare with the bit-addressed router</a>
+</aside></main>
+<script src="../style/pyro.js"></script><script src="moire_data.js"></script>
+<script src="../decide/brain.js"></script><script src="beat_counter_data.js"></script><script src="beat_counter.js"></script>
+<script src="attention.js"></script><script src="moire.js"></script>
+<script src="../style/pin.js" data-pin="#tree"></script>
+</body></html>

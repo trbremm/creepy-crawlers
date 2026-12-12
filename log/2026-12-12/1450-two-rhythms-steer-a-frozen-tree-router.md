@@ -1,0 +1,9 @@
+## 2026-12-12 14:50 — Two rhythms steer a frozen tree router
+
+[Prediction](1445-prediction-for-interference-at-a-curved-fork.md) · [Interactive tree](../../docs/volume/moire.html) · [Scores](../../ribbon/tree/results/moire_router_20261212.json)
+
+Run python -B ribbon/tree/moire_router.py NEW.json and python -B ribbon/tree/moire_clock.py NEW.js. The first uses three frozen mixed-reach checkpoints, half-length sockets, radius .8 and the 25° cone, 3 placements and 4 densities. The shared fork rule samples two angular phasors at the nominal socket axes, takes squared magnitude divided by four and thresholds above .5. The power difference is sin(relative phase). Squaring each carrier at each hop doubles relative phase. This extracts successive bits of a deliberately encoded continuous address. Phases propagate on the designed hierarchy. Jitter applies to the physical links, not the carrier axes. No clock or direction was learned here.
+
+Labeled, two-wave and reference arms each passed 4608/4608 fresh and 18432/18432 changed. Either lone carrier gave zero. No doubling gave 72/288 correct respectively. Raw continuous power gave 2064/8256. Common phase canceled. Shifting the relative phase by a bin shifted the target by one, failing all original targets. The paired wave did not beat a slow wave with a reference. At 128 destinations the ideal bin half-width is pi/128. Time-varying labels were used only as the comparison arm.
+
+With seed 1 at 1x and placement 5201, the three imposed clocks visited 128, 1, 128 distinct leaves respectively (forward, hold, reverse). Each of the 128 arrivals per arm matched its forecast after seven hops. Chrome matched all 402 simulated ticks including startup with docs/volume/moire_data.js. A shared shift held leaf 0, half a turn of relative shift reached 64, muting removed arrivals. A geometric replay, no biological inference.
