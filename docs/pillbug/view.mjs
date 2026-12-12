@@ -1,4 +1,6 @@
-import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs';
+import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=scent1';
+import { checkEye } from './lamina.mjs';
+import { reference } from './lamina-weights.mjs';
 import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
 import { spatialView } from './spatial-view.mjs';
 import { WHISKERS } from './terrain.mjs';
@@ -22,6 +24,34 @@ const ground = Pyro.kit(texture.getContext('2d'));
 let world, bug, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now(), budget = 0, startTime = 0, frame = 0;
 let target = far, trail = [], gap;
+let readings = [], sampleTicks = 0;
+const demo = new URLSearchParams(location.search).get('scent');
+if (demo === 'smooth' || demo === 'gap') {
+  $('ground').value = demo;
+  $('scentMode').value = 'eye';
+  if (demo === 'gap') {
+    $('gapWidth').value = '0.85';
+    $('gapTrial').value = '3';
+    target = GAP_GOAL;
+  }
+}
+
+function resetNose() {
+  readings = [];
+  sampleTicks = 0;
+  $('nose').hidden = $('scentMode').value === 'off';
+  for (const id of ['warmer', 'colder']) $(id).setAttribute('d', '');
+}
+
+function chartScent(state) {
+  if (state.arrivedAt !== null) return;
+  readings.push(state.senses.scentChange);
+  if (readings.length > 20) readings.shift();
+  for (const [id, sign] of [['warmer', 1], ['colder', -1]]) {
+    $(id).setAttribute('d', readings.map((v, i) => sign * v > 0 ?
+      'M' + (246 - 12 * (readings.length - i)) + ' 22v' + (-sign * Math.min(21, 48 * Math.abs(v))) : '').join(' '));
+  }
+}
 
 function drawGround() {
   const g = ground.ctx;
@@ -175,6 +205,11 @@ function show(state) {
   $('energySpent').textContent = [curl, walk, roll].map(value => (value * 100).toFixed(1) + '%').join(' / ');
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
   $('scent').textContent = percent(state.senses.scent);
+  const { scentChange, rollShift } = state.senses;
+  const delta = Math.round(100 * rollShift);
+  const trend = scentChange > .05 ? 'Warmer' : scentChange < -.05 ? 'Colder' : 'Steady';
+  $('trend').value = state.arrivedAt !== null ? 'Sheltered · trip recorded' : !readings.length ?
+    'Sampling scent…' : trend + ' · Roll desire ' + (delta > 0 ? '+' : '') + delta + ' points';
   $('texture').textContent = [state.senses.tips[0], state.senses.contact, state.senses.tips[1]]
     .map(value => value ? 'Rough' : 'Smooth').join(' / ');
   $('whiskerRow').hidden = world.stones.length === 0;
@@ -198,12 +233,13 @@ function show(state) {
 function restart() {
   const kind = $('ground').value;
   const trial = Number($('gapTrial').value);
-  world = course(kind, kind === 'gap' ? GAP_TRIALS[trial] : 12, Number($('gapWidth').value));
+  world = course(kind, kind === 'gap' ? [...GAP_TRIALS, 149][trial] : 12, Number($('gapWidth').value));
   $('gapControls').hidden = kind !== 'gap';
   gap = kind === 'gap' ? gapObserver(world) : null;
   bug = createPillbug({ world, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
-    seed: kind === 'gap' ? trial + 1 : 1 });
+    scentMode: $('scentMode').value, seed: kind === 'gap' ? Math.min(3, trial + 1) : 1 });
+  resetNose();
   trail = [];
   budget = startTime = 0;
   drawGround();
@@ -226,6 +262,7 @@ function place(point) {
   if (world.stones.some(({ position, radius }) =>
     Math.hypot(point[0] - position[0], point[1] - position[1]) <= radius)) return;
   bug.setGoal(point);
+  resetNose();
   const state = bug.snapshot();
   target = state.goal;
   startTime = state.time;
@@ -246,6 +283,7 @@ $('gapTrial').addEventListener('change', restart);
 $('camera').addEventListener('change', setCamera);
 $('azimuth').addEventListener('input', setCamera);
 $('sensing').addEventListener('change', restart);
+$('scentMode').addEventListener('change', restart);
 $('near').addEventListener('click', () => { target = near; restart(); });
 $('far').addEventListener('click', () => { target = gap ? GAP_GOAL : far; restart(); });
 $('initialNeed').addEventListener('input', () => {
@@ -269,6 +307,7 @@ function animate(now) {
     budget += Math.min(0.10, (now - last) / 1000);
     while (budget >= DT) {
       bug.step();
+      if (!$('nose').hidden && ++sampleTicks % Math.round(.5 / DT) === 0) chartScent(bug.snapshot());
       if (gap) gap.update(bug.snapshot());
       budget -= DT;
       if (++frame % 5 === 0) {
@@ -285,6 +324,7 @@ function animate(now) {
   last = now;
   requestAnimationFrame(animate);
 }
+if (!checkEye(reference)) throw Error('Scent eye failed its full-ring replay');
 restart();
 $('gardenStatus').hidden = true;
 updatePause();

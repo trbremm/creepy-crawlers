@@ -1,4 +1,5 @@
 import { C, Crawler } from './crawler.mjs';
+import { scentEye } from './lamina.mjs';
 import { frozenBoard } from './board.mjs';
 import { createTwin, DEFAULT } from '../sphero/twin.mjs';
 import { createSpatialTwin, level } from '../sphero/spatial.mjs';
@@ -68,7 +69,7 @@ export function receptors(world, field, position, heading, feelers) {
 
 export function createPillbug({ world = course(), goal = [2.55, 0.82],
   feelers = true, need = 0.8, energy = 0.84, seed = 1, density = 16, clockAngle = 0,
-  board = frozenBoard(seed, density), avoid = true } = {}) {
+  board = frozenBoard(seed, density), avoid = true, scentMode = 'off' } = {}) {
   const walker = new Crawler(14, 0.95);
   const stones = world.stones ?? [];
   if (world.height) {
@@ -90,6 +91,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
   let sensed, wants, reflexes;
+  let eye, lastScent, ticks = 0, change = 0, influence = 0;
   setGoal(goal);
 
   function spend(kind, requested) {
@@ -105,6 +107,8 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   function setGoal(point) {
     destination = [clamp(point[0], MARGIN, WIDTH - MARGIN), clamp(point[1], MARGIN, HEIGHT - MARGIN)];
     arrivedAt = null;
+    eye = undefined;
+    ticks = change = influence = 0;
     sample();
   }
 
@@ -113,7 +117,24 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     const { scent, cover, contact, tips } = sensed;
     const [seek] = board.seek(scent, need, cover);
     const [roll] = board.roll(scent, need, 1 - energy, (tips[0] + tips[1]) / 2, contact);
-    wants = { seek: clamp(seek), roll: clamp(roll) };
+    if (scentMode !== 'off') {
+      if (!eye) {
+        eye = scentEye(scent);
+        lastScent = scent;
+      } else if (++ticks === Math.round(.5 / DT)) {
+        ticks = 0;
+        const signal = eye(scent);
+        change = scentMode === 'exact' ? clamp(2.4 * (scent - lastScent), -1, 1) : signal;
+        lastScent = scent;
+      }
+    }
+    // Experimental join at the want port. Leave decisive roll and walk choices alone.
+    const p = clamp(roll);
+    const sign = scentMode === 'reverse' ? -1 : scentMode === 'silent' ? 0 : 1;
+    influence = sign * .65 * change * 4 * p * (1 - p);
+    wants = { seek: clamp(seek), roll: clamp(p + influence) };
+    sensed.scentChange = change;
+    sensed.rollShift = wants.roll - p;
     const [shell] = board.shell(wants.roll, curl, norm(velocity) / DEFAULT.maxSpeed);
     const [drive] = board.drive(wants.roll, wants.seek);
     reflexes = { shell: clamp(shell, -1, 1), drive: clamp(drive) };
