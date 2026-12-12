@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import twin from '../docs/bolt/twin.js';
 import sensors from '../docs/bolt/sensors.js';
@@ -12,7 +13,7 @@ const onset = 26;
 const release = 68;
 const duration = 93;
 const commandDelay = 4;
-const caseStarts = [
+export const freshRollStarts = [
   {seed: 1319, power: 118, heading: -0.76, position: [0.61, 0.94], kick: 0.12},
   {seed: 2267, power: 167, heading: 0.44, position: [0.54, 0.50], kick: -0.21},
   {seed: 4421, power: 193, heading: 1.03, position: [0.63, 0.31], kick: 0.26},
@@ -27,18 +28,17 @@ const windows = {
 const dot = ([x, y], [a, b]) => x * a + y * b;
 const summaryOf = numbers => [Math.min(...numbers), Math.max(...numbers)];
 
-function record(start, floor, variant, regime) {
+export function captureMotionTape({start, floor, variant, peakPitch = 0, timing}) {
   const ball = new RollingBall(floors[floor]);
   ball.pos = start.position.slice();
   ball.th = start.heading;
   const forward = [Math.cos(ball.th), Math.sin(ball.th)];
   const side = [-forward[1], forward[0]];
-  const rig = new SensorRig({seed: start.seed, noisy: true});
+  const rig = new SensorRig({seed: start.seed, noisy: true, timing});
   const frames = [];
-  let issued = [start.power, start.power];
+  const issued = [start.power, start.power];
   for (let tick = 0; tick < duration; tick++) {
-    const pitch = regime === 'pitched'
-      ? 0.035 * Math.min(1, Math.max(0, (tick - onset - 4) / 3)) : 0;
+    const pitch = peakPitch * Math.min(1, Math.max(0, (tick - onset - 4) / 3));
     const packets = rig.capture(ball, {pitch});
     const applied = tick < commandDelay ? [0, 0] : issued;
     frames.push({tick, packets, issued, applied, truth: {
@@ -99,7 +99,7 @@ function fixture(start, floor) {
   for (const regime of ['level', 'pitched']) {
     const runs = {};
     for (const variant of Object.keys(interruption)) {
-      const frames = record(start, floor, variant, regime);
+      const frames = captureMotionTape({start, floor, variant, peakPitch: regime === 'pitched' ? 0.035 : 0});
       const trace = replay(frames);
       if (variant !== 'free') assert.deepEqual(frames.slice(0, onset + 1), runs.free.frames.slice(0, onset + 1));
       if (regime === 'pitched') {
@@ -131,11 +131,13 @@ function report(fixtures) {
   ]));
 }
 
-const fixtures = Object.keys(floors).flatMap(floor => caseStarts.map(start => fixture(start, floor)));
-const agesMs = fixtures.flatMap(({worlds}) => Object.values(worlds)
-  .flatMap(runs => Object.values(runs).flatMap(({trace}) => trace
-    .filter(row => row.cue.fresh).map(row => Math.round((row.tick - row.alignedTick) * dt * 1000)))));
-const summary = report(fixtures);
-const result = {dt, onset, release, windows, alignedAgeMs: summaryOf(agesMs), summary, fixtures};
-if (process.argv[2]) writeFileSync(process.argv[2], gzipSync(JSON.stringify(result)), {flag: 'wx'});
-console.log(JSON.stringify({alignedAgeMs: result.alignedAgeMs, summary}, null, 2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const fixtures = Object.keys(floors).flatMap(floor => freshRollStarts.map(start => fixture(start, floor)));
+  const agesMs = fixtures.flatMap(({worlds}) => Object.values(worlds)
+    .flatMap(runs => Object.values(runs).flatMap(({trace}) => trace
+      .filter(row => row.cue.fresh).map(row => Math.round((row.tick - row.alignedTick) * dt * 1000)))));
+  const summary = report(fixtures);
+  const result = {dt, onset, release, windows, alignedAgeMs: summaryOf(agesMs), summary, fixtures};
+  if (process.argv[2]) writeFileSync(process.argv[2], gzipSync(JSON.stringify(result)), {flag: 'wx'});
+  console.log(JSON.stringify({alignedAgeMs: result.alignedAgeMs, summary}, null, 2));
+}
