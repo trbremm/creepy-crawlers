@@ -33,7 +33,14 @@ class Drum:
         self.rng = rng or np.random.default_rng(0); self.B, self.N, self.kind, self.noise = B, N, kind, noise
         pl, pm = eye_parts(eye); self.S = SK.Stack([pl, pm], N, m, self.rng, [False, True], jitter=True)
         self.state = self.S.init(B); self.w = np.zeros(B); self.sh = np.zeros(B); self.left = np.zeros(B, int); self.tex = [None] * B
-        self.g = np.zeros(B); self.fl = np.zeros(B)
+        self.g = np.zeros(B); self.fl = np.zeros(B); self.front = None
+        if os.environ.get('VEYE'):          # another eye, e.g. VEYE=med=gmed_still_s1,front=gphoto_s1 (front: a photoreceptor ring or 'hand')
+            kv = dict(a.split('=') for a in os.environ['VEYE'].split(','))
+            if 'med' in kv:
+                self.S = SK.Stack([E.load(*LAM), E.load(kv['med'], 1)], N, m, self.rng, [False, True], jitter=True); self.state = self.S.init(B)
+            if 'front' in kv:
+                import photo as PH
+                self.front = PH.Hand() if kv['front'] == 'hand' else PH.Learned(E.load(kv['front'], 1), m, self.rng, B)
 
     def _new(self, b):
         self.tex[b] = MO.texture(self.N, self.rng, self.kind); self.g[b] = self.rng.uniform(0.15, 0.4); self.fl[b] = self.rng.uniform(0.3, 0.6)
@@ -48,7 +55,9 @@ class Drum:
             if self.left[b] <= 0: self._new(b)
             self.left[b] -= 1
             x[b] = np.clip(self.fl[b] + self.g[b] * self.tex[b](self.sh[b]) + self.noise * self.rng.standard_normal(self.N), 0, 1)
-        o, self.state = self.S.step(torch.tensor(x)[..., None], self.state)
+        xt = torch.tensor(x)[..., None]
+        if self.front is not None: xt = self.front(xt) if hasattr(self.front, 'S') else self.front(xt[..., 0])[..., None]   # learned ring takes [B, N, 1]
+        o, self.state = self.S.step(xt, self.state)
         return o[:, 1].mean(-1).numpy(), v, self.w.copy()
 
 

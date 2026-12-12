@@ -22,7 +22,17 @@ follows the evolution route, one frozen rung on the shelf before the next, with 
 | 7 consequence | plastic links (neurons/plastic.py) tie a seen pattern to what followed (pain, food) | later |
 | 8 2-D / robot | the same on a 2-D facet sheet from a camera; adaptation rung first | later |
 
-Next steps, in order (Director, 12-12 22:00: the eye's false motion for STILL patterns limits steadying, so the ladder goes back to rung 1):
+Director update 12-12 22:35: rungs 0 (photoreceptor front, `vision/photo.py`), 1b (adapting lamina, `vision/adapt.py`) and 2b (medulla on still
+scenes, `vision/stillmed.py`) were tried, 3 seeds each; the cleanest eye (3.5x less false motion) did NOT steady the bug better (3/3). The limit is
+**speed constancy**: the same turn reads +-70% by texture (`vision/gain_probe.py`). Rung 2c (speed constancy) is next, then rung 5. Option 3 first:
+a gain cell that uses the copy (own turns of known size) to estimate the current texture's gain. Log 2026-12-12 22:35.
+
+Director update 12-12 23:15: rung 2c tried as a probe + template fit (`vision/constancy.py`, person 22:38 "use the latest findings on signal
+processing"): it measures texture loudness (slow probe corr 0.8) but steadies worse (0.83-0.89 vs plain 0.70-0.72, 3/3). Steadying is recorded as
+this drum's limit (every reflex 0.70-0.90). **Next: rung 5 figure from flow**, comparing columns as ratios to the shared wide-field flow so the
+texture's loudness cancels, with the copy removing the bug's own share.
+
+Earlier list (Director, 12-12 22:00, partly superseded):
 0. **Light adaptation (rung 1b).** Still-scene false motion of the frozen eye: sd 0.051 across textures, mean -0.047 (a 0.2 drum turn gives 0.27). A hand
    adaptation in front of the eye cuts it to 0.017 keeping 0.23 of signal. School an adapting lamina (scaffold: that hand filter as teacher and
    control), re-school the medulla on it, re-run F, G, S. Bars: false motion sd <= 0.02, signal >= 0.8 of today's, ½-3x, 3 seeds; then slip <= 0.6,
