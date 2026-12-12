@@ -1,4 +1,4 @@
-import { patch } from './course.js';
+import { patch, stoneRadius } from './course.js';
 import { targetTolerance } from './target.js';
 
 export function arenaView(canvas, arena) {
@@ -57,6 +57,16 @@ export function arenaView(canvas, arena) {
     ctx.drawImage(floor, 0, 0);
     for (let i = 1; i < course.length; i++) {
       pen.thread(point(course[i - 1]), point(course[i]), { seed: i, a: .32, w: 1.3 });
+    }
+    for(const center of pilots[0].stones){
+      const [x,y]=point(center), r=stoneRadius*scale;
+      pen.smudge(x+3,y+6,r*1.3,r,{a:.42});
+      pen.ball(x,y,r,{wash:Pyro.tint('ash',.68),seed:19,w:2.5,sa:.8});
+      pen.circle(x,y,r-5,{col:ghostInk,seed:14,w:1.3});
+    }
+    if(pilots[0].detour){
+      const [x,y]=point(pilots[0].detour);
+      pen.circle(x,y,7,{col:Pyro.tint('moss',.95),seed:17,w:2});
     }
     course.forEach((goal, i) => beacon(goal, i, pilots));
     pilots.forEach((pilot, i) => {

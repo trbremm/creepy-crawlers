@@ -1,0 +1,2 @@
+# Can either end lead?
+On ce8ec613 the arena motor pair supplies signed thrust and yaw. I expect oblique rear goals to spend extra yaw compared with their forward partners. Measure accumulated absolute yaw and arrival time on a ring. If rear travel is already direct, investigate side approaches. Train on live outcomes with balanced bearings, preserve existing arrivals and reject savings from misses or wall strikes.

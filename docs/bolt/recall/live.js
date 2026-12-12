@@ -19,17 +19,17 @@ export class LiveRecall {
     this.swapped = false;
   }
 
-  receive(packets) {
+  receive(packets, reverse = false) {
     const packet = packets.find(p => p.sensor === 'accelerometer');
     this.packet = packet;
-    this.cue = packet ? packet.values.y * 9.80665 : null;
+    this.cue = packet ? packet.values.y * 9.80665 * (reverse ? -1 : 1) : null;
     this.activity = this.sockets(this.school.records.map(([key], i) => {
       this.state[i] = step(this.school.temporal, key, this.cue, this.state[i]).state;
       return sigmoid(this.state[i]);
     }));
   }
 
-  step(pose, goal, previous) {
+  step(pose, goal, previous, reverse = false) {
     const c = Math.cos(pose.th), s = Math.sin(pose.th);
     const dx = goal[0] - pose.pos[0], dy = goal[1] - pose.pos[1];
     const target = [dx*c + dy*s, -dx*s + dy*c];
@@ -38,10 +38,14 @@ export class LiveRecall {
     // Scale the longitudinal recall write with remaining beacon distance so a
     // stored displacement does not leave a permanent offset at a checkpoint.
     const reach = Math.min(1, Math.hypot(dx,dy));
-    const field = arena(this.activity, outcomes.map(v=>v*reach), [true, true], target);
+    const field = arena(this.activity, outcomes.map(v=>v*reach*(reverse ? -1 : 1)), [true, true], target);
     const [x,y] = field.goal;
     this.motorGoal = [pose.pos[0] + x*c - y*s, pose.pos[1] + x*s + y*c];
     this.write = field.contributions[0] + field.contributions[1];
+    // Velocity integration uses the original packet in the physical frame.
+    // Reversing the virtual chassis flips thrust and preserves yaw.
+    const orient = pair => reverse ? [-pair[1], -pair[0]] : pair;
+    const frame = reverse ? {...pose, th:pose.th+Math.PI} : pose;
     if (this.anticipate) {
       if (this.target !== goal) {
         this.target = goal;
@@ -53,9 +57,9 @@ export class LiveRecall {
       }
       if (this.velocitySockets) {
         this.velocitySockets.sense(pose, this.packet);
-        return this.velocitySockets.step(this.motor, this.motorStep, pose, this.motorGoal, previous);
+        return orient(this.velocitySockets.step(this.motor, this.motorStep, frame, this.motorGoal, orient(previous)));
       }
     }
-    return this.motor.step(pose, this.motorGoal, previous);
+    return orient(this.motor.step(frame, this.motorGoal, orient(previous)));
   }
 }

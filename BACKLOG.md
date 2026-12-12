@@ -65,6 +65,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+[Approach experience](log/2026-12-12/1523-bolt-approach-experience.md) changes the leading end with motion on 3/36 paired bearings. Next test whether past contact predicts which flank to try. The current waypoint and reset are scaffolds.
+
 The first need under study is regaining the ability to roam. A continuing lack of motion in the direction of an attempted roll may make BOLT want to try a different movement. The direction and motor command belong to the body. A habit would require an acquired change that persists after the immediate cue is gone and adapts when the consequence changes.
 
 1. **Sense the consequence of an attempted roll.** A prior fixed replay detected nominal opposition too late and stayed high on slick free rolls and after release. Measure recent telemetry projected along the intended direction, with the old displacement gap as a control. Compare matched free, brief, sustained and released histories on each floor. Keep the sideways forecast available for steering. If the observations alias, determine whether timing, the expected-motion reference or a missing measurement accounts for it before schooling a reaction. [Prior replay](log/2026-12-12/0019-bolt-effort-does-not-flag-stale-anticipation-on.md)

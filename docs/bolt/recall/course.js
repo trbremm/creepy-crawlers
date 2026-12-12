@@ -3,6 +3,8 @@ import { LiveRecall } from './live.js';
 import { MotorEnergy } from './motor-energy.js';
 import { DriveCalibration } from './drive-calibration.js';
 
+export const stones = [[.50,.85],[1.13,1.04],[1.46,.49]];
+export const stoneRadius=.082;
 export const start = [0.50, 1.18];
 export const gates = [[0.56,0.83], [0.93,0.52], [1.50,0.75], [1.43,1.15]];
 export const patch = {x:0.87,y:0.66,rx:0.34,ry:0.29};
@@ -23,6 +25,10 @@ export class Runner {
     this.pace=null;
     this.driveBudget=Infinity;
     this.hits=0;
+    this.stones=[];
+    this.contacts=0;
+    this.rememberContact=true;
+    this.blocked=new Map();
     this.swap=false;
     this.acquired=[0,0];
     this.frontHistory=null;
@@ -32,6 +38,7 @@ export class Runner {
     this.respawn(start);
   }
   respawn(pos) {
+    this.axisGoal=null;
     this.tuner.clearTransient();
     this.ball=new this.ports.RollingBall();
     this.ball.pos=pos.slice();
@@ -64,18 +71,24 @@ export class Runner {
     b.floor=onIce(b.pos)?this.ports.floors.slick:this.ports.floors.nominal;
     this.observations.push(pose(b));
     const observation=this.observations.shift();
-    const goal=course[this.index];
+    const target=course[this.index];
+    const goal=this.detour ?? target;
     if(this.learned){
       if(this.approachGoal!==goal){
         this.approachGoal=goal;
         this.approachSide=forwardProjection(observation,goal)>=0?'ahead':'behind';
       }
       const packets=this.rig.capture(b);
-      this.recall.receive(packets);
+      if(this.axis && this.axisGoal!==goal){
+        this.axisGoal=goal;
+        this.reverse=this.axis(observation,goal);
+      }
+      this.recall.receive(packets,this.axis && this.reverse);
       if(this.calibrate && !this.freezeCalibration)this.tuner.observe(packets);
       this.recall.swapped=this.swap;
-      this.recall.acquired=this.frontHistory && this.approachSide==='ahead' ? this.frontHistory : this.acquired;
-      this.command=this.recall.step(observation,goal,this.command);
+      this.useFront=(this.approachSide==='ahead') !== Boolean(this.axis && this.reverse);
+      this.recall.acquired=this.frontHistory && this.useFront ? this.frontHistory : this.acquired;
+      this.command=this.recall.step(observation,goal,this.command,this.axis && this.reverse);
     }else this.command=manual ? manual.slice() : ghostPursuit(b,goal);
     const request=this.pace ? this.pace(this.command,observation,goal,this.energy.sample.driveWatts) : this.command;
     this.queue.push(this.calibrate?this.tuner.issue(request):request);
@@ -88,9 +101,27 @@ export class Runner {
     this.energy.step(delivered,b,this.ports.dt);
     b.step(...delivered);
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
+    const contact=this.stones.find(center=>distance(b.pos,center)<=stoneRadius+this.ports.arena.radius);
+    if(contact){
+      this.contacts++;
+      b.hitWall=true;
+      b.velocity=[0,0]; b.rim=[0,0]; b.motors=[0,0]; b.yawRate=0;
+      // Both pilots reset to their last checkpoint. Only the memory
+      // pilot retains the failed attempt at this stone for this target.
+      if(this.learned && this.rememberContact){
+        const attempts=(this.blocked.get(contact)??0)+1;
+        this.blocked.set(contact,attempts);
+        this.detour=wayAround(this.checkpoint,contact,target,attempts,this.ports.arena);
+      }
+    }
     if(b.hitWall){this.hits++;this.wait=30;}
-    else if(distance(b.pos,goal)<=targetTolerance){
-      this.checkpoint=goal.slice();
+    else if(this.detour && distance(b.pos,goal)<.055){
+      this.detour=null;
+    }
+    else if(distance(b.pos,target)<=targetTolerance){
+      this.blocked.clear();
+      this.detour=null;
+      this.checkpoint=target.slice();
       this.index++;
     }
   }
@@ -111,4 +142,16 @@ function ghostPursuit(ball,goal){
   const thrust=clamp(0.60*targetSpeed+1.7*(targetSpeed-forward),0.65);
   const steer=clamp(0.8*angle-0.16*ball.yawRate,0.62);
   return [thrust+steer,thrust-steer].map(v=>Math.round(255*clamp(v,1)));
+}
+
+// Geometric scaffold. Contact supplies the centre, and the checkpoint
+// and beacon define a line. Try the shorter flank first, then alternate.
+function wayAround(from,center,target,attempts,arena){
+  const length=distance(from,target)||1;
+  const normal=[(target[1]-from[1])/length,(from[0]-target[0])/length];
+  const options=[1,-1].map(side=>center.map((v,i)=>Math.max(.09,
+    Math.min((i ? arena.height : arena.width)-.09,v+.27*side*normal[i]))));
+  const cost=p=>distance(from,p)+distance(p,target);
+  options.sort((a,b)=>cost(a)-cost(b));
+  return options[(attempts-1)%2];
 }
