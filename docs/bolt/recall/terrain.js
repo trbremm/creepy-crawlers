@@ -30,6 +30,8 @@ export class Terrain {
       const id=key(point,size), cells=this.levels[level];
       if(!cells.has(id))cells.set(id,{center:middle(point,size),size,children:new Set(),
         get signal(){
+          // Parent display values are projections. Recall never reads them.
+          if(this.preview!==undefined)return this.preview;
           const out=this.bit?.out;
           return out ? (out[0]+out[1]+out[2])/3 : 0;
         }});
@@ -47,20 +49,25 @@ export class Terrain {
     const [leaf]=route(this.router,[address(point)]);
     if(leaf===undefined)return;
     const bank=this.banks[Math.floor(point[1]*4)];
-    const base=leaf&~15;
     const [place,,region]=path;
     bank[leaf]=place;
     this.store(place);
+    const {root,patches}=this.project(region);
+    this.lastWarning={root,patches};
+  }
+  project(region){
+    // One persistent warning per contacted place. Rebuild both coarser
+    // levels from the current signs, without recurrent parent memory.
+    const bank=this.banks[Math.floor(region.center[1]*4)];
+    const base=address(region.center)&~15;
     const bits=bank.slice(base,base+16).map(cell=>Number(cell?.signal>.3));
     const [root,...patches]=upward(bits);
-    // Drive each occupied patch from its own learned output. The
-    // contact address alone cannot promote a warning.
+    region.preview=Number(root>0);
     for(const patch of region.children){
       const index=(address(patch.center)-base)>>2;
-      if(patches[index]>0)this.store(patch);
+      patch.preview=Number(patches[index]>0);
     }
-    this.lastWarning={root,patches};
-    if(root>0)this.store(region);
+    return {root,patches};
   }
   travel(point){
     const id=key(point,widths[0]);
@@ -84,17 +91,16 @@ export class Terrain {
     if(!d2)return null;
     let first=Infinity, found=null;
     for(const region of this.levels[2].values()){
-      if(this.mode==='quiet-up' || region.signal<=.3)continue;
       const [cx,cy]=region.center;
       const u=Math.max(0,Math.min(1,((cx-from[0])*dx+(cy-from[1])*dy)/d2));
       if(Math.hypot(cx-from[0]-u*dx,cy-from[1]-u*dy)>.12+region.size/Math.SQRT2)continue;
+      const {root,patches}=this.project(region);
+      if(this.mode==='quiet-up' || root<=0)continue;
       const base=address(region.center)&~15;
       const bank=this.banks[Math.floor(cy*4)];
       const requests=[];
       for(let quadrant=0;quadrant<4;quadrant++){
-        const point=[cx+(quadrant&1 ? 1 : -1)/16,cy+(quadrant&2 ? 1 : -1)/16];
-        const patch=this.levels[1].get(key(point,widths[1]));
-        if(!patch || patch.signal<=.3)continue;
+        if(patches[quadrant]<=0)continue;
         for(let i=0;i<4;i++)requests.push(base+4*quadrant+i);
       }
       const delivered=route(this.router,requests,this.mode==='quiet-down');

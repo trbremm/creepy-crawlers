@@ -9,7 +9,14 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(sys.argv[1])
-    page.locator("#stones").check()
+    assert page.locator("#stones").is_checked()
+    page.locator("#edit-stones").click()
+    canvas = page.locator("#arena")
+    size = canvas.bounding_box()
+    for count in (4, 3):
+        canvas.click(position={"x": size["width"]*.8, "y": size["height"]*.75})
+        assert f"{count} on the floor" in page.locator("#status").inner_text()
+    page.locator("#edit-stones").click()
     arena = page.locator("#arena")
     for mode, hits, queries in [("both", 1, 0), ("both", 0, 4), ("quiet-down", 1, 0),
                                 ("quiet-up", 1, 0), ("both", 0, 4)]:

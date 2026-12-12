@@ -18,11 +18,17 @@ for(const seed of [11,23,47])for(const x of [.43,.50,.57]){
   assert.equal(first.contacts,1);
   assert.equal(first.targets,1);
   for(const cells of memory.levels)assert.equal([...cells.values()].filter(c=>c.signal>.3).length,1);
-  const parent=[...memory.levels[1].values()].find(c=>c.signal>.3);
-  const saved=parent.bit;
-  parent.bit=null;
+  const place=[...memory.levels[0].values()].find(c=>c.signal>.3);
+  for(const level of memory.levels.slice(1))for(const cell of level.values()){
+    assert.equal(cell.bit,undefined);
+    cell.preview=0;
+  }
+  memory.lastWarning=null;
+  assert.ok(memory.recall(start,[x,.49]));
+  const saved=place.bit;
+  place.bit=null;
   assert.equal(memory.recall(start,[x,.49]),null);
-  parent.bit=saved;
+  place.bit=saved;
   for(const mode of ['quiet-up','quiet-down']){
     const copy=create();
     run(copy,.5,seed);
@@ -72,3 +78,24 @@ for(const active of [[],[0],[35,36]]){
   assert.equal(rival.lastWarning,undefined);
   assert.ok(rival.banks.flat().every(cell=>cell===null));
 }
+// Same explored cells and same queries for every history. Vary only the
+// warning. A coarse address is insufficient if it merges different answers.
+const points=Array.from({length:16},(_,i)=>[.5+(i%4+.5)/16,.75+((i>>2)+.5)/16]);
+const paths=[];
+for(let i=0;i<8;i++){
+  const d=(i+.5)/16;
+  paths.push([[.5+d,.4],[.5+d,1.35]],[[.25,.75+d],[1,.75+d]]);
+}
+const histories=[null,...points].map(point=>{
+  const memory=create();
+  points.forEach(p=>memory.travel(p));
+  if(point)memory.write(point,true);
+  const codes=memory.levels.map(cells=>[...cells.values()].map(c=>Number(c.signal>.3)).join(''));
+  const answers=paths.map(([from,to])=>Number(Boolean(memory.recall(from,to)))).join('');
+  return {codes,answers};
+});
+const states=histories[0].codes.map((_,level)=>new Set(histories.map(h=>h.codes[level])).size);
+const distinctions=new Set(histories.map(h=>h.answers)).size;
+console.log({states,distinctions});
+assert.deepEqual(states,[17,5,2]);
+assert.equal(distinctions,17);
