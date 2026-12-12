@@ -14,6 +14,12 @@ var remaining := 0.0
 var trace := PackedVector2Array()
 
 
+func _ready() -> void:
+	if OS.has_feature("web"):
+		# Let wall-clock playback slow down when the browser falls behind.
+		Engine.max_physics_steps_per_frame = 1
+
+
 func reset(goal: Vector2) -> void:
 	board.reset()
 	location = START
