@@ -10846,6 +10846,18 @@ const FRANKENSTEIN = {
     "compiled": 3
    },
    "volume_share": "3 of 3"
+  },
+  {
+   "id": "strip_relay",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_relay.json",
+   "kernels": [
+    "strip"
+   ],
+   "nodes": {
+    "compiled": 3
+   },
+   "volume_share": "3 of 3"
   }
  ]
 };

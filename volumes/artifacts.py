@@ -43,16 +43,54 @@ def build(spec, reference=None):
                        part_sha256={k: digest(v["part"]) for k, v in board["units"].items()})
     elif "part" in spec:
         board = compile_board(spec)
-        path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
-        ref = read(path) if reference is None else reference
-        require(ref["part"]==spec["part"], "Replay part mismatch. Supply matching --reference data")
-        payload = dict(kind="field",board=board,part_sha256=digest(board["part"]),cases=ref["cases"])
+        if spec["part"]["kernel"]=="strip":
+            payload = strip_payload(board, reference)
+        else:
+            path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
+            ref = read(path) if reference is None else reference
+            require(ref["part"]==spec["part"], "Replay part mismatch. Supply matching --reference data")
+            payload = dict(kind="field",board=board,part_sha256=digest(board["part"]),cases=ref["cases"])
     else:
         require(reference is None, "Scalar descriptors carry their own checks")
         payload = dict(kind="scalar",cases=engine.execute(spec,prune_dead=True)["runs"])
     artifact = dict(format=FORMAT,version=1,payload=payload,sha256=digest(payload))
     verify(artifact)
     return artifact
+
+
+def strip_unit(part):
+    """The one-cell board on which a strip part's school replay is checked."""
+    from .field_board import strip_compiler
+    from .strip import unit_module
+    graph = strip_compiler(part)(dict(version=1, entry="unit", modules={"unit": unit_module(part)},
+                                      cases=[])).build(prune_dead=True)
+    return dict(format="field-board-v1", program=graph, part=part)
+
+
+def strip_payload(board, reference):
+    """Two checks for a board on the generic strip kernel.
+
+    part_replay: the part alone against the school runtime that trained it (library/density.py,
+    float64), exported with the weights. This is what ties the compiled numbers to the shelf.
+    cases: the whole board on deterministic probe drives (or a supplied reference). Without a
+    supplied reference these come from the portable runner, so they pin the board for other
+    backends (native, toys) rather than test the part again."""
+    from .strip import probe_inputs, replay
+    part = board["part"]
+    school = replay(dict(kernel=part["kernel"], id=part["id"], density=part["density"]))
+    require(school["part"] == dict(kernel=part["kernel"], id=part["id"], density=part["density"]),
+            "School replay part mismatch")
+    if reference is not None:
+        require(reference["part"] == school["part"], "Replay part mismatch. Supply matching --reference data")
+        cases = reference["cases"]
+    else:
+        program = board["program"]
+        runner = FieldRunner(board)
+        cases = []
+        for name, rows in probe_inputs({k: kind for k, (_, kind) in program["inputs"].items()}):
+            runner.reset()
+            cases.append(dict(name=name, ticks=[dict(inputs=row, outputs=runner.step(row)) for row in rows]))
+    return dict(kind="field", board=board, part_sha256=digest(part), cases=cases, part_replay=school["cases"])
 
 
 def field_replay(payload, runner):
@@ -122,8 +160,13 @@ def verify(artifact):
                     if p["kind"] == "mixed" else digest(board["part"]))
         require(expected == p["part_sha256"], "Field weight identity mismatch")
         worst = field_replay(p,field_runner(board))
+        if "part_replay" in p:
+            unit = strip_unit(board["part"])
+            worst = max(worst, field_replay(dict(board=unit, cases=p["part_replay"]), FieldRunner(unit)))
         ticks = sum(len(c["ticks"]) for c in p["cases"])
-        message = (f"{p['kind']} | {len(board['program']['steps'])} operations, {len(names)} cases, "
+        school = (f", part {board['part']['id']} replayed against its school runtime "
+                  f"({sum(len(c['ticks']) for c in p['part_replay'])} ticks)") if "part_replay" in p else ""
+        message = (f"{p['kind']} | {len(board['program']['steps'])} operations, {len(names)} cases{school}, "
                    f"{ticks} ticks x 2 with reset, max error {worst:.3g}, tolerance {TOLERANCE:g}")
     require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
     return message

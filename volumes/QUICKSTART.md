@@ -102,3 +102,24 @@ over 24 ticks. The [reference generator](export_mixed.py) evaluates the fly
 with a separate CPU PyTorch backend. For other wiring use --reference with
 matching parts and independent expected outputs. An axis change can pass the
 type checker and still fail the original replay.
+
+## Any shelf strip part: the generic kernel
+
+```
+python -m volumes.strip list                       # which ready parts fit, and why the others do not
+python -S -m volumes build volumes/boards/strip_relay.json --out strip_relay.json
+python -S -m volumes verify strip_relay.json
+python -S -m volumes native strip_relay.json --out strip_relay-native
+```
+
+A board selects a shelf part by id: `"part": {"kernel": "strip", "id": "sum_avg_s1", "density": 1}`.
+Its operation is `strip`; each field slice is an input in slot order and the out slice is
+the output. Chains (relay, body wave, invert) read and write the dip code (`dip64`); cells
+read whole arrows (`arrow64`) and write a whole arrow unless the part declares a dip out code.
+The weights come from `volumes/boards/strip/<id>.d<density>.weights.json`, exported from the
+checkpoint by `python -m volumes.strip export <id>` (needs torch). Every build checks the
+checkpoint's SHA-256 against the export and refuses a changed checkpoint. The artifact carries
+two checks: the part alone against the school runtime that trained it (`part_replay`, from
+library/density.py in float64) and the whole board on probe drives. 50 of the 93 ready parts
+fit today; parts with two out slices, rings of columns and field-part clouds do not yet.
+`shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
