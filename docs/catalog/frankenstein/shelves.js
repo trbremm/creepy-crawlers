@@ -2135,6 +2135,147 @@ const FRANKENSTEIN = {
    "weights": "library/parts/commit_big8k_avg_s3.pt"
   },
   {
+   "id": "compare_g4_avg_s1",
+   "declared": "compare_g4_avg_s1",
+   "job": "compare",
+   "label": "Tell whether one level is above another",
+   "shelf": "decisions",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "dip (x)",
+    "fields": [
+     "(GIN x a, 0)",
+     "(GIN x b, 0)"
+    ],
+    "outputs": [
+     "s = sign(a - b), one tick late"
+    ],
+    "gain": 4.0
+   },
+   "bar": "composed rest latch agrees with the hand latch >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+   "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": "sign 0.913, latch rec 0.954 syn 0.960",
+     "1": "sign 0.965, latch rec 0.992 syn 0.968",
+     "2": "sign 0.952, latch rec 0.984 syn 0.967",
+     "3": "sign 0.941, latch rec 0.933 syn 0.953"
+    },
+    "seeds": "3 seeds (s1-s3) x 2 fresh draws per density; schooled at 0.5-3x with jitter 0.05"
+   },
+   "metadata": "library/parts/compare_g4_avg_s1.json",
+   "weights": "library/parts/compare_g4_avg_s1.pt"
+  },
+  {
+   "id": "compare_g4_avg_s2",
+   "declared": "compare_g4_avg_s2",
+   "job": "compare",
+   "label": "Tell whether one level is above another",
+   "shelf": "decisions",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "dip (x)",
+    "fields": [
+     "(GIN x a, 0)",
+     "(GIN x b, 0)"
+    ],
+    "outputs": [
+     "s = sign(a - b), one tick late"
+    ],
+    "gain": 4.0
+   },
+   "bar": "composed rest latch agrees with the hand latch >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+   "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": "sign 0.883, latch rec 0.911 syn 0.870",
+     "1": "sign 0.951, latch rec 0.977 syn 0.967",
+     "2": "sign 0.929, latch rec 0.991 syn 0.965",
+     "3": "sign 0.934, latch rec 0.958 syn 0.957"
+    },
+    "seeds": "3 seeds (s1-s3) x 2 fresh draws per density; schooled at 0.5-3x with jitter 0.05"
+   },
+   "metadata": "library/parts/compare_g4_avg_s2.json",
+   "weights": "library/parts/compare_g4_avg_s2.pt"
+  },
+  {
+   "id": "compare_g4_avg_s3",
+   "declared": "compare_g4_avg_s3",
+   "job": "compare",
+   "label": "Tell whether one level is above another",
+   "shelf": "decisions",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": false,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "dip (x)",
+    "fields": [
+     "(GIN x a, 0)",
+     "(GIN x b, 0)"
+    ],
+    "outputs": [
+     "s = sign(a - b), one tick late"
+    ],
+    "gain": 4.0
+   },
+   "bar": "composed rest latch agrees with the hand latch >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+   "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": "sign 0.944, latch rec 0.942 syn 0.949",
+     "1": "sign 0.961, latch rec 0.987 syn 0.968",
+     "2": "sign 0.942, latch rec 0.997 syn 0.967",
+     "3": "sign 0.942, latch rec 0.957 syn 0.958"
+    },
+    "seeds": "3 seeds (s1-s3) x 2 fresh draws per density; schooled at 0.5-3x with jitter 0.05"
+   },
+   "metadata": "library/parts/compare_g4_avg_s3.json",
+   "weights": "library/parts/compare_g4_avg_s3.pt"
+  },
+  {
    "id": "effort_lp94_s1",
    "declared": "effort_lp94_s1",
    "job": "effort low-pass",
@@ -10203,6 +10344,75 @@ const FRANKENSTEIN = {
    "weights": "library/parts/relay_s3.pt"
   },
   {
+   "id": "rhythm_s1",
+   "declared": "rhythm_s1",
+   "job": "rhythm",
+   "label": "Read pulse intervals and short-long alternation",
+   "shelf": "signals",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 1,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s1.json",
+   "weights": "library/parts/rhythm_s1.pt"
+  },
+  {
+   "id": "rhythm_s2",
+   "declared": "rhythm_s2",
+   "job": "rhythm",
+   "label": "Read pulse intervals and short-long alternation",
+   "shelf": "signals",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 2,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s2.json",
+   "weights": "library/parts/rhythm_s2.pt"
+  },
+  {
+   "id": "rhythm_s3",
+   "declared": "rhythm_s3",
+   "job": "rhythm",
+   "label": "Read pulse intervals and short-long alternation",
+   "shelf": "signals",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 3,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s3.json",
+   "weights": "library/parts/rhythm_s3.pt"
+  },
+  {
    "id": "seek_s1",
    "declared": "seek_s1",
    "job": "seek",
@@ -12802,6 +13012,20 @@ const FRANKENSTEIN = {
     "compiled": 5
    },
    "volume_share": "5 of 5"
+  },
+  {
+   "id": "fly_toy",
+   "made_of": "compiled",
+   "where": "volumes/boards/fly_toy.json",
+   "kernels": [
+    "fly_field_adder"
+   ],
+   "nodes": {
+    "compiled": 5,
+    "geometry": 4,
+    "undeclared": 15
+   },
+   "volume_share": "5 of 24"
   },
   {
    "id": "mixed",

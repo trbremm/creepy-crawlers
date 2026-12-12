@@ -9,6 +9,8 @@ See the [research backlog](BACKLOG.md) for current pain points, dependencies, an
 
 ## The goal
 
+**Lean designs that help understand cognition** (owner, 2026-12-12 21:51): "Beating traditional networks in execution was never my goal. Creating lean designs that might help to understand cognition is." Judge a part or board by how few pieces it needs, whether one can read what each piece does, and what it explains about sensing, wanting and acting, not by speed or benchmark scores against conventional networks.
+
 **Design a brain on purpose, like a circuit board** (owner, 2026-12-07): parts with a known job, joined at standard interfaces. "By any
 means; it's the intentionality." Boards are one route. Knowing why a part works and choosing how parts join is the point.
 
@@ -19,6 +21,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-12 | **Exploration and depth are separate phases.** Fast results land as leads; someone other than the author verifies them (seeds, densities, fresh worlds, live body) before a part becomes ready. The rules name acts, not models, so any agent or the owner can take either phase. | [Verification pool](AGENTS.md#verification-pool-leads-and-verdicts) |
+| 12-12 | **Toddler first (lead, one creature).** School a skill on the smaller, harder-to-balance body first, then grow the body: in the biped, toddler-schooled support gains recovered 16/16 starts at every growth stage in 3/3 seeds, while 2 of 3 adult-schooled seeds failed at toddler size (8/16, 10/16). Limits: nine gains on a stand-in that reads ideal signals, and a task that saturates. Applications started: BOLT hardening, biped scaffold replacement; molting bugs not started. **Owner 12-12: the toddler biped is the current depth line, with BOLT hardening alongside.** | [Log 12-12 21:08](log/2026-12-12/2108-toddler-schooled-support-carries-to-the-adult.md) · [molting item](debt/research/2026-12-12-molting-bugs-discrete-growth-steps-for-an.md) |
 | 12-11 | **Creature mini schools train emotional reactions.** Measure how a sensed cue and a need change what the animal wants. Test the resulting action in the assembled body. | [School design and fish example](SCHOOLS.md#think-like-this) |
 | 12-08 | **Volumes average, not sum.** New parts are trained with density-averaged links and varied density, and tested at other densities. Shelf parts stay until next touched. | LOG 12-08 15:09; `CLAUDE.md` |
 | 12-07 19:23 | **For an exact operation**, the design goal is exact at trained size in every seed. For a graded port, declare its tolerance and timing from the consumer’s needs. Report both the passing checkpoints and the rate over all starts. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
@@ -182,6 +186,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
 - Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md) The fixed 40 ms bearing lead is closed for this motor and ideal current range. All 18 held-out lateral exits recovered in both arms, with a paired median gain of 0 ms against the 20 ms bar. [Spacing-exit result](log/2026-12-12/0051-fly-rejoin-disturbance-result.md)
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
+- Re-ranked 12-12 (thread "Replace handwritten parts with trained ones", log 2026-12-12 21:34): 1 the meadow rest latch's set/reset rule, 2 hunger and fatigue drives (counters exist; spike makers hand), 3 choosing among near-equal options (antenna commit, spider gaps), 4 rhythm fly cadence and pulse, 5 pillbug terrain/wants/gait, 6 grasshopper sway, sequencers, BOLT scripted mood. Rank 1 lead (12-12): two copies of a trained COMPARE cell write the ring bit and tie the hand rule in the meadow at 1x–3x (3 seeds); a one-cell window failed 0/9. In the verification pool.
 - Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
   is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing
   by the body, noise in the school.

@@ -1,0 +1,158 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 1.5331
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.0897
+  },
+  {
+   "step": 500,
+   "m": 1.0,
+   "loss": 0.09061
+  },
+  {
+   "step": 750,
+   "m": 3.0,
+   "loss": 0.08218
+  },
+  {
+   "step": 1000,
+   "m": 2.0,
+   "loss": 0.09416
+  },
+  {
+   "step": 1250,
+   "m": 2.0,
+   "loss": 0.03731
+  },
+  {
+   "step": 1500,
+   "m": 0.5,
+   "loss": 0.11093
+  },
+  {
+   "step": 1750,
+   "m": 1.0,
+   "loss": 0.04933
+  },
+  {
+   "step": 2000,
+   "m": 2.0,
+   "loss": 0.0634
+  },
+  {
+   "step": 2250,
+   "m": 1.0,
+   "loss": 0.04942
+  },
+  {
+   "step": 2500,
+   "m": 2.0,
+   "loss": 0.05335
+  },
+  {
+   "step": 2750,
+   "m": 0.5,
+   "loss": 0.12919
+  },
+  {
+   "step": 3000,
+   "m": 3.0,
+   "loss": 0.03846
+  }
+ ],
+ "kind": "cell",
+ "job": "compare",
+ "seed": 2,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(GIN x a, 0)",
+   "(GIN x b, 0)"
+  ],
+  "outputs": [
+   "s = sign(a - b), one tick late"
+  ],
+  "gain": 4.0
+ },
+ "scaffolds": {},
+ "uses": {
+  "rest_latch": "decide/choose.py CompareLatch (LATCH=cmp:<name>): c = (s(fatigue, .75) + s(fatigue, .15)) / 2 -> ring bit bit_ring_b4_s2"
+ },
+ "school": {
+  "script": "library/compare_school.py",
+  "env": {
+   "SEED": 2,
+   "STEPS": 3000,
+   "TAG": "",
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "CURR": 300,
+   "GIN": 4.0
+  },
+  "teacher": "sign(a - b), one tick late",
+  "inputs": "level lines with drifts, plateaus and jumps; thresholds random in [0, 1] (a third of batches .15 / .75)"
+ },
+ "scores": {
+  "m0.5_sign": 0.883,
+  "m0.5_rec": {
+   "latch": 0.9108,
+   "vs_bit": 0.889
+  },
+  "m0.5_syn": {
+   "latch": 0.8702,
+   "vs_bit": 0.8728
+  },
+  "m1_sign": 0.9512,
+  "m1_rec": {
+   "latch": 0.977,
+   "vs_bit": 0.9688
+  },
+  "m1_syn": {
+   "latch": 0.9673,
+   "vs_bit": 0.9742
+  },
+  "m2_sign": 0.9294,
+  "m2_rec": {
+   "latch": 0.9906,
+   "vs_bit": 0.9826
+  },
+  "m2_syn": {
+   "latch": 0.9653,
+   "vs_bit": 0.9741
+  },
+  "m3_sign": 0.9337,
+  "m3_rec": {
+   "latch": 0.9578,
+   "vs_bit": 0.9483
+  },
+  "m3_syn": {
+   "latch": 0.9568,
+   "vs_bit": 0.9603
+  }
+ },
+ "ready": false,
+ "passes_bar": false,
+ "bar": "composed rest latch agrees with the hand latch >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "note": "not ready until a verification pool lead is verified by another agent (AGENTS.md)",
+ "minutes": 3.2
+}
