@@ -20,6 +20,7 @@ jobs:
           python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip
           python -m unittest volumes.test_shelves volumes.test_door
           python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
+          python -m volumes.door --boards   # becomes --strict once every board passes (owner decision D1)
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json
