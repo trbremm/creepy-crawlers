@@ -41,6 +41,84 @@
         "library/fieldpart.py",
         "fly/export_field.py"
       ]
+    },
+    {
+      "key": "critters/twist",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_twist.json",
+      "out": "docs/critters/compiled/twist.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/angle_field_s2.pt",
+        "library/parts/angle_field_s3.pt",
+        "volumes/boards/strip/angle_field_s2.d1.weights.json",
+        "volumes/boards/strip/angle_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_twist.json"
+      ],
+      "variants": {
+        "seed": [
+          2,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.angle",
+      "vary_id": "angle_field_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/bend",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_bend.json",
+      "out": "docs/critters/compiled/bend.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/follow_chain_avg_s3.pt",
+        "volumes/boards/strip/follow_chain_avg_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_bend.json"
+      ],
+      "variants": {
+        "seed": [
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.follow",
+      "vary_id": "follow_chain_avg_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/danger",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_danger.json",
+      "out": "docs/critters/compiled/danger.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/fsum_L1H3_s1.pt",
+        "library/parts/fsum_L1H3_s3.pt",
+        "volumes/boards/strip/fsum_L1H3_s1.d1.weights.json",
+        "volumes/boards/strip/fsum_L1H3_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_danger.json"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.add",
+      "vary_id": "fsum_L1H3_s{seed}",
+      "export_sources": []
     }
   ],
   "runtime_selftest": [

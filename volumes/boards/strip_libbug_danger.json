@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "description": "The critters library bug's danger eye join (walk/web/libbug.js DangerSeer; terrain addShore): the food arrow of the eye ring and the danger ring's arrow, turned half round (away from the danger) and scaled by the danger gain 1.5, are added by a shelf field adder; joins scale arrows by 3/10 into the adder's trained range and back out by 10/3. The two bearing rings (old Ribbon kernel) and the steer part stay in the page.",
+ "parts": {
+  "add": {"kernel": "strip", "id": "fsum_L1H3_s1", "density": 1}
+ },
+ "entry": "danger",
+ "modules": {
+  "danger": {
+   "inputs": {"food": "arrow64", "danger": "arrow64"},
+   "nodes": {
+    "food_in": {"op": "scale", "inputs": ["@food", {"value": "3/10"}]},
+    "away_in": {"op": "scale", "inputs": ["@danger", {"value": "-9/20"}]},
+    "sum": {"op": "add", "inputs": ["food_in.out", "away_in.out"]},
+    "out": {"op": "scale", "inputs": ["sum.out", {"value": "10/3"}]}
+   },
+   "outputs": {"steer_in": {"type": "arrow64", "source": "out.out"}}
+  }
+ }
+}

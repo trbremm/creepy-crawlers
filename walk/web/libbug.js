@@ -40,6 +40,10 @@ class ScanAntenna {                                  // library/antscan.py Board
     const c = this.dir ? this.dir * Math.min(1, 0.3 + 1.4 * m) : 0;
     const out = this.ov.step([[s, 0], [this.cp, 0]]); this.cp = c; return out; }
 }
+// compiled boards (docs/critters/compiled/*.js from volumes/toys.json, run by docs/style/volumes.js): the shelf part named by its seed
+const boards = key => (root.VOLUME_BOARDS || {})[key] && root.Volumes ? root.VOLUME_BOARDS[key] : null;
+const twistBoard = name => root.Volumes.board(boards('critters/twist'), name.replace(/^angle(_field)?_s/, '') + '/1');   // angle_s3 -> angle_field_s3
+const bendBoard = name => root.Volumes.board(boards('critters/bend'), name.replace(/^follow_chain_avg_s/, '') + '/1');
 const turn = (m, u) => { const ph = Math.atan2(u[1], u[0]), c = Math.cos(ph), s = Math.sin(ph); return [c * m[0] - s * m[1], s * m[0] + c * m[1]]; };   // port.turn with a control arrow
 class Brain {
   // bug: a name in libbug_parts.json (A, B, C) or a spec { clock, wave: [..], seek | seer: { bearing, steer }, cord: [..], legs: [..] | 'old:<seed>', twist | null }
@@ -57,15 +61,17 @@ class Brain {
     const oL = this.hl || [], oT = this.ht || [];
     if (this.oldLegs) { this.legs = null; this.hl = Array.from({ length: 2 * ns }, (_, i) => oL[i] || this.legL.state()); }
     else { this.legs = Array.from({ length: 2 * ns }, (_, i) => this.d.legs[i % this.d.legs.length]); this.hl = this.legs.map((n, i) => oL[i] && oL[i].n === n ? oL[i] : Object.assign(this.cell(n).state(), { n })); }
-    this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null; if (this.bend) this.setBend(true); }
+    this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null;
+    const oB = this.twB || []; this.twB = this.ref && this.tw ? Array.from({ length: 2 * ns }, (_, i) => oB[i] || twistBoard(this.d.twist)) : null; if (this.bend) this.setBend(true); }
+  setRef(on) { this.ref = !!on && !!boards('critters/twist'); this.twB = null; this.resize(this.ns); return this.ref; }   // the reference bug: twist and bend run as compiled boards (volumes/boards/strip_libbug_*.json)
   setAntenna(name) { this.antenna = name; this.scan = name && P.scans && P.scans[name] ? new ScanAntenna(name) : null; this.ant = name && !this.scan ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
-  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
+  setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD, this.ref) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
   setReverse(on) { this.reverse = !!on; }
   setGear(name) { this.gear = name ? new Gear(name) : null; if (!name) this.reverse = false; this.gearK = 1; }   // the trained gear picks the direction (eyes stay at the head)
   get tailLeads() { return !!this.reverse && !this.gear; }
   setMemory(on) { this.mem = on && P.parts.bit_ring_b4_s2 ? new MemMap() : null; return !!this.mem; }   // the place memory (MemMap below)
-  setDanger(adderSeed, gain = 1.5) { this.danger = this.seer && adderSeed ? new DangerSeer(this.seer, adderSeed, gain) : null; return !!this.danger; }   // the danger eye (needs the eye ring)
+  setDanger(adderSeed, gain = 1.5) { this.danger = this.seer && adderSeed ? new DangerSeer(this.seer, adderSeed, gain, this.ref) : null; return !!this.danger; }   // the danger eye (needs the eye ring)
   reset() {}
   eyes(head, th, food) { return this.seer ? SB.ringEyes(head, th, food, this.seer.N) : V.eyes(head, th, food); }
   step(eye, a, h, feel) {
@@ -82,7 +88,8 @@ class Brain {
     const rv = this.reverse ? -1 : 1, ls = (this.bend ? 0 : 1) * rv;   // reverse: each leg mirrored front to back; bending: the legs hear no steer (compose.Brain leg_steer 0)
     for (let i = 0; i < 2 * ns; i++) { const k = i >> 1, side = i % 2 ? -1 : 1, L = this.cell(this.legs[i]), sk = sseg[k] * ls;
       const ar = L.step(this.hl[i], [[y[k] * side, sk * side], [rv * a[i] / AMAX, 2 * h[i] - 1]]), o = [ar[L.outs[0]][0], ar[L.outs[1]][0]];
-      if (this.tw) { const u = this.tw.step(this.ht[i], [[sk * side, 0]])[this.tw.outs[0]]; o[0] = turn([o[0], 0], u)[0]; this.gain.push(Math.cos(Math.atan2(u[1], u[0]))); }
+      if (this.twB) { const B = this.twB[i]; o[0] = B.step({ steer: sk * side, swing: o[0] }).swing; const u = B.cells.angle_cell.out; this.gain.push(Math.cos(Math.atan2(u[1], u[0]))); }   // compiled twist join
+      else if (this.tw) { const u = this.tw.step(this.ht[i], [[sk * side, 0]])[this.tw.outs[0]]; o[0] = turn([o[0], 0], u)[0]; this.gain.push(Math.cos(Math.atan2(u[1], u[0]))); }
       if (rv < 0) o[0] = -o[0]; act.push(o); }
     return act;
   }
@@ -94,19 +101,21 @@ class Brain {
 // Since LOG 2026-12-09 09:08 (ARM=leaky) the piece is the trained FOLLOW cell (a leaky follower, library/follow_school.py), ticked
 // BENDRATE times per segment of travel; a relay piece name still gives the old board (ARM=joint).
 class JointCords {
-  constructor(nj, name) { const p = part(name), cell = P.cells[name]; this.slots = cell ? cell.slots.map(c => c === 'F' ? null : p) : [null, p, p, p, p];
+  constructor(nj, name, compiled) { const p = part(name), cell = P.cells[name];
+    this.bb = compiled && cell && boards('critters/bend') ? Array.from({ length: nj }, () => bendBoard(name)) : null;   // the reference bug: one compiled follow cell per joint
+    this.slots = cell ? cell.slots.map(c => c === 'F' ? null : p) : [null, p, p, p, p];
     this.oi = cell ? cell.outs[0] : 4; this.st = new SB.Strip(this.slots); this.nj = nj; this.h = Array.from({ length: nj }, () => this.st.state());
     this.out = new Array(nj).fill(0); this.odo = 0; this.msub = cell ? P.consts.BENDRATE : this.lag(); }
   lag() { const st = new SB.Strip(this.slots), h = st.state(); for (let t = 1; t < 40; t++) { const ar = st.step(h, [[0.8, 0]]); if (ar[4][0] > 0.4) return t; } return 5; }
   step(lead, b, fwd) {                                // lead: the leading joint's target / BMAX; b: bends / BMAX; fwd: signed travel (m) -> targets / BMAX
     this.odo += fwd; const d = P.consts.SEG / this.msub, nj = this.nj;
     while (Math.abs(this.odo) >= d) { const sg = this.odo > 0 ? 1 : -1; this.odo -= sg * d;
-      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.st.step(this.h[k], [[src, 0]])[this.oi][0]; } }
+      for (let k = 0; k < nj; k++) { const src = sg > 0 ? (k ? b[k - 1] : lead) : (k < nj - 1 ? b[k + 1] : lead); this.out[k] = this.bb ? this.bb[k].step({ lead: src }).target : this.st.step(this.h[k], [[src, 0]])[this.oi][0]; } }
     return this.out;
   }
 }
 class Bender {
-  constructor(nj, name) { this.nj = nj; this.tgt = new Array(nj).fill(0); this.jc = new JointCords(nj, name); this.G = 1; }
+  constructor(nj, name, compiled) { this.nj = nj; this.tgt = new Array(nj).fill(0); this.jc = new JointCords(nj, name, compiled); this.G = 1; }
   act(s0, q, vf) {                                    // steer (> 0 = left), bends, forward speed -> bend velocities in [-1, 1] (Bender.act, arm joint)
     const C = P.consts, BM = C.BMAX, nj = this.nj, hh = Math.max(-1, Math.min(1, -this.G * s0)); this.tgt[0] = hh * BM;
     const out = this.jc.step(vf >= 0 ? hh : -hh, q.map(x => x / BM), vf * C.DT);
@@ -131,14 +140,16 @@ class Adder {                                        // library/density.DenseStr
   }
 }
 class DangerSeer {                                   // wraps an SB.Seer: food ring + danger ring -> seam -> adder -> steer (terrain addShore, same order)
-  constructor(seer, adderSeed, gain) { this.s = seer; this.add = new Adder(root.ADDERS.seeds[adderSeed]); this.gw = gain; this.seed = adderSeed;
+  constructor(seer, adderSeed, gain, compiled) { this.s = seer; this.add = new Adder(root.ADDERS.seeds[adderSeed]); this.gw = gain; this.seed = adderSeed;
+    this.board = compiled && gain === 1.5 && boards('critters/danger') ? root.Volumes.board(boards('critters/danger'), (String(adderSeed) === '3' ? 3 : 1) + '/1') : null;   // seeds 1 and 3 are ready
     this.he2 = seer.eye.state(); this.hm2 = seer.eye.state(); this.mw = [0, 0]; this.mIn = [0, 0]; this.danger = new Array(seer.N).fill(0); }
   ring(h1, h2, x) { const s = this.s, N = s.N, oa = s.eye.step(h1, x.map(v => [v])), ob = s.eye.step(h2, s.mi.map(i => [x[i]]));
     let mx = 0, my = 0; const o = []; for (let i = 0; i < N; i++) { o.push(0.5 * (oa[i][0] + ob[s.mi[i]][0])); const ph = 2 * Math.PI * i / N; mx += o[i] * Math.cos(ph); my += o[i] * Math.sin(ph); }
     return [o, [mx * 2 / N, my * 2 / N]]; }
   step(b) { const s = this.s, k = JOIN;
-    const o2 = this.add.step([k * s.m[0], k * s.m[1]], [-k * this.gw * this.mw[0], -k * this.gw * this.mw[1]]);   // the half-turn seam is the minus sign
-    this.mIn = [o2[0] / k, o2[1] / k];
+    if (this.board) this.mIn = this.board.step({ food: s.m, danger: this.mw }).steer_in;   // the reference bug: the join as a compiled board (field adder fsum_L1H3, gain 1.5)
+    else { const o2 = this.add.step([k * s.m[0], k * s.m[1]], [-k * this.gw * this.mw[0], -k * this.gw * this.mw[1]]);   // the half-turn seam is the minus sign
+      this.mIn = [o2[0] / k, o2[1] / k]; }
     const st = s.st.step(s.hs, [this.mIn, this.mIn])[1][0];
     const [o, m] = this.ring(s.he, s.hm, b), [, mw] = this.ring(this.he2, this.hm2, this.danger); s.o = o; s.m = m; this.mw = mw;
     return st; }
