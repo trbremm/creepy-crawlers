@@ -1,3 +1,6 @@
+import {Startle} from '../docs/bolt/recall/startle.js';
+import habit from '../docs/habit/ring.js';
+import engine from '../docs/habit/engine.js';
 import router from './terrain-router.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -10,9 +13,13 @@ const require=createRequire(import.meta.url);
 const brain=require('../docs/memory/engine.js');
 const parts=require('../docs/memory/parts.json');
 const {PlaceRegister}=require('../docs/bolt/place-memory.js');
-const create=()=>new Terrain(brain,parts,PlaceRegister,router);
+const create=()=>{
+  const terrain=new Terrain(brain,parts,PlaceRegister,router);
+  terrain.pilotMemory=new Startle(engine,habit);
+  return terrain;
+};
 const axis=makeAxis(records);
-const run=(terrain,x,seed)=>trial({terrain,seed,stones,course:[[x,.49]]},axis);
+const run=(terrain,x,seed)=>trial({terrain,selfMemory:terrain.pilotMemory,seed,stones,course:[[x,.49]]},axis);
 for(const seed of [11,23,47])for(const x of [.43,.50,.57]){
   const memory=create(), first=run(memory,.5,seed);
   assert.equal(first.contacts,1);
@@ -58,7 +65,7 @@ assert.equal(map.familiarity([1.5,.85]),0);
 // Shift the stone, retaining only the contact port. No layout is supplied to Terrain.
 for(const [center,goal] of [[[.77,1.18],[1.14,1.18]],[[.30,1.18],[.08,1.18]],[[.50,.70],[.50,.32]]]){
   const memory=create();
-  const visit=seed=>trial({terrain:memory,seed,stones:[center],course:[goal]},axis);
+  const visit=seed=>trial({terrain:memory,selfMemory:memory.pilotMemory,seed,stones:[center],course:[goal]},axis);
   const a=visit(61), b=visit(91);
   assert.ok(a.contacts===1 && a.targets===1 && b.predicted && b.contacts===0 && b.targets===1);
   console.log(center,a.contacts,a.targets,b.predicted,b.contacts,b.targets);
@@ -99,3 +106,17 @@ const distinctions=new Set(histories.map(h=>h.answers)).size;
 console.log({states,distinctions});
 assert.deepEqual(states,[17,5,2]);
 assert.equal(distinctions,17);
+// Natural triggers, with no intervention labels or injected impulses.
+for(const seed of [11,23,47])for(const brush of [true,false]){
+  const memory=create(), labels=new Set();
+  const r=trial({seed,terrain:memory,selfMemory:memory.pilotMemory,course:brush?[[.5,.4]]:[[.85,.54]],
+    stones:brush?[[.60,.85]]:[],observe(p){
+      if(p.midroll.count)labels.add(p.midroll.label);
+    }},axis);
+  assert.equal(r.targets,1);
+  assert.equal(r.contacts,Number(brush));
+  assert.equal(r.retries,0);
+  assert.equal(memory.lastWarning,undefined);
+  assert.ok(memory.pilotMemory.last.strength>0);
+  assert.ok(labels.has(brush?'Counter-turn':'Regain grip'));
+}

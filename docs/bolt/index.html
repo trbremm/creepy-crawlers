@@ -24,7 +24,20 @@
 <div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="baseline-energy"></a></div>
 </div>
 <div class="foot"><output id="status" role="status">Choose a target</output></div></section>
-<section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
+<section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel">
+<strong>Disturb the memory pilot</strong>
+<div class="commands disturbances">
+<button data-disturb="slip" disabled>Slip</button>
+<button data-disturb="brush" disabled>Brush past</button>
+<button data-disturb="nudge" disabled>Nudge</button>
+</div>
+<output id="reaction">Start rolling to try a disturbance.</output>
+<label class="energy-option"><input id="balance" type="checkbox" checked> Mid-roll reflexes</label>
+<div class="row"><strong>Startle memory</strong><button id="forget-startle">Forget startle</button></div>
+<output id="self-mark">No reflex remembered</output>
+<p>The blue ripple marks where I last reacted. I ease up on the next approach. This says nothing about whether the ground is safe.</p>
+<p>Slip spins the shell on low grip. A brush adds spin and drag. A nudge pushes sideways. Brush and nudge taps alternate sides.</p>
+<div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
 <div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
 <p id="signal"></p><p>The striped patch has low grip. Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
 <label for="drive-budget">Drive budget per pilot</label>
@@ -33,6 +46,7 @@
 <label class="energy-option"><input id="axis-swap" type="checkbox"> Swap remembered approach costs</label>
 <output id="axis-choice"></output>
 <label class="energy-option"><input id="stones" type="checkbox" checked> Show obstacles</label>
+<label class="energy-option"><input id="reflex" type="checkbox" checked> Back away when stuck</label>
 <label class="energy-option"><input id="remember-contact" type="checkbox" checked> Remember blocked attempts</label>
 <output id="stone-state"></output>
 <label for="terrain-level">Terrain memory · arena overlay</label>
@@ -42,9 +56,9 @@
 <label for="tree-mode">Curved tree · recall experiment</label>
 <select id="tree-mode"><option value="both">Both directions</option><option value="quiet-up">Silence regional warnings</option><option value="quiet-down">Silence downward queries</option></select>
 <output id="tree-state"></output>
-<p>Only the touched place keeps a warning. On the next trip the tree rebuilds patch and region warnings from those places. Reset and silence one direction to try the same target with the memories still stored.</p>
+<p>Only a stalled encounter writes a warning. On the next trip the tree rebuilds patch and region warnings from those places. Reset and silence one direction to try the same target with the memories still stored.</p>
 <p>Green marks explored ground. Rust marks a bump somewhere inside the cell. The three scales share evidence. Reset keeps this map for the next trip in this tab. Changing the stones clears it.</p>
-<p>Tap above the nearest one. After the detour, reset and try a nearby target. Watch for a detour before contact. The marker comes from a geometric rule. Turn off “Remember blocked attempts” to bypass the map and retries.</p>
+<p>Tap above the nearest rock. When progress stalls, BOLT backs away and tries a flank. The next attempt can use the other side. Red marks the retreat and green the detour. Geometry supplies both points. Turn off memory to try the reflex alone.</p>
 <label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
 <label for="drive-body">Drive condition (both spheres)</label>
 <select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
@@ -103,6 +117,8 @@
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="../volume/moire_data.js"></script><script src="../volume/tree_core.js"></script>
+<script src="../habit/ring.js"></script><script src="../habit/engine.js"></script>
+<script src="../catalog/twist_parts.js"></script>
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
 <script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>

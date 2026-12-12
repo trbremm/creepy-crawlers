@@ -1,3 +1,4 @@
+import { Startle } from './startle.js';
 import { Terrain } from './terrain.js';
 import { makeAxis } from './axis.js';
 import axisModels from './axis-weights.js';
@@ -48,6 +49,8 @@ function save(){
 }
 const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister,TreeCore);
 let terrain=newTerrain();
+const selfMemory=new Startle(HabitEngine,HABIT);
+$('forget-startle').onclick=()=>{selfMemory.clear();draw();};
 const layout=stones.slice();
 let editing=false;
 function editStones(on){
@@ -66,19 +69,31 @@ $('edit-stones').onclick=()=>{
   editStones(!editing);
   message(editing?'Editing obstacles · '+layout.length+' stones':'Choose a target');
 };
+const disturbances=[...document.querySelectorAll('[data-disturb]')];
+let side=1;
+for(const button of disturbances)button.onclick=()=>{
+  const pilot=pilots[0];
+  if(!running || pilot.finished(course.length) || pilot.outOfEnergy)return;
+  pilot.disturb(button.dataset.disturb,side);
+  if(button.dataset.disturb!=='slip')side=-side;
+  message(button.textContent+' · memory pilot');
+};
+$('balance').onchange=()=>{pilots[0].balance=$('balance').checked;draw();};
 function configureEnergy(){
+  pilots[0].balance=$('balance').checked;
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
   terrain.mode=$('tree-mode').value;
   pilots[0].terrain=$('remember-contact').checked ? terrain : null;
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
+    pilot.reflex=$('reflex').checked;
     pilot.rememberContact=$('remember-contact').checked;
     pilot.stones=$('stones').checked ? layout : [];
     pilot.driveBudget=budget;
     pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
   }
 }
-for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact','tree-mode'])$(id).onchange=()=>{configureEnergy();draw();};
+for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact','tree-mode','reflex'])$(id).onchange=()=>{configureEnergy();draw();};
 $('terrain-level').onchange=()=>draw();
 function forgetTerrain(){
   terrain=newTerrain();
@@ -100,24 +115,26 @@ function reset(){
   stop();
   if(pilots)save();
   pilots=[new Runner(ports,true,savedResponse),new Runner(ports,false)];
+  pilots[0].selfMemory=selfMemory;
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
-  $('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
+  $('balance').disabled=$('reflex').disabled=$('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
   editStones(false);
-  course=[];debt=0;
+  course=[];debt=0;side=1;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
   $('run').textContent='Start run';$('run').disabled=true;message('Choose a target');draw();
 }
 function stop(){
   running=false;cancelAnimationFrame(frame);
+  for(const button of disturbances)button.disabled=true;
 }
 function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
   if(pilots.every(p=>p.finished(course.length)))return;
   $('drive-budget').disabled=true;
-  $('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
+  $('balance').disabled=$('reflex').disabled=$('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -146,7 +163,7 @@ function drawScores(){
   for(const [i,p] of pilots.entries()){
     const name=i===1?'baseline':'auto';
     $(name+'-count').textContent=p.index+' / '+course.length;
-    $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':p.outOfEnergy?'Budget spent':onIce(p.ball.pos)?'Low grip':'Firm floor')+
+    $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.retreat?'Backing away':p.contact?'Contact':p.detour?'Trying a flank':p.index===course.length?'Finished':p.outOfEnergy?'Budget spent':onIce(p.ball.pos)?'Low grip':'Firm floor')+
       ' · Motors '+p.applied.join(' / ');
     $(name+'-energy').textContent=p.reserve.toFixed(2)+' J left / '+p.energy.driveJoules.toFixed(2)+' J used';
   }
@@ -164,7 +181,7 @@ function draw(){
     'Waiting for a bump';
   $('terrain-state').textContent=!pilots[0].terrain ? 'Map bypassed' :
     pilots[0].predicted ? 'Recalled a blocked place before contact' :
-    pilots[0].contacts ? 'Bump stored for the next trip' :
+    pilots[0].retries ? 'Blocked approach stored for the next trip' :
     terrain.clock ? 'Explored ground retained' : 'Unexplored';
   drawScores();
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
@@ -172,11 +189,21 @@ function draw(){
   $('bar').style.width=percent+'%';
   $('firm').textContent='Firm '+(sum?percent+'%':'â€”');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'â€”');
   const pilot=pilots[0];
+  const mark=selfMemory.last;
+  $('self-mark').textContent=mark ?
+    (pilot.easing?'Easing up · ':'')+(mark.turn?'I corrected my turn':'I changed my drive')+
+    ' · startle '+Math.round(100*mark.strength)+'%' : 'No reflex remembered';
+  const reaction=pilot.midroll;
+  for(const button of disturbances)button.disabled=!running || pilot.finished(course.length) ||
+    pilot.outOfEnergy || pilot.ball.speed<.015 || reaction.cooldown>0;
+  $('reaction').textContent=!pilot.balance?'Mid-roll reflexes off':
+    reaction.count?reaction.label+' · '+reaction.count+(reaction.count===1?' response':' responses'):
+    running?'Waiting for a disturbance':'Start rolling to try a disturbance.';
   const automatic=$('history').value==='auto';
   const finished=course.length>0&&pilot.index===course.length;
   $('stone-state').textContent=pilot.stones.length ?
     'Stone contacts · memory '+pilot.contacts+' / ghost '+pilots[1].contacts+
-    (pilot.detour?' · trying a flank':'') : '';
+    ' · retries '+pilot.retries : '';
   $('axis-choice').textContent=!pilot.axis?'Original pilot':!pilot.axisGoal?'Waiting for a target':pilot.reverse?'Other end leads':'Original frame';
   const active=automatic ? (pilot.useFront ? 'ahead' : 'fresh') : $('history').value;
   $('writes').textContent=automatic && (finished||pilot.approachGoal!==course[pilot.index]||!pilot.approachSide) ?
