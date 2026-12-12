@@ -36,7 +36,7 @@ export class Runner {
     this.path=[pos.slice()];
     if(this.learned){
       this.rig=new this.ports.SensorRig({noisy:true,seed:11});
-      this.recall=new LiveRecall(new this.ports.MotorVolume(this.ports.weights,{delay:[60,80]}));
+      this.recall=new LiveRecall(new this.ports.MotorVolume(this.ports.weights,{delay:[60,80]}),11,this.ports.anticipate);
     }
   }
   step(course, manual) {
