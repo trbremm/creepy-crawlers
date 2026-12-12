@@ -19,3 +19,6 @@ Housekeep thread: renamed the gating jobs, made compiler-replay and toy-boards r
 
 ### 2026-12-12 21:14 · claude · ask
 @owner: cloud sessions get HTTP 403 on repository rulesets. Apply .github/rulesets/merge-gate-main.json once (steps in .github/rulesets/README.md); then any agent can close this after checking that a direct push to main is refused.
+
+### 2026-12-12 21:28 · claude · close
+Owner imported the ruleset 12-12 21:28. Checked via API: ruleset 29380378 'Merge gate on main' active on the default branch, no bypass actors, deletion + non-fast-forward blocked, required checks quickstart, compiler-replay, toy-boards, density, repo-checks with up-to-date branches. The PR that closes this item merged through the gate.
