@@ -1,0 +1,3 @@
+# Prediction for a BOLT motor-energy comparison
+
+Use the same rolling body and raw motor level on a firm floor. Compare one continuous roll with three starts over 1.2 metres, settling after each stroke. Run awake idle over the same elapsed window. Use a simple DC motor model with signed duty, back EMF estimated from rim speed, an assumed resistance per motor and a constant electronics load. Predict higher incremental joules for repeated starts. A reversal would send us first to the stop model and the equality of distance and peak duty. Meter the same assumed electrical channel beside both pilots in the live toy, with the controller and its energy-independent choices frozen. No physical BOLT readings are used.

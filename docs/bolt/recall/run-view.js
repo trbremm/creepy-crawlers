@@ -93,6 +93,7 @@ function drawScores(){
     $(name+'-count').textContent=p.index+' / '+course.length;
     $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
       ' · Motors '+p.applied.join(' / ');
+    $(name+'-energy').textContent=p.energy.driveJoules.toFixed(2)+' J modeled drive';
   }
 }
 function draw(){

@@ -47,3 +47,18 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:12px;
 .transport input{min-width:0;flex:1;accent-color:var(--acc)}
 #context-clock,#context-floor{font-size:.875rem;color:var(--mute)}
 @media(max-width:720px){.context-layout{grid-template-columns:1fr}.context-stage{position:static}}
+
+
+#motor-energy{margin-top:24px;scroll-margin-top:12px}
+.energy-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:7px 16px;padding:12px 16px}
+.energy-head p,.energy-detail,.pilot-energy{font-size:.875rem}
+.energy-head p,.energy-detail{color:var(--mute)}
+.energy-head label{font-size:.875rem;display:flex;align-items:center;gap:7px}
+.energy-head select{font:inherit;background:var(--panel);color:var(--ink)}
+#energy-plot{height:clamp(245px,32vw,315px);cursor:default}
+.energy-detail{padding:4px 12px 10px}
+.energy-table{width:calc(100% - 24px);margin:0 12px 10px;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.energy-table caption{text-align:left;font-weight:650;margin-bottom:3px}
+.energy-table th,.energy-table td{border-block-end:1px solid var(--line);padding:4px 6px;text-align:right}
+.energy-table th:first-child{text-align:left}
+.pilot-energy{display:inline-block;margin-top:3px}

@@ -7,14 +7,14 @@
 <nav class="site-nav" aria-label="Site"><a href="../">← Creepy Crawlers</a><a href="senses.html">Sensor bench</a><a href="recall.html">Recall circuit</a></nav>
 <header class="bolt-hero"><img class="bolt-icon" src="icon.png" width="192" height="192" alt=""><div><h1>BOLT</h1>
 <p>Place a target and watch the memory pilot race a handwritten controller. BOLT recalls its practiced approach for targets it first senses ahead.</p>
-<nav class="hero-links" aria-label="BOLT views"><a class="hero-primary" href="#live-arena">Try the live arena</a><a href="#context-recall">Compare recorded approaches</a></nav></div></header>
+<nav class="hero-links" aria-label="BOLT views"><a class="hero-primary" href="#live-arena">Try the live arena</a><a href="#motor-energy">Compare motor energy</a><a href="#context-recall">Compare recorded approaches</a></nav></div></header>
 <div class="boards" id="live-arena"><section class="arena-panel" aria-label="Live arena">
 <div class="arena-head"><div><h2>Live arena</h2><p>Tap the board to place a target. The striped patch has low grip.</p></div>
 <div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
 <canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots."></canvas>
 <div class="scoreboard">
-<div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p></div>
-<div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p></div>
+<div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="auto-energy"></a></div>
+<div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="baseline-energy"></a></div>
 </div>
 <div class="foot"><output id="status" role="status">Choose a target</output></div></section>
 <section aria-label="Memory pilot controls"><div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
@@ -30,6 +30,23 @@
 <button id="practice" disabled>Practice again</button>
 <p id="writes"></p><p id="practice-status" role="status">Choose a saved history to practice it. Reset to compare from the same start.</p></div></section>
 </div>
+<section id="motor-energy" aria-labelledby="energy-heading">
+<div class="energy-head">
+  <div><h2 id="energy-heading">Motor energy</h2>
+  <p>One continuous roll and three shorter rolls cover the same 1.2 m. Awake idle runs for the same elapsed time.</p></div>
+  <label for="energy-metric">Show <select id="energy-metric"><option value="driveJoules">Drive energy</option><option value="supplyAmps">Supply current</option></select></label>
+</div>
+<canvas id="energy-plot" role="img" aria-label="Modeled energy or current over time, with the positions of both rolling spheres."></canvas>
+<div class="transport"><button type="button" class="primary" id="energy-play">Play</button>
+<input id="energy-time" type="range" min="0" value="0" aria-label="Energy replay time"><output id="energy-clock"></output></div>
+<p id="energy-now" class="energy-detail"></p>
+<table class="energy-table">
+  <caption>Modeled totals over the same time window</caption>
+  <thead><tr><th scope="col">Run</th><th scope="col">Metres</th><th scope="col">Drive J</th><th scope="col">Supply J</th></tr></thead>
+  <tbody id="energy-summary"></tbody>
+</table>
+<p class="energy-detail">The model uses signed motor duty, rim speed, a 3.8 V supply and an assumed 0.38 W awake load. Drive energy excludes that idle load. The live scoreboards use the same meter on each pilot’s applied motor commands.</p>
+</section>
 <section id="context-recall" aria-labelledby="context-heading">
 <header><h2 id="context-heading">Remembered approaches</h2></header>
 <p class="context-load" id="context-load" role="status">Loading replay…</p>
@@ -55,4 +72,4 @@
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="twin.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
-<script src="../style/pyro.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>
+<script src="../style/pyro.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>

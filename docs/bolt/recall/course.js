@@ -1,5 +1,6 @@
 import { forwardProjection, targetTolerance } from './target.js';
 import { LiveRecall } from './live.js';
+import { MotorEnergy } from './motor-energy.js';
 import { DriveCalibration } from './drive-calibration.js';
 
 export const start = [0.50, 1.18];
@@ -18,6 +19,7 @@ export class Runner {
     this.tuner=new DriveCalibration(response);
     this.index=0;
     this.time=0;
+    this.energy=new MotorEnergy();
     this.hits=0;
     this.swap=false;
     this.acquired=[0,0];
@@ -46,6 +48,7 @@ export class Runner {
     if(this.index===course.length)return;
     this.time+=this.ports.dt;
     if(this.wait>0){
+      this.energy.step([0,0],null,this.ports.dt);
       if(--this.wait===0)this.respawn(this.checkpoint);
       return;
     }
@@ -69,7 +72,9 @@ export class Runner {
     this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
     this.applied=this.queue.shift();
     this.tuner.applied(this.applied,this.ports.dt);
-    b.step(...this.applied.map((v,i)=>v*this.bodyResponse[i]));
+    const delivered=this.applied.map((v,i)=>v*this.bodyResponse[i]);
+    this.energy.step(delivered,b,this.ports.dt);
+    b.step(...delivered);
     if(distance(b.pos,this.path.at(-1))>0.008)this.path.push(b.pos.slice());
     if(b.hitWall){this.hits++;this.wait=30;}
     else if(distance(b.pos,goal)<=targetTolerance){
