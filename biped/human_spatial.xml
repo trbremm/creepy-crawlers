@@ -1,0 +1,136 @@
+<mujoco model="human_spatial_biped">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep=".002" integrator="implicitfast"/>
+  <default>
+    <joint type="hinge"/>
+    <geom contype="2" conaffinity="1"/>
+    <site size=".005"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 .1" contype="1" conaffinity="2"/>
+    <!-- Neutral heights and limb masses use the 1.75 m, 70 kg planar human profile. -->
+    <body name="pelvis" pos="0 0 .9275">
+      <freejoint name="root"/>
+      <geom type="ellipsoid" pos="0 0 .012" size=".103 .143 .087" mass="11"/>
+      <body name="right_thigh" pos="0 -0.094 0">
+        <joint name="right_hip_pitch" axis="0 -1 0" range="-25 120" damping="3" armature="0.05"/>
+        <joint name="right_hip_roll" axis="-1 0 0" range="-25 45" damping="3" armature="0.05"/>
+        <joint name="right_hip_yaw" axis="0 0 -1" range="-40 45" damping="2" armature="0.04"/>
+        <geom type="capsule" fromto="0 0 -.063 0 0 -.374" size=".064" mass="7"/>
+        <body name="right_shin" pos="0 0 -.42875">
+          <joint name="right_knee" axis="0 -1 0" range="-145 5" damping="2" armature="0.04"/>
+          <geom type="capsule" fromto="0 0 -.051 0 0 -.392" size=".044" mass="3.255"/>
+          <body name="right_foot" pos="0 0 -.4305">
+            <joint name="right_ankle_pitch" axis="0 -1 0" range="-45 25" damping="1" armature="0.02"/>
+            <joint name="right_ankle_roll" axis="-1 0 0" range="-20 25" damping="1" armature="0.02"/>
+            <geom name="right_sole" type="box" pos=".07 0 -.03925" size=".13 .047 .03"
+                  mass="1.015" friction="1.2 .01 .001"/>
+            <site name="right_heel" pos="-.06 0 -.03925"/>
+            <site name="right_toe" pos=".20 0 -.03925"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_thigh" pos="0 0.094 0">
+        <joint name="left_hip_pitch" axis="0 -1 0" range="-25 120" damping="3" armature="0.05"/>
+        <joint name="left_hip_roll" axis="1 0 0" range="-25 45" damping="3" armature="0.05"/>
+        <joint name="left_hip_yaw" axis="0 0 1" range="-40 45" damping="2" armature="0.04"/>
+        <geom type="capsule" fromto="0 0 -.063 0 0 -.374" size=".064" mass="7"/>
+        <body name="left_shin" pos="0 0 -.42875">
+          <joint name="left_knee" axis="0 -1 0" range="-145 5" damping="2" armature="0.04"/>
+          <geom type="capsule" fromto="0 0 -.051 0 0 -.392" size=".044" mass="3.255"/>
+          <body name="left_foot" pos="0 0 -.4305">
+            <joint name="left_ankle_pitch" axis="0 -1 0" range="-45 25" damping="1" armature="0.02"/>
+            <joint name="left_ankle_roll" axis="1 0 0" range="-20 25" damping="1" armature="0.02"/>
+            <geom name="left_sole" type="box" pos=".07 0 -.03925" size=".13 .047 .03"
+                  mass="1.015" friction="1.2 .01 .001"/>
+            <site name="left_heel" pos="-.06 0 -.03925"/>
+            <site name="left_toe" pos=".20 0 -.03925"/>
+          </body>
+        </body>
+      </body>
+      <body name="abdomen" pos="0 0 .065">
+        <joint name="spine_lower_pitch" axis="0 1 0" range="-17 28" damping="4" armature="0.06"/>
+        <joint name="spine_lower_roll" axis="1 0 0" range="-18 18" damping="4" armature="0.06"/>
+        <joint name="spine_lower_yaw" axis="0 0 1" range="-15 15" damping="3" armature="0.04"/>
+        <geom type="ellipsoid" pos="0 0 .088" size=".096 .128 .133" mass="9"/>
+        <body name="chest" pos="0 0 .180">
+          <joint name="spine_upper_pitch" axis="0 1 0" range="-15 22" damping="4" armature="0.05"/>
+          <joint name="spine_upper_roll" axis="1 0 0" range="-19 19" damping="4" armature="0.05"/>
+          <joint name="spine_upper_yaw" axis="0 0 1" range="-30 30" damping="3" armature="0.04"/>
+          <geom type="ellipsoid" pos="0 0 .158" size=".111 .164 .193" mass="14.79"/>
+          <site name="neck_base" pos="0 0 .34"/>
+          <body name="right_upper_arm" pos="0 -0.19 .259">
+            <joint name="right_shoulder_pitch" axis="0 -1 0" range="-55 165" damping="1" armature="0.025"/>
+            <joint name="right_shoulder_roll" axis="-1 0 0" range="-15 115" damping="1" armature="0.025"/>
+            <joint name="right_shoulder_yaw" axis="0 0 -1" range="-80 80" damping="0.7" armature="0.015"/>
+            <geom type="capsule" fromto="0 0 -.047 0 0 -.285" size=".042" mass="1.96"/>
+            <body name="right_forearm" pos="0 0 -.3255">
+              <joint name="right_elbow" axis="0 -1 0" range="0 150" damping="0.7" armature="0.018"/>
+              <geom type="capsule" fromto="0 0 -.04 0 0 -.224" size=".031" mass="1.12"/>
+              <body name="right_hand" pos="0 0 -.2555">
+                <geom type="ellipsoid" pos="0 0 -.0945" size=".025 .042 .0945" mass=".42"/>
+                <site name="right_fingertips" pos="0 0 -.189"/>
+              </body>
+            </body>
+          </body>
+          <body name="left_upper_arm" pos="0 0.19 .259">
+            <joint name="left_shoulder_pitch" axis="0 -1 0" range="-55 165" damping="1" armature="0.025"/>
+            <joint name="left_shoulder_roll" axis="1 0 0" range="-15 115" damping="1" armature="0.025"/>
+            <joint name="left_shoulder_yaw" axis="0 0 1" range="-80 80" damping="0.7" armature="0.015"/>
+            <geom type="capsule" fromto="0 0 -.047 0 0 -.285" size=".042" mass="1.96"/>
+            <body name="left_forearm" pos="0 0 -.3255">
+              <joint name="left_elbow" axis="0 -1 0" range="0 150" damping="0.7" armature="0.018"/>
+              <geom type="capsule" fromto="0 0 -.04 0 0 -.224" size=".031" mass="1.12"/>
+              <body name="left_hand" pos="0 0 -.2555">
+                <geom type="ellipsoid" pos="0 0 -.0945" size=".025 .042 .0945" mass=".42"/>
+                <site name="left_fingertips" pos="0 0 -.189"/>
+              </body>
+            </body>
+          </body>
+          <body name="head" pos="0 0 .455">
+            <joint name="neck_pitch" pos="0 0 -.115" axis="0 1 0" range="-35 45" damping=".55" armature=".008"/>
+            <joint name="neck_roll" pos="0 0 -.115" axis="1 0 0" range="-35 35" damping=".55" armature=".008"/>
+            <joint name="neck_yaw" pos="0 0 -.115" axis="0 0 1" range="-65 65" damping=".55" armature=".008"/>
+            <geom type="ellipsoid" size=".085 .074 .1225" mass="5.67"/>
+            <site name="vestibule"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive_spine_lower_pitch" joint="spine_lower_pitch" ctrlrange="-100 100"/>
+    <motor name="drive_spine_lower_roll" joint="spine_lower_roll" ctrlrange="-100 100"/>
+    <motor name="drive_spine_lower_yaw" joint="spine_lower_yaw" ctrlrange="-100 100"/>
+    <motor name="drive_spine_upper_pitch" joint="spine_upper_pitch" ctrlrange="-100 100"/>
+    <motor name="drive_spine_upper_roll" joint="spine_upper_roll" ctrlrange="-100 100"/>
+    <motor name="drive_spine_upper_yaw" joint="spine_upper_yaw" ctrlrange="-100 100"/>
+    <motor name="drive_right_hip_pitch" joint="right_hip_pitch" ctrlrange="-180 180"/>
+    <motor name="drive_right_hip_roll" joint="right_hip_roll" ctrlrange="-180 180"/>
+    <motor name="drive_right_hip_yaw" joint="right_hip_yaw" ctrlrange="-180 180"/>
+    <motor name="drive_left_hip_pitch" joint="left_hip_pitch" ctrlrange="-180 180"/>
+    <motor name="drive_left_hip_roll" joint="left_hip_roll" ctrlrange="-180 180"/>
+    <motor name="drive_left_hip_yaw" joint="left_hip_yaw" ctrlrange="-180 180"/>
+    <motor name="drive_right_knee" joint="right_knee" ctrlrange="-150 150"/>
+    <motor name="drive_right_ankle_pitch" joint="right_ankle_pitch" ctrlrange="-80 80"/>
+    <motor name="drive_right_ankle_roll" joint="right_ankle_roll" ctrlrange="-65 65"/>
+    <motor name="drive_left_knee" joint="left_knee" ctrlrange="-150 150"/>
+    <motor name="drive_left_ankle_pitch" joint="left_ankle_pitch" ctrlrange="-80 80"/>
+    <motor name="drive_left_ankle_roll" joint="left_ankle_roll" ctrlrange="-65 65"/>
+    <motor name="drive_right_shoulder_pitch" joint="right_shoulder_pitch" ctrlrange="-65 65"/>
+    <motor name="drive_right_shoulder_roll" joint="right_shoulder_roll" ctrlrange="-65 65"/>
+    <motor name="drive_right_shoulder_yaw" joint="right_shoulder_yaw" ctrlrange="-65 65"/>
+    <motor name="drive_right_elbow" joint="right_elbow" ctrlrange="-45 45"/>
+    <motor name="drive_left_shoulder_pitch" joint="left_shoulder_pitch" ctrlrange="-65 65"/>
+    <motor name="drive_left_shoulder_roll" joint="left_shoulder_roll" ctrlrange="-65 65"/>
+    <motor name="drive_left_shoulder_yaw" joint="left_shoulder_yaw" ctrlrange="-65 65"/>
+    <motor name="drive_left_elbow" joint="left_elbow" ctrlrange="-45 45"/>
+    <motor name="drive_neck_pitch" joint="neck_pitch" ctrlrange="-18 18"/>
+    <motor name="drive_neck_roll" joint="neck_roll" ctrlrange="-18 18"/>
+    <motor name="drive_neck_yaw" joint="neck_yaw" ctrlrange="-18 18"/>
+  </actuator>
+  <sensor>
+    <gyro name="vestibular_gyro" site="vestibule"/>
+    <accelerometer name="vestibular_accel" site="vestibule"/>
+  </sensor>
+</mujoco>

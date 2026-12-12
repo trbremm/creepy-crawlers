@@ -1,6 +1,30 @@
 ﻿# Spatial biped foundation
 
-`spatial_body.py` is an independent 3-D MuJoCo body with a free pelvis, two three-axis spine joints, three-axis hips, knees, and two-axis ankles. Its 18 actuators and joint readings are named. `SpatialBody.drive()` accepts a dictionary of joint torques in N m; `angles()`, `velocities()` and `contacts()` expose local measurements. The original planar `world.py` and its controllers remain separate.
+## Human morphology
+
+Select the articulated human with `SpatialBody(morphology='human')`. It has a free pelvis and 29 driven hinge axes. The lower spine, upper spine and neck each pitch, roll and yaw. Each hip and shoulder has three intersecting axes, each knee and elbow has one flexion axis, and each ankle pitches and rolls. The wrists and fingers are fixed to the forearms. The head carries the vestibular site.
+
+| Neutral measurement | Value |
+| --- | ---: |
+| Crown height | 1.750 m |
+| Hip, knee and ankle heights | 0.92750, 0.49875, 0.06825 m |
+| Shoulder height | 1.43150 m |
+| Shoulder to elbow, elbow to wrist, wrist to fingertips | 0.3255, 0.2555, 0.1890 m |
+| Total mass | 70.000 kg |
+
+The dimensions and grouped masses come from `HU` in the [planar human profile](world.py#L35), introduced in `19c734ccf` and attributed there to David A. Winter's body-segment tables in *Biomechanics and Motor Control of Human Movement*. The profile records the coefficients without an edition or table number. The XML assigns the 34.79 kg trunk to pelvis, abdomen and chest, and each 3.50 kg arm to upper arm, forearm and hand. Those internal splits, segment shapes, inertias, damping and joint limits are modeling choices. The spine and neck use rigid segments, the shoulders have no separate scapular motion, and the feet use rigid box soles. Body geometry can collide with the floor. Self-collision is disabled.
+
+Joint signs are specific to the morphology. Human hip pitch uses positive forward flexion with a range of −25° to 120°. Elbows flex from 0° to 150° and knees flex toward negative angles. Limb roll and yaw axes reflect with the body, so the same side-relative command gives mirrored movement. Trunk and neck roll and yaw commands change sign under reflection. The existing `drive()`, `angles()`, `velocities()` and sensor methods use the selected model's joint names. The diagnostic reads motor force and generalized applied plus constraint torque through each named joint's MuJoCo address.
+
+### Anatomy checks and replay
+
+Run `python biped/human_spatial_demo.py` from the repository root. Against the [prediction](../log/2026-12-12/0608-prediction-for-the-human-spatial-biped-anatomy.md), the compiled model has both neutral sole contacts, moves both knees forward at +60° hip pitch, and puts both wrists level with their elbows at +90° elbow flexion. All 87 matched +5 N m pulses increased the commanded joint's velocity relative to its zero-drive twin across three seeded starts (11, 29 and 47). The isolated load fixture recovered −2 N m at all 29 named joints. A reflected compound pose matched all 23 landmarks with zero position residual. These tests cover isolated actuation and prescribed geometry. Standing, walking and balance on the human morphology remain untested.
+
+The replay is generated with `python biped/human_spatial_demo.py --out human-spatial-replay.json`, using a fresh path. It records MuJoCo forward kinematics for four prescribed sweeps of 25 frames, each with 23 world-space landmarks in metres. The driver sets joint angles and, for the hip hinge, pelvis pitch before calling `mj_forward`. The pelvis translation stays fixed. The resulting 47,257 bytes matched the browser draft byte for byte with Python 3.13.5, MuJoCo 3.3.7 and NumPy 2.5.4. SHA-256 `0f92a93d62c6621d9965848b5d0b24572d7dd819b7727c72776adaf7c8c2d1e8`.
+
+## Foundation benchmark
+
+`SpatialBody()` selects the 18-actuator benchmark used in the original spatial standing and body-map experiments. It has a free pelvis, two three-axis spine joints, three-axis hips, knees and two-axis ankles. `SpatialBody.drive()` accepts a dictionary of joint torques in N m. `angles()`, `velocities()` and `contacts()` expose local measurements. The walking controller in `world.py` uses its own planar model.
 
 Run `python biped/spatial_probe.py` from the repository root. The probe checks isolated actuator direction and initial contacts, then compares passive standing against a hand-written neutral joint servo. It writes a new results file and refuses to overwrite an existing one; choose a fresh filename before rerunning. The first run and its limits are in [the lab note](../log/2026-12-11/2135-spatial-biped-body-and-actuator-checks.md).
 
