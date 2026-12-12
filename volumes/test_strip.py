@@ -21,22 +21,27 @@ def part_of(path):
     return data["id"], data["density"]
 
 
+def selections(path):
+    """(id, density, out) for each output of an export: out is None for one-output parts."""
+    data = json.loads(path.read_bytes())
+    return [(data["id"], data["density"], o) for o in data.get("out_slices", [None])]
+
+
 class StripKernel(unittest.TestCase):
     def test_every_export_replays_its_school(self):
         self.assertGreaterEqual(len(EXPORTS), 50)
-        for path in EXPORTS:
-            pid, density = part_of(path)
-            with self.subTest(part=pid):
-                artifact = api.build(strip.unit_descriptor(pid, density))
+        for pid, density, out in (sel for path in EXPORTS for sel in selections(path)):
+            with self.subTest(part=pid, out=out):
+                artifact = api.build(strip.unit_descriptor(pid, density, out))
                 message = api.verify(json.loads(api.encode(artifact)))
                 self.assertIn("school runtime", message)
 
     def test_replay_is_not_trivial(self):
         # Probe drives must move every part's output; a dead export would replay zeros.
-        for path in EXPORTS:
-            pid, density = part_of(path)
-            with self.subTest(part=pid):
-                ref = strip.replay(dict(kernel="strip", id=pid, density=density))
+        for pid, density, out in (sel for path in EXPORTS for sel in selections(path)):
+            with self.subTest(part=pid, out=out):
+                ref = strip.replay(dict(kernel="strip", id=pid, density=density,
+                                        **({} if out is None else {"out": out})))
                 drive = next(c for c in ref["cases"] if c["name"] == "drive")
                 values = [abs(v) for t in drive["ticks"]
                           for v in (t["outputs"]["out"] if isinstance(t["outputs"]["out"], list)
@@ -210,4 +215,83 @@ class StandBoard(unittest.TestCase):
                 for key, value in want.items():
                     worst = max(worst, *(abs(a-b) for a, b in zip(out[key], value)))
                 prev_o0 = [IN*x for x in out["o0"]]   # Stand keeps the raw adder output
+        self.assertLess(worst, 1e-12)
+
+
+def unit_runner(pid, out):
+    from .portable import FieldRunner
+    return FieldRunner(api.strip_unit(strip.load(dict(kernel="strip", id=pid, density=1, out=out))))
+
+
+class TwoOutputs(unittest.TestCase):
+    """Parts with two out slices (gear, leg): one node per output, each its own instance."""
+
+    def test_output_must_be_chosen(self):
+        with self.assertRaisesRegex(ValueError, "choose one"):
+            strip.load(dict(kernel="strip", id="leg_s3", density=1))
+        with self.assertRaisesRegex(ValueError, "choose one"):
+            strip.load(dict(kernel="strip", id="leg_s3", density=1, out=0))
+        self.assertEqual(strip.load(dict(kernel="strip", id="leg_s3", density=1, out=2))["out_slice"], 2)
+        with self.assertRaisesRegex(ValueError, "choose one"):   # a one-output part names only its own slice
+            strip.load(dict(kernel="strip", id="relay_avg_s3", density=1, out=2))
+
+    def test_gear_board_is_the_mirror_pair(self):
+        """library/reverse.py pair_run: out = (g(f) + g(mirror f)) / 2, mirror negates every x; k = clip((x+1)/2, 0, 1)."""
+        payload = api.build(api.read(HERE/"boards/strip_gear.json"))["payload"]
+        worst = 0.
+        for case in payload["cases"]:
+            cells = {(o, m): unit_runner("gear_avg_s1_r", o) for o in (2, 3) for m in (0, 1)}
+            for tick in case["ticks"]:
+                f = [tick["inputs"][k] for k in ("eyes", "steer", "feelers", "body")]
+                mf = [[-v[0], v[1]] for v in f]
+                y = {o: sum(cells[o, m].step({f"x{i}": v for i, v in enumerate(mf if m else f)})["out"][0]
+                            for m in (0, 1)) / 2 for o in (2, 3)}
+                worst = max(worst, abs(tick["outputs"]["gear"] - y[2]),
+                            abs(tick["outputs"]["k"] - min(1., max(0., (y[3]+1)/2))))
+        self.assertLess(worst, 1e-12)
+
+    def test_leg_board_feeds_each_leg(self):
+        payload = api.build(api.read(HERE/"boards/strip_legs.json"))["payload"]
+        worst = 0.
+        for case in payload["cases"]:
+            cells = {(o, s): unit_runner("leg_s3", o) for o in (1, 2) for s in "lr"}
+            for tick in case["ticks"]:
+                x = tick["inputs"]
+                for s, side in (("l", 1.), ("r", -1.)):
+                    drive = {"x0": [side*x["wave"], side*x["steer"]],
+                             "x1": [x[f"angle_{s}"]/0.6, 2*x[f"lift_{s}"]-1]}
+                    for o, name in ((1, "swing"), (2, "lift")):
+                        got = tick["outputs"][f"{name}_{s}"]
+                        worst = max(worst, abs(got - cells[o, s].step(drive)["out"][0]))
+        self.assertLess(worst, 1e-12)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_gear_board_matches_the_live_cell(self):
+        """Against the runtime the reversing bug runs (reverse.pair_run on port.Strip), not the export."""
+        import sys
+        import torch
+        sys.path.insert(0, str(strip.ROOT/"library"))
+        import lib
+        import port as PT
+        import reverse
+        p = lib.load("gear_avg_s1_r")
+        st = PT.Strip([None if s == "F" else p for s in reverse.LAY])
+        for attr in ("W", "base", "A", "fw", "rd"):
+            setattr(st, attr, getattr(st, attr).double())
+        payload = api.build(api.read(HERE/"boards/strip_gear.json"))["payload"]
+        worst = 0.
+        old = reverse.MIR
+        reverse.MIR = old.double()
+        try:
+            for case in payload["cases"]:
+                h = st.zeros(2).double()
+                for tick in case["ticks"]:
+                    F = torch.tensor([[[tick["inputs"][k] for k in ("eyes", "steer", "feelers", "body")]]],
+                                     dtype=torch.float64)
+                    y, h = reverse.pair_run(st, F, 0.0, h)
+                    g, k = float(y[0, 0, 0]), float(y[0, 0, 1])
+                    worst = max(worst, abs(tick["outputs"]["gear"] - g),
+                                abs(tick["outputs"]["k"] - min(1., max(0., (k+1)/2))))
+        finally:
+            reverse.MIR = old
         self.assertLess(worst, 1e-12)

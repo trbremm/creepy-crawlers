@@ -120,10 +120,13 @@ The weights come from `volumes/boards/strip/<id>.d<density>.weights.json`, expor
 checkpoint by `python -m volumes.strip export <id>` (needs torch). Every build checks the
 checkpoint's SHA-256 against the export and refuses a changed checkpoint. The artifact carries
 two checks: the part alone against the school runtime that trained it (`part_replay`, from
-library/density.py in float64) and the whole board on probe drives. 72 of the 103 ready parts
+library/density.py in float64) and the whole board on probe drives. 75 of the 103 ready parts
 fit today, including field parts (library/fieldpart.py), which are resampled at the export
-density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. Parts with two out slices
-and rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
+density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. A part with several out
+slices (gear, leg) is selected once per output, `{"kernel": "strip", "id": "leg_s3", "density": 1,
+"out": 2}`: one node per output, and nodes fed the same inputs hold the same state
+([gear mirror pair](boards/strip_gear.json), [millipede leg pair](boards/strip_legs.json)).
+Rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
 `shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
 
 Several strip parts on one board: give each part a name under `parts` and use that name
@@ -133,6 +136,7 @@ compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of ad
 Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `dip_y`, `mirror_y`,
 `scale` and `scale_dip` (times a constant), `scale_xy` (one constant per axis), `shift` and
 `shift_dip` (plus a constant), `clip` and `clip_dip` (clamp to ±k), `pack` (two dips into one arrow),
+`plus` (v + u, exact),
 `rotate` (turn v by the angle of u). Constants are literal values at the operation, for example
 `{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
 (`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json); [the biped's Stand controller](boards/strip_stand.json).
