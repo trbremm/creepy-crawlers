@@ -1,3 +1,4 @@
+import {receivePressure} from './pressure-join.mjs';
 import {gripWave} from './grip-wave.mjs';
 
 // Spatial drum input. Each sampled patch belongs to one material section.
@@ -16,7 +17,7 @@ export function samplePatch(arm, data, k, object, point, force) {
     z:k*.1+Math.max(0,Math.min(.1,along))});
 }
 
-export function movingGrip(arm, feel, spacing) {
+export function movingGrip(arm, feel, spacing, select=receivePressure) {
   const n=arm.S.length, first=n/2, object=arm.held;
   if(object<0) { arm.gripMap=null; return; }
   if(arm.gripMap?.object!==object) {
@@ -59,8 +60,7 @@ export function movingGrip(arm, feel, spacing) {
     map.wave.listen(-1);
     map.site=peak; map.old=-1;
   } else {
-    const tip=map.site+1;
-    const receiver=pressure[tip] && pressure[tip]>=.2*pressure[map.site] ? tip : peak;
+    const receiver=select(pressure,map.site,peak);
     if(receiver!==map.site && receiver!==map.old) {
       const {power,loaded}=map.wave.listen(receiver-first,map.site-first);
       if(power>.5) {

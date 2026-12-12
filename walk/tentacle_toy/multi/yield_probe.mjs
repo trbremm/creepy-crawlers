@@ -5,7 +5,11 @@ import loadMujoco from '../../../docs/tentacle/mujoco.js';
 import * as Spatial from '../../../docs/tentacle/spatial.mjs';
 import {makeArmSense, makePair, verifyPair, placeTestBall} from '../../../docs/tentacle/self-sense.mjs';
 
-import * as gripSense from '../../../docs/tentacle/moving-grip.mjs';
+import * as grip from '../../../docs/tentacle/moving-grip.mjs';
+import {receivePressure} from '../../../docs/tentacle/pressure-join.mjs';
+const gripSense={...grip};
+const original=(pressure,site,peak)=>pressure[site+1] && pressure[site+1]>=.2*pressure[site]?site+1:peak;
+
 const transfer=process.argv.includes('--transfer');
 const assets=new URL('../../../docs/tentacle/',import.meta.url);
 const read=name=>readFileSync(new URL(name,assets),'utf8');
@@ -143,7 +147,55 @@ const regression=process.argv.includes('--phase');
 const reference=regression?JSON.parse(readFileSync(new URL(
   '../../results/tentacle_transfer'+(far?'_far':'')+(reserved?'_reserved':'_fresh')+'.json',import.meta.url),'utf8')):null;
 if(regression) assert((fresh!==reserved) && !pilot && !controls);
+const direction=process.argv.includes('--direction');
 const cases=[];
+if(process.argv.includes('--swap-tick')) {
+  assert(far);
+  const runs=[];
+  for(const base of ['original','forward']) for(const change of [false,true]) {
+    const readers=base==='original'?[original,receivePressure]:[receivePressure,original];
+    const samples=[];
+    let tick=-1;
+    gripSense.movingGrip=(arm,skin,spacing)=>{
+      tick++;
+      grip.movingGrip(arm,skin,spacing,(p,site,peak)=>{
+        const picks=readers.map(fn=>fn(p,site,peak));
+        if(tick===10 || picks[0]!==picks[1])
+          samples.push({tick,site,peak,here:p[site],neighbour:p[site+1],picks});
+        return picks[Number(change && tick===10)];
+      });
+    };
+    const result=trial(10,198.75,'transfer');
+    runs.push({base,change,samples,result});
+    console.log(base,change,result.delivered,result.tick,samples.slice(0,2));
+  }
+  writeFileSync(new URL('../../results/pressure_join_swap.json',import.meta.url),JSON.stringify(runs)+'\n');
+} else if(direction) {
+  const unseen=process.argv.includes('--unseen');
+  const angles=unseen?[18.75,108.75,198.75,288.75]:reserved?[11.25,101.25,191.25,281.25]:[22.5,112.5,202.5,292.5];
+  const modes=unseen?['forward','original','reverse','single']:['forward'];
+  const saved=unseen?null:JSON.parse(readFileSync(new URL('../../results/tentacle_transfer'+(far?'_far':'')+(reserved?'_reserved':'_fresh')+'.json',import.meta.url)));
+  const selectors={original,reverse:(p,s,k)=>receivePressure(p,s,k,-1),single:(p,s,k)=>receivePressure(p,s,k,0)};
+  for(const segment of [8,9,10]) for(const degrees of angles) {
+    const row={segment,degrees};
+    for(const mode of modes) {
+      gripSense.movingGrip=(arm,skin,spacing)=>grip.movingGrip(arm,skin,spacing,selectors[mode]);
+      row[mode]=trial(segment,degrees,'transfer');
+    }
+    if(saved){
+      const ref=saved[cases.length].active;
+      assert.equal(degrees,ref.degrees);
+      assert.equal(segment,ref.segment);
+      row.same=JSON.stringify(row.forward.history)===JSON.stringify(ref.history);
+    }
+    cases.push(row);
+    console.log(segment,degrees,...modes.map(m=>[row[m].delivered,row[m].transfers,row[m].tick]),row.same);
+  }
+  const suffix=(far?'_far':'_near')+(unseen?'_unseen':reserved?'_reserved':'_development');
+  writeFileSync(new URL('../../results/pressure_join'+suffix+'.json',import.meta.url),JSON.stringify(cases)+'\n');
+} else {
+if(regression) gripSense.movingGrip=(arm,skin,spacing)=>grip.movingGrip(arm,skin,spacing,original);
+
 for(const segment of [8,9,10]) for(const degrees of (reserved?[11.25,101.25,191.25,281.25]:fresh?[22.5,112.5,202.5,292.5]:[0,45,90,135,180,225,270,315])){
   if(pilot && ![0,90].includes(degrees)) continue;
   if(regression) {
@@ -181,4 +233,5 @@ if(regression) {
 } else {
   const label=(controls?'controls':transfer?'transfer':loosen?'loosen':'yield')+(far?'_far':'')+(pilot?'_pilot':'')+(reserved?'_reserved':fresh?'_fresh':'');
   writeFileSync(new URL('../../results/tentacle_'+label+'.json',import.meta.url),JSON.stringify(cases)+'\n');
+}
 }
