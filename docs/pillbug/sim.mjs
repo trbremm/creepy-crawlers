@@ -10,9 +10,12 @@ export const HEIGHT = DEFAULT.height;
 export const DT = C.DT;
 export const WALK_UNIT = 0.036;
 export const ARRIVAL = 0.085;
+// Rates use fractions of a full reserve, per metre or per full shell closure.
+export const ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
 const MARGIN = 0.12;
 const TURN = 2 * Math.PI;
 const SCENT_ARM = 0.045;
+const FULL_POWER_RESERVE = 0.05;
 export const FEELER_ARM = 0.24;
 export const FEELER_SPREAD = 0.046;
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
@@ -84,8 +87,20 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let rotation = [1, 0, 0, 0], acceleration = [0, 0];
   let time = 0, arrivedAt = null, destination;
   let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
+  const energySpent = { curl: 0, walk: 0, roll: 0 };
+  energy = clamp(energy);
   let sensed, wants, reflexes;
   setGoal(goal);
+
+  function spend(kind, requested) {
+    const paid = Math.min(energy, requested);
+    energy -= paid;
+    energySpent[kind] += paid;
+    return paid;
+  }
+
+  // Low reserve limits actuator power in either gait.
+  const motorPower = () => clamp(energy / FULL_POWER_RESERVE);
 
   function setGoal(point) {
     destination = [clamp(point[0], MARGIN, WIDTH - MARGIN), clamp(point[1], MARGIN, HEIGHT - MARGIN)];
@@ -127,15 +142,18 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   }
 
   function roll(steer) {
-    const command = { speed: DEFAULT.maxSpeed * reflexes.drive, heading: heading + steer };
+    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower(), heading: heading + steer };
     const { observeEvery, dt } = twin.config;
+    let travelled = 0, roughTravel = 0;
     for (let tick = 0; tick < observeEvery; tick++) {
       const current = twin.snapshot().robot.position;
       if (world.spatial) twin.step(command);
       else twin.step(command, { surfaceDrag: 50 * world.roughness(current) });
       const next = twin.snapshot().robot.position;
       const middle = next.map((value, i) => (value + current[i]) / 2);
-      gravelRolled += Math.hypot(next[0] - current[0], next[1] - current[1]) * world.roughness(middle);
+      const distance = Math.hypot(next[0] - current[0], next[1] - current[1]);
+      travelled += distance;
+      roughTravel += distance * world.roughness(middle);
     }
     const next = twin.observe();
     position = next.position;
@@ -144,6 +162,9 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     if (world.spatial) rotation = twin.pose().rotation;
     if (norm(velocity) > 0.015) heading = Math.atan2(velocity[1], velocity[0]);
     spin = (spin + norm(velocity) * observeEvery * dt / DEFAULT.radius) % TURN;
+    distanceRolled += travelled;
+    gravelRolled += roughTravel;
+    spend('roll', ENERGY.roll * travelled + ENERGY.rough * roughTravel);
   }
 
   function step() {
@@ -166,8 +187,13 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     const usedRoll = Boolean(twin);
     if (usedRoll) roll(steer);
 
-    // The learned command drives the shell between its mechanical stops.
-    curl = clamp(curl + DT * 5 * reflexes.shell);
+    // Closing the shell spends energy before the sphere can roll.
+    const nextCurl = clamp(curl + DT * 5 * reflexes.shell);
+    if (nextCurl > curl) {
+      const cost = ENERGY.curl * (nextCurl - curl);
+      const paid = spend('curl', cost);
+      curl = paid === cost ? nextCurl : curl + paid / ENERGY.curl;
+    } else curl = nextCurl;
     if (usedRoll && curl < 1) {
       stoneContacts += twin.contactCount('stone');
       twin = undefined;
@@ -179,21 +205,21 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     }
 
     // Static muscle friction gives small commands a physical dead band.
-    const power = clamp((wants.seek - 0.065) / 0.45);
+    const power = clamp((wants.seek - 0.065) / 0.45) * motorPower();
     phase = (phase + TURN * 2.8 * DT * power) % TURN;
     if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
 
     const move = position.map((x, i) => x - old[i]);
-    if (!usedRoll) velocity = move.map(x => x / DT);
-    const travelled = norm(move);
-    if (usedRoll) {
-      distanceRolled += travelled;
-    } else distanceWalked += travelled;
+    if (!usedRoll) {
+      velocity = move.map(x => x / DT);
+      const travelled = norm(move);
+      distanceWalked += travelled;
+      spend('walk', ENERGY.walk * travelled);
+    }
 
-    // Body reservoirs exchange with exposure, shelter contact and work.
+    // Body reservoirs exchange with exposure and shelter contact.
     need = clamp(need + DT * (0.024 * (1 - sensed.cover) - 0.55 * sensed.cover));
-    const cost = usedRoll ? 0.095 + 0.22 * sensed.contact : 0.19;
-    energy = clamp(energy - cost * travelled + 0.16 * DT * sensed.cover);
+    energy = Math.min(1, energy + ENERGY.recharge * DT * sensed.cover);
     sample();
 
     // Observer only. Arrival never feeds a sense, desire or motor port.
@@ -224,7 +250,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     return {
       time, position: [...position], pose: pose(), acceleration: [...acceleration], heading, spin, curl, posture, arrivedAt,
       goal: [...destination], distance: Math.hypot(position[0] - destination[0], position[1] - destination[1]),
-      speed: norm(velocity), need, energy,
+      speed: norm(velocity), need, energy, energySpent: { ...energySpent },
       senses: { ...sensed, gradient: [...sensed.gradient], tips: [...sensed.tips], whiskers: [...sensed.whiskers] },
       wants: { ...wants }, reflexes: { ...reflexes, turnAway },
       feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],

@@ -155,6 +155,10 @@ details p { margin: 6px 0 0 }
   <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
   <input id="initialNeed" type="range" min="0" max="100" value="80">
 </div>
+<div class="field">
+  <label for="initialReserve">Starting reserve <output id="initialReserveValue" for="initialReserve">84%</output></label>
+  <input id="initialReserve" type="range" min="0" max="100" value="84">
+</div>
 <div class="field" id="azimuthRow">
   <label for="azimuth">Camera angle</label>
   <input id="azimuth" type="range" min="-48" max="48" value="-14">
@@ -165,13 +169,13 @@ details p { margin: 6px 0 0 }
 <div class="gauge"><label for="seekWant">Seek cover</label><meter id="seekWant" max="1"></meter><output id="seekValue"></output></div>
 <div class="gauge"><label for="rollWant">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
 <div class="gauge"><label for="need">Cover need</label><meter id="need" max="1"></meter><output id="needValue"></output></div>
-<div class="gauge"><label for="energy">Energy</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
-<dl><dt>Speed</dt><dd id="speed"></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+<div class="gauge"><label for="energy">Reserve</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
+<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
 </section>
 <details><summary>How the simulation works</summary>
 <p>Click open ground to move the shelter, or use Near and Far.</p>
 <p>The shelter gives off a simulated scent. The pillbug samples it around its body and feels the ground at two forward points and under its shell. The three ground readings are shown in left, centre and right order. The contact-only setting gives all three inputs the underbody reading.</p>
-<p>Exposure builds the need for cover. Moving spends energy and shelter restores it. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
+<p>Exposure builds the need for cover. Curling spends energy up front. Rolling then costs less per metre than walking, with a smaller saving on rough ground. Shelter restores the reserve. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
 </details>
 </aside>
 </main>

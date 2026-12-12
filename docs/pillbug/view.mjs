@@ -171,6 +171,8 @@ function show(state) {
     $(id).value = value;
     $(text).value = percent(value);
   }
+  const { curl, walk, roll } = state.energySpent;
+  $('energySpent').textContent = [curl, walk, roll].map(value => (value * 100).toFixed(1) + '%').join(' / ');
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
   $('scent').textContent = percent(state.senses.scent);
   $('texture').textContent = [state.senses.tips[0], state.senses.contact, state.senses.tips[1]]
@@ -200,7 +202,8 @@ function restart() {
   $('gapControls').hidden = kind !== 'gap';
   gap = kind === 'gap' ? gapObserver(world) : null;
   bug = createPillbug({ world, goal: target, feelers: $('sensing').value === 'feelers',
-    need: $('initialNeed').valueAsNumber / 100, seed: kind === 'gap' ? trial + 1 : 1 });
+    need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
+    seed: kind === 'gap' ? trial + 1 : 1 });
   trail = [];
   budget = startTime = 0;
   drawGround();
@@ -249,6 +252,10 @@ $('initialNeed').addEventListener('input', () => {
   $('initialNeedValue').value = percent($('initialNeed').valueAsNumber / 100);
 });
 $('initialNeed').addEventListener('change', restart);
+$('initialReserve').addEventListener('input', () => {
+  $('initialReserveValue').value = percent($('initialReserve').valueAsNumber / 100);
+});
+$('initialReserve').addEventListener('change', restart);
 canvas.addEventListener('click', event => {
   const rect = canvas.getBoundingClientRect();
   const px = (event.clientX - rect.left) * W / rect.width;
