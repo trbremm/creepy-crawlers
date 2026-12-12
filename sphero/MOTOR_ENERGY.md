@@ -40,6 +40,17 @@ The [Motor energy bench](../docs/bolt/index.html#motor-energy) uses the same rol
 | One continuous roll | 1.28 J | 4.18 J |
 | Three starts | 2.26 J | 5.16 J |
 
-The live arena shows modeled drive joules for each pilot since reset. The meter reads the commands delivered by the twin and its rim state. The pilot makes its existing choices independently. The motor and battery constants are illustrative. These are simulated electrical readings and require the physical comparison above before they can train a hardware energy estimator.
+The live arena shows modeled drive joules for each pilot since reset. The meter reads the commands delivered by the twin and its rim state. The Arena can feed the preceding electrical reading into the pacing port described below. The motor and battery constants are illustrative. These are simulated electrical readings and require the physical comparison above before they can train a hardware energy estimator.
 
 Run `node sphero/check-bolt-energy.mjs` to reproduce the experiment, including the distance, idle load, stall current, and motor-swap checks. [Saved totals](results/bolt-motor-energy-20261212.json)
+
+
+## Arena drive budgets
+
+Choose one starting budget for both pilots and place a target. Optimization is on by default and can be turned off for both pilots before starting a run. The meter charges modeled drive energy from the delivered motor commands. The awake electronics load stays in the supply total. The budget limits the two motors together, preserving their ratio in the final affordable command. An exhausted pilot coasts to a stop. Reset restores both budgets.
+
+The memory pilot has a frozen pace readout trained on live rollouts with its pursuit, recall and calibration fixed. It receives recent modeled motor watts and the target's distance from the already available delayed pose. It modulates the common and differential motor channels. The handwritten ghost eases its propulsion under electrical load and preserves its differential steering. Both responses taper close to the target.
+
+On nine fresh courses at 12 J per pilot, the memory pilot reached 15 of 15 targets in both arms. With pacing, drive energy fell from 40.36 to 14.44 J over the suite, and total elapsed time rose from 35.72 to 46.12 s. The ghost reached 13 of 15 in both arms. Its drive energy fell from 52.25 to 49.63 J. Quieting the electrical input while keeping the memory pilot's frozen pace changed its drive total to 15.86 J. The calibrated hardware measurement is still a separate experiment.
+
+Run `node sphero/school-energy-pace.mjs` to reproduce the three checkpoints and `node sphero/check-energy-pace.mjs` to run the holdouts and budget checks. [Run data](results/bolt-arena-energy-pace-20261212.json)

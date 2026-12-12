@@ -27,6 +27,9 @@
 <section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
 <div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
 <p id="signal"></p><p>The striped patch has low grip. Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
+<label for="drive-budget">Drive budget per pilot</label>
+<select id="drive-budget"><option value="3">3 J</option><option value="6">6 J</option><option selected value="12">12 J</option><option value="24">24 J</option></select>
+<label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
 <label for="drive-body">Drive condition (both spheres)</label>
 <select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
 <label for="drive-mode">Motor calibration</label>
@@ -55,7 +58,7 @@
   <thead><tr><th scope="col">Run</th><th scope="col">Metres</th><th scope="col">Drive J</th><th scope="col">Supply J</th></tr></thead>
   <tbody id="energy-summary"></tbody>
 </table>
-<p class="energy-detail">The model uses signed motor duty, rim speed, a 3.8 V supply and an assumed 0.38 W awake load. Drive energy excludes that idle load. The live scoreboards use the same meter on each pilot’s applied motor commands.</p>
+<p class="energy-detail">The model uses signed motor duty, rim speed, a 3.8 V supply and an assumed 0.38 W awake load. Drive energy excludes that idle load. In the Arena, both pilots start with the same drive budget. The memory pilot uses a trained energy response and the ghost uses a handwritten one.</p>
 </div>
 </section>
 <section id="context-recall" class="bolt-tab-panel" role="tabpanel" aria-labelledby="recall-tab" hidden>
