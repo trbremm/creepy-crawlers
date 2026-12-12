@@ -1,3 +1,4 @@
+import { VelocitySockets } from './velocity-motor-sockets.js';
 import data from './data.js';
 import { makeSockets, sigmoid, step } from './core.js';
 import { arena } from './arena.js';
@@ -5,8 +6,10 @@ import { arena } from './arena.js';
 // Pose is the twin's delayed tracking observation; only delivered acceleration
 // reaches the recall sockets. Memory writes along the sphere's forward axis.
 export class LiveRecall {
-  constructor(motor, seed = 11) {
+  constructor(motor, seed = 11, anticipate = false) {
     this.motor = motor;
+    this.anticipate = anticipate;
+    this.motorStep = motor.step.bind(motor);
     this.school = data[seed];
     this.sockets = makeSockets(this.school.router);
     this.state = [0, 0];
@@ -18,6 +21,7 @@ export class LiveRecall {
 
   receive(packets) {
     const packet = packets.find(p => p.sensor === 'accelerometer');
+    this.packet = packet;
     this.cue = packet ? packet.values.y * 9.80665 : null;
     this.activity = this.sockets(this.school.records.map(([key], i) => {
       this.state[i] = step(this.school.temporal, key, this.cue, this.state[i]).state;
@@ -38,6 +42,20 @@ export class LiveRecall {
     const [x,y] = field.goal;
     this.motorGoal = [pose.pos[0] + x*c - y*s, pose.pos[1] + x*s + y*c];
     this.write = field.contributions[0] + field.contributions[1];
+    if (this.anticipate) {
+      if (this.target !== goal) {
+        this.target = goal;
+        this.velocitySockets = null;
+      }
+      if (!this.velocitySockets && Math.hypot(dx, dy) <= 0.18) {
+        this.velocitySockets = new VelocitySockets(this.motor.centerField, 'sparseDirection', 0.28,
+          {slowTime: 0.28, fastTime: 0.28, slowGain: 2, fastGain: 2});
+      }
+      if (this.velocitySockets) {
+        this.velocitySockets.sense(pose, this.packet);
+        return this.velocitySockets.step(this.motor, this.motorStep, pose, this.motorGoal, previous);
+      }
+    }
     return this.motor.step(pose, this.motorGoal, previous);
   }
 }

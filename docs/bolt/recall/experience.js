@@ -58,7 +58,7 @@ export function approach(ports,scene,writes,variation,school,record) {
   const ball=new ports.RollingBall(scene.slick?ports.floors.slick:ports.floors.nominal);
   ball.pos=[1,0.75];ball.th=scene.heading;
   const motor=new ports.MotorVolume(ports.weights,{delay:[60,80]});
-  const recall=new LiveRecall(motor);
+  const recall=new LiveRecall(motor,11,ports.anticipate);
   recall.outcomes=recall.outcomes.map((v,i)=>v+writes[i]+school.explore*variation[i]);
   const rig=new ports.SensorRig({noisy:true,seed:scene.noise});
   const observe=()=>({pos:ball.pos.slice(),th:ball.th,velocity:ball.velocity.slice(),yawRate:ball.yawRate});
