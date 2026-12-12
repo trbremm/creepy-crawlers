@@ -65,6 +65,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+**Light memory.** [Recognition](docs/bolt/light-place.js) is learned in the room replay. Survey timing, stored poses, motion gates, cooldown and pose gains remain handwritten. The next port takes a nominated place and motion history and returns how much to correct position and heading. Retire the gates and gains when fresh detours and lamp outages produce fewer distant corrections without losing steady-route accuracy or uniform-light silence. Keep the drifting first survey fixed for this comparison.
+
 [Self-mark](log/2026-12-12/1607-bolt-startle.md) separates the last corrective request from obstacle warnings. Test requested versus delivered corrections when the body cannot carry them out. The current trace records the request.
 
 [Continuous retries and mid-roll reflexes](log/2026-12-12/1603-bolt-continuous.md) replace the checkpoint restart. Test how repeated experiences could supply a useful flank choice. The geometric retreat, alternation and disturbance corrections remain scaffolds.
