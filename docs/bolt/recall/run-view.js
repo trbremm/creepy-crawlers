@@ -1,12 +1,13 @@
 import { Startle } from './startle.js';
-import { Terrain } from './terrain.js';
+import { Terrain } from './terrain.js?v=sound1';
+import { SoundMap, ListeningTrip } from './sound-map.js';
 import { makeAxis } from './axis.js';
 import axisModels from './axis-weights.js';
 import { makePace, ghostPace } from './energy-pace.js';
 import energyWeights from './energy-pace-weights.js';
 import { centerMotor } from './center-motor.js';
-import { arenaView } from './arena-view.js';
-import { Runner, onIce, stones, stoneRadius } from './course.js';
+import { arenaView } from './arena-view.js?v=sound1';
+import { Runner, onIce, stones, stoneRadius } from './course.js?v=sound1';
 import experience from './experience-school.js';
 import { approachScene, practiceOnce, randomStream } from './experience.js';
 
@@ -49,6 +50,54 @@ function save(){
 }
 const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister,TreeCore);
 let terrain=newTerrain();
+let sound=new SoundMap(terrain,BoltPlaceMemory.PlaceRegister),source=null,planting=false;
+function armPlant(on){
+  planting=on;
+  $('plant').setAttribute('aria-pressed',String(on));
+  $('plant').textContent=on?'Cancel placement':'Plant thumper';
+  $('arena-hint').textContent=on?'Tap clear ground for a new thumper.':'Tap to place a target.';
+}
+function listenAgain(){
+  reset();
+  const pilot=pilots[0];
+  pilot.listening=new ListeningTrip(sound,Thumper,pilot.ball.pos);
+  pilot.vibration=Thumper.wave(source,'flat',{offset:.05});
+  pilot.listening.tune(pilot.vibration);
+  course=pilot.listening.course;
+  $('run').disabled=false;
+  toggle();
+  draw();
+}
+$('plant').onclick=()=>{
+  if(editing)editStones(false);
+  armPlant(!planting);
+  draw();
+};
+$('return-sound').onclick=listenAgain;
+$('erase-sound').onclick=()=>{sound.clear();reset();};
+$('lift-sound').onclick=()=>{source=null;sound.clear();reset();};
+function showSound(places){
+  const p=pilots[0],trip=p.listening;
+  const busy=running||Boolean(trip&&!pilots.every(b=>b.finished(course.length)));
+  const bypass=!p.terrain;
+  $('plant').disabled=busy||bypass;
+  $('return-sound').disabled=busy||bypass||!source||planting||editing;
+  $('erase-sound').disabled=busy||!places.length;
+  $('lift-sound').disabled=busy||!source;
+  if(!source){
+    $('sound-state').textContent=bypass?'Enable contact memory to map sounds.':
+      planting?'Tap the field to start listening.':'Plant a thumper, then tap clear ground.';
+    $('sound-detail').textContent='The ear samples two legs before choosing a destination. Return uses the places it heard. Forget sound keeps obstacle memories.';
+    return;
+  }
+  const done=trip&&p.index===course.length;
+  const stage=!trip?'Ready to return':trip.recalled?'Recalled':trip.fit?'Estimated':trip.attempted?'No reliable fix':'Surveying';
+  $('sound-state').textContent=stage+' · '+places.length+' places · '+sound.reads+' retrieved'+
+    (done?' · ended '+Math.round(100*Math.hypot(p.ball.pos[0]-source[0],p.ball.pos[1]-source[1]))+' cm away':'');
+  $('sound-detail').textContent=trip?.last?
+    'Ear '+(10+trip.offset).toFixed(3)+' Hz · '+trip.last.cycles.toFixed(2)+' cycles gained · '+(trip.fit?'fit error '+(100*trip.fit.rms).toFixed(1)+' cm':'waiting for two legs'):
+    'Return replays this source. Placing another clears the sound layer.';
+}
 const selfMemory=new Startle(HabitEngine,HABIT);
 $('forget-startle').onclick=()=>{selfMemory.clear();draw();};
 const layout=stones.slice();
@@ -62,6 +111,7 @@ function editStones(on){
   $('stones').disabled=on;
 }
 $('edit-stones').onclick=()=>{
+  armPlant(false);
   if(!$('stones').checked){
     $('stones').checked=true;
     forgetTerrain();
@@ -84,6 +134,7 @@ function configureEnergy(){
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
   terrain.mode=$('tree-mode').value;
   pilots[0].terrain=$('remember-contact').checked ? terrain : null;
+  if(!pilots[0].terrain)armPlant(false);
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
     pilot.reflex=$('reflex').checked;
@@ -97,6 +148,7 @@ for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-con
 $('terrain-level').onchange=()=>draw();
 function forgetTerrain(){
   terrain=newTerrain();
+  sound=new SoundMap(terrain,BoltPlaceMemory.PlaceRegister);
   configureEnergy();
   draw();
 }
@@ -122,6 +174,7 @@ function reset(){
   $('balance').disabled=$('reflex').disabled=$('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
   editStones(false);
+  armPlant(false);
   course=[];debt=0;side=1;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
   $('run').textContent='Start run';$('run').disabled=true;message('Choose a target');draw();
@@ -154,6 +207,7 @@ function tick(now){
   if(now-lastSavedAt>=1000){save();lastSavedAt=now;}
   if(pilots.every(p=>p.finished(course.length))){
     stop();$('run').disabled=true;$('run').textContent='Start run';
+    showSound(source?sound.display():[]);
     message(pilots.every(p=>p.index===course.length) ? 'Both arrived. Choose another target.' :
       'A pilot spent its drive budget. Reset for a new budget.');
   }else frame=requestAnimationFrame(tick);
@@ -171,7 +225,9 @@ function drawScores(){
 function draw(){
   $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
   const layer=Number($('terrain-level').value);
-  drawArena(pilots,course,terrain.levels[layer]);
+  const places=source?sound.display():[];
+  drawArena(pilots,course,terrain.levels[layer],source?{source,places}:null);
+  showSound(places);
   const counts=terrain.levels.map(cells=>cells.size);
   $('terrain-count').textContent=counts[0]+' places · '+counts[1]+' patches · '+counts[2]+' regions';
   const warning=terrain.lastWarning;
@@ -244,7 +300,7 @@ $('swap').onclick=()=>{
   $('swap').setAttribute('aria-pressed',String(p.swap));$('swap').textContent=p.swap?'Restore outcomes':'Swap outcomes';
 };
 $('arena').onclick=e=>{
-  if(pilots.every(p=>p.outOfEnergy)){message('Drive budgets spent. Reset for a new budget.');return;}
+  if(!planting&&pilots.every(p=>p.outOfEnergy)){message('Drive budgets spent. Reset for a new budget.');return;}
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(ports.arena.radius,Math.min(limit-ports.arena.radius,v));
   const goal=[inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)];
@@ -267,6 +323,13 @@ $('arena').onclick=e=>{
   if(pilots[0].stones.some(([x,y])=>Math.hypot(goal[0]-x,goal[1]-y)<stoneRadius+ports.arena.radius+.02)){
     message('Choose a target clear of the stones');return;
   }
+  if(planting){
+    source=goal;
+    sound.clear();
+    listenAgain();
+    return;
+  }
+  if(pilots[0].listening){message('Reset for targets, or Return for another listening trip.');return;}
   course.push(goal);
   const idle=$('run').disabled;
   $('run').disabled=false;

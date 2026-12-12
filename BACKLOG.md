@@ -101,6 +101,8 @@ The first observed bearing selected the matching experience and reproduced fixed
 
 ### 4.3 BOLT shell taps
 
+The [mapped thumper](log/2026-12-12/1647-bolt-returns-to-a-remembered-thumper.md) uses fixed survey legs, calibrated timing and a known propagation speed. Its goal port takes a phase fit over remembered places. First [measure real stationary reception](sphero/ARRIVAL.md). To replace the survey, compare a body choosing its own second leg against the fixed legs at matched energy, including mirrored sources and blocked routes.
+
 - **[Helical pickup](log/2026-12-12/1618-the-bolt-ear-follows-its-contacts.md).** The live sandworm now routes scalar samples through geometric contacts. Pitch, sample timing and the moment readout are designed. A straight ear can still score an accidental arrival. Test loss of coherence under reflections and timing jitter before letting the pilot trust a weak phase estimate.
 
 - **A placed thumper.** In the [rolling simulation](log/2026-12-12/1556-the-sandworm-listens-between-steps.md) updating the receiver clock at each stop tracked a mid-hunt frequency change. Try reflected waves and jitter before hardware transfer. For a learned replacement, feed phase increments and motion context to the drift estimator. Require signed motion to survive and equal or better tracking on unseen frequency changes with the same search.
