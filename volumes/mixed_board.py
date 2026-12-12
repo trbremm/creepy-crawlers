@@ -26,6 +26,11 @@ ADAPTERS = {
     "scale_dip": (("dip64", GAIN), "dip64"),      # k d
     "clip_dip": (("dip64", GAIN), "dip64"),       # d clamped to [-k, k]
     "rotate": (("arrow64", "arrow64"), "arrow64"),  # v turned by the angle atan2(u.y, u.x) of u
+    "pack": (("dip64", "dip64"), "arrow64"),      # (a, b): two laws into one arrow
+    "shift": (("arrow64", GAIN), "arrow64"),      # v + (k, k)
+    "shift_dip": (("dip64", GAIN), "dip64"),      # d + k
+    "clip": (("arrow64", GAIN), "arrow64"),       # each component clamped to [-k, k]
+    "scale_xy": (("arrow64", GAIN, GAIN), "arrow64"),  # (kx v.x, ky v.y)
 }
 
 
@@ -44,6 +49,15 @@ def geometry(op, args):
     k = args[1] if len(args) > 1 and not isinstance(args[1], tuple) else 0.   # a zero literal decodes as the zero arrow
     if op in ("scale", "scale_dip"):
         return (k*args[0][0], k*args[0][1])
+    if op == "pack":
+        return (args[0][0], args[1][0])
+    if op in ("shift", "shift_dip"):
+        return (args[0][0]+k, args[0][1]+k if op == "shift" else 0.)
+    if op == "clip":
+        return (max(-k, min(k, args[0][0])), max(-k, min(k, args[0][1])))
+    if op == "scale_xy":
+        ky = args[2] if not isinstance(args[2], tuple) else 0.
+        return (k*args[0][0], ky*args[0][1])
     if op == "clip_dip":
         return (max(-k, min(k, args[0][0])), 0.)
     require(op == "rotate", f"Unknown geometry {op}")

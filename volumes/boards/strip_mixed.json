@@ -3,7 +3,7 @@
   "description": "Three shelf parts on the generic strip kernel: relay a, invert b, add the two as arrows (expect about a - b, two ticks late).",
   "parts": {
     "relay": {"kernel": "strip", "id": "relay_avg_s3", "density": 1},
-    "invert": {"kernel": "strip", "id": "wave_invert_s2", "density": 1},
+    "invert": {"kernel": "strip", "id": "wave_invert_field_s1", "density": 1},
     "add": {"kernel": "strip", "id": "sum_avg_s1", "density": 1}
   },
   "entry": "difference",

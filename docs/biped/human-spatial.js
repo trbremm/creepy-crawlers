@@ -13,7 +13,10 @@
     'Hip hinge': 'Both hips fold as the pelvis tips over planted feet. Try the right-side view.',
     'Hip and knee flexion': 'The right hip lifts the thigh and the knee folds the shin beneath it.',
     'Elbow flexion': 'Both forearms rise through different angles while the upper arms stay still.',
-    'Spine rotation': 'The shoulders turn over a pelvis that stays facing forward.'
+    'Spine rotation': 'The shoulders turn over a pelvis that stays facing forward.',
+    'Growing up': 'The same named joints grow from a 0.86 m, 12 kg toddler (big head, short legs) to the 1.75 m, 70 kg adult.',
+    'Toddler lifts a foot': 'Live physics: the toddler shifts its weight, lifts the other foot, puts it down and shifts back. Only nine gains were schooled.',
+    'Grown, same gains': 'The toddler\'s schooled gains, frozen, on the adult body. The gains are written in units of each joint\'s own load, so nothing was retuned.'
   };
   const sides = ['right', 'left'];
   const limb = ['thigh', 'shin', 'foot', 'heel', 'toe', 'upper_arm', 'forearm', 'hand', 'fingertips'];
@@ -74,24 +77,30 @@
       }, 0.025);
     };
 
+    // Growth replays: thin the drawn segments with the body (1 for the adult).
+    const raw = name => frames[frame][landmark[name]];
+    const dist = (a, b) => Math.hypot(...raw(a).map((v, i) => v - raw(b)[i]));
+    const kt = dist('pelvis', 'neck_base') / 0.585;
+    const kh = dist('neck_base', 'head') / 0.115;
+    const kl = Math.pow(dist('right_thigh', 'right_shin') / 0.42875, 0.65);
     const hipHinge = motion.value === 'Hip hinge';
     const rotation = motion.value === 'Spine rotation';
-    oval('pelvis', 'abdomen', 0.18, 0.106 + Math.abs(c) * 0.029, 0.074, 1, 'ochre');
-    oval('abdomen', 'chest', 0.46, 0.091 + Math.abs(c) * 0.022, 0.117, 2, rotation ? 'ember' : 'clay');
-    oval('chest', 'neck_base', 0.47, 0.11 + Math.abs(c) * 0.039, 0.164, 3, rotation ? 'ember' : 'ochre');
-    tube(['neck_base', 'head'], [0.047, 0.038], 4, 'clay');
-    oval('head', 'neck_base', 0, 0.078, 0.114, 5, 'ochre');
+    oval('pelvis', 'abdomen', 0.18, kt * (0.106 + Math.abs(c) * 0.029), kt * 0.074, 1, 'ochre');
+    oval('abdomen', 'chest', 0.46, kt * (0.091 + Math.abs(c) * 0.022), kt * 0.117, 2, rotation ? 'ember' : 'clay');
+    oval('chest', 'neck_base', 0.47, kt * (0.11 + Math.abs(c) * 0.039), kt * 0.164, 3, rotation ? 'ember' : 'ochre');
+    tube(['neck_base', 'head'], [0.047 * kh, 0.038 * kh], 4, 'clay');
+    oval('head', 'neck_base', 0, 0.078 * kh, 0.114 * kh, 5, 'ochre');
 
     sides.forEach((side, i) => {
       const name = part => side + '_' + part;
-      const segment = (a, b, radii, seed, tint = 'ochre') => tube([name(a), name(b)], radii, seed + 20 * i, tint);
-      const hinge = (part, radius, seed, active = false) => joint(name(part), radius, seed + 20 * i, active);
+      const segment = (a, b, radii, seed, tint = 'ochre') => tube([name(a), name(b)], radii.map(r => r * kl), seed + 20 * i, tint);
+      const hinge = (part, radius, seed, active = false) => joint(name(part), radius * kl, seed + 20 * i, active);
       const raisedLeg = side === 'right' && motion.value === 'Hip and knee flexion';
 
-      tube(['chest', name('upper_arm')], [0.043, 0.036], 10 + i, 'clay');
+      tube(['chest', name('upper_arm')], [0.043 * kt, 0.036 * kl], 10 + i, 'clay');
       segment('upper_arm', 'forearm', [0.044, 0.029], 42);
       segment('forearm', 'hand', [0.036, 0.024], 43);
-      oval(name('hand'), name('fingertips'), 0.51, 0.032, 0.092, 44 + 20 * i, 'clay');
+      oval(name('hand'), name('fingertips'), 0.51, 0.032 * kl, 0.092 * kl, 44 + 20 * i, 'clay');
       hinge('upper_arm', 0.041, 45);
       hinge('forearm', 0.032, 46, motion.value === 'Elbow flexion');
 
@@ -166,12 +175,13 @@
   });
 
   draw();
-  fetch('human-spatial-replay.json')
-    .then(response => {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    })
-    .then(replay => {
+  const load = url => fetch(url).then(response => {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  });
+  Promise.all([load('human-spatial-replay.json'), load('growth-replay.json').catch(() => null)])
+    .then(([replay, growth]) => {
+      if (growth && growth.points.join() === replay.points.join()) Object.assign(replay.motions, growth.motions);
       landmark = Object.fromEntries(replay.points.map((name, i) => [name, i]));
       motions = replay.motions;
       const names = Object.keys(motions);

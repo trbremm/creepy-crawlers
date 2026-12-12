@@ -1,0 +1,414 @@
+{
+ "version": 1,
+ "description": "The biped's Stand controller (biped/brain.py Stand) as a wiring file: three shelf field adders and the arrow glue around them. Gains are module parameters (STAND and IN from biped/brain.py, biped/board.py). Sensor glue (ankle midpoint, spread reference) and the joint map stay in the body.",
+ "parts": {
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "stand",
+ "modules": {
+  "stand": {
+   "parameters": {
+    "KA": "6/5",
+    "KAV": "2/5",
+    "KT": "3",
+    "KTD": "3/10",
+    "P0": "0",
+    "KK": "3",
+    "KKD": "1/5",
+    "Q_STAND": "-1/20",
+    "KS": "1",
+    "IN": "1/4",
+    "INV": "4",
+    "HALF_INV": "2",
+    "NEG_KA": "-6/5",
+    "NEG_KAV": "-2/5",
+    "NEG_KT": "-3",
+    "NEG_KTD": "-3/10",
+    "NEG_P0": "0",
+    "NEG_KK": "-3",
+    "NEG_KKD": "-1/5",
+    "NEG_Q": "1/20",
+    "CLIP": "1/2"
+   },
+   "inputs": {
+    "lean": "dip64",
+    "pitch": "dip64",
+    "comv": "dip64",
+    "pitchd": "dip64",
+    "knee": "arrow64",
+    "kneed": "arrow64",
+    "spread": "arrow64"
+   },
+   "nodes": {
+    "lean_k": {
+     "op": "scale_dip",
+     "inputs": [
+      "@lean",
+      {
+       "value": {
+        "param": "NEG_KA"
+       }
+      }
+     ]
+    },
+    "pitch_e": {
+     "op": "shift_dip",
+     "inputs": [
+      "@pitch",
+      {
+       "value": {
+        "param": "NEG_P0"
+       }
+      }
+     ]
+    },
+    "pitch_k": {
+     "op": "scale_dip",
+     "inputs": [
+      "pitch_e.out",
+      {
+       "value": {
+        "param": "NEG_KT"
+       }
+      }
+     ]
+    },
+    "a0": {
+     "op": "pack",
+     "inputs": [
+      "lean_k.out",
+      "pitch_k.out"
+     ]
+    },
+    "comv_k": {
+     "op": "scale_dip",
+     "inputs": [
+      "@comv",
+      {
+       "value": {
+        "param": "NEG_KAV"
+       }
+      }
+     ]
+    },
+    "pitchd_k": {
+     "op": "scale_dip",
+     "inputs": [
+      "@pitchd",
+      {
+       "value": {
+        "param": "NEG_KTD"
+       }
+      }
+     ]
+    },
+    "b0": {
+     "op": "pack",
+     "inputs": [
+      "comv_k.out",
+      "pitchd_k.out"
+     ]
+    },
+    "knee_e": {
+     "op": "shift",
+     "inputs": [
+      "@knee",
+      {
+       "value": {
+        "param": "NEG_Q"
+       }
+      }
+     ]
+    },
+    "a1": {
+     "op": "scale",
+     "inputs": [
+      "knee_e.out",
+      {
+       "value": {
+        "param": "NEG_KK"
+       }
+      }
+     ]
+    },
+    "b1": {
+     "op": "scale",
+     "inputs": [
+      "@kneed",
+      {
+       "value": {
+        "param": "NEG_KKD"
+       }
+      }
+     ]
+    },
+    "o0y": {
+     "op": "y_of",
+     "inputs": [
+      {
+       "from": "hip.out",
+       "delay": 1
+      }
+     ]
+    },
+    "a2p": {
+     "op": "pack",
+     "inputs": [
+      "o0y.out",
+      "o0y.out"
+     ]
+    },
+    "a2": {
+     "op": "scale",
+     "inputs": [
+      "a2p.out",
+      {
+       "value": {
+        "param": "HALF_INV"
+       }
+      }
+     ]
+    },
+    "b2": {
+     "op": "scale",
+     "inputs": [
+      "@spread",
+      {
+       "value": {
+        "param": "KS"
+       }
+      }
+     ]
+    },
+    "a0s": {
+     "op": "scale",
+     "inputs": [
+      "a0.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "a0c": {
+     "op": "clip",
+     "inputs": [
+      "a0s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "b0s": {
+     "op": "scale",
+     "inputs": [
+      "b0.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "b0c": {
+     "op": "clip",
+     "inputs": [
+      "b0s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "a1s": {
+     "op": "scale",
+     "inputs": [
+      "a1.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "a1c": {
+     "op": "clip",
+     "inputs": [
+      "a1s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "b1s": {
+     "op": "scale",
+     "inputs": [
+      "b1.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "b1c": {
+     "op": "clip",
+     "inputs": [
+      "b1s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "a2s": {
+     "op": "scale",
+     "inputs": [
+      "a2.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "a2c": {
+     "op": "clip",
+     "inputs": [
+      "a2s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "b2s": {
+     "op": "scale",
+     "inputs": [
+      "b2.out",
+      {
+       "value": {
+        "param": "IN"
+       }
+      }
+     ]
+    },
+    "b2c": {
+     "op": "clip",
+     "inputs": [
+      "b2s.out",
+      {
+       "value": {
+        "param": "CLIP"
+       }
+      }
+     ]
+    },
+    "hip": {
+     "op": "add",
+     "inputs": [
+      "a0c.out",
+      "b0c.out"
+     ]
+    },
+    "o0": {
+     "op": "scale",
+     "inputs": [
+      "hip.out",
+      {
+       "value": {
+        "param": "INV"
+       }
+      }
+     ]
+    },
+    "knee_c": {
+     "op": "add",
+     "inputs": [
+      "a1c.out",
+      "b1c.out"
+     ]
+    },
+    "o1": {
+     "op": "scale",
+     "inputs": [
+      "knee_c.out",
+      {
+       "value": {
+        "param": "INV"
+       }
+      }
+     ]
+    },
+    "spread_c": {
+     "op": "add",
+     "inputs": [
+      "a2c.out",
+      "b2c.out"
+     ]
+    },
+    "o2": {
+     "op": "scale",
+     "inputs": [
+      "spread_c.out",
+      {
+       "value": {
+        "param": "INV"
+       }
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "in_a0": {
+     "type": "arrow64",
+     "source": "a0c.out"
+    },
+    "in_b0": {
+     "type": "arrow64",
+     "source": "b0c.out"
+    },
+    "o0": {
+     "type": "arrow64",
+     "source": "o0.out"
+    },
+    "in_a1": {
+     "type": "arrow64",
+     "source": "a1c.out"
+    },
+    "in_b1": {
+     "type": "arrow64",
+     "source": "b1c.out"
+    },
+    "o1": {
+     "type": "arrow64",
+     "source": "o1.out"
+    },
+    "in_a2": {
+     "type": "arrow64",
+     "source": "a2c.out"
+    },
+    "in_b2": {
+     "type": "arrow64",
+     "source": "b2c.out"
+    },
+    "o2": {
+     "type": "arrow64",
+     "source": "o2.out"
+    }
+   }
+  }
+ }
+}

@@ -131,7 +131,8 @@ as the node's `op` ([example](boards/strip_mixed.json): a relay, an inverter and
 compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of adapters are reserved.
 
 Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `dip_y`, `mirror_y`,
-`scale` and `scale_dip` (times a constant), `clip_dip` (clamp to ±k), `rotate` (turn v by the angle
-of u). Constants are literal values at the operation, for example
+`scale` and `scale_dip` (times a constant), `scale_xy` (one constant per axis), `shift` and
+`shift_dip` (plus a constant), `clip` and `clip_dip` (clamp to ±k), `pack` (two dips into one arrow),
+`rotate` (turn v by the angle of u). Constants are literal values at the operation, for example
 `{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
-(`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json).
+(`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json); [the biped's Stand controller](boards/strip_stand.json).
