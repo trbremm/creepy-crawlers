@@ -21,7 +21,15 @@ Use the worker handoff below to review each completed batch. Inspect the exact d
 
 Start another worker only when a result supports a distinct next question. Update the appropriate section of `BACKLOG.md` with the observed pain point, missing capability, next test, and dependency. Stop when the topic is resolved or the remaining questions have concrete blockers. Retain negative results that explain where a link failed.
 
-Update the owner on meaningful results, blockers, and publication. Close with what we learned, what now works, what shipped, and the strongest open question.
+Update the owner on meaningful results, blockers, and publication. Use the same two headings for a brief update or the closing report.
+
+## Results brief
+
+**Positive results** — What worked? Name the capability or comparison that passed, give the strongest number, and say whether it was an isolated check, a fixed-input replay, or a live test. Use “None this round” when no result met its bar.
+
+**Lessons learned** — What did the evidence change? Name the assumption, failure mode, or limitation it exposed and the decision that follows. Include findings from failed experiments here.
+
+Add a short publication or blocker line when it affects what the owner can use now.
 
 ## Worker handoff
 
