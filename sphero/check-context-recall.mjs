@@ -61,7 +61,7 @@ function fixtures(seed, pairs) {
   return cases;
 }
 
-function exam({ scene, sector, ...fixture }, { school, memories }, arms) {
+function exam({ scene, sector, ...fixture }, { school, memories }, arms, capture = false) {
   const pooled = memories.ahead.map((value, i) => (value + memories.behind[i]) / 2);
   const fixed = { ahead: memories.ahead, behind: memories.behind, pooled, erased: zero };
 
@@ -105,7 +105,7 @@ function exam({ scene, sector, ...fixture }, { school, memories }, arms) {
     ...fixture, scene, sector,
     runs: Object.fromEntries(arms.map(arm => {
       const { metrics, first, switches } = runs[arm];
-      return [arm, { ...metrics, first, switches }];
+      return [arm, { ...metrics, first, switches, ...(capture && { trajectory: runs[arm].trajectory }) }];
     })),
   };
 }
@@ -155,6 +155,31 @@ const results = schools.map(school => {
   return { seed: school.seed, memories: school.memories, summary, archive, trials };
 });
 assert.equal(fingerprint(), hash);
-if (process.argv[2]) {
-  writeFileSync(process.argv[2], gzipSync(JSON.stringify({ hash, results }) + '\n'), { flag: 'wx' });
+const output = process.argv.slice(2).find(arg => !arg.startsWith('--'));
+if (output) {
+  writeFileSync(output, gzipSync(JSON.stringify({ hash, results }) + '\n'), { flag: 'wx' });
+}
+if (process.argv.includes('--replay')) {
+  assert.ok(timing, 'Use --timing to export the published comparison');
+  const school = schools[0];
+  const roles = ['held', 'erased', 'beforeTurn', 'afterTurn', 'frontOnly'];
+  const sample = Object.fromEntries(['ahead', 'behind'].map(sector => {
+    const example = results[0].trials.find(trial => {
+      const { held, erased } = trial.runs;
+      return trial.sector === sector && !held.miss && !erased.miss &&
+        (sector === 'ahead' ? erased.seconds - held.seconds : held.seconds - erased.seconds) >= 1;
+    });
+    const traced = exam(example, school, roles, true);
+    const runs = Object.fromEntries(roles.map(role => {
+      const { trajectory, score, seconds, miss } = traced.runs[role];
+      assert.deepEqual({ score, seconds, miss }, {
+        score: example.runs[role].score, seconds: example.runs[role].seconds, miss: example.runs[role].miss,
+      });
+      const poses = [[1, .75, example.scene.heading], ...trajectory.map(row => row.slice(2))];
+      return [role, { score, seconds, miss, poses: poses.map(pose => pose.map(value => +value.toFixed(5))) }];
+    }));
+    return [sector, { goal: traced.scene.goal, slick: traced.scene.slick, runs }];
+  }));
+  const replay = { dt: ports.dt, seed: school.seed, sample };
+  writeFileSync(new URL('../docs/bolt/recall/context-replay.json', import.meta.url), JSON.stringify(replay) + '\n');
 }
