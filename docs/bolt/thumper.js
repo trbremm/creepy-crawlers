@@ -4,7 +4,7 @@
   const node=typeof module!=='undefined';
   const {RollingBall,dt}=node?require('./twin.js'):root.BoltTwin;
   const {field,follow}=node?require('./taps.js'):root.TapLab;
-  const WindingCell=node?require('./winding.js'):root.Winding;
+  const {steering}=node?require('./helix.js'):root.Helix;
   const {Bank}=node?require('./harmonics.js'):root.Harmonics;
   const tau=2*Math.PI, carrier=10, speed=4;
   function wave(source,surface,{offset=0,delay=true,phase=.7,changeAt=Infinity}={}) {
@@ -19,29 +19,31 @@
   }
   // Five real samples per cycle. Compare consecutive complex phasors so
   // crossing +/- pi doesn't reverse the direction of travel.
-  function receiver(inspect=false) {
-    const center=new WindingCell(carrier,5);
+  function receiver(inspect=false,shape='wound') {
+    const {delay,pickup}=steering(shape);
     const bank=inspect ? new Bank() : null;
     let prev=null,cycles=0;
     return (sample,tick)=>{
-      center.tick(sample);
+      delay.tick(sample);
       if (bank) bank.tick(sample);
       if (tick%5!==4) return;
       // Same carrier phase every fifth tick, so the common rotation cancels.
-      const {i,q}=center.read(5);
+      const {i,q}=pickup.read(delay);
       const delta=prev ? Math.atan2(prev.i*q-prev.q*i,prev.i*i+prev.q*q)/tau : 0;
       cycles+=delta;
       const out={cycles,hz:delta*carrier,amplitude:Math.hypot(i,q)};
       if (bank) {
         out.bands=[8,9,10,11,12].map(k=>({i:bank.i[k]/25,q:bank.q[k]/25}));
         out.spectrum=bank.magnitudes();
+        out.pressure=pickup.pressure.slice();
+        out.arrow={i,q};
       }
       prev={i,q};
       return out;
     };
   }
-  function hunt(signal,mode='phase',tuning='off',rounds=9,inspect=false) {
-    const ball=new RollingBall(), mix=receiver(inspect), frames=[];
+  function hunt(signal,mode='phase',tuning='off',rounds=9,inspect=false,shape='wound') {
+    const ball=new RollingBall(), mix=receiver(inspect,shape), frames=[];
     ball.pos=[1,.75];
     let tick=0,drift=0,correction=0;
     function hear() {

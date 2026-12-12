@@ -1,48 +1,47 @@
-// One delay ring feeds a bank of rotating arrows. On the 50-sample grid
-// each arrow makes a whole number of turns before the oldest sample leaves.
+// Shared axial delay. Each channel has one sleeve over the same rail layout.
 (function(root) {
   'use strict';
+  const {circle,sleeve,Delay,Pickup,nesting}=typeof module!=='undefined'?require('./helix.js'):root.Helix;
   const N=50, bins=24;
-  const vector=()=>new Float64Array(bins+1);
-  const cos=vector(),sin=vector();
-  for(let k=1;k<=bins;k++) {
-    cos[k]=Math.cos(2*Math.PI*k/N);
-    sin[k]=Math.sin(2*Math.PI*k/N);
-  }
+  const rails=circle(N);
+  const shapes=Array.from({length:bins},(_,j)=>sleeve(N/(j+1),N));
   class Bank {
     constructor() {
-      this.ring=new Float64Array(N);
-      this.cursor=0;
-      this.i=vector();
-      this.q=vector();
+      this.delay=new Delay(N);
+      const scratch=new Float64Array(N);
+      this.pickups=shapes.map(pins=>new Pickup(rails,pins,scratch));
+      this.dirty=true;
+      this.channels={i:new Float64Array(bins+1),q:new Float64Array(bins+1)};
     }
     tick(value) {
-      const {ring,cursor,i,q}=this;
-      const change=value-ring[cursor];
-      ring[cursor]=value;
-      this.cursor=(cursor+1)%N;
-      for(let k=1;k<=bins;k++) {
-        const x=i[k],y=q[k];
-        i[k]=cos[k]*x-sin[k]*y+change;
-        q[k]=sin[k]*x+cos[k]*y;
-      }
+      this.delay.tick(value);
+      this.dirty=true;
     }
+    // Preserve the old unnormalised i/q ports. Only evaluate a requested frame.
+    read() {
+      if (this.dirty) {
+        this.pickups.forEach((pickup,j)=>{
+          const {i,q}=pickup.read(this.delay);
+          this.channels.i[j+1]=i*N/2;
+          this.channels.q[j+1]=q*N/2;
+        });
+        this.dirty=false;
+      }
+      return this.channels;
+    }
+    get i() { return this.read().i; }
+    get q() { return this.read().q; }
     magnitudes() {
-      return this.i.map((x,k)=>Math.hypot(x,this.q[k])*2/N);
+      const {i,q}=this.read();
+      return i.map((x,k)=>Math.hypot(x,q[k])*2/N);
     }
   }
-  // Divisibility graph. One pass per prime avoids counting both 2*3 and
-  // 3*2. Descending order on the inverse reads each parent before undoing it.
-  const primes=[2,3,5,7,11,13,17,19,23];
+  const joins=nesting(bins);
   function lattice(values,inverse=false) {
     const a=Float64Array.from(values);
-    for (const p of inverse?primes.slice().reverse():primes) {
-      if (inverse) {
-        for(let k=Math.floor(bins/p);k>=1;k--) a[p*k]-=a[k]/p;
-      } else {
-        for(let k=1;p*k<=bins;k++) a[p*k]+=a[k]/p;
-      }
-    }
+    // In child order every lower ring is already resolved during inversion.
+    for(const {parent,child,share} of joins)
+      a[child]+=share*(inverse?-a[parent]:values[parent]);
     return a;
   }
   // Independent synthetic source. Two families overlap at 12 and 24 Hz.

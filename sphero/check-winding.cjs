@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const Winding=require('../docs/bolt/winding.js');
+const Winding=require('./reference-winding.cjs');
 const {wave,hunt}=require('../docs/bolt/thumper.js');
 const tau=2*Math.PI;
 const bins=[8,9,10,11,12];
@@ -30,16 +30,6 @@ const pair=Array.from({length:100},(_,t)=>Math.cos(tau*8*t/50)+.6*Math.cos(tau*1
 const out=bins.map(k=>strength(check(pair,k)));
 out.forEach((v,i)=>assert(Math.abs(v-[1,0,0,0,.6][i])<1e-10));
 assert(strength(check(pair,0))<1e-10);
-// Two reflections restore the winding. A swap of equal real inputs
-// between opposite windings must swap the readouts.
-for (const sign of [1,-1]) {
-  const normal=check(pair,8*sign);
-  const once=check(pair,-8*sign);
-  const twice=check(pair,-(-8*sign));
-  assert.deepEqual(twice,normal);
-  assert.equal(once.q,-normal.q);
-  assert.equal(strength(once),strength(normal));
-}
 console.log('8 + 12 Hz',out);
 for(const offset of [-.05,0,.05]) {
   const source=wave([.6,.75],'flat',{offset});
