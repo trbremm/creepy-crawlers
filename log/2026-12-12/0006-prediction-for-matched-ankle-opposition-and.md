@@ -1,0 +1,19 @@
+## 2026-12-12 00:06 — Prediction for matched ankle opposition and continued action
+
+The earlier critical-ring probe in the parent checkout (`log/2026-12-11/2312-mirrored-prediction-cancels-input-but-global.md`) gave the same response to identical prediction errors. The next uncertain link is sensation to reaction. A body trying to turn an ankle may feel a load on that joint while its own motor request persists. Co-location on the named joint map and the relative direction of the two arrows already distinguish opposing from assisting torque. Neither arrow says whether the ankle is still making progress.
+
+Use the isolated zero-gravity spatial-biped pulse setup, with contacts disabled and a free root. Use seeds 11, 29 and 47 for small root velocity perturbations. For each seed run mirrored right and left ankle-roll setups separately in MuJoCo, from the same state within each side. Apply 1 N m for 10 ticks against a cancelling local load as a shared lead-in. For the next 20 ticks (40 ms), compare:
+
+| Fixture | Command | Local applied load | Change at the fork |
+|---|---|---|---|
+| Free reference | Continues | Zero | Release load |
+| Blocked attempt | Continues | Cancels motor | None |
+| Useful assistance | Continues | Aids motor | Reverse load |
+| Voluntary stop | Withdrawn | Same as blocked | Command off, external load can still move the joint |
+| Useful kick with continuing opposition | Continues | Same as blocked | Add 3 rad/s in the requested direction to ankle velocity |
+
+Use actual named ankle angles and rates at the spatial body-map input. Replay the blocked angle and rate on both ankle slots as the common sensory history. Replay the free-reference rate as the common prediction. Thus signed error is identical at every tick across the four alternatives. Attach the command and load tapes from each physical episode in that same body-map frame. These cross-episode tapes are deliberately yoked. The prediction is a counterfactual, the command is prescribed motor copy, and ideal signed generalized load is a scaffold for felt opposition. The unyoked physical motion is used for outcome scoring. No relay checkpoint, learned predictor, contact estimator or closed-loop reaction participates.
+
+Score in the 20-tick fork window. The blocked ankle should advance less than free drive, useful assistance and the kick should advance more, and the stop should have zero requested torque. The offline comparison is the mean of the opposing component of the command/load product across the fork window, independently at each slot. Error alone should tie. Continued command alone should tie blocked with useful assistance, and signed load alone should tie blocked with the stop. I predict the combination separates blocked from those two simple controls. I also predict an exact collision with the kick under opposition, despite useful physical progress. Such a collision stops downstream schooling on this input set. The next cue would be actual request-aligned motion over the attempt window. If even the simple controls fail or the prescribed kick does not beat free drive, repair the fixture or observable before making that decision.
+
+Straight, one and two successive sign seams will carry the same replay for both physical sides. One seam reverses the signed angle, rate, prediction, residual, command, load and any command-directed diagnostic arrow. Two seams restore them. The diagnostic magnitude and rank should stay invariant under a common sign change. The independently simulated physical sagittal reflection swaps the ankle slots and reverses the roll signs. Reflected signed channels and score maps should agree to 1e-8 absolute tolerance, with comparisons made before any pooling. This checks transport algebra and mirrored plant inputs. The experiment supplies evidence from fixed-input replays with open-loop physics as the source and scoring reference.

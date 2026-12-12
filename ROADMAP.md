@@ -5,6 +5,8 @@ Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry fro
 (table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
+See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests.
+
 ## The goal
 
 **Design a brain on purpose, like a circuit board** (owner, 2026-12-07): parts with a known job, joined at standard interfaces. "By any
@@ -32,6 +34,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 | standing | **Predictions written before running; 3 seeds per arm; failures reported as plainly as successes.** | `CLAUDE.md` |
 
 ## Plans on file
+
+[Local touch adaptation](energy/PLAN_local_touch.md) proposes replacing the per-patch energy scaffold. The first experiment asks whether the frozen bend circuit uses the measured change in relative touch strength.
 
 | Plan | What | Status |
 |---|---|---|
@@ -159,7 +163,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Next: a committed back-up unit lengthened by failing at the same place (memory bit / place map), or tiredness + a hold part; labels from walking starts.
 
 ### 5c. Replacing hand rules with trained parts (owner 12-09: "Let's get rid of hand written rules where possible"): **active**
-- Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md)
+- Two-fly rejoin: a frozen number-to-angle cell and twist matched 12/12 live worlds per checkpoint (3/3). With ideal observer translation and endpoint storage, two frozen eyes distinguished stationary target gaps across both tested contrasts. A moving target of different size could produce identical eye histories, so the pair still uses ideal range. Vision follow-up set aside; keep ideal range for pair-flight experiments. [Reaction](log/2026-12-11/2255-shelf-twist-replaces-the-two-fly-rejoin-rule.md) · [Range](log/2026-12-11/2303-fly-range-survives-peering-but-moving-peers-can.md) The fixed 40 ms bearing lead is closed for this motor and ideal current range. All 18 held-out lateral exits recovered in both arms, with a paired median gain of 0 ms against the 20 ms bar. [Spacing-exit result](log/2026-12-12/fly-rejoin-disturbance-result.md)
 - Audit and ranking: LOG 2026-12-09 07:47. Done: the bend board's follow-the-leader (FOLLOW cell, LOG 09:08).
 - Failed: the spider's gap pick (GAP rings, 4 designs, and a CHOOSE ring: 0 of 8; LOG 08:50). Choosing one of several near-equal options
   is the skill no school has made; it also blocks the antennae's commit. Next tries: a bistable shape (even-seamed memory ring), choosing
@@ -202,7 +206,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Socket tuning (backlog, 12-10).** Make the socket the unit of calibration in a compiled volume. Record its field mode, frame conversion, seam and delay. First test shared mode, opposed arrows through a half-turn, and separate modes at a fixed gain. Measure cancellation and cross-talk across rotations and densities. Then test bounded gains per mode using small signed probes, and check them on held-out amplitudes, orientations and parts. Keep the topological checks in Lean and the measured response with the compiled graph. [Compiled join bench](log/2026-12-10/2125-compiled-bump-graph-checks-and-bayesian-results.md).
 - **Fundamental reflex path (active, 12-10).** Exact trace, pending hold, writable beat, insulated load/travel history and completion tested in separate rungs. On the dynamic spring plant, a held completion eliminated 216/216 repeat drives without losing any successful fresh request. Next: replace only the completion bit and test held state, reset, and load-limit separation. [Evidence ladder and reproduction](volumes/REFLEX_METHOD.md).
 - **Self-touch and reflex attenuation (offline pilot).** Local inputs improved pressure prediction in all three model seeds, while direct subtraction preserved only 28–34% of matched external pressure. Improve the pressure match and test prediction from motor and motion separately before closing the loop. [First school](walk/PLAN_self_touch.md) · [Results](log/2026-12-11/0008-local-self-touch-training-predicts-pressure-but.md)
-- **Sphero bump attribution (virtual twin running, hardware pending).** The planar twin runs matched still, approaching and receding targets with the same browser and headless physics. It supplies motion and command observations to controllers and saves contact truth for scoring. In the first physical check, hold or move the same obstacle at known speeds, then hold out approach speeds and directions. [Controller interface and verification](sphero/README.md)
+- **Sphero bump attribution (virtual twin and Bluetooth host running, floor trials pending).** The planar twin runs matched still, approaching and receding targets with the same browser and headless physics. The PC host uses the same controller interface for SPRK+ and BOLT. Start with stationary telemetry and brief unimpeded rolls to measure axes, drive and timing. Then hold or move the same obstacle at known speeds, with fresh approach speeds and directions for the final check. [Controller interface and commissioning](sphero/README.md)
 - **Capacitor volume (exact bench).** Bounded charge and transfer matched the reference in 2,304 store-ticks. As a signed reflex trace it matched stock in 192/192 cases with the original gains. Passive retention filtered sparse pulses and lost isolated and blocked requests. Next, test it as a local timing filter with a separate pending request. [Descriptor and checks](volumes/README.md#capacitor-volume)
 - **Schooled reflex (abstract controller).** Separate trained capacitor, arming and pending cells matched all 648 reference fixtures per seed. With a distinct actuator acceptance signal, three fits delivered the expected acts for every clear, blocked, two-request and compact fixture. Widely spaced pulses still rearmed completion. [Bench and browser comparison](volumes/REFLEX_METHOD.md#schooled-reflex)
 - **Spatial tentacle feeding (live toy).** Two physical bend axes per link and independent collision switches let the arms move in depth. In three matched games, the capacitor input cut the schooled reflex's motor pulses from 834 to 500. The depth servo had the least inter-arm contact. [Body and controller comparison](docs/tentacle/index.html#spatial-feeding)

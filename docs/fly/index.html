@@ -126,6 +126,31 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       </div>
     </div>
   </section>
+  <section id="rejoin-bearing" data-pair-replay="rejoin_bearing_20261212.json">
+    <h3>Aiming the urge at a moving neighbour</h3>
+    <div class="stage pair-stage">
+      <canvas id="rejoin-bearing-plot" data-replay-plot width="520" height="250" aria-label="Top-down flight paths for the bearing anticipation trial"></canvas>
+      <div class="side">
+        <p>Two earlier bearings gave a 40 ms lead for the direction of attraction. The shelf still took its strength from the present gap. On 12 moving replay tracks, mean bearing error fell from 4.46° to 0.29°. Six stable tracks agreed to numerical precision.</p>
+        <p>All six separated starts rejoined at the same time with either bearing, with a median of 423 ms. All six lateral gust cases stayed inside the spacing band. Both controllers passed all 12 live cases and their closest separation was 6.80 cm. The fixed lead stays an experiment.</p>
+        <label>Attraction direction <select data-replay-arm><option value="method">Present bearing</option><option value="anticipated">40 ms bearing lead</option></select></label>
+        <label>Case <select data-replay-case></select></label>
+        <label>Time <input type="range" min="0" max="49" value="49" data-replay-time></label>
+        <output data-replay-readout aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+  <section id="rejoin-disturbance">
+    <h3>Recovering after a sideways disturbance</h3>
+    <p>After a second of paired flight, a single impulse pushed one fly outward and sideways. Both flies had settled in the spacing band before the impulse. On 18 held-out lateral worlds across three checkpoint pairs, the disturbance rotated the line between the flies by 17–19° in the first 100 ms. Every trial left the 6.5–13 cm band and rejoined with either controller.</p>
+    <div class="scroll"><table>
+      <caption>Recovery after an actual exit, with present bearing and the 40 ms lead</caption>
+      <tr><th scope="col">Disturbance</th><th scope="col">Recoveries in each arm</th><th scope="col">Median recovery time, present / lead</th></tr>
+      <tr><th scope="row">Outward and sideways</th><td>18/18</td><td>116.00 / 115.75 ms</td></tr>
+      <tr><th scope="row">Outward only</th><td>18/18</td><td>66.50 / 66.50 ms</td></tr>
+    </table></div>
+    <p>Seventeen lateral pairs tied and one gained 0.5 ms. The median paired gain was 0 ms against a 20 ms bar. The six stable controls stayed in band. All 42 worlds passed the arena and safety checks in both arms, with zero overshoot below 6.5 cm and zero timeouts. The pair keeps present bearing with this motor and ideal range.</p>
+  </section>
   <section id="social-range">
     <h3>What the fly can see about distance</h3>
     <p>The existing landing cell’s output varies little between 9.5 and 20.7 cm and becomes constant at half contrast. With a stationary target and a known sideways translation, two of the three frozen eyes gave bearings accurate enough to recover range at both tested contrasts.</p>
@@ -184,7 +209,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div></section>
 <script src="../style/pyro.js"></script>
 <script src="pair_replay.js"></script>
-<script src="../style/pin.js" data-pin="#rejoin-plot"></script>
+<script src="../style/pin.js" data-pin="#rejoin-plot, #rejoin-bearing-plot"></script>
 <script src="fly_parts.js"></script>
 <script src="fly_calib.js"></script>
 <script src="fly_norm.js"></script>

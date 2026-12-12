@@ -1,5 +1,7 @@
 # Compiler backlog
 
+This is the infrastructure sub-backlog of the [research backlog](../BACKLOG.md).
+
 Start with the exact latch. From a fresh checkout, build it, verify its output, and change one connection to see how its delay affects the first tick. It needs only Python.
 
 ## What works today
@@ -12,6 +14,10 @@ The [exact latch](README.md#build-and-verify-the-exact-latch) and
 [frozen fly](README.md#build-and-verify-the-frozen-fly) now use the same
 build and verify commands. The [root quickstart](../README.md#quickstart)
 documents both examples, and GitHub Actions runs them from a clean checkout.
+
+The exact scalar latch can now be built and verified using Python alone.
+See the [latch quickstart and artifact contract](README.md#build-and-verify-the-exact-latch).
+The existing fly runner is the next consumer to bring into this workflow.
 
 | Order | Work | Acceptance check |
 |---|---|---|
@@ -31,4 +37,5 @@ Use the [latch descriptor](examples/latch.json) and [frozen fly board](boards/fl
 
 - **Prove the exact scalar transformations.** Start with same-tick alias resolution, then flattening and dead-node pruning. State the initial history and prove equality of declared output traces, including delayed feedback. [Verification plan](README.md#sanity-checks-for-descriptor-compilation)
 - **Make pruning decisions auditable.** Report the edges, state, and executed updates removed. Check unquantized task-port curves on held-out inputs and measure savings in the emitted runner. For claims about behavior, also test the live body on held-out worlds. [Pruning acceptance cases](README.md#information-guided-pruning)
+  The 1× fly replay preserved its task outputs and removed 64 scalar operations per board update, with less than 1% rolling-array capacity saved and no reliable speedup at the predeclared margin. [Fly cut measurement](../log/2026-12-12/0014-emitted-fly-readout-cut-costs.md)
 - **Check memory contracts.** Start with a stateless gate, a one-bit latch, and a two-type bracket matcher. Use paired histories and test reset, output timing, and the declared memory depth. [Memory contract examples](README.md#memory-contracts-for-mini-schools)

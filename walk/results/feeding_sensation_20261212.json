@@ -1,0 +1,402 @@
+[
+  {
+    "seed": 11,
+    "arms": 1,
+    "seconds": 45,
+    "tickSeconds": 0.02,
+    "episode": {
+      "caught": 955,
+      "firstTouch": 501,
+      "slot": 1,
+      "arm": 0,
+      "section": 11,
+      "mass": 0.1244,
+      "radius": 0.029333333333333333,
+      "halfLength": 0.07,
+      "secure": 960,
+      "lastContact": 962,
+      "outcome": "slip",
+      "skin": {
+        "contactSection": 11,
+        "projectedSide": -1,
+        "nativeSection": 13,
+        "nativeSide": 1,
+        "usedFallback": false
+      },
+      "secureSection": 11,
+      "ended": 988,
+      "finalGapTicks": 26,
+      "endDistance": 1.9063263866700317,
+      "initialDistance": 1.86057,
+      "finalRecordedDistance": 1.90689,
+      "closestDistance": 1.86057,
+      "peakThrust": 0.6222278111752961,
+      "collidingFrames": 0,
+      "firstGap": 963,
+      "lastAdheringContact": 962,
+      "patchLowerBound": 0,
+      "peakSkinSection": 13,
+      "assessed": true,
+      "loss": 963,
+      "local": {
+        "first": 964,
+        "early": 0,
+        "duringLoss": 964,
+        "duringFishContact": 0
+      },
+      "nearby": {
+        "first": 964,
+        "early": 0,
+        "duringLoss": 964,
+        "duringFishContact": 0
+      },
+      "torque": {
+        "first": 962,
+        "early": 1,
+        "duringLoss": 963,
+        "duringFishContact": 1
+      },
+      "torqueJustBeforeLoss": [
+        962
+      ],
+      "evidence": [
+        {
+          "frame": 960,
+          "pressure": [
+            0,
+            0.9999999466557714,
+            0.9999847153995494
+          ],
+          "torque": [
+            3.86116,
+            -5.0085
+          ],
+          "angle": [
+            0.47271,
+            0.11136
+          ],
+          "velocity": [
+            -6.83766,
+            -2.0245
+          ],
+          "contactSections": [
+            11,
+            12
+          ],
+          "grip": 0,
+          "mouthDistance": 1.9194
+        },
+        {
+          "frame": 961,
+          "pressure": [
+            0,
+            0.9999997686753163,
+            0.9999995332805565
+          ],
+          "torque": [
+            3.03061,
+            -7.65908
+          ],
+          "angle": [
+            0.47962,
+            0.06956
+          ],
+          "velocity": [
+            -0.13971,
+            -2.08707
+          ],
+          "contactSections": [
+            11,
+            12
+          ],
+          "grip": 0,
+          "mouthDistance": 1.91887
+        },
+        {
+          "frame": 962,
+          "pressure": [
+            0,
+            0.9999993530093829,
+            0.9999970161530607
+          ],
+          "torque": [
+            -1.14112,
+            -2.44678
+          ],
+          "angle": [
+            0.44914,
+            0.01349
+          ],
+          "velocity": [
+            -1.37046,
+            -2.56283
+          ],
+          "contactSections": [
+            11,
+            12
+          ],
+          "grip": 0,
+          "mouthDistance": 1.90654
+        },
+        {
+          "frame": 963,
+          "pressure": [
+            0,
+            0,
+            0
+          ],
+          "torque": [
+            -1.70902,
+            -0.38537
+          ],
+          "angle": [
+            0.25483,
+            -0.02939
+          ],
+          "velocity": [
+            -10.15999,
+            -1.89035
+          ],
+          "contactSections": [],
+          "grip": 1,
+          "mouthDistance": 1.89377
+        },
+        {
+          "frame": 964,
+          "pressure": [
+            0,
+            0,
+            0
+          ],
+          "torque": [
+            6.21174,
+            -2.90479
+          ],
+          "angle": [
+            0.22012,
+            -0.05772
+          ],
+          "velocity": [
+            -0.71132,
+            -1.45545
+          ],
+          "contactSections": [],
+          "grip": 2,
+          "mouthDistance": 1.88367
+        },
+        {
+          "frame": 965,
+          "pressure": [
+            0,
+            0,
+            0
+          ],
+          "torque": [
+            4.4368,
+            -0.86669
+          ],
+          "angle": [
+            0.26331,
+            -0.09603
+          ],
+          "velocity": [
+            1.54015,
+            -1.69926
+          ],
+          "contactSections": [],
+          "grip": 3,
+          "mouthDistance": 1.87914
+        },
+        {
+          "frame": 966,
+          "pressure": [
+            0,
+            0,
+            0
+          ],
+          "torque": [
+            -2.12805,
+            -2.69181
+          ],
+          "angle": [
+            0.09058,
+            -0.10086
+          ],
+          "velocity": [
+            -8.42987,
+            -0.14342
+          ],
+          "contactSections": [],
+          "grip": 4,
+          "mouthDistance": 1.8776
+        }
+      ]
+    }
+  },
+  {
+    "seed": 47,
+    "arms": 4,
+    "seconds": 45,
+    "tickSeconds": 0.02,
+    "episode": {
+      "caught": 1611,
+      "firstTouch": 1022,
+      "slot": 1,
+      "arm": 3,
+      "section": 10,
+      "mass": 0.1244,
+      "radius": 0.029333333333333333,
+      "halfLength": 0.07,
+      "secure": 1616,
+      "lastContact": 1911,
+      "outcome": "timeout",
+      "skin": {
+        "contactSection": 10,
+        "projectedSide": 1,
+        "nativeSection": 15,
+        "nativeSide": -1,
+        "usedFallback": false
+      },
+      "secureSection": 10,
+      "ended": 1912,
+      "finalGapTicks": 0,
+      "endDistance": 1.644334442986603,
+      "initialDistance": 0.90175,
+      "finalRecordedDistance": 1.65362,
+      "closestDistance": 0.54772,
+      "peakThrust": 0.622228388375201,
+      "collidingFrames": 8,
+      "firstCollision": 1614,
+      "lastAdheringContact": 1911,
+      "patchLowerBound": 0,
+      "peakSkinSection": 14,
+      "assessed": true,
+      "loss": null,
+      "local": {
+        "first": 1623,
+        "early": 0,
+        "duringLoss": null,
+        "duringFishContact": 283
+      },
+      "nearby": {
+        "first": 1660,
+        "early": 0,
+        "duringLoss": null,
+        "duringFishContact": 210
+      },
+      "torque": {
+        "first": 1620,
+        "early": 0,
+        "duringLoss": null,
+        "duringFishContact": 20
+      },
+      "torqueJustBeforeLoss": null,
+      "evidence": [
+        {
+          "frame": 1908,
+          "pressure": [
+            0,
+            0.9999430085474726,
+            0.9999999999989485
+          ],
+          "torque": [
+            19.77808,
+            -61.13622
+          ],
+          "angle": [
+            -0.70082,
+            0.89232
+          ],
+          "velocity": [
+            -5.75389,
+            -2.99016
+          ],
+          "contactSections": [
+            12,
+            13
+          ],
+          "grip": 0,
+          "mouthDistance": 1.66469
+        },
+        {
+          "frame": 1909,
+          "pressure": [
+            0,
+            0,
+            0.9999941023369995
+          ],
+          "torque": [
+            27.13341,
+            -62.57268
+          ],
+          "angle": [
+            -0.56656,
+            0.89055
+          ],
+          "velocity": [
+            6.9681,
+            0.47292
+          ],
+          "contactSections": [
+            12,
+            13
+          ],
+          "grip": 0,
+          "mouthDistance": 1.66493
+        },
+        {
+          "frame": 1910,
+          "pressure": [
+            0,
+            0,
+            0.9995890271202111
+          ],
+          "torque": [
+            13.68564,
+            -56.92757
+          ],
+          "angle": [
+            -0.643,
+            0.87796
+          ],
+          "velocity": [
+            -4.19492,
+            -1.59319
+          ],
+          "contactSections": [
+            12,
+            13
+          ],
+          "grip": 0,
+          "mouthDistance": 1.66536
+        },
+        {
+          "frame": 1911,
+          "pressure": [
+            0,
+            0,
+            0.9999987015102678
+          ],
+          "torque": [
+            18.37223,
+            -61.15649
+          ],
+          "angle": [
+            -0.53362,
+            0.89434
+          ],
+          "velocity": [
+            5.96452,
+            1.20799
+          ],
+          "contactSections": [
+            12,
+            13
+          ],
+          "grip": 0,
+          "mouthDistance": 1.65362
+        }
+      ]
+    }
+  }
+]

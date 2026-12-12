@@ -63,13 +63,15 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <ul>
 <li>a <b>part</b>: one slice of points (a ring of 16 neurons) repeated as a chain, closed as a ring, or a few slices as a cell;</li>
 <li>a <b>world</b> where only this skill scores, with only the senses it needs;</li>
-<li>a <b>teacher</b>: a hand rule, a designed signal, or a part already on the shelf;</li>
+<li>a <b>teacher</b>: a reference scaffold, a designed signal, or a part already on the shelf;</li>
 <li>a <b>bar</b>, written before the run, and at least 3 seeds.</li>
 </ul>
-<p>The picture on the right is the shelf as it stands on 8 December. Each circle is a part; lines go from the parts a school stands on to what it made. Solid rings were trained in a school; dashed rings were made by an <b>operation</b> (a ring, a twist, a mirror) with no training; grey is hand-written. The strip below it shows one school running. Click any part to read its story.</p>
+<p>The picture on the right is the shelf as it stands on 8 December. Each circle is a part; lines go from the parts a school stands on to what it made. Solid rings were trained in a school; dashed rings were made by an <b>operation</b> (a ring, a twist, a mirror) with no training; grey marks supplied interfaces and sensory scaffolds. The strip below it shows one school running. Click any part to read its story.</p>
 </section>
 
 <section class="st" data-focus="clock,wave,relay,seek,leg,bug" data-mode="cycle">
+<h2>Build with scaffolding</h2>
+<p>A handwritten part gives the board a working stand-in for a missing capability. The decision board could exercise its chooser with a handwritten latch. A shelf ring bit later replaced that scaffold at the same port with no observed loss or retraining. Keep the scaffold as a reference and record which parts still supply behavior during a live run.</p>
 <h2>Why schools compound</h2>
 <p>The bug is the first creature built only from shelf parts: a clock ring, a wave chain, the steer cord, a seek cell and a leg cell, each from its own school, any seed mixed with any other (<a href="../critters/">critters toy</a>).</p>
 <ul>
@@ -84,6 +86,9 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <h2>How to choose a research question</h2>
 <p>Watch for the moment a creature surprises you. A tentacle that keeps its grip yet cannot bring a fish to its mouth gives you a specific question. Can that part of the arm reach the mouth from this pose? Apply a known drive and watch what moves. The answer helps you decide whether to investigate the grip, the body or the urge.</p>
 <p>Look for quantities the body already measures. A reversing bug can advance a signal along a chain with each increment of travel. That gives the next part a way to tell how far the bug has backed. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/SCHOOLS.md#how-to-choose-a-research-question">Worked decisions in the agent guide</a></p>
+<h2>Abstract a problem with a homomorphism</h2>
+<p>Can a chain stand in for a counter? In a four-slice chain with a filled prefix, <code>1100</code> represents 2. Shift a 1 in from the left and the chain becomes <code>1110</code>, which reads 3. Counting first and then incrementing gives the same answer. Check that agreement for every allowed operation and state.</p>
+<p>Try a state that might break the assumption. <code>0011</code> also reads 2, yet the same shift gives <code>1001</code>, still 2. The counter abstraction depends on the filled slices staying together at the left. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism">Worked counter and fish examples</a></p>
 <h2>The recipe</h2>
 <ol class="recipe">
 <li><b>Name the reaction or operation.</b> State the inputs, the expected port response and when it should rise, persist or release.</li>
@@ -208,7 +213,7 @@ const PK=Pyro.kit(document.getElementById('cv').getContext('2d'));
 const N=[
  {id:'port',lvl:0,x:.30,kind:'hand',name:'Field port',s:'hand-written',
   t:'The one standard every part speaks: a ring of 16 points whose arrow is read from their places and written clean into the next field slice. Parts trained apart join through it (20 of 20 wave pairs; 9 of 9 tentacle pairs). A join costs one tick.'},
- {id:'senses',lvl:0,x:.74,kind:'hand',name:'Senses',s:'hand-written',
+ {id:'senses',lvl:0,x:.74,kind:'hand',name:'Senses',s:'sensory scaffolds',
   t:'Eyes, feelers, skin pressure, the clock kick: sensors write their value into a field slice. Hand geometry, like the port.'},
  {id:'wave',lvl:1,x:.06,kind:'school',name:'Wave chain',s:'3/3 body, 2/3 invert',deps:['port'],
   t:'Each slice repeats the slice before one tick later (body) or turned over (invert). Averaged and schooled at ½×–3×: the body wave follows 96 slices alone and holds 100% at 2×–3×.'},
@@ -260,7 +265,7 @@ let focus=null, mode='cycle', sel=null, playing=true, growT=0, growing=false, bu
 const STEP=0.7;
 function startGrow(){growing=true;growT=0;built=new Set();}
 
-const LV=['hand-written','schools on the port','stacked / operations','creatures','creatures of creatures'];
+const LV=['interfaces and scaffolds','schools on the port','stacked / operations','creatures','creatures of creatures'];
 function geo(){
   const treeH=H*0.64, top=34, bot=treeH-26;
   const ys=[0,1,2,3,4].map(l=>bot-(bot-top)*l/4);
@@ -275,7 +280,7 @@ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const n=hit(e
 cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();cv.style.cursor=hit(e.clientX-r.left,e.clientY-r.top)?'pointer':'default';});
 function showInfo(){
   const n=sel;
-  if(!n){info.innerHTML='<b>Click a part</b> to read how it was reached. Solid ring: trained in a school. Dashed: made by an operation, no training. Grey: hand-written. Filled: a creature. Red mark: the school is still weak.';return;}
+  if(!n){info.innerHTML='<b>Click a part</b> to read how it was reached. Solid ring: trained in a school. Dashed: made by an operation, no training. Grey: interface or sensory scaffold. Filled: a creature. Red mark: the school is still weak.';return;}
   info.innerHTML='<b>'+n.name+'</b> · '+n.s+'. '+n.t;
 }
 showInfo();
@@ -404,7 +409,7 @@ function drawSchool(g){
   } else {
     ctx.fillStyle=mute;
     const msg=n.kind==='op'?['Geometry does the job: a ring, a twist, a mirror.','The parts it uses stay frozen; nothing is trained.','Test it at the sizes you will use.']
-      :n.kind==='hand'?['Written by hand, shared by every part.','The standard the schools are trained against.']
+      :n.kind==='hand'?['Supplied interface or sensory scaffold.','The standard the schools are trained against.']
       :['Built from a spec of shelf parts, any seeds mixed.','If it falls short: swap one part at a time,','fix that school, or fine-tune that one part.'];
     msg.forEach((s,i)=>ctx.fillText(s,lx,sy+8+i*17));
   }

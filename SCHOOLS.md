@@ -26,6 +26,18 @@ so it only has to learn what is new. Creatures are then a **spec** of shelf part
 (half turn, mirror, twist, ring), not a new training run. Each school is cheap (minutes, a few hundred numbers), its failure is local and
 readable, and every school that passes makes the next one smaller. That is what "compound" means here.
 
+## Build with scaffolding
+
+Scaffolding lets a creature do something worth studying while some of its parts are still missing. A handwritten part is a scaffold. It can supply an ideal sense, hold a memory, produce a reference reaction or drive an actuator. Give it a specific job. A working scaffold lets you ask whether that job is enough for the rest of the animal to succeed and gives a future part a board to plug into.
+
+1. **Build the simplest stand-in that answers the question.** Put it behind the intended port. Record the signal, units, timing and any information borrowed from the simulator. A teacher used only during training and a scaffold the animal depends on at runtime have different effects. Say where each one runs.
+2. **Use the scaffold to learn what the board needs.** Compare it with the port held neutral or with a different reference operation. Watch the consumer and the body. If even an ideal signal fails, investigate the proposed job, connection or body before spending a school on it.
+3. **Replace one scaffold at a time.** Try a shelf part or an operation supplied by geometry. School the missing reaction or computation when needed. Freeze its neighbours, disconnect the scaffold from the live path, and compare the replacement on matched inputs and fresh body trials. Keep the original scaffold available as a reference. If the replacement fails, the scaffold can keep the board usable while the failure guides the next school.
+
+**Two examples show what counts as progress.** The decision board’s handwritten latch made it possible to test choosing while the memory was still under development. A shelf ring bit later took the same port with no observed loss or retraining. In the two-fly trial, the frozen flight boards supplied stabilization. Ideal neighbour measurements and agent-written spacing and heading rules supplied the social behavior. Both assemblies passed 12/12 hidden cases. That establishes a working scaffold and a comparison for replacing one social part at a time. A learned urge to rejoin remains an open school.
+
+In the log and datasheet, attribute each observed capability to the part that supplied it. Distinguish the world that generates contact or light, the interface that carries a signal, and any scaffold that interprets the signal or chooses an action for the animal. This makes the next missing capability visible even when the toy already works.
+
 ## How to choose a research question
 
 Start a session by watching a run or reading a trace from an active line. Find a moment when you expected something else to happen. Describe it precisely enough that another agent could find it in the replay. “The arm held the fish for six seconds and never brought it within reach of the mouth” gives you a place to investigate. “Improve feeding” leaves almost every decision open.
@@ -37,6 +49,20 @@ Start a session by watching a run or reading a trace from an active line. Find a
 **Choose a comparison whose answer changes what you build.** When a long crawler turned poorly, one explanation was that its relay copied bends inaccurately. Another was that a joint needed to ease toward its neighbour’s bend over time. Substituting an exact delay still gave 13.7 food, while an exact gradual follower gave 17.2 on the same board. That justified schooling a follower. When cells that worked alone coiled the longer body, the next test became a chain of those cells. Only one of three trained starts ultimately worked at every tested length. Each result narrowed the question.
 
 To hand the work on, finish the notebook entry with the decision the evidence supports. Name what can now be reused, the condition where it breaks, and the observation the next experiment should try to explain. A failed trial that locates a missing sense or an unreachable movement can give the next session a better starting point than a higher score with no known cause.
+
+## How to abstract a problem with a homomorphism
+
+A useful abstraction begins with a question about change. If a body signal rises, a ring advances or two parts join, what must the next part still be able to predict? A **homomorphism** is a map that preserves the operations you name. This lets you study them in a simpler system and recognize when an existing part already performs them.
+
+1. **Name the states, operations and observation.** For a hunger counter, the operations might be “one increment”, “one decrement” and “wait”. The decision part reads the resulting level. For a prey reaction, ask separately whether its consumer needs urge strength, prey bearing, or both.
+2. **Write the map and try it both ways.** Let `h` map a concrete state to its abstract state. For each concrete operation `u`, name its abstract counterpart `U`. The test is `h(u(s)) = U(h(s))` for every allowed state `s`. In words, take a real step and then summarize it. Starting from the same state, summarize first and take the corresponding abstract step. Both routes should give the same answer. The required observation must also be recoverable from the abstract state.
+3. **Try to break the map.** Choose two different states that the map calls identical. Give them the same event. If their next abstract states or required observations differ, you have found the missing distinction. Refine the state, narrow the claim to reachable configurations, or give the consumer another port. Test reversals, boundaries and event sequences. For a learned part, declare the allowed error and lag and measure how error accumulates.
+
+**Worked example — a relay chain as a bounded counter.** In an ideal four-slice chain, let a filled prefix encode the level: `1100` means 2. An up-tick shifts a 1 in from the left, giving `1110`. Counting first gives 2, then incrementing gives 3. A down-tick shifts a 0 in from the right. At `0000` a down-tick leaves the count at 0, and at `1111` an up-tick leaves it at 4. These updates preserve the filled-prefix form, so counting filled slices preserves all three operations on those states.
+
+The restriction matters. Both `1100` and `0011` contain two ones. The same up-tick gives `1110` and `1001`, with counts 3 and 2. If the physical chain can develop gaps, the count alone cannot predict its next value. The ideal mapping is exact on filled prefixes. The trained two-way relay approximated counting within 2.5–4% across three training seeds at 1×–3× density and failed at ½×. Use those measured limits when reusing it. [Two-way relay implementation](library/twoway.py)
+
+**Apply it to a new creature school.** A proposed fish school could map left-fish and right-fish scenes to the same urge strength at equal hunger and cue strength. That is a candidate abstraction for wanting to seize prey. To test it, mirror the scene and vary hunger in both versions. Predict equal urges and mirrored reaches, with bearing carried on a separate port. If both arms reach the same way, inspect where the board lost direction. The map can serve the reaction while the movement part still needs to know which side the fish is on.
 
 ## Think like this
 
@@ -101,6 +127,7 @@ they average far below it, σ is too large.
 - [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
 - [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+- [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.
 - [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite
 - [ ] `AVG=1`, density ½×–3× (or curriculum density 1 first); jitter 0.05
 - [ ] Prediction, baseline and early screen logged before running. Report training seeds separately from placements and worlds. Keep selection cases separate from fresh tests.
@@ -446,3 +473,11 @@ These are dated accounts of the objectives used at the time. The earlier seek, g
 - **Screen in the body, early and often (12-09 PM):** 12 short runs on training-side scenes rank seeds as the 192-run fresh test does and flag
   latching by step 1,000; a seed's snapshots swing in and out of latching, so screen every snapshot and keep the best clean one. Retraining
   on the toy's newer bend board did not beat the old cell there (best tie): scenes that all start cold teach a start-up program, not a reading.
+
+## Testing a mirror seam
+
+When two copies of a part should have opposite effects, draw each local frame and the frame in which their outputs meet. Mark the component that reverses on crossing the join. For BOLT, equal forward motor pulses add in translation and cancel in yaw. Each motor's effectiveness stays positive, and each socket can learn a different value. Crossing the terminals of one yaw connection gives the reversal while both sockets run the same update.
+
+Hold the local rule, initial state and stimulus fixed. Compare a straight join, one mirror seam and two successive mirror seams. For a reflection, one crossing reverses the selected component and two restore it. Check the other components too. Then mirror the whole experiment, including the body's asymmetry and the sensor frame. Predict which measured signals reverse, which stay unchanged and which learned states exchange places. For BOLT, moving a weak motor to the opposite side should exchange the two learned responses and reverse the turn at every tick.
+
+The [ribbon seam kit](ribbon/kit.py) tests this principle by moving joins around a spatial loop. A two-terminal socket can establish the same orientation law at a scalar port. A claim about spatial geometry needs a spatial realization and its own controls. If the mirrored body fails the test, inspect port orientation, timing and unmatched physical asymmetries before training a separate rule for each side.

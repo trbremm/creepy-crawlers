@@ -1,0 +1,64 @@
+Host port and replay
+test_bump_controller_matches_twin_after_worker_restart (sphero.check_hardware.HardwareChecks.test_bump_controller_matches_twin_after_worker_restart) ... ok
+test_motion_frame_and_heading (sphero.check_hardware.HardwareChecks.test_motion_frame_and_heading) ... ok
+test_neutral_command_uses_the_device_stop (sphero.check_hardware.HardwareChecks.test_neutral_command_uses_the_device_stop) ... ok
+test_observe_keeps_motors_idle (sphero.check_hardware.HardwareChecks.test_observe_keeps_motors_idle) ... ok
+test_stop_after_invalid_output (sphero.check_hardware.HardwareChecks.test_stop_after_invalid_output) ... ok
+test_stop_after_stream_loss (sphero.check_hardware.HardwareChecks.test_stop_after_stream_loss) ... ok
+test_worker_deadline (sphero.check_hardware.HardwareChecks.test_worker_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.704s
+
+OK
+Twin regression checks
+TAP version 13
+# Subtest: matched impacts have the same location and pre-impact speed and follow the impulse law
+ok 1 - matched impacts have the same location and pre-impact speed and follow the impulse law
+  ---
+  duration_ms: 341.5939
+  type: 'test'
+  ...
+# Subtest: different restitution can make a moving and a still target share an impulse
+ok 2 - different restitution can make a moving and a still target share an impulse
+  ---
+  duration_ms: 25.4433
+  type: 'test'
+  ...
+# Subtest: finite-mass target conserves momentum and respects restitution
+ok 3 - finite-mass target conserves momentum and respects restitution
+  ---
+  duration_ms: 2.2379
+  type: 'test'
+  ...
+# Subtest: swept disks and walls catch an impact within one large step
+ok 4 - swept disks and walls catch an impact within one large step
+  ---
+  duration_ms: 0.9369
+  type: 'test'
+  ...
+# Subtest: controller sees only sampled observations and cannot mutate the plant
+ok 5 - controller sees only sampled observations and cannot mutate the plant
+  ---
+  duration_ms: 8.1892
+  type: 'test'
+  ...
+# Subtest: save verification rows when requested
+ok 6 - save verification rows when requested
+  ---
+  duration_ms: 0.2179
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 543.8287
+Browser fixture
+Chrome passed: twin rendering, JSONL import, scrub at 0.10 s, reset, return to twin
+Windows BLE discovery
+No BOLT or SPRK+ discovered.

@@ -11,12 +11,15 @@ REVIEW.md; the date in brackets is the entry to read. What comes next is in `ROA
 
 The sphere showed that these can differ a lot.
 
+Identify any handwritten scaffold on which a result depends, including ideal senses and decision rules around the part. Record its port and whether the scaffold was active in the reported trial. List a handwritten reference as a scaffold even when it passes every fixture.
+
 ## Exact and schooled reference parts
 
 These are reusable at their documented interfaces. Readiness on the spatial shelf also requires a standard field port and density transfer.
 
 | Part | Interface and evidence |
 |---|---|
+| [Paired actuator response calibration](docs/catalog/calibration/paired-response.js) | Two signed unit-effect traces and one timestamped scalar observation yield two persistent actuator effectiveness estimates. The local update is supplied. Frozen estimates transferred on 6/6 parallel-drive carriage fixtures with a five-tick sensor delay, and BOLT reproduced all 18 archived race runs. Independent excitation is needed to distinguish the drives. [Port and limits](log/2026-12-11/2210-shelf-transfer-for-two-local-actuator-response.md) |
 | [Capacitor](volumes/README.md#capacitor-volume) | Signed current and drain gate give stored charge, release, leakage and spill. The exact descriptor passed 2,304 store-ticks. |
 | [Streamed curve fitters](volumes/README.md#streamed-curve-fitting) | Sample a line or quadratic and query the fitted curve. All 3,105 held-out predictions across 189 streams passed against least squares. The descriptor uses a paused settling phase. |
 | [Local reflex with acceptance](volumes/REFLEX_METHOD.md#schooled-reflex) | Stimulus, delayed relief, and actuator acceptance feed learned scalar components. All three seeds passed 108 clear and 108 blocked single-request fixtures each. Spaced pulses can rearm the circuit. |

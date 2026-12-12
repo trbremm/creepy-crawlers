@@ -3,6 +3,8 @@
 This is independent of the legacy planar world and its positional indices.
 Joint targets are a hand-written diagnostic, not a trained walking controller.
 """
+from pathlib import Path
+
 import numpy as np
 import mujoco
 
@@ -51,12 +53,32 @@ def xml():
 
 
 class SpatialBody:
-    def __init__(self):
-        self.model = mujoco.MjModel.from_xml_string(xml())
+    def __init__(self, *, morphology='foundation', terrain=None):
+        if terrain is not None and morphology != 'human':
+            raise ValueError('terrain fixtures require the human morphology')
+        if morphology == 'foundation':
+            self.model = mujoco.MjModel.from_xml_string(xml())
+        elif morphology == 'human':
+            path = Path(__file__).with_name('human_spatial.xml')
+            if terrain is None:
+                self.model = mujoco.MjModel.from_xml_path(str(path))
+            else:
+                self.model = mujoco.MjModel.from_xml_string(terrain.model_xml(path))
+        else:
+            raise ValueError(f'unknown spatial morphology: {morphology!r}')
         self.data = mujoco.MjData(self.model)
-        self.joints = {n: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, n) for n in JOINTS}
-        self.actuators = {n: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, 'drive_' + n) for n in JOINTS}
+        self.joints = {}
+        self.actuators = {}
+        for actuator in range(self.model.nu):
+            joint = int(self.model.actuator_trnid[actuator, 0])
+            name = mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, joint)
+            self.joints[name] = joint
+            self.actuators[name] = actuator
         self.floor = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, 'floor')
+        self.ground_geoms = {self.floor}
+        if terrain is not None:
+            self.ground_geoms.update(i for i in range(self.model.ngeom)
+                                     if self.model.geom(i).name.startswith('terrain_'))
         self.feet = {s: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, s + '_sole') for s in ('right', 'left')}
         self.vestibular_sensors = {name: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, 'vestibular_' + name) for name in ('gyro', 'accel')}
         mujoco.mj_forward(self.model, self.data)
@@ -73,14 +95,19 @@ class SpatialBody:
         return {n: float(self.data.qvel[self.model.jnt_dofadr[j]]) for n, j in self.joints.items()}
 
     def drive(self, torque):
-        unknown = set(torque) - set(JOINTS)
+        unknown = set(torque) - self.actuators.keys()
         if unknown: raise ValueError(f'unknown joints: {sorted(unknown)}')
         self.data.ctrl[:] = 0
         for name, value in torque.items(): self.data.ctrl[self.actuators[name]] = value
 
     def contacts(self):
-        pairs = [{self.data.contact[i].geom1, self.data.contact[i].geom2} for i in range(self.data.ncon)]
-        return {side: {self.floor, geom} in pairs for side, geom in self.feet.items()}
+        touched = set()
+        for contact in self.data.contact:
+            if contact.geom1 in self.ground_geoms:
+                touched.add(contact.geom2)
+            if contact.geom2 in self.ground_geoms:
+                touched.add(contact.geom1)
+        return {side: geom in touched for side, geom in self.feet.items()}
 
     def fallen(self):
         pelvis = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis')

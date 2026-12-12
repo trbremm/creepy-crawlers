@@ -1,0 +1,3 @@
+## 2026-12-11 23:48 — Prediction for switching to live touch at release
+
+Reproduce the seven steady-cue holds selected in the previous shared-checkout control archive. Compare steady throughout with steady for the one-second wrap then live for the two-second free phase, keeping the same bend cell and recurrent state across release. Start BOLT fresh at release. Predict the first live field will shift its peak or strength as the arm has wrapped. A fresh live hold licenses testing the archived matched conditioning histories at cells 24 and 48 immediately before the switch, sensory only, with identical release mechanics. If all slip, compare the live field at release and over time to distinguish an immediate mismatch from later drift. No checkpoint fitting.

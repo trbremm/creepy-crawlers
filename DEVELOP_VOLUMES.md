@@ -37,3 +37,5 @@ Keep raw outcomes under unique filenames and record how to reproduce them in the
 ## Worked starting point
 
 Run `python volumes/check_engine.py` from the checkout root to verify the exact engine. In the [streamed curve-fitting bench](volumes/README.md#streamed-curve-fitting), you can inspect basis construction, product trace retention, and coefficient readout independently. The proposed first exercise replaces one product trace while the other traces and solver stay exact. Compare a compact recurrent layout with a simple control using the same port, then check whether the assembled circuit still fits lines and quadratics. The proposed port geometry is recorded in the [curve-fitting port notes](volumes/README.md#shape-and-topology-for-the-trained-port).
+
+For paired parts with opposite physical effects, trace the orientation through each socket and test composition of the joins. The [mirror-seam method](SCHOOLS.md#testing-a-mirror-seam) gives a matched control and a whole-body swap test.

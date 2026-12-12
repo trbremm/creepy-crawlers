@@ -1,6 +1,7 @@
 /** Matched single-contact trials using the live spatial feeding world. */
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import loadMujoco from '../../../docs/tentacle/mujoco.js';
 import * as Spatial from '../../../docs/tentacle/spatial.mjs';
 
@@ -14,7 +15,7 @@ function extract(start, end) {
 }
 const controllerSource = extract('var CELL_NIN', '\nconst $ = id =>')
   .replace(/(spatial\.driveDepth[\s\S]+?)(      A\.act =)/,
-    '$1      opts.probeGrip?.(S, A, segBall[A.i]);\n$2');
+    '$1      opts.probeGrip?.(S, A, segBall[A.i], touch[A.i]);\n$2');
 const { makeHoles, makeFeel, CELL_STRETCH } = new Function(
   `${controllerSource}
   ${extract('const SQUISH_ATTR =', ';')};
@@ -83,7 +84,7 @@ function driveCarry(world, arm, point, mouth) {
   }
 }
 
-function trial(segment, degrees, mode, farther) {
+export function trial(segment, degrees, mode, farther, recordTouch = null) {
   const angle = degrees * Math.PI / 180;
   const direction = [Math.cos(angle), Math.sin(angle)];
   let first = -1, last = -1, contactTicks = 0, current = 0, longest = 0;
@@ -98,18 +99,22 @@ function trial(segment, degrees, mode, farther) {
     spatial: Spatial, water: true, selfSolid: true, shapes: true,
     cell: { p: Float64Array.from(CELL_STRETCH.p), v: CELL_STRETCH.v },
     feel, touch: 'wrap', skin: 0.025, tipGrip: 40,
-    probeGrip(world, arm, contacts) {
+    probeGrip(world, arm, contacts, touch) {
       if (prey < 0) return;
-      if (carryOnly) {
+      if (carryOnly || recordTouch) {
         const { x, y, z } = world.ball[prey];
         const point = [x, y, z];
         const distance = Math.hypot(...point.map((value, k) => value - mouth[k]));
         assert(Number.isFinite(distance));
         minimumMouthDistance = Math.min(minimumMouthDistance, distance);
-        if (tick % 5 === 0 || world.eaten || world.slipped || world.dropped) {
+        if (carryOnly && (tick % 5 === 0 || world.eaten || world.slipped || world.dropped)) {
           trace.push({ tick, distance, contact: contacts.includes(prey) });
         }
         if (mode === 'coupled' && arm.held === prey && arm.G) driveCarry(world, arm, point, mouth);
+        if (recordTouch) {
+          recordTouch.samples.push({ tick, distance, contact: contacts.includes(prey), touch: Math.max(...touch) });
+          recordTouch.observe?.(world, arm, prey, contacts, tick);
+        }
       }
       const hit = contacts.lastIndexOf(prey);
       if (hit >= 0) {
@@ -118,7 +123,8 @@ function trial(segment, degrees, mode, farther) {
         contactTicks++;
         longest = Math.max(longest, ++current);
       } else current = 0;
-      if (arm.held === prey && (mode === 'full' || mode === 'projected')) {
+      const scheduledHook = recordTouch?.trigger != null && tick >= recordTouch.trigger;
+      if (arm.held === prey && (mode === 'full' || mode === 'projected' || scheduledHook)) {
         grip(world, arm, segment, mode === 'full' ? direction : [direction[0], 0]);
       }
     },
@@ -138,6 +144,9 @@ function trial(segment, degrees, mode, farther) {
     assert(prey >= 0);
     for (; tick < 325; tick++) {
       world.step();
+      if (recordTouch && !recordTouch.observe) {
+        recordTouch.samples.at(-1).touch = Math.max(...arm.touch);
+      }
       if (world.eaten || world.slipped || world.dropped || !world.ball[prey].on) break;
     }
     assert.equal(first, 0, 'The fixture must give immediate contact');
@@ -149,24 +158,28 @@ function trial(segment, degrees, mode, farther) {
   } finally { world.free(); }
 }
 
-const cases = [];
-const distances = carryOnly ? [true] : [false, true];
-const modes = carryOnly ? ['learned', 'coupled'] : ['learned', 'projected', 'full'];
-for (const farther of distances) {
-  for (const segment of [8, 9, 10]) {
-    for (const degrees of [0, 45, 90, 135, 180, 225, 270, 315]) {
-      for (const mode of modes) cases.push(trial(segment, degrees, mode, farther));
+function main() {
+  const cases = [];
+  const distances = carryOnly ? [true] : [false, true];
+  const modes = carryOnly ? ['learned', 'coupled'] : ['learned', 'projected', 'full'];
+  for (const farther of distances) {
+    for (const segment of [8, 9, 10]) {
+      for (const degrees of [0, 45, 90, 135, 180, 225, 270, 315]) {
+        for (const mode of modes) cases.push(trial(segment, degrees, mode, farther));
+      }
     }
   }
+  const stamp = new Date().toISOString().replace(/[-:.]/g, '');
+  const prefix = carryOnly ? 'tentacle_carry_' : 'tentacle_grip_';
+  const output = new URL('../../../walk/results/' + prefix + stamp + '.json', import.meta.url);
+  writeFileSync(output, JSON.stringify(cases, null, 2) + '\n', { flag: 'wx' });
+  console.table(distances.flatMap(farther => modes.map(mode => {
+    const rows = cases.filter(row => row.mode === mode && row.farther === farther);
+    return { farther, mode, trials: rows.length, deliveries: rows.reduce((sum, row) => sum + row.delivered, 0),
+      contactHalfSecond: rows.filter(row => row.longest >= 25).length,
+      contactTicks: rows.reduce((sum, row) => sum + row.contactTicks, 0) };
+  })));
+  console.log(output.pathname);
 }
-const stamp = new Date().toISOString().replace(/[-:.]/g, '');
-const prefix = carryOnly ? 'tentacle_carry_' : 'tentacle_grip_';
-const output = new URL('../../../walk/results/' + prefix + stamp + '.json', import.meta.url);
-writeFileSync(output, JSON.stringify(cases, null, 2) + '\n', { flag: 'wx' });
-console.table(distances.flatMap(farther => modes.map(mode => {
-  const rows = cases.filter(row => row.mode === mode && row.farther === farther);
-  return { farther, mode, trials: rows.length, deliveries: rows.reduce((sum, row) => sum + row.delivered, 0),
-    contactHalfSecond: rows.filter(row => row.longest >= 25).length,
-    contactTicks: rows.reduce((sum, row) => sum + row.contactTicks, 0) };
-})));
-console.log(output.pathname);
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

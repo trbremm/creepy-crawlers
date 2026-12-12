@@ -80,6 +80,13 @@
         <p class="small">Targets run at 0.24 m/s. The chart shows sampled acceleration. The table and export include simulator truth for scoring.</p>
         <p class="small">The beetle is drawn around a planar ball model. The ball parameters are provisional until measured on the hardware.</p>
       </div>
+      <div class="panel stats" id="hardware">
+        <h2>Robot recording</h2>
+        <p class="small">Open a JSON Lines recording from the SPRK+ or BOLT host runner. The plot follows odometry and the commanded speed over the run.</p>
+        <label>Open recording <input id="hardware-file" type="file" accept=".jsonl,application/jsonl"></label>
+        <button id="hardware-close" type="button" hidden>Return to twin</button>
+        <p id="hardware-status" class="small" role="status"></p>
+      </div>
     </section>
   </main>
   <script src="../style/pyro.js"></script>

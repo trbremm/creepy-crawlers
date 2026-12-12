@@ -70,3 +70,44 @@ Run `node sphero/check-tree-memory.mjs` to replay the two-memory curved fork, si
 Run `node sphero/school-tree-recall.mjs` to train the curved fork's shared recall input with the arena and motor frozen. The [school report](../log/2026-12-11/1719-local-bolt-recall-switches-on-cue-but-misses.md) covers missing samples, contradictory evidence and floor transitions during rolling.
 
 Open the [interactive memory arena](../docs/bolt/recall.html) to play held-out cue histories, compare the stateful and current-only recall rules, or swap outcomes at a chosen tick. The two rolling traces show loss and recovery of grip. Rebuild the compact browser inputs from the archived school with `node sphero/export-recall-toy.mjs`.
+
+Run `node sphero/school-experience.mjs` for the live rolling-sphere school on delayed satisfaction and plastic recall writes. In the BOLT twin run, switch between the two practice histories to transplant acquired writes into the same pilot. Practice again runs 16 fresh individual approaches. [Experiment and matched controls](../log/2026-12-11/2154-bolt-local-consequence-traces-and-memory.md).
+
+## Run on a SPRK+ or BOLT
+
+The PC runs the brain and exchanges observations and roll commands with each robot over Bluetooth Low Energy. Each session selects one body by address and creates one fresh controller. [Sphero Edu for Windows supports both models](https://help.sphero.com/sphero-support/sphero-edu-device-compatibility). The host runner uses the community [SpheroV2 SDK](https://pypi.org/project/spherov2/0.12.1/) and Bleak.
+
+From the repository root in PowerShell, with Python and Node installed:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r sphero/requirements-hardware.txt
+$spheroPython = '.\.venv\Scripts\python.exe'
+& $spheroPython sphero/hardware.py scan
+```
+
+Charge and wake the robots, then disconnect Sphero Edu before opening a host session. Set `$sprk` and `$bolt` to the corresponding addresses printed by `scan`. Start with separate stationary recordings:
+
+```powershell
+& $spheroPython sphero/hardware.py observe --address $sprk --out sprk-still.jsonl
+& $spheroPython sphero/hardware.py observe --address $bolt --out bolt-still.jsonl
+```
+
+Next, clear a level floor area and commission one robot at a time. The pulse is scheduled for about 0.3 seconds at 20 device motor units, with the remaining time used to record the stop. Use a second recording and `--bearing 90` to check the leftward direction as well as straight ahead. Compare odometry with marked floor directions and measure speed and stop latency for each body.
+
+```powershell
+& $spheroPython sphero/hardware.py pulse --arm --address $sprk --out sprk-pulse.jsonl
+& $spheroPython sphero/hardware.py pulse --arm --address $bolt --out bolt-pulse.jsonl
+```
+
+Open the files under **Robot recording** in the [Sphero twin](../docs/sphero/index.html) served as described above. The JSON Lines log keeps raw sensor fields, host timestamps, requested and sent commands, and a stop record if the SDK call returns. Each output file is created exclusively.
+
+After measuring direction and drive response, use `controller --arm --address ADDRESS --gain UNITS_PER_MPS --out RUN.jsonl MODULE.mjs`. Set `--heading-zero` if a known device heading other than zero corresponds to the locator's forward axis. The module uses the same `createController()` entry point as the twin. Use independent addresses and output paths for separate controllers. Timing with both robots connected still needs a physical check.
+
+### Hardware port and evidence
+
+- The first locator sample defines the origin. Device right and forward map to arena negative y and positive x. Locator and velocity are converted from cm and cm/s. Heading is converted from counterclockwise radians to clockwise device degrees. Observations use the monotonic host clock at notification delivery.
+- The device is asked for a 100 ms stream. The acceleration port uses a difference of two odometry velocities over their measured receipt interval. Raw accelerometer and attitude are included in the log. This acceleration estimate is a scaffold at the same planar port as the twin. Replace it when a gravity-compensated estimate tracks matched starts, stops, and impacts on both bodies with lower error or latency against external tracking.
+- The pulse is a handwritten drive scaffold. It gives the roll port a known command at bring-up. A frozen board can take the same port after matching the direction, stop and latency checks from reset. The pulse's conversion of 20 motor units to a nominal 0.1 m/s is provisional. The controller path requires a per-body measured gain.
+- Motor runs require explicit arming, cap output at 30 device units and end within a five-second sampling window. The host attempts to stop on normal exit, interruption, stale samples, and failed controller replies. A lost Bluetooth link or blocked SDK call can delay or prevent delivery of the stop.
+- With no robot connected, run `python -m unittest sphero.check_hardware` and `node --test sphero/check.mjs`. These exercise the port with an isolated fake transport and replay the existing twin controller through the same cross-process interface.
