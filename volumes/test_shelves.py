@@ -53,3 +53,12 @@ class ShelfTests(unittest.TestCase):
         self.assertTrue(all(o["made_of"] in S.MADE_OF for o in data["outside"]))
         mixed, = [b for b in data["boards"] if b["id"]=="mixed"]
         self.assertEqual(mixed["nodes"],{"compiled":6,"geometry":1})
+
+    def test_density(self):
+        data = S.inventory()
+        ready = [r for r in data["parts"] if r["status"]=="ready"]
+        self.assertFalse([r["id"] for r in ready if not r["density"]],
+                         "Give these ready parts a density line (library/density_status.py)")
+        relay, = [r for r in data["parts"] if r["id"]=="relay_avg_s3"]
+        self.assertEqual(relay["density"]["verdict"],"holds-1x-3x")
+

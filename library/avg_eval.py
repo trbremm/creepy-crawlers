@@ -1,6 +1,8 @@
 """Old shelf parts against their averaged retrains (LOG 2026-12-08 16:11): each part on its own job's test, at its trained density and at
 other densities (library/density.DenseStrip: m copies per point jittered 0.05, or a random share for m < 1).
   python library/avg_eval.py <part> [<part> ...]   -> library/results/avg_eval/<part>.json
+Fresh clouds (log 2026-12-12, density audit): SEEDBASE=<int> (default 4242) moves every cloud draw, OUT=<folder> (default avg_eval)
+writes library/results/<OUT>/<part>.json. ½x now uses even field rings (density.EVEN_FIELD=1, the default since log 2026-12-09).
 Settings: m1 (exact, plain port.Strip), m1j (jitter 0.05), m0.5, m2, m3; 'avg' = links divided by m; old parts also 'sum' (as trained).
 At m = 1 exact both rules are the same. One jitter draw per setting (rng fixed per setting, the same for every part)."""
 import os, sys, json, time
@@ -12,14 +14,19 @@ DN.KEEP_HEAR = False; _Plain = PT.Strip
 SETTINGS = [('m1', 1.0, 0), ('m1j', 1.0, 1), ('m0.5', 0.5, 0), ('m2', 2.0, 0), ('m3', 3.0, 0)]
 
 
-def use(m, jit, rule, seed):
+def use(m, jit, rule, seed, field=False):
     DN.JIT1 = jit; rng = np.random.default_rng(seed)
+    if field:   # field part (library/fieldpart.py): a fresh even sample at density m, jittered 0.05 (m1 exact = sigma 0)
+        import fieldpart as FP; FP.use(m, rng, 0.0 if (m == 1 and not jit) else None); return
     PT.Strip = _Plain if (m == 1 and not jit) else (lambda slots, loop=False: DN.DenseStrip(slots, m, rule == 'avg', rng))
 
 
 @torch.no_grad()
 def test(name):
-    meta = lib.meta(name); p = lib.load(name); job = meta['job']; ver = meta.get('version', '') or ''
+    meta = lib.meta(name); job = meta['job']
+    if meta.get('field'):
+        import fieldpart as FP; p = FP.load(name)
+    else: p = lib.load(name); ver = meta.get('version', '') or ''
     if job == 'relay':
         return {f'followed_{k}': SC.relay_score(p, pc, np.random.default_rng(sd))['followed'] for k, pc, sd in (('12', [12], 912), ('24', [24], 924), ('j4_24', [4] * 6, 974))}
     if job in ('body', 'invert'):
@@ -58,14 +65,15 @@ def test(name):
 
 
 def main():
-    os.makedirs(f'{HERE}/results/avg_eval', exist_ok=True)
+    out_dir = f"{HERE}/results/{os.environ.get('OUT', 'avg_eval')}"; base = int(os.environ.get('SEEDBASE', '4242'))
+    os.makedirs(out_dir, exist_ok=True)
     for name in sys.argv[1:]:
-        t0 = time.time(); avg = '_avg' in name or 'dens_norm' in name; res = dict(part=name, settings={})
+        t0 = time.time(); field = bool(lib.meta(name).get('field')); avg = '_avg' in name or 'dens_norm' in name or field; res = dict(part=name, settings={})
         for key, m, jit in SETTINGS:
             for rule in (('avg',) if (avg or m == 1) else ('sum', 'avg')):
-                use(m, jit, rule, 4242 + int(10 * m) + jit); res['settings'][f'{key}_{rule}'] = test(name)
-        PT.Strip = _Plain; DN.JIT1 = 0; res['secs'] = round(time.time() - t0)
-        json.dump(res, open(f'{HERE}/results/avg_eval/{name}.json', 'w'), indent=1); print(name, json.dumps(res['settings']), flush=True)
+                use(m, jit, rule, base + int(10 * m) + jit, field); res['settings'][f'{key}_{rule}'] = test(name)
+        PT.Strip = _Plain; DN.JIT1 = 0; res['secs'] = round(time.time() - t0); res['seedbase'] = base; res['even_field'] = DN.EVEN_FIELD
+        json.dump(res, open(f'{out_dir}/{name}.json', 'w'), indent=1); print(name, json.dumps(res['settings']), flush=True)
 
 
 if __name__ == '__main__':

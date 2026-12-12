@@ -38,5 +38,28 @@
  "log": "LOG 2026-12-08 (shelf retrain with averaging)",
  "version": "v1",
  "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
- "swap": "on the shelf: meets its bar and matches or beats the worst ready old nangle part on every datasheet test (LOG 2026-12-08 (shelf retrain with averaging, results))"
+ "swap": "on the shelf: meets its bar and matches or beats the worst ready old nangle part on every datasheet test (LOG 2026-12-08 (shelf retrain with averaging, results))",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+  "seeds": "3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".26-.29 cos RMSE",
+   "1": ".04",
+   "2": ".04-.05",
+   "3": ".04"
+  },
+  "fix": "nangle_field_s1-3 (12-12) hold 0.5x: .05-.09",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

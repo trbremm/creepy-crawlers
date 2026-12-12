@@ -58,5 +58,27 @@
  "log": "LOG 2026-12-08 (shelf retrain with averaging)",
  "version": "v1",
  "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
- "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "all 12 training slices followed (RMSE < 0.25)",
+  "seeds": "2 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".83-1.00 (avg_s3 1.00 in 3/3 clouds)",
+   "1": "1.00",
+   "2": ".83-1.00",
+   "3": "1.00"
+  },
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

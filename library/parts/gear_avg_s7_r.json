@@ -247,5 +247,28 @@
    "step": 4000,
    "loss": 0.9174
   }
- ]
+ ],
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
+  "seeds": "2 ready seeds of 8",
+  "source": "PARTS.md Gear + ruler",
+  "results": {
+   "0.5": "label acc .58-.69",
+   "1": ".72-.79",
+   "2": ".69-.77 (crevice 15/24 vs 21/24 at 1x)",
+   "3": ".71-.75"
+  },
+  "fix": "board at 2x-3x weaker than 1x (crevice 15 vs 21 of 24); 0.5x board untested",
+  "evidence": [
+   "PARTS.md Gear + ruler"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

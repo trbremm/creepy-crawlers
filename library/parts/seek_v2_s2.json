@@ -42,5 +42,19 @@
  "minutes": 25.1,
  "log": "LOG 2026-12-08 10:34 (design)",
  "version": "_v2",
- "superseded": "v3 (taught the one-tick-late target)"
+ "superseded": "v3 (taught the one-tick-late target)",
+ "density": {
+  "verdict": "superseded",
+  "tested": {
+   "0.5": null,
+   "1": true,
+   "2": null,
+   "3": null
+  },
+  "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
+  "seeds": "",
+  "source": "library/density_registry.json",
+  "fix": "superseded by seek_v3 (12-08); never density-tested",
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

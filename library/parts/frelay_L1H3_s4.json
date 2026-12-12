@@ -82,5 +82,28 @@
   }
  },
  "minutes": 9.1,
- "log": "log/2026-12-09 low density"
+ "log": "log/2026-12-09 low density",
+ "density": {
+  "verdict": "fails-own-bar",
+  "tested": {
+   "0.5": false,
+   "1": false,
+   "2": false,
+   "3": false
+  },
+  "bar": "its school's bar (see results)",
+  "seeds": "2 seeds x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".25-1.00",
+   "1": ".42-1.00",
+   "2": ".67-1.00",
+   "3": ".83-1.00"
+  },
+  "note": "s4 holds 12 slices at 1x-3x and .75-1.00 at 0.5x; s2 fails at 1x",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

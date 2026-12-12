@@ -30,7 +30,7 @@ Three results from the [extrapolation school](cog_orient/RESULTS.md) show how to
 
 ## 4. Train one role and verify it after assembly
 
-Train the smallest remaining part with density-averaged links. Keep the reference and already working parts frozen. Score the output through the standard port with its actual lag. Use at least three seeds per arm and include stalled runs. Check other densities with jitter, late input, unseen amplitudes, and any change in size or orientation the proposed topology should support. Then replace only that part in the original circuit and rerun its end-to-end checks. [Training and shelf checklist](SCHOOLS.md#the-recipe)
+Train the smallest remaining part with density-averaged links. Keep the reference and already working parts frozen. Score the output through the standard port with its actual lag. Use at least three seeds per arm and include stalled runs. Check other densities with jitter, late input, unseen amplitudes, and any change in size or orientation the proposed topology should support. Then replace only that part in the original circuit and rerun its end-to-end checks. Record the density result in the part's metadata `density` block; `python library/density_status.py --check` fails without it. A part made of 16 fixed points loses some of them at ½×; school it as a field part (`FIELD=1`) when ½× matters. [Training and shelf checklist](SCHOOLS.md#the-recipe)
 
 Keep raw outcomes under unique filenames and record how to reproduce them in the [lab notebook](LOG.md). Report how many starts passed, the range of errors and settling times, and the conditions where transfer failed. Follow the [project handoff](CLAUDE.md) for shelf, journal, and toy updates.
 
