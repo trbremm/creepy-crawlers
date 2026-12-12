@@ -20,6 +20,7 @@ export function apartment({seed=11,scene='steady',drift=12}={}){
   const lamps=[[1.15,.85,380],[3.95,1.55,240],[2.25,3.35,300]]
     .map(([x,y,p])=>[x+.12*noise(),y+.12*noise(),p*(1+.07*noise())]);
   const scale=1+.055+.01*noise(),sign=seed%2?1:-1;
+  const extraLamp=[3.5,.65,210];
   const path=[];
   const point=(a,d)=>[2.5+(1.77+d)*Math.cos(a)+.21*Math.sin(2*a+phase),
     2+(1.32+d)*Math.sin(a)+.17*Math.sin(3*a+phase)];
@@ -33,18 +34,26 @@ export function apartment({seed=11,scene='steady',drift=12}={}){
     const pos=point(a,offset),stride=dist(pos,prev);
     travel+=stride;
     const off=scene==='outage'&&pass===1;
-    const lux=scene==='uniform'?310:lamps.reduce((s,[x,y,p],j)=>{
+    // The compressed day is a fixture. Only the resulting lux enters memory.
+    const middle=pass===1;
+    const dark=middle&&(scene==='dark'||scene==='window');
+    const extra=(middle&&scene==='extra')||(pass>0&&scene==='permanent');
+    const sun=middle&&scene==='day'&&i<200?Math.sin(Math.PI*(i-100)/100)**2:
+      middle&&scene==='window'?1:0;
+    const daylight=scene==='diffuse'&&middle?100:sun*(80+420*Math.exp(-pos[0]/2));
+    const sources=extra?[...lamps,extraLamp]:lamps;
+    const lux=scene==='uniform'?310:dark?2+daylight:sources.reduce((s,[x,y,p],j)=>{
       if(off&&j===0)return s;
       const r2=(pos[0]-x)**2+(pos[1]-y)**2;
       return s+p/(1+r2/2.15**2)**1.5;
-    },45);
+    },45+daylight);
     const angle=Math.atan2(pos[1]-prev[1],pos[0]-prev[0]);
     const reading={step:stride*(scale+.02*noise()),
-      yaw:angle+sign*travel*drift*Math.PI/1800+.022*noise(),lux:lux+3*noise()};
-    path.push({pos,pass,off,reading});
+      yaw:angle+sign*travel*drift*Math.PI/1800+.022*noise(),lux:Math.max(0,lux+3*noise())};
+    path.push({pos,pass,off,reading,dark,extra,sun,daylight});
     prev=pos;
   }
-  return {lamps,path,start};
+  return {lamps,extraLamp,path,start};
 }
 
 // Historical controls only. They never run on the learned path.

@@ -33,16 +33,31 @@ details{margin-top:16px}summary{cursor:pointer}
 </section>
 <aside>
 <h2 id="pass"></h2>
-<label>Room<select id="scene"><option value="steady">Fixed lights</option><option value="outage">One lamp off on pass two</option><option value="detour">Take a detour</option><option value="pace">Change pace</option><option value="uniform">Uniform light</option></select></label>
+<label>Room<select id="scene">
+<option value="steady">Fixed lights</option>
+<option value="day">Dawn to dusk · lamps on</option>
+<option value="dark">All lamps off at night</option>
+<option value="window">Window light alone</option>
+<option value="diffuse">Diffuse light · +100 lux</option>
+<option value="extra">One extra lamp</option>
+<option value="permanent">Extra lamp stays on</option>
+<option value="outage">One lamp off on pass two</option>
+<option value="detour">Take a detour</option><option value="pace">Change pace</option><option value="uniform">Uniform light</option></select></label>
+<small id="conditions"></small>
 <label>Memory and correction<select id="mode"><option value="trust">Learned match + learned trust</option><option value="learned">Learned match + fixed rules</option><option value="trail">Handwritten · 12 readings</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
 <label>Heading drift per 10 m · <output id="rate"></output><input id="drift" type="range" min="0" max="30" value="12"></label>
 <canvas id="light" width="520" height="150" aria-label="Brightness history of survey and return"></canvas>
 <small>Brown · first survey &nbsp; Blue · current pass</small>
 <dl><dt>Light</dt><dd id="lux"></dd><dt>Current guess</dt><dd id="guess"></dd><dt>Position / heading applied</dt><dd id="gains"></dd><dt>Corrections</dt><dd id="count"></dd><dt>Over 40 cm from match</dt><dd id="bad"></dd></dl>
 <div class="row"><button id="new">Next room</button><button id="failure">False match</button><button id="recover">Light returns</button></div>
+<button id="dusk">A mistake at dusk</button>
 <small id="case"></small>
 </aside></div>
 <p id="message"></p>
+<details><summary>Can BOLT remember the room by day?</summary>
+<p>Pass one records three lamps at night. On pass two, try a day of window light compressed into one circuit, all lamps off, or a fourth lamp. Pass three restores the survey lighting unless the extra lamp stays on.</p>
+<p>Across 48 simulated rooms, median error on pass two was 27 cm with steady lamps, 42 cm from dawn to dusk and 45 cm with an extra lamp. In darkness the ball relied entirely on motion and drifted 52 cm. Once the original lighting returned, median error fell to about 26–27 cm. Leaving the fourth lamp on gave 64 cm on pass three.</p>
+<p>The window is a smooth brightness gradient from the left wall. There are no moving shadows, sensor saturation or automatic exposure changes. The model never learns a second map during the replay.</p></details>
 <details><summary>What is remembered?</summary>
 <p>On the first pass BOLT stores light readings along its estimated path. A trained network compares the last twelve readings with every stretch of that survey. Each stretch gets a vote. A second learned vote uses the whole survey to say “unfamiliar”. A second network compares the bends, steps and light along both paths. It decides whether to act and what fraction of the position and heading differences to apply. Fixed rules instead impose a distance and angle limit, an eight-sample wait and fixed gains.</p>
 <p>Try <b>False match</b>. With one lamp dark, the recognizer suggests survey sample 13. Switch between learned trust and fixed rules at the same instant. Then choose <b>Light returns</b> to see what the ball does with a similar suggestion after the room brightens.</p>
