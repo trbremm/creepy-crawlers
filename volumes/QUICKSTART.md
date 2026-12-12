@@ -123,3 +123,7 @@ two checks: the part alone against the school runtime that trained it (`part_rep
 library/density.py in float64) and the whole board on probe drives. 50 of the 93 ready parts
 fit today; parts with two out slices, rings of columns and field-part clouds do not yet.
 `shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
+
+Several strip parts on one board: give each part a name under `parts` and use that name
+as the node's `op` ([example](boards/strip_mixed.json): a relay, an inverter and an adder
+compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of adapters are reserved.

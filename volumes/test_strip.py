@@ -29,7 +29,7 @@ class StripKernel(unittest.TestCase):
             with self.subTest(part=pid):
                 artifact = api.build(strip.unit_descriptor(pid, density))
                 message = api.verify(json.loads(api.encode(artifact)))
-                self.assertIn("replayed against its school runtime", message)
+                self.assertIn("school runtime", message)
 
     def test_replay_is_not_trivial(self):
         # Probe drives must move every part's output; a dead export would replay zeros.
@@ -94,3 +94,48 @@ class StripKernel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StripMixed(unittest.TestCase):
+    SOURCE = HERE/"boards/strip_mixed.json"
+
+    def test_three_parts_by_name(self):
+        artifact = api.build(api.read(self.SOURCE))
+        self.assertIn("3 parts replayed against their school runtime", api.verify(json.loads(api.encode(artifact))))
+        self.assertEqual(sorted(artifact["payload"]["part_replay"]), ["add", "invert", "relay"])
+
+    def test_unused_and_reserved_names(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["parts"]["spare"] = dict(spec["parts"]["relay"])
+        with self.assertRaisesRegex(ValueError, "unused"):
+            compile_mixed(spec)
+        spec = api.read(self.SOURCE)
+        spec["parts"]["dip_x"] = spec["parts"].pop("relay")
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            compile_mixed(spec)
+
+    def test_part_types_follow_the_export(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["modules"]["difference"]["nodes"]["sum"]["inputs"][0] = "carry.out"   # dip into an arrow port
+        with self.assertRaisesRegex(ValueError, "expected arrow64, found dip64"):
+            compile_mixed(spec)
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native_batch(self):
+        from .mixed_native import step_batch
+        from .native_board import NativeHandle, build
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        board = payload["board"]
+        with tempfile.TemporaryDirectory() as temp:
+            handle = NativeHandle(board, 2, path=build(board, Path(temp)/"brain.so"))
+            runners = [api.field_runner(board), api.field_runner(board)]
+            drive, steps = [c["ticks"] for c in payload["cases"] if c["name"] in ("drive", "steps")]
+            for a, b in zip(drive, steps):
+                rows = [a["inputs"], b["inputs"]]
+                for got, runner, row in zip(step_batch(handle, rows), runners, rows):
+                    want = runner.step(row)
+                    for key, (_, kind) in board["program"]["outputs"].items():
+                        for x, y in zip(api.vector(want[key], kind, key), api.vector(got[key], kind, key)):
+                            self.assertAlmostEqual(x, y, delta=api.TOLERANCE)

@@ -25,3 +25,9 @@ Director "Direct the volume compiler" (owner 20:52: Codex has stopped working on
 **What this is not.** Fixed-input replay of single parts at density 1 only. No part was tested at other densities here, no live body, and 'pair' parts (hold etc., used as mirror pairs) export the single cell; the board must wire the pair. The door's `compiles` count still reads 1 until `door.exported_ids()` reads `volumes/boards/strip/` (IR thread's file; asked).
 
 **Next.** (1) Mixed boards with any strip parts by name, so creature boards can be wiring files. (2) The fly adder on the shelf via the strip/cloud exporter, so the toys stop reading the toy export (debt/tech/2026-12-12-compiler-reads-fly-weights-from-the-toy-export.md). (3) A CloudStrip (field part) kernel for the 9 cloud parts. (4) Exports at ½x, 2x, 3x for parts whose density block says they pass.
+
+### Addendum (same PR): mixed boards take any strip part by name
+
+`volumes/mixed_board.py` is now generic: `parts` maps an operation name to a part; strip parts may take any name and get their export's port types; `shelf_relay` and `fly_field_adder` stay keyed by their own names (the mixed fly board is unchanged and still verifies at 1.1e-16, natively too). Every part must sit on a live path; adapter names are reserved. `mixed_native.py` emits one C++ namespace per part. Mixed artifacts with strip parts carry each part's school replay.
+
+Example board `volumes/boards/strip_mixed.json`: relay_avg_s3 carries `a`, wave_invert_s2 flips `b`, both enter sum_avg_s1 through `dip_x`. Prediction: output ≈ a − b two ticks late. Result on the four probe drives (32 ticks each, from tick 4): RMSE 0.009 quiet, 0.017 pulse, 0.036 smooth drive, 0.090 steps (the jumps cost most); the inverter alone tracks −b one tick late with RMSE 0.007–0.010. School replays of all three parts through the board build: max 1.2e-16; native C++ batch of 2: max 2.2e-16. Same caveats: density 1, fixed inputs, no body.
