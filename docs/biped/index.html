@@ -65,6 +65,18 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 </section>
 <section class="band"><div class="wrap" style="max-width:900px">
+  <h2 id="spatial-turn-cue">Which way is the goal?</h2>
+  <div class="stage">
+    <div class="fig" id="turn-board" style="aspect-ratio:2/1;cursor:default"><canvas id="turn-view" aria-label="Two arrows compare the goal measured from the head and the pelvis"></canvas></div>
+    <div class="side">
+      <label for="head-swivel">Head swivel <output id="swivel-value"></output></label>
+      <input id="head-swivel" type="range" min="-30" max="30" value="20">
+      <label><input id="turn-mirror" type="checkbox"> Reflect the scene</label>
+      <output id="turn-readings" class="readout" aria-live="polite"></output>
+      <p>The pelvis faces forward. Before reflection, the goal is 8° to its left. Swivel the head past the goal and compare the two bearings at equal need.</p>
+      <p class="note">This prescribed pose replay uses an ideal goal ray. Across 12 more rays in three compound poses, correcting with joint angles preserved the bearing. One mirrored join reversed the turn wish and two restored it. Walking remains untested here.</p>
+    </div>
+  </div>
   <details><summary>How it was built, and the numbers</summary>
   <h2>What was wrong the first time</h2>
   <p>On 12-01 the biped was the standard Walker2d robot, and whole controllers were trained by evolution: an oscillator volume, a small neural net, open-loop sines. The volume fell after two or three seconds in all 3 seeds; the net stayed up but limped or hopped on one leg, with a different gait in each seed. The lesson then: <b>balance, not rhythm, was the bottleneck</b>.</p>
@@ -125,6 +137,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </details>
 </div></section>
 <script src="../style/pyro.js"></script>
+<script src="turn-reference.js"></script>
 <script src="runs.js"></script>
 <script>{ const t = location.hash && document.querySelector(location.hash), d = t && t.closest('details'); if (d) { d.open = true; t.scrollIntoView(); } }</script>
 <script>
@@ -225,6 +238,6 @@ requestAnimationFrame(loop);
 if (window.BIPED_RESULTS) document.getElementById('resultsBody').innerHTML = window.BIPED_RESULTS;
 }
 </script>
-<script src="../style/pin.js" data-pin=".stage .fig"></script>
+<script src="../style/pin.js" data-pin="#stageBox, #turn-board"></script>
 </body>
 </html>
