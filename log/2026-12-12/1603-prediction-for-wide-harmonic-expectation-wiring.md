@@ -1,0 +1,4 @@
+## 2026-12-12 16:03 — Prediction for wide harmonic expectation wiring
+
+
+At fixed 50 Hz sampling and a one-second window, cover every positive integer frequency below Nyquist. A shared delay loop and 24 rotating vectors should match 24 separate 50-cell windings while storing fewer numbers. Compare against direct chains and include an alias. Keep signed phase. Add a divisor lattice using prime-ratio joins after the spectral readout. Expect the inverse to separate two synchronous harmonic families sharing a partial, under additive amplitudes decaying as 1/n. Try a missing fundamental and opposite phase at the shared component to find what the map loses. If inversion invents sources, retain raw channels and expose residuals instead of driving the worm from them. Exploratory diagnostic. Base 93cecff3.
