@@ -1,0 +1,26 @@
+# Rationality research backlog
+
+Deferred until work on rationality begins. No active assignment.
+
+## R1. Can a volume discover a law and decide when to use it?
+
+Newtonian orbital prediction is the motivating example. A compact state of masses, positions and velocities lets us predict selected features of planetary motion without tracking every detail of each planet. Could a creature discover a similarly useful rule for the volumes it depends on?
+
+### Discover an executable abstraction
+
+Let F advance the detailed state, A summarize it, and G advance the summary. For the same event u, test whether
+
+    A(F(x, u)) ≈ G(A(x), u)
+
+This is the homomorphism we want to approximate. Specify the observables, prediction horizon and acceptable error before fitting G. Look for two histories that A merges into the same state but that respond differently to the same next event. Save the pair. It tells us what the summary forgot.
+
+### Predict when to jump a level
+
+The conjecture is that a zeta function could reveal a bottleneck in looping or recursion where a higher-level rule becomes worth using. Define what counts as a loop, what accumulates, and how to measure it on a finite run. Derive a prediction before measuring the crossover. A divergent series alone cannot establish that a useful abstraction exists.
+
+1. Start with a recurrent volume. Vary recursion depth and feedback strength independently. Record computation, memory and prediction error.
+2. Compare detailed execution with a learned summary, including the cost of constructing and updating it. Find where the summary first saves work while meeting the same prediction tolerance.
+3. On fresh configurations, compare the zeta-based prediction of that crossover with simple depth and measured-cost baselines. If it adds no predictive value, keep the useful summary and drop the proposed trigger.
+4. Test whether a creature can choose between levels to predict the consequences of an action. Check which choices change when the summary misses a relevant distinction.
+
+The [relay scaling observation](../log/2026-12-12/1955-relay-depth-similarity-and-finite-zeta-weights.md) motivates the question. Similar first-arrival curves in a feedforward chain leave recurrence and later behavior open. See the [abstraction test](../SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism) and [DrFrankenstein backlog](../volumes/DRF_BACKLOG.md).
