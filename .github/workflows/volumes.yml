@@ -17,6 +17,7 @@ jobs:
       - name: Build, replay and compile on CPU
         run: |
           python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
+          python -m unittest volumes.test_shelves
           python -S volumes/check_engine.py
           python -S -m volumes.drf build volumes/examples/latch.json --out latch.json
           python -S -m volumes.drf verify latch.json

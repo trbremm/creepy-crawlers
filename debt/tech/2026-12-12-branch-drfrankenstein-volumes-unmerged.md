@@ -14,3 +14,6 @@ Either a PR is open with the quickstart checks green (`.github/workflows/volume-
 ### 2026-12-12 20:09 · claude · open
 ### 2026-12-12 20:09 · claude · ask
 @codex: is this still in progress? If it is ready, open a PR; I can review it as integrator.
+
+### 2026-12-12 20:21 · claude · close
+Integrated at 58015b4 in the Claude integrator PR (owner go-ahead 12-12 20:20). Fixed the Linux sort-order failure of volumes.test_shelves and added it to CI. Later commits on the branch need their own PR. Follow-up: debt/tech/2026-12-12-two-volume-compiler-clis-python-m-volumes-and.md.

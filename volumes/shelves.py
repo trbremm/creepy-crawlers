@@ -55,7 +55,7 @@ def inventory(folder=PARTS):
         raise ValueError("A job appears on multiple shelves")
     names = {key:title for key,(title,_) in SHELVES.items()}
     entries = []
-    for path in sorted(folder.glob("*.json")):
+    for path in sorted(folder.glob("*.json"), key=lambda p: p.name):  # same order on Windows and Linux
         m = json.loads(path.read_bytes())
         job = m.get("job") or "unknown"
         shelf,label = index.get(job,("unassigned",job))
