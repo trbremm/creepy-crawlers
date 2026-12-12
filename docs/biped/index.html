@@ -31,6 +31,13 @@ button:hover{background:var(--bg)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 button.on{background:var(--ink);color:var(--bg)}
 input[type=range]{accent-color:var(--ember);width:100%}
+.anatomy-figure{width:min(100%,106.66vh)}
+.anatomy-controls{gap:14px}
+.anatomy-controls label{font-weight:700}
+.anatomy-controls select{width:100%;margin-top:4px;padding:6px 12px;min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px}
+.anatomy-controls select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.anatomy-controls input[type=range]{display:block;min-height:32px;margin:0}
+.anatomy-controls output{color:var(--dim);font-size:14px}
 .readout{border-top:1px solid var(--line);padding-top:8px}
 .big{font-family:Alegreya,Georgia,serif;font-size:28px;line-height:1.1}
 .note{font-size:14px;color:var(--dim)}
@@ -51,6 +58,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="wrap">
   <h1>A biped that balances on shelf parts</h1>
   <p class="lede">A 1.75 m, 70 kg walker with arms, run by copies of the shelf's trained arrow adder. Drag the picture to turn the view.</p>
+  <p class="note"><a href="#spatial-anatomy">Explore the spatial human anatomy</a></p>
   <div class="stage">
     <div class="fig" id="stageBox"><canvas id="cv" aria-label="The biped on a floating ledge, seen at an angle; drag to turn the view"></canvas></div>
     <div class="side">
@@ -60,6 +68,36 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <div class="readout"><div class="big" id="r1"></div><div class="note" id="r2"></div></div>
       <canvas id="meter" style="display:none" width="520" height="220" aria-label="Torso lean, speed and the foot-placement law over time"></canvas>
       <p class="note">Recorded from the Python board: MuJoCo physics, shelf adders at 1×.</p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="band" id="spatial-anatomy">
+<div class="wrap">
+  <h2>Spatial human anatomy</h2>
+  <p class="lede" id="anatomy-caption">These supported, prescribed MuJoCo poses show how the hips, knees, elbows and spine articulate. The replay shows anatomy only. Gait and balance require separate tests.</p>
+  <div class="stage">
+    <div class="fig anatomy-figure"><canvas id="anatomy-canvas" width="800" height="600" role="img" aria-label="Articulated human with a pelvis, segmented spine, neck, shoulders, elbows, hands, knees and feet" aria-describedby="anatomy-caption anatomy-cue"></canvas></div>
+    <div class="side anatomy-controls">
+      <label>Motion
+        <select id="anatomy-motion" disabled></select>
+      </label>
+      <div>
+        <div class="row"><button id="anatomy-play" type="button" disabled>Play</button><label for="anatomy-frame">Frame</label><output id="anatomy-count"></output></div>
+        <input id="anatomy-frame" type="range" min="0" max="0" value="0" disabled>
+      </div>
+      <label>Viewing angle
+        <select id="anatomy-view" disabled>
+          <option value="oblique">Three-quarter</option>
+          <option value="front">Front</option>
+          <option value="right">Right side</option>
+          <option value="left">Left side</option>
+          <option value="custom" hidden>Custom</option>
+        </select>
+      </label>
+      <p class="note" id="anatomy-cue">Drag the figure to rotate it.</p>
+      <p class="note" id="anatomy-status" role="status">Loading the pose replay…</p>
+      <noscript><p class="note">Enable JavaScript to play the pose replay.</p></noscript>
     </div>
   </div>
 </div>
@@ -125,6 +163,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </details>
 </div></section>
 <script src="../style/pyro.js"></script>
+<script src="human-spatial.js"></script>
 <script src="runs.js"></script>
 <script>{ const t = location.hash && document.querySelector(location.hash), d = t && t.closest('details'); if (d) { d.open = true; t.scrollIntoView(); } }</script>
 <script>
@@ -225,6 +264,6 @@ requestAnimationFrame(loop);
 if (window.BIPED_RESULTS) document.getElementById('resultsBody').innerHTML = window.BIPED_RESULTS;
 }
 </script>
-<script src="../style/pin.js" data-pin=".stage .fig"></script>
+<script src="../style/pin.js" data-pin="#stageBox, .anatomy-figure"></script>
 </body>
 </html>
