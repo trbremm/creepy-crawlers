@@ -12804,6 +12804,20 @@ const FRANKENSTEIN = {
    "volume_share": "5 of 5"
   },
   {
+   "id": "fly_toy",
+   "made_of": "compiled",
+   "where": "volumes/boards/fly_toy.json",
+   "kernels": [
+    "fly_field_adder"
+   ],
+   "nodes": {
+    "compiled": 5,
+    "geometry": 4,
+    "undeclared": 15
+   },
+   "volume_share": "5 of 24"
+  },
+  {
    "id": "mixed",
    "made_of": "compiled",
    "where": "volumes/boards/mixed.json",
