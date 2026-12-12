@@ -5,6 +5,7 @@
   const {RollingBall,dt}=node?require('./twin.js'):root.BoltTwin;
   const {field,follow}=node?require('./taps.js'):root.TapLab;
   const WindingCell=node?require('./winding.js'):root.Winding;
+  const {Bank}=node?require('./harmonics.js'):root.Harmonics;
   const tau=2*Math.PI, carrier=10, speed=4;
   function wave(source,surface,{offset=0,delay=true,phase=.7,changeAt=Infinity}={}) {
     const gain=field(source,surface);
@@ -19,19 +20,22 @@
   // Five real samples per cycle. Compare consecutive complex phasors so
   // crossing +/- pi doesn't reverse the direction of travel.
   function receiver(inspect=false) {
-    const center=new WindingCell(carrier,inspect?50:5);
-    const bank=inspect ? [-2,-1,0,1,2].map(d=>d?new WindingCell(carrier+d):center) : null;
+    const center=new WindingCell(carrier,5);
+    const bank=inspect ? new Bank() : null;
     let prev=null,cycles=0;
     return (sample,tick)=>{
-      if (bank) for (const chain of bank) chain.tick(sample);
-      else center.tick(sample);
+      center.tick(sample);
+      if (bank) bank.tick(sample);
       if (tick%5!==4) return;
       // Same carrier phase every fifth tick, so the common rotation cancels.
       const {i,q}=center.read(5);
       const delta=prev ? Math.atan2(prev.i*q-prev.q*i,prev.i*i+prev.q*q)/tau : 0;
       cycles+=delta;
       const out={cycles,hz:delta*carrier,amplitude:Math.hypot(i,q)};
-      if (bank) out.bands=bank.map(chain=>chain.read());
+      if (bank) {
+        out.bands=[8,9,10,11,12].map(k=>({i:bank.i[k]/25,q:bank.q[k]/25}));
+        out.spectrum=bank.magnitudes();
+      }
       prev={i,q};
       return out;
     };

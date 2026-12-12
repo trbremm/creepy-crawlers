@@ -3,6 +3,39 @@ function mountThumper() {
   const $=id=>document.getElementById(id);
   const board=$('map'), c=board.getContext('2d'), ink=Pyro.kit(c);
   const seek=$('seek'), pauseButton=$('pause'), result=$('result');
+  const scope=$('spectrum').getContext('2d'), paper=Pyro.kit(scope);
+  scope.scale(2,2);
+  const examples={
+    aligned:'Two sources share 12 and 24 Hz. Their expected harmonics account for both peaks.',
+    missing:'Without 4 Hz the model mistakes its 8 Hz overtone for another source.',
+    opposed:'At 12 Hz the waves partly cancel. The model still expects them to add.',
+    live:'The thumper swells once per second. Its sidebands need not be separate sources.'
+  };
+  function spectrum() {
+    if (!$('wide').firstElementChild.open) return;
+    const mode=$('example-ear').value;
+    const raw=mode==='live'?frames[Math.floor(cursor)]?.spectrum:Harmonics.example(mode);
+    $('ear-note').textContent=raw?examples[mode]:'Plant a thumper or try a pair of tones.';
+    paper.ground(360,170);
+    scope.font='13px Georgia';
+    scope.fillStyle='#552d16';
+    scope.fillText('Heard',8,15);
+    scope.fillText('After harmonic subtraction',8,86);
+    if(!raw) return;
+    const residual=Harmonics.lattice(raw,true);
+    const scale=35/Math.max(.05,...raw,...residual.map(Math.abs));
+    for (let k=1;k<=24;k++) {
+      const x=10+(k-1)*14.5;
+      scope.fillStyle='#55331d';
+      scope.fillRect(x,54,10,-raw[k]*scale);
+      if(k===1||k%4===0) scope.fillText(String(k),x,67);
+      scope.fillStyle=residual[k]<0?'#ab4315':'#2e6459';
+      scope.fillRect(x,126,10,-residual[k]*scale);
+    }
+    paper.seg(7,126,353,126);
+  }
+  $('wide').firstElementChild.ontoggle=spectrum;
+  $('example-ear').onchange=spectrum;
   const point=f=>f.pos.map(m=>m*240);
   const dial=$('bands').getContext('2d'), pen=Pyro.kit(dial);
   dial.scale(2,2);
@@ -82,6 +115,7 @@ function mountThumper() {
     ink.seg(x-7,y+side*(23+lift),x+7,y+side*(23+lift),{w:3});
   }
   function paint() {
+    spectrum();
     c.drawImage(backdrop,0,0,480,360);
     if (!source) {
       bands();
