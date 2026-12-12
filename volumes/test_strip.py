@@ -223,6 +223,11 @@ def unit_runner(pid, out):
     return FieldRunner(api.strip_unit(strip.load(dict(kernel="strip", id=pid, density=1, out=out))))
 
 
+# One millipede segment's leg pair on leg_s3 (library/school.py leg_rollout). Kept here, not in
+# boards/: leg_s3 has summed links, so a shipped board on it fails the shelf door (owner D1, 12-12).
+LEGS = json.loads('{"version":1,"description":"One segment\'s leg pair of the millipede (library/school.py leg_rollout, walk/milli.py) as a wiring file: the shelf leg cell has two outputs (swing speed on slice 1, lift speed on slice 2), one node per output and leg. The right leg reads (wave, steer) through a half turn; the pose field is (swing angle / AMAX, 2 lift - 1) with AMAX = 0.6 (walk/crawl.py). The wave generator and the body stay outside. leg_s3 is a summed part that holds at 1x only.","parts":{"swing":{"kernel":"strip","id":"leg_s3","density":1,"out":1},"lift":{"kernel":"strip","id":"leg_s3","density":1,"out":2}},"entry":"legs","modules":{"legs":{"parameters":{"INV_AMAX":"5/3"},"inputs":{"wave":"dip64","steer":"dip64","angle_l":"dip64","lift_l":"dip64","angle_r":"dip64","lift_r":"dip64"},"nodes":{"ws":{"op":"pack","inputs":["@wave","@steer"]},"ws_r":{"op":"scale","inputs":["ws.out",{"value":"-1"}]},"a_l":{"op":"scale_dip","inputs":["@angle_l",{"value":{"param":"INV_AMAX"}}]},"h2_l":{"op":"scale_dip","inputs":["@lift_l",{"value":"2"}]},"h_l":{"op":"shift_dip","inputs":["h2_l.out",{"value":"-1"}]},"pose_l":{"op":"pack","inputs":["a_l.out","h_l.out"]},"swing_l":{"op":"swing","inputs":["ws.out","pose_l.out"]},"swing_l_x":{"op":"x_of","inputs":["swing_l.out"]},"lift_l":{"op":"lift","inputs":["ws.out","pose_l.out"]},"lift_l_x":{"op":"x_of","inputs":["lift_l.out"]},"a_r":{"op":"scale_dip","inputs":["@angle_r",{"value":{"param":"INV_AMAX"}}]},"h2_r":{"op":"scale_dip","inputs":["@lift_r",{"value":"2"}]},"h_r":{"op":"shift_dip","inputs":["h2_r.out",{"value":"-1"}]},"pose_r":{"op":"pack","inputs":["a_r.out","h_r.out"]},"swing_r":{"op":"swing","inputs":["ws_r.out","pose_r.out"]},"swing_r_x":{"op":"x_of","inputs":["swing_r.out"]},"lift_r":{"op":"lift","inputs":["ws_r.out","pose_r.out"]},"lift_r_x":{"op":"x_of","inputs":["lift_r.out"]}},"outputs":{"swing_l":{"type":"dip64","source":"swing_l_x.out"},"lift_l":{"type":"dip64","source":"lift_l_x.out"},"swing_r":{"type":"dip64","source":"swing_r_x.out"},"lift_r":{"type":"dip64","source":"lift_r_x.out"}}}}}')
+
+
 class TwoOutputs(unittest.TestCase):
     """Parts with two out slices (gear, leg): one node per output, each its own instance."""
 
@@ -251,7 +256,7 @@ class TwoOutputs(unittest.TestCase):
         self.assertLess(worst, 1e-12)
 
     def test_leg_board_feeds_each_leg(self):
-        payload = api.build(api.read(HERE/"boards/strip_legs.json"))["payload"]
+        payload = api.build(copy.deepcopy(LEGS))["payload"]
         worst = 0.
         for case in payload["cases"]:
             cells = {(o, s): unit_runner("leg_s3", o) for o in (1, 2) for s in "lr"}

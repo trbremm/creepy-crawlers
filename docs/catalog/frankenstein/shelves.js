@@ -12871,20 +12871,6 @@ const FRANKENSTEIN = {
    "volume_share": "2 of 12"
   },
   {
-   "id": "strip_legs",
-   "made_of": "compiled",
-   "where": "volumes/boards/strip_legs.json",
-   "kernels": [
-    "lift",
-    "swing"
-   ],
-   "nodes": {
-    "compiled": 4,
-    "undeclared": 14
-   },
-   "volume_share": "4 of 18"
-  },
-  {
    "id": "strip_mixed",
    "made_of": "compiled",
    "where": "volumes/boards/strip_mixed.json",

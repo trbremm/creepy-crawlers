@@ -22,3 +22,7 @@ Director, volume compiler. Follows the Stand board (PR 191).
 **Caveats.** Replay on fixed inputs only, no live body. The gear cell missed its own label-accuracy bar (.80) with every seed; it is ready because it beat the hand back-up rule in crevice and wedge. leg_s3 is a summed part that holds at 1x only. The two-node trick costs one cell run per output; a real multi-output node would halve that.
 
 **Next.** Retire fly.json / fly-frozen.json / mixed.json once the fly toy runs strip_fly; tell the toys thread about `out` and `plus` for the JS runner.
+
+### Addendum 21:45: leg board moved out of boards/
+
+The board gate (PR 194, owner decision D1: `python -m volumes.door --boards --strict --match 'strip_*.json'`) failed on strip_legs.json because leg_s3 has summed links. No averaged leg part is ready (leg_avg_s1..s6 are not). The leg-pair wiring now lives in volumes/test_strip.py as a test descriptor, so the two-output compiler path stays tested; boards/strip_legs.json is removed. A shipped leg board waits for an averaged leg part on the shelf. strip_gear passes the gate.

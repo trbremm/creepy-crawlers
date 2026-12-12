@@ -125,7 +125,8 @@ fit today, including field parts (library/fieldpart.py), which are resampled at 
 density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. A part with several out
 slices (gear, leg) is selected once per output, `{"kernel": "strip", "id": "leg_s3", "density": 1,
 "out": 2}`: one node per output, and nodes fed the same inputs hold the same state
-([gear mirror pair](boards/strip_gear.json), [millipede leg pair](boards/strip_legs.json)).
+([gear mirror pair](boards/strip_gear.json); the millipede leg pair on leg_s3 lives in
+test_strip.py, because leg_s3 has summed links and the board gate refuses it).
 Rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
 `shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
 
