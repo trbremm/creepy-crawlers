@@ -27,7 +27,8 @@ SHELVES = {
     "decisions": ("Decisions & priorities", {
         "choose":"Select one location", "commit":"Maintain a side choice",
         "select":"Choose between fleeing and resting", "gate_flee":"Set the urge to flee",
-        "gate_rest":"Set the urge to rest", "override":"Override a steering command"}),
+        "gate_rest":"Set the urge to rest", "override":"Override a steering command",
+        "compare":"Tell whether one level is above another"}),
     "navigation": ("Navigation & steering", {
         "seek":"Steer toward a cue","steer":"Convert a bearing to steering","gear":"Choose forward or reverse"}),
     "motion": ("Movement & coordination", {

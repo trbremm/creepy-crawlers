@@ -1,0 +1,112 @@
+{
+ "name": "compare_g4_avg_s3",
+ "kind": "cell",
+ "job": "compare",
+ "seed": 3,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(GIN x a, 0)",
+   "(GIN x b, 0)"
+  ],
+  "outputs": [
+   "s = sign(a - b), one tick late"
+  ],
+  "gain": 4.0
+ },
+ "scaffolds": {},
+ "uses": {
+  "rest_latch": "decide/choose.py CompareLatch (LATCH=cmp:<name>): c = (s(fatigue, .75) + s(fatigue, .15)) / 2 -> ring bit bit_ring_b4_s2"
+ },
+ "school": {
+  "script": "library/compare_school.py",
+  "env": {
+   "SEED": 3,
+   "STEPS": 3000,
+   "TAG": "",
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "CURR": 300,
+   "GIN": 4.0
+  },
+  "teacher": "sign(a - b), one tick late",
+  "inputs": "level lines with drifts, plateaus and jumps; thresholds random in [0, 1] (a third of batches .15 / .75)"
+ },
+ "scores": {
+  "m0.5_sign": 0.9441,
+  "m0.5_rec": {
+   "latch": 0.9418,
+   "vs_bit": 0.912
+  },
+  "m0.5_syn": {
+   "latch": 0.9488,
+   "vs_bit": 0.9496
+  },
+  "m1_sign": 0.9611,
+  "m1_rec": {
+   "latch": 0.9865,
+   "vs_bit": 0.9783
+  },
+  "m1_syn": {
+   "latch": 0.9682,
+   "vs_bit": 0.9775
+  },
+  "m2_sign": 0.942,
+  "m2_rec": {
+   "latch": 0.9969,
+   "vs_bit": 0.9892
+  },
+  "m2_syn": {
+   "latch": 0.9665,
+   "vs_bit": 0.9759
+  },
+  "m3_sign": 0.9418,
+  "m3_rec": {
+   "latch": 0.957,
+   "vs_bit": 0.9476
+  },
+  "m3_syn": {
+   "latch": 0.9575,
+   "vs_bit": 0.9611
+  }
+ },
+ "ready": false,
+ "passes_bar": false,
+ "bar": "composed rest latch agrees with the hand latch >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "note": "not ready until a verification pool lead is verified by another agent (AGENTS.md)",
+ "minutes": 3.2,
+ "made_of": "volume",
+ "density": {
+  "verdict": "fails-own-bar",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "composed rest latch agrees with the hand latch >= .97 (ceiling of the bit with hand comparators .981-.986)",
+  "seeds": "3 seeds (s1-s3) x 2 fresh draws per density; schooled at 0.5-3x with jitter 0.05",
+  "source": "library/results/compare_g4_s3.json",
+  "results": {
+   "0.5": "sign 0.944, latch rec 0.942 syn 0.949",
+   "1": "sign 0.961, latch rec 0.987 syn 0.968",
+   "2": "sign 0.942, latch rec 0.997 syn 0.967",
+   "3": "sign 0.942, latch rec 0.957 syn 0.958"
+  },
+  "note": "narrowly under the .97 bar on synthetic lines at 1x-3x and recorded 3x (all seeds); live meadow tie at 1x-3x (decide/results/latch_eval_s*.json)"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.61033
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.07099
+  },
+  {
+   "step": 500,
+   "m": 1.0,
+   "loss": 0.08915
+  },
+  {
+   "step": 750,
+   "m": 2.0,
+   "loss": 0.08285
+  },
+  {
+   "step": 1000,
+   "m": 3.0,
+   "loss": 0.08286
+  },
+  {
+   "step": 1250,
+   "m": 0.75,
+   "loss": 0.09197
+  },
+  {
+   "step": 1500,
+   "m": 2.0,
+   "loss": 0.06314
+  },
+  {
+   "step": 1750,
+   "m": 0.75,
+   "loss": 0.08373
+  },
+  {
+   "step": 2000,
+   "m": 1.0,
+   "loss": 0.07289
+  },
+  {
+   "step": 2250,
+   "m": 3.0,
+   "loss": 0.07487
+  },
+  {
+   "step": 2500,
+   "m": 0.5,
+   "loss": 0.20981
+  },
+  {
+   "step": 2750,
+   "m": 2.0,
+   "loss": 0.09661
+  },
+  {
+   "step": 3000,
+   "m": 0.5,
+   "loss": 0.08491
+  }
+ ],
+ "kind": "cell",
+ "job": "window",
+ "seed": 1,
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(level, 0)"
+  ],
+  "outputs": [
+   "c: +1 above .75, -1 below .15, 0 between (a write into the ring bit)"
+  ]
+ },
+ "scaffolds": {
+  "level": "fatigue: the body's fatigue or the two-way chain count (decide/integrator.py)",
+  "power_on": "bit reset c = -1 for 3 ticks at birth (hand; birth state)"
+ },
+ "school": {
+  "script": "decide/latch_school.py",
+  "env": {
+   "SEED": 1,
+   "STEPS": 3000,
+   "TAG": "",
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "CURR": 300
+  },
+  "teacher": "decide/choose.py BitLatch.comparators (hand set/reset), one tick late",
+  "inputs": "half recorded meadow fatigue (hand / blend / random-gate drivers, worlds 100-291), half synthetic lines with jumps"
+ },
+ "consumer": "decide/choose.py WindowLatch (LATCH=cell:<name>): writes the frozen ring bit bit_ring_b4_s2 -> held",
+ "scores": {
+  "m0.5_rec": {
+   "zone": 0.4792,
+   "latch": 0.7989,
+   "vs_bit": 0.7706
+  },
+  "m0.5_syn": {
+   "zone": 0.6378,
+   "latch": 0.8746,
+   "vs_bit": 0.8592
+  },
+  "m1_rec": {
+   "zone": 0.4966,
+   "latch": 0.7961,
+   "vs_bit": 0.788
+  },
+  "m1_syn": {
+   "zone": 0.6652,
+   "latch": 0.8482,
+   "vs_bit": 0.8371
+  },
+  "m2_rec": {
+   "zone": 0.5017,
+   "latch": 0.8014,
+   "vs_bit": 0.7933
+  },
+  "m2_syn": {
+   "zone": 0.65,
+   "latch": 0.8487,
+   "vs_bit": 0.8373
+  },
+  "m3_rec": {
+   "zone": 0.4865,
+   "latch": 0.7809,
+   "vs_bit": 0.7715
+  },
+  "m3_syn": {
+   "zone": 0.6583,
+   "latch": 0.8541,
+   "vs_bit": 0.8428
+  }
+ },
+ "ready": false,
+ "passes_bar": false,
+ "bar": "zone >= 0.98 and latch agreement >= 0.97 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+ "note": "not ready until a verification pool lead is verified by another agent (AGENTS.md)",
+ "minutes": 3.0
+}
