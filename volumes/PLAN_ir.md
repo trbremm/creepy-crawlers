@@ -63,7 +63,7 @@ Turning the door into a gate today would mark every ready part not ready. That i
 - Cost: about a day.
 
 ### 5. Make it the rule (owner decisions)
-- **D1. Boards may use only parts that pass the door** (CI hard gate on `volumes/boards/`). **Owner chose this (12-12 20:51): the door stays a warning until the density results (stage 2) and the generic kernel (stage 3) land, then CI blocks boards whose parts fail it. Ready flags are not touched.**
+- **D1. Boards may use only parts that pass the door** (CI hard gate on `volumes/boards/`). **Owner chose this (12-12 20:51): the door stays a warning until the density results (stage 2) and the generic kernel (stage 3) land, then CI blocks boards whose parts fail it. Ready flags are not touched.** **On since 12-12 21:40: CI job `compiler-replay` runs `python -m volumes.door --boards --strict --match 'strip_*.json'`; all five strip boards pass. The legacy `fly.json`, `fly-frozen.json` and `mixed.json` (toy-export fly adder, no shelf record) are reported but not gated until the compiler thread retires them.**
 - **D2. "Ready" on the shelf means through the door.** Changes the shelf rule for both agents; most of the 93 would drop to experimental until stages 2–3 land.
 - **D3. Creature boards live as wiring files.** The mixed relay-into-fly board already does (`boards/mixed.json`); the toys still wire their parts in JavaScript.
 
