@@ -53,12 +53,17 @@ def xml():
 
 
 class SpatialBody:
-    def __init__(self, *, morphology='foundation'):
+    def __init__(self, *, morphology='foundation', terrain=None):
+        if terrain is not None and morphology != 'human':
+            raise ValueError('terrain fixtures require the human morphology')
         if morphology == 'foundation':
             self.model = mujoco.MjModel.from_xml_string(xml())
         elif morphology == 'human':
             path = Path(__file__).with_name('human_spatial.xml')
-            self.model = mujoco.MjModel.from_xml_path(str(path))
+            if terrain is None:
+                self.model = mujoco.MjModel.from_xml_path(str(path))
+            else:
+                self.model = mujoco.MjModel.from_xml_string(terrain.model_xml(path))
         else:
             raise ValueError(f'unknown spatial morphology: {morphology!r}')
         self.data = mujoco.MjData(self.model)
@@ -70,6 +75,10 @@ class SpatialBody:
             self.joints[name] = joint
             self.actuators[name] = actuator
         self.floor = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, 'floor')
+        self.ground_geoms = {self.floor}
+        if terrain is not None:
+            self.ground_geoms.update(i for i in range(self.model.ngeom)
+                                     if self.model.geom(i).name.startswith('terrain_'))
         self.feet = {s: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, s + '_sole') for s in ('right', 'left')}
         self.vestibular_sensors = {name: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, 'vestibular_' + name) for name in ('gyro', 'accel')}
         mujoco.mj_forward(self.model, self.data)
@@ -92,8 +101,13 @@ class SpatialBody:
         for name, value in torque.items(): self.data.ctrl[self.actuators[name]] = value
 
     def contacts(self):
-        pairs = [{self.data.contact[i].geom1, self.data.contact[i].geom2} for i in range(self.data.ncon)]
-        return {side: {self.floor, geom} in pairs for side, geom in self.feet.items()}
+        touched = set()
+        for contact in self.data.contact:
+            if contact.geom1 in self.ground_geoms:
+                touched.add(contact.geom2)
+            if contact.geom2 in self.ground_geoms:
+                touched.add(contact.geom1)
+        return {side: geom in touched for side, geom in self.feet.items()}
 
     def fallen(self):
         pelvis = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis')

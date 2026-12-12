@@ -22,6 +22,16 @@ Run `python biped/human_spatial_demo.py` from the repository root. Against the [
 
 The replay is generated with `python biped/human_spatial_demo.py --out human-spatial-replay.json`, using a fresh path. It records MuJoCo forward kinematics for four prescribed sweeps of 25 frames, each with 23 world-space landmarks in metres. The driver sets joint angles and, for the hip hinge, pelvis pitch before calling `mj_forward`. The pelvis translation stays fixed. The resulting 47,257 bytes matched the browser draft byte for byte with Python 3.13.5, MuJoCo 3.3.7 and NumPy 2.5.4. SHA-256 `0f92a93d62c6621d9965848b5d0b24572d7dd819b7727c72776adaf7c8c2d1e8`.
 
+### Terrain cue fixtures
+
+Run `python biped/terrain_cue_probe.py` from the repository root. Add
+`--out PATH` for a new JSON result file. The probe checks flat parity,
+real ramp and tread contacts in both directions, and matched passive
+approaches to flat ground and a 45 mm edge. The local signals coincide
+until contact. First impact distinguishes front normal load from sole-up
+support load. The signed incline check uses a diagnostic gravity reference.
+See the [results and evidence limits](../log/2026-12-12/0635-spatial-soles-distinguish-loaded-slope-and-edge-impact.md).
+
 ## Foundation benchmark
 
 `SpatialBody()` selects the 18-actuator benchmark used in the original spatial standing and body-map experiments. It has a free pelvis, two three-axis spine joints, three-axis hips, knees and two-axis ankles. `SpatialBody.drive()` accepts a dictionary of joint torques in N m. `angles()`, `velocities()` and `contacts()` expose local measurements. The walking controller in `world.py` uses its own planar model.
