@@ -15,6 +15,10 @@ The [exact latch](README.md#build-and-verify-the-exact-latch) and
 build and verify commands. The [root quickstart](../README.md#quickstart)
 documents both examples, and GitHub Actions runs them from a clean checkout.
 
+The exact scalar latch can now be built and verified using Python alone.
+See the [latch quickstart and artifact contract](README.md#build-and-verify-the-exact-latch).
+The existing fly runner is the next consumer to bring into this workflow.
+
 | Order | Work | Acceptance check |
 |---|---|---|
 | 1 | Specify the public artifact contract. Document how to recognize each version, ordered ports and shapes, numeric precision, tick and reset behavior, delayed initial values, and trained-weight identity. | A reader can predict the latch’s first two outputs and identify which fly input reads the previous tick. An unsupported artifact version produces a useful error. |
