@@ -17,7 +17,8 @@ section{background:var(--panel);border:1px solid var(--line);border-radius:12px;
 
 .site-nav,.hero-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .site-nav{font-size:.875rem}
-.bolt-hero{display:block;margin:20px 0 22px;padding:clamp(20px,4vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:16px;border-top:3px solid var(--acc)}
+.bolt-hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,38px);margin:20px 0 22px;padding:clamp(20px,4vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:16px;border-top:3px solid var(--acc)}
+.bolt-icon{display:block;width:clamp(55px,16vw,144px);height:auto;align-self:start}
 .bolt-hero h1{font-size:clamp(3.55rem,10vw,7.5rem);color:var(--acc)}
 .bolt-hero p{max-width:54ch;font-size:clamp(.95rem,2vw,1.15rem)}
 .hero-links{margin-top:16px}
