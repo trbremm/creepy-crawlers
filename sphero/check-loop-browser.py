@@ -25,6 +25,7 @@ with sync_playwright() as pw:
     errors=[]
     p.on("pageerror",lambda e: errors.append(str(e)))
     p.goto(url)
+    p.wait_for_function("document.querySelector('#raw').textContent.length>0")
     assert not errors,errors
     p.locator("#step").press("End")
     assert p.input_value("#mode")=="trust"
@@ -64,4 +65,24 @@ with sync_playwright() as pw:
     p.click("#restart")
     p.wait_for_function("Number(document.querySelector('#step').value)>2",timeout=3000)
     assert not errors,errors
+    p.goto(url+"?shared=1")
+    p.wait_for_function("document.querySelector('#actual').textContent==='Hidden'")
+    assert p.inner_text("#expected")=="+102.7 lx"
+    observed=p.inner_text("#observed")
+    p.select_option("#lighting","even")
+    assert p.inner_text("#expected")=="+47.5 lx" and observed==p.inner_text("#observed")
+    p.click("#reveal")
+    assert p.inner_text("#actual")=="+98.2 lx"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.set_viewport_size({"width":1160,"height":920})
+    p.select_option("#lighting","clean")
+    p.click("aside summary")
+    p.select_option("#group","overlap")
+    p.select_option("#exponent","1.5")
+    p.select_option("#exponent","pascal")
+    assert "37.5%" in p.inner_text("#bands")
+    p.click("#nextRoom")
+    assert "94002" in p.inner_text("#sample") and p.inner_text("#actual")=="Hidden"
+    assert not errors,errors
+    print("Ninth room OK")
     browser.close()

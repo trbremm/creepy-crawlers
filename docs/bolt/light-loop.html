@@ -4,6 +4,7 @@
 <title>BOLT · A room remembered</title>
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="../style/pyro.css">
 <style>
+@media(min-width:701px){#experiment section{position:sticky;top:10px}}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 Georgia,serif}
 main{width:min(1060px,94%);margin:1.6rem auto}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1;margin:24px 0 12px;letter-spacing:-.03em}
 h2{font-size:1.28rem;margin:0}a,summary{color:var(--acc)}p{max-width:76ch;margin:.5em 0 1em}
@@ -21,8 +22,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:5px;font:14px system-ui}dd{fo
 details{margin-top:16px}summary{cursor:pointer}
 @media(max-width:700px){.grid{grid-template-columns:1fr}section,aside{padding:10px}main{margin:.8rem auto}.row{gap:4px}button,select{font-size:13px}}
 </style></head>
-<body><main>
-<nav class="row"><a href="moving-eye.html">← The moving eye</a><a href="light.html">Light recording bench</a></nav>
+<body><main id="route">
+<nav class="row"><a href="?shared=1">Try the ninth room →</a><a href="moving-eye.html">← The moving eye</a><a href="light.html">Light recording bench</a></nav>
 <h1>A room remembered</h1>
 <p>Three lamps, one light sensor. BOLT remembers a first walk through the room. Can a familiar sequence of bright and dim patches help it recover its bearings?</p>
 <div class="grid"><section>
@@ -64,4 +65,53 @@ details{margin-top:16px}summary{cursor:pointer}
 <p>In 48 simulated rooms, learned trust cut distant corrections on detours from 90 to 9, but median third-pass error rose from 42 to 48 cm. With steady lights it fell from 26 to 24 cm. These are results for the model running here.</p>
 <p>The first survey itself drifts. It stays frozen here, so even good matches can inherit its mistakes. The graph aligns passes for your inspection. The estimator searches the entire survey with no pass index. Lamp powers, heights, noise and drift are illustrative. This is a localization experiment on simulated observations, with no autonomous navigation or hardware connection.</p>
 </details></main>
-<script src="../style/pyro.js"></script><script src="../style/pin.js" data-pin="#room"></script><script type="module" src="light-loop-view.js"></script></body></html>
+<template id="shared">
+<main id="experiment">
+<nav class="row"><a href="light-loop.html">← A room remembered</a><a href="../index.html">Home</a></nav>
+<h1>The ninth room</h1>
+<p>Eight rooms have changed since BOLT visited at night. Can it predict the light in a ninth room before it goes back?</p>
+<div class="grid">
+<section>
+<canvas id="board" width="900" height="795" aria-label="Eight room surveys and current readings, followed by a forecast and optional reveal for the ninth room"></canvas>
+<div class="stats"><strong style="color:#a84215">Brown · night</strong><strong style="color:#23654e">Green · observed</strong><strong style="color:#185875">Blue · forecast</strong></div>
+<small>Each line connects eight fixed positions around a room. All nine plots share one brightness scale.</small>
+</section>
+<aside>
+<h2>Change the light</h2>
+<label>Lighting<select id="lighting">
+<option value="clean">Light from a window</option><option value="even">Same mean · evenly spread</option>
+<option value="shared">Daylight and lamp switches</option><option value="local">One extra lamp at night</option>
+<option value="independent">Rooms change independently</option>
+</select></label>
+<label id="sunLabel">Simulated sky · <output id="sky"></output><input type="range" min="0" max="100" value="50" id="level"></label>
+<dl><dt>Mean change in rooms 1–8</dt><dd id="observed"></dd>
+<dt>Predicted change in room 9</dt><dd id="expected"></dd>
+<dt>Actual change in room 9</dt><dd id="actual"></dd>
+<dt>Mean absolute error</dt><dd id="error"></dd></dl>
+<div class="row"><button id="reveal">Reveal room 9</button><button id="nextRoom">Next apartment</button></div>
+<small id="sample"></small>
+<details><summary>Try a different brain</summary>
+<label>Grouping<select id="group"><option value="tree">Within-room tree</option><option value="flat">Random groups</option><option value="overlap">Overlapping groups</option></select></label>
+<label>Weight across scales<select id="exponent"><option>0.5</option><option>1</option><option>1.5</option><option value="pascal">Pascal · 1 3 3 1</option></select></label>
+<output id="bands"></output>
+<small>Each model uses 64 readings and their night baselines. Groups contain 1, 2, 4 or 8 readings. A lower exponent gives larger groups more weight. Pascal averages neighbouring scales three times, favouring the middle two.</small></details>
+</aside></div>
+<p>Switch from window light to evenly spread light. Every room keeps its mean brightness. Does the forecast change? Reveal the ninth room, then try daylight with lamp switches. A lamp switched on behind a closed door can surprise the model.</p>
+<details><summary>What did BOLT learn?</summary>
+<p>One trained cell processes the mean change and spread within each group. The result compresses to one number, which predicts eight changes in the hidden room. The model never receives the sky setting, window positions, lamp switches or time. The simulator supplies aligned readings from the same spots on both visits.</p>
+<p>Across 96 new simulated apartments and 12 visits each, the selected tree models missed by about 79 lux per reading on average. Keeping the night survey missed by 134 lux. A simple median of the eight room changes also missed by 79 lux. All three trained starts tracked the simulated sky closely when the rooms shared daylight. The link disappeared when they changed independently.</p>
+<p>The model learned a useful pattern in this simulation. It cannot tell sunlight from a lamp projecting the same pattern. This experiment runs separately from the navigation controller.</p>
+<p>In a second set of 96 apartments, Pascal’s weights improved the three tree forecasts by just 0.05–0.11 lux compared with equal weights. Try each under “Try a different brain”. Each choice loads separately trained weights.</p>
+</details>
+</main>
+</template>
+<script src="../style/pyro.js"></script>
+<script>
+const shared=new URLSearchParams(location.search).has('shared');
+if(shared){
+  document.title='BOLT · The ninth room';
+  document.getElementById('route').replaceWith(document.getElementById('shared').content.cloneNode(true));
+}
+</script>
+<script src="../style/pin.js" data-pin="#room, #board"></script>
+<script type="module">import(shared?'./shared-view.js':'./light-loop-view.js');</script></body></html>

@@ -65,6 +65,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+**Shared light.** [The ninth room](docs/bolt/light-loop.html?shared=1) predicts a change across rooms given aligned strips. Compare it with the median offset on sequential visits with heading drift, changing cloud cover and unknown correspondence. Check whether compensation actually helps the frozen recognizer avoid the dusk error without creating matches in the dark. Current forecasts stay outside the navigation path.
+
 **Light memory.** [Recognition](docs/bolt/light-place.js) and [trust](docs/bolt/light-trust.js) are learned in the room replay. Survey timing and storage of drifting poses remain handwritten. Before changing the map, test whether detour error comes from withholding good matches or from pulling toward an old route. Replay the same nominations with separate position and heading corrections disabled in turn. A future write decision should improve revisits without overwriting reliable memories during an outage.
 
 [Self-mark](log/2026-12-12/1607-bolt-startle.md) separates the last corrective request from obstacle warnings. Test requested versus delivered corrections when the body cannot carry them out. The current trace records the request.
