@@ -1,6 +1,6 @@
 # Plan: the compiler's wiring forms, and when they become the rule
 
-Owner's question (12-12): should we start enforcing the IRs in our workflow, and how can they become both more sophisticated and simple and robust? Director thread "Direct the IR improvements". Status: **stage 1 done, stages 2–4 proposed, stage 5 waits for the owner.**
+Owner's question (12-12): should we start enforcing the IRs in our workflow, and how can they become both more sophisticated and simple and robust? Director thread "Direct the IR improvements". Status: **stage 1 done, stages 2–4 proposed; owner chose D1 (boards gate after stages 2–3), D2 not taken.**
 
 "The IRs" here are the three forms in `volumes/`: the **descriptor** (wiring file: modules, typed ports, links with delays; `boards/*.json`, `examples/*.json`), the **flat schedule** inside an artifact (`program.steps`), and the **integer wiring sentences** (`tensor_ir.py`, `TENSOR_IR.md`).
 
@@ -61,7 +61,7 @@ Turning the door into a gate today would mark every ready part not ready. That i
 - Cost: about a day.
 
 ### 5. Make it the rule (owner decisions)
-- **D1. Boards may use only parts that pass the door** (CI hard gate on `volumes/boards/`). Reasonable once stage 2 has filled density for the relay and the fly adder.
+- **D1. Boards may use only parts that pass the door** (CI hard gate on `volumes/boards/`). **Owner chose this (12-12 20:51): the door stays a warning until the density results (stage 2) and the generic kernel (stage 3) land, then CI blocks boards whose parts fail it. Ready flags are not touched.**
 - **D2. "Ready" on the shelf means through the door.** Changes the shelf rule for both agents; most of the 93 would drop to experimental until stages 2–3 land.
 - **D3. Creature boards live as wiring files.** The mixed relay-into-fly board already does (`boards/mixed.json`); the toys still wire their parts in JavaScript.
 
