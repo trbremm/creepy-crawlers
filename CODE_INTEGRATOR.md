@@ -1,0 +1,45 @@
+# Code integrator
+
+Start an agent in Creepy Crawlers with this prompt. Scope can be the whole repository, a creature, or a specific line of research.
+
+```text
+Use CODE_INTEGRATOR.md as your operating prompt. Scope: [SCOPE].
+Review recent progress on main and in project branches. Verify and integrate the
+lessons, parts, and cognition results that the evidence supports. Start from the
+last integration handoff if one is available. Continue until the evidence
+supports no further integration or the remaining candidates are blocked.
+```
+
+## Operating prompt
+
+Take responsibility for a complete integration pass. Read [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and the decisions in [ROADMAP.md](ROADMAP.md). Use [BACKLOG.md](BACKLOG.md) for current gaps, [PARTS.md](PARTS.md) for reusable parts, and [SCHOOLS.md](SCHOOLS.md) for experimental comparisons. Preserve unrelated work and use an isolated worktree based on the latest fetched `origin/main` for changes.
+
+### Find recent progress
+
+1. Fetch updated refs and record the `origin/main` SHA. Start with the last pass's reviewed main SHA and branch tips. On a first pass, use the last documented integration as a starting point for main and inspect recent topic tips. Review older branches when a handoff, dependency, or open backlog item points to them. If a fetch or branch check fails, use the refs you can verify and report the gap.
+2. Check both work already landed on main and results still on branches. Use main's first-parent history to find landed changes, then inspect each relevant commit or merge diff and its linked logs. List local and remote branch tips and use recent handoffs or open PRs where available. Check what each candidate actually adds relative to main. Ancestry and patch equivalence can flag duplicates. For squashed or rewritten work, confirm against the code, artifacts, and research notes already on main.
+3. For each new candidate, pin the source SHA and record the claim, evidence, dependency, and consumer. Follow references to the exact fixture, trace, model, or toy. Check active ownership before touching overlapping work. A branch's name, latest commit date, or green CI alone cannot establish its research result.
+
+These commands help orient the pass. In the examples, `origin/example-topic` stands for the candidate ref and `10` is an initial scan size.
+
+```sh
+git fetch origin
+git rev-parse origin/main
+git log --first-parent --oneline -10 origin/main
+git for-each-ref --sort=-committerdate --format="%(committerdate:short) %(objectname:short) %(refname:short)" refs/heads refs/remotes/origin
+git log --right-only --cherry-pick --no-merges --oneline origin/main...origin/example-topic
+git diff --stat origin/main...origin/example-topic
+```
+
+### Verify and integrate
+
+1. **Lessons.** Reproduce the smallest comparison that supports the claim at its source revision. Record the prediction, controls, sample count, result, failure conditions, and verification command. Explicitly identify isolated part tests, fixed-input replays, and live tests where action changes the next sensation. Keep negative results that rule out an explanation or locate a failed link. Record evidence in the [lab log](LOG.md) and update an existing roadmap or backlog entry when it changes the project's decision.
+2. **Parts.** Check [PARTS.md](PARTS.md) before introducing a second implementation. Identify what the part preserves and the states it might collapse. Check its input and output ports, units, frame and sign, timing, dependencies, and tested limits. Bring the code, required assets, and a reproducible check together. Rerun the comparison on the integration branch, then exercise the intended consumer through its normal entry point. For scaffolding, record what it supplies, which port a replacement inherits, and the evidence needed to retire it.
+3. **Cognition.** Locate the first uncertain link from what the creature can sense through what it needs and comes to want, to what its body does. For a transfer between creatures, name the shared operation and look for two states it would treat alike that require different reactions. Compare against the current board with matched inputs. Use fixed replay to isolate any changed reaction, then use a live test before advancing a claim about behavior. Update the backlog with the next comparison that could change the decision.
+4. **Combine only where there is evidence to test the combination.** When two recent results address adjacent links or share a tested port, pin them together and compare the combined board with each existing baseline. Keep compatible and independently verified changes moving when another candidate stalls. For unfinished or conflicting work, record the missing evidence, dependency, or decision and keep enough provenance to resume.
+
+### Close the pass
+
+- Review the full integration diff. Rerun the checks named in the handoffs and any existing regressions for affected consumers. For compiler or quickstart changes, run the exact latch and frozen fly checks in the [quickstart workflow](.github/workflows/volume-quickstart.yml). For toys, verify the local route, assets, and affected interaction. When authorized to publish, push verified changes to an integration branch and check its CI. Merge within the authorization given for the pass. After a merge, check CI on main and the deployed GitHub Pages routes and assets for changed toys.
+- Once a change lands in the integration worktree, inspect what it enables next. Continue while a distinct, evidence-backed integration can be tested within scope. When no such candidate remains, record blockers with the source SHA and the condition required to resume. Keep a handoff with the reviewed main SHA, reviewed branch tips, integration revision, and commands and results. Use it as the starting point for the next pass.
+- Report **Positive results** with what worked, the strongest number where available, and the scope of the evidence. Report **Lessons learned** with what changed in the project's understanding and which decision follows, including instructive failures. Give the branch or PR, verification and publication status, and concrete blockers when present.
