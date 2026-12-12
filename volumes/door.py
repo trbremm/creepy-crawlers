@@ -7,6 +7,7 @@ Warning only (stage 1 of volumes/PLAN_ir.md). Nothing here changes an artifact o
     python -m volumes.door --all            # every part
     python -m volumes.door --part relay_avg_s3
     python -m volumes.door --json
+    python -m volumes.door --boards [--strict]   # the parts each board in volumes/boards selects
 
 Conditions, each read from the part's metadata without loading weights:
   port      the school recorded the part's port (what it reads and writes)
@@ -110,6 +111,18 @@ def board_warnings(spec, folder=S.PARTS):
     return out
 
 
+def board_report(folder=S.ROOT/"volumes/boards"):
+    """{board file: warnings} for every wiring file in volumes/boards (owner decision D1, 12-12)."""
+    out = {}
+    for path in sorted(folder.glob("*.json"), key=lambda p: p.name):
+        if path.name.endswith((".replay.json", ".weights.json")):
+            continue
+        spec = json.loads(path.read_bytes())
+        if isinstance(spec, dict) and "modules" in spec:
+            out[path.name] = board_warnings(spec)
+    return out
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.door", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -117,7 +130,15 @@ def main(argv=None):
     cli.add_argument("--part", help="One part id")
     cli.add_argument("--json", action="store_true")
     cli.add_argument("--strict", action="store_true", help="Exit 1 if any listed part misses a condition")
+    cli.add_argument("--boards", action="store_true", help="Check the parts each board selects")
     args = cli.parse_args(argv)
+    if args.boards:
+        report_ = board_report()
+        for name, lines in report_.items():
+            print(f"{'pass' if not lines else 'FAIL'}  {name}")
+            for line in lines:
+                print("        ", line)
+        return 1 if args.strict and any(report_.values()) else 0
     rows = report(everything=args.all or bool(args.part))
     if args.part:
         rows = [r for r in rows if r["id"] == args.part]
