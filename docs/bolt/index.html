@@ -11,7 +11,7 @@
 <div class="boards" id="live-arena"><section class="arena-panel" aria-label="Live arena">
 <div class="arena-head"><div><h2>Live arena</h2><p>Tap the board to place a target. The striped patch has low grip.</p></div>
 <div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
-<canvas id="arena" width="600" height="450" aria-label="Shared BOLT arena. Tap to add a target for both pilots."></canvas>
+<canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots."></canvas>
 <div class="scoreboard">
 <div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p></div>
 <div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p></div>
@@ -55,4 +55,4 @@
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="twin.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
-<script type="module" src="recall/run-view.js"></script><script src="../style/pyro.js"></script><script type="module" src="recall/context-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>
+<script src="../style/pyro.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>
