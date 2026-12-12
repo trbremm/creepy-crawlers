@@ -1,6 +1,6 @@
 """Export the meadow brain's parts for the browser toy (docs/decide/). Nothing is trained here.
 Per seed k (1-3): the shelf eye chi_mirpair_s<k> (vision/stack.Stack, N 24, density 1), the shelf hold cell hold_d97_avg_s<k>, the two gate
-cells (GATES, default gate_{flee,rest}_v2_avg_s<k>), the memory thread's ring bit (bit_ring_b4_s2, ring of 4 + write slice) and the two-way
+cells (GATES, default gate_{flee,rest}_v2_avg_s<k>), the rest latch's compare part (CMP, compare_g4_avg_s<k>), the memory thread's ring bit (bit_ring_b4_s2, ring of 4 + write slice) and the two-way
 chain of the drive integrators (decide/integrator.py IPART, forward and backward link sets), each as
 sparse link lists so the page only steps them. Also a reference: Python brain outputs on recorded observations (world 9000, 300 ticks)
 for every seed and memory, to check the JS brain against (decide/toy_test.js).
@@ -12,6 +12,7 @@ import meadow as WD, choose as CH, lib
 import density as DN
 R = lambda a, n=5: np.round(np.asarray(a, float), n).tolist()
 GATES = os.environ.get('GATES', 'gate_{job}_v2_avg_s{k}')
+CMP = os.environ.get('CMP', 'compare_g4_avg_s{k}')      # the rest latch's trained comparators (library/compare_school.py; log 2026-12-12 21:34)
 
 
 def sparse(W):
@@ -70,7 +71,8 @@ if __name__ == '__main__':
     for k in (1, 2, 3):
         hold = DN.DenseStrip([None] + [lib.load(f'hold_d97_avg_s{k}')] * 2, 1.0, True, rng0)
         gates = {j: strip(DN.DenseStrip([None, lib.load(GATES.format(job=j, k=k)), None], 1.0, True, rng0), 1) for j in ('flee', 'rest')}
-        seeds[k] = dict(eye=eye(k), hold=strip(hold, 1), gates=gates, names={j: GATES.format(job=j, k=k) for j in ('flee', 'rest')}, dial=dial_export(k))
+        cn = CMP.format(k=k); cmp = dict(strip(DN.DenseStrip([None, lib.load(cn), None], 1.0, True, rng0), 1), gain=lib.meta(cn)['port']['gain'], part=cn)
+        seeds[k] = dict(eye=eye(k), hold=strip(hold, 1), gates=gates, names={j: GATES.format(job=j, k=k) for j in ('flee', 'rest')}, dial=dial_export(k), cmp=cmp)
     bit = strip(DN.DenseStrip([None] + [lib.load('bit_ring_b4_s2')] * 4, 1.0, True, rng0, loop=True), 1)
     import integrator as IG, twoway as TW
     tp = TW.Tape(lib.load(IG.IPART), IG.NS, 1.0, 0, 1)
@@ -81,7 +83,7 @@ if __name__ == '__main__':
                            EAT_D=W.EAT_D, TIRE=W.TIRE, REST_F=W.REST_F, STILL=W.STILL, NS=IG.NS, EXH_V=W.EXH_V, EXH_OFF=W.EXH_OFF, SPIDER_V=W.SPIDER_V, WANDER_V=W.WANDER_V,
                            CHASE_D=W.CHASE_D, CHASE_T=W.CHASE_T, TIRED_T=W.TIRED_T, CATCH=W.CATCH, N=W.N, SEE=W.SEE, SIZE=W.SIZE,
                            GEYE=CH.GEYE, EXPLORE=CH.EXPLORE, LATCH_ON=CH.LATCH_ON, LATCH_OFF=CH.LATCH_OFF, ALPHA=float(DN.PT.ALPHA)),
-               seeds=seeds, bit=bit, tape=tape, ref=[reference(k, l) for k in (1, 2) for l in ('hand', 'bit')] + [reference(k, 'bit', 'chain') for k in (1, 2)] + [reference(k, 'bit', 'chain', True) for k in (1, 3)], gates=GATES, dialRate=1.5,
-               source='decide/export_js.py from library/parts (gates, hold, bit_ring_b4_s2) and vision/runs/chi_mirpair_s*')
+               seeds=seeds, bit=bit, tape=tape, ref=[reference(k, l) for k in (1, 2) for l in ('hand', 'bit')] + [reference(k, 'bit', 'chain') for k in (1, 2)] + [reference(k, 'bit', 'chain', True) for k in (1, 3)] + [reference(k, 'cmp:' + CMP.format(k=k), 'chain', True) for k in (1, 2, 3)], gates=GATES, dialRate=1.5,
+               source='decide/export_js.py from library/parts (gates, hold, compare_g4_avg_s*, bit_ring_b4_s2) and vision/runs/chi_mirpair_s*')
     path = os.path.join(HERE, '..', 'docs', 'decide', 'decide_parts.js'); os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write('window.DECIDE_PARTS=' + json.dumps(out, separators=(',', ':')) + ';\n'); print('wrote', path, os.path.getsize(path), 'bytes')
