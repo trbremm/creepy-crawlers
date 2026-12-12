@@ -126,6 +126,32 @@ The [mapped thumper](log/2026-12-12/1647-bolt-returns-to-a-remembered-thumper.md
 - **Optimization pain point.** Pruning the fly removed 64 operations per update and retained fewer slots, with no reliable speedup. Leave the full runner as the baseline. Require measured runtime gain and preserved consumed outputs before promoting another cut.
 - **Publication gap.** Research branches should carry provenance, failure conditions and reproducible traces. Integrating a replay and changing a toy's default controller are separate decisions. Check Pages asset URLs after a replay merges.
 
+## 6. Phase, modes and perpendicular channels (owner ideas, 2026-12-12)
+
+The owner raised these in the project chat on 12-12 between 21:45 and 21:52. They are ideas to test, not results. Each entry names the test that would show whether it holds.
+
+### 6.1 Use the complex plane on purpose
+
+- **Idea.** "We are not necessarily using the complex plane to explore possibilities." An arrow on a ring port is a complex number: length and phase. A rotation join, the half-turn join (multiply by −1) and a delay (a phase shift that grows with frequency) are then one operation, a complex gain.
+- **Test.** Give one link type a gain and a phase instead of a real weight. Rebuild one existing board that uses a half-turn join and a delay line (for example the efference-copy board in `vision/optomotor.py`) with complex links and compare part count, error and density transfer (½×–3×, 3 seeds) against the current board. Keep it only if the board gets leaner or easier to read at equal error.
+
+### 6.2 Mode maps: recurrence and harmonics at several scales
+
+- **Idea.** "Modes of recurrency and harmonics at different scales must brush past it for the information theory part of it." Every loop board has modes; each mode is a point in the complex plane whose radius says whether it grows or dies and whose angle says how fast it turns over.
+- **Test.** Draw the mode map of a few shelf loop boards (relay ring, memory bit ring, clock ring, the choice dial). Track how the modes move with density, with growth and when one part is swapped for another. Check whether the map predicts the known failures (heads dying at ½×, latching) before they are run.
+- **First result (12-12, PR 200, [log](log/2026-12-12/2153-mode-maps-of-loop-boards-results-dial-deaths.md), [zeta page](docs/zeta/)).** The map did **not** predict which ½× dial heads die, nor pulse travel along relay chains: a travelling pulse is not a mode. A tool for that would follow how a small nudge grows along the moving front. What held: rings that hold a pattern have nearly perpendicular modes, more so with more points, while relay chains carry signals on a bundle of nearly overlapping modes. Holding versus moving shows up as perpendicular versus leaning modes.
+
+### 6.3 Signal alignment and divergence
+
+- **Idea.** "Maybe it could answer something about signal divergence and alignment." In mode terms, two routes or two joined parts are aligned when they share a mode at the same phase. They diverge when the phase drifts a little at each hop, or when modes that should be separate leak into each other.
+- **Test.** On a pair where one case works and the other fails (for example the same choice-dial ring at 1×, where heads live, and at ½×, where they die), measure phase drift per hop and the overlap between modes. Alignment is useful if those two numbers separate the working case from the failing one on fresh clouds and seeds.
+
+### 6.4 Perpendicular channels by design
+
+- **Idea.** From a video on tensors with randomly flying rods: in many dimensions, random directions are almost always nearly perpendicular. Our port arrow is two-dimensional, so two signals sharing a port interfere. The harmonics of a ring form a perpendicular family. Field parts use three harmonics (H = 3) to set point places, not to carry separate messages. Owner: "Harnessing that with intentional design would be a great achievement of this project."
+- **Status.** Untested, and now the concrete item from this section. The mode map (6.2) found holding rings have nearly perpendicular modes, which is what this needs. It waits behind the depth line the owner chose on 12-12 (the toddler biped, with BOLT hardening alongside).
+- **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
+
 ## Handwritten parts to replace
 
 Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later replacement. Record one entry per capability and port with its current source, consumer, evidence and retirement test. Link verified replacements from the retired entry.

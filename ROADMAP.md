@@ -9,6 +9,8 @@ See the [research backlog](BACKLOG.md) for current pain points, dependencies, an
 
 ## The goal
 
+**Lean designs that help understand cognition** (owner, 2026-12-12 21:51): "Beating traditional networks in execution was never my goal. Creating lean designs that might help to understand cognition is." Judge a part or board by how few pieces it needs, whether one can read what each piece does, and what it explains about sensing, wanting and acting, not by speed or benchmark scores against conventional networks.
+
 **Design a brain on purpose, like a circuit board** (owner, 2026-12-07): parts with a known job, joined at standard interfaces. "By any
 means; it's the intentionality." Boards are one route. Knowing why a part works and choosing how parts join is the point.
 
@@ -19,6 +21,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 
 | Date | Decision | Where |
 |---|---|---|
+| 12-12 | **Exploration and depth are separate phases.** Fast results land as leads; someone other than the author verifies them (seeds, densities, fresh worlds, live body) before a part becomes ready. The rules name acts, not models, so any agent or the owner can take either phase. | [Verification pool](AGENTS.md#verification-pool-leads-and-verdicts) |
+| 12-12 | **Toddler first (lead, one creature).** School a skill on the smaller, harder-to-balance body first, then grow the body: in the biped, toddler-schooled support gains recovered 16/16 starts at every growth stage in 3/3 seeds, while 2 of 3 adult-schooled seeds failed at toddler size (8/16, 10/16). Limits: nine gains on a stand-in that reads ideal signals, and a task that saturates. Applications started: BOLT hardening, biped scaffold replacement; molting bugs not started. **Owner 12-12: the toddler biped is the current depth line, with BOLT hardening alongside.** | [Log 12-12 21:08](log/2026-12-12/2108-toddler-schooled-support-carries-to-the-adult.md) · [molting item](debt/research/2026-12-12-molting-bugs-discrete-growth-steps-for-an.md) |
 | 12-11 | **Creature mini schools train emotional reactions.** Measure how a sensed cue and a need change what the animal wants. Test the resulting action in the assembled body. | [School design and fish example](SCHOOLS.md#think-like-this) |
 | 12-08 | **Volumes average, not sum.** New parts are trained with density-averaged links and varied density, and tested at other densities. Shelf parts stay until next touched. | LOG 12-08 15:09; `CLAUDE.md` |
 | 12-07 19:23 | **For an exact operation**, the design goal is exact at trained size in every seed. For a graded port, declare its tolerance and timing from the consumer’s needs. Report both the passing checkpoints and the rate over all starts. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
@@ -88,7 +92,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Direction:** it ran on Life; per the 12-08 decision, its lessons should be tested again on shape-matched parts (adder chains, trees).
 - It keeps its own log entries on that branch until it is merged.
 
-### 2b. Vision schools (`vision/`, plan `vision/PLAN.md`): **active, started 12-08**
+### 2b. Vision schools (`vision/`, plans `vision/PLAN.md`, `vision/PLAN_flyvision.md`): **active; fly ladder under a Director since 12-12**
 - Eye = a ring of identical slices (one shared part, `Ribbon(loop=True)`); output = the field-port arrow over the eye (geometric, any size).
 - **Bearing**: needs a **mirror-paired** eye (the part's ring plus its mirror image); then 2-4 deg on eyes of 8-32 units, trained at 12; picks the brighter of two blobs 88-90% (3 seeds). Arrow length is right only at the trained size.
 - **Motion**: learns with a high-pass input (3 of 3; 87-98% on 6-32 units) or with a delayed second stratum (2 of 3). The **moire** two-stratum eye (spacings 12 and 13) fails (0 of 3).
@@ -97,7 +101,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 - **Plan revision 2 (12-08 14:30):** the eye as a stack of column layers like the insect optic lobe, a relay ribbon that keeps the map, a chiasm crossing as an operation. Next: lamina school, then medulla on the frozen lamina.
 - **Stack under the averaging rule (12-08 17:27):** lamina 3/3, medulla with relay 4/4, trained at 1x-3x density. Motion 0.89-0.95 at 2x (hand-input ring 0.93-0.97), 0.75-0.88 at 1x (ring 0.88-0.93); chance at ½x for both (known limit). Next: chiasm (step 3) or the relay ribbon.
 - **Chiasm test (12-08 18:56):** a mirror crossing between two layers does not remove the bearing eye's handedness (fails off N = 12 like one ring, 3/3; one shared part helps in 1-2/3). The mirror pair under the averaging rule is right at N = 8-32 in 3/3 (2-6 deg). Next: relay ribbon (step 4) or parallel maps (step 5).
-- **Seeing bug with the averaged eye (12-09):** drops in, about as much food at 12 units (-0.6 to +0.6), less at 8 and 24 units because its arrow is shorter. Open: a standard arrow length across eye sizes. Vision otherwise on hold (owner, 12-08).
+- **Seeing bug with the averaged eye (12-09):** drops in, about as much food at 12 units (-0.6 to +0.6), less at 8 and 24 units because its arrow is shorter. Open: a standard arrow length across eye sizes.
+- **Fly-style vision ladder: active under a Director (owner 12-12 21:31, "start a new director for the vision ladder"; thread "Direct the vision ladder").** Plan [`vision/PLAN_flyvision.md`](vision/PLAN_flyvision.md): rungs as small compounding schools, each steering a creature, with the forward + inverse pair (efference copy) as the core. The 12-08 hold is lifted.
 
 ### 3. Super bug and navigation (`walk/`): **paused since 12-06**
 - Done:
@@ -212,6 +217,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - `arith/`: long addition with a gated 1-D volume (1 of 5 runs learned; superseded by the ribbon loops).
 - `swarm/`: learning a flock's hidden rule.
 - Flight and tissue: see Plans.
+- `zeta/`: zeta functions as compiler tools (owner 12-12 21:24, "run a line of research there"): **tested 12-12**. Shelf zeta adds nothing over counting; Ihara and winding loop zetas fail; the dynamical zeta at 1 ranks ½× choice-dial survival about as well as spectral radius (a lead in `debt/pool/`). Site `docs/zeta/`. Earlier zeta tries: relay curve (LOG 12-12 19:55), socket placement (`codex/zeta-loop-layout`, unmerged).
 
 ## Cross-cutting questions worth keeping in view
 

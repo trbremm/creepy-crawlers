@@ -77,7 +77,8 @@ def strip_unit(part):
 def school_replay(part):
     """A strip part's replay through the school runtime that trained it (exported with the weights)."""
     from .strip import replay
-    selection = dict(kernel=part["kernel"], id=part["id"], density=part["density"])
+    selection = dict(kernel=part["kernel"], id=part["id"], density=part["density"],
+                     **({"out": part["out"]} if "out" in part else {}))
     school = replay(selection)
     require(school["part"] == selection, "School replay part mismatch")
     return school["cases"]

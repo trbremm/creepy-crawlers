@@ -128,6 +128,9 @@ def links(meta):
         return "summed"
     if "averag" in text or "norm=true" in text or "fieldpart" in text:
         return "averaged"
+    school = meta.get("school")
+    if isinstance(school, dict) and school.get("avg") is True:   # library/reverse.py, antscan.py schools
+        return "averaged"
     return "not recorded"
 
 
