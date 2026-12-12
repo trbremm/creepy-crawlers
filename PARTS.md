@@ -1,5 +1,7 @@
 # Parts list (datasheets)
 
+**Held lead** · [Fly rhythm](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md), rhythm_s1–3. Pulse and seconds in, short, long and alternating evidence out. Three trained radial readers passed the flight API with a supplied three-gap history. All accepted local fragments of scrambled rhythms. [Toy](docs/volume/rhythm.html)
+
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
 the way one designs a circuit board: parts with a known job, joined at standard interfaces. Each entry says what the part takes in, what
 it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`log/<day>/` from 2026-12-08, `log/<day>.md` earlier) and

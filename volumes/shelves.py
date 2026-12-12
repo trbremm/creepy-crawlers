@@ -35,6 +35,7 @@ SHELVES = {
         "leg":"Control a walking leg","fin":"Control a fin","tentacle bend":"Bend a tentacle",
         "follow":"Follow a neighbouring bend","bendcord":"Carry a bend along the body","body":"Propagate a body wave"}),
     "signals": ("Signal processing & wiring", {
+        "rhythm":"Read pulse intervals and short-long alternation",
         "angle":"Encode steering as an angle","nangle":"Encode a number as an angle",
         "sum":"Add arrows","mult":"Multiply signals","norm":"Normalize an arrow",
         "invert":"Invert a travelling signal","relay":"Relay a signal"}),

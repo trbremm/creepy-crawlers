@@ -1,0 +1,2366 @@
+{
+ "0": {
+  "cases": 12,
+  "qualified": true,
+  "isolated": {
+   "food": 12,
+   "reject": 12
+  },
+  "gateOnly": 12,
+  "summary": {
+   "oracle": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "visual": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "open": {
+    "food": 12,
+    "reject": 0,
+    "sated": 12,
+    "safe": 36
+   },
+   "quiet": {
+    "food": 0,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   }
+  },
+  "fixed": [
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   }
+  ],
+  "visual": [
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.066,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.2624302718026251,
+     "heightError": 0.0003348719541618195,
+     "lowestUp": 0.9708469335710496,
+     "closestHungry": 0.03495485813946232
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": 0.2487629882832821
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.0615,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.2620387964437871,
+     "heightError": 0.0003349769117151069,
+     "lowestUp": 0.9708080787286013,
+     "closestHungry": 0.034933706622629374
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": 0.2494349663278405
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6885000000000001,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17581449699488547,
+     "heightError": 0.0003347730084009015,
+     "lowestUp": 0.9707719781997398,
+     "closestHungry": 0.03491147874359225
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": 0.19515653636135719
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6885000000000001,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17595242458214636,
+     "heightError": 0.0003348564132892029,
+     "lowestUp": 0.9707805863486401,
+     "closestHungry": 0.03499288635355907
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": 0.19563319816091107
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4695,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19541938211674062,
+     "heightError": 7.11557456722911e-06,
+     "lowestUp": 0.9487138373658858,
+     "closestHungry": 0.03487862676673816
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": 0.21362972655187867
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.471,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19582786876299543,
+     "heightError": 7.4689433791907955e-06,
+     "lowestUp": 0.9489116566006235,
+     "closestHungry": 0.03495427092285585
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": 0.21361833421885865
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.487,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.16500740384235518,
+     "heightError": 7.148100880621788e-06,
+     "lowestUp": 0.948723849563329,
+     "closestHungry": 0.034984587592847456
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": 0.18054068402590626
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.487,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.16551369999986243,
+     "heightError": 7.451522339885219e-06,
+     "lowestUp": 0.9489294565822904,
+     "closestHungry": 0.03494954719672068
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": 0.180549139054008
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6505,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.21242506581578122,
+     "heightError": 2.307353703970283e-05,
+     "lowestUp": 0.9414715024603417,
+     "closestHungry": 0.03488509224979295
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": 0.22778846347295106
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.657,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.20996534029493943,
+     "heightError": 2.243763692333367e-05,
+     "lowestUp": 0.9411354756189402,
+     "closestHungry": 0.034903694281490996
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": 0.22562458643286606
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.7555,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24357434034826933,
+     "heightError": 2.3310935047038406e-05,
+     "lowestUp": 0.9410132367082535,
+     "closestHungry": 0.034964425297985234
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": 0.24524408477691126
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.7895,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.2465181687549951,
+     "heightError": 2.2552076296894485e-05,
+     "lowestUp": 0.9418811159127126,
+     "closestHungry": 0.034997270284614045
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": 0.2440420773876248
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": null
+    }
+   }
+  ]
+ },
+ "1": {
+  "cases": 12,
+  "qualified": true,
+  "isolated": {
+   "food": 12,
+   "reject": 12
+  },
+  "gateOnly": 12,
+  "summary": {
+   "oracle": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "visual": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "open": {
+    "food": 12,
+    "reject": 0,
+    "sated": 12,
+    "safe": 36
+   },
+   "quiet": {
+    "food": 0,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   }
+  },
+  "fixed": [
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   }
+  ],
+  "visual": [
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.066,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.26238704772643323,
+     "heightError": 0.00033487062940382173,
+     "lowestUp": 0.9708581122824428,
+     "closestHungry": 0.03499373066113618
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": 0.2487629882832821
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.0615,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.2619954747403767,
+     "heightError": 0.0003349755281915334,
+     "lowestUp": 0.9708185078297009,
+     "closestHungry": 0.034972749605592275
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": 0.2494349663278405
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.689,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17569198565931954,
+     "heightError": 0.0003347728348641055,
+     "lowestUp": 0.9708433144094148,
+     "closestHungry": 0.03490723736716292
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": 0.19515653636135719
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.689,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17582987201379668,
+     "heightError": 0.0003348562339081096,
+     "lowestUp": 0.9708518938684507,
+     "closestHungry": 0.034988945507220995
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": 0.19563319816091107
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4695,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19537436782771503,
+     "heightError": 7.112098206779605e-06,
+     "lowestUp": 0.9487233249256399,
+     "closestHungry": 0.034922553403647576
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": 0.21362972655187867
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.471,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.1957831820776393,
+     "heightError": 7.465378165039116e-06,
+     "lowestUp": 0.9489209371174498,
+     "closestHungry": 0.03499776844508825
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": 0.21361833421885865
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4875,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.1652199511812216,
+     "heightError": 7.146554061976396e-06,
+     "lowestUp": 0.9487427050082049,
+     "closestHungry": 0.03488622375843762
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": 0.18054068402590626
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.487,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.16548707897372192,
+     "heightError": 7.44987845666123e-06,
+     "lowestUp": 0.9489482074011636,
+     "closestHungry": 0.03497362642539614
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": 0.180549139054008
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6505,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.21230903945771093,
+     "heightError": 2.3072792003087095e-05,
+     "lowestUp": 0.941573516075471,
+     "closestHungry": 0.034975821731835784
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": 0.22778846347295106
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.657,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.2098494448667743,
+     "heightError": 2.242398654953015e-05,
+     "lowestUp": 0.9412520911766621,
+     "closestHungry": 0.03499519446792036
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": 0.22562458643286606
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.7555,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24354513682084825,
+     "heightError": 2.3310274200799563e-05,
+     "lowestUp": 0.9410205490962137,
+     "closestHungry": 0.034992397082928575
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": 0.24524408477691126
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.79,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24648680298755327,
+     "heightError": 2.2550233865992197e-05,
+     "lowestUp": 0.9418983164968966,
+     "closestHungry": 0.03491550504799356
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": 0.2440420773876248
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": null
+    }
+   }
+  ]
+ },
+ "2": {
+  "cases": 12,
+  "qualified": true,
+  "isolated": {
+   "food": 12,
+   "reject": 12
+  },
+  "gateOnly": 12,
+  "summary": {
+   "oracle": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "visual": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "open": {
+    "food": 12,
+    "reject": 0,
+    "sated": 12,
+    "safe": 36
+   },
+   "quiet": {
+    "food": 0,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   }
+  },
+  "fixed": [
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   }
+  ],
+  "visual": [
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.0665,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.26256968351347343,
+     "heightError": 0.000334869983994901,
+     "lowestUp": 0.9708649980616325,
+     "closestHungry": 0.034925511581154874
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": 0.2487629882832821
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.0615,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.2619717158663319,
+     "heightError": 0.0003349748540148467,
+     "lowestUp": 0.9708242951717865,
+     "closestHungry": 0.034994303977212766
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": 0.2494349663278405
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.689,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.1756496859271295,
+     "heightError": 0.0003347726915408633,
+     "lowestUp": 0.9708671434874704,
+     "closestHungry": 0.03494302836050823
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": 0.19515653636135719
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6895,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17599593585479978,
+     "heightError": 0.00033485608579764126,
+     "lowestUp": 0.9708761843264851,
+     "closestHungry": 0.03491862923844615
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": 0.19563319816091107
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4695,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.1953524244693349,
+     "heightError": 7.110410295080305e-06,
+     "lowestUp": 0.948728969032842,
+     "closestHungry": 0.034943725858089004
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": 0.21362972655187867
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4715,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19599662303820584,
+     "heightError": 7.463627815174068e-06,
+     "lowestUp": 0.9489267876392351,
+     "closestHungry": 0.03489852548147974
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": 0.21361833421885865
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4875,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.1652051271906772,
+     "heightError": 7.145718512291399e-06,
+     "lowestUp": 0.9487526103559853,
+     "closestHungry": 0.03489970475655234
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": 0.18054068402590626
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.487,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.1654724418178567,
+     "heightError": 7.448994780362428e-06,
+     "lowestUp": 0.948958156968387,
+     "closestHungry": 0.034986872188121416
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": 0.180549139054008
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.651,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.21226657574273927,
+     "heightError": 2.3072258066830775e-05,
+     "lowestUp": 0.9416108700902731,
+     "closestHungry": 0.034885877644913826
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": 0.22778846347295106
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6575,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.2100588497420148,
+     "heightError": 2.2420314178345224e-05,
+     "lowestUp": 0.9412961374876416,
+     "closestHungry": 0.03490037604285826
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": 0.22562458643286606
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.756,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24352762922014193,
+     "heightError": 2.3309781726155165e-05,
+     "lowestUp": 0.9410257979434608,
+     "closestHungry": 0.034890866315138484
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": 0.24524408477691126
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.79,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24646831370192565,
+     "heightError": 2.2549172012831242e-05,
+     "lowestUp": 0.9419082500815225,
+     "closestHungry": 0.03493144404745707
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": 0.2440420773876248
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": null
+    }
+   }
+  ]
+ },
+ "3": {
+  "cases": 12,
+  "qualified": true,
+  "isolated": {
+   "food": 12,
+   "reject": 12
+  },
+  "gateOnly": 12,
+  "summary": {
+   "oracle": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "visual": {
+    "food": 12,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   },
+   "open": {
+    "food": 12,
+    "reject": 0,
+    "sated": 12,
+    "safe": 36
+   },
+   "quiet": {
+    "food": 0,
+    "reject": 12,
+    "sated": 12,
+    "safe": 36
+   }
+  },
+  "fixed": [
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    },
+    "reject": {
+     "pass": true,
+     "premature": 0,
+     "release": 0,
+     "accuracy": 1
+    }
+   }
+  ],
+  "visual": [
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.0665,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.26255084794430406,
+     "heightError": 0.00033486947474142825,
+     "lowestUp": 0.9708699617490901,
+     "closestHungry": 0.03494255510194294
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": 0.2487629882832821
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012733333300984268,
+     "maxDrift": 0.012733333300984268,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737036865742102,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 2.062,
+     "driftBeforeWake": 0.0010318949553329104,
+     "maxDrift": 0.2619528444536604,
+     "heightError": 0.00033497432215076617,
+     "lowestUp": 0.9708289556711703,
+     "closestHungry": 0.034920605946132215
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": 0.2494349663278405
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011648375176337529,
+     "maxDrift": 0.011648375176337529,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9737780909882575,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.689,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17561648750784956,
+     "heightError": 0.0003347725764891174,
+     "lowestUp": 0.9708857768306487,
+     "closestHungry": 0.03497115032177735
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": 0.19515653636135719
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009212415983525903,
+     "maxDrift": 0.009212415983525903,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9863889564314504,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6895,
+     "driftBeforeWake": 0.0010403910722781812,
+     "maxDrift": 0.17596270626517874,
+     "heightError": 0.00033485596679594387,
+     "lowestUp": 0.9708948453068534,
+     "closestHungry": 0.034946763320503255
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": 0.19563319816091107
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008137626225721778,
+     "maxDrift": 0.008137626225721778,
+     "heightError": 0.00033421014648218894,
+     "lowestUp": 0.9864132949190586,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4695,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19533489992136688,
+     "heightError": 7.1090569393195135e-06,
+     "lowestUp": 0.9487335771584791,
+     "closestHungry": 0.034960607551584116
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": 0.21362972655187867
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009923794130808168,
+     "maxDrift": 0.009923794130808168,
+     "heightError": 4.892485718083206e-06,
+     "lowestUp": 0.9729850711164669,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4715,
+     "driftBeforeWake": 0.00018228507508909466,
+     "maxDrift": 0.19597919918440473,
+     "heightError": 7.4622225416653976e-06,
+     "lowestUp": 0.9489313286506581,
+     "closestHungry": 0.03491525352366498
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": 0.21361833421885865
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009537054256105385,
+     "maxDrift": 0.009537054256105385,
+     "heightError": 4.83366492784465e-06,
+     "lowestUp": 0.9735467046491865,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.4875,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.16519335570103336,
+     "heightError": 7.145073007475133e-06,
+     "lowestUp": 0.9487603884449846,
+     "closestHungry": 0.03491043480904314
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": 0.18054068402590626
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.008362428352537544,
+     "maxDrift": 0.008362428352537544,
+     "heightError": 4.0933053341574155e-06,
+     "lowestUp": 0.9807080530823443,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.487,
+     "driftBeforeWake": 0.00019921594014710335,
+     "maxDrift": 0.16546081920343447,
+     "heightError": 7.448312182828376e-06,
+     "lowestUp": 0.9489659758434673,
+     "closestHungry": 0.0349974149211689
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": 0.180549139054008
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.007964088640531433,
+     "maxDrift": 0.007964088640531433,
+     "heightError": 4.057417097080851e-06,
+     "lowestUp": 0.9810480553624958,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.651,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.21223328823977866,
+     "heightError": 2.3071811404790088e-05,
+     "lowestUp": 0.941640211529865,
+     "closestHungry": 0.034912484570605126
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": 0.22778846347295106
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.012042419212911782,
+     "maxDrift": 0.012042419212911782,
+     "heightError": 2.0636719316680097e-05,
+     "lowestUp": 0.970769591927843,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.6575,
+     "driftBeforeWake": 0.0007706845428838004,
+     "maxDrift": 0.21002559374222932,
+     "heightError": 2.241647877895825e-05,
+     "lowestUp": 0.9413290832050442,
+     "closestHungry": 0.03492722414241716
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": 0.22562458643286606
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.013471588718765075,
+     "maxDrift": 0.013471588718765075,
+     "heightError": 2.099743180608571e-05,
+     "lowestUp": 0.9673392106023704,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.756,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24351380784860183,
+     "heightError": 2.3309416417038875e-05,
+     "lowestUp": 0.9410300089496598,
+     "closestHungry": 0.03490396859899024
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": 0.24524408477691126
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.009665595949166774,
+     "maxDrift": 0.009665595949166774,
+     "heightError": 1.958359891365835e-05,
+     "lowestUp": 0.9799880541414323,
+     "closestHungry": null
+    }
+   },
+   {
+    "food": {
+     "pass": true,
+     "safe": true,
+     "capture": 1.79,
+     "driftBeforeWake": 0.0007690495667678608,
+     "maxDrift": 0.24645371180498385,
+     "heightError": 2.2548313581199908e-05,
+     "lowestUp": 0.9419162397514886,
+     "closestHungry": 0.03494401372702503
+    },
+    "reject": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": 0.2440420773876248
+    },
+    "sated": {
+     "pass": true,
+     "safe": true,
+     "capture": null,
+     "driftBeforeWake": 0.011166737415161283,
+     "maxDrift": 0.011166737415161283,
+     "heightError": 1.9791580845612833e-05,
+     "lowestUp": 0.9780392485685957,
+     "closestHungry": null
+    }
+   }
+  ]
+ }
+}
