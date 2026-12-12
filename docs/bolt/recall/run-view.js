@@ -155,4 +155,5 @@ $('arena').onclick=e=>{
   draw();message('Target '+course.length+' placed');
 };
 window.addEventListener('blur',()=>{if(running)toggle();});
+$('live-arena').addEventListener('bolt:tabhide',()=>{if(running)toggle();});
 reset();

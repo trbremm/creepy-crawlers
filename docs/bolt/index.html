@@ -3,23 +3,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOLT · Live twin</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png"><link rel="stylesheet" href="../style/pyro.css"><link rel="stylesheet" href="course.css">
-</head><body><main>
-<nav class="site-nav" aria-label="Site"><a href="../">← Creepy Crawlers</a><a href="senses.html">Sensor bench</a><a href="recall.html">Recall circuit</a></nav>
-<header class="bolt-hero"><img class="bolt-icon" src="icon.png" width="192" height="192" alt=""><div><h1>BOLT</h1>
-<p>Place a target and watch the memory pilot race a handwritten controller. BOLT recalls its practiced approach for targets it first senses ahead.</p>
-<nav class="hero-links" aria-label="BOLT views"><a class="hero-primary" href="#live-arena">Try the live arena</a><a href="#motor-energy">Compare motor energy</a><a href="#context-recall">Compare recorded approaches</a></nav></div></header>
-<div class="boards" id="live-arena"><section class="arena-panel" aria-label="Live arena">
-<div class="arena-head"><div><h2>Live arena</h2><p>Tap the board to place a target. The striped patch has low grip.</p></div>
+</head><body class="bolt-page"><main class="bolt-workspace">
+<header class="bolt-header">
+  <div class="bolt-title"><img src="icon.png" width="32" height="32" alt=""><h1>BOLT</h1></div>
+  <nav class="site-nav" aria-label="Site"><a href="../">&larr; Creepy Crawlers</a><a href="senses.html">Sensor bench</a><a href="recall.html">Recall circuit</a></nav>
+</header>
+<div class="bolt-tabs" role="tablist" aria-label="BOLT views">
+  <button type="button" id="arena-tab" role="tab" aria-selected="true" aria-controls="live-arena">Arena</button>
+  <button type="button" id="energy-tab" role="tab" aria-selected="false" aria-controls="motor-energy" tabindex="-1">Motor energy</button>
+  <button type="button" id="recall-tab" role="tab" aria-selected="false" aria-controls="context-recall" tabindex="-1">Recall</button>
+</div>
+<div class="bolt-panels">
+<div class="boards bolt-tab-panel" id="live-arena" role="tabpanel" aria-labelledby="arena-tab">
+<section class="arena-panel" aria-label="Live arena">
+<div class="arena-head"><div><h2>Live arena</h2><p>Tap to place a target.</p></div>
 <div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
-<canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots."></canvas>
+<div class="arena-viewbox"><canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots."></canvas></div>
 <div class="scoreboard">
 <div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="auto-energy"></a></div>
 <div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="baseline-energy"></a></div>
 </div>
 <div class="foot"><output id="status" role="status">Choose a target</output></div></section>
-<section aria-label="Memory pilot controls"><div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
+<section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel"><div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
 <div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
-<p id="signal"></p><p>Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
+<p id="signal"></p><p>The striped patch has low grip. Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
 <label for="drive-body">Drive condition (both spheres)</label>
 <select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
 <label for="drive-mode">Motor calibration</label>
@@ -30,24 +37,28 @@
 <button id="practice" disabled>Practice again</button>
 <p id="writes"></p><p id="practice-status" role="status">Choose a saved history to practice it. Reset to compare from the same start.</p></div></section>
 </div>
-<section id="motor-energy" aria-labelledby="energy-heading">
-<div class="energy-head">
-  <div><h2 id="energy-heading">Motor energy</h2>
-  <p>One continuous roll and three shorter rolls cover the same 1.2 m. Awake idle runs for the same elapsed time.</p></div>
-  <label for="energy-metric">Show <select id="energy-metric"><option value="driveJoules">Drive energy</option><option value="supplyAmps">Supply current</option></select></label>
-</div>
+<section id="motor-energy" class="energy-layout bolt-tab-panel" role="tabpanel" aria-labelledby="energy-tab" hidden>
+<div class="energy-stage">
 <canvas id="energy-plot" role="img" aria-label="Modeled energy or current over time, with the positions of both rolling spheres."></canvas>
 <div class="transport"><button type="button" class="primary" id="energy-play">Play</button>
 <input id="energy-time" type="range" min="0" value="0" aria-label="Energy replay time"><output id="energy-clock"></output></div>
 <p id="energy-now" class="energy-detail"></p>
+</div>
+<div class="energy-settings" tabindex="0" role="region" aria-label="Motor energy controls and totals">
+<div class="energy-head">
+  <div><h2>Motor energy</h2>
+  <p>One continuous roll and three shorter rolls cover the same 1.2 m. Awake idle runs for the same elapsed time.</p></div>
+  <label for="energy-metric">Show <select id="energy-metric"><option value="driveJoules">Drive energy</option><option value="supplyAmps">Supply current</option></select></label>
+</div>
 <table class="energy-table">
   <caption>Modeled totals over the same time window</caption>
   <thead><tr><th scope="col">Run</th><th scope="col">Metres</th><th scope="col">Drive J</th><th scope="col">Supply J</th></tr></thead>
   <tbody id="energy-summary"></tbody>
 </table>
 <p class="energy-detail">The model uses signed motor duty, rim speed, a 3.8 V supply and an assumed 0.38 W awake load. Drive energy excludes that idle load. The live scoreboards use the same meter on each pilot’s applied motor commands.</p>
+</div>
 </section>
-<section id="context-recall" aria-labelledby="context-heading">
+<section id="context-recall" class="bolt-tab-panel" role="tabpanel" aria-labelledby="recall-tab" hidden>
 <header><h2 id="context-heading">Remembered approaches</h2></header>
 <p class="context-load" id="context-load" role="status">Loading replay…</p>
 <div class="context-layout" id="context-player" hidden>
@@ -64,12 +75,13 @@
 <input id="context-time" type="range" min="0" value="0" aria-label="Replay time"><span class="num" id="context-clock"></span></div>
 <footer id="context-floor"></footer>
 </div>
-<div class="context-notes">
+<div class="context-notes" tabindex="0" role="region" aria-label="About the recall comparison">
 <p>Compare two recorded runs from the same start. The first observed beacon bearing picks the remembered approach. Both examples come from school seed 11 and illustrate the front and rear differences from the live trials.</p>
 <p>The front-only reference reached all 192 front targets. Mean time fell from 3.40 seconds with erased writes to 2.22–2.32 seconds with recall. Rear trajectories matched the erased control tick for tick.</p>
 <p>For rear targets, using memory only before or after turning helped more than using it throughout. Erased writes still gave higher satisfaction in all three schools. Satisfaction rewards earlier and more centered arrivals.</p>
 </div></div></section>
+</div>
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="twin.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
-<script src="../style/pyro.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>
+<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>
