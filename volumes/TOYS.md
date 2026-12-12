@@ -40,15 +40,18 @@ bundle records; otherwise they compile from the committed export.
 
 `Volumes.board(bundle, '1/2')` returns a runner: `step({port: [x, y], ...})` advances one tick and returns every
 output port; `reset()` clears slot history and all recurrent cells; `cells[name]` exposes each cell's last
-inputs and output for drawing. Kernels: `fly_field_adder`. The same file runs in Node for verification, so the
+inputs and output for drawing. Kernels: `fly_field_adder` and `strip` (any part exported by `volumes/strip.py`: one input per field point,
+readout on the selected out slice). Geometry between parts mirrors `volumes/mixed_board.py` `geometry()`: dip_x,
+dip_y, x_of, y_of, mirror_y, scale, scale_dip, pack, shift, shift_dip, clip, clip_dip, scale_xy, plus, rotate. The same file runs in Node for verification, so the
 page and the check share one implementation.
 
 ## Verification
 
-Per variant: one cell against the stored Python trace (`|d| < 1e-4`, float32 vs float64; observed at most
-2.1e-5), and the whole board against `volumes/field_runner.cjs` on 400 ticks of held random arrows with a reset at
-200 (every component identical). `check` adds the byte comparison, which catches changes too small for the
-Python tolerance.
+Per variant, the whole board through the compiler's Python runner (`portable.FieldRunner` or
+`mixed_board.MixedRunner`) and through `docs/style/volumes.js` on 400 ticks of held random inputs with a reset at
+200; every output component within 1e-9 (observed at most 7e-16: only tanh/atan2/cos/sin may differ in the last
+bit). The `runtime_selftest` boards (strip_fly, strip_glue, strip_mixed, strip_stand) get the same check, so the
+runtime is ready for strip parts before a toy uses them. `check` adds the byte comparison.
 
 ## Adding a toy
 
@@ -61,10 +64,10 @@ Python tolerance.
 
 ## What the compiler still needs for other toys (asked of the IR work, debt/tech)
 
-- Kernels named by shelf part id (any field part, DenseStrip or vision stack), not one hardwired fly kernel.
+- ~~Kernels named by shelf part id~~ done for strip parts (PR 184, 188); the vision stack still needs one.
 - Weights read from `library/parts/*.pt` (or a torch-free export next to them), not from `docs/fly/*.js`:
   today the compiler reads the toy's own export, the reverse of this pipeline's direction.
-- Glue operations on arrows in the wiring: scale by a gain, rotate by an arrow (the fly's `turnA`), clip, take
-  a component. Then the hand-written wiring gains and seams move from page code into the board.
+- ~~Glue operations on arrows in the wiring~~ done (PR 189, 12-12): the fly's seven wiring gains, half-turns and
+  brake twist now live in `volumes/boards/fly_toy.json`.
 - Variants (seed, density) as a first-class build parameter instead of a part override.
 - Boards that mix kernels (eye ring + adders + loom cell), and different tick rates.
