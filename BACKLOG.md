@@ -15,6 +15,12 @@ Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line
 - **Next tests.** Measure a consumer's actual write-to-read interval before replacing its exact memory. Diagnose the ring's response and sender/receiver delay separately. For directional routing, compare intended-receiver coverage with rival rejection under fresh placement jitter. Withdraw the old choice, challenge stale activity, and test repeated writes with the same value.
 - **Parked.** The antenna's close-read handoff still misses opposite-turn overwrites. Return when a shelf fast tier passes the consumer deadline without emitting the stale direction.
 
+### 1.3 Integrate sensation, wanting and action
+
+- **Research question.** Can one local rule tell which changes fit the creature's own action and which call for a new reaction? Compare sensed change with the change predicted from body state and the issued action. Include changes that happen without an action, such as a push, a shift in support, or a load pulling on a held object. Use the creature's current wants to decide which evidence reaches which reaction. For example, the same pull may call for holding on or letting go, depending on whether the creature still wants the object.
+- **First test.** Use the [BOLT tap replay](#4-other-creatures) to compare raw sensation, a body-aligned reference, and a prediction of self-motion. Then replay the same sensory history with different active wants. Score correct routing and false triggers before testing what action the body chooses.
+- **Transfer test.** With the biped, compare a deliberate weight shift with a similar pressure change caused by moving support. With a tentacle, compare its own pull during carry with a similar bend or pressure change caused by a fish pulling back. Keep the rule fixed and change the sensory inputs, body reference, and reactions. Find any pair that the shared rule treats alike even though it calls for different responses. Check the surviving rule in a live body where the response changes the next sensation.
+
 ## 2. Human biped
 
 ### 2.1 Support before the first lift
@@ -49,6 +55,9 @@ Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line
 - **Fly.** Keep present bearing in the rejoin board. A lead improved fixed-input bearing prediction but gave a median 0 ms live recovery gain, even after real spacing exits. Revisit only when a specific sensory delay or motor failure is measured.
 - **Foraging.** Visit age cut stale returns but missed useful ones. A perfect persistent-source observation only cleared the chooser gate on one of three fresh schedules, and the bug's eye receives ripe food rather than bare sources. Reopen when a body-available source cue can be measured.
 - **BOLT.** Live effort and directional anticipation have different jobs. The tested effort cue did not tell a stale forecast from useful sideways motion. Hardware commissioning still needs measured clear-floor response, telemetry axes and timing before a load or recovery claim.
+  - **Future research — learn the meaning of shell taps.** With the BOLT stationary and motors off, record raw accelerometer samples and packet timing for one tap, two quick taps, and two spaced taps. Include quiet trials and nearby surface taps. Compare the current 10 Hz setting with faster delivered streams and check rhythm detection on fresh recordings.
+  - **Integration lobe.** Use attitude to express each acceleration sample along and across gravity. Use estimated momentum and expected self-acceleration to judge how much of that signal the body's own motion can explain. Route motion evidence to body awareness and candidate external impulses to tap timing. On fixed replays, compare raw axes, gravity alignment alone, and gravity alignment with motion context. Use matched shell taps at different body angles and matched rolls with and without taps. Advance if the lobe preserves tap timing across poses and reduces false taps during self-motion.
+  - **Learning test.** If the two-tap rhythms are distinguishable, pair the quick pair with a chance to explore. Then present each rhythm alone and measure whether the paired rhythm increases the urge to explore before movement is available. Compare with an unpaired control given the same exposure to taps and exploration.
 
 ## 5. Infrastructure and publication
 
