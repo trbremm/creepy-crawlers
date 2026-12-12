@@ -4,7 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
-from engine import Compiler, keys, require
+if __package__:
+    from .engine import Compiler, keys, require
+else:
+    from engine import Compiler, keys, require
 
 
 EXPORTS = Path(__file__).resolve().parents[1] / "docs" / "fly"

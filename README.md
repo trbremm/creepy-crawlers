@@ -12,6 +12,34 @@ Creature mini schools train emotional reactions. A hungry animal can learn to wa
 
 **Developing a volume?** Start with [How to develop a new volume](DEVELOP_VOLUMES.md). It covers choosing geometry and wiring, testing a shape against controls, and taking a part from an exact reference to a trained volume.
 
+## Quickstart
+
+Run both examples from the repository root and use fresh paths for the output files.
+
+### Exact latch
+
+Requires Python 3.10+ and its standard library.
+
+```sh
+python -m volumes build volumes/examples/latch.json --out latch-artifact.json
+python -m volumes verify latch-artifact.json
+```
+
+In the `early_write` case, a write arrives at tick 0. Verify prints `held = false` at tick 0 and `held = true` at tick 1 because the set connection reads the previous tick's pulse.
+
+To try a same-tick write, copy [the latch descriptor](volumes/examples/latch.json). In the copy, replace `modules.bench.nodes.state.inputs.set` with `"pulse.out"` and set the `early_write` tick 0 expectation to `true`. Build the copy to a fresh artifact path and verify it. Tick 0 now reports `held = true`.
+
+### Frozen fly
+
+Requires Python 3.10+ and Node.js 22 on PATH. The build uses the checked-in weights and verification runs on CPU with no training or calibration.
+
+```sh
+python -m volumes build volumes/boards/fly-frozen.json --out fly-artifact.json
+python -m volumes verify fly-artifact.json
+```
+
+Verify compares 120 output arrows over 24 ticks with the recorded outputs from worlds 751 and 787, resetting the board before tick 12. See the [artifact and replay details](volumes/README.md#build-and-verify-the-frozen-fly).
+
 ## Seams: change what a volume computes by changing its shape
 
 The clearest result so far. A looping volume adds numbers one bit per slice; the carry runs round the loop as activity, not along a

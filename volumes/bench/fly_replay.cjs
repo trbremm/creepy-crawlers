@@ -13,7 +13,11 @@ const ctx = vm.createContext({ window: {}, seed: board.part.seed, density: board
 for (const asset of ['fly_parts', 'fly_field', 'fly_norm', 'fly_calib', 'adder']) {
   vm.runInContext(read(asset + '.js'), ctx);
 }
-const headless = read('index.html').split('<script>')[1].split('// ---------------------------------------------------------------- drawing')[0];
+const html = read('index.html');
+const start = html.indexOf('<script>', html.indexOf('src="fly_field.js"')) + '<script>'.length;
+const end = html.indexOf('// ---------------------------------------------------------------- drawing', start);
+assert(end > start);
+const headless = html.slice(start, end);
 vm.runInContext(headless, ctx);
 const runner = new FieldRunner(board);
 const cases = [];

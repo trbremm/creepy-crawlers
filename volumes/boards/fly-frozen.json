@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "part": {"kernel": "fly_field_adder", "seed": 1, "density": 1},
+  "entry": "flight",
+  "modules": {
+    "flight": {
+      "inputs": {
+        "eye": "arrow64", "flow": "arrow64", "tilt": "arrow64", "halt": "arrow64",
+        "height": "arrow64", "vz": "arrow64", "heading": "arrow64", "yawRate": "arrow64"
+      },
+      "nodes": {
+        "lean": {"op": "fly_field_adder", "inputs": ["@eye", "@flow"]},
+        "level": {"op": "fly_field_adder", "inputs": [{"from": "lean.out", "delay": 1}, "@tilt"]},
+        "steady": {"op": "fly_field_adder", "inputs": [{"from": "level.out", "delay": 1}, "@halt"]},
+        "climb": {"op": "fly_field_adder", "inputs": ["@height", "@vz"]},
+        "turn": {"op": "fly_field_adder", "inputs": ["@heading", "@yawRate"]}
+      },
+      "outputs": {
+        "lean": {"type": "arrow64", "source": "lean.out"},
+        "level": {"type": "arrow64", "source": "level.out"},
+        "steady": {"type": "arrow64", "source": "steady.out"},
+        "climb": {"type": "arrow64", "source": "climb.out"},
+        "turn": {"type": "arrow64", "source": "turn.out"}
+      }
+    }
+  }
+}
