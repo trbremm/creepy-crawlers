@@ -39,5 +39,27 @@
  "ready": true,
  "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
  "minutes": 2.3,
- "field": true
+ "field": true,
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
+  "seeds": "3 seeds",
+  "source": "PARTS.md Fin cell, field part",
+  "results": {
+   "0.5": ".039-.044",
+   "1": ".031-.047",
+   "2": ".031-.047",
+   "3": ".031-.047"
+  },
+  "evidence": [
+   "PARTS.md Fin cell, field part"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

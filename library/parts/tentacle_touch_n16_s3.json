@@ -38,5 +38,22 @@
   }
  },
  "ready": true,
- "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)"
+ "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
+ "density": {
+  "verdict": "not-a-cloud",
+  "tested": {
+   "0.5": null,
+   "1": true,
+   "2": null,
+   "3": null
+  },
+  "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
+  "seeds": "",
+  "source": "walk/tentfield.py",
+  "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only",
+  "evidence": [
+   "walk/tentfield.py"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

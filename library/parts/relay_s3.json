@@ -60,5 +60,28 @@
  "bar": "all 12 training slices followed (RMSE < 0.25)",
  "minutes": 34.0,
  "log": "LOG 2026-12-08 10:34 (design)",
- "superseded": "relay_avg_s3"
+ "superseded": "relay_avg_s3",
+ "density": {
+  "verdict": "superseded",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": false,
+   "3": false
+  },
+  "bar": "all 12 training slices followed (RMSE < 0.25)",
+  "seeds": "3 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".08-.33",
+   "1": "1.00",
+   "2": ".08-.83",
+   "3": ".17-.58"
+  },
+  "fix": "replaced on the shelf by relay_avg_s3 (12-08)",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

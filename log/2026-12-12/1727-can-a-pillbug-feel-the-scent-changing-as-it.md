@@ -4,7 +4,7 @@ Base f4a3c2fe. In smooth seed 12 the roll desire falls to .51 at 3 s when scent 
 
 Seed 12 with board 1. Off, eye, reversed, exact arrival seconds on smooth were 6.20, 5.30, 7.08, 4.98. On mixed 11.34, 10.68, 11.60, 10.46. On .85 gap 8.84, 7.84, 10.34, 7.54 with contact counts 33, 44, 66, 26. Hillside reversed was fastest at 19.50 vs 21.64 off and 21.84 eye. Freeze the join. Run fixtures 37, 83, 149 across boards 1-3 on these four terrains plus stones and gravel. Score time with 40 s cutoff and charge spent. Do not equate faster with fewer contacts.
 
-[Fresh cases](1727-pillbug-scent.jsonl) across 3 boards by 3 fixtures per terrain. Mean seconds include timeouts. Cost is a fraction of a full reserve, excluding recharge.
+[Fresh cases](../../pillbug/results/pillbug-scent-2026-12-12.jsonl) across 3 boards by 3 fixtures per terrain. Mean seconds include timeouts. Cost is a fraction of a full reserve, excluding recharge.
 
 | Ground | Original s | Eye s | Reverse s | Difference s | Original cost | Eye cost |
 | --- | --- | --- | --- | --- | --- | --- |

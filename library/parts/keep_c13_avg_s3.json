@@ -96,5 +96,28 @@
  "ready": true,
  "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
  "log": "LOG 2026-12-08 23:39",
- "minutes": 9.0
+ "minutes": 9.0,
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
+  "seeds": "1 ready seed; 10 fresh frames",
+  "source": "PARTS.md Keep a spacing",
+  "results": {
+   "0.5": "3/10 good webs",
+   "1": "10/10",
+   "2": "9/10",
+   "3": "7/10"
+  },
+  "fix": "untried: field part",
+  "evidence": [
+   "PARTS.md Keep a spacing"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

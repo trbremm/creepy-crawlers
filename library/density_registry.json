@@ -1,0 +1,1272 @@
+{
+ "version": 1,
+ "about": "Density status of every shelf part and reference part. Owner rule 12-08: parts are trained with averaged links at mixed density and tested at 0.5x, 1x, 2x, 3x with jitter. Read by library/density_status.py; a part's own metadata may carry a 'density' block that overrides its entry here.",
+ "verdicts": {
+  "holds": "within its bar at 0.5x, 1x, 2x and 3x",
+  "holds-1x-3x": "within its bar at 1x-3x, fails 0.5x",
+  "1x-only": "fails off its trained density",
+  "fails-own-bar": "misses its own bar at 1x; the density numbers are for the record",
+  "superseded": "an averaged or field successor replaced it; the ready flag is history",
+  "not-a-cloud": "no point cloud, so density is not defined (reason given)",
+  "gap": "a point cloud that was never run at another density: owed"
+ },
+ "parts": [
+  {
+   "match": [
+    "relay_avg_s2",
+    "relay_avg_s3",
+    "relay_dens_norm_s1",
+    "relay_dens_norm_s2",
+    "relay_dens_norm_s3"
+   ],
+   "name": "Relay, averaged",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "5 parts x 3 fresh clouds",
+   "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)",
+   "evidence": [
+    "library/results/density_sweep_1212.json",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "relay_s1",
+    "relay_s2",
+    "relay_s3"
+   ],
+   "name": "Relay, summed (pre-rule)",
+   "cloud": true,
+   "verdict": "superseded",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": ".08-.33",
+    "1": "1.00",
+    "2": ".08-.83",
+    "3": ".17-.58"
+   },
+   "seeds": "3 parts x 3 fresh clouds",
+   "fix": "replaced on the shelf by relay_avg_s3 (12-08)",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "wave_body_avg_s1",
+    "wave_body_avg_s2",
+    "wave_body_avg_s3"
+   ],
+   "name": "Body wave, averaged",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".33-.92 slices followed",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "3 parts x 3 fresh clouds",
+   "fix": "wave_body_field_s* (field part) holds 0.5x; the fish keeps the averaged part (no gain in the pond)",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "wave_body_field_s1",
+    "wave_body_field_s2",
+    "wave_body_field_s3",
+    "wave_body_field_H1q_s1",
+    "wave_body_field_H3q_s1"
+   ],
+   "name": "Body wave, field part",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".94-1.00 (12 slices)",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "3 seeds x 3 clouds",
+   "evidence": [
+    "log/2026-12-09 (low density, field parts)",
+    "PARTS.md Wave body, field part"
+   ]
+  },
+  {
+   "match": [
+    "wave_body_s1",
+    "wave_body_s2",
+    "wave_body_s3"
+   ],
+   "name": "Body wave, summed (pre-rule)",
+   "cloud": true,
+   "verdict": "superseded",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": "0-.50",
+    "1": "1.00",
+    "2": ".50-1.00",
+    "3": ".42-.67"
+   },
+   "seeds": "3 parts x 3 fresh clouds",
+   "fix": "replaced by wave_body_avg_s2 (12-08)",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "wave_invert_avg_s3",
+    "wave_invert_avg3x_s3"
+   ],
+   "name": "Wave invert, averaged (good seeds)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".83-1.00 (avg_s3 1.00 in 3/3 clouds)",
+    "1": "1.00",
+    "2": ".83-1.00",
+    "3": "1.00"
+   },
+   "seeds": "2 parts x 3 fresh clouds",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "wave_invert_avg3x_s2"
+   ],
+   "name": "Wave invert, averaged (seed 2)",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".67-.92",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "3 fresh clouds",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "wave_invert_s2",
+    "wave_invert_s3"
+   ],
+   "name": "Wave invert, summed (kept on the shelf 12-08)",
+   "cloud": true,
+   "verdict": "1x-only",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": "0-.42",
+    "1": "1.00",
+    "2": ".58-.92",
+    "3": ".42-.58"
+   },
+   "seeds": "2 parts x 3 fresh clouds",
+   "fix": "wave_invert_field_s2, s3 (12-12) and wave_invert_avg_s3 hold 0.5x-3x on fresh clouds: candidates to replace it after a board test",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "seek_v3_s1",
+    "seek_v3_s2",
+    "seek_v3_s3"
+   ],
+   "name": "Seek v3, summed (kept on the shelf: averaged cost the bug a third of its food)",
+   "cloud": true,
+   "verdict": "1x-only",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": ".17-.54 RMSE",
+    "1": ".08-.09",
+    "2": ".12-.16",
+    "3": ".12-.16"
+   },
+   "seeds": "3 parts x 3 fresh clouds",
+   "fix": "tried: averaged retrain (seek_v3_avg*, 0/9 under the .10 bar; .11-.14 at 1x-3x, .13-.30 at 0.5x) and field part (.18-.20 at 1x). Still open.",
+   "evidence": [
+    "library/results/density_sweep_1212.json",
+    "PARTS.md Averaged retrain of the shelf"
+   ]
+  },
+  {
+   "match": [
+    "seek_s1",
+    "seek_s2",
+    "seek_v2_s2",
+    "seek_v2_s3"
+   ],
+   "name": "Seek v1/v2 (pre-rule)",
+   "cloud": true,
+   "verdict": "superseded",
+   "links": "summed",
+   "schooled": "1x only",
+   "fix": "superseded by seek_v3 (12-08); never density-tested"
+  },
+  {
+   "match": [
+    "angle_avg_s1",
+    "angle_avg_s3",
+    "angle_avg3x_s1",
+    "angle_avg3x_s3"
+   ],
+   "name": "Steer to angle, averaged",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".06-.41 gain RMSE",
+    "1": ".06-.10",
+    "2": ".07-.11",
+    "3": ".06-.12"
+   },
+   "seeds": "4 parts x 3 fresh clouds",
+   "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "angle_s2",
+    "angle_s3"
+   ],
+   "name": "Steer to angle, summed (kept on the shelf 12-08)",
+   "cloud": true,
+   "verdict": "1x-only",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": ".24-.70",
+    "1": ".05",
+    "2": ".07-.18",
+    "3": ".07-.14"
+   },
+   "seeds": "2 parts x 3 fresh clouds",
+   "fix": "averaged angle_avg3x_s3 is as good at 1x-3x (.06-.08)",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "nangle_avg3x_s2"
+   ],
+   "name": "Number to angle, averaged (on the shelf)",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".26-.29 cos RMSE",
+    "1": ".04",
+    "2": ".04-.05",
+    "3": ".04"
+   },
+   "seeds": "3 fresh clouds",
+   "fix": "nangle_field_s1-3 (12-12) hold 0.5x: .05-.09",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "nangle_s1",
+    "nangle_s2",
+    "nangle_s4",
+    "nangle_s5",
+    "nangle_s6"
+   ],
+   "name": "Number to angle, summed (pre-rule)",
+   "cloud": true,
+   "verdict": "superseded",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": ".11-.75",
+    "1": ".03-.04",
+    "2": ".06-.18",
+    "3": ".06-.10"
+   },
+   "seeds": "5 parts x 3 fresh clouds",
+   "fix": "replaced by nangle_avg3x_s2 (12-08)",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "leg_s3"
+   ],
+   "name": "Leg, summed (kept on the shelf 12-08)",
+   "cloud": true,
+   "verdict": "1x-only",
+   "links": "summed",
+   "schooled": "1x only",
+   "results": {
+    "0.5": ".01-.05 walk ratio",
+    "1": "1.08",
+    "2": ".07-.55",
+    "3": ".17-.25"
+   },
+   "seeds": "3 fresh clouds",
+   "fix": "averaged retrain 0 of 6 seeds ready (best leg_avg_s2: .77 at 1x, .33-.52 at 2x). No field leg yet. Open.",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "angle_field_s1",
+    "angle_field_s2",
+    "angle_field_s3"
+   ],
+   "name": "Steer to angle, field part (12-12)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".08-.16 gain RMSE (shelf averaged .06-.41)",
+    "1": ".07-.10",
+    "2": ".08-.10",
+    "3": ".07-.10"
+   },
+   "seeds": "3 seeds x 3 fresh clouds (s2, s3 meet the .10 bar at 1x)",
+   "note": "worst cloud at 0.5x is 1.3-2.3x its own 1x error",
+   "evidence": [
+    "library/results/density_sweep_1212.json",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "nangle_field_s1",
+    "nangle_field_s2",
+    "nangle_field_s3"
+   ],
+   "name": "Number to angle, field part (12-12)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".05-.09 cos RMSE (shelf nangle_avg3x_s2 .26-.29)",
+    "1": ".04-.06",
+    "2": ".04-.06",
+    "3": ".04-.06"
+   },
+   "seeds": "3 seeds x 3 fresh clouds",
+   "note": "the school's own .05 bar at 1x: met by s3 on fresh clouds (.04), s1/s2 .05-.06; school marked 0/3 ready on its own test draw (.060-.070)",
+   "evidence": [
+    "library/results/density_sweep_1212.json",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "wave_invert_field_s1",
+    "wave_invert_field_s2",
+    "wave_invert_field_s3"
+   ],
+   "name": "Wave invert, field part (12-12)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".67-1.00 slices followed (s2, s3 1.00 in 3/3 clouds)",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "3 seeds x 3 fresh clouds",
+   "note": "24-slice chains at 0.5x .38-1.00 (s1 weakest); the shelf's summed invert gets 0-.42 at 0.5x and .42-.58 at 3x",
+   "evidence": [
+    "library/results/density_sweep_1212.json",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "frelay_L1H3_s1",
+    "frelay_L1H3_s3"
+   ],
+   "name": "Relay, field part (12-09)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".92-1.00 (12 slices); 24 slices .46-1.00",
+    "1": "1.00",
+    "2": "1.00",
+    "3": "1.00"
+   },
+   "seeds": "2 of 4 seeds x 3 fresh clouds",
+   "note": "s3 weaker on 24-slice chains at 3x (.62-.75); no board test yet, so not promoted over relay_avg_s3",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "frelay_L1H3_s2",
+    "frelay_L1H3_s4"
+   ],
+   "name": "Relay, field part, weak seeds",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".25-1.00",
+    "1": ".42-1.00",
+    "2": ".67-1.00",
+    "3": ".83-1.00"
+   },
+   "seeds": "2 seeds x 3 fresh clouds",
+   "note": "s4 holds 12 slices at 1x-3x and .75-1.00 at 0.5x; s2 fails at 1x",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "seek_v3_field_s1",
+    "seek_v3_field_s2",
+    "seek_v3_field_s3",
+    "seek_v3_field_6k_s1",
+    "seek_v3_field_L2H3_s1",
+    "seek_v3_field_L2H3_s2"
+   ],
+   "name": "Seek, field part",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".16-.26 RMSE",
+    "1": ".15-.17",
+    "2": ".15-.20",
+    "3": ".16-.22"
+   },
+   "seeds": "3 seeds x 3 fresh clouds",
+   "note": "flat across density but above the .10 bar everywhere",
+   "evidence": [
+    "library/results/density_sweep_1212.json"
+   ]
+  },
+  {
+   "match": [
+    "hold_d97_field_s1",
+    "hold_d97_field_s2",
+    "hold_d97_field_s3"
+   ],
+   "name": "Hold, field part (12-12)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".089-.094 RMSE (shelf .27)",
+    "1": ".074-.098",
+    "2": ".075-.086",
+    "3": ".072-.083"
+   },
+   "seeds": "3 seeds x 2 unseen clouds per density",
+   "note": "ready 3/3 by the .10 bar at 1x; longer episodes (3x) .096-.137",
+   "evidence": [
+    "library/parts/hold_d97_field_s*.json scores",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "override_field_s1",
+    "override_field_s3"
+   ],
+   "name": "Override, field part (12-12)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".095-.102 RMSE (shelf .29)",
+    "1": ".084",
+    "2": ".085-.087",
+    "3": ".086-.087"
+   },
+   "seeds": "2 of 3 seeds x 2 unseen clouds per density",
+   "note": "s3 at 0.5x .1015, a hair over the .10 bar",
+   "evidence": [
+    "library/parts/override_field_s*.json scores",
+    "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+   ]
+  },
+  {
+   "match": [
+    "override_field_s2"
+   ],
+   "name": "Override, field part, seed 2",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".096",
+    "1": ".115",
+    "2": ".097",
+    "3": ".091"
+   },
+   "seeds": "2 unseen clouds per density",
+   "note": "misses the .10 bar at exact 1x only",
+   "evidence": [
+    "library/parts/override_field_s2.json scores"
+   ]
+  },
+  {
+   "match": [
+    "sum_avg_s1",
+    "sum_avg_s2"
+   ],
+   "name": "Arrow adder, averaged",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".09-.19 RMSE",
+    "1": ".025-.045",
+    "2": ".043-.066",
+    "3": ".043-.066"
+   },
+   "seeds": "3 seeds",
+   "fix": "fsum_L1H3 (field part) holds 0.5x; fruit fly default is the field adder",
+   "evidence": [
+    "PARTS.md Arrow adder"
+   ]
+  },
+  {
+   "match": [
+    "fsum_L1H3_s1",
+    "fsum_L1H3_s3"
+   ],
+   "name": "Arrow adder, field part",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".05-.08",
+    "1": ".03-.04",
+    "2": ".03-.04",
+    "3": ".03-.04"
+   },
+   "seeds": "3 seeds x 3 clouds (s2 misses 0.5x by .004)",
+   "evidence": [
+    "PARTS.md Arrow adder, field part"
+   ]
+  },
+  {
+   "match": [
+    "effort_lp94_s1",
+    "effort_lp94_s3"
+   ],
+   "name": "Effort low-pass (field part)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".032-.046",
+    "1": ".023-.027",
+    "2": ".022-.027",
+    "3": ".024-.026"
+   },
+   "seeds": "3 seeds (s2 misses 0.5x)",
+   "evidence": [
+    "PARTS.md Effort cell"
+   ]
+  },
+  {
+   "match": [
+    "fin_sup_field_s1",
+    "fin_sup_field_s2",
+    "fin_sup_field_s3"
+   ],
+   "name": "Fin cell, field part (teacher stage)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".039-.044",
+    "1": ".031-.047",
+    "2": ".031-.047",
+    "3": ".031-.047"
+   },
+   "seeds": "3 seeds",
+   "evidence": [
+    "PARTS.md Fin cell, field part"
+   ]
+  },
+  {
+   "match": [
+    "fin_es_field_s1",
+    "fin_es_field_s2",
+    "fin_es_field_s3"
+   ],
+   "name": "Fin cell, field part (ES stage)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged (field part)",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": "4.28-4.45 m/s",
+    "1": "4.36-4.49",
+    "2": "",
+    "3": ""
+   },
+   "seeds": "3 seeds",
+   "fix": "held in the pond (16.6-25 vs 28-29 food/min at 1x): fails its board, not density",
+   "evidence": [
+    "PARTS.md Fin cell, field part"
+   ]
+  },
+  {
+   "match": [
+    "fin_sup_s1",
+    "fin_sup_s2",
+    "fin_sup_s3",
+    "fin_es_s1",
+    "fin_es_s2",
+    "fin_es_s3"
+   ],
+   "name": "Fin cell, averaged 16-point",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+    "1": "sup .013-.043; ES 4.51-4.56",
+    "2": "ES 4.26-4.44",
+    "3": "ES 4.22-4.49"
+   },
+   "seeds": "3 seeds",
+   "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x",
+   "evidence": [
+    "PARTS.md Fin cell"
+   ]
+  },
+  {
+   "match": [
+    "follow_chain_avg_s3"
+   ],
+   "name": "Leaky follower (FOLLOW)",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".085-.107 RMSE; board 15.1/14.7 food",
+    "1": ".069; board 17.6/16.3",
+    "2": "board 17.2/16.3",
+    "3": "board 15.9/15.9"
+   },
+   "seeds": "1 ready seed of 3",
+   "evidence": [
+    "PARTS.md Leaky follower"
+   ]
+  },
+  {
+   "match": [
+    "hold_d97_avg_s2",
+    "hold_d97_avg_s3"
+   ],
+   "name": "Hold (fading max)",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".27 RMSE",
+    "1": ".087",
+    "2": ".087",
+    "3": ".088"
+   },
+   "seeds": "per-part metadata",
+   "fix": "hold_d97_field_s1-3 (12-12) hold 0.5x: .089-.094",
+   "evidence": [
+    "library/parts/hold_d97_avg_s*.json scores"
+   ]
+  },
+  {
+   "match": [
+    "override_avg_s1",
+    "override_avg_s2",
+    "override_avg_s3"
+   ],
+   "name": "Override",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": ".29 RMSE",
+    "1": ".079",
+    "2": ".082",
+    "3": ".088"
+   },
+   "seeds": "3 seeds",
+   "fix": "override_field_s1, s3 (12-12) hold 0.5x: .095-.102",
+   "evidence": [
+    "library/parts/override_avg_s*.json scores"
+   ]
+  },
+  {
+   "match": [
+    "keep_c13_avg_s3"
+   ],
+   "name": "Keep a spacing (KEEP)",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "mixed 1-3x",
+   "results": {
+    "0.5": "3/10 good webs",
+    "1": "10/10",
+    "2": "9/10",
+    "3": "7/10"
+   },
+   "seeds": "1 ready seed; 10 fresh frames",
+   "fix": "untried: field part",
+   "evidence": [
+    "PARTS.md Keep a spacing"
+   ]
+  },
+  {
+   "match": [
+    "gear_avg_s1_r",
+    "gear_avg_s7_r"
+   ],
+   "name": "Gear + ruler",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "1-3x",
+   "results": {
+    "0.5": "label acc .58-.69",
+    "1": ".72-.79",
+    "2": ".69-.77 (crevice 15/24 vs 21/24 at 1x)",
+    "3": ".71-.75"
+   },
+   "seeds": "2 ready seeds of 8",
+   "fix": "board at 2x-3x weaker than 1x (crevice 15 vs 21 of 24); 0.5x board untested",
+   "evidence": [
+    "PARTS.md Gear + ruler"
+   ]
+  },
+  {
+   "match": [
+    "gate_flee_es_v2_s1",
+    "gate_flee_es_v2_s2",
+    "gate_flee_es_v2_s3",
+    "gate_flee_es_v2_s4",
+    "gate_rest_es_v2_s1",
+    "gate_rest_es_v2_s2",
+    "gate_rest_es_v2_s3",
+    "gate_rest_es_v2_s4",
+    "gate_flee_v2_avg_s1",
+    "gate_flee_v2_avg_s4"
+   ],
+   "name": "Gate cells, flee and rest",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "1-3x",
+   "results": {
+    "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+    "1": "RMSE .03-.04; meadow 5.5-8.9",
+    "2": "RMSE .05",
+    "3": "RMSE .06"
+   },
+   "seeds": "4 seeds",
+   "fix": "untried: field part",
+   "evidence": [
+    "PARTS.md Gate cells"
+   ]
+  },
+  {
+   "match": [
+    "bit_ring_b4_s2"
+   ],
+   "name": "Ring bit",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "links": "averaged",
+   "schooled": "1-3x",
+   "results": {
+    "0.5": "70-98% sign right",
+    "1": "95-97%",
+    "2": "94-97%",
+    "3": "95-97%"
+   },
+   "seeds": "1 ready lineage",
+   "fix": "untried: field part",
+   "evidence": [
+    "PARTS.md Ring bit"
+   ]
+  },
+  {
+   "match": [
+    "habit_startle_s1",
+    "habit_startle_s2",
+    "habit_startle_s3",
+    "habit_links_s1",
+    "habit_links_s2",
+    "habit_links_s3"
+   ],
+   "name": "Habituating touch ring",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged",
+   "schooled": "mixed 0.5-3x",
+   "results": {
+    "0.5": "in the pooled probe",
+    "1": "10th touch .16-.19 of first",
+    "2": "pooled",
+    "3": "pooled"
+   },
+   "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled",
+   "note": "numbers are pooled over 0.5x-3x; a per-density split was not written down",
+   "evidence": [
+    "PARTS.md Habituating touch ring"
+   ]
+  },
+  {
+   "match": [
+    "habit_world_t30_cb6_s1",
+    "habit_world_t30_cb6_s2",
+    "habit_world_t30_cb6_s3",
+    "habit_world_t300_cb6_s1",
+    "habit_world_t300_cb6_s2",
+    "habit_world_t300_cb6_s3"
+   ],
+   "name": "Habituation schooled by consequences",
+   "cloud": true,
+   "verdict": "holds",
+   "links": "averaged",
+   "results": {
+    "0.5": "cost within .01 of 1x (bitten more)",
+    "1": "home cost",
+    "2": "",
+    "3": "cost within .01 of 1x"
+   },
+   "seeds": "3 seeds per world",
+   "evidence": [
+    "library/parts/habit_world_*.json scores home_N16_m*"
+   ]
+  },
+  {
+   "match": [
+    "bearing_s1",
+    "bearing_s2",
+    "bearing_s3"
+   ],
+   "name": "Bearing eye cell (pre-rule)",
+   "cloud": true,
+   "verdict": "superseded",
+   "links": "summed",
+   "schooled": "eye size N 6-32 only",
+   "fix": "superseded by the averaged mirror-pair eye (vision/chiasm.py ARM=mirpair): holds 1x-3x, 0.5x 7-17 deg",
+   "evidence": [
+    "PARTS.md Eye bearing"
+   ]
+  },
+  {
+   "match": [
+    "steer_s1",
+    "steer_s2",
+    "steer_s3"
+   ],
+   "name": "Bearing to steer (vision, pre-rule)",
+   "cloud": true,
+   "verdict": "gap",
+   "links": "summed",
+   "schooled": "1x only",
+   "fix": "never density-tested; vision/steer.py has no density option",
+   "evidence": [
+    "debt/research/2026-12-12-density-gaps-left-after-audit.md"
+   ]
+  },
+  {
+   "match": [
+    "tentacle_touch_s1",
+    "tentacle_touch_s2",
+    "tentacle_touch_s3",
+    "tentacle_touch_n16_s1",
+    "tentacle_touch_n16_s2",
+    "tentacle_touch_n16_s3",
+    "tentacle_bend_s1",
+    "tentacle_bend_s2",
+    "tentacle_bend_s3"
+   ],
+   "name": "Tentacle touch and bend cells",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only",
+   "evidence": [
+    "walk/tentfield.py"
+   ]
+  }
+ ],
+ "outside": [
+  {
+   "id": "reference: BOLT helical pickup",
+   "where": "docs/bolt/helix.js",
+   "parts_md": "BOLT helical pickup",
+   "cloud": true,
+   "verdict": "gap",
+   "note": "shape on regular discrete geometry (pins on rails, 24 sleeves). No run at other pin or sleeve counts.",
+   "evidence": [
+    "log/2026-12-12/1618-the-bolt-ear-follows-its-contacts.md"
+   ]
+  },
+  {
+   "id": "reference: paired actuator response calibration",
+   "where": "docs/catalog/calibration/paired-response.js",
+   "parts_md": "Paired actuator response calibration",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "two scalar estimates updated by a supplied local rule; no point cloud"
+  },
+  {
+   "id": "reference: capacitor",
+   "where": "volumes/README.md#capacitor-volume",
+   "parts_md": "Capacitor",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "exact compiled descriptor; density applies once a point-cloud realization exists"
+  },
+  {
+   "id": "reference: streamed curve fitters",
+   "where": "volumes/README.md#streamed-curve-fitting",
+   "parts_md": "Streamed curve fitters",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "exact compiled descriptor; density applies once a point-cloud realization exists"
+  },
+  {
+   "id": "reference: local reflex with acceptance",
+   "where": "volumes/REFLEX_METHOD.md#schooled-reflex",
+   "parts_md": "Local reflex with acceptance",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "three GRU sites on a fixed 3-node graph with averaged neighbour messages; no point cloud to thin or thicken. A cloud version would have to be schooled first"
+  },
+  {
+   "id": "reference: greater-than and equality",
+   "where": "volumes/comparison_school.py",
+   "parts_md": "Greater-than and equality",
+   "cloud": true,
+   "verdict": "holds",
+   "results": {
+    "0.5": "strict: clean 3468/3468, fine 1020/1020; chains 240/240",
+    "1": "same",
+    "2": "same",
+    "3": "same"
+   },
+   "seeds": "3 shelf adder seeds x 2 jittered clouds (sigma .05)",
+   "note": "identical at every density: the paired read-out runs both values through the same cloud, so cloud errors cancel. Late ties fail at every density (strict 153-170/204, equality 0/204)",
+   "evidence": [
+    "volumes/results/comparison_school_20261211T070415104171Z.json"
+   ]
+  },
+  {
+   "id": "BOLT light recognition",
+   "where": "docs/bolt/light-place.js",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "results": {
+    "0.5": "92-100%",
+    "1": "92-96%",
+    "2": "83-86%",
+    "3": "77-80%"
+   },
+   "seeds": "3 seeds (31-33), jittered sample density",
+   "note": "recall falls at 2x-3x: more samples per window",
+   "evidence": [
+    "log/2026-12-12/1854-let-the-whole-survey-vote-for-silence.md"
+   ]
+  },
+  {
+   "id": "BOLT light trust",
+   "where": "docs/bolt/light-trust.js",
+   "cloud": true,
+   "verdict": "holds",
+   "results": {
+    "0.5": "96-97% vote agreement",
+    "1": "99-100%",
+    "2": "97-98%",
+    "3": "97-98%"
+   },
+   "seeds": "3 seeds (41-43)",
+   "evidence": [
+    "log/2026-12-12/1904-charge-more-for-a-light-correction.md"
+   ]
+  },
+  {
+   "id": "BOLT shared light prediction",
+   "where": "docs/bolt/shared-read.js",
+   "cloud": true,
+   "verdict": "gap",
+   "note": "mean-pooled strip over a fixed 8 samples per room; no run at other sample counts",
+   "evidence": [
+    "log/2026-12-12/2005-can-a-shared-change-predict-a-room-seen-only-at.md"
+   ]
+  },
+  {
+   "id": "BOLT motor volume (two rings)",
+   "where": "sphero/school-motor.py, docs/bolt/motor-volume-weights.js",
+   "cloud": true,
+   "verdict": "1x-only",
+   "results": {
+    "0.5": "34/54 strict completions",
+    "1": "53/54",
+    "2": "38/54",
+    "3": "untested"
+   },
+   "seeds": "3 seeds (11, 29, 47), recurrent arm",
+   "note": "reset control 46/54 at 0.5x, 52/54 at 2x: recurrence is what breaks",
+   "evidence": [
+    "log/2026-12-11/bolt-pure-volume.md"
+   ]
+  },
+  {
+   "id": "BOLT motion field (velocity school)",
+   "where": "sphero/school-motion.py",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "results": {
+    "0.5": "46-50/70 routes",
+    "1": "42-50/70",
+    "2": "43-50/70",
+    "3": "42-49/70"
+   },
+   "seeds": "3 seeds x 70 fresh routes; 8/16/32/48 points per ring",
+   "note": "flat across density; the bar (9 of 10 per profile) fails at every density",
+   "evidence": [
+    "sphero/results/bolt-motion-school-2026-12-11.json.gz",
+    "log/2026-12-11/bolt-motion-school.md"
+   ]
+  },
+  {
+   "id": "BOLT experience, energy pace, axis schools",
+   "where": "docs/bolt/recall/",
+   "cloud": false,
+   "verdict": "not-a-cloud",
+   "why_not_cloud": "a handful of scalar constants fitted by a school (time, offset, decay, rate)"
+  },
+  {
+   "id": "Pillbug ports (seek, roll, shell, drive, leg, avoid)",
+   "where": "pillbug/school.py",
+   "cloud": true,
+   "verdict": "holds",
+   "results": {
+    "0.5": "RMSE 10-35% above 1x (shell .13-.20)",
+    "1": "seek .02-.03, shell .12-.15",
+    "2": "within 3% of 1x",
+    "3": "within 3% of 1x"
+   },
+   "seeds": "3 seeds, 8/16/32/48 points per ring, jitter .05",
+   "note": "no bar was set; isolated replay, not a body test at other densities",
+   "evidence": [
+    "pillbug/school-results.json"
+   ]
+  },
+  {
+   "id": "Tree router (shared gate, hyperbolic)",
+   "where": "ribbon/tree/router_school.py",
+   "cloud": true,
+   "verdict": "holds",
+   "results": {
+    "0.5": "8/32/128 leaves all exact",
+    "1": "exact",
+    "2": "exact",
+    "3": "exact"
+   },
+   "seeds": "3 seeds x 3 sizes; flat control 0 at every density",
+   "evidence": [
+    "log/2026-12-11/0939-shared-downward-router-school-and-socket-reach.md"
+   ]
+  },
+  {
+   "id": "Biped vestibular field (pilot)",
+   "where": "biped/vestibular_school.py",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "results": {
+    "0.5": ".12-.15 rad",
+    "1": ".12-.13",
+    "2": ".12-.14",
+    "3": ".13-.16"
+   },
+   "seeds": "3 seeds",
+   "note": "no better than predicting zero; not shelved",
+   "evidence": [
+    "log/2026-12-11/2202-corrected-vestibular-pilot-results.md"
+   ]
+  },
+  {
+   "id": "Biped fractional residual (pilot)",
+   "where": "biped/residual_school.py",
+   "cloud": true,
+   "verdict": "fails-own-bar",
+   "results": {
+    "0.5": ".24-.25",
+    "1": ".24",
+    "2": ".24",
+    "3": ".24"
+   },
+   "seeds": "3 seeds",
+   "note": "bar .15; not shelved",
+   "evidence": [
+    "log/2026-12-11/2211-fractional-residual-volume-misses-pilot-bar.md"
+   ]
+  },
+  {
+   "id": "Tentacle self-touch predictor",
+   "where": "walk/self_touch_school.py",
+   "cloud": false,
+   "verdict": "fails-own-bar",
+   "why_not_cloud": "per-segment cells on the physical tentacle; segment count would be its density",
+   "note": "external touch kept 0/3 seeds at the 80% bar",
+   "evidence": [
+    "log/2026-12-11/0008-local-self-touch-training-predicts-pressure-but.md"
+   ]
+  },
+  {
+   "id": "Tentacle twist part",
+   "where": "docs/tentacle/twist-part.json",
+   "cloud": true,
+   "verdict": "gap",
+   "note": "fitted from sum_avg_s2 at 1x; never run at another density",
+   "evidence": [
+    "walk/results/tentacle_twist_20261211T083600915Z.json"
+   ]
+  },
+  {
+   "id": "Efference copy forward cell F",
+   "where": "vision/runs/eff_fwd_s*.pt",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "results": {
+    "0.5": "prediction size drifts",
+    "1": "corr .73-.83",
+    "2": ".73-.83",
+    "3": ".73-.83"
+   },
+   "seeds": "3 seeds",
+   "evidence": [
+    "PARTS.md Efference copy"
+   ]
+  },
+  {
+   "id": "Inverse cell G",
+   "where": "vision/runs/eff_inv_s*.pt",
+   "cloud": true,
+   "verdict": "holds",
+   "results": {
+    "0.5": "pooled: corr .67-.88 over cells 0.5x-3x",
+    "1": "pooled",
+    "2": "pooled",
+    "3": "pooled"
+   },
+   "seeds": "3 seeds",
+   "note": "a per-density split was not written down",
+   "evidence": [
+    "PARTS.md Inverse cell G"
+   ]
+  },
+  {
+   "id": "Eye bearing, mirror pair",
+   "where": "vision/runs/chi_mirpair_s*",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "results": {
+    "0.5": "7-17 deg",
+    "1": "2-6 deg",
+    "2": "2-6",
+    "3": "2-6"
+   },
+   "seeds": "3 seeds",
+   "evidence": [
+    "PARTS.md Eye bearing"
+   ]
+  },
+  {
+   "id": "Eye lamina",
+   "where": "vision/runs/glam_s*",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "results": {
+    "0.5": "corr .67-.92",
+    "1": ".93-.96",
+    "2": ".94-.97",
+    "3": ".94-.97"
+   },
+   "seeds": "3 seeds",
+   "evidence": [
+    "PARTS.md Eye lamina"
+   ]
+  },
+  {
+   "id": "Eye medulla",
+   "where": "vision/runs/gmed_port_s*_c13",
+   "cloud": true,
+   "verdict": "holds-1x-3x",
+   "results": {
+    "0.5": "chance",
+    "1": ".75-.88",
+    "2": ".89-.95",
+    "3": ".92-.93"
+   },
+   "seeds": "4 seeds",
+   "evidence": [
+    "PARTS.md Eye medulla"
+   ]
+  }
+ ]
+}

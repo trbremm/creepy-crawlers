@@ -61,5 +61,28 @@
  "field": true,
  "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05",
  "bar_density": "all 12 slices followed at \u00bex-3x, >= 94% at \u00bdx",
- "density_test": "library/results/fieldpart/test_wave_body_field_s1.json"
+ "density_test": "library/results/fieldpart/test_wave_body_field_s1.json",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "all 12 training slices followed (RMSE < 0.25)",
+  "seeds": "3 seeds x 3 clouds",
+  "source": "log/2026-12-09 (low density, field parts)",
+  "results": {
+   "0.5": ".94-1.00 (12 slices)",
+   "1": "1.00",
+   "2": "1.00",
+   "3": "1.00"
+  },
+  "evidence": [
+   "log/2026-12-09 (low density, field parts)",
+   "PARTS.md Wave body, field part"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

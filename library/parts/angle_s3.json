@@ -37,5 +37,28 @@
  "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
  "minutes": 10.7,
  "log": "LOG 2026-12-08 10:34 (design)",
- "version": "v1"
+ "version": "v1",
+ "density": {
+  "verdict": "1x-only",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": false,
+   "3": false
+  },
+  "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+  "seeds": "2 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".24-.70",
+   "1": ".05",
+   "2": ".07-.18",
+   "3": ".07-.14"
+  },
+  "fix": "averaged angle_avg3x_s3 is as good at 1x-3x (.06-.08)",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

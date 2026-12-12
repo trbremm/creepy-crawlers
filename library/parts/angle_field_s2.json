@@ -1,0 +1,68 @@
+{
+ "name": "angle_field_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "angle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(steer, 0); right legs through a half turn"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos(g)"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "angle",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "g = 1 - 1.5 max(0, s), arrow (cos, sin) of arccos g, one tick late"
+ },
+ "scores": {
+  "gain_rmse": 0.09567834436893463,
+  "arrow_rmse": 0.11912338435649872
+ },
+ "ready": true,
+ "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+ "minutes": 2.1,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+  "seeds": "3 seeds x 3 fresh clouds (s2, s3 meet the .10 bar at 1x)",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".08-.16 gain RMSE (shelf averaged .06-.41)",
+   "1": ".07-.10",
+   "2": ".08-.10",
+   "3": ".07-.10"
+  },
+  "note": "worst cloud at 0.5x is 1.3-2.3x its own 1x error",
+  "evidence": [
+   "library/results/density_sweep_1212.json",
+   "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
+}

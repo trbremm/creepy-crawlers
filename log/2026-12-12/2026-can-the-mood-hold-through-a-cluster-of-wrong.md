@@ -1,0 +1,5 @@
+## 2026-12-12 20:26 — Can the mood hold through a cluster of wrong light matches
+
+Prediction before the third pilot. Requiring agreement from 55% of the recent high-confidence nominations within 2.5 m should prevent fast switching to a wrong local sequence. Apply to both modes. Keep both controls and report recovery delay even if it rejects more mistakes.
+[Third pilot](../../sphero/results/light-mood-majority.txt) passes 3/3 with zero distant day hits. Freeze this policy. For a cleaner persistence test also hold the motion agreement and rest scheduling fixed and remove only the slow mood update (reactive). Count switches per pass. Use seed 71 by order. Test one extra intervening cloud (no training on this regime). All modes read the same motion trace, and the number of calls counts full survey scans regardless of implementation cost.
+Fresh results 310001 + 181i failed the all-start bar. Day error 29.15/27.45/29.52 vs 38.38 cm with no distant corrections vs seven. Third start accepted two corrections in darkness, although both were near. The route itself contains usable motion fingerprints. The failure means those votes cannot be attributed to light.

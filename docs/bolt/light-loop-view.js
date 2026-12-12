@@ -1,4 +1,5 @@
 import {replay} from './light-loop.js';
+import {pool} from './mood-memory.js';
 
 const $=id=>document.getElementById(id);
 const pen=Pyro.kit($('room').getContext('2d')),chart=Pyro.kit($('light').getContext('2d'));
@@ -91,12 +92,34 @@ function render(){
   $('lux').textContent=Math.round(f.reading.lux)+' lx';
   const lamps=f.dark?0:f.off?2:f.extra?4:3;
   $('conditions').textContent=$('scene').value==='uniform'?'Uniform lighting':
+    $('scene').value==='cloud'&&f.pass===1?(f.sun<1?'Cloud shadow':'Open sky')+' · +'+Math.round(f.daylight)+' lx':
     lamps+' lamps · '+(f.sun?(f.dark?'Window only':index<120?'Dawn':index<150?'Morning':index===150?'Noon':index>=180?'Dusk':'Afternoon')+
       ' · +'+Math.round(f.daylight)+' lx':f.daylight?'Diffuse +100 lx':'Night');
-  $('guess').textContent=!f.pass?'Recording':f.nomination===undefined?'—':
+  $('guess').textContent=!f.pass?'Recording':f.nomination===undefined?'—':f.feeling?.calls===0?'No search':
     f.nomination<0?'Unfamiliar':'#'+f.nomination+(f.match===undefined?' · held':' · used');
   $('count').textContent=hits.length;
   const percent=x=>Math.round(x*100)+'%';
+  const mood=$('mode').value==='mood',feeling=f.feeling;
+  const learned=['pascal','recent','equal','zeta','harmonic'].includes($('mode').value);
+  $('levels').hidden=!learned;
+  if(learned)showLevels(frames);
+  $('compare').textContent=learned?'Compare scripted mood':mood?'Compare learned mood':'Try learned mood';
+  $('mind').hidden=!learned&&!['mood','reactive'].includes($('mode').value);
+  if(!$('mind').hidden){
+    $('action').textContent=feeling?.action??(f.pass?'Gathering samples':'Surveying');
+    $('work').textContent=frames.reduce((n,v)=>n+(v.feeling?.calls??0),0)+' survey scans';
+    const values=feeling?.state??[0,0,0];
+    document.querySelectorAll('#votes b').forEach((el,i)=>el.textContent=percent(values[i]));
+    document.querySelectorAll('#strip i').forEach((el,i)=>el.style.width=percent(values[i]));
+    $('reason').textContent=!feeling?'The first comparison needs twelve new samples.':
+      feeling.learned?learnedReason(feeling):
+      feeling.dim?'Below the simulated sensor floor. Relying on motion alone.':
+      !feeling.calls?'Skipping this search. Travel still accumulates.':
+      feeling.action==='Resting'?'No clear pattern yet. Checking again in three samples.':
+      !feeling.settled?'Waiting for a match that agrees with recent travel.':
+      feeling.action==='Familiar'?'Checking the original light trail against the new search.':
+      'Estimated brightness shift '+Math.round(feeling.offset)+' lx. Comparing the shape of the trail.';
+  }
   $('gains').textContent=f.decision?.use?
     percent(f.decision.position)+' / '+percent(f.decision.heading):'—';
   $('bad').textContent=hits.filter(v=>v.alias).length;
@@ -104,7 +127,37 @@ function render(){
     !f.pass?'The ball is recording its first route. Both estimates drift together.':
     f.decision&&!f.decision.use?'The recognizer suggested survey sample '+f.nomination+'. The ball kept its current estimate.':
     f.off?'One lamp has gone dark. Can the ball tell that the room changed?':
+    mood&&seed===220174&&index===187&&$('scene').value==='day'?'A match at dusk looks plausible but disagrees with recent travel. Choose “A mistake at dusk” to see the earlier controller.':
     'Rings on the blue route mark corrections. Red marks a match more than 40 cm away from the actual place.';
+}
+
+function showLevels(frames){
+  const n=Math.min(8,frames.slice(0,-1).filter(v=>v.feeling?.calls).length);
+  const kind=$('mode').value,zeta=kind==='zeta';
+  $('focus').style.display=zeta?'block':'none';
+  const factor=zeta?Number($('factor').value):1;
+  const key=[kind,n,factor].join('/');
+  if($('ages').dataset.key===key)return;
+  $('ages').dataset.key=key;
+  const weights=n?pool(Array.from({length:n},(_,i)=>
+    Array.from({length:n},(_,j)=>Number(i===j))),kind):[];
+  $('ages').replaceChildren(...weights.map((w,i)=>{
+    const bar=document.createElement('div'),stem=document.createElement('span');
+    stem.style.height=Math.round(w*120)+'px';
+    if((i+1)%factor)bar.className='other';
+    bar.append(Math.round(w*100)+'%',stem,String(i+1));
+    return bar;
+  }));
+  $('levelNote').textContent=!n?'Waiting for the first search.':
+    zeta?'Each age gets a contribution from every level that divides it.':'Weights used for the next search choice.';
+}
+
+function learnedReason(f){
+  if(!f.calls)return 'The learned policy skipped this search. Motion still updates the estimate.';
+  if(f.proposed===undefined)return 'The selected search found no candidate.';
+  if(f.index<0)return 'The second network held back survey sample '+f.proposed+'.';
+  return 'Sent sample '+f.index+' to the trust controller'+
+    (f.adjusted?' after removing a shift of '+Math.round(f.offset)+' lx.':'.');
 }
 
 function restart(){index=0;paused=false;render();}
@@ -120,7 +173,7 @@ function incident(sample){
 }
 $('failure').onclick=()=>incident($('mode').value==='trail'?124:119);
 $('recover').onclick=()=>{
-  if(!['day','dark','window','extra','diffuse','permanent'].includes($('scene').value))return incident(211);
+  if(!['day','cloud','dark','window','extra','diffuse','permanent'].includes($('scene').value))return incident(211);
   if($('scene').value==='permanent')$('scene').value='extra';
   reset();
   const first=room.path.findIndex(f=>f.pass===2&&f.match!==undefined);
@@ -130,5 +183,16 @@ $('dusk').onclick=()=>{
   seed=220174;index=187;paused=true;
   $('scene').value='day';$('mode').value='trust';$('drift').value=12;reset();
 };
+$('compare').onclick=()=>{
+  paused=true;
+  $('mode').value=['pascal','recent','equal','zeta','harmonic'].includes($('mode').value)?'mood':'pascal';
+  reset();
+};
+$('factor').oninput=render;
+const requested=new URLSearchParams(location.search).get('mood');
+if(requested){
+  seed=220174;index=187;paused=true;
+  $('mode').value=requested==='zeta'?'zeta':'pascal';$('scene').value='day';
+}
 reset();
 setInterval(()=>{if(!paused&&index<300){index++;render();}},50);

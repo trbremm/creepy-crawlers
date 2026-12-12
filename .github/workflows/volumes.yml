@@ -17,12 +17,19 @@ jobs:
       - name: Build, replay and compile on CPU
         run: |
           python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
-          python -m unittest volumes.test_shelves
+          python -m unittest volumes.test_shelves volumes.test_door
+          python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
           python -S volumes/check_engine.py
-          python -S -m volumes.drf build volumes/examples/latch.json --out latch.json
-          python -S -m volumes.drf verify latch.json
+          python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
+          python -S -m volumes verify latch.json
           for name in relay fly mixed; do
-            python -S -m volumes.drf build volumes/boards/$name.json --out $name.json
-            python -S -m volumes.drf verify $name.json
-            python -S -m volumes.drf native $name.json --out $name-native
+            python -S -m volumes build volumes/boards/$name.json --out $name.json
+            python -S -m volumes verify $name.json
+            python -S -m volumes native $name.json --out $name-native
           done
+          printf '%s\n' '{"signal":0.625}' '{"signal":0}' | python -S -m volumes run relay.json
+      - name: Compatibility alias python -m volumes.drf
+        run: |
+          python -S -m volumes.drf build volumes/boards/relay.json --out relay-alias.json
+          python -S -m volumes.drf verify relay-alias.json
+          cmp relay.json relay-alias.json
