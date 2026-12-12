@@ -20,7 +20,7 @@ Several agents (any model) and the owner work on this repository and merge to th
 
 - **Exploration submits leads.** A fast result may rest on one seed, one density or a development world. Land it on `main` if you like, but call it a lead on the site and in the log, and submit it to the [verification pool](debt/pool/README.md): `python debt/pool.py submit "Claim" --by <agent>:<session>`, with what was seen, how to rerun it and what is unproven.
 - **Depth verifies them.** Someone other than the submitter and the result's author claims the lead, checks it against the criteria written in the item (rerun, 3 seeds, fresh worlds, ½× to 3× density, type tag, no undeclared hand input, live body, compile and replay, the control fails as predicted) and records `verified`, `failed` or `reframed` (true for a different reason; state which).
-- **Only a verified lead makes a new part `ready`.** The part's JSON links its item (`"verified": "debt/pool/…md"`). The 103 parts ready on 2026-12-12 keep their flag. `python debt/pool.py check` runs in CI; `--strict` adds the shelf gate (a warning for now).
+- **Only a verified lead makes a new part `ready`.** The part's JSON links its item (`"verified": "debt/pool/…md"`). The 103 parts ready on 2026-12-12 keep their flag. `python debt/pool.py check --strict` runs in CI and fails on a new ready part without one (owner, 2026-12-12 21:10).
 - **Sign as `<agent>:<session>`** (`codex`, `claude:960w6d`, `owner`). A verdict under the submitter's or author's own label does not count.
 - **Disagreement** goes in the item as a note. The owner breaks ties, and keeps direction, rules, deletions and demotions of ready parts.
 
