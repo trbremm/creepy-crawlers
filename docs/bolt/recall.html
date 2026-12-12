@@ -16,6 +16,13 @@ button,select{background:var(--panel);color:var(--ink);border:1px solid var(--mu
 canvas{display:block;width:100%;height:clamp(210px,32vw,300px);background:#f4ead5}.readouts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.readouts div{padding:10px clamp(8px,2vw,20px);border-right:1px solid var(--line)}.readouts div:last-child{border:0}.readouts small{display:block;color:var(--mute)}.readouts strong{font-size:clamp(.9rem,2.4vw,1.3rem)}
 .settings{border-top:1px solid var(--line)}footer{padding-top:0;color:var(--mute)}.custom[hidden]{display:none}details{margin-top:16px}summary{cursor:pointer}details p{margin:8px 0}.custom{background:var(--bg)}
 @media(max-width:550px){.settings label{width:100%;justify-content:space-between}.transport{gap:6px}.transport button{padding:7px}.readouts div{padding:7px}.readouts small{font-size:.77rem}}
+.context-layout[hidden]{display:none}.context-layout{display:grid;grid-template-columns:1.55fr 1fr;align-items:start}
+.context-stage{position:sticky;top:12px;min-width:0}.context-notes{padding:14px 18px}.context-notes p+p{margin-top:12px}
+#context-recall{overflow:visible}.context-controls{padding:12px;display:grid;gap:8px}.context-controls label{justify-content:space-between}
+.context-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.context-scores output{display:block;font-size:.88rem}
+.context-key{display:inline-block;width:.8em;height:.8em;border:2px solid #8a4c34;border-radius:50%;margin-right:5px}
+.context-key.erased{border-color:#516e72}.context-load{padding:14px}
+@media(max-width:720px){.context-layout{grid-template-columns:1fr}.context-stage{position:static}}
 </style></head>
 <body><main>
 <nav><a href="index.html">← BOLT twin</a> · <a href="senses.html">Sensor bench</a></nav>
@@ -37,5 +44,27 @@ canvas{display:block;width:100%;height:clamp(210px,32vw,300px);background:#f4ead
 <details><summary>How to read this toy</summary><p>The percentages are each branch’s share of the received activity. The two stored outcomes say how much continued drive helped compared with coasting. Their signed contributions and a fixed forward beacon form the arena goal. The motor receives only that goal and a fixed pose.</p>
 <p>The cue-switch trial uses held-out school inputs. Rolling trials replay accelerometer packets from the twin; their floor labels are shown for scoring. The motor display is a replay at a fixed forward speed of 0.18 m/s. Moving the robot would change its next cue in a closed-loop trial.</p>
 <p>Swapping exchanges the outcomes from the selected tick onward. The cue, recall activity, and earlier motor state stay paired. Build a cue sequence to send the same missing input after different histories.</p></details>
+<section class="bench" id="context-recall" aria-labelledby="context-heading">
+<header><h2 id="context-heading">Remembered approaches</h2></header>
+<p class="context-load" id="context-load" role="status">Loading replay…</p>
+<div class="context-layout" id="context-player" hidden>
+<div class="context-stage">
+<canvas id="context-board" role="img" aria-label="Overlaid paths from the same start. The filled sphere uses the selected recall policy. The open ring shows erased writes."></canvas>
+<div class="context-controls">
+<label>Target <select id="context-sector"><option value="ahead">Ahead</option><option value="behind">Behind</option></select></label>
+<label>Recall <select id="context-policy"><option value="held">Throughout the approach</option><option value="beforeTurn">Only before turning</option><option value="afterTurn">Only after turning</option><option value="frontOnly">Front targets only</option></select></label>
+<div class="context-scores">
+<div><span class="context-key"></span>Selected recall<output id="context-recalled"></output></div>
+<div><span class="context-key erased"></span>Erased writes<output id="context-erased"></output></div>
+</div></div>
+<div class="transport"><button type="button" class="primary" id="context-play">Play</button>
+<input id="context-time" type="range" min="0" value="0" aria-label="Replay time"><span class="num" id="context-clock"></span></div>
+<footer id="context-floor"></footer>
+</div>
+<div class="context-notes">
+<p>Compare two recorded runs from the same start. The first observed beacon bearing picks the remembered approach. Both examples come from school seed 11 and illustrate the front and rear differences from the live trials.</p>
+<p>The front-only reference reached all 192 front targets. Mean time fell from 3.40 seconds with erased writes to 2.22–2.32 seconds with recall. Rear trajectories matched the erased control tick for tick.</p>
+<p>For rear targets, using memory only before or after turning helped more than using it throughout. Erased writes still gave higher satisfaction in all three schools. Satisfaction rewards earlier and more centered arrivals.</p>
+</div></div></section>
 <noscript>This toy requires JavaScript.</noscript>
-</main><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script><script type="module" src="recall/view.js"></script></body></html>
+</main><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script><script type="module" src="recall/view.js"></script><script src="../style/pyro.js"></script><script type="module" src="recall/context-view.js"></script><script src="../style/pin.js" data-pin="#context-board"></script></body></html>

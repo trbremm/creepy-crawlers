@@ -54,12 +54,16 @@ export function approachScene(random,side) {
     slick:random()<0.5,noise:Math.floor(random()*2**31)};
 }
 
-export function approach(ports,scene,writes,variation,school,record) {
+export function approach(ports,scene,writes,variation,school,record,reaction) {
   const ball=new ports.RollingBall(scene.slick?ports.floors.slick:ports.floors.nominal);
   ball.pos=[1,0.75];ball.th=scene.heading;
   const motor=new ports.MotorVolume(ports.weights,{delay:[60,80]});
   const recall=new LiveRecall(motor,11,ports.anticipate);
-  recall.outcomes=recall.outcomes.map((v,i)=>v+writes[i]+school.explore*variation[i]);
+  const outcomes=recall.outcomes.slice();
+  const setWrites=values=>{
+    recall.outcomes=outcomes.map((v,i)=>v+values[i]+school.explore*variation[i]);
+  };
+  setWrites(writes);
   const rig=new ports.SensorRig({noisy:true,seed:scene.noise});
   const observe=()=>({pos:ball.pos.slice(),th:ball.th,velocity:ball.velocity.slice(),yawRate:ball.yawRate});
   const observations=Array.from({length:3},observe),queue=Array.from({length:4},()=>[0,0]);
@@ -75,7 +79,15 @@ export function approach(ports,scene,writes,variation,school,record) {
     if(feel.samples===16 || (tick>=400 && entry===null))break;
     recall.receive(rig.capture(ball));
     trace.tick(recall.activity,variation);
-    command=recall.step(pose,scene.goal,command);
+    if(reaction) {
+      const dx=scene.goal[0]-pose.pos[0], dy=scene.goal[1]-pose.pos[1];
+      const forward=distance>0 ? (dx*Math.cos(pose.th)+dy*Math.sin(pose.th))/distance : 0;
+      const response=reaction({forward,beacon:distance>0});
+      setWrites(response.writes);
+      command=response.want ? recall.step(pose,scene.goal,command) : [0,0];
+    } else {
+      command=recall.step(pose,scene.goal,command);
+    }
     firstCommand??=command.slice();
     queue.push(command);
     ball.step(...queue.shift());steps++;
