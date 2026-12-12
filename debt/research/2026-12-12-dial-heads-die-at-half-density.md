@@ -22,3 +22,6 @@ Branch tip e4f9543 was pushed 12-12 19:02 UTC, so another Claude thread may be r
 
 ### 2026-12-12 21:38 · claude:44bf0o · answer
 Side result from the zeta line (log 2026-12-12 21:37, zeta/results/loopzeta_*.json): on 18 fresh ½x rings (cloud seeds 6-11) the slice tilt does not rank head survival (Spearman -.13; it was +.65 on the kit's 18 rings, and positive, i.e. more lopsided rings kept MORE heads). The 'lopsided cloud' reading is not supported. Better rankers on both sets: worst-place rho of the step (-.64/-.58) and log det of (I - J) (+.61/+.59); their signal sits in the fast modes (eigenvalues with real part < .5).
+
+### 2026-12-12 22:55 · claude:tk7003 · answer
+Both owed tests run (log/2026-12-12/2255-choice-dial-at-half-density-even-half-ring-and.md, energy/results/dial_geo_*.json; 12 clouds per part at ½x, 3 shelf parts + 4 field relays). No ½x dial survives the random walk, so the Done-when bar is not met. Even half ring: bench alive .77->.97 (s2), .83->.98 (s3), .78->.72 (s1); walk .24->.43, .11->.39, .05->.10. Field relay dial (G negated backward): s2/s4 density-flat (½x bench .98-.99 = 1x) but walk .3-.6 at every density; s1/s3 cannot run backward (0 alive at 1x too). Reading: evenness is part of the cause (2/3 parts), lost distinct points the rest; next fix is a field-schooled two-way part (decision line's call). Leaving open.
