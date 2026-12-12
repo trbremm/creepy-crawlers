@@ -31,8 +31,41 @@ KICK = 3.0
 STAGES = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 
+class JitterAdders:
+    """Stand-in for shelf adders while schooling: the sum one tick late, with each
+    input path (a and b) of each output component scaled by its own fixed gain
+    error (|err| <= JIT, drawn per episode), as measured on the field adders."""
+
+    def __init__(self, rng, jit):
+        self.Ga = 1 + rng.uniform(-jit, jit, (2, 2))
+        self.Gb = 1 + rng.uniform(-jit, jit, (2, 2))
+        self.out = np.zeros((2, 2))
+
+    def step(self, a, b):
+        o, self.out = self.out, np.asarray(a) * self.Ga + np.asarray(b) * self.Gb
+        return o
+
+
+JIT = 0.0
+PARTS = 0   # adder seed: school with frozen shelf field adders in the loop (density drawn per world)
+
+
 def run_world(theta, g, seed, side, kick=KICK):
-    return episode(g, params_from(theta), seed, side, kick=kick)
+    make = None
+    if PARTS:
+        import os
+        os.environ.setdefault('SUMPART', 'fsum_L1H3_s{seed}')
+        try:
+            from . import board
+        except ImportError:
+            import board
+        rng = np.random.default_rng(seed + 29)
+        m = float(rng.choice([0.5, 1.0, 2.0, 3.0]))
+        make = lambda: board.make_adders('part', 2, seed=PARTS, m=m, rng=rng)  # noqa: E731
+    elif JIT:
+        rng = np.random.default_rng(seed + 17)
+        make = lambda: JitterAdders(rng, JIT)  # noqa: E731
+    return episode(g, params_from(theta), seed, side, kick=kick, adders=make)
 
 
 def evaluate(theta, g, seeds, kick=KICK):
@@ -78,8 +111,12 @@ def main():
     ap.add_argument('--out', type=Path)
     ap.add_argument('--tests', type=int, default=8)
     ap.add_argument('--kick', type=float, default=KICK)
+    ap.add_argument('--jitter', type=float, default=0.0, help='school against adder-like gain errors')
+    ap.add_argument('--parts', type=int, default=0, help='school with shelf field adder seed N in the loop')
     a = ap.parse_args()
-    out = a.out or Path(__file__).with_name('results') / f'growth_{a.arm}_s{a.seed}.json'
+    global JIT, PARTS
+    JIT, PARTS = a.jitter, a.parts
+    out = a.out or Path(__file__).with_name('results') / (f'growth_{a.arm}_s{a.seed}' + (f'_jit{a.jitter:g}' if a.jitter else '') + (f'_parts{a.parts}' if a.parts else '') + '.json')
     if out.exists():
         ap.error(f'output exists: {out}')
 
@@ -122,7 +159,7 @@ def main():
     with out.open('x') as fh:
         json.dump({'arm': a.arm, 'seed': a.seed, 'init': a.init, 'names': NAMES, 'theta': theta.tolist(),
                    'params': params_from(theta), 'gens': a.gens, 'sigma': a.sigma, 'lr': a.lr,
-                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK,
+                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK, 'jitter': a.jitter, 'parts': a.parts,
                    'minutes': (time.time() - t0) / 60, 'final_mean_fit': hist[-1]['mean_fit']}, fh, indent=1)
 
 
