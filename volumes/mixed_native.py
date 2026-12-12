@@ -2,7 +2,8 @@
 import ctypes
 
 from .engine import require
-from .mixed_board import ADD, DIP, WIDTH, validate
+from .mixed_board import WIDTH, validate
+from .portable import kernel_ports
 from .native_board import header
 from .portable import vector
 
@@ -42,11 +43,12 @@ def source_for(board, abi):
     for dest, op, links in p["steps"]:
         args = ["Pair{}" if slot < 0 else f"history[(tick+depth-{d})%depth][{slot}]"
                 for slot, d, _ in links]
-        if op in (DIP, ADD):
-            kernel = "relay" if op == DIP else "adder"
+        if op in board["units"]:
+            ins, _ = kernel_ports(board["units"][op]["part"])
+            kernel = f"part_{op}"
             members.append(f"{kernel}::Board c{dest}{{1}};")
             resets.append(f"{kernel}::field_reset(&c{dest});")
-            inputs = ", ".join(f"{a}[{j}]" for a in args for j in range(1 if op == DIP else 2))
+            inputs = ", ".join(f"{a}[{j}]" for a, kind in zip(args, ins) for j in range(WIDTH[kind]))
             steps.append(f"{{ double x[] = {{{inputs}}}; {kernel}::field_step(&c{dest}, x, now[{dest}].data()); }}")
         elif op == "dip_y":
             steps.append(f"now[{dest}] = Pair{{0., {args[0]}[0]}};")
@@ -56,6 +58,8 @@ def source_for(board, abi):
     for slot, kind in p["outputs"].values():
         steps.extend(f"*out++ = now[{slot}][{i}];" for i in range(WIDTH[kind]))
 
+    namespaces = "\n".join(f"namespace part_{key} {{\n{header(unit)}\n#include \"field_board.cpp\"\n}}"
+                           for key, unit in board["units"].items())
     return f"""
 #include <algorithm>
 #include <array>
@@ -63,14 +67,7 @@ def source_for(board, abi):
 #include <cstddef>
 #include <vector>
 #define FIELD_EMBEDDED
-namespace relay {{
-{header(board['units'][DIP])}
-#include "field_board.cpp"
-}}
-namespace adder {{
-{header(board['units'][ADD])}
-#include "field_board.cpp"
-}}
+{namespaces}
 #ifdef _WIN32
 #define API extern "C" __declspec(dllexport)
 #else

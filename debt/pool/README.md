@@ -44,7 +44,7 @@ Every item carries the checklist under `## Verify against` (the same text `submi
 
 ## What the scripts check
 
-`python debt/pool.py check` (in CI): every item has its sections, opens with `submit` by its `Submitted by:` agent, and every standing verdict is independent of the submitter and authors and links evidence. `python debt/pool.py check --strict` also fails when a part is `ready` but neither on [ready_before_pool.txt](ready_before_pool.txt) (the 103 parts ready on 2026-12-12, which keep their flag) nor linked to a verified item. CI runs the gate as a warning for now.
+`python debt/pool.py check` (in CI): every item has its sections, opens with `submit` by its `Submitted by:` agent, and every standing verdict is independent of the submitter and authors and links evidence. `python debt/pool.py check --strict` also fails when a part is `ready` but neither on [ready_before_pool.txt](ready_before_pool.txt) (the 103 parts ready on 2026-12-12, which keep their flag) nor linked to a verified item. CI runs `check --strict`, so the gate blocks (owner, 2026-12-12 21:10).
 
 `python debt/pool.py` lists leads waiting for a verifier. `python debt/show.py` lists them with the other debt items.
 
