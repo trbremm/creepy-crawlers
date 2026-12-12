@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · A room remembered</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 Georgia,serif}
+main{width:min(1060px,94%);margin:1.6rem auto}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1;margin:24px 0 12px;letter-spacing:-.03em}
+h2{font-size:1.28rem;margin:0}a,summary{color:var(--acc)}p{max-width:76ch;margin:.5em 0 1em}
+.row,.stats{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav,.stats,label,select,button,small,output{font:14px/1.4 system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:14px;align-items:start}
+section,aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+canvas{display:block;width:100%;height:auto;border-radius:10px}
+.stats{font-variant-numeric:tabular-nums;margin:12px 0}output{color:var(--acc);font-weight:bold}
+select,button{padding:7px 8px;border-radius:7px;color:inherit;background:var(--bg);border:1px solid var(--line);min-height:36px;cursor:pointer}
+#pause{background:var(--acc);color:var(--panel);min-width:72px}label,small{display:block;color:var(--dim);margin:10px 0}
+label select,input{display:block;width:100%;min-width:0;margin-top:3px;color:var(--ink);accent-color:var(--acc)}
+#step{flex:1}#fixed{color:var(--ash)}#raw{color:var(--acc)}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px;font:14px system-ui}dd{font-variant-numeric:tabular-nums;margin:0}
+details{margin-top:16px}summary{cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section,aside{padding:10px}main{margin:.8rem auto}.row{gap:4px}button,select{font-size:13px}}
+</style></head>
+<body><main>
+<nav class="row"><a href="moving-eye.html">← The moving eye</a><a href="light.html">Light recording bench</a></nav>
+<h1>A room remembered</h1>
+<p>Three lamps, one light sensor. BOLT remembers a first walk through the room. Can a familiar sequence of bright and dim patches help it recover its bearings?</p>
+<div class="grid"><section>
+<canvas id="room" width="900" height="650" aria-label="Three ceiling lights and paths for actual, drifting and corrected positions"></canvas>
+<div class="stats"><span>● Actual path</span><strong id="raw"></strong><strong id="fixed"></strong></div>
+<div class="row"><button id="pause">Pause</button><input id="step" aria-label="Route sample" type="range" min="0" max="300" value="0"><button id="restart">Restart</button></div>
+<small>Prescribed simulation · 5 × 4 m room. The estimator receives noisy travel, heading and brightness. It cannot see the lamp positions or actual path.</small>
+</section>
+<aside>
+<h2 id="pass"></h2>
+<label>Room<select id="scene"><option value="steady">Fixed lights</option><option value="outage">One lamp off on pass two</option><option value="detour">Take a detour</option><option value="pace">Change pace</option><option value="uniform">Uniform light</option></select></label>
+<label>Match using<select id="mode"><option value="trail">12 readings in sequence</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
+<label>Heading drift per 10 m · <output id="rate"></output><input id="drift" type="range" min="0" max="30" value="12"></label>
+<canvas id="light" width="520" height="150" aria-label="Brightness history of survey and return"></canvas>
+<small>Brown · first survey &nbsp; Blue · current pass</small>
+<dl><dt>Light</dt><dd id="lux"></dd><dt>Corrections</dt><dd id="count"></dd><dt>Over 40 cm from match</dt><dd id="bad"></dd></dl>
+<div class="row"><button id="new">Next room</button><button id="failure">See a false match</button></div>
+<small id="case"></small>
+</aside></div>
+<p id="message"></p>
+<details><summary>What is remembered?</summary>
+<p>The first pass records an ordered trail of light levels at estimated positions. Later, similar sequences can pull the ball’s estimated location and heading toward the earlier trail. A rival that fits nearly as well prevents a correction. The nearest single-reading control drops the rival and persistence checks. Strict keeps them.</p>
+<p>The first survey itself drifts. It stays frozen here, so even good matches can inherit its mistakes. The graph aligns passes for your inspection. The estimator searches the entire survey with no pass index. Lamp powers, heights, noise and drift are illustrative. This is a localization experiment on simulated observations, with no autonomous navigation or hardware connection.</p>
+</details></main>
+<script src="../style/pyro.js"></script><script type="module" src="light-loop-view.js"></script></body></html>
