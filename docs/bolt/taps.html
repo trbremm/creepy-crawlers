@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · Follow the tapping</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Georgia,serif;margin:0}
+main{width:min(1050px,93%);margin:2rem auto}
+h1,h2,p{margin:0 0 .65rem}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin-top:1.25rem}
+h2{font-size:1.38rem}
+nav,a{color:var(--acc)}
+.columns{display:grid;grid-template-columns:1.18fr 1fr;gap:1em;align-items:start;margin-top:1.4em}
+section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,2vw,24px)}
+canvas{display:block;width:100%;height:auto;border-radius:10px;margin:.7em 0;touch-action:manipulation}
+#map{cursor:crosshair}
+.row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.6em 0}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--dim);border-radius:8px;max-width:100%;padding:.4em .65em;min-height:44px}
+button,select{cursor:pointer}
+button:hover,button.primary{color:var(--panel);background:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.small,output,nav,.row{font:15px/1.42 system-ui,sans-serif}
+.small{color:var(--dim)}
+output{display:block;font-variant-numeric:tabular-nums}
+#goal{color:var(--acc);font-weight:bold;font-size:1.3rem;text-transform:capitalize}
+#status{overflow-wrap:anywhere}
+#threshold{width:7rem}
+#events{max-height:6rem;overflow:auto}
+summary{cursor:pointer}
+@media(max-width:820px){.columns{grid-template-columns:1fr}main{margin:1rem auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">BOLT twin</a> &nbsp;·&nbsp; <a href="senses.html">Sensor bench</a></nav>
+<h1>Follow the tapping</h1>
+<p>Could a ball hear you through a tabletop? Try a rhythm, then see how moving might tell it where to go.</p>
+<div class="columns">
+<section>
+<h2>1 &nbsp; Hear a rhythm</h2>
+<p>Two quick taps mean <b>follow</b>. Two spaced taps mean <b>stop</b>. A single tap gives no command.</p>
+<div class="row"><button id="start" class="primary">Use phone motion</button><button id="end" disabled>End capture</button><button id="example">Example</button></div>
+<p class="small">Lay the phone flat, leave it still for the first second, then tap the surface nearby. Capture lasts up to 30 seconds. Data stays in this tab.</p>
+<label class="small">Or open a BOLT listen recording (.jsonl)
+<input id="file" type="file" accept=".jsonl,.ndjson,.txt"></label>
+<p id="status" role="status" class="small"></p>
+<canvas id="trace" width="1040" height="370" aria-label="Impulse strength over time, circles on detected peaks and a dashed threshold"></canvas>
+<div class="row"><output id="goal"></output><output id="numbers"></output></div>
+<output id="events" class="small"></output>
+<div class="row"><button id="save" disabled>Save trace</button><button id="apply" disabled>Try goal in twin</button></div>
+<details class="small"><summary>How the rhythm works</summary>
+<p>The circles mark detected peaks. The dashed line marks the threshold in the recording’s own units. The handwritten rule hears a quick pair at 0.18–0.46 s and a spaced pair at 0.65–1.10 s. Expect missed taps and false alarms. No robot receives commands from this page.</p>
+<label>Threshold <input type="number" id="threshold" min="0" step="any" placeholder="Auto"></label>
+</details>
+</section>
+<section>
+<h2>2 &nbsp; Find the tapping</h2>
+<p>Tap the board to move the ripple. Watch the simulated BOLT roll, pause and compare repeated taps.</p>
+<div class="row"><select id="surface" aria-label="Simulated signal field"><option value="smooth">Smooth falloff</option><option value="uneven">Uneven surface</option><option value="flat">Same strength everywhere</option></select><button id="replay">Replay</button></div>
+<canvas id="map" width="960" height="720" tabindex="0" aria-label="Rolling BOLT on a simulated two by one and a half metre board. Use arrow keys to move the tapping source."></canvas>
+<output id="result"></output>
+<p class="small">Dots mark listening stops. A single strength reading gives no direction. Repeated taps can suggest a direction if the surface carries a stronger pulse as the ball gets closer.</p>
+<p class="small">During phone capture, a quick pair starts a new search and a spaced pair pauses the animation. Only the goal crosses over. You set the ripple location. Each simulated stop gets another synthetic tap of equal force. Try the flat field to take the clue away.</p>
+</section>
+</div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
+<script src="twin.js"></script>
+<script src="taps.js"></script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const ctx = $('trace').getContext('2d'), pen = Pyro.kit(ctx);
+  ctx.scale(2,2);
+  let rows = [], active = false, timeout, renderTimer, captureId = 0, lastEvent = -1;
+  function show() {
+    pen.ground(520,185);
+    $('save').disabled = rows.length<2;
+    $('apply').disabled = true;
+    $('goal').textContent = $('numbers').textContent = $('events').textContent = '';
+    if (rows.length < 2 || rows.at(-1).t - rows[0].t < 1) {
+      $('numbers').textContent = 'Waiting for one second of quiet samples…';
+      return;
+    }
+    const cut = $('threshold').valueAsNumber;
+    let data;
+    try { data = TapLab.analyze(rows,cut>0 ? cut : undefined); }
+    catch (e) { $('numbers').textContent = e.message; return; }
+    const {points,peaks,threshold,events,hz,goal} = data;
+    if (!points.length) {
+      $('numbers').textContent = 'Need at least three readings in the first second.';
+      return;
+    }
+    const min=points[0].t, span=Math.max(.001,points.at(-1).t-min);
+    const top=points.reduce((a,p)=>Math.max(a,p.value),Math.max(threshold,1e-8));
+    const x=t=>18+484*(t-min)/span, y=v=>146-114*v/top;
+    ctx.strokeStyle='#7b492b';ctx.lineWidth=1;ctx.setLineDash([6,5]);
+    ctx.beginPath();ctx.moveTo(18,y(threshold));ctx.lineTo(502,y(threshold));ctx.stroke();
+    ctx.setLineDash([]);ctx.beginPath();
+    for (const p of points) ctx.lineTo(x(p.t),y(p.value));
+    ctx.lineWidth=1.65;ctx.strokeStyle='#3a2210';ctx.stroke();
+    for (const p of peaks) {
+      pen.smudge(x(p.t),y(p.value),11,11,{tint:'ember'});
+      pen.circle(x(p.t),y(p.value),5);
+    }
+    ctx.font='16px Georgia';ctx.fillStyle='#482b17';ctx.textAlign='left';
+    ctx.fillText('Scale '+top.toPrecision(3),16,21);
+    ctx.fillText('0 s',16,171);ctx.textAlign='right';ctx.fillText(span.toFixed(2)+' s',504,171);
+    $('goal').textContent = goal;
+    $('apply').disabled = goal==='listen';
+    if (active && events.length && events.at(-1).t>lastEvent) {
+      lastEvent=events.at(-1).t;
+      applyGoal(goal);
+    }
+    $('numbers').textContent = peaks.length+' peaks · '+hz.toFixed(1)+' Hz · threshold '+threshold.toPrecision(3);
+    $('events').textContent = events.map(e=>(e.t-min).toFixed(2)+' s  '+e.goal).join('  ·  ') || 'No pair detected yet.';
+  }
+  function finish() {
+    captureId++;
+    window.removeEventListener('devicemotion',receive);
+    clearTimeout(timeout); clearInterval(renderTimer);
+    active=false;$('start').disabled=false;$('end').disabled=true;
+  }
+  function sample() {
+    finish();
+    rows=Array.from({length:501},(_,i)=>({t:i/100,x:0,y:0,z:9.81+.002*Math.sin(i)+([145,175,300,390].includes(i)?1:0)}));
+    $('status').textContent='Synthetic example · one quick pair and one spaced pair';
+    show();
+  }
+  $('example').onclick=sample;
+  $('threshold').oninput=show;
+  $('file').onchange=async e=>{
+    const file=e.target.files[0];if (!file) return;
+    finish();const id=captureId;
+    rows=[];show();e.target.value='';
+    try {
+      const text=await file.text();if (id!==captureId) return;
+      rows=TapLab.parse(text);
+      if (rows.length<2) throw Error('Too few accelerometer rows.');
+      $('status').textContent=file.name+' · '+rows.length+' packets';
+      show();
+    } catch (err) { if (id===captureId) $('status').textContent='Could not read recording. '+err.message; }
+  };
+  let origin;
+  function receive(e) {
+    const a=e.accelerationIncludingGravity;
+    if (!active || !a || ![a.x,a.y,a.z].every(Number.isFinite)) return;
+    if (!rows.length) origin=e.timeStamp;
+    const t=(e.timeStamp-origin)/1000;
+    if (rows.length && t<=rows.at(-1).t) return;
+    rows.push({t,x:a.x,y:a.y,z:a.z});
+    $('status').textContent=t<1?'Calibrating… keep still.':'Listening · '+t.toFixed(1)+' s';
+  }
+  function stop() {
+    finish();
+    $('status').textContent=rows.length?'Phone capture ended · '+rows.length+' samples':'No motion samples. Check browser permissions or open a recording.';
+    show();
+  }
+  $('end').onclick=stop;
+  $('start').onclick=async()=>{
+    finish();const id=captureId;
+    $('start').disabled=true;
+    $('status').textContent='Checking motion permission…';
+    try {
+      if (!window.DeviceMotionEvent) throw Error('Motion unavailable. Try HTTPS on a phone.');
+      if (typeof DeviceMotionEvent.requestPermission==='function' && await DeviceMotionEvent.requestPermission()!=='granted') throw Error('Motion permission denied.');
+      if (id!==captureId) return;
+      rows=[];active=true;lastEvent=-1;$('end').disabled=false;
+      clearTimeout(timer);
+      $('result').textContent='Listening for a quick pair…';
+      $('status').textContent='Waiting for motion data…';show();
+      window.addEventListener('devicemotion',receive);
+      renderTimer=setInterval(show,120);
+      timeout=setTimeout(()=>{if (!rows.length) stop(); else timeout=setTimeout(stop,26000);},4000);
+    } catch (err) { if (id===captureId) {finish();$('status').textContent=err.message;} }
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && active) stop();});
+  sample();
+  const board=$('map'), c=board.getContext('2d'), ink=Pyro.kit(c);
+  c.scale(2,2);
+  let source=[1.65,.4], timer;
+  function applyGoal(goal) {
+    if (goal==='follow') run();
+    if (goal==='stop') {
+      clearTimeout(timer);
+      $('result').textContent='Stop heard · animation paused';
+    }
+  }
+  $('apply').onclick=()=>applyGoal($('goal').textContent);
+  $('save').onclick=()=>{
+    const text=rows.map(({t,x,y,z})=>JSON.stringify({event:'sample',host_t:t,raw:{accelerometer:{x,y,z}}})).join('\n');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([text],{type:'application/x-ndjson'}));
+    link.download='tap-samples.jsonl';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  function run() {
+    clearTimeout(timer);
+    const stops=TapLab.simulate(source,$('surface').value);
+    const [x,y]=source.map(n=>240*n);
+    const point=p=>p.pos.map(n=>240*n);
+    const paint=i=>{
+      ink.ground(480,360);
+      ink.grid(0,0,480,360,60);
+      ink.smudge(x,y,30,30,{tint:'ember'});
+      for (const r of [6,14,24]) ink.circle(x,y,r);
+      ink.knot(x,y);
+      const path=stops.slice(0,i+1).map(point);
+      if (path.length>1) ink.line(path,{w:1.6,a:.7});
+      for (const p of path) ink.knot(...p);
+      const [u,v]=path.at(-1), stop=stops[i];
+      ink.smudge(u,v,17,17,{tint:'sea'});
+      ink.ball(u,v,10);
+      ink.circle(u,v,4);
+      $('result').textContent='Stop '+(i+1)+' of '+stops.length+' · '+stop.goal+' · strength '+stop.strength.toFixed(3);
+      if (i<stops.length-1) timer=setTimeout(()=>paint(i+1),240);
+      else $('result').textContent+=' · finished '+(Math.hypot(u-x,v-y)/2.4).toFixed(0)+' cm away';
+    };
+    paint(matchMedia('(prefers-reduced-motion: reduce)').matches ? stops.length-1 : 0);
+  }
+  $('surface').onchange=run;
+  $('replay').onclick=run;
+  board.onclick=e=>{
+    const rect=board.getBoundingClientRect();
+    source=[2*(e.clientX-rect.left)/rect.width,1.5*(e.clientY-rect.top)/rect.height];
+    run();
+  };
+  board.onkeydown=e=>{
+    const delta={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    source=source.map((v,i)=>Math.max(0,Math.min(i?1.5:2,v+delta[i])));
+    run();
+  };
+  run();
+})();
+</script>
+</body>
+</html>

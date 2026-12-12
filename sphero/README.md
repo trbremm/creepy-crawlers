@@ -1,5 +1,20 @@
 # Sphero virtual twin
 
+## Hear taps through a surface
+
+[Open the listening bench](https://trbremm.github.io/creepy-crawlers/bolt/taps.html) on a phone or load a local BOLT recording. The phone and the BOLT are separate experiments. The page can use a detected rhythm to start or pause a simulated search. It never drives hardware.
+
+For BOLT use the hardware environment below. Set `$bolt` to the address from the scan. Use a fresh filename per trial.
+
+```powershell
+& $spheroPython sphero/hardware.py scan
+& $spheroPython sphero/hardware.py listen --address $bolt --seconds 30 --interval-ms 20 --out table-near.jsonl
+```
+
+Leave the ball stationary. The recorder wakes it and requests accelerometer data only. Keep the first second quiet. Try a single knock, a pair about 0.3 seconds apart and a pair about 0.8 seconds apart. Leave several seconds between groups. Include quiet recordings and separate near and far trials. Repeat on the couch and at 100 ms. Open each JSONL on the bench and compare the reported events against what you tapped. The displayed Hz uses host callback times. Requested and delivered timing can differ. The detector assumes a fixed pose throughout.
+
+Run `node sphero/check-taps.cjs` for the synthetic rhythm and rolling comparisons and `python -B -m unittest sphero.check_hardware` for the fake hardware tests.
+
 Run the browser bench from the repository root with `python -m http.server 3000 --directory docs`, then open `/sphero/impacts.html`. The diagnostic shows the rolling sphere and its target. Choose a stationary, approaching, or receding target, vary launch speed, heading, or restitution, and scrub the sampled acceleration trace. Export saves the three trials with telemetry and simulator truth.
 
 ## Run shelf controllers headless
