@@ -28,3 +28,5 @@ Owner 12-12 21:51 (project chat): 'Energy: yes; 3d vivarium drop'. Energy thread
 
 ### 2026-12-12 22:55 · claude:tk7003 · close
 Both answered: vision ladder started (21:32 note), 3-D vivarium dropped and energy resumed (owner 21:51); recorded in ROADMAP decisions (12-12 row).
+### 2026-12-12 22:52 · claude:bon9hz · close
+Owner 12-12 22:51 (project chat): "Energy: yes; 3d vivarium drop". Energy resumes (the energy thread has been told); the 3-D vivarium is dropped; the vision ladder runs under its Director. Recorded as a decision in ROADMAP.md.
