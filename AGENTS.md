@@ -1,6 +1,18 @@
 # Working on Creepy Crawlers
 
-For a pass over recent work on main and research branches, use the [code integrator guide](CODE_INTEGRATOR.md).
+## Agent roles
+
+Read the linked guide as your operating prompt when asked to take a role. The words after "for" give the scope. Read the guide before acting or assigning work.
+
+| Prompt | Guide | Responsibility |
+| --- | --- | --- |
+| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Review recent work on main and other branches, verify it, and integrate what the evidence supports. |
+| Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
+| Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
+
+When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. A role name alone does not grant delegation, publishing, or merge permissions.
+
+## Research working agreements
 
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
 
