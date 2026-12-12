@@ -6,7 +6,8 @@ for (const section of document.querySelectorAll('[data-pair-replay]')) {
   fetch(section.dataset.pairReplay).then(response => response.json()).then(data => {
     data.method.forEach(({scene: s}, index) => {
       const gap = (s.gap * 100).toFixed(1), side = s.kick > 0 ? '+' : '−';
-      scene.add(new Option('Seed ' + s.seed + ', ' + gap + ' cm, gust ' + side, index));
+      const description = s.kind ? s.kind + (s.side > 0 ? ' +' : ' −') : gap + ' cm, gust ' + side;
+      scene.add(new Option('Seed ' + s.seed + ', ' + description, index));
     });
     function render() {
       const row = data[arm.value][Number(scene.value)];
@@ -31,6 +32,13 @@ for (const section of document.querySelectorAll('[data-pair-replay]')) {
       }
       const gap = Math.hypot(...frame.p[0].map((x,i)=>x-frame.p[1][i]));
       reading.textContent = frame.t.toFixed(2)+' s · Separation '+(gap*100).toFixed(2)+' cm · Episode '+(row.pass?'passed':'failed');
+      if (row.metrics.rejoinTime !== undefined) {
+        const m = row.metrics;
+        const recovery = m.timeout ? 'Rejoin timed out'
+          : row.scene.kick && m.origin === 1 ? 'No outward excursion'
+          : 'Rejoin ' + (m.rejoinTime * 1000).toFixed(1) + ' ms';
+        reading.textContent += ' · ' + recovery + ' · Closest ' + (m.minimum * 100).toFixed(2) + ' cm';
+      }
     }
     [arm,scene,time].forEach(input=>input.addEventListener('input',render));
     render();
