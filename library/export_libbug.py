@@ -16,10 +16,16 @@ torch.set_num_threads(1)
 
 L2, L3 = 'leg_s2', 'leg_s3'
 # three arena mixes that ate well (library/results/arena_DT_ns*.json), with their own legs lists
-BUGS = {'A': dict(clock='wave_invert_s2', wave=['wave_invert_s3'], seek='seek_v3_s3', cord=['relay_s3'], twist='angle_s3', legs=[L2] * 7 + [L3], src='arena_DT_ns4 mix 7: 14.4 food'),
+BUGS_BEFORE_1212 = {'A': dict(clock='wave_invert_s2', wave=['wave_invert_s3'], seek='seek_v3_s3', cord=['relay_s3'], twist='angle_s3', legs=[L2] * 7 + [L3], src='arena_DT_ns4 mix 7: 14.4 food'),
         'B': dict(clock='wave_invert_s2', wave=['wave_invert_s2', 'wave_invert_s2'], seek='seek_v3_s2', cord=['relay_s3', 'relay_s1'], twist='angle_s3',
                   legs=[L2] * 4 + [L3] * 7 + [L2] * 3 + [L3] * 2, src='arena_DT_ns8 mix 6: 8.3 food'),
         'C': dict(clock='wave_invert_s3', wave=['wave_invert_s2'], seek='seek_v3_s3', cord=['relay_s2'], twist='angle_s2', legs=[L3, L2] * 3 + [L3, L3], src='arena_DT_ns4 mix 4: 13.7 food')}
+# since log 2026-12-12 (thread "Direct the pending density fixes", library/bug_density.py): the cord relays and the twist angle are field parts
+# baked at 1x (lib.load '<name>@1x'). In the body, 3 bugs x 10 fresh worlds: equal at 1x (14.0 / 12.1 / 9.4 vs 13.3 / 11.9 / 8.6 food) and they
+# hold ½x-3x (A 12.5-13.9, C 9.9-11.5, B 8.6-10.2), where the old relay and angle lose up to half. relay_s2 -> frelay_L1H3_s3 (field s2 misses its bar).
+_FIELD_1212 = {'relay_s1': 'frelay_L1H3_s1@1x', 'relay_s2': 'frelay_L1H3_s3@1x', 'relay_s3': 'frelay_L1H3_s3@1x', 'angle_s2': 'angle_field_s2@1x', 'angle_s3': 'angle_field_s3@1x'}
+BUGS = {b: dict(d, cord=[_FIELD_1212[c] for c in d['cord']], twist=_FIELD_1212[d['twist']], src=d['src'] + '; cord + twist field parts since 2026-12-12')
+        for b, d in BUGS_BEFORE_1212.items()}
 ANTENNAE = ['antenna_v3_s1', 'antenna_v3_s2', 'antenna_v3_s3']
 # scanning antennae (library/antscan.py, LOG 2026-12-09): a board of shelf parts per seed set: HOLD -> hand commit -> OVERRIDE
 SCANS = {f'scan_s{k}': dict(hold=f'hold_d97_avg_s{k}', override=f'override_avg_s{k}', decay=0.97, scan=0.8, base=0.5, flen=1.5) for k in (1, 2, 3)}
