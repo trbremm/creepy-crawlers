@@ -1,12 +1,17 @@
 # Compiler backlog
 
-The next milestone is a first-time user building a circuit, observing a checked output, and changing one connection from a fresh checkout. Start with the latch because its one-tick delay is visible and the reference runner needs only Python.
+Start with the exact latch. From a fresh checkout, build it, verify its output, and change one connection to see how its delay affects the first tick. It needs only Python.
 
 ## What works today
 
 Scalar circuits and the trained fly board share typed graph expansion and scheduling. Separate scripts compile scalar cases, bundle field weights, build a native library, and calibrate deployment. The five-adder board has fixed-input replay evidence for its outputs and reset behavior. The CPU/CUDA timings cover board execution on one machine. A live creature trial would also let its actions change subsequent sensations. [Compiler guide](README.md) · [Fly replay and three-way benchmark](../log/2026-12-11/2136-native-fly-replay-and-three-way-deployment.md)
 
-## First milestone — one build and verification workflow
+## Completed milestone — one build and verification workflow
+
+The [exact latch](README.md#build-and-verify-the-exact-latch) and
+[frozen fly](README.md#build-and-verify-the-frozen-fly) now use the same
+build and verify commands. The [root quickstart](../README.md#quickstart)
+documents both examples, and GitHub Actions runs them from a clean checkout.
 
 | Order | Work | Acceptance check |
 |---|---|---|
@@ -15,7 +20,7 @@ Scalar circuits and the trained fly board share typed graph expansion and schedu
 | 3 | Expose `python -m volumes verify <artifact>`. Reuse exact scalar checks and ship a short fly replay with the reference outputs, tolerance, and reset point. | Both artifacts pass. Changing an expected output makes verification exit unsuccessfully and identify the case, tick, port, expected value, and observed value. |
 | 4 | Put a two-example quickstart in the root README and run its commands in clean-checkout CI. List dependencies per example. | A newcomer runs the latch with Python alone, sees a write take effect one tick later, changes the delay, and observes the difference. The fly example verifies on CPU without training, calibration, or a GPU. |
 
-Use the [latch descriptor](examples/latch.json) and [fly board](boards/fly.json) as the first public examples.
+Use the [latch descriptor](examples/latch.json) and [frozen fly board](boards/fly-frozen.json) as the first public examples.
 
 ## Next — deployment and part reuse
 
