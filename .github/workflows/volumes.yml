@@ -1,9 +1,9 @@
 name: Volume compiler
 on:
   push:
-    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
+    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/**', '.github/workflows/volumes.yml']
   pull_request:
-    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
+    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/**', '.github/workflows/volumes.yml']
 permissions:
   contents: read
 jobs:
@@ -16,13 +16,13 @@ jobs:
           python-version: '3.12'
       - name: Build, replay and compile on CPU
         run: |
-          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
+          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip
           python -m unittest volumes.test_shelves volumes.test_door
           python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json
-          for name in relay fly mixed; do
+          for name in relay strip_relay fly mixed strip_mixed; do
             python -S -m volumes build volumes/boards/$name.json --out $name.json
             python -S -m volumes verify $name.json
             python -S -m volumes native $name.json --out $name-native
