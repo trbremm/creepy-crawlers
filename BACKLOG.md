@@ -138,7 +138,8 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 ### 6.2 Mode maps: recurrence and harmonics at several scales
 
 - **Idea.** "Modes of recurrency and harmonics at different scales must brush past it for the information theory part of it." Every loop board has modes; each mode is a point in the complex plane whose radius says whether it grows or dies and whose angle says how fast it turns over.
-- **Test.** Draw the mode map of a few shelf loop boards (relay ring, memory bit ring, clock ring, the choice dial). Track how the modes move with density, with growth and when one part is swapped for another. Check whether the map predicts the known failures (heads dying at ½×, latching) before they are run. Running in the thread "Research zeta and mode maps for the compiler".
+- **Test.** Draw the mode map of a few shelf loop boards (relay ring, memory bit ring, clock ring, the choice dial). Track how the modes move with density, with growth and when one part is swapped for another. Check whether the map predicts the known failures (heads dying at ½×, latching) before they are run.
+- **First result (12-12, PR 200, [log](log/2026-12-12/2153-mode-maps-of-loop-boards-results-dial-deaths.md), [zeta page](docs/zeta/)).** The map did **not** predict which ½× dial heads die, nor pulse travel along relay chains: a travelling pulse is not a mode. A tool for that would follow how a small nudge grows along the moving front. What held: rings that hold a pattern have nearly perpendicular modes, more so with more points, while relay chains carry signals on a bundle of nearly overlapping modes. Holding versus moving shows up as perpendicular versus leaning modes.
 
 ### 6.3 Signal alignment and divergence
 
@@ -148,7 +149,8 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 ### 6.4 Perpendicular channels by design
 
 - **Idea.** From a video on tensors with randomly flying rods: in many dimensions, random directions are almost always nearly perpendicular. Our port arrow is two-dimensional, so two signals sharing a port interfere. The harmonics of a ring form a perpendicular family. Field parts use three harmonics (H = 3) to set point places, not to carry separate messages. Owner: "Harnessing that with intentional design would be a great achievement of this project."
-- **Test.** First, from the mode map (6.2), check whether mode perpendicularity predicts which signals stack cleanly on one ring. Then train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
+- **Status.** Untested, and now the concrete item from this section. The mode map (6.2) found holding rings have nearly perpendicular modes, which is what this needs. It waits behind the depth line the owner chose on 12-12 (the toddler biped, with BOLT hardening alongside).
+- **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
 
 ## Handwritten parts to replace
 
