@@ -1,0 +1,99 @@
+{
+  "hz": 50,
+  "pairs": 72,
+  "scores": {
+    "raw": {
+      "hits": 64,
+      "distinct": 64,
+      "latency": [
+        56,
+        8,
+        0
+      ],
+      "quietFalse": 0,
+      "tapFalse": 0,
+      "falseOnsets": 0,
+      "firstFailure": {
+        "id": "11/0/-1/3/tap",
+        "tapTick": 108,
+        "events": []
+      },
+      "missed": [
+        "11/0/-1/3/tap",
+        "11/0/1/3/tap",
+        "11/0.8/-1/3/tap",
+        "11/0.8/1/3/tap",
+        "29/-0.8/-1/3/tap",
+        "29/-0.8/1/3/tap",
+        "29/0/-1/3/tap",
+        "29/0/1/3/tap"
+      ]
+    },
+    "aligned": {
+      "hits": 44,
+      "distinct": 22,
+      "latency": [
+        23,
+        9,
+        12
+      ],
+      "quietFalse": 274,
+      "tapFalse": 258,
+      "falseOnsets": 532,
+      "firstFailure": {
+        "id": "11/-0.8/-1/0/quiet",
+        "tapTick": null,
+        "events": [
+          36,
+          58,
+          94
+        ]
+      },
+      "missed": [
+        "11/-0.8/-1/3/tap",
+        "11/-0.8/1/2/tap",
+        "11/-0.8/1/3/tap",
+        "11/0/-1/3/tap",
+        "11/0/1/2/tap",
+        "11/0/1/3/tap",
+        "11/0.8/-1/2/tap",
+        "11/0.8/-1/3/tap",
+        "11/0.8/1/2/tap",
+        "11/0.8/1/3/tap",
+        "29/-0.8/-1/3/tap",
+        "29/-0.8/1/2/tap",
+        "29/-0.8/1/3/tap",
+        "29/0/-1/3/tap",
+        "29/0/1/2/tap",
+        "29/0/1/3/tap",
+        "29/0.8/-1/3/tap",
+        "29/0.8/1/2/tap",
+        "29/0.8/1/3/tap",
+        "47/-0.8/-1/3/tap",
+        "47/-0.8/1/2/tap",
+        "47/-0.8/1/3/tap",
+        "47/0/-1/3/tap",
+        "47/0/1/2/tap",
+        "47/0/1/3/tap",
+        "47/0.8/-1/3/tap",
+        "47/0.8/1/2/tap",
+        "47/0.8/1/3/tap"
+      ]
+    },
+    "predicted": {
+      "hits": 72,
+      "distinct": 72,
+      "latency": [
+        72,
+        0,
+        0
+      ],
+      "quietFalse": 0,
+      "tapFalse": 0,
+      "falseOnsets": 0,
+      "firstFailure": null,
+      "missed": []
+    }
+  },
+  "selected": "raw"
+}
