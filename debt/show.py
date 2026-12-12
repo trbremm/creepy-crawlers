@@ -18,14 +18,14 @@ def main():
             day, hm, who, verb = notes[-1]
             claim = next((n for n in reversed(notes) if n[3] in ('claim', 'release', 'close')), None)
             holder = claim[2] if claim and claim[3] == 'claim' else ''
-            if verb == 'close' and not show_all: continue
+            if verb in ('close', 'verified', 'failed', 'reframed') and not show_all: continue
             if mine and (holder != mine or verb == 'close'): continue
             age = (today - datetime.date.fromisoformat(notes[0][0])).days
             rows.append((verb != 'ask', -age, kind, verb, holder or '-', who, f'{day} {hm}', age, title,
                          os.path.relpath(path, os.path.dirname(DIR)).replace(os.sep, '/')))
     rows.sort()
     for _, _, kind, verb, holder, who, last, age, title, rel in rows:
-        print(f'{kind:8} {verb:7} held:{holder:6} last:{who:6} {last}  {age:2}d  {title}\n{"":10}{rel}')
+        print(f'{kind:8} {verb:8} held:{holder:6} last:{who:6} {last}  {age:2}d  {title}\n{"":10}{rel}')
     print(f'{len(rows)} item(s)')
 
 
