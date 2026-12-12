@@ -19,6 +19,14 @@ export class RollShortfall {
     this.recent = [];
     this.latest = -1;
     this.evidence = 0;
+    this.usedEstimatedAnchor = false;
+  }
+
+  rememberEstimatedPosition(sampleTick, positionMm) {
+    // An estimate can start a later window. A current measurement advances the read.
+    if (sampleTick <= this.latest || this.positions.has(sampleTick)) return false;
+    this.positions.set(sampleTick, {positionMm, estimated: true});
+    return true;
   }
 
   update({ sampleTick, positionMm, command }) {
@@ -30,7 +38,8 @@ export class RollShortfall {
     const windowTicks = Math.round(windowSeconds / this.dt);
     const start = sampleTick - windowTicks;
     const prior = this.positions.get(start);
-    this.positions.set(sampleTick, positionMm);
+    this.positions.set(sampleTick, {positionMm, estimated: false});
+    this.usedEstimatedAnchor = prior?.estimated ?? false;
     for (const tick of this.positions.keys()) {
       if (tick <= start) this.positions.delete(tick);
     }
@@ -39,7 +48,7 @@ export class RollShortfall {
       return { evidence: this.evidence, fresh: false };
     }
 
-    const displacement = positionMm.map((value, axis) => (value - prior[axis]) / 1000);
+    const displacement = positionMm.map((value, axis) => (value - prior.positionMm[axis]) / 1000);
     const drive = (command[0] + command[1]) / 2;
     const distance = this.useMagnitude
       ? Math.hypot(...displacement)

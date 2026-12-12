@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sensors from '../docs/bolt/sensors.js';
 import { RollShortfall } from './check-bolt-directional-shortfall.mjs';
@@ -112,7 +113,7 @@ class BoundedGapReplay {
   }
 }
 
-function replay(frames, repair) {
+export function replay(frames, repair, { keepEstimatedAnchor = false } = {}) {
   const comparison = new BoundedGapReplay(repair);
   const confirm = createReleaseConfirmation();
   const shortfall = new RollShortfall({dt, aim: [1, 0], samples: 3});
@@ -125,6 +126,8 @@ function replay(frames, repair) {
     const alignedTick = aligned?.tick ?? null;
     // Do not advance consumer state on an estimate aligned to the missing sample.
     const realAlignment = alignedIsEstimated ? null : aligned;
+    const estimatedPositionStored = keepEstimatedAnchor && alignedIsEstimated &&
+      shortfall.rememberEstimatedPosition(alignedTick, aligned.inertial.map(value => Math.round(value * 1000)));
     const {base, command} = readShortfall(shortfall, realAlignment, commands);
     for (const accelerometer of measured) {
       confirm({tick, alignedTick, accelerometer}, {evidence: 0, fresh: false}, command);
@@ -135,11 +138,12 @@ function replay(frames, repair) {
     const known = ageMs !== null && ageMs <= ageLimitMs;
     estimatedHistory ||= repairs.length > 0;
     return {tick, alignedTick, alignedIsEstimated, measuredAcquisitions: measured.map(reading => reading.tick),
-      repairs, cue, meanAcceleration, ageMs, known, estimatedHistory };
+      repairs, cue, meanAcceleration, ageMs, known, estimatedHistory,
+      ...(keepEstimatedAnchor && {estimatedPositionStored, usedEstimatedAnchor: cue.fresh && shortfall.usedEstimatedAnchor}) };
   });
 }
 
-function omit(frames, missing) {
+export function omit(frames, missing) {
   let removed = 0;
   const tape = frames.map(({packets, ...rest}) => ({...rest, packets: packets.filter(packet => {
     const drop = packet.sensor === 'accelerometer' && missing.includes(packet.tick);
@@ -150,7 +154,7 @@ function omit(frames, missing) {
   return tape;
 }
 
-function score(variant, trace) {
+export function score(variant, trace) {
   const high = trace.map(row => row.known && row.cue.evidence >= 0.5);
   const seen = window => window.every(tick => trace[tick].known);
   const fraction = window => window.filter(tick => high[tick]).length / window.length;
@@ -171,7 +175,7 @@ function score(variant, trace) {
   };
 }
 
-function reacquisition(trace, missing) {
+export function reacquisition(trace, missing) {
   const row = trace.find(row => row.alignedTick > missing && row.cue.fresh);
   if (!row) return null;
   assert.equal(row.alignedIsEstimated, false);
@@ -221,29 +225,34 @@ function run(start, floor, variant) {
     fullScore: score(variant, traces.full), isolatedScore: score(variant, traces.isolated)};
 }
 
-const fixtures = ['nominal', 'slick'].flatMap(floor => starts.map(start => ({
-  floor, start, runs: variants.map(variant => run(start, floor, variant)),
-})));
-const rows = fixtures.flatMap(fixture => fixture.runs);
-const both = key => fixtures.filter(({runs}) => runs.every(row => row[key].passed)).length;
-const droppedPassing = fixtures.filter(({runs}) =>
-  runs.every(row => row.fullScore.passed) && runs.some(row => !row.isolatedScore.passed)).length;
-const sustained = rows.filter(row => row.variant === 'sustained' && row.isolatedScore.passed).length;
-const timings = rows.map(row => row.repaired?.afterAcquisitionMs);
-const summary = {
-  heldOutHistories: rows.length, parity: rows.length,
-  unrepairedAcquired: rows.filter(row => row.unrepaired !== null).length,
-  isolatedAcquiredIn240ms: timings.filter(age => age !== undefined && age <= 240).length,
-  firstUsableAfterAcquisitionMs: [...new Set(timings)].sort((a, b) => a - b),
-  firstUsableAfterNominalDeliveryMs: [...new Set(rows.map(row => row.repaired?.afterNominalDeliveryMs))]
-    .sort((a, b) => a - b),
-  fullJoined: both('fullScore'), isolatedJoined: both('isolatedScore'),
-  isolatedSustained: sustained, droppedPassing,
-  adjacentSafe: rows.filter(row => row.adjacentSafe).length,
-  adjacentUnknownHighHistories: rows.filter(row => row.unknownHigh > 0).length,
-  adjacentUnknownHighTicks: rows.reduce((count, row) => count + row.unknownHigh, 0),
-};
-summary.cueGate = summary.isolatedJoined >= 5 && sustained === fixtures.length && droppedPassing === 0;
-console.log(JSON.stringify(summary, null, 2));
-if (process.argv[2]) writeFileSync(process.argv[2], gzipSync(JSON.stringify({dt, windows, summary, fixtures})),
-  { flag: 'wx' });
+function main(output) {
+  const fixtures = ['nominal', 'slick'].flatMap(floor => starts.map(start => ({
+    floor, start, runs: variants.map(variant => run(start, floor, variant)),
+  })));
+  const rows = fixtures.flatMap(fixture => fixture.runs);
+  const both = key => fixtures.filter(({runs}) => runs.every(row => row[key].passed)).length;
+  const droppedPassing = fixtures.filter(({runs}) =>
+    runs.every(row => row.fullScore.passed) && runs.some(row => !row.isolatedScore.passed)).length;
+  const sustained = rows.filter(row => row.variant === 'sustained' && row.isolatedScore.passed).length;
+  const timings = rows.map(row => row.repaired?.afterAcquisitionMs);
+  const summary = {
+    heldOutHistories: rows.length, parity: rows.length,
+    unrepairedAcquired: rows.filter(row => row.unrepaired !== null).length,
+    isolatedAcquiredIn240ms: timings.filter(age => age !== undefined && age <= 240).length,
+    firstUsableAfterAcquisitionMs: [...new Set(timings)].sort((a, b) => a - b),
+    firstUsableAfterNominalDeliveryMs: [...new Set(rows.map(row => row.repaired?.afterNominalDeliveryMs))]
+      .sort((a, b) => a - b),
+    fullJoined: both('fullScore'), isolatedJoined: both('isolatedScore'),
+    isolatedSustained: sustained, droppedPassing,
+    adjacentSafe: rows.filter(row => row.adjacentSafe).length,
+    adjacentUnknownHighHistories: rows.filter(row => row.unknownHigh > 0).length,
+    adjacentUnknownHighTicks: rows.reduce((count, row) => count + row.unknownHigh, 0),
+  };
+  summary.cueGate = summary.isolatedJoined >= 5 && sustained === fixtures.length && droppedPassing === 0;
+  console.log(JSON.stringify(summary, null, 2));
+  if (output) writeFileSync(output, gzipSync(JSON.stringify({dt, windows, summary, fixtures})), { flag: 'wx' });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main(process.argv[2]);
+}
