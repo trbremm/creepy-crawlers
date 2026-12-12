@@ -16,7 +16,7 @@ The meadow bug's rest latch (decide/choose.py) set its ring bit with a handwritt
 Log: [log/2026-12-12/2134-handwritten-parts-ranked-first-target-the-rest.md](../../log/2026-12-12/2134-handwritten-parts-ranked-first-target-the-rest.md).
 
 ## Rerun
-Branch `claude/project-thread-b88n99` (PR linked in the thread below). Parts: `GIN=4 SEED=1|2|3 python library/compare_school.py` (scores in `library/results/compare_g4_s<k>.json`). Live: `SEED=1|2|3 python decide/latch_eval.py` (defaults: boards hand and dial; latches hand, bit, cmp:compare_g4_avg_s{k}, none; MS 0.5,1,2,3; 256 worlds), raw in `decide/results/latch_eval_s<k>.json`. About 25 min per seed on one core. Toy: `python decide/export_js.py && node decide/toy_test.js` (worst JS − Python 1.6e-4).
+Branch `claude/project-thread-b88n99`, [PR 201](https://github.com/trbremm/creepy-crawlers/pull/201). Parts: `GIN=4 SEED=1|2|3 python library/compare_school.py` (scores in `library/results/compare_g4_s<k>.json`). Live: `SEED=1|2|3 python decide/latch_eval.py` (defaults: boards hand and dial; latches hand, bit, cmp:compare_g4_avg_s{k}, none; MS 0.5,1,2,3; 256 worlds), raw in `decide/results/latch_eval_s<k>.json`. About 25 min per seed on one core. Toy: `python decide/export_js.py && node decide/toy_test.js` (worst JS − Python 1.6e-4).
 
 ## Unproven
 - The isolated bar was missed narrowly (see Claim). A verifier may judge the live tie sufficient, or ask for a sharper part.
