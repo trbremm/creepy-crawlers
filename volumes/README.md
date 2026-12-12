@@ -4,6 +4,8 @@
 
 [Build and verify a Godot controller](GODOT.md) from the existing fly board.
 
+`python -m volumes` is the one command line: `build`, `verify`, `run` and `native`. It writes the portable artifact below for the exact scalar descriptors and the frozen fly, and a DrFrankenstein artifact for the trained field and mixed boards (`--target drf` forces one; see the [DrFrankenstein quickstart](QUICKSTART.md)). `verify` reads both formats; `run` and `native` take DrFrankenstein artifacts. `python -m volumes.drf` remains as an alias.
+
 For choosing a volume's shape, wiring, and training controls, start with [How to develop a new volume](../DEVELOP_VOLUMES.md).
 
 ## Build and verify the exact latch
