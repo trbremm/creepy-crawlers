@@ -1,0 +1,45 @@
+# DrFrankenstein parts shelves
+
+Open [Parts by capability](../docs/catalog/frankenstein/index.html) locally. Select a shelf, search by name or signal, then expand a checkpoint for its recorded port, school criterion and file paths. The original [visual catalog](../docs/catalog/index.html) still shows individual neural layouts.
+
+| Shelf key | Jobs to look for |
+| --- | --- |
+| senses | Bearing, distance, gaps, tentacle contact |
+| reflexes | Feeler responses, approach braking, startle |
+| memory | Bits, hold, elapsed time, habituation |
+| drives | Effort smoothing, accumulation |
+| decisions | Flee, rest, selection, commitment, override |
+| navigation | Seeking, steering, forward and reverse |
+| motion | Walking, fins, bending, body waves |
+| signals | Relay, inversion, multiplication, addition, normalization, angle coding |
+
+## Query from the project root
+
+~~~powershell
+python -m volumes.shelves
+python -m volumes.shelves --shelf decisions --status ready
+python -m volumes.shelves --job gate_rest --require-port --status ready --json
+python -m volumes.shelves --find fatigue
+~~~
+
+Python callers can use the same live inventory.
+
+~~~python
+from volumes.shelves import inventory, select
+
+for part in select(inventory(), shelf="decisions", status="ready", require_port=True):
+    print(part["id"], part["port"])
+~~~
+
+The index uses the filename stem as identity and preserves the school's declared name. It reads metadata without loading weights. Missing weights take priority, then an explicit hold, then a true ready flag. Other records are experimental. A recorded port can be incomplete. The compiler must check the actual input meanings, frame, state, delay, reset, density and precision before connecting a candidate. Read the metadata file for full scores and training history.
+
+## Keep the shelves current
+
+When adding a new job, place it once in SHELVES in [shelves.py](shelves.py). Unknown jobs stay visible under Needs classification. From the project root run the following to rebuild the offline snapshot and check the catalog.
+
+~~~powershell
+python -m volumes.shelves --build
+python -m unittest volumes.test_shelves
+~~~
+
+The inventory covers the paired JSON and PT records under library/parts. Related [transformer gate experiments](../decide/ATTENTION_GATES.md), [language routing probes](../agent_shelf/routing/README.md) and [compiler boards](README.md) have separate evidence and formats. They stay outside the pool of school-ready candidates.

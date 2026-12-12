@@ -1,5 +1,7 @@
 # Volume descriptors
 
+[DrFrankenstein builds and replays](QUICKSTART.md) · [Tensor wiring](TENSOR_IR.md)
+
 [Build and verify a Godot controller](GODOT.md) from the existing fly board.
 
 For choosing a volume's shape, wiring, and training controls, start with [How to develop a new volume](../DEVELOP_VOLUMES.md).

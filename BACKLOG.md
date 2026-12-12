@@ -1,5 +1,7 @@
 # Research backlog
 
+Future research on discovering executable abstractions lives in the [rationality backlog](rationality/BACKLOG.md).
+
 Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line. Use this backlog to choose the next experiment. Start where the evidence first breaks between sensation, need, reaction and action. Advance a result only when the comparison warrants the next rung. The [school guide](SCHOOLS.md) gives the protocol.
 
 ## 1. Foundation
