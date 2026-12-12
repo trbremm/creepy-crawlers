@@ -1,0 +1,132 @@
+"""Verify the host port on replay and on an isolated body stand-in."""
+
+from contextlib import contextmanager
+from io import StringIO
+import json
+import math
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from sphero import hardware
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Fixture:
+    def __init__(self, packets):
+        self.packets = iter(packets)
+        self.calls = []
+        self.toy = SimpleNamespace(
+            wake=lambda: self.calls.append("wake"),
+            drive_control=SimpleNamespace(
+                roll_start=lambda angle, motor: self.calls.append(("roll", angle, motor)),
+                roll_stop=lambda angle: self.calls.append(("stop", angle)),
+            ),
+            sensor_control=SimpleNamespace(
+                add_sensor_data_listener=lambda _: None, set_interval=lambda _: None,
+                enable=lambda *names: self.calls.append(names),
+            ),
+        )
+
+    @contextmanager
+    def open(self):
+        self.toy.wake()
+        try:
+            yield self.toy
+        finally:
+            self.calls.append("closed")
+
+    def run(self, step, trace):
+        args = SimpleNamespace(seconds=2, heading_zero=0, gain=200)
+        with patch.object(hardware.time, "monotonic", return_value=100.1), patch.object(
+            hardware, "take", side_effect=self.packet
+        ):
+            hardware.run_body(self.open(), args, trace, step)
+
+    def packet(self, queue, timeout):
+        try:
+            return next(self.packets)
+        except StopIteration:
+            raise TimeoutError("fixture stream ended") from None
+
+
+def raw(x, y):
+    return dict(locator=dict(x=x, y=y), velocity=dict(x=x, y=y),
+                accelerometer=dict(x=0, y=0, z=1), attitude=dict(yaw=0))
+
+
+class HardwareChecks(unittest.TestCase):
+    def test_motion_frame_and_heading(self):
+        first = hardware.observation(0, raw(10, 20), [0.2, -0.1], None, hardware.STOP)
+        second = hardware.observation(0.5, raw(20, 40), [0.2, -0.1], first, hardware.STOP)
+        self.assertEqual(second["position"], [0.2, -0.1])
+        self.assertEqual(second["acceleration"], [0.4, -0.2])
+        for heading, angle in [(0, 0), (math.pi / 2, 270), (-math.pi / 2, 90), (math.pi, 180)]:
+            motor, device, _ = hardware.encode(dict(speed=9, heading=heading), 200, 0, 0)
+            self.assertEqual((motor, device), (30, angle))
+        self.assertEqual(hardware.encode(dict(speed=0, heading=3), 200, 0, 90)[:2], (0, 90))
+
+    def test_observe_keeps_motors_idle(self):
+        fixture = Fixture([(100, raw(0, 0)), (100.1, raw(1, 2))])
+        trace = StringIO()
+        with self.assertRaisesRegex(TimeoutError, "stream ended"):
+            fixture.run(None, trace)
+        self.assertEqual(fixture.calls, ["wake", hardware.SENSORS, "closed"])
+        samples = [json.loads(line)["sample"] for line in trace.getvalue().splitlines()]
+        self.assertEqual(samples[-1]["position"], [0.02, -0.01])
+
+    def test_stop_after_stream_loss(self):
+        fixture = Fixture([(100, raw(0, 0))])
+        with self.assertRaisesRegex(TimeoutError, "stream ended"):
+            fixture.run(lambda *_: dict(speed=0.1, heading=0), StringIO())
+        self.assertEqual(fixture.calls[-3:], [("roll", 0, 20), ("stop", 0), "closed"])
+
+    def test_stop_after_invalid_output(self):
+        fixture = Fixture([(100, raw(0, 0)), (100.1, raw(0, 0))])
+        with self.assertRaisesRegex(ValueError, "finite"):
+            fixture.run(lambda _, frame: dict(speed=0.1 if frame == 0 else math.nan, heading=0), StringIO())
+        self.assertEqual(fixture.calls[-3:], [("roll", 0, 20), ("stop", 0), "closed"])
+
+    def test_neutral_command_uses_the_device_stop(self):
+        fixture = Fixture([(100, raw(0, 0)), (100.1, raw(0, 0))])
+        with self.assertRaises(TimeoutError):
+            fixture.run(lambda _, frame: dict(speed=0.1 if frame == 0 else 0, heading=0), StringIO())
+        self.assertEqual(fixture.calls[-4:], [("roll", 0, 20), ("stop", 0), ("stop", 0), "closed"])
+
+    def test_bump_controller_matches_twin_after_worker_restart(self):
+        # Generate the same observation and command pairs used by the browser twin.
+        source = """
+          import {makeBumpTrial, record} from './docs/sphero/twin.mjs';
+          import {createController} from './sphero/brake-on-bump.mjs';
+          const control = createController(), inputs = [];
+          record(makeBumpTrial({mode:'approaching'}), (sample, frame) => {
+            const command = control(sample, frame);
+            inputs.push({sample, frame, command});
+            return command;
+          }, 4);
+          console.log(JSON.stringify(inputs));
+        """
+        tape = json.loads(subprocess.check_output(
+            ["node", "--input-type=module", "-e", source], cwd=ROOT, text=True,
+        ))
+        self.assertEqual({row["command"]["speed"] for row in tape}, {0, 0.62})
+        for _ in range(2):
+            with hardware.worker(str(ROOT / "sphero/brake-on-bump.mjs")) as step:
+                for row in tape:
+                    self.assertEqual(step(row["sample"], row["frame"]), row["command"])
+
+    def test_worker_deadline(self):
+        with TemporaryDirectory() as directory:
+            module = Path(directory) / "slow.mjs"
+            module.write_text("export const createController = () => () => new Promise(() => {});")
+            with hardware.worker(str(module)) as step, self.assertRaises(TimeoutError):
+                step({}, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

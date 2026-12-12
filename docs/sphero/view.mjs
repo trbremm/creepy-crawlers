@@ -10,8 +10,11 @@ const inset = 25, arenaTop = 42, arenaBottom = 382, arenaWidth = W - 2 * inset;
 const chartTop = 429, chartBottom = 485;
 const modes = Object.keys(TARGET_MODES);
 let runs = {}, mode = 'still', elapsed = 0, playing = false, previousFrame;
+let hardware;
+const duration = () => hardware?.samples.at(-1).t ?? 4;
 
 function redraw() {
+  if (hardware) return drawHardware();
   const run = runs[mode];
   if (!run) return;
   const i = Math.min(run.telemetry.length - 1, Math.round(elapsed / 0.02));
@@ -67,6 +70,40 @@ function redraw() {
   $('time-value').textContent = `${sample.t.toFixed(2)} s`;
 }
 
+function drawHardware() {
+  const { model, samples } = hardware;
+  const end = Math.max(duration(), 0.01);
+  const i = Math.max(0, samples.findLastIndex(row => row.t <= elapsed));
+  const sample = samples[i];
+  const timeX = t => inset + t * arenaWidth / end;
+  P.ground(W, H);
+  P.label(model, inset, 25, { size: 19, bold: true });
+
+  const reach = samples.reduce((max, row) => Math.max(max, Math.hypot(...row.position)), 0.05);
+  const pixelsPerMetre = (arenaBottom - arenaTop - 34) / (2 * reach);
+  const middle = (arenaTop + arenaBottom) / 2;
+  const point = ([x, y]) => [W / 2 + x * pixelsPerMetre, middle - y * pixelsPerMetre];
+  P.grid(inset, arenaTop, arenaWidth, arenaBottom - arenaTop, 42);
+  if (i > 0) P.trail(samples.slice(0, i + 1).map(row => point(row.position)), { w: 2, a: 0.65 });
+  P.ball(...point(sample.position), 12, { seed: 33, fill: Pyro.tint('ochre', 0.3) });
+  P.label(`Position ${sample.position.map(value => value.toFixed(3)).join(', ')} m`, W - inset, 25,
+    { align: 'right', size: 13 });
+
+  const speeds = samples.map(row => Math.hypot(...row.velocity));
+  const maxSpeed = samples.reduce((max, row, k) => Math.max(max, row.command.speed, speeds[k]), 0.05);
+  const speedY = value => chartBottom - value / maxSpeed * (chartBottom - chartTop);
+  P.label('Odometry speed (dark) and command (rust)', inset, 409, { size: 16, bold: true });
+  P.label(`${maxSpeed.toFixed(2)} m/s`, W - inset, 409, { size: 13, align: 'right' });
+  if (samples.length > 1) {
+    P.line(samples.map((row, k) => [timeX(row.t), speedY(speeds[k])]), { ends: false });
+    P.line(samples.map(row => [timeX(row.t), speedY(row.command.speed)]),
+      { col: Pyro.tint('rust', 0.72), ends: false });
+  }
+  P.seg(timeX(sample.t), chartTop, timeX(sample.t), chartBottom, { ends: false });
+  $('time').value = elapsed;
+  $('time-value').textContent = `${sample.t.toFixed(2)} s`;
+}
+
 function beetle(x, y, rotation, radius, time, speed) {
   ctx.save();
   ctx.translate(x, y);
@@ -101,7 +138,7 @@ function beetle(x, y, rotation, radius, time, speed) {
 function setPlaying(on) {
   playing = on;
   previousFrame = undefined;
-  $('play').textContent = on ? 'Pause' : elapsed >= 4 ? 'Replay' : 'Play';
+  $('play').textContent = on ? 'Pause' : elapsed >= duration() ? 'Replay' : 'Play';
 }
 
 function prepare() {
@@ -158,8 +195,8 @@ for (const id of ['speed', 'angle', 'bounce', 'noise']) {
   $(id).addEventListener('input', prepare);
 }
 $('play').addEventListener('click', () => {
-  if (!runs[mode]) return;
-  if (elapsed >= 4) elapsed = 0;
+  if (!hardware && !runs[mode]) return;
+  if (elapsed >= duration()) elapsed = 0;
   setPlaying(!playing);
 });
 $('reset').addEventListener('click', () => {
@@ -182,12 +219,46 @@ $('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+$('hardware-file').addEventListener('change', async ({ target }) => {
+  const [file] = target.files;
+  if (!file) return;
+  try {
+    const records = (await file.text()).trim().split(/\r?\n/).map(line => JSON.parse(line));
+    const [session] = records;
+    const samples = records.filter(row => row.event === 'sample').map(row => row.sample);
+    if (session?.event !== 'session' || session.format !== 1 || !samples.length ||
+        samples.some((row, i) => !Number.isFinite(row?.t) || row.t < 0 ||
+          (i && row.t <= samples[i - 1].t) ||
+          ![row.position, row.velocity].every(pair => Array.isArray(pair) &&
+            pair.length === 2 && pair.every(Number.isFinite)) || !Number.isFinite(row.command?.speed))) {
+      throw new Error('Expected a host recording with timed motion samples.');
+    }
+    hardware = { model: session.model, samples };
+    $('hardware-status').textContent = `${file.name} · ${samples.length} samples`;
+    $('hardware-close').hidden = false;
+    $('time').max = duration();
+    $('time').step = 'any';
+    $('reset').click();
+  } catch (error) {
+    $('hardware-status').textContent = error.message;
+  }
+});
+$('hardware-close').addEventListener('click', () => {
+  hardware = undefined;
+  $('hardware-file').value = '';
+  $('hardware-status').textContent = '';
+  $('hardware-close').hidden = true;
+  $('time').max = 4;
+  $('time').step = 0.02;
+  $('reset').click();
+});
+
 function animate(now) {
   if (playing) {
-    if (previousFrame !== undefined) elapsed = Math.min(4, elapsed + (now - previousFrame) / 1000);
+    if (previousFrame !== undefined) elapsed = Math.min(duration(), elapsed + (now - previousFrame) / 1000);
     previousFrame = now;
     redraw();
-    if (elapsed >= 4) setPlaying(false);
+    if (elapsed >= duration()) setPlaying(false);
   }
   requestAnimationFrame(animate);
 }
