@@ -8,7 +8,8 @@ Each board in volumes/toys.json names a descriptor, the shelf files it is compil
 those files into the compiler's inputs (`refresh`, they need numpy + torch), and the variants (seed x density) the
 toy offers. The bundle is a toy-board-v1 object: the compiler's flat schedule and frozen weights per variant, the
 Python reference trace of one cell per variant, and the SHA-256 of every source, so a page can say what it runs.
-Add --no-refresh to skip the exporters (then the compiler reads the exports already in docs/)."""
+Exporters run only when a source's SHA-256 differs from the one the committed bundle records, because exports
+are not bit-reproducible across machines; otherwise the committed export is pinned. --no-refresh never runs them."""
 
 import argparse
 import hashlib
@@ -53,6 +54,15 @@ def bundle_text(board):
             f"(window.VOLUME_BOARDS = window.VOLUME_BOARDS || {{}})[{json.dumps(board['key'])}] = {body};\n")
 
 
+def committed_sources(path):
+    """Source digests recorded in the committed bundle ({} if there is none)."""
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    body = text[text.index("] = ") + 4:].rstrip().removesuffix(";")
+    return {s["path"]: s["sha256"] for s in json.loads(body)["sources"]}
+
+
 def verify(board):
     result = subprocess.run(["node", str(ROOT / "volumes" / "toys_verify.cjs"), str(ROOT / board["out"])],
                             capture_output=True, encoding="utf-8")
@@ -77,7 +87,14 @@ def main():
             continue
         watched = [board["out"], *board.get("refreshes", [])]
         before = {p: (ROOT / p).read_bytes() if (ROOT / p).exists() else None for p in watched}
-        if not args.no_refresh:
+        pinned = committed_sources(ROOT / board["out"])
+        current = {p: digest(ROOT / p) for p in board["sources"]}
+        moved = [p for p in board["sources"] if pinned.get(p) != current[p]]
+        # Exports are not bit-reproducible across machines (float32 rounding differs by CPU and torch build:
+        # LOG 2026-12-12 21:10), so an exporter runs only when one of its sources changed; otherwise the
+        # committed export stays pinned and the bundle is compiled from it.
+        if not args.no_refresh and moved:
+            print(f"{board['key']}: sources changed ({', '.join(moved)}); re-running exporters")
             for script in board.get("refresh", []):
                 subprocess.run([sys.executable, str(ROOT / script)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
         target = ROOT / board["out"]
