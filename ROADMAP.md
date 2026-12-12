@@ -5,6 +5,8 @@ Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry fro
 (table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
+See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests.
+
 ## The goal
 
 **Design a brain on purpose, like a circuit board** (owner, 2026-12-07): parts with a known job, joined at standard interfaces. "By any

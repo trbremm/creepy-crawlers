@@ -1,5 +1,7 @@
 # Compiler backlog
 
+This is the infrastructure sub-backlog of the [research backlog](../BACKLOG.md).
+
 Start with the exact latch. From a fresh checkout, build it, verify its output, and change one connection to see how its delay affects the first tick. It needs only Python.
 
 ## What works today
