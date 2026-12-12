@@ -26,6 +26,17 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .fig{position:relative;min-height:500px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .side{display:flex;flex-direction:column;gap:10px}
+.attention{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.attention button{padding:5px 10px}
+.attention label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.attention input{width:18px;height:18px;accent-color:var(--ember)}
+.attention p{margin:0}
+#retina{display:block;width:100%;height:auto;color:var(--ink)}
+.attention{min-width:0;grid-template-columns:minmax(0,1fr)}
+#sample{position:absolute;top:10px;left:14px;right:14px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35;pointer-events:none}
+#sample b{color:var(--ink)}
+#charge{width:100%;height:4px;background:var(--line);margin:5px 0}
+#charge i{display:block;height:100%;background:var(--ember);transform-origin:left}
 .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .row>span{min-width:76px;color:var(--dim)}
 button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
@@ -52,8 +63,30 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <h1>Choosing: a decision volume on drives</h1>
   <p class="lede">A bug on a floating meadow has three things it can do: <b>forage</b> (go to the food it sees, else walk on), <b>flee</b> (away from the spider) and <b>rest</b> (stand still to recover). Bugs on this site so far just <i>add</i> their steering arrows. Here two small trained cells read the bug's <b>drives</b> (hunger, fatigue, fear and a held "I am resting" bit) and <b>gate</b> the skills. The eyes, the fear and the memory bit are shelf parts. Hunger and fatigue are now <b>counted</b> by an up/down integrator made of a trained chain part (switch to "read from the body" for the old stand-ins). The rest latch's set and reset thresholds are still hand-written. Everything runs live from the trained numbers. On hills, an effort cell sets how hard the legs push, and fatigue is counted from that push.</p>
   <div class="stage">
-    <div class="fig"><canvas id="cv" aria-label="A floating round meadow seen from above at an angle, with food, a spider and the bug. The bug's colour wash shows what it chose."></canvas></div>
+    <div class="fig">
+      <canvas id="cv" aria-label="A floating meadow with food, a spider and the bug. Its colour wash shows its choice. A ray marks the direction sampled by the listening tree."></canvas>
+      <div id="sample">
+        <b id="signal"></b>
+        <div id="charge" hidden><i></i></div>
+        <div id="meal"></div>
+      </div>
+    </div>
     <div class="side">
+      <div class="attention">
+        <div class="row"><span>Food eye</span><button data-vision="full">Full ring</button><button data-vision="tree">Tree</button><button data-vision="phase">Phase only</button><button data-vision="instant">Instant</button></div>
+        <div class="row"><span>Start</span><button data-fork="0">Meadow</button><button data-fork="1">Two bites</button></div>
+        <div class="row"><label><input id="blink" type="checkbox">Blink food</label><button id="restart">Replay day</button><button id="pause">Pause</button><button id="one">Step</button></div>
+        <svg id="retina" viewBox="0 0 360 94" role="img" aria-label="Food brightness by bearing. Outlines show the raw signal. Solid bars reach the eye. The triangle shows the eye's direction.">
+          <path d="M180 18V74 M0 74H360" stroke="currentColor" opacity=".3"/>
+          <g font-size="12" fill="currentColor"><text x="0" y="13">Left</text><text x="180" y="13" text-anchor="middle">Ahead</text><text x="360" y="13" text-anchor="end">Right</text></g>
+          <g id="columns"></g><path id="bearing" d="M0 76l-6 10h12Z" fill="var(--ember)"/>
+        </svg>
+        <p class="note">The outlines show the 24 food signals. Solid bars enter the eye. The triangle shows the eye’s answer before the bug chooses how to move. Step through <b>Two bites</b> with <b>Full ring</b> to see it point between meals.</p>
+        <p class="note">The <a href="../volume/moire.html">listening tree</a> samples a 60° window. <b>Tree</b> can replay a glimpse through a blink. <b>Phase only</b> holds the direction without replay. <b>Instant</b> bypasses the relay. Switch eyes to replay the same start.</p>
+        <details class="note"><summary>Inside the food eye</summary>
+          <p>Two waves route the scan to one of 128 directions. Each miss below the 3% threshold advances the scan by 49 leaves. The frozen relay controls how long a glimpse lasts. A rule we wrote saves the bright columns and shifts them as the bug turns. A blink hides food from the eye, but the bug can still eat it.</p>
+        </details>
+      </div>
       <div class="row"><span>Brain</span><button data-a="dial" class="on">choice dial</button><button data-a="trained">trained gates</button><button data-a="hand">hand rule</button><button data-a="blend">today's blend</button></div>
       <div class="row"><span>Memory</span><button data-l="bit" class="on">trained ring bit</button><button data-l="hand">hand latch</button></div>
       <div class="row"><span>Ground</span><button data-g="effort" class="on">hills + effort</button><button data-g="hills">hills, no effort</button><button data-g="flat">flat</button></div>
@@ -145,6 +178,12 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <script src="../style/pyro.js"></script>
 <script src="decide_parts.js"></script>
 <script src="brain.js"></script>
+<script src="../volume/moire_data.js"></script>
+<script src="../volume/tree_core.js"></script>
+<script src="../volume/beat_counter_data.js"></script>
+<script src="../volume/beat_counter.js"></script>
+<script src="../volume/attention.js"></script>
+<script src="food_attention.js"></script>
 <script src="../style/effortcell_parts.js"></script>
 <script src="../style/effortcell.js"></script>
 <script src="results.js"></script>
@@ -162,7 +201,9 @@ function ring(objs) {   // brightness per column from [[bearing, dist], ...]
     for (let i = 0; i < N; i++) { const dd = ((2 * Math.PI * i / N - ang + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; b[i] = Math.max(b[i], c * Math.exp(-dd * dd / (2 * (acc * acc + sz * sz)))); } }
   return b.map(x => 0.05 + 0.6 * x);
 }
-const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: 3, ground: 'effort'};
+const listening = new URLSearchParams(location.search).get('listen') === '1';
+const opt = {arm: 'dial', latch: 'bit', drives: 'chain', seed: '1', speed: listening ? 1 : 3, ground: 'effort',
+             vision: listening ? 'tree' : 'full', fork: listening, blink: listening};
 // hills and effort (decide/meadow.py HILLS=1 + decide/effort_body.py; log 2026-12-09 effort into fatigue): 4 round hills (or hollows) per meadow;
 // the ground speed is drive x (1 - KG grade); the effort body layer (the shelf effort cell, docs/style/effortcell.js) pushes harder uphill and
 // holds back downhill; fatigue is paid for the drive, and the fatigue counter counts the drive copy (FEED=drive).
@@ -177,6 +218,10 @@ function newWorld() {
   W = {p, th: rnd() * 6.283, food: Array.from({length: C.NFOOD}, () => disc()), sp, sth: rnd() * 6.283, E: 0.7, F: 0.2, exh: false, alive: true, t: 0, eaten: 0,
        chase: 0, tired: 0, v: 0, ate: 0, trail: [], strail: [], how: '', choice: 'forage',
        H: opt.ground === 'flat' ? [] : grow(day), cell: opt.ground === 'effort' && window.EffortCell ? new EffortCell(+opt.seed) : null, grade: 0, D: 1, drive: 0};
+  if (opt.fork) setupFork(W, day);
+  W.attention = new FoodAttention(opt.vision);
+  W.dark = false;
+  W.firstMeal = null;
   brain = new Brain(P, opt.seed, opt.arm, opt.latch, opt.drives);
 }
 function obs() {
@@ -186,7 +231,12 @@ function obs() {
 }
 function tick() {
   if (!W.alive) return;
-  const {arrow, speed} = brain.step(obs()), DT = C.DT;
+  const senses = obs();
+  W.dark = opt.blink && Math.round(W.t/C.DT)%10 >= 7;
+  W.rawFood = W.dark ? senses.fe.map(() => .05) : senses.fe;
+  senses.fe = W.attention.step(senses.fe, W.th, W.dark);
+  W.eyeFood = senses.fe;
+  const {arrow, speed} = brain.step(senses), DT = C.DT;
   const om = Math.max(-C.TURN_MAX, Math.min(C.TURN_MAX, C.TURN_K * Math.atan2(arrow[1], arrow[0])));
   let v = C.VMAX * Math.max(0, Math.min(1, speed)); if (W.exh) v = Math.min(v, C.EXH_V);
   W.th += om * DT; let drv = v;
@@ -200,6 +250,7 @@ function tick() {
   W.exh = W.F >= 1 ? true : W.F < C.EXH_OFF ? false : W.exh;
   W.ate = 0; W.food.forEach((q, j) => { if (Math.hypot(q[0] - W.p[0], q[1] - W.p[1]) < C.EAT_D) { W.eaten++; W.ate++; W.E = Math.min(1, W.E + C.EAT_E); W.food[j] = disc(); } });
   const sv = [W.p[0] - W.sp[0], W.p[1] - W.sp[1]], sd = Math.hypot(...sv), chasing = sd < C.CHASE_D && W.tired <= 0 && W.chase < C.CHASE_T;
+  if (W.ate && W.firstMeal === null) W.firstMeal = W.t + DT;
   W.chase = chasing ? W.chase + DT : sd > C.CHASE_D + 1 ? 0 : W.chase;
   if (W.chase >= C.CHASE_T && W.tired <= 0) W.tired = C.TIRED_T; else W.tired -= DT; if (W.tired > 0) W.chase = 0;
   W.sth = chasing ? Math.atan2(sv[1], sv[0]) : W.sth + gauss() * 0.6 * Math.sqrt(DT); W.chasing = chasing;
@@ -238,8 +289,35 @@ function drawScene() {
       if (pts.length > 2) PY.line(pts, {w: 0.9, a: h[2] > 0 ? 0.45 : 0.3, seed: 300 + j * 7 + Math.round(f * 10), ends: false}); }
     const c = iso(h[0] + 0.8, h[1] + 0.8, 0.35 * hgt(W.H, h[0], h[1])); PY.stipple(c[0], c[1], sc * 1.4, {ry: sc * 0.8, n: 60, seed: 330 + j, a: h[2] > 0 ? 0.45 : 0.25}); });
   const hz = (x, y) => W.H.length ? 0.35 * hgt(W.H, x, y) : 0;
-  // food
-  W.food.forEach((q, j) => { const s = iso(q[0], q[1], hz(q[0], q[1])); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
+  // Draw the sampled world bearing, clipped to the meadow rim.
+  const eye = W.attention;
+  if (opt.vision !== 'full' && Number.isFinite(eye.angle) && W.t > 0) {
+    const dx = Math.cos(eye.angle), dy = Math.sin(eye.angle), [x, y] = W.p;
+    const dot = x * dx + y * dy;
+    const end = Math.min(C.SEE, Math.sqrt(Math.max(0, C.R*C.R - x*x - y*y + dot*dot)) - dot);
+    const point = d => iso(x + d*dx, y + d*dy, hz(x + d*dx, y + d*dy) + 0.12);
+    const tint = eye.heard ? 'ember' : eye.locked ? 'rust' : 'clay';
+    const tip = point(end);
+    cx.save();
+    cx.beginPath();
+    rim.forEach((q, i) => i ? cx.lineTo(...q) : cx.moveTo(...q));
+    cx.clip();
+    cx.beginPath();
+    cx.moveTo(...point(0));
+    for (let k = -8; k <= 8; k++) {
+      const a = eye.angle + k * Math.PI / 48;
+      const u = x + C.SEE * Math.cos(a), v = y + C.SEE * Math.sin(a);
+      cx.lineTo(...iso(u, v, hz(u, v) + 0.12));
+    }
+    cx.closePath();
+    cx.fillStyle = Pyro.tint(tint, eye.locked ? 0.24 : 0.13);
+    cx.fill();
+    cx.restore();
+    PY.line([point(0), tip], {tint, w:eye.locked ? 2.4 : 1.4, a:0.92, seed:213});
+    PY.smudge(...tip, 6, 5, {tint, a:0.55});
+  }
+  // Food remains edible while its cue is dark.
+  if (!W.dark) W.food.forEach((q, j) => { const s = iso(q[0], q[1], hz(q[0], q[1])); PY.ball(s[0], s[1] - 3, 3.4, {seed: 20 + j}); PY.smudge(s[0], s[1] - 3, 6, 5, {tint: 'ochre', a: 0.35}); });
   // trails
   if (W.trail.length > 1) PY.trail(W.trail.map(q => iso(q[0], q[1])), {w: 1.4, a: 0.5});
   if (W.strail.length > 1) PY.trail(W.strail.map(q => iso(q[0], q[1])), {w: 1.2, a: 0.35, tint: 'plum'});
@@ -299,11 +377,57 @@ function drawBoard() {
 }
 // ---------------------------------------------------------------- loop and controls
 let last = performance.now(), debt = 0, frameN = 0;
+const columns = document.getElementById('columns'), bearing = document.getElementById('bearing');
+// The back column wraps at the two ends of the strip. Positive yaw turns clockwise on the projected meadow.
+const strips = Array.from({length:25}, (_, j) => {
+  const bar = solid => {
+    const r = document.createElementNS(columns.namespaceURI, 'rect');
+    r.setAttribute('x',15*j-(solid?4:6)); r.setAttribute('width',solid?8:12);
+    r.setAttribute('fill',solid?'var(--ember)':'none');
+    if (!solid) r.setAttribute('stroke','currentColor');
+    columns.append(r);
+    return r;
+  };
+  return [bar(false), bar(true)];
+});
+function drawRetina() {
+  strips.forEach((pair,j) => pair.forEach((r,k) => {
+    const value = (k ? W.eyeFood : W.rawFood)?.[(j+12)%24] ?? .05;
+    const h = Math.max(0,(value-.05)*85);
+    r.setAttribute('height',h); r.setAttribute('y',74-h);
+    r.style.visibility = h < .2 ? 'hidden' : 'visible';
+  }));
+  const [x,y] = brain.vf;
+  bearing.style.visibility = Math.hypot(x,y) < .01 ? 'hidden' : 'visible';
+  bearing.setAttribute('transform','translate('+(180+Math.atan2(y,x)*180/Math.PI)+' 0)');
+}
+let paused = false;
+const pauseButton = document.getElementById('pause');
+function pause(value) {
+  paused = value;
+  pauseButton.textContent = value ? 'Play' : 'Pause';
+  debt = 0;
+}
+pauseButton.onclick = () => pause(!paused);
+document.getElementById('one').onclick = () => { pause(true); tick(); };
+const charge = document.getElementById('charge'), signal = document.getElementById('signal'), meal = document.getElementById('meal');
+function showAttention() {
+  const eye = W.attention, full = opt.vision === 'full';
+  const state = full ? 'Full ring' : eye.heard ? 'Hit' : eye.locked ? 'Holding' : 'Scanning';
+  const level = Math.min(1, Math.max(0, eye.level || 0));
+  charge.hidden = full;
+  charge.firstElementChild.style.transform = 'scaleX(' + level + ')';
+  const meter = full ? '' : ' · ' + (opt.vision === 'instant' ? 'instant ' : 'relay ') + Math.round(100*level) + '%';
+  signal.textContent = state + meter + (W.dark ? ' · dark' : '');
+  meal.textContent = 'Day ' + day + ' · ' + (W.firstMeal === null ? 'No bite yet' : 'First bite at ' + W.firstMeal.toFixed(1) + ' s') + ' · ' + W.eaten + ' eaten';
+}
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; debt += dt * opt.speed; let n = 0;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!paused) debt += dt * opt.speed; let n = 0;
   while (debt > C.DT && n < 60) { tick(); debt -= C.DT; n++; if (W.alive && (n % 2 === 0)) { W.trail.push(W.p.slice()); W.strail.push(W.sp.slice()); if (W.trail.length > 160) W.trail.shift(); if (W.strail.length > 160) W.strail.shift(); } }
   if (n >= 60) debt = 0;
   drawScene(); drawBoard();
+  showAttention();
+  drawRetina();
   document.getElementById('r1').textContent = `day ${day}: ${W.eaten} food eaten${W.alive ? '' : ' · ' + W.how}`;
   document.getElementById('r2').textContent = `${opt.arm === 'dial' ? 'choice dial (two-way ring seed ' + opt.seed + ')' : opt.arm === 'trained' ? 'trained gates (seed ' + opt.seed + ')' : opt.arm === 'hand' ? 'hand rule' : "today's blend"} · eye and hold seed ${opt.seed} · memory: ${opt.latch === 'bit' ? 'trained ring bit' : 'hand latch'} · drives: ${opt.drives === 'chain' ? 'counted' : 'from the body'}`;
   requestAnimationFrame(frame);
@@ -312,6 +436,27 @@ function group(attr, key, conv) { document.querySelectorAll(`button[data-${attr}
   document.querySelectorAll(`button[data-${attr}]`).forEach(x => x.classList.toggle('on', x === b)); opt[key] = conv ? conv(b.dataset[attr]) : b.dataset[attr]; if (key !== 'speed') newWorld(); }); }
 group('a', 'arm'); group('g', 'ground'); group('l', 'latch'); group('d', 'drives'); group('s', 'seed'); group('v', 'speed', Number);
 document.getElementById('nw').onclick = () => { day++; newWorld(); };
+const blink = document.getElementById('blink');
+function syncEyes() {
+  for (const [attr, value] of [['vision', opt.vision], ['fork', Number(opt.fork)], ['v', opt.speed]]) {
+    document.querySelectorAll('button[data-' + attr + ']').forEach(b => {
+      const on = b.dataset[attr] === String(value);
+      b.classList.toggle('on', on);
+      if (attr !== 'v') b.setAttribute('aria-pressed', on);
+    });
+  }
+  blink.checked = opt.blink;
+}
+function replay() { debt = 0; syncEyes(); newWorld(); }
+document.querySelectorAll('button[data-vision]').forEach(b => b.onclick = () => { opt.vision = b.dataset.vision; replay(); });
+document.querySelectorAll('button[data-fork]').forEach(b => b.onclick = () => { opt.fork = b.dataset.fork === '1'; replay(); });
+blink.onchange = () => { opt.blink = blink.checked; replay(); };
+document.getElementById('restart').onclick = replay;
+if (listening) {
+  document.querySelector('h1').textContent = 'Two bites and a listening tree';
+  document.querySelector('.lede').textContent = 'Two meals lie equally far away. Watch the fan of light when the food goes dark. Will the bug keep looking in the same direction? The tree filters only the food eye. The bug still decides when to flee or rest.';
+}
+syncEyes();
 if (window.DECIDE_RESULTS) { document.getElementById('results').insertAdjacentHTML('beforeend', window.DECIDE_RESULTS.table); document.getElementById('honest').innerHTML = window.DECIDE_RESULTS.honest; }
 addEventListener('resize', size); size(); newWorld(); requestAnimationFrame(frame);
 }
