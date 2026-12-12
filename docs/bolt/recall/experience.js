@@ -1,4 +1,4 @@
-import { targetTolerance } from './target.js';
+import { forwardProjection, targetTolerance } from './target.js';
 import { LiveRecall } from './live.js';
 
 export function randomStream(seed) {
@@ -80,8 +80,7 @@ export function approach(ports,scene,writes,variation,school,record,reaction) {
     recall.receive(rig.capture(ball));
     trace.tick(recall.activity,variation);
     if(reaction) {
-      const dx=scene.goal[0]-pose.pos[0], dy=scene.goal[1]-pose.pos[1];
-      const forward=distance>0 ? (dx*Math.cos(pose.th)+dy*Math.sin(pose.th))/distance : 0;
+      const forward=forwardProjection(pose,scene.goal,distance);
       const response=reaction({forward,beacon:distance>0});
       setWrites(response.writes);
       command=response.want ? recall.step(pose,scene.goal,command) : [0,0];

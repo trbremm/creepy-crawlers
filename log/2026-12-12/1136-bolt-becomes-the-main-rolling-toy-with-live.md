@@ -1,0 +1,8 @@
+## 2026-12-12 11:36 — BOLT becomes the main rolling toy with live approach recall
+
+
+The [BOLT page](../../docs/bolt/index.html) now contains the live arena and the recorded approach comparison. Automatic mode reads the first target projection in body coordinates and retains its sign until a new target. For a front target the pilot applies the saved longitudinal writes in centimetres. For a rear target the two acquired offsets are zero. Manual history and erasure remain available. Existing browsers retain a selected practice history. New sessions start with automatic recall.
+
+The exact projection and address latch are reference scaffolds. A replacement inherits the unitless signed projection and held approach address. It should preserve the matched front and rear commands, keep the address through turns, and refresh it at target turnover. The browser arena retains anticipation and optional calibration, so the recorded study's time gains apply to the study fixture.
+
+Ran `node --test sphero/check-course-recall.mjs sphero/check.mjs` (9/9) and both modes of `node sphero/check-context-recall.mjs`. With early and rear starts, automatic commands and positions matched the appropriate manual controls on every checked tick. A forced heading reversal kept the old bank until the next target. Chrome checked the homepage, front and rear clicks, replay controls, mobile layout, old routes, and impact diagnostics. The old beetle entry points to BOLT. Impact trials are now drawn as spheres under the [diagnostic route](../../docs/sphero/impacts.html), which also retains robot recording playback.

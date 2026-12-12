@@ -27,7 +27,7 @@ try{
     }
     if(['balanced','left','right'].includes(saved.body))$('drive-body').value=saved.body;
     if(['learn','freeze','off'].includes(saved.mode))$('drive-mode').value=saved.mode;
-    if(Object.hasOwn(banks,saved.history))$('history').value=saved.history;
+    if(saved.history==='auto'||Object.hasOwn(banks,saved.history))$('history').value=saved.history;
   }
 }catch{ /* Missing or unreadable storage starts a fresh session. */ }
 function save(){
@@ -132,30 +132,38 @@ function board(){
     }
     ctx.restore();
   $(name+'-count').textContent=p.index+' / '+course.length;
-  $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
-    ' · Motors '+p.applied.join(' / ');
+  $(name+'-stats').textContent=p.time.toFixed(1)+' s Â· '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
+    ' Â· Motors '+p.applied.join(' / ');
   }
 }
 function draw(){
-  $('calibration').textContent='Learned response · Left '+Math.round(100*pilots[0].tuner.response[0])+'% · Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
+  $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
   board();
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
   $('bar').style.width=percent+'%';
-  $('firm').textContent='Firm '+(sum?percent+'%':'—');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'—');
+  $('firm').textContent='Firm '+(sum?percent+'%':'â€”');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'â€”');
+  const pilot=pilots[0];
+  const automatic=$('history').value==='auto';
+  const finished=course.length>0&&pilot.index===course.length;
+  const active=automatic ? (pilot.approachSide==='ahead' ? 'ahead' : 'fresh') : $('history').value;
+  $('writes').textContent=automatic && (finished||pilot.approachGoal!==course[pilot.index]||!pilot.approachSide) ?
+    'Memory is chosen from the first bearing to each target.' :
+    (automatic ? (active==='ahead' ? 'Ahead · ' : 'Behind · ') : '')+
+      'Approach writes '+banks[active].map(v=>(v*100).toFixed(2)+' cm').join(' / ');
   $('signal').textContent=r.write===undefined?'Waiting for motion.':
-    (r.cue==null?'Awaiting acceleration':r.cue.toFixed(2)+' m/s² forward')+' · Recall '+(r.write>=0?'+':'')+(100*r.write).toFixed(1)+' cm along heading';
+    (r.cue==null?'Awaiting acceleration':r.cue.toFixed(2)+' m/sÂ² forward')+' Â· Recall '+(r.write>=0?'+':'')+(100*r.write).toFixed(1)+' cm along heading';
 }
 function applyHistory(){
   const bank=$('history').value;
-  pilots[0].acquired=banks[bank].slice();
-  $('writes').textContent='Acquired socket writes: '+banks[bank].map(v=>(v*100).toFixed(2)+' cm').join(' / ');
-  $('practice').disabled=practicing || bank==='fresh';
+  pilots[0].frontHistory=bank==='auto'?banks.ahead:null;
+  pilots[0].acquired=banks[bank==='auto'?'fresh':bank];
+  $('practice').disabled=practicing || bank==='fresh' || bank==='auto';
 }
-$('history').onchange=()=>{applyHistory();save();};
+$('history').onchange=()=>{applyHistory();save();draw();};
 $('practice').onclick=async()=>{
   const side=$('history').value;
-  if(practicing || side==='fresh')return;
+  if(practicing || side==='fresh' || side==='auto')return;
   practicing=true;applyHistory();
   try{
     const random=randomStream(2101+practiceCount[side]++);
@@ -169,7 +177,7 @@ $('practice').onclick=async()=>{
     banks[side]=writes;
     save();
     $('practice-status').textContent='Updated the '+side+' history from 16 individual approaches.';
-  }finally{practicing=false;applyHistory();}
+  }finally{practicing=false;applyHistory();draw();}
 };
 $('run').onclick=toggle;$('reset').onclick=reset;
 $('swap').onclick=()=>{

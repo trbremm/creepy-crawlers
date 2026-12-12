@@ -1,12 +1,15 @@
 ﻿<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOLT · Twin run</title><link rel="stylesheet" href="../style/pyro.css"><link rel="stylesheet" href="course.css">
+<title>BOLT · Live twin</title><link rel="stylesheet" href="../style/pyro.css"><link rel="stylesheet" href="course.css">
 </head><body><main>
-<nav><a href="../">← Creepy Crawlers</a></nav>
-<header><div><h1>BOLT twin run</h1><p>Click or tap to place a target. Both spheres steer themselves. The striped patch has low grip.</p></div>
-<div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></header>
-<div class="boards"><section aria-label="Shared arena">
+<nav class="site-nav" aria-label="Site"><a href="../">← Creepy Crawlers</a><a href="senses.html">Sensor bench</a><a href="recall.html">Recall circuit</a></nav>
+<header class="bolt-hero"><div><h1>BOLT</h1>
+<p>Place a target and watch the memory pilot race a handwritten controller. BOLT recalls its practiced approach for targets it first senses ahead.</p>
+<nav class="hero-links" aria-label="BOLT views"><a class="hero-primary" href="#live-arena">Try the live arena</a><a href="#context-recall">Compare recorded approaches</a></nav></div></header>
+<div class="boards" id="live-arena"><section class="arena-panel" aria-label="Live arena">
+<div class="arena-head"><div><h2>Live arena</h2><p>Tap the board to place a target. The striped patch has low grip.</p></div>
+<div class="commands"><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
 <canvas id="arena" width="600" height="450" aria-label="Shared BOLT arena. Tap to add a target for both pilots."></canvas>
 <div class="scoreboard">
 <div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p></div>
@@ -21,12 +24,34 @@
 <label for="drive-mode">Motor calibration</label>
 <select id="drive-mode"><option value="learn">Learn while rolling</option><option value="freeze">Use frozen calibration</option><option value="off">Bypass calibration</option></select>
 <p id="calibration"></p><small id="save-status"></small>
-<label for="history">Transplant a practice history</label>
-<select id="history"><option value="fresh">Before practice</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
+<label for="history">Approach memory</label>
+<select id="history"><option value="auto" selected>Automatic · targets ahead</option><option value="fresh">Erased writes</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
 <button id="practice" disabled>Practice again</button>
-<p><a href="recall.html#context-recall">Replay remembered approaches</a></p><p id="writes"></p><p id="practice-status" role="status">Both histories start with 64 pairs of practice runs. Switch histories while rolling, or reset to compare the same start.</p></div></section>
+<p id="writes"></p><p id="practice-status" role="status">Choose a saved history to practice it. Reset to compare from the same start.</p></div></section>
 </div>
+<section id="context-recall" aria-labelledby="context-heading">
+<header><h2 id="context-heading">Remembered approaches</h2></header>
+<p class="context-load" id="context-load" role="status">Loading replay…</p>
+<div class="context-layout" id="context-player" hidden>
+<div class="context-stage">
+<canvas id="context-board" role="img" aria-label="Overlaid paths from the same start. The filled sphere uses the selected recall policy. The open ring shows erased writes."></canvas>
+<div class="context-controls">
+<label>Target <select id="context-sector"><option value="ahead">Ahead</option><option value="behind">Behind</option></select></label>
+<label>Recall <select id="context-policy"><option value="held">Throughout the approach</option><option value="beforeTurn">Only before turning</option><option value="afterTurn">Only after turning</option><option value="frontOnly">Front targets only</option></select></label>
+<div class="context-scores">
+<div><span class="context-key"></span>Selected recall<output id="context-recalled"></output></div>
+<div><span class="context-key erased"></span>Erased writes<output id="context-erased"></output></div>
+</div></div>
+<div class="transport"><button type="button" class="primary" id="context-play">Play</button>
+<input id="context-time" type="range" min="0" value="0" aria-label="Replay time"><span class="num" id="context-clock"></span></div>
+<footer id="context-floor"></footer>
+</div>
+<div class="context-notes">
+<p>Compare two recorded runs from the same start. The first observed beacon bearing picks the remembered approach. Both examples come from school seed 11 and illustrate the front and rear differences from the live trials.</p>
+<p>The front-only reference reached all 192 front targets. Mean time fell from 3.40 seconds with erased writes to 2.22–2.32 seconds with recall. Rear trajectories matched the erased control tick for tick.</p>
+<p>For rear targets, using memory only before or after turning helped more than using it throughout. Erased writes still gave higher satisfaction in all three schools. Satisfaction rewards earlier and more centered arrivals.</p>
+</div></div></section>
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="twin.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
-<script type="module" src="recall/run-view.js"></script></body></html>
+<script type="module" src="recall/run-view.js"></script><script src="../style/pyro.js"></script><script type="module" src="recall/context-view.js"></script><script src="../style/pin.js" data-pin="#arena, #context-board"></script></body></html>

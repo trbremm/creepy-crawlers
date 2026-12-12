@@ -1,98 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sphero twin · Creepy Crawlers</title>
-  <style>
-    :root{color-scheme:light dark;--paper:light-dark(#f5eee2,#19140f);--panel:light-dark(#fffbf1,#231b14);--ink:light-dark(#352317,#f5e5ce);--mute:light-dark(#6f5641,#c6ac92);--line:light-dark(#ddc8ad,#513a27);--accent:light-dark(#863c1e,#e5a078)}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-    header,main{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px)}
-    header{padding-top:21px;padding-bottom:22px}
-    a{color:var(--accent)}
-    h1,h2{font-family:Georgia,serif;line-height:1.13}
-    h1{font-size:clamp(2.1rem,5vw,3.55rem);margin:.35em 0 .1em}
-    h2{margin:0 0 .55em;font-size:1.4rem}
-    p{margin:0 0 .85em}
-    main{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:22px;align-items:start;padding-bottom:48px}
-    .board{position:sticky;top:10px}
-    canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#eddbb6}
-    .panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:17px}
-    .controls{display:grid;gap:14px}
-    .control{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
-    .control input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent)}
-    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    button{min-height:40px;padding:5px 13px;border-radius:20px;border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;cursor:pointer}
-    button[aria-pressed=true],#play{background:var(--accent);color:var(--panel);border-color:var(--accent)}
-    button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    output,.small{color:var(--mute);font-size:.875rem}
-    output,table{font-variant-numeric:tabular-nums}
-    table{width:100%;border-collapse:collapse;font-size:.86rem}
-    th,td{padding:5px 0;text-align:right;border-bottom:1px solid var(--line)}
-    th:first-child{text-align:left}
-    .stats{margin-top:16px}
-    .stats p{margin:.65em 0 0}
-    @media(max-width:780px){main{grid-template-columns:1fr}.board{position:relative;top:0}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · Creepy Crawlers</title>
+<link rel="canonical" href="../bolt/">
+<meta http-equiv="refresh" content="0; url=../bolt/">
+<script>if (location.hash === "#hardware") location.replace("impacts.html#hardware");</script>
 </head>
-<body>
-  <header>
-    <a href="../">← Home</a>
-    <h1>Sphero twin</h1>
-    <p>A rolling beetle for testing motor commands, contact, and the signals a controller can learn from.</p>
-    <p><a href="../bolt/">Race the BOLT memory pilot</a></p>
-  </header>
-  <main>
-    <div class="board">
-      <canvas id="world" width="720" height="520" role="img" aria-label="A rolling beetle pushing the Sphero ball in an arena, with a chart of measured acceleration"></canvas>
-      <noscript><p>Enable JavaScript to run the simulator.</p></noscript>
-    </div>
-    <section aria-label="Experiment">
-      <div class="panel controls">
-        <h2>Impact trial</h2>
-        <div class="row" role="group" aria-label="Target motion">
-          <button data-mode="still" aria-pressed="true">Still</button>
-          <button data-mode="approaching" aria-pressed="false">Approaching</button>
-          <button data-mode="receding" aria-pressed="false">Receding</button>
-        </div>
-        <label class="control">Drive speed <output id="speed-value"></output><input id="speed" type="range" min="0.35" max="0.85" step="0.01" value="0.62"></label>
-        <label class="control">Launch angle <output id="angle-value"></output><input id="angle" type="range" min="-35" max="35" step="1" value="0"></label>
-        <label class="control">Restitution <output id="bounce-value"></output><input id="bounce" type="range" min="0" max="0.9" step="0.01" value="0.48"></label>
-        <div class="row">
-          <label><input id="noise" type="checkbox"> Sensor noise</label>
-        </div>
-        <div class="row">
-          <button id="play" type="button">Play</button>
-          <button id="reset" type="button">Reset time</button>
-          <button id="export" type="button">Export trials</button>
-        </div>
-        <label class="control">Time <output id="time-value"></output><input id="time" type="range" min="0" max="4" step="0.02" value="0"></label>
-        <output id="status" role="status"></output>
-        <output id="shortfall"></output>
-      </div>
-      <div class="panel stats">
-        <h2>First target impact</h2>
-        <table>
-          <thead><tr><th scope="col">Target</th><th scope="col">Time (s)</th><th scope="col">Impulse (N·s)</th></tr></thead>
-          <tbody id="results"></tbody>
-        </table>
-        <p class="small">Targets run at 0.24 m/s. The chart shows sampled acceleration. The table and export include simulator truth for scoring.</p>
-        <p class="small">The beetle is drawn around a planar ball model. The ball parameters are provisional until measured on the hardware.</p>
-      </div>
-      <div class="panel stats" id="hardware">
-        <h2>Robot recording</h2>
-        <p class="small">Open a JSON Lines recording from the SPRK+ or BOLT host runner. The plot follows odometry and the commanded speed over the run.</p>
-        <label>Open recording <input id="hardware-file" type="file" accept=".jsonl,application/jsonl"></label>
-        <button id="hardware-close" type="button" hidden>Return to twin</button>
-        <p id="hardware-status" class="small" role="status"></p>
-      </div>
-    </section>
-  </main>
-  <script src="../style/pyro.js"></script>
-  <script src="../style/pin.js" data-pin="#world"></script>
-  <script src="../style/effortcell_parts.js"></script>
-  <script src="../style/effortcell.js"></script>
-  <script type="module" src="view.mjs"></script>
-</body>
+<body><p><a href="../bolt/">Open BOLT</a> · <a href="impacts.html">Sphero impact diagnostics and robot recordings</a></p></body>
 </html>
