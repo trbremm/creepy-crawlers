@@ -11,3 +11,5 @@ Change:
 - Ruleset on `main`: see the next entry or the debt item for whether it could be set from the cloud session.
 
 **Ruleset (21:20).** Creating it from this cloud session fails (HTTP 403 from the GitHub proxy, as with branch deletion), so it is written as `.github/rulesets/merge-gate-main.json` with apply steps in `.github/rulesets/README.md` for the owner. PR 187's run had all five named jobs green (quickstart, compiler-replay, toy-boards, density, repo-checks, which now includes `pool.py check --strict`). Until the owner applies it, the gate is only a written rule.
+
+**Active (21:28).** The owner imported the ruleset in the browser. API check: ruleset 29380378 active on main, no bypass, the five required checks, strict up-to-date. The 12-12 'No force push' ruleset (29364597) stays disabled; the new one also blocks force pushes and deletion of main.
