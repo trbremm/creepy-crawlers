@@ -79,7 +79,7 @@ neurons placed in space that hear each other by distance, with structure that ca
   - live learning without backprop on the hand tree (a local rule: settle, nudge, settle, compare ends);
   - the drum-mode direction for other shapes (sphere, tentacle skin).
 
-### 2. Composition of volumes (branch `claude/project-thread-pr6u79`, `ca/compose.py`): **active in another session; not merged**
+### 2. Composition of volumes (branch `claude/project-thread-pr6u79`, `ca/compose.py`): **not merged; branch last touched 12-08, no session on it now**
 - **What it found** (3 seeds per arm):
   - a plain join of two trained parts fails;
   - the two causes are **latching** (cured by `track` training on late or changing input) and **cross-talk** through the seam (cured by letting the upper part hear only the lower part's ports);
@@ -138,6 +138,20 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Rung 1b (LOG 2026-12-09 13:47, 14:25): scoring from tick 4 lifts hold to 0.51 (picks 0.88), bar still missed. Stacked on the spider gap ring it does not mend webs (29-42 radii vs 16 hand, 17 argmax): options there are wide/faint and the chooser picks a lesser one 10-15% of the time.
 - Chooser + dial (LOG 2026-12-09 evening): by which option is kept, the chooser alone holds 0.83-0.91 of tie scenes once settled (120-tick holds, ½x-3x); the dial board holds worse (0.45-0.63). Dial suits few fixed options.
 - Next: train "pick the best" (clear winners scored hard) with wide/faint options and ½x, retest in the web; then antenna commit / decision selector; then adaptation, pacemaker, modulatory types.
+### 3f. BOLT, the rolling robot and its twin (`sphero/`, toy `docs/bolt/`): **active since 12-10, the featured toy**
+- A planar virtual twin of a Sphero BOLT / SPRK+ and a PC Bluetooth host that drive the same controller interface. Work so far: bump attribution, motion shortfall and release cues, a reverse-pulse withdrawal, approach and light-place memory, a terrain cascade on the shelf OR volume and listening router, shell taps and a helical "ear".
+- **Evidence level:** simulator, fixed replay and fake transport. The live withdrawal ran with the simulator supplying the blocked cue, the need and the pulse ([log 12-12 11:13](log/2026-12-12/1113-bolt-body-can-withdraw-under-ideal-cue.md)). A hardware scan found no robot on 12-12; physical traces are pending ([research debt](debt/research/2026-12-12-bolt-real-floor-trials.md)).
+- Next experiments and scaffolds: [BACKLOG §4.1–4.3](BACKLOG.md#41-bolt-creature).
+
+### 3g. Pillbug (`pillbug/`, plan [`pillbug/PLAN.md`](pillbug/PLAN.md), toy `docs/pillbug/`): **active since 12-11**
+- Walker and rolling twin that choose between crawling and rolling up from scent, texture, cover and reserve. Latest: spatial gap screen (three checkpoints crossed a heightfield; five of six closed-gap trials withdrew and went around) and a scent eye with matched controls ([log 12-12 17:27](log/2026-12-12/1727-can-a-pillbug-feel-the-scent-changing-as-it.md)).
+- Terrain preview, travel wants and gait choice are handwritten scaffolds queued in [BACKLOG](BACKLOG.md#pillbug-terrain-preview).
+
+### 3h. The hive: routing questions between local language models (`agent_shelf/routing/`): **started 12-12**
+- A director asks one of three frozen Qwen3 1.7B contexts (add, distance, maximum) or a generalist; small word networks learn which to ask. Replays need only Python and NumPy.
+- Results on 12-12 (one model checkpoint, fixed question banks): a [learned router ties the strongest fixed reader](log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md); restricting replies to digits turns some rejected replies into wrong numbers; choosing the operation first, then exact arithmetic, scored 9/12 with three classifier seeds and 11–12/12 with a Qwen label plus lookup ([log 17:47](log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md), [README](agent_shelf/routing/README.md)).
+- Not yet connected to volumes or creatures; where it joins the volume method is an open question for the owner.
+
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
 - The rotate school is paused; it saves its progress.
@@ -174,7 +188,7 @@ neurons placed in space that hear each other by distance, with structure that ca
   sequencers (spider, grasshopper), field port.
 
 ### 6. Toys and the project site (`walk/web/`, `docs/`): **live**
-- Site: https://trbremm.github.io/creepy-crawlers/. Since 12-08 the landing page explains the method and links every page; the development history is in `docs/notes/`. Pages: the critters demo, "make your own brain", the tentacle, the catalog, the lab, and the volume viewer (`docs/volume/`).
+- Site: https://trbremm.github.io/creepy-crawlers/. The landing page is a grid of buttons, one per page with a small schematic, in four groups (watch it run, parts, inside a volume, read); BOLT is the featured toy. The method is in `docs/method/`, the day-by-day results in `docs/journal/`, the history in `docs/notes/`. Site rules: `docs/README.md`. Tidy pass 12-12 (log 2026-12-12): all 58 pages have a way home, no broken local links.
 - `docs/critters/` is a copy of `walk/web/`; re-copy after changes (`docs/README.md`).
 - **Terrain arena** (`docs/terrain/`, person 12-08 23:09: "bridges, ridges, canals"): a valley with a cliff ridge and pass, river, canal, three bridges, a berry hill, a moving food bloom. The danger eye (shelf bearing ring on water + half-turn seam + shelf arrow adder) cuts drownings ~85% and spreads under evolution in 3/3 runs (LOG 2026-12-09 00:40). Next: swimmers in the river (water thread), a cliff feeler, gaps for the grasshopper.
 
@@ -189,20 +203,6 @@ neurons placed in space that hear each other by distance, with structure that ca
   2. **Compile cuts by task.** Use the exact descriptor engine to express the fly's two unused lateral readouts and the biped's optional mark volume. Keep the mark volume in walk-to-mark mode and keep both seeing-bug eye passes. Replay paired worlds and verify trajectories, raw response curves, and both entropy resolutions before a default swap. [Descriptor engine](volumes/README.md) and [creature trials](docs/energy/index.html#creature-cuts).
   3. **Transfer directional sockets to a local field port.** Unpaired and paired directional sockets passed every tree route, address change and withdrawal through 128 leaves across three frozen checkpoints. One same-phase rival entered both cones at ½× in the 128-leaf field. Check angular clearance under jitter before using the port as a shelf route. [Router replay](docs/volume/router.html#field-transfer) · [Run and controls](log/2026-12-12/0007-unpaired-directional-routing-meets-the-tree-bar.md).
   4. **Test motion shortfall in the Sphero twin.** Adapt the crawler's local command-versus-motion signal to rolling telemetry. Compare impulse-only and shortfall signals on matched free rolls, impacts and sustained obstructions before attaching a reverse controller. Measure false triggers and detection delay, then score resumed motion and escape separately if a controller is tested. [Virtual twin](sphero/README.md) and [reverse probe](log/2026-12-10/1933-short-motor-reversals-restore-motion-but.md).
-
-### 3f. BOLT, the rolling robot and its twin (`sphero/`, toy `docs/bolt/`): **active since 12-10, the featured toy**
-- A planar virtual twin of a Sphero BOLT / SPRK+ and a PC Bluetooth host that drive the same controller interface. Work so far: bump attribution, motion shortfall and release cues, a reverse-pulse withdrawal, approach and light-place memory, a terrain cascade on the shelf OR volume and listening router, shell taps and a helical "ear".
-- **Evidence level:** simulator, fixed replay and fake transport. The live withdrawal ran with the simulator supplying the blocked cue, the need and the pulse ([log 12-12 11:13](log/2026-12-12/1113-bolt-body-can-withdraw-under-ideal-cue.md)). A hardware scan found no robot on 12-12; physical traces are pending ([research debt](debt/research/2026-12-12-bolt-real-floor-trials.md)).
-- Next experiments and scaffolds: [BACKLOG §4.1–4.3](BACKLOG.md#41-bolt-creature).
-
-### 3g. Pillbug (`pillbug/`, plan [`pillbug/PLAN.md`](pillbug/PLAN.md), toy `docs/pillbug/`): **active since 12-11**
-- Walker and rolling twin that choose between crawling and rolling up from scent, texture, cover and reserve. Latest: spatial gap screen (three checkpoints crossed a heightfield; five of six closed-gap trials withdrew and went around) and a scent eye with matched controls ([log 12-12 17:27](log/2026-12-12/1727-can-a-pillbug-feel-the-scent-changing-as-it.md)).
-- Terrain preview, travel wants and gait choice are handwritten scaffolds queued in [BACKLOG](BACKLOG.md#pillbug-terrain-preview).
-
-### 3h. The hive: routing questions between local language models (`agent_shelf/routing/`): **started 12-12**
-- A director asks one of three frozen Qwen3 1.7B contexts (add, distance, maximum) or a generalist; small word networks learn which to ask. Replays need only Python and NumPy.
-- Results on 12-12 (one model checkpoint, fixed question banks): a [learned router ties the strongest fixed reader](log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md); restricting replies to digits turns some rejected replies into wrong numbers; choosing the operation first, then exact arithmetic, scored 9/12 with three classifier seeds and 11–12/12 with a Qwen label plus lookup ([log 17:47](log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md), [README](agent_shelf/routing/README.md)).
-- Not yet connected to volumes or creatures; where it joins the volume method is an open question for the owner.
 
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).

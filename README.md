@@ -89,14 +89,26 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 | Folder | What |
 |---|---|
 | `docs/` | the GitHub Pages site: method (`index.html`), field notes (`notes/`), demos and volume viewers. See `docs/README.md`. |
-| `ribbon/` | **the main line:** point-cloud volumes shaped to the problem: loops and seams, ports and boards of parts, curved trees (`ribbon/tree/`) |
-| `walk/` | the creature: legs, segment chains, skill schools, memory lobes, hub, tentacle toy, browser demos (`walk/web/`) |
+| `ribbon/` | **the main line in ROADMAP:** point-cloud volumes shaped to the problem: loops and seams, ports and boards of parts, curved trees (`ribbon/tree/`) |
+| `library/` | the shelf code most creatures share: field parts, density schools, bend steering, reversing, antennae boards, calibration, energy |
+| `volumes/` | the volume compiler: JSON descriptors built and verified into artifacts (exact latch, frozen fly), Godot export (see Quickstart) |
+| `sphero/` | **BOLT**, a simulated twin of the Sphero BOLT and SPRK+ robots, with a Bluetooth host for the real ones (toy `docs/bolt/`; no floor trial on a real robot yet) |
+| `pillbug/` | a fourteen-legged walker that curls up to roll (toy `docs/pillbug/`) |
+| `fly/` | the flying fruit fly: five copies of one trained arrow adder, social and rejoin probes, agent handoff benchmarks |
+| `walk/` | crawlers, snakes and millipedes, skill schools, memory lobes, the tentacle, the critters demo (`walk/web/`) |
+| `bug/` | the millipede whose whole controller is trained parts joined through ports |
+| `biped/` | the human biped (with arms) in MuJoCo: stand, walk, effort on slopes, the spatial body |
+| `memory/`, `neurons/`, `decide/` | memory rings and reflexes, typed neurons (inhibitory pool, plastic links), action selection |
+| `vision/`, `water/`, `spider/`, `hopper/` | eye-ring schools, water creatures, the web spinner, the peering grasshopper |
+| `energy/`, `tm/` | energy budgets of assembled creatures and pruning; imprecise Turing machines from volumes |
+| `agent_shelf/` | the "hive": routing questions between small local language models |
+| `rationality/` | a deferred research backlog (discovering laws as abstractions); no work yet |
 | `ca/` | Game of Life volumes, transplants, spatial arithmetic between volumes (no longer a target) |
 | `arith/` | long binary addition with a gated, settling 1-D volume (superseded by the ribbon loops) |
 | `swarm/` | learning a flock's hidden rule |
 | `cog*/` | cognition schools; each has predictions written before running and its results |
 | `rings/` | living rings: a ring of cells with one shared rule, fitted to a camera image (JavaScript) |
-| `tissue/` | tissue classification by counting cells (plan and first runs) |
+| `tissue/` | tissue classification by counting cells (paused) |
 
 ## The lab notebook
 
@@ -104,6 +116,9 @@ The [method page](docs/method/index.html#limits) describes current limits. The [
 - [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,
   new ones with `python log/new.py "Title"`); earlier days one file each. `python log/show.py` prints the index.
 - [`PARTS.md`](PARTS.md): datasheets for finished parts and the standard interfaces.
+- [`BACKLOG.md`](BACKLOG.md): the research backlog and the queue of handwritten parts waiting for a school.
+- [`debt/`](debt/README.md): work Claude and ChatGPT/Codex owe each other (`python debt/show.py`).
+- [`AGENTS.md`](AGENTS.md): the agent roles (director, integrator, supervisor, researcher, reviewer) and how to work here.
 - The development history, chapter by chapter: <https://trbremm.github.io/creepy-crawlers/notes/>.
 
 ## Running
