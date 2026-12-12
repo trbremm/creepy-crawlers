@@ -48,6 +48,24 @@ def relay_board(spec):
     return dict(format="field-board-v1",program=graph,part=exported)
 
 
+def strip_compiler(exported):
+    """A compiler whose one trained operation, `strip`, has the exported part's port types."""
+    ins, out = list(exported["inputs"]), exported["output"]
+
+    class StripCompiler(FieldCompiler):
+        types_allowed = {*ins, out}
+        operations = {"strip": (tuple(ins), out)}
+    return StripCompiler
+
+
+def strip_board(spec):
+    from .strip import load
+    exported = load(spec["part"])
+    graph = strip_compiler(exported)(dict(version=spec["version"], entry=spec["entry"],
+                                          modules=spec["modules"], cases=[])).build(prune_dead=True)
+    return dict(format="field-board-v1", program=graph, part=exported)
+
+
 def load_export(filename, variable):
     text = (EXPORTS / filename).read_text(encoding="utf-8").strip()
     prefix = f"window.{variable}="
@@ -60,6 +78,8 @@ def compile_board(spec):
     part = spec["part"]
     if part["kernel"]=="shelf_relay":
         return relay_board(spec)
+    if part["kernel"]=="strip":
+        return strip_board(spec)
     keys(part, ("kernel", "seed", "density"))
     require(part["kernel"] == "fly_field_adder", "Unknown field kernel")
     graph = FieldCompiler(dict(version=spec["version"], entry=spec["entry"],

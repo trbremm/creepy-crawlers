@@ -12828,6 +12828,60 @@ const FRANKENSTEIN = {
     "compiled": 3
    },
    "volume_share": "3 of 3"
+  },
+  {
+   "id": "strip_fly",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_fly.json",
+   "kernels": [
+    "strip"
+   ],
+   "nodes": {
+    "compiled": 5
+   },
+   "volume_share": "5 of 5"
+  },
+  {
+   "id": "strip_glue",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_glue.json",
+   "kernels": [
+    "add",
+    "angle"
+   ],
+   "nodes": {
+    "compiled": 2,
+    "geometry": 2,
+    "undeclared": 8
+   },
+   "volume_share": "2 of 12"
+  },
+  {
+   "id": "strip_mixed",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_mixed.json",
+   "kernels": [
+    "add",
+    "invert",
+    "relay"
+   ],
+   "nodes": {
+    "compiled": 3,
+    "geometry": 2
+   },
+   "volume_share": "3 of 5"
+  },
+  {
+   "id": "strip_relay",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_relay.json",
+   "kernels": [
+    "strip"
+   ],
+   "nodes": {
+    "compiled": 3
+   },
+   "volume_share": "3 of 3"
   }
  ]
 };

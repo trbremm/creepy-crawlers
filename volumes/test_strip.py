@@ -1,0 +1,183 @@
+"""The generic strip kernel: every exported shelf part compiles and replays its school runtime.
+
+Runs with the standard library only (python -S -m unittest volumes.test_strip)."""
+import copy
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from . import artifacts as api
+from . import strip
+
+HERE = Path(__file__).resolve().parent
+EXPORTS = sorted(strip.OUT.glob("*.weights.json"))
+
+
+def part_of(path):
+    data = json.loads(path.read_bytes())
+    return data["id"], data["density"]
+
+
+class StripKernel(unittest.TestCase):
+    def test_every_export_replays_its_school(self):
+        self.assertGreaterEqual(len(EXPORTS), 50)
+        for path in EXPORTS:
+            pid, density = part_of(path)
+            with self.subTest(part=pid):
+                artifact = api.build(strip.unit_descriptor(pid, density))
+                message = api.verify(json.loads(api.encode(artifact)))
+                self.assertIn("school runtime", message)
+
+    def test_replay_is_not_trivial(self):
+        # Probe drives must move every part's output; a dead export would replay zeros.
+        for path in EXPORTS:
+            pid, density = part_of(path)
+            with self.subTest(part=pid):
+                ref = strip.replay(dict(kernel="strip", id=pid, density=density))
+                drive = next(c for c in ref["cases"] if c["name"] == "drive")
+                values = [abs(v) for t in drive["ticks"]
+                          for v in (t["outputs"]["out"] if isinstance(t["outputs"]["out"], list)
+                                    else [t["outputs"]["out"]])]
+                self.assertGreater(max(values), 1e-3)
+
+    def test_strip_relay_board_matches_hand_relay(self):
+        # Same checkpoint through the generic kernel and the old hand-written one.
+        # The two exports round float32 weights on different torch builds: agree to 1e-6.
+        from .portable import FieldRunner
+        board = api.build(api.read(HERE/"boards/strip_relay.json"))["payload"]["board"]
+        runner = FieldRunner(board)
+        for case in api.read(HERE/"boards/relay.replay.json")["cases"]:
+            runner.reset()
+            for tick in case["ticks"]:
+                out = runner.step(tick["inputs"])
+                for port, value in tick["outputs"].items():
+                    self.assertAlmostEqual(out[port], value, delta=1e-6)
+
+    def test_changed_checkpoint_is_refused(self):
+        exported = json.loads((strip.OUT/"relay_avg_s3.d1.weights.json").read_bytes())
+        with tempfile.TemporaryDirectory() as temp:
+            old_out, old_parts = strip.OUT, strip.PARTS
+            try:
+                strip.OUT = strip.PARTS = Path(temp)
+                bad = copy.deepcopy(exported)
+                bad["source_sha256"] = "0"*64
+                (Path(temp)/"relay_avg_s3.d1.weights.json").write_text(json.dumps(bad))
+                shutil.copy(old_parts/"relay_avg_s3.pt", Path(temp)/"relay_avg_s3.pt")
+                with self.assertRaisesRegex(ValueError, "checkpoint changed"):
+                    strip.load(dict(kernel="strip", id="relay_avg_s3", density=1))
+            finally:
+                strip.OUT, strip.PARTS = old_out, old_parts
+
+    def test_port_types_are_checked(self):
+        spec = strip.unit_descriptor("gate_flee_es_v2_s1")   # arrow inputs, dip output
+        spec["modules"]["unit"]["outputs"]["out"]["type"] = "arrow64"
+        with self.assertRaisesRegex(ValueError, "expected arrow64, found dip64"):
+            api.build(spec)
+
+    def test_unknown_part_and_density(self):
+        with self.assertRaisesRegex(ValueError, "No strip export"):
+            strip.load(dict(kernel="strip", id="relay_avg_s3", density=3))
+        with self.assertRaisesRegex(ValueError, "Invalid part id"):
+            strip.load(dict(kernel="strip", id="../relay", density=1))
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native_mixed_widths(self):
+        from .native_board import NativeHandle, build
+        payload = api.build(strip.unit_descriptor("gate_flee_es_v2_s1"))["payload"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = build(payload["board"], Path(temp)/"brain.so")
+            self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class StripMixed(unittest.TestCase):
+    SOURCE = HERE/"boards/strip_mixed.json"
+
+    def test_three_parts_by_name(self):
+        artifact = api.build(api.read(self.SOURCE))
+        self.assertIn("3 parts replayed against their school runtime", api.verify(json.loads(api.encode(artifact))))
+        self.assertEqual(sorted(artifact["payload"]["part_replay"]), ["add", "invert", "relay"])
+
+    def test_unused_and_reserved_names(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["parts"]["spare"] = dict(spec["parts"]["relay"])
+        with self.assertRaisesRegex(ValueError, "unused"):
+            compile_mixed(spec)
+        spec = api.read(self.SOURCE)
+        spec["parts"]["dip_x"] = spec["parts"].pop("relay")
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            compile_mixed(spec)
+
+    def test_part_types_follow_the_export(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["modules"]["difference"]["nodes"]["sum"]["inputs"][0] = "carry.out"   # dip into an arrow port
+        with self.assertRaisesRegex(ValueError, "expected arrow64, found dip64"):
+            compile_mixed(spec)
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native_batch(self):
+        from .mixed_native import step_batch
+        from .native_board import NativeHandle, build
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        board = payload["board"]
+        with tempfile.TemporaryDirectory() as temp:
+            handle = NativeHandle(board, 2, path=build(board, Path(temp)/"brain.so"))
+            runners = [api.field_runner(board), api.field_runner(board)]
+            drive, steps = [c["ticks"] for c in payload["cases"] if c["name"] in ("drive", "steps")]
+            for a, b in zip(drive, steps):
+                rows = [a["inputs"], b["inputs"]]
+                for got, runner, row in zip(step_batch(handle, rows), runners, rows):
+                    want = runner.step(row)
+                    for key, (_, kind) in board["program"]["outputs"].items():
+                        for x, y in zip(api.vector(want[key], kind, key), api.vector(got[key], kind, key)):
+                            self.assertAlmostEqual(x, y, delta=api.TOLERANCE)
+
+
+class Geometry(unittest.TestCase):
+    SOURCE = HERE/"boards/strip_glue.json"
+
+    def test_operations(self):
+        from .mixed_board import geometry
+        close = lambda a, b: all(abs(x-y) < 1e-15 for x, y in zip(a, b))
+        self.assertTrue(close(geometry("rotate", [(1., 0.), (0., 2.)]), (0., 1.)))       # quarter turn; |u| ignored
+        self.assertTrue(close(geometry("rotate", [(.3, -.2), (0., 0.)]), (.3, -.2)))     # atan2(0, 0) = 0
+        self.assertEqual(geometry("mirror_y", [(.3, -.2)]), (.3, .2))
+        self.assertEqual(geometry("scale", [(.5, -.25), -2.]), (-1., .5))
+        self.assertEqual(geometry("scale", [(.5, -.25), (0., 0.)]), (0., -0.))           # a zero gain literal
+        self.assertEqual(geometry("clip_dip", [(1.7, 0.), 1.]), (1., 0.))
+        self.assertEqual(geometry("y_of", [(.3, -.2)]), (-.2, 0.))
+
+    def test_brake_board_computes_g_v(self):
+        # Clip g, angle cell, twist the heading both ways, add, halve: about g v, three ticks late for g.
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        drive = next(c for c in payload["cases"] if c["name"] == "drive")["ticks"]
+        err = []
+        for k in range(6, len(drive)):
+            g = max(-1., min(1., drive[k-3]["inputs"]["g"]))
+            h, o = drive[k-1]["inputs"]["heading"], drive[k]["outputs"]["eye"]
+            err.append((o[0]-g*h[0])**2 + (o[1]-g*h[1])**2)
+        self.assertLess((sum(err)/len(err))**.5, 0.02)
+
+    def test_gains_are_literals(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["modules"]["brake"]["inputs"]["k"] = "gain"
+        spec["modules"]["brake"]["nodes"]["eye"]["inputs"][1] = "@k"
+        with self.assertRaisesRegex(ValueError, "literal value"):
+            compile_mixed(spec)
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native(self):
+        from .native_board import NativeHandle, build
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = build(payload["board"], Path(temp)/"brain.so")
+            self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
