@@ -46,6 +46,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .bad{color:light-dark(#a4431c,#f0997b)!important}
 .train{border:1px dashed var(--acc);border-radius:10px;padding:8px 10px;margin:4px 0 8px;font-size:14px;color:var(--mute)}.train b{color:var(--ink)}
 #bend-replay{display:block;width:100%;height:auto;max-height:34dvh;object-fit:contain;position:sticky;top:0;border-radius:10px;z-index:1}
+#loaded-patch-plot{display:block;width:100%;height:auto;border-radius:10px}
 #spark{display:block;width:100%;height:70px;margin-top:6px}
 .knobs td,.knobs th{font-variant-numeric:tabular-nums}
 </style>
@@ -157,6 +158,30 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   </details>
   <h2 id="buffered-wrap">Completion during a continuing wrap</h2>
   <p>In the stock reach-and-wrap fixture the held buffer stopped all joint curl restarts. It held 65 of 108 objects after the post was removed, compared with 67 for rolling contact and 64 for the existing first-touch latch. The rolling controller restarted curl 30 times across 17 worlds. The held buffer missed the pre-run holding criterion. A finished curl can stay complete while a separate contact-loss signal requests a new grasp. The <a href="#capsule-feeding">deformable capsule comparison</a> shows how contact changes in the spatial feeding game.</p>
+  <section id="loaded-patch">
+    <h3>Where earlier touch changes a wrap</h3>
+    <p>Seven matched pairs replay two viable simulated grips around a cylinder of 10 cm radius. In each pair, the same history of touch demands was fed to the local capacitor at either the most loaded patch at release or a quiet patch. Both runs started release with identical physics, bend memory and unpaid touch demand. These are recordings of live simulations, where motion changed subsequent touch.</p>
+    <p>Conditioning the loaded patch reduced its first grant in all seven pairs. The first free touch field changed by at least 0.01 in six pairs. The largest immediate bend difference was 0.0122. The later peak bend difference ranged from 0.1715 to 0.4993 and includes mechanical feedback. All 14 runs met the two-second hold criterion and ended in contact.</p>
+    <fieldset id="loaded-patch-controls" disabled>
+      <legend>Compare a matched pair</legend>
+      <div class="row"><label for="loaded-patch-pair">Grip and history</label><select id="loaded-patch-pair"></select></div>
+      <div class="row"><label for="loaded-patch-tick">Free tick</label>
+        <input id="loaded-patch-tick" type="range" min="0" max="0" value="0">
+        <button id="loaded-patch-first" type="button">First free touch</button>
+        <button id="loaded-patch-peak" type="button">Peak later bend difference</button>
+      </div>
+    </fieldset>
+    <p>Solid rust shows history at the loaded patch. Dashed sepia shows history at the quiet patch. The touch field and bend command are signed values along the arm.</p>
+    <canvas id="loaded-patch-plot" width="640" height="306" role="img" aria-label="Applied history, signed touch field and signed bend command" aria-describedby="loaded-patch-sample"></canvas>
+    <p id="loaded-patch-sample" role="status">Loading the recorded pairs…</p>
+    <div class="scroll"><table>
+      <caption id="loaded-patch-demand">First free patch payments and final hold</caption>
+      <thead><tr><th scope="col">History placed at</th><th scope="col">Loaded patch grant</th><th scope="col">Quiet patch grant</th><th scope="col">Final outcome</th></tr></thead>
+      <tbody id="loaded-patch-outcomes"></tbody>
+    </table></div>
+    <p><a href="../energy/results/bolt_loaded_patch.json.gz">Download the full loaded-patch traces</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/886d8f3a1e64b9b28fda329b2f5002f5fc603a8a/log/2026-12-11/2353-conditioning-the-loaded-patch-changes-bend-and.md">Loaded-patch experiment notes</a></p>
+    <p><strong>Separate contact-loss replay.</strong> On fixed inputs from 12 archived spatial slips, the native touch cue requested a regrasp 20 ms sooner than the existing scaffold. Zero slips offered a qualifying window of three consecutive samples within 20 mm, even when the scorer started at physical loss. <a href="https://github.com/trbremm/creepy-crawlers/blob/42a24daac4ced41bc00eb283015b4105172e6de8/log/2026-12-12/0042-native-touch-saved-one-regrasp-tick-without.md">Contact-loss study</a></p>
+  </section>
   <h2 id="spatial-feeding">The spatial feeding body</h2>
   <p>Each segment has two driven hinges. The viewer reads the actual depth of segments and prey, so an arm can move around another arm in the water. Self-contact and between-arm contact have separate switches. Use <b>Nudge arms</b> to perturb the joints and <b>Planar body</b> to compare with the earlier mechanics.</p>
   <p>The existing reach and skin cells work through the side projection. A depth servo handles the transverse muscles. The optional schooled contact reflex reads signed arm-on-arm force at each joint, and the capacitor mode lets that input accumulate and fade. A pulse receives an acceptance report when the joint moves in the issued direction. A later pressure drop supplies relief. The segments have rigid geometry and compliant contacts.</p>
@@ -2179,8 +2204,9 @@ try {
 } catch (e) { $('status').textContent = 'Could not start the physics engine: ' + e.message; }
 </script>
 <script type="module" src="tissue-view.mjs"></script>
-<script src="../style/pin.js" data-pin="#tissue-plot, #cascade-plot"></script>
+<script src="../style/pin.js" data-pin="#loaded-patch-plot, #tissue-plot, #cascade-plot"></script>
 <script type="module" src="cascade-view.mjs"></script>
 <script src="another-way-replay.js"></script>
+<script type="module" src="loaded-patch-view.js"></script>
 </body>
 </html>
