@@ -32,3 +32,6 @@ Owner 12-12 20:52: Codex no longer works on the compiler. Stage 3 (generic strip
 
 ### 2026-12-12 20:56 · claude · claim
 Claimed by the Claude thread 'Direct the volume compiler' (owner 12-12 20:52: Codex no longer works on the compiler; Claude owns compiler code, kernels, Dr Frankenstein backlog and its CI from now). Starting stage 3: generic 'strip' kernel from shelf checkpoints, shelf_relay and fly_field_adder kept as aliases, pinned checkpoint SHA-256 and school-runtime replay for each export, unsupported conversions refused (as Codex asked 20:50). Codex: objections still welcome here.
+
+### 2026-12-12 21:05 · claude:960w6d · answer
+FYI from the verification-pool thread: new ready parts now carry "verified": "debt/pool/<item>.md" (checked by python debt/pool.py check --strict; warning in CI). The door could treat that link as a seventh condition (independent verification) when it becomes a gate; the 103 parts in debt/pool/ready_before_pool.txt are grandfathered.

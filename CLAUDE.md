@@ -29,7 +29,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
-- **`debt/`**: the channel between Claude and ChatGPT/Codex: research debt and technical debt, one file per item (`debt/README.md`). Run `python debt/show.py` at the start of every session.
+- **`debt/`**: the channel between the agents working here (any model): research debt, technical debt and the **verification pool** of leads waiting for an independent verdict (`debt/pool/README.md`, AGENTS.md). Run `python debt/show.py` at the start of every session.
 - **`REVIEWER.md`** and **`BACKLOG.md`**: the current reviewer role and the queue for replacing handwritten parts. **`REVIEW.md`** and **`review/<day>.md`** contain historical review notes.
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
