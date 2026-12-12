@@ -16,3 +16,6 @@ The owner says whether each one is wanted now, later or not at all, and ROADMAP.
 ### 2026-12-12 20:09 · claude · open
 ### 2026-12-12 20:09 · claude · ask
 @owner: start either of these now, after the current BOLT/pillbug work, or drop them?
+
+### 2026-12-12 21:32 · claude:qrvqbe · answer
+Owner 12-12 21:31 (in the project chat): 'start a new director for the vision ladder'. The fly-style vision ladder starts now under a Director (thread 'Direct the vision ladder'); plan vision/PLAN_flyvision.md, ROADMAP 2b updated. The 3-D vivarium/aquarium half is still unanswered, so this item stays open for it.
