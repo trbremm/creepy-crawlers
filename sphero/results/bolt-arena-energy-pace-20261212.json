@@ -1,0 +1,754 @@
+{
+  "budget": 12,
+  "selection": [
+    {
+      "seed": 11,
+      "results": {
+        "baseline": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 41.599999999999824,
+          "hits": 0,
+          "drive": 45.80313102572046,
+          "supply": 61.61113102572046
+        },
+        "paced": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 48.77999999999969,
+          "hits": 0,
+          "drive": 14.857491993659155,
+          "supply": 33.39389199365917
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "results": {
+        "baseline": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 41.599999999999824,
+          "hits": 0,
+          "drive": 45.80313102572046,
+          "supply": 61.61113102572046
+        },
+        "paced": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 39.119999999999855,
+          "hits": 0,
+          "drive": 28.10115962499531,
+          "supply": 42.96675962499531
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "results": {
+        "baseline": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 41.599999999999824,
+          "hits": 0,
+          "drive": 45.80313102572046,
+          "supply": 61.61113102572046
+        },
+        "paced": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 40.179999999999836,
+          "hits": 0,
+          "drive": 23.382374678723213,
+          "supply": 38.6507746787232
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "memory": {
+      "summary": {
+        "baseline": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 35.719999999999885,
+          "hits": 0,
+          "drive": 40.357569538264144,
+          "supply": 53.93116953826416
+        },
+        "paced": {
+          "targets": 15,
+          "total": 15,
+          "seconds": 46.11999999999974,
+          "hits": 0,
+          "drive": 14.440024461335458,
+          "supply": 31.965624461335466
+        }
+      },
+      "rows": [
+        {
+          "fixture": {
+            "course": [
+              [
+                0.59,
+                0.96
+              ]
+            ],
+            "seed": 163
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 1.620000000000001,
+            "hits": 0,
+            "drive": 1.8374144685199076,
+            "supply": 2.4530144685199073,
+            "reserve": 10.162585531480092,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.960000000000002,
+            "hits": 0,
+            "drive": 0.8655099912324125,
+            "supply": 1.990309991232413,
+            "reserve": 11.134490008767587,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.7,
+                0.75
+              ]
+            ],
+            "seed": 179
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 1.8400000000000012,
+            "hits": 0,
+            "drive": 1.7046905961967853,
+            "supply": 2.4038905961967854,
+            "reserve": 10.295309403803214,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.960000000000002,
+            "hits": 0,
+            "drive": 0.947950682558801,
+            "supply": 2.0727506825588016,
+            "reserve": 11.052049317441199,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.4,
+                1.31
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.2400000000000015,
+            "hits": 0,
+            "drive": 3.1040730649387167,
+            "supply": 3.955273064938715,
+            "reserve": 8.895926935061283,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.920000000000002,
+            "hits": 0,
+            "drive": 1.5008647147385812,
+            "supply": 2.6104647147385824,
+            "reserve": 10.499135285261419,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.73,
+                1.01
+              ],
+              [
+                0.92,
+                0.78
+              ]
+            ],
+            "seed": 163
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 4.859999999999984,
+            "hits": 0,
+            "drive": 6.22956848077266,
+            "supply": 8.076368480772658,
+            "reserve": 5.77043151922734,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 5.479999999999971,
+            "hits": 0,
+            "drive": 1.790320841322692,
+            "supply": 3.872720841322695,
+            "reserve": 10.209679158677307,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.45,
+                0.89
+              ],
+              [
+                0.72,
+                0.77
+              ],
+              [
+                0.92,
+                0.56
+              ]
+            ],
+            "seed": 179
+          },
+          "baseline": {
+            "targets": 3,
+            "total": 3,
+            "seconds": 6.619999999999947,
+            "hits": 0,
+            "drive": 7.776211685045836,
+            "supply": 10.291811685045847,
+            "reserve": 4.223788314954164,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 3,
+            "total": 3,
+            "seconds": 9.079999999999895,
+            "hits": 0,
+            "drive": 2.953352936086808,
+            "supply": 6.403752936086809,
+            "reserve": 9.046647063913191,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.35,
+                0.96
+              ],
+              [
+                0.72,
+                0.94
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 6.5399999999999485,
+            "hits": 0,
+            "drive": 7.80891895590743,
+            "supply": 10.294118955907436,
+            "reserve": 4.19108104409257,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 7.099999999999937,
+            "hits": 0,
+            "drive": 2.308348586450014,
+            "supply": 5.006348586450018,
+            "reserve": 9.691651413549986,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.61,
+                0.88
+              ],
+              [
+                0.68,
+                0.68
+              ]
+            ],
+            "seed": 163,
+            "body": [
+              0.65,
+              1
+            ]
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 4.319999999999996,
+            "hits": 0,
+            "drive": 3.5626816815208144,
+            "supply": 5.204281681520816,
+            "reserve": 8.437318318479186,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 5.4599999999999715,
+            "hits": 0,
+            "drive": 1.124080653167399,
+            "supply": 3.198880653167397,
+            "reserve": 10.875919346832601,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.6,
+                0.92
+              ],
+              [
+                0.79,
+                0.75
+              ]
+            ],
+            "seed": 179,
+            "body": [
+              1,
+              0.65
+            ]
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 3.6200000000000028,
+            "hits": 0,
+            "drive": 2.9695955220764865,
+            "supply": 4.345195522076483,
+            "reserve": 9.030404477923513,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 5.699999999999966,
+            "hits": 0,
+            "drive": 1.4684207502902835,
+            "supply": 3.634420750290285,
+            "reserve": 10.531579249709717,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                1.14,
+                0.83
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 4.060000000000001,
+            "hits": 0,
+            "drive": 5.364415083285511,
+            "supply": 6.907215083285512,
+            "reserve": 6.635584916714489,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 4.459999999999993,
+            "hits": 0,
+            "drive": 1.4811753054884664,
+            "supply": 3.1759753054884636,
+            "reserve": 10.518824694511533,
+            "exhausted": false
+          }
+        }
+      ]
+    },
+    "ghost": {
+      "summary": {
+        "baseline": {
+          "targets": 13,
+          "total": 15,
+          "seconds": 72.81999999999918,
+          "hits": 0,
+          "drive": 52.25221513937392,
+          "supply": 79.92381513937394
+        },
+        "paced": {
+          "targets": 13,
+          "total": 15,
+          "seconds": 71.07999999999919,
+          "hits": 0,
+          "drive": 49.63436221325863,
+          "supply": 76.64476221325863
+        }
+      },
+      "rows": [
+        {
+          "fixture": {
+            "course": [
+              [
+                0.59,
+                0.96
+              ]
+            ],
+            "seed": 163
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.840000000000002,
+            "hits": 0,
+            "drive": 1.5928172237056497,
+            "supply": 2.6720172237056476,
+            "reserve": 10.40718277629435,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.680000000000002,
+            "hits": 0,
+            "drive": 1.4100224963981316,
+            "supply": 2.4284224963981313,
+            "reserve": 10.589977503601869,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.7,
+                0.75
+              ]
+            ],
+            "seed": 179
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 3.3200000000000025,
+            "hits": 0,
+            "drive": 2.0340720329292687,
+            "supply": 3.2956720329292684,
+            "reserve": 9.965927967070732,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 3.2800000000000025,
+            "hits": 0,
+            "drive": 1.8911541109845145,
+            "supply": 3.1375541109845146,
+            "reserve": 10.108845889015486,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.4,
+                1.31
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.920000000000002,
+            "hits": 0,
+            "drive": 2.790313450082681,
+            "supply": 3.8999134500826815,
+            "reserve": 9.209686549917318,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 2.880000000000002,
+            "hits": 0,
+            "drive": 2.683544046047088,
+            "supply": 3.7779440460470877,
+            "reserve": 9.316455953952913,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.73,
+                1.01
+              ],
+              [
+                0.92,
+                0.78
+              ]
+            ],
+            "seed": 163
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 7.159999999999935,
+            "hits": 0,
+            "drive": 5.6352441195378375,
+            "supply": 8.356044119537842,
+            "reserve": 6.3647558804621625,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 7.079999999999937,
+            "hits": 0,
+            "drive": 5.653033162141008,
+            "supply": 8.343433162141002,
+            "reserve": 6.346966837858992,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.45,
+                0.89
+              ],
+              [
+                0.72,
+                0.77
+              ],
+              [
+                0.92,
+                0.56
+              ]
+            ],
+            "seed": 179
+          },
+          "baseline": {
+            "targets": 3,
+            "total": 3,
+            "seconds": 10.139999999999873,
+            "hits": 0,
+            "drive": 9.773483336918975,
+            "supply": 13.62668333691898,
+            "reserve": 2.226516663081025,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 3,
+            "total": 3,
+            "seconds": 9.919999999999877,
+            "hits": 0,
+            "drive": 9.114580692887118,
+            "supply": 12.884180692887133,
+            "reserve": 2.8854193071128815,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.35,
+                0.96
+              ],
+              [
+                0.72,
+                0.94
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 7.019999999999938,
+            "hits": 0,
+            "drive": 3.548056854895528,
+            "supply": 6.215656854895523,
+            "reserve": 8.451943145104472,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 2,
+            "total": 2,
+            "seconds": 6.759999999999944,
+            "hits": 0,
+            "drive": 3.454129832033617,
+            "supply": 6.022929832033616,
+            "reserve": 8.545870167966383,
+            "exhausted": false
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.61,
+                0.88
+              ],
+              [
+                0.68,
+                0.68
+              ]
+            ],
+            "seed": 163,
+            "body": [
+              0.65,
+              1
+            ]
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 2,
+            "seconds": 18.939999999999685,
+            "hits": 0,
+            "drive": 11.999999999977659,
+            "supply": 19.197199999977684,
+            "reserve": 2.234123996913695e-11,
+            "exhausted": true
+          },
+          "paced": {
+            "targets": 1,
+            "total": 2,
+            "seconds": 19.059999999999683,
+            "hits": 0,
+            "drive": 11.999999999941297,
+            "supply": 19.242799999941287,
+            "reserve": 5.870326447166008e-11,
+            "exhausted": true
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                0.6,
+                0.92
+              ],
+              [
+                0.79,
+                0.75
+              ]
+            ],
+            "seed": 179,
+            "body": [
+              1,
+              0.65
+            ]
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 2,
+            "seconds": 16.119999999999745,
+            "hits": 0,
+            "drive": 11.999999999912013,
+            "supply": 18.125599999912016,
+            "reserve": 8.79865069691732e-11,
+            "exhausted": true
+          },
+          "paced": {
+            "targets": 1,
+            "total": 2,
+            "seconds": 16.139999999999745,
+            "hits": 0,
+            "drive": 11.999999999942846,
+            "supply": 18.133199999942832,
+            "reserve": 5.715428130770306e-11,
+            "exhausted": true
+          }
+        },
+        {
+          "fixture": {
+            "course": [
+              [
+                1.14,
+                0.83
+              ]
+            ],
+            "seed": 223
+          },
+          "baseline": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 4.359999999999995,
+            "hits": 0,
+            "drive": 2.878228121414304,
+            "supply": 4.535028121414304,
+            "reserve": 9.121771878585696,
+            "exhausted": false
+          },
+          "paced": {
+            "targets": 1,
+            "total": 1,
+            "seconds": 3.2800000000000025,
+            "hits": 0,
+            "drive": 1.4278978728830132,
+            "supply": 2.6742978728830145,
+            "reserve": 10.572102127116986,
+            "exhausted": false
+          }
+        }
+      ]
+    }
+  },
+  "quietPower": {
+    "baseline": {
+      "targets": 15,
+      "total": 15,
+      "seconds": 35.719999999999885,
+      "hits": 0,
+      "drive": 40.357569538264144,
+      "supply": 53.93116953826416
+    },
+    "paced": {
+      "targets": 15,
+      "total": 15,
+      "seconds": 43.85999999999978,
+      "hits": 0,
+      "drive": 15.856841111050823,
+      "supply": 32.523641111050836
+    }
+  }
+}

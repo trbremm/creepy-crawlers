@@ -106,6 +106,8 @@ output, .stats, .row { font-variant-numeric: tabular-nums }
 .row { justify-content: space-between; flex-wrap: wrap }
 .panel label { display: block; margin-top: 8px; font-size: .82rem; font-weight: 650 }
 .panel p { margin-top: 5px }
+.panel .energy-option { display: flex; align-items: center; gap: 5px }
+.panel .energy-option input { accent-color: var(--acc) }
 .panel select { max-width: 100%; margin-top: 3px }
 .panel > button { margin-top: 6px }
 .meter { height: 7px; background: #ae5a32; border-radius: 4px; margin: 7px 0 4px; overflow: hidden }

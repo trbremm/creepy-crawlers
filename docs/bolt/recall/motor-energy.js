@@ -31,6 +31,23 @@ export class MotorEnergy {
     this.sample = electricSample([0, 0], null, model);
   }
 
+  // Project the whole motor pair onto the affordable interval. Both
+  // signs and their ratio survive the projection.
+  affordableScale(applied, ball, dt, budget) {
+    if (budget === Infinity) return 1;
+    const available = Math.max(0, budget - this.driveJoules);
+    const cost = scale => electricSample(applied.map(raw => raw * scale), ball, this.model).driveWatts * dt;
+    if (available === 0) return 0;
+    if (cost(1) <= available) return 1;
+    let low = 0, high = 1;
+    for (let i = 0; i < 28; i++) {
+      const middle = (low + high) / 2;
+      if (cost(middle) <= available) low = middle;
+      else high = middle;
+    }
+    return low;
+  }
+
   step(applied, ball, dt) {
     this.sample = electricSample(applied, ball, this.model);
     this.driveJoules += this.sample.driveWatts * dt;

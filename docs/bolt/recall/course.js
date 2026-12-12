@@ -20,6 +20,8 @@ export class Runner {
     this.index=0;
     this.time=0;
     this.energy=new MotorEnergy();
+    this.pace=null;
+    this.driveBudget=Infinity;
     this.hits=0;
     this.swap=false;
     this.acquired=[0,0];
@@ -44,8 +46,14 @@ export class Runner {
       this.recall=new LiveRecall(new this.ports.MotorVolume(this.ports.weights,{delay:[60,80]}),11,this.ports.anticipate);
     }
   }
+  get reserve() { return Math.max(0,this.driveBudget-this.energy.driveJoules); }
+  get outOfEnergy() { return this.reserve <= 1e-8; }
+  finished(length) {
+    return this.index===length || (this.outOfEnergy && (this.ball.hitWall ||
+      (this.ball.speed<0.005 && this.ball.shellRate<0.15 && this.ball.motors.every(power=>Math.abs(power)<0.005))));
+  }
   step(course, manual) {
-    if(this.index===course.length)return;
+    if(this.finished(course.length))return;
     this.time+=this.ports.dt;
     if(this.wait>0){
       this.energy.step([0,0],null,this.ports.dt);
@@ -69,8 +77,12 @@ export class Runner {
       this.recall.acquired=this.frontHistory && this.approachSide==='ahead' ? this.frontHistory : this.acquired;
       this.command=this.recall.step(observation,goal,this.command);
     }else this.command=manual ? manual.slice() : ghostPursuit(b,goal);
-    this.queue.push(this.calibrate?this.tuner.issue(this.command):this.command);
+    const request=this.pace ? this.pace(this.command,observation,goal,this.energy.sample.driveWatts) : this.command;
+    this.queue.push(this.calibrate?this.tuner.issue(request):request);
     this.applied=this.queue.shift();
+    const scale=this.outOfEnergy ? 0 : this.energy.affordableScale(
+      this.applied.map((v,i)=>v*this.bodyResponse[i]),b,this.ports.dt,this.driveBudget);
+    this.applied=this.applied.map(value=>value*scale);
     this.tuner.applied(this.applied,this.ports.dt);
     const delivered=this.applied.map((v,i)=>v*this.bodyResponse[i]);
     this.energy.step(delivered,b,this.ports.dt);

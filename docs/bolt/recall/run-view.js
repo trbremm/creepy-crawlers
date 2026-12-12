@@ -1,3 +1,5 @@
+import { makePace, ghostPace } from './energy-pace.js';
+import energyWeights from './energy-pace-weights.js';
 import { centerMotor } from './center-motor.js';
 import { arenaView } from './arena-view.js';
 import { Runner, onIce } from './course.js';
@@ -12,6 +14,7 @@ let practicing=false;
 const $ = id=>document.getElementById(id);
 const ports = {anticipate:true, ...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
   weights:centerMotor(BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11))};
+const learnedPace=makePace(energyWeights.trials.find(trial=>trial.seed===energyWeights.selected).weights);
 const drawArena = arenaView($('arena'), ports.arena);
 let pilots, course, running=false, last=0, debt=0, frame;
 const storageKey='bolt.drive-and-practice.v1';
@@ -40,6 +43,14 @@ function save(){
   }catch{storageAvailable=false;}
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
 }
+function configureEnergy(){
+  const budget=Number($('drive-budget').value);
+  for(const [index,pilot] of pilots.entries()){
+    pilot.driveBudget=budget;
+    pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
+  }
+}
+for(const id of ['drive-budget','energy-pacing'])$(id).onchange=()=>{configureEnergy();draw();};
 function configureDrive(){
   const body=$('drive-body').value;
   for(const pilot of pilots)pilot.bodyResponse=[body==='left'?0.65:1,body==='right'?0.65:1];
@@ -54,6 +65,9 @@ function reset(){
   if(pilots)save();
   pilots=[new Runner(ports,true,savedResponse),new Runner(ports,false)];
   configureDrive();
+  configureEnergy();
+  $('drive-budget').disabled=false;
+  $('energy-pacing').disabled=false;
   applyHistory();
   course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
@@ -64,7 +78,9 @@ function stop(){
 }
 function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
-  if(pilots.every(p=>p.index===course.length))return;
+  if(pilots.every(p=>p.finished(course.length)))return;
+  $('drive-budget').disabled=true;
+  $('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -82,8 +98,10 @@ function tick(now){
   }
   draw();
   if(now-lastSavedAt>=1000){save();lastSavedAt=now;}
-  if(pilots.every(p=>p.index===course.length)){
-    stop();$('run').disabled=true;$('run').textContent='Start run';message('Both arrived. Choose another target.');
+  if(pilots.every(p=>p.finished(course.length))){
+    stop();$('run').disabled=true;$('run').textContent='Start run';
+    message(pilots.every(p=>p.index===course.length) ? 'Both arrived. Choose another target.' :
+      'A pilot spent its drive budget. Reset for a new budget.');
   }else frame=requestAnimationFrame(tick);
 }
 
@@ -91,9 +109,9 @@ function drawScores(){
   for(const [i,p] of pilots.entries()){
     const name=i===1?'baseline':'auto';
     $(name+'-count').textContent=p.index+' / '+course.length;
-    $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
+    $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':p.outOfEnergy?'Budget spent':onIce(p.ball.pos)?'Low grip':'Firm floor')+
       ' · Motors '+p.applied.join(' / ');
-    $(name+'-energy').textContent=p.energy.driveJoules.toFixed(2)+' J modeled drive';
+    $(name+'-energy').textContent=p.reserve.toFixed(2)+' J left / '+p.energy.driveJoules.toFixed(2)+' J used';
   }
 }
 function draw(){
@@ -146,6 +164,7 @@ $('swap').onclick=()=>{
   $('swap').setAttribute('aria-pressed',String(p.swap));$('swap').textContent=p.swap?'Restore outcomes':'Swap outcomes';
 };
 $('arena').onclick=e=>{
+  if(pilots.every(p=>p.outOfEnergy)){message('Drive budgets spent. Reset for a new budget.');return;}
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(ports.arena.radius,Math.min(limit-ports.arena.radius,v));
   course.push([inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)]);
