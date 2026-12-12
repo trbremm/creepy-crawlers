@@ -51,6 +51,16 @@ with sync_playwright() as pw:
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.select_option("#scene","steady")
     assert p.inner_text("#bad")=="0"
+    p.click("#dusk")
+    assert "Dusk" in p.inner_text("#conditions") and "113 cm" in p.inner_text("#fixed")
+    assert "False match" in p.inner_text("#message")
+    p.select_option("#scene","dark")
+    assert p.inner_text("#count")=="0" and "0 lamps" in p.inner_text("#conditions")
+    p.click("#recover")
+    assert int(p.input_value("#step"))>200 and "used" in p.inner_text("#guess")
+    p.select_option("#scene","permanent")
+    assert "4 lamps" in p.inner_text("#conditions")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.click("#restart")
     p.wait_for_function("Number(document.querySelector('#step').value)>2",timeout=3000)
     assert not errors,errors

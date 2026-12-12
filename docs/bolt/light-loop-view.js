@@ -20,15 +20,32 @@ function reset(){
   render();
 }
 
-function floor(off){
+function floor({off,dark,sun,extra,daylight}){
   pen.ground(900,650,3);
+  const [left,top]=project([0,0]),[right,bottom]=project([5,4]);
+  const ctx=pen.ctx;
+  if(dark||daylight){
+    ctx.save();
+    if(dark){
+      ctx.fillStyle='#19234460';
+      ctx.fillRect(left,top,right-left,bottom-top);
+    }
+    const light=ctx.createLinearGradient(left,0,right,0);
+    light.addColorStop(0,'#fffada');
+    light.addColorStop(1,sun?'#fffada33':'#fffada');
+    ctx.fillStyle=light;
+    ctx.globalAlpha=sun||daylight/500;
+    ctx.fillRect(left,top,right-left,bottom-top);
+    ctx.restore();
+  }
   const edge=(a,b,w=1)=>pen.seg(...project(a),...project(b),{w,a:w===1 ? .15 : .7,ends:false});
   for(let x=0;x<=5;x++)edge([x,0],[x,4],x===0||x===5?3:1);
   for(let y=0;y<=4;y++)edge([0,y],[5,y],y===0||y===4?3:1);
   if($('scene').value==='uniform')return;
-  room.lamps.forEach((lamp,i)=>{
+  const sources=extra?[...room.lamps,room.extraLamp]:room.lamps;
+  sources.forEach((lamp,i)=>{
     const [x,y]=project(lamp);
-    if(off&&i===0){
+    if(dark||(off&&i===0)){
       pen.seg(x-10,y-10,x+10,y+10,{col:red,w:4});
       pen.seg(x-10,y+10,x+10,y-10,{col:red,w:4});
       return;
@@ -47,7 +64,7 @@ function floor(off){
 function render(){
   const frames=room.path.slice(0,index+1),f=frames.at(-1);
   const hits=frames.filter(v=>v.match!==undefined);
-  floor(f.off);
+  floor(f);
   for(const [key,col,r] of [['pos',ink,13],['raw',amber,10],['fixed',blue,7]]){
     if(index)pen.line(frames.map(v=>project(v[key])),{col,w:4,ends:false,wob:0});
     pen.ball(...project(f[key]),r,{fill:col,w:1});
@@ -61,7 +78,8 @@ function render(){
   chart.ground(520,150,2);
   for(const pass of new Set([0,f.pass])){
     const start=pass*100;
-    const points=frames.slice(start, start+101).map((v,i)=>[10+i*5,142-v.reading.lux*.16]);
+    const scale=132/Math.max(825,...frames.map(v=>v.reading.lux));
+    const points=frames.slice(start, start+101).map((v,i)=>[10+i*5,142-v.reading.lux*scale]);
     if(points.length>1)chart.line(points,{col:pass?blue:amber,w:3,wob:0,ends:false});
   }
   $('step').value=index;
@@ -71,6 +89,10 @@ function render(){
   $('raw').textContent='Drift · '+Math.round(100*f.before)+' cm';
   $('fixed').textContent='Corrected · '+Math.round(100*f.error)+' cm';
   $('lux').textContent=Math.round(f.reading.lux)+' lx';
+  const lamps=f.dark?0:f.off?2:f.extra?4:3;
+  $('conditions').textContent=$('scene').value==='uniform'?'Uniform lighting':
+    lamps+' lamps · '+(f.sun?(f.dark?'Window only':index<120?'Dawn':index<150?'Morning':index===150?'Noon':index>=180?'Dusk':'Afternoon')+
+      ' · +'+Math.round(f.daylight)+' lx':f.daylight?'Diffuse +100 lx':'Night');
   $('guess').textContent=!f.pass?'Recording':f.nomination===undefined?'—':
     f.nomination<0?'Unfamiliar':'#'+f.nomination+(f.match===undefined?' · held':' · used');
   $('count').textContent=hits.length;
@@ -97,6 +119,16 @@ function incident(sample){
   $('scene').value='outage';$('drift').value=12;reset();
 }
 $('failure').onclick=()=>incident($('mode').value==='trail'?124:119);
-$('recover').onclick=()=>incident(211);
+$('recover').onclick=()=>{
+  if(!['day','dark','window','extra','diffuse','permanent'].includes($('scene').value))return incident(211);
+  if($('scene').value==='permanent')$('scene').value='extra';
+  reset();
+  const first=room.path.findIndex(f=>f.pass===2&&f.match!==undefined);
+  index=first<0?300:first;paused=true;render();
+};
+$('dusk').onclick=()=>{
+  seed=220174;index=187;paused=true;
+  $('scene').value='day';$('mode').value='trust';$('drift').value=12;reset();
+};
 reset();
 setInterval(()=>{if(!paused&&index<300){index++;render();}},50);
