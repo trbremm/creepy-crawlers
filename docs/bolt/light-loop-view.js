@@ -74,9 +74,13 @@ function render(){
   $('guess').textContent=!f.pass?'Recording':f.nomination===undefined?'—':
     f.nomination<0?'Unfamiliar':'#'+f.nomination+(f.match===undefined?' · held':' · used');
   $('count').textContent=hits.length;
+  const percent=x=>Math.round(x*100)+'%';
+  $('gains').textContent=f.decision?.use?
+    percent(f.decision.position)+' / '+percent(f.decision.heading):'—';
   $('bad').textContent=hits.filter(v=>v.alias).length;
   $('message').textContent=f.alias?'False match. The red ring marks the place BOLT thinks it revisited at survey sample '+f.match+'. Switch to fixed lights to compare this instant.':
     !f.pass?'The ball is recording its first route. Both estimates drift together.':
+    f.decision&&!f.decision.use?'The recognizer suggested survey sample '+f.nomination+'. The ball kept its current estimate.':
     f.off?'One lamp has gone dark. Can the ball tell that the room changed?':
     'Rings on the blue route mark corrections. Red marks a match more than 40 cm away from the actual place.';
 }
@@ -87,10 +91,12 @@ $('pause').onclick=()=>{if(index===300)return restart();paused=!paused;render();
 $('step').oninput=e=>{index=Number(e.target.value);paused=true;render();};
 for(const id of ['scene','mode','drift'])$(id).oninput=reset;
 $('new').onclick=()=>{seed+=97;reset();};
-$('failure').onclick=()=>{
-  if($('mode').value!=='trail')$('mode').value='learned';
-  seed=1609;index=$('mode').value==='trail'?124:119;paused=true;
+function incident(sample){
+  if(!['trust','learned','trail'].includes($('mode').value))$('mode').value='trust';
+  seed=1609;index=sample;paused=true;
   $('scene').value='outage';$('drift').value=12;reset();
-};
+}
+$('failure').onclick=()=>incident($('mode').value==='trail'?124:119);
+$('recover').onclick=()=>incident(211);
 reset();
 setInterval(()=>{if(!paused&&index<300){index++;render();}},50);
