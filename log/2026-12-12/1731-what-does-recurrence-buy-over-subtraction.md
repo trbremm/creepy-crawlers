@@ -1,0 +1,19 @@
+## 2026-12-12 17:31 — What does recurrence buy over subtraction
+
+Base f4a3c2fe. After the smooth trip, direct scent subtraction reached shelter in 4.98 s and the eye in 5.30 s. The next question is whether recurrence supplies a more useful signal under noise. Compare simple difference and exponential smoothing on the same recorded inputs. Use seed 3 from the deployed toy, audit the other seeds too. For scent, half-second samples with noise sd .03, report direction for substantial clean changes.
+
+The ear offers a topological join. Send each of the five signed helix pressures into its own eye column, retaining their order around the seam. A changing gain moves the first moment radially, a changing delay rotates it. Project the eye output onto the tangent of current pressure. Score closer versus farther from actual motion on prescribed oscillating paths. Compare loudness alone, phase difference with and without smoothing and the full eye versus isolated scalar copies. Test flat, smooth and uneven ground clean and noisy. Predict tangent beats loudness on flat ground. Call recurrence useful for this decision only if it beats a smoothed difference. Mirror the helix, double the seam and reverse travel. Inspect whether a cue survives reversal of the rail order. No motion changes this replay.
+
+Tangent evidence lost to smoothed differences. Try the intact frozen visual stack (glam and gmed_port seeds 2-4) treating pressure as a grating. Compare the raw mean motion output with its odd component under rail reflection. The instantaneous gain is nuisance variation. Expect paired motion to suppress a directional bias without an explicit tangent calculation. No new training.
+
+## Can the eye hear approach?
+
+Run python -B vision/ear_eye.py. For each of three simulated surfaces with or without additive Gaussian noise (sd .04), 12 carrier phases and two opposite travel directions on a sinusoidal path. Matched noise per pair. Five pressure rails map to five eye columns every 100 ms. Report sign on 1,920 correlated frames per condition after 2 seconds of settling and excluding steps of 1 cm or less. Fixed-input replay. No new training or motor decisions.
+
+On noisy uneven ground, loudness change gave 55.1%, raw phase 94.7%, and phase smoothed with gain .5 gave 99.4%. Tangential projection of the lamina first moment gave 88.6%, 92.7%, 91.5% for seeds 2-4. Independent folded copies of seed 3 gave 90.9%. On clean ground all tangent variants got 100%. Mirroring the pressure order inverted seed 3's clean answers. Two physical seams restored every pressure. A scalar mean would erase the rotating pattern. Keep distinct column states here.
+
+With the original matched medulla checkpoints the ordinary scalar output gave 50% on every condition. Half the difference between direct and mirrored visual motion outputs gave 81.5%, 22.4% and 100% on clean uneven ground and 64.4%, 35.3%, 92.7% noisy. The sign is unstable across these early checkpoints. They were paired as trained. The four later shelf checkpoints (1,5,6,7 c13 on lamina 2) gave 57.4-78.5% directly and 52.7-77.4% with reflection on noisy uneven ground. One striking transfer deserves investigation. A general advantage is unproven.
+
+The same 500 ms scent windows as the previous transfer test, adding noise sd .03, gave 92.9% direction accuracy with subtraction and 97.9% after smoothing with gain .5. The paired eyes gave 83.1%, 88.1%, 80.0%. These are accuracy comparisons. Runtime efficiency was not measured.
+
+Design note for later compilation. Preserve the unfurled reference, state initialization, timing, input domain and seam tests. Uniform columns permit folding if the dynamics share weights and geometry, inputs and initial states agree, and independent noise is absent. A numerical derivative has a different response and cannot be substituted as an equivalent implementation solely because it scores better on one task.

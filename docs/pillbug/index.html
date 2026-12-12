@@ -70,6 +70,10 @@ aside {
 .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px }
 #gapControls:not([hidden]) { display: contents }
 .field { min-width: 0 }
+#nose { grid-column: 1 / -1; padding: 8px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel) }
+#nose svg { display: block; width: 100%; height: 42px; margin-block: 4px }
+#nose output { font-size: 13px; font-weight: 650 }
+#nose small { display: block; color: var(--muted) }
 .field label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-bottom: 3px }
 label { font-size: 13px; font-weight: 650 }
 button, select {
@@ -144,12 +148,25 @@ details p { margin: 6px 0 0 }
   </div>
   <div class="field">
     <label for="gapTrial">Gap trial</label>
-    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option></select>
+    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option><option value="3">Sticking point</option></select>
   </div>
 </div>
 <div class="field">
   <label for="sensing">Ground sensing</label>
   <select id="sensing"><option value="feelers">Feelers and contact</option><option value="contact">Contact only</option></select>
+</div>
+<div class="field">
+  <label for="scentMode">Hot and cold</label>
+  <select id="scentMode"><option value="off">Original</option><option value="eye">Scent eye</option><option value="reverse">Reversed eye</option><option value="exact">Difference</option></select>
+</div>
+<div id="nose" hidden>
+  <output id="trend"></output>
+  <svg viewBox="0 0 240 44" preserveAspectRatio="none" role="img" aria-label="Recent scent changes. Warmer above the line, colder below.">
+    <path d="M0 22H240" stroke="var(--edge)"/>
+    <path id="warmer" stroke="#c86432" stroke-width="8"/>
+    <path id="colder" stroke="#348696" stroke-width="8"/>
+  </svg>
+  <small>Half-second samples · warmer above, colder below</small>
 </div>
 <div class="field">
   <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
@@ -174,6 +191,7 @@ details p { margin: 6px 0 0 }
 </section>
 <details><summary>How the simulation works</summary>
 <p>Click open ground to move the shelter, or use Near and Far.</p>
+<p>Try Hot and cold on smooth ground. The scent eye uses two copies of a frozen visual circuit to sense changes in shelter scent. A stronger trail encourages rolling when the bug is undecided. Reversed eye flips that influence. Difference subtracts successive scent readings directly. Direction still comes from the original receptors. Changing mode restarts the trip.</p>
 <p>The shelter gives off a simulated scent. The pillbug samples it around its body and feels the ground at two forward points and under its shell. The three ground readings are shown in left, centre and right order. The contact-only setting gives all three inputs the underbody reading.</p>
 <p>Exposure builds the need for cover. Curling spends energy up front. Rolling then costs less per metre than walking, with a smaller saving on rough ground. Shelter restores the reserve. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
 </details>
@@ -194,7 +212,7 @@ details p { margin: 6px 0 0 }
     });
     document.body.append(script);
   } else {
-    import('./view.mjs').catch(error => {
+    import('./view.mjs?v=scent1').catch(error => {
       console.error(error);
       showGardenLoadError();
     });
