@@ -37,3 +37,19 @@ class ShelfTests(unittest.TestCase):
         self.assertTrue(all(r["port"] and r["weights"] and not r["held"] for r in ready))
         self.assertEqual(list(S.select(data,shelf="decisions",query="GATE_REST",status="ready",require_port=True)),
                          [r for r in ready if r["job"]=="gate_rest"])
+
+    def test_made_of(self):
+        self.assertEqual(S.made_of({"kind":"cell"}),"volume")
+        self.assertEqual(S.made_of({"kind":"mlp"}),"undeclared")
+        self.assertEqual(S.made_of({"kind":"mlp","made_of":"tensor"}),"tensor")
+        with self.assertRaises(ValueError):
+            S.made_of({"made_of":"magic"})
+        self.assertEqual(S.links({"rule":"averaged links (divided by density)"}),"averaged")
+        self.assertEqual(S.links({"runtime":"library/density.py DenseStrip (norm=False)"}),"summed")
+        self.assertEqual(S.links({}),"not recorded")
+        data = S.inventory()
+        self.assertFalse([r["id"] for r in data["parts"] if r["made_of"]=="undeclared"],
+                         "Declare made_of in these parts' metadata")
+        self.assertTrue(all(o["made_of"] in S.MADE_OF for o in data["outside"]))
+        mixed, = [b for b in data["boards"] if b["id"]=="mixed"]
+        self.assertEqual(mixed["nodes"],{"compiled":6,"geometry":1})
