@@ -69,6 +69,30 @@
     <p>At the same 120 mm observed range, the velocity sockets improved the motion forecast after every brief shove. They also reduced displacement error by 25–28 mm during slick-floor opposition because they still tracked sideways drift. The two parts stayed separate after the replay.</p>
     <p><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/0019-bolt-effort-does-not-flag-stale-anticipation-on.md">Replay method and scores</a></p>
   </section>
+  <section id="need-and-directional-shortfall">
+    <h2>When would BOLT want to try a different movement?</h2>
+    <p>When BOLT needs to roam, sustained shortfall along its intended roll could make a change of movement worth trying. Sideways drift remains available to steer by.</p>
+    <p>In 24 fixed simulator histories, the directional cue detected all six sustained stalls in 180–220 ms and stayed quiet on all six free rolls. It met the full test only in the three nominal-floor worlds. Every slick-floor world failed the brief-shove and release criteria. The slick body was already moving forward after release while its inertial estimate still read too low. <a href="https://github.com/trbremm/creepy-crawlers/blob/1ea74f4b9b1fe10fa82c7fc04f39e9d3f6bd6b6f/log/2026-12-12/1048-bolt-directed-shortfall-misses-slick-recovery.md">Directional replay and traces</a></p>
+    <p>A short forward-acceleration check cleared the slick-release misses on that archive. It then cleared the full test on six fresh level worlds. A matched two-degree pitch disturbance in the sensor feed suppressed all six sustained detections with the same plant trajectories. Compensating for gravity restored sustained detection in all 18 level and pitched cases with continuous packets. One missing acceleration packet still froze the observer. <a href="https://github.com/trbremm/creepy-crawlers/commit/b428633a">Fresh acceleration replay</a> · <a href="https://github.com/trbremm/creepy-crawlers/commit/6f944c1b">Tilt and packet loss replay</a></p>
+    <p>Bridging one missing packet from two delivered neighbors restored subsequent acquired updates in all 24 test histories. Keeping that estimate in the displacement history improved sustained detection. The full motion cue still missed the bar with loss at both the original and shifted phases. <a href="https://github.com/trbremm/creepy-crawlers/commit/a320c7cb">Gap reproduction and traces</a> · <a href="https://github.com/trbremm/creepy-crawlers/commit/9ff48811">Tagged history replay</a></p>
+    <p>With the same supplied cue in an isolated test, raising the supplied need from .12 to .90 raised the reference urge from .108 to .810. A fresh zero released the urge immediately. The frozen shelf trial met its timing bar in all 18 placements at 20 and 40 ms cadence, and 4 of 18 at 60 ms with a missed update. A second reference held the entire reaction when telemetry went stale. That difference matters if need changes during a gap. <a href="https://github.com/trbremm/creepy-crawlers/commit/042f2588">Shelf timing evidence</a> · <a href="https://github.com/trbremm/creepy-crawlers/commit/be73793c">Hold comparison</a></p>
+    <p>In a live twin, the need-gated reference used an ideal blocked/unblocked cue to trigger one reverse pulse. All 12 active runs withdrew. Five of six floor-and-drive combinations met the clearance and speed bars on both sides, and none of the 48 controls pulsed. The cue, need and reverse pulse were supplied. <a href="https://github.com/trbremm/creepy-crawlers/blob/5deb208e13291407d8dbad6c873b4f5661ea71cc/log/2026-12-12/1113-bolt-body-can-withdraw-under-ideal-cue.md">Live body trial and traces</a></p>
+    <div id="withdrawal-replay">
+      <div class="controls">
+        <label>Recorded floor and drive <select disabled></select></label>
+        <label>Recorded frame <input type="range" min="0" max="0" value="0" disabled></label>
+      </div>
+      <p><output>Loading withdrawal recordings…</output></p>
+      <table>
+        <caption>Same starting roll, different roaming need</caption>
+        <thead><tr><th scope="col">Roaming need</th><th scope="col">Urge to change</th><th scope="col">Applied drive</th><th scope="col">Clearance after frame</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">High</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Low</th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 <script src="../arena/parts.js"></script>
 <script src="../style/effortcell_parts.js"></script>
@@ -77,6 +101,7 @@
 <script src="sensors.js"></script>
 <script src="senses-view.js"></script>
 <script src="effort-view.js"></script>
+<script src="withdrawal-view.js"></script>
 <script src="../style/pin.js" data-pin="#chart"></script>
 </body>
 </html>
