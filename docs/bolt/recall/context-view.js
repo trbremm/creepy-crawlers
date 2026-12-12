@@ -17,8 +17,11 @@ function draw() {
   if (!example) return;
   const w = canvas.clientWidth, h = canvas.clientHeight, ratio = devicePixelRatio || 1;
   if (!w || !h) return;
-  canvas.width = Math.round(w * ratio);
-  canvas.height = Math.round(h * ratio);
+  const width = Math.round(w * ratio), height = Math.round(h * ratio);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   pen.ground(w, h);
   const { xmin, xmax, ymin, ymax } = bounds;
@@ -107,6 +110,7 @@ try {
     play.textContent = 'Pause';
     frame = requestAnimationFrame(animate);
   };
+  byId('context-recall').addEventListener('bolt:tabhide', pause);
   new ResizeObserver(draw).observe(canvas);
 } catch {
   byId('context-player').hidden = true;

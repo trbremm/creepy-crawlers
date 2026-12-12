@@ -115,5 +115,6 @@ play.addEventListener('click', () => {
 });
 time.addEventListener('input', () => { stop(); draw(); });
 metric.addEventListener('change', draw);
+$('motor-energy').addEventListener('bolt:tabhide', stop);
 new ResizeObserver(draw).observe(canvas);
 draw();
