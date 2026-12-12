@@ -1,0 +1,2603 @@
+{
+  "shortRecovery": 18,
+  "recoveryHypothesis": 25,
+  "summary": {
+    "none": {
+      "useful": 0,
+      "falseRevisits": 0,
+      "missed": 21,
+      "missedVisited": 18,
+      "missedUnfamiliar": 3
+    },
+    "timeless": {
+      "useful": 12,
+      "falseRevisits": 12,
+      "missed": 9,
+      "missedVisited": 6,
+      "missedUnfamiliar": 3
+    },
+    "annotated": {
+      "useful": 9,
+      "falseRevisits": 3,
+      "missed": 12,
+      "missedVisited": 9,
+      "missedUnfamiliar": 3
+    },
+    "sourceOracle": {
+      "useful": 14,
+      "falseRevisits": 7,
+      "missed": 7,
+      "missedVisited": 4,
+      "missedUnfamiliar": 3
+    }
+  },
+  "gates": [
+    {
+      "query": {
+        "position": [
+          11,
+          -14
+        ],
+        "seconds": 163,
+        "secondsToArrival": 1
+      },
+      "visitedRecall": 0.8333333333333334,
+      "halvesFalseRevisits": true,
+      "admitsRipeControl": true,
+      "pass": true
+    },
+    {
+      "query": {
+        "position": [
+          -17,
+          -2
+        ],
+        "seconds": 311,
+        "secondsToArrival": 3
+      },
+      "visitedRecall": 0.8333333333333334,
+      "halvesFalseRevisits": false,
+      "admitsRipeControl": true,
+      "pass": false
+    },
+    {
+      "query": {
+        "position": [
+          31,
+          14
+        ],
+        "seconds": 581,
+        "secondsToArrival": 4
+      },
+      "visitedRecall": 0.6666666666666666,
+      "halvesFalseRevisits": true,
+      "admitsRipeControl": true,
+      "pass": false
+    }
+  ],
+  "runs": [
+    {
+      "query": {
+        "position": [
+          11,
+          -14
+        ],
+        "seconds": 163,
+        "secondsToArrival": 1
+      },
+      "scores": {
+        "none": {
+          "useful": 0,
+          "falseRevisits": 0,
+          "missed": 7,
+          "missedVisited": 6,
+          "missedUnfamiliar": 1
+        },
+        "timeless": {
+          "useful": 4,
+          "falseRevisits": 4,
+          "missed": 3,
+          "missedVisited": 2,
+          "missedUnfamiliar": 1
+        },
+        "annotated": {
+          "useful": 3,
+          "falseRevisits": 1,
+          "missed": 4,
+          "missedVisited": 3,
+          "missedUnfamiliar": 1
+        },
+        "sourceOracle": {
+          "useful": 5,
+          "falseRevisits": 2,
+          "missed": 2,
+          "missedVisited": 1,
+          "missedUnfamiliar": 1
+        }
+      },
+      "gate": {
+        "visitedRecall": 0.8333333333333334,
+        "halvesFalseRevisits": true,
+        "admitsRipeControl": true,
+        "pass": true
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 100,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 131,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -5,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 111,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 150,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "age": 13
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 13
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": 6,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 76,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 100,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 131,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 138,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -3,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 91,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 128,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "age": 35
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 35
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 3,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 105,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 144,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "age": 19
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 19
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -2,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 102,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 139,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "age": 24
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 24
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single source renewed",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 136,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 27
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 27
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single one-off item",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 136,
+              "event": "harvest",
+              "sourceSeen": false
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 27
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": false,
+                  "age": 27
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "single source removed out of sight",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 136,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 27
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 27
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": -7
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 84,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 119,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 152,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 84,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 119,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                10,
+                -14
+              ],
+              "seconds": 152,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": 1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": -9,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "position": [
+          -17,
+          -2
+        ],
+        "seconds": 311,
+        "secondsToArrival": 3
+      },
+      "scores": {
+        "none": {
+          "useful": 0,
+          "falseRevisits": 0,
+          "missed": 7,
+          "missedVisited": 6,
+          "missedUnfamiliar": 1
+        },
+        "timeless": {
+          "useful": 4,
+          "falseRevisits": 4,
+          "missed": 3,
+          "missedVisited": 2,
+          "missedUnfamiliar": 1
+        },
+        "annotated": {
+          "useful": 3,
+          "falseRevisits": 1,
+          "missed": 4,
+          "missedVisited": 3,
+          "missedUnfamiliar": 1
+        },
+        "sourceOracle": {
+          "useful": 5,
+          "falseRevisits": 3,
+          "missed": 2,
+          "missedVisited": 1,
+          "missedUnfamiliar": 1
+        }
+      },
+      "gate": {
+        "visitedRecall": 0.8333333333333334,
+        "halvesFalseRevisits": false,
+        "admitsRipeControl": true,
+        "pass": false
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 248,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 279,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -5,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 259,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 296,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "age": 15
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 15
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 8,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 224,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 248,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 279,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 286,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -3,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 239,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 276,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "age": 35
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 35
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 5,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 253,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 295,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "age": 16
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 16
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 2,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 250,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 289,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "age": 22
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 22
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 3,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single source renewed",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 288,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 23
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 23
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single one-off item",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 288,
+              "event": "harvest",
+              "sourceSeen": false
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 23
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": false,
+                  "age": 23
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "single source removed out of sight",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 288,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 23
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 23
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": -7
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 232,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 267,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 300,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 232,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 267,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                -18,
+                -2
+              ],
+              "seconds": 300,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": 1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": -9,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "position": [
+          31,
+          14
+        ],
+        "seconds": 581,
+        "secondsToArrival": 4
+      },
+      "scores": {
+        "none": {
+          "useful": 0,
+          "falseRevisits": 0,
+          "missed": 7,
+          "missedVisited": 6,
+          "missedUnfamiliar": 1
+        },
+        "timeless": {
+          "useful": 4,
+          "falseRevisits": 4,
+          "missed": 3,
+          "missedVisited": 2,
+          "missedUnfamiliar": 1
+        },
+        "annotated": {
+          "useful": 3,
+          "falseRevisits": 1,
+          "missed": 4,
+          "missedVisited": 3,
+          "missedUnfamiliar": 1
+        },
+        "sourceOracle": {
+          "useful": 4,
+          "falseRevisits": 2,
+          "missed": 3,
+          "missedVisited": 2,
+          "missedUnfamiliar": 1
+        }
+      },
+      "gate": {
+        "visitedRecall": 0.6666666666666666,
+        "halvesFalseRevisits": true,
+        "admitsRipeControl": true,
+        "pass": false
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 518,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 549,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -5,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 529,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 569,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "age": 12
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 52
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 12
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": 9,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 494,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 518,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 549,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 556,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 63
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 32
+                },
+                {
+                  "event": "empty",
+                  "age": 25
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -3,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 509,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 546,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "age": 35
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 72
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 35
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 6,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 523,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 568,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "age": 13
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 58
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 13
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 520,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 560,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "age": 21
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 61
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 21
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": 4,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single source renewed",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 553,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "single one-off item",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 553,
+              "event": "harvest",
+              "sourceSeen": false
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": false,
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "single source removed out of sight",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 553,
+              "event": "harvest",
+              "sourceSeen": true
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false,
+            "sourceOracle": true
+          },
+          "scoring": {
+            "ready": -1,
+            "removed": -7
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 502,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 537,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 570,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 502,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 537,
+              "event": "harvest",
+              "sourceSeen": true
+            },
+            {
+              "position": [
+                30,
+                14
+              ],
+              "seconds": 570,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            },
+            "sourceOracle": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 79
+                },
+                {
+                  "event": "harvest",
+                  "sourceSeen": true,
+                  "age": 44
+                },
+                {
+                  "event": "empty",
+                  "age": 11
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": 1,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": -9,
+            "removed": null
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null,
+            "sourceOracle": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false,
+            "sourceOracle": false
+          },
+          "scoring": {
+            "ready": null,
+            "removed": null
+          },
+          "available": false
+        }
+      ]
+    }
+  ]
+}

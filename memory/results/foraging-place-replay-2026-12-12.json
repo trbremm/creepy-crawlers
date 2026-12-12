@@ -1,0 +1,1763 @@
+{
+  "summary": {
+    "none": {
+      "useful": 0,
+      "falseRevisits": 0,
+      "missed": 21,
+      "missedVisited": 18,
+      "missedUnfamiliar": 3
+    },
+    "timeless": {
+      "useful": 12,
+      "falseRevisits": 12,
+      "missed": 9,
+      "missedVisited": 6,
+      "missedUnfamiliar": 3
+    },
+    "annotated": {
+      "useful": 9,
+      "falseRevisits": 6,
+      "missed": 12,
+      "missedVisited": 9,
+      "missedUnfamiliar": 3
+    }
+  },
+  "liveGate": [
+    {
+      "position": [
+        3,
+        2
+      ],
+      "visitedRecall": 0.5,
+      "halvesFalseRevisits": true,
+      "admitsRipeControl": true,
+      "pass": false
+    },
+    {
+      "position": [
+        -9,
+        22
+      ],
+      "visitedRecall": 0.5,
+      "halvesFalseRevisits": true,
+      "admitsRipeControl": true,
+      "pass": false
+    },
+    {
+      "position": [
+        27,
+        -6
+      ],
+      "visitedRecall": 0.5,
+      "halvesFalseRevisits": true,
+      "admitsRipeControl": true,
+      "pass": false
+    }
+  ],
+  "runs": [
+    {
+      "query": {
+        "position": [
+          3,
+          2
+        ],
+        "seconds": 100,
+        "secondsToArrival": 2
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 44,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 72,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 59,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 87,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 41
+                },
+                {
+                  "event": "harvest",
+                  "age": 13
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 16,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 44,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 72,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 80,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                },
+                {
+                  "event": "empty",
+                  "age": 20
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 29,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 69,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 71
+                },
+                {
+                  "event": "harvest",
+                  "age": 31
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 45,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 83,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 55
+                },
+                {
+                  "event": "harvest",
+                  "age": 17
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 47,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 76,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 53
+                },
+                {
+                  "event": "harvest",
+                  "age": 24
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest renewed",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 71,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest moved away",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 71,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "silently depleted",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 44,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 72,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 35,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 63,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 92,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 35,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 63,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                2,
+                2
+              ],
+              "seconds": 92,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "position": [
+          -9,
+          22
+        ],
+        "seconds": 229,
+        "secondsToArrival": 2
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 173,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 201,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 188,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 216,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 41
+                },
+                {
+                  "event": "harvest",
+                  "age": 13
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 145,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 173,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 201,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 209,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                },
+                {
+                  "event": "empty",
+                  "age": 20
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 158,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 198,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 71
+                },
+                {
+                  "event": "harvest",
+                  "age": 31
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 174,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 212,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 55
+                },
+                {
+                  "event": "harvest",
+                  "age": 17
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 176,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 205,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 53
+                },
+                {
+                  "event": "harvest",
+                  "age": 24
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest renewed",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 200,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest moved away",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 200,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "silently depleted",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 173,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 201,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 164,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 192,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 221,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 164,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 192,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                -10,
+                22
+              ],
+              "seconds": 221,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        }
+      ]
+    },
+    {
+      "query": {
+        "position": [
+          27,
+          -6
+        ],
+        "seconds": 487,
+        "secondsToArrival": 2
+      },
+      "rows": [
+        {
+          "name": "steady ripe",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 431,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 459,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "steady early return",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 446,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 474,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 41
+                },
+                {
+                  "event": "harvest",
+                  "age": 13
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "steady after early empty",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 403,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 431,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 459,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 467,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                },
+                {
+                  "event": "empty",
+                  "age": 20
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "slower replenishment",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 416,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 456,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 71
+                },
+                {
+                  "event": "harvest",
+                  "age": 31
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "faster replenishment",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 432,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 470,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 55
+                },
+                {
+                  "event": "harvest",
+                  "age": 17
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "ripe only by arrival",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 434,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 463,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 53
+                },
+                {
+                  "event": "harvest",
+                  "age": 24
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest renewed",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 458,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "single harvest moved away",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 458,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196376649
+            },
+            "annotated": {
+              "ring": 0.7898442196376649,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 29
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "silently depleted",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 431,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 459,
+              "event": "harvest"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": 0.7898442196384862
+            },
+            "annotated": {
+              "ring": 0.7898442196384862,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 56
+                },
+                {
+                  "event": "harvest",
+                  "age": 28
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": true,
+            "annotated": true
+          },
+          "available": false
+        },
+        {
+          "name": "confirmed empty",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 422,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 450,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 479,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        },
+        {
+          "name": "late recovery after overdue empty",
+          "writes": [
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 422,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 450,
+              "event": "harvest"
+            },
+            {
+              "position": [
+                26,
+                -6
+              ],
+              "seconds": 479,
+              "event": "empty"
+            }
+          ],
+          "returned": {
+            "none": null,
+            "timeless": {
+              "ring": -0.7898442196275607
+            },
+            "annotated": {
+              "ring": -0.7898442196275607,
+              "visits": [
+                {
+                  "event": "harvest",
+                  "age": 65
+                },
+                {
+                  "event": "harvest",
+                  "age": 37
+                },
+                {
+                  "event": "empty",
+                  "age": 8
+                }
+              ]
+            }
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar available",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": true
+        },
+        {
+          "name": "unfamiliar empty",
+          "writes": [],
+          "returned": {
+            "none": null,
+            "timeless": null,
+            "annotated": null
+          },
+          "admitted": {
+            "none": false,
+            "timeless": false,
+            "annotated": false
+          },
+          "available": false
+        }
+      ]
+    }
+  ]
+}
