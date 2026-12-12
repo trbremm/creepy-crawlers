@@ -8,8 +8,7 @@ name: Toy boards from the shelf
 on:
   push:
     paths: ['library/**', 'fly/**', 'volumes/**', 'docs/style/volumes.js', 'docs/*/compiled/**', 'docs/fly/fly_parts.js', '.github/workflows/toys.yml']
-  pull_request:
-    paths: ['library/**', 'fly/**', 'volumes/**', 'docs/style/volumes.js', 'docs/*/compiled/**', 'docs/fly/fly_parts.js', '.github/workflows/toys.yml']
+  pull_request:   # every PR, so the required check on main always reports (AGENTS.md: merge gate)
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +17,7 @@ concurrency:
 
 jobs:
   boards:
+    name: toy-boards
     runs-on: ubuntu-latest
     permissions:
       contents: read

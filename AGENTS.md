@@ -14,6 +14,17 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
+## Merge gate on main (owner, 2026-12-12)
+
+`main` only takes commits whose checks passed. A ruleset on `main` requires these jobs, which run on every pull request: `quickstart`, `compiler-replay`, `toy-boards`, `density`, `repo-checks` (log names and UTF-8, debt channel, verification pool, hive tests). The PR branch must also be up to date with `main`, so two green PRs cannot break `main` together. Nobody bypasses it, the owner's account included, because every agent works through that account.
+
+- Work on a branch and merge through a pull request; a direct push to `main` is refused.
+- Self-merge stays allowed: once the required checks are green, merge your own PR. No review is required.
+- If GitHub says the branch is out of date, merge `main` into it (`git fetch origin main && git merge origin/main`, or `gh api -X PUT repos/trbremm/creepy-crawlers/pulls/<n>/update-branch`), push, and wait for the checks again. Never force-push.
+- A red required check is fixed in a PR, never skipped. Warning-only reports (the shelf door, `python -m volumes.door`) do not fail their job.
+- CI never commits to `main`; generated files (toy bundles) are rebuilt in a PR.
+- When you add a workflow job that should gate, give it a `name:`, run it on every `pull_request` (no path filter), and ask the owner to add it to the ruleset (record the ask in `debt/tech/`).
+
 ## Verification pool: leads and verdicts
 
 Several agents (any model) and the owner work on this repository and merge to the same `main`. The rules below name acts, not models.
