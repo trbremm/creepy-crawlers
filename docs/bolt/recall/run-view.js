@@ -46,20 +46,39 @@ function save(){
   }catch{storageAvailable=false;}
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
 }
-const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister);
+const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister,TreeCore);
 let terrain=newTerrain();
+const layout=stones.slice();
+let editing=false;
+function editStones(on){
+  editing=on;
+  $('edit-stones').setAttribute('aria-pressed',String(on));
+  $('edit-stones').textContent=on?'Done editing':'Edit obstacles';
+  $('arena-hint').textContent=on?'Tap ground to add a stone or a stone to remove it.':'Tap to place a target.';
+  $('arena').style.cursor=on?'crosshair':'pointer';
+  $('stones').disabled=on;
+}
+$('edit-stones').onclick=()=>{
+  if(!$('stones').checked){
+    $('stones').checked=true;
+    forgetTerrain();
+  }
+  editStones(!editing);
+  message(editing?'Editing obstacles · '+layout.length+' stones':'Choose a target');
+};
 function configureEnergy(){
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
+  terrain.mode=$('tree-mode').value;
   pilots[0].terrain=$('remember-contact').checked ? terrain : null;
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
     pilot.rememberContact=$('remember-contact').checked;
-    pilot.stones=$('stones').checked ? stones : [];
+    pilot.stones=$('stones').checked ? layout : [];
     pilot.driveBudget=budget;
     pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
   }
 }
-for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact'])$(id).onchange=()=>{configureEnergy();draw();};
+for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact','tree-mode'])$(id).onchange=()=>{configureEnergy();draw();};
 $('terrain-level').onchange=()=>draw();
 function forgetTerrain(){
   terrain=newTerrain();
@@ -84,8 +103,9 @@ function reset(){
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
-  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
+  $('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
+  editStones(false);
   course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
   $('run').textContent='Start run';$('run').disabled=true;message('Choose a target');draw();
@@ -97,7 +117,7 @@ function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
   if(pilots.every(p=>p.finished(course.length)))return;
   $('drive-budget').disabled=true;
-  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
+  $('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -137,6 +157,11 @@ function draw(){
   drawArena(pilots,course,terrain.levels[layer]);
   const counts=terrain.levels.map(cells=>cells.size);
   $('terrain-count').textContent=counts[0]+' places · '+counts[1]+' patches · '+counts[2]+' regions';
+  const warning=terrain.lastWarning;
+  $('tree-state').textContent=warning ?
+    'Last bump · region '+(warning.root>0?'on':'off')+' · patches '+
+    warning.patches.map(x=>x>0?'●':'○').join(' ')+' · '+terrain.reads+' places queried on the last approach' :
+    'Waiting for a bump';
   $('terrain-state').textContent=!pilots[0].terrain ? 'Map bypassed' :
     pilots[0].predicted ? 'Recalled a blocked place before contact' :
     pilots[0].contacts ? 'Bump stored for the next trip' :
@@ -196,6 +221,22 @@ $('arena').onclick=e=>{
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(ports.arena.radius,Math.min(limit-ports.arena.radius,v));
   const goal=[inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)];
+  if(editing){
+    const distance=([x,y])=>Math.hypot(goal[0]-x,goal[1]-y);
+    const hit=layout.findIndex(p=>distance(p)<=stoneRadius);
+    if(hit>=0)layout.splice(hit,1);
+    else{
+      if(Math.min(goal[0],goal[1],2-goal[0],1.5-goal[1])<stoneRadius ||
+          distance(pilots[0].ball.pos)<stoneRadius+ports.arena.radius+.02 ||
+          layout.some(p=>distance(p)<stoneRadius*2)){
+        message('Leave room around the pilot, edges and other stones');return;
+      }
+      layout.push(goal);
+    }
+    forgetTerrain();
+    message((hit>=0?'Removed':'Added')+' a stone · '+layout.length+' on the floor');
+    return;
+  }
   if(pilots[0].stones.some(([x,y])=>Math.hypot(goal[0]-x,goal[1]-y)<stoneRadius+ports.arena.radius+.02)){
     message('Choose a target clear of the stones');return;
   }

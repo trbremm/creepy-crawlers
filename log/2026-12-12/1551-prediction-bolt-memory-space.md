@@ -1,0 +1,3 @@
+# How much must persist between journeys?
+
+On b53961e5 cutting either direction stops recall, but that does not show that every layer needs to remember independently. Predict the patch and region rings can both be removed if the frozen tree reconstructs their warnings from place rings on demand. A retained parent after erasing the single place would refute isolation. Compare all 16 single-place histories plus empty on identical straight queries. Group histories by their available region, patch or place summaries. A merged pair with different answers rules out that representation for exact recall. Bound only the warning task, not the whole pilot.
