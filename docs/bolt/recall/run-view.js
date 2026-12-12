@@ -1,3 +1,4 @@
+import { Terrain } from './terrain.js';
 import { makeAxis } from './axis.js';
 import axisModels from './axis-weights.js';
 import { makePace, ghostPace } from './energy-pace.js';
@@ -45,8 +46,11 @@ function save(){
   }catch{storageAvailable=false;}
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
 }
+const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister);
+let terrain=newTerrain();
 function configureEnergy(){
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
+  pilots[0].terrain=$('remember-contact').checked ? terrain : null;
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
     pilot.rememberContact=$('remember-contact').checked;
@@ -55,7 +59,15 @@ function configureEnergy(){
     pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
   }
 }
-for(const id of ['drive-budget','energy-pacing','axis','axis-swap','stones','remember-contact'])$(id).onchange=()=>{configureEnergy();draw();};
+for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact'])$(id).onchange=()=>{configureEnergy();draw();};
+$('terrain-level').onchange=()=>draw();
+function forgetTerrain(){
+  terrain=newTerrain();
+  configureEnergy();
+  draw();
+}
+$('stones').onchange=forgetTerrain;
+$('forget-terrain').onclick=forgetTerrain;
 function configureDrive(){
   const body=$('drive-body').value;
   for(const pilot of pilots)pilot.bodyResponse=[body==='left'?0.65:1,body==='right'?0.65:1];
@@ -72,7 +84,7 @@ function reset(){
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
-  $('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
+  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
   course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
@@ -85,7 +97,7 @@ function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
   if(pilots.every(p=>p.finished(course.length)))return;
   $('drive-budget').disabled=true;
-  $('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
+  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -121,7 +133,14 @@ function drawScores(){
 }
 function draw(){
   $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
-  drawArena(pilots, course);
+  const layer=Number($('terrain-level').value);
+  drawArena(pilots,course,terrain.levels[layer]);
+  const counts=terrain.levels.map(cells=>cells.size);
+  $('terrain-count').textContent=counts[0]+' places · '+counts[1]+' patches · '+counts[2]+' regions';
+  $('terrain-state').textContent=!pilots[0].terrain ? 'Map bypassed' :
+    pilots[0].predicted ? 'Recalled a blocked place before contact' :
+    pilots[0].contacts ? 'Bump stored for the next trip' :
+    terrain.clock ? 'Explored ground retained' : 'Unexplored';
   drawScores();
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
