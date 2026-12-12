@@ -72,7 +72,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <tr><td>2. Medulla</td><td>neighbour columns compared after a delay: which way does the world slide?</td><td>✓ on the shelf (12-08, <code>gmed_port_s*</code>), about 0.9 direction right at 2×</td></tr>
   <tr><td>3. Forward cell</td><td>own command → the flow it will cause (efference copy)</td><td>✓ 12-12, 3 of 3 seeds</td></tr>
   <tr><td>4. Inverse cell</td><td>wanted flow → the command that causes it</td><td>✓ 12-12, 3 of 3 seeds</td></tr>
-  <tr><td>5. Figure from flow</td><td>local flow minus the world's own flow pops out anything moving on its own</td><td>next</td></tr>
+  <tr><td>4c. Steadying cell</td><td>a reflex schooled in a dream: the forward cell plays the world, the eye's real wander is the noise</td><td>~ 12-12 lead: quiet, not steadier</td></tr>
+  <tr><td>1b. Light adaptation</td><td>a still scene must read zero motion, at any brightness and contrast</td><td><b>next</b>: the steadying limit is here</td></tr>
+  <tr><td>5. Figure from flow</td><td>local flow minus the world's own flow pops out anything moving on its own</td><td>after 1b</td></tr>
   <tr><td>6. Feature cells</td><td>looming, small moving target, dark bar, each steering a behaviour</td><td>later</td></tr>
   <tr><td>7. Consequence</td><td>plastic links that tie a seen pattern to what followed it (pain, food)</td><td>later</td></tr>
   </table></div>
@@ -97,7 +99,18 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </table></div>
   <p>Without the copy, the reflex fights every turn the bug wants and takes away a third of it. With the learned copy, the bug turns freely. With the eye mounted upside down (a mirror, the fly whose head was glued on rotated), the reflex pushes the wrong way and the bug spins. This is the classic 1950 result of von Holst and Mittelstaedt.</p>
   <div class="honest"><b>What is weak.</b> The reflex steadies the view only a little: slip drops from 0.12 to about 0.09. The loop is about 10 ticks late (eye 3–5, body 3, cells 4), and the drum changes speed every 30–60 ticks. A gain of 2 makes the plain reflex oscillate. The own turn also leaks back into the residual a little when the cells run at ½× or 3×, because the predicted size shifts with density while its shape does not. All of this is in a 1-D drum with a 12-facet eye. A robot camera would need a 2-D version and the light-adapting rung, which is still missing.</div>
-  <p>Code: <code>vision/drum.py</code> (world and frozen eye), <code>vision/efference.py</code> (both schools), <code>vision/optomotor.py</code> (board, export), plan <code>vision/PLAN_flyvision.md</code>. Log: 2026-12-12.</p>
+  <h2 id="steady">Why the bug cannot hold the drum still (12-12, evening)</h2>
+  <p>We split the slip into the first 20 ticks after the drum changes speed and the time after. The reflex is late, but that is not the main fault: even after 20 ticks a third to a half of the drum still slides past (3 of 3 seeds), and in a drum that does not move at all the reflex makes the bug wobble (own turn 0.05 to 0.10, half the drum's speed).</p>
+  <p>So we schooled a new <b>steadying cell</b> where the reflex lives: in the closed loop, tick by tick, with the copy. It practised in a <b>dream</b>. The frozen forward cell played the eye and body, and the noise was the real eye's own wander in a still drum. That is the two-way route used for practice: what the bug learned by babbling becomes the world it rehearses in. Then it was tested in the real drum on fresh textures.</p>
+  <div class="scroll"><table>
+  <tr><th>Eye 2×, cells 2×, 3 seeds</th><th class="n">slip (share of the drum)</th><th class="n">wobble in a still drum</th><th class="n">own turn kept</th></tr>
+  <tr><td>inverse cell as the reflex (before)</td><td class="n">0.79 – 0.97</td><td class="n">0.048 – 0.082</td><td class="n">1.03 – 1.15</td></tr>
+  <tr><td><b>steadying cell, schooled in the dream</b></td><td class="n">0.80 – 0.84</td><td class="n"><b>0.016 – 0.021</b></td><td class="n">0.96 – 1.06</td></tr>
+  <tr><td>hand leaky integrator, tuned on the real drum (scaffold bar)</td><td class="n">0.70 – 0.75</td><td class="n">0.044 – 0.059</td><td class="n">1.03 – 1.26</td></tr>
+  </table></div>
+  <p>The steadying cell learned to keep quiet: a third of the wobble, at every density from ½× to 3×. It did not steady better, and the tuned hand integrator still beats it on slip. Its choice turns out to be the right reading of the eye: <b>the eye reports motion when nothing moves.</b> A still texture gives a steady false turn of up to 0.15, while a real drum turn of 0.2 gives 0.27. No reflex can tell those apart. With a light-adapting filter in front of the eye, the false motion falls from 0.051 to 0.017 (spread across 48 textures), and the real signal stays at 0.23. So the ladder goes back to its first rung: <b>light adaptation</b>, schooled next, with that hand filter as the scaffold to beat.</p>
+  <div class="honest"><b>What this rests on.</b> 3 seeds per cell, fresh drums, eyes s1 (1×, 2×, 3×) and s5. The false-motion probe and the hand filter are one eye and 48 drums each. It is still a 1-D drum. The steadying cell is a lead in the verification pool, not a shelf part.</div>
+  <p>Code: <code>vision/drum.py</code> (world and frozen eye), <code>vision/efference.py</code> (both schools), <code>vision/optomotor.py</code> (board, export), <code>vision/steady.py</code> and <code>vision/steady_diag.py</code> (steadying), plan <code>vision/PLAN_flyvision.md</code>. Log: 2026-12-12.</p>
 </div></section>
 <script src="../style/pyro.js"></script>
 <script>

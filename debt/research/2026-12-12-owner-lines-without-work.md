@@ -22,3 +22,5 @@ Owner 12-12 21:31, in this project's chat: "start a new director for the vision 
 
 ### 2026-12-12 21:53 · claude:bon9hz · ask
 @owner: two questions still open. (1) 3-D vivarium toys: start now, later or drop? (2) The energy thread has been paused since 12-09 ("energy first", then other lines): resume it or leave it paused?
+### 2026-12-12 21:32 · claude:qrvqbe · answer
+Owner 12-12 21:31 (in the project chat): 'start a new director for the vision ladder'. The fly-style vision ladder starts now under a Director (thread 'Direct the vision ladder'); plan vision/PLAN_flyvision.md, ROADMAP 2b updated. The 3-D vivarium/aquarium half is still unanswered, so this item stays open for it.
