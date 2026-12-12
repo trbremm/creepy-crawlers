@@ -65,6 +65,16 @@ Turning the door into a gate today would mark every ready part not ready. That i
 - **D2. "Ready" on the shelf means through the door.** Changes the shelf rule for both agents; most of the 93 would drop to experimental until stages 2–3 land.
 - **D3. Creature boards live as wiring files.** The mixed relay-into-fly board already does (`boards/mixed.json`); the toys still wire their parts in JavaScript.
 
+## What the toys need (from "Feed toys from compiled research", PR 179, 12-12)
+The toys pipeline (`volumes/TOYS.md`, `python -m volumes.toys`) uses field-board-v1 unchanged. Its asks map onto the stages:
+1. Weights from shelf checkpoints, not `docs/fly` exports: stage 2 (fly adder on the shelf; compiler thread).
+2. Kernels by shelf id: stage 3.
+3. **Glue ops on arrows** (gain, rotate by an arrow, clip, take a component) so creature gains and seams leave page code: new, needed for D3. Proposal: allow them as declared geometry adapters beside `dip_x`/`dip_y`, each counted as `geometry` in the board's volume share, with constants written in the wiring file (no defaults). A gain that is really a tuned hand rule then shows up as a number in the board, where the door and the reviewer can see it.
+4. Seed × density variants as a build parameter: stage 3 (the part selector already carries density; add seed for shelf ids).
+5. Mixed kernels and tick rates: stage 4 (`tick` on ports).
+
+Field names for 3–5 are agreed here before the compiler thread implements them.
+
 ## What stays out
 - Control flow and conditionals in the wiring. A choice is a trained part (a gate cell), not a feature of the IR.
 - Schools and experiments stay free of the IR; it applies at the shelf door.
