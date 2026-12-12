@@ -22,6 +22,18 @@ Run `python biped/human_spatial_demo.py` from the repository root. Against the [
 
 The replay is generated with `python biped/human_spatial_demo.py --out human-spatial-replay.json`, using a fresh path. It records MuJoCo forward kinematics for four prescribed sweeps of 25 frames, each with 23 world-space landmarks in metres. The driver sets joint angles and, for the hip hinge, pelvis pitch before calling `mj_forward`. The pelvis translation stays fixed. The resulting 47,257 bytes matched the browser draft byte for byte with Python 3.13.5, MuJoCo 3.3.7 and NumPy 2.5.4. SHA-256 `0f92a93d62c6621d9965848b5d0b24572d7dd819b7727c72776adaf7c8c2d1e8`.
 
+### First lift on the free pelvis
+
+The [human controller interface](HUMAN_WALK.md) and
+`python biped/human_walk_probe.py` expose the first-lift diagnostic. Across
+three initial velocity perturbations and their mirrors, the joint servo
+retained both contacts at 200 ms. Touch authorized all six lifts before
+weight transfer and none cleared the floor. The gait fixture never loaded
+the opposite sole past 0.679 body weights, below the 0.75 authorization
+threshold. The [live and replay results](../log/2026-12-12/0627-first-human-biped-lift-stalls-at-weight-transfer.md)
+record where the transfer stopped and what the load-history comparison
+still needs.
+
 ## Foundation benchmark
 
 `SpatialBody()` selects the 18-actuator benchmark used in the original spatial standing and body-map experiments. It has a free pelvis, two three-axis spine joints, three-axis hips, knees and two-axis ankles. `SpatialBody.drive()` accepts a dictionary of joint torques in N m. `angles()`, `velocities()` and `contacts()` expose local measurements. The walking controller in `world.py` uses its own planar model.

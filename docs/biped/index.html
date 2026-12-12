@@ -104,6 +104,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Still weak</b>: a sudden stop from 1.1 m/s can fell it (2 of 3 gain seeds in one toy world). The human schools started from the robot's gains, so they had more generations in all.</li>
     <li><b>Arms matter less on this body</b> (3.5 kg arms on a 41 kg trunk, against 2 kg on 4 kg): with arms re-schooled too, 90% of fresh runs stay up against 95% without; backward shoves while standing are held either way (100% vs 98%); speed and marks are a little better (0.82–0.86 m/s when told 0.8, mark miss 0.07–0.18 m), plain walking a little worse in 2 of 3 seeds. The seeds disagree on how the arms should swing.</li>
   </ul>
+  <h2 id="spatial-first-lift">Can the spatial biped tell when to lift?</h2>
+  <p>The 29-joint spatial body kept both feet on the floor for 200 ms in three perturbed starts and their reflections. With the desire to advance held fixed, contact on the supporting foot triggered six lift attempts. None cleared the floor.</p>
+  <p>In a fixed replay, a 60 ms pressure-history rule could distinguish sustained support from a 20 ms pulse with the same final load. In the live body, the transfer put at most 68% of body weight on the supporting sole, short of the 75% threshold. The next test needs a transfer that unloads the other foot enough to test the rule live.</p>
   <h2 id="results">Results</h2>
   <div id="resultsBody">
   <p>Every school here keeps the shelf adders frozen and learns only the board's wiring gains (9 for standing, 16 for walking) by evolution, with exact sums plus noise standing in for the parts. The tests are fresh worlds with the real shelf adders (seeds 1, 2, 3) at ½×, 1×, 2× and 3× point density, never seen in a school.</p>
