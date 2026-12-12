@@ -13,6 +13,8 @@ class DoorTests(unittest.TestCase):
         self.assertEqual(D.density_record({"bar_density": "x", "density_test": "y"}), ("legacy", None))
         state, passed = D.density_record({"density": {"tested": {"0.5": False, "1": True, "3": True}}})
         self.assertEqual((state, passed), ("recorded", [1.0, 3.0]))
+        gap = {"density": {"verdict": "gap", "tested": {"0.5": None, "1": True, "2": None, "3": None}}}
+        self.assertEqual(D.density_record(gap), ("none", None))
 
     def test_report_shape(self):
         rows = D.report()
