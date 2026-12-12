@@ -6,6 +6,7 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 | Prompt | Guide | Responsibility |
 | --- | --- | --- |
+| Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Turn a high-level request into a verified outcome by coordinating the roles needed to deliver it. |
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Review recent work on main and other branches, verify it, and integrate what the evidence supports. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |

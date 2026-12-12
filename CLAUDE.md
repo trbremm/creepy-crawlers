@@ -1,5 +1,7 @@
 # Volumetric networks: handoff
 
+@AGENTS.md
+
 **Before designing or training a volume, read [How to develop a new volume](DEVELOP_VOLUMES.md).** It covers choosing the shape and topology, testing both with controls, and reusing the extrapolation school's findings.
 
 This folder continues a long research thread (claude.ai project "Moire AI research"). The owner's stubborn idea is that emergent, regular, multiscale patterns (like moiré) can be turned into tools for machine learning. It has since grown into **volumetric networks**: neurons laid out in space, wired only to their neighbours, with structure (clusters, modules) that can be seen, cut and combined.
