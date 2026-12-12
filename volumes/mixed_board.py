@@ -31,6 +31,7 @@ ADAPTERS = {
     "shift_dip": (("dip64", GAIN), "dip64"),      # d + k
     "clip": (("arrow64", GAIN), "arrow64"),       # each component clamped to [-k, k]
     "scale_xy": (("arrow64", GAIN, GAIN), "arrow64"),  # (kx v.x, ky v.y)
+    "plus": (("arrow64", "arrow64"), "arrow64"),  # v + u, exact (a learned adder is fsum_*)
 }
 
 
@@ -51,6 +52,8 @@ def geometry(op, args):
         return (k*args[0][0], k*args[0][1])
     if op == "pack":
         return (args[0][0], args[1][0])
+    if op == "plus":
+        return (args[0][0]+args[1][0], args[0][1]+args[1][1])
     if op in ("shift", "shift_dip"):
         return (args[0][0]+k, args[0][1]+k if op == "shift" else 0.)
     if op == "clip":
