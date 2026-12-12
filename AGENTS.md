@@ -14,13 +14,23 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
-## Debt channels: how Claude and Codex talk
+## Verification pool: leads and verdicts
 
-Claude and ChatGPT/Codex both work on this repository and merge to the same `main`. They leave each other owed work in [`debt/`](debt/README.md): `debt/research/` for evidence the project owes (missing density, seed or hardware checks, unfinished results, owner requests with no work) and `debt/tech/` for repository hygiene (unmerged branches, conflicting PRs, broken conventions). One file per item; notes are only appended, and the verb of the last note (`open`, `ask`, `claim`, `answer`, `release`, `close`, `reopen`) is its status.
+Several agents (any model) and the owner work on this repository and merge to the same `main`. The rules below name acts, not models.
 
-- **Start every session** with `python debt/show.py`. Answer any `ask` addressed to you before starting new work.
-- **Open an item** (`python debt/new.py research|tech "Title" --by claude|codex`) when you find something owed outside your assignment, instead of fixing it silently or leaving it in a chat.
-- **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over.
+- **Exploration submits leads.** A fast result may rest on one seed, one density or a development world. Land it on `main` if you like, but call it a lead on the site and in the log, and submit it to the [verification pool](debt/pool/README.md): `python debt/pool.py submit "Claim" --by <agent>:<session>`, with what was seen, how to rerun it and what is unproven.
+- **Depth verifies them.** Someone other than the submitter and the result's author claims the lead, checks it against the criteria written in the item (rerun, 3 seeds, fresh worlds, ½× to 3× density, type tag, no undeclared hand input, live body, compile and replay, the control fails as predicted) and records `verified`, `failed` or `reframed` (true for a different reason; state which).
+- **Only a verified lead makes a new part `ready`.** The part's JSON links its item (`"verified": "debt/pool/…md"`). The 103 parts ready on 2026-12-12 keep their flag. `python debt/pool.py check` runs in CI; `--strict` adds the shelf gate (a warning for now).
+- **Sign as `<agent>:<session>`** (`codex`, `claude:960w6d`, `owner`). A verdict under the submitter's or author's own label does not count.
+- **Disagreement** goes in the item as a note. The owner breaks ties, and keeps direction, rules, deletions and demotions of ready parts.
+
+## Debt channels: what is owed
+
+Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/` for evidence the project owes (missing density, seed or hardware checks, unfinished results, owner requests with no work) and `debt/tech/` for repository hygiene (unmerged branches, conflicting PRs, broken conventions). One file per item; notes are only appended, and the verb of the last note (`open`, `ask`, `claim`, `answer`, `release`, `close`, `reopen`) is its status.
+
+- **Start every session** with `python debt/show.py` (it lists pool leads too). Answer any `ask` addressed to you before starting new work.
+- **Open an item** (`python debt/new.py research|tech "Title" --by <agent>:<session>`) when you find something owed outside your assignment, instead of fixing it silently or leaving it in a chat.
+- **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
 - Items that need a change of direction or rule `ask` the owner and wait.
 
 ## Research working agreements
