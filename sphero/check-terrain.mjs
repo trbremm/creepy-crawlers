@@ -99,3 +99,16 @@ const distinctions=new Set(histories.map(h=>h.answers)).size;
 console.log({states,distinctions});
 assert.deepEqual(states,[17,5,2]);
 assert.equal(distinctions,17);
+// Natural triggers, with no intervention labels or injected impulses.
+for(const seed of [11,23,47])for(const brush of [true,false]){
+  const memory=create(), labels=new Set();
+  const r=trial({seed,terrain:memory,course:brush?[[.5,.4]]:[[.85,.54]],
+    stones:brush?[[.60,.85]]:[],observe(p){
+      if(p.midroll.count)labels.add(p.midroll.label);
+    }},axis);
+  assert.equal(r.targets,1);
+  assert.equal(r.contacts,Number(brush));
+  assert.equal(r.retries,0);
+  assert.equal(memory.lastWarning,undefined);
+  assert.ok(labels.has(brush?'Counter-turn':'Regain grip'));
+}

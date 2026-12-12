@@ -99,6 +99,10 @@ export function arenaView(canvas, arena) {
       const [x,y]=point(cell.center);
       pen.circle(x,y,5,{col:'#a43b1c',seed:21,w:3});
     }
+    if(pilots[0].retreat){
+      const [x,y]=point(pilots[0].retreat);
+      pen.circle(x,y,6,{col:'#a43b1c',seed:25,w:2});
+    }
     if(pilots[0].detour){
       const [x,y]=point(pilots[0].detour);
       pen.circle(x,y,7,{col:Pyro.tint('moss',.95),seed:17,w:2});
@@ -115,6 +119,10 @@ export function arenaView(canvas, arena) {
       const [x, y] = point(pilot.ball.pos);
       const ghost = i === 1;
       const r = sphereRadius;
+      if(!ghost && pilot.midroll?.cooldown>0){
+        pen.circle(x,y,r+7+(18-pilot.midroll.cooldown)*.8,
+          {col:Pyro.tint('moss',pilot.midroll.cooldown/18),seed:11,w:2});
+      }
       if (ghost) {
         pen.circle(x, y, r + 4, { col: ghostInk, seed: 13, w: 2.1 });
       } else {

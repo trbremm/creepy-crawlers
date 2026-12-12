@@ -34,7 +34,7 @@ export const heldOut = [
   { course: [[1.23, 0.91]], seed: 127 },
 ];
 
-export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true, terrain = null }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
+export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true, reflex = true, terrain = null, balance = true, observe = null }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
   class Rig extends sensors.SensorRig {
     constructor(options) { super({ ...options, seed }); }
   }
@@ -43,25 +43,34 @@ export function run({ course, seed, body, speed = 0, stones = [], rememberContac
   runner.pace = pace;
   runner.axis = axis;
   runner.stones = stones;
-  runner.terrain = learned ? terrain : null;
+  runner.terrain = learned && rememberContact ? terrain : null;
   runner.rememberContact = rememberContact;
+  runner.reflex = reflex;
+  runner.balance = balance;
   if (speed) {
     runner.ball.velocity = [0,-speed];
     runner.ball.rim = [0,-speed];
     for (const pose of runner.observations) pose.velocity = [0,-speed];
   }
-  let yaw = 0;
+  let yaw = 0, maxStep=0, stalledTicks=0;
+  const {ball,rig,recall,queue}=runner;
   runner.bodyResponse = body ?? [1, 1];
   if (learned) {
     runner.frontHistory = experience.memories.ahead;
     runner.calibrate = true;
   }
   for (let tick = 0; tick < 1100 && !runner.finished(course.length); tick++) {
+    observe?.(runner,tick);
+    const previous=runner.ball.pos;
     runner.step(course);
+    if(ball!==runner.ball || rig!==runner.rig || recall!==runner.recall || queue!==runner.queue)
+      throw new Error('Pilot state replaced during a run');
+    maxStep=Math.max(maxStep,Math.hypot(...ball.pos.map((v,i)=>v-previous[i])));
+    if(runner.contact)stalledTicks++;
     yaw += Math.abs(runner.ball.yawRate) * twin.dt;
   }
   return {
-    predicted: Boolean(runner.predicted), contacts: runner.contacts, yaw, targets: runner.index, total: course.length, seconds: runner.time,
+    retries:runner.retries, maxStep, stalledTicks, predicted: Boolean(runner.predicted), contacts: runner.contacts, yaw, targets: runner.index, total: course.length, seconds: runner.time,
     hits: runner.hits, drive: runner.energy.driveJoules,
     supply: runner.energy.supplyJoules, reserve: runner.reserve, exhausted: runner.outOfEnergy,
   };
