@@ -17,8 +17,8 @@ Conditions, each read from the part's metadata without loading weights:
   no_hand   no input declared as a handwritten scaffold
   compiles  the compiler can load these weights into a board (an exported kernel exists)
 
-Proposed `density` block in a part's JSON (stage 2, agreed in debt/tech before it is required):
-    "density": {"tested": {"0.5": false, "1": true, "2": true, "3": true},
+`density` block in a part's JSON (written by library/density_status.py --write; null = not tested):
+    "density": {"verdict": ..., "tested": {"0.5": false, "1": true, "2": true, "3": true},
                 "bar": "the criterion each density was held to", "seeds": 3,
                 "source": "log/... or results/... file with the numbers"}
 """
@@ -34,9 +34,12 @@ CONDITIONS = ("port", "links", "density", "made_of", "no_hand", "compiles")
 
 
 def exported_ids(root=S.ROOT):
-    """Shelf ids whose weights the compiler can load today (volumes/boards/*.weights.json)."""
+    """Shelf ids whose weights the compiler can load: volumes/boards/*.weights.json and the generic
+    strip kernel's exports volumes/boards/strip/<id>.d<density>.weights.json."""
     ids = set()
-    for path in sorted((root/"volumes/boards").glob("*.weights.json"), key=lambda p: p.name):
+    boards = root/"volumes/boards"
+    paths = [*boards.glob("*.weights.json"), *(boards/"strip").glob("*.weights.json")]
+    for path in sorted(paths, key=lambda p: p.as_posix()):
         data = json.loads(path.read_bytes())
         if isinstance(data, dict) and data.get("id"):
             ids.add(data["id"])
@@ -46,7 +49,10 @@ def exported_ids(root=S.ROOT):
 def density_record(meta):
     """(state, passed densities or None). state: 'recorded', 'legacy' or 'none'."""
     block = meta.get("density")
-    if isinstance(block, dict) and isinstance(block.get("tested"), dict) and block["tested"]:
+    tested = block.get("tested") if isinstance(block, dict) else None
+    # A record counts only if some density other than 1x was actually tested (true or false);
+    # None marks an untested density (a written-down gap), which the door still counts as missing.
+    if isinstance(tested, dict) and any(float(k) != 1 and isinstance(v, bool) for k, v in tested.items()):
         passed = sorted(float(k) for k, ok in block["tested"].items() if ok is True)
         return "recorded", passed
     if meta.get("bar_density") and meta.get("density_test"):

@@ -36,6 +36,8 @@ Six conditions a part needs before a board may use it, read from metadata only:
 
 Turning the door into a gate today would mark every ready part not ready. That is why it starts as a warning.
 
+**Update 12-12 21:20** (after the density blocks and the generic strip kernel, PR from "Direct the volume compiler"): ready parts 103; port 97, averaged links 46, density tested beyond 1× 84, made_of 103, no hand input 93, compiles 72. **Through the door: 35 of 103.** The largest remaining gap is links metadata (51 first misses), owed in `debt/tech/2026-12-12-volume-metadata-does-not-record-density.md`.
+
 ## Stages
 
 ### 1. See the gap (done in this PR, additive)
