@@ -1,5 +1,7 @@
 # Working on Creepy Crawlers
 
+To start a new supervisor chat, use the [research supervisor template](SUPERVISOR.md).
+
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
 
 Use handwritten parts as [scaffolding](SCHOOLS.md#build-with-scaffolding). Give a missing capability a working stand-in so the rest of the board can be built and tested. Name what the scaffold supplies, which port its replacement will inherit, and what evidence would let you retire it. Apply this to code written by an agent as well.
