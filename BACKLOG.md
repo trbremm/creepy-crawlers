@@ -4,6 +4,10 @@ Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line
 
 ## 1. Foundation
 
+### Listening tree
+
+The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-firefly.md) holds a phase through a blink. The handwritten controller maps relay level to a step of zero or one leaf per seven hops. Compare a learned replacement at that port with the same frozen relay and router. First replay brief glints and sustained light followed by identical misses. Then require all 384 closed-loop cases on fresh placements, including departure, before retiring the threshold. Compare tick costs separately when varying cadence.
+
 ### 1.1 Grow a working circuit
 
 - **Gap.** Existing density tests compare independently constructed circuits. They do not establish that a circuit can grow while retaining what it learned.
