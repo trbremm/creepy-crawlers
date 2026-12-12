@@ -46,10 +46,11 @@ function save(){
   }catch{storageAvailable=false;}
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
 }
-const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister);
+const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister,TreeCore);
 let terrain=newTerrain();
 function configureEnergy(){
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
+  terrain.mode=$('tree-mode').value;
   pilots[0].terrain=$('remember-contact').checked ? terrain : null;
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
@@ -59,7 +60,7 @@ function configureEnergy(){
     pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
   }
 }
-for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact'])$(id).onchange=()=>{configureEnergy();draw();};
+for(const id of ['drive-budget','energy-pacing','axis','axis-swap','remember-contact','tree-mode'])$(id).onchange=()=>{configureEnergy();draw();};
 $('terrain-level').onchange=()=>draw();
 function forgetTerrain(){
   terrain=newTerrain();
@@ -84,7 +85,7 @@ function reset(){
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
-  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
+  $('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
   course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
@@ -97,7 +98,7 @@ function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
   if(pilots.every(p=>p.finished(course.length)))return;
   $('drive-budget').disabled=true;
-  $('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
+  $('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -137,6 +138,11 @@ function draw(){
   drawArena(pilots,course,terrain.levels[layer]);
   const counts=terrain.levels.map(cells=>cells.size);
   $('terrain-count').textContent=counts[0]+' places · '+counts[1]+' patches · '+counts[2]+' regions';
+  const warning=terrain.lastWarning;
+  $('tree-state').textContent=warning ?
+    'Last bump · region '+(warning.root>0?'on':'off')+' · patches '+
+    warning.patches.map(x=>x>0?'●':'○').join(' ')+' · '+terrain.reads+' places queried on the last approach' :
+    'Waiting for a bump';
   $('terrain-state').textContent=!pilots[0].terrain ? 'Map bypassed' :
     pilots[0].predicted ? 'Recalled a blocked place before contact' :
     pilots[0].contacts ? 'Bump stored for the next trip' :

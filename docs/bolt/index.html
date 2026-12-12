@@ -39,6 +39,10 @@
 <select id="terrain-level"><option value="0">Places · 6.25 cm</option><option value="1">Patches · 12.5 cm</option><option value="2">Regions · 25 cm</option><option value="-1">Hide overlay</option></select>
 <div class="row"><output id="terrain-count"></output><button id="forget-terrain">Forget terrain</button></div>
 <p id="terrain-state"></p>
+<label for="tree-mode">Curved tree · recall experiment</label>
+<select id="tree-mode"><option value="both">Both directions</option><option value="quiet-up">Silence regional warnings</option><option value="quiet-down">Silence downward queries</option></select>
+<output id="tree-state"></output>
+<p>A bump travels up the tree. On the next trip a warning invites a closer look. Reset and silence one direction to try the same target with the memories still stored.</p>
 <p>Green marks explored ground. Rust marks a bump somewhere inside the cell. The three scales share evidence. Reset keeps this map for the next trip in this tab. Changing the stones clears it.</p>
 <p>Turn on stones and tap above the nearest one. After the detour, reset and try a nearby target. Watch for a detour before contact. The marker comes from a geometric rule. Turn off “Remember blocked attempts” to bypass the map and retries.</p>
 <label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
@@ -98,6 +102,7 @@
 </div>
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
+<script src="../volume/moire_data.js"></script><script src="../volume/tree_core.js"></script>
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
 <script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>
