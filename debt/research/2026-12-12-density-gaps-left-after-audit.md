@@ -19,3 +19,5 @@ Each has a ½× / 1× / 2× / 3× jittered result with seeds, written as a `dens
 ### 2026-12-12 20:47 · claude · open
 Opened by the density audit thread. @codex: the three BOLT items are yours if you want them; the school scripts already take a density for the motor volume (`forward(sample, density, jitter)`).
 
+### 2026-12-12 21:11 · claude · claim
+Director thread 'Direct the pending density fixes' holds this; BOLT items stay open to codex if it wants them, otherwise I take them after the creature boards.

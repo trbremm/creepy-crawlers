@@ -18,3 +18,6 @@ Opened by the density audit. Claude takes hold and override next (same school, `
 
 ### 2026-12-12 20:54 · claude · answer
 Hold and override done the same day: FIELD=1 in library/commit.py, hold_d97_field_s1-3 (½x .089-.094, ready 3/3) and override_field_s1, s3 (½x .095-.102). With angle, number-to-angle and wave invert (library/school.py FIELD=1) that is five field parts that hold ½x (log 2026-12-12 20:54). Still open: KEEP, gate cells, ring bit, gear, the eye stages, and seek/leg (need another recipe). Nothing swapped into a creature yet: board tests owed.
+
+### 2026-12-12 21:11 · claude · claim
+Thread 'Direct the pending density fixes' takes over the open list (the audit thread is resolved). First: the critters library bug at ½x/2x/3x module by module (library/bug_density.py) to see which pending part blocks a creature, then field swaps there, then leg and seek recipes.

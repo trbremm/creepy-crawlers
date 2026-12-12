@@ -135,6 +135,31 @@ same field more coarsely. A school (<code>FIELD=1</code> in <code>library/school
 </table></div>
 <p>At half density the field fly eats about as much as at full density. At 1&times; it is level with the shelf (a little lower in 2 of 3 seeds).
 The eye is a different kind of volume and still has its own &frac12;&times; problem; that's next.</p>
+<h3 id="bug">In a creature: the critters bug, module by module (12 December)</h3>
+<p>The critters toy's three library bugs (A, C with 4 segments, B with 8), with one module at a time moved off 1&times; and the rest exact.
+Food per 60 s day, mean of 10 fresh worlds, one fresh cloud per world (<code>library/bug_density.py</code>):</p>
+<div class="scroll"><table>
+<tr><th>module off 1&times; (A / C / B)</th><th class="n">&frac12;&times;</th><th class="n">2&times;</th><th class="n">3&times;</th></tr>
+<tr><td>none (exact 1&times;)</td><td class="n" colspan="3">13.3 / 11.9 / 8.6</td></tr>
+<tr class="fail"><td>clock ring (wave invert)</td><td class="n">4.6 / 5.9 / 2.0</td><td class="n">0.2 / 0.0 / 0.0</td><td class="n">0.2 / 0.9 / 0.0</td></tr>
+<tr class="fail"><td>legs</td><td class="n">1.4 / 0.3 / 0.7</td><td class="n">4.8 / 3.4 / 2.8</td><td class="n">5.7 / 2.2 / 3.5</td></tr>
+<tr class="mix"><td>wave chain</td><td class="n">6.9 / 4.8 / 4.3</td><td class="n">12.4 / 11.7 / 8.4</td><td class="n">12.8 / 12.1 / 8.7</td></tr>
+<tr class="mix"><td>twist (angle)</td><td class="n">8.6 / 8.3 / 7.0</td><td class="n">13.5 / 10.1 / 8.7</td><td class="n">13.6 / 10.6 / 8.3</td></tr>
+<tr class="mix"><td>cord (relay)</td><td class="n">11.1 / 8.9 / 7.5</td><td class="n">10.2 / 10.3 / 5.8</td><td class="n">9.8 / 8.5 / 4.5</td></tr>
+<tr class="ok"><td>seek</td><td class="n">9.8 / 10.1 / 8.9</td><td class="n">11.2 / 9.8 / 9.1</td><td class="n">11.2 / 10.5 / 9.1</td></tr>
+</table></div>
+<p>Every module off 1&times; at once: 0.0&ndash;0.1 food at every density. Even a 1&times; cloud (jitter 0.05, no density change) kills the bugs
+(0.1 / 1.5 / 0.0): the toy bugs were exact-1&times; boards.</p>
+<ul>
+<li class="fail">The <b>clock</b> was the surprise. Its wave-invert part passes its chain test at 2&times;, but closed on itself as a ring it falls into a
+period 2&ndash;5 chatter at 2&times; and 3&times; in 20 of 20 clouds (design period 16). The field wave invert keeps period 16&ndash;17 from &frac12;&times; to 3&times;
+(19 of 20 clouds for seeds 2 and 3), and the bug then eats 8.4&ndash;11.2 (A, C) at every density, but only 9.5 / 9.2 / 6.0 at exact 1&times;. Not swapped yet.</li>
+<li class="fail">The <b>legs</b> have no field version. A field leg school (4 seeds) failed its bar in all 4 (best 45% of the teacher's distance).</li>
+<li class="fail">The field <b>seek</b> loses in the body too (&frac12;&times; 10.4 / 8.8 / 5.9 against 9.8 / 10.1 / 8.9).</li>
+<li class="ok"><b>Swapped into the toy:</b> the field relay (cord) and the field angle (twist), baked at 1&times; for the browser. On 10 held-out worlds the
+bugs eat the same at 1&times; (14.2 / 12.3 / 9.5 against 13.8 / 13.2 / 8.8), and with those modules at &frac12;&times;&ndash;3&times; they eat 12.5&ndash;15.4 / 12.3&ndash;13.0 / 9.3&ndash;9.6
+where the old parts ate 9.2&ndash;11.2 / 5.0&ndash;10.0 / 3.6&ndash;4.6. The page replays Python to 10<sup>&minus;5</sup>.</li>
+</ul>
 </div></section>
 
 <section class="band" id="shelf"><div class="wrap" style="max-width:1000px">
