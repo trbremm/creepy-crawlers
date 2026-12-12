@@ -94,7 +94,7 @@ and 787. To reproduce the fixture, run
 `node volumes/bench/capture_fly_artifact.mjs <new-fixture.json>`.
 The capture checks the original 20,000-tick input fingerprint for each
 world before saving its prefix. See the [compiler backlog](BACKLOG.md)
-for the remaining quickstart work.
+for the next deployment and part reuse work.
 
 ## Descriptor scripts
 
