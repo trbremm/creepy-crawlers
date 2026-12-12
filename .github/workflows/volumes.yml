@@ -1,0 +1,27 @@
+name: Volume compiler
+on:
+  push:
+    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
+  pull_request:
+    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build, replay and compile on CPU
+        run: |
+          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir
+          python -S volumes/check_engine.py
+          python -S -m volumes.drf build volumes/examples/latch.json --out latch.json
+          python -S -m volumes.drf verify latch.json
+          for name in relay fly; do
+            python -S -m volumes.drf build volumes/boards/$name.json --out $name.json
+            python -S -m volumes.drf verify $name.json
+            python -S -m volumes.drf native $name.json --out $name-native
+          done

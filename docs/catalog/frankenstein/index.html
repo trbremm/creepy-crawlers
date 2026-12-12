@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrFrankenstein · Parts by capability</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#242f2a;background:#f6f2e8;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1180px;padding:24px;margin:auto}
+header{background:#193b35;color:#fff9e8;border-bottom:5px solid #b87d45}
+header a{color:#ffda9e;text-underline-offset:4px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;margin:0}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.15;letter-spacing:-.03em}
+h2{font-size:30px}
+.top,.tools,.heading,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{margin-bottom:20px;font-size:14px}
+.tag,small{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header p{margin:6px 0;color:#c6ddd1}
+#stats{display:flex;flex-wrap:wrap;gap:14px 28px}
+#stats span{color:#c6ddd1;font-size:14px}
+#stats b{font:30px Georgia,serif;display:block;color:white}
+.tools{margin:0 0 24px}
+input,select,button{font:inherit;color:inherit;border:1px solid #c9c4b4;background:#fffdf6;border-radius:6px;padding:10px 12px}
+input{width:100%;min-width:0}
+.tools label:first-child{flex:1;min-width:210px}
+.tools label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select{font-weight:400;font-size:16px}
+button,summary,select{cursor:pointer}
+button:hover,summary:hover{background:#eee9d9}
+:focus-visible{outline:3px solid #cf7928;outline-offset:3px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px}
+nav{display:grid;gap:5px;align-content:start}
+nav button{display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border-color:transparent;font-size:15px}
+nav button[aria-pressed=true]{background:#205746;color:white}
+nav b{font-size:13px;font-variant-numeric:tabular-nums}
+.heading{margin-bottom:12px}
+#count,.muted,footer{font-size:14px;color:#535d52}
+article{border:1px solid #d5cfbd;border-radius:9px;margin-bottom:16px;background:#fffcf4;overflow:hidden}
+article>.row{padding:16px 18px;border-bottom:2px solid #b68b5c}
+h3{font-size:22px}
+small{color:#6e5436}
+details+details{border-top:1px solid #e6e1d4}
+summary{padding:10px 18px}
+summary::marker{color:#8e724a}
+code,pre{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+summary code{font-weight:bold}
+.badge{font-size:12px;border-radius:4px;background:#e9e9e2;padding:3px 8px;float:right;margin-left:6px}
+.ready{background:#d6ecdd;color:#145035}
+.held,.missing{background:#f9dfcb;color:#843c19}
+.info{padding:2px 18px 16px;background:#f7f5ea;overflow-wrap:anywhere;font-size:14px}
+.info p{margin:8px 0}
+pre{margin:8px 0}
+footer{padding:18px 0;border-top:1px solid #c9c4b4}
+#clear{padding:6px 10px;font-size:14px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:18px}nav{grid-template-columns:1fr 1fr}nav button{background:#ebe7d8;font-size:14px;padding:7px;gap:5px}main,header>div{padding:16px}.tools label{flex-grow:1}.tools label:first-child{flex-basis:100%}.tools select{width:100%}summary{padding:10px}summary code{font-size:12px}#stats b{display:inline;font-size:22px;margin-right:5px}#stats{gap:8px 16px}}
+</style>
+<header><div>
+<div class="top"><span class="tag">Creepy Crawlers &nbsp; / &nbsp; Parts library</span><a href="../index.html">Browse the original shelves ↗</a></div>
+<div class="row"><div><h1>DrFrankenstein</h1><p>Find a part by the job it does.</p></div><div id="stats"></div></div>
+</div></header>
+<main>
+<div class="tools">
+<label>Search parts<input type="search" id="query" placeholder="Try fear, steer, gate_rest or a checkpoint name"></label>
+<label>School status<select id="status"><option value="">All statuses</option><option value="ready">Ready</option><option value="experimental">Experimental</option><option value="held">Held</option><option value="missing">Missing weights</option></select></label>
+<label>Structure<select id="kind"><option value="">All structures</option></select></label>
+<label>Port description<select id="port"><option value="">Any</option><option value="yes">Recorded</option><option value="no">Missing</option></select></label>
+</div>
+<div class="layout">
+<aside><nav aria-label="Capability shelves" id="shelves"></nav>
+<p class="muted">Ready means the school marked the checkpoint ready and it has no hold. Check its port, timing and evidence before connecting it.</p>
+<button id="clear">Reset filters</button>
+</aside>
+<section><div class="heading"><h2 id="title">All shelves</h2><span id="count" aria-live="polite"></span></div><div id="list"></div></section>
+</div>
+<footer>Read-only index of <code>library/parts</code>. Paths start at the project root. To refresh after adding a part, run <code>python -m volumes.shelves --build</code>.</footer>
+</main>
+<script src="shelves.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const {parts,shelves}=FRANKENSTEIN;
+const statusNames={ready:"Ready",held:"Held",experimental:"Experimental",missing:"Missing weights"};
+const order=Object.keys(statusNames);
+function el(parent,tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!=null) node.textContent=text;
+ if(cls) node.className=cls;
+ parent.append(node); return node;
+}
+for(const [n,name] of [[Object.keys(shelves).length,"Shelves"],[new Set(parts.map(p=>p.job)).size,"Jobs"],[parts.length,"Checkpoints"],[parts.filter(p=>p.status==="ready").length,"Ready"]]){
+ const item=el($("stats"),"span"); el(item,"b",n); item.append(name);
+}
+for(const k of [...new Set(parts.map(p=>p.kind))].sort()) $("kind").add(new Option(k,k));
+let selected="";
+const menu={"":"All shelves",...shelves};
+for(const [key,name] of Object.entries(menu)){
+ const button=el($("shelves"),"button",name);
+ button.dataset.shelf=key; el(button,"b");
+ button.onclick=()=>{selected=key;render()};
+}
+function render(){
+ const q=$("query").value.trim().toLowerCase();
+ const found=parts.filter(p=>(!$("status").value||p.status===$("status").value)&&
+   (!$("kind").value||p.kind===$("kind").value)&&
+   (!$("port").value||Boolean(p.port)===($("port").value==="yes"))&&
+   [p.id,p.job,p.kind,p.label,JSON.stringify(p.port)].join(" ").toLowerCase().includes(q));
+ for(const btn of $("shelves").children){
+  const k=btn.dataset.shelf;
+  btn.setAttribute("aria-pressed",String(k===selected));
+  btn.lastChild.textContent=found.filter(p=>!k||p.shelf===k).length;
+ }
+ const visible=found.filter(p=>!selected||p.shelf===selected);
+ $("title").textContent=menu[selected];
+ $("count").textContent=visible.length+" checkpoint"+(visible.length===1?"":"s");
+ const list=$("list");list.replaceChildren();
+ if(!visible.length) el(list,"p","No matches here. Choose another shelf or reset the filters.");
+ for(const key of Object.keys(shelves)){
+  const group=visible.filter(p=>p.shelf===key);
+  for(const job of [...new Set(group.map(p=>p.job))].sort()){
+   const rows=group.filter(p=>p.job===job).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status));
+   const card=el(list,"article"),head=el(card,"div",null,"row"),caption=el(head,"div");
+   el(caption,"small",shelves[key]); el(caption,"h3",rows[0].label);
+   el(head,"span",rows.filter(r=>r.status==="ready").length+" of "+rows.length+" ready","muted");
+   for(const p of rows){
+    const detail=el(card,"details"),summary=el(detail,"summary");
+    el(summary,"span",statusNames[p.status],"badge "+p.status);
+    el(summary,"code",p.id);
+    const info=el(detail,"div",null,"info");
+    el(info,"p",[p.kind,p.field?"continuous field":"",p.seed==null?"":"Seed "+p.seed].filter(Boolean).join(" · "));
+    if(p.declared&&p.declared!==p.id) el(info,"p","Metadata name differs from filename · "+p.declared);
+    if(p.held) el(info,"p","On hold · "+p.held);
+    el(info,"b","Port"); el(info,"pre",p.port?JSON.stringify(p.port,null,2):"No port recorded. Review before wiring.");
+    el(info,"b","School criterion"); el(info,"p",p.bar||"No criterion recorded.");
+    el(info,"b","Project files"); el(info,"pre",p.metadata+"\n"+(p.weights||"Missing weights"));
+   }
+  }
+ }
+}
+$("query").oninput=render; $("status").onchange=render; $("kind").onchange=render; $("port").onchange=render;
+$("clear").onclick=()=>{selected="";for(const id of ["query","status","kind","port"]) $(id).value="";render()};
+render();
+</script>
+</html>

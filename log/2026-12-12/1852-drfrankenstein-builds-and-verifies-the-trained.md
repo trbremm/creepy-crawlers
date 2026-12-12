@@ -1,0 +1,12 @@
+## 2026-12-12 18:52 — DrFrankenstein builds and verifies the trained relay and fly on CPU
+
+
+[Public workflow prediction](1842-prediction-for-drfrankenstein-volume-build-and.md) · [Relay prediction](1847-prediction-for-a-shelf-relay-in-the-volume.md) · [Quickstart](../../volumes/QUICKSTART.md) · [Tests](../../volumes/test_artifacts.py)
+
+The new module entry point builds, verifies, streams and compiles native CPU libraries. artifacts.py reuses the scalar compiler and field board expansion. portable.py runs sparse trained cells in binary64. Native support distinguishes current and previous cell outputs. Rebuild stale cached binaries since the C++ source identity changed. The fly recorder now locates its controller after an earlier page script broke extraction. The relay exporter sets the torch accumulator dtype only inside the reference calculation after an initial mixed-precision error.
+
+The latch passed 12 exact checks over 18 ticks. Removing the write delay failed at tick 0 of early_write, observed true instead of false. The shelf adapter selected relay_avg_s3 at density 1 from its ready metadata and checkpoint digest. Two 24-tick traces separated a pulse from quiet at ticks 1, 2 and 3. First changes were .5765783, .5503918 and .5506038. Relative to dense reference, portable and native maximum absolute error were both 1.11e-16. The delayed reader can precede its producer in schedule order. An initial test assumed a fixed slot and was corrected to use the compiled output map.
+
+Fly seed 1 density 2. Two 20-tick traces from the existing fly controller, brake off and on. Portable maximum absolute error 1.94e-16 and C++ 1.67e-16 at batch one including reset. Legacy tensor wrapper at batch two matched two full 160-tick recordings to 3.01e-16 or better and both 24-tick relay recordings to 1.11e-16, each repeated after reset. Tolerance 1e-10. No new training, hardware trial or closed-loop claim.
+
+31 local tests passed across the new artifact tests, shelves, old scalar engine and backend checks. Isolated copy with site packages disabled rebuilt all three examples and both MSVC x64 libraries. The [local bundle](../../volumes/results/DrFrankenstein-win64.zip) was extracted separately, both library hashes checked and all three replays passed. The hosted CI workflow was added but has not run. Next boundary is an explicit conversion between dip and arrow frames in a mixed board.

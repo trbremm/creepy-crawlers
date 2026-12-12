@@ -1,0 +1,140 @@
+"""Build self-contained DrFrankenstein volume artifacts and replay their references."""
+import hashlib
+import json
+from pathlib import Path
+
+from . import engine
+from .engine import require
+from .field_board import compile_board
+from .portable import FieldRunner, vector
+
+FORMAT = "drfrankenstein-volume"
+TOLERANCE = 1e-10
+FLY_REFERENCE = Path(__file__).with_name("boards") / "fly.replay.json"
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+
+
+def encode(value):
+    # Preserve insertion order: input and output order define the native ABI.
+    return json.dumps(value, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value):
+    return hashlib.sha256(encode(value).encode()).hexdigest()
+
+
+def write(path, data):
+    text = encode(data)
+    with Path(path).open("x", encoding="utf-8") as file:
+        file.write(text+"\n")
+
+
+def build(spec, reference=None):
+    require(type(spec.get("version")) is int and spec["version"]==1, "Expected descriptor version 1")
+    if "part" in spec:
+        board = compile_board(spec)
+        path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
+        ref = read(path) if reference is None else reference
+        require(ref["part"]==spec["part"], "Replay part mismatch. Supply matching --reference data")
+        payload = dict(kind="field",board=board,part_sha256=digest(board["part"]),cases=ref["cases"])
+    else:
+        require(reference is None, "Scalar descriptors carry their own checks")
+        payload = dict(kind="scalar",cases=engine.execute(spec,prune_dead=True)["runs"])
+    artifact = dict(format=FORMAT,version=1,payload=payload,sha256=digest(payload))
+    verify(artifact)
+    return artifact
+
+
+def field_replay(payload, runner):
+    program = payload["board"]["program"]
+    worst = 0.
+    for index,case in enumerate(payload["cases"]):
+        name = engine.name(case["name"])
+        require(case["ticks"], f"{name}: empty reference")
+        # First use fresh state, then exercise reset after a nonempty run.
+        for phase in ("startup","reset"):
+            if phase == "reset" or index:
+                runner.reset()
+            for tick,row in enumerate(case["ticks"]):
+                label = f"{name} {phase} tick {tick}"
+                require(list(row["inputs"])==list(program["inputs"]),f"{label}: input order mismatch")
+                require(list(row["outputs"])==list(program["outputs"]),f"{label}: output order mismatch")
+                actual = runner.step(row["inputs"])
+                for port,target in row["outputs"].items():
+                    kind = program["outputs"][port][1]
+                    expected = vector(target,kind,port)
+                    observed = vector(actual[port],kind,port)
+                    error = max(abs(a-b) for a,b in zip(expected,observed))
+                    require(error<=TOLERANCE,
+                            f"{label} port {port}: expected {expected}, observed {observed}")
+                    worst = max(worst,error)
+    return worst
+
+
+def scalar_replay(case):
+    program = case["program"]
+    require(program["version"]==1 and case["timeline"],"Invalid scalar schedule")
+    trace = engine.run(program,case["timeline"])
+    engine.check_trace(program,trace,case["checks"])
+    ports = list(program["outputs"])
+    for tick,(actual,expected) in enumerate(zip(trace,case["trace"],strict=True)):
+        for port,a,b in zip(ports,actual,expected,strict=True):
+            require(type(a) is type(b) and a==b, f"tick {tick} port {port}: expected {b!r}, observed {a!r}")
+
+
+def verify(artifact):
+    require(artifact.get("format")==FORMAT and type(artifact.get("version")) is int
+            and artifact["version"]==1,"Expected DrFrankenstein volume artifact version 1")
+    p = artifact["payload"]
+    require(p["cases"],"Missing verification cases")
+    names = [engine.name(c["name"]) for c in p["cases"]]
+    require(len(names)==len(set(names)), "Duplicate verification case")
+    if p["kind"]=="scalar":
+        for case in p["cases"]:
+            try:
+                scalar_replay(case)
+            except ValueError as exc:
+                raise ValueError(f"{case['name']}: {exc}") from exc
+        ticks = sum(len(c["timeline"]) for c in p["cases"])
+        checks = sum(len(c["checks"]) for c in p["cases"])
+        message = f"scalar | {len(names)} cases, {ticks} ticks, {checks} explicit checks, exact replay"
+    else:
+        require(p["kind"]=="field","Unsupported volume artifact kind")
+        board = p["board"]
+        require(digest(board["part"])==p["part_sha256"],"Field weight identity mismatch")
+        worst = field_replay(p,FieldRunner(board))
+        ticks = sum(len(c["ticks"]) for c in p["cases"])
+        message = (f"field | {len(board['program']['steps'])} operations, {len(names)} cases, "
+                   f"{ticks} ticks x 2 with reset, max error {worst:.3g}, tolerance {TOLERANCE:g}")
+    require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
+    return message
+
+
+def stream(payload,rows,case_name=None):
+    field = payload["kind"]=="field"
+    if field:
+        require(case_name is None,"Field streaming uses one board")
+        program = payload["board"]["program"]
+        runner = FieldRunner(payload["board"])
+    else:
+        case = next((c for c in payload["cases"] if case_name is None or c["name"]==case_name),None)
+        require(case is not None, f"Unknown case {case_name}")
+        program = case["program"]
+        runner = engine.Runner.from_program(program)
+    for i,row in enumerate(rows):
+        if row is None:
+            if field:
+                runner.reset()
+            else:
+                runner = engine.Runner.from_program(program)
+            continue
+        require(isinstance(row,dict) and row.keys()==program["inputs"].keys(),
+                f"Row {i}: expected inputs {list(program['inputs'])}")
+        if field:
+            yield runner.step(row)
+        else:
+            values = [(slot,engine.value_as(row[key],t)) for key,(slot,t) in program["inputs"].items()]
+            yield dict(zip(program["outputs"],runner.step(values),strict=True))
