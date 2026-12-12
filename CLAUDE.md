@@ -44,6 +44,12 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
   - Plans: `walk/PLAN_flight.md`, `walk/DESIGN_tentacle.md`.
 - **`fly/`**: the flying fruit fly (12-09): the arrow-adder school (`sumcell.py`) and the flight board (`fly.py`: eyes, halteres, ocelli, wing hinge; 5 adders). World from `walk/flight.py`. Toy in `docs/fly/`.
 - **`spider/`**: the web spinner (orb web from shelf eye + steer and the KEEP school); plan `spider/PLAN.md`, toy `docs/spider/`.
+- **`sphero/`**: BOLT, the simulated twin of the Sphero BOLT and SPRK+ (sound map, light memory, recall, motor energy) and the Bluetooth host for the real robots; toy `docs/bolt/` (the featured toy). No result has been checked on a real robot yet (`debt/research/2026-12-12-bolt-real-floor-trials.md`).
+- **`pillbug/`**: the fourteen-legged walker that curls up to roll; plan `pillbug/PLAN.md`, toy `docs/pillbug/`.
+- **`volumes/`**: the volume compiler (descriptors built and verified into artifacts, Godot export; README Quickstart, `volumes/README.md`).
+- **`library/`**: shelf code shared by the creatures (field parts, density schools, bend steering, reversing, antennae, calibration, energy).
+- **`memory/`, `neurons/`, `decide/`, `vision/`, `water/`, `hopper/`, `biped/`, `bug/`, `energy/`, `tm/`**: memory rings and reflexes, typed neurons and plastic links, action selection, eye-ring schools, water creatures, the grasshopper, the human biped, the millipede of trained parts, energy budgets, Turing machines. Each has its line in `ROADMAP.md` and a page under `docs/`.
+- **`agent_shelf/routing/`**: the "hive", routing questions between small local language models (ROADMAP 3h). **`rationality/`**: a deferred backlog only.
 - **`cog/`, `cog_feel/`, `cog_orient/`, `cog_smallworld/`**: cognition schools (rhythm, pitch, same-or-different, permanence, extrapolation, orientation, small-world, folding), each with `PREDICTIONS.md` and `RESULTS.md` where written.
 - **`ca/`**: Game of Life volumes (no longer a target, 2026-12-08).
   - `ca.py`: the shared-rule volume (594 weights) and training for Life, HighLife, Day & Night, Seeds.
