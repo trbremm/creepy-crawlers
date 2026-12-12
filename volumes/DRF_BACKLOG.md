@@ -1,5 +1,7 @@
 # DrFrankenstein compiler backlog
 
+For the future question of when the compiler should introduce a new abstraction level, see the [rationality backlog](../rationality/BACKLOG.md).
+
 The long-term goal for **DrFrankenstein** is to turn a natural-language description of a creature or robot into verified binaries for its target hardware. The existing volume compiler handles one stage of that process, turning typed circuits into execution schedules.
 
 The [public compiler](QUICKSTART.md) builds and verifies the latch, the shelf relay and the trained fly. The next volume milestone is a typed connection between two different trained kernels on one board.
