@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from queue import Empty, Full, Queue
 import subprocess
-from threading import Thread
+from threading import Lock, Thread
 import time
 
 
@@ -107,6 +107,44 @@ def connected(toy):
         yield toy
 
 
+def listen(body, args, trace):
+    """Keep accelerometer bursts separate from the motion controller's one-frame queue."""
+    packets = Queue()
+    lock = Lock()
+
+    def receive(raw):
+        # The SDK dispatches callbacks on separate threads. Timestamp and enqueue
+        # together so recorded intervals describe delivery order on the host.
+        with lock:
+            packets.put_nowait((time.monotonic(), raw))
+
+    with body as toy:
+        toy.wake()
+        sensors = toy.sensor_control
+        sensors.set_interval(args.interval_ms)
+        sensors.add_sensor_data_listener(receive)
+        frame = 0
+        try:
+            sensors.enable("accelerometer")
+            deadline = time.monotonic() + args.seconds
+            while True:
+                try:
+                    received, raw = packets.get(timeout=max(0, deadline - time.monotonic()))
+                except Empty:
+                    break
+                if received > deadline:
+                    break
+                xyz = {axis: raw["accelerometer"][axis] for axis in "xyz"}
+                emit(trace, dict(event="sample", frame=frame, host_t=received,
+                                 raw=dict(accelerometer=xyz)))
+                frame += 1
+        finally:
+            sensors.disable("accelerometer")
+            sensors.remove_sensor_data_listener(receive)
+        if not frame:
+            raise TimeoutError("No accelerometer samples received during listening")
+
+
 def run_body(body, args, trace, step):
     packets = Queue(maxsize=1)
 
@@ -198,10 +236,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("scan", help="List nearby supported robots without connecting")
-    for mode in ("observe", "pulse", "controller"):
+    for mode in ("observe", "pulse", "controller", "listen"):
         sub = commands.add_parser(mode)
         sub.add_argument("--address", required=True, help="Exact address printed by scan")
         sub.add_argument("--out", required=True, type=Path, help="New JSON Lines recording")
+        if mode == "listen":
+            sub.add_argument("--seconds", type=bounded(0.5, 120), default=30.0)
+            sub.add_argument("--interval-ms", type=int, default=20, choices=range(10, 101),
+                             metavar="MS", help="Requested BOLT accelerometer interval (10 to 100 ms)")
+            continue
         sub.add_argument("--seconds", type=bounded(0.5, 5), default=2.0)
         sub.add_argument("--heading-zero", type=bounded(0, 359), default=0.0,
                          help="Device heading aligned with +x in the locator frame")
@@ -231,6 +274,14 @@ def main():
     if len(matches) != 1:
         parser.error("Expected one robot at that address. Run scan to see available robots.")
     toy = matches[0]
+    if args.mode == "listen":
+        if not isinstance(toy, BOLT):
+            parser.error("The listen mode requires a BOLT")
+        with args.out.open("x", encoding="utf-8") as trace:
+            emit(trace, dict(event="session", format=1, mode="listen", model=toy.toy_type.display_name,
+                             sensors=["accelerometer"], period_ms=args.interval_ms, seconds=args.seconds))
+            listen(toy, args, trace)
+        return
     context = nullcontext(None)
     if args.mode == "pulse":
         args.gain = 200

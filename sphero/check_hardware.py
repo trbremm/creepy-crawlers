@@ -1,6 +1,6 @@
 """Verify the host port on replay and on an isolated body stand-in."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from io import StringIO
 import json
 import math
@@ -61,6 +61,45 @@ def raw(x, y):
 
 
 class HardwareChecks(unittest.TestCase):
+    def test_listen_keeps_accelerometer_bursts_without_motor_or_locator(self):
+        fixture = Fixture([])
+        del fixture.toy.drive_control
+        sensors = fixture.toy.sensor_control
+        packets = [dict(accelerometer=dict(x=i/10, y=-0.2, z=1.1)) for i in range(3)]
+        listeners = []
+        sensors.add_sensor_data_listener = listeners.append
+        sensors.remove_sensor_data_listener = listeners.remove
+        sensors.set_interval = lambda ms: fixture.calls.append(ms)
+        sensors.disable = lambda name: fixture.calls.append(("disable", name))
+
+        def enable(*names):
+            fixture.calls.append(names)
+            for packet in packets:
+                listeners[0](packet)
+
+        sensors.enable = enable
+        args = SimpleNamespace(seconds=30, interval_ms=20)
+        trace = StringIO()
+        times = [100, 100.013, 100.046]
+        # All three callbacks run before the consumer reads the first packet.
+        with patch.object(hardware.time, "monotonic", side_effect=times + [100.05] + [131]*4):
+            hardware.listen(nullcontext(fixture.toy), args, trace)
+        self.assertEqual(listeners, [])
+        self.assertEqual(fixture.calls, ["wake", 20, ("accelerometer",), ("disable", "accelerometer")])
+        self.assertEqual([json.loads(line) for line in trace.getvalue().splitlines()], [
+            dict(event="sample", frame=i, host_t=t, raw=packets[i]) for i, t in enumerate(times)
+        ])
+
+    def test_listen_reports_silent_stream(self):
+        fixture = Fixture([])
+        sensors = fixture.toy.sensor_control
+        sensors.disable = lambda name: fixture.calls.append(("disable", name))
+        sensors.remove_sensor_data_listener = lambda callback: None
+        args = SimpleNamespace(seconds=30, interval_ms=100)
+        with patch.object(hardware.time, "monotonic", side_effect=[100, 131]), self.assertRaises(TimeoutError):
+            hardware.listen(nullcontext(fixture.toy), args, StringIO())
+        self.assertEqual(fixture.calls, ["wake", ("accelerometer",), ("disable", "accelerometer")])
+
     def test_motion_frame_and_heading(self):
         first = hardware.observation(0, raw(10, 20), [0.2, -0.1], None, hardware.STOP)
         second = hardware.observation(0.5, raw(20, 40), [0.2, -0.1], first, hardware.STOP)
