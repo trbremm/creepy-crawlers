@@ -1,0 +1,14 @@
+probe s1 2.0 0.5 {'slip': 0.861, 'transient_ratio': 0.97, 'settled_ratio': 0.783, 'settled_signed_ratio': 0.579, 'kept': 1.062, 'wobble': 0.057, 'g_sd_across_drums': 0.0} 14s
+probe s1 2.0 1.0 {'slip': 0.881, 'transient_ratio': 0.974, 'settled_ratio': 0.797, 'settled_signed_ratio': 0.602, 'kept': 1.224, 'wobble': 0.059, 'g_sd_across_drums': 0.0} 16s
+probe s1 2.0 2.0 {'slip': 0.844, 'transient_ratio': 0.939, 'settled_ratio': 0.776, 'settled_signed_ratio': 0.559, 'kept': 1.029, 'wobble': 0.06, 'g_sd_across_drums': 0.0} 18s
+probe s1 2.0 3.0 {'slip': 0.877, 'transient_ratio': 0.984, 'settled_ratio': 0.801, 'settled_signed_ratio': 0.603, 'kept': 1.067, 'wobble': 0.057, 'g_sd_across_drums': 0.0} 20s
+probe s1 1.0 2.0 {'slip': 0.855, 'transient_ratio': 0.933, 'settled_ratio': 0.794, 'settled_signed_ratio': 0.566, 'kept': 0.945, 'wobble': 0.06, 'g_sd_across_drums': 0.0} 22s
+probe s1 3.0 2.0 {'slip': 0.759, 'transient_ratio': 0.821, 'settled_ratio': 0.698, 'settled_signed_ratio': 0.571, 'kept': 1.111, 'wobble': 0.054, 'g_sd_across_drums': 0.0} 27s
+probe s5 2.0 2.0 {'slip': 0.776, 'transient_ratio': 0.867, 'settled_ratio': 0.718, 'settled_signed_ratio': 0.624, 'kept': 1.003, 'wobble': 0.055, 'g_sd_across_drums': 0.0} 32s
+fit s1 2.0 0.5 {'slip': 0.944, 'transient_ratio': 1.025, 'settled_ratio': 0.885, 'settled_signed_ratio': 0.383, 'kept': 0.981, 'wobble': 0.083, 'g_sd_across_drums': 0.386} 79s
+fit s1 2.0 1.0 {'slip': 0.931, 'transient_ratio': 1.046, 'settled_ratio': 0.829, 'settled_signed_ratio': 0.339, 'kept': 1.018, 'wobble': 0.073, 'g_sd_across_drums': 0.339} 81s
+fit s1 2.0 2.0 {'slip': 0.886, 'transient_ratio': 0.995, 'settled_ratio': 0.812, 'settled_signed_ratio': 0.24, 'kept': 1.016, 'wobble': 0.077, 'g_sd_across_drums': 0.427} 83s
+fit s1 2.0 3.0 {'slip': 0.911, 'transient_ratio': 1.001, 'settled_ratio': 0.867, 'settled_signed_ratio': 0.434, 'kept': 1.038, 'wobble': 0.072, 'g_sd_across_drums': 0.55} 86s
+fit s1 1.0 2.0 {'slip': 1.025, 'transient_ratio': 1.095, 'settled_ratio': 0.96, 'settled_signed_ratio': 0.374, 'kept': 1.038, 'wobble': 0.092, 'g_sd_across_drums': 0.438} 88s
+fit s1 3.0 2.0 {'slip': 0.697, 'transient_ratio': 0.783, 'settled_ratio': 0.641, 'settled_signed_ratio': 0.282, 'kept': 0.934, 'wobble': 0.075, 'g_sd_across_drums': 0.348} 93s
+fit s5 2.0 2.0 {'slip': 0.68, 'transient_ratio': 0.811, 'settled_ratio': 0.599, 'settled_signed_ratio': 0.387, 'kept': 0.78, 'wobble': 0.062, 'g_sd_across_drums': 0.43} 96s

@@ -1,7 +1,8 @@
 """Paired meadow test of the rest latch arms (log 2026-12-12 21:34): the same fresh worlds, the same board and senses, only the latch differs.
   SEED=1 BOARDS=hand,dial LATCHES=hand,bit,cmp:compare_g4_avg_s{k},none MS=0.5,1,2,3 WORLDS=256 python decide/latch_eval.py
--> decide/results/latch_eval_s<seed><TAG>.json: per board x density x latch the means, and per-world paired differences against LATCHES[1]
-   (the arm being replaced: the ring bit with hand comparators). Eye and hold seeds = SEED (as evaluate.py's EYESEED)."""
+-> decide/results/latch_eval_s<seed><TAG>.json: per board x density x latch the means, and per-world paired differences against the
+   'bit' arm (the ring bit with hand comparators, the arm being replaced; else LATCHES[0]). Eye and hold seeds = SEED (as evaluate.py's EYESEED).
+   DRIVES=chain counts hunger and fatigue with decide/integrator.py (the env is read by every board)."""
 import os, sys, json, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -20,7 +21,7 @@ def main():
             per = {}
             for lt in LATCHES:
                 os.environ['LATCH'] = lt; per[lt] = EV.evaluate(board, m, worlds, seed=SEED)
-            ref = per[LATCHES[1]]['points']
+            ref = per['bit' if 'bit' in per else LATCHES[0]]['points']
             for lt in LATCHES:
                 r = per[lt]; d = r['points'] - ref
                 row = dict(board=board, m=m, latch=lt, **{k: round(float(np.mean(r[k])), 4) for k in KEYS if k in r},

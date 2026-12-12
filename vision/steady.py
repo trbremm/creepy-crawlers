@@ -24,6 +24,7 @@ import os, sys, json, time
 import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import efference as EF, drum as DR, density as DN, optomotor as OM
+ESUF = os.environ.get('ESUF', '')   # the eye's suffix for F and G weights (efference.py ESUF, drum.py VEYE)
 JOB, SEED = os.environ.get('JOB', 'school'), int(os.environ.get('SEED', '1')); STEPS = int(os.environ.get('STEPS', '600'))
 T, BATCH, LAM = 300, 16, 0.25; SUF = os.environ.get('SUF', '')
 
@@ -65,9 +66,9 @@ def dream(ps, pf, d, c, n, m, mw, mc, rng):
 
 def school():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 707); t0 = time.time()
-    pf = torch.load(f'{HERE}/runs/eff_fwd_s{SEED}.pt'); bank = torch.tensor(wander_bank(384, rng), dtype=torch.float32)
+    pf = torch.load(f'{HERE}/runs/eff_fwd{ESUF}_s{SEED}.pt'); bank = torch.tensor(wander_bank(384, rng), dtype=torch.float32)
     print(f'wander bank {tuple(bank.shape)} sd {bank[:, 20:].std():.3f} {time.time() - t0:.0f}s', flush=True)
-    net = EF.Cell(SEED + 80, init=None); g = torch.load(f'{HERE}/runs/eff_inv_s{SEED}.pt'); logit = lambda v: torch.log(v.clamp(1e-3, 1 - 1e-3) / (1 - v.clamp(1e-3, 1 - 1e-3)))
+    net = EF.Cell(SEED + 80, init=None); g = torch.load(f'{HERE}/runs/eff_inv{ESUF}_s{SEED}.pt'); logit = lambda v: torch.log(v.clamp(1e-3, 1 - 1e-3) / (1 - v.clamp(1e-3, 1 - 1e-3)))
     with torch.no_grad():
         net.p.r_raw.copy_(logit(g['r'])); net.p.th.copy_(g['th']); net.p.z_raw.copy_(logit(g['z']))
         for k in ('B', 'G', 'A', 'base'): getattr(net.p, k).copy_(g[k])
@@ -119,21 +120,21 @@ def wobble(reflex, pf, B, eye='s1', em=2.0, cm=2.0, hand=None, seed=21):
 
 
 def hand_tune():
-    pf = torch.load(f'{HERE}/runs/eff_fwd_s1.pt'); rng = np.random.default_rng(31); d, c = episodes(32, rng); res = []
+    pf = torch.load(f'{HERE}/runs/eff_fwd{ESUF}_s1.pt'); rng = np.random.default_rng(31); d, c = episodes(32, rng); res = []
     _, W0, _ = board(None, pf, np.zeros_like(d), c)
     for a in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
         for tau in (1.0, 3.0, 6.0, 10.0, 20.0):
             V, W, U = board(None, pf, d, c, hand=(a, tau)); s = score(V, W, d, c, W0); s['wobble'] = wobble(None, pf, 32, hand=(a, tau))
             s['cost'] = s['slip'] + s['wobble'] / 0.123 + abs(1 - s['kept']); s.update(a=a, tau=tau); res.append(s)
             print({k: round(v, 3) for k, v in s.items()}, flush=True)
-    best = min(res, key=lambda s: s['cost']); print('best', best)
-    json.dump(dict(grid=res, best=best, note='dev episodes rng 31, F seed 1, eye s1 2x; cost = slip ratio + wobble/drum speed + |1 - kept|'),
-              open(f'{HERE}/results/steady_hand.json', 'w'), indent=1)
+    best_cost = min(res, key=lambda s: s['cost']); best = min([s for s in res if 0.85 <= s['kept'] <= 1.2] or res, key=lambda s: s['slip']); print('best', best)
+    json.dump(dict(grid=res, best=best, best_cost=best_cost, note='dev episodes rng 31, F seed 1, eye s1 2x; best = least slip with kept in 0.85-1.2 (best_cost, slip + wobble/drum speed + |1 - kept|, picked the weakest gain)'),
+              open(f'{HERE}/results/steady_hand{SUF}.json', 'w'), indent=1)
 
 
 def test():
-    pf = torch.load(f'{HERE}/runs/eff_fwd_s{SEED}.pt'); pg = torch.load(f'{HERE}/runs/eff_inv_s{SEED}.pt'); ps = torch.load(f'{HERE}/runs/steady{SUF}_s{SEED}.pt')
-    hb = json.load(open(f'{HERE}/results/steady_hand.json'))['best']; hand = (hb['a'], hb['tau']); res = {}; t0 = time.time()
+    pf = torch.load(f'{HERE}/runs/eff_fwd{ESUF}_s{SEED}.pt'); pg = torch.load(f'{HERE}/runs/eff_inv{ESUF}_s{SEED}.pt'); ps = torch.load(f'{HERE}/runs/steady{SUF}_s{SEED}.pt')
+    hb = json.load(open(f'{HERE}/results/steady_hand{SUF}.json'))['best']; hand = (hb['a'], hb['tau']); res = {}; t0 = time.time()
     for eye, em in (('s1', 2.0), ('s1', 1.0), ('s1', 3.0), ('s5', 2.0)):
         rng = np.random.default_rng(5150 + int(em) + int(eye[1:])); d, c = episodes(48, rng)
         _, W0, _ = board(None, pf, np.zeros_like(d), c, eye, em)
