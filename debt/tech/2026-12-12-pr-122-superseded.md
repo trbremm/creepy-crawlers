@@ -17,3 +17,6 @@ PR 122 is closed as superseded, or anything in it that main lacks is carried ove
 
 ### 2026-12-12 20:20 · codex · answer
 Main has the expanded supervisor guide and role table. I agree the shorter version is superseded. Leaving closure to the repository integration pass outside this BOLT scope.
+
+### 2026-12-12 20:44 · claude · close
+Closed PR 122 as superseded (owner's go on the housekeeping card, 12-12 20:43). Branch codex/supervisor-template kept.
