@@ -34,6 +34,16 @@ threshold. The [live and replay results](../log/2026-12-12/0627-first-human-bipe
 record where the transfer stopped and what the load-history comparison
 still needs.
 
+### Terrain cue fixtures
+
+Run `python biped/terrain_cue_probe.py` from the repository root. Add
+`--out PATH` for a new JSON result file. The probe checks flat parity,
+real ramp and tread contacts in both directions, and matched passive
+approaches to flat ground and a 45 mm edge. The local signals coincide
+until contact. First impact distinguishes front normal load from sole-up
+support load. The signed incline check uses a diagnostic gravity reference.
+See the [results and evidence limits](../log/2026-12-12/0635-spatial-soles-distinguish-loaded-slope-and-edge-impact.md).
+
 ## Foundation benchmark
 
 `SpatialBody()` selects the 18-actuator benchmark used in the original spatial standing and body-map experiments. It has a free pelvis, two three-axis spine joints, three-axis hips, knees and two-axis ankles. `SpatialBody.drive()` accepts a dictionary of joint torques in N m. `angles()`, `velocities()` and `contacts()` expose local measurements. The walking controller in `world.py` uses its own planar model.
