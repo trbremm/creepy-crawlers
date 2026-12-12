@@ -154,6 +154,11 @@ class Geometry(unittest.TestCase):
         self.assertEqual(geometry("scale", [(.5, -.25), (0., 0.)]), (0., -0.))           # a zero gain literal
         self.assertEqual(geometry("clip_dip", [(1.7, 0.), 1.]), (1., 0.))
         self.assertEqual(geometry("y_of", [(.3, -.2)]), (-.2, 0.))
+        self.assertEqual(geometry("pack", [(.3, 0.), (-.2, 0.)]), (.3, -.2))
+        self.assertEqual(geometry("shift", [(.25, -.5), .5]), (.75, 0.))
+        self.assertEqual(geometry("shift_dip", [(.25, 0.), -.5]), (-.25, 0.))
+        self.assertEqual(geometry("clip", [(.7, -.9), .5]), (.5, -.5))
+        self.assertEqual(geometry("scale_xy", [(.5, .5), 2., -4.]), (1., -2.))
 
     def test_brake_board_computes_g_v(self):
         # Clip g, angle cell, twist the heading both ways, add, halve: about g v, three ticks late for g.
@@ -181,3 +186,28 @@ class Geometry(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = build(payload["board"], Path(temp)/"brain.so")
             self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
+
+
+class StandBoard(unittest.TestCase):
+    """The biped's Stand glue (biped/brain.py Stand.__call__) rebuilt in the wiring: the adder inputs
+    must equal Stand's formulas, written out again here, to rounding."""
+    SOURCE = HERE/"boards/strip_stand.json"
+
+    def test_glue_matches_stand(self):
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        KA, KAV, KT, KTD, P0, KK, KKD, Q, KS, IN = 1.2, 0.4, 3.0, 0.3, 0.0, 3.0, 0.2, -0.05, 1.0, 0.25
+        clip = lambda v: [max(-.5, min(.5, IN*x)) for x in v]
+        worst = 0.
+        for case in payload["cases"]:
+            prev_o0 = [0., 0.]
+            for tick in case["ticks"]:
+                s, out = tick["inputs"], tick["outputs"]
+                knee, kneed, spread = s["knee"], s["kneed"], s["spread"]
+                want = {"in_a0": clip([-KA*s["lean"], KT*(P0-s["pitch"])]),
+                        "in_b0": clip([-KAV*s["comv"], -KTD*s["pitchd"]]),
+                        "in_a1": clip([KK*(Q-k) for k in knee]), "in_b1": clip([-KKD*k for k in kneed]),
+                        "in_a2": clip([.5*prev_o0[1]/IN]*2), "in_b2": clip([KS*x for x in spread])}
+                for key, value in want.items():
+                    worst = max(worst, *(abs(a-b) for a, b in zip(out[key], value)))
+                prev_o0 = [IN*x for x in out["o0"]]   # Stand keeps the raw adder output
+        self.assertLess(worst, 1e-12)
