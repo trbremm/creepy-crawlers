@@ -2,12 +2,13 @@ name: Volume compiler
 on:
   push:
     paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/**', '.github/workflows/volumes.yml']
-  pull_request:
-    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/**', '.github/workflows/volumes.yml']
+  pull_request:   # every PR, so the required check on main always reports (AGENTS.md: merge gate)
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   replay:
+    name: compiler-replay
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
