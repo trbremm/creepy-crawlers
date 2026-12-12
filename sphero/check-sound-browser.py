@@ -46,6 +46,25 @@ with sync_playwright() as pw:
     assert 'Surveying' in p.inner_text('#sound-state')
     p.click('#reset')
     p.click('#lift-sound')
+    p.select_option('#feel-mode','learn')
+    p.uncheck('#stones')
+    board.click(position={'x':bounds['width']*.365,'y':bounds['height']*1.18/1.5})
+    for i in range(1,4):
+        if i>1:
+            p.click('#repeat-trip')
+        p.wait_for_selector('#repeat-trip:enabled',timeout=30000)
+        status=p.inner_text('#feel-state')
+        print(ascii(status),p.inner_text('#axis-choice'))
+        assert f'{i} lesson' in status and 'arrival' in status
+        if i==2:
+            assert 'Trying the other end' in status
+    p.click('#reset')
+    p.select_option('#feel-mode','freeze')
+    board.click(position={'x':bounds['width']*.365,'y':bounds['height']*1.18/1.5})
+    p.wait_for_selector('#repeat-trip:enabled',timeout=30000)
+    assert '3 lessons' in p.inner_text('#feel-state')
+    p.click('#clear-lessons')
+    assert '0 lessons' in p.inner_text('#feel-state')
     p.set_viewport_size({'width':375,'height':800})
     assert p.evaluate('document.documentElement.scrollWidth')<=375
     assert not errors,errors

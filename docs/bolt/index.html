@@ -55,6 +55,11 @@
 <label class="energy-option"><input id="axis" type="checkbox" checked> Choose either end from experience</label>
 <label class="energy-option"><input id="axis-swap" type="checkbox"> Swap remembered approach costs</label>
 <output id="axis-choice"></output>
+<label for="feel-mode">Live learning · which end leads</label>
+<select id="feel-mode"><option value="school">School only</option><option value="learn">Learn from trips</option><option value="freeze">Use lessons · freeze learning</option></select>
+<p id="feel-state"></p>
+<div class="row"><button id="repeat-trip">Repeat target</button><button id="clear-lessons">Forget lessons</button></div>
+<p>Try one clear target three times. The pilot starts trained, tries the other end, then compares time, effort and bumps. Reflexes stay fixed. Reset keeps lessons. Changing the drive body or reloading clears them.</p>
 <label class="energy-option"><input id="stones" type="checkbox" checked> Show obstacles</label>
 <label class="energy-option"><input id="reflex" type="checkbox" checked> Back away when stuck</label>
 <label class="energy-option"><input id="remember-contact" type="checkbox" checked> Remember blocked attempts</label>
@@ -132,4 +137,4 @@
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
 <script src="taps.js"></script><script src="helix.js"></script><script src="harmonics.js"></script><script src="thumper.js"></script>
-<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js?v=sound1"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>
+<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js?v=feel1"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>
