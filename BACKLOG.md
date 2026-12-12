@@ -158,6 +158,8 @@ Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later rep
 
 ### Rhythm fly cadence reader
 
+- **Held lead.** [Fly school and BOLT replay](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md) passed the original benchmark in three starts. A shuffled decoy broke rejection in all 12 flights for both the learned and handwritten readers. Verify independently and test a longer listening window against fresh shuffles.
+
 - **Current source and port.** The handwritten cadence reader accepts rising-edge events and tick duration and emits evidence in [0, 1] to gate visual steering. The six [frozen submissions](fly/rhythm_handoff/results/20261212/) provide working references.
 - **Evidence.** Each submission rejected 12/12 grouped-rhythm lights in live flight. Holding the cadence port open lost all 12 rejections while preserving all food captures. [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md)
 - **Next test and retirement.** Train on pulse events at the existing port. Check shared-prefix silence, fresh timings, a change of rhythm without reset and release after silence. Freeze the pulse extractor, pilot and flight board. Retire the rule when the frozen learned reader meets the fixed-input and live bars with the handwritten cadence rule disconnected.
