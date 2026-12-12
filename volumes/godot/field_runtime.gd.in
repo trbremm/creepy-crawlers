@@ -1,0 +1,85 @@
+
+
+const ZERO = [0.0, 0.0]
+
+var _tick: int
+var _history: Array[Array]
+var _states: Array[PackedFloat64Array]
+var _sums: PackedFloat64Array
+
+
+func _init() -> void:
+	_sums.resize(WEIGHTS.n)
+	reset()
+
+
+func reset() -> void:
+	_tick = 0
+	_history.clear()
+	for i in DEPTH:
+		var frame: Array = []
+		frame.resize(SLOTS)
+		_history.append(frame)
+	_states.clear()
+	for i in CELLS:
+		var state := PackedFloat64Array()
+		state.resize(WEIGHTS.n)
+		_states.append(state)
+
+
+# An invalid input leaves the controller at the same tick.
+func step(inputs: Dictionary) -> Dictionary:
+	for port in INPUTS:
+		var arrow: Variant = inputs.get(port)
+		if (typeof(arrow) != TYPE_ARRAY and typeof(arrow) != TYPE_PACKED_FLOAT64_ARRAY):
+			push_error("Expected a binary64 arrow at port " + port)
+			return {}
+		if arrow.size() != 2 or not _finite(arrow[0]) or not _finite(arrow[1]):
+			push_error("Expected two finite numbers at port " + port)
+			return {}
+	var now := _history[_tick % DEPTH]
+	for port in INPUTS:
+		var arrow: Variant = inputs[port]
+		now[INPUTS[port]] = [float(arrow[0]), float(arrow[1])]
+@SCHEDULE@
+	_tick += 1
+	var output := {}
+	for port in OUTPUTS:
+		output[port] = now[OUTPUTS[port]].duplicate()
+	return output
+
+
+static func _finite(value: Variant) -> bool:
+	return (typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT) and is_finite(float(value))
+
+
+func _read(slot: int, delay: int) -> Array:
+	if slot < 0 or _tick < delay:
+		return ZERO
+	return _history[(_tick - delay) % DEPTH][slot]
+
+
+func _adder(cell: int, x: Array, y: Array) -> Array:
+	var state := _states[cell]
+	_sparse_sums(state)
+	for k in WEIGHTS.n:
+		if WEIGHTS.isf[k]:
+			var a: Array = WEIGHTS.fa[k]
+			var b: Array = WEIGHTS.fb[k]
+			state[k] = x[0] * a[0] + x[1] * a[1] + y[0] * b[0] + y[1] * b[1]
+		else:
+			state[k] = (1.0 - ALPHA) * state[k] + ALPHA * tanh(
+				WEIGHTS.A[k] * state[k] + _sums[k] + WEIGHTS.base[k])
+	_states[cell] = state
+	var ox := 0.0
+	var oy := 0.0
+	for k in WEIGHTS.n:
+		if WEIGHTS.sl[k] == 1:
+			ox += state[k] * WEIGHTS.rd[k][0]
+			oy += state[k] * WEIGHTS.rd[k][1]
+	return [ox, oy]
+
+
+
+func _sparse_sums(state: PackedFloat64Array) -> void:
+@SUMS@
