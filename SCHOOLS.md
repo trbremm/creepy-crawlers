@@ -149,6 +149,7 @@ they average far below it, σ is too large.
 - [ ] Prediction, baseline and early screen logged before running. Report training seeds separately from placements and worlds. Keep selection cases separate from fresh tests.
 - [ ] Tests: other densities, other sizes, unseen inputs, late input / worst start, in the board
 - [ ] Saved with `lib.save` (ready / held), `PARTS.md` line, shelves card
+- [ ] What it is made of: a volume by default; anything else (tensor, language model, hand rule) declares `"made_of"` and does not count toward "built from volumes" ([PARTS.md](PARTS.md#parts-list-datasheets))
 - [ ] Journal line and page update on the site; the part in a toy, drawn with `docs/style/pyro.js`
 - [ ] PR merged by you if the result holds (fetch and merge main first)
 
