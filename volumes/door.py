@@ -7,6 +7,7 @@ Warning only (stage 1 of volumes/PLAN_ir.md). Nothing here changes an artifact o
     python -m volumes.door --all            # every part
     python -m volumes.door --part relay_avg_s3
     python -m volumes.door --json
+    python -m volumes.door --boards [--strict] [--match 'strip_*.json']   # parts each board selects
 
 Conditions, each read from the part's metadata without loading weights:
   port      the school recorded the part's port (what it reads and writes)
@@ -17,8 +18,8 @@ Conditions, each read from the part's metadata without loading weights:
   no_hand   no input declared as a handwritten scaffold
   compiles  the compiler can load these weights into a board (an exported kernel exists)
 
-Proposed `density` block in a part's JSON (stage 2, agreed in debt/tech before it is required):
-    "density": {"tested": {"0.5": false, "1": true, "2": true, "3": true},
+`density` block in a part's JSON (written by library/density_status.py --write; null = not tested):
+    "density": {"verdict": ..., "tested": {"0.5": false, "1": true, "2": true, "3": true},
                 "bar": "the criterion each density was held to", "seeds": 3,
                 "source": "log/... or results/... file with the numbers"}
 """
@@ -34,9 +35,12 @@ CONDITIONS = ("port", "links", "density", "made_of", "no_hand", "compiles")
 
 
 def exported_ids(root=S.ROOT):
-    """Shelf ids whose weights the compiler can load today (volumes/boards/*.weights.json)."""
+    """Shelf ids whose weights the compiler can load: volumes/boards/*.weights.json and the generic
+    strip kernel's exports volumes/boards/strip/<id>.d<density>.weights.json."""
     ids = set()
-    for path in sorted((root/"volumes/boards").glob("*.weights.json"), key=lambda p: p.name):
+    boards = root/"volumes/boards"
+    paths = [*boards.glob("*.weights.json"), *(boards/"strip").glob("*.weights.json")]
+    for path in sorted(paths, key=lambda p: p.as_posix()):
         data = json.loads(path.read_bytes())
         if isinstance(data, dict) and data.get("id"):
             ids.add(data["id"])
@@ -46,7 +50,10 @@ def exported_ids(root=S.ROOT):
 def density_record(meta):
     """(state, passed densities or None). state: 'recorded', 'legacy' or 'none'."""
     block = meta.get("density")
-    if isinstance(block, dict) and isinstance(block.get("tested"), dict) and block["tested"]:
+    tested = block.get("tested") if isinstance(block, dict) else None
+    # A record counts only if some density other than 1x was actually tested (true or false);
+    # None marks an untested density (a written-down gap), which the door still counts as missing.
+    if isinstance(tested, dict) and any(float(k) != 1 and isinstance(v, bool) for k, v in tested.items()):
         passed = sorted(float(k) for k, ok in block["tested"].items() if ok is True)
         return "recorded", passed
     if meta.get("bar_density") and meta.get("density_test"):
@@ -104,6 +111,18 @@ def board_warnings(spec, folder=S.PARTS):
     return out
 
 
+def board_report(folder=S.ROOT/"volumes/boards", match="*.json"):
+    """{board file: warnings} for every wiring file in volumes/boards (owner decision D1, 12-12)."""
+    out = {}
+    for path in sorted(folder.glob(match), key=lambda p: p.name):
+        if path.suffix != ".json" or path.name.endswith((".replay.json", ".weights.json")):
+            continue
+        spec = json.loads(path.read_bytes())
+        if isinstance(spec, dict) and "modules" in spec:
+            out[path.name] = board_warnings(spec)
+    return out
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.door", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -111,7 +130,16 @@ def main(argv=None):
     cli.add_argument("--part", help="One part id")
     cli.add_argument("--json", action="store_true")
     cli.add_argument("--strict", action="store_true", help="Exit 1 if any listed part misses a condition")
+    cli.add_argument("--boards", action="store_true", help="Check the parts each board selects")
+    cli.add_argument("--match", default="*.json", help="With --boards: which board files (glob)")
     args = cli.parse_args(argv)
+    if args.boards:
+        report_ = board_report(match=args.match)
+        for name, lines in report_.items():
+            print(f"{'pass' if not lines else 'FAIL'}  {name}")
+            for line in lines:
+                print("        ", line)
+        return 1 if args.strict and any(report_.values()) else 0
     rows = report(everything=args.all or bool(args.part))
     if args.part:
         rows = [r for r in rows if r["id"] == args.part]

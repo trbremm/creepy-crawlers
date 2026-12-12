@@ -6,23 +6,32 @@
 
 Each board in volumes/toys.json names a descriptor, the shelf files it is compiled from, the exporters that turn
 those files into the compiler's inputs (`refresh`, they need numpy + torch), and the variants (seed x density) the
-toy offers. The bundle is a toy-board-v1 object: the compiler's flat schedule and frozen weights per variant, the
-Python reference trace of one cell per variant, and the SHA-256 of every source, so a page can say what it runs.
-Add --no-refresh to skip the exporters (then the compiler reads the exports already in docs/)."""
+toy offers (`vary` names the part that gets them). The bundle is a toy-board-v1 object: the compiler's flat schedule
+(field-board-v1 or mixed-board-v1) and frozen weights per variant, and the SHA-256 of every source, so a page can say
+what it runs. Verification runs every variant through the compiler's Python runner and the browser runtime.
+Exporters run only when one of the board's `export_sources` (the checkpoints and exporter code) has a SHA-256 other
+than the one the committed bundle records, because exports are not bit-reproducible across machines; otherwise the
+committed export is pinned. --no-refresh never runs them. `runtime_selftest` boards check the browser runtime
+(strip parts, geometry ops) against the compiler's Python runner even before a toy uses them."""
 
 import argparse
 import hashlib
 import json
 from pathlib import Path
+import random
 import subprocess
 import sys
+import tempfile
 
-from .field_board import compile_board, load_export
+from .field_board import compile_board
+from .mixed_board import MixedRunner, compile_mixed
+from .portable import FieldRunner
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "volumes" / "toys.json"
 FORMAT = "toy-board-v1"
-COMPILER = "volumes.field_board (field-board-v1 schedule)"
+COMPILER = "volumes (field-board-v1 / mixed-board-v1 schedule)"
+TICKS, RESET = 400, 200   # Python reference trace per variant, reset half way
 
 
 def digest(path):
@@ -37,15 +46,44 @@ def variants(board):
     return [(s, d) for s in v["seed"] for d in v["density"]]
 
 
-def bundle_text(board):
+def compile_variant(board, seed, density):
+    """The compiled board for one variant: the part named by board['vary'] gets this seed and density."""
     spec = json.loads((ROOT / board["descriptor"]).read_text(encoding="utf-8"))
-    fields = load_export("fly_field.js", "FLY_FIELD")["seeds"]
+    node = spec
+    *path, last = board.get("vary", "part").split(".")
+    for key in path:
+        node = node[key]
+    node[last] = dict(node[last], seed=seed, density=density)
+    if "parts" in spec:
+        mixed = compile_mixed(spec)
+        return mixed, dict(format=mixed["format"], program=mixed["program"],
+                           units={op: dict(part=u["part"]) for op, u in mixed["units"].items()})
+    field = compile_board(spec)
+    return field, dict(format=field["format"], program=field["program"], part=field["part"])
+
+
+def reference_trace(compiled):
+    """Held random inputs through the Python runner of the compiler (portable / mixed_board)."""
+    runner = MixedRunner(compiled) if compiled["format"] == "mixed-board-v1" else FieldRunner(compiled)
+    rng = random.Random(12345)
+    ports = compiled["program"]["inputs"]
+    ins, outs, held = [], [], None
+    for t in range(TICKS):
+        if t == RESET:
+            runner.reset()
+        if t % 7 == 0:
+            held = {k: (round(rng.uniform(-0.5, 0.5), 6) if kind == "dip64" else
+                        [round(rng.uniform(-0.5, 0.5), 6), round(rng.uniform(-0.5, 0.5), 6)])
+                    for k, (_, kind) in ports.items()}
+        ins.append(held)
+        outs.append(runner.step(held))
+    return dict(ins=ins, outs=outs, reset=RESET)
+
+
+def bundle_text(board):
     out = {}
     for seed, density in variants(board):
-        spec["part"] = dict(spec["part"], seed=seed, density=density)
-        compiled = compile_board(spec)
-        out[f"{seed}/{density}"] = dict(program=compiled["program"], part=compiled["part"],
-                                         check=fields[str(seed)][str(density)]["check"])
+        out[f"{seed}/{density}"] = compile_variant(board, seed, density)[1]
     data = dict(format=FORMAT, board=board["key"], compiler=COMPILER, descriptor=board["descriptor"],
                 sources=[dict(path=p, sha256=digest(ROOT / p)) for p in board["sources"]], variants=out)
     body = json.dumps(data, separators=(",", ":"), allow_nan=False)
@@ -53,13 +91,49 @@ def bundle_text(board):
             f"(window.VOLUME_BOARDS = window.VOLUME_BOARDS || {{}})[{json.dumps(board['key'])}] = {body};\n")
 
 
+def committed_sources(path):
+    """Source digests recorded in the committed bundle ({} if there is none)."""
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    body = text[text.index("] = ") + 4:].rstrip().removesuffix(";")
+    return {s["path"]: s["sha256"] for s in json.loads(body)["sources"]}
+
+
 def verify(board):
-    result = subprocess.run(["node", str(ROOT / "volumes" / "toys_verify.cjs"), str(ROOT / board["out"])],
-                            capture_output=True, encoding="utf-8")
+    traces = {f"{s}/{d}": reference_trace(compile_variant(board, s, d)[0]) for s, d in variants(board)}
+    with tempfile.TemporaryDirectory(prefix="toys-") as tmp:
+        path = Path(tmp) / "trace.json"
+        path.write_text(json.dumps(traces), encoding="utf-8")
+        result = subprocess.run(["node", str(ROOT / "volumes" / "toys_verify.cjs"), str(ROOT / board["out"]), str(path)],
+                                capture_output=True, encoding="utf-8")
     sys.stdout.write(result.stdout)
     if result.returncode:
         sys.stderr.write(result.stderr)
         raise SystemExit(f"{board['key']}: verification failed")
+
+
+def runtime_selftest(paths):
+    """The browser runtime against the Python runner on compiler boards no toy uses yet (strip parts, geometry)."""
+    for rel in paths:
+        spec = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        if "parts" not in spec:   # a one-part strip board: the same board as a mixed board with one part
+            spec = dict(version=spec["version"], parts={"p": spec["part"]}, entry=spec["entry"],
+                        modules=json.loads(json.dumps(spec["modules"]).replace('"op": "strip"', '"op": "p"')))
+        mixed = compile_mixed(spec)
+        variant = dict(format=mixed["format"], program=mixed["program"],
+                       units={op: dict(part=u["part"]) for op, u in mixed["units"].items()})
+        bundle = dict(format=FORMAT, board=rel, compiler=COMPILER, descriptor=rel, sources=[], variants={"self": variant})
+        with tempfile.TemporaryDirectory(prefix="toys-") as tmp:
+            js, trace = Path(tmp) / "bundle.js", Path(tmp) / "trace.json"
+            js.write_text(f"(window.VOLUME_BOARDS = window.VOLUME_BOARDS || {{}})['self'] = {json.dumps(bundle)};\n", encoding="utf-8")
+            trace.write_text(json.dumps({"self": reference_trace(mixed)}), encoding="utf-8")
+            result = subprocess.run(["node", str(ROOT / "volumes" / "toys_verify.cjs"), str(js), str(trace)],
+                                    capture_output=True, encoding="utf-8")
+        if result.returncode:
+            sys.stderr.write(result.stderr)
+            raise SystemExit(f"runtime self-test failed on {rel}")
+        print(result.stdout.splitlines()[0])
 
 
 def main():
@@ -69,7 +143,10 @@ def main():
     parser.add_argument("--no-refresh", action="store_true", help="Skip the shelf exporters (no torch needed)")
     parser.add_argument("--only", help="Build one board key, e.g. fly/flight")
     args = parser.parse_args()
-    boards = [b for b in json.loads(MANIFEST.read_text(encoding="utf-8"))["boards"] if args.only in (None, b["key"])]
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    boards = [b for b in manifest["boards"] if args.only in (None, b["key"])]
+    if args.only is None:
+        runtime_selftest(manifest.get("runtime_selftest", []))
     stale = []
     for board in boards:
         if args.command == "verify":
@@ -77,7 +154,14 @@ def main():
             continue
         watched = [board["out"], *board.get("refreshes", [])]
         before = {p: (ROOT / p).read_bytes() if (ROOT / p).exists() else None for p in watched}
-        if not args.no_refresh:
+        pinned = committed_sources(ROOT / board["out"])
+        current = {p: digest(ROOT / p) for p in board["sources"]}
+        moved = [p for p in board.get("export_sources", []) if pinned.get(p) != current[p]]   # the exporters' own inputs
+        # Exports are not bit-reproducible across machines (float32 rounding differs by CPU and torch build:
+        # LOG 2026-12-12 21:10), so an exporter runs only when one of its sources changed; otherwise the
+        # committed export stays pinned and the bundle is compiled from it.
+        if not args.no_refresh and moved:
+            print(f"{board['key']}: sources changed ({', '.join(moved)}); re-running exporters")
             for script in board.get("refresh", []):
                 subprocess.run([sys.executable, str(ROOT / script)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
         target = ROOT / board["out"]

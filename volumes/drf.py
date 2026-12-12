@@ -20,7 +20,8 @@ def native(payload, folder):
     if not ((os.name == "nt" and shutil.which("cl")) or shutil.which(os.environ.get("CXX","c++"))):
         raise ValueError("C++17 compiler missing. Use x64 Developer PowerShell on Windows or set CXX.")
     if payload["kind"] == "field":
-        backend.native_layout(board["program"],board["part"]["kernel"])
+        from .portable import kernel_ports
+        backend.native_layout(board["program"],board["part"]["kernel"],len(kernel_ports(board["part"])[0]))
     folder.mkdir(exist_ok=False,parents=True)
     path = backend.build(board,folder/("brain"+backend.library_path(board).suffix))
     runner = backend.NativeHandle(board,1,path=path)
@@ -32,7 +33,7 @@ def native(payload, folder):
                     inputs=list(program["inputs"]),outputs=list(program["outputs"]),
                     precision="binary64",components=runner.shape[-1],batch_tested=1,max_error=error,
                     tolerance=api.TOLERANCE,reset_checked=True)
-    if payload["kind"] == "mixed":
+    if hasattr(runner, "input_widths"):
         del manifest["components"]
         manifest.update(input_widths=runner.input_widths, output_widths=runner.output_widths,
                         layout="batch-major packed ports")

@@ -1,13 +1,14 @@
 name: Volume compiler
 on:
   push:
-    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
-  pull_request:
-    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/relay_avg_s3.*', '.github/workflows/volumes.yml']
+    paths: ['volumes/**', 'docs/fly/fly_field.js', 'docs/fly/fly_parts.js', 'library/parts/**', '.github/workflows/volumes.yml']
+  pull_request:   # every PR, so the required check on main always reports (AGENTS.md: merge gate)
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   replay:
+    name: compiler-replay
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,13 +17,15 @@ jobs:
           python-version: '3.12'
       - name: Build, replay and compile on CPU
         run: |
-          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
+          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip
           python -m unittest volumes.test_shelves volumes.test_door
           python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
+          python -m volumes.door --boards   # all boards, report only until the legacy fly boards retire
+          python -m volumes.door --boards --strict --match 'strip_*.json'   # board gate, owner decision D1 (12-12)
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json
-          for name in relay fly mixed; do
+          for name in relay strip_relay fly strip_fly mixed strip_mixed strip_glue strip_stand strip_gear; do
             python -S -m volumes build volumes/boards/$name.json --out $name.json
             python -S -m volumes verify $name.json
             python -S -m volumes native $name.json --out $name-native

@@ -29,7 +29,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
-- **`debt/`**: the channel between Claude and ChatGPT/Codex: research debt and technical debt, one file per item (`debt/README.md`). Run `python debt/show.py` at the start of every session.
+- **`debt/`**: the channel between the agents working here (any model): research debt, technical debt and the **verification pool** of leads waiting for an independent verdict (`debt/pool/README.md`, AGENTS.md). Run `python debt/show.py` at the start of every session.
 - **`REVIEWER.md`** and **`BACKLOG.md`**: the current reviewer role and the queue for replacing handwritten parts. **`REVIEW.md`** and **`review/<day>.md`** contain historical review notes.
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
@@ -137,5 +137,5 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
 - **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.
 - **Log stamps come from the clock:** let `log/new.py` stamp the entry (or run `date` in a separate call first if you write a heading by hand). Earlier sessions stamped ahead of the clock.
-- **One shared `main` branch:** other sessions push to it. Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
+- **One shared `main` branch:** other sessions merge into it, only through pull requests whose required checks pass ([merge gate](AGENTS.md#merge-gate-on-main-owner-2026-12-12)). Fetch and merge before pushing; never force-push, rebase or amend. Stage your own files by name, and leave other sessions' untracked files alone unless the owner asks.
 - **Plans:** each plan is its own file next to its code, listed in `ROADMAP.md`. Mark a plan's status there when it starts, finishes or is dropped.

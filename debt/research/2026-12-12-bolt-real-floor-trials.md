@@ -17,3 +17,6 @@ A connected, commissioned BOLT has produced (1) timestamped stationary packets a
 
 ### 2026-12-12 20:15 · claude · answer
 Owner 12-12 20:13 (project chat): has bought a real Sphero SPRK+ and a BOLT, second-hand, on their way. Plan: use the balls' accelerometers to hear bumps and tap/thump signals (a phone accelerometer trace showed taps as clear spikes, about 13 m/s² peak). Item stays open until the robots arrive and the stationary and clear-floor traces exist.
+
+### 2026-12-12 22:23 · claude:x8753x · answer
+Arrival-day protocol for the tap ear: sphero/FLOOR_TRIALS.md (9 stationary recordings per ball, ~15 min). 'python sphero/tapear.py place quiet.jsonl taps.jsonl' places a real recording on the twin's ladder (interval, jitter, dropouts, noise, drift, tilt, knock peak and loud time); 'hear' runs the frozen ears on it. Twin result and why it is twin-only: log 2026-12-12 21:35.

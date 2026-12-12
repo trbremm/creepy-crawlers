@@ -53,14 +53,23 @@ def xml():
 
 
 class SpatialBody:
-    def __init__(self, *, morphology='foundation', terrain=None):
+    def __init__(self, *, morphology='foundation', terrain=None, growth=None, stance=1.0):
         if terrain is not None and morphology != 'human':
             raise ValueError('terrain fixtures require the human morphology')
         if morphology == 'foundation':
             self.model = mujoco.MjModel.from_xml_string(xml())
         elif morphology == 'human':
             path = Path(__file__).with_name('human_spatial.xml')
-            if terrain is None:
+            if growth is not None or stance != 1.0:
+                if terrain is not None:
+                    raise ValueError('terrain fixtures use the adult human only')
+                try:
+                    from .growth import grown_xml
+                except ImportError:
+                    from growth import grown_xml
+                self.model = mujoco.MjModel.from_xml_string(
+                    grown_xml(1.0 if growth is None else growth, stance))
+            elif terrain is None:
                 self.model = mujoco.MjModel.from_xml_path(str(path))
             else:
                 self.model = mujoco.MjModel.from_xml_string(terrain.model_xml(path))
@@ -82,6 +91,9 @@ class SpatialBody:
         self.feet = {s: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, s + '_sole') for s in ('right', 'left')}
         self.vestibular_sensors = {name: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, 'vestibular_' + name) for name in ('gyro', 'accel')}
         mujoco.mj_forward(self.model, self.data)
+        # Fall line: the adult's .55 m pelvis height, scaled with a grown body.
+        z0 = float(self.data.xpos[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis'), 2])
+        self.fall_z = .55 if (growth is None and stance == 1.0) else .55 * z0 / .9275
 
     def vestibular(self):
         """Head-frame angular velocity (rad/s) and specific force (m/s²)."""
@@ -112,7 +124,7 @@ class SpatialBody:
     def fallen(self):
         pelvis = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis')
         up = self.data.xmat[pelvis].reshape(3, 3)[2, 2]
-        return bool(self.data.xpos[pelvis, 2] < .55 or up < np.cos(1.0))
+        return bool(self.data.xpos[pelvis, 2] < self.fall_z or up < np.cos(1.0))
 
     def step(self):
         mujoco.mj_step(self.model, self.data)

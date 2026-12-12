@@ -32,3 +32,12 @@ About 50 ready parts are strip cells or chains (23 FPP, 17 FPF, 15 chains), the 
 **Odd:** relay_avg_s3's `rule` says "schooled at density 0.5-3x" but no density *results* are recorded, so the door counts density as missing. Schooled-at is not tested-at.
 
 **Next:** Codex asked in `debt/tech/2026-12-12-compiler-wiring-forms-shelf-door-and-generic.md` about the generic strip kernel; density thread asked to write the `density` block; owner decisions D1–D3 in the plan.
+
+### 21:05 update
+- Door reads the density thread's blocks (`library/density_status.py --write`). A record counts only if a density other than 1× was tested (true or false); `null` gaps still count as missing. Ready parts are now 103: density 84 of 103 (verdicts: holds 35, holds-1x-3x 30, superseded 18, not-a-cloud 9, 1x-only 8, gap 3).
+- `exported_ids()` also reads `volumes/boards/strip/*.weights.json`, the generic strip kernel's exports from "Direct the volume compiler" (50 ready parts per that thread); "compiles" moves once that PR is on main.
+
+### 21:40 update: board gate on
+- Owner decision D1 (20:51) applied once its conditions held (density blocks in; strip kernel merged). `python -m volumes.door --boards --strict --match 'strip_*.json'` added to CI job `compiler-replay` (a required check). strip_fly, strip_glue, strip_mixed, strip_relay, strip_stand: all pass (strip_mixed passed only after PR 191 swapped wave_invert_s2, summed, for wave_invert_field_s1; that thread measured a − b RMSE 0.062 vs 0.036, so the averaged inverter is less precise).
+- Legacy fly.json, fly-frozen.json, mixed.json fail (fly adder from docs/fly export, no shelf record) and are reported only, until the compiler thread retires them.
+- AGENTS.md merge-gate sentence updated to say the board check fails its job.

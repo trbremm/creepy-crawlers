@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "description": "The fly toy's flight board with its wiring gains (docs/fly/: Brain.call). Five copies of the field arrow adder; the gains GE, GF, GH, GZ, GV, GY, GR come from the hand controller (docs/fly/fly_parts.js W) and now live here. Inputs are the raw senses; u is the brake's angle ([1, 0] when the brake is off) and eye is the eye arrow, or half the brake's output when the brake is on (chosen by the page).",
+ "parts": {
+  "fly_field_adder": {"kernel": "fly_field_adder", "seed": 1, "density": 1}
+ },
+ "entry": "flight",
+ "modules": {
+  "flight": {
+   "parameters": {"GE": "37/100", "GF": "6/5", "GH": "1/25", "GZ": "1/2", "GV": "3/5", "GY": "1/2", "GR": "1/50"},
+   "inputs": {"eye": "arrow64", "flow": "arrow64", "tilt": "arrow64", "halt": "arrow64",
+              "eyeH": "arrow64", "eyeV": "arrow64", "vz": "dip64", "yawRate": "dip64", "u": "arrow64"},
+   "nodes": {
+    "e": {"op": "scale", "inputs": ["@eye", {"value": {"param": "GE"}}]},
+    "fneg": {"op": "scale", "inputs": ["@flow", {"value": "-1"}]},
+    "f": {"op": "scale", "inputs": ["fneg.out", {"value": {"param": "GF"}}]},
+    "lean": {"op": "fly_field_adder", "inputs": ["e.out", "f.out"]},
+    "t": {"op": "scale", "inputs": ["@tilt", {"value": "-1"}]},
+    "level": {"op": "fly_field_adder", "inputs": [{"from": "lean.out", "delay": 1}, "t.out"]},
+    "hneg": {"op": "scale", "inputs": ["@halt", {"value": "-1"}]},
+    "h": {"op": "scale", "inputs": ["hneg.out", {"value": {"param": "GH"}}]},
+    "steady": {"op": "fly_field_adder", "inputs": [{"from": "level.out", "delay": 1}, "h.out"]},
+    "evy": {"op": "y_of", "inputs": ["@eyeV"]},
+    "zg": {"op": "scale_dip", "inputs": ["evy.out", {"value": {"param": "GZ"}}]},
+    "za": {"op": "dip_x", "inputs": ["zg.out"]},
+    "zr": {"op": "rotate", "inputs": ["za.out", "@u"]},
+    "vneg": {"op": "scale_dip", "inputs": ["@vz", {"value": "-1"}]},
+    "vg": {"op": "scale_dip", "inputs": ["vneg.out", {"value": {"param": "GV"}}]},
+    "va": {"op": "dip_x", "inputs": ["vg.out"]},
+    "climb": {"op": "fly_field_adder", "inputs": ["zr.out", "va.out"]},
+    "ehy": {"op": "y_of", "inputs": ["@eyeH"]},
+    "yg": {"op": "scale_dip", "inputs": ["ehy.out", {"value": {"param": "GY"}}]},
+    "ya": {"op": "dip_x", "inputs": ["yg.out"]},
+    "rneg": {"op": "scale_dip", "inputs": ["@yawRate", {"value": "-1"}]},
+    "rg": {"op": "scale_dip", "inputs": ["rneg.out", {"value": {"param": "GR"}}]},
+    "ra": {"op": "dip_x", "inputs": ["rg.out"]},
+    "turn": {"op": "fly_field_adder", "inputs": ["ya.out", "ra.out"]}
+   },
+   "outputs": {
+    "lean": {"type": "arrow64", "source": "lean.out"},
+    "level": {"type": "arrow64", "source": "level.out"},
+    "steady": {"type": "arrow64", "source": "steady.out"},
+    "climb": {"type": "arrow64", "source": "climb.out"},
+    "turn": {"type": "arrow64", "source": "turn.out"}
+   }
+  }
+ }
+}
