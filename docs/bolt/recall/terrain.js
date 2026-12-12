@@ -76,6 +76,9 @@ export class Terrain {
     this.clock++;
     this.write(point,false);
   }
+  place(point){
+    return this.levels[0].get(key(point,widths[0]));
+  }
   familiarity(point){
     // Back off to the enclosing region if the exact place is new.
     for(const [level,size] of widths.entries()){

@@ -25,6 +25,16 @@
 </div>
 <div class="foot"><output id="status" role="status">Choose a target</output></div></section>
 <section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel">
+<div class="row"><strong>Sound map</strong><button id="plant" aria-pressed="false">Plant thumper</button></div>
+<div class="row"><button id="return-sound" disabled>Return</button><button id="erase-sound" disabled>Forget sound</button><button id="lift-sound" disabled>Lift</button></div>
+<output id="sound-state">Plant a thumper, then tap clear ground.</output>
+<p id="sound-detail">The ear samples two legs before choosing a destination. Return uses the places it heard. Forget sound keeps obstacle memories.</p>
+<details><summary>How the ear steers</summary>
+<p>The amber ripples show the source. Blue dots mark listening places. The numbered goals are the pilot’s probes and estimates. The ghost follows those same goals. Neither pilot receives the thumper location.</p>
+<p>The helical ear listens for two seconds before the drive clock starts. The map combines phase changes at delayed positions assuming a steady 10.05 Hz thumper, equal loudness and known wave speed. The last guess can be revised once. A visit can miss or hit a stone. Moving the source clears the sound layer.</p>
+<p><a href="taps.html">Inspect the ear</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/sphero/ARRIVAL.md">First real BOLT recording</a></p>
+</details>
+<hr>
 <strong>Disturb the memory pilot</strong>
 <div class="commands disturbances">
 <button data-disturb="slip" disabled>Slip</button>
@@ -121,4 +131,5 @@
 <script src="../catalog/twist_parts.js"></script>
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
-<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>
+<script src="taps.js"></script><script src="helix.js"></script><script src="harmonics.js"></script><script src="thumper.js"></script>
+<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js?v=sound1"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>

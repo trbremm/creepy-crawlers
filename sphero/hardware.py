@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from queue import Empty, Full, Queue
 import subprocess
+import sys
 from threading import Lock, Thread
 import time
 
@@ -124,6 +125,7 @@ def listen(body, args, trace):
         sensors.set_interval(args.interval_ms)
         sensors.add_sensor_data_listener(receive)
         frame = 0
+        announced = False
         try:
             sensors.enable("accelerometer")
             deadline = time.monotonic() + args.seconds
@@ -134,6 +136,12 @@ def listen(body, args, trace):
                     break
                 if received > deadline:
                     break
+                if frame == 0:
+                    first_sample = received
+                    print("Receiving accelerometer samples. Keep still.", file=sys.stderr, flush=True)
+                elif not announced and received - first_sample >= 1.5:
+                    print("Quiet lead-in complete.", file=sys.stderr, flush=True)
+                    announced = True
                 xyz = {axis: raw["accelerometer"][axis] for axis in "xyz"}
                 emit(trace, dict(event="sample", frame=frame, host_t=received,
                                  raw=dict(accelerometer=xyz)))

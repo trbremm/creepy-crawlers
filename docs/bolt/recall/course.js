@@ -91,6 +91,7 @@ export class Runner {
         if(this.predicted)this.detour=wayAround(observation.pos,this.predicted,target,this.ports.arena,this.terrain)[0];
       }
     }
+    if(this.listening)this.listening.hear(this.vibration(b.pos,this.listening.tick*this.ports.dt),observation.pos);
     const goal=this.retreat ?? this.detour ?? target;
     let packets;
     if(this.learned){
@@ -187,6 +188,7 @@ export class Runner {
       this.blocked.clear();
       this.retreat=this.detour=this.contact=null;
       this.index++;
+      this.listening?.advance(this.index);
     }else if(this.retreat && distance(b.pos,this.retreat)<.045){
       this.retreat=null;
     }else if(!this.retreat && this.detour && distance(b.pos,this.detour)<.055){

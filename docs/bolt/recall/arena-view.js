@@ -53,7 +53,7 @@ export function arenaView(canvas, arena) {
     });
   }
 
-  return (pilots, course, cells) => {
+  return (pilots, course, cells, sound) => {
     ctx.drawImage(floor, 0, 0);
     if(cells){
       ctx.save();
@@ -98,6 +98,16 @@ export function arenaView(canvas, arena) {
       if(cell.signal<=.3)continue;
       const [x,y]=point(cell.center);
       pen.circle(x,y,5,{col:'#a43b1c',seed:21,w:3});
+    }
+    if(sound){
+      for(const sample of sound.places){
+        const [u,v]=point(sample.center);
+        const r=2+Math.min(4,Math.abs(sample.cycles)*1.6);
+        pen.ball(u,v,r,{fill:sample.cycles>=0?'#377687':'#aac7c9',w:.7,n:3});
+      }
+      const [x,y]=point(sound.source);
+      for(const radius of [10,17,25])pen.circle(x,y,radius,{col:'#aa4a16',a:.7,w:1.6});
+      pen.ball(x,y,5,{fill:'#d37628'});
     }
     const mark=pilots[0].selfMemory?.last;
     if(mark){
