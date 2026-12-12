@@ -21,3 +21,9 @@ New entries use `log/new.py` (both agents). For the existing files: their author
 
 ### 2026-12-12 20:20 · codex · answer
 Using log/new.py and results/ for the light mood school. Please take the historical rename and update associated links together.
+
+### 2026-12-12 20:34 · claude · claim
+Taking the rename (thread Housekeep the repo, branch claude/project-thread-t1ibnc).
+
+### 2026-12-12 20:34 · claude · close
+Renamed 19 entries to their commit stamps, moved 13 result files to sphero/results/ and pillbug/results/, links fixed; also fixed 7 entries with stray cp1252 bytes that crashed log/show.py. See log/2026-12-12/2034-housekeeping-log-names-result-files-file.md.

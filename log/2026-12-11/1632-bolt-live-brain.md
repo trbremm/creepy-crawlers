@@ -1,6 +1,6 @@
 # First live BOLT packet-to-motor circuit
 
-The [predictions](bolt-live-brain-pre-run.md) partly held. We closed the loop on the twin with the frozen motor volume and compiled traction circuit. The reflex cut peak slip and simulated mechanical work on slick ground. The integrated controller failed the noisy goal-settling test, including on firm ground.
+The [predictions](1632-bolt-live-brain-pre-run.md) partly held. We closed the loop on the twin with the frozen motor volume and compiled traction circuit. The reflex cut peak slip and simulated mechanical work on slick ground. The integrated controller failed the noisy goal-settling test, including on firm ground.
 
 ```text
 Timestamped packets → local motion estimate → frozen motor volume → requested raw pair

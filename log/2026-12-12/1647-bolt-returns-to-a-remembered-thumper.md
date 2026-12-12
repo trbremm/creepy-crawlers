@@ -1,6 +1,6 @@
 ## 2026-12-12 16:47 — BOLT returns to a remembered thumper
 
-[Prediction and pilot runs](1638-prediction-for-bolt-remembering-a-sound-field.md) · [nine paired simulations](1647-bolt-sound-map.jsonl) · base d25cb615
+[Prediction and pilot runs](1638-prediction-for-bolt-remembering-a-sound-field.md) · [nine paired simulations](../../sphero/results/bolt-sound-map-2026-12-12.jsonl) · base d25cb615
 
 A failed approach can teach a return. At (1.23, .66), seeds 17 and 103 ended 31.4 and 24.1 cm away after three contacts each at the 22 s cutoff. Refitting all the places heard along those unfinished routes supplied (1.234375, .65625) on both returns. Both ended 1.2 cm away in five seconds without contact.
 

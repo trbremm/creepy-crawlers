@@ -1,6 +1,6 @@
 # First compiled BOLT sensory circuit
 
-The [prediction](bolt-compiled-senses-pre-run.md) passed in the current twin. All six slick-floor trials raised a motion-disagreement event at 540 ms of simulated time. The other 24 trials stayed quiet throughout, including the turn, tilt, and magnetic disturbance fixtures. Five fixtures ran with clean and noisy packets at seeds 11, 23 and 47. Clean traces are deterministic. The largest disagreement in the quiet fixtures was 46 mm. The six slick traces reached 677–718 mm.
+The [prediction](1632-bolt-compiled-senses-pre-run.md) passed in the current twin. All six slick-floor trials raised a motion-disagreement event at 540 ms of simulated time. The other 24 trials stayed quiet throughout, including the turn, tilt, and magnetic disturbance fixtures. Five fixtures ran with clean and noisy packets at seeds 11, 23 and 47. Clean traces are deterministic. The largest disagreement in the quiet fixtures was 46 mm. The six slick traces reached 677–718 mm.
 
 The encoders report movement that the inertial estimate does not corroborate on the slick floor. After three distinct aligned samples at or above 100 mm apart, the event is held. When a packet is repeated, it adds no evidence. A new sample under threshold clears the evidence count, and an explicit reset clears the held event. All of these cases passed on the same deterministic boundary trace, including a diagonal reading exactly at the threshold. This circuit reports a conflict between senses. The cause of a similar conflict on hardware remains to be determined.
 
