@@ -1,0 +1,5 @@
+# Prediction for the spatial pillbug and BOLT gap
+
+Lift the frozen board onto a sampled heightfield. Let the sphere's ground normal set downhill acceleration and shell spin, and let the existing foot solver determine which feet support the walking pose. Place two upright stones across the scent line. Sweep the free width in body diameters around one and give the animal mirrored approaches. Use ahead, retreat, flank and stall as observer outcomes. Keep widths and object coordinates out of the controller.
+
+If whisker pressure is balanced during a stall, compare the frozen reflex with its output quiet. If an open gap is bypassed while both shapes fit, the uncertainty is scope of the turning reflex. If a closed gap stalls a motion-only rolling body, compare the existing BOLT bumper controller with the same approach open loop and sample at 20 and 100 ms. A simulated retreat is evidence for that sensor and body combination. Use the existing BOLT host contract and distinguish accelerations available at that sampled port from collision truth used by the scorer.

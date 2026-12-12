@@ -1,9 +1,13 @@
-import { course, createPillbug, DT, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs';
+import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs';
+import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
+import { spatialView } from './spatial-view.mjs';
+import { WHISKERS } from './terrain.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('garden');
 const ctx = canvas.getContext('2d');
 const P = Pyro.kit(ctx);
+const relief = spatialView(ctx, canvas, Pyro.kit);
 const W = canvas.width, H = canvas.height, scale = 320;
 const left = (W - WIDTH * scale) / 2, top = (H - HEIGHT * scale) / 2;
 const map = ([x, y]) => [left + scale * x, top + scale * y];
@@ -17,7 +21,7 @@ texture.height = H;
 const ground = Pyro.kit(texture.getContext('2d'));
 let world, bug, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last = performance.now(), budget = 0, startTime = 0, frame = 0;
-let target = far, trail = [];
+let target = far, trail = [], gap;
 
 function drawGround() {
   const g = ground.ctx;
@@ -26,7 +30,7 @@ function drawGround() {
   g.fillStyle = colors.ground;
   g.fillRect(left, top, x, y);
   ground.stippleRect(left, top, x, y, { n: 1500, even: true, side: 'even', a: 0.11, seed: 48, dot: 1.5 });
-  if (world.kind !== 'smooth') {
+  if (world.stripe && world.kind !== 'smooth') {
     const [a, b] = world.stripe.map(v => left + v * scale);
     g.fillStyle = Pyro.tint('ash', 0.14);
     g.fillRect(a, top, b - a, y);
@@ -38,12 +42,39 @@ function drawGround() {
       ground.ball(px, py, r, { ry: r * 0.66, n: 10, a: 0.42, sa: 0.27, seed: i, wash: Pyro.tint('ash', 0.24) });
     }
   }
+  if (world.height) {
+    for (let py = 2; py < y; py += 4) {
+      for (let px = 2; px < x; px += 4) {
+        const point = [px / scale, py / scale];
+        const rough = world.roughness(point);
+        if (!rough) continue;
+        g.fillStyle = Pyro.tint('ash', 0.19 + 10 * world.height(point));
+        g.globalAlpha = rough * 0.77;
+        g.fillRect(left + px - 2, top + py - 2, 4, 4);
+      }
+    }
+    g.globalAlpha = 1;
+    for (let i = 0; i < 1450; i++) {
+      const point = [WIDTH * Pyro.hn(4 + 0.29 * i), HEIGHT * Pyro.hn(18 + 0.38 * i)];
+      if (world.roughness(point) < 0.45) continue;
+      const [px, py] = map(point);
+      const r = 0.8 + 3.2 * Pyro.hn(7.7 * i);
+      ground.ball(px, py, r, { ry: r * 0.67, a: 0.47, n: 9, seed: i, wash: Pyro.tint('ash', 0.24) });
+    }
+  }
+  world.stones.forEach(({ position, radius }, i) => {
+    const [px, py] = map(position), r = radius * scale;
+    ground.smudge(px + 7, py + 7, r + 5, r + 2, { a: 0.51 });
+    ground.ball(px, py, r, { n: 650, a: 0.90, sa: 0.77, seed: i + 39, wash: Pyro.tint('ash', 0.55) });
+    ground.curve([[px - r * 0.68, py + r * 0.14], [px - r * 0.19, py - r * 0.22],
+      [px + r * 0.46, py - r * 0.28]], { w: 1.2, a: 0.20, seed: i + 26 });
+  });
   ground.thread([left, top], [left + x, top], { sag: 1, a: 0.35 });
   ground.thread([left, top + y], [left + x, top + y], { sag: 1, a: 0.35 });
   ground.seg(left, top, left, top + y, { w: 1, a: 0.35, ends: false });
   ground.seg(left + x, top, left + x, top + y, { w: 1, a: 0.35, ends: false });
-  if (world.kind !== 'gravel') ground.label('smooth ground', left + 10, top - 12, { size: 18, a: 0.73 });
-  if (world.kind !== 'smooth') {
+  if (world.stripe && world.kind !== 'gravel') ground.label('smooth ground', left + 10, top - 12, { size: 18, a: 0.73 });
+  if (world.stripe && world.kind !== 'smooth') {
     const middle = (world.stripe[0] + world.stripe[1]) / 2;
     ground.label('gravel', left + middle * scale, top - 12, { align: 'center', size: 18, a: 0.82 });
   }
@@ -51,7 +82,7 @@ function drawGround() {
 
 function drawShelter(state) {
   const [x, y] = map(state.goal);
-  P.smudge(x, y + 3, 42, 28, { tint: 'moss', a: state.arrived ? 0.48 : 0.26 });
+  P.smudge(x, y + 3, 42, 28, { tint: 'moss', a: state.senses.cover ? 0.48 : 0.26 });
   P.circle(x, y, 27, { w: 1, a: 0.38, seed: 77 });
   P.curve([[x - 18, y + 7], [x - 12, y - 10], [x + 3, y - 17], [x + 16, y - 11], [x + 16, y + 2], [x + 2, y + 12]],
     { close: true, a: 0.76, w: 1.5, fill: Pyro.tint('moss', 0.4) });
@@ -98,8 +129,31 @@ function drawBug(state) {
 }
 
 function draw(state) {
+  if ($('camera').value === 'relief') { relief.draw(state, trail); return; }
   ctx.drawImage(texture, 0, 0);
-  P.trail(trail, { a: 0.32, w: 2, every: 2 });
+  P.trail(trail.map(map), { a: 0.32, w: 2, every: 2 });
+  if ($('sensing').value === 'feelers') {
+    const [x, y] = map(state.position);
+    const c = Math.cos(state.heading), s = Math.sin(state.heading);
+    state.senses.tips.forEach((value, i) => {
+      const lateral = FEELER_SPREAD * (i === 0 ? 1 : -1);
+      const px = x + scale * (FEELER_ARM * c - lateral * s);
+      const py = y + scale * (FEELER_ARM * s + lateral * c);
+      P.seg(x, y, px, py, { w: 0.65, a: 0.29, ends: false });
+      P.circle(px, py, value ? 5 : 3, { w: 1.2, a: value ? 0.85 : 0.5, seed: i + 74 });
+    });
+  }
+  if (world.stones.length) {
+    const origin = map(state.position);
+    WHISKERS.forEach(({ angle, reach }, i) => {
+      const pressure = state.senses.whiskers[i];
+      if (pressure <= 0.03) return;
+      const length = scale * reach * (1 - pressure), direction = state.heading + angle;
+      const tip = [origin[0] + length * Math.cos(direction), origin[1] + length * Math.sin(direction)];
+      P.seg(...origin, ...tip, { w: 1.25, a: 0.52, ends: false });
+      P.circle(...tip, 3.5, { w: 1.35, a: 0.85, seed: 93 + i });
+    });
+  }
   drawShelter(state);
   drawBug(state);
   P.seg(left + 3, H - 19, left + 0.25 * scale, H - 19, { w: 1, a: 0.55, ends: false });
@@ -107,29 +161,55 @@ function draw(state) {
 }
 
 function show(state) {
-  const posture = state.arrived ? 'Sheltered' : label[state.posture];
+  const posture = state.senses.cover ? 'Sheltered' : label[state.posture];
   if ($('posture').textContent !== posture) $('posture').textContent = posture;
   for (const [id, value, text] of [
-    ['walkWant', state.wants.walk, 'walkValue'], ['rollWant', state.wants.roll, 'rollValue'],
+    ['seekWant', state.wants.seek, 'seekValue'], ['rollWant', state.wants.roll, 'rollValue'],
+    ['need', state.need, 'needValue'],
     ['energy', state.energy, 'energyValue'],
   ]) {
     $(id).value = value;
     $(text).value = percent(value);
   }
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
-  $('distance').textContent = state.distance.toFixed(2) + ' m';
-  $('ahead').textContent = state.ahead ? 'Gravel' : 'Smooth';
+  $('scent').textContent = percent(state.senses.scent);
+  $('texture').textContent = [state.senses.tips[0], state.senses.contact, state.senses.tips[1]]
+    .map(value => value ? 'Rough' : 'Smooth').join(' / ');
+  $('whiskerRow').hidden = world.stones.length === 0;
+  $('whiskers').hidden = world.stones.length === 0;
+  const [frontLeft, frontRight, sideLeft, sideRight] = state.senses.whiskers;
+  $('whiskers').textContent = [Math.max(frontLeft, sideLeft), Math.max(frontRight, sideRight)]
+    .map(percent).join(' / ');
+  $('gapReadout').hidden = !gap;
+  $('gapResult').hidden = !gap;
+  if (gap) {
+    const result = gap.result();
+    $('gapResult').textContent = result.crossed === 'through' ? 'Through gap' :
+      result.crossed === 'flank' ? (result.withdrew ? 'Withdrew, went around' : 'Around stones') :
+      result.withdrew ? 'Withdrew from gap' : result.bilateral ? 'Both sides touching' :
+      result.entered ? 'At the gap' : 'Approaching';
+  }
+  $('elevation').textContent = (100 * state.pose.center[2]).toFixed(1) + ' cm';
   $('time').textContent = ((state.arrivedAt ?? state.time) - startTime).toFixed(1) + ' s';
 }
 
 function restart() {
-  const mode = $('gait').value;
-  world = course($('ground').value);
-  bug = createPillbug({ world, goal: target, mode: mode === 'contact' ? 'auto' : mode,
-    lookAhead: mode !== 'contact', urgency: $('urgency').valueAsNumber / 100 });
+  const kind = $('ground').value;
+  const trial = Number($('gapTrial').value);
+  world = course(kind, kind === 'gap' ? GAP_TRIALS[trial] : 12, Number($('gapWidth').value));
+  $('gapControls').hidden = kind !== 'gap';
+  gap = kind === 'gap' ? gapObserver(world) : null;
+  bug = createPillbug({ world, goal: target, feelers: $('sensing').value === 'feelers',
+    need: $('initialNeed').valueAsNumber / 100, seed: kind === 'gap' ? trial + 1 : 1 });
   trail = [];
   budget = startTime = 0;
   drawGround();
+  setCamera();
+}
+
+function setCamera() {
+  $('azimuthRow').hidden = $('camera').value !== 'relief';
+  relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
   refresh();
 }
 
@@ -140,6 +220,8 @@ function refresh() {
 }
 
 function place(point) {
+  if (world.stones.some(({ position, radius }) =>
+    Math.hypot(point[0] - position[0], point[1] - position[1]) <= radius)) return;
   bug.setGoal(point);
   const state = bug.snapshot();
   target = state.goal;
@@ -152,20 +234,26 @@ function updatePause() {
 }
 $('pause').addEventListener('click', () => { paused = !paused; updatePause(); });
 $('reset').addEventListener('click', restart);
-$('ground').addEventListener('change', restart);
-$('gait').addEventListener('change', restart);
-$('near').addEventListener('click', () => { target = near; restart(); });
-$('far').addEventListener('click', () => { target = far; restart(); });
-$('urgency').addEventListener('input', () => {
-  const value = $('urgency').valueAsNumber / 100;
-  $('urgencyValue').value = percent(value);
-  bug.setUrgency(value);
-  refresh();
+$('ground').addEventListener('change', () => {
+  target = $('ground').value === 'gap' ? GAP_GOAL : far;
+  restart();
 });
+$('gapWidth').addEventListener('change', restart);
+$('gapTrial').addEventListener('change', restart);
+$('camera').addEventListener('change', setCamera);
+$('azimuth').addEventListener('input', setCamera);
+$('sensing').addEventListener('change', restart);
+$('near').addEventListener('click', () => { target = near; restart(); });
+$('far').addEventListener('click', () => { target = gap ? GAP_GOAL : far; restart(); });
+$('initialNeed').addEventListener('input', () => {
+  $('initialNeedValue').value = percent($('initialNeed').valueAsNumber / 100);
+});
+$('initialNeed').addEventListener('change', restart);
 canvas.addEventListener('click', event => {
   const rect = canvas.getBoundingClientRect();
-  const x = ((event.clientX - rect.left) * W / rect.width - left) / scale;
-  const y = ((event.clientY - rect.top) * H / rect.height - top) / scale;
+  const px = (event.clientX - rect.left) * W / rect.width;
+  const py = (event.clientY - rect.top) * H / rect.height;
+  const [x, y] = $('camera').value === 'relief' ? relief.pick(px, py) : [(px - left) / scale, (py - top) / scale];
   if (x >= 0 && x <= WIDTH && y >= 0 && y <= HEIGHT) place([x, y]);
 });
 
@@ -174,12 +262,13 @@ function animate(now) {
     budget += Math.min(0.10, (now - last) / 1000);
     while (budget >= DT) {
       bug.step();
+      if (gap) gap.update(bug.snapshot());
       budget -= DT;
       if (++frame % 5 === 0) {
         const state = bug.snapshot();
-        if (state.arrived) trail.shift();
+        if (state.senses.cover) trail.shift();
         else {
-          trail.push(map(state.position));
+          trail.push(state.position);
           if (trail.length > 35) trail.shift();
         }
       }
@@ -190,5 +279,6 @@ function animate(now) {
   requestAnimationFrame(animate);
 }
 restart();
+$('gardenStatus').hidden = true;
 updatePause();
 requestAnimationFrame(animate);
