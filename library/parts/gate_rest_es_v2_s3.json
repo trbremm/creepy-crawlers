@@ -300,5 +300,28 @@
  "pair_with": "gate_flee_es_v2_s3",
  "eye": "chi_mirpair_s3",
  "hold": "hold_d97_avg_s3",
- "note": "trails the hand rule (the school teacher) by 3-20% at 1x-3x; \u00bdx fails for seed 2 (the eye)"
+ "note": "trails the hand rule (the school teacher) by 3-20% at 1x-3x; \u00bdx fails for seed 2 (the eye)",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
+  "seeds": "4 seeds",
+  "source": "PARTS.md Gate cells",
+  "results": {
+   "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+   "1": "RMSE .03-.04; meadow 5.5-8.9",
+   "2": "RMSE .05",
+   "3": "RMSE .06"
+  },
+  "fix": "untried: field part",
+  "evidence": [
+   "PARTS.md Gate cells"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

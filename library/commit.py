@@ -27,6 +27,7 @@ if CLAY == 'big': LAYOUT['commit'] = (['F', 'P', 'P', 'P', 'P'], [2])
 if CLAY == 'two': LAYOUT['commit'] = (['F', 'P', 'P', 'F'], [1])
 HELD = int(os.environ.get('HELD', '0'))           # commit v2: the field's y is the HELD strength (from the hold part), not the raw touch
 MS = [0.5, 0.75, 1.0, 2.0, 3.0]
+FIELD = int(os.environ.get('FIELD', '0'))   # FIELD=1 (density audit, log 2026-12-12): a library/fieldpart.FieldPart, resampled at every density
 M = torch.tensor([-1.0, 1.0])
 LATE = int(os.environ.get('LATE', '1'))                      # the target is the teacher one tick late (the port lag, as school.py v3; LOG)
 def late(y): return torch.cat([y[:, :LATE], y[:, :y.shape[1] - LATE]], 1) if LATE else y
@@ -104,20 +105,27 @@ def batch(job, B, T, rng, long=1.0):
 def school(job, seed, steps):
     import school as SC, density as DN
     DN.KEEP_HEAR = False; torch.manual_seed(seed); rng = np.random.default_rng(seed + 77); lay, outs = LAYOUT[job]
-    net = SC.Part(seed); opt = torch.optim.Adam(net.parameters(), lr=LR); hist = []; t0 = time.time(); T = 100 if job == 'override' else 200
+    if FIELD: import fieldpart as FP
+    net = FP.FieldPart(seed) if FIELD else SC.Part(seed); opt = torch.optim.Adam(net.parameters(), lr=LR); hist = []; t0 = time.time(); T = 100 if job == 'override' else 200
     for step in range(1, steps + 1):
         f, y = batch(job, 32, T, rng); y = late(y)
-        st = DN.DenseStrip([None if s == 'F' else net.part() for s in lay], float(rng.choice(MS)), True, rng)
+        if FIELD: st = FP.CloudStrip([None if s == 'F' else net for s in lay], float(rng.choice(MS)), rng)
+        else: st = DN.DenseStrip([None if s == 'F' else net.part() for s in lay], float(rng.choice(MS)), True, rng)
         out = run_pair(st, f, outs, PT.NOISE); loss = ((out[:, 3:] - y[:, 3:]) ** 2).mean()
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         if step % 100 == 0 or step == 1: hist.append(dict(step=step, loss=round(loss.item(), 5))); print(f'{job} s{seed} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
-    p = net.part(True); sc = test(job, p)
+    if FIELD: net.requires_grad_(False)
+    p = net if FIELD else net.part(True); sc = test(job, p)
     meta = dict(kind='cell', job=job, seed=seed, pair='mirror pair: out = (g(x) - g(mirror x)) / 2',
                 port=dict(slots=lay, out_slices=outs, fields=dict(commit=['(side, held strength)' if HELD else '(side, strength)'], hold=['(strength, 0)'], override=['(s, 0)', '(c, 0)'])[job], outputs=[dict(commit='held turn', hold='held strength', override='steer')[job]]),
                 school=dict(script='library/commit.py', env=dict(JOB=job, SEED=seed, STEPS=steps), avg=True, ms=MS,
                             teacher=dict(commit='d * min(1, .3 + 1.4 hm), hm = max(m, decay hm), d = sign(side) at onset, kept while hm >= .04', hold='hm = max(m, decay hm)', override='clip(s + 2 c)')[job], hist=hist),
                 scores=sc, ready=sc['m1']['rmse'] <= 0.10, bar='RMSE to the teacher (one tick late) <= 0.10 at 1x')
-    meta['school']['env'].update(CLAY=CLAY, DECAY=DECAY, LEVEL=LEVEL, LR=LR, HELD=HELD, EASY=EASY); lib.save(f'{job}{VTAG}_avg_s{seed}', p, meta); print(f'{job}{VTAG}_avg_s{seed}', json.dumps(sc), flush=True)
+    meta['school']['env'].update(CLAY=CLAY, DECAY=DECAY, LEVEL=LEVEL, LR=LR, HELD=HELD, EASY=EASY, FIELD=FIELD)
+    if FIELD:
+        meta.update(field=True, rule='field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05', log='log/2026-12-12 density audit')
+        FP.save(f'{job}{VTAG}_field_s{seed}', p, meta); print(f'{job}{VTAG}_field_s{seed}', json.dumps(sc), flush=True)
+    else: lib.save(f'{job}{VTAG}_avg_s{seed}', p, meta); print(f'{job}{VTAG}_avg_s{seed}', json.dumps(sc), flush=True)
 
 
 @torch.no_grad()
@@ -130,7 +138,9 @@ def test(job, p):
         for dr in range(2 if m != 1 else 1):
             rng = np.random.default_rng(999 + dr)
             f, y = batch(job, 128, 600, rng, lg); y = late(y)
-            st = PT.Strip([None if s == 'F' else p for s in lay]) if m == 1 else DN.DenseStrip([None if s == 'F' else p for s in lay], m, True, np.random.default_rng(10 * dr + int(10 * m)))
+            if not isinstance(p, dict):   # field part: a fresh even, jittered sample at density m (exact at 1x, as the plain strip)
+                import fieldpart as FP; st = FP.CloudStrip([None if s == 'F' else p for s in lay], m, np.random.default_rng(10 * dr + int(10 * m)), 0.0 if m == 1 else None)
+            else: st = PT.Strip([None if s == 'F' else p for s in lay]) if m == 1 else DN.DenseStrip([None if s == 'F' else p for s in lay], m, True, np.random.default_rng(10 * dr + int(10 * m)))
             o = run_pair(st, f, outs); e = o[:, 3:] - y[:, 3:]; rs.append(float(torch.sqrt((e ** 2).mean())))
             k = y[:, 3:].abs() > 0.2; sg.append(float(((o[:, 3:] > 0) == (y[:, 3:] > 0))[k].float().mean()))
         out[key] = dict(rmse=round(float(np.mean(rs)), 4), sign=round(float(np.mean(sg)), 4))
@@ -139,6 +149,9 @@ def test(job, p):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'test':
-        nm = sys.argv[2]; print(nm, json.dumps(test(lib.meta(nm)['job'], lib.load(nm))))
+        nm = sys.argv[2]; meta = lib.meta(nm)
+        if meta.get('field'): import fieldpart as FP; part = FP.load(nm)
+        else: part = lib.load(nm)
+        print(nm, json.dumps(test(meta['job'], part)))
     else:
         job = os.environ.get('JOB', 'commit'); school(job, int(os.environ.get('SEED', '1')), int(os.environ.get('STEPS', '3000' if job == 'override' else '2000')))

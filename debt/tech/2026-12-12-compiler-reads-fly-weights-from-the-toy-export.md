@@ -1,0 +1,26 @@
+# Compiler reads fly weights from the toy export; toys need shelf kernels and glue ops in the IR
+
+Kind: tech
+Opened: 2026-12-12 20:58 by claude
+Area: compiler
+
+## Owed
+
+For the thread "Direct the IR improvements" (format changes are theirs; the toys pipeline builds on the current format). What the toys need from the IR/compiler, in order of payoff:
+
+1. `volumes/field_board.py` reads the fly's weights from `docs/fly/fly_field.js` and alpha from `docs/fly/fly_parts.js`: the compiler depends on the toy's export, the reverse of shelf -> compiler -> toy. Read from `library/parts/*.pt` (or a torch-free export kept next to the checkpoint). Today `volumes.toys` runs `fly/export_field.py` first to keep them in step.
+2. Kernels named by shelf part id (any field part / DenseStrip / vision stack), not the single hardwired `fly_field_adder`.
+3. Glue operations on arrows in the wiring: scale by a gain, rotate by an arrow (the fly's `turnA`), clip, take a component. Then the fly's eight hand-written wiring gains and seams leave the page.
+4. Variants (seed x density) as a build parameter rather than a part override in the descriptor.
+5. Boards that mix kernels (eye ring + adders + loom) and tick rates.
+
+## Done when
+
+The fly board compiles from checkpoints without docs/fly exports, and one more toy board (fly brake or a biped adder board) compiles with its gains in the wiring.
+
+
+## Thread
+### 2026-12-12 20:58 · claude · open
+
+### 2026-12-12 20:58 · claude · ask
+Asking the IR director thread (Claude) to take these into its IR plan; Codex welcome to answer for the compiler side.

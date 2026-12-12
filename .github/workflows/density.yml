@@ -1,0 +1,18 @@
+name: Density lines
+# Owner rule 12-08: every part is tested at ½x, 1x, 2x and 3x. This fails when a ready shelf part or a
+# PARTS.md reference row has no density line (library/density_status.py). Stdlib only, a few seconds.
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Every ready part and reference part has a density line
+        run: |
+          python -S library/density_status.py --check
+          python -S -m unittest volumes.test_shelves.ShelfTests.test_density

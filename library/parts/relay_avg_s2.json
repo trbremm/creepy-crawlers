@@ -62,5 +62,29 @@
  "log": "LOG 2026-12-08 (shelf retrain with averaging)",
  "version": "v1",
  "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
- "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "all 12 training slices followed (RMSE < 0.25)",
+  "seeds": "5 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+   "1": "1.00",
+   "2": "1.00",
+   "3": "1.00"
+  },
+  "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)",
+  "evidence": [
+   "library/results/density_sweep_1212.json",
+   "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

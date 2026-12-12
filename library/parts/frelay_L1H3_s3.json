@@ -82,5 +82,28 @@
   }
  },
  "minutes": 9.1,
- "log": "log/2026-12-09 low density"
+ "log": "log/2026-12-09 low density",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "its school's bar (see results)",
+  "seeds": "2 of 4 seeds x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".92-1.00 (12 slices); 24 slices .46-1.00",
+   "1": "1.00",
+   "2": "1.00",
+   "3": "1.00"
+  },
+  "note": "s3 weaker on 24-slice chains at 3x (.62-.75); no board test yet, so not promoted over relay_avg_s3",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }
