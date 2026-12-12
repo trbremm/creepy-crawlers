@@ -72,6 +72,14 @@ export class Runner {
     this.observations.push(pose(b));
     const observation=this.observations.shift();
     const target=course[this.index];
+    if(this.terrain){
+      this.terrain.travel(observation.pos);
+      if(this.mapTarget!==target){
+        this.mapTarget=target;
+        this.predicted=this.terrain.recall(observation.pos,target);
+        if(this.predicted)this.detour=wayAround(observation.pos,this.predicted,target,1,this.ports.arena,this.terrain);
+      }
+    }
     const goal=this.detour ?? target;
     if(this.learned){
       if(this.approachGoal!==goal){
@@ -104,6 +112,7 @@ export class Runner {
     const contact=this.stones.find(center=>distance(b.pos,center)<=stoneRadius+this.ports.arena.radius);
     if(contact){
       this.contacts++;
+      this.terrain?.write(contact,true);
       b.hitWall=true;
       b.velocity=[0,0]; b.rim=[0,0]; b.motors=[0,0]; b.yawRate=0;
       // Both pilots reset to their last checkpoint. Only the memory
@@ -111,7 +120,7 @@ export class Runner {
       if(this.learned && this.rememberContact){
         const attempts=(this.blocked.get(contact)??0)+1;
         this.blocked.set(contact,attempts);
-        this.detour=wayAround(this.checkpoint,contact,target,attempts,this.ports.arena);
+        this.detour=wayAround(this.checkpoint,contact,target,attempts,this.ports.arena,this.terrain);
       }
     }
     if(b.hitWall){this.hits++;this.wait=30;}
@@ -145,13 +154,13 @@ function ghostPursuit(ball,goal){
 }
 
 // Geometric scaffold. Contact supplies the centre, and the checkpoint
-// and beacon define a line. Try the shorter flank first, then alternate.
-function wayAround(from,center,target,attempts,arena){
+// and beacon define a line. Familiar ground gets up to 8 cm of preference, then alternate.
+function wayAround(from,center,target,attempts,arena,terrain){
   const length=distance(from,target)||1;
   const normal=[(target[1]-from[1])/length,(from[0]-target[0])/length];
   const options=[1,-1].map(side=>center.map((v,i)=>Math.max(.09,
     Math.min((i ? arena.height : arena.width)-.09,v+.27*side*normal[i]))));
-  const cost=p=>distance(from,p)+distance(p,target);
+  const cost=p=>distance(from,p)+distance(p,target)-.08*(terrain?.familiarity(p)??0);
   options.sort((a,b)=>cost(a)-cost(b));
   return options[(attempts-1)%2];
 }
