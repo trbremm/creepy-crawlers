@@ -37,5 +37,12 @@ canvas{display:block;width:100%;height:clamp(210px,32vw,300px);background:#f4ead
 <details><summary>How to read this toy</summary><p>The percentages are each branch’s share of the received activity. The two stored outcomes say how much continued drive helped compared with coasting. Their signed contributions and a fixed forward beacon form the arena goal. The motor receives only that goal and a fixed pose.</p>
 <p>The cue-switch trial uses held-out school inputs. Rolling trials replay accelerometer packets from the twin; their floor labels are shown for scoring. The motor display is a replay at a fixed forward speed of 0.18 m/s. Moving the robot would change its next cue in a closed-loop trial.</p>
 <p>Swapping exchanges the outcomes from the selected tick onward. The cue, recall activity, and earlier motor state stay paired. Build a cue sequence to send the same missing input after different histories.</p></details>
+<section class="bench" id="context-recall" aria-labelledby="context-heading">
+<header><h2 id="context-heading">Which approach should BOLT remember?</h2></header>
+<div class="settings">
+<p>In live twin runs, BOLT used the first observed beacon bearing to recall a front or rear approach. Across three schools the selected memory reproduced the corresponding fixed-bank trajectory in all 576 trials, including targets near the side of the body. Removing pursuit need held the body still in the same trials.</p>
+<p>The front-only reference reached all 192 front targets in a second set of trials. Mean time fell from 3.40 seconds with erased writes to 2.22–2.32 seconds with recall. Rear trajectories matched the erased control tick for tick.</p>
+<p>For rear targets, recalling the rear bank either before or after turning improved on using it throughout the encounter. Erased writes still gave higher satisfaction in all three schools for both timing comparisons. Satisfaction rewards earlier and more centered arrivals. These comparisons used the virtual body and a reference need gate.</p>
+</div></section>
 <noscript>This toy requires JavaScript.</noscript>
 </main><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script><script type="module" src="recall/view.js"></script></body></html>
