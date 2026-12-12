@@ -13,7 +13,7 @@ function phase(r,h){
   const at=j=>r.reduce((s,p,i)=>s+p.v*axes[(i*h)%12][j],0);
   return Math.atan2(at(1),at(0));
 }
-function pair(h=0){
+function pair(h=0,estimate=null){
   let old,shift=0;
   return input=>{
     const now=ring(input);
@@ -25,18 +25,21 @@ function pair(h=0){
     const used=shift;
     const change=arrow(d.map(v=>Math.abs(v)*b1.local[0]+v*v*b1.local[1]));
     if(Math.hypot(...change)*12<=b1.gate){
-      const power=slope.reduce((s,x)=>s+x*x,0);
-      if(h){
+      if(estimate) shift=estimate(delayed,now);
+      else if(h){
         const delta=phase(now,h)-phase(delayed,h);
         shift=Math.atan2(Math.sin(delta),Math.cos(delta))*6/(Math.PI*h);
-      }else shift=power?d.reduce((s,x,i)=>s+x*slope[i],0)/power:0;
+      }else{
+        const power=slope.reduce((s,x)=>s+x*x,0);
+        shift=power?d.reduce((s,x,i)=>s+x*slope[i],0)/power:0;
+      }
     }
     return {used,now,delayed,read:k=>arrow(d.map((v,i)=>v-k*used*slope[i]))};
   };
 }
-function sensor(k){
+function sensor(k,estimate=null){
   return ({makeCadence})=>{
-    const step=pair(),cadence=makeCadence();
+    const step=pair(0,estimate),cadence=makeCadence();
     let last=null,bearing=[0,0];
     return (input,dt)=>{
       const state=step(input), pulse=last!==null&&detect(last,input);
