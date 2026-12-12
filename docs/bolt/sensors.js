@@ -63,7 +63,8 @@
   }
 
   class SensorRig {
-    constructor({ seed = 11, noisy = false, timing = {}, magnet = false } = {}) {
+    constructor({ seed = 11, noisy = false, timing = {}, magnet = false, lamp = [1.02, .64] } = {}) {
+      this.lamp = lamp;
       this.magnet = magnet;
       this.noisy = noisy;
       this.next = 0;
@@ -90,7 +91,7 @@
       const a = bodyAxes(velocity.map((v, i) => (v - previous[i]) / (g * dt)), th);
       const [ax, ay, az] = tiltAxes([a.x, a.y, 1], pitch, roll);
       const wheels = bodyAxes(rim, th);
-      const lampR2 = (pos[0] - 1.02) ** 2 + (pos[1] - 0.64) ** 2 + 0.20 ** 2;
+      const lampR2 = (pos[0] - this.lamp[0]) ** 2 + (pos[1] - this.lamp[1]) ** 2 + 0.20 ** 2;
       const magneticOffset = this.magnet ? 46 * Math.exp(-(((pos[0] - 0.95) / 0.18) ** 2)) : 0;
       const signal = {
         gyro: n => ({
