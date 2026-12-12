@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "Toy boards rebuilt from the shelf by `python -m volumes.toys build` (volumes/TOYS.md). CI checks them on every push and refreshes them on main.",
+  "boards": [
+    {
+      "key": "fly/flight",
+      "toy": "docs/fly/index.html",
+      "descriptor": "volumes/boards/fly.json",
+      "out": "docs/fly/compiled/flight.js",
+      "refresh": [
+        "fly/export_field.py"
+      ],
+      "refreshes": [
+        "docs/fly/fly_field.js"
+      ],
+      "sources": [
+        "library/parts/fsum_L1H3_s1.pt",
+        "library/parts/fsum_L1H3_s2.pt",
+        "library/parts/fsum_L1H3_s3.pt",
+        "library/fieldpart.py",
+        "fly/export_field.py",
+        "docs/fly/fly_parts.js"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          2,
+          3
+        ],
+        "density": [
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}
