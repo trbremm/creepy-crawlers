@@ -103,6 +103,10 @@ export class Runner {
       if(this.axis && this.axisGoal!==goal){
         this.axisGoal=goal;
         this.reverse=this.axis(observation,goal);
+        if(this.feelings && goal===target && !this.outOfEnergy && this.lessonTarget!==target){
+          this.lessonTarget=target;
+          this.reverse=this.feelings.choose(observation,goal,this.reverse,this,this.learning);
+        }
       }
       this.recall.receive(packets,this.axis && this.reverse);
       if(this.calibrate && !this.freezeCalibration)this.tuner.observe(packets);
@@ -184,7 +188,10 @@ export class Runner {
         this.selfMemory?.request(observation.pos,away,0);
       }
     }
-    if(distance(b.pos,target)<=targetTolerance){
+    const arrived=distance(b.pos,target)<=targetTolerance;
+    if(this.feelings && (arrived||this.outOfEnergy||this.retreat||this.detour))
+      this.feelings.settle(this,arrived);
+    if(arrived){
       this.blocked.clear();
       this.retreat=this.detour=this.contact=null;
       this.index++;

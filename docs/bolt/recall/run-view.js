@@ -2,12 +2,13 @@ import { Startle } from './startle.js';
 import { Terrain } from './terrain.js?v=sound1';
 import { SoundMap, ListeningTrip } from './sound-map.js';
 import { makeAxis } from './axis.js';
+import { Feelings } from './feelings.js';
 import axisModels from './axis-weights.js';
 import { makePace, ghostPace } from './energy-pace.js';
 import energyWeights from './energy-pace-weights.js';
 import { centerMotor } from './center-motor.js';
 import { arenaView } from './arena-view.js?v=sound1';
-import { Runner, onIce, stones, stoneRadius } from './course.js?v=sound1';
+import { Runner, onIce, stones, stoneRadius } from './course.js?v=feel1';
 import experience from './experience-school.js';
 import { approachScene, practiceOnce, randomStream } from './experience.js';
 
@@ -17,6 +18,24 @@ const baselines={ahead:0,behind:0};
 let practicing=false;
 
 const $ = id=>document.getElementById(id);
+let feelings=new Feelings();
+function configureLessons(){
+  const p=pilots[0],mode=$('feel-mode').value;
+  const available=p.axis&&!$('axis-swap').checked;
+  p.feelings=available&&mode!=='school'?feelings:null;
+  p.learning=mode==='learn'&&Boolean(p.feelings);
+  $('feel-mode').disabled=!available||$('axis').disabled;
+}
+$('feel-mode').onchange=()=>{configureLessons();draw();};
+$('clear-lessons').onclick=()=>{feelings=new Feelings();configureLessons();draw();};
+$('repeat-trip').onclick=()=>{
+  const target=course[0].slice();
+  reset();
+  course.push(target);
+  $('run').disabled=false;
+  toggle();
+  draw();
+};
 const ports = {anticipate:true, ...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
   weights:centerMotor(BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11))};
 const learnedPace=makePace(energyWeights.trials.find(trial=>trial.seed===energyWeights.selected).weights);
@@ -132,6 +151,7 @@ $('balance').onchange=()=>{pilots[0].balance=$('balance').checked;draw();};
 function configureEnergy(){
   pilots[0].balance=$('balance').checked;
   pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
+  configureLessons();
   terrain.mode=$('tree-mode').value;
   pilots[0].terrain=$('remember-contact').checked ? terrain : null;
   if(!pilots[0].terrain)armPlant(false);
@@ -160,7 +180,14 @@ function configureDrive(){
   pilots[0].calibrate=$('drive-mode').value!=='off';
   pilots[0].freezeCalibration=$('drive-mode').value==='freeze';
 }
-for(const id of ['drive-body','drive-mode'])$(id).onchange=()=>{configureDrive();save();draw();};
+for(const id of ['drive-body','drive-mode'])$(id).onchange=()=>{
+  if(id==='drive-body'){
+    feelings=new Feelings();
+    pilots[0].lesson=null;
+    configureLessons();
+  }
+  configureDrive();save();draw();
+};
 window.addEventListener('pagehide',save);
 function message(text){$('status').textContent=text;}
 function reset(){
@@ -173,6 +200,7 @@ function reset(){
   $('drive-budget').disabled=false;
   $('balance').disabled=$('reflex').disabled=$('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
+  configureLessons();
   editStones(false);
   armPlant(false);
   course=[];debt=0;side=1;
@@ -189,6 +217,7 @@ function toggle(){
   $('drive-budget').disabled=true;
   $('balance').disabled=$('reflex').disabled=$('edit-stones').disabled=$('tree-mode').disabled=$('forget-terrain').disabled=$('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
+  $('feel-mode').disabled=$('clear-lessons').disabled=$('repeat-trip').disabled=true;
   frame=requestAnimationFrame(tick);
 }
 function tick(now){
@@ -208,6 +237,7 @@ function tick(now){
   if(pilots.every(p=>p.finished(course.length))){
     stop();$('run').disabled=true;$('run').textContent='Start run';
     showSound(source?sound.display():[]);
+    showLessons();
     message(pilots.every(p=>p.index===course.length) ? 'Both arrived. Choose another target.' :
       'A pilot spent its drive budget. Reset for a new budget.');
   }else frame=requestAnimationFrame(tick);
@@ -222,7 +252,20 @@ function drawScores(){
     $(name+'-energy').textContent=p.reserve.toFixed(2)+' J left / '+p.energy.driveJoules.toFixed(2)+' J used';
   }
 }
+function showLessons(){
+  const p=pilots[0],last=feelings.last;
+  const busy=running||!pilots.every(b=>b.finished(course.length));
+  $('repeat-trip').disabled=busy||course.length!==1||Boolean(p.listening);
+  $('clear-lessons').disabled=busy||!feelings.count;
+  const status=!p.axis||$('axis-swap').checked?'Use the ordinary trained axis to learn':
+    !p.feelings?'School only':p.retreat||p.detour?'Recovery · school only':
+    p.lessonTarget&&feelings.reason?feelings.reason:'Ready';
+  $('feel-state').textContent=status+' · '+feelings.count+(feelings.count===1?' lesson':' lessons')+
+    (last?' · Last '+(last.arrived?'arrival':'interruption')+' '+last.seconds.toFixed(2)+' s, '+
+      last.drive.toFixed(2)+' J, '+last.hits+' bumps · cost '+last.cost.toFixed(2):'');
+}
 function draw(){
+  showLessons();
   $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
   const layer=Number($('terrain-level').value);
   const places=source?sound.display():[];
