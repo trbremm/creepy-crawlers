@@ -54,5 +54,28 @@
  },
  "ready": true,
  "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
- "minutes": 31.6
+ "minutes": 31.6,
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
+  "seeds": "3 seeds",
+  "source": "PARTS.md Fin cell",
+  "results": {
+   "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+   "1": "sup .013-.043; ES 4.51-4.56",
+   "2": "ES 4.26-4.44",
+   "3": "ES 4.22-4.49"
+  },
+  "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x",
+  "evidence": [
+   "PARTS.md Fin cell"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

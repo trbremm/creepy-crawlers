@@ -62,5 +62,27 @@
    "rmse_vs_teacher": 0.848,
    "pass": false
   }
+ },
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "its school's bar (see results)",
+  "seeds": "3 seeds per world",
+  "source": "library/parts/habit_world_*.json scores home_N16_m*",
+  "results": {
+   "0.5": "cost within .01 of 1x (bitten more)",
+   "1": "home cost",
+   "2": "",
+   "3": "cost within .01 of 1x"
+  },
+  "evidence": [
+   "library/parts/habit_world_*.json scores home_N16_m*"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
  }
 }

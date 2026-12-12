@@ -1,0 +1,67 @@
+{
+ "name": "nangle_field_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "nangle",
+ "seed": 2,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   1
+  ],
+  "out_code": "rot (whole arrow)",
+  "fields": [
+   "(b, 0)"
+  ],
+  "outputs": [
+   "unit arrow at angle arccos b: a twist control"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "nangle",
+   "SEED": 2
+  },
+  "steps": 2000,
+  "teacher": "(b, sqrt(1 - b^2)) one tick late; b a slow line or a sine of period 12-28"
+ },
+ "scores": {
+  "cos_rmse": 0.07001334428787231
+ },
+ "ready": false,
+ "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+ "minutes": 2.4,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+  "seeds": "3 seeds x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".05-.09 cos RMSE (shelf nangle_avg3x_s2 .26-.29)",
+   "1": ".04-.06",
+   "2": ".04-.06",
+   "3": ".04-.06"
+  },
+  "note": "the school's own .05 bar at 1x: met by s3 on fresh clouds (.04), s1/s2 .05-.06; school marked 0/3 ready on its own test draw (.060-.070)",
+  "evidence": [
+   "library/results/density_sweep_1212.json",
+   "log/2026-12-12/2040-density-audit-prediction-for-shelf-rerun-and.md"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
+}
