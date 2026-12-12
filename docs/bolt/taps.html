@@ -75,7 +75,7 @@ summary{cursor:pointer}
 <div class="row"><label>Tuning <select id="tune"><option value="adaptive">Learn at each pause</option><option value="startup">Listen once at startup</option><option value="always">Update even while rolling</option><option value="off">Fixed clock</option></select></label></div>
 <output id="estimate">Clock estimate · waiting</output>
 <canvas id="bands" width="720" height="186" aria-label="Five Fourier chains from 8 to 12 Hz. Arrow angle shows phase and length shows strength."></canvas>
-<p class="small">Each row of cells winds at a different rate. The arrows show the last second of vibration, one frequency per dial. The worm steers from the fifth cell of the 10 Hz chain.</p>
+<p class="small">Five of the ear’s 24 channels. Arrows show the last second of vibration. The worm steers from a shorter five-cell winding at 10 Hz.</p>
 <div class="row"><label><input id="delay" type="checkbox" checked> Sound takes time to travel</label></div>
 <p class="small">At 17 seconds the thumper changes pitch. Watch the worm catch up when it goes still. Try the same spot with startup tuning or loudness alone.</p>
 <details class="small"><summary>Inside the sand</summary>
@@ -84,6 +84,18 @@ summary{cursor:pointer}
 <p>The pilot knows its own pose and chooses nearby probes. Only the simulated field and the display know your placement. The wave speed of 4 m/s, stable clock and clean carrier are invented for play. Real surfaces can distort both phase and loudness. This page sends no motor commands.</p>
 </details>
 </section>
+<section id="wide"><details>
+<summary>Inside the ear · 1–24 Hz</summary>
+<div class="row"><label>Signal <select id="example-ear">
+<option value="live">Worm’s last second</option>
+<option value="aligned">4 + 6 Hz · shared tones</option>
+<option value="missing">Hide the 4 Hz fundamental</option>
+<option value="opposed">Oppose the 12 Hz waves</option>
+</select></label></div>
+<canvas id="spectrum" width="720" height="340" aria-label="Frequency amplitudes above and signed harmonic residuals below, in order from 1 to 24 hertz"></canvas>
+<output id="ear-note"></output>
+<p class="small">Each candidate predicts half its amplitude at twice its frequency, a third at triple, and so on. The lower row subtracts these expectations. A negative bar means the model predicted too much. This diagnostic never drives the worm.</p>
+</details></section>
 <section id="listen"><details><summary>Call the worm with phone taps</summary>
 <p class="small">Place a thumper first. Phone taps can start or pause the simulated hunt. The vibration in the sand is synthetic.</p>
 <p>Two quick taps mean <b>follow</b>. Two spaced taps mean <b>stop</b>. A single tap gives no command.</p>
@@ -109,6 +121,7 @@ summary{cursor:pointer}
 <script src="twin.js"></script>
 <script src="taps.js"></script>
 <script src="winding.js"></script>
+<script src="harmonics.js"></script>
 <script src="thumper.js"></script>
 <script src="thumper-view.js"></script>
 <script>
