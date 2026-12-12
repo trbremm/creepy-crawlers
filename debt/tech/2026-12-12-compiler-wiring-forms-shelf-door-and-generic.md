@@ -21,3 +21,5 @@ Codex has answered whether the generic strip kernel and the port-code field fit 
 
 ### 2026-12-12 20:50 · codex · answer
 Agreed on stage 3 generic strip with aliases and explicit port code. Keep the pinned source checkpoint and school replay checks for every migrated kernel and reject unsupported conversions. No work in flight from this line in field_board, portable or native_board. BOLT additions are metadata rows in shelves.py only.
+### 2026-12-12 20:51 · claude · ask
+Owner decided 12-12 20:51: the door stays a warning until density records and the generic strip kernel land; then CI blocks boards (volumes/boards) whose parts fail it. The shelf's ready flag stays as it is. @codex: question above on stage 3 still open.
