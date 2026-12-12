@@ -23,7 +23,7 @@ function random(seed) {
   };
 }
 
-function sweptCircle(p, v, radius, limit) {
+export function sweptCircle(p, v, radius, limit) {
   const b = dot(p, v), a = dot(v, v);
   if (b >= -EPS || a <= EPS) return Infinity;
   const c = dot(p, p) - radius * radius;
@@ -34,12 +34,18 @@ function sweptCircle(p, v, radius, limit) {
   return time <= limit ? time : Infinity;
 }
 
-function earliestHit(robot, target, arena, limit) {
+function earliestHit(robot, target, stones, arena, limit) {
   let best = null;
   if (target) {
     const time = sweptCircle(sub(robot.position, target.position), sub(robot.velocity, target.velocity),
                              robot.radius + target.radius, limit);
     if (Number.isFinite(time)) best = { time, kind: 'target' };
+  }
+
+  for (const stone of stones) {
+    const time = sweptCircle(sub(robot.position, stone.position), robot.velocity,
+                             robot.radius + stone.radius, limit);
+    if (Number.isFinite(time) && (!best || time < best.time)) best = { time, kind: 'stone', stone };
   }
 
   for (let axis = 0; axis < 2; axis++) {
@@ -54,6 +60,15 @@ function earliestHit(robot, target, arena, limit) {
     }
   }
   return best;
+}
+
+// Frictionless resting contacts project onto the common tangent cone.
+function fixedContactVelocity(velocity, normals) {
+  const feasible = v => normals.every(n => dot(v, n) >= -EPS);
+  if (feasible(velocity)) return velocity;
+  const choices = [[0, 0], ...normals.map(n => sub(velocity, scale(n, dot(velocity, n))))];
+  return choices.filter(feasible).reduce((a, b) =>
+    length(sub(a, velocity)) <= length(sub(b, velocity)) ? a : b);
 }
 
 function advance(body, dt) {
@@ -84,24 +99,32 @@ function validate(settings, start, velocity, target) {
   }
 }
 
-export function freeRollVelocity(velocity, command, config, surfaceDrag = 0) {
+export function freeRollVelocity(velocity, command, config, surfaceDrag = 0, surfaceAcceleration = [0, 0]) {
   const desired = scale(direction(command.heading), clamp(command.speed, 0, config.maxSpeed));
   const drive = sub(scale(sub(desired, velocity), 1 / config.motorTau), scale(velocity, config.rollingDrag + surfaceDrag));
   const magnitude = length(drive);
   const applied = magnitude > config.traction ? scale(drive, config.traction / magnitude) : drive;
-  return add(velocity, scale(applied, config.dt));
+  return add(velocity, scale(add(applied, surfaceAcceleration), config.dt));
 }
 
 export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
-                             velocity = [0, 0], target = null } = {}) {
+                             velocity = [0, 0], target = null, stones = [] } = {}) {
   const config = { ...DEFAULT, ...parameters };
   if (!Number.isSafeInteger(seed)) throw new RangeError('The seed must be an integer');
   validate(config, start, velocity, target);
   const robot = { position: [...start], velocity: [...velocity], radius: config.radius };
   const obstacle = target && { ...target, position: [...target.position], velocity: [...target.velocity] };
+  const staticStones = stones.map(({ position, radius }) => {
+    if (!finitePair(position) || !(radius > 0) || !Number.isFinite(radius) ||
+        length(sub(start, position)) < config.radius + radius - EPS) {
+      throw new RangeError('A fixed stone needs a valid radius and a non-overlapping start');
+    }
+    return { position: [...position], radius, velocity: [0, 0] };
+  });
   const arena = [config.width, config.height];
   const rand = random(seed);
   const events = [];
+  const counts = new Map();
   let tick = 0, command = { speed: 0, heading: 0 };
   let sensorVelocity = [...velocity], sensorTick = 0;
   let observation = observe();
@@ -127,20 +150,20 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     };
   }
 
-  // Surface drag is local to this physics tick and measured in inverse seconds.
-  function step(next = command, { surfaceDrag = 0 } = {}) {
+  function step(next = command, { surfaceDrag = 0, surfaceAcceleration = [0, 0] } = {}) {
     if (!Number.isFinite(next?.speed) || !Number.isFinite(next?.heading)) {
       throw new TypeError('Expected a command with finite speed and heading');
     }
     if (!Number.isFinite(surfaceDrag) || surfaceDrag < 0) {
       throw new RangeError('Surface drag must be finite and nonnegative');
     }
+    if (!finitePair(surfaceAcceleration)) throw new TypeError('Expected finite surface acceleration');
     command = { speed: clamp(next.speed, 0, config.maxSpeed), heading: next.heading };
-    robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag);
+    robot.velocity = freeRollVelocity(robot.velocity, command, config, surfaceDrag, surfaceAcceleration);
     let remaining = config.dt;
     let impacts = 0;
     while (remaining > EPS) {
-      const hit = earliestHit(robot, obstacle, arena, remaining);
+      const hit = earliestHit(robot, obstacle, staticStones, arena, remaining);
       const duration = hit ? hit.time : remaining;
       advance(robot, duration);
       advance(obstacle, duration);
@@ -148,7 +171,7 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
       if (!hit) break;
       if (++impacts > 16) throw new RangeError('The robot is trapped between simultaneous contacts');
 
-      const other = hit.kind === 'target' ? obstacle : null;
+      const other = hit.stone ?? (hit.kind === 'target' ? obstacle : null);
       const separation = other && sub(robot.position, other.position);
       const normal = other ? scale(separation, 1 / length(separation)) : hit.normal;
       const old = robot.velocity;
@@ -156,14 +179,26 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
       const inverseMass = other?.mass == null ? 0 : 1 / other.mass;
       const closingSpeed = -dot(sub(old, otherPre), normal);
       if (closingSpeed <= EPS) continue;
+      const simultaneous = hit.stone && staticStones.filter(stone =>
+        length(sub(robot.position, stone.position)) <= robot.radius + stone.radius + 1e-7);
       const impulse = (1 + config.restitution) * closingSpeed / (1 / config.mass + inverseMass);
-      robot.velocity = add(old, scale(normal, impulse / config.mass));
+      if (simultaneous && simultaneous.length > 1) {
+        const normals = simultaneous.map(stone => {
+          const offset = sub(robot.position, stone.position);
+          return scale(offset, 1 / length(offset));
+        });
+        robot.velocity = fixedContactVelocity(old, normals);
+      } else {
+        robot.velocity = add(old, scale(normal, impulse / config.mass));
+      }
       if (inverseMass) other.velocity = sub(other.velocity, scale(normal, impulse * inverseMass));
+      counts.set(hit.kind, (counts.get(hit.kind) ?? 0) + 1);
       events.push({
         kind: hit.kind, t: (tick + 1) * config.dt - remaining,
         position: [...robot.position], normal, preVelocity: [...old], postVelocity: [...robot.velocity],
         targetPreVelocity: otherPre, targetPostVelocity: other ? [...other.velocity] : [0, 0],
-        closingSpeed, impulse,
+        closingSpeed, impulse: simultaneous && simultaneous.length > 1
+          ? config.mass * length(sub(robot.velocity, old)) : impulse,
       });
     }
     tick++;
@@ -183,7 +218,8 @@ export function createTwin({ parameters = {}, seed = 11, start = [0.42, 0.825],
     };
   }
 
-  return { config: Object.freeze(config), observe: latest, step, snapshot, events: () => structuredClone(events) };
+  return { config: Object.freeze(config), observe: latest, step, snapshot,
+    contactCount: kind => counts.get(kind) ?? 0, events: () => structuredClone(events) };
 }
 
 export const TARGET_MODES = Object.freeze({ still: 0, approaching: -0.24, receding: 0.24 });

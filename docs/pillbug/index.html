@@ -3,68 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pillbug · Creepy Crawlers</title>
+<title>Pillbug &middot; Creepy Crawlers</title>
 <meta name="description" content="Move the shelter and watch a pillbug choose between walking and rolling.">
 <link rel="stylesheet" href="../style/pyro.css">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#f5eee1,#1d1813);--panel:light-dark(#fbf6ed,#292018);--ink:light-dark(#352416,#f0dfc7);--muted:light-dark(#66513c,#cbb495);--edge:light-dark(#d5c3a9,#63503b);--accent:light-dark(#854a2b,#e5a678)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{width:min(1360px,100%);margin:auto;padding:24px clamp(16px,4vw,62px) 48px}
-header{margin-bottom:24px}h1,h2{font-family:Georgia,serif;line-height:1.04;font-weight:500;margin:0 0 12px}
-h1{font-size:clamp(46px,8vw,88px);letter-spacing:-.05em}h2{font-size:26px}p{margin:0 0 14px}
-.lede{color:var(--muted);max-width:62ch}.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,290px);gap:clamp(18px,3vw,34px);align-items:start}
-.stage{position:sticky;top:14px;border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:#e8c99b;box-shadow:0 6px 20px #41240e22}
-canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
-.controls,.readout{padding:16px 0;border-top:1px solid var(--edge)}.controls{padding-top:0;border-top:0}
-label{display:block;font-weight:650;font-size:14px;margin:12px 0 4px}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:7px 10px}button{cursor:pointer}select,input{width:100%;accent-color:var(--accent)}
-button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.primary{background:var(--accent);color:var(--paper);border-color:transparent}.note{font-size:13px;color:var(--muted);margin:8px 0 2px}
-.gauge{display:grid;grid-template-columns:58px 1fr 36px;gap:8px;align-items:center;font-size:13px;margin:6px 0}meter{width:100%;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums}.gauge output{text-align:right}
-dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin:14px 0 0}dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}
-details{margin-top:20px;max-width:70ch;border-top:1px solid var(--edge);padding-top:12px}summary{cursor:pointer;color:var(--accent)}details p{margin:8px 0}
-@media(max-width:740px){.board{grid-template-columns:1fr}.stage{position:relative;top:auto}header{margin-bottom:16px}}
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5eee1, #1d1813);
+  --panel: light-dark(#fbf6ed, #292018);
+  --ink: light-dark(#352416, #f0dfc7);
+  --muted: light-dark(#66513c, #cbb495);
+  --edge: light-dark(#d5c3a9, #63503b);
+  --accent: light-dark(#854a2b, #e5a678);
+}
+* { box-sizing: border-box }
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.35 system-ui, sans-serif;
+}
+header, main { width: min(1540px, 100%); margin-inline: auto }
+header { display: flex; align-items: center; gap: 12px; padding: 8px clamp(10px, 2vw, 24px) }
+h1, h2 { font: 500 24px/1.05 Georgia, serif; margin: 0 }
+h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em }
+.cc-home {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px; border: 1px solid var(--edge); border-radius: 6px;
+  color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.cc-home:hover { border-color: var(--accent) }
+.cc-home svg { width: 14px; height: 14px }
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(254px, 25vw, 326px);
+  min-height: 0;
+  gap: clamp(8px, 2vw, 22px);
+  padding: 0 clamp(10px, 2vw, 24px) 10px;
+}
+.viewport {
+  display: grid; place-items: start center;
+  min-width: 0; min-height: 0;
+  container-type: size;
+}
+.stage {
+  position: relative; width: min(100%, calc(100cqh * 100 / 62)); aspect-ratio: 100 / 62;
+  border-radius: 8px; overflow: hidden; background: #e8c99b;
+  box-shadow: 0 2px 12px #41240e29;
+}
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation }
+#gardenStatus {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  margin: 0; padding: 20px; text-align: center; color: #352416; background: #e8c99b;
+}
+[hidden] { display: none !important }
+aside {
+  min-height: 0; min-width: 0; padding: 2px 8px 12px 2px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  scroll-padding: 10px;
+}
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px }
+#gapControls:not([hidden]) { display: contents }
+.field { min-width: 0 }
+.field label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-bottom: 3px }
+label { font-size: 13px; font-weight: 650 }
+button, select {
+  min-height: 34px; padding: 4px 6px; border: 1px solid var(--edge);
+  border-radius: 5px; background: var(--panel); color: inherit; font: inherit; font-size: 13px;
+}
+select, input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent) }
+input[type="range"] { margin: 0; min-height: 29px }
+button { cursor: pointer }
+button:hover { border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.buttons { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px }
+.primary { background: var(--accent); color: var(--paper); border-color: transparent }
+.readout, details { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--edge) }
+.readout h2 { margin-bottom: 7px; font-size: 21px }
+.gauge {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr) 32px; gap: 6px; align-items: center;
+  margin-block: 4px;
+}
+meter { width: 100%; accent-color: var(--accent) }
+output, dd { font-variant-numeric: tabular-nums }
+.gauge output { text-align: right }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; margin: 8px 0 0; font-size: 13px }
+dt, details p { color: var(--muted) }
+dd { margin: 0; text-align: right }
+summary { cursor: pointer; color: var(--accent); font-weight: 650 }
+details p { margin: 6px 0 0 }
+@media (max-width: 700px) and (orientation: portrait), (max-width: 490px) {
+  .board { grid-template-columns: 1fr; grid-template-rows: min(46dvh, 62vw) minmax(0, 1fr); gap: 8px }
+  aside { padding-left: 2px }
+  button, select { min-height: 39px }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  header { padding-block: 4px }
+  h1 { font-size: 23px }
+  .board { padding-bottom: 5px }
+}
 </style>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
-<main>
 <header>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <h1>Pillbug</h1>
-<p class="lede">A fourteen-legged walker that curls up to roll. Set down a shelter and see how distance, urgency and gravel change what it wants to do.</p>
 </header>
-<div class="board">
-<div class="stage" id="stage"><canvas id="garden" width="1000" height="620" aria-label="Pillbug arena. Click the ground to move the shelter, or use the near and far shelter buttons."></canvas></div>
-<aside aria-label="Pillbug controls and observations">
+<main class="board">
+<div class="viewport">
+  <div class="stage" id="stage">
+    <p id="gardenStatus" role="status">Loading garden&hellip;</p>
+    <canvas id="garden" width="1000" height="620" aria-label="Pillbug arena. Click the ground to move the shelter, or use the near and far shelter buttons."></canvas>
+  </div>
+</div>
+<aside tabindex="0" aria-label="Pillbug controls and observations">
 <section class="controls">
-<h2>Set the course</h2>
-<label for="ground">Terrain</label>
-<select id="ground"><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
-<label for="gait">Gait control</label>
-<select id="gait"><option value="auto">Choose automatically</option><option value="walk">Walk only</option><option value="roll">Roll only</option><option value="contact">Choose at contact</option></select>
-<label for="urgency">Shelter urgency <output id="urgencyValue" for="urgency">80%</output></label>
-<input id="urgency" type="range" min="0" max="100" value="80">
-<div class="buttons"><button id="near" type="button">Near shelter</button><button id="far" type="button">Far shelter</button></div>
-<p class="note">Click the board to move the shelter anywhere.</p>
-<div class="buttons"><button id="pause" class="primary" type="button">Pause</button><button id="reset" type="button">Restart</button></div>
+<div class="buttons">
+  <button id="pause" class="primary" type="button">Pause</button>
+  <button id="reset" type="button">Restart</button>
+  <button id="near" type="button" aria-label="Near shelter">Near</button>
+  <button id="far" type="button" aria-label="Far shelter">Far</button>
+</div>
+<div class="field">
+  <label for="ground">Terrain</label>
+  <select id="ground"><option value="spatial">Hillside garden</option><option value="gap">Narrowing gap</option><option value="stones">Level stony garden</option><option value="uneven">Uneven gravel</option><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
+</div>
+<div class="field">
+  <label for="camera">View</label>
+  <select id="camera"><option value="relief">3D relief</option><option value="plan">Overhead</option></select>
+</div>
+<div id="gapControls" hidden>
+  <div class="field">
+    <label for="gapWidth">Gap (diameters)</label>
+    <select id="gapWidth"><option value="0.85">0.85</option><option value="0.98">0.98</option><option selected value="1.05">1.05</option><option value="1.30">1.30</option><option value="1.80">1.80</option><option value="2.40">2.40</option></select>
+  </div>
+  <div class="field">
+    <label for="gapTrial">Gap trial</label>
+    <select id="gapTrial"><option value="0">Approach A</option><option value="1">Approach B</option><option value="2">Approach C</option></select>
+  </div>
+</div>
+<div class="field">
+  <label for="sensing">Ground sensing</label>
+  <select id="sensing"><option value="feelers">Feelers and contact</option><option value="contact">Contact only</option></select>
+</div>
+<div class="field">
+  <label for="initialNeed">Starting need <output id="initialNeedValue" for="initialNeed">80%</output></label>
+  <input id="initialNeed" type="range" min="0" max="100" value="80">
+</div>
+<div class="field" id="azimuthRow">
+  <label for="azimuth">Camera angle</label>
+  <input id="azimuth" type="range" min="-48" max="48" value="-14">
+</div>
 </section>
 <section class="readout">
 <h2 id="posture" role="status">Walking</h2>
-<div class="gauge"><label for="walkWant" style="margin:0">Walk</label><meter id="walkWant" max="1"></meter><output id="walkValue"></output></div>
-<div class="gauge"><label for="rollWant" style="margin:0">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
-<div class="gauge"><label for="energy" style="margin:0">Energy</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
-<dl><dt>Speed</dt><dd id="speed"></dd><dt>To shelter</dt><dd id="distance"></dd><dt>Ground ahead</dt><dd id="ahead"></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+<div class="gauge"><label for="seekWant">Seek cover</label><meter id="seekWant" max="1"></meter><output id="seekValue"></output></div>
+<div class="gauge"><label for="rollWant">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
+<div class="gauge"><label for="need">Cover need</label><meter id="need" max="1"></meter><output id="needValue"></output></div>
+<div class="gauge"><label for="energy">Energy</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
+<dl><dt>Speed</dt><dd id="speed"></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
 </section>
-</aside>
-</div>
 <details><summary>How the simulation works</summary>
-<p>Gripping feet move the walking body. While curled, the BOLT twin drives the same position with motor lag, traction and rolling drag. Gravel slows the roller more than it slows the walker. The pillbug brakes before putting its feet down.</p>
-<p>The prototype uses reference rules for sensing, wants and gait transitions. Long smooth trips and urgent shelter needs raise the urge to roll. A low reserve also favors efficient rolling. Close shelters and gravel ahead favor walking. The shelter replenishes energy.</p>
-<p>On three held-out mixed routes, automatic trips finished in 11.64 seconds, compared with 15.50–15.78 seconds walking and 13.48–13.52 seconds rolling. Switching at contact was faster at 10.12–10.14 seconds, with 7.7 cm of rolling on gravel. The forward probe kept rolling off gravel in all three trials.</p>
+<p>Click open ground to move the shelter, or use Near and Far.</p>
+<p>The shelter gives off a simulated scent. The pillbug samples it around its body and feels the ground at two forward points and under its shell. The three ground readings are shown in left, centre and right order. The contact-only setting gives all three inputs the underbody reading.</p>
+<p>Exposure builds the need for cover. Moving spends energy and shelter restores it. Learned parts turn these cues into desires to seek cover and roll. Other learned parts respond with leg, shell and rolling reflexes. Whisker contact drives a learned turn that fades as the pillbug clears a stone. On the hillside, the ground tilts the walking body and changes how the curled shell rolls.</p>
 </details>
+</aside>
 </main>
 <script src="../style/pyro.js"></script>
-<script type="module" src="./view.mjs"></script>
-<script src="../style/pin.js" data-pin="#stage"></script>
+<script>
+  const showGardenLoadError = () => {
+    document.getElementById('gardenStatus').textContent =
+      'The garden could not start. Reload the page or open it through the project preview.';
+  };
+  if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = './view-offline.js';
+    script.addEventListener('error', showGardenLoadError);
+    window.addEventListener('error', event => {
+      if (event.filename === script.src) showGardenLoadError();
+    });
+    document.body.append(script);
+  } else {
+    import('./view.mjs').catch(error => {
+      console.error(error);
+      showGardenLoadError();
+    });
+  }
+</script>
 </body>
 </html>

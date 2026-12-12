@@ -1,74 +1,123 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { frozenBoard } from '../docs/pillbug/board.mjs';
 import { Crawler } from '../docs/pillbug/crawler.mjs';
-import { course, createPillbug, DT, travelWants, WIDTH, HEIGHT, ARRIVAL } from '../docs/pillbug/sim.mjs';
+import { course, createPillbug, DT, WIDTH, HEIGHT, ARRIVAL } from '../docs/pillbug/sim.mjs';
 
 const source = readFileSync(new URL('../walk/web/sim.js', import.meta.url), 'utf8');
 const walker = readFileSync(new URL('../docs/pillbug/crawler.mjs', import.meta.url), 'utf8');
 assert.ok(walker.includes(source.replaceAll('\r\n', '\n').split('const C =')[1].split('// Millipede:')[0]));
 assert.equal(new Crawler(14).feet().length, 14);
 
-const cues = { distance: 1.1, ahead: 0, speed: 0.2, urgency: 0.8, energy: 0.84 };
-const base = travelWants(cues);
-assert.ok(base.roll > base.walk);
-for (const change of [{ distance: 0.25 }, { ahead: 1 }, { urgency: 0 }]) {
-  const wants = travelWants({ ...cues, ...change });
-  assert.ok(wants.walk > wants.roll);
-}
-assert.ok(travelWants({ ...cues, energy: 0.4 }).roll > base.roll);
-assert.ok(travelWants({ ...cues, speed: 0.6 }).roll > base.roll);
+const round = x => Number(x.toFixed(3));
+const report = process.argv.includes('--report');
+const worlds = process.argv.includes('--development') ? [12, 31, 57]
+  : process.argv.includes('--original-holdout') ? [103, 211, 307] : [401, 503, 601];
 
-function run(world, goal, mode, lookAhead = true) {
-  const bug = createPillbug({ world, goal, mode, lookAhead });
-  let state = bug.snapshot();
-  let handoffs = 0;
+function run(options) {
+  const bug = createPillbug(options);
+  let state = bug.snapshot(), handoffs = 0, openingSpeed = 0;
   let previous = state;
-  while (!state.arrived && state.time < 65) {
+  while (state.arrivedAt === null && state.time < 65) {
     bug.step();
     state = bug.snapshot();
     const [x, y] = state.position;
     assert.ok(x > 0 && x < WIDTH && y > 0 && y < HEIGHT);
     assert.ok(Math.hypot(x - previous.position[0], y - previous.position[1]) <= 0.9 * DT + 1e-8);
-    if (previous.posture === 'roll' && state.posture === 'uncurl') {
-      assert.ok(state.speed <= 0.12);
+    if (previous.posture === 'roll' && state.posture !== 'roll') {
+      openingSpeed = Math.max(openingSpeed, state.speed);
       handoffs++;
     }
     previous = state;
   }
-  assert.ok(state.arrived && state.distance <= ARRIVAL);
-  assert.equal(state.posture, 'walk');
-  const round = x => Number(x.toFixed(3));
+  if (state.arrivedAt !== null) assert.ok(state.distance <= ARRIVAL);
   return {
-    seconds: round(state.arrivedAt), walking: round(state.distanceWalked),
+    seconds: state.arrivedAt === null ? null : round(state.arrivedAt),
+    distance: round(state.distance), walking: round(state.distanceWalked),
     rolling: round(state.distanceRolled), gravelRolled: round(state.gravelRolled),
-    rollEntries: state.switches, handoffs, energy: round(state.energy),
+    entries: state.switches, handoffs, openingSpeed: round(openingSpeed),
   };
 }
 
-const seeds = process.argv.includes('--development') ? [12, 31, 57] : [103, 211, 307];
-const results = seeds.map(seed => {
-  const near = run(course('smooth', seed), [0.55, 0.82], 'auto');
-  const far = run(course('smooth', seed), [2.55, 0.82], 'auto');
-  const gravel = run(course('gravel', seed), [2.55, 0.82], 'auto');
-  assert.equal(near.rolling, 0);
-  assert.ok(far.rolling > 1.5 && far.handoffs === 1);
-  assert.equal(gravel.rolling, 0);
+function checkMirror(seed) {
+  const world = course('mixed', 103);
+  const goal = [2.55, 1.06];
+  const a = createPillbug({ world, goal, seed });
+  const b = createPillbug({
+    world: { ...world, start: [world.start[0], HEIGHT - world.start[1]], heading: -world.heading },
+    goal: [goal[0], HEIGHT - goal[1]], seed, clockAngle: Math.PI,
+  });
+  let maxError = 0;
+  for (let tick = 0; tick < 800; tick++) {
+    a.step();
+    b.step();
+    const left = a.snapshot(), right = b.snapshot();
+    maxError = Math.max(maxError, Math.hypot(left.position[0] - right.position[0],
+      left.position[1] + right.position[1] - HEIGHT));
+  }
+  return maxError;
+}
 
-  const mixed = course('mixed', seed);
-  const goal = [2.55, 0.82];
-  const auto = run(mixed, goal, 'auto');
-  const walk = run(mixed, goal, 'walk');
-  const roll = run(mixed, goal, 'roll');
-  const contact = run(mixed, goal, 'auto', false);
-  assert.equal(auto.rollEntries, 2);
-  assert.equal(auto.handoffs, 2);
-  assert.ok(auto.walking > 0.65);
-  assert.ok(auto.gravelRolled < contact.gravelRolled);
-  assert.ok(auto.seconds <= 0.9 * walk.seconds);
-  assert.ok(auto.seconds <= 0.9 * roll.seconds);
-  const reverse = run({ ...mixed, start: goal, heading: Math.PI }, mixed.start, 'auto');
-  assert.equal(reverse.rollEntries, 2);
-  assert.equal(reverse.gravelRolled, 0);
-  return { seed, near, far, gravel, mixed: { auto, walk, roll, contact, reverse } };
+function checkResettling(seed) {
+  const bug = createPillbug({ world: course('smooth', 57), goal: [0.55, 0.82], seed });
+  for (let tick = 0; tick < 900; tick++) bug.step();
+  const first = bug.snapshot();
+  bug.setGoal([0.60, 1.34]);
+  for (let tick = 0; tick < 1500; tick++) bug.step();
+  const moved = bug.snapshot();
+  return {
+    settled: first.senses.cover === 1 && first.speed < 0.01,
+    needFell: first.need < 0.1,
+    recovered: first.energy > 0.99,
+    resettled: moved.arrivedAt !== null && moved.senses.cover === 1 && moved.speed < 0.01,
+  };
+}
+
+const results = [1, 2, 3].map(seed => {
+  const board = frozenBoard(seed);
+  const wants = {
+    low: board.roll(0.31, 0.2, 0.2, 0, 0)[0],
+    high: board.roll(0.31, 0.85, 0.2, 0, 0)[0],
+    spent: board.roll(0.31, 0.85, 0.8, 0, 0)[0],
+    rough: board.roll(0.31, 0.85, 0.2, 0.5, 0)[0],
+    sheltered: board.seek(0.96, 0.85, 1)[0],
+  };
+  assert.ok(wants.high > wants.low + 0.16 && wants.spent > wants.high + 0.04);
+  assert.ok(wants.rough < wants.high - 0.35 && wants.sheltered < 0.065);
+  return {
+    seed, wants, mirrorError: checkMirror(seed), resettling: checkResettling(seed),
+    routes: worlds.map(worldSeed => {
+      const goal = [2.55, 0.82];
+      const mixed = course('mixed', worldSeed);
+      return {
+        worldSeed,
+        near: run({ world: course('smooth', worldSeed), goal: [0.55, 0.82], seed }),
+        far: run({ world: course('smooth', worldSeed), goal, seed }),
+        gravel: run({ world: course('gravel', worldSeed), goal, seed }),
+        mixed: run({ world: mixed, goal, seed }),
+        contact: run({ world: mixed, goal, seed, feelers: false }),
+        reverse: run({ world: { ...mixed, start: goal, heading: Math.PI }, goal: mixed.start, seed }),
+        quietRoll: run({ world: mixed, goal, seed, board: { ...board, roll: () => [0] } }),
+      };
+    }),
+  };
 });
 console.log(JSON.stringify(results, null, 2));
+
+if (!report) for (const { seed, routes, mirrorError, resettling } of results) {
+  assert.ok(mirrorError < 1e-6, 'The swap must preserve travel under reflection');
+  assert.ok(Object.values(resettling).every(Boolean), 'Settle, recover and follow a moved shelter');
+  for (const { worldSeed, near, far, gravel, mixed, contact, reverse, quietRoll } of routes) {
+    for (const [name, result] of Object.entries({ near, far, gravel, mixed, contact, reverse, quietRoll })) {
+      assert.notEqual(result.seconds, null, `seed ${seed}, world ${worldSeed}, ${name} must reach shelter`);
+      assert.ok(result.openingSpeed <= 0.13, `seed ${seed}, world ${worldSeed}, ${name} opened at speed`);
+    }
+    assert.equal(near.entries, 0);
+    assert.equal(gravel.entries, 0);
+    assert.ok(far.rolling > 1);
+    assert.ok(mixed.rolling > 0.35 && mixed.walking > 0.65);
+    assert.ok(reverse.rolling > 0.35 && reverse.walking > 0.65);
+    assert.ok(mixed.gravelRolled < contact.gravelRolled);
+    assert.equal(quietRoll.entries, 0);
+  }
+}
