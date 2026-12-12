@@ -41,6 +41,10 @@ GEOMETRY = {   # C++ for mixed_board.geometry, same operation order
     "scale": "Pair{{{1}*{0}[0], {1}*{0}[1]}}", "scale_dip": "Pair{{{1}*{0}[0], {1}*{0}[1]}}",
     "clip_dip": "Pair{{std::max(-{1}, std::min({1}, {0}[0])), 0.}}",
     "rotate": "turn({0}, {1})",
+    "pack": "Pair{{{0}[0], {1}[0]}}",
+    "shift": "Pair{{{0}[0]+{1}, {0}[1]+{1}}}", "shift_dip": "Pair{{{0}[0]+{1}, 0.}}",
+    "clip": "Pair{{std::max(-{1}, std::min({1}, {0}[0])), std::max(-{1}, std::min({1}, {0}[1]))}}",
+    "scale_xy": "Pair{{{1}*{0}[0], {2}*{0}[1]}}",
 }
 
 
