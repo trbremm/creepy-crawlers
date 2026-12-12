@@ -2,6 +2,7 @@ import {recognize} from './light-place.js';
 import {evidence,trust} from './light-trust.js';
 import {controllers} from './light-trust-weights.js';
 import {makeMood} from './light-mood.js';
+import {makePolicy} from './mood-policy.js';
 
 const tau=2*Math.PI;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -94,7 +95,8 @@ function handMotion(){
 export function localizer(mode='trust',model,controller=controllers[0],start=0){
   const map=[],surveyLux=[],recent=[],walk=[];
   const n=mode==='single'||mode==='strict'?1:12;
-  const mood=['mood','instant','relative','pilot','reactive'].includes(mode)?makeMood(mode,start):null;
+  const mood=['pascal','recent','equal','zeta','harmonic'].includes(mode)?makePolicy(start,mode):
+    ['mood','instant','relative','pilot','reactive'].includes(mode)?makeMood(mode,start):null;
   const choose=mood||mode==='learned'||mode==='trust'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
   const hand=mood||mode==='trust'?null:handMotion();
   let pos=[0,0],bias=0;

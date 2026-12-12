@@ -52,6 +52,17 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".06-.41 gain RMSE",
+     "1": ".06-.10",
+     "2": ".07-.11",
+     "3": ".06-.12"
+    },
+    "seeds": "4 parts x 3 fresh clouds",
+    "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16"
+   },
    "metadata": "library/parts/angle_avg3x_s1.json",
    "weights": "library/parts/angle_avg3x_s1.pt"
   },
@@ -87,6 +98,7 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/angle_avg3x_s2.json",
    "weights": "library/parts/angle_avg3x_s2.pt"
   },
@@ -122,6 +134,17 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".06-.41 gain RMSE",
+     "1": ".06-.10",
+     "2": ".07-.11",
+     "3": ".06-.12"
+    },
+    "seeds": "4 parts x 3 fresh clouds",
+    "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16"
+   },
    "metadata": "library/parts/angle_avg3x_s3.json",
    "weights": "library/parts/angle_avg3x_s3.pt"
   },
@@ -157,6 +180,17 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".06-.41 gain RMSE",
+     "1": ".06-.10",
+     "2": ".07-.11",
+     "3": ".06-.12"
+    },
+    "seeds": "4 parts x 3 fresh clouds",
+    "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16"
+   },
    "metadata": "library/parts/angle_avg_s1.json",
    "weights": "library/parts/angle_avg_s1.pt"
   },
@@ -192,6 +226,7 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/angle_avg_s2.json",
    "weights": "library/parts/angle_avg_s2.pt"
   },
@@ -227,8 +262,154 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".06-.41 gain RMSE",
+     "1": ".06-.10",
+     "2": ".07-.11",
+     "3": ".06-.12"
+    },
+    "seeds": "4 parts x 3 fresh clouds",
+    "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16"
+   },
    "metadata": "library/parts/angle_avg_s3.json",
    "weights": "library/parts/angle_avg_s3.pt"
+  },
+  {
+   "id": "angle_field_s1",
+   "declared": "angle_field_s1",
+   "job": "angle",
+   "label": "Encode steering as an angle",
+   "shelf": "signals",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(steer, 0); right legs through a half turn"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos(g)"
+    ]
+   },
+   "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".08-.16 gain RMSE (shelf averaged .06-.41)",
+     "1": ".07-.10",
+     "2": ".08-.10",
+     "3": ".07-.10"
+    },
+    "seeds": "3 seeds x 3 fresh clouds (s2, s3 meet the .10 bar at 1x)"
+   },
+   "metadata": "library/parts/angle_field_s1.json",
+   "weights": "library/parts/angle_field_s1.pt"
+  },
+  {
+   "id": "angle_field_s2",
+   "declared": "angle_field_s2",
+   "job": "angle",
+   "label": "Encode steering as an angle",
+   "shelf": "signals",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(steer, 0); right legs through a half turn"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos(g)"
+    ]
+   },
+   "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".08-.16 gain RMSE (shelf averaged .06-.41)",
+     "1": ".07-.10",
+     "2": ".08-.10",
+     "3": ".07-.10"
+    },
+    "seeds": "3 seeds x 3 fresh clouds (s2, s3 meet the .10 bar at 1x)"
+   },
+   "metadata": "library/parts/angle_field_s2.json",
+   "weights": "library/parts/angle_field_s2.pt"
+  },
+  {
+   "id": "angle_field_s3",
+   "declared": "angle_field_s3",
+   "job": "angle",
+   "label": "Encode steering as an angle",
+   "shelf": "signals",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(steer, 0); right legs through a half turn"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos(g)"
+    ]
+   },
+   "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".08-.16 gain RMSE (shelf averaged .06-.41)",
+     "1": ".07-.10",
+     "2": ".08-.10",
+     "3": ".07-.10"
+    },
+    "seeds": "3 seeds x 3 fresh clouds (s2, s3 meet the .10 bar at 1x)"
+   },
+   "metadata": "library/parts/angle_field_s3.json",
+   "weights": "library/parts/angle_field_s3.pt"
   },
   {
    "id": "angle_s1",
@@ -262,6 +443,7 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/angle_s1.json",
    "weights": "library/parts/angle_s1.pt"
   },
@@ -297,6 +479,17 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".24-.70",
+     "1": ".05",
+     "2": ".07-.18",
+     "3": ".07-.14"
+    },
+    "seeds": "2 parts x 3 fresh clouds",
+    "fix": "averaged angle_avg3x_s3 is as good at 1x-3x (.06-.08)"
+   },
    "metadata": "library/parts/angle_s2.json",
    "weights": "library/parts/angle_s2.pt"
   },
@@ -332,6 +525,17 @@ const FRANKENSTEIN = {
    },
    "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".24-.70",
+     "1": ".05",
+     "2": ".07-.18",
+     "3": ".07-.14"
+    },
+    "seeds": "2 parts x 3 fresh clouds",
+    "fix": "averaged angle_avg3x_s3 is as good at 1x-3x (.06-.08)"
+   },
    "metadata": "library/parts/angle_s3.json",
    "weights": "library/parts/angle_s3.pt"
   },
@@ -367,6 +571,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_s1.json",
    "weights": "library/parts/antenna_s1.pt"
   },
@@ -402,6 +607,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_s2.json",
    "weights": "library/parts/antenna_s2.pt"
   },
@@ -437,6 +643,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_s3.json",
    "weights": "library/parts/antenna_s3.pt"
   },
@@ -474,6 +681,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v2_s1.json",
    "weights": "library/parts/antenna_v2_s1.pt"
   },
@@ -511,6 +719,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v2_s2.json",
    "weights": "library/parts/antenna_v2_s2.pt"
   },
@@ -548,6 +757,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v2_s3.json",
    "weights": "library/parts/antenna_v2_s3.pt"
   },
@@ -583,6 +793,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_avg_s1.json",
    "weights": "library/parts/antenna_v3_avg_s1.pt"
   },
@@ -618,6 +829,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_avg_s2.json",
    "weights": "library/parts/antenna_v3_avg_s2.pt"
   },
@@ -653,6 +865,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_avg_s3.json",
    "weights": "library/parts/antenna_v3_avg_s3.pt"
   },
@@ -688,6 +901,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_s1.json",
    "weights": "library/parts/antenna_v3_s1.pt"
   },
@@ -723,6 +937,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_s2.json",
    "weights": "library/parts/antenna_v3_s2.pt"
   },
@@ -758,6 +973,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antenna_v3_s3.json",
    "weights": "library/parts/antenna_v3_s3.pt"
   },
@@ -797,6 +1013,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on held-out arena windows at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antscan_avg_s1.json",
    "weights": "library/parts/antscan_avg_s1.pt"
   },
@@ -836,6 +1053,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on held-out arena windows at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/antscan_avg_s2.json",
    "weights": "library/parts/antscan_avg_s2.pt"
   },
@@ -863,6 +1081,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by the averaged mirror-pair eye (vision/chiasm.py ARM=mirpair): holds 1x-3x, 0.5x 7-17 deg"
+   },
    "metadata": "library/parts/bearing_s1.json",
    "weights": "library/parts/bearing_s1.pt"
   },
@@ -890,6 +1112,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by the averaged mirror-pair eye (vision/chiasm.py ARM=mirpair): holds 1x-3x, 0.5x 7-17 deg"
+   },
    "metadata": "library/parts/bearing_s2.json",
    "weights": "library/parts/bearing_s2.pt"
   },
@@ -917,6 +1143,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by the averaged mirror-pair eye (vision/chiasm.py ARM=mirpair): holds 1x-3x, 0.5x 7-17 deg"
+   },
    "metadata": "library/parts/bearing_s3.json",
    "weights": "library/parts/bearing_s3.pt"
   },
@@ -941,6 +1171,7 @@ const FRANKENSTEIN = {
    },
    "bar": "piece test (one piece of 4 slices behind a field slice, input held 60 ticks at 21 levels in [-1, 1]) at 1x: mean |error| < 0.015, worst < 0.04 (the shelf relay s1, summed, has 0.013 / 0.025)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bendcord_avg_f1_s1.json",
    "weights": "library/parts/bendcord_avg_f1_s1.pt"
   },
@@ -965,6 +1196,7 @@ const FRANKENSTEIN = {
    },
    "bar": "piece test (one piece of 4 slices behind a field slice, input held 60 ticks at 21 levels in [-1, 1]) at 1x: mean |error| < 0.015, worst < 0.04 (the shelf relay s1, summed, has 0.013 / 0.025)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bendcord_avg_f2_s1.json",
    "weights": "library/parts/bendcord_avg_f2_s1.pt"
   },
@@ -989,6 +1221,7 @@ const FRANKENSTEIN = {
    },
    "bar": "piece test (one piece of 4 slices behind a field slice, input held 60 ticks at 21 levels in [-1, 1]) at 1x: mean |error| < 0.015, worst < 0.04 (the shelf relay s1, summed, has 0.013 / 0.025)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bendcord_avg_f2_s2.json",
    "weights": "library/parts/bendcord_avg_f2_s2.pt"
   },
@@ -1013,6 +1246,7 @@ const FRANKENSTEIN = {
    },
    "bar": "piece test (one piece of 4 slices behind a field slice, input held 60 ticks at 21 levels in [-1, 1]) at 1x: mean |error| < 0.015, worst < 0.04 (the shelf relay s1, summed, has 0.013 / 0.025)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bendcord_avg_f3_s1.json",
    "weights": "library/parts/bendcord_avg_f3_s1.pt"
   },
@@ -1048,6 +1282,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_chain_b2_s1.json",
    "weights": "library/parts/bit_chain_b2_s1.pt"
   },
@@ -1083,6 +1318,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_chain_s1.json",
    "weights": "library/parts/bit_chain_s1.pt"
   },
@@ -1118,6 +1354,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b2_s1.json",
    "weights": "library/parts/bit_ring_b2_s1.pt"
   },
@@ -1153,6 +1390,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b2_s2.json",
    "weights": "library/parts/bit_ring_b2_s2.pt"
   },
@@ -1188,6 +1426,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b2_s3.json",
    "weights": "library/parts/bit_ring_b2_s3.pt"
   },
@@ -1223,6 +1462,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3_s1.json",
    "weights": "library/parts/bit_ring_b3_s1.pt"
   },
@@ -1258,6 +1498,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3_s2.json",
    "weights": "library/parts/bit_ring_b3_s2.pt"
   },
@@ -1293,6 +1534,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3_s3.json",
    "weights": "library/parts/bit_ring_b3_s3.pt"
   },
@@ -1328,6 +1570,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3_s4.json",
    "weights": "library/parts/bit_ring_b3_s4.pt"
   },
@@ -1363,6 +1606,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3x_s1.json",
    "weights": "library/parts/bit_ring_b3x_s1.pt"
   },
@@ -1398,6 +1642,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b3x_s2.json",
    "weights": "library/parts/bit_ring_b3x_s2.pt"
   },
@@ -1433,6 +1678,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b4_s1.json",
    "weights": "library/parts/bit_ring_b4_s1.pt"
   },
@@ -1468,6 +1714,17 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "70-98% sign right",
+     "1": "95-97%",
+     "2": "94-97%",
+     "3": "95-97%"
+    },
+    "seeds": "1 ready lineage",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/bit_ring_b4_s2.json",
    "weights": "library/parts/bit_ring_b4_s2.pt"
   },
@@ -1503,6 +1760,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b4f_s3.json",
    "weights": "library/parts/bit_ring_b4f_s3.pt"
   },
@@ -1538,6 +1796,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_b4f_s4.json",
    "weights": "library/parts/bit_ring_b4f_s4.pt"
   },
@@ -1573,6 +1832,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_s1.json",
    "weights": "library/parts/bit_ring_s1.pt"
   },
@@ -1608,6 +1868,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_s2.json",
    "weights": "library/parts/bit_ring_s2.pt"
   },
@@ -1643,6 +1904,7 @@ const FRANKENSTEIN = {
    },
    "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
    "held": null,
+   "density": null,
    "metadata": "library/parts/bit_ring_s3.json",
    "weights": "library/parts/bit_ring_s3.pt"
   },
@@ -1671,6 +1933,7 @@ const FRANKENSTEIN = {
    },
    "bar": "'one' >= 0.9 at N 16 1x-3x, also on ties; in the web as good as the hand pick",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/choose_avg_s1.json",
    "weights": "library/parts/choose_avg_s1.pt"
   },
@@ -1699,6 +1962,7 @@ const FRANKENSTEIN = {
    },
    "bar": "'one' >= 0.9 at N 16 1x-3x, also on ties; in the web as good as the hand pick",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/choose_avg_s2.json",
    "weights": "library/parts/choose_avg_s2.pt"
   },
@@ -1727,6 +1991,7 @@ const FRANKENSTEIN = {
    },
    "bar": "'one' >= 0.9 at N 16 1x-3x, also on ties; in the web as good as the hand pick",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/choose_avg_s3.json",
    "weights": "library/parts/choose_avg_s3.pt"
   },
@@ -1754,6 +2019,7 @@ const FRANKENSTEIN = {
    },
    "bar": "'one' >= 0.9 at N 16 1x-3x, also on ties; in the web as good as the hand pick",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/choose_nohub_avg_s1.json",
    "weights": "library/parts/choose_nohub_avg_s1.pt"
   },
@@ -1790,6 +2056,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/commit_big8k_avg_s1.json",
    "weights": "library/parts/commit_big8k_avg_s1.pt"
   },
@@ -1826,6 +2093,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/commit_big8k_avg_s2.json",
    "weights": "library/parts/commit_big8k_avg_s2.pt"
   },
@@ -1862,6 +2130,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/commit_big8k_avg_s3.json",
    "weights": "library/parts/commit_big8k_avg_s3.pt"
   },
@@ -1891,6 +2160,16 @@ const FRANKENSTEIN = {
    },
    "bar": "rmse < .05 at 1/2x-3x",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".032-.046",
+     "1": ".023-.027",
+     "2": ".022-.027",
+     "3": ".024-.026"
+    },
+    "seeds": "3 seeds (s2 misses 0.5x)"
+   },
    "metadata": "library/parts/effort_lp94_s1.json",
    "weights": "library/parts/effort_lp94_s1.pt"
   },
@@ -1920,6 +2199,7 @@ const FRANKENSTEIN = {
    },
    "bar": "rmse < .05 at 1/2x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/effort_lp94_s2.json",
    "weights": "library/parts/effort_lp94_s2.pt"
   },
@@ -1949,6 +2229,16 @@ const FRANKENSTEIN = {
    },
    "bar": "rmse < .05 at 1/2x-3x",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".032-.046",
+     "1": ".023-.027",
+     "2": ".022-.027",
+     "3": ".024-.026"
+    },
+    "seeds": "3 seeds (s2 misses 0.5x)"
+   },
    "metadata": "library/parts/effort_lp94_s3.json",
    "weights": "library/parts/effort_lp94_s3.pt"
   },
@@ -1983,6 +2273,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": true,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "4.28-4.45 m/s",
+     "1": "4.36-4.49",
+     "2": "",
+     "3": ""
+    },
+    "seeds": "3 seeds",
+    "fix": "held in the pond (16.6-25 vs 28-29 food/min at 1x): fails its board, not density"
+   },
    "metadata": "library/parts/fin_es_field_s1.json",
    "weights": "library/parts/fin_es_field_s1.pt"
   },
@@ -2017,6 +2318,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": true,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "4.28-4.45 m/s",
+     "1": "4.36-4.49",
+     "2": "",
+     "3": ""
+    },
+    "seeds": "3 seeds",
+    "fix": "held in the pond (16.6-25 vs 28-29 food/min at 1x): fails its board, not density"
+   },
    "metadata": "library/parts/fin_es_field_s2.json",
    "weights": "library/parts/fin_es_field_s2.pt"
   },
@@ -2051,6 +2363,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": true,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "4.28-4.45 m/s",
+     "1": "4.36-4.49",
+     "2": "",
+     "3": ""
+    },
+    "seeds": "3 seeds",
+    "fix": "held in the pond (16.6-25 vs 28-29 food/min at 1x): fails its board, not density"
+   },
    "metadata": "library/parts/fin_es_field_s3.json",
    "weights": "library/parts/fin_es_field_s3.pt"
   },
@@ -2085,6 +2408,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_es_s1.json",
    "weights": "library/parts/fin_es_s1.pt"
   },
@@ -2119,6 +2453,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_es_s2.json",
    "weights": "library/parts/fin_es_s2.pt"
   },
@@ -2153,6 +2498,17 @@ const FRANKENSTEIN = {
    },
    "bar": "course speed >= 0.9 x hand glue at 1x, 2x, 3x density (fresh courses)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_es_s3.json",
    "weights": "library/parts/fin_es_s3.pt"
   },
@@ -2187,6 +2543,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".039-.044",
+     "1": ".031-.047",
+     "2": ".031-.047",
+     "3": ".031-.047"
+    },
+    "seeds": "3 seeds"
+   },
    "metadata": "library/parts/fin_sup_field_s1.json",
    "weights": "library/parts/fin_sup_field_s1.pt"
   },
@@ -2221,6 +2587,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".039-.044",
+     "1": ".031-.047",
+     "2": ".031-.047",
+     "3": ".031-.047"
+    },
+    "seeds": "3 seeds"
+   },
    "metadata": "library/parts/fin_sup_field_s2.json",
    "weights": "library/parts/fin_sup_field_s2.pt"
   },
@@ -2255,6 +2631,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".039-.044",
+     "1": ".031-.047",
+     "2": ".031-.047",
+     "3": ".031-.047"
+    },
+    "seeds": "3 seeds"
+   },
    "metadata": "library/parts/fin_sup_field_s3.json",
    "weights": "library/parts/fin_sup_field_s3.pt"
   },
@@ -2289,6 +2675,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_sup_s1.json",
    "weights": "library/parts/fin_sup_s1.pt"
   },
@@ -2323,6 +2720,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_sup_s2.json",
    "weights": "library/parts/fin_sup_s2.pt"
   },
@@ -2357,6 +2765,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late at 1x, 2x, 3x density",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "sup .14-.27; ES 3.71-4.06 m/s (hand 3.29)",
+     "1": "sup .013-.043; ES 4.51-4.56",
+     "2": "ES 4.26-4.44",
+     "3": "ES 4.22-4.49"
+    },
+    "seeds": "3 seeds",
+    "fix": "fin_sup_field holds 0.5x on the teacher; in the water the ES fin beats hand glue at every density incl. 0.5x"
+   },
    "metadata": "library/parts/fin_sup_s3.json",
    "weights": "library/parts/fin_sup_s3.pt"
   },
@@ -2392,6 +2811,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
    "held": "trained alone, steady gain not 1: grows down the body (16 segments 12.4 / 3.1); fine-tuned as follow_chain_avg_s1",
+   "density": null,
    "metadata": "library/parts/follow_avg_s1.json",
    "weights": "library/parts/follow_avg_s1.pt"
   },
@@ -2427,6 +2847,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
    "held": "trained alone, steady gain not 1: grows down the body (16 segments 15.9 / 14.5); fine-tuned as follow_chain_avg_s2",
+   "density": null,
    "metadata": "library/parts/follow_avg_s2.json",
    "weights": "library/parts/follow_avg_s2.pt"
   },
@@ -2462,6 +2883,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
    "held": "trained alone, steady gain not 1: grows down the body (16 segments 16.2 / 10.2); fine-tuned as follow_chain_avg_s3",
+   "density": null,
    "metadata": "library/parts/follow_avg_s3.json",
    "weights": "library/parts/follow_avg_s3.pt"
   },
@@ -2497,6 +2919,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
    "held": "tail first at 16 segments the body coils (9.7 food; 12 segments 17.9 / 16.2)",
+   "density": null,
    "metadata": "library/parts/follow_chain_avg_s1.json",
    "weights": "library/parts/follow_chain_avg_s1.pt"
   },
@@ -2532,6 +2955,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher < 0.1 at 1x, 2x, 3x; in the bend board as good as the hand follow-the-leader rule (library/bendsteer.py ARM=leaky)",
    "held": "tail first at 16 segments the body coils (8.4 food; 12 segments 18.3 / 16.9)",
+   "density": null,
    "metadata": "library/parts/follow_chain_avg_s2.json",
    "weights": "library/parts/follow_chain_avg_s2.pt"
   },
@@ -2567,6 +2991,16 @@ const FRANKENSTEIN = {
    },
    "bar": "in the bend board at 6, 12 and 16 segments, head and tail first: above the relay board and within 1 food of the hand follow-the-leader rule; offline single-cell RMSE < 0.10 at 1x-3x",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".085-.107 RMSE; board 15.1/14.7 food",
+     "1": ".069; board 17.6/16.3",
+     "2": "board 17.2/16.3",
+     "3": "board 15.9/15.9"
+    },
+    "seeds": "1 ready seed of 3"
+   },
    "metadata": "library/parts/follow_chain_avg_s3.json",
    "weights": "library/parts/follow_chain_avg_s3.pt"
   },
@@ -2591,6 +3025,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".92-1.00 (12 slices); 24 slices .46-1.00",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "2 of 4 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/frelay_L1H3_s1.json",
    "weights": "library/parts/frelay_L1H3_s1.pt"
   },
@@ -2615,6 +3059,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".25-1.00",
+     "1": ".42-1.00",
+     "2": ".67-1.00",
+     "3": ".83-1.00"
+    },
+    "seeds": "2 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/frelay_L1H3_s2.json",
    "weights": "library/parts/frelay_L1H3_s2.pt"
   },
@@ -2639,6 +3093,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".92-1.00 (12 slices); 24 slices .46-1.00",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "2 of 4 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/frelay_L1H3_s3.json",
    "weights": "library/parts/frelay_L1H3_s3.pt"
   },
@@ -2663,6 +3127,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".25-1.00",
+     "1": ".42-1.00",
+     "2": ".67-1.00",
+     "3": ".83-1.00"
+    },
+    "seeds": "2 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/frelay_L1H3_s4.json",
    "weights": "library/parts/frelay_L1H3_s4.pt"
   },
@@ -2692,6 +3166,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".05-.08",
+     "1": ".03-.04",
+     "2": ".03-.04",
+     "3": ".03-.04"
+    },
+    "seeds": "3 seeds x 3 clouds (s2 misses 0.5x by .004)"
+   },
    "metadata": "library/parts/fsum_L1H3_s1.json",
    "weights": "library/parts/fsum_L1H3_s1.pt"
   },
@@ -2721,6 +3205,7 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/fsum_L1H3_s2.json",
    "weights": "library/parts/fsum_L1H3_s2.pt"
   },
@@ -2750,6 +3235,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".05-.08",
+     "1": ".03-.04",
+     "2": ".03-.04",
+     "3": ".03-.04"
+    },
+    "seeds": "3 seeds x 3 clouds (s2 misses 0.5x by .004)"
+   },
    "metadata": "library/parts/fsum_L1H3_s3.json",
    "weights": "library/parts/fsum_L1H3_s3.pt"
   },
@@ -2769,6 +3264,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/fsum_free_s1.json",
    "weights": "library/parts/fsum_free_s1.pt"
   },
@@ -2788,6 +3284,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/fsum_free_s2.json",
    "weights": "library/parts/fsum_free_s2.pt"
   },
@@ -2807,6 +3304,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/fsum_free_s3.json",
    "weights": "library/parts/fsum_free_s3.pt"
   },
@@ -2841,6 +3339,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_eye_avg_s1.json",
    "weights": "library/parts/gap_eye_avg_s1.pt"
   },
@@ -2875,6 +3374,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_eye_avg_s2.json",
    "weights": "library/parts/gap_eye_avg_s2.pt"
   },
@@ -2909,6 +3409,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_eye_avg_s3.json",
    "weights": "library/parts/gap_eye_avg_s3.pt"
   },
@@ -2943,6 +3444,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: radii on 10 fresh frames as even as the hand pick (spider/gap_eval.py)",
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_eyecos_avg_s1.json",
    "weights": "library/parts/gap_eyecos_avg_s1.pt"
   },
@@ -2962,6 +3464,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v1_avg_s1.json",
    "weights": "library/parts/gap_v1_avg_s1.pt"
   },
@@ -2981,6 +3484,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v1_avg_s2.json",
    "weights": "library/parts/gap_v1_avg_s2.pt"
   },
@@ -3000,6 +3504,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v1_avg_s3.json",
    "weights": "library/parts/gap_v1_avg_s3.pt"
   },
@@ -3019,6 +3524,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v2_avg_s1.json",
    "weights": "library/parts/gap_v2_avg_s1.pt"
   },
@@ -3038,6 +3544,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v2_avg_s2.json",
    "weights": "library/parts/gap_v2_avg_s2.pt"
   },
@@ -3057,6 +3564,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v2_avg_s3.json",
    "weights": "library/parts/gap_v2_avg_s3.pt"
   },
@@ -3076,6 +3584,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v3_avg_s1.json",
    "weights": "library/parts/gap_v3_avg_s1.pt"
   },
@@ -3095,6 +3604,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v3_avg_s2.json",
    "weights": "library/parts/gap_v3_avg_s2.pt"
   },
@@ -3114,6 +3624,7 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": "failed its bar (LOG 2026-12-09 08:50): no single choice among near-equal gaps/peaks",
+   "density": null,
    "metadata": "library/parts/gap_v3_avg_s3.json",
    "weights": "library/parts/gap_v3_avg_s3.pt"
   },
@@ -3154,6 +3665,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_avg_s1.json",
    "weights": "library/parts/gate_flee_avg_s1.pt"
   },
@@ -3194,6 +3706,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_avg_s2.json",
    "weights": "library/parts/gate_flee_avg_s2.pt"
   },
@@ -3234,6 +3747,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_avg_s3.json",
    "weights": "library/parts/gate_flee_avg_s3.pt"
   },
@@ -3274,6 +3788,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_avg_s4.json",
    "weights": "library/parts/gate_flee_avg_s4.pt"
   },
@@ -3314,6 +3829,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_es_v2_s1.json",
    "weights": "library/parts/gate_flee_es_v2_s1.pt"
   },
@@ -3354,6 +3880,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_es_v2_s2.json",
    "weights": "library/parts/gate_flee_es_v2_s2.pt"
   },
@@ -3394,6 +3931,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_es_v2_s3.json",
    "weights": "library/parts/gate_flee_es_v2_s3.pt"
   },
@@ -3434,6 +3982,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_es_v2_s4.json",
    "weights": "library/parts/gate_flee_es_v2_s4.pt"
   },
@@ -3474,6 +4033,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_v2_avg_s1.json",
    "weights": "library/parts/gate_flee_v2_avg_s1.pt"
   },
@@ -3514,6 +4084,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_v2_avg_s2.json",
    "weights": "library/parts/gate_flee_v2_avg_s2.pt"
   },
@@ -3554,6 +4125,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_flee_v2_avg_s3.json",
    "weights": "library/parts/gate_flee_v2_avg_s3.pt"
   },
@@ -3594,6 +4166,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_flee_v2_avg_s4.json",
    "weights": "library/parts/gate_flee_v2_avg_s4.pt"
   },
@@ -3634,6 +4217,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_avg_s1.json",
    "weights": "library/parts/gate_rest_avg_s1.pt"
   },
@@ -3674,6 +4258,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_avg_s2.json",
    "weights": "library/parts/gate_rest_avg_s2.pt"
   },
@@ -3714,6 +4299,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_avg_s3.json",
    "weights": "library/parts/gate_rest_avg_s3.pt"
   },
@@ -3754,6 +4340,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_avg_s4.json",
    "weights": "library/parts/gate_rest_avg_s4.pt"
   },
@@ -3794,6 +4381,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_rest_es_v2_s1.json",
    "weights": "library/parts/gate_rest_es_v2_s1.pt"
   },
@@ -3834,6 +4432,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_rest_es_v2_s2.json",
    "weights": "library/parts/gate_rest_es_v2_s2.pt"
   },
@@ -3874,6 +4483,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_rest_es_v2_s3.json",
    "weights": "library/parts/gate_rest_es_v2_s3.pt"
   },
@@ -3914,6 +4534,17 @@ const FRANKENSTEIN = {
    },
    "bar": "board bar: more meadow points than today's blend at 1x, 2x and 3x on fresh worlds 9000-9255 (256 each)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+     "1": "RMSE .03-.04; meadow 5.5-8.9",
+     "2": "RMSE .05",
+     "3": "RMSE .06"
+    },
+    "seeds": "4 seeds",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/gate_rest_es_v2_s4.json",
    "weights": "library/parts/gate_rest_es_v2_s4.pt"
   },
@@ -3954,6 +4585,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_v2_avg_s1.json",
    "weights": "library/parts/gate_rest_v2_avg_s1.pt"
   },
@@ -3994,6 +4626,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_v2_avg_s2.json",
    "weights": "library/parts/gate_rest_v2_avg_s2.pt"
   },
@@ -4034,6 +4667,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_v2_avg_s3.json",
    "weights": "library/parts/gate_rest_v2_avg_s3.pt"
   },
@@ -4074,6 +4708,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/gate_rest_v2_avg_s4.json",
    "weights": "library/parts/gate_rest_v2_avg_s4.pt"
   },
@@ -4117,6 +4752,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1.json",
    "weights": "library/parts/gear_avg_s1.pt"
   },
@@ -4160,6 +4796,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_b.json",
    "weights": "library/parts/gear_avg_s1_b.pt"
   },
@@ -4203,6 +4840,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_c.json",
    "weights": "library/parts/gear_avg_s1_c.pt"
   },
@@ -4246,6 +4884,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_d.json",
    "weights": "library/parts/gear_avg_s1_d.pt"
   },
@@ -4289,6 +4928,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_e.json",
    "weights": "library/parts/gear_avg_s1_e.pt"
   },
@@ -4332,6 +4972,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_f.json",
    "weights": "library/parts/gear_avg_s1_f.pt"
   },
@@ -4375,6 +5016,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_fa.json",
    "weights": "library/parts/gear_avg_s1_fa.pt"
   },
@@ -4418,6 +5060,17 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "label acc .58-.69",
+     "1": ".72-.79",
+     "2": ".69-.77 (crevice 15/24 vs 21/24 at 1x)",
+     "3": ".71-.75"
+    },
+    "seeds": "2 ready seeds of 8",
+    "fix": "board at 2x-3x weaker than 1x (crevice 15 vs 21 of 24); 0.5x board untested"
+   },
    "metadata": "library/parts/gear_avg_s1_r.json",
    "weights": "library/parts/gear_avg_s1_r.pt"
   },
@@ -4461,6 +5114,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_r_ta.json",
    "weights": "library/parts/gear_avg_s1_r_ta.pt"
   },
@@ -4504,6 +5158,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s1_r_tf.json",
    "weights": "library/parts/gear_avg_s1_r_tf.pt"
   },
@@ -4547,6 +5202,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2.json",
    "weights": "library/parts/gear_avg_s2.pt"
   },
@@ -4590,6 +5246,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_c.json",
    "weights": "library/parts/gear_avg_s2_c.pt"
   },
@@ -4633,6 +5290,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_d.json",
    "weights": "library/parts/gear_avg_s2_d.pt"
   },
@@ -4676,6 +5334,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_e.json",
    "weights": "library/parts/gear_avg_s2_e.pt"
   },
@@ -4719,6 +5378,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_f.json",
    "weights": "library/parts/gear_avg_s2_f.pt"
   },
@@ -4762,6 +5422,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_fa.json",
    "weights": "library/parts/gear_avg_s2_fa.pt"
   },
@@ -4805,6 +5466,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_r.json",
    "weights": "library/parts/gear_avg_s2_r.pt"
   },
@@ -4848,6 +5510,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_r_ta.json",
    "weights": "library/parts/gear_avg_s2_r_ta.pt"
   },
@@ -4891,6 +5554,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s2_r_tf.json",
    "weights": "library/parts/gear_avg_s2_r_tf.pt"
   },
@@ -4934,6 +5598,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3.json",
    "weights": "library/parts/gear_avg_s3.pt"
   },
@@ -4977,6 +5642,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_c.json",
    "weights": "library/parts/gear_avg_s3_c.pt"
   },
@@ -5020,6 +5686,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_d.json",
    "weights": "library/parts/gear_avg_s3_d.pt"
   },
@@ -5063,6 +5730,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_e.json",
    "weights": "library/parts/gear_avg_s3_e.pt"
   },
@@ -5106,6 +5774,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_f.json",
    "weights": "library/parts/gear_avg_s3_f.pt"
   },
@@ -5149,6 +5818,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_fa.json",
    "weights": "library/parts/gear_avg_s3_fa.pt"
   },
@@ -5192,6 +5862,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s3_r.json",
    "weights": "library/parts/gear_avg_s3_r.pt"
   },
@@ -5235,6 +5906,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s4_d.json",
    "weights": "library/parts/gear_avg_s4_d.pt"
   },
@@ -5278,6 +5950,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "earlier school version (no ruler); latches or over-reverses in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s4_e.json",
    "weights": "library/parts/gear_avg_s4_e.pt"
   },
@@ -5321,6 +5994,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s4_f.json",
    "weights": "library/parts/gear_avg_s4_f.pt"
   },
@@ -5364,6 +6038,7 @@ const FRANKENSTEIN = {
    },
    "bar": "gear sign right on >= 80% of held-out decisive labels (options differ by > 1 s) at 1x",
    "held": "12-09 FOLLOW-board retrain (LOG 2026-12-09 13:47): did not beat gear_avg_s1_r on fresh scenes on the leaky board",
+   "density": null,
    "metadata": "library/parts/gear_avg_s4_fa.json",
    "weights": "library/parts/gear_avg_s4_fa.pt"
   },
@@ -5407,6 +6082,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s4_r.json",
    "weights": "library/parts/gear_avg_s4_r.pt"
   },
@@ -5450,6 +6126,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s5_r.json",
    "weights": "library/parts/gear_avg_s5_r.pt"
   },
@@ -5493,6 +6170,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s6_r.json",
    "weights": "library/parts/gear_avg_s6_r.pt"
   },
@@ -5536,6 +6214,17 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "label acc .58-.69",
+     "1": ".72-.79",
+     "2": ".69-.77 (crevice 15/24 vs 21/24 at 1x)",
+     "3": ".71-.75"
+    },
+    "seeds": "2 ready seeds of 8",
+    "fix": "board at 2x-3x weaker than 1x (crevice 15 vs 21 of 24); 0.5x board untested"
+   },
    "metadata": "library/parts/gear_avg_s7_r.json",
    "weights": "library/parts/gear_avg_s7_r.pt"
   },
@@ -5579,6 +6268,7 @@ const FRANKENSTEIN = {
    },
    "bar": "in the board: beats the hand back-up rule in crevice and wedge on fresh starts (24 each); label accuracy >= .80 (missed by every seed)",
    "held": "latches into reverse or loses to the hand rule in the board (log 2026-12-09 reverse results)",
+   "density": null,
    "metadata": "library/parts/gear_avg_s8_r.json",
    "weights": "library/parts/gear_avg_s8_r.pt"
   },
@@ -5601,6 +6291,16 @@ const FRANKENSTEIN = {
    },
    "bar": "probe: 10th <= .35, other kind >= .7, other place >= .7, after rest >= .6",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_links_s1.json",
    "weights": "library/parts/habit_links_s1.pt"
   },
@@ -5623,6 +6323,16 @@ const FRANKENSTEIN = {
    },
    "bar": "probe: 10th <= .35, other kind >= .7, other place >= .7, after rest >= .6",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_links_s2.json",
    "weights": "library/parts/habit_links_s2.pt"
   },
@@ -5645,6 +6355,16 @@ const FRANKENSTEIN = {
    },
    "bar": "probe: 10th <= .35, other kind >= .7, other place >= .7, after rest >= .6",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_links_s3.json",
    "weights": "library/parts/habit_links_s3.pt"
   },
@@ -5668,6 +6388,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_startle_s1.json",
    "weights": "library/parts/habit_startle_s1.pt"
   },
@@ -5691,6 +6421,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_startle_s2.json",
    "weights": "library/parts/habit_startle_s2.pt"
   },
@@ -5714,6 +6454,16 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "in the pooled probe",
+     "1": "10th touch .16-.19 of first",
+     "2": "pooled",
+     "3": "pooled"
+    },
+    "seeds": "3 seeds, 24 runs per setting, N 12/16/24 x 0.5-3x pooled"
+   },
    "metadata": "library/parts/habit_startle_s3.json",
    "weights": "library/parts/habit_startle_s3.pt"
   },
@@ -5733,6 +6483,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t300_cb6_s1.json",
    "weights": "library/parts/habit_world_t300_cb6_s1.pt"
   },
@@ -5752,6 +6512,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t300_cb6_s2.json",
    "weights": "library/parts/habit_world_t300_cb6_s2.pt"
   },
@@ -5771,6 +6541,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t300_cb6_s3.json",
    "weights": "library/parts/habit_world_t300_cb6_s3.pt"
   },
@@ -5790,6 +6570,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t30_cb6_s1.json",
    "weights": "library/parts/habit_world_t30_cb6_s1.pt"
   },
@@ -5809,6 +6599,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t30_cb6_s2.json",
    "weights": "library/parts/habit_world_t30_cb6_s2.pt"
   },
@@ -5828,6 +6628,16 @@ const FRANKENSTEIN = {
    "port": null,
    "bar": null,
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": "cost within .01 of 1x (bitten more)",
+     "1": "home cost",
+     "2": "",
+     "3": "cost within .01 of 1x"
+    },
+    "seeds": "3 seeds per world"
+   },
    "metadata": "library/parts/habit_world_t30_cb6_s3.json",
    "weights": "library/parts/habit_world_t30_cb6_s3.pt"
   },
@@ -5862,6 +6672,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/hold_d97_avg_s1.json",
    "weights": "library/parts/hold_d97_avg_s1.pt"
   },
@@ -5896,6 +6707,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".27 RMSE",
+     "1": ".087",
+     "2": ".087",
+     "3": ".088"
+    },
+    "seeds": "per-part metadata",
+    "fix": "hold_d97_field_s1-3 (12-12) hold 0.5x: .089-.094"
+   },
    "metadata": "library/parts/hold_d97_avg_s2.json",
    "weights": "library/parts/hold_d97_avg_s2.pt"
   },
@@ -5930,8 +6752,151 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".27 RMSE",
+     "1": ".087",
+     "2": ".087",
+     "3": ".088"
+    },
+    "seeds": "per-part metadata",
+    "fix": "hold_d97_field_s1-3 (12-12) hold 0.5x: .089-.094"
+   },
    "metadata": "library/parts/hold_d97_avg_s3.json",
    "weights": "library/parts/hold_d97_avg_s3.pt"
+  },
+  {
+   "id": "hold_d97_field_s1",
+   "declared": "hold_d97_field_s1",
+   "job": "hold",
+   "label": "Hold a fading signal",
+   "shelf": "memory",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(strength, 0)"
+    ],
+    "outputs": [
+     "held strength"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".089-.094 RMSE (shelf .27)",
+     "1": ".074-.098",
+     "2": ".075-.086",
+     "3": ".072-.083"
+    },
+    "seeds": "3 seeds x 2 unseen clouds per density"
+   },
+   "metadata": "library/parts/hold_d97_field_s1.json",
+   "weights": "library/parts/hold_d97_field_s1.pt"
+  },
+  {
+   "id": "hold_d97_field_s2",
+   "declared": "hold_d97_field_s2",
+   "job": "hold",
+   "label": "Hold a fading signal",
+   "shelf": "memory",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(strength, 0)"
+    ],
+    "outputs": [
+     "held strength"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".089-.094 RMSE (shelf .27)",
+     "1": ".074-.098",
+     "2": ".075-.086",
+     "3": ".072-.083"
+    },
+    "seeds": "3 seeds x 2 unseen clouds per density"
+   },
+   "metadata": "library/parts/hold_d97_field_s2.json",
+   "weights": "library/parts/hold_d97_field_s2.pt"
+  },
+  {
+   "id": "hold_d97_field_s3",
+   "declared": "hold_d97_field_s3",
+   "job": "hold",
+   "label": "Hold a fading signal",
+   "shelf": "memory",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(strength, 0)"
+    ],
+    "outputs": [
+     "held strength"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".089-.094 RMSE (shelf .27)",
+     "1": ".074-.098",
+     "2": ".075-.086",
+     "3": ".072-.083"
+    },
+    "seeds": "3 seeds x 2 unseen clouds per density"
+   },
+   "metadata": "library/parts/hold_d97_field_s3.json",
+   "weights": "library/parts/hold_d97_field_s3.pt"
   },
   {
    "id": "keep_avg_s1",
@@ -5964,6 +6929,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "2/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_avg_s1.json",
    "weights": "library/parts/keep_avg_s1.pt"
   },
@@ -5998,6 +6964,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "8/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_avg_s2.json",
    "weights": "library/parts/keep_avg_s2.pt"
   },
@@ -6032,6 +6999,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "2/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_avg_s3.json",
    "weights": "library/parts/keep_avg_s3.pt"
   },
@@ -6067,6 +7035,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "6/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_big_avg_s1.json",
    "weights": "library/parts/keep_big_avg_s1.pt"
   },
@@ -6102,6 +7071,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "2/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_big_avg_s2.json",
    "weights": "library/parts/keep_big_avg_s2.pt"
   },
@@ -6136,6 +7106,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "2/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_c13_avg_s1.json",
    "weights": "library/parts/keep_c13_avg_s1.pt"
   },
@@ -6170,6 +7141,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "8/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_c13_avg_s2.json",
    "weights": "library/parts/keep_c13_avg_s2.pt"
   },
@@ -6204,6 +7176,17 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": "3/10 good webs",
+     "1": "10/10",
+     "2": "9/10",
+     "3": "7/10"
+    },
+    "seeds": "1 ready seed; 10 fresh frames",
+    "fix": "untried: field part"
+   },
    "metadata": "library/parts/keep_c13_avg_s3.json",
    "weights": "library/parts/keep_c13_avg_s3.pt"
   },
@@ -6238,6 +7221,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "summed-links control arm (breaks the averaging rule); kept for the comparison, not for boards",
+   "density": null,
    "metadata": "library/parts/keep_sum_s1.json",
    "weights": "library/parts/keep_sum_s1.pt"
   },
@@ -6272,6 +7256,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "summed-links control arm (breaks the averaging rule); kept for the comparison, not for boards",
+   "density": null,
    "metadata": "library/parts/keep_sum_s2.json",
    "weights": "library/parts/keep_sum_s2.pt"
   },
@@ -6306,6 +7291,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "1/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_v2_avg_s1.json",
    "weights": "library/parts/keep_v2_avg_s1.pt"
   },
@@ -6340,6 +7326,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "5/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_v2_avg_s2.json",
    "weights": "library/parts/keep_v2_avg_s2.pt"
   },
@@ -6374,6 +7361,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "2/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_v2_avg_s3.json",
    "weights": "library/parts/keep_v2_avg_s3.pt"
   },
@@ -6408,6 +7396,7 @@ const FRANKENSTEIN = {
    },
    "bar": "closed loop: >= 9 of 10 good webs at density 1 on fresh frames 500-509 (>= 4 laps, no crossing, every spacing >= 0.2 m); spider/keep_eval.py + keep_summary.py",
    "held": "1/10 good webs at 1x, under the bar",
+   "density": null,
    "metadata": "library/parts/keep_v2_avg_s4.json",
    "weights": "library/parts/keep_v2_avg_s4.pt"
   },
@@ -6446,6 +7435,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s1.json",
    "weights": "library/parts/leg_avg_s1.pt"
   },
@@ -6484,6 +7474,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s2.json",
    "weights": "library/parts/leg_avg_s2.pt"
   },
@@ -6522,6 +7513,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s3.json",
    "weights": "library/parts/leg_avg_s3.pt"
   },
@@ -6560,6 +7552,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s4.json",
    "weights": "library/parts/leg_avg_s4.pt"
   },
@@ -6598,6 +7591,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s5.json",
    "weights": "library/parts/leg_avg_s5.pt"
   },
@@ -6636,6 +7630,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_avg_s6.json",
    "weights": "library/parts/leg_avg_s6.pt"
   },
@@ -6674,6 +7669,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16); turning added after bug D (LOG 2026-12-08)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_s1.json",
    "weights": "library/parts/leg_s1.pt"
   },
@@ -6712,6 +7708,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16); turning added after bug D (LOG 2026-12-08)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_s2.json",
    "weights": "library/parts/leg_s2.pt"
   },
@@ -6750,6 +7747,17 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16); turning added after bug D (LOG 2026-12-08)",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".01-.05 walk ratio",
+     "1": "1.08",
+     "2": ".07-.55",
+     "3": ".17-.25"
+    },
+    "seeds": "3 fresh clouds",
+    "fix": "averaged retrain 0 of 6 seeds ready (best leg_avg_s2: .77 at 1x, .33-.52 at 2x). No field leg yet. Open."
+   },
    "metadata": "library/parts/leg_s3.json",
    "weights": "library/parts/leg_s3.pt"
   },
@@ -6788,6 +7796,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_s4.json",
    "weights": "library/parts/leg_s4.pt"
   },
@@ -6826,6 +7835,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_s5.json",
    "weights": "library/parts/leg_s5.pt"
   },
@@ -6864,6 +7874,7 @@ const FRANKENSTEIN = {
    },
    "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/leg_s6.json",
    "weights": "library/parts/leg_s6.pt"
   },
@@ -6899,6 +7910,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_s1.json",
    "weights": "library/parts/loom_avg_s1.pt"
   },
@@ -6934,6 +7946,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_s2.json",
    "weights": "library/parts/loom_avg_s2.pt"
   },
@@ -6969,6 +7982,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_s3.json",
    "weights": "library/parts/loom_avg_s3.pt"
   },
@@ -7004,6 +8018,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_v1_s1.json",
    "weights": "library/parts/loom_avg_v1_s1.pt"
   },
@@ -7039,6 +8054,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_v1_s2.json",
    "weights": "library/parts/loom_avg_v1_s2.pt"
   },
@@ -7074,6 +8090,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 against g at 1x-3x, 240-tick scenes",
    "held": null,
+   "density": null,
    "metadata": "library/parts/loom_avg_v1_s3.json",
    "weights": "library/parts/loom_avg_v1_s3.pt"
   },
@@ -7109,6 +8126,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_avg_s1.json",
    "weights": "library/parts/mult_avg_s1.pt"
   },
@@ -7144,6 +8162,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_avg_s2.json",
    "weights": "library/parts/mult_avg_s2.pt"
   },
@@ -7179,6 +8198,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_avg_s3.json",
    "weights": "library/parts/mult_avg_s3.pt"
   },
@@ -7214,6 +8234,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_s1.json",
    "weights": "library/parts/mult_s1.pt"
   },
@@ -7249,6 +8270,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_s2.json",
    "weights": "library/parts/mult_s2.pt"
   },
@@ -7284,6 +8306,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against a b one tick late, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/mult_s3.json",
    "weights": "library/parts/mult_s3.pt"
   },
@@ -7319,6 +8342,7 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_avg3x_s1.json",
    "weights": "library/parts/nangle_avg3x_s1.pt"
   },
@@ -7354,6 +8378,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".26-.29 cos RMSE",
+     "1": ".04",
+     "2": ".04-.05",
+     "3": ".04"
+    },
+    "seeds": "3 fresh clouds",
+    "fix": "nangle_field_s1-3 (12-12) hold 0.5x: .05-.09"
+   },
    "metadata": "library/parts/nangle_avg3x_s2.json",
    "weights": "library/parts/nangle_avg3x_s2.pt"
   },
@@ -7389,6 +8424,7 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_avg3x_s3.json",
    "weights": "library/parts/nangle_avg3x_s3.pt"
   },
@@ -7424,6 +8460,7 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_avg_s1.json",
    "weights": "library/parts/nangle_avg_s1.pt"
   },
@@ -7459,6 +8496,7 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_avg_s2.json",
    "weights": "library/parts/nangle_avg_s2.pt"
   },
@@ -7494,8 +8532,144 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_avg_s3.json",
    "weights": "library/parts/nangle_avg_s3.pt"
+  },
+  {
+   "id": "nangle_field_s1",
+   "declared": "nangle_field_s1",
+   "job": "nangle",
+   "label": "Encode a number as an angle",
+   "shelf": "signals",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(b, 0)"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos b: a twist control"
+    ]
+   },
+   "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".05-.09 cos RMSE (shelf nangle_avg3x_s2 .26-.29)",
+     "1": ".04-.06",
+     "2": ".04-.06",
+     "3": ".04-.06"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/nangle_field_s1.json",
+   "weights": "library/parts/nangle_field_s1.pt"
+  },
+  {
+   "id": "nangle_field_s2",
+   "declared": "nangle_field_s2",
+   "job": "nangle",
+   "label": "Encode a number as an angle",
+   "shelf": "signals",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(b, 0)"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos b: a twist control"
+    ]
+   },
+   "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".05-.09 cos RMSE (shelf nangle_avg3x_s2 .26-.29)",
+     "1": ".04-.06",
+     "2": ".04-.06",
+     "3": ".04-.06"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/nangle_field_s2.json",
+   "weights": "library/parts/nangle_field_s2.pt"
+  },
+  {
+   "id": "nangle_field_s3",
+   "declared": "nangle_field_s3",
+   "job": "nangle",
+   "label": "Encode a number as an angle",
+   "shelf": "signals",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "rot (whole arrow)",
+    "fields": [
+     "(b, 0)"
+    ],
+    "outputs": [
+     "unit arrow at angle arccos b: a twist control"
+    ]
+   },
+   "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".05-.09 cos RMSE (shelf nangle_avg3x_s2 .26-.29)",
+     "1": ".04-.06",
+     "2": ".04-.06",
+     "3": ".04-.06"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/nangle_field_s3.json",
+   "weights": "library/parts/nangle_field_s3.pt"
   },
   {
    "id": "nangle_s1",
@@ -7529,6 +8703,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".11-.75",
+     "1": ".03-.04",
+     "2": ".06-.18",
+     "3": ".06-.10"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "replaced by nangle_avg3x_s2 (12-08)"
+   },
    "metadata": "library/parts/nangle_s1.json",
    "weights": "library/parts/nangle_s1.pt"
   },
@@ -7564,6 +8749,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".11-.75",
+     "1": ".03-.04",
+     "2": ".06-.18",
+     "3": ".06-.10"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "replaced by nangle_avg3x_s2 (12-08)"
+   },
    "metadata": "library/parts/nangle_s2.json",
    "weights": "library/parts/nangle_s2.pt"
   },
@@ -7599,6 +8795,7 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/nangle_s3.json",
    "weights": "library/parts/nangle_s3.pt"
   },
@@ -7634,6 +8831,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".11-.75",
+     "1": ".03-.04",
+     "2": ".06-.18",
+     "3": ".06-.10"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "replaced by nangle_avg3x_s2 (12-08)"
+   },
    "metadata": "library/parts/nangle_s4.json",
    "weights": "library/parts/nangle_s4.pt"
   },
@@ -7669,6 +8877,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".11-.75",
+     "1": ".03-.04",
+     "2": ".06-.18",
+     "3": ".06-.10"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "replaced by nangle_avg3x_s2 (12-08)"
+   },
    "metadata": "library/parts/nangle_s5.json",
    "weights": "library/parts/nangle_s5.pt"
   },
@@ -7704,6 +8923,17 @@ const FRANKENSTEIN = {
    },
    "bar": "cos of the output angle within RMSE 0.05 of b, 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".11-.75",
+     "1": ".03-.04",
+     "2": ".06-.18",
+     "3": ".06-.10"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "replaced by nangle_avg3x_s2 (12-08)"
+   },
    "metadata": "library/parts/nangle_s6.json",
    "weights": "library/parts/nangle_s6.pt"
   },
@@ -7739,6 +8969,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_avg_s1.json",
    "weights": "library/parts/norm_avg_s1.pt"
   },
@@ -7774,6 +9005,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_avg_s2.json",
    "weights": "library/parts/norm_avg_s2.pt"
   },
@@ -7809,6 +9041,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_avg_s3.json",
    "weights": "library/parts/norm_avg_s3.pt"
   },
@@ -7844,6 +9077,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_e05_avg_s1.json",
    "weights": "library/parts/norm_e05_avg_s1.pt"
   },
@@ -7879,6 +9113,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_e05_avg_s2.json",
    "weights": "library/parts/norm_e05_avg_s2.pt"
   },
@@ -7914,6 +9149,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 at 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/norm_e05_avg_s3.json",
    "weights": "library/parts/norm_e05_avg_s3.pt"
   },
@@ -7949,6 +9185,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".29 RMSE",
+     "1": ".079",
+     "2": ".082",
+     "3": ".088"
+    },
+    "seeds": "3 seeds",
+    "fix": "override_field_s1, s3 (12-12) hold 0.5x: .095-.102"
+   },
    "metadata": "library/parts/override_avg_s1.json",
    "weights": "library/parts/override_avg_s1.pt"
   },
@@ -7984,6 +9231,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".29 RMSE",
+     "1": ".079",
+     "2": ".082",
+     "3": ".088"
+    },
+    "seeds": "3 seeds",
+    "fix": "override_field_s1, s3 (12-12) hold 0.5x: .095-.102"
+   },
    "metadata": "library/parts/override_avg_s2.json",
    "weights": "library/parts/override_avg_s2.pt"
   },
@@ -8019,8 +9277,154 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".29 RMSE",
+     "1": ".079",
+     "2": ".082",
+     "3": ".088"
+    },
+    "seeds": "3 seeds",
+    "fix": "override_field_s1, s3 (12-12) hold 0.5x: .095-.102"
+   },
    "metadata": "library/parts/override_avg_s3.json",
    "weights": "library/parts/override_avg_s3.pt"
+  },
+  {
+   "id": "override_field_s1",
+   "declared": "override_field_s1",
+   "job": "override",
+   "label": "Override a steering command",
+   "shelf": "decisions",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(s, 0)",
+     "(c, 0)"
+    ],
+    "outputs": [
+     "steer"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".095-.102 RMSE (shelf .29)",
+     "1": ".084",
+     "2": ".085-.087",
+     "3": ".086-.087"
+    },
+    "seeds": "2 of 3 seeds x 2 unseen clouds per density"
+   },
+   "metadata": "library/parts/override_field_s1.json",
+   "weights": "library/parts/override_field_s1.pt"
+  },
+  {
+   "id": "override_field_s2",
+   "declared": "override_field_s2",
+   "job": "override",
+   "label": "Override a steering command",
+   "shelf": "decisions",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(s, 0)",
+     "(c, 0)"
+    ],
+    "outputs": [
+     "steer"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".096",
+     "1": ".115",
+     "2": ".097",
+     "3": ".091"
+    },
+    "seeds": "2 unseen clouds per density"
+   },
+   "metadata": "library/parts/override_field_s2.json",
+   "weights": "library/parts/override_field_s2.pt"
+  },
+  {
+   "id": "override_field_s3",
+   "declared": "override_field_s3",
+   "job": "override",
+   "label": "Override a steering command",
+   "shelf": "decisions",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "fields": [
+     "(s, 0)",
+     "(c, 0)"
+    ],
+    "outputs": [
+     "steer"
+    ]
+   },
+   "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".095-.102 RMSE (shelf .29)",
+     "1": ".084",
+     "2": ".085-.087",
+     "3": ".086-.087"
+    },
+    "seeds": "2 of 3 seeds x 2 unseen clouds per density"
+   },
+   "metadata": "library/parts/override_field_s3.json",
+   "weights": "library/parts/override_field_s3.pt"
   },
   {
    "id": "range_avg_v1_s1",
@@ -8054,6 +9458,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v1_s1.json",
    "weights": "library/parts/range_avg_v1_s1.pt"
   },
@@ -8089,6 +9494,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v1_s2.json",
    "weights": "library/parts/range_avg_v1_s2.pt"
   },
@@ -8124,6 +9530,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v1_s3.json",
    "weights": "library/parts/range_avg_v1_s3.pt"
   },
@@ -8159,6 +9566,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v2_s1.json",
    "weights": "library/parts/range_avg_v2_s1.pt"
   },
@@ -8194,6 +9602,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v2_s2.json",
    "weights": "library/parts/range_avg_v2_s2.pt"
   },
@@ -8229,6 +9638,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v2_s3.json",
    "weights": "library/parts/range_avg_v2_s3.pt"
   },
@@ -8264,6 +9674,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v2_s4.json",
    "weights": "library/parts/range_avg_v2_s4.pt"
   },
@@ -8299,6 +9710,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v3_s1.json",
    "weights": "library/parts/range_avg_v3_s1.pt"
   },
@@ -8334,6 +9746,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v3_s2.json",
    "weights": "library/parts/range_avg_v3_s2.pt"
   },
@@ -8369,6 +9782,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v3_s3.json",
    "weights": "library/parts/range_avg_v3_s3.pt"
   },
@@ -8404,6 +9818,7 @@ const FRANKENSTEIN = {
    },
    "bar": "median |range error| <= 0.6 m and 90th percentile <= 1.5 m (mean of the last 6 ticks) at 1x-3x, upstream 1x-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/range_avg_v3_s4.json",
    "weights": "library/parts/range_avg_v3_s4.pt"
   },
@@ -8428,6 +9843,7 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/relay_avg_s1.json",
    "weights": "library/parts/relay_avg_s1.pt"
   },
@@ -8452,6 +9868,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)"
+   },
    "metadata": "library/parts/relay_avg_s2.json",
    "weights": "library/parts/relay_avg_s2.pt"
   },
@@ -8476,6 +9903,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)"
+   },
    "metadata": "library/parts/relay_avg_s3.json",
    "weights": "library/parts/relay_avg_s3.pt"
   },
@@ -8500,6 +9938,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)"
+   },
    "metadata": "library/parts/relay_dens_norm_s1.json",
    "weights": "library/parts/relay_dens_norm_s1.pt"
   },
@@ -8524,6 +9973,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)"
+   },
    "metadata": "library/parts/relay_dens_norm_s2.json",
    "weights": "library/parts/relay_dens_norm_s2.pt"
   },
@@ -8548,6 +10008,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-1.00 slices followed (avg_s2 .67-.92, avg_s3 .58-.67, dens_norm .33-1.00)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "5 parts x 3 fresh clouds",
+    "fix": "field relay frelay_L1H3_s1, s3 hold 0.5x on fresh clouds (not promoted: no board test yet)"
+   },
    "metadata": "library/parts/relay_dens_norm_s3.json",
    "weights": "library/parts/relay_dens_norm_s3.pt"
   },
@@ -8572,6 +10043,7 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/relay_dens_raw_s1.json",
    "weights": "library/parts/relay_dens_raw_s1.pt"
   },
@@ -8596,6 +10068,7 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/relay_dens_raw_s2.json",
    "weights": "library/parts/relay_dens_raw_s2.pt"
   },
@@ -8620,6 +10093,7 @@ const FRANKENSTEIN = {
    },
    "bar": null,
    "held": null,
+   "density": null,
    "metadata": "library/parts/relay_dens_raw_s3.json",
    "weights": "library/parts/relay_dens_raw_s3.pt"
   },
@@ -8644,6 +10118,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".08-.33",
+     "1": "1.00",
+     "2": ".08-.83",
+     "3": ".17-.58"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced on the shelf by relay_avg_s3 (12-08)"
+   },
    "metadata": "library/parts/relay_s1.json",
    "weights": "library/parts/relay_s1.pt"
   },
@@ -8668,6 +10153,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".08-.33",
+     "1": "1.00",
+     "2": ".08-.83",
+     "3": ".17-.58"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced on the shelf by relay_avg_s3 (12-08)"
+   },
    "metadata": "library/parts/relay_s2.json",
    "weights": "library/parts/relay_s2.pt"
   },
@@ -8692,6 +10188,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": ".08-.33",
+     "1": "1.00",
+     "2": ".08-.83",
+     "3": ".17-.58"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced on the shelf by relay_avg_s3 (12-08)"
+   },
    "metadata": "library/parts/relay_s3.json",
    "weights": "library/parts/relay_s3.pt"
   },
@@ -8726,6 +10233,10 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by seek_v3 (12-08); never density-tested"
+   },
    "metadata": "library/parts/seek_s1.json",
    "weights": "library/parts/seek_s1.pt"
   },
@@ -8760,6 +10271,10 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by seek_v3 (12-08); never density-tested"
+   },
    "metadata": "library/parts/seek_s2.json",
    "weights": "library/parts/seek_s2.pt"
   },
@@ -8794,6 +10309,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_s3.json",
    "weights": "library/parts/seek_s3.pt"
   },
@@ -8829,6 +10345,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v2_s1.json",
    "weights": "library/parts/seek_v2_s1.pt"
   },
@@ -8864,6 +10381,10 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by seek_v3 (12-08); never density-tested"
+   },
    "metadata": "library/parts/seek_v2_s2.json",
    "weights": "library/parts/seek_v2_s2.pt"
   },
@@ -8899,6 +10420,10 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "fix": "superseded by seek_v3 (12-08); never density-tested"
+   },
    "metadata": "library/parts/seek_v2_s3.json",
    "weights": "library/parts/seek_v2_s3.pt"
   },
@@ -8933,6 +10458,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg12k_s1.json",
    "weights": "library/parts/seek_v3_avg12k_s1.pt"
   },
@@ -8967,6 +10493,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg12k_s2.json",
    "weights": "library/parts/seek_v3_avg12k_s2.pt"
   },
@@ -9001,6 +10528,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg12k_s3.json",
    "weights": "library/parts/seek_v3_avg12k_s3.pt"
   },
@@ -9035,6 +10563,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg6k_s1.json",
    "weights": "library/parts/seek_v3_avg6k_s1.pt"
   },
@@ -9069,6 +10598,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg6k_s2.json",
    "weights": "library/parts/seek_v3_avg6k_s2.pt"
   },
@@ -9103,6 +10633,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg6k_s3.json",
    "weights": "library/parts/seek_v3_avg6k_s3.pt"
   },
@@ -9137,6 +10668,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg_s1.json",
    "weights": "library/parts/seek_v3_avg_s1.pt"
   },
@@ -9171,6 +10703,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg_s2.json",
    "weights": "library/parts/seek_v3_avg_s2.pt"
   },
@@ -9205,6 +10738,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/seek_v3_avg_s3.json",
    "weights": "library/parts/seek_v3_avg_s3.pt"
   },
@@ -9239,6 +10773,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_6k_s1.json",
    "weights": "library/parts/seek_v3_field_6k_s1.pt"
   },
@@ -9273,6 +10817,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_L2H3_s1.json",
    "weights": "library/parts/seek_v3_field_L2H3_s1.pt"
   },
@@ -9307,6 +10861,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_L2H3_s2.json",
    "weights": "library/parts/seek_v3_field_L2H3_s2.pt"
   },
@@ -9341,6 +10905,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_s1.json",
    "weights": "library/parts/seek_v3_field_s1.pt"
   },
@@ -9375,6 +10949,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_s2.json",
    "weights": "library/parts/seek_v3_field_s2.pt"
   },
@@ -9409,6 +10993,16 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE to the teacher <= 0.10 on 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "fails-own-bar",
+    "results": {
+     "0.5": ".16-.26 RMSE",
+     "1": ".15-.17",
+     "2": ".15-.20",
+     "3": ".16-.22"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
    "metadata": "library/parts/seek_v3_field_s3.json",
    "weights": "library/parts/seek_v3_field_s3.pt"
   },
@@ -9443,6 +11037,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".17-.54 RMSE",
+     "1": ".08-.09",
+     "2": ".12-.16",
+     "3": ".12-.16"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "tried: averaged retrain (seek_v3_avg*, 0/9 under the .10 bar; .11-.14 at 1x-3x, .13-.30 at 0.5x) and field part (.18-.20 at 1x). Still open."
+   },
    "metadata": "library/parts/seek_v3_s1.json",
    "weights": "library/parts/seek_v3_s1.pt"
   },
@@ -9477,6 +11082,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".17-.54 RMSE",
+     "1": ".08-.09",
+     "2": ".12-.16",
+     "3": ".12-.16"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "tried: averaged retrain (seek_v3_avg*, 0/9 under the .10 bar; .11-.14 at 1x-3x, .13-.30 at 0.5x) and field part (.18-.20 at 1x). Still open."
+   },
    "metadata": "library/parts/seek_v3_s2.json",
    "weights": "library/parts/seek_v3_s2.pt"
   },
@@ -9511,6 +11127,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.10 against the teacher one tick late (the port lag), 400-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": ".17-.54 RMSE",
+     "1": ".08-.09",
+     "2": ".12-.16",
+     "3": ".12-.16"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "tried: averaged retrain (seek_v3_avg*, 0/9 under the .10 bar; .11-.14 at 1x-3x, .13-.30 at 0.5x) and field part (.18-.20 at 1x). Still open."
+   },
    "metadata": "library/parts/seek_v3_s3.json",
    "weights": "library/parts/seek_v3_s3.pt"
   },
@@ -9551,6 +11178,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/select_avg_s1.json",
    "weights": "library/parts/select_avg_s1.pt"
   },
@@ -9591,6 +11219,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/select_avg_s2.json",
    "weights": "library/parts/select_avg_s2.pt"
   },
@@ -9631,6 +11260,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/select_avg_s3.json",
    "weights": "library/parts/select_avg_s3.pt"
   },
@@ -9671,6 +11301,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
    "held": null,
+   "density": null,
    "metadata": "library/parts/select_avg_s4.json",
    "weights": "library/parts/select_avg_s4.pt"
   },
@@ -9698,6 +11329,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "gap",
+    "fix": "never density-tested; vision/steer.py has no density option"
+   },
    "metadata": "library/parts/steer_s1.json",
    "weights": "library/parts/steer_s1.pt"
   },
@@ -9725,6 +11360,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "gap",
+    "fix": "never density-tested; vision/steer.py has no density option"
+   },
    "metadata": "library/parts/steer_s2.json",
    "weights": "library/parts/steer_s2.pt"
   },
@@ -9752,6 +11391,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the vision thread (PR 36)",
    "held": null,
+   "density": {
+    "verdict": "gap",
+    "fix": "never density-tested; vision/steer.py has no density option"
+   },
    "metadata": "library/parts/steer_s3.json",
    "weights": "library/parts/steer_s3.pt"
   },
@@ -9788,6 +11431,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".09-.19 RMSE",
+     "1": ".025-.045",
+     "2": ".043-.066",
+     "3": ".043-.066"
+    },
+    "seeds": "3 seeds",
+    "fix": "fsum_L1H3 (field part) holds 0.5x; fruit fly default is the field adder"
+   },
    "metadata": "library/parts/sum_avg_s1.json",
    "weights": "library/parts/sum_avg_s1.pt"
   },
@@ -9824,6 +11478,17 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".09-.19 RMSE",
+     "1": ".025-.045",
+     "2": ".043-.066",
+     "3": ".043-.066"
+    },
+    "seeds": "3 seeds",
+    "fix": "fsum_L1H3 (field part) holds 0.5x; fruit fly default is the field adder"
+   },
    "metadata": "library/parts/sum_avg_s2.json",
    "weights": "library/parts/sum_avg_s2.pt"
   },
@@ -9860,6 +11525,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 (arrow length error) at 1x-3x, sum and difference, 300-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/sum_avg_s3.json",
    "weights": "library/parts/sum_avg_s3.pt"
   },
@@ -9882,6 +11548,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_bend_s1.json",
    "weights": "library/parts/tentacle_bend_s1.pt"
   },
@@ -9904,6 +11574,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_bend_s2.json",
    "weights": "library/parts/tentacle_bend_s2.pt"
   },
@@ -9926,6 +11600,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_bend_s3.json",
    "weights": "library/parts/tentacle_bend_s3.pt"
   },
@@ -9948,6 +11626,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_n16_s1.json",
    "weights": "library/parts/tentacle_touch_n16_s1.pt"
   },
@@ -9970,6 +11652,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_n16_s2.json",
    "weights": "library/parts/tentacle_touch_n16_s2.pt"
   },
@@ -9992,6 +11678,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_n16_s3.json",
    "weights": "library/parts/tentacle_touch_n16_s3.pt"
   },
@@ -10014,6 +11704,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_s1.json",
    "weights": "library/parts/tentacle_touch_s1.pt"
   },
@@ -10036,6 +11730,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_s2.json",
    "weights": "library/parts/tentacle_touch_s2.pt"
   },
@@ -10058,6 +11756,10 @@ const FRANKENSTEIN = {
    },
    "bar": "as judged by the tentacle thread (PR 31: 9 of 9 sender x receiver pairs join)",
    "held": null,
+   "density": {
+    "verdict": "not-a-cloud",
+    "why_not_cloud": "per-segment cells (walk/tentfield.py) reading a 16-point field-port ring of fixed, even angles; the cell is a small net, not a point cloud. Segment count is their density: tested at 8 segments only"
+   },
    "metadata": "library/parts/tentacle_touch_s3.json",
    "weights": "library/parts/tentacle_touch_s3.pt"
   },
@@ -10093,6 +11795,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 at 1x-3x, 300-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/timer_avg_s1.json",
    "weights": "library/parts/timer_avg_s1.pt"
   },
@@ -10128,6 +11831,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 at 1x-3x, 300-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/timer_avg_s2.json",
    "weights": "library/parts/timer_avg_s2.pt"
   },
@@ -10163,6 +11867,7 @@ const FRANKENSTEIN = {
    },
    "bar": "RMSE <= 0.06 at 1x-3x, 300-tick sequences",
    "held": null,
+   "density": null,
    "metadata": "library/parts/timer_avg_s3.json",
    "weights": "library/parts/timer_avg_s3.pt"
   },
@@ -10188,6 +11893,7 @@ const FRANKENSTEIN = {
    },
    "bar": "counter level RMSE < 0.05 at 16 slices, density 0.5-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/twoway_s1.json",
    "weights": "library/parts/twoway_s1.pt"
   },
@@ -10213,6 +11919,7 @@ const FRANKENSTEIN = {
    },
    "bar": "counter level RMSE < 0.05 at 16 slices, density 0.5-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/twoway_s2.json",
    "weights": "library/parts/twoway_s2.pt"
   },
@@ -10238,6 +11945,7 @@ const FRANKENSTEIN = {
    },
    "bar": "counter level RMSE < 0.05 at 16 slices, density 0.5-3x",
    "held": null,
+   "density": null,
    "metadata": "library/parts/twoway_s3.json",
    "weights": "library/parts/twoway_s3.pt"
   },
@@ -10262,6 +11970,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-.92 slices followed",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "wave_body_field_s* (field part) holds 0.5x; the fish keeps the averaged part (no gain in the pond)"
+   },
    "metadata": "library/parts/wave_body_avg_s1.json",
    "weights": "library/parts/wave_body_avg_s1.pt"
   },
@@ -10286,6 +12005,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-.92 slices followed",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "wave_body_field_s* (field part) holds 0.5x; the fish keeps the averaged part (no gain in the pond)"
+   },
    "metadata": "library/parts/wave_body_avg_s2.json",
    "weights": "library/parts/wave_body_avg_s2.pt"
   },
@@ -10310,6 +12040,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".33-.92 slices followed",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "wave_body_field_s* (field part) holds 0.5x; the fish keeps the averaged part (no gain in the pond)"
+   },
    "metadata": "library/parts/wave_body_avg_s3.json",
    "weights": "library/parts/wave_body_avg_s3.pt"
   },
@@ -10334,6 +12075,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".94-1.00 (12 slices)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 clouds"
+   },
    "metadata": "library/parts/wave_body_field_H1q_s1.json",
    "weights": "library/parts/wave_body_field_H1q_s1.pt"
   },
@@ -10358,6 +12109,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".94-1.00 (12 slices)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 clouds"
+   },
    "metadata": "library/parts/wave_body_field_H3q_s1.json",
    "weights": "library/parts/wave_body_field_H3q_s1.pt"
   },
@@ -10382,6 +12143,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".94-1.00 (12 slices)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 clouds"
+   },
    "metadata": "library/parts/wave_body_field_s1.json",
    "weights": "library/parts/wave_body_field_s1.pt"
   },
@@ -10406,6 +12177,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".94-1.00 (12 slices)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 clouds"
+   },
    "metadata": "library/parts/wave_body_field_s2.json",
    "weights": "library/parts/wave_body_field_s2.pt"
   },
@@ -10430,6 +12211,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".94-1.00 (12 slices)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 clouds"
+   },
    "metadata": "library/parts/wave_body_field_s3.json",
    "weights": "library/parts/wave_body_field_s3.pt"
   },
@@ -10454,6 +12245,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": "0-.50",
+     "1": "1.00",
+     "2": ".50-1.00",
+     "3": ".42-.67"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced by wave_body_avg_s2 (12-08)"
+   },
    "metadata": "library/parts/wave_body_s1.json",
    "weights": "library/parts/wave_body_s1.pt"
   },
@@ -10478,6 +12280,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": "0-.50",
+     "1": "1.00",
+     "2": ".50-1.00",
+     "3": ".42-.67"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced by wave_body_avg_s2 (12-08)"
+   },
    "metadata": "library/parts/wave_body_s2.json",
    "weights": "library/parts/wave_body_s2.pt"
   },
@@ -10502,6 +12315,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "superseded",
+    "results": {
+     "0.5": "0-.50",
+     "1": "1.00",
+     "2": ".50-1.00",
+     "3": ".42-.67"
+    },
+    "seeds": "3 parts x 3 fresh clouds",
+    "fix": "replaced by wave_body_avg_s2 (12-08)"
+   },
    "metadata": "library/parts/wave_body_s3.json",
    "weights": "library/parts/wave_body_s3.pt"
   },
@@ -10526,6 +12350,7 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/wave_invert_avg3x_s1.json",
    "weights": "library/parts/wave_invert_avg3x_s1.pt"
   },
@@ -10550,6 +12375,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds-1x-3x",
+    "results": {
+     "0.5": ".67-.92",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 fresh clouds"
+   },
    "metadata": "library/parts/wave_invert_avg3x_s2.json",
    "weights": "library/parts/wave_invert_avg3x_s2.pt"
   },
@@ -10574,6 +12409,16 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".83-1.00 (avg_s3 1.00 in 3/3 clouds)",
+     "1": "1.00",
+     "2": ".83-1.00",
+     "3": "1.00"
+    },
+    "seeds": "2 parts x 3 fresh clouds"
+   },
    "metadata": "library/parts/wave_invert_avg3x_s3.json",
    "weights": "library/parts/wave_invert_avg3x_s3.pt"
   },
@@ -10598,6 +12443,7 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/wave_invert_avg_s1.json",
    "weights": "library/parts/wave_invert_avg_s1.pt"
   },
@@ -10622,6 +12468,7 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/wave_invert_avg_s2.json",
    "weights": "library/parts/wave_invert_avg_s2.pt"
   },
@@ -10646,8 +12493,120 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".83-1.00 (avg_s3 1.00 in 3/3 clouds)",
+     "1": "1.00",
+     "2": ".83-1.00",
+     "3": "1.00"
+    },
+    "seeds": "2 parts x 3 fresh clouds"
+   },
    "metadata": "library/parts/wave_invert_avg_s3.json",
    "weights": "library/parts/wave_invert_avg_s3.pt"
+  },
+  {
+   "id": "wave_invert_field_s1",
+   "declared": "wave_invert_field_s1",
+   "job": "invert",
+   "label": "Invert a travelling signal",
+   "shelf": "signals",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "chain",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "layout": "chain: [field] [part] x n",
+    "reads": "arrow x of the slice before (a field slice at a join)",
+    "writes": "own arrow x (dip code)",
+    "lag": 1
+   },
+   "bar": "all 12 training slices followed (RMSE < 0.25)",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".67-1.00 slices followed (s2, s3 1.00 in 3/3 clouds)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/wave_invert_field_s1.json",
+   "weights": "library/parts/wave_invert_field_s1.pt"
+  },
+  {
+   "id": "wave_invert_field_s2",
+   "declared": "wave_invert_field_s2",
+   "job": "invert",
+   "label": "Invert a travelling signal",
+   "shelf": "signals",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "chain",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "layout": "chain: [field] [part] x n",
+    "reads": "arrow x of the slice before (a field slice at a join)",
+    "writes": "own arrow x (dip code)",
+    "lag": 1
+   },
+   "bar": "all 12 training slices followed (RMSE < 0.25)",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".67-1.00 slices followed (s2, s3 1.00 in 3/3 clouds)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/wave_invert_field_s2.json",
+   "weights": "library/parts/wave_invert_field_s2.pt"
+  },
+  {
+   "id": "wave_invert_field_s3",
+   "declared": "wave_invert_field_s3",
+   "job": "invert",
+   "label": "Invert a travelling signal",
+   "shelf": "signals",
+   "status": "ready",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "chain",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "layout": "chain: [field] [part] x n",
+    "reads": "arrow x of the slice before (a field slice at a join)",
+    "writes": "own arrow x (dip code)",
+    "lag": 1
+   },
+   "bar": "all 12 training slices followed (RMSE < 0.25)",
+   "held": null,
+   "density": {
+    "verdict": "holds",
+    "results": {
+     "0.5": ".67-1.00 slices followed (s2, s3 1.00 in 3/3 clouds)",
+     "1": "1.00",
+     "2": "1.00",
+     "3": "1.00"
+    },
+    "seeds": "3 seeds x 3 fresh clouds"
+   },
+   "metadata": "library/parts/wave_invert_field_s3.json",
+   "weights": "library/parts/wave_invert_field_s3.pt"
   },
   {
    "id": "wave_invert_s1",
@@ -10670,6 +12629,7 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": null,
    "metadata": "library/parts/wave_invert_s1.json",
    "weights": "library/parts/wave_invert_s1.pt"
   },
@@ -10694,6 +12654,17 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": "0-.42",
+     "1": "1.00",
+     "2": ".58-.92",
+     "3": ".42-.58"
+    },
+    "seeds": "2 parts x 3 fresh clouds",
+    "fix": "wave_invert_field_s2, s3 (12-12) and wave_invert_avg_s3 hold 0.5x-3x on fresh clouds: candidates to replace it after a board test"
+   },
    "metadata": "library/parts/wave_invert_s2.json",
    "weights": "library/parts/wave_invert_s2.pt"
   },
@@ -10718,11 +12689,70 @@ const FRANKENSTEIN = {
    },
    "bar": "all 12 training slices followed (RMSE < 0.25)",
    "held": null,
+   "density": {
+    "verdict": "1x-only",
+    "results": {
+     "0.5": "0-.42",
+     "1": "1.00",
+     "2": ".58-.92",
+     "3": ".42-.58"
+    },
+    "seeds": "2 parts x 3 fresh clouds",
+    "fix": "wave_invert_field_s2, s3 (12-12) and wave_invert_avg_s3 hold 0.5x-3x on fresh clouds: candidates to replace it after a board test"
+   },
    "metadata": "library/parts/wave_invert_s3.json",
    "weights": "library/parts/wave_invert_s3.pt"
   }
  ],
  "outside": [
+  {
+   "id": "bolt light place",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Recognize a survey endpoint or abstain",
+   "where": "docs/bolt/light-place.js",
+   "note": "Tied comparison and silence readouts, twelve lux samples"
+  },
+  {
+   "id": "bolt light trust",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Accept a place and choose pose gains",
+   "where": "docs/bolt/light-trust.js",
+   "note": "Dense network on mean motion and light discrepancies"
+  },
+  {
+   "id": "bolt shared light",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Predict a ninth light strip",
+   "where": "docs/bolt/shared-read.js",
+   "note": "Fixed grouping, tied cell and one learned scalar"
+  },
+  {
+   "id": "bolt relative trail",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Score relative light and motion strips",
+   "where": "docs/bolt/light-mood.js",
+   "note": "Dense candidate scorer, separate from the hand scheduler in this file"
+  },
+  {
+   "id": "bolt scripted mood",
+   "made_of": "hand rule",
+   "shelf": "decisions",
+   "label": "Schedule light searches using scripted votes",
+   "where": "docs/bolt/light-mood.js",
+   "note": "Comparison arm with a sensor floor and travel veto"
+  },
+  {
+   "id": "bolt learned mood",
+   "made_of": "tensor",
+   "shelf": "decisions",
+   "label": "Allocate a search and admit its result",
+   "where": "docs/bolt/mood-policy.js",
+   "note": "Two dense networks on a fixed multiscale history readout"
+  },
   {
    "id": "hive specialists",
    "made_of": "language model",

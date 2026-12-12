@@ -152,5 +152,28 @@
   }
  },
  "ready": true,
- "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x"
+ "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "RMSE to the teacher (one tick late) <= 0.10 at 1x",
+  "seeds": "per-part metadata",
+  "source": "library/parts/hold_d97_avg_s*.json scores",
+  "results": {
+   "0.5": ".27 RMSE",
+   "1": ".087",
+   "2": ".087",
+   "3": ".088"
+  },
+  "fix": "hold_d97_field_s1-3 (12-12) hold 0.5x: .089-.094",
+  "evidence": [
+   "library/parts/hold_d97_avg_s*.json scores"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

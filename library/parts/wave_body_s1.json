@@ -50,5 +50,28 @@
  },
  "ready": true,
  "bar": "all 12 training slices followed (RMSE < 0.25)",
- "superseded": "wave_body_avg_s2"
+ "superseded": "wave_body_avg_s2",
+ "density": {
+  "verdict": "superseded",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": false,
+   "3": false
+  },
+  "bar": "all 12 training slices followed (RMSE < 0.25)",
+  "seeds": "3 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": "0-.50",
+   "1": "1.00",
+   "2": ".50-1.00",
+   "3": ".42-.67"
+  },
+  "fix": "replaced by wave_body_avg_s2 (12-08)",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

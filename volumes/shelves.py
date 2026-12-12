@@ -57,6 +57,24 @@ LINKS = ("averaged","summed","not recorded")
 
 # Entries outside library/parts. Each declares its type; boards are derived below.
 OUTSIDE = (
+    dict(id="bolt light place", made_of="tensor", shelf="memory",
+         label="Recognize a survey endpoint or abstain", where="docs/bolt/light-place.js",
+         note="Tied comparison and silence readouts, twelve lux samples"),
+    dict(id="bolt light trust", made_of="tensor", shelf="memory",
+         label="Accept a place and choose pose gains", where="docs/bolt/light-trust.js",
+         note="Dense network on mean motion and light discrepancies"),
+    dict(id="bolt shared light", made_of="tensor", shelf="memory",
+         label="Predict a ninth light strip", where="docs/bolt/shared-read.js",
+         note="Fixed grouping, tied cell and one learned scalar"),
+    dict(id="bolt relative trail", made_of="tensor", shelf="memory",
+         label="Score relative light and motion strips", where="docs/bolt/light-mood.js",
+         note="Dense candidate scorer, separate from the hand scheduler in this file"),
+    dict(id="bolt scripted mood", made_of="hand rule", shelf="decisions",
+         label="Schedule light searches using scripted votes", where="docs/bolt/light-mood.js",
+         note="Comparison arm with a sensor floor and travel veto"),
+    dict(id="bolt learned mood", made_of="tensor", shelf="decisions",
+         label="Allocate a search and admit its result", where="docs/bolt/mood-policy.js",
+         note="Two dense networks on a fixed multiscale history readout"),
     dict(id="hive specialists", made_of="language model", shelf="agent",
          label="Answer a routed question (add, distance, maximum)", where="agent_shelf/routing/README.md",
          note="three frozen Qwen3 1.7B Q8 prompt contexts; replayed from saved replies"),
@@ -68,6 +86,19 @@ OUTSIDE = (
          note="hand-made geometric port, accepted by the owner (PR 28)"),
 )
 BOARDS = ROOT / "volumes/boards"
+
+
+def _density_module():
+    """library/density_status.py (stdlib only): each part's density verdict (owner rule 12-08)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("density_status", ROOT / "library/density_status.py")
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+
+def density(stem, meta, reg, module):
+    st = module.status_for(stem, meta, reg)
+    return None if st is None else {k: st[k] for k in ("verdict", "results", "seeds", "fix", "why_not_cloud") if st.get(k)}
 ADAPTERS = {"copy","dip_x","dip_y"}  # geometric reshaping between port types, no weights
 
 
@@ -129,6 +160,7 @@ def inventory(folder=PARTS):
         raise ValueError("A job appears on multiple shelves")
     names = {key:title for key,(title,_) in SHELVES.items()}
     entries = []
+    dm = _density_module(); reg = dm.registry()
     for path in sorted(folder.glob("*.json"), key=lambda p: p.name):  # same order on Windows and Linux
         m = json.loads(path.read_bytes())
         job = m.get("job") or "unknown"
@@ -139,7 +171,7 @@ def inventory(folder=PARTS):
                             status=classify(m,weights.is_file()), made_of=made_of(m),
                             links=links(m) if made_of(m)=="volume" else None, hand_inputs=hand_inputs(m), kind=m.get("kind"), field=bool(m.get("field")),
                             seed=m.get("seed"), port=m.get("port"), bar=m.get("bar"),
-                            held=m.get("held"), metadata="library/parts/"+path.name,
+                            held=m.get("held"), density=density(path.stem, m, reg, dm), metadata="library/parts/"+path.name,
                             weights="library/parts/"+weights.name if weights.is_file() else None))
     if not entries:
         raise ValueError(f"No part metadata in {folder}")
@@ -182,7 +214,7 @@ def main():
         print(json.dumps({**data,"parts":rows},ensure_ascii=True,allow_nan=False))
     elif args.job or args.shelf or args.find or args.made_of:
         for r in rows:
-            print(f"{r['id']:34} {r['status']:13} {r['made_of']:8} {r['links']:10} {r['label']}")
+            print(f"{r['id']:34} {r['status']:13} {r['made_of']:8} {r['links']:10} {(r['density'] or {}).get('verdict','no density line'):14} {r['label']}")
     else:
         print(f"{'shelf':16} {'total':>6}",*(f"{s:>13}" for s in STATUS))
         for key in data["shelves"]:

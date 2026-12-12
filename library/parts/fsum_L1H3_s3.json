@@ -65,5 +65,27 @@
  "minutes": 2.3,
  "log": "log/2026-12-09/1102",
  "bar_density": "RMSE <= .08 at \u00bdx, <= .06 at 1x-3x",
- "density_test": "library/results/fieldpart/test_fsum_L1H3_s3.json"
+ "density_test": "library/results/fieldpart/test_fsum_L1H3_s3.json",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "its school's bar (see results)",
+  "seeds": "3 seeds x 3 clouds (s2 misses 0.5x by .004)",
+  "source": "PARTS.md Arrow adder, field part",
+  "results": {
+   "0.5": ".05-.08",
+   "1": ".03-.04",
+   "2": ".03-.04",
+   "3": ".03-.04"
+  },
+  "evidence": [
+   "PARTS.md Arrow adder, field part"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

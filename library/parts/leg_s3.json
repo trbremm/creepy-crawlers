@@ -328,5 +328,28 @@
  "ready": true,
  "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16); turning added after bug D (LOG 2026-12-08)",
  "minutes": 33.3,
- "log": "LOG 2026-12-08 10:34 (design)"
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "density": {
+  "verdict": "1x-only",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": false,
+   "3": false
+  },
+  "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16); turning added after bug D (LOG 2026-12-08)",
+  "seeds": "3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".01-.05 walk ratio",
+   "1": "1.08",
+   "2": ".07-.55",
+   "3": ".17-.25"
+  },
+  "fix": "averaged retrain 0 of 6 seeds ready (best leg_avg_s2: .77 at 1x, .33-.52 at 2x). No field leg yet. Open.",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

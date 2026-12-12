@@ -4,6 +4,11 @@
 <title>BOLT · A room remembered</title>
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="../style/pyro.css">
 <style>
+#ages{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;align-items:end;text-align:center;font:12px system-ui}
+#ages span{display:block;background:#397265;border-radius:4px 4px 0 0;margin:3px auto;width:85%}
+#ages .other span{opacity:.18}
+#focus{margin:0 0 8px}
+
 #mind{margin-top:8px}#mind small{margin:4px 0}
 #votes{font:13px system-ui;gap:4px}
 #strip{display:flex;border-radius:6px;overflow:hidden;height:10px;margin:6px 0}
@@ -57,7 +62,15 @@ details{margin-top:16px}summary{cursor:pointer}
 <option value="outage">One lamp off on pass two</option>
 <option value="detour">Take a detour</option><option value="pace">Change pace</option><option value="uniform">Uniform light</option></select></label>
 <small id="conditions"></small>
-<label>Memory and correction<select id="mode"><option value="mood">Light-sensitive mood</option><option value="reactive">Instant mood · same travel check</option><option value="relative">Relative search alone</option><option value="trust" selected>Learned match + learned trust</option><option value="learned">Learned match + fixed rules</option><option value="trail">Handwritten · 12 readings</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
+<label>Memory and correction<select id="mode"><option value="pascal">Learned mood · Pascal</option><option value="zeta">Learned · zeta levels</option><option value="harmonic">Learned · 1 / age</option><option value="recent">Learned · latest probe only</option><option value="equal">Learned · equal scales</option><option value="mood">Scripted mood</option><option value="reactive">Instant mood · same travel check</option><option value="relative">Relative search alone</option><option value="trust" selected>Learned match + learned trust</option><option value="learned">Learned match + fixed rules</option><option value="trail">Handwritten · 12 readings</option><option value="single">One reading · nearest</option><option value="strict">One reading · strict</option><option value="dead">No light corrections</option></select></label>
+<div id="levels" hidden>
+<small>Weight by probe age · newest first</small>
+<div id="ages"></div>
+<label id="focus">Highlight a zeta level<select id="factor"><option value="1">All probes</option>
+<option value="2">Every second probe</option><option value="3">Every third probe</option><option value="4">Every fourth probe</option>
+</select></label>
+<small id="levelNote"></small>
+</div>
 <label>Heading drift per 10 m · <output id="rate"></output><input id="drift" type="range" min="0" max="30" value="12"></label>
 <canvas id="light" width="520" height="150" aria-label="Brightness history of survey and return"></canvas>
 <small>Brown · first survey &nbsp; Blue · current pass</small>
@@ -67,8 +80,18 @@ details{margin-top:16px}summary{cursor:pointer}
 <small id="case"></small>
 </aside></div>
 <p id="message"></p>
-<details><summary>What changes with mood?</summary>
-<p>Select <b>A mistake at dusk</b>, then <b>Try light mood</b>. Compare the same sample and press Play. Try darkness, an extra lamp or a passing cloud.</p>
+<details><summary>How does the learned mood work?</summary>
+<p>Before each search, a small trained network chooses one action. Familiar uses the original light readings. Investigating compares the shape of the trail and estimates a brightness shift. Resting skips the search entirely. The bars show the three votes. BOLT continues to move in every mode.</p>
+<p>In the Pascal version the last 1, 2, 4 and 8 probes contribute in the proportions 1, 3, 3 and 1. A second trained network checks the proposed place against recent travel. It compares distances along the survey with distances travelled, using repeating waves at several scales. The survey is assumed to be a closed circuit. A separate trained controller still decides whether and how far to move the estimate.</p>
+<p>Try switching between Pascal, equal scales, zeta and the latest probe. These reuse the same trained weights with different histories. The “Compare” button swaps the learned and scripted moods at the same sample.</p>
+<p>On steady returns in 32 new simulations, the model shown here made 79 scans on average, down from 167. On a day cycle it made no distant corrections. With the latest probe alone it made 16. An extra lamp still fooled it five times.</p>
+<p>In a separate growth test, adding a fifth control by copying the last one changed 282 of 4,832 decisions. Splitting the influence between adjacent controls using Pascal’s triangle preserved all of them. The test supplied the moment to grow. The toy uses the original four levels.</p>
+</details>
+<details><summary>Where do the zeta levels come from?</summary>
+<p>Count searches, starting with 1 for the newest. The first level reads every search. The second reads 2, 4, 6 and 8. The third reads 3 and 6. Every level up to 8 gets a turn. Within a level, successive contributions fall as 1, ½, ⅓ and so on. The level itself is weighted by its reciprocal.</p>
+<p>The sixth probe participates at levels 1, 2, 3 and 6. The fifth participates at 1 and 5. This gives the sixth more weight even though it is older. The bars show the resulting normalized weights for the search decision. Highlighting a level changes only the display. The policy also keeps a longer record of proposed places to compare travel distances.</p></details>
+<details><summary>What did the scripted mood do?</summary>
+<p>Select <b>A mistake at dusk</b>, then <b>Try learned mood</b>. Compare the same sample and press Play. Try darkness, an extra lamp or a passing cloud.</p>
 <p>The new search compares steps, turns and the shape of twelve light readings. When the trail seems familiar, BOLT also checks the old recognizer. When investigating, it subtracts an estimated brightness shift before asking its trained controller whether to correct. When resting, it skips two searches and probes again. It keeps moving throughout.</p>
 <p>The strip shows recent evidence for each mode. The search scores are trained. The three roles, smoothing, rest schedule and check against recent forward travel are programmed. Below a mean of 9 lux the simulated sensor goes quiet. The instant version uses just the latest votes with the same travel check. A scan searches the stored survey once. This measures search activity. Battery use remains unknown.</p>
 <p>In 32 unseen simulated rooms, the mood version shown here cut median day-cycle error from 40 to 29 cm. After a sudden change in pace, error rose from 29 to 35 cm. Smoothing reduced mood switches from 8.9 to 5.4 per daylight pass, with about a centimetre more error than the instant version.</p></details>
