@@ -1,4 +1,6 @@
-"""Public build, verify, run and native commands for DrFrankenstein."""
+"""DrFrankenstein build, verify, run and native commands.
+The public entry point is `python -m volumes` (volumes/__main__.py), which dispatches here for DrFrankenstein
+descriptors and artifacts; `python -m volumes.drf` stays as a compatibility alias."""
 import argparse
 import hashlib
 import os
@@ -39,13 +41,34 @@ def native(payload, folder):
     print(f"Verified {path} | max error {error:.3g} | reset passed")
 
 
+ERRORS = (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError,OSError,
+          ImportError,subprocess.CalledProcessError)
+
+
+def build(descriptor_path,out,reference=None,descriptor=None):
+    """Compile a version 1 descriptor into a DrFrankenstein artifact and write it to a new file"""
+    descriptor = api.read(descriptor_path) if descriptor is None else descriptor
+    artifact = api.build(descriptor,api.read(reference) if reference else None)
+    api.write(out,artifact)
+    print(f"Built {out} | {artifact['payload']['kind']} | {artifact['sha256']}")
+    return artifact
+
+
+def run(artifact,case=None):
+    """Stream JSON lines from stdin through a verified artifact (a null line resets)"""
+    import json
+    rows = (json.loads(line) for line in sys.stdin if line.strip())
+    for row in api.stream(artifact["payload"],rows,case):
+        print(api.encode(row),flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="python -m volumes.drf",description=__doc__)
     commands = parser.add_subparsers(dest="action",required=True)
-    build = commands.add_parser("build",help="Compile and check a version 1 descriptor")
-    build.add_argument("descriptor",type=Path)
-    build.add_argument("--out",type=Path,required=True,help="New JSON artifact")
-    build.add_argument("--reference",type=Path,help="Independent field replay JSON")
+    build_cmd = commands.add_parser("build",help="Compile and check a version 1 descriptor")
+    build_cmd.add_argument("descriptor",type=Path)
+    build_cmd.add_argument("--out",type=Path,required=True,help="New JSON artifact")
+    build_cmd.add_argument("--reference",type=Path,help="Independent field replay JSON")
     for action,help_text in (("verify","Replay a compiled artifact"),("run","Stream JSON lines, null resets"),
                              ("native","Build and test a native CPU library for a trained volume")):
         cmd = commands.add_parser(action,help=help_text)
@@ -57,9 +80,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action=="build":
-            artifact = api.build(api.read(args.descriptor),api.read(args.reference) if args.reference else None)
-            api.write(args.out,artifact)
-            print(f"Built {args.out} | {artifact['payload']['kind']} | {artifact['sha256']}")
+            build(args.descriptor,args.out,args.reference)
             return
         artifact = api.read(args.artifact)
         message = api.verify(artifact)
@@ -68,14 +89,9 @@ def main():
         elif args.action=="native":
             native(artifact["payload"],args.out)
         else:
-            import json
-            rows = (json.loads(line) for line in sys.stdin if line.strip())
-            for row in api.stream(artifact["payload"],rows,args.case):
-                print(api.encode(row),flush=True)
-    except (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError,OSError,
-            ImportError,subprocess.CalledProcessError) as exc:
+            run(artifact,args.case)
+    except ERRORS as exc:
         parser.error(str(exc))
-
 
 if __name__=="__main__":
     main()
