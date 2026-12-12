@@ -62,7 +62,7 @@ class DenseStrip:
 
     def zeros(self, B): return torch.zeros(B, self.N)
 
-    def step(self, h, fields=None, noise=0.0):
+    def _next_state(self, h, fields=None, noise=0.0):
         drive = h @ self.W.T
         if KEEP_HEAR: self.hear.append(float(drive.detach()[:, ~self.isf].abs().mean()))
         hn = (1 - PT.ALPHA) * h + PT.ALPHA * torch.tanh(self.A * h + drive + self.base)
@@ -70,7 +70,37 @@ class DenseStrip:
         if self.fidx:
             fset = torch.einsum('bfc,nfc->bn', fields, self.fw) if fields is not None else torch.zeros_like(hn)
             hn = torch.where(self.isf[None], fset, hn)
+        return hn
+
+    def step(self, h, fields=None, noise=0.0):
+        hn = self._next_state(h, fields, noise)
         return hn, self.arrows(hn)
+
+    def step_budgeted(self, h, fields, reserve, *, capacity, recharge, awake=True):
+        """One reserve per batch row for this volume. Return state, arrows and remaining reserve.
+
+        Units are normalized activity per tick. Passive decay is free. Active drive costs
+        its mean absolute contribution across the volume's own points. External field
+        writes are paid by the sender. Standby admits field writes and suppresses drive.
+        """
+        if not (math.isfinite(capacity) and capacity > 0 and math.isfinite(recharge) and recharge >= 0):
+            raise ValueError("capacity must be finite and positive; recharge finite and nonnegative")
+        if reserve.shape != (h.shape[0],) or not torch.all((reserve >= 0) & (reserve <= capacity)):
+            raise ValueError("supply one reserve in [0, capacity] per batch row")
+        available = (reserve + recharge).clamp(max=capacity)
+        candidate = self._next_state(h, fields)
+        passive = (1 - PT.ALPHA) * h
+        if awake:
+            demand = (candidate[:, ~self.isf] - passive[:, ~self.isf]).abs().mean(dim=1)
+            limited = demand > available
+            gain = available / torch.where(limited, demand, torch.ones_like(demand))
+            limited_state = passive + gain[:, None] * (candidate - passive)
+            result = torch.where(limited[:, None] & ~self.isf, limited_state, candidate)
+            remaining = available - torch.minimum(available, demand)
+        else:
+            result = torch.where(self.isf, candidate, passive)
+            remaining = available
+        return result, self.arrows(result), remaining
 
     def arrows(self, h):
         return torch.zeros(h.shape[0], self.S, 2).index_add_(1, self.sl, h[:, :, None] * self.rd[None])

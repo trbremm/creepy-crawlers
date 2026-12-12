@@ -55,16 +55,16 @@ def ring_dirs(n, plane):
 
 
 
-def ring_brightness(u, dist, plane):
+def ring_brightness(u, dist, plane, *, radius=FR, contrast=0.6):
     """brightness per eye column for a fruit in body direction u (unit) at distance dist. Each column pools a strip of facets across the
     ring's plane (out to 75 deg from it), so a column sees the fruit's direction projected onto the ring: a soft blob of width = acceptance
     angle (half the spacing) + the fruit's angular size, as vision/bearing.py's scenes; contrast 0.6 on a dim floor 0.05. (A ring of single
     facets misses a fruit 40 deg above it.)"""
     a, c, off = (u[0], u[1], u[2]) if plane == 'h' else (u[0], u[2], u[1])
     az = math.atan2(c, a); out = math.asin(np.clip(off, -1, 1)); ph = 2 * np.pi * np.arange(NOM) / NOM
-    dd = np.remainder(ph - az + np.pi, 2 * np.pi) - np.pi; acc = 0.5 * 2 * np.pi / NOM; size = np.arctan(FR / dist)
+    dd = np.remainder(ph - az + np.pi, 2 * np.pi) - np.pi; acc = 0.5 * 2 * np.pi / NOM; size = np.arctan(radius / dist)
     vis = 1.0 if abs(out) < np.deg2rad(75) else 0.0
-    return 0.05 + 0.6 * vis * np.exp(-dd ** 2 / (2 * (acc ** 2 + size ** 2)))
+    return 0.05 + contrast * vis * np.exp(-dd ** 2 / (2 * (acc ** 2 + size ** 2)))
 
 
 def ommatidia(fly, fruit, plane):

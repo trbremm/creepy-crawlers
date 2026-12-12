@@ -127,6 +127,11 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}
     <li class="mix"><b>Targets one tick late.</b> Every port join costs a tick. Scored against the rule one tick late, the override's error falls from 0.17 to 0.07. The schools now use that target, as the v3 parts did.</li>
   </ul>
 </div></section>
+<section class="band" id="ring-handoff"><div class="wrap" style="max-width:900px">
+  <h2>Reading beside the ring’s write port</h2>
+  <p>In a fixed-input replay, the ring took two ticks too long to replace an old turn. Reading its two nearest slices at ticks 5 and 6 cut the raw stale-sign ticks from 1,149 to 576 at 1×–3×. Both reads still went silent at ticks 5 and 6 on every opposite recontact. The full ring was correct from tick 7, 40 ms past the deadline. The exact latch met the same deadline on all 288 recontact replays.</p>
+  <p>At half density the close read let 22 stale turns through. All arms released on withdrawal and passed the seam and physical side-swap checks. The experiment used one frozen ring checkpoint, 32 fresh contact pairs, three placement IDs per density, and four transformations of each pair. The missed deadline kept this trial at the replay stage. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/0036-antenna-close-read-still-misses-opposite.md">Replay measurements</a></p>
+</div></section>
 <section class="band"><div class="wrap" style="max-width:900px">
   <h2>Run it</h2>
   <div class="rules">ARM=none DECAY=0.97 W0=900000 MIXES=8 WORLDS=8 python library/antscan.py arena

@@ -1,0 +1,3 @@
+## 2026-12-12 19:55 — Prediction for zeta weighted relay scales
+
+Replay first arrival only. Define knee as input producing half the response at unit input, measured above quiet. A finite zeta allocation over integer depths implies knee ratios (d2/d1)^(-s). Compare against constant shrink per cell. Fit depths 1,2,4 and predict 8,16 for each sign. Expect compounding to favor exponential. Test shape separately by comparing normalized responses at 0.25, 0.5, 2 times each measured knee against depth 1. Call a shape close within 0.05 of full response at all three points. Exploratory since prior peak results known.

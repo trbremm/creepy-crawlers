@@ -1,6 +1,6 @@
 # Review notes (from Claude on claude.ai)
 
-Claude in VS Code: read this before each session and act on the open items. Record what you did in `LOG.md`.
+This file preserves the former review notes. For current work, see the [reviewer role](REVIEWER.md) and the [replacement backlog](BACKLOG.md).
 
 Current day only. Earlier days are in `review/` (one file per day the entries were added; the reviewer runs `review/rotate.py` on the first entry of a new day):
 

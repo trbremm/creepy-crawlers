@@ -1,0 +1,3 @@
+# Prediction for the pillbug's rolling budget
+
+Keep the frozen wants and reflexes. Charge the shell for positive closure, then make the cost of rolling per metre lower than walking. A short roll should lose to walking even on smooth ground, and a long roll should recover the startup cost. Compare matched straight trials with forced motor ports for this calibration. Verify on the live board that a curl spends reserve before any movement, that an interrupted curl still costs energy, and that cover refills the same reserve seen by the roll desire. If the measured costs cross but the animal spends more overall, the next question is how it can sense a worthwhile run ahead.

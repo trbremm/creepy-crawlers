@@ -76,5 +76,27 @@
  },
  "bar": "rmse < .05 at 1/2x-3x",
  "minutes": 2.1,
- "log": "log/2026-12-09 effort"
+ "log": "log/2026-12-09 effort",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "rmse < .05 at 1/2x-3x",
+  "seeds": "3 seeds (s2 misses 0.5x)",
+  "source": "PARTS.md Effort cell",
+  "results": {
+   "0.5": ".032-.046",
+   "1": ".023-.027",
+   "2": ".022-.027",
+   "3": ".024-.026"
+  },
+  "evidence": [
+   "PARTS.md Effort cell"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

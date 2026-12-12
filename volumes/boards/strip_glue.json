@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "description": "Every geometry op in one board, after the fly brake: clip the brake g, turn it into an angle with the shelf number-to-angle cell, twist the heading both ways by that angle and add the twists with the shelf field adder (2 g v).",
+ "parts": {
+  "angle": {"kernel": "strip", "id": "nangle_avg3x_s2", "density": 1},
+  "add": {"kernel": "strip", "id": "fsum_L1H3_s1", "density": 1}
+ },
+ "entry": "brake",
+ "modules": {
+  "brake": {
+   "parameters": {"eye_gain": "1/2"},
+   "inputs": {"g": "dip64", "heading": "arrow64"},
+   "nodes": {
+    "gc": {"op": "clip_dip", "inputs": ["@g", {"value": 1}]},
+    "gd": {"op": "scale_dip", "inputs": ["gc.out", {"value": "1"}]},
+    "ga": {"op": "dip_x", "inputs": ["gd.out"]},
+    "u": {"op": "angle", "inputs": ["ga.out"]},
+    "ubar": {"op": "mirror_y", "inputs": ["u.out"]},
+    "a": {"op": "rotate", "inputs": ["@heading", {"from": "u.out", "delay": 1}]},
+    "b": {"op": "rotate", "inputs": ["@heading", {"from": "ubar.out", "delay": 1}]},
+    "sum": {"op": "add", "inputs": ["a.out", "b.out"]},
+    "eye": {"op": "scale", "inputs": ["sum.out", {"value": {"param": "eye_gain"}}]},
+    "climb_x": {"op": "y_of", "inputs": ["eye.out"]},
+    "lift": {"op": "dip_y", "inputs": ["climb_x.out"]},
+    "side": {"op": "x_of", "inputs": ["lift.out"]}
+   },
+   "outputs": {
+    "u": {"type": "arrow64", "source": "u.out"},
+    "eye": {"type": "arrow64", "source": "eye.out"},
+    "climb": {"type": "dip64", "source": "climb_x.out"},
+    "side": {"type": "dip64", "source": "side.out"}
+   }
+  }
+ }
+}

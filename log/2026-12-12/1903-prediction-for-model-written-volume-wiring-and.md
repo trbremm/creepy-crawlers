@@ -1,0 +1,6 @@
+## 2026-12-12 19:03 — Prediction for model written volume wiring and compiler checks
+
+
+Design test for future LLM supervision, with the volume compiler as judge. Keep the two trained board contracts, verified weights, reference traces and native calling order outside model control. Start with wiring because one delay can preserve a type and still change a creature. Require one canonical target for renamed/reordered internal nodes, stable round trips and successful independent replays of the two known circuits. A valid but mistimed relay must fail on behaviour. A same-tick cycle, unreachable cell, duplicate key, extra field, wrong kernel or changed public interface must fail before acceptance. Keep task families together. These two examples test plumbing, not generalization. No LLM training.
+
+Owner refinement before implementation. Give each assembly sentence a reversible integer tensor representation. Use exact discrete operators and port references, with a versioned external vocabulary. Test batched edits on the relay and independent structural path timing against the measured pulse. Treat earliest path time as a lower bound. No claim about unconstrained natural-language embeddings or differentiability.

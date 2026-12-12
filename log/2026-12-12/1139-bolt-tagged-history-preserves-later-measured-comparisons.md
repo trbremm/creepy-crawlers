@@ -1,0 +1,16 @@
+# Tagged history preserves later measured shortfall and leaves genuine uncertainty
+
+The [predicted history comparison](1137-prediction-for-tagged-bolt-displacement-history.md) restored the identified missing 80 ms comparisons. The full cue gate still failed, and the shifted phases also missed the local onset and quietness gates. These are fixed-input replays on six rolling worlds, four variants each, with two sets of one-packet omission phases. Each complete tape reproduced the earlier replay exactly. All arms used the same detector rule and 0.10 m/s² confirmation threshold.
+
+| Omission phases | Complete joint, sustained | Discarded anchor joint, sustained | Tagged anchor joint, sustained |
+| --- | ---: | ---: | ---: |
+| Acquisitions 31, 56, 70 | 6/6, 6/6 | 4/6, 4/6 | 4/6, 6/6 |
+| Acquisitions 32, 54, 72 | 6/6, 6/6 | 0/6, 3/6 | 2/6, 5/6 |
+
+Acquisition 60 became fresh in both diagnosed histories because the displacement window had a tagged old position at 56. This restored late known-high coverage from 13/17 to 16/17 without using the estimated acquisition as a new query. In each phase set, measured alignment resumed within 240 ms on all 24 tapes. The tagged anchor was consumed once on each of the 16 tapes with an even diagnostic omission and on all 24 shifted-phase tapes. Every adjacent two-packet omission remained unfabricated and yielded unknown within 100 ms of nominal delivery. The underlying body and issued commands were identical across matching arms.
+
+The remaining unobserved tick still failed the strict free and brief gates on the affected worlds. The nominal-floor stall with an onset omission at acquisition 32 also took 260 ms with the tagged anchor, versus 220 ms on the complete tape. It lost a genuine persistence sample even though the next usable rate computation succeeded. On the slick brief shove at the same start, both repaired arms emitted two extra high consumer ticks compared with the complete tape, once in each phase group. The first reacquired measurement lacked the three contiguous measured acceleration values the release gate required, so the existing rule returned unconfirmed shortfall. In the shifted phases, this extra high occurred before the tagged displacement anchor was used.
+
+Use the tagged history bridge only for a later measured window. It occupies the displacement-history layer before the same shortfall port. It can be retired when a timing-aware part can preserve the measured-versus-reconstructed distinction and meet the replay gates on new transport patterns. One concrete blocker before a body trial is that a fresh displacement cue can still arrive without fresh evidence for or against recovery. The next comparison needs an explicit unknown-confirmation arm, with measured restart delay and unnecessary effort kept separate. Counting the interpolated acceleration as measured or treating a genuinely unknown tick as quiet would hide the failure.
+
+Reproduce with `node sphero/check-bolt-motion-history.mjs` from the repository root. Supply an unused output path for the full [paired trace archive](../../sphero/results/bolt-motion-history-2026-12-12.json.gz). [One-packet interpolation comparison](1134-bolt-reacquires-after-one-gap-with-a-cue-hole.md)

@@ -1,0 +1,8 @@
+## 2026-12-12 06:29 — Turn wish bridge passes heading wrap and mirror checks
+
+
+Reproduced both reports with `python biped/human_turn_probe.py --out PATH --heading-out PATH`, using fresh paths. They matched the archived files byte for byte. All 144 arithmetic comparisons across the three fixed replay seeds matched the predicted signed heading change (maximum error 8.33e-16 rad). Aligned and missing cues produced zero correction. The optional bridge supplies the existing desired-heading call parameter. It leaves the base policy untouched and makes no alteration to foot placement. The browser bearing readout and its reflected control agreed with Python's head-swivel example in a Node test using mocked DOM and drawing calls. The browser visual itself was not inspected.
+
+Core handoff at `6050ba44`: the first-lift diagnostic takes the agreed signature but does not consume heading or repeat the gait. Six of six matched free-body starts stood at 200 ms. The touch baseline launched in six of six and produced zero supported lifts. Instant and sustained load gates launched in zero of six because the weight transfer never reached the support criterion. Those are the core worker's live results, distinct from the fixed input and pose evidence on this branch. Gentle moving turns and the 45 and 90 degree routes remain unrun. There are no live turning seeds or course metrics to report.
+
+Files for the gait lead: `biped/human_turn.py`, `biped/human_turn_probe.py`, and the two `biped/results/human_turn_*` reports on `codex/human-walk-turns`. The open sensory question is whether a deployed head-bearing source supplies the same cue with head movement and loss of sight. A heading consumer with a recurrent flat gait is the dependency for the live transfer test.

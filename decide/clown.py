@@ -28,12 +28,13 @@ NTHORN, THORN_R, THORN_V = E('NTHORN', 5), 1.0, 0.3
 
 
 class Clown:
-    def __init__(self, seeds, goals=None):
+    def __init__(self, seeds, goals=None, start=None, thorns=None):
         self.W = W = len(seeds); self.rng = [np.random.default_rng(int(s)) for s in seeds]
         disc = lambda g, r: (lambda a, d: np.array([d * math.cos(a), d * math.sin(a)]))(g.uniform(0, 2 * math.pi), r * math.sqrt(g.uniform(0, 1)))
         self.S = S = SSPREAD ** np.array([g.uniform(-1, 1) for g in self.rng])
         self.goal = np.stack([disc(g, 0.8 * R * S[i]) for i, g in enumerate(self.rng)]); self.p = np.zeros((W, 2))
         if goals is not None: self.goal = np.array(goals, float)          # a show: some tricks come back (decide/clown_show.py)
+        self._start, self._thorns = start, thorns
         for i, g in enumerate(self.rng):
             while True:
                 self.p[i] = disc(g, 0.9 * R * S[i])
@@ -42,6 +43,8 @@ class Clown:
         for i in range(W):                                  # no thorn on the goal or the start
             for k in range(NTHORN):
                 while min(np.hypot(*(self.thorn[i, k] - self.goal[i])), np.hypot(*(self.thorn[i, k] - self.p[i]))) < (THORN_R + 1.0) * S[i]: self.thorn[i, k] = disc(self.rng[i], 0.85 * R * S[i])
+        if self._start is not None: self.p = np.array(self._start, float).copy()        # a fixed entrance (the stage door)
+        if self._thorns is not None: self.thorn = np.array(self._thorns, float).copy()
         self.th = np.array([g.uniform(0, 2 * math.pi) for g in self.rng]); self.t = 0; self.done = np.zeros(W, bool); self.tdone = np.full(W, SECS)
         self.noise = NOISE * NSPREAD ** np.array([g.uniform(-1, 1) for g in self.rng])
         self.pain_ticks = np.zeros(W); self.pipe = [np.zeros(W) for _ in range(LAG)]; self.d = self.dist()

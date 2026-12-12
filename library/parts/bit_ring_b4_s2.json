@@ -323,5 +323,28 @@
   ]
  },
  "bar_v2": "bar v2 (log 2026-12-09, bit school round 4; written after round 4 showed the part refuses 1-tick weak writes): writes last >= 2 ticks; sign right on >= 98.5% of scored ticks at 1x-3x, n 3-16, gaps 60-400; and every row still right after 3,000 ticks of flicker (|c| <= .15 every 20-60 ticks) at 1x-3x, n 3-16",
- "lineage": "round 2 seed 2 (bit_ring_b2_s2) -> round 3x (1x-3x, holds to 200, 1,500 steps) -> round 4 (60% flickers up to .2, 1,500 steps)"
+ "lineage": "round 2 seed 2 (bit_ring_b2_s2) -> round 3x (1x-3x, holds to 200, 1,500 steps) -> round 4 (60% flickers up to .2, 1,500 steps)",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "sign right (|x| > .3, or |x| < .3 before any write) on >= 99% of scored ticks at 1x-3x, n 3-16, gaps 60-400",
+  "seeds": "1 ready lineage",
+  "source": "PARTS.md Ring bit",
+  "results": {
+   "0.5": "70-98% sign right",
+   "1": "95-97%",
+   "2": "94-97%",
+   "3": "95-97%"
+  },
+  "fix": "untried: field part",
+  "evidence": [
+   "PARTS.md Ring bit"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

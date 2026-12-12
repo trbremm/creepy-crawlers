@@ -70,6 +70,7 @@ class CloudStrip:
             B = q2.B if isinstance(q2, FieldPart) else q2['B']; G = q2.G if isinstance(q2, FieldPart) else q2['G']
             Bc.append(B[None].expand(n, 4)); Gc.append(G[None].expand(n, 4))
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Z); self.th, self.sl, self.isf = torch.cat(TH), torch.cat(SL), torch.cat(ISF)
+        self.xyz = torch.stack((x, y, s), dim=1)
         self.base, self.A = torch.cat(BASE), torch.cat(A); B, G = torch.cat(Bc), torch.cat(Gc); den = torch.cat(DEN); N = len(x); self.N = N
         dsl = self.sl[:, None] - self.sl[None]
         if loop: dsl = torch.remainder(dsl + S // 2, S) - S // 2

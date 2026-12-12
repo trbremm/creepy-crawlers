@@ -1,0 +1,6 @@
+{
+  "action": "develop",
+  "pilot": "'use strict';\nmodule.exports = () => {\n  let t=0, x=0, y=0, peak=0, z=0, active=false;\n  return ({cue,hunger,height,flow,dt}) => {\n    t+=dt;\n    x+=dt*flow[0]; y+=dt*flow[1];\n    z=Math.max(z,Math.abs(height-.2));\n    peak=Math.max(peak,Math.hypot(x,y));\n    if(hunger && !active) active=true;\n    if((active && !hunger) || Math.round(t/dt)===2799) {\n      console.log('pilot',t.toFixed(3),peak.toFixed(4),z.toFixed(4),flow.map(v=>v.toFixed(3)));\n      active=false;\n    }\n    const g=hunger?.78:0;\n    return [g*cue[0]-.65*flow[0],g*cue[1]-.65*flow[1],5*(.2-height)];\n  };\n};",
+  "sensor": "'use strict';\nmodule.exports = ({makeEye}) => {\n  const eye=makeEye();\n  const a=Array.from({length:12},(_,i)=>i*Math.PI/6);\n  let prev=null, out=[0,0];\n  return (ring,dt) => {\n    eye.step(ring);\n    if(prev){\n      const d=ring.map((r,i)=>r-prev[i]);\n      const s=Math.sign(d.reduce((a,b)=>a+b,0));\n      const x=d.reduce((v,r,i)=>v+s*r*Math.cos(a[i]),0);\n      const y=d.reduce((v,r,i)=>v+s*r*Math.sin(a[i]),0);\n      const n=Math.hypot(x,y);\n      if(n>.055) out=[x/n,y/n];\n    }\n    prev=ring;\n    return out;\n  };\n};",
+  "notes": "Development trial 1. Run `node arena.cjs` to check the bearing pilot and a pulse-difference reader with sample and hold."
+}

@@ -1,0 +1,2 @@
+# Can one bump help on another journey?
+On 057dee8c a reset loses even the first stone. Reuse the shelf ring bit and place register. Predict that a blocked cell recalled through its larger regions will avoid a repeat hit on nearby, unseen targets. Hold the body and target fixed and erase the map or silence the parent. Two contacts in the same region can lie on different paths, so the parent alone cannot tell Bolt which path is blocked. Test a clear sibling. A tie with a flat list would support retrieval but give no evidence of a navigation advantage from depth.

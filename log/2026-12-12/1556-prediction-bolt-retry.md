@@ -1,0 +1,2 @@
+# Can the same body try again?
+On 4ccc2fe0 stones reused a terminal wall flag. A checkpoint restart discards the motor, sensor and delayed command histories. Predict that a constrained contact, the bug-style twist response to failed progress and a retreat before changing flank will reach the original nine targets with the same body. Mute reconsideration, watch the same target, and check a second stone obstructing the first flank. Bound every positional step and track the identity of the sensor, motor and command queue. A detour that depends on a jump fails.

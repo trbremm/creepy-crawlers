@@ -1,0 +1,3 @@
+## 2026-12-10 22:13 — Pre-run insulation and the gain of separate modes
+
+Exact follow-up to the meshless neighborhood control. One one-way sink leak and two mutually leaking channels, each with bare multiplier g=9/8. Let leakage fraction be ℓ. For sink leakage predict local multiplier g(1−ℓ) and threshold ℓ=1/9. For symmetric coupling predict common-mode multiplier g and contrast multiplier g(1−2ℓ), so the contrast reaches criticality at ℓ=1/18 while the common mode remains supercritical. Replay unit impulses for 12 steps with exact fractions at ℓ = 0, 1/20, 1/18, 1/10, 1/9, 1/5. Keep weights fixed, no clip or threshold. Assert ratios at all ticks. This is a linear signal budget, independent of the elastic plant.

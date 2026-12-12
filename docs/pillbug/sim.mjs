@@ -1,0 +1,283 @@
+import { C, Crawler } from './crawler.mjs';
+import { scentEye } from './lamina.mjs';
+import { frozenBoard } from './board.mjs';
+import { createTwin, DEFAULT } from '../sphero/twin.mjs';
+import { createSpatialTwin, level } from '../sphero/spatial.mjs';
+import { gapCourse } from './gap.mjs';
+import { slidePastStones, stonesFor, unevenGround, whiskerPressure } from './terrain.mjs';
+
+export const WIDTH = DEFAULT.width;
+export const HEIGHT = DEFAULT.height;
+export const DT = C.DT;
+export const WALK_UNIT = 0.036;
+export const ARRIVAL = 0.085;
+// Rates use fractions of a full reserve, per metre or per full shell closure.
+export const ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
+const MARGIN = 0.12;
+const TURN = 2 * Math.PI;
+const SCENT_ARM = 0.045;
+const FULL_POWER_RESERVE = 0.05;
+export const FEELER_ARM = 0.24;
+export const FEELER_SPREAD = 0.046;
+const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+const norm = v => Math.hypot(...v);
+
+export function course(kind = 'mixed', seed = 12, aperture) {
+  if (kind === 'gap') return gapCourse(aperture, seed);
+  const offset = (Math.sin(seed * 19.73) + 1) / 2;
+  const start = [0.25, 0.68 + offset * 0.29], heading = (offset - 0.5) * 0.46;
+  if (kind === 'uneven' || kind === 'stones' || kind === 'spatial') {
+    const stones = kind !== 'uneven' ? stonesFor(seed, start, [2.55, 0.82]) : [];
+    const ground = unevenGround(seed);
+    if (kind === 'spatial') {
+      return { kind, start, heading, stones, roughness: ground.roughness, spatial: true,
+        height: ([x, y]) => 0.08 * Math.exp(-((x - 1.50) ** 2) / 0.53) + 0.25 * ground.height([x, y]) };
+    }
+    return { kind, start, heading, stones, ...ground };
+  }
+  const stripe = kind === 'gravel' ? [0, WIDTH] : [0.98 + offset * 0.10, 1.65 + offset * 0.10];
+  const roughness = ([x]) => kind !== 'smooth' && x >= stripe[0] && x <= stripe[1] ? 1 : 0;
+  return { kind, stripe, roughness, start, heading, stones: [] };
+}
+
+function mount([x, y], heading, forward, lateral) {
+  const c = Math.cos(heading), s = Math.sin(heading);
+  return [x + c * forward - s * lateral, y + s * forward + c * lateral];
+}
+
+function shelterField([x, y], [sx, sy]) {
+  const radius = Math.hypot(x - sx, y - sy);
+  return { scent: Math.exp(-radius), cover: radius <= ARRIVAL ? 1 : 0 };
+}
+
+export function receptors(world, field, position, heading, feelers) {
+  const scent = (forward, lateral) => field(mount(position, heading, forward, lateral)).scent;
+  const texture = (forward, lateral) => world.roughness(mount(position, heading, forward, lateral));
+  const contact = texture(0, 0);
+  const nose = field(position);
+  return {
+    scent: nose.scent,
+    cover: nose.cover,
+    gradient: [scent(SCENT_ARM, 0) - scent(-SCENT_ARM, 0),
+      scent(0, SCENT_ARM) - scent(0, -SCENT_ARM)],
+    contact,
+    whiskers: whiskerPressure(world.stones ?? [], position, heading),
+    tips: feelers ? [texture(FEELER_ARM, FEELER_SPREAD), texture(FEELER_ARM, -FEELER_SPREAD)]
+      : [contact, contact],
+  };
+}
+
+export function createPillbug({ world = course(), goal = [2.55, 0.82],
+  feelers = true, need = 0.8, energy = 0.84, seed = 1, density = 16, clockAngle = 0,
+  board = frozenBoard(seed, density), avoid = true, scentMode = 'off' } = {}) {
+  const walker = new Crawler(14, 0.95);
+  const stones = world.stones ?? [];
+  if (world.height) {
+    walker.grip = () => {
+      const centre = walker.pos.map(x => x * WALK_UNIT);
+      const middle = world.height(centre);
+      return walker.feet().map(([forward, lateral], leg) => {
+        const foot = mount(centre, walker.th, forward * WALK_UNIT, lateral * WALK_UNIT);
+        const rise = (world.height(foot) - middle) / WALK_UNIT;
+        return clamp((0.5 + rise - walker.h[leg]) / 0.2) * (1 - 0.23 * world.roughness(foot));
+      });
+    };
+  }
+  let position = [...world.start], heading = world.heading, velocity = [0, 0];
+  let phase = clockAngle, spin = 0, curl = 0, turnAway = 0, twin;
+  let rotation = [1, 0, 0, 0], acceleration = [0, 0];
+  let time = 0, arrivedAt = null, destination;
+  let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
+  const energySpent = { curl: 0, walk: 0, roll: 0 };
+  energy = clamp(energy);
+  let sensed, wants, reflexes;
+  let eye, lastScent, ticks = 0, change = 0, influence = 0;
+  setGoal(goal);
+
+  function spend(kind, requested) {
+    const paid = Math.min(energy, requested);
+    energy -= paid;
+    energySpent[kind] += paid;
+    return paid;
+  }
+
+  // Low reserve limits actuator power in either gait.
+  const motorPower = () => clamp(energy / FULL_POWER_RESERVE);
+
+  function setGoal(point) {
+    destination = [clamp(point[0], MARGIN, WIDTH - MARGIN), clamp(point[1], MARGIN, HEIGHT - MARGIN)];
+    arrivedAt = null;
+    eye = undefined;
+    ticks = change = influence = 0;
+    sample();
+  }
+
+  function sample() {
+    sensed = receptors(world, point => shelterField(point, destination), position, heading, feelers);
+    const { scent, cover, contact, tips } = sensed;
+    const [seek] = board.seek(scent, need, cover);
+    const [roll] = board.roll(scent, need, 1 - energy, (tips[0] + tips[1]) / 2, contact);
+    if (scentMode !== 'off') {
+      if (!eye) {
+        eye = scentEye(scent);
+        lastScent = scent;
+      } else if (++ticks === Math.round(.5 / DT)) {
+        ticks = 0;
+        const signal = eye(scent);
+        change = scentMode === 'exact' ? clamp(2.4 * (scent - lastScent), -1, 1) : signal;
+        lastScent = scent;
+      }
+    }
+    // Experimental join at the want port. Leave decisive roll and walk choices alone.
+    const p = clamp(roll);
+    const sign = scentMode === 'reverse' ? -1 : scentMode === 'silent' ? 0 : 1;
+    influence = sign * .65 * change * 4 * p * (1 - p);
+    wants = { seek: clamp(seek), roll: clamp(p + influence) };
+    sensed.scentChange = change;
+    sensed.rollShift = wants.roll - p;
+    const [shell] = board.shell(wants.roll, curl, norm(velocity) / DEFAULT.maxSpeed);
+    const [drive] = board.drive(wants.roll, wants.seek);
+    reflexes = { shell: clamp(shell, -1, 1), drive: clamp(drive) };
+  }
+
+  function walk(steer, power) {
+    const actions = walker.side.map((side, leg) => {
+      // The half turn joins opposite sides to the same phase ring. Reflection
+      // changes the steering sign and preserves the swing/lift readout axes.
+      const angle = phase - Math.floor(leg / 2) * Math.PI * 0.66 + (side < 0 ? Math.PI : 0);
+      const [swing, lift] = board.leg(Math.cos(angle), Math.sin(angle), side * steer / Math.PI);
+      return [power * (swing - walker.a[leg]) / (C.VA * DT),
+        power * (lift - walker.h[leg]) / (C.VH * DT)];
+    });
+    walker.pos = position.map(x => x / WALK_UNIT);
+    walker.th = heading;
+    walker.step(actions);
+    heading = Math.atan2(Math.sin(walker.th), Math.cos(walker.th));
+    const proposed = [
+      clamp(walker.pos[0] * WALK_UNIT, DEFAULT.radius, WIDTH - DEFAULT.radius),
+      clamp(walker.pos[1] * WALK_UNIT, DEFAULT.radius, HEIGHT - DEFAULT.radius),
+    ];
+    const contact = slidePastStones(position, proposed, stones);
+    position = contact.position;
+    stoneContacts += contact.contacts;
+  }
+
+  function roll(steer) {
+    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower(), heading: heading + steer };
+    const { observeEvery, dt } = twin.config;
+    let travelled = 0, roughTravel = 0;
+    for (let tick = 0; tick < observeEvery; tick++) {
+      const current = twin.snapshot().robot.position;
+      if (world.spatial) twin.step(command);
+      else twin.step(command, { surfaceDrag: 50 * world.roughness(current) });
+      const next = twin.snapshot().robot.position;
+      const middle = next.map((value, i) => (value + current[i]) / 2);
+      const distance = Math.hypot(next[0] - current[0], next[1] - current[1]);
+      travelled += distance;
+      roughTravel += distance * world.roughness(middle);
+    }
+    const next = twin.observe();
+    position = next.position;
+    velocity = next.velocity;
+    acceleration = next.acceleration;
+    if (world.spatial) rotation = twin.pose().rotation;
+    if (norm(velocity) > 0.015) heading = Math.atan2(velocity[1], velocity[0]);
+    spin = (spin + norm(velocity) * observeEvery * dt / DEFAULT.radius) % TURN;
+    distanceRolled += travelled;
+    gravelRolled += roughTravel;
+    spend('roll', ENERGY.roll * travelled + ENERGY.rough * roughTravel);
+  }
+
+  function step() {
+    time += DT;
+    const old = position;
+    if (avoid) {
+      const [frontLeft, frontRight, sideLeft, sideRight] = sensed.whiskers;
+      const left = Math.max(frontLeft, sideLeft), right = Math.max(frontRight, sideRight);
+      const clock = Math.sin(phase);
+      const [direct] = board.avoid(left, right, turnAway, clock);
+      const [mirror] = board.avoid(right, left, -turnAway, -clock);
+      const [rest] = board.avoid(0, 0, turnAway, clock);
+      const [restMirror] = board.avoid(0, 0, -turnAway, -clock);
+      // The paired receivers cancel their unloaded response. A passive
+      // leaky state carries the remaining signal between touch samples.
+      turnAway = clamp(0.972 * turnAway + (direct - rest - mirror + restMirror) / 12, -1, 1);
+    }
+    const direction = Math.atan2(sensed.gradient[1], sensed.gradient[0]) + 2.05 * turnAway;
+    const steer = Math.atan2(Math.sin(direction), Math.cos(direction));
+    const usedRoll = Boolean(twin);
+    if (usedRoll) roll(steer);
+
+    // Closing the shell spends energy before the sphere can roll.
+    const nextCurl = clamp(curl + DT * 5 * reflexes.shell);
+    if (nextCurl > curl) {
+      const cost = ENERGY.curl * (nextCurl - curl);
+      const paid = spend('curl', cost);
+      curl = paid === cost ? nextCurl : curl + paid / ENERGY.curl;
+    } else curl = nextCurl;
+    if (usedRoll && curl < 1) {
+      stoneContacts += twin.contactCount('stone');
+      twin = undefined;
+    }
+    if (!usedRoll && curl === 1) {
+      twin = world.spatial ? createSpatialTwin({ start: position, velocity, stones,
+        height: world.height, roughness: world.roughness, spin: rotation }) : createTwin({ start: position, velocity, stones });
+      switches++;
+    }
+
+    // Static muscle friction gives small commands a physical dead band.
+    const power = clamp((wants.seek - 0.065) / 0.45) * motorPower();
+    phase = (phase + TURN * 2.8 * DT * power) % TURN;
+    if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
+
+    const move = position.map((x, i) => x - old[i]);
+    if (!usedRoll) {
+      velocity = move.map(x => x / DT);
+      const travelled = norm(move);
+      distanceWalked += travelled;
+      spend('walk', ENERGY.walk * travelled);
+    }
+
+    // Body reservoirs exchange with exposure and shelter contact.
+    need = clamp(need + DT * (0.024 * (1 - sensed.cover) - 0.55 * sensed.cover));
+    energy = Math.min(1, energy + ENERGY.recharge * DT * sensed.cover);
+    sample();
+
+    // Observer only. Arrival never feeds a sense, desire or motor port.
+    if (arrivedAt === null && sensed.cover && !twin && curl === 0 && norm(velocity) <= 0.12) arrivedAt = time;
+  }
+
+  function pose() {
+    const ground = world.height ?? level;
+    const contacts = walker.feet().map(([x, y], i) => {
+      const point = mount(position, heading, x * WALK_UNIT, y * WALK_UNIT);
+      return [...point, ground(point) + Math.max(0, walker.h[i] - 0.45) * WALK_UNIT];
+    });
+    if (twin && world.spatial) return { ...twin.pose(), feet: contacts };
+    const weight = walker.grip();
+    const [front, back, left, right] = [[0, 1, 2, 3], [10, 11, 12, 13],
+      [0, 2, 4, 6, 8, 10, 12], [1, 3, 5, 7, 9, 11, 13]].map(group => {
+      const total = group.reduce((sum, i) => sum + weight[i], 0);
+      return total ? group.reduce((sum, i) => sum + weight[i] * ground(contacts[i]), 0) / total : ground(position);
+    });
+    const up = [-(front - back) / 0.15, -(left - right) / 0.09, 1];
+    const horizontal = mount([0, 0], heading, up[0], up[1]);
+    return { center: [...position, ground(position) + 0.05 - 0.014 * curl],
+      normal: [...horizontal, 1].map(value => value / Math.hypot(...up)), feet: contacts, rotation };
+  }
+
+  function snapshot() {
+    const posture = twin ? 'roll' : curl === 0 ? 'walk' : reflexes.shell > 0 ? 'curl' : 'uncurl';
+    return {
+      time, position: [...position], pose: pose(), acceleration: [...acceleration], heading, spin, curl, posture, arrivedAt,
+      goal: [...destination], distance: Math.hypot(position[0] - destination[0], position[1] - destination[1]),
+      speed: norm(velocity), need, energy, energySpent: { ...energySpent },
+      senses: { ...sensed, gradient: [...sensed.gradient], tips: [...sensed.tips], whiskers: [...sensed.whiskers] },
+      wants: { ...wants }, reflexes: { ...reflexes, turnAway },
+      feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],
+      distanceWalked, distanceRolled, gravelRolled, switches,
+      stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount('stone') : 0),
+    };
+  }
+  return { step, snapshot, setGoal };
+}

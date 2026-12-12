@@ -44,6 +44,41 @@ Read with `PARTS.md` (the parts list), `ribbon/tree/PLAN_twist.md` (the twist tr
 
 ## 3. The curved tree run downward: decoder / router
 
+**Baseline, 12-11.** On the existing geometry, a receiver picked the nearest
+output socket in the preceding phase. The curved tree was exact from 8 to
+128 leaves in all three jitter seeds, including every live address change.
+At 128 leaves the flat tree got 22–27 addresses right per seed.
+[Results](tree/results/router_probe_20261211.json) ·
+[Replay](../docs/volume/router.html).
+
+**School, 12-11.** A shared gate and distance filter trained at eight
+leaves carried every fresh address and tested live change to 128 leaves
+at ½×–3× emitter density, in three curved seeds. The flat arm failed.
+Mixed-reach training preserved exact routing at 75% socket reach. The
+frozen mixed-reach models passed without phase labels at 1× and 3×
+on three new placements per model. The shorter phase-free curriculum
+missed the three-seed bar.
+[School results](tree/results/router_school_20261211.json) ·
+[Mixed reach](tree/results/router_mixed_reach_20261211.json) ·
+[Phase ablation](tree/results/router_phase_20261211.json).
+
+**Directional sockets, 12-11.** An oriented pair of points supplied
+the emission direction through a shared local angle rule. At half
+reach and without phase labels, 25° and 40° half-angles were exact
+through 128 leaves across three frozen models, three new placements
+and four emitter densities. The radial control failed at 128 leaves.
+[Matched results](tree/results/router_direction_20261211.json).
+
+**Unpaired field receivers, 12-12.** At half reach, the same three frozen
+models used a local emitter axis and a 25° aperture to route through
+independently jittered receiver clouds at ½×–3× density. The unpaired and
+paired arms passed every tree route, live change and withdrawal through
+128 leaves. Both passed the same-phase rival check through 32 leaves.
+At 128 leaves, jitter moved one rival inside both cones at ½×, causing
+one failure per checkpoint. The next test is angular clearance between
+intended and rival receivers under jitter.
+[Run and controls](../log/2026-12-12/0007-unpaired-directional-routing-meets-the-tree-bar.md).
+
 **Idea.**
 - The same hyperbolic tree as `treevol.py`, but the signal enters at the root and travels toward the leaves.
 - Each internal node gets an address bit (first version: given as an input label per node, as the AND/OR tree's gate labels were).

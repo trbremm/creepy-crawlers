@@ -1,0 +1,5 @@
+# Method for the rhythm fly
+
+Start from the animal's cue, need and reaction. Separate recognizing a temporal pattern from steering to the light and from hunger. Use a fixed replay to find out what pulse histories the new part can distinguish. Check that the part stays quiet on the shared prefix, holds its decision between pulse events and releases it after silence. Try a school only when the shape, a port operation or a local rule cannot supply what is missing.
+
+Predict the first failure before running. Keep the pilot fixed while comparing perfect bearing, the visual reader and an open rhythm gate. A low isolated score suggests a problem in the history the part keeps. An isolated pass and a live miss suggests checking pulse extraction or movement before changing the rhythm rule. Check that reflections keep classification invariant and flip lateral bearing. Name the scaffold and the evidence required before a future builder can retire it. The two longer reference guides contain worked examples.

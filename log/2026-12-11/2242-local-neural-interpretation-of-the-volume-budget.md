@@ -1,0 +1,3 @@
+## 2026-12-11 22:42 — Local neural interpretation of the volume budget
+
+Clarification of the 22:40 budget result: the experimental unit is a local neural circuit. The reserve is internal bookkeeping, exposed in the trace for measurement. The demonstrated downstream effect is a change in the ordinary output signal. Arm takeover was an unsupported extrapolation. For a locality test, condition one of two matched sensory patches with a pulse train, leave the other quiet, then give both the same probe. Compare output strength and recovery after different quiet intervals. The current model pools a whole strip; the spatial extent of a local pool is open.

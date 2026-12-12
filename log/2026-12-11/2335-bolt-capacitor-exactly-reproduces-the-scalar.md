@@ -1,0 +1,3 @@
+## 2026-12-11 23:35 — BOLT capacitor exactly reproduces the scalar touch reserve
+
+Used git show ec340eed:volumes/examples/capacitor.json and volumes.engine.execute with entry capacitor, initial_charge=capacity=2, retain=1, drain=false. Each archived relay_local_20261211.json history plus its unit probe used two substeps per tick, current +1/20 then negative demand. Compared both charge states and their spend-phase difference to the independent rational recurrence. All 32 histories, 1143 sensory ticks, passed exactly. Raw summary in docs/energy/results/bolt_capacitor_touch_20261211.json. This tests deterministic scalar reuse with a supplied clock/adapter. No trained spatial implementation or new motor experiment.

@@ -81,5 +81,28 @@
  },
  "ready": true,
  "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
- "minutes": 5.4
+ "minutes": 5.4,
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "RMSE <= 0.08 and choice agreement >= 0.95 at 1x-3x, recorded (fresh worlds 9000+) and synthetic",
+  "seeds": "4 seeds",
+  "source": "PARTS.md Gate cells",
+  "results": {
+   "0.5": "flee RMSE .45-.48 (school); board fails for seed 2",
+   "1": "RMSE .03-.04; meadow 5.5-8.9",
+   "2": "RMSE .05",
+   "3": "RMSE .06"
+  },
+  "fix": "untried: field part",
+  "evidence": [
+   "PARTS.md Gate cells"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

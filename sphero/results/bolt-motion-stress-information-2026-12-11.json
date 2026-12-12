@@ -1,0 +1,3045 @@
+{
+  "bar": 0.1,
+  "curveTolerance": 0.05,
+  "references": {
+    "bounded": {
+      "clean": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 3.7284377541985334e-17,
+        "coverage": 1
+      },
+      "noise": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.0031099280113775878,
+        "coverage": 1
+      },
+      "bias": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.007857337749099403,
+        "coverage": 1
+      },
+      "tilt": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.003370180219994478,
+        "coverage": 1
+      },
+      "gaps": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.05481786563793285,
+        "coverage": 1
+      },
+      "slick": {
+        "routes": 10,
+        "passed": 1,
+        "meanRouteRmse": 0.22259202626167568,
+        "coverage": 1
+      },
+      "mixed": {
+        "routes": 10,
+        "passed": 1,
+        "meanRouteRmse": 0.19034947349770995,
+        "coverage": 1
+      }
+    },
+    "legacy": {
+      "clean": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 5.109622407614214e-18,
+        "coverage": 1
+      },
+      "noise": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.05455698276124778,
+        "coverage": 1
+      },
+      "bias": {
+        "routes": 10,
+        "passed": 0,
+        "meanRouteRmse": 0.49608920002069057,
+        "coverage": 1
+      },
+      "tilt": {
+        "routes": 10,
+        "passed": 9,
+        "meanRouteRmse": 0.06433916077490277,
+        "coverage": 1
+      },
+      "gaps": {
+        "routes": 10,
+        "passed": 0,
+        "meanRouteRmse": 0.007765849922487936,
+        "coverage": 0.09423076923076923
+      },
+      "slick": {
+        "routes": 10,
+        "passed": 10,
+        "meanRouteRmse": 0.05632398279678389,
+        "coverage": 1
+      },
+      "mixed": {
+        "routes": 10,
+        "passed": 0,
+        "meanRouteRmse": 0.015495399140973976,
+        "coverage": 0.10961538461538463
+      }
+    }
+  },
+  "models": [
+    {
+      "history": true,
+      "seed": 11,
+      "finalLoss": 0.005895667709410191,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.08446813385157467,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.0705069982901944,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.07442802926111722,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06834436711924688,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.15049560960981112,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.13329075669226903,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.09825381784993088,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.08635702719778239,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.07231556799684698,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.07498822208259433,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06902691825397163,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.15144685171700553,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.130570778649541,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.09864237914210669,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.0867664198318806,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.07296764367650486,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.07469697641219185,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06887072837516398,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.15148357266739698,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.1307011058697007,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.09967237024589562,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.08853943900893554,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.07425032244074022,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.07639072244240533,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.07057720895567836,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.15255648870417127,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.12828911297647744,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.09844588742234726,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.00720999688304146,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.04488945,
+                "retainedBits": 1.96773798,
+                "lostBits": 0.35419012,
+                "leakedBits": 1.07715148,
+                "rmse": 0.11213895
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.82050383,
+                "retainedBits": 1.93354786,
+                "lostBits": 0.38838024,
+                "leakedBits": 0.88695598,
+                "rmse": 0.11213895
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.02704064244925271,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.38153709,
+                "rmse": 0.18011608
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.36888407,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.04695598,
+                "rmse": 0.18011608
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.07311867331362573,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.02346519,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.70153709,
+                "rmse": 0.18696052
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.36888407,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.04695598,
+                "rmse": 0.18696052
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.006438598691841622,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.65366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.33173259,
+                "rmse": 0.12574947
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.15907957,
+                "retainedBits": 2.19212359,
+                "lostBits": 0.1298045,
+                "leakedBits": 0.96695598,
+                "rmse": 0.12574947
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.06631986457369166,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.38153709,
+                "rmse": 0.24493218
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.39907957,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.07715148,
+                "rmse": 0.24493218
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.1330495892635285,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.13366069,
+                "retainedBits": 2.24192809,
+                "lostBits": 0.08,
+                "leakedBits": 1.89173259,
+                "rmse": 0.29430903
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.26927507,
+                "retainedBits": 2.00192809,
+                "lostBits": 0.32,
+                "leakedBits": 1.26734698,
+                "rmse": 0.29430903
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            0.09711278975009918,
+            -1.8629835452088628e-9
+          ],
+          [
+            0.12117566168308258,
+            5.3572080799257904e-11
+          ],
+          [
+            0.10255233198404312,
+            5.330273111781025e-9
+          ],
+          [
+            0.0885753408074379,
+            7.93015608735459e-9
+          ]
+        ],
+        [
+          [
+            -0.09711278975009918,
+            -6.222077963968786e-9
+          ],
+          [
+            -0.12117568403482437,
+            2.6983856815654406e-10
+          ],
+          [
+            -0.10255234688520432,
+            -3.3474152338897056e-9
+          ],
+          [
+            -0.0885753408074379,
+            -8.163590692333855e-9
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0.19422557950019842,
+        0.24235134571790695,
+        0.20510467886924763,
+        0.17715068161487652
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.09333492041543273
+      },
+      "historyCut": {
+        "exam": {
+          "clean": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.07953754131349566,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06501800981558191,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.06580444945062366,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06188071027810863,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17566812382975386,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.16520742330485516,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1404281966722895,
+            "coverage": 1
+          }
+        },
+        "curves": {
+          "selection": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.0048459087430269285,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.44888407,
+                  "retainedBits": 1.98734698,
+                  "lostBits": 0.33458112,
+                  "leakedBits": 1.46153709,
+                  "rmse": 0.09716036
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.40385619,
+                  "retainedBits": 1.82631371,
+                  "lostBits": 0.49561438,
+                  "leakedBits": 0.57754248,
+                  "rmse": 0.09716036
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.038632714285640204,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.58131528,
+                  "retainedBits": 1.35977818,
+                  "lostBits": 0.96214991,
+                  "leakedBits": 1.22153709,
+                  "rmse": 0.23057718
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.06904104,
+                  "retainedBits": 1.18208506,
+                  "lostBits": 1.13984303,
+                  "leakedBits": 0.88695598,
+                  "rmse": 0.23057718
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.0773460880872769,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.73366069,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.41173259,
+                  "rmse": 0.15522974
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.20888407,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.88695598,
+                  "rmse": 0.15522974
+                }
+              ]
+            }
+          ],
+          "validation": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.026221387792470054,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.69366069,
+                  "retainedBits": 1.68192809,
+                  "lostBits": 0.64,
+                  "leakedBits": 1.01173259,
+                  "rmse": 0.13629979
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.64229219,
+                  "retainedBits": 1.64514071,
+                  "lostBits": 0.67678738,
+                  "leakedBits": 0.99715148,
+                  "rmse": 0.13629979
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.08405843017585674,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.19326969,
+                  "retainedBits": 1.70153709,
+                  "lostBits": 0.620391,
+                  "leakedBits": 1.49173259,
+                  "rmse": 0.29816481
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.17923654,
+                  "retainedBits": 1.18208506,
+                  "lostBits": 1.13984303,
+                  "leakedBits": 0.99715148,
+                  "rmse": 0.29816481
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.13938352214539185,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.40307419,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.08114609,
+                  "rmse": 0.22478766
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.27326969,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.95134159,
+                  "rmse": 0.22478766
+                }
+              ]
+            }
+          ]
+        },
+        "maxCurveChange": {
+          "selection": 0.18394031554826226,
+          "validation": 0.22117644726687916
+        },
+        "accepted": false
+      }
+    },
+    {
+      "history": true,
+      "seed": 29,
+      "finalLoss": 0.005260104313492775,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.06419269632111804,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.051782162637082574,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.06477112580345964,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.04907430151063912,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13511807386604496,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.15158848038039247,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13244684729656891,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.06670165423228036,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05355696827229574,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.0645901175024026,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.050149355295438736,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1360967696979392,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.1485193912505908,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13354700898491628,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06725710340656238,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05432327207651422,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.06385436964227154,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.050341940845404644,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1361281766040657,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.1486065511597031,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.1353625381589268,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06946066507322103,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05570711854192224,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.06530328500769772,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.0521903797143774,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13725119779528147,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.14608405757261256,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13370682354037747,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.007607701291435333,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.97366069,
+                "retainedBits": 2.16192809,
+                "lostBits": 0.16,
+                "leakedBits": 1.81173259,
+                "rmse": 0.08319512
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.98449845,
+                "retainedBits": 1.90734698,
+                "lostBits": 0.41458112,
+                "leakedBits": 1.07715148,
+                "rmse": 0.08319512
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.057899304319287824,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.05366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.73173259,
+                "rmse": 0.17320813
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.24192809,
+                "lostBits": 0.08,
+                "leakedBits": 1.46153709,
+                "rmse": 0.17320813
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.10869530146652144,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.13366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.81173259,
+                "rmse": 0.17066669
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 4.02346519,
+                "retainedBits": 2.24192809,
+                "lostBits": 0.08,
+                "leakedBits": 1.78153709,
+                "rmse": 0.17066669
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.02970921490991227,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.67326969,
+                "retainedBits": 2.10153709,
+                "lostBits": 0.220391,
+                "leakedBits": 1.57173259,
+                "rmse": 0.09879006
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.31907957,
+                "retainedBits": 2.08192809,
+                "lostBits": 0.24,
+                "leakedBits": 1.23715148,
+                "rmse": 0.09879006
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.10702154074295515,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.97366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.65173259,
+                "rmse": 0.24603892
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.54346519,
+                "retainedBits": 2.08192809,
+                "lostBits": 0.24,
+                "leakedBits": 1.46153709,
+                "rmse": 0.24603892
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.17253912336413674,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.02153709,
+                "lostBits": 0.300391,
+                "leakedBits": 1.68192809,
+                "rmse": 0.27478602
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.78346519,
+                "retainedBits": 2.10153709,
+                "lostBits": 0.220391,
+                "leakedBits": 1.68192809,
+                "rmse": 0.27478602
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            0.11554194986820221,
+            1.0661825200486419e-8
+          ],
+          [
+            0.15068060159683228,
+            2.076376404147595e-9
+          ],
+          [
+            0.11673065274953842,
+            -7.68886843083294e-10
+          ],
+          [
+            0.08561409264802933,
+            -9.27684651319538e-10
+          ]
+        ],
+        [
+          [
+            -0.11554193496704102,
+            -1.4407760540180448e-9
+          ],
+          [
+            -0.15068060159683228,
+            4.104458994902416e-9
+          ],
+          [
+            -0.11673065274953842,
+            4.227786176702608e-10
+          ],
+          [
+            -0.08561409264802933,
+            3.5508493922975504e-9
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0.23108388483524353,
+        0.30136120319366455,
+        0.23346130549907684,
+        0.17122818529605868
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.08880296850485025
+      },
+      "historyCut": {
+        "exam": {
+          "clean": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.0802019742786795,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06619655240465463,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.07483473425926587,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06317751047333477,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17486654900942616,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.18064898910621355,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.18427013154671334,
+            "coverage": 1
+          }
+        },
+        "curves": {
+          "selection": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.023610736835788928,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.91326969,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.59134159,
+                  "rmse": 0.08719615
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.36888407,
+                  "retainedBits": 1.98734698,
+                  "lostBits": 0.33458112,
+                  "leakedBits": 1.38153709,
+                  "rmse": 0.08719615
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.06999630596497806,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.07248769,
+                  "retainedBits": 1.58075509,
+                  "lostBits": 0.741173,
+                  "leakedBits": 1.49173259,
+                  "rmse": 0.22492777
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.69151078,
+                  "retainedBits": 1.35977818,
+                  "lostBits": 0.96214991,
+                  "leakedBits": 1.33173259,
+                  "rmse": 0.22492777
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.11259766725826545,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.30346519,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.98153709,
+                  "rmse": 0.14070029
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.88488945,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.56296136,
+                  "rmse": 0.14070029
+                }
+              ]
+            }
+          ],
+          "validation": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.056276599809810465,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.29779681,
+                  "retainedBits": 1.72606422,
+                  "lostBits": 0.59586388,
+                  "leakedBits": 1.57173259,
+                  "rmse": 0.13326836
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.04385619,
+                  "retainedBits": 1.68192809,
+                  "lostBits": 0.64,
+                  "leakedBits": 1.36192809,
+                  "rmse": 0.13326836
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.12290389189053369,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 4.05366069,
+                  "retainedBits": 2.16192809,
+                  "lostBits": 0.16,
+                  "leakedBits": 1.89173259,
+                  "rmse": 0.28777454
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.21287869,
+                  "retainedBits": 1.75134159,
+                  "lostBits": 0.5705865,
+                  "leakedBits": 1.46153709,
+                  "rmse": 0.28777454
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.17806701671695715,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.53287869,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.21095059,
+                  "rmse": 0.22541914
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.17868857,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.85676048,
+                  "rmse": 0.22541914
+                }
+              ]
+            }
+          ]
+        },
+        "maxCurveChange": {
+          "selection": 0.15900348507355808,
+          "validation": 0.18388181647624316
+        },
+        "accepted": false
+      }
+    },
+    {
+      "history": true,
+      "seed": 47,
+      "finalLoss": 0.0025143525563180447,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.0561144928775588,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04733328244492791,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.06228171391212254,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.044613308221329535,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1326553492507561,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.16436424884735962,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13269560456569607,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.057798123369339836,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04822249018974569,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.06138807154366181,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04502285463093053,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13363240543423605,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1610342715309273,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13340393615357038,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05841503210563829,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.048932379638102305,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06063988069368252,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04550762716317974,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13366200192495792,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.16110682521779243,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13500046731589901,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05998386902859948,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.049714509548986714,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06169811480582156,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04644633809237993,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13482779674401943,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.1583700499923247,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.13317418328955843,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.007856776735851244,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.78346519,
+                "retainedBits": 2.13173259,
+                "lostBits": 0.1901955,
+                "leakedBits": 1.65173259,
+                "rmse": 0.08756207
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.09469395,
+                "retainedBits": 1.93754248,
+                "lostBits": 0.38438562,
+                "leakedBits": 1.15715148,
+                "rmse": 0.08756207
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.057629406629626734,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.13366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.81173259,
+                "rmse": 0.16698544
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.38153709,
+                "rmse": 0.16698544
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.11405495472959008,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.21366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.89173259,
+                "rmse": 0.16290201
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.78346519,
+                "retainedBits": 2.24192809,
+                "lostBits": 0.08,
+                "leakedBits": 1.54153709,
+                "rmse": 0.16290201
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.02755002625282256,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.21366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.89173259,
+                "rmse": 0.09233902
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.10927507,
+                "retainedBits": 2.03212359,
+                "lostBits": 0.2898045,
+                "leakedBits": 1.07715148,
+                "rmse": 0.09233902
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.11069993803437045,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 4.00385619,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.68192809,
+                "rmse": 0.22933315
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.65366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.33173259,
+                "rmse": 0.22933315
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.18396972780378373,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.89366069,
+                "retainedBits": 2.21173259,
+                "lostBits": 0.1101955,
+                "leakedBits": 1.68192809,
+                "rmse": 0.27194007
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 3.54346519,
+                "retainedBits": 2.05173259,
+                "lostBits": 0.2701955,
+                "leakedBits": 1.49173259,
+                "rmse": 0.27194007
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            0.15674415230751038,
+            -6.385812767462085e-9
+          ],
+          [
+            0.15849369764328003,
+            2.103934138020236e-9
+          ],
+          [
+            0.13340118527412415,
+            2.9582907234981803e-9
+          ],
+          [
+            0.10374700278043747,
+            1.3530553344409668e-9
+          ]
+        ],
+        [
+          [
+            -0.15674415230751038,
+            -1.0928943305898997e-9
+          ],
+          [
+            -0.15849366784095764,
+            -8.040842991441366e-10
+          ],
+          [
+            -0.13340118527412415,
+            -6.711389222147091e-10
+          ],
+          [
+            -0.10374700278043747,
+            1.1040128811146133e-9
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0.31348830461502075,
+        0.31698736548423767,
+        0.2668023705482483,
+        0.20749400556087494
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.08950005816568185
+      },
+      "historyCut": {
+        "exam": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.06872132144027253,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05738404220277018,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.06881360877623542,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.05459795058553106,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17332338994232063,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.19310244374979046,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.18968649467034,
+            "coverage": 1
+          }
+        },
+        "curves": {
+          "selection": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.0222669486009926,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.91326969,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.59134159,
+                  "rmse": 0.0886106
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.23907957,
+                  "retainedBits": 1.98734698,
+                  "lostBits": 0.33458112,
+                  "leakedBits": 1.25173259,
+                  "rmse": 0.0886106
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.07171677093554478,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.18268319,
+                  "retainedBits": 1.58075509,
+                  "lostBits": 0.741173,
+                  "leakedBits": 1.60192809,
+                  "rmse": 0.22247326
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.58131528,
+                  "retainedBits": 1.35977818,
+                  "lostBits": 0.96214991,
+                  "leakedBits": 1.22153709,
+                  "rmse": 0.22247326
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.11873951553582246,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.68385619,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.36192809,
+                  "rmse": 0.12282481
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.29947057,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.97754248,
+                  "rmse": 0.12282481
+                }
+              ]
+            }
+          ],
+          "validation": [
+            {
+              "tick": 34,
+              "trials": 25,
+              "peakSecondDifference": 0.056255642522709176,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.29779681,
+                  "retainedBits": 1.72606422,
+                  "lostBits": 0.59586388,
+                  "leakedBits": 1.57173259,
+                  "rmse": 0.1325424
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 2.85366069,
+                  "retainedBits": 1.68192809,
+                  "lostBits": 0.64,
+                  "leakedBits": 1.17173259,
+                  "rmse": 0.1325424
+                }
+              ]
+            },
+            {
+              "tick": 52,
+              "trials": 25,
+              "peakSecondDifference": 0.12919635842583654,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 4.05366069,
+                  "retainedBits": 2.16192809,
+                  "lostBits": 0.16,
+                  "leakedBits": 1.89173259,
+                  "rmse": 0.28358563
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.21287869,
+                  "retainedBits": 1.75134159,
+                  "lostBits": 0.5705865,
+                  "leakedBits": 1.46153709,
+                  "rmse": 0.28358563
+                }
+              ]
+            },
+            {
+              "tick": 86,
+              "trials": 25,
+              "peakSecondDifference": 0.19046122107158028,
+              "information": [
+                {
+                  "width": 0.025,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.61287869,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 1.29095059,
+                  "rmse": 0.20564222
+                },
+                {
+                  "width": 0.05,
+                  "targetBits": 2.32192809,
+                  "outputBits": 3.01469395,
+                  "retainedBits": 2.32192809,
+                  "lostBits": 0,
+                  "leakedBits": 0.69276586,
+                  "rmse": 0.20564222
+                }
+              ]
+            }
+          ]
+        },
+        "maxCurveChange": {
+          "selection": 0.20672104745852113,
+          "validation": 0.22028375936481223
+        },
+        "accepted": false
+      }
+    },
+    {
+      "history": false,
+      "seed": 11,
+      "finalLoss": 0.007933282293379307,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.100665360235383,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08410871534795493,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08749204040589985,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.08168387270076057,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17900011120461115,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.13463038249730275,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.12044206803127981,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.10296771546198727,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08642117187004339,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08895234292407288,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.0826022162115305,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17942491049208015,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.1327150440667797,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.12031198714889516,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.10329923953400943,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08703040188115808,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08884594848835477,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.08210519892351273,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.1794901680893975,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.13291316166140832,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.12111533829767158,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.10578600985263589,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.08885058529107796,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 6,
+            "meanRouteRmse": 0.09101289498779092,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 7,
+            "meanRouteRmse": 0.0846787521636252,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.18012101363207206,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.13098400205590033,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 3,
+            "meanRouteRmse": 0.11970960730390445,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.0065757933169468714,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.04721031,
+                "retainedBits": 1.92025434,
+                "lostBits": 0.40167376,
+                "leakedBits": 1.12695598,
+                "rmse": 0.12691025
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.22268319,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.57754248,
+                "rmse": 0.12691025
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.016859659547149016,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.27248769,
+                "retainedBits": 1.24114609,
+                "lostBits": 1.080782,
+                "leakedBits": 1.03134159,
+                "rmse": 0.2456478
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.17923654,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.99715148,
+                "rmse": 0.2456478
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.04687129091248856,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.70346519,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.38153709,
+                "rmse": 0.1817173
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.80488945,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.48296136,
+                "rmse": 0.1817173
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.005220794082249699,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.67248769,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 1.02734698,
+                "rmse": 0.15893213
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.48229219,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.83715148,
+                "rmse": 0.15893213
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.047293497451190526,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.91508495,
+                "retainedBits": 1.39315686,
+                "lostBits": 0.92877124,
+                "leakedBits": 1.52192809,
+                "rmse": 0.32220085
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.17923654,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.99715148,
+                "rmse": 0.32220085
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.09521348882152514,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.04888407,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.72695598,
+                "rmse": 0.25369805
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.51611821,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.19419012,
+                "rmse": 0.25369805
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ]
+        ],
+        [
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ],
+          [
+            3.956318779529955e-12,
+            -5.888105975015989e-11
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.10410557834172107
+      }
+    },
+    {
+      "history": false,
+      "seed": 29,
+      "finalLoss": 0.006380168721079826,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.06881124160911704,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05362596406518104,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05722752558489641,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.05123616586403727,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17186827452091233,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.16374102263583062,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13293406113468775,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.07172303129294526,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.05622130529263388,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.05842015841895337,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.05235269200677138,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17227161022721668,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.16102585516286239,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13213234999997392,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.07226778441752538,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.057116147848077746,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.05818336733226783,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.05209017577694931,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17234730962642164,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.16114709996336118,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13285271893401054,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.07468166137221863,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.058847472503254714,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 8,
+            "meanRouteRmse": 0.0605564559683381,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 9,
+            "meanRouteRmse": 0.054580201128276606,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.17256746765890338,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.15879252333945248,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 2,
+            "meanRouteRmse": 0.13117423432427822,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.00616022595304702,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.82346519,
+                "retainedBits": 1.82631371,
+                "lostBits": 0.49561438,
+                "leakedBits": 0.99715148,
+                "rmse": 0.11123866
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.22268319,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.57754248,
+                "rmse": 0.11123866
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.05041066843655661,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.36943204,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 1.18734698,
+                "rmse": 0.23565164
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.06904104,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.88695598,
+                "rmse": 0.23565164
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.09623863159630147,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.17868857,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.85676048,
+                "rmse": 0.14646518
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.32192809,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0,
+                "rmse": 0.14646518
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.028218669638292886,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.35248769,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.70734698,
+                "rmse": 0.1413049
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.61209669,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.96695598,
+                "rmse": 0.1413049
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.09711677860884817,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.17923654,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.99715148,
+                "rmse": 0.31078015
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.06904104,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.88695598,
+                "rmse": 0.31078015
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.15945269415053687,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.80488945,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.48296136,
+                "rmse": 0.228284
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.85469395,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.53276586,
+                "rmse": 0.228284
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ]
+        ],
+        [
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ],
+          [
+            -3.6271038256208143e-11,
+            -3.048822028173248e-10
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.09488869360479484
+      }
+    },
+    {
+      "history": false,
+      "seed": 47,
+      "finalLoss": 0.004218117333948612,
+      "exam": {
+        "8": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04930753958438534,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.037947610091634706,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.042654488627665146,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.03550688311095872,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.16925443991579586,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.1826092141598913,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.14696686312182397,
+            "coverage": 1
+          }
+        },
+        "16": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05161529353557086,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.039334402104435576,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04285577014084494,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.03587224364375871,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.16948353188783818,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.17951144311788547,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.1460671300949488,
+            "coverage": 1
+          }
+        },
+        "32": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05241113350152528,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04038373984922526,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.0424855167309919,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.03622587692910094,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.16958994215518847,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.17961510385022375,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.14691259643414614,
+            "coverage": 1
+          }
+        },
+        "48": {
+          "clean": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.05444314219217641,
+            "coverage": 1
+          },
+          "noise": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.04158284465492076,
+            "coverage": 1
+          },
+          "bias": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.044586966449448616,
+            "coverage": 1
+          },
+          "tilt": {
+            "routes": 10,
+            "passed": 10,
+            "meanRouteRmse": 0.03783065737839199,
+            "coverage": 1
+          },
+          "gaps": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.16974262809092772,
+            "coverage": 1
+          },
+          "slick": {
+            "routes": 10,
+            "passed": 1,
+            "meanRouteRmse": 0.17696474620933306,
+            "coverage": 1
+          },
+          "mixed": {
+            "routes": 10,
+            "passed": 0,
+            "meanRouteRmse": 0.14482742369071233,
+            "coverage": 1
+          }
+        }
+      },
+      "curves": {
+        "selection": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.005823151603309339,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.05287869,
+                "retainedBits": 2.08592271,
+                "lostBits": 0.23600538,
+                "leakedBits": 0.96695598,
+                "rmse": 0.11007397
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.40385619,
+                "retainedBits": 1.82631371,
+                "lostBits": 0.49561438,
+                "leakedBits": 0.57754248,
+                "rmse": 0.11007397
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.05511248337628223,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.38268319,
+                "retainedBits": 1.24114609,
+                "lostBits": 1.080782,
+                "leakedBits": 1.14153709,
+                "rmse": 0.23205002
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.06904104,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 0.88695598,
+                "rmse": 0.23205002
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.10762742267449293,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.49366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 1.17173259,
+                "rmse": 0.11793745
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.85469395,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.53276586,
+                "rmse": 0.11793745
+              }
+            ]
+          }
+        ],
+        "validation": [
+          {
+            "tick": 34,
+            "trials": 25,
+            "peakSecondDifference": 0.02979955430427452,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 2.46268319,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.81754248,
+                "rmse": 0.13546033
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.22268319,
+                "retainedBits": 1.64514071,
+                "lostBits": 0.67678738,
+                "leakedBits": 0.57754248,
+                "rmse": 0.13546033
+              }
+            ]
+          },
+          {
+            "tick": 52,
+            "trials": 25,
+            "peakSecondDifference": 0.10810550457003815,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.04721031,
+                "retainedBits": 1.74567322,
+                "lostBits": 0.57625488,
+                "leakedBits": 1.30153709,
+                "rmse": 0.30632017
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.28943204,
+                "retainedBits": 1.18208506,
+                "lostBits": 1.13984303,
+                "leakedBits": 1.10734698,
+                "rmse": 0.30632017
+              }
+            ]
+          },
+          {
+            "tick": 86,
+            "trials": 25,
+            "peakSecondDifference": 0.17928835252024722,
+            "information": [
+              {
+                "width": 0.025,
+                "targetBits": 2.32192809,
+                "outputBits": 3.09366069,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.77173259,
+                "rmse": 0.19925083
+              },
+              {
+                "width": 0.05,
+                "targetBits": 2.32192809,
+                "outputBits": 2.80488945,
+                "retainedBits": 2.32192809,
+                "lostBits": 0,
+                "leakedBits": 0.48296136,
+                "rmse": 0.19925083
+              }
+            ]
+          }
+        ]
+      },
+      "witness": [
+        [
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ]
+        ],
+        [
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ],
+          [
+            -2.0064830352772844e-10,
+            -3.3793409737192803e-10
+          ]
+        ]
+      ],
+      "witnessDistances": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacyMatched": {
+        "ticks": 2706,
+        "legacyRmse": 0.2226673853668759,
+        "schoolRmse": 0.09375043150439391
+      }
+    }
+  ]
+}

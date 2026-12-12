@@ -8,6 +8,41 @@ components. The aim is to design a brain on purpose and to *see* what each part 
 
 Every claim below says how many independent runs (seeds) it rests on, because single runs have misled us before.
 
+Creature mini schools train emotional reactions. A hungry animal can learn to want a fish, then use its existing senses and limbs to reach for it. Start with the [agent guide](AGENTS.md) and the [worked school design](SCHOOLS.md#think-like-this).
+
+The [blind creature handoff benchmark](fly/creature_handoff/README.md) tests whether fresh agents can build a new behavior from a prepared shelf and replace an ideal sensor in live flight.
+The [rhythm fly follow-up](fly/rhythm_handoff/README.md) tests whether they can also build a missing part and verify it both on its own and in the body.
+
+**Developing a volume?** Start with [How to develop a new volume](DEVELOP_VOLUMES.md). It covers choosing geometry and wiring, testing a shape against controls, and taking a part from an exact reference to a trained volume.
+
+## Quickstart
+
+Run both examples from the repository root and use fresh paths for the output files.
+
+### Exact latch
+
+Requires Python 3.10+ and its standard library.
+
+```sh
+python -m volumes build volumes/examples/latch.json --out latch-artifact.json
+python -m volumes verify latch-artifact.json
+```
+
+In the `early_write` case, a write arrives at tick 0. Verify prints `held = false` at tick 0 and `held = true` at tick 1 because the set connection reads the previous tick's pulse.
+
+To try a same-tick write, copy [the latch descriptor](volumes/examples/latch.json). In the copy, replace `modules.bench.nodes.state.inputs.set` with `"pulse.out"` and set the `early_write` tick 0 expectation to `true`. Build the copy to a fresh artifact path and verify it. Tick 0 now reports `held = true`.
+
+### Frozen fly
+
+Requires Python 3.10+ and Node.js 22 on PATH. The build uses the checked-in weights and verification runs on CPU with no training or calibration.
+
+```sh
+python -m volumes build volumes/boards/fly-frozen.json --out fly-artifact.json
+python -m volumes verify fly-artifact.json
+```
+
+Verify compares 120 output arrows over 24 ticks with the recorded outputs from worlds 751 and 787, resetting the board before tick 12. See the [artifact and replay details](volumes/README.md#build-and-verify-the-frozen-fly).
+
 ## Seams: change what a volume computes by changing its shape
 
 The clearest result so far. A looping volume adds numbers one bit per slice; the carry runs round the loop as activity, not along a
@@ -27,16 +62,13 @@ Animated explainer, running the real trained weights in the browser:
 ## The method in five steps
 
 1. **A rule.** A few numbers that say how one neuron reacts to its near neighbours.
-2. **A volume.** The same rule at every place, with no wires: each neuron is a point placed by training, and how strongly two points
-   act on each other follows their distance through one curve shared by the whole volume. (Early volumes sat on fixed grids with links
-   to their neighbours; the method has since dropped wiring.)
-3. **A school.** Each skill is trained alone, in a small world where it is the only way to score, seeing only the senses it needs,
-   easy cases first. Then it is frozen.
+2. **A volume.** Points share a local rule. Their layout and connections decide what each point can hear. Some volumes use distance to
+   weight nearby points. Others use explicit neighbor links or ports where a signal must follow a particular path or cross a seam.
+3. **A school.** For behavior, vary a sensed cue and a need, then measure the urge they elicit. For a supporting part, test the operation its consumer needs. Freeze the part and test its contribution in the assembled board on fresh cases.
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,
    standard interfaces that fix what a signal means. Some changes need no retraining: a seam, a twist (NOT on a tree branch), a
    negated twin, a mirror for the other side of the body. See [`PARTS.md`](PARTS.md).
-5. **A creature.** Parts are joined into a body that walks, senses, chooses and remembers. Some glue (the chooser, some plumbing) is
-   still written by hand, and the notes say where.
+5. **A creature.** Join the parts in a body. Use handwritten scaffolds for missing capabilities so the creature can run while its schools develop. Replace one scaffold at a time and test the change in the same body. [Build with scaffolding](SCHOOLS.md#build-with-scaffolding)
 
 ## What it rests on
 
@@ -50,21 +82,33 @@ Animated explainer, running the real trained weights in the browser:
 | Ports join parts | with a labelled port, random boards of parts ≥ 90% exact | 40/40 at 16 and 32 bits, 39/40 at 64 |
 | Skills compose | under a hand-written chooser, each skill seeing only its own senses; a learned chooser matched it but didn't beat it | 3 seeds |
 
-What fails or is still by hand is on the site's method page (section 8) and in the notes.
+The [method page](docs/method/index.html#limits) describes current limits. The [experiment guide](SCHOOLS.md#choosing-the-next-test) pairs recent results with the next comparison to make.
 
 ## Where things are
 
 | Folder | What |
 |---|---|
 | `docs/` | the GitHub Pages site: method (`index.html`), field notes (`notes/`), demos and volume viewers. See `docs/README.md`. |
-| `ribbon/` | **the main line:** point-cloud volumes shaped to the problem: loops and seams, ports and boards of parts, curved trees (`ribbon/tree/`) |
-| `walk/` | the creature: legs, segment chains, skill schools, memory lobes, hub, tentacle toy, browser demos (`walk/web/`) |
+| `ribbon/` | **the main line in ROADMAP:** point-cloud volumes shaped to the problem: loops and seams, ports and boards of parts, curved trees (`ribbon/tree/`) |
+| `library/` | the shelf code most creatures share: field parts, density schools, bend steering, reversing, antennae boards, calibration, energy |
+| `volumes/` | the volume compiler: JSON descriptors built and verified into artifacts (exact latch, frozen fly), Godot export (see Quickstart) |
+| `sphero/` | **BOLT**, a simulated twin of the Sphero BOLT and SPRK+ robots, with a Bluetooth host for the real ones (toy `docs/bolt/`; no floor trial on a real robot yet) |
+| `pillbug/` | a fourteen-legged walker that curls up to roll (toy `docs/pillbug/`) |
+| `fly/` | the flying fruit fly: five copies of one trained arrow adder, social and rejoin probes, agent handoff benchmarks |
+| `walk/` | crawlers, snakes and millipedes, skill schools, memory lobes, the tentacle, the critters demo (`walk/web/`) |
+| `bug/` | the millipede whose whole controller is trained parts joined through ports |
+| `biped/` | the human biped (with arms) in MuJoCo: stand, walk, effort on slopes, the spatial body |
+| `memory/`, `neurons/`, `decide/` | memory rings and reflexes, typed neurons (inhibitory pool, plastic links), action selection |
+| `vision/`, `water/`, `spider/`, `hopper/` | eye-ring schools, water creatures, the web spinner, the peering grasshopper |
+| `energy/`, `tm/` | energy budgets of assembled creatures and pruning; imprecise Turing machines from volumes |
+| `agent_shelf/` | the "hive": routing questions between small local language models |
+| `rationality/` | a deferred research backlog (discovering laws as abstractions); no work yet |
 | `ca/` | Game of Life volumes, transplants, spatial arithmetic between volumes (no longer a target) |
 | `arith/` | long binary addition with a gated, settling 1-D volume (superseded by the ribbon loops) |
 | `swarm/` | learning a flock's hidden rule |
 | `cog*/` | cognition schools; each has predictions written before running and its results |
 | `rings/` | living rings: a ring of cells with one shared rule, fitted to a camera image (JavaScript) |
-| `tissue/` | tissue classification by counting cells (plan and first runs) |
+| `tissue/` | tissue classification by counting cells (paused) |
 
 ## The lab notebook
 
@@ -72,6 +116,9 @@ What fails or is still by hand is on the site's method page (section 8) and in t
 - [`log/`](log/): every run, with its command, seeds and numbers. From 2026-12-08 one file per entry (`log/<day>/<HHMM>-<slug>.md`,
   new ones with `python log/new.py "Title"`); earlier days one file each. `python log/show.py` prints the index.
 - [`PARTS.md`](PARTS.md): datasheets for finished parts and the standard interfaces.
+- [`BACKLOG.md`](BACKLOG.md): the research backlog and the queue of handwritten parts waiting for a school.
+- [`debt/`](debt/README.md): work Claude and ChatGPT/Codex owe each other (`python debt/show.py`).
+- [`AGENTS.md`](AGENTS.md): the agent roles (director, integrator, supervisor, researcher, reviewer) and how to work here.
 - The development history, chapter by chapter: <https://trbremm.github.io/creepy-crawlers/notes/>.
 
 ## Running

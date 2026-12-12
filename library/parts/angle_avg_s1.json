@@ -39,5 +39,28 @@
  "log": "LOG 2026-12-08 (shelf retrain with averaging)",
  "version": "v1",
  "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05",
- "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))"
+ "held": "meets its bar but falls below the worst ready old part on a datasheet test, or its job keeps the old parts (LOG 2026-12-08 (shelf retrain with averaging, results))",
+ "density": {
+  "verdict": "holds-1x-3x",
+  "tested": {
+   "0.5": false,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "the gain the twist makes (cos of the arrow angle) within RMSE 0.10, 400-tick sequences",
+  "seeds": "4 parts x 3 fresh clouds",
+  "source": "library/results/density_sweep_1212.json",
+  "results": {
+   "0.5": ".06-.41 gain RMSE",
+   "1": ".06-.10",
+   "2": ".07-.11",
+   "3": ".06-.12"
+  },
+  "fix": "angle_field_s1-3 (12-12) hold 0.5x: .08-.16",
+  "evidence": [
+   "library/results/density_sweep_1212.json"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

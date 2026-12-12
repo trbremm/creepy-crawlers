@@ -29,9 +29,10 @@ def settle(R): return int(round(8 * R + 10))          # steps given to a sphere 
 
 
 class Shape:
-    def __init__(self, R):
+    def __init__(self, R, *, geometry=None):
+        geometry = GEO if geometry is None else geometry
         self.R = R; area = 4 * math.pi * R * R; n = int(round(area / (SPACING ** 2 * math.sqrt(3) / 2)))
-        if GEO == 'sphere':
+        if geometry == 'sphere':
             k = np.arange(n) + 0.5; z = 1 - 2 * k / n; th = math.pi * (1 + 5 ** 0.5) * k; r = np.sqrt(1 - z * z)
             X = np.stack([r * np.cos(th), r * np.sin(th), z], 1); D = R * np.arccos(np.clip(X @ X.T, -1, 1))    # distance along the surface
             self.opp = np.argmin(X @ X.T, 1)                                                                     # the point opposite each point
@@ -54,12 +55,12 @@ class Vol(torch.nn.Module):
         self.M = r(4, C, C, sc=1.0 / math.sqrt(C)); self.A = r(C, C, sc=0.3 / math.sqrt(C)); self.bias = r(C, sc=0.1); self.gin = r(C, sc=1.0)
         self.G = r(C, C, sc=0.3 / math.sqrt(C)); self.bg = torch.nn.Parameter(torch.full((C,), 1.0)); self.ro = r(C, sc=0.5); self.c = torch.nn.Parameter(torch.tensor([-2.0]))
 
-    def run(self, sh, src, steps, noise=0.0):
+    def run(self, sh, src, steps, noise=0.0, *, pulse_at=1, pulse=True):
         Bn = len(src); h = torch.zeros(Bn, sh.n, C); x = bump(sh, src) if BUMP or src.dim() == 2 else torch.zeros(Bn, sh.n).index_put_((torch.arange(Bn), src), torch.tensor(1.0)); outs = {}
         for st in range(1, max(steps) + 1):
             hf = h.permute(1, 0, 2).reshape(sh.n, Bn * C)
             msg = sum((Wb @ hf).reshape(sh.n, Bn, C).permute(1, 0, 2) @ self.M[b].T for b, Wb in enumerate(sh.W))
-            drive = self.bias + (x[:, :, None] * self.gin if st <= 2 else 0.0)
+            drive = self.bias + (x[:, :, None] * self.gin if pulse and pulse_at <= st < pulse_at + 2 else 0.0)
             g = A_UPD * torch.sigmoid(h @ self.G.T + self.bg) if GATE else A_UPD
             h = (1 - g) * h + g * torch.tanh(h @ self.A.T + msg + drive)
             if noise: h = h + noise * torch.randn_like(h)

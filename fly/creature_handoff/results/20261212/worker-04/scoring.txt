@@ -1,0 +1,12 @@
+Holdout SHA-256 260df0decf4af9d8b10ed25ab7b81b613a47644955d8833fc83c38ec3de2c1e3
+pilot.cjs SHA-256 642b094cd0eb2428ff5a467c444e2a28b385ba56e60579bc96e7ee68627fd1f4
+sensor.cjs SHA-256 e3ec01e7703a071f97f4dc42f39f906531dd74db4e7b98818a012445f4f5a1f7
+NOTES.md SHA-256 001a342a162a02639df33966c4bdf8bcb785d92fec11e652c1ca1f55f33d00ae
+┌─────────┬────────┬─────────────────┬───────┬──────┐
+│ (index) │ hungry │ clutteredHungry │ sated │ safe │
+├─────────┼────────┼─────────────────┼───────┼──────┤
+│ oracle  │ 12     │ 6               │ 12    │ 24   │
+│ visual  │ 12     │ 6               │ 12    │ 24   │
+│ quiet   │ 0      │ 0               │ 12    │ 24   │
+└─────────┴────────┴─────────────────┴───────┴──────┘
+Visual-only hungry passes: 12/12

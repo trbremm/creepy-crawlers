@@ -1,0 +1,34 @@
+# Fly-style vision from small schools (thread started 2026-12-09, work 2026-12-12)
+
+Person 12-09 21:09: "One thing that keeps failing is computer vision ... How could we create schools that will teach segmentation? I can
+only think of tracing the natural evolution route and creating a good light detector that then gets bunched up with others and so on."
+21:10: "Those signals will have to steer the whole insect somehow. So they will need a cause and consequence in their stored visual
+memory." 21:11: "So causing needs a two way route. You see what you cause and you use what you see to try to cause the same pattern."
+
+A fly does not segment objects. It has ~800 blurry pixels and a stack of simple detectors, each feeding a behaviour; figure and ground are
+split by how things move ("common fate"), and its own movement is cancelled by a copy of its motor command (efference copy). So the ladder
+follows the evolution route, one frozen rung on the shelf before the next, with the cause-and-consequence pair as the design core.
+
+| Rung | Job | Status |
+|---|---|---|
+| 1 lamina | change per column (high-pass) | on shelf `vision/runs/glam_s*` (12-08). Missing: light ADAPTATION (divisive, for a robot camera's lighting) and ON/OFF split |
+| 2 medulla | wide-field turning from neighbour columns + delay | on shelf `gmed_port_s*_c13` (12-08), ~0.9 sign at 2x, chance at ½x |
+| 3 forward cell F | own command -> the flow it will cause (efference copy) | **done 12-12**, 3/3 (`vision/efference.py`, `eff_fwd_s*`) |
+| 4 inverse cell G | wanted flow -> command (schooled only through frozen F) | **done 12-12**, 3/3 (`eff_inv_s*`) |
+| 4b drum board | optomotor reflex u = c + G(-(f - F(u))) | **done 12-12**: free voluntary turns, mirror runaway; steadying weak (`vision/optomotor.py`) |
+| 4c steadying cell S | reflex schooled closed loop in a dream run by frozen F, with real eye wander | **lead 12-12** (`vision/steady.py`): wobble ⅓ of G's (3/3) but slip 0.80-0.84 vs hand integrator 0.70-0.75; limited by the eye's false motion for still patterns (LOG 12-12 21:33, 21:4x) |
+| 5 figure from flow | local flow minus predicted/wide-field flow -> a moving thing pops out (per-column residual) | next |
+| 6 feature cells | looming, small moving target, dark bar, each steering a behaviour | later |
+| 7 consequence | plastic links (neurons/plastic.py) tie a seen pattern to what followed (pain, food) | later |
+| 8 2-D / robot | the same on a 2-D facet sheet from a camera; adaptation rung first | later |
+
+Next steps, in order (Director, 12-12 22:00: the eye's false motion for STILL patterns limits steadying, so the ladder goes back to rung 1):
+0. **Light adaptation (rung 1b).** Still-scene false motion of the frozen eye: sd 0.051 across textures, mean -0.047 (a 0.2 drum turn gives 0.27). A hand
+   adaptation in front of the eye cuts it to 0.017 keeping 0.23 of signal. School an adapting lamina (scaffold: that hand filter as teacher and
+   control), re-school the medulla on it, re-run F, G, S. Bars: false motion sd <= 0.02, signal >= 0.8 of today's, ½-3x, 3 seeds; then slip <= 0.6,
+   wobble <= 0.03.
+1. (done 12-12 as diagnosis + S) Steadying is weak (slip 0.12 -> 0.09) because the loop is ~10 ticks late. Try: G schooled to anticipate (target LAG shorter), or a
+   faster eye at 2-3x; check whether a fly-like lower loop gain plus the copy beats it.
+2. Rung 5: a per-column version of F (the copy predicts each column's flow), so a small object moving on its own is the per-column residual.
+3. Put the copy into the flying fruit fly (fly/fly.py turns by halteres + hand flow): replace the hand flow with eye flow minus F.
+4. Adaptation rung for a real camera.

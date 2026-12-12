@@ -1,0 +1,9 @@
+# Prediction for the pillbug's local sensory board
+
+The gravel crossing worked with a probe aimed at the destination by the simulator. The first uncertain link is whether a short, body-fixed pair of substrate pickups gives the braking reflex enough warning when the pillbug turns. A second uncertainty is whether a shelter field gives enough direction and close-range contrast to stop without a destination readout.
+
+School separate ports for shelter desire, rolling desire, shell motion, rolling drive and a shared leg reflex. Supply field intensity, local texture, internal exposure and reserve, and proprioception. Mirror the lateral angle at the leg join. The clock is a rotating phase on a ring with a fixed offset between physical leg pairs. Train on independent cues and motor targets, then freeze the coefficients. Test all three seeds on fresh inputs and live matched routes. Hold only the forward pickups at the underbody reading as the paired control.
+
+The live bar is arrival on near and far smooth, fully rough, and mixed routes in both directions. Near and fully rough should have zero roll entries. Far smooth should include at least 1 m of rolling. Mixed routes must walk and roll, and forward pickups should reduce rolling on gravel relative to the contact arm. The shell should begin opening below 0.13 m/s. Mirror the whole world and the starting heading, then check equal travel and handed steering. A failed transfer with usable pickup timing sends the next test to the shell reflex. A miss already at the pickup means changing receptor placement before retraining the reflex.
+
+The mean texture of the two tips preserves side exchange for rolling desire. A left and a right shelter can share intensity but require opposite movement, so the receptor differences stay directional at the motor port. World coordinates and arrival are available to the scorer.

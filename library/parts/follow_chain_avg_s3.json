@@ -89,5 +89,27 @@
   },
   "note": "bugs A-C x 6 worlds, bug.py arena, library/bendsteer.py ARM=leaky"
  },
- "log": "LOG 2026-12-09 09:08"
+ "log": "LOG 2026-12-09 09:08",
+ "density": {
+  "verdict": "holds",
+  "tested": {
+   "0.5": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "bar": "in the bend board at 6, 12 and 16 segments, head and tail first: above the relay board and within 1 food of the hand follow-the-leader rule; offline single-cell RMSE < 0.10 at 1x-3x",
+  "seeds": "1 ready seed of 3",
+  "source": "PARTS.md Leaky follower",
+  "results": {
+   "0.5": ".085-.107 RMSE; board 15.1/14.7 food",
+   "1": ".069; board 17.6/16.3",
+   "2": "board 17.2/16.3",
+   "3": "board 15.9/15.9"
+  },
+  "evidence": [
+   "PARTS.md Leaky follower"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }

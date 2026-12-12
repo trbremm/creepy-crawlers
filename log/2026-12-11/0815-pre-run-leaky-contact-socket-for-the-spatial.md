@@ -1,0 +1,5 @@
+## 2026-12-11 08:15 — Pre-run leaky contact socket for the spatial tentacle
+
+The first finished seed showed the requested mechanics working and 407 raw-reflex motor pulses in 24 s, with 306 measured-travel receipts. Between-arm contact occupied 23.38 s planar, 2.56 s spatial servo and 9.96 s spatial raw reflex. Try a separate input-only refinement before choosing the toy default.
+
+At each local contact port, add two bounded, leaky charge stores for the opposed directions. Retain 3/4 per tick, admit 1/4 of each rectified normalized pressure channel, cap to 8, and send their signed difference after a half-unit dead band to the frozen trained reflex. Use the same raw pressure for the load limit and measured relief. No refit or control changes. Reuse the same three schedules and add a socket-filtered arm. Predict fewer short corrective pulses than the raw part, with at least one measured acceptance in every world and preserved three-dimensional travel. Record contact time and deliveries as separate observations. Keep both versions selectable even if the filtered merge hurts throughput.

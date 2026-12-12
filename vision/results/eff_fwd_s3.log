@@ -1,0 +1,22 @@
+pool torch.Size([1536, 120]) 7s
+fwd s3 step 1 m 0.5 loss 0.11525 11s
+fwd s3 step 100 m 0.75 loss 0.03263 15s
+fwd s3 step 200 m 3.0 loss 0.04633 19s
+fwd s3 step 300 m 0.5 loss 0.04183 23s
+fwd s3 step 400 m 1.0 loss 0.03093 28s
+fwd s3 step 500 m 3.0 loss 0.03015 32s
+fwd s3 step 600 m 0.75 loss 0.02870 36s
+fwd s3 step 700 m 2.0 loss 0.02902 41s
+fwd s3 step 800 m 0.5 loss 0.02997 45s
+fwd s3 step 900 m 0.75 loss 0.03872 49s
+fwd s3 step 1000 m 3.0 loss 0.03550 54s
+fwd s3 step 1100 m 1.0 loss 0.02735 58s
+fwd s3 step 1200 m 0.5 loss 0.03441 62s
+fwd s3 step 1300 m 3.0 loss 0.03549 66s
+fwd s3 step 1400 m 2.0 loss 0.03514 71s
+fwd s3 step 1500 m 2.0 loss 0.03752 75s
+fwd s3 eyes1 m1 {'fir_corr': 0.739, 'raw_vs_world': 0.486, 'raw_lag': 5, 'raw_vs_self': 0.592, 'fir_vs_world': 0.683, 'fir_vs_self': -0.076, 'F_m0.5_corr': 0.736, 'F_m0.5_rmse': 0.18, 'F_m0.5_res_vs_world': 0.599, 'F_m0.5_res_vs_self': -0.41, 'F_m1_corr': 0.735, 'F_m1_rmse': 0.186, 'F_m1_res_vs_world': 0.675, 'F_m1_res_vs_self': -0.108, 'F_m2_corr': 0.734, 'F_m2_rmse': 0.18, 'F_m2_res_vs_world': 0.676, 'F_m2_res_vs_self': -0.109, 'F_m3_corr': 0.734, 'F_m3_rmse': 0.181, 'F_m3_res_vs_world': 0.677, 'F_m3_res_vs_self': -0.012}
+fwd s3 eyes1 m2 {'fir_corr': 0.783, 'raw_vs_world': 0.453, 'raw_lag': 6, 'raw_vs_self': 0.623, 'fir_vs_world': 0.669, 'fir_vs_self': -0.065, 'F_m0.5_corr': 0.777, 'F_m0.5_rmse': 0.174, 'F_m0.5_res_vs_world': 0.597, 'F_m0.5_res_vs_self': -0.372, 'F_m1_corr': 0.776, 'F_m1_rmse': 0.18, 'F_m1_res_vs_world': 0.661, 'F_m1_res_vs_self': -0.103, 'F_m2_corr': 0.776, 'F_m2_rmse': 0.175, 'F_m2_res_vs_world': 0.661, 'F_m2_res_vs_self': -0.103, 'F_m3_corr': 0.776, 'F_m3_rmse': 0.176, 'F_m3_res_vs_world': 0.659, 'F_m3_res_vs_self': -0.003}
+fwd s3 eyes1 m3 {'fir_corr': 0.793, 'raw_vs_world': 0.484, 'raw_lag': 5, 'raw_vs_self': 0.695, 'fir_vs_world': 0.643, 'fir_vs_self': 0.037, 'F_m0.5_corr': 0.794, 'F_m0.5_rmse': 0.179, 'F_m0.5_res_vs_world': 0.508, 'F_m0.5_res_vs_self': -0.315, 'F_m1_corr': 0.791, 'F_m1_rmse': 0.181, 'F_m1_res_vs_world': 0.629, 'F_m1_res_vs_self': -0.014, 'F_m2_corr': 0.791, 'F_m2_rmse': 0.18, 'F_m2_res_vs_world': 0.629, 'F_m2_res_vs_self': -0.014, 'F_m3_corr': 0.79, 'F_m3_rmse': 0.18, 'F_m3_res_vs_world': 0.637, 'F_m3_res_vs_self': 0.096}
+fwd s3 eyes5 m2 {'fir_corr': 0.834, 'raw_vs_world': 0.507, 'raw_lag': 7, 'raw_vs_self': 0.637, 'fir_vs_world': 0.696, 'fir_vs_self': -0.055, 'F_m0.5_corr': 0.83, 'F_m0.5_rmse': 0.147, 'F_m0.5_res_vs_world': 0.571, 'F_m0.5_res_vs_self': -0.436, 'F_m1_corr': 0.822, 'F_m1_rmse': 0.154, 'F_m1_res_vs_world': 0.676, 'F_m1_res_vs_self': -0.09, 'F_m2_corr': 0.822, 'F_m2_rmse': 0.15, 'F_m2_res_vs_world': 0.677, 'F_m2_res_vs_self': -0.091, 'F_m3_corr': 0.822, 'F_m3_rmse': 0.151, 'F_m3_res_vs_world': 0.684, 'F_m3_res_vs_self': 0.015}
+fwd s3 eyes7 m2 {'fir_corr': 0.77, 'raw_vs_world': 0.478, 'raw_lag': 6, 'raw_vs_self': 0.619, 'fir_vs_world': 0.652, 'fir_vs_self': -0.194, 'F_m0.5_corr': 0.756, 'F_m0.5_rmse': 0.193, 'F_m0.5_res_vs_world': 0.506, 'F_m0.5_res_vs_self': -0.503, 'F_m1_corr': 0.755, 'F_m1_rmse': 0.201, 'F_m1_res_vs_world': 0.627, 'F_m1_res_vs_self': -0.226, 'F_m2_corr': 0.755, 'F_m2_rmse': 0.191, 'F_m2_res_vs_world': 0.628, 'F_m2_res_vs_self': -0.227, 'F_m3_corr': 0.755, 'F_m3_rmse': 0.193, 'F_m3_res_vs_world': 0.644, 'F_m3_res_vs_self': -0.117}

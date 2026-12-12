@@ -1,0 +1,11 @@
+digraph bump {
+  "nominal_contact_angle";
+  "seam_arm";
+  "first_bump_grip";
+  "first_bump_phase";
+  "yaw_delta_30_ticks";
+  "nominal_contact_angle" -> "yaw_delta_30_ticks";
+  "seam_arm" -> "yaw_delta_30_ticks";
+  "first_bump_grip" -> "yaw_delta_30_ticks";
+  "first_bump_phase" -> "yaw_delta_30_ticks";
+}

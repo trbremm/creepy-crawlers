@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "description": "Separate 12-site histories for paired load and travel.",
+  "entry": "outer",
+  "modules": {
+    "outer": {
+      "inputs": {
+        "capture": "flag",
+        "load": "scalar",
+        "travel": "scalar"
+      },
+      "parameters": {
+        "travel_delay": 1
+      },
+      "nodes": {
+        "load": {
+          "use": "ring",
+          "inputs": {
+            "capture": {
+              "from": "@capture",
+              "delay": 1
+            },
+            "sample": {
+              "from": "@load",
+              "delay": 1
+            }
+          }
+        },
+        "travel": {
+          "use": "ring",
+          "inputs": {
+            "capture": {
+              "from": "@capture",
+              "delay": {
+                "param": "travel_delay"
+              }
+            },
+            "sample": {
+              "from": "@travel",
+              "delay": {
+                "param": "travel_delay"
+              }
+            }
+          }
+        }
+      },
+      "outputs": {
+        "load0": {
+          "type": "scalar",
+          "source": "load.age0"
+        },
+        "load1": {
+          "type": "scalar",
+          "source": "load.age1"
+        },
+        "load2": {
+          "type": "scalar",
+          "source": "load.age2"
+        },
+        "load3": {
+          "type": "scalar",
+          "source": "load.age3"
+        },
+        "load4": {
+          "type": "scalar",
+          "source": "load.age4"
+        },
+        "load5": {
+          "type": "scalar",
+          "source": "load.age5"
+        },
+        "load6": {
+          "type": "scalar",
+          "source": "load.age6"
+        },
+        "load7": {
+          "type": "scalar",
+          "source": "load.age7"
+        },
+        "load8": {
+          "type": "scalar",
+          "source": "load.age8"
+        },
+        "load9": {
+          "type": "scalar",
+          "source": "load.age9"
+        },
+        "load10": {
+          "type": "scalar",
+          "source": "load.age10"
+        },
+        "load11": {
+          "type": "scalar",
+          "source": "load.age11"
+        },
+        "travel0": {
+          "type": "scalar",
+          "source": "travel.age0"
+        },
+        "travel1": {
+          "type": "scalar",
+          "source": "travel.age1"
+        },
+        "travel2": {
+          "type": "scalar",
+          "source": "travel.age2"
+        },
+        "travel3": {
+          "type": "scalar",
+          "source": "travel.age3"
+        },
+        "travel4": {
+          "type": "scalar",
+          "source": "travel.age4"
+        },
+        "travel5": {
+          "type": "scalar",
+          "source": "travel.age5"
+        },
+        "travel6": {
+          "type": "scalar",
+          "source": "travel.age6"
+        },
+        "travel7": {
+          "type": "scalar",
+          "source": "travel.age7"
+        },
+        "travel8": {
+          "type": "scalar",
+          "source": "travel.age8"
+        },
+        "travel9": {
+          "type": "scalar",
+          "source": "travel.age9"
+        },
+        "travel10": {
+          "type": "scalar",
+          "source": "travel.age10"
+        },
+        "travel11": {
+          "type": "scalar",
+          "source": "travel.age11"
+        }
+      }
+    },
+    "ring": {
+      "inputs": {
+        "capture": "flag",
+        "sample": "scalar"
+      },
+      "nodes": {
+        "head": {
+          "op": "select",
+          "inputs": [
+            "@capture",
+            "@sample",
+            {
+              "from": "s11.out",
+              "delay": 1
+            }
+          ]
+        },
+        "s1": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "head.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s2": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s1.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s3": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s2.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s4": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s3.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s5": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s4.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s6": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s5.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s7": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s6.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s8": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s7.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s9": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s8.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s10": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s9.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        },
+        "s11": {
+          "op": "add",
+          "inputs": [
+            {
+              "from": "s10.out",
+              "delay": 1
+            },
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "age0": {
+          "type": "scalar",
+          "source": "head.out"
+        },
+        "age1": {
+          "type": "scalar",
+          "source": "s1.out"
+        },
+        "age2": {
+          "type": "scalar",
+          "source": "s2.out"
+        },
+        "age3": {
+          "type": "scalar",
+          "source": "s3.out"
+        },
+        "age4": {
+          "type": "scalar",
+          "source": "s4.out"
+        },
+        "age5": {
+          "type": "scalar",
+          "source": "s5.out"
+        },
+        "age6": {
+          "type": "scalar",
+          "source": "s6.out"
+        },
+        "age7": {
+          "type": "scalar",
+          "source": "s7.out"
+        },
+        "age8": {
+          "type": "scalar",
+          "source": "s8.out"
+        },
+        "age9": {
+          "type": "scalar",
+          "source": "s9.out"
+        },
+        "age10": {
+          "type": "scalar",
+          "source": "s10.out"
+        },
+        "age11": {
+          "type": "scalar",
+          "source": "s11.out"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "close_to_recirculate",
+      "ticks": 26,
+      "inputs": {
+        "capture": {
+          "default": false,
+          "spans": [
+            {
+              "start": 0,
+              "stop": 12,
+              "value": true
+            }
+          ]
+        },
+        "load": {
+          "default": 0,
+          "at": {
+            "0": 1,
+            "1": 2
+          }
+        },
+        "travel": {
+          "default": 0,
+          "at": {
+            "0": 8,
+            "1": 9
+          }
+        }
+      },
+      "checks": [
+        {
+          "tick": 1,
+          "port": "load0",
+          "equals": 1
+        },
+        {
+          "tick": 12,
+          "port": "load11",
+          "equals": 1
+        },
+        {
+          "tick": 13,
+          "port": "load0",
+          "equals": 1
+        },
+        {
+          "tick": 13,
+          "port": "travel0",
+          "equals": 8
+        },
+        {
+          "tick": 14,
+          "port": "load0",
+          "equals": 2
+        },
+        {
+          "tick": 14,
+          "port": "travel0",
+          "equals": 9
+        }
+      ]
+    }
+  ]
+}

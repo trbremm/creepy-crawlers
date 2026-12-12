@@ -1,0 +1,5 @@
+# Prediction for the BOLT motor-energy port
+
+Compare two observations after a matched motor request. A rolling body and a stopped body can have the same commanded motor power but different current. A low-speed stall may do no external mechanical work while still using electrical energy. The existing progress and effort ports can label those windows but cannot supply joules. First query the BOLT firmware's Power capabilities without commands to the motors. A missing current channel sends the experiment to supply-side measurements. A present amplifier channel still needs a check against supply current across drive levels and directions.
+
+The first isolated check feeds fixed voltage and supply-current histories, including missed intervals, to the electrical ledger. A gap must reduce measured coverage. Holding the LEDs and other electronics constant, compare an awake idle baseline, repeated starts and a steady roll. The brain can read a cost estimate only after the hardware traces discriminate these conditions.

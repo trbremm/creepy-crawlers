@@ -1,0 +1,9 @@
+┌─────────┬──────┬────────┬───────┬──────┐
+│ (index) │ food │ reject │ sated │ safe │
+├─────────┼──────┼────────┼───────┼──────┤
+│ oracle  │ 2    │ 2      │ 2     │ 6    │
+│ visual  │ 2    │ 2      │ 2     │ 6    │
+│ open    │ 2    │ 0      │ 2     │ 6    │
+│ quiet   │ 0    │ 2      │ 2     │ 6    │
+└─────────┴──────┴────────┴───────┴──────┘
+Fixed inputs: { food: 2, reject: 2 } Rejections lost with open gate: 2

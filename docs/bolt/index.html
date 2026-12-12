@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLT · Live twin</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png"><link rel="stylesheet" href="../style/pyro.css"><link rel="stylesheet" href="course.css">
+</head><body class="bolt-page"><main class="bolt-workspace">
+<header class="bolt-header">
+  <div class="bolt-title"><img src="icon.png" width="32" height="32" alt=""><h1>BOLT</h1></div>
+  <nav class="site-nav" aria-label="Site"><a href="../">&larr; Creepy Crawlers</a><a href="duet.html">Two shells</a><a href="senses.html">Sensor bench</a><a href="taps.html">Sandworm · plant a thumper</a><a href="ear.html">Toddler ear</a><a href="recall.html">Recall circuit</a></nav>
+</header>
+<div class="bolt-tabs" role="tablist" aria-label="BOLT views">
+  <button type="button" id="arena-tab" role="tab" aria-selected="true" aria-controls="live-arena">Arena</button>
+  <button type="button" id="energy-tab" role="tab" aria-selected="false" aria-controls="motor-energy" tabindex="-1">Motor energy</button>
+  <button type="button" id="recall-tab" role="tab" aria-selected="false" aria-controls="context-recall" tabindex="-1">Recall</button>
+</div>
+<div class="bolt-panels">
+<div class="boards bolt-tab-panel" id="live-arena" role="tabpanel" aria-labelledby="arena-tab">
+<section class="arena-panel" aria-label="Live arena">
+<div class="arena-head"><div><h2>Live arena</h2><p id="arena-hint">Tap to place a target.</p></div>
+<div class="commands"><button id="edit-stones" aria-pressed="false">Edit obstacles</button><button id="run" class="primary">Start run</button><button id="reset">Reset</button></div></div>
+<div class="arena-viewbox"><canvas id="arena" width="600" height="450" aria-label="Woodburned BOLT arena. The shaded sphere is the memory pilot and the open ring is the ghost. Tap to add a target for both pilots. In obstacle mode tap to add or remove a stone."></canvas></div>
+<div class="scoreboard">
+<div class="pilot-score"><h2 id="auto-title">Memory pilot</h2><output id="auto-count">0 / 0</output><p id="auto-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="auto-energy"></a></div>
+<div class="pilot-score ghost-score"><h2 id="baseline-title">Handwritten ghost</h2><output id="baseline-count">0 / 0</output><p id="baseline-stats" class="stats"></p><a class="pilot-energy" href="#motor-energy" id="baseline-energy"></a></div>
+</div>
+<div class="foot"><output id="status" role="status">Choose a target</output></div></section>
+<section class="live-settings" aria-label="Memory pilot controls" tabindex="0"><div class="panel">
+<div class="row"><strong>Sound map</strong><button id="plant" aria-pressed="false">Plant thumper</button></div>
+<div class="row"><button id="return-sound" disabled>Return</button><button id="erase-sound" disabled>Forget sound</button><button id="lift-sound" disabled>Lift</button></div>
+<output id="sound-state">Plant a thumper, then tap clear ground.</output>
+<p id="sound-detail">The ear samples two legs before choosing a destination. Return uses the places it heard. Forget sound keeps obstacle memories.</p>
+<details><summary>How the ear steers</summary>
+<p>The amber ripples show the source. Blue dots mark listening places. The numbered goals are the pilot’s probes and estimates. The ghost follows those same goals. Neither pilot receives the thumper location.</p>
+<p>The helical ear listens for two seconds before the drive clock starts. The map combines phase changes at delayed positions assuming a steady 10.05 Hz thumper, equal loudness and known wave speed. The last guess can be revised once. A visit can miss or hit a stone. Moving the source clears the sound layer.</p>
+<p><a href="habit.html">Replay a floor change</a> · <a href="taps.html">Inspect the ear</a> · <a href="ear.html">The toddler ear</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/sphero/FLOOR_TRIALS.md">Floor trials</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/sphero/ARRIVAL.md">Guide for the first real BOLT recording</a></p>
+</details>
+<hr>
+<strong>Disturb the memory pilot</strong>
+<div class="commands disturbances">
+<button data-disturb="slip" disabled>Slip</button>
+<button data-disturb="brush" disabled>Brush past</button>
+<button data-disturb="nudge" disabled>Nudge</button>
+</div>
+<output id="reaction">Start rolling to try a disturbance.</output>
+<label class="energy-option"><input id="balance" type="checkbox" checked> Mid-roll reflexes</label>
+<div class="row"><strong>Startle memory</strong><button id="forget-startle">Forget startle</button></div>
+<output id="self-mark">No reflex remembered</output>
+<p>The blue ripple marks where I last reacted. I ease up on the next approach. This says nothing about whether the ground is safe.</p>
+<p>Slip spins the shell on low grip. A brush adds spin and drag. A nudge pushes sideways. Brush and nudge taps alternate sides.</p>
+<div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
+<div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
+<p id="signal"></p><p>The striped patch has low grip. Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
+<label for="drive-budget">Drive budget per pilot</label>
+<select id="drive-budget"><option value="3">3 J</option><option value="6">6 J</option><option selected value="12">12 J</option><option value="24">24 J</option></select>
+<label class="energy-option"><input id="axis" type="checkbox" checked> Choose either end from experience</label>
+<label class="energy-option"><input id="axis-swap" type="checkbox"> Swap remembered approach costs</label>
+<output id="axis-choice"></output>
+<label for="feel-mode">Live learning · which end leads</label>
+<select id="feel-mode"><option value="school">School only</option><option value="learn">Learn from trips</option><option value="freeze">Use lessons · freeze learning</option></select>
+<p id="feel-state"></p>
+<div class="row"><button id="repeat-trip">Repeat target</button><button id="clear-lessons">Forget lessons</button></div>
+<p>Try one clear target three times. The pilot starts trained, tries the other end, then compares time, effort and bumps. Reflexes stay fixed. Reset keeps lessons. Changing the drive body or reloading clears them.</p>
+<label class="energy-option"><input id="stones" type="checkbox" checked> Show obstacles</label>
+<label class="energy-option"><input id="reflex" type="checkbox" checked> Back away when stuck</label>
+<label class="energy-option"><input id="remember-contact" type="checkbox" checked> Remember blocked attempts</label>
+<output id="stone-state"></output>
+<label for="terrain-level">Terrain memory · arena overlay</label>
+<select id="terrain-level"><option value="0">Places · 6.25 cm</option><option value="1">Patches · 12.5 cm</option><option value="2">Regions · 25 cm</option><option value="-1">Hide overlay</option></select>
+<div class="row"><output id="terrain-count"></output><button id="forget-terrain">Forget terrain</button></div>
+<p id="terrain-state"></p>
+<label for="tree-mode">Curved tree · recall experiment</label>
+<select id="tree-mode"><option value="both">Both directions</option><option value="quiet-up">Silence regional warnings</option><option value="quiet-down">Silence downward queries</option></select>
+<output id="tree-state"></output>
+<p>Only a stalled encounter writes a warning. On the next trip the tree rebuilds patch and region warnings from those places. Reset and silence one direction to try the same target with the memories still stored.</p>
+<p>Green marks explored ground. Rust marks a bump somewhere inside the cell. The three scales share evidence. Reset keeps this map for the next trip in this tab. Changing the stones clears it.</p>
+<p>Tap above the nearest rock. When progress stalls, BOLT backs away and tries a flank. The next attempt can use the other side. Red marks the retreat and green the detour. Geometry supplies both points. Turn off memory to try the reflex alone.</p>
+<label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
+<label for="drive-body">Drive condition (both spheres)</label>
+<select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
+<label for="drive-mode">Motor calibration</label>
+<select id="drive-mode"><option value="learn">Learn while rolling</option><option value="freeze">Use frozen calibration</option><option value="off">Bypass calibration</option></select>
+<p id="calibration"></p><small id="save-status"></small>
+<label for="history">Approach memory</label>
+<select id="history"><option value="auto" selected>Automatic · leading end</option><option value="fresh">Erased writes</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
+<button id="practice" disabled>Practice again</button>
+<p id="writes"></p><p id="practice-status" role="status">Choose a saved history to practice it. Reset to compare from the same start.</p></div></section>
+</div>
+<section id="motor-energy" class="energy-layout bolt-tab-panel" role="tabpanel" aria-labelledby="energy-tab" hidden>
+<div class="energy-stage">
+<canvas id="energy-plot" role="img" aria-label="Modeled energy or current over time, with the positions of both rolling spheres."></canvas>
+<div class="transport"><button type="button" class="primary" id="energy-play">Play</button>
+<input id="energy-time" type="range" min="0" value="0" aria-label="Energy replay time"><output id="energy-clock"></output></div>
+<p id="energy-now" class="energy-detail"></p>
+</div>
+<div class="energy-settings" tabindex="0" role="region" aria-label="Motor energy controls and totals">
+<div class="energy-head">
+  <div><h2>Motor energy</h2>
+  <p>One continuous roll and three shorter rolls cover the same 1.2 m. Awake idle runs for the same elapsed time.</p></div>
+  <label for="energy-metric">Show <select id="energy-metric"><option value="driveJoules">Drive energy</option><option value="supplyAmps">Supply current</option></select></label>
+</div>
+<table class="energy-table">
+  <caption>Modeled totals over the same time window</caption>
+  <thead><tr><th scope="col">Run</th><th scope="col">Metres</th><th scope="col">Drive J</th><th scope="col">Supply J</th></tr></thead>
+  <tbody id="energy-summary"></tbody>
+</table>
+<p class="energy-detail">The model uses signed motor duty, rim speed, a 3.8 V supply and an assumed 0.38 W awake load. Drive energy excludes that idle load. In the Arena, both pilots start with the same drive budget. The memory pilot uses a trained energy response and the ghost uses a handwritten one.</p>
+</div>
+</section>
+<section id="context-recall" class="bolt-tab-panel" role="tabpanel" aria-labelledby="recall-tab" hidden>
+<header><h2 id="context-heading">Remembered approaches</h2></header>
+<p class="context-load" id="context-load" role="status">Loading replay…</p>
+<div class="context-layout" id="context-player" hidden>
+<div class="context-stage">
+<canvas id="context-board" role="img" aria-label="Overlaid paths from the same start. The filled sphere uses the selected recall policy. The open ring shows erased writes."></canvas>
+<div class="context-controls">
+<label>Target <select id="context-sector"><option value="ahead">Ahead</option><option value="behind">Behind</option></select></label>
+<label>Recall <select id="context-policy"><option value="held">Throughout the approach</option><option value="beforeTurn">Only before turning</option><option value="afterTurn">Only after turning</option><option value="frontOnly">Front targets only</option></select></label>
+<div class="context-scores">
+<div><span class="context-key"></span>Selected recall<output id="context-recalled"></output></div>
+<div><span class="context-key erased"></span>Erased writes<output id="context-erased"></output></div>
+</div></div>
+<div class="transport"><button type="button" class="primary" id="context-play">Play</button>
+<input id="context-time" type="range" min="0" value="0" aria-label="Replay time"><span class="num" id="context-clock"></span></div>
+<footer id="context-floor"></footer>
+</div>
+<div class="context-notes" tabindex="0" role="region" aria-label="About the recall comparison">
+<p>Compare two recorded runs from the same start. The first observed beacon bearing picks the remembered approach. Both examples come from school seed 11 and illustrate the front and rear differences from the live trials.</p>
+<p>The front-only reference reached all 192 front targets. Mean time fell from 3.40 seconds with erased writes to 2.22–2.32 seconds with recall. Rear trajectories matched the erased control tick for tick.</p>
+<p>For rear targets, using memory only before or after turning helped more than using it throughout. Erased writes still gave higher satisfaction in all three schools. Satisfaction rewards earlier and more centered arrivals.</p>
+</div></div></section>
+</div>
+<noscript>Enable JavaScript to run the rolling spheres.</noscript>
+</main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
+<script src="../volume/moire_data.js"></script><script src="../volume/tree_core.js"></script>
+<script src="../habit/ring.js"></script><script src="../habit/engine.js"></script>
+<script src="../catalog/twist_parts.js"></script>
+<script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
+<script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
+<script src="taps.js"></script><script src="helix.js"></script><script src="harmonics.js"></script><script src="thumper.js"></script>
+<script src="../style/pyro.js"></script><script type="module" src="recall/tabs.js"></script><script type="module" src="recall/run-view.js?v=feel1"></script><script type="module" src="recall/context-view.js"></script><script type="module" src="recall/energy-view.js"></script></body></html>

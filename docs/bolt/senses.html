@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOLT · Senses</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+  <link rel="stylesheet" href="../style/pyro.css">
+  <style>
+    body { background: var(--bg, #f3ead8); color: var(--ink, #32251e); }
+    main { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    a { color: var(--acc, #843913); }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    .controls label:first-child { display: grid; gap: .3rem; }
+    button, select, input { font: inherit; }
+    #time { width: 100%; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { padding: .35rem; border-bottom: 1px solid currentColor; text-align: left; }
+    canvas { display: block; width: 100%; height: auto; margin: 1rem 0 .4rem; border: 1px solid currentColor; }
+  </style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+
+<main>
+  <nav><a href="index.html">BOLT twin</a> · <a href="taps.html">Sandworm · plant a thumper</a> · <a href="place-memory.html">Place memory</a></nav>
+  <h1>BOLT senses</h1>
+  <p><a href="moving-eye.html">The moving eye</a> · Find a lamp by comparing light along two axes.</p>
+  <p><a href="light.html">Light and direction</a> · Replay stationary recordings from BOLT or SPRK+.</p>
+  <p>Run the same push on normal and slippery floors. Watch what the motor encoders report and compare it with the movement inferred from the accelerometer and gyro.</p>
+  <div class="controls">
+    <label>Trial
+      <select id="fixture">
+        <option value="normal">Normal floor</option>
+        <option value="slick">Slippery floor</option>
+        <option value="turn">Turn in place</option>
+        <option value="magnet">Magnetic disturbance</option>
+        <option value="tilt">Stationary tilt</option>
+      </select>
+    </label>
+    <label><input id="noise" type="checkbox"> Noise and bias</label>
+    <label><input id="truth" type="checkbox"> Show ground truth for scoring</label>
+    <button id="play" type="button">Play</button>
+  </div>
+  <canvas id="chart" width="700" height="245" role="img" aria-label="Encoder and inertial distance estimates plotted against acquisition time"></canvas>
+  <label for="time">Received through <output id="time-readout" for="time"></output></label>
+  <input id="time" type="range" min="0" max="85" step="1" value="85">
+  <p id="comparison"></p>
+  <table>
+    <caption>Latest readings received by the controller</caption>
+    <thead><tr><th scope="col">Sensor</th><th scope="col">Reading</th><th scope="col">Sample age</th></tr></thead>
+    <tbody id="packets"></tbody>
+  </table>
+  <p>Rolling uses a planar body. Stationary tilt supplies scripted pitch and roll so you can see how gravity changes the accelerometer reading. Rates, delays and sensor errors are simulated.</p>
+  <section id="bolt-evidence">
+    <h2>How evidence accumulates</h2>
+    <p>These are fixed-input replays, not a live BOLT controller. The archived twin compares encoder and inertial movement using a handwritten threshold. Its exact counter and a frozen trained effort field receive the same evidence; a repeated packet advances neither.</p>
+    <p>The field is a leaky memory, not a replacement for the exact three-consecutive-sample latch. In the separated burst it carries evidence across a quiet sample; on reset the exact event clears but the field has no reset input. The field’s 0.08 comparison level is a diagnostic, not an action trigger.</p>
+    <label>Recording <select>
+      <option value="normal_noisy_11">Twin: normal floor, noise</option>
+      <option value="slick_noisy_11">Twin: slippery floor, noise</option>
+      <option value="brief">Synthetic: brief burst</option>
+      <option value="separated">Synthetic: separated bursts</option>
+      <option value="reset">Synthetic: explicit reset</option>
+    </select></label>
+    <label>Recorded tick <input type="range" min="0" max="1" value="0" step="1"></label>
+    <p><output aria-live="polite">Loading recording…</output></p>
+    <p>Across 30 archived streams, all six slippery streams crossed the diagnostic level in all nine checkpoint and placement combinations at each tested density; the 24 quiet streams did not. These combinations reuse the same streams. Comparator, timing and exact latch are reference scaffolds; no learned prediction or action was tested.</p>
+  </section>
+  <section id="effort-velocity-replay">
+    <h2>Does effort tell BOLT when to distrust a motion forecast?</h2>
+    <p>Six matched simulator worlds each replayed free motion, a brief shove, sustained forward opposition and release. The learned effort field and exact counter both fired late on nominal-floor stalls and stayed high through useful motion on slick floors. None of the three checkpoints at three placements met the full replay criterion in any world.</p>
+    <p>At the same 120 mm observed range, the velocity sockets improved the motion forecast after every brief shove. They also reduced displacement error by 25–28 mm during slick-floor opposition because they still tracked sideways drift. The two parts stayed separate after the replay.</p>
+    <p><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/0019-bolt-effort-does-not-flag-stale-anticipation-on.md">Replay method and scores</a></p>
+  </section>
+  <section id="need-and-directional-shortfall">
+    <h2>When would BOLT want to try a different movement?</h2>
+    <p>When BOLT needs to roam, sustained shortfall along its intended roll could make a change of movement worth trying. Sideways drift remains available to steer by.</p>
+    <p>In 24 fixed simulator histories, the directional cue detected all six sustained stalls in 180–220 ms and stayed quiet on all six free rolls. It met the full test only in the three nominal-floor worlds. Every slick-floor world failed the brief-shove and release criteria. The slick body was already moving forward after release while its inertial estimate still read too low. <a href="https://github.com/trbremm/creepy-crawlers/blob/1ea74f4b9b1fe10fa82c7fc04f39e9d3f6bd6b6f/log/2026-12-12/1048-bolt-directed-shortfall-misses-slick-recovery.md">Directional replay and traces</a></p>
+    <p>A short forward-acceleration check cleared the slick-release misses on that archive. It then cleared the full test on six fresh level worlds. A matched two-degree pitch disturbance in the sensor feed suppressed all six sustained detections with the same plant trajectories. Compensating for gravity restored sustained detection in all 18 level and pitched cases with continuous packets. One missing acceleration packet still froze the observer. <a href="https://github.com/trbremm/creepy-crawlers/blob/b428633a/log/2026-12-12/1046-bolt-fresh-acceleration-passes-level-and-misses-pitched-stalls.md">Fresh acceleration replay</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/6f944c1b/log/2026-12-12/1102-bolt-leveling-restores-stall-cue-until-packet-loss.md">Tilt and packet loss replay</a></p>
+    <p>Bridging one missing packet from two delivered neighbors restored subsequent acquired updates in all 24 test histories. Keeping that estimate in the displacement history improved sustained detection. The full motion cue still missed the bar with loss at both the original and shifted phases. <a href="https://github.com/trbremm/creepy-crawlers/blob/a320c7cb/log/2026-12-12/1134-bolt-reacquires-after-one-gap-with-a-cue-hole.md">Gap reproduction and traces</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/9ff48811/log/2026-12-12/1139-bolt-tagged-history-preserves-later-measured-comparisons.md">Tagged history replay</a></p>
+    <p>With the same supplied cue in an isolated test, raising the supplied need from .12 to .90 raised the reference urge from .108 to .810. A fresh zero released the urge immediately. The frozen shelf trial met its timing bar in all 18 placements at 20 and 40 ms cadence, and 4 of 18 at 60 ms with a missed update. A second reference held the entire reaction when telemetry went stale. That difference matters if need changes during a gap. <a href="https://github.com/trbremm/creepy-crawlers/blob/042f2588/log/2026-12-12/1040-bolt-need-gates-reconsideration-on-an-isolated-port.md">Shelf timing evidence</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/be73793c/log/2026-12-12/1039-bolt-need-to-change-isolated-reaction-results.md">Hold comparison</a></p>
+    <p>In a live twin, the need-gated reference used an ideal blocked/unblocked cue to trigger one reverse pulse. All 12 active runs withdrew. Five of six floor-and-drive combinations met the clearance and speed bars on both sides, and none of the 48 controls pulsed. The cue, need and reverse pulse were supplied. <a href="https://github.com/trbremm/creepy-crawlers/blob/5deb208e13291407d8dbad6c873b4f5661ea71cc/log/2026-12-12/1113-bolt-body-can-withdraw-under-ideal-cue.md">Live body trial and traces</a></p>
+    <div id="withdrawal-replay">
+      <div class="controls">
+        <label>Recorded floor and drive <select disabled></select></label>
+        <label>Recorded frame <input type="range" min="0" max="0" value="0" disabled></label>
+      </div>
+      <p><output>Loading withdrawal recordings…</output></p>
+      <table>
+        <caption>Same starting roll, different roaming need</caption>
+        <thead><tr><th scope="col">Roaming need</th><th scope="col">Urge to change</th><th scope="col">Applied drive</th><th scope="col">Clearance after frame</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">High</th><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Low</th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script>
+<script src="../style/effortcell.js"></script>
+<script src="twin.js"></script>
+<script src="sensors.js"></script>
+<script src="senses-view.js"></script>
+<script src="effort-view.js"></script>
+<script src="withdrawal-view.js"></script>
+<script src="../style/pin.js" data-pin="#chart"></script>
+</body>
+</html>

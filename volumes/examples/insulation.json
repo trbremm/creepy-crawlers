@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "description": "Two modes exchange a fraction of their input before amplification.",
+  "entry": "pair",
+  "modules": {
+    "pair": {
+      "inputs": {
+        "left": "scalar",
+        "right": "scalar"
+      },
+      "parameters": {
+        "exchange": "1/18",
+        "retained": "17/18"
+      },
+      "nodes": {
+        "left": {
+          "use": "channel",
+          "parameters": {
+            "exchange": {
+              "param": "exchange"
+            },
+            "retained": {
+              "param": "retained"
+            }
+          },
+          "inputs": {
+            "initial": "@left",
+            "own": {
+              "from": "left.out",
+              "delay": 1
+            },
+            "other": {
+              "from": "right.out",
+              "delay": 1
+            }
+          }
+        },
+        "right": {
+          "use": "channel",
+          "parameters": {
+            "exchange": {
+              "param": "exchange"
+            },
+            "retained": {
+              "param": "retained"
+            }
+          },
+          "inputs": {
+            "initial": "@right",
+            "own": {
+              "from": "right.out",
+              "delay": 1
+            },
+            "other": {
+              "from": "left.out",
+              "delay": 1
+            }
+          }
+        }
+      },
+      "outputs": {
+        "left": {
+          "type": "scalar",
+          "source": "left.out"
+        },
+        "right": {
+          "type": "scalar",
+          "source": "right.out"
+        }
+      }
+    },
+    "channel": {
+      "inputs": {
+        "initial": "scalar",
+        "own": "scalar",
+        "other": "scalar"
+      },
+      "parameters": {
+        "exchange": "1/18",
+        "retained": "17/18"
+      },
+      "nodes": {
+        "keep": {
+          "op": "mul",
+          "inputs": [
+            "@own",
+            {
+              "value": {
+                "param": "retained"
+              }
+            }
+          ]
+        },
+        "leak": {
+          "op": "mul",
+          "inputs": [
+            "@other",
+            {
+              "value": {
+                "param": "exchange"
+              }
+            }
+          ]
+        },
+        "sum": {
+          "op": "add",
+          "inputs": [
+            "keep.out",
+            "leak.out"
+          ]
+        },
+        "gain": {
+          "op": "mul",
+          "inputs": [
+            "sum.out",
+            {
+              "value": "9/8"
+            }
+          ]
+        },
+        "result": {
+          "op": "add",
+          "inputs": [
+            "gain.out",
+            "@initial"
+          ]
+        }
+      },
+      "outputs": {
+        "out": {
+          "type": "scalar",
+          "source": "result.out"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "contrast",
+      "ticks": 13,
+      "inputs": {
+        "left": {
+          "default": 0,
+          "at": {
+            "0": 1
+          }
+        },
+        "right": {
+          "default": 0,
+          "at": {
+            "0": -1
+          }
+        }
+      },
+      "checks": [
+        {
+          "tick": 12,
+          "port": "left",
+          "equals": 1
+        },
+        {
+          "tick": 12,
+          "port": "right",
+          "equals": -1
+        }
+      ]
+    },
+    {
+      "name": "common",
+      "ticks": 13,
+      "inputs": {
+        "left": {
+          "default": 0,
+          "at": {
+            "0": 1
+          }
+        },
+        "right": {
+          "default": 0,
+          "at": {
+            "0": 1
+          }
+        }
+      },
+      "checks": [
+        {
+          "tick": 1,
+          "port": "left",
+          "equals": "9/8"
+        },
+        {
+          "tick": 1,
+          "port": "right",
+          "equals": "9/8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "A one-bit latch with paired input histories and an unused delayed branch.",
+  "entry": "bench",
+  "modules": {
+    "bench": {
+      "inputs": {
+        "write": "scalar",
+        "reset": "flag",
+        "extra": "scalar"
+      },
+      "nodes": {
+        "pulse": {"op": "nonzero", "inputs": ["@write"]},
+        "state": {
+          "use": "memory",
+          "inputs": {
+            "set": {"from": "pulse.out", "delay": 1, "initial": false},
+            "reset": "@reset"
+          }
+        },
+        "unused": {
+          "op": "add",
+          "inputs": [{"from": "@extra", "delay": 5, "initial": 2}, {"value": 1}]
+        }
+      },
+      "outputs": {
+        "held": {"type": "flag", "source": "state.held"}
+      }
+    },
+    "memory": {
+      "inputs": {"set": "flag", "reset": "flag"},
+      "nodes": {
+        "bit": {
+          "op": "latch",
+          "inputs": [{"from": "bit.out", "delay": 1, "initial": false}, "@set", "@reset"]
+        }
+      },
+      "outputs": {
+        "held": {"type": "flag", "source": "bit.out"}
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "early_write",
+      "ticks": 9,
+      "inputs": {
+        "write": {"default": 0, "at": {"0": 1, "4": 1, "6": 1}},
+        "reset": {"default": false, "at": {"3": true, "5": true}},
+        "extra": {"default": 1}
+      },
+      "checks": [
+        {"tick": 0, "port": "held", "equals": false},
+        {"tick": 1, "port": "held", "equals": true},
+        {"tick": 2, "port": "held", "equals": true},
+        {"tick": 3, "port": "held", "equals": false},
+        {"tick": 5, "port": "held", "equals": false},
+        {"tick": 7, "port": "held", "equals": true}
+      ]
+    },
+    {
+      "name": "quiet_history",
+      "ticks": 9,
+      "inputs": {
+        "write": {"default": 0, "at": {"4": 1, "6": 1}},
+        "reset": {"default": false, "at": {"3": true, "5": true}},
+        "extra": {"default": 1}
+      },
+      "checks": [
+        {"tick": 0, "port": "held", "equals": false},
+        {"tick": 1, "port": "held", "equals": false},
+        {"tick": 2, "port": "held", "equals": false},
+        {"tick": 3, "port": "held", "equals": false},
+        {"tick": 5, "port": "held", "equals": false},
+        {"tick": 7, "port": "held", "equals": true}
+      ]
+    }
+  ]
+}

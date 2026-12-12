@@ -59,12 +59,40 @@ class BitLatch:
     def __init__(self, W, m=1.0, rng=None, name='bit_ring_b4_s2', n=4):
         p = lib.load(name); self.W = W; self.t = 0
         self.st = DN.DenseStrip([None] + [p] * n, m, True, rng or np.random.default_rng(0), loop=True); self.h = self.st.zeros(2 * W); self.v = np.zeros(W)
+    def comparators(self, fatigue): return np.where(fatigue > LATCH_ON, 1.0, np.where(fatigue < LATCH_OFF, -1.0, 0.0))   # hand set/reset
     @torch.no_grad()
     def step(self, fatigue):
-        c = np.where(fatigue > LATCH_ON, 1.0, np.where(fatigue < LATCH_OFF, -1.0, 0.0)) if self.t >= 3 else -np.ones(self.W); self.t += 1
+        c = self.comparators(fatigue) if self.t >= 3 else -np.ones(self.W); self.t += 1
         f = torch.tensor(np.stack([c, np.zeros(self.W)], 1), dtype=torch.float32)[:, None]
         self.h, ar = self.st.step(self.h, torch.cat([f, f * torch.tensor([-1.0, 1.0])], 0)); x = ar[:, 1:, 0].mean(1)
         x = 0.5 * (x[:self.W] - x[self.W:]).numpy(); out = self.v; self.v = np.clip((x / 0.8 + 1) / 2, 0, 1); return out      # one tick late (the port)
+
+
+class WindowLatch(BitLatch):
+    """the ring bit with TRAINED set/reset comparators: a window cell (decide/latch_school.py, library/parts/<name>) reads fatigue on its
+    field slice and writes c = arrow x of its out slice into the bit (log 2026-12-12 21:34). Only the 3-tick power-on reset stays hand."""
+    def __init__(self, W, m=1.0, rng=None, name='window_avg_s1'):
+        super().__init__(W, m, rng); self.cell = Cell(name, W, m, rng); self.gin = lib.meta(name)['port'].get('gain', 1.0)
+    def comparators(self, fatigue):     # the cell's arrow answers fatigue one tick late per part slice (the port lag)
+        return self.cell.step(np.stack([self.gin * fatigue, np.zeros(self.W)], 1)[:, None])[:, 0]
+
+
+class CompareLatch(BitLatch):
+    """the ring bit with set/reset writes from two copies of one trained COMPARE part (library/compare_school.py, library/parts/<name>):
+    c = (s(fatigue, LATCH_ON) + s(fatigue, LATCH_OFF)) / 2, s = sign(a - b) one tick late. The thresholds are wiring constants; the two arrows
+    add in the bit's write field. Only the 3-tick power-on reset stays hand (log 2026-12-12 21:34)."""
+    def __init__(self, W, m=1.0, rng=None, name='compare_g4_avg_s1', part=None, gin=None):
+        import compare_school as CS
+        super().__init__(W, m, rng); p = lib.load(name) if part is None else part; g = lib.meta(name)['port']['gain'] if gin is None else gin
+        self.on, self.off = CS.Comparator(p, W, m, rng, g), CS.Comparator(p, W, m, rng, g)
+        self.ton, self.toff = np.full(W, LATCH_ON), np.full(W, LATCH_OFF)
+    def comparators(self, fatigue): return 0.5 * (self.on.step(fatigue, self.ton) + self.off.step(fatigue, self.toff))
+
+
+class NoLatch:
+    """control: held = 0 always (does the latch do any work in this world?)"""
+    def __init__(self, W): self.v = np.zeros(W)
+    def step(self, fatigue): return self.v
 
 
 class Eyes:
@@ -120,13 +148,23 @@ def rot(v, u):
     ph = np.arctan2(u[:, 1], u[:, 0]); c, s = np.cos(ph), np.sin(ph); return np.stack([c * v[:, 0] - s * v[:, 1], s * v[:, 0] + c * v[:, 1]], 1)
 
 
+def make_latch(kind, W, m, rng):
+    """LATCH=hand (scaffold) | bit (ring bit, hand comparators) | cell:<part> (ring bit, trained window cell) | cmp:<part> (ring bit, two
+    copies of a trained compare part) | none (control)"""
+    if kind == 'bit': return BitLatch(W, m, rng)
+    if kind.startswith('cell:'): return WindowLatch(W, m, rng, kind.split(':', 1)[1])
+    if kind.startswith('cmp:'): return CompareLatch(W, m, rng, kind.split(':', 1)[1])
+    if kind == 'none': return NoLatch(W)
+    return Latch(W)
+
+
 class Brain:
     def __init__(self, arm, seed=1, m=1.0, exact_eyes=False, hold='hold_d97_avg_s{k}', fear_gain=1.0, part=None):
         self.arm, self.seed, self.m, self.exact_eyes, self.hold_name, self.fear_gain, self.part = arm, seed, m, exact_eyes, hold.format(k=seed), fear_gain, part
 
     def reset(self, W):
         rng = np.random.default_rng(1000 + self.seed + int(10 * self.m)); self.W = W; self.rng = rng
-        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = BitLatch(W, self.m, rng) if os.environ.get('LATCH') == 'bit' else Latch(W)
+        self.eyes = Eyes(W, self.seed, self.m, rng, self.exact_eyes, cal=int(os.environ.get('CAL', '1'))); self.latch = make_latch(os.environ.get('LATCH', 'hand'), W, self.m, rng)
         self.hold = Cell(self.hold_name, W, self.m, rng, pair=True) if self.hold_name != 'hand' else None; self.fear = np.zeros(W); self.hm = np.zeros(W)
         self.vf, self.vd = np.zeros((W, 2)), np.zeros((W, 2)); self.g = np.zeros((W, 2)); self.last = {}
         self.drives = None

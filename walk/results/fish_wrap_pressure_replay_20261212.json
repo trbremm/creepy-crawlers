@@ -1,0 +1,41 @@
+{
+  "status": "insufficient",
+  "recorded": 13,
+  "eligible": 2,
+  "matchedSeeds": 1,
+  "uniqueMaintained": 1,
+  "vulnerableRequests": 0,
+  "maintainedRequests": 0,
+  "pairs": [
+    {
+      "vulnerable": {
+        "fixture": {
+          "seed": 593,
+          "side": 1,
+          "size": 5
+        },
+        "arm": 1,
+        "acquisition": 2,
+        "startTick": 150,
+        "endAge": 14,
+        "meanPressure": 93.82372654644735,
+        "requestAge": null,
+        "requested": false
+      },
+      "maintained": {
+        "fixture": {
+          "seed": 593,
+          "side": -1,
+          "size": 5
+        },
+        "arm": 0,
+        "acquisition": 1,
+        "startTick": 82,
+        "endAge": 13,
+        "meanPressure": 93.7470341910119,
+        "requestAge": 90,
+        "requested": false
+      }
+    }
+  ]
+}

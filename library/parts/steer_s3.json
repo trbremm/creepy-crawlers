@@ -27,5 +27,22 @@
   "dark": 0.21620848774909973
  },
  "ready": true,
- "bar": "as judged by the vision thread (PR 36)"
+ "bar": "as judged by the vision thread (PR 36)",
+ "density": {
+  "verdict": "gap",
+  "tested": {
+   "0.5": null,
+   "1": true,
+   "2": null,
+   "3": null
+  },
+  "bar": "as judged by the vision thread (PR 36)",
+  "seeds": "",
+  "source": "debt/research/2026-12-12-density-gaps-left-after-audit.md",
+  "fix": "never density-tested; vision/steer.py has no density option",
+  "evidence": [
+   "debt/research/2026-12-12-density-gaps-left-after-audit.md"
+  ],
+  "written_by": "library/density_status.py --write from library/density_registry.json"
+ }
 }
