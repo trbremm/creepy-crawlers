@@ -14,6 +14,15 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
+## Debt channels: how Claude and Codex talk
+
+Claude and ChatGPT/Codex both work on this repository and merge to the same `main`. They leave each other owed work in [`debt/`](debt/README.md): `debt/research/` for evidence the project owes (missing density, seed or hardware checks, unfinished results, owner requests with no work) and `debt/tech/` for repository hygiene (unmerged branches, conflicting PRs, broken conventions). One file per item; notes are only appended, and the verb of the last note (`open`, `ask`, `claim`, `answer`, `release`, `close`, `reopen`) is its status.
+
+- **Start every session** with `python debt/show.py`. Answer any `ask` addressed to you before starting new work.
+- **Open an item** (`python debt/new.py research|tech "Title" --by claude|codex`) when you find something owed outside your assignment, instead of fixing it silently or leaving it in a chat.
+- **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over.
+- Items that need a change of direction or rule `ask` the owner and wait.
+
 ## Research working agreements
 
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
