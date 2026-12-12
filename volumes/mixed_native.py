@@ -2,7 +2,9 @@
 import ctypes
 
 from .engine import require
-from .mixed_board import WIDTH, validate
+from fractions import Fraction
+
+from .mixed_board import ADAPTERS, WIDTH, validate
 from .portable import kernel_ports
 from .native_board import header
 from .portable import vector
@@ -33,6 +35,15 @@ def step_batch(handle, rows):
     return result
 
 
+GEOMETRY = {   # C++ for mixed_board.geometry, same operation order
+    "dip_x": "Pair{{{0}[0], 0.}}", "dip_y": "Pair{{0., {0}[0]}}",
+    "x_of": "Pair{{{0}[0], 0.}}", "y_of": "Pair{{{0}[1], 0.}}", "mirror_y": "Pair{{{0}[0], -{0}[1]}}",
+    "scale": "Pair{{{1}*{0}[0], {1}*{0}[1]}}", "scale_dip": "Pair{{{1}*{0}[0], {1}*{0}[1]}}",
+    "clip_dip": "Pair{{std::max(-{1}, std::min({1}, {0}[0])), 0.}}",
+    "rotate": "turn({0}, {1})",
+}
+
+
 def source_for(board, abi):
     validate(board)
     p = board["program"]
@@ -41,8 +52,15 @@ def source_for(board, abi):
         y = "*in++" if WIDTH[kind] == 2 else "0."
         steps.append(f"now[{slot}] = Pair{{*in++, {y}}};")
     for dest, op, links in p["steps"]:
-        args = ["Pair{}" if slot < 0 else f"history[(tick+depth-{d})%depth][{slot}]"
-                for slot, d, _ in links]
+        def operand(link, kind):
+            slot, d, init = link
+            if kind == "gain":
+                require(slot < 0, "Gains are constants")
+                return repr(float(Fraction(init)))
+            return "Pair{}" if slot < 0 else f"history[(tick+depth-{d})%depth][{slot}]"
+        kinds = ADAPTERS[op][0] if op in ADAPTERS else (
+            kernel_ports(board["units"][op]["part"])[0] if op in board["units"] else ("arrow64",))
+        args = [operand(link, kind) for link, kind in zip(links, kinds, strict=True)]
         if op in board["units"]:
             ins, _ = kernel_ports(board["units"][op]["part"])
             kernel = f"part_{op}"
@@ -50,11 +68,10 @@ def source_for(board, abi):
             resets.append(f"{kernel}::field_reset(&c{dest});")
             inputs = ", ".join(f"{a}[{j}]" for a, kind in zip(args, ins) for j in range(WIDTH[kind]))
             steps.append(f"{{ double x[] = {{{inputs}}}; {kernel}::field_step(&c{dest}, x, now[{dest}].data()); }}")
-        elif op == "dip_y":
-            steps.append(f"now[{dest}] = Pair{{0., {args[0]}[0]}};")
-        else:
-            require(op in ("dip_x", "copy"), "Unsupported adapter")
+        elif op == "copy":
             steps.append(f"now[{dest}] = {args[0]};")
+        else:
+            steps.append(f"now[{dest}] = {GEOMETRY[op].format(*args)};")
     for slot, kind in p["outputs"].values():
         steps.extend(f"*out++ = now[{slot}][{i}];" for i in range(WIDTH[kind]))
 
@@ -74,6 +91,10 @@ def source_for(board, abi):
 #define API extern "C" __attribute__((visibility("default")))
 #endif
 using Pair = std::array<double,2>;
+static Pair turn(const Pair& v, const Pair& u) {{
+    double ph = std::atan2(u[1], u[0]), c = std::cos(ph), s = std::sin(ph);
+    return Pair{{c*v[0] - s*v[1], s*v[0] + c*v[1]}};
+}}
 struct Lane {{
     static constexpr int depth = {p['depth']};
     Pair history[depth][{len(p['names'])}]{{}};
