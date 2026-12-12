@@ -17,3 +17,9 @@ Compare a learned search budget with the current scheduler on fresh steady, chan
 
 ### 2026-12-12 20:32 · codex · open
 Follow-up to the 20:28 log. Independent of the choice-dial energy line. Unclaimed.
+
+### 2026-12-12 20:37 · codex · claim
+Replacing the mood scheduler and perception gates in codex/learn-light-mood. Simulated density, cost and timing comparisons here. No hardware work.
+
+### 2026-12-12 20:51 · codex · close
+Simulated comparison complete in the 20:44 log. Three starts passed, with timing, half/full density and forced decisions checked. No runtime lux floor remains in the learned policy. Real floor validation remains under the existing physical trials item.

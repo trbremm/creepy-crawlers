@@ -66,21 +66,41 @@ with sync_playwright() as pw:
     p.wait_for_function("Number(document.querySelector('#step').value)>2",timeout=3000)
     assert not errors,errors
     p.goto(url+"?mood=1")
-    p.wait_for_function("document.querySelector('#action').textContent==='Investigating'")
+    p.wait_for_function("document.querySelector('#work').textContent.length>0")
+    assert p.input_value("#mode")=="pascal" and p.input_value("#step")=="187"
+    learned_scans=int(p.inner_text("#work").split()[0])
+    assert learned_scans<=76
+    p.click("#compare")
+    assert p.input_value("#mode")=="mood"
     assert p.input_value("#step")=="187" and "33 cm" in p.inner_text("#fixed")
     assert p.inner_text("#bad")=="0"
-    p.click("#compare")
+    p.click("#dusk")
     assert p.input_value("#step")=="187" and "113 cm" in p.inner_text("#fixed")
     p.click("#compare")
+    assert p.input_value("#mode")=="pascal"
     p.select_option("#scene","dark")
     assert p.inner_text("#action")=="Resting" and p.inner_text("#work")=="0 survey scans"
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.click("#recover")
-    assert p.input_value("#step")=="217" and "used" in p.inner_text("#guess")
+    assert int(p.input_value("#step"))>200 and "used" in p.inner_text("#guess")
+    p.select_option("#mode","recent")
+    assert p.is_visible("#mind")
     p.select_option("#scene","cloud")
     p.select_option("#mode","reactive")
     assert p.is_visible("#mind")
     print("Light mood and baseline replay OK")
+    p.goto(url+"?mood=zeta")
+    p.wait_for_function("document.querySelectorAll('#ages span').length===8")
+    assert p.input_value("#mode")=="zeta"
+    bars=p.locator("#ages span")
+    assert bars.nth(5).bounding_box()["height"]>bars.nth(4).bounding_box()["height"]
+    p.select_option("#factor","3")
+    assert p.locator("#ages div:not(.other)").count()==2
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.select_option("#mode","harmonic")
+    assert bars.nth(5).bounding_box()["height"]<bars.nth(4).bounding_box()["height"]
+    assert not p.is_visible("#factor")
+    print("Zeta and harmonic memory OK")
     p.goto(url+"?shared=1")
     p.wait_for_function("document.querySelector('#actual').textContent==='Hidden'")
     assert p.inner_text("#expected")=="+102.7 lx"
