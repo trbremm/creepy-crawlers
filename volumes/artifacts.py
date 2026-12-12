@@ -34,7 +34,14 @@ def write(path, data):
 
 def build(spec, reference=None):
     require(type(spec.get("version")) is int and spec["version"]==1, "Expected descriptor version 1")
-    if "part" in spec:
+    if "parts" in spec:
+        from .mixed_board import compile_mixed
+        board = compile_mixed(spec)
+        ref = read(FLY_REFERENCE.with_name("mixed.replay.json")) if reference is None else reference
+        require(ref["parts"] == spec["parts"], "Mixed replay parts mismatch")
+        payload = dict(kind="mixed", board=board, cases=ref["cases"],
+                       part_sha256={k: digest(v["part"]) for k, v in board["units"].items()})
+    elif "part" in spec:
         board = compile_board(spec)
         path = FLY_REFERENCE.with_name("relay.replay.json") if spec["part"]["kernel"]=="shelf_relay" else FLY_REFERENCE
         ref = read(path) if reference is None else reference
@@ -85,6 +92,13 @@ def scalar_replay(case):
             require(type(a) is type(b) and a==b, f"tick {tick} port {port}: expected {b!r}, observed {a!r}")
 
 
+def field_runner(board):
+    if board["format"] == "mixed-board-v1":
+        from .mixed_board import MixedRunner
+        return MixedRunner(board)
+    return FieldRunner(board)
+
+
 def verify(artifact):
     require(artifact.get("format")==FORMAT and type(artifact.get("version")) is int
             and artifact["version"]==1,"Expected DrFrankenstein volume artifact version 1")
@@ -102,23 +116,25 @@ def verify(artifact):
         checks = sum(len(c["checks"]) for c in p["cases"])
         message = f"scalar | {len(names)} cases, {ticks} ticks, {checks} explicit checks, exact replay"
     else:
-        require(p["kind"]=="field","Unsupported volume artifact kind")
+        require(p["kind"] in ("field", "mixed"), "Unsupported volume artifact kind")
         board = p["board"]
-        require(digest(board["part"])==p["part_sha256"],"Field weight identity mismatch")
-        worst = field_replay(p,FieldRunner(board))
+        expected = ({k: digest(v["part"]) for k, v in board["units"].items()}
+                    if p["kind"] == "mixed" else digest(board["part"]))
+        require(expected == p["part_sha256"], "Field weight identity mismatch")
+        worst = field_replay(p,field_runner(board))
         ticks = sum(len(c["ticks"]) for c in p["cases"])
-        message = (f"field | {len(board['program']['steps'])} operations, {len(names)} cases, "
+        message = (f"{p['kind']} | {len(board['program']['steps'])} operations, {len(names)} cases, "
                    f"{ticks} ticks x 2 with reset, max error {worst:.3g}, tolerance {TOLERANCE:g}")
     require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
     return message
 
 
 def stream(payload,rows,case_name=None):
-    field = payload["kind"]=="field"
+    field = payload["kind"] in ("field", "mixed")
     if field:
         require(case_name is None,"Field streaming uses one board")
         program = payload["board"]["program"]
-        runner = FieldRunner(payload["board"])
+        runner = field_runner(payload["board"])
     else:
         case = next((c for c in payload["cases"] if case_name is None or c["name"]==case_name),None)
         require(case is not None, f"Unknown case {case_name}")

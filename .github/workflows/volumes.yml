@@ -16,11 +16,11 @@ jobs:
           python-version: '3.12'
       - name: Build, replay and compile on CPU
         run: |
-          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir
+          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed
           python -S volumes/check_engine.py
           python -S -m volumes.drf build volumes/examples/latch.json --out latch.json
           python -S -m volumes.drf verify latch.json
-          for name in relay fly; do
+          for name in relay fly mixed; do
             python -S -m volumes.drf build volumes/boards/$name.json --out $name.json
             python -S -m volumes.drf verify $name.json
             python -S -m volumes.drf native $name.json --out $name-native

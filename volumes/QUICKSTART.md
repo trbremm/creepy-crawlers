@@ -46,13 +46,13 @@ python -m volumes.drf native fly.json --out fly-native
 
 Each fresh directory receives a shared library, [C header](native/field_board.h) and manifest. Check that the command succeeded and the manifest exists before using the library. It records the binary hash, weight identity, ordered ports, component count, precision and measured batch-one replay error. Treat the library as a controller called by a host. It has no application entry point.
 
-Call field_create with the batch size. Each field_step advances one tick using separate contiguous input and output double buffers shaped [batch, ports, components]. A relay has one component and a fly arrow has two. Serialize calls per handle, use field_reset between creatures and release with field_destroy. Native schedules support current external inputs, earlier cells within this tick and previous-tick cells. More general delays remain portable-only. Changing the native source changes the backend identity. Rebuild and remeasure cached deployments before relying on old performance profiles.
+Call field_create with the batch size. Each field_step advances one tick using separate contiguous input and output double buffers shaped [batch, ports, components]. A relay has one component and a fly arrow has two. Serialize calls per handle, use field_reset between creatures and release with field_destroy. Single-kernel native schedules support current external inputs, earlier cells within this tick and previous-tick cells. Mixed boards use a separate delay ring. Changing the native source changes the backend identity. Rebuild and remeasure cached deployments before relying on old performance profiles.
 
 ## What verification covers
 
 Version 1 JSON artifacts bundle the compiled schedule, ordered ports, delays and initial values, weights for trained cells, reference inputs and expected outputs. Verification needs no original descriptor or weights. A SHA-256 checksum covers the payload including port order. It detects accidental changes and supplies no authentication. Use trusted artifacts. Each field replay starts with zero activity and zero history, then repeats after resetting the same runner. The absolute tolerance is 1e-10 per component. The checks cover fixed inputs, not live animal behaviour.
 
-The default references are [two 24-tick relay traces](boards/relay.replay.json) and [two 20-tick fly traces](boards/fly.replay.json). For different wiring, pass `--reference path.json` to build with an independently checked fixture matching the selected part. The fixture lists the part, then named cases with ordered inputs and outputs per tick. The compiler accepts one kernel per trained board. The available adapters are the exported dip relay and the fly adders.
+The default references are [two 24-tick relay traces](boards/relay.replay.json) and [two 20-tick fly traces](boards/fly.replay.json). For different wiring, pass `--reference path.json` to build with an independently checked fixture matching the selected part. The fixture lists the part, then named cases with ordered inputs and outputs per tick. Use part for a homogeneous board and parts for a mixed board.
 
 To regenerate the reference data separately, use new paths. The optional relay exporter needs NumPy and PyTorch. It evaluates a dense strip with the original sampled coefficients widened to binary64. The optional fly recorder uses Node and the shipped controller with both brake settings. It checks all 160 ticks per setting before saving excerpts. The lower-level field_board.py command writes the raw board format used by the existing JavaScript tools.
 
@@ -63,5 +63,42 @@ node volumes/bench/fly_replay.cjs raw-fly.json --fixture fresh-fly.json
 python -S -m unittest volumes.test_artifacts
 python -S volumes/check_engine.py
 ~~~
- 
+
 See [Wiring sentences](TENSOR_IR.md) for the nested tensor experiment.
+
+## Compile two kernels into one library
+
+The [mixed descriptor](boards/mixed.json) takes a signed signal and seven arrow inputs.
+It drives a trained relay, embeds its output on the local x axis and uses the resulting
+arrow in the five-adder fly. The relay output is also exposed as first.
+
+~~~powershell
+python -S -m volumes.drf build volumes/boards/mixed.json --out mixed.json
+python -S -m volumes.drf verify mixed.json
+python -S -m volumes.drf native mixed.json --out mixed-native
+python -S -m unittest volumes.test_mixed
+~~~
+
+Run the last two commands with a C++17 compiler available. Provide each tick to
+the run command as a JSON object in the same format as a fixture input. A line
+containing null resets all cells and delays.
+
+The parts map selects one weight set each for shelf_relay and fly_field_adder.
+Both must contribute to live outputs. Each instance has its own state. Modules,
+fan-out and feedback reuse the volume compiler. Feedback requires at least one
+delay. Mixed links allow 0 through 255 ticks of delay with zero initial values.
+Use dip_x to produce (signal, 0) or dip_y for (0, signal). These are explicit
+geometric embeddings with no added latency. Arrow-to-dip conversion is unsupported.
+
+The native library embeds both sets of weights. The manifest lists their hashes,
+port order and widths. Pass contiguous binary64 buffers to field_step. Within
+each batch item concatenate ports in declaration order, storing each arrow as x
+then y. The example consumes 15 doubles and produces 11 per item. One handle
+retains separate state for each batch item. See [the C API](native/field_board.h).
+
+The default [replay](boards/mixed.replay.json) pairs recorded relay readings
+with the other seven drives from the first fly fixture, cycling those drives
+over 24 ticks. The [reference generator](export_mixed.py) evaluates the fly
+with a separate CPU PyTorch backend. For other wiring use --reference with
+matching parts and independent expected outputs. An axis change can pass the
+type checker and still fail the original replay.

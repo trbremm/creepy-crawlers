@@ -1,4 +1,5 @@
 // The generated header contains one validated board's constants in schedule order.
+#ifndef FIELD_EMBEDDED
 #include "field_weights.h"
 #include <algorithm>
 #include <cmath>
@@ -9,6 +10,10 @@
 #define API extern "C" __declspec(dllexport)
 #else
 #define API extern "C" __attribute__((visibility("default")))
+#endif
+
+#else
+#define API static
 #endif
 
 struct Board {
@@ -72,3 +77,4 @@ API void field_step(Board* board, const double* drives, double* output) {
             std::copy_n(current + components*order[o], components, output + (fly*outputs + o)*components);
     }
 }
+#undef API

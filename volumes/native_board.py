@@ -22,7 +22,11 @@ SOURCE = ROOT / "field_board.cpp"
 def identity(board):
     # Input and output order are part of the tensor ABI.
     data = json.dumps(board, separators=(",", ":"), allow_nan=False).encode()
-    return hashlib.sha256(b"field-abi-1" + SOURCE.read_bytes() + data).hexdigest()
+    source = SOURCE.read_bytes()
+    if board["format"] == "mixed-board-v1":
+        from .mixed_native import source_for
+        source += source_for(board, "").encode()
+    return hashlib.sha256(b"field-abi-1" + source + data).hexdigest()
 
 
 def library_path(board):
@@ -122,14 +126,21 @@ def build(board, path=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as temp:
         work = Path(temp)
-        (work / "field_weights.h").write_text(header(board))
+        source = SOURCE
+        if board["format"] == "mixed-board-v1":
+            from .mixed_native import source_for
+            source = work / "mixed.cpp"
+            source.write_text(source_for(board, identity(board)))
+            shutil.copyfile(SOURCE, work / SOURCE.name)
+        else:
+            (work / "field_weights.h").write_text(header(board))
         target = work / path.name
         if os.name == "nt" and shutil.which("cl"):
             cmd = ["cl", "/nologo", "/O2", "/EHsc", "/std:c++17", "/fp:precise", "/LD",
-                   "/I.", str(SOURCE), "/link", "/OUT:" + str(target)]
+                   "/I.", str(source), "/link", "/OUT:" + str(target)]
         else:
             cmd = [os.environ.get("CXX", "c++"), "-std=c++17", "-O3", "-ffp-contract=off",
-                   "-shared", "-fPIC", "-I.", str(SOURCE), "-o", str(target)]
+                   "-shared", "-fPIC", "-I.", str(source), "-o", str(target)]
         subprocess.run(cmd, cwd=work, check=True)
         os.replace(target, path)
     return path
@@ -159,6 +170,12 @@ class NativeHandle:
         self._release = weakref.finalize(self, lib.field_destroy, self.state)
         self.input_names = list(board["program"]["inputs"])
         self.output_names = list(board["program"]["outputs"])
+        if board["format"] == "mixed-board-v1":
+            from .mixed_native import widths
+            self.input_widths, self.output_widths = widths(board)
+            self.shape = (batch, sum(self.input_widths))
+            self.output_shape = (batch, sum(self.output_widths))
+            return
         components = 1 if board["part"]["kernel"] == "shelf_relay" else 2
         self.shape = (batch, len(self.input_names), components)
         self.output_shape = (batch, len(board["program"]["outputs"]), components)
@@ -171,6 +188,9 @@ class NativeHandle:
         """One named frame for the compiler's batch-one reference replay."""
         if self.shape[0] != 1 or set(row) != set(self.input_names):
             raise ValueError("Expected one drive per input and batch size one")
+        if hasattr(self, "input_widths"):
+            from .mixed_native import step_batch
+            return step_batch(self, [row])[0]
         n = self.shape[-1]
         inputs = [v for k in self.input_names for v in ([row[k]] if n == 1 else row[k])]
         if len(inputs) != self.shape[1]*n:

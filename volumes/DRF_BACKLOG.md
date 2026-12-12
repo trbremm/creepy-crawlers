@@ -4,7 +4,7 @@ For the future question of when the compiler should introduce a new abstraction 
 
 The long-term goal for **DrFrankenstein** is to turn a natural-language description of a creature or robot into verified binaries for its target hardware. The existing volume compiler handles one stage of that process, turning typed circuits into execution schedules.
 
-The [public compiler](QUICKSTART.md) builds and verifies the latch, the shelf relay and the trained fly. The next volume milestone is a typed connection between two different trained kernels on one board.
+The [public compiler](QUICKSTART.md) builds and verifies the latch, the shelf relay and the trained fly. The [mixed board](boards/mixed.json) connects both trained kernels through a typed adapter in one portable schedule or native library.
 
 ## What works today
 
@@ -27,7 +27,7 @@ Use the [latch descriptor](examples/latch.json) and [fly board](boards/fly.json)
 ## After the build workflow
 
 - **Explain backend selection.** Expose the existing schedule report and calibration through the public CLI. Show the selected backend, batch size, profile match, and any fallback reason. Check a matching native build, a missing library, an unavailable GPU, and an out-of-range batch. [Deployment guide](README.md#deploy-the-sparse-native-cpu-runner)
-- **Connect different volume parts.** The one-slice relay and the fly adders each run in a homogeneous board. Add an explicit dip-to-arrow adapter, retain the two weight identities and compare a mixed board with independent reference traces. Reject an implicit frame conversion. [Shelf migration notes](README.md#shelf-migration-boundary)
+- **Extend mixed boards.** The relay and fly replay together through an explicit axis adapter. A future board could select multiple weight sets per kernel. [Shelf migration notes](README.md#shelf-migration-boundary)
 
 ## Later — compiler guarantees and optimization
 
