@@ -1,9 +1,9 @@
 """Energy kit on the choice dial (decide/dial.py): why heads die at half density, and whether a link scale (heat) fixes it.
 Log 2026-12-09 2201. Nothing trained.
 
-  JOB=kit   python energy/dial.py   -> per ring: rho of the forward step at head states, saturation, |h|, points per slice,
+  JOB=kit   python energy/dial_energy.py   -> per ring: rho of the forward step at head states, saturation, |h|, points per slice,
                                        walk test (32 dials x 1000 random +-1 ticks): alive share, head length, slices where heads die
-  JOB=heat  python energy/dial.py   -> links x k at the given densities: walk test + decide bench (tracking)
+  JOB=heat  python energy/dial_energy.py   -> links x k at the given densities: walk test + decide bench (tracking)
 Env: PARTS (twoway_s1,twoway_s2,twoway_s3), MS (0.5,1,2,3), SEEDS (cloud seeds, e.g. 0-5), KS (heat factors), TAG"""
 import os, sys, json, math
 import numpy as np, torch

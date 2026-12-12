@@ -5,7 +5,7 @@ Thread "Analyze energy balance in assembled creatures", round 2 job 2 (person 20
 The choice dial (decide/dial.py, PR 98) is a twoway_s* relay ring of 12 slices carrying a half-ring head. At ½x some heads die
 (decide/results/dial_bench.json: alive_end s1 .94/.94, s2 .38/1.0, s3 .81/.88 of 16 dials; 1x-3x all 1.0).
 
-Design (energy/dial.py, nothing trained):
+Design (energy/dial.py, renamed energy/dial_energy.py on 12-12; nothing trained):
 1. Kit on the ring: Jacobian rho of the forward step at visited head states (energy.jacobian), saturation share, mean |h|,
    points per slice, head length after each tick. Rings: 3 parts x m .5/1/2/3 x 6 cloud seeds (½x) / 2 (others).
 2. Walk test: 32 dials, 1000 random +-1 ticks (the dial moves only by ticks), alive = head length > .3; where (which slice) heads die.
@@ -34,3 +34,7 @@ predict bench survival: FAILED. A fixed k 1.2 at ½x helps but is a hand rule.
 Reading: like the calibration thread's oracle sweep, ½x head death is not a gain problem; it is the lopsided ½x cloud (density-fields root cause).
 Not yet run: even-half subsample of the twoway part, and a dial from the field relay (frelay_L1H3, G negated) - script /tmp only, crashed on a
 path clash (energy/dial.py shadows decide/dial.py as module 'dial'). Meadow test at ½x with DHEAT not run.
+
+## Correction 12-12
+The "lopsided ½x cloud" reading above did not replicate: on 18 fresh rings slice tilt does not rank survival (zeta line, LOG 2026-12-12 21:37).
+The even-half and field-relay tests were run 12-12: LOG 2026-12-12 22:55 (evenness helps 2 of 3 parts, field dials are density-flat but weak on reversals).
