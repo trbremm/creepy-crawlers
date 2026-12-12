@@ -8,7 +8,8 @@ const FRANKENSTEIN = {
   "decisions": "Decisions & priorities",
   "navigation": "Navigation & steering",
   "motion": "Movement & coordination",
-  "signals": "Signal processing & wiring"
+  "signals": "Signal processing & wiring",
+  "unassigned": "Needs classification"
  },
  "made_of": {
   "volume": "Trained point-cloud volume: local links in space, runs at other densities and sizes",
@@ -10201,6 +10202,75 @@ const FRANKENSTEIN = {
    },
    "metadata": "library/parts/relay_s3.json",
    "weights": "library/parts/relay_s3.pt"
+  },
+  {
+   "id": "rhythm_s1",
+   "declared": "rhythm_s1",
+   "job": "rhythm",
+   "label": "rhythm",
+   "shelf": "unassigned",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 1,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s1.json",
+   "weights": "library/parts/rhythm_s1.pt"
+  },
+  {
+   "id": "rhythm_s2",
+   "declared": "rhythm_s2",
+   "job": "rhythm",
+   "label": "rhythm",
+   "shelf": "unassigned",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 2,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s2.json",
+   "weights": "library/parts/rhythm_s2.pt"
+  },
+  {
+   "id": "rhythm_s3",
+   "declared": "rhythm_s3",
+   "job": "rhythm",
+   "label": "rhythm",
+   "shelf": "unassigned",
+   "status": "held",
+   "made_of": "tensor",
+   "links": null,
+   "hand_inputs": [
+    "history",
+    "pulse"
+   ],
+   "kind": "radial",
+   "field": false,
+   "seed": 3,
+   "port": "pulse, dt seconds -> alternating, short, long",
+   "bar": null,
+   "held": "Pending independent replication",
+   "density": null,
+   "metadata": "library/parts/rhythm_s3.json",
+   "weights": "library/parts/rhythm_s3.pt"
   },
   {
    "id": "seek_s1",
