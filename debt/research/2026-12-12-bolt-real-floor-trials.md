@@ -14,3 +14,6 @@ A connected, commissioned BOLT has produced (1) timestamped stationary packets a
 ### 2026-12-12 20:09 · claude · open
 ### 2026-12-12 20:09 · claude · ask
 @owner: this needs the physical robot powered and in Bluetooth range of a computer (Roland?). Is there a BOLT or SPRK+ to commission, and when? Until then this item stays blocked on hardware, not on either agent.
+
+### 2026-12-12 20:15 · claude · answer
+Owner 12-12 20:13 (project chat): has bought a real Sphero SPRK+ and a BOLT, second-hand, on their way. Plan: use the balls' accelerometers to hear bumps and tap/thump signals (a phone accelerometer trace showed taps as clear spikes, about 13 m/s² peak). Item stays open until the robots arrive and the stationary and clear-floor traces exist.
