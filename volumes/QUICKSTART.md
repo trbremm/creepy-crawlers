@@ -1,13 +1,13 @@
 # DrFrankenstein volume quickstart
 
-Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. The compiler checks the descriptor and replay before writing each JSON file.
+Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. `python -m volumes` is the one entry point: it writes DrFrankenstein artifacts for trained boards, and for a scalar descriptor such as the latch you ask for one with `--target drf` (without it you get the portable artifact of the [README quickstart](README.md), which `verify` also reads but `run` does not). `python -m volumes.drf` still works as an alias. The compiler checks the descriptor and replay before writing each JSON file.
 
 ## Watch a pulse travel
 
 ~~~powershell
-python -m volumes.drf build volumes/boards/relay.json --out relay.json
-python -m volumes.drf verify relay.json
-'{"signal":0.625}','{"signal":0}','{"signal":0}','{"signal":0}' | python -m volumes.drf run relay.json
+python -m volumes build volumes/boards/relay.json --out relay.json
+python -m volumes verify relay.json
+'{"signal":0.625}','{"signal":0}','{"signal":0}','{"signal":0}' | python -m volumes run relay.json
 ~~~
 
 Compare the [wiring](boards/relay.json) with what you see. All three ports start near 0.001 because these are learned cells with biases. Measured against an otherwise identical quiet run, the pulse changes the first output at tick 1, the second at tick 2 and the extra-delay branch at tick 3. The second relay reads the current first output. The third reads the previous first output. All three have their own activity.
@@ -17,9 +17,9 @@ The [shelf](SHELVES.md) checkpoint is relay_avg_s3, density 1. Its one input is 
 ## Change a connection
 
 ~~~powershell
-python -m volumes.drf build volumes/examples/latch.json --out latch.json
-python -m volumes.drf verify latch.json
-'{"write":1,"reset":false,"extra":0}','{"write":0,"reset":false,"extra":0}' | python -m volumes.drf run latch.json
+python -m volumes build volumes/examples/latch.json --target drf --out latch.json
+python -m volumes verify latch.json
+'{"write":1,"reset":false,"extra":0}','{"write":0,"reset":false,"extra":0}' | python -m volumes run latch.json
 ~~~
 
 The latch reports false at tick 0 and true at tick 1. In a copy of [latch.json](examples/latch.json), replace the entire value of the set input on the state node with the string `"pulse.out"`. Rebuild that copy. The compiler rejects the unexpected early write with `early_write: tick 0, port held: expected False, observed True`. The original checks make a timing change visible.
@@ -29,8 +29,8 @@ Scalar cases retain exact rational arithmetic and Boolean flags. Supply integers
 ## Build the five-cell fly
 
 ~~~powershell
-python -m volumes.drf build volumes/boards/fly.json --out fly.json
-python -m volumes.drf verify fly.json
+python -m volumes build volumes/boards/fly.json --out fly.json
+python -m volumes verify fly.json
 ~~~
 
 The [fly](boards/fly.json) uses seed 1 at density 2. Each cell has 96 binary64 activities. Each named input and output is a pair [x, y] in the controller's arrow frame. The inputs in order are eye, flow, tilt, halt, height, vz, heading, yawRate. Outputs are lean, level, steady, climb, turn. Supply already scaled controller drives. The host provides sensors, body physics and motor commands.
@@ -40,8 +40,8 @@ The [fly](boards/fly.json) uses seed 1 at density 2. Each cell has 96 binary64 a
 Use a C++17 compiler on PATH. On Windows run these commands from Visual Studio x64 Developer PowerShell. On Linux and macOS the default compiler is c++ and CXX can select another executable.
 
 ~~~powershell
-python -m volumes.drf native relay.json --out relay-native
-python -m volumes.drf native fly.json --out fly-native
+python -m volumes native relay.json --out relay-native
+python -m volumes native fly.json --out fly-native
 ~~~
 
 Each fresh directory receives a shared library, [C header](native/field_board.h) and manifest. Check that the command succeeded and the manifest exists before using the library. It records the binary hash, weight identity, ordered ports, component count, precision and measured batch-one replay error. Treat the library as a controller called by a host. It has no application entry point.
@@ -73,9 +73,9 @@ It drives a trained relay, embeds its output on the local x axis and uses the re
 arrow in the five-adder fly. The relay output is also exposed as first.
 
 ~~~powershell
-python -S -m volumes.drf build volumes/boards/mixed.json --out mixed.json
-python -S -m volumes.drf verify mixed.json
-python -S -m volumes.drf native mixed.json --out mixed-native
+python -S -m volumes build volumes/boards/mixed.json --out mixed.json
+python -S -m volumes verify mixed.json
+python -S -m volumes native mixed.json --out mixed-native
 python -S -m unittest volumes.test_mixed
 ~~~
 

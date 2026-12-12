@@ -12706,6 +12706,54 @@ const FRANKENSTEIN = {
  ],
  "outside": [
   {
+   "id": "bolt light place",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Recognize a survey endpoint or abstain",
+   "where": "docs/bolt/light-place.js",
+   "note": "Tied comparison and silence readouts, twelve lux samples"
+  },
+  {
+   "id": "bolt light trust",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Accept a place and choose pose gains",
+   "where": "docs/bolt/light-trust.js",
+   "note": "Dense network on mean motion and light discrepancies"
+  },
+  {
+   "id": "bolt shared light",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Predict a ninth light strip",
+   "where": "docs/bolt/shared-read.js",
+   "note": "Fixed grouping, tied cell and one learned scalar"
+  },
+  {
+   "id": "bolt relative trail",
+   "made_of": "tensor",
+   "shelf": "memory",
+   "label": "Score relative light and motion strips",
+   "where": "docs/bolt/light-mood.js",
+   "note": "Dense candidate scorer, separate from the hand scheduler in this file"
+  },
+  {
+   "id": "bolt scripted mood",
+   "made_of": "hand rule",
+   "shelf": "decisions",
+   "label": "Schedule light searches using scripted votes",
+   "where": "docs/bolt/light-mood.js",
+   "note": "Comparison arm with a sensor floor and travel veto"
+  },
+  {
+   "id": "bolt learned mood",
+   "made_of": "tensor",
+   "shelf": "decisions",
+   "label": "Allocate a search and admit its result",
+   "where": "docs/bolt/mood-policy.js",
+   "note": "Two dense networks on a fixed multiscale history readout"
+  },
+  {
    "id": "hive specialists",
    "made_of": "language model",
    "shelf": "agent",

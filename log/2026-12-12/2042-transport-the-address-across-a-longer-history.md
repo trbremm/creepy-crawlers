@@ -1,0 +1,4 @@
+## 2026-12-12 20:42 — Transport the address across a longer history
+
+Prediction. Supply a closed survey as the known topology and use only its measured arc length for wrapping. No timing, number of passes or exact endpoint position. Aggregate phase discrepancy over 4, 16 and 48 proposals at 1.6 m, 4 m and one survey circumference, restoring the original cost. Expect fewer distant corrections without higher price. The closed-loop assumption will need separate checking on partial or open surveys.
+[Longer phase pilot](../../sphero/results/mood-policy-loop.txt) 2/1/0 distant day hits. Remaining failures follow a run of wrong addresses. The teacher gathered random previous probes, but each trained router creates a different history. Next let the frozen router supply training histories for admission.

@@ -136,6 +136,27 @@ class PublicCompiler(unittest.TestCase):
             self.assertNotEqual(result.returncode,0)
             self.assertIn("tick 0 port lean",result.stderr)
 
+    def test_public_cli_dispatch(self):
+        """python -m volumes picks the portable format for scalar descriptors and DrFrankenstein for trained boards"""
+        with tempfile.TemporaryDirectory() as temp:
+            def invoke(*args):
+                return subprocess.run([sys.executable,"-B","-S","-m","volumes",*map(str,args)],
+                                      cwd=HERE.parent,text=True,capture_output=True)
+            latch, board, forced = (Path(temp)/name for name in ("latch.json","fly.json","latch-drf.json"))
+            for args,path,fmt in (((LATCH,),latch,"volumes-artifact"),((FLY,),board,"drfrankenstein-volume"),
+                                  ((LATCH,"--target","drf"),forced,"drfrankenstein-volume")):
+                result = invoke("build",*args,"--out",path)
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertEqual(api.read(path)["format"],fmt)
+                check = invoke("verify",path)
+                self.assertEqual(check.returncode,0,check.stderr)
+            self.assertEqual(api.read(board),api.build(api.read(FLY)))
+            self.assertNotEqual(invoke("run",latch).returncode,0)
+            run = subprocess.run([sys.executable,"-B","-S","-m","volumes","run",str(forced)],cwd=HERE.parent,text=True,
+                                 capture_output=True,input='{"write":1,"reset":false,"extra":0}\n')
+            self.assertEqual(run.returncode,0,run.stderr)
+            self.assertEqual(len(run.stdout.splitlines()),1)
+
 
 if __name__=="__main__":
     unittest.main()
