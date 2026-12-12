@@ -35,13 +35,13 @@ Pass a module exporting `createController()`. It returns a function called at th
 
 The [BOLT sensor bench](../docs/bolt/senses.html) is a separate raw-motor experiment. In `docs/bolt/sensors.js`, `runSensorTrial(options, controller)` passes the controller `{t, packets}` and accepts a signed left/right motor pair. A packet carries its sensor, sample and delivery times, and readings. The evaluator's separate trace holds true position, attitude and velocity. Timing overrides on `SensorRig` use 20 ms plant ticks. Gyro rates are in degrees per second, acceleration in g, encoders in cm/s, light in lux and compass heading in degrees. The defaults are provisional. Run `node volumes/bolt-senses.cjs` to check the fixtures.
 
-The [compiled sensory experiment](../log/2026-12-11/bolt-compiled-senses.md) replays those sensor fixtures through an exact shelf capacitor and latch to register persistent encoder–inertial disagreement. The report includes the build and verification commands.
+The [compiled sensory experiment](../log/2026-12-11/1632-bolt-compiled-senses.md) replays those sensor fixtures through an exact shelf capacitor and latch to register persistent encoder–inertial disagreement. The report includes the build and verification commands.
 
-The [live BOLT circuit](../log/2026-12-11/bolt-live-brain.md) uses the same shelf parts to govern a frozen motor volume in the twin. Its report covers the packet and raw motor ports, paired trials, and the handwritten policies to replace.
+The [live BOLT circuit](../log/2026-12-11/1632-bolt-live-brain.md) uses the same shelf parts to govern a frozen motor volume in the twin. Its report covers the packet and raw motor ports, paired trials, and the handwritten policies to replace.
 
-The [BOLT velocity school](../log/2026-12-11/bolt-motion-school.md) independently compares a temporal field and its current-only control against the bounded and legacy observers. The report includes the frozen stress exam, information audits and the remaining slip failure.
+The [BOLT velocity school](../log/2026-12-11/1632-bolt-motion-school.md) independently compares a temporal field and its current-only control against the bounded and legacy observers. The report includes the frozen stress exam, information audits and the remaining slip failure.
 
-The [motion mini-exams](../log/2026-12-11/bolt-motion-mini-exams.md) isolate packet timing, stationary bias, tilt and shell ambiguity with exact controls.
+The [motion mini-exams](../log/2026-12-11/1632-bolt-motion-mini-exams.md) isolate packet timing, stationary bias, tilt and shell ambiguity with exact controls.
 
 The browser shows measured and expected forward speed while you scrub the trace. The expected speed is the twin's unimpeded motor response. The frozen shelf effort cell accumulates misses along the commanded heading. An acceleration spike and a sustained deficit appear separately. Run the fixed passive comparison with `node sphero/check-motion-shortfall.mjs` and pass a new JSON path to retain the traces. The [BOLT twin run](../docs/bolt/index.html) puts the live memory pilot beside a handwritten controller. Both use the same floor patch, checkpoint course, physics and motor queue.
 
