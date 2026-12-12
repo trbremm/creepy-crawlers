@@ -19,8 +19,13 @@ node fly/toy_board_parity.mjs OLD.html NEW.html OUT.json 20   # does the page be
 ```
 
 CI: `.github/workflows/toys.yml` runs `check` on every push and PR that touches the shelf, the compiler or a
-bundle. On `main` it commits the rebuilt bundles instead of failing (bot commit touching only
-`docs/*/compiled/` and the refreshed exports).
+bundle. A stale bundle is a red check; fix it with `build` in a PR. There is no bot commit: on 12-12 one rebuilt
+`fly_field.js` on a different runner, the float32 export moved by up to 1e-6 and broke the compiler's fly replay
+reference, and bot pushes trigger no other workflow, so nothing caught it (LOG 2026-12-12 21:10).
+
+**Exports are pinned.** An export is not bit-reproducible across machines (CPU and torch build change float32
+rounding). So `build`/`check` re-run an exporter only when a source's SHA-256 differs from the one the committed
+bundle records; otherwise they compile from the committed export.
 
 ## Bundle format `toy-board-v1`
 
