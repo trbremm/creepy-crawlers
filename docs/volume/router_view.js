@@ -38,11 +38,12 @@ function drawTree(replay, offset, title) {
 function draw() {
   pen.ground(board.width, board.height);
   const replay = modelChoice.value === "school" ? routerSchoolReplay : routerReplay;
-  const directional = modelChoice.value === "direction";
-  const left = directional ? routerDirectionReplay.directional : replay.hyp;
-  const right = directional ? routerDirectionReplay.radial : replay.flat;
-  const leftTitle = directional ? "Directional" : "Curved";
-  const rightTitle = directional ? "Radial" : "Flat";
+  const views = {
+    field: [routerFieldReplay.unpaired, routerFieldReplay.radial, "Unpaired", "Radial"],
+    direction: [routerDirectionReplay.directional, routerDirectionReplay.radial, "Directional", "Radial"],
+  };
+  const [left, right, leftTitle, rightTitle] =
+    views[modelChoice.value] ?? [replay.hyp, replay.flat, "Curved", "Flat"];
   const leftLit = drawTree(left, 160, leftTitle);
   const rightLit = drawTree(right, 480, rightTitle);
   status.textContent = `Tick ${tickIndex}. ${leftTitle} leaves lit: ${leftLit}. ${rightTitle} leaves lit: ${rightLit}.`;
@@ -63,4 +64,13 @@ advance.addEventListener("click", () => {
   draw();
 });
 targetAddress.value = "2";
-draw();
+
+function showLinkedReplay() {
+  if (location.hash === "#field-transfer") {
+    modelChoice.value = "field";
+  }
+  restart();
+}
+
+window.addEventListener("hashchange", showLinkedReplay);
+showLinkedReplay();
