@@ -71,6 +71,8 @@ function render(){
   $('raw').textContent='Drift · '+Math.round(100*f.before)+' cm';
   $('fixed').textContent='Corrected · '+Math.round(100*f.error)+' cm';
   $('lux').textContent=Math.round(f.reading.lux)+' lx';
+  $('guess').textContent=!f.pass?'Recording':f.nomination===undefined?'—':
+    f.nomination<0?'Unfamiliar':'#'+f.nomination+(f.match===undefined?' · held':' · used');
   $('count').textContent=hits.length;
   $('bad').textContent=hits.filter(v=>v.alias).length;
   $('message').textContent=f.alias?'False match. The red ring marks the place BOLT thinks it revisited at survey sample '+f.match+'. Switch to fixed lights to compare this instant.':
@@ -86,8 +88,9 @@ $('step').oninput=e=>{index=Number(e.target.value);paused=true;render();};
 for(const id of ['scene','mode','drift'])$(id).oninput=reset;
 $('new').onclick=()=>{seed+=97;reset();};
 $('failure').onclick=()=>{
-  seed=1609;index=124;paused=true;
-  $('scene').value='outage';$('mode').value='trail';$('drift').value=12;reset();
+  if($('mode').value!=='trail')$('mode').value='learned';
+  seed=1609;index=$('mode').value==='trail'?124:119;paused=true;
+  $('scene').value='outage';$('drift').value=12;reset();
 };
 reset();
 setInterval(()=>{if(!paused&&index<300){index++;render();}},50);

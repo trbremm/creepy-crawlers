@@ -1,3 +1,5 @@
+import {recognize} from './light-place.js';
+
 const tau=2*Math.PI;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -43,26 +45,16 @@ export function apartment({seed=11,scene='steady',drift=12}={}){
   return {lamps,path,start};
 }
 
-// Match each observation against a survey using only scalar light history.
-// No coordinates or magnetic heading enter the light search.
-export function localizer(mode='trail'){
-  const map=[],recent=[];
-  const n=mode==='single'||mode==='strict'?1:12;
-  let pos=[0,0],bias=0,streak=0,previous=-1,cooldown=0;
-  return function observe({step,yaw,lux},survey){
-    pos=move(pos,step,yaw+bias);
-    if(survey){
-      map.push({pos,yaw,lux});
-      return {pos,bias};
-    }
-    recent.push(lux);
-    if(recent.length>n)recent.shift();
-    if(mode==='dead'||recent.length<n)return {pos,bias};
+// Historical controls only. They never run on the learned path.
+function referenceMatcher(mode){
+  let streak=0,previous=-1;
+  return (survey,recent)=>{
+    const n=recent.length;
     let best=Infinity,index=-1;
     const losses=[];
-    for(let i=n-1;i<map.length;i++){
+    for(let i=n-1;i<survey.length;i++){
       let loss=0;
-      for(let j=0;j<n;j++)loss+=(map[i-j].lux-recent[n-1-j])**2;
+      for(let j=0;j<n;j++)loss+=(survey[i-j]-recent[n-1-j])**2;
       const score=Math.sqrt(loss/n);
       losses[i]=score;
       if(score<best){best=score;index=i;}
@@ -71,9 +63,29 @@ export function localizer(mode='trail'){
     const accepted=best<10&&(mode==='single'||rival-best>4);
     streak=accepted?(Math.abs(index-previous-1)<=1?streak+1:1):0;
     previous=index;
+    return (mode==='single'?accepted:streak>=3)?index:-1;
+  };
+}
+
+export function localizer(mode='learned',model){
+  const map=[],surveyLux=[],recent=[];
+  const n=mode==='single'||mode==='strict'?1:12;
+  const choose=mode==='learned'?(s,q)=>recognize(s,q,model):referenceMatcher(mode);
+  let pos=[0,0],bias=0,cooldown=0;
+  return function observe({step,yaw,lux},survey){
+    pos=move(pos,step,yaw+bias);
+    if(survey){
+      map.push({pos,yaw});
+      surveyLux.push(lux);
+      return {pos,bias};
+    }
+    recent.push(lux);
+    if(recent.length>n)recent.shift();
+    if(mode==='dead'||recent.length<n)return {pos,bias};
+    const index=choose(surveyLux,recent);
     let match;
     cooldown--;
-    if((mode==='single'?accepted:streak>=3)&&cooldown<=0){
+    if(index>=0&&cooldown<=0){
       const candidate=map[index];
       const correction=wrap(candidate.yaw-yaw-bias);
       if(dist(pos,candidate.pos)<1.2&&Math.abs(correction)<.7){
@@ -83,12 +95,12 @@ export function localizer(mode='trail'){
         cooldown=8;
       }
     }
-    return {pos,bias,match,best,index};
+    return {pos,bias,match,index};
   };
 }
 
-export function replay(options,mode='trail'){
-  const room=apartment(options),estimate=localizer(mode),dead=localizer('dead');
+export function replay(options,mode='learned',model){
+  const room=apartment(options),estimate=localizer(mode,model),dead=localizer('dead');
   for(const frame of room.path){
     const scan=frame.pass===0;
     const r=estimate(frame.reading,scan);
@@ -96,6 +108,7 @@ export function replay(options,mode='trail'){
     frame.fixed=add(room.start,r.pos);
     frame.error=dist(frame.fixed,frame.pos);
     frame.before=dist(frame.raw,frame.pos);
+    frame.nomination=r.index;
     frame.match=r.match;
     if(r.match!==undefined)frame.alias=dist(frame.pos,room.path[r.match].pos)>.4;
   }

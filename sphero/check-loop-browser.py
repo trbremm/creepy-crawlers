@@ -27,10 +27,16 @@ with sync_playwright() as pw:
     p.goto(url)
     assert not errors,errors
     p.locator("#step").press("End")
-    assert "34 cm" in p.inner_text("#fixed") and "108 cm" in p.inner_text("#raw")
+    assert p.input_value("#mode")=="learned"
+    assert "22 cm" in p.inner_text("#fixed") and "108 cm" in p.inner_text("#raw")
+    assert "#99" in p.inner_text("#guess")
     assert p.inner_text("#bad")=="0"
     p.select_option("#scene","uniform")
     assert p.inner_text("#count")=="0"
+    p.click("#failure")
+    assert p.input_value("#step")=="119" and p.inner_text("#bad")=="1"
+    assert "#13" in p.inner_text("#guess") and "False match" in p.inner_text("#message")
+    p.select_option("#mode","trail")
     p.click("#failure")
     assert p.input_value("#step")=="124" and p.inner_text("#bad")=="1"
     assert "False match" in p.inner_text("#message")
