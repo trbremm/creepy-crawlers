@@ -139,3 +139,45 @@ class StripMixed(unittest.TestCase):
                     for key, (_, kind) in board["program"]["outputs"].items():
                         for x, y in zip(api.vector(want[key], kind, key), api.vector(got[key], kind, key)):
                             self.assertAlmostEqual(x, y, delta=api.TOLERANCE)
+
+
+class Geometry(unittest.TestCase):
+    SOURCE = HERE/"boards/strip_glue.json"
+
+    def test_operations(self):
+        from .mixed_board import geometry
+        close = lambda a, b: all(abs(x-y) < 1e-15 for x, y in zip(a, b))
+        self.assertTrue(close(geometry("rotate", [(1., 0.), (0., 2.)]), (0., 1.)))       # quarter turn; |u| ignored
+        self.assertTrue(close(geometry("rotate", [(.3, -.2), (0., 0.)]), (.3, -.2)))     # atan2(0, 0) = 0
+        self.assertEqual(geometry("mirror_y", [(.3, -.2)]), (.3, .2))
+        self.assertEqual(geometry("scale", [(.5, -.25), -2.]), (-1., .5))
+        self.assertEqual(geometry("scale", [(.5, -.25), (0., 0.)]), (0., -0.))           # a zero gain literal
+        self.assertEqual(geometry("clip_dip", [(1.7, 0.), 1.]), (1., 0.))
+        self.assertEqual(geometry("y_of", [(.3, -.2)]), (-.2, 0.))
+
+    def test_brake_board_computes_g_v(self):
+        # Clip g, angle cell, twist the heading both ways, add, halve: about g v, three ticks late for g.
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        drive = next(c for c in payload["cases"] if c["name"] == "drive")["ticks"]
+        err = []
+        for k in range(6, len(drive)):
+            g = max(-1., min(1., drive[k-3]["inputs"]["g"]))
+            h, o = drive[k-1]["inputs"]["heading"], drive[k]["outputs"]["eye"]
+            err.append((o[0]-g*h[0])**2 + (o[1]-g*h[1])**2)
+        self.assertLess((sum(err)/len(err))**.5, 0.02)
+
+    def test_gains_are_literals(self):
+        from .mixed_board import compile_mixed
+        spec = api.read(self.SOURCE)
+        spec["modules"]["brake"]["inputs"]["k"] = "gain"
+        spec["modules"]["brake"]["nodes"]["eye"]["inputs"][1] = "@k"
+        with self.assertRaisesRegex(ValueError, "literal value"):
+            compile_mixed(spec)
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native(self):
+        from .native_board import NativeHandle, build
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = build(payload["board"], Path(temp)/"brain.so")
+            self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)

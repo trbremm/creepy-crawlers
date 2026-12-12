@@ -129,3 +129,9 @@ and rings of columns do not fit yet. [The fly board on the shelf adder](boards/s
 Several strip parts on one board: give each part a name under `parts` and use that name
 as the node's `op` ([example](boards/strip_mixed.json): a relay, an inverter and an adder
 compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of adapters are reserved.
+
+Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `dip_y`, `mirror_y`,
+`scale` and `scale_dip` (times a constant), `clip_dip` (clamp to ±k), `rotate` (turn v by the angle
+of u). Constants are literal values at the operation, for example
+`{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
+(`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json).

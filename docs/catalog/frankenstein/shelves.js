@@ -12842,6 +12842,21 @@ const FRANKENSTEIN = {
    "volume_share": "5 of 5"
   },
   {
+   "id": "strip_glue",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_glue.json",
+   "kernels": [
+    "add",
+    "angle"
+   ],
+   "nodes": {
+    "compiled": 2,
+    "geometry": 2,
+    "undeclared": 8
+   },
+   "volume_share": "2 of 12"
+  },
+  {
    "id": "strip_mixed",
    "made_of": "compiled",
    "where": "volumes/boards/strip_mixed.json",

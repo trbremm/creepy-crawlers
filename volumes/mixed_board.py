@@ -4,14 +4,53 @@
 may take any name and gets the port types of its export; the two older kernels are keyed by
 their own names (`shelf_relay`, `fly_field_adder`). Nodes use the part's name as their `op`.
 Every part must contribute to a live output. Each node is its own instance with its own state."""
-from .engine import keys, name, require
+import math
+from fractions import Fraction
+
+from .engine import keys, name, require, scalar
 from .field_board import FieldCompiler, RelayCompiler, compile_board
 from .portable import FieldRunner, kernel_ports, vector
 
 DIP = "shelf_relay"
 ADD = "fly_field_adder"
 WIDTH = {"dip64": 1, "arrow64": 2}
-ADAPTERS = {"dip_x": (("dip64",), "arrow64"), "dip_y": (("dip64",), "arrow64")}
+GAIN = "gain"   # a constant: only literal values ({"value": "-37/100"}), exact rationals, never a wire
+# Geometric operations with no weights (shelf type "geometry"). Each is exact arithmetic on arrows.
+ADAPTERS = {
+    "dip_x": (("dip64",), "arrow64"),             # (d, 0)
+    "dip_y": (("dip64",), "arrow64"),             # (0, d)
+    "x_of": (("arrow64",), "dip64"),              # v.x
+    "y_of": (("arrow64",), "dip64"),              # v.y
+    "mirror_y": (("arrow64",), "arrow64"),        # (v.x, -v.y)
+    "scale": (("arrow64", GAIN), "arrow64"),      # k v; a half-turn is k = -1
+    "scale_dip": (("dip64", GAIN), "dip64"),      # k d
+    "clip_dip": (("dip64", GAIN), "dip64"),       # d clamped to [-k, k]
+    "rotate": (("arrow64", "arrow64"), "arrow64"),  # v turned by the angle atan2(u.y, u.x) of u
+}
+
+
+def geometry(op, args):
+    """The adapters' arithmetic; args are (x, y) pairs for ports and floats for gains."""
+    if op == "dip_x":
+        return (args[0][0], 0.)
+    if op == "dip_y":
+        return (0., args[0][0])
+    if op == "x_of":
+        return (args[0][0], 0.)
+    if op == "y_of":
+        return (args[0][1], 0.)
+    if op == "mirror_y":
+        return (args[0][0], -args[0][1])
+    k = args[1] if len(args) > 1 and not isinstance(args[1], tuple) else 0.   # a zero literal decodes as the zero arrow
+    if op in ("scale", "scale_dip"):
+        return (k*args[0][0], k*args[0][1])
+    if op == "clip_dip":
+        return (max(-k, min(k, args[0][0])), 0.)
+    require(op == "rotate", f"Unknown geometry {op}")
+    (vx, vy), (ux, uy) = args
+    ph = math.atan2(uy, ux)
+    c, s = math.cos(ph), math.sin(ph)
+    return (c*vx - s*vy, s*vx + c*vy)
 LEGACY = {**FieldCompiler.operations, **RelayCompiler.operations}
 RESERVED = {"copy", "strip", *ADAPTERS}
 
@@ -40,14 +79,25 @@ def compiler_for(parts, spec):
     ops = part_operations(parts)
 
     class MixedCompiler(FieldCompiler):
-        types_allowed = set(WIDTH)
+        types_allowed = {*WIDTH, GAIN}
         operations = {**ops, **ADAPTERS}
+
+        @staticmethod
+        def literal(value, type_):
+            if type_ == GAIN:
+                return scalar(value)
+            return FieldCompiler.literal(value, type_)
     return MixedCompiler(dict(version=spec["version"], entry=spec["entry"], modules=spec["modules"], cases=[]))
 
 
 def schedule(spec):
     keys(spec, ("version", "parts", "entry", "modules"), ("description",))
-    program = compiler_for(spec["parts"], spec).build(prune_dead=True)
+    compiler = compiler_for(spec["parts"], spec)
+    program = compiler.build(prune_dead=True)
+    require(GAIN not in compiler.types.values(),
+            "A gain is a literal value at the operation that uses it, not a port or module input")
+    require(all(kind in WIDTH for key in ("inputs", "outputs") for _, kind in program[key].values()),
+            "Board inputs and outputs are arrows or dips; gains are constants inside the wiring")
     ops = {op for _, op, _ in program["steps"]}
     missing = set(spec["parts"]) - ops
     require(not missing, f"Mixed boards need every part on a live path; unused: {sorted(missing)}")
@@ -110,12 +160,13 @@ class MixedRunner:
         for k, (slot, kind) in p["inputs"].items():
             frame[slot] = vector(row[k], kind, k)
         for dest, op, links in p["steps"]:
-            args = [(0., 0.) if src < 0 else self.history[(self.tick-delay) % depth][src]
-                    for src, delay, _ in links]
-            if op == "dip_y":
-                value = (0., args[0][0])
-            elif op in ("copy", "dip_x"):
+            args = [(float(Fraction(init)) if init != "0" else (0., 0.)) if src < 0
+                    else self.history[(self.tick-delay) % depth][src]
+                    for src, delay, init in links]
+            if op == "copy":
                 value = args[0]
+            elif op in ADAPTERS:
+                value = geometry(op, args)
             else:
                 ins, out = self.ports[op]
                 drives = {f"x{i}": a[0] if kind == "dip64" else a for i, (a, kind) in enumerate(zip(args, ins))}
