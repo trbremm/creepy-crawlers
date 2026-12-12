@@ -1,0 +1,6 @@
+{
+  "action": "develop",
+  "pilot": "'use strict';\nfunction urge(hunger, cue) {\n  return hunger && Math.hypot(...cue) > 1e-6 ? 1 : 0;\n}\nconst clip = x => Math.max(-1, Math.min(1, x));\nmodule.exports = () => {\n  const offset = [0, 0];\n  return ({cue, hunger, height, flow, dt}) => {\n    const want = urge(hunger, cue);\n    const scale = want ? 0.85 / Math.hypot(...cue) : 0;\n    const drive = flow.map((v, i) => {\n      offset[i] = want ? 0 : offset[i] * Math.exp(-dt / 0.55) + v * dt;\n      return clip(scale * cue[i] - (want ? 0.25 : 1.1) * v - 4 * offset[i]);\n    });\n    return [...drive, clip(14 * (0.20 - height))];\n  };\n};\n",
+  "sensor": "'use strict';\nmodule.exports = ({makeEye}) => {\n  const eye = makeEye();\n  return (ring, dt) => eye.step(ring);\n};\n",
+  "notes": "# Prediction before run 1\n\nWith the frozen five adders and a unit simulator bearing I predict two hungry captures and both sated hovers. A raw mirror-paired eye may miss the cluttered target by combining the lights. Quiet should lose both captures. Test with `node arena.cjs`. If urge fails to switch immediately between 0 and 1 for the same nonzero arrow, inspect the reaction. With correct urge but failed oracle or hover, inspect movement. If only visual loses captures, isolate the pulse at the cue port. Compare matched live flights with the same pilot throughout.\n"
+}

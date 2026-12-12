@@ -10,6 +10,9 @@ Every claim below says how many independent runs (seeds) it rests on, because si
 
 Creature mini schools train emotional reactions. A hungry animal can learn to want a fish, then use its existing senses and limbs to reach for it. Start with the [agent guide](AGENTS.md) and the [worked school design](SCHOOLS.md#think-like-this).
 
+The [blind creature handoff benchmark](fly/creature_handoff/README.md) tests whether fresh agents can build a new behavior from a prepared shelf and replace an ideal sensor in live flight.
+The [rhythm fly follow-up](fly/rhythm_handoff/README.md) tests whether they can also build a missing part and verify it both on its own and in the body.
+
 **Developing a volume?** Start with [How to develop a new volume](DEVELOP_VOLUMES.md). It covers choosing geometry and wiring, testing a shape against controls, and taking a part from an exact reference to a trained volume.
 
 ## Quickstart

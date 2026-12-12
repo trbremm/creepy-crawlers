@@ -2,7 +2,7 @@
 
 The one page that says where the project stands and what could come next. The decisions below guide new work. Dates on individual work lines identify their last reported results.
 Details live elsewhere: numbers in the logs (`log/<day>/` one file per entry from 2026-12-08, `log/<day>.md` earlier; `python log/show.py` for the index), finished parts in `PARTS.md`, and each plan in its own file
-(table below). `REVIEW.md` and `review/` are history only (no reviewer step since 12-08); references like "REVIEW 12-07 19:25" point there. Update this page when a line of work starts, stops or changes direction.
+(table below). `REVIEW.md` and `review/` hold historical references such as "REVIEW 12-07 19:25". The current [reviewer](REVIEWER.md) keeps the [replacement backlog](BACKLOG.md). Update this page when a line of work starts, stops or changes direction.
 Agents choose experiments within active lines. The owner decides changes of direction.
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests.
@@ -24,7 +24,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 | 12-07 19:23 | **For an exact operation**, the design goal is exact at trained size in every seed. For a graded port, declare its tolerance and timing from the consumer’s needs. Report both the passing checkpoints and the rate over all starts. Growing (e.g. 8 → 128 inputs) is a bonus. Big systems come from joining small exact parts through standard ports. | REVIEW 12-07 19:25 |
 | 12-06 | **Links come from positions, not wires.** No labelled per-position weights. Older volumes (`ca/spatial.py` etc.) were wired. | log/2026-12-06 22:12 |
 | 12-07 | **Shape should match the problem.** Loops and seams for carries, curved (hyperbolic) trees for branching, spheres for focusing. Bending in ordinary space does not scale; only topology and built-in curvature do. | REVIEW 12-07 11:25, 11:55, 12:45 |
-| 12-08 | **No reviewer step.** `REVIEW.md` and `review/` are kept as history; nothing in them is an open item. | `CLAUDE.md` |
+| 12-12 | **Review findings steer active work or queue a replacement.** Workers keep ownership of experiments. The reviewer sends a concrete next comparison when the finding changes that assignment, or records a handwritten dependency for later. | [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md) |
 | 12-08 | **Game of Life is no longer a target.** A flat-grid rule gains nothing from shape. Its lessons are carried to shape-matched parts. | LOG 12-08 05:34 |
 | 12-07 / 12-08 | **A stateless part must follow its current input.** For intentional memory, specify what writes, holds and releases it. It was found twice: latching in the composition thread, and the volumes' memory of their start in the twist tree. Test every such part with late input or a worst start. | LOG 12-07 21:16; composition branch, 12-07 20:35 |
 | 12-06 | **Every hand rule gets a school eventually.** Hand-built parts are probes and the bar a school must reach. | log/2026-12-06 |

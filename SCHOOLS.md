@@ -26,6 +26,17 @@ so it only has to learn what is new. Creatures are then a **spec** of shelf part
 (half turn, mirror, twist, ring), not a new training run. Each school is cheap (minutes, a few hundred numbers), its failure is local and
 readable, and every school that passes makes the next one smaller. That is what "compound" means here.
 
+## Agent roles
+
+- **Creature builder.** Start from the creature brief and the shelf datasheets. Compose frozen parts, standard ports and verified geometric operations. Check the assembled behavior in the live body. If a capability is missing, give the school worker the first uncertain link, the signal the animal can actually observe, the required timing and the consumer's pass condition. A reference behind the intended port can keep the rest of the body testable.
+- **School worker.** Own the missing operation or reaction at that port. Reuse compatible parts and geometry. If the assignment calls for learning, make the frozen part carry the target operation at runtime. Supply the reproducible school, settings, all seed outcomes, frozen checkpoint and standard readout. First test it on fresh isolated inputs or fixed histories. Then enable it at the same port and test it with the surrounding board frozen, where the body is available.
+- **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
+- **Reviewer.** Check the worker's claim against the code and evidence. Steer the worker when a finding changes the current experiment. Give remaining handwritten runtime dependencies a port and a retirement test in the replacement backlog. [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md)
+
+A shelf handoff is complete when the next builder can load the part from its datasheet and test it through the same port without reconstructing the school or the experiment.
+
+When a new creature capability has no verified shelf part or geometric operation, default to schooling it. Assign a scaffold experiment when the open question is whether the signal, port or body can support the behavior in the first place.
+
 ## Build with scaffolding
 
 Scaffolding lets a creature do something worth studying while some of its parts are still missing. A handwritten part is a scaffold. It can supply an ideal sense, hold a memory, produce a reference reaction or drive an actuator. Give it a specific job. A working scaffold lets you ask whether that job is enough for the rest of the animal to succeed and gives a future part a board to plug into.
@@ -37,6 +48,10 @@ Scaffolding lets a creature do something worth studying while some of its parts 
 **Two examples show what counts as progress.** The decision board’s handwritten latch made it possible to test choosing while the memory was still under development. A shelf ring bit later took the same port with no observed loss or retraining. In the two-fly trial, the frozen flight boards supplied stabilization. Ideal neighbour measurements and agent-written spacing and heading rules supplied the social behavior. Both assemblies passed 12/12 hidden cases. That establishes a working scaffold and a comparison for replacing one social part at a time. A learned urge to rejoin remains an open school.
 
 In the log and datasheet, attribute each observed capability to the part that supplied it. Distinguish the world that generates contact or light, the interface that carries a signal, and any scaffold that interprets the signal or chooses an action for the animal. This makes the next missing capability visible even when the toy already works.
+
+For a learned replacement, put target-specific timing, memory, classification and release inside the learned part wherever they are the capability under test. The surrounding runtime may supply the declared sensory input, encode the port, and read the trained field through its declared readout. Work that decides the answer in a feature extractor, timer, threshold table, state machine or fallback still counts as a scaffold. A geometric replacement earns its claim by showing the operation follows from the arrangement or join, such as a mirror changing a lateral sign or a ring carrying a delay.
+
+The rhythm fly illustrates the boundary. All six agents delivered live behavior through the new pulse-and-time port, and forcing the port open eliminated every rejection. Their cadence rules are six working references. A cadence school would use those references to supply labels or score outputs, then run a frozen learned part at the same port. Test the shared prefix, fresh intervals, a rhythm change without reset and release after silence. In flight, freeze pulse extraction, pursuit and the motor board around the swap. [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md)
 
 ## How to choose a research question
 
@@ -128,6 +143,7 @@ they average far below it, σ is too large.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
 - [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
 - [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.
+- [ ] Trace the deployed target port and run the frozen replacement with its teacher and fallback disconnected. Record fixed-input and live evidence separately.
 - [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite
 - [ ] `AVG=1`, density ½×–3× (or curriculum density 1 first); jitter 0.05
 - [ ] Prediction, baseline and early screen logged before running. Report training seeds separately from placements and worlds. Keep selection cases separate from fresh tests.

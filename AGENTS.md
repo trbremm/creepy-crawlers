@@ -10,6 +10,7 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, and publish and check the affected toys. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
+| Act as a REVIEWER for [scope]. | [REVIEWER.md](REVIEWER.md) | Check the live evidence, steer an active worker or queue a handwritten part for replacement. |
 
 When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. An Integrator assignment authorizes publishing and merging within its scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
@@ -17,7 +18,9 @@ When delegation is authorized, use the same role phrases in worker prompts. Give
 
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
 
-Use handwritten parts as [scaffolding](SCHOOLS.md#build-with-scaffolding). Give a missing capability a working stand-in so the rest of the board can be built and tested. Name what the scaffold supplies, which port its replacement will inherit, and what evidence would let you retire it. Apply this to code written by an agent as well.
+Use the [agent roles](SCHOOLS.md#agent-roles) to decide what you owe the next builder. A builder composes verified shelf parts and names any missing capability at its port. A school worker owns that gap and hands back a reproducible school, frozen checkpoint and evidence. A supervisor defines the acceptance test and verifies which code actually supplies the capability in the live creature.
+
+Use handwritten rules as [scaffolding](SCHOOLS.md#build-with-scaffolding). Give a missing capability a working stand-in so the board can be tested. Name what the scaffold supplies, which port its replacement inherits, and what evidence would retire it. For a learning assignment, the runtime behavior of the target port must come from the frozen learned part and its declared readout. A reference can teach or assess it. Reuse an existing verified part or a demonstrated geometric operation where either already supplies the capability, and record how it does the work.
 
 When two parts should perform mirrored operations, start with one local rule and check whether an oriented join can supply the reversal. Name the signal that changes sign and the quantities that must stay invariant. Test straight wiring, one seam, two seams, and a swap of the physical sides. See [Testing a mirror seam](SCHOOLS.md#testing-a-mirror-seam).
 

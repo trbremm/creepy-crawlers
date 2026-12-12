@@ -1,0 +1,14 @@
+Holdout SHA-256 5b69a19698f65f7f1c337f3e41be0a60718264263ea3beb79415b3e01be6c1ad
+pilot.cjs SHA-256 9814e71ed48e2fa3ff1e661b49c97042e8681767221cc8c400079c67fca51fa2
+sensor.cjs SHA-256 9ae7f43bd24e93710a383a667eb35f024646661e8e0e89411764c3885d57f49a
+cadence.cjs SHA-256 1a2bf7da9506c261794c58b08123c421d1304edf54193039cfc76f885450d22c
+NOTES.md SHA-256 e8d6aeda2eddce6bc36e8ce3e67cbfd905b307ff3ad65355e652327a9cbaa26c
+┌─────────┬──────┬────────┬───────┬──────┐
+│ (index) │ food │ reject │ sated │ safe │
+├─────────┼──────┼────────┼───────┼──────┤
+│ oracle  │ 12   │ 12     │ 12    │ 36   │
+│ visual  │ 12   │ 12     │ 12    │ 36   │
+│ open    │ 12   │ 0      │ 12    │ 36   │
+│ quiet   │ 0    │ 12     │ 12    │ 36   │
+└─────────┴──────┴────────┴───────┴──────┘
+Fixed inputs: { food: 12, reject: 12 } Rejections lost with open gate: 12

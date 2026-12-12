@@ -29,7 +29,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.
-- **`REVIEW.md`** and **`review/<day>.md`**: the former reviewer's notes, kept as history only (no reviewer step since 2026-12-08).
+- **`REVIEWER.md`** and **`BACKLOG.md`**: the current reviewer role and the queue for replacing handwritten parts. **`REVIEW.md`** and **`review/<day>.md`** contain historical review notes.
 - **`docs/`**: the project site (GitHub Pages, see `docs/README.md`). The landing page is a grid of buttons, one per page; the method is in `docs/method/`, the day-by-day journal in `docs/journal/`, the chapter-form history in `docs/notes/`.
 
 ## What is here (folders)
@@ -80,7 +80,8 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: mini skill schools that compound (owner, 2026-12-08)
 
-- **Use handwritten parts as scaffolding.** Build a runnable reference behind the intended port, then replace one capability at a time and compare the live body on matched worlds. Record which scaffolds remain. [School guide](SCHOOLS.md#build-with-scaffolding)
+- **Use handwritten rules as scaffolding.** Build a runnable reference behind the intended port. Use it as a teacher or control, then test the frozen replacement on the same port with the reference and any fallback disconnected. Compare the live body on matched worlds and record which scaffolds remain. [School guide](SCHOOLS.md#build-with-scaffolding)
+- **Separate assembly from growing the shelf.** Builders compose verified parts and geometric operations. School workers supply a reproducible school and a frozen part for the missing capability when the assignment calls for learning. Supervisors set the bar before work starts and verify the source of the live behavior. [Agent roles](SCHOOLS.md#agent-roles)
 - **Start creature schools from an emotional reaction.** Identify what the animal senses, what it needs, and what it should want as a result. Train that reaction at the standard port and test how frozen movement parts use it in the body. Prefer an existing shelf part or geometric operation wherever it already supplies a sense, computation or movement. See [AGENTS.md](AGENTS.md) for choosing the next experiment.
 - **Read `SCHOOLS.md` before designing a school.** It has the recipe, the checklist, and worked examples of how every working part was reached (what was tried, what failed, what fixed it). Site version: `docs/schools/`.
 
@@ -123,7 +124,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 - **Why and how this avoids conflicts.** Sessions on different branches and computers never write the same file, so merging the log cannot conflict. Add to your own entry file as the work goes on; never edit another session's entry (write a new entry that cites it, e.g. "LOG 2026-12-08 05:12"). There is no shared index to update: the day folder lists entries in time order by file name.
 - **Reading the log.** `python log/show.py` lists every day and where its entries are; `python log/show.py <day>` prints that day's entries in order. Days up to 2026-12-07 are in `log/<day>.md` (one file per day; look there for "LOG.md 2026-12-01"). From 2026-12-08 they are in `log/<day>/`.
 - **Do not append to `LOG.md`.** It is now a fixed header. Sessions that started before the change may still append there; that is harmless (`.gitattributes` union-merges it). `python log/rotate.py`, run by anyone at the start of a new day, moves such entries into `log/<day>/` files; it makes the same change on any branch, so two sessions that both run it merge cleanly.
-- **There is no reviewer step any more (owner, 2026-12-08).** `REVIEW.md` and `review/<day>.md` are kept only as history, so older references such as "REVIEW 12-05 14:10" still resolve; nothing in them is an open item to act on.
+- **Use the reviewer when a result needs steering or a scaffold needs deferral.** The reviewer sends an actionable next test within the worker's assignment or records a replacement in `BACKLOG.md`. Workers continue under the existing autonomy agreement. Older references such as "REVIEW 12-05 14:10" still point to the historical notes.
 - Keep raw results as files (JSON or text) under `results/` or next to the script, not only in the chat. Never overwrite earlier result files; add a suffix instead.
 - Use at least three independent training seeds per learned arm and count early failures. For frozen probes, identify the checkpoints and count placements, worlds and repeated readings separately. State which cases selected the model and which tested it.
 - **Before running:** write the design and predictions as a log entry, then compare against them, plainly, when the results are in.

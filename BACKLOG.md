@@ -95,3 +95,19 @@ The first observed bearing selected the matching experience and reproduced fixed
 - **Next compiler rung.** Expose which runner was selected, the matching profile, and the fallback reason. Then verify one reusable frozen relay first alone and then in a small board. [Compiler sub-backlog](volumes/BACKLOG.md)
 - **Optimization pain point.** Pruning the fly removed 64 operations per update and retained fewer slots, with no reliable speedup. Leave the full runner as the baseline. Require measured runtime gain and preserved consumed outputs before promoting another cut.
 - **Publication gap.** Research branches should carry provenance, failure conditions and reproducible traces. Integrating a replay and changing a toy's default controller are separate decisions. Check Pages asset URLs after a replay merges.
+
+## Handwritten parts to replace
+
+Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later replacement. Record one entry per capability and port with its current source, consumer, evidence and retirement test. Link verified replacements from the retired entry.
+
+### Rhythm fly cadence reader
+
+- **Current source and port.** The handwritten cadence reader accepts rising-edge events and tick duration and emits evidence in [0, 1] to gate visual steering. The six [frozen submissions](fly/rhythm_handoff/results/20261212/) provide working references.
+- **Evidence.** Each submission rejected 12/12 grouped-rhythm lights in live flight. Holding the cadence port open lost all 12 rejections while preserving all food captures. [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md)
+- **Next test and retirement.** Train on pulse events at the existing port. Check shared-prefix silence, fresh timings, a change of rhythm without reset and release after silence. Freeze the pulse extractor, pilot and flight board. Retire the rule when the frozen learned reader meets the fixed-input and live bars with the handwritten cadence rule disconnected.
+
+### Rhythm fly retinal pulse detection
+
+- **Current source and port.** The visual sensor detects rising events from consecutive 12-column brightness rings and passes a boolean pulse and elapsed tick time to the cadence reader. The supervisor reference uses summed frame differences and a threshold. The live sensor also computes a bearing. [Reference sensor](fly/rhythm_handoff/preflight/sensor.cjs)
+- **Evidence.** The live handoff depended on a handwritten retinal reader. One worker recovered a missed capture by changing the visual readout with the same cadence part. That establishes sensitivity to the visual path as a whole. A pulse-only comparison is still open. [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md)
+- **Next test and retirement.** Replay matched rings with known rising events, steady clutter, motion and mirrored views. Measure missed and extra pulses and their timing at the cadence port. Keep bearing and cadence fixed during the pulse-only swap. Retire the detector when a frozen replacement, with the old detector disconnected, meets the cadence timing tolerance and preserves capture and rejection on fresh live scenes.

@@ -1,0 +1,13 @@
+Fixed straight, one seam, two seams, sources swapped [ 0.7664580057886579, 0.6422944226462455 ] [ 0.7664580057886579, -0.6422944226462455 ] [ 0.7664580057886579, 0.6422944226462455 ] [ 0.7664580057886581, -0.642294422646245 ]
+Edge count, mean held/tracked and peak tracked differences (deg) 25 1.34 0.22 0.71
+Edge count, mean held/tracked and peak tracked differences (deg) 54 1.31 0.36 0.74
+Edge count, mean held/tracked and peak tracked differences (deg) 20 2.20 1.20 6.62
+Edge count, mean held/tracked and peak tracked differences (deg) 41 2.76 3.92 24.62
+┌─────────┬────────┬─────────────────┬───────┬──────┐
+│ (index) │ hungry │ clutteredHungry │ sated │ safe │
+├─────────┼────────┼─────────────────┼───────┼──────┤
+│ oracle  │ 2      │ 1               │ 2     │ 4    │
+│ visual  │ 2      │ 1               │ 2     │ 4    │
+│ quiet   │ 0      │ 0               │ 2     │ 4    │
+└─────────┴────────┴─────────────────┴───────┴──────┘
+Visual-only hungry passes: 2/2

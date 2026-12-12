@@ -111,6 +111,17 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <canvas data-replay-plot width="520" height="250" style="display:block;width:min(100%,520px);height:auto" aria-label="Top-down recorded paths of both simulated flyers"></canvas>
     <output data-replay-readout></output>
   </section>
+  <section id="lantern-handoff">
+    <h3>Lantern fly handoff</h3>
+    <p>Six fresh agents received a stock fly and the task of hovering when sated and intercepting a pulsing food light when hungry. Three received the methodology alongside the API. Three received the API and the same shelf assets. Each agent froze its controller before scoring.</p>
+    <p>Both groups qualified 3/3 submissions. Every visual controller captured in 12/12 hidden hungry flights, including all six scenes with a steady distractor, and passed all 12 sated flights. Quieting the bearing stopped every capture. The readers separated the pulse from the steady light before steering with the frozen motor board. All controllers reached the qualification ceiling.</p>
+    <p><a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/1133-blind-lantern-fly-handoff-comparison.md">Protocol and recorded scores</a></p>
+  </section>
+  <section id="rhythm-handoff">
+    <h3>Building a missing rhythm part</h3>
+    <p>Six fresh agents built a reader that accepts alternating short and long flashes and rejects grouped flashes with the same average interval. Both packets qualified 3/3 submissions. Every reader passed its fixed pulse streams. In live flight each controller caught 12/12 food lights and ignored 12/12 grouped lights. Forcing only the new port open lost every rejection.</p>
+    <p>The existing flight board handled movement. The agents supplied handwritten temporal rules at a shared pulse-and-time port. Both groups reached the qualification ceiling. <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md">Protocol and recorded scores</a></p>
+  </section>
   <section id="rejoin" data-pair-replay="rejoin_replay_20261211.json">
     <h3>Replacing the urge to rejoin</h3>
     <div class="stage pair-stage">

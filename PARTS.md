@@ -13,6 +13,8 @@ The sphere showed that these can differ a lot.
 
 Identify any handwritten scaffold on which a result depends, including ideal senses and decision rules around the part. Record its port and whether the scaffold was active in the reported trial. List a handwritten reference as a scaffold even when it passes every fixture.
 
+For a new trained entry, link the reproducible school and frozen checkpoint, and name the declared readout and scope of its verification. Report the port result with the task-specific reference and fallback disconnected. If the part has a live consumer, report the matched body test and its remaining scaffolds separately. For a shape entry, name the arrangement or join that supplies the operation and the check that demonstrates it.
+
 ## Exact and schooled reference parts
 
 These are reusable at their documented interfaces. Readiness on the spatial shelf also requires a standard field port and density transfer.
