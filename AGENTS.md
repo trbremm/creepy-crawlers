@@ -6,13 +6,13 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 | Prompt | Guide | Responsibility |
 | --- | --- | --- |
-| Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Turn a high-level request into a verified outcome by coordinating the roles needed to deliver it. |
+| Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, and publish and check the affected toys. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
 | Act as a REVIEWER for [scope]. | [REVIEWER.md](REVIEWER.md) | Check the live evidence, steer an active worker or queue a handwritten part for replacement. |
 
-When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. An Integrator assignment authorizes publishing and merging within its scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
+When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
 ## Research working agreements
 
