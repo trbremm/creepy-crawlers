@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tentacle lab</title>
+<style>
+/* VOICE: field notes; short labels. IDEA: a tentacle hanging from a cave roof, run live in MuJoCo, feeding on drifting objects; drawn like the owner's pyrography board (burnt lines, stipple, hatching), pinned at the top while the settings scroll.
+   PICTURE: sepia ink on cream; the tentacle tapered, suckers as rust dots. COLOUR: paper, ink, one rust accent, one moss for prey.
+   TYPE: Georgia title, system text. LAYOUT: drawing, dashboard row, ladder, controls, notes. */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#16130f);--panel:light-dark(#fbf8f1,#211c16);--ink:light-dark(#2b1d12,#efe4d2);--mute:light-dark(#54432f,#d3c3aa);--line:light-dark(#ddd2bf,#3a3128);--acc:light-dark(#a4431c,#e08a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:clamp(8px,2vw,16px) max(3vw,10px) 0}
+.stage{flex:0 0 auto}
+.dash{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 0 28px;border-top:1px solid var(--line)}
+.tankwrap{width:min(100%,calc(58dvh * 1.6));margin:0 auto}
+#status{font-size:14px;margin:4px 0 6px}
+h1{font:600 clamp(20px,3vw,28px)/1.1 Georgia,serif;margin:0 0 6px}
+h2{font:600 18px Georgia,serif;margin:16px 0 4px}
+p{margin:0 0 10px;max-width:72ch}.mute{color:var(--mute)}
+#cave{display:block;width:100%;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:#ead6ab;touch-action:none;cursor:grab}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:78px;font-size:12px;color:var(--mute)}
+.card .ct{display:block;color:var(--ink);opacity:.85;font:600 11px system-ui;letter-spacing:.06em;text-transform:uppercase}
+.card b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.rung{border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:13px;background:var(--panel);color:var(--mute)}
+.rung b{display:block;color:var(--ink);font-size:14px}
+.rung.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.rung .who{font-size:11px}
+.dream{border:1px dashed var(--acc);border-radius:10px;padding:6px 10px;margin:0 0 6px;font-size:14px;color:var(--mute)}.dream b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+button{font:600 15px system-ui;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lab{font-size:13px;color:var(--mute);margin-right:4px;min-width:64px}
+table{border-collapse:collapse;font-size:14px;margin:6px 0 12px;width:100%}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.bad{color:light-dark(#a4431c,#f0997b)!important}
+.train{border:1px dashed var(--acc);border-radius:10px;padding:8px 10px;margin:4px 0 8px;font-size:14px;color:var(--mute)}.train b{color:var(--ink)}
+#bend-replay{display:block;width:100%;height:auto;max-height:34dvh;object-fit:contain;position:sticky;top:0;border-radius:10px;z-index:1}
+#loaded-patch-plot{display:block;width:100%;height:auto;border-radius:10px}
+#spark{display:block;width:100%;height:70px;margin-top:6px}
+.knobs td,.knobs th{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;margin:0 10px 0 0;vertical-align:middle;position:relative;top:-3px}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+
+<style>html,body{height:auto;overflow:auto}main{max-width:800px;margin:auto;padding:20px}canvas{max-width:100%}</style>
+<main><a class="cc-home" href="../">Home</a> <a href="./">Play Ink tentacle</a>
+<h1>Tentacle lab</h1><p>Earlier experiments and recorded comparisons. Controls mentioned in the notes refer to the builds tested at the time.</p>
+  <details id="bend-completion">
+    <summary>Replay a bend with and without held completion</summary>
+    <p>These are Python MuJoCo recordings of one proximal bend in each direction. On clear ground both controllers finished 48 of 48 requests. The rolling controller restarted every one, and the held controller restarted none. At the wall both controllers stopped on contact load.</p>
+    <div class="row"><label for="bend-fixture">Fixture</label>
+      <select id="bend-fixture"><option value="clear">Clear</option><option value="wall">Wall</option></select>
+      <label for="bend-time">Time</label><input id="bend-time" type="range" min="0" max="147" value="0">
+      <button id="bend-play" type="button">Play</button>
+    </div>
+    <canvas id="bend-replay" width="720" height="300" aria-label="Two matched tentacle bend recordings, rolling history on the left and held completion on the right"></canvas>
+    <p class="mute" id="bend-reading" aria-live="polite"></p>
+  </details>
+  <h2 id="buffered-wrap">Completion during a continuing wrap</h2>
+  <p>In the stock reach-and-wrap fixture the held buffer stopped all joint curl restarts. It held 65 of 108 objects after the post was removed, compared with 67 for rolling contact and 64 for the existing first-touch latch. The rolling controller restarted curl 30 times across 17 worlds. The held buffer missed the pre-run holding criterion. A finished curl can stay complete while a separate contact-loss signal requests a new grasp. The <a href="#capsule-feeding">deformable capsule comparison</a> shows how contact changes in the spatial feeding game.</p>
+  <section id="loaded-patch">
+    <h3>Where earlier touch changes a wrap</h3>
+    <p>Seven matched pairs replay two viable simulated grips around a cylinder of 10 cm radius. In each pair, the same history of touch demands was fed to the local capacitor at either the most loaded patch at release or a quiet patch. Both runs started release with identical physics, bend memory and unpaid touch demand. These are recordings of live simulations, where motion changed subsequent touch.</p>
+    <p>Conditioning the loaded patch reduced its first grant in all seven pairs. The first free touch field changed by at least 0.01 in six pairs. The largest immediate bend difference was 0.0122. The later peak bend difference ranged from 0.1715 to 0.4993 and includes mechanical feedback. All 14 runs met the two-second hold criterion and ended in contact.</p>
+    <fieldset id="loaded-patch-controls" disabled>
+      <legend>Compare a matched pair</legend>
+      <div class="row"><label for="loaded-patch-pair">Grip and history</label><select id="loaded-patch-pair"></select></div>
+      <div class="row"><label for="loaded-patch-tick">Free tick</label>
+        <input id="loaded-patch-tick" type="range" min="0" max="0" value="0">
+        <button id="loaded-patch-first" type="button">First free touch</button>
+        <button id="loaded-patch-peak" type="button">Peak later bend difference</button>
+      </div>
+    </fieldset>
+    <p>Solid rust shows history at the loaded patch. Dashed sepia shows history at the quiet patch. The touch field and bend command are signed values along the arm.</p>
+    <canvas id="loaded-patch-plot" width="640" height="306" role="img" aria-label="Applied history, signed touch field and signed bend command" aria-describedby="loaded-patch-sample"></canvas>
+    <p id="loaded-patch-sample" role="status">Loading the recorded pairs…</p>
+    <div class="scroll"><table>
+      <caption id="loaded-patch-demand">First free patch payments and final hold</caption>
+      <thead><tr><th scope="col">History placed at</th><th scope="col">Loaded patch grant</th><th scope="col">Quiet patch grant</th><th scope="col">Final outcome</th></tr></thead>
+      <tbody id="loaded-patch-outcomes"></tbody>
+    </table></div>
+    <p><a href="../energy/results/bolt_loaded_patch.json.gz">Download the full loaded-patch traces</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/886d8f3a1e64b9b28fda329b2f5002f5fc603a8a/log/2026-12-11/2353-conditioning-the-loaded-patch-changes-bend-and.md">Loaded-patch experiment notes</a></p>
+    <p><strong>Separate contact-loss replay.</strong> On fixed inputs from 12 archived spatial slips, the native touch cue requested a regrasp 20 ms sooner than the existing scaffold. Zero slips offered a qualifying window of three consecutive samples within 20 mm, even when the scorer started at physical loss. <a href="https://github.com/trbremm/creepy-crawlers/blob/42a24daac4ced41bc00eb283015b4105172e6de8/log/2026-12-12/0042-native-touch-saved-one-regrasp-tick-without.md">Contact-loss study</a></p>
+    <p id="fish-wrap-renewal"><strong>Pressure moving along a live fish grip.</strong> In 36 matched one-fish worlds with four spatial arms, the local pressure rule requested renewal during four of five maintained grips and gave no advance warning of the two stock contact gaps. Giving the bend cell a fresh skin reading changed the live outcome from five mouth deliveries to four and from four carry timeouts to five, despite adding 300 contact ticks. On fixed pressure inputs, one contact-loss window matched a maintained grip at similar pressure and acquisition age. Neither requested renewal in that window. The two gaps occurred on the same fish.</p>
+  </section>
+  <h2 id="spatial-feeding">The spatial feeding body</h2>
+  <p>Each segment has two driven hinges. The viewer reads the actual depth of segments and prey, so an arm can move around another arm in the water. Self-contact and between-arm contact have separate switches. Use <b>Nudge arms</b> to perturb the joints and <b>Planar body</b> to compare with the earlier mechanics.</p>
+  <p>The existing reach and skin cells work through the side projection. A depth servo handles the transverse muscles. The optional schooled contact reflex reads signed arm-on-arm force at each joint, and the capacitor mode lets that input accumulate and fade. A pulse receives an acceptance report when the joint moves in the issued direction. A later pressure drop supplies relief. The segments have rigid geometry and compliant contacts.</p>
+  <p>In a single-arm probe with a farther mouth, the learned hook kept contact for at least half a second in all 24 cases, then timed out before delivery in all 24. A hand-written hook delivered 5 of 24 with the projected contact direction and 0 of 24 with the full direction. The probe varied the initial touch angle and segment and kept the carry controller fixed.</p>
+  <p>With the learned hook in both arms of the comparison, a coupled 3-D carry controller also timed out in all 24 far-mouth cases. The median closest approach was 0.71 m with coupled carry and 0.60 m with the existing controller. The ball had to come within 0.25 m to count as delivered.</p>
+  <h3 id="twist-school">Twist school on one section</h3>
+  <p>A bench section adds a longitudinal joint and two opposing twist muscles. With the shelf arrow adder frozen, schooling the two drive gains kept the marked gripping surface within 15° of its target for the final 0.3 s in 48 of 48 held-out trials for each of three shelf seeds. Exact addition also passed 48 of 48 in each seed. Removing the angle sign dropped the result to 31, 15 and 31 of 48. The target bearing was supplied directly. The bench uses a rigid section with a simulated axial load.</p>
+  <p>In Feeding, turn on <b>Track prey bearing</b> under <b>Twist muscles</b>. The marks show the radial face of each outer section. A darker mark shows which section is tracking a held object. The existing suckers still act through the original MuJoCo adhesion model.</p>
+  <p>Across three matched feeding trials, active twist reduced mean prey-bearing error from 111° to 60° compared with the same joints driven toward neutral. The original spatial body delivered 8 of 24 objects, the neutral twist body 17 of 24, and active tracking 10 of 24.</p>
+  <h3 id="shear-compliance">Sideways compliance between sections</h3>
+  <p>Turn on <b>Joint compliance → Compliant sections</b> to let the outer sections shift sideways under load. Two damped springs at each outer joint bring the sections back into line. Peak joint shift shows the largest sideways displacement measured in the game. Each capsule keeps its shape. The <a href="capsule-shear.html">volume-preserving capsule shear bench</a> lets you deform a capsule itself.</p>
+  <p>In three matched games with active twist, adding shear changed deliveries from 10 of 24 to 12 of 24 and increased self-contact from 9.18 to 26.84 seconds. Peak sideways displacement was 25 mm. Impact loads could still push the simulated stops past their nominal range.</p>
+  <h3 id="capsule-feeding">Volume-preserving capsule shear in feeding</h3>
+  <p>Turn on <b>Capsule shear → Volume-preserving shear</b> to deform the outer capsules under contact load. The bands in the 3-D view follow the material as it shears. MuJoCo uses a rounded collision proxy with the same volume and a centreline that follows the deformation. The existing suckers grip through contacts with that proxy.</p>
+  <p>With active twist and rigid joints, the three matched worlds delivered 16 of 24 objects with capsule shear, compared with 10 of 24 with rigid capsules. Peak distal displacement was 25.7 mm. The relative change in collision volume stayed below 7 × 10<sup>−16</sup>.</p>
+  <table>
+    <caption>Three matched 24-second games per mode</caption>
+    <thead><tr><th scope="col">Body and controller</th><th scope="col">Between-arm contact</th><th scope="col">Reflex pulses</th><th scope="col">Deliveries</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Planar</th><td>69.86 s</td><td>0</td><td>14 / 24</td></tr>
+      <tr><th scope="row">Spatial, depth servo</th><td>5.50 s</td><td>0</td><td>5 / 24</td></tr>
+      <tr><th scope="row">Spatial, schooled reflex</th><td>11.84 s</td><td>834</td><td>1 / 24</td></tr>
+      <tr><th scope="row">Spatial, capacitor and reflex</th><td>8.46 s</td><td>500</td><td>6 / 24</td></tr>
+    </tbody>
+  </table>
+  <section id="another-way-replay">
+    <h2>When a tentacle tries another way</h2>
+    <p>These are recorded live-body trials: movement changed the next sensation. A frozen shelf twist combines supplied wanting with a handwritten history of poor progress. The active arm uses a fixed hand-selected alternative when the reaction crosses a threshold; the neutral arm computes the same reaction without applying it.</p>
+    <p>Across 24 matched pairs, the active arm delivered once, lost contact 12 times and timed out 11 times. The neutral arm timed out in all 24. This shows a shared reaction port can influence both bug and tentacle bodies, not that it has learned to recognize a dead end or choose a successful tactic. Goal distance, evidence history and the motor alternative remain scaffolds.</p>
+    <label>Matched case <select data-case></select></label>
+    <label>Sample <input data-time type="range" min="0" max="0" value="0" step="1"></label>
+    <p><output data-reading aria-live="polite">Loading recordings…</output></p>
+    <p>Distance is from the simulator; urge is the shelf reaction. The two recordings may end at different times after intervention. <a href="../bolt/senses.html#bolt-evidence">Compare BOLT evidence memories</a>.</p>
+  </section>
+  <h2 id="tissue-topology">How contact activity spreads</h2>
+  <p>Three tissue layouts received the same recorded inputs from the four-arm spatial body. At 64 patches, seams brought median source-arm retention from 35% to 53% for self and object contact. They reduced response overlap for that pair, while overlap increased for inter-arm and object contact.</p>
+  <div class="row"><label for="tissue-event">Recorded contact pair</label>
+    <select id="tissue-event"><option value="self_object">Self and object</option><option value="between_object">Inter-arm and object</option></select>
+    <label for="tissue-time">Replay tick</label><input id="tissue-time" type="range" min="1" max="64" value="8">
+  </div>
+  <canvas id="tissue-plot" width="716" height="322" role="img" aria-label="Three tissue response maps by arm and patch, comparing continuous, seamed and rewired tissue"></canvas>
+  <p id="tissue-reading" aria-live="polite">Loading the recorded contact pair.</p>
+  <h3 id="tissue-feedback">Tissue feedback in the moving body</h3>
+  <p>In 30 fresh simulations we used each patch’s activity to modulate the local depth reflex. Local seams reduced combined arm contact impulse relative to continuous tissue in zero of three four-arm worlds and one of three eight-arm worlds. Eight-arm deliveries totaled 6 with local seams, 9 with continuous tissue, and 11 with the stock reflex. The tissue replay above shows what spreads before closing this feedback loop.</p>
+  <h3 id="reflex-cascade">Recruitment after a measured reflex movement</h3>
+  <p>In seven matched contact scenes, no cascaded pulse rooted on the contacting pair landed more than two ticks into a relief interval. Along-arm recruitment sent 6 extra pulses to the object-touch arm, all from that arm’s own reflexes, while rewired routes sent 23, including 22 from the contacting pair. Object contact duration matched stock in every scene. The along-arm cascade reduced contact impulse in three of seven scenes.</p>
+  <div class="row"><label for="cascade-scene">Recorded overlap</label><select id="cascade-scene"></select>
+    <label for="cascade-layout">Recruitment</label><select id="cascade-layout"><option value="cascade_stock">Stock local reflex</option><option value="cascade_local">Along the arm</option><option value="cascade_rewired">Rewired</option></select>
+    <label for="cascade-tick">Tick</label><input id="cascade-tick" type="range" min="0" max="63" value="0">
+    <button id="cascade-play" type="button" disabled>Play</button>
+    <button id="cascade-next" type="button" disabled>Next pulse</button>
+  </div>
+  <canvas id="cascade-plot" width="716" height="216" role="img" aria-label="Contact force and recruitment over time"></canvas>
+  <p id="cascade-reading" aria-live="polite">Loading the recorded cascade.</p>
+  <ul id="cascade-events"></ul>
+  <h2 id="arm-collisions">The earlier planar collision comparison</h2>
+  <p>The Feeding controls switch self contact and between-arm contact independently. The 48 matched one-minute runs kept the learned controller fixed and replayed the same fleeing fish in all four modes.</p>
+  <table>
+    <caption>Fish delivered across six worlds per fixture and mode</caption>
+    <thead><tr><th scope="col">Contact</th><th scope="col">Four arms, regular</th><th scope="col">Eight arms, crowded and disturbed</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Neither</th><td>87 / 90</td><td>133 / 174</td></tr>
+      <tr><th scope="row">Self only</th><td>87 / 90</td><td>144 / 174</td></tr>
+      <tr><th scope="row">Between arms only</th><td>69 / 90</td><td>29 / 174</td></tr>
+      <tr><th scope="row">Both</th><td>68 / 90</td><td>27 / 174</td></tr>
+    </tbody>
+  </table>
+  <p>In the crowded fixture at least one pair of arms was in contact for nearly all 58 seconds after the first fish arrived. The planar arms shared a motion plane, started aimed toward the mouth, and were already touching. With a fixed controller, those contacts made feeding harder. The local school uses contact as evidence to study what an arm can learn about the effects of its own movement.</p>
+  <h2 id="self-touch-training">Can an arm predict its own touch?</h2>
+  <p>In the first offline school, a cell shared across segments predicted future pressure from recent motor, motion, and skin signals. Its prediction error fell from 0.437–0.446 with motor command alone to 0.181–0.200 with local state across three model seeds and 24 held-out worlds. Only seven worlds met the external pressure matching criterion. On those worlds, direct subtraction preserved 28–34% of external pressure, below the 80% target. The feeding controller still uses its existing reflex.</p>
+
+</main>
+<script src="../style/pyro.js"></script>
+<script src="completion.js"></script>
+<script type="module" src="tissue-view.mjs"></script>
+<script src="../style/pin.js" data-pin="#loaded-patch-plot, #tissue-plot, #cascade-plot"></script>
+<script type="module" src="cascade-view.mjs"></script>
+<script src="another-way-replay.js"></script>
+<script type="module" src="loaded-patch-view.js"></script>
+</body>
+</html>
