@@ -34,7 +34,7 @@ export const heldOut = [
   { course: [[1.23, 0.91]], seed: 127 },
 ];
 
-export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
+export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true, terrain = null }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
   class Rig extends sensors.SensorRig {
     constructor(options) { super({ ...options, seed }); }
   }
@@ -43,6 +43,7 @@ export function run({ course, seed, body, speed = 0, stones = [], rememberContac
   runner.pace = pace;
   runner.axis = axis;
   runner.stones = stones;
+  runner.terrain = learned ? terrain : null;
   runner.rememberContact = rememberContact;
   if (speed) {
     runner.ball.velocity = [0,-speed];
@@ -60,7 +61,7 @@ export function run({ course, seed, body, speed = 0, stones = [], rememberContac
     yaw += Math.abs(runner.ball.yawRate) * twin.dt;
   }
   return {
-    contacts: runner.contacts, yaw, targets: runner.index, total: course.length, seconds: runner.time,
+    predicted: Boolean(runner.predicted), contacts: runner.contacts, yaw, targets: runner.index, total: course.length, seconds: runner.time,
     hits: runner.hits, drive: runner.energy.driveJoules,
     supply: runner.energy.supplyJoules, reserve: runner.reserve, exhausted: runner.outOfEnergy,
   };

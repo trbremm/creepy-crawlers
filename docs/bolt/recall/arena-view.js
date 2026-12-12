@@ -53,8 +53,21 @@ export function arenaView(canvas, arena) {
     });
   }
 
-  return (pilots, course) => {
+  return (pilots, course, cells) => {
     ctx.drawImage(floor, 0, 0);
+    if(cells){
+      ctx.save();
+      for(const cell of cells.values()){
+        const [x,y]=point(cell.center), w=cell.size*scale;
+        const blocked=cell.signal>.3;
+        ctx.fillStyle=blocked?'rgba(181,59,22,.44)':'rgba(38,113,73,'+(.16+.27*cell.coverage)+')';
+        ctx.fillRect(x-w/2,y-w/2,w,w);
+        ctx.strokeStyle=blocked?'#9a3218':'rgba(28,85,58,.65)';
+        ctx.lineWidth=blocked?2:1;
+        ctx.strokeRect(x-w/2,y-w/2,w,w);
+      }
+      ctx.restore();
+    }
     for (let i = 1; i < course.length; i++) {
       pen.thread(point(course[i - 1]), point(course[i]), { seed: i, a: .32, w: 1.3 });
     }
@@ -63,6 +76,11 @@ export function arenaView(canvas, arena) {
       pen.smudge(x+3,y+6,r*1.3,r,{a:.42});
       pen.ball(x,y,r,{wash:Pyro.tint('ash',.68),seed:19,w:2.5,sa:.8});
       pen.circle(x,y,r-5,{col:ghostInk,seed:14,w:1.3});
+    }
+    if(cells)for(const cell of cells.values()){
+      if(cell.signal<=.3)continue;
+      const [x,y]=point(cell.center);
+      pen.circle(x,y,5,{col:'#a43b1c',seed:21,w:3});
     }
     if(pilots[0].detour){
       const [x,y]=point(pilots[0].detour);
