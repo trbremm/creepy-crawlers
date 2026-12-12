@@ -156,6 +156,12 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 
 Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later replacement. Record one entry per capability and port with its current source, consumer, evidence and retirement test. Link verified replacements from the retired entry.
 
+### Meadow rest latch set and reset
+
+- **Current source and port.** `decide/choose.py` `BitLatch.comparators`: write +1 into the ring bit `bit_ring_b4_s2` while fatigue > .75, −1 below .15, 0 between. It is the `held` input of the meadow boards (hand selector, trained gates, choice dial) and is listed as a hand input of all 28 gate/select parts.
+- **Replacement (lead, 12-12).** `library/compare_school.py`: two copies of `compare_g4_avg_s<k>` write the same bit (`LATCH=cmp:<part>`). Live tie at 1x–3x (3 seeds × 256 fresh worlds × 2 boards). It narrowly misses the isolated bar. [Log](log/2026-12-12/2134-handwritten-parts-ranked-first-target-the-rest.md) · [Pool lead](debt/pool/2026-12-12-two-copies-of-one-trained-compare-part-replace.md)
+- **Retirement.** An independent verifier confirms the lead. Then make `cmp` the toy default and the boards' default latch, and change the 28 parts' `held` scaffold note from hand to parts. The threshold constants and the 3-tick power-on reset remain.
+
 ### Rhythm fly cadence reader
 
 - **Held lead.** [Fly school and BOLT replay](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md) passed the original benchmark in three starts. A shuffled decoy broke rejection in all 12 flights for both the learned and handwritten readers. Verify independently and test a longer listening window against fresh shuffles.
