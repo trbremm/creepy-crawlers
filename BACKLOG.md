@@ -65,6 +65,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+[Self-mark](log/2026-12-12/1607-bolt-startle.md) separates the last corrective request from obstacle warnings. Test requested versus delivered corrections when the body cannot carry them out. The current trace records the request.
+
 [Continuous retries and mid-roll reflexes](log/2026-12-12/1603-bolt-continuous.md) replace the checkpoint restart. Test how repeated experiences could supply a useful flank choice. The geometric retreat, alternation and disturbance corrections remain scaffolds.
 
 [Curved terrain](log/2026-12-12/1548-bolt-curved.md) now uses the shelf OR volume and listening router. Reset the OR field between queries. Reusing the previous hidden state failed 191/266 switches. Only place warnings persist after the [memory reduction](log/2026-12-12/1553-bolt-memory-space.md). Contact location, address requests and detour scoring remain supplied.

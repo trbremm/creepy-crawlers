@@ -110,8 +110,16 @@ export class Runner {
       this.recall.acquired=this.frontHistory && this.useFront ? this.frontHistory : this.acquired;
       this.command=this.recall.step(observation,goal,this.command,this.axis && this.reverse);
     }else this.command=manual ? manual.slice() : ghostPursuit(b,goal);
+    this.selfMemory?.step();
+    const eased=this.selfMemory?.ease(this.command,observation) ?? this.command;
+    this.easing=eased!==this.command;
+    const count=this.midroll?.count;
     const corrected=this.learned && this.balance ?
-      this.midroll.step(this.command,packets,observation) : this.command;
+      this.midroll.step(eased,packets,observation) : eased;
+    if(this.selfMemory && this.midroll.count!==count && !this.outOfEnergy){
+      const left=corrected[0]-eased[0], right=corrected[1]-eased[1];
+      this.selfMemory.request(observation.pos,(left+right)/2,(left-right)/2);
+    }
     const request=this.pace ? this.pace(corrected,observation,goal,this.energy.sample.driveWatts) : corrected;
     this.queue.push(this.calibrate?this.tuner.issue(request):request);
     this.applied=this.queue.shift();
@@ -171,6 +179,8 @@ export class Runner {
         this.retryField.step(this.evidence))[0] : this.evidence;
       if(this.urge>=.5 && (!this.retreat || this.contactTicks>45)){
         this.retry(target,this.contact);
+        const away=forwardProjection(observation,this.retreat);
+        this.selfMemory?.request(observation.pos,away,0);
       }
     }
     if(distance(b.pos,target)<=targetTolerance){

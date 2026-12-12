@@ -34,7 +34,7 @@ export const heldOut = [
   { course: [[1.23, 0.91]], seed: 127 },
 ];
 
-export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true, reflex = true, terrain = null, balance = true, observe = null }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
+export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true, reflex = true, terrain = null, balance = true, observe = null, selfMemory = null }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
   class Rig extends sensors.SensorRig {
     constructor(options) { super({ ...options, seed }); }
   }
@@ -47,6 +47,7 @@ export function run({ course, seed, body, speed = 0, stones = [], rememberContac
   runner.rememberContact = rememberContact;
   runner.reflex = reflex;
   runner.balance = balance;
+  runner.selfMemory = learned ? selfMemory : null;
   if (speed) {
     runner.ball.velocity = [0,-speed];
     runner.ball.rim = [0,-speed];

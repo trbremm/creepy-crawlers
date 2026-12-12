@@ -99,6 +99,12 @@ export function arenaView(canvas, arena) {
       const [x,y]=point(cell.center);
       pen.circle(x,y,5,{col:'#a43b1c',seed:21,w:3});
     }
+    const mark=pilots[0].selfMemory?.last;
+    if(mark){
+      const [x,y]=point(mark.pos);
+      for(const size of [5,10,15])pen.circle(x,y,size*(.7+.5*mark.strength),
+        {col:'#236680',seed:22+size,w:pilots[0].easing?2.6:1.6});
+    }
     if(pilots[0].retreat){
       const [x,y]=point(pilots[0].retreat);
       pen.circle(x,y,6,{col:'#a43b1c',seed:25,w:2});

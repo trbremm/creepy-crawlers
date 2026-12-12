@@ -35,6 +35,9 @@ with sync_playwright() as pw:
         assert state.count("●") == 1
     page.locator("#reset").click()
     page.locator("#forget-terrain").click()
+    assert "corrected" in page.locator("#self-mark").inner_text() or "drive" in page.locator("#self-mark").inner_text()
+    page.locator("#forget-startle").click()
+    assert "No reflex" in page.locator("#self-mark").inner_text()
     assert "0 places" in page.locator("#terrain-count").inner_text()
     assert "Waiting" in page.locator("#tree-state").inner_text()
     page.locator("#stones").uncheck()
@@ -44,6 +47,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(900)
         page.locator(f'[data-disturb="{kind}"]').click()
         page.wait_for_function("label => document.querySelector('#reaction').textContent.includes(label)", arg=label, timeout=3000)
+        page.wait_for_function("!document.querySelector('#self-mark').textContent.includes('No reflex')")
         print(kind, ascii(page.locator("#reaction").inner_text()))
         page.wait_for_function("document.querySelector('#auto-count').textContent==='1 / 1'", timeout=18000)
         assert "Waiting" in page.locator("#tree-state").inner_text()

@@ -1,3 +1,4 @@
+import { Startle } from './startle.js';
 import { Terrain } from './terrain.js';
 import { makeAxis } from './axis.js';
 import axisModels from './axis-weights.js';
@@ -48,6 +49,8 @@ function save(){
 }
 const newTerrain=()=>new Terrain(MEMBRAIN,MEMPARTS,BoltPlaceMemory.PlaceRegister,TreeCore);
 let terrain=newTerrain();
+const selfMemory=new Startle(HabitEngine,HABIT);
+$('forget-startle').onclick=()=>{selfMemory.clear();draw();};
 const layout=stones.slice();
 let editing=false;
 function editStones(on){
@@ -112,6 +115,7 @@ function reset(){
   stop();
   if(pilots)save();
   pilots=[new Runner(ports,true,savedResponse),new Runner(ports,false)];
+  pilots[0].selfMemory=selfMemory;
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
@@ -185,6 +189,10 @@ function draw(){
   $('bar').style.width=percent+'%';
   $('firm').textContent='Firm '+(sum?percent+'%':'â€”');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'â€”');
   const pilot=pilots[0];
+  const mark=selfMemory.last;
+  $('self-mark').textContent=mark ?
+    (pilot.easing?'Easing up · ':'')+(mark.turn?'I corrected my turn':'I changed my drive')+
+    ' · startle '+Math.round(100*mark.strength)+'%' : 'No reflex remembered';
   const reaction=pilot.midroll;
   for(const button of disturbances)button.disabled=!running || pilot.finished(course.length) ||
     pilot.outOfEnergy || pilot.ball.speed<.015 || reaction.cooldown>0;

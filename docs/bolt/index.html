@@ -33,6 +33,9 @@
 </div>
 <output id="reaction">Start rolling to try a disturbance.</output>
 <label class="energy-option"><input id="balance" type="checkbox" checked> Mid-roll reflexes</label>
+<div class="row"><strong>Startle memory</strong><button id="forget-startle">Forget startle</button></div>
+<output id="self-mark">No reflex remembered</output>
+<p>The blue ripple marks where I last reacted. I ease up on the next approach. This says nothing about whether the ground is safe.</p>
 <p>Slip spins the shell on low grip. A brush adds spin and drag. A nudge pushes sideways. Brush and nudge taps alternate sides.</p>
 <div class="row"><strong>Branch activity</strong><button id="swap" aria-pressed="false">Swap outcomes</button></div>
 <div class="meter"><i id="bar"></i></div><div class="row"><span id="firm">Firm</span><span id="slick">Slick</span></div>
@@ -114,6 +117,7 @@
 <noscript>Enable JavaScript to run the rolling spheres.</noscript>
 </main><script src="../arena/parts.js"></script><script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
 <script src="../volume/moire_data.js"></script><script src="../volume/tree_core.js"></script>
+<script src="../habit/ring.js"></script><script src="../habit/engine.js"></script>
 <script src="../catalog/twist_parts.js"></script>
 <script src="../memory/parts.js"></script><script src="../memory/engine.js"></script>
 <script src="twin.js"></script><script src="place-memory.js"></script><script src="sensors.js"></script><script src="motor-volume.js"></script><script src="motor-volume-weights.js"></script>
