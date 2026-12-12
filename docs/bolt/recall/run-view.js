@@ -1,6 +1,6 @@
 import { centerMotor } from './center-motor.js';
-import { targetTolerance } from './target.js';
-import { Runner, patch, onIce } from './course.js';
+import { arenaView } from './arena-view.js';
+import { Runner, onIce } from './course.js';
 import experience from './experience-school.js';
 import { approachScene, practiceOnce, randomStream } from './experience.js';
 
@@ -12,6 +12,7 @@ let practicing=false;
 const $ = id=>document.getElementById(id);
 const ports = {anticipate:true, ...BoltTwin, SensorRig:BoltSensors.SensorRig, MotorVolume:BoltMotorVolume.MotorVolume,
   weights:centerMotor(BoltMotorWeights.find(m=>m.recurrent && m.relief && m.seed===11))};
+const drawArena = arenaView($('arena'), ports.arena);
 let pilots, course, running=false, last=0, debt=0, frame;
 const storageKey='bolt.drive-and-practice.v1';
 let savedResponse=[1,1],lastSavedAt=0, storageAvailable=true;
@@ -86,59 +87,18 @@ function tick(now){
   }else frame=requestAnimationFrame(tick);
 }
 
-function board(){
-  const canvas=$('arena'),ctx=canvas.getContext('2d'), w=canvas.width,h=canvas.height,scale=w/ports.arena.width;
-  const px=pos=>pos.map(v=>v*scale);
-  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);};
-  ctx.fillStyle='#efe3c9';ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='#decfb2';ctx.lineWidth=1;
-  for(let x=0;x<w;x+=scale/4){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
-  for(let y=0;y<h;y+=scale/4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
-  ctx.save();ctx.beginPath();ctx.ellipse(patch.x*scale,patch.y*scale,patch.rx*scale,patch.ry*scale,0,0,Math.PI*2);
-  ctx.fillStyle='#c2d5ce';ctx.fill();ctx.clip();ctx.strokeStyle='#9fbab2';ctx.lineWidth=2;
-  for(let x=-h;x<w;x+=13){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();}ctx.restore();
-  ctx.beginPath();course.forEach((g,i)=>{const [x,y]=px(g);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
-  ctx.strokeStyle='#938575';ctx.setLineDash([4,8]);ctx.stroke();ctx.setLineDash([]);
-  for(const [i,g] of course.entries()){
-    const [x,y]=px(g),active=pilots.some(p=>i===p.index),cleared=pilots.every(p=>i<p.index);
-    const r=targetTolerance*scale;
-    circle(x,y,r);ctx.fillStyle=active?'#ffde8dbb':cleared?'#56786d':'#e6d9bf';ctx.fill();
-    ctx.strokeStyle=active?'#aa5729':'#918371';ctx.lineWidth=active?3:1.5;ctx.stroke();
-    ctx.fillStyle=cleared?'#fff5df':'#503b26';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font='bold 20px system-ui';ctx.fillText(String(i+1),x,y-r-10);
-  }
+function drawScores(){
   for(const [i,p] of pilots.entries()){
-    const ghost=i===1;
-    const tone=ghost?'#395774':'#296558';
-    ctx.save();
-    ctx.strokeStyle=tone;ctx.lineWidth=ghost?2:3;
-    if(ghost){ctx.globalAlpha=.8;ctx.setLineDash([6,5]);}
-    ctx.beginPath();for(const [j,pos] of p.path.entries()){const [x,y]=px(pos);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
-    ctx.stroke();ctx.restore();
-  }
-  for(const [i,p] of pilots.entries()){
-    const ghost=i===1,name=ghost?'baseline':'auto';
-    const [x,y]=px(p.ball.pos),r=ports.arena.radius*scale;
-    ctx.save();ctx.translate(x,y);ctx.rotate(p.ball.th);
-    if(ghost){
-      ctx.globalAlpha=.82;ctx.strokeStyle='#395774';ctx.lineWidth=2;
-      circle(0,0,r+3);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(r+3,-2);ctx.lineTo(r+9,0);ctx.lineTo(r+3,2);ctx.stroke();
-    }else{
-      const paint=ctx.createRadialGradient(-r*.35,-r*.45,0,0,0,r);
-      paint.addColorStop(0,'#fffbee');paint.addColorStop(.55,'#8bb2a0');paint.addColorStop(1,'#296558');
-      circle(0,0,r);ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle='#44382c';ctx.stroke();
-      ctx.fillStyle='#296558';ctx.beginPath();ctx.moveTo(r*2,0);ctx.lineTo(r*.8,-4);ctx.lineTo(r*.8,4);ctx.fill();
-    }
-    ctx.restore();
-  $(name+'-count').textContent=p.index+' / '+course.length;
-  $(name+'-stats').textContent=p.time.toFixed(1)+' s Â· '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
-    ' Â· Motors '+p.applied.join(' / ');
+    const name=i===1?'baseline':'auto';
+    $(name+'-count').textContent=p.index+' / '+course.length;
+    $(name+'-stats').textContent=p.time.toFixed(1)+' s · '+(!course.length?'Ready':p.wait?'Wall reset':p.index===course.length?'Finished':onIce(p.ball.pos)?'Low grip':'Firm floor')+
+      ' · Motors '+p.applied.join(' / ');
   }
 }
 function draw(){
   $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
-  board();
+  drawArena(pilots, course);
+  drawScores();
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
   $('bar').style.width=percent+'%';
