@@ -1,8 +1,10 @@
+import { makeAxis } from './axis.js';
+import axisModels from './axis-weights.js';
 import { makePace, ghostPace } from './energy-pace.js';
 import energyWeights from './energy-pace-weights.js';
 import { centerMotor } from './center-motor.js';
 import { arenaView } from './arena-view.js';
-import { Runner, onIce } from './course.js';
+import { Runner, onIce, stones, stoneRadius } from './course.js';
 import experience from './experience-school.js';
 import { approachScene, practiceOnce, randomStream } from './experience.js';
 
@@ -44,13 +46,16 @@ function save(){
   $('save-status').textContent=storageAvailable?'Training saved in this browser.':'Training retained for this session only.';
 }
 function configureEnergy(){
+  pilots[0].axis=$('axis').checked ? makeAxis($('axis-swap').checked ? axisModels.map(([x,v,a,b])=>[x,v,b,a]) : axisModels) : null;
   const budget=Number($('drive-budget').value);
   for(const [index,pilot] of pilots.entries()){
+    pilot.rememberContact=$('remember-contact').checked;
+    pilot.stones=$('stones').checked ? stones : [];
     pilot.driveBudget=budget;
     pilot.pace=$('energy-pacing').checked ? (index===0 ? learnedPace : ghostPace) : null;
   }
 }
-for(const id of ['drive-budget','energy-pacing'])$(id).onchange=()=>{configureEnergy();draw();};
+for(const id of ['drive-budget','energy-pacing','axis','axis-swap','stones','remember-contact'])$(id).onchange=()=>{configureEnergy();draw();};
 function configureDrive(){
   const body=$('drive-body').value;
   for(const pilot of pilots)pilot.bodyResponse=[body==='left'?0.65:1,body==='right'?0.65:1];
@@ -67,7 +72,7 @@ function reset(){
   configureDrive();
   configureEnergy();
   $('drive-budget').disabled=false;
-  $('energy-pacing').disabled=false;
+  $('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=false;
   applyHistory();
   course=[];debt=0;
   $('swap').setAttribute('aria-pressed','false');$('swap').textContent='Swap outcomes';
@@ -80,7 +85,7 @@ function toggle(){
   if(running){stop();$('run').textContent='Resume';message('Paused');return;}
   if(pilots.every(p=>p.finished(course.length)))return;
   $('drive-budget').disabled=true;
-  $('energy-pacing').disabled=true;
+  $('remember-contact').disabled=$('stones').disabled=$('axis-swap').disabled=$('axis').disabled=$('energy-pacing').disabled=true;
   running=true;last=performance.now();$('run').textContent='Pause';message('Running');
   frame=requestAnimationFrame(tick);
 }
@@ -125,7 +130,11 @@ function draw(){
   const pilot=pilots[0];
   const automatic=$('history').value==='auto';
   const finished=course.length>0&&pilot.index===course.length;
-  const active=automatic ? (pilot.approachSide==='ahead' ? 'ahead' : 'fresh') : $('history').value;
+  $('stone-state').textContent=pilot.stones.length ?
+    'Stone contacts · memory '+pilot.contacts+' / ghost '+pilots[1].contacts+
+    (pilot.detour?' · trying a flank':'') : '';
+  $('axis-choice').textContent=!pilot.axis?'Original pilot':!pilot.axisGoal?'Waiting for a target':pilot.reverse?'Other end leads':'Original frame';
+  const active=automatic ? (pilot.useFront ? 'ahead' : 'fresh') : $('history').value;
   $('writes').textContent=automatic && (finished||pilot.approachGoal!==course[pilot.index]||!pilot.approachSide) ?
     'Memory is chosen from the first bearing to each target.' :
     (automatic ? (active==='ahead' ? 'Ahead · ' : 'Behind · ') : '')+
@@ -167,7 +176,11 @@ $('arena').onclick=e=>{
   if(pilots.every(p=>p.outOfEnergy)){message('Drive budgets spent. Reset for a new budget.');return;}
   const bounds=e.currentTarget.getBoundingClientRect();
   const inside=(v,limit)=>Math.max(ports.arena.radius,Math.min(limit-ports.arena.radius,v));
-  course.push([inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)]);
+  const goal=[inside((e.clientX-bounds.left)/bounds.width*2,2),inside((e.clientY-bounds.top)/bounds.height*1.5,1.5)];
+  if(pilots[0].stones.some(([x,y])=>Math.hypot(goal[0]-x,goal[1]-y)<stoneRadius+ports.arena.radius+.02)){
+    message('Choose a target clear of the stones');return;
+  }
+  course.push(goal);
   const idle=$('run').disabled;
   $('run').disabled=false;
   if(idle)toggle();

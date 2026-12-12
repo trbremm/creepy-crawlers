@@ -29,6 +29,13 @@
 <p id="signal"></p><p>The striped patch has low grip. Within 18 cm of a target, the memory pilot starts anticipating its motion 280 ms ahead.</p>
 <label for="drive-budget">Drive budget per pilot</label>
 <select id="drive-budget"><option value="3">3 J</option><option value="6">6 J</option><option selected value="12">12 J</option><option value="24">24 J</option></select>
+<label class="energy-option"><input id="axis" type="checkbox" checked> Choose either end from experience</label>
+<label class="energy-option"><input id="axis-swap" type="checkbox"> Swap remembered approach costs</label>
+<output id="axis-choice"></output>
+<label class="energy-option"><input id="stones" type="checkbox"> Add three stones</label>
+<label class="energy-option"><input id="remember-contact" type="checkbox" checked> Remember blocked attempts</label>
+<output id="stone-state"></output>
+<p>Try a target straight above the nearest stone. A bump resets both pilots individually. The memory pilot remembers the blocked attempt and tries a marked detour. A geometric rule supplies the detour. Reset to change the experiment.</p>
 <label class="energy-option"><input id="energy-pacing" type="checkbox" checked> Optimize both pilots for energy</label>
 <label for="drive-body">Drive condition (both spheres)</label>
 <select id="drive-body"><option value="balanced">Balanced</option><option value="left">Weak left motor</option><option value="right">Weak right motor</option></select>
@@ -36,7 +43,7 @@
 <select id="drive-mode"><option value="learn">Learn while rolling</option><option value="freeze">Use frozen calibration</option><option value="off">Bypass calibration</option></select>
 <p id="calibration"></p><small id="save-status"></small>
 <label for="history">Approach memory</label>
-<select id="history"><option value="auto" selected>Automatic · targets ahead</option><option value="fresh">Erased writes</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
+<select id="history"><option value="auto" selected>Automatic · leading end</option><option value="fresh">Erased writes</option><option value="ahead">Targets ahead</option><option value="behind">Targets behind</option></select>
 <button id="practice" disabled>Practice again</button>
 <p id="writes"></p><p id="practice-status" role="status">Choose a saved history to practice it. Reset to compare from the same start.</p></div></section>
 </div>

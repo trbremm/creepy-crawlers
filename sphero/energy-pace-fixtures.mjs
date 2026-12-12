@@ -34,21 +34,33 @@ export const heldOut = [
   { course: [[1.23, 0.91]], seed: 127 },
 ];
 
-export function run({ course, seed, body }, learned, pace = null, budget = arenaDriveBudget) {
+export function run({ course, seed, body, speed = 0, stones = [], rememberContact = true }, learned, pace = null, budget = arenaDriveBudget, axis = null) {
   class Rig extends sensors.SensorRig {
     constructor(options) { super({ ...options, seed }); }
   }
   const runner = new Runner({ ...ports, SensorRig: Rig }, learned);
   runner.driveBudget = budget;
   runner.pace = pace;
+  runner.axis = axis;
+  runner.stones = stones;
+  runner.rememberContact = rememberContact;
+  if (speed) {
+    runner.ball.velocity = [0,-speed];
+    runner.ball.rim = [0,-speed];
+    for (const pose of runner.observations) pose.velocity = [0,-speed];
+  }
+  let yaw = 0;
   runner.bodyResponse = body ?? [1, 1];
   if (learned) {
     runner.frontHistory = experience.memories.ahead;
     runner.calibrate = true;
   }
-  for (let tick = 0; tick < 1100 && !runner.finished(course.length); tick++) runner.step(course);
+  for (let tick = 0; tick < 1100 && !runner.finished(course.length); tick++) {
+    runner.step(course);
+    yaw += Math.abs(runner.ball.yawRate) * twin.dt;
+  }
   return {
-    targets: runner.index, total: course.length, seconds: runner.time,
+    contacts: runner.contacts, yaw, targets: runner.index, total: course.length, seconds: runner.time,
     hits: runner.hits, drive: runner.energy.driveJoules,
     supply: runner.energy.supplyJoules, reserve: runner.reserve, exhausted: runner.outOfEnergy,
   };
