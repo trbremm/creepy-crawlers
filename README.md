@@ -65,8 +65,7 @@ Animated explainer, running the real trained weights in the browser:
 4. **A part.** The frozen volume gets a datasheet (in, out, where it is exact, how many seeds) and meets other parts at **ports**,
    standard interfaces that fix what a signal means. Some changes need no retraining: a seam, a twist (NOT on a tree branch), a
    negated twin, a mirror for the other side of the body. See [`PARTS.md`](PARTS.md).
-5. **A creature.** Parts are joined into a body that walks, senses, chooses and remembers. Some glue (the chooser, some plumbing) is
-   still written by hand, and the notes say where.
+5. **A creature.** Join the parts in a body. Use handwritten scaffolds for missing capabilities so the creature can run while its schools develop. Replace one scaffold at a time and test the change in the same body. [Build with scaffolding](SCHOOLS.md#build-with-scaffolding)
 
 ## What it rests on
 

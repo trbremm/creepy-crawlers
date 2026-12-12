@@ -78,6 +78,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Working agreement: mini skill schools that compound (owner, 2026-12-08)
 
+- **Use handwritten parts as scaffolding.** Build a runnable reference behind the intended port, then replace one capability at a time and compare the live body on matched worlds. Record which scaffolds remain. [School guide](SCHOOLS.md#build-with-scaffolding)
 - **Start creature schools from an emotional reaction.** Identify what the animal senses, what it needs, and what it should want as a result. Train that reaction at the standard port and test how frozen movement parts use it in the body. Prefer an existing shelf part or geometric operation wherever it already supplies a sense, computation or movement. See [AGENTS.md](AGENTS.md) for choosing the next experiment.
 - **Read `SCHOOLS.md` before designing a school.** It has the recipe, the checklist, and worked examples of how every working part was reached (what was tried, what failed, what fixed it). Site version: `docs/schools/`.
 
