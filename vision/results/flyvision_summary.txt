@@ -1,0 +1,114 @@
+seed 1
+  F eyes1_m1: eye corr FIR 0.74 | F at 0.5/1/2/3x 0.74 0.73 0.73 0.73 | residual vs world raw 0.49 FIR 0.68 F 0.67 0.68 0.67 0.66 | own-turn leak raw 0.59 F -0.15 +0.01 +0.07 +0.13
+  F eyes1_m2: eye corr FIR 0.78 | F at 0.5/1/2/3x 0.78 0.78 0.77 0.77 | residual vs world raw 0.45 FIR 0.67 F 0.66 0.66 0.65 0.64 | own-turn leak raw 0.62 F -0.14 +0.02 +0.09 +0.14
+  F eyes1_m3: eye corr FIR 0.79 | F at 0.5/1/2/3x 0.79 0.79 0.79 0.79 | residual vs world raw 0.48 FIR 0.64 F 0.62 0.64 0.64 0.63 | own-turn leak raw 0.70 F -0.06 +0.12 +0.19 +0.25
+  F eyes5_m2: eye corr FIR 0.83 | F at 0.5/1/2/3x 0.83 0.82 0.82 0.82 | residual vs world raw 0.51 FIR 0.70 F 0.67 0.69 0.68 0.68 | own-turn leak raw 0.64 F -0.13 +0.04 +0.11 +0.17
+  F eyes7_m2: eye corr FIR 0.77 | F at 0.5/1/2/3x 0.76 0.75 0.75 0.75 | residual vs world raw 0.48 FIR 0.66 F 0.61 0.65 0.65 0.65 | own-turn leak raw 0.62 F -0.27 -0.09 -0.01 +0.05
+  G eyes1_m1: steps 0.84 0.79 0.76 0.73 | mimic 0.76 0.69 0.68 0.70 | lag 9
+  G eyes1_m2: steps 0.80 0.82 0.75 0.79 | mimic 0.78 0.80 0.73 0.77 | lag 9
+  G eyes1_m3: steps 0.81 0.78 0.73 0.79 | mimic 0.83 0.77 0.80 0.73 | lag 10
+  G eyes5_m2: steps 0.80 0.80 0.76 0.80 | mimic 0.82 0.75 0.81 0.66 | lag 11
+  board eyes1_m2_cell2_none              slip 0.123 (drum 0.123)  voluntary gain 1.00  spin 0.000
+  board eyes1_m2_cell2_raw               slip 0.092 (drum 0.123)  voluntary gain 0.62  spin 0.073
+  board eyes1_m2_cell2_raw_mirror        slip 0.250 (drum 0.123)  voluntary gain 2.47  spin 0.163
+  board eyes1_m2_cell2_copy              slip 0.088 (drum 0.123)  voluntary gain 0.93  spin 0.105
+  board eyes1_m2_cell2_copy_mirror       slip 0.322 (drum 0.123)  voluntary gain 3.42  spin 0.266
+  board eyes1_m2_cell2_fir               slip 0.092 (drum 0.123)  voluntary gain 1.06  spin 0.114
+  board eyes1_m2_cell2_fir_mirror        slip 0.337 (drum 0.123)  voluntary gain 3.73  spin 0.288
+  board eyes1_m1_cell2_none              slip 0.129 (drum 0.129)  voluntary gain 1.00  spin 0.000
+  board eyes1_m1_cell2_raw               slip 0.111 (drum 0.129)  voluntary gain 0.72  spin 0.093
+  board eyes1_m1_cell2_raw_mirror        slip 0.248 (drum 0.129)  voluntary gain 2.54  spin 0.184
+  board eyes1_m1_cell2_copy              slip 0.118 (drum 0.129)  voluntary gain 1.03  spin 0.122
+  board eyes1_m1_cell2_copy_mirror       slip 0.339 (drum 0.129)  voluntary gain 4.07  spin 0.319
+  board eyes1_m1_cell2_fir               slip 0.125 (drum 0.129)  voluntary gain 1.15  spin 0.132
+  board eyes1_m1_cell2_fir_mirror        slip 0.359 (drum 0.129)  voluntary gain 4.11  spin 0.343
+  board eyes1_m3_cell2_none              slip 0.124 (drum 0.124)  voluntary gain 1.00  spin 0.000
+  board eyes1_m3_cell2_raw               slip 0.093 (drum 0.124)  voluntary gain 0.66  spin 0.053
+  board eyes1_m3_cell2_raw_mirror        slip 0.225 (drum 0.124)  voluntary gain 2.49  spin 0.137
+  board eyes1_m3_cell2_copy              slip 0.086 (drum 0.124)  voluntary gain 0.92  spin 0.076
+  board eyes1_m3_cell2_copy_mirror       slip 0.279 (drum 0.124)  voluntary gain 3.29  spin 0.231
+  board eyes1_m3_cell2_fir               slip 0.082 (drum 0.124)  voluntary gain 0.98  spin 0.081
+  board eyes1_m3_cell2_fir_mirror        slip 0.289 (drum 0.124)  voluntary gain 3.67  spin 0.244
+  board eyes5_m2_cell2_none              slip 0.133 (drum 0.133)  voluntary gain 1.00  spin 0.000
+  board eyes5_m2_cell2_raw               slip 0.098 (drum 0.133)  voluntary gain 0.65  spin 0.053
+  board eyes5_m2_cell2_raw_mirror        slip 0.261 (drum 0.133)  voluntary gain 2.83  spin 0.165
+  board eyes5_m2_cell2_copy              slip 0.088 (drum 0.133)  voluntary gain 1.00  spin 0.077
+  board eyes5_m2_cell2_copy_mirror       slip 0.320 (drum 0.133)  voluntary gain 4.20  spin 0.258
+  board eyes5_m2_cell2_fir               slip 0.085 (drum 0.133)  voluntary gain 1.20  spin 0.086
+  board eyes5_m2_cell2_fir_mirror        slip 0.333 (drum 0.133)  voluntary gain 4.27  spin 0.277
+seed 2
+  F eyes1_m1: eye corr FIR 0.74 | F at 0.5/1/2/3x 0.73 0.73 0.73 0.73 | residual vs world raw 0.49 FIR 0.68 F 0.65 0.67 0.66 0.65 | own-turn leak raw 0.59 F -0.24 +0.09 +0.12 +0.19
+  F eyes1_m2: eye corr FIR 0.78 | F at 0.5/1/2/3x 0.78 0.77 0.77 0.77 | residual vs world raw 0.45 FIR 0.66 F 0.64 0.65 0.64 0.63 | own-turn leak raw 0.62 F -0.24 +0.10 +0.14 +0.21
+  F eyes1_m3: eye corr FIR 0.79 | F at 0.5/1/2/3x 0.79 0.79 0.78 0.78 | residual vs world raw 0.48 FIR 0.64 F 0.59 0.63 0.63 0.62 | own-turn leak raw 0.70 F -0.17 +0.21 +0.24 +0.31
+  F eyes5_m2: eye corr FIR 0.83 | F at 0.5/1/2/3x 0.82 0.82 0.81 0.81 | residual vs world raw 0.51 FIR 0.70 F 0.64 0.68 0.68 0.67 | own-turn leak raw 0.64 F -0.23 +0.13 +0.16 +0.24
+  F eyes7_m2: eye corr FIR 0.77 | F at 0.5/1/2/3x 0.76 0.75 0.75 0.75 | residual vs world raw 0.48 FIR 0.66 F 0.58 0.65 0.65 0.64 | own-turn leak raw 0.62 F -0.36 +0.00 +0.05 +0.13
+  G eyes1_m1: steps 0.88 0.84 0.85 0.81 | mimic 0.78 0.74 0.74 0.79 | lag 10
+  G eyes1_m2: steps 0.85 0.86 0.84 0.85 | mimic 0.80 0.83 0.76 0.83 | lag 9
+  G eyes1_m3: steps 0.85 0.83 0.82 0.84 | mimic 0.84 0.79 0.83 0.81 | lag 10
+  G eyes5_m2: steps 0.84 0.85 0.84 0.86 | mimic 0.82 0.78 0.83 0.76 | lag 11
+  board eyes1_m2_cell2_none              slip 0.123 (drum 0.123)  voluntary gain 1.00  spin 0.000
+  board eyes1_m2_cell2_raw               slip 0.103 (drum 0.123)  voluntary gain 0.64  spin 0.111
+  board eyes1_m2_cell2_raw_mirror        slip 0.315 (drum 0.123)  voluntary gain 3.22  spin 0.244
+  board eyes1_m2_cell2_copy              slip 0.110 (drum 0.123)  voluntary gain 0.96  spin 0.146
+  board eyes1_m2_cell2_copy_mirror       slip 0.404 (drum 0.123)  voluntary gain 4.55  spin 0.363
+  board eyes1_m2_cell2_fir               slip 0.134 (drum 0.123)  voluntary gain 1.17  spin 0.176
+  board eyes1_m2_cell2_fir_mirror        slip 0.410 (drum 0.123)  voluntary gain 4.62  spin 0.371
+  board eyes1_m1_cell2_none              slip 0.129 (drum 0.129)  voluntary gain 1.00  spin 0.000
+  board eyes1_m1_cell2_raw               slip 0.126 (drum 0.129)  voluntary gain 0.85  spin 0.125
+  board eyes1_m1_cell2_raw_mirror        slip 0.291 (drum 0.129)  voluntary gain 3.34  spin 0.234
+  board eyes1_m1_cell2_copy              slip 0.142 (drum 0.129)  voluntary gain 1.06  spin 0.156
+  board eyes1_m1_cell2_copy_mirror       slip 0.384 (drum 0.129)  voluntary gain 4.94  spin 0.377
+  board eyes1_m1_cell2_fir               slip 0.162 (drum 0.129)  voluntary gain 1.32  spin 0.179
+  board eyes1_m1_cell2_fir_mirror        slip 0.379 (drum 0.129)  voluntary gain 5.10  spin 0.379
+  board eyes1_m3_cell2_none              slip 0.124 (drum 0.124)  voluntary gain 1.00  spin 0.000
+  board eyes1_m3_cell2_raw               slip 0.100 (drum 0.124)  voluntary gain 0.58  spin 0.086
+  board eyes1_m3_cell2_raw_mirror        slip 0.297 (drum 0.124)  voluntary gain 3.45  spin 0.225
+  board eyes1_m3_cell2_copy              slip 0.094 (drum 0.124)  voluntary gain 0.90  spin 0.115
+  board eyes1_m3_cell2_copy_mirror       slip 0.368 (drum 0.124)  voluntary gain 4.20  spin 0.339
+  board eyes1_m3_cell2_fir               slip 0.106 (drum 0.124)  voluntary gain 0.99  spin 0.144
+  board eyes1_m3_cell2_fir_mirror        slip 0.370 (drum 0.124)  voluntary gain 4.31  spin 0.350
+  board eyes5_m2_cell2_none              slip 0.133 (drum 0.133)  voluntary gain 1.00  spin 0.000
+  board eyes5_m2_cell2_raw               slip 0.098 (drum 0.133)  voluntary gain 0.58  spin 0.077
+  board eyes5_m2_cell2_raw_mirror        slip 0.323 (drum 0.133)  voluntary gain 3.90  spin 0.250
+  board eyes5_m2_cell2_copy              slip 0.089 (drum 0.133)  voluntary gain 1.08  spin 0.115
+  board eyes5_m2_cell2_copy_mirror       slip 0.384 (drum 0.133)  voluntary gain 4.86  spin 0.336
+  board eyes5_m2_cell2_fir               slip 0.101 (drum 0.133)  voluntary gain 1.42  spin 0.149
+  board eyes5_m2_cell2_fir_mirror        slip 0.397 (drum 0.133)  voluntary gain 5.35  spin 0.350
+seed 3
+  F eyes1_m1: eye corr FIR 0.74 | F at 0.5/1/2/3x 0.74 0.73 0.73 0.73 | residual vs world raw 0.49 FIR 0.68 F 0.60 0.68 0.68 0.68 | own-turn leak raw 0.59 F -0.41 -0.11 -0.11 -0.01
+  F eyes1_m2: eye corr FIR 0.78 | F at 0.5/1/2/3x 0.78 0.78 0.78 0.78 | residual vs world raw 0.45 FIR 0.67 F 0.60 0.66 0.66 0.66 | own-turn leak raw 0.62 F -0.37 -0.10 -0.10 -0.00
+  F eyes1_m3: eye corr FIR 0.79 | F at 0.5/1/2/3x 0.79 0.79 0.79 0.79 | residual vs world raw 0.48 FIR 0.64 F 0.51 0.63 0.63 0.64 | own-turn leak raw 0.70 F -0.32 -0.01 -0.01 +0.10
+  F eyes5_m2: eye corr FIR 0.83 | F at 0.5/1/2/3x 0.83 0.82 0.82 0.82 | residual vs world raw 0.51 FIR 0.70 F 0.57 0.68 0.68 0.68 | own-turn leak raw 0.64 F -0.44 -0.09 -0.09 +0.02
+  F eyes7_m2: eye corr FIR 0.77 | F at 0.5/1/2/3x 0.76 0.75 0.76 0.75 | residual vs world raw 0.48 FIR 0.65 F 0.51 0.63 0.63 0.64 | own-turn leak raw 0.62 F -0.50 -0.23 -0.23 -0.12
+  G eyes1_m1: steps 0.81 0.74 0.72 0.67 | mimic 0.73 0.62 0.59 0.64 | lag 9
+  G eyes1_m2: steps 0.76 0.76 0.72 0.76 | mimic 0.77 0.74 0.63 0.73 | lag 8
+  G eyes1_m3: steps 0.77 0.73 0.70 0.76 | mimic 0.81 0.70 0.73 0.66 | lag 9
+  G eyes5_m2: steps 0.76 0.72 0.72 0.77 | mimic 0.80 0.70 0.76 0.56 | lag 10
+  board eyes1_m2_cell2_none              slip 0.123 (drum 0.123)  voluntary gain 1.00  spin 0.000
+  board eyes1_m2_cell2_raw               slip 0.096 (drum 0.123)  voluntary gain 0.70  spin 0.059
+  board eyes1_m2_cell2_raw_mirror        slip 0.203 (drum 0.123)  voluntary gain 1.98  spin 0.104
+  board eyes1_m2_cell2_copy              slip 0.088 (drum 0.123)  voluntary gain 1.05  spin 0.084
+  board eyes1_m2_cell2_copy_mirror       slip 0.250 (drum 0.123)  voluntary gain 3.05  spin 0.178
+  board eyes1_m2_cell2_fir               slip 0.089 (drum 0.123)  voluntary gain 1.07  spin 0.087
+  board eyes1_m2_cell2_fir_mirror        slip 0.254 (drum 0.123)  voluntary gain 3.04  spin 0.180
+  board eyes1_m1_cell2_none              slip 0.129 (drum 0.129)  voluntary gain 1.00  spin 0.000
+  board eyes1_m1_cell2_raw               slip 0.111 (drum 0.129)  voluntary gain 0.76  spin 0.074
+  board eyes1_m1_cell2_raw_mirror        slip 0.203 (drum 0.129)  voluntary gain 1.81  spin 0.115
+  board eyes1_m1_cell2_copy              slip 0.116 (drum 0.129)  voluntary gain 1.10  spin 0.106
+  board eyes1_m1_cell2_copy_mirror       slip 0.252 (drum 0.129)  voluntary gain 3.29  spin 0.223
+  board eyes1_m1_cell2_fir               slip 0.117 (drum 0.129)  voluntary gain 1.11  spin 0.105
+  board eyes1_m1_cell2_fir_mirror        slip 0.249 (drum 0.129)  voluntary gain 3.21  spin 0.206
+  board eyes1_m3_cell2_none              slip 0.124 (drum 0.124)  voluntary gain 1.00  spin 0.000
+  board eyes1_m3_cell2_raw               slip 0.095 (drum 0.124)  voluntary gain 0.68  spin 0.052
+  board eyes1_m3_cell2_raw_mirror        slip 0.215 (drum 0.124)  voluntary gain 2.34  spin 0.120
+  board eyes1_m3_cell2_copy              slip 0.086 (drum 0.124)  voluntary gain 1.02  spin 0.079
+  board eyes1_m3_cell2_copy_mirror       slip 0.270 (drum 0.124)  voluntary gain 3.35  spin 0.218
+  board eyes1_m3_cell2_fir               slip 0.086 (drum 0.124)  voluntary gain 1.02  spin 0.078
+  board eyes1_m3_cell2_fir_mirror        slip 0.276 (drum 0.124)  voluntary gain 3.50  spin 0.218
+  board eyes5_m2_cell2_none              slip 0.133 (drum 0.133)  voluntary gain 1.00  spin 0.000
+  board eyes5_m2_cell2_raw               slip 0.103 (drum 0.133)  voluntary gain 0.74  spin 0.044
+  board eyes5_m2_cell2_raw_mirror        slip 0.208 (drum 0.133)  voluntary gain 2.38  spin 0.103
+  board eyes5_m2_cell2_copy              slip 0.096 (drum 0.133)  voluntary gain 1.15  spin 0.061
+  board eyes5_m2_cell2_copy_mirror       slip 0.271 (drum 0.133)  voluntary gain 3.51  spin 0.190
+  board eyes5_m2_cell2_fir               slip 0.095 (drum 0.133)  voluntary gain 1.20  spin 0.062
+  board eyes5_m2_cell2_fir_mirror        slip 0.280 (drum 0.133)  voluntary gain 3.65  spin 0.206
