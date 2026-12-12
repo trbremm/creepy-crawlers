@@ -86,8 +86,25 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}li.ok::marker{conte
     <li class="fail">It counts bags of parts, not wirings, so it undercounts every real board. Its "holes" (113 budgets under 179 that no bag of parts hits exactly) mean nothing for design.</li>
   </ul>
 
+  <h2>3. The mode map: every pattern a board can hold, as a point</h2>
+  <p>The owner's next thought: harmonics at different scales, and the complex plane. A board's one-tick update can be split into modes, patterns that keep their shape and only grow, shrink or turn. Each mode is one point in the plane: its distance from the centre says how much it keeps per tick (outside the circle it grows, inside it fades), its angle says how fast it flickers (right: steady, left: flips sign every tick). Spectral radius is just the farthest point.</p>
+  <div class="stage">
+    <div class="fig" id="fig2"><canvas id="cv2" aria-label="Mode map: eigenvalues of a board's one-tick update in the complex plane, with the unit circle"></canvas></div>
+    <div class="side">
+      <div class="row" id="pick2" role="group" aria-label="Board to show"></div>
+      <div class="readout"><div class="big" id="rd2">…</div><p class="note" id="rdn2"></p></div>
+      <p class="note">Knots are modes. The circle is "keeps exactly what it had". The dial rings are shown at a typical head position; the relay chains at rest. The rods under the map are the directions of 16 modes picked at random: spread apart when the modes are perpendicular, bunched when they lean on each other.</p>
+    </div>
+  </div>
+  <ul>
+    <li class="fail"><b>Why heads die at half density:</b> no feature of the map held on the fresh rings. Flicker modes ranked survival −.58 on the old rings and −.35 on the fresh (predicted −.5 or better); holding modes −.05 then −.56. Spectral radius (−.58) and the all-loops zeta (+.59) stay the best, and they are not good. The cause is open.</li>
+    <li class="fail"><b>A travelling pulse is not a mode.</b> On 45 relay chains the map at rest did not predict how strong a pulse arrives 16 slices later (+.10). A pure shift has every mode at the centre; travel lives in how the modes lean on each other, and the front is a nonlinear thing that rebuilds at every slice.</li>
+    <li class="mix"><b>The flying rods.</b> In a ring that holds a pattern the modes are almost perfectly perpendicular, more so with more points (median cosine .024 at half density, .003 at 1×), as in the owner's video. In a relay chain most are perpendicular but a few are nearly the same rod (condition number up to 10<sup>10</sup>): that bundle is the travelling signal. Loops hold, chains move, and the difference is perpendicular versus leaning modes. Perpendicularity did not predict which half-density rings keep their heads (+.29, then +.08).</li>
+  </ul>
+  <p>So divergence and alignment are real here, but they live in the leaning of modes along the moving front, which neither a zeta nor a map at rest can see. The next tool would follow the actual trajectory (how a small nudge grows or shrinks as the front moves), not count loops. The ring's perpendicular modes also say there is room for its harmonics to carry separate signals; that is untested.</p>
+
   <h2>What this leaves</h2>
-  <p>No compiler tool. One lead: the all-loops zeta of a ring's step as a pre-run warning for loop boards, which someone other than the author must now check on a different loop board (a relay ring, the ring bit, the chooser). If it holds there it earns a place in the compiler's checks; if not, the line closes. The scripts are <code>zeta/loopzeta.py</code> and <code>zeta/shelfzeta.py</code>; the log entries are 2026-12-12 21:28 (predictions) and 21:37 (results).</p>
+  <p>No compiler tool. One lead (the mode map added none): the all-loops zeta of a ring's step as a pre-run warning for loop boards, which someone other than the author must now check on a different loop board (a relay ring, the ring bit, the chooser). If it holds there it earns a place in the compiler's checks; if not, the line closes. The scripts are <code>zeta/loopzeta.py</code> and <code>zeta/shelfzeta.py</code>; the log entries are 2026-12-12 21:28 (predictions) and 21:37 (results); the mode map is <code>zeta/modemap.py</code>, log 21:47 and 21:53.</p>
 </div>
 </section>
 <script src="../style/pyro.js"></script>
@@ -130,6 +147,36 @@ function draw() {
 }
 addEventListener('resize', draw); new ResizeObserver(draw).observe(cv); draw();
 </script>
-<script src="../style/pin.js" data-pin="#fig"></script>
+<script>
+(function () {
+  const cv = document.getElementById('cv2'), g = cv.getContext('2d'), P = Pyro.kit(g), pick = document.getElementById('pick2');
+  let M = null, cur = 0, list = [];
+  const label = r => r.part.startsWith('relay') ? `relay chain ${r.m}×` : `dial ${r.m}×, ${Math.round(r.alive * 100)}% alive`;
+  function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function draw() {
+    if (!M) return; const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = r.width, h = r.height;
+    cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); P.ground(w, h, 5);
+    const b = list[cur], S = Math.min(w, h * 0.78) * 0.36, cx = w / 2, cy = h * 0.42;
+    P.seg(cx - S * 1.35, cy, cx + S * 1.35, cy, { a: .35, w: 1 }); P.seg(cx, cy - S * 1.35, cx, cy + S * 1.35, { a: .35, w: 1 });
+    P.circle(cx, cy, S, { w: 1.6, seed: 2 }); P.label('keeps all (1)', cx + S * .72, cy - S * .78, { size: 12 });
+    P.label('steady →', cx + S * 1.05, cy + 16, { size: 12 }); P.label('← flips', cx - S * 1.32, cy + 16, { size: 12 });
+    b.ev.forEach(([x, y], i) => { const px = cx + x * S, py = cy - y * S, out = Math.hypot(x, y) > 1;
+      if (out) P.wash(c => c.arc(px, py, 7, 0, 7), 'ember', .45); P.knot(px, py, 2.1, .85); });
+    // rods: 16 random mode directions drawn as rods from one point, spread = perpendicular, bunched = leaning
+    const R = rng(7 + cur), y0 = h * 0.88, x0 = w / 2, spread = Math.min(1, 1 - b.perp_cos * 1.8), lean = Math.log10(b.cond) / 10;
+    for (let k = 0; k < 16; k++) { const bunch = k < Math.round(16 * lean * 0.6);
+      const a = bunch ? -Math.PI / 2 + (R() - .5) * 0.12 : -Math.PI / 2 + (R() - .5) * Math.PI * spread;
+      P.seg(x0, y0, x0 + Math.cos(a) * h * .1, y0 + Math.sin(a) * h * .1, { w: 1.2, a: .8 }); }
+    pick.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i === cur));
+    document.getElementById('rd2').textContent = label(b);
+    document.getElementById('rdn2').textContent = `${b.ev.length} modes. Farthest point ${Math.max(...b.ev.map(([x, y]) => Math.hypot(x, y))).toFixed(2)}` +
+      `; median cosine between modes ${b.perp_cos}; leaning (condition number) ${b.cond.toExponential(1)}.` + (b.part.startsWith('relay') && b.m === 0.5 ? '' : '');
+  }
+  fetch('modes.json').then(r => r.json()).then(d => { M = d; list = d.dial.concat(d.relay);
+    list.forEach((b, i) => { const x = document.createElement('button'); x.textContent = label(b); x.onclick = () => { cur = i; draw(); }; pick.appendChild(x); }); draw(); });
+  addEventListener('resize', draw); new ResizeObserver(draw).observe(cv);
+})();
+</script>
+<script src="../style/pin.js" data-pin="#fig, #fig2"></script>
 </body>
 </html>
