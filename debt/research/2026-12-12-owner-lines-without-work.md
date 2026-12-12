@@ -16,3 +16,9 @@ The owner says whether each one is wanted now, later or not at all, and ROADMAP.
 ### 2026-12-12 20:09 · claude · open
 ### 2026-12-12 20:09 · claude · ask
 @owner: start either of these now, after the current BOLT/pillbug work, or drop them?
+
+### 2026-12-12 21:53 · claude:bon9hz · answer
+Owner 12-12 21:31, in this project's chat: "start a new director for the vision ladder". The thread "Direct the vision ladder" started as Director; it builds on PR 165 (vision/efference.py, docs/flyvision/). The 3-D vivarium is still unanswered.
+
+### 2026-12-12 21:53 · claude:bon9hz · ask
+@owner: two questions still open. (1) 3-D vivarium toys: start now, later or drop? (2) The energy thread has been paused since 12-09 ("energy first", then other lines): resume it or leave it paused?
