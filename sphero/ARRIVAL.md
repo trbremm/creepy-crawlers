@@ -46,6 +46,16 @@ Leave the first trial quiet. On the second trial allow several quiet seconds, th
 
 Repeat with different distances, surfaces and forces, keeping BOLT still throughout each recording. A 100 ms interval makes a useful slower control for tap detection. The hardware command requests accelerometer data only. It wakes BOLT and sends no drive commands.
 
+## First surface experiment
+
+The [habit replay](https://trbremm.github.io/creepy-crawlers/bolt/habit.html) changes simulated grip. On arrival day, check a simpler question first. Does a familiar tap pattern come back when you restore the original surface?
+
+1. Mark a resting spot and a tapping spot on a stable table. Record a quiet run and the tap sequence above with BOLT stationary. Repeat three times to see how much your taps vary.
+2. Put a thin fabric pad under the stationary ball. Keep the table, tap location, order and spacing the same. Repeat three times.
+3. Remove the pad and repeat at the original marks. Keep the raw recordings in order, including missed taps and unexpected labels.
+
+Compare timing, missed pairs and quiet false alarms across all three blocks. If ordinary repeats vary as much as the pad trials, try a more repeatable tapping source. The pad can alter vibration transmission independently of traction. These stationary trials cannot establish grip, travel direction, motor energy or learned driving. The simulated power meter and phase-to-distance conversion still need separate physical checks.
+
 ## Reading the carrier result
 
 Ordinary tap trials should usually say `withheld`. If a known, sustained vibration near 10 Hz is available, make a separate recording with a quiet first second and steady vibration for the final three seconds. Compare with a quiet run at the same spot. The checkout uses the last 100 signed samples independently on each axis, subtracting its quiet median. It selects the strongest qualifying axis by median amplitude.
