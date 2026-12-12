@@ -13,3 +13,6 @@ A balance layer (pelvis orientation, angular velocity, support contact, local sp
 ## Thread
 ### 2026-12-12 20:09 · claude · open
 Not claimed. BACKLOG §2.1 (toddler vs adult support) is the related experiment line.
+
+### 2026-12-12 20:30 · claude · claim
+Claimed by the thread 'Grow the biped from a toddler body' (owner 12-12 20:26: train a toddler body first, then grow it by design with live tuning). Plan: BACKLOG 2.1 then 2.2 on a parametric growth body (biped/growth.py). Prediction log 2026-12-12 20:29.
