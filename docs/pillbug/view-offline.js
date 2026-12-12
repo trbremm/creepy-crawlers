@@ -555,9 +555,11 @@
   var DT = C.DT;
   var WALK_UNIT = 0.036;
   var ARRIVAL = 0.085;
+  var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
   var MARGIN = 0.12;
   var TURN2 = 2 * Math.PI;
   var SCENT_ARM = 0.045;
+  var FULL_POWER_RESERVE = 0.05;
   var FEELER_ARM = 0.24;
   var FEELER_SPREAD = 0.046;
   var clamp3 = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
@@ -641,8 +643,17 @@
     let rotation = [1, 0, 0, 0], acceleration = [0, 0];
     let time = 0, arrivedAt = null, destination;
     let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
+    const energySpent = { curl: 0, walk: 0, roll: 0 };
+    energy = clamp3(energy);
     let sensed, wants, reflexes;
     setGoal(goal);
+    function spend(kind, requested) {
+      const paid = Math.min(energy, requested);
+      energy -= paid;
+      energySpent[kind] += paid;
+      return paid;
+    }
+    const motorPower = () => clamp3(energy / FULL_POWER_RESERVE);
     function setGoal(point) {
       destination = [clamp3(point[0], MARGIN, WIDTH - MARGIN), clamp3(point[1], MARGIN, HEIGHT - MARGIN)];
       arrivedAt = null;
@@ -680,15 +691,18 @@
       stoneContacts += contact.contacts;
     }
     function roll(steer) {
-      const command = { speed: DEFAULT.maxSpeed * reflexes.drive, heading: heading + steer };
+      const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower(), heading: heading + steer };
       const { observeEvery, dt } = twin.config;
+      let travelled = 0, roughTravel = 0;
       for (let tick = 0; tick < observeEvery; tick++) {
         const current = twin.snapshot().robot.position;
         if (world2.spatial) twin.step(command);
         else twin.step(command, { surfaceDrag: 50 * world2.roughness(current) });
         const next2 = twin.snapshot().robot.position;
         const middle = next2.map((value, i) => (value + current[i]) / 2);
-        gravelRolled += Math.hypot(next2[0] - current[0], next2[1] - current[1]) * world2.roughness(middle);
+        const distance = Math.hypot(next2[0] - current[0], next2[1] - current[1]);
+        travelled += distance;
+        roughTravel += distance * world2.roughness(middle);
       }
       const next = twin.observe();
       position = next.position;
@@ -697,6 +711,9 @@
       if (world2.spatial) rotation = twin.pose().rotation;
       if (norm2(velocity) > 0.015) heading = Math.atan2(velocity[1], velocity[0]);
       spin = (spin + norm2(velocity) * observeEvery * dt / DEFAULT.radius) % TURN2;
+      distanceRolled += travelled;
+      gravelRolled += roughTravel;
+      spend("roll", ENERGY.roll * travelled + ENERGY.rough * roughTravel);
     }
     function step() {
       time += DT;
@@ -715,7 +732,12 @@
       const steer = Math.atan2(Math.sin(direction2), Math.cos(direction2));
       const usedRoll = Boolean(twin);
       if (usedRoll) roll(steer);
-      curl = clamp3(curl + DT * 5 * reflexes.shell);
+      const nextCurl = clamp3(curl + DT * 5 * reflexes.shell);
+      if (nextCurl > curl) {
+        const cost = ENERGY.curl * (nextCurl - curl);
+        const paid = spend("curl", cost);
+        curl = paid === cost ? nextCurl : curl + paid / ENERGY.curl;
+      } else curl = nextCurl;
       if (usedRoll && curl < 1) {
         stoneContacts += twin.contactCount("stone");
         twin = void 0;
@@ -731,18 +753,18 @@
         }) : createTwin({ start: position, velocity, stones });
         switches++;
       }
-      const power = clamp3((wants.seek - 0.065) / 0.45);
+      const power = clamp3((wants.seek - 0.065) / 0.45) * motorPower();
       phase = (phase + TURN2 * 2.8 * DT * power) % TURN2;
       if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
       const move = position.map((x, i) => x - old[i]);
-      if (!usedRoll) velocity = move.map((x) => x / DT);
-      const travelled = norm2(move);
-      if (usedRoll) {
-        distanceRolled += travelled;
-      } else distanceWalked += travelled;
+      if (!usedRoll) {
+        velocity = move.map((x) => x / DT);
+        const travelled = norm2(move);
+        distanceWalked += travelled;
+        spend("walk", ENERGY.walk * travelled);
+      }
       need = clamp3(need + DT * (0.024 * (1 - sensed.cover) - 0.55 * sensed.cover));
-      const cost = usedRoll ? 0.095 + 0.22 * sensed.contact : 0.19;
-      energy = clamp3(energy - cost * travelled + 0.16 * DT * sensed.cover);
+      energy = Math.min(1, energy + ENERGY.recharge * DT * sensed.cover);
       sample();
       if (arrivedAt === null && sensed.cover && !twin && curl === 0 && norm2(velocity) <= 0.12) arrivedAt = time;
     }
@@ -789,6 +811,7 @@
         speed: norm2(velocity),
         need,
         energy,
+        energySpent: { ...energySpent },
         senses: { ...sensed, gradient: [...sensed.gradient], tips: [...sensed.tips], whiskers: [...sensed.whiskers] },
         wants: { ...wants },
         reflexes: { ...reflexes, turnAway },
@@ -1162,6 +1185,8 @@
       $(id).value = value;
       $(text).value = percent(value);
     }
+    const { curl, walk, roll } = state.energySpent;
+    $("energySpent").textContent = [curl, walk, roll].map((value) => (value * 100).toFixed(1) + "%").join(" / ");
     $("speed").textContent = state.speed.toFixed(2) + " m/s";
     $("scent").textContent = percent(state.senses.scent);
     $("texture").textContent = [state.senses.tips[0], state.senses.contact, state.senses.tips[1]].map((value) => value ? "Rough" : "Smooth").join(" / ");
@@ -1189,6 +1214,7 @@
       goal: target,
       feelers: $("sensing").value === "feelers",
       need: $("initialNeed").valueAsNumber / 100,
+      energy: $("initialReserve").valueAsNumber / 100,
       seed: kind === "gap" ? trial + 1 : 1
     });
     trail = [];
@@ -1243,6 +1269,10 @@
     $("initialNeedValue").value = percent($("initialNeed").valueAsNumber / 100);
   });
   $("initialNeed").addEventListener("change", restart);
+  $("initialReserve").addEventListener("input", () => {
+    $("initialReserveValue").value = percent($("initialReserve").valueAsNumber / 100);
+  });
+  $("initialReserve").addEventListener("change", restart);
   canvas.addEventListener("click", (event) => {
     const rect = canvas.getBoundingClientRect();
     const px = (event.clientX - rect.left) * W / rect.width;
