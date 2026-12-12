@@ -2,10 +2,18 @@
 import os, re, datetime
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-KINDS = ('research', 'tech')
-WHO = ('claude', 'codex', 'owner')
+KINDS = ('research', 'tech', 'pool')
+# Who: any agent label, not a fixed list of models. `owner`, or `<agent>[:<session>]`, e.g. `codex`,
+# `claude:960w6d`, `gemini:a1`. The pool's independence rule compares these labels (debt/pool.py).
+AGENT = re.compile(r'^[a-z][a-z0-9_-]*(:[a-z0-9_.-]+)?$')
 VERBS = ('open', 'ask', 'claim', 'answer', 'release', 'close', 'reopen')
-NOTE = re.compile(r'^### (\d{4}-\d\d-\d\d) (\d\d:\d\d) · (\w+) · (\w+)\s*$', re.M)
+# The verification pool (debt/pool/) adds a submit verb and three verdicts; see debt/pool.py.
+POOL_VERBS = ('submit', 'verified', 'failed', 'reframed')
+NOTE = re.compile(r'^### (\d{4}-\d\d-\d\d) (\d\d:\d\d) · ([\w.:-]+) · (\w+)\s*$', re.M)
+
+
+def is_agent(who):
+    return bool(who and AGENT.match(who))
 
 
 def now():
