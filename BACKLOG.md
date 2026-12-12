@@ -150,7 +150,7 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 ### 6.4 Perpendicular channels by design
 
 - **Idea.** From a video on tensors with randomly flying rods: in many dimensions, random directions are almost always nearly perpendicular. Our port arrow is two-dimensional, so two signals sharing a port interfere. The harmonics of a ring form a perpendicular family. Field parts use three harmonics (H = 3) to set point places, not to carry separate messages. Owner: "Harnessing that with intentional design would be a great achievement of this project."
-- **Geometric lead.** [Pascal ring offsets](log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md) reduced interference on a timed two-signal replay. Test drift in receiver timing. The learned two-harmonic assignment remains open.
+- **Geometric lead.** [Pascal ring offsets](log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md) reduced interference on a timed two-signal replay. [Three coupled phase rings](log/2026-12-12/2355-phase-tracking-in-the-shared-pascal-tree.md) tracked drift after aligned startup. A relative update delay protected identity on changing signals. Test whether a brief delay can repair a swap after it occurs. The learned two-harmonic assignment remains open.
 - **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
 
 ## Handwritten parts to replace
