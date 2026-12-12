@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillbug · Creepy Crawlers</title>
+<meta name="description" content="Move the shelter and watch a pillbug choose between walking and rolling.">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f5eee1,#1d1813);--panel:light-dark(#fbf6ed,#292018);--ink:light-dark(#352416,#f0dfc7);--muted:light-dark(#66513c,#cbb495);--edge:light-dark(#d5c3a9,#63503b);--accent:light-dark(#854a2b,#e5a678)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1360px,100%);margin:auto;padding:24px clamp(16px,4vw,62px) 48px}
+header{margin-bottom:24px}h1,h2{font-family:Georgia,serif;line-height:1.04;font-weight:500;margin:0 0 12px}
+h1{font-size:clamp(46px,8vw,88px);letter-spacing:-.05em}h2{font-size:26px}p{margin:0 0 14px}
+.lede{color:var(--muted);max-width:62ch}.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,290px);gap:clamp(18px,3vw,34px);align-items:start}
+.stage{position:sticky;top:14px;border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:#e8c99b;box-shadow:0 6px 20px #41240e22}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.controls,.readout{padding:16px 0;border-top:1px solid var(--edge)}.controls{padding-top:0;border-top:0}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 4px}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:7px 10px}button{cursor:pointer}select,input{width:100%;accent-color:var(--accent)}
+button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.primary{background:var(--accent);color:var(--paper);border-color:transparent}.note{font-size:13px;color:var(--muted);margin:8px 0 2px}
+.gauge{display:grid;grid-template-columns:58px 1fr 36px;gap:8px;align-items:center;font-size:13px;margin:6px 0}meter{width:100%;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums}.gauge output{text-align:right}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin:14px 0 0}dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}
+details{margin-top:20px;max-width:70ch;border-top:1px solid var(--edge);padding-top:12px}summary{cursor:pointer;color:var(--accent)}details p{margin:8px 0}
+@media(max-width:740px){.board{grid-template-columns:1fr}.stage{position:relative;top:auto}header{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<header>
+<h1>Pillbug</h1>
+<p class="lede">A fourteen-legged walker that curls up to roll. Set down a shelter and see how distance, urgency and gravel change what it wants to do.</p>
+</header>
+<div class="board">
+<div class="stage" id="stage"><canvas id="garden" width="1000" height="620" aria-label="Pillbug arena. Click the ground to move the shelter, or use the near and far shelter buttons."></canvas></div>
+<aside aria-label="Pillbug controls and observations">
+<section class="controls">
+<h2>Set the course</h2>
+<label for="ground">Terrain</label>
+<select id="ground"><option value="mixed">Gravel crossing</option><option value="smooth">Smooth ground</option><option value="gravel">All gravel</option></select>
+<label for="gait">Gait control</label>
+<select id="gait"><option value="auto">Choose automatically</option><option value="walk">Walk only</option><option value="roll">Roll only</option><option value="contact">Choose at contact</option></select>
+<label for="urgency">Shelter urgency <output id="urgencyValue" for="urgency">80%</output></label>
+<input id="urgency" type="range" min="0" max="100" value="80">
+<div class="buttons"><button id="near" type="button">Near shelter</button><button id="far" type="button">Far shelter</button></div>
+<p class="note">Click the board to move the shelter anywhere.</p>
+<div class="buttons"><button id="pause" class="primary" type="button">Pause</button><button id="reset" type="button">Restart</button></div>
+</section>
+<section class="readout">
+<h2 id="posture" role="status">Walking</h2>
+<div class="gauge"><label for="walkWant" style="margin:0">Walk</label><meter id="walkWant" max="1"></meter><output id="walkValue"></output></div>
+<div class="gauge"><label for="rollWant" style="margin:0">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
+<div class="gauge"><label for="energy" style="margin:0">Energy</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
+<dl><dt>Speed</dt><dd id="speed"></dd><dt>To shelter</dt><dd id="distance"></dd><dt>Ground ahead</dt><dd id="ahead"></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+</section>
+</aside>
+</div>
+<details><summary>How the simulation works</summary>
+<p>Gripping feet move the walking body. While curled, the BOLT twin drives the same position with motor lag, traction and rolling drag. Gravel slows the roller more than it slows the walker. The pillbug brakes before putting its feet down.</p>
+<p>The prototype uses reference rules for sensing, wants and gait transitions. Long smooth trips and urgent shelter needs raise the urge to roll. A low reserve also favors efficient rolling. Close shelters and gravel ahead favor walking. The shelter replenishes energy.</p>
+<p>On three held-out mixed routes, automatic trips finished in 11.64 seconds, compared with 15.50–15.78 seconds walking and 13.48–13.52 seconds rolling. Switching at contact was faster at 10.12–10.14 seconds, with 7.7 cm of rolling on gravel. The forward probe kept rolling off gravel in all three trials.</p>
+</details>
+</main>
+<script src="../style/pyro.js"></script>
+<script type="module" src="./view.mjs"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>

@@ -1,13 +1,36 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { createTwin, DEFAULT, makeBumpTrial, record } from '../docs/sphero/twin.mjs';
+import { createTwin, DEFAULT, freeRollVelocity, makeBumpTrial, record } from '../docs/sphero/twin.mjs';
 import { runShortfallBench } from './check-motion-shortfall.mjs';
 
 const near = (a, b, tolerance = 1e-8) => assert(Math.abs(a - b) <= tolerance, `${a} vs ${b}`);
 const seeds = [11, 29, 47];
 const modes = ['approaching', 'still', 'receding'];
 const rows = [];
+
+test('local terrain drag changes only the requested rolling tick', () => {
+  const velocity = [0.3, 0];
+  const command = { speed: 0.3, heading: 0 };
+  const clean = createTwin({ velocity });
+  const explicitZero = createTwin({ velocity });
+  const gravel = createTwin({ velocity });
+
+  clean.step(command);
+  explicitZero.step(command, { surfaceDrag: 0 });
+  assert.deepEqual(clean.snapshot(), explicitZero.snapshot());
+  assert.deepEqual(clean.snapshot().robot.velocity, freeRollVelocity(velocity, command, DEFAULT));
+
+  const start = gravel.snapshot();
+  assert.throws(() => gravel.step(command, { surfaceDrag: -1 }), RangeError);
+  assert.deepEqual(gravel.snapshot(), start);
+  gravel.step(command, { surfaceDrag: 50 });
+  const slowed = gravel.snapshot().robot.velocity;
+  assert.ok(slowed[0] < clean.snapshot().robot.velocity[0]);
+  near(slowed[1], 0);
+  gravel.step(command);
+  assert.deepEqual(gravel.snapshot().robot.velocity, freeRollVelocity(slowed, command, DEFAULT));
+});
 
 test('matched impacts have the same location and pre-impact speed and follow the impulse law', () => {
   for (const seed of seeds) {
