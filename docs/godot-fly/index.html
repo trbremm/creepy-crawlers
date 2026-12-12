@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot fly · Creepy Crawlers</title>
+<meta name="description" content="Place a fruit and watch a compiled fly controller steer a planar body in Godot.">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f0e2c6,#1a120c);--ink:light-dark(#3a2415,#f1dfc0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:16px clamp(12px,4vw,36px) 28px}
+h1{font:500 clamp(32px,6vw,52px)/1.1 Georgia,serif;margin:12px 0}
+a{color:inherit;text-underline-offset:.2em}
+iframe{display:block;width:100%;aspect-ratio:8/5;border:1px solid #956f4e;border-radius:8px;background:#ebd1a5}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer{margin-top:12px;font-size:.875rem}
+</style>
+</head>
+<body>
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<h1>Godot fly</h1>
+<p>Click or tap to place fruit. The compiled controller steers the fly toward it.</p>
+<div id="flight-stage"><iframe src="game.html" title="Godot fly arena"></iframe></div>
+<footer><a href="../fly/#godot-compiler">Fly compiler notes</a><a href="game.html">Open arena on its own</a><a href="GODOT_LICENSE.txt">Godot Engine license</a><a href="GODOT_COPYRIGHT.txt">Third-party notices</a></footer>
+</main>
+<script src="../style/pin.js" data-pin="#flight-stage"></script>
+</body>
+</html>

@@ -43,3 +43,14 @@ Godot 4.6 on this Windows machine matched all 3,200 replay components exactly. F
 ## Next decision
 
 Run the original flight body through the Godot boundary on matched worlds. Compare its sensor and motor traces before scoring catches. If board parity holds while body behavior diverges, fix the host adapter. Measure the complete frame on one fly and then a crowd before choosing between GDScript and the existing native runner. Once a second body needs the same interface, test frame and mirror declarations against straight, one-seam, two-seam, and side-swap fixtures.
+
+## Export to Web
+
+Use Godot 4.6 stable and its matching export templates from the [Godot release archive](https://godotengine.org/download/archive/4.6-stable/). Build the controller as above, then run this from the repository root in PowerShell.
+
+```powershell
+godot --headless --path volumes/godot/demo --export-release Web (Join-Path (Get-Location) 'docs/godot-fly/game.html')
+python -m http.server --bind 127.0.0.1 --directory docs 8000
+```
+
+Open `http://127.0.0.1:8000/godot-fly/`. The `Web` preset exports the arena and generated controller as a single-threaded release. Keep all generated `game.*` files together. The checked-in `index.html` embeds the generated `game.html`; GitHub Pages serves the same files from `docs/`. The browser limits catch-up to one physics callback per displayed frame, so playback can run slower than wall-clock time on a busy device while controller steps remain 1 ms simulated time.
