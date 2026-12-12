@@ -27,6 +27,31 @@ for (const pair of [false,true]) {
   }
   console.error({pair,raw,allPeaks:both,arrow,total:72});
 }
+// Subtract each column's blank response, then ask where the strongest peaks are.
+function columns(eye) {
+  const {e,mi,h,N} = eye;
+  const out = Array(N).fill(e.c);
+  for (let k=0;k<e.n;k++) {
+    out[e.col[k]] += h[0][k]*e.ro[k]/2;
+    out[mi[e.col[k]]] += h[1][k]*e.ro[k]/2;
+  }
+  return out;
+}
+for (const distances of [[2],[2,2],[2,3],[2,4]]) {
+  let retained=0;
+  for (const seed of ['1','2','3']) for (let i=0;i<24;i++) {
+    const bearings = distances.map((_,k)=>(15*i+(distances.length===1 ? 0 : k ? 65 : -65))*Math.PI/180);
+    const image = ring(bearings.map((a,k)=>[a,distances[k]]));
+    const {ef,ed}=new Brain(P,seed,'dial','bit','chain');
+    for(let t=0;t<40;t++){ef.step(image); ed.step(ring([]));}
+    const blank=columns(ed);
+    const values=columns(ef).map((v,k)=>v-blank[k]);
+    const peaks=values.map((v,k)=>k).filter(k=>values[k]>0 && values[k]>values[(k+23)%24] && values[k]>values[(k+1)%24])
+      .sort((a,b)=>values[b]-values[a]).slice(0,distances.length);
+    if(bearings.every(b=>peaks.some(k=>Math.cos(b-k*Math.PI/12)>=Math.cos(Math.PI/12)-1e-12))) retained++;
+  }
+  console.error({distances,retained,total:72});
+}
 if (process.argv.includes('--eye')) process.exit(0);
 // Both 30-degree boundaries belong to the window, including across angle wrap.
 for (let i=0; i<24; i++) {

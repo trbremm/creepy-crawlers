@@ -6,7 +6,7 @@ Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line
 
 ### Listening tree
 
-The [meadow transfer](log/2026-12-12/1517-two-meals-and-one-food-arrow.md) helped the first bite on blinking forks but cost meals on ordinary starts. Keep full vision as default. Probe whether the frozen eye's column outputs still have two peaks before summation. If so, pass separate bearings to the chooser. If they already merge, move the split upstream. Test unequal brightness, crossing targets and single meals before repeating the live comparison. The stored glimpse and exact yaw are scaffolds.
+The [meadow transfer](log/2026-12-12/1517-two-meals-and-one-food-arrow.md) helped the first bite on blinking forks but cost meals on ordinary starts. Keep full vision as default. Two peaks survive before the vector sum for equal meals. Try passing separate bearings to the chooser. Check the weaker peak at 4 m, crossing targets and single meals before repeating the live comparison. The stored glimpse and exact yaw are scaffolds.
 
 The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-firefly.md) holds a phase through a blink. The handwritten controller maps relay level to a step of zero or one leaf per seven hops. Compare a learned replacement at that port with the same frozen relay and router. First replay brief glints and sustained light followed by identical misses. Then require all 384 closed-loop cases on fresh placements, including departure, before retiring the threshold. Compare tick costs separately when varying cadence.
 
