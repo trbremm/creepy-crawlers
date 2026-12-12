@@ -15,10 +15,15 @@ def save(name, part, meta):
     meta = dict(name=name, **meta); json.dump(meta, open(f'{SHELF}/{name}.json', 'w'), indent=1); return meta
 
 
-def load(name): return torch.load(f'{SHELF}/{name}.pt')
+def load(name):
+    """<name>@1x: a field part (library/fieldpart.py) baked once at 1x (fieldpart.bake, rotation 0, no jitter) as an ordinary part dict,
+    which is what the browser toys run (log 2026-12-09 integration, 2026-12-12 density director)"""
+    if name.endswith('@1x'):
+        import fieldpart as FP; return FP.bake(FP.load(name[:-3]))
+    return torch.load(f'{SHELF}/{name}.pt')
 
 
-def meta(name): return json.load(open(f'{SHELF}/{name}.json'))
+def meta(name): return json.load(open(f'{SHELF}/{name[:-3] if name.endswith("@1x") else name}.json'))
 
 
 def shelf(kind=None, job=None, ready=True):

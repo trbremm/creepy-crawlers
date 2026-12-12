@@ -112,7 +112,8 @@
   class Brain {
     /* arm: 'blend' (today's board: arrows summed, full speed), 'hand' (hand selector), 'trained' (the two trained gate cells),
        'dial' (the choice dial: a head on a two-way ring pulled by the urges; decide/dial.py)
-       latch: 'hand' (the scaffold) or 'bit' (the memory thread's trained ring bit, no retraining) */
+       latch: 'hand' (the scaffold), 'bit' (the memory thread's trained ring bit, hand set/reset comparators) or 'cmp' (the ring bit
+       written by two copies of a trained compare part: no hand rule left in the latch but its 3-tick power-on reset) */
     constructor(P, seed, arm, latch, drives) {
       const C = P.consts, S = P.seeds[seed]; this.C = C; this.arm = arm; this.latchKind = latch; this.AL = C.ALPHA; AL0 = C.ALPHA;
       this.dr = drives === 'chain' ? new Drives(P.tape, C) : null;   // drives: 'body' (scaffolds) or 'chain' (the two-way chain integrators)
@@ -121,13 +122,20 @@
       this.hold = new Strip(S.hold, C.ALPHA, true);
       this.gates = arm === 'trained' ? [new Strip(S.gates.flee, C.ALPHA, false), new Strip(S.gates.rest, C.ALPHA, false)] : null;
       this.dial = arm === 'dial' ? new Dial(S.dial, P.dialRate) : null; this.urge = arm === 'dial' ? S.dial.urge : null; this.head = 0;
-      this.bit = latch === 'bit' ? new Strip(P.bit, C.ALPHA, true) : null; this.bt = 0; this.held = 0;
+      this.bit = latch === 'bit' || latch.startsWith('cmp') ? new Strip(P.bit, C.ALPHA, true) : null; this.bt = 0; this.held = 0;
+      // latch 'cmp': the bit's set/reset writes come from two copies of one trained compare part (library/compare_school.py)
+      this.cmp = latch.startsWith('cmp') ? [new Strip(S.cmp, C.ALPHA, false), new Strip(S.cmp, C.ALPHA, false)] : null;
       this.vf = [0, 0]; this.vd = [0, 0]; this.fear = 0; this.g = [0, 0]; this.last = {};
     }
     latch(f) {
       const C = this.C;
       if (!this.bit) { this.held = f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? 0 : this.held; return this.held; }
-      const c = this.bt < 3 ? -1 : f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? -1 : 0; this.bt++;
+      let c;
+      if (this.cmp) {   // c = (s(f, on) + s(f, off)) / 2, s = sign(a - b) from the compare part (one tick late); as Python, the copies start after the power-on reset
+        if (this.bt < 3) c = -1;
+        else { const g = this.cmp[0].s.gain; c = 0.5 * (this.cmp[0].step([[g * f, 0], [g * C.LATCH_ON, 0]])[0][0] + this.cmp[1].step([[g * f, 0], [g * C.LATCH_OFF, 0]])[0][0]); }
+      } else c = this.bt < 3 ? -1 : f > C.LATCH_ON ? 1 : f < C.LATCH_OFF ? -1 : 0;
+      this.bt++;
       const out = this.held, a = this.bit.step([[c, 0]], [1, 2, 3, 4]); const x = (a[0][0] + a[1][0] + a[2][0] + a[3][0]) / 4;
       this.held = clip((x / 0.8 + 1) / 2, 0, 1); return out;     // one tick late (the port)
     }
