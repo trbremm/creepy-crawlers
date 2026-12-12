@@ -1,0 +1,20 @@
+inv s1 (F s1) step 1 m 0.5 loss 0.04235 3s
+inv s1 (F s1) step 100 m 1.0 loss 0.02662 13s
+inv s1 (F s1) step 200 m 0.75 loss 0.03576 22s
+inv s1 (F s1) step 300 m 3.0 loss 0.02540 32s
+inv s1 (F s1) step 400 m 1.0 loss 0.17126 42s
+inv s1 (F s1) step 500 m 0.75 loss 0.02995 53s
+inv s1 (F s1) step 600 m 0.5 loss 0.05275 64s
+inv s1 (F s1) step 700 m 1.0 loss 0.03107 74s
+inv s1 (F s1) step 800 m 2.0 loss 0.02712 84s
+inv s1 (F s1) step 900 m 0.75 loss 0.02674 93s
+inv s1 (F s1) step 1000 m 3.0 loss 0.02513 103s
+inv s1 (F s1) step 1100 m 3.0 loss 0.02529 113s
+inv s1 (F s1) step 1200 m 0.5 loss 0.02303 123s
+inv s1 (F s1) step 1300 m 0.5 loss 0.03065 133s
+inv s1 (F s1) step 1400 m 2.0 loss 0.03281 143s
+inv s1 (F s1) step 1500 m 0.75 loss 0.02446 152s
+inv s1 eyes1 m1 {'G_m0.5_steps_corr': 0.844, 'G_m0.5_steps_lag': 10, 'G_m0.5_steps_rmse_at_LAG': 0.229, 'steps_target_sd': 0.293, 'G_m0.5_mimic_corr': 0.758, 'G_m0.5_mimic_lag': 9, 'G_m0.5_mimic_rmse_at_LAG': 0.192, 'mimic_target_sd': 0.212, 'G_m1_steps_corr': 0.792, 'G_m1_steps_lag': 9, 'G_m1_steps_rmse_at_LAG': 0.236, 'G_m1_mimic_corr': 0.694, 'G_m1_mimic_lag': 9, 'G_m1_mimic_rmse_at_LAG': 0.202, 'G_m2_steps_corr': 0.755, 'G_m2_steps_lag': 10, 'G_m2_steps_rmse_at_LAG': 0.247, 'G_m2_mimic_corr': 0.677, 'G_m2_mimic_lag': 9, 'G_m2_mimic_rmse_at_LAG': 0.218, 'G_m3_steps_corr': 0.728, 'G_m3_steps_lag': 10, 'G_m3_steps_rmse_at_LAG': 0.243, 'G_m3_mimic_corr': 0.697, 'G_m3_mimic_lag': 9, 'G_m3_mimic_rmse_at_LAG': 0.183}
+inv s1 eyes1 m2 {'G_m0.5_steps_corr': 0.803, 'G_m0.5_steps_lag': 10, 'G_m0.5_steps_rmse_at_LAG': 0.233, 'steps_target_sd': 0.278, 'G_m0.5_mimic_corr': 0.781, 'G_m0.5_mimic_lag': 9, 'G_m0.5_mimic_rmse_at_LAG': 0.199, 'mimic_target_sd': 0.241, 'G_m1_steps_corr': 0.818, 'G_m1_steps_lag': 9, 'G_m1_steps_rmse_at_LAG': 0.21, 'G_m1_mimic_corr': 0.797, 'G_m1_mimic_lag': 9, 'G_m1_mimic_rmse_at_LAG': 0.187, 'G_m2_steps_corr': 0.748, 'G_m2_steps_lag': 9, 'G_m2_steps_rmse_at_LAG': 0.225, 'G_m2_mimic_corr': 0.727, 'G_m2_mimic_lag': 9, 'G_m2_mimic_rmse_at_LAG': 0.2, 'G_m3_steps_corr': 0.789, 'G_m3_steps_lag': 9, 'G_m3_steps_rmse_at_LAG': 0.217, 'G_m3_mimic_corr': 0.771, 'G_m3_mimic_lag': 9, 'G_m3_mimic_rmse_at_LAG': 0.186}
+inv s1 eyes1 m3 {'G_m0.5_steps_corr': 0.806, 'G_m0.5_steps_lag': 10, 'G_m0.5_steps_rmse_at_LAG': 0.226, 'steps_target_sd': 0.282, 'G_m0.5_mimic_corr': 0.83, 'G_m0.5_mimic_lag': 9, 'G_m0.5_mimic_rmse_at_LAG': 0.184, 'mimic_target_sd': 0.224, 'G_m1_steps_corr': 0.779, 'G_m1_steps_lag': 10, 'G_m1_steps_rmse_at_LAG': 0.224, 'G_m1_mimic_corr': 0.765, 'G_m1_mimic_lag': 9, 'G_m1_mimic_rmse_at_LAG': 0.176, 'G_m2_steps_corr': 0.734, 'G_m2_steps_lag': 9, 'G_m2_steps_rmse_at_LAG': 0.222, 'G_m2_mimic_corr': 0.804, 'G_m2_mimic_lag': 10, 'G_m2_mimic_rmse_at_LAG': 0.187, 'G_m3_steps_corr': 0.791, 'G_m3_steps_lag': 10, 'G_m3_steps_rmse_at_LAG': 0.217, 'G_m3_mimic_corr': 0.732, 'G_m3_mimic_lag': 9, 'G_m3_mimic_rmse_at_LAG': 0.179}
+inv s1 eyes5 m2 {'G_m0.5_steps_corr': 0.802, 'G_m0.5_steps_lag': 10, 'G_m0.5_steps_rmse_at_LAG': 0.237, 'steps_target_sd': 0.302, 'G_m0.5_mimic_corr': 0.821, 'G_m0.5_mimic_lag': 10, 'G_m0.5_mimic_rmse_at_LAG': 0.19, 'mimic_target_sd': 0.22, 'G_m1_steps_corr': 0.8, 'G_m1_steps_lag': 11, 'G_m1_steps_rmse_at_LAG': 0.267, 'G_m1_mimic_corr': 0.752, 'G_m1_mimic_lag': 9, 'G_m1_mimic_rmse_at_LAG': 0.176, 'G_m2_steps_corr': 0.758, 'G_m2_steps_lag': 10, 'G_m2_steps_rmse_at_LAG': 0.232, 'G_m2_mimic_corr': 0.806, 'G_m2_mimic_lag': 9, 'G_m2_mimic_rmse_at_LAG': 0.167, 'G_m3_steps_corr': 0.801, 'G_m3_steps_lag': 9, 'G_m3_steps_rmse_at_LAG': 0.222, 'G_m3_mimic_corr': 0.657, 'G_m3_mimic_lag': 10, 'G_m3_mimic_rmse_at_LAG': 0.188}
