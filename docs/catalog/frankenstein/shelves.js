@@ -12882,6 +12882,19 @@ const FRANKENSTEIN = {
     "compiled": 3
    },
    "volume_share": "3 of 3"
+  },
+  {
+   "id": "strip_stand",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_stand.json",
+   "kernels": [
+    "add"
+   ],
+   "nodes": {
+    "compiled": 3,
+    "undeclared": 29
+   },
+   "volume_share": "3 of 32"
   }
  ]
 };

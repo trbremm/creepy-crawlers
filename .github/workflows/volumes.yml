@@ -23,7 +23,7 @@ jobs:
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json
-          for name in relay strip_relay fly strip_fly mixed strip_mixed strip_glue; do
+          for name in relay strip_relay fly strip_fly mixed strip_mixed strip_glue strip_stand; do
             python -S -m volumes build volumes/boards/$name.json --out $name.json
             python -S -m volumes verify $name.json
             python -S -m volumes native $name.json --out $name-native
