@@ -17,7 +17,8 @@ Ports. Each field slice is one input, in slot order (x0, x1, ...); the out slice
 `out`. Chains ("[field] [part] x n") export one segment F P and read and write the dip code
 (arrow x), as the shelf relay always did. Cells read whole arrows (arrow64) and write a whole
 arrow unless the part declares a dip out code. Refused, with the reason: parts with several
-out slices, rings of columns, field-part clouds (CloudStrip, later) and tensors.
+out slices, rings of columns and tensors. Field parts (library/fieldpart.py) are resampled
+by CloudStrip at the export density, so one checkpoint gives an export per density.
 """
 import argparse
 import hashlib
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTS = ROOT/"library"/"parts"
 OUT = Path(__file__).resolve().parent/"boards"/"strip"
 STRIP_KEYS = ("A", "B", "G", "base", "r", "th", "z")
+CLOUD_KEYS = ("H", "sheets", "state")   # library/fieldpart.py FieldPart: resampled afresh at any density
 WIDTH = {"dip64": 1, "arrow64": 2}
 REPLAY_TICKS = 32
 
@@ -91,7 +93,7 @@ def candidates(ready_only=False):
             require(pt.is_file(), "no .pt checkpoint")
             p = plan(meta)
             _, k = checkpoint_keys(pt)
-            require(k == STRIP_KEYS, f"weights {k[:4]}... are not a DenseStrip part")
+            require(k in (STRIP_KEYS, CLOUD_KEYS), f"weights {k[:4]}... are neither a DenseStrip nor a field part")
             rows.append((path.stem, ready, p, ""))
         except ValueError as exc:
             rows.append((path.stem, ready, None, str(exc)))
@@ -105,6 +107,19 @@ def _dense(part, p, density, norm):
     require(not dn.JIT1, "Unset JIT1: exports use the standard placement")
     return dn, dn.DenseStrip([None if s == "F" else part for s in p["layout"]], density, norm,
                              np.random.default_rng(0), loop=p["loop"])
+
+
+def _cloud(saved, p, density):
+    """A field part sampled at this density: even field rings, the part's field resampled, jitter SIGMA."""
+    import numpy as np
+    sys.path.insert(0, str(ROOT/"library"))
+    import fieldpart as fpt
+    import density as dn
+    fp = fpt.FieldPart(0, saved["sheets"], saved["H"])
+    fp.load_state_dict(saved["state"])
+    fp.requires_grad_(False)
+    return dn, fpt.CloudStrip([None if s == "F" else fp for s in p["layout"]], density,
+                              np.random.default_rng(0), loop=p["loop"])
 
 
 def probe_inputs(kinds, ticks=REPLAY_TICKS):
@@ -130,9 +145,11 @@ def export(pid, density=1):
     meta = json.loads(source.with_suffix(".json").read_bytes())
     p = plan(meta)
     part, k = checkpoint_keys(source)
-    require(k == STRIP_KEYS, f"{pid}: weights are not a DenseStrip part")
-    norm = links_averaged(meta)
-    dn, st = _dense(part, p, density, norm)
+    require(k in (STRIP_KEYS, CLOUD_KEYS), f"{pid}: weights are neither a DenseStrip nor a field part")
+    cloud = k == CLOUD_KEYS
+    norm = cloud or links_averaged(meta)
+    with __import__("torch").no_grad():
+        dn, st = _cloud(part, p, density) if cloud else _dense(part, p, density, norm)
     fslices = [i for i, s in enumerate(p["layout"]) if s == "F"]
     n = st.N
     isf, sl = st.isf.tolist(), st.sl.tolist()
@@ -147,7 +164,8 @@ def export(pid, density=1):
     spec = dict(kernel="strip", id=pid, density=density)
     exported = dict(**spec, source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                     layout=p["layout"], loop=p["loop"], links="averaged" if norm else "summed",
-                    placement="library/density.py DenseStrip, numpy default_rng(0)",
+                    placement=("library/fieldpart.py CloudStrip (field part resampled), numpy default_rng(0)" if cloud
+                               else "library/density.py DenseStrip, numpy default_rng(0)"),
                     inputs=p["inputs"], out_slice=p["out_slice"], output=p["output"],
                     pair=meta.get("pair"), alpha=dn.PT.ALPHA, weights=weights)
     return exported, dict(part=spec, cases=reference(st, p))
