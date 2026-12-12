@@ -60,6 +60,7 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ## 4. Other creatures
 
+- **Rhythm fly.** [Staggered direction](log/2026-12-12/2305-staggered-direction-improves-but-flight-ties.md) improved angular error on six histories but tied b1 in live flight. Keep b1 until a near miss depends on the angular error.
 - **Fly.** Keep present bearing in the rejoin board. A lead improved fixed-input bearing prediction but gave a median 0 ms live recovery gain, even after real spacing exits. Revisit only when a specific sensory delay or motor failure is measured.
 - **Foraging.** Visit age cut stale returns but missed useful ones. A perfect persistent-source observation only cleared the chooser gate on one of three fresh schedules, and the bug's eye receives ripe food rather than bare sources. Reopen when a body-available source cue can be measured.
 
