@@ -16,9 +16,11 @@ Export needs torch; compiling, verifying and running the exported part do not.
 Ports. Each field slice is one input, in slot order (x0, x1, ...); the out slice is the output
 `out`. Chains ("[field] [part] x n") export one segment F P and read and write the dip code
 (arrow x), as the shelf relay always did. Cells read whole arrows (arrow64) and write a whole
-arrow unless the part declares a dip out code. Refused, with the reason: parts with several
-out slices, rings of columns and tensors. Field parts (library/fieldpart.py) are resampled
-by CloudStrip at the export density, so one checkpoint gives an export per density.
+arrow unless the part declares a dip out code. Refused, with the reason: rings of columns
+and tensors. A part with several out slices (gear, leg) exports the readout of each; a board selects one
+with "out": <slice>, one node per output. Two nodes of one part fed the same inputs hold the
+same state, so together they give every output (the cell runs once per output).
+Field parts (library/fieldpart.py) are resampled by CloudStrip at the export density, so one checkpoint gives an export per density.
 """
 import argparse
 import hashlib
@@ -50,8 +52,8 @@ def paths(pid, density):
 
 
 def links_averaged(meta):
-    text = json.dumps(meta.get("rule", "")) + json.dumps(meta.get("runtime", ""))
-    return "averaged" in text or "norm=True" in text
+    from .shelves import links
+    return links(meta) == "averaged"
 
 
 def plan(meta):
@@ -59,19 +61,19 @@ def plan(meta):
     port = meta.get("port")
     require(isinstance(port, dict), "no port recorded")
     if meta.get("kind") == "chain" and str(port.get("layout", "")).startswith("chain"):
-        return dict(layout=["F", "P"], loop=False, inputs=["dip64"], out_slice=1, output="dip64")
+        return dict(layout=["F", "P"], loop=False, inputs=["dip64"], out_slice=1, out_slices=[1], output="dip64")
     slots = port.get("slots")
     require(isinstance(slots, list) and slots and set(slots) <= {"F", "P"},
             f"slots {str(slots)[:40]!r} are not a strip layout")
     outs = port.get("out_slices")
-    require(isinstance(outs, list) and len(outs) == 1,
-            f"out slices {outs}: the kernel has one output (several outputs come later)")
-    out = outs[0]
-    require(type(out) is int and 0 <= out < len(slots) and slots[out] == "P", "out slice is not a part slice")
+    require(isinstance(outs, list) and outs and len(set(outs)) == len(outs),
+            f"out slices {outs}: expected a list of distinct slices")
+    require(all(type(o) is int and 0 <= o < len(slots) and slots[o] == "P" for o in outs),
+            "out slice is not a part slice")
     require("F" in slots, "no field slice to drive the part")
     code = str(port.get("out_code") or port.get("code") or "")
     return dict(layout=slots, loop=bool(port.get("loop")), inputs=["arrow64"]*slots.count("F"),
-                out_slice=out, output="dip64" if code.startswith("dip") else "arrow64")
+                out_slice=outs[0], out_slices=outs, output="dip64" if code.startswith("dip") else "arrow64")
 
 
 def checkpoint_keys(path):
@@ -156,7 +158,7 @@ def export(pid, density=1):
     # Each field point is written by the one input of its slice: value = u . arrow.
     fin = [fslices.index(sl[j]) if isf[j] else -1 for j in range(n)]
     fu = [st.fw[j, fin[j]].tolist() if isf[j] else [0., 0.] for j in range(n)]
-    rd = [st.rd[j].tolist() if sl[j] == p["out_slice"] else [0., 0.] for j in range(n)]
+    rd = [st.rd[j].tolist() if sl[j] in p["out_slices"] else [0., 0.] for j in range(n)]
     i, j = st.W.nonzero(as_tuple=True)
     weights = dict(n=n, isf=isf, sl=sl, A=st.A.tolist(), base=st.base.tolist(),
                    W=dict(i=i.tolist(), j=j.tolist(), w=st.W[i, j].tolist()),
@@ -167,6 +169,7 @@ def export(pid, density=1):
                     placement=("library/fieldpart.py CloudStrip (field part resampled), numpy default_rng(0)" if cloud
                                else "library/density.py DenseStrip, numpy default_rng(0)"),
                     inputs=p["inputs"], out_slice=p["out_slice"], output=p["output"],
+                    **({"out_slices": p["out_slices"]} if len(p["out_slices"]) > 1 else {}),
                     pair=meta.get("pair"), alpha=dn.PT.ALPHA, weights=weights)
     return exported, dict(part=spec, cases=reference(st, p))
 
@@ -187,8 +190,12 @@ def reference(st, p):
                 arrows = [[v, 0.] if k == "dip64" else v for k, v in zip(p["inputs"], row.values())]
                 fields = torch.tensor([arrows], dtype=torch.float64)
                 h, out = st.step(h, fields)
-                o = out[0, p["out_slice"]].tolist()
-                ticks.append(dict(inputs=row, outputs=dict(out=o[0] if p["output"] == "dip64" else o)))
+                def port(slice_):
+                    o = out[0, slice_].tolist()
+                    return o[0] if p["output"] == "dip64" else o
+                outs = p["out_slices"]
+                ticks.append(dict(inputs=row, outputs=dict(out=port(outs[0])) if len(outs) == 1 else
+                                  {f"s{o}": port(o) for o in outs}))
             cases.append(dict(name=name, ticks=ticks))
         return cases
     finally:
@@ -198,7 +205,7 @@ def reference(st, p):
 def load(part):
     """The exported weights for a board's part selection, checked against the shelf checkpoint."""
     from .engine import keys
-    keys(part, ("kernel", "id", "density"))
+    keys(part, ("kernel", "id", "density"), ("out",))
     pid, density = part["id"], part["density"]
     require(isinstance(pid, str) and "/" not in pid and "\\" not in pid and not pid.startswith("."),
             "Invalid part id")
@@ -206,7 +213,14 @@ def load(part):
     require(wpath.is_file(), f"No strip export for {pid} at density {density}; "
             f"run python -m volumes.strip export {pid} --density {density}")
     exported = json.loads(wpath.read_bytes())
-    require(all(exported[k] == v for k, v in part.items()), "Strip export does not match the part selection")
+    require(all(exported[k] == v for k, v in part.items() if k != "out"),
+            "Strip export does not match the part selection")
+    outs = exported.get("out_slices", [exported["out_slice"]])
+    if len(outs) > 1 or "out" in part:
+        require(type(part.get("out")) is int and part["out"] in outs,
+                f"{pid} has out slices {outs}: choose one with \"out\" (one node per output; "
+                "nodes of one part fed the same inputs hold the same state)")
+        exported["out_slice"] = exported["out"] = part["out"]
     source = PARTS/f"{pid}.pt"
     if source.is_file():
         require(hashlib.sha256(source.read_bytes()).hexdigest() == exported["source_sha256"],
@@ -225,17 +239,25 @@ def unit_module(exported):
                 outputs={"out": dict(type=exported["output"], source="cell.out")})
 
 
-def unit_descriptor(pid, density=1):
-    """A one-cell board for a part: every field slice an input, the out slice the output."""
-    exported = load(dict(kernel="strip", id=pid, density=density))
-    return dict(version=1, part=dict(kernel="strip", id=pid, density=density), entry="unit",
-                modules={"unit": unit_module(exported)})
+def unit_descriptor(pid, density=1, out=None):
+    """A one-cell board for a part: every field slice an input, the out slice (or `out`) the output."""
+    part = dict(kernel="strip", id=pid, density=density, **({} if out is None else {"out": out}))
+    return dict(version=1, part=part, entry="unit", modules={"unit": unit_module(load(part))})
 
 
 def replay(part):
+    """The school replay of a part selection; for a multi-output part, its chosen output as `out`."""
     _, rpath = paths(part["id"], part["density"])
     require(rpath.is_file(), f"No strip replay for {part['id']} at density {part['density']}")
-    return json.loads(rpath.read_bytes())
+    school = json.loads(rpath.read_bytes())
+    if "out" in part:
+        key = f"s{part['out']}"
+        for case in school["cases"]:
+            for tick in case["ticks"]:
+                if key in tick["outputs"]:
+                    tick["outputs"] = dict(out=tick["outputs"][key])
+        school["part"] = {**school["part"], "out": part["out"]}
+    return school
 
 
 def write(pid, density, force=False):
@@ -265,7 +287,7 @@ def main(argv=None):
         ok = [r for r in rows if r[2]]
         for pid, ready, p, why in rows:
             print(f"{'yes' if p else 'no ':3}  {pid:28} {'ready' if ready else '':5}  "
-                  + (f"{''.join(p['layout'])} -> slice {p['out_slice']} {p['output']}" if p else why))
+                  + (f"{''.join(p['layout'])} -> slice {','.join(map(str, p['out_slices']))} {p['output']}" if p else why))
         print(f"{len(ok)} of {len(rows)} {'parts' if args.all else 'ready parts'} fit the strip kernel")
         return 0
     density = int(args.density) if args.density == int(args.density) else args.density
