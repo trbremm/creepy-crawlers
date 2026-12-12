@@ -1,0 +1,4 @@
+## 2026-12-12 17:31 — Prediction for reading a completed equation at the hive boundary
+
+
+Secondary exploration prompted by the first jar example. A digits-only adder returned 61 after the free adder had written 6 + 17 = 23. Can a narrow readout preserve a completed answer? Keep the primary score unchanged. Exclude all jar examples from this check. On the other nine fresh briefs, keep strict integers and additionally accept only a whole unsigned addition or subtraction equation ending at its result, with optional matching result on a new line. Read the right hand integer verbatim without arithmetic, target access or operand checks. Predict at least one additional correct specialist reply with no new wrong ones. Keep failures even when the equation itself is wrong. No inference or retraining.

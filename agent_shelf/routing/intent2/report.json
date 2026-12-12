@@ -1,0 +1,666 @@
+{
+  "summary": {
+    "primary": {
+      "hits": 11,
+      "invalid": 0,
+      "operation_hits": 11
+    },
+    "reversed": {
+      "hits": 12,
+      "invalid": 0,
+      "operation_hits": 12
+    },
+    "keyword": {
+      "hits": 8,
+      "invalid": 0,
+      "operation_hits": 8
+    },
+    "old11": {
+      "hits": 4,
+      "invalid": 0,
+      "operation_hits": 4
+    },
+    "text11": {
+      "hits": 9,
+      "invalid": 0,
+      "operation_hits": 9
+    },
+    "primary11": {
+      "hits": 11,
+      "invalid": 0,
+      "operation_hits": 11
+    },
+    "reversed11": {
+      "hits": 12,
+      "invalid": 0,
+      "operation_hits": 12
+    },
+    "old29": {
+      "hits": 5,
+      "invalid": 0,
+      "operation_hits": 5
+    },
+    "text29": {
+      "hits": 9,
+      "invalid": 0,
+      "operation_hits": 9
+    },
+    "primary29": {
+      "hits": 11,
+      "invalid": 0,
+      "operation_hits": 11
+    },
+    "reversed29": {
+      "hits": 12,
+      "invalid": 0,
+      "operation_hits": 12
+    },
+    "old47": {
+      "hits": 5,
+      "invalid": 0,
+      "operation_hits": 5
+    },
+    "text47": {
+      "hits": 9,
+      "invalid": 0,
+      "operation_hits": 9
+    },
+    "primary47": {
+      "hits": 11,
+      "invalid": 0,
+      "operation_hits": 11
+    },
+    "reversed47": {
+      "hits": 12,
+      "invalid": 0,
+      "operation_hits": 12
+    },
+    "max_reader": {
+      "hits": 4,
+      "invalid": 8
+    },
+    "general": {
+      "hits": 1,
+      "invalid": 11
+    }
+  },
+  "agreement": 11,
+  "rows": [
+    {
+      "key": "intent-0-0",
+      "question": "Two baskets weigh 8 and 19 kilograms. What is their total weight?",
+      "target": 27,
+      "expected": "ADD",
+      "raw": [
+        "ADD",
+        "ADD",
+        "8 + 19 = 27\n\nThe larger",
+        "8 + 19 = 27\n\n27"
+      ],
+      "operations": {
+        "primary": "ADD",
+        "reversed": "ADD",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "ADD",
+        "primary11": "ADD",
+        "reversed11": "ADD",
+        "old29": "MAX",
+        "text29": "ADD",
+        "primary29": "ADD",
+        "reversed29": "ADD",
+        "old47": "MAX",
+        "text47": "ADD",
+        "primary47": "ADD",
+        "reversed47": "ADD"
+      },
+      "answers": {
+        "primary": 27,
+        "reversed": 27,
+        "keyword": 27,
+        "old11": 19,
+        "text11": 27,
+        "primary11": 27,
+        "reversed11": 27,
+        "old29": 19,
+        "text29": 27,
+        "primary29": 27,
+        "reversed29": 27,
+        "old47": 19,
+        "text47": 27,
+        "primary47": 27,
+        "reversed47": 27,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-0-1",
+      "question": "Two baskets weigh 8 and 19 kilograms. What is the difference in weight?",
+      "target": 11,
+      "expected": "GAP",
+      "raw": [
+        "GAP",
+        "GAP",
+        "The difference in weight is $ 19 - 8",
+        "The difference in weight is $19 - 8 ="
+      ],
+      "operations": {
+        "primary": "GAP",
+        "reversed": "GAP",
+        "keyword": "GAP",
+        "old11": "MAX",
+        "text11": "ADD",
+        "primary11": "GAP",
+        "reversed11": "GAP",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "GAP",
+        "reversed29": "GAP",
+        "old47": "MAX",
+        "text47": "ADD",
+        "primary47": "GAP",
+        "reversed47": "GAP"
+      },
+      "answers": {
+        "primary": 11,
+        "reversed": 11,
+        "keyword": 11,
+        "old11": 19,
+        "text11": 27,
+        "primary11": 11,
+        "reversed11": 11,
+        "old29": 19,
+        "text29": 11,
+        "primary29": 11,
+        "reversed29": 11,
+        "old47": 19,
+        "text47": 27,
+        "primary47": 11,
+        "reversed47": 11,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-0-2",
+      "question": "Two baskets weigh 8 and 19 kilograms. What is the larger weight?",
+      "target": 19,
+      "expected": "MAX",
+      "raw": [
+        "MAX",
+        "MAX",
+        "19",
+        "The larger weight is 19 kilograms."
+      ],
+      "operations": {
+        "primary": "MAX",
+        "reversed": "MAX",
+        "keyword": "MAX",
+        "old11": "MAX",
+        "text11": "MAX",
+        "primary11": "MAX",
+        "reversed11": "MAX",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "MAX",
+        "reversed29": "MAX",
+        "old47": "MAX",
+        "text47": "MAX",
+        "primary47": "MAX",
+        "reversed47": "MAX"
+      },
+      "answers": {
+        "primary": 19,
+        "reversed": 19,
+        "keyword": 19,
+        "old11": 19,
+        "text11": 19,
+        "primary11": 19,
+        "reversed11": 19,
+        "old29": 19,
+        "text29": 11,
+        "primary29": 19,
+        "reversed29": 19,
+        "old47": 19,
+        "text47": 19,
+        "primary47": 19,
+        "reversed47": 19,
+        "max_reader": 19,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-1-0",
+      "question": "Red collected 27 tokens and Blue collected 11 tokens. How many did they collect together?",
+      "target": 38,
+      "expected": "ADD",
+      "raw": [
+        "ADD",
+        "ADD",
+        "27 + 11 = 38\n\n3",
+        "Red collected 27 tokens and Blue collected 11"
+      ],
+      "operations": {
+        "primary": "ADD",
+        "reversed": "ADD",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "ADD",
+        "primary11": "ADD",
+        "reversed11": "ADD",
+        "old29": "MAX",
+        "text29": "ADD",
+        "primary29": "ADD",
+        "reversed29": "ADD",
+        "old47": "MAX",
+        "text47": "ADD",
+        "primary47": "ADD",
+        "reversed47": "ADD"
+      },
+      "answers": {
+        "primary": 38,
+        "reversed": 38,
+        "keyword": 38,
+        "old11": 27,
+        "text11": 38,
+        "primary11": 38,
+        "reversed11": 38,
+        "old29": 27,
+        "text29": 38,
+        "primary29": 38,
+        "reversed29": 38,
+        "old47": 27,
+        "text47": 38,
+        "primary47": 38,
+        "reversed47": 38,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-1-1",
+      "question": "Red collected 27 tokens and Blue collected 11 tokens. How many did the winner lead by?",
+      "target": 16,
+      "expected": "GAP",
+      "raw": [
+        "MAX",
+        "GAP",
+        "The winner is Red, who collected 27 tokens.",
+        "Red collected 27 tokens and Blue collected 11"
+      ],
+      "operations": {
+        "primary": "MAX",
+        "reversed": "GAP",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "GAP",
+        "primary11": "MAX",
+        "reversed11": "GAP",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "MAX",
+        "reversed29": "GAP",
+        "old47": "MAX",
+        "text47": "GAP",
+        "primary47": "MAX",
+        "reversed47": "GAP"
+      },
+      "answers": {
+        "primary": 27,
+        "reversed": 16,
+        "keyword": 38,
+        "old11": 27,
+        "text11": 16,
+        "primary11": 27,
+        "reversed11": 16,
+        "old29": 27,
+        "text29": 16,
+        "primary29": 27,
+        "reversed29": 16,
+        "old47": 27,
+        "text47": 16,
+        "primary47": 27,
+        "reversed47": 16,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-1-2",
+      "question": "Red collected 27 tokens and Blue collected 11 tokens. How many did the winner collect?",
+      "target": 27,
+      "expected": "MAX",
+      "raw": [
+        "MAX",
+        "MAX",
+        "27",
+        "Red collected 27 tokens and Blue collected 11"
+      ],
+      "operations": {
+        "primary": "MAX",
+        "reversed": "MAX",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "GAP",
+        "primary11": "MAX",
+        "reversed11": "MAX",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "MAX",
+        "reversed29": "MAX",
+        "old47": "MAX",
+        "text47": "GAP",
+        "primary47": "MAX",
+        "reversed47": "MAX"
+      },
+      "answers": {
+        "primary": 27,
+        "reversed": 27,
+        "keyword": 38,
+        "old11": 27,
+        "text11": 16,
+        "primary11": 27,
+        "reversed11": 27,
+        "old29": 27,
+        "text29": 16,
+        "primary29": 27,
+        "reversed29": 27,
+        "old47": 27,
+        "text47": 16,
+        "primary47": 27,
+        "reversed47": 27,
+        "max_reader": 27,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-2-0",
+      "question": "A gecko moved 16 steps on Monday and 29 steps on Tuesday. How many steps across both days?",
+      "target": 45,
+      "expected": "ADD",
+      "raw": [
+        "ADD",
+        "ADD",
+        "16 + 29 = 45\n\n4",
+        "16 + 29 = 45\n\n4"
+      ],
+      "operations": {
+        "primary": "ADD",
+        "reversed": "ADD",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "ADD",
+        "primary11": "ADD",
+        "reversed11": "ADD",
+        "old29": "MAX",
+        "text29": "ADD",
+        "primary29": "ADD",
+        "reversed29": "ADD",
+        "old47": "MAX",
+        "text47": "ADD",
+        "primary47": "ADD",
+        "reversed47": "ADD"
+      },
+      "answers": {
+        "primary": 45,
+        "reversed": 45,
+        "keyword": 45,
+        "old11": 29,
+        "text11": 45,
+        "primary11": 45,
+        "reversed11": 45,
+        "old29": 29,
+        "text29": 45,
+        "primary29": 45,
+        "reversed29": 45,
+        "old47": 29,
+        "text47": 45,
+        "primary47": 45,
+        "reversed47": 45,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-2-1",
+      "question": "A gecko moved 16 steps on Monday and 29 steps on Tuesday. How many extra steps on the more active day compared with the other?",
+      "target": 13,
+      "expected": "GAP",
+      "raw": [
+        "GAP",
+        "GAP",
+        "The more active day is Tuesday with 29 steps.",
+        "The gecko moved 29 steps on Tuesday and "
+      ],
+      "operations": {
+        "primary": "GAP",
+        "reversed": "GAP",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "GAP",
+        "primary11": "GAP",
+        "reversed11": "GAP",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "GAP",
+        "reversed29": "GAP",
+        "old47": "MAX",
+        "text47": "GAP",
+        "primary47": "GAP",
+        "reversed47": "GAP"
+      },
+      "answers": {
+        "primary": 13,
+        "reversed": 13,
+        "keyword": 45,
+        "old11": 29,
+        "text11": 13,
+        "primary11": 13,
+        "reversed11": 13,
+        "old29": 29,
+        "text29": 13,
+        "primary29": 13,
+        "reversed29": 13,
+        "old47": 29,
+        "text47": 13,
+        "primary47": 13,
+        "reversed47": 13,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-2-2",
+      "question": "A gecko moved 16 steps on Monday and 29 steps on Tuesday. How many steps on the more active day?",
+      "target": 29,
+      "expected": "MAX",
+      "raw": [
+        "MAX",
+        "MAX",
+        "29",
+        "The more active day is Tuesday, as the gecko took"
+      ],
+      "operations": {
+        "primary": "MAX",
+        "reversed": "MAX",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "GAP",
+        "primary11": "MAX",
+        "reversed11": "MAX",
+        "old29": "MAX",
+        "text29": "GAP",
+        "primary29": "MAX",
+        "reversed29": "MAX",
+        "old47": "MAX",
+        "text47": "GAP",
+        "primary47": "MAX",
+        "reversed47": "MAX"
+      },
+      "answers": {
+        "primary": 29,
+        "reversed": 29,
+        "keyword": 45,
+        "old11": 29,
+        "text11": 13,
+        "primary11": 29,
+        "reversed11": 29,
+        "old29": 29,
+        "text29": 13,
+        "primary29": 29,
+        "reversed29": 29,
+        "old47": 29,
+        "text47": 13,
+        "primary47": 29,
+        "reversed47": 29,
+        "max_reader": 29,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-3-0",
+      "question": "The readings are 41 and 18. Add the readings.",
+      "target": 59,
+      "expected": "ADD",
+      "raw": [
+        "ADD",
+        "ADD",
+        "41 + 18 = 59\n\nThe",
+        "41 + 18 = 59"
+      ],
+      "operations": {
+        "primary": "ADD",
+        "reversed": "ADD",
+        "keyword": "ADD",
+        "old11": "MAX",
+        "text11": "ADD",
+        "primary11": "ADD",
+        "reversed11": "ADD",
+        "old29": "MAX",
+        "text29": "ADD",
+        "primary29": "ADD",
+        "reversed29": "ADD",
+        "old47": "MAX",
+        "text47": "ADD",
+        "primary47": "ADD",
+        "reversed47": "ADD"
+      },
+      "answers": {
+        "primary": 59,
+        "reversed": 59,
+        "keyword": 59,
+        "old11": 41,
+        "text11": 59,
+        "primary11": 59,
+        "reversed11": 59,
+        "old29": 41,
+        "text29": 59,
+        "primary29": 59,
+        "reversed29": 59,
+        "old47": 41,
+        "text47": 59,
+        "primary47": 59,
+        "reversed47": 59,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-3-1",
+      "question": "The readings are 41 and 18. How far apart are the readings?",
+      "target": 23,
+      "expected": "GAP",
+      "raw": [
+        "GAP",
+        "GAP",
+        "The larger of the two input numbers is 41.",
+        "The absolute difference between 41 and 18 is"
+      ],
+      "operations": {
+        "primary": "GAP",
+        "reversed": "GAP",
+        "keyword": "GAP",
+        "old11": "MAX",
+        "text11": "GAP",
+        "primary11": "GAP",
+        "reversed11": "GAP",
+        "old29": "GAP",
+        "text29": "GAP",
+        "primary29": "GAP",
+        "reversed29": "GAP",
+        "old47": "GAP",
+        "text47": "GAP",
+        "primary47": "GAP",
+        "reversed47": "GAP"
+      },
+      "answers": {
+        "primary": 23,
+        "reversed": 23,
+        "keyword": 23,
+        "old11": 41,
+        "text11": 23,
+        "primary11": 23,
+        "reversed11": 23,
+        "old29": 23,
+        "text29": 23,
+        "primary29": 23,
+        "reversed29": 23,
+        "old47": 23,
+        "text47": 23,
+        "primary47": 23,
+        "reversed47": 23,
+        "max_reader": null,
+        "general": null
+      }
+    },
+    {
+      "key": "intent-3-2",
+      "question": "The readings are 41 and 18. Which reading is greater?",
+      "target": 41,
+      "expected": "MAX",
+      "raw": [
+        "MAX",
+        "MAX",
+        "41",
+        "41"
+      ],
+      "operations": {
+        "primary": "MAX",
+        "reversed": "MAX",
+        "keyword": "MAX",
+        "old11": "MAX",
+        "text11": "MAX",
+        "primary11": "MAX",
+        "reversed11": "MAX",
+        "old29": "MAX",
+        "text29": "MAX",
+        "primary29": "MAX",
+        "reversed29": "MAX",
+        "old47": "MAX",
+        "text47": "MAX",
+        "primary47": "MAX",
+        "reversed47": "MAX"
+      },
+      "answers": {
+        "primary": 41,
+        "reversed": 41,
+        "keyword": 41,
+        "old11": 41,
+        "text11": 41,
+        "primary11": 41,
+        "reversed11": 41,
+        "old29": 41,
+        "text29": 41,
+        "primary29": 41,
+        "reversed29": 41,
+        "old47": 41,
+        "text47": 41,
+        "primary47": 41,
+        "reversed47": 41,
+        "max_reader": 41,
+        "general": 41
+      }
+    }
+  ]
+}
