@@ -1,13 +1,14 @@
 name: Toy boards from the shelf
 
 # The toys' compiled boards (volumes/toys.json -> docs/<toy>/compiled/*.js, volumes/TOYS.md).
-# Every push and PR: rebuild from the shelf checkpoints, replay in Node, fail if the committed bundle is stale.
-# On main: commit the rebuilt bundles instead of failing, so the live toys run the current shelf.
+# Every push and PR: compile the bundles, replay them in Node, and fail if a committed bundle is stale.
+# Exporters re-run only when a source checkpoint's SHA-256 changed (exports are not bit-reproducible across
+# machines). No bot commits: a stale bundle is a red check, fixed by `python -m volumes.toys build` in a PR,
+# so the compiler's own CI runs on the result (bot pushes trigger no workflows).
 on:
   push:
     paths: ['library/**', 'fly/**', 'volumes/**', 'docs/style/volumes.js', 'docs/*/compiled/**', 'docs/fly/fly_parts.js', '.github/workflows/toys.yml']
-  pull_request:
-    paths: ['library/**', 'fly/**', 'volumes/**', 'docs/style/volumes.js', 'docs/*/compiled/**', 'docs/fly/fly_parts.js', '.github/workflows/toys.yml']
+  pull_request:   # every PR, so the required check on main always reports (AGENTS.md: merge gate)
   workflow_dispatch:
 
 concurrency:
@@ -16,9 +17,10 @@ concurrency:
 
 jobs:
   boards:
+    name: toy-boards
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,16 +34,4 @@ jobs:
           pip install numpy
           pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Rebuild and verify the toy boards
-        id: check
         run: python -m volumes.toys check
-        continue-on-error: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-      - name: Commit rebuilt boards on main
-        if: steps.check.outcome == 'failure' && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          python -m volumes.toys verify
-          git config user.name "toy-boards-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/*/compiled docs/fly/fly_field.js
-          git commit -m "Rebuild toy boards from the shelf (python -m volumes.toys build)"
-          git pull --no-rebase --no-edit origin main
-          git push origin HEAD:main

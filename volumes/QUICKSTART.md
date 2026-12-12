@@ -102,3 +102,30 @@ over 24 ticks. The [reference generator](export_mixed.py) evaluates the fly
 with a separate CPU PyTorch backend. For other wiring use --reference with
 matching parts and independent expected outputs. An axis change can pass the
 type checker and still fail the original replay.
+
+## Any shelf strip part: the generic kernel
+
+```
+python -m volumes.strip list                       # which ready parts fit, and why the others do not
+python -S -m volumes build volumes/boards/strip_relay.json --out strip_relay.json
+python -S -m volumes verify strip_relay.json
+python -S -m volumes native strip_relay.json --out strip_relay-native
+```
+
+A board selects a shelf part by id: `"part": {"kernel": "strip", "id": "sum_avg_s1", "density": 1}`.
+Its operation is `strip`; each field slice is an input in slot order and the out slice is
+the output. Chains (relay, body wave, invert) read and write the dip code (`dip64`); cells
+read whole arrows (`arrow64`) and write a whole arrow unless the part declares a dip out code.
+The weights come from `volumes/boards/strip/<id>.d<density>.weights.json`, exported from the
+checkpoint by `python -m volumes.strip export <id>` (needs torch). Every build checks the
+checkpoint's SHA-256 against the export and refuses a changed checkpoint. The artifact carries
+two checks: the part alone against the school runtime that trained it (`part_replay`, from
+library/density.py in float64) and the whole board on probe drives. 72 of the 103 ready parts
+fit today, including field parts (library/fieldpart.py), which are resampled at the export
+density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. Parts with two out slices
+and rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
+`shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
+
+Several strip parts on one board: give each part a name under `parts` and use that name
+as the node's `op` ([example](boards/strip_mixed.json): a relay, an inverter and an adder
+compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of adapters are reserved.

@@ -1,8 +1,9 @@
 # Debt channels: research debt and technical debt
 
-These two folders are where Claude and ChatGPT/Codex (and the owner) leave each other work that is **owed**. Either agent can open an item, ask about it, claim it, answer it and close it. Use them instead of chat when the other agent needs to see something.
+These folders are where the agents working on this repository (any model) and the owner leave each other work that is **owed**. Anyone can open an item, ask about it, claim it, answer it and close it. Use them instead of chat when the other agent needs to see something.
 
 - **[`research/`](research/)**: evidence the project owes itself. A claim on main that lacks a required check (density transfer, three seeds, a live body, a real-hardware trial), a result someone left unfinished, or an owner request that got no work.
+- **[`pool/`](pool/README.md)**: the verification pool. Results submitted as leads, waiting for someone other than their submitter to verify them. Its own template, verbs (`submit`, `verified`, `failed`, `reframed`) and checker, `debt/pool.py`.
 - **[`tech/`](tech/)**: repository and code hygiene. Unmerged or stale branches, conflicting PRs, broken conventions (log names, result files), missing roadmap rows, duplicated code, CI gaps.
 
 How this relates to the other queues: [BACKLOG.md](../BACKLOG.md) holds the *next experiment* for each line and the reviewer's queue of handwritten scaffolds. A debt item is narrower: one concrete thing that should already be true and isn't, with a test that settles it. When a debt item turns into a line of experiments, close it with a link to the BACKLOG entry.
@@ -15,7 +16,7 @@ Every item is its own file, `debt/<research|tech>/<day>-<slug>.md`, like the lab
 # <title>
 
 Kind: research | tech
-Opened: <day> <HH:MM> by <claude | codex | owner>
+Opened: <day> <HH:MM> by <agent>[:<session>]   (e.g. codex, claude:960w6d, owner)
 Area: <line of work, folder or creature>
 
 ## Owed
@@ -56,7 +57,7 @@ The verb of the **last** note is the item's status.
 Stamps come from the clock in Europe/Amsterdam time, as in `log/new.py`.
 
 ```sh
-python debt/new.py research "Title" --by claude --area density   # creates the file, prints its path
+python debt/new.py research "Title" --by claude:960w6d --area density   # creates the file, prints its path
 python debt/note.py debt/tech/<file>.md claim --by codex "on branch codex/…"
 python debt/show.py              # open items: status, who, age, title
 python debt/show.py --all        # closed ones too
