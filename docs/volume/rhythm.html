@@ -29,9 +29,10 @@ input{max-width:100%;vertical-align:middle}
 <canvas id="socket" width="840" height="230" aria-label="Two terminals and their weighted paths, followed by six crossings of an impulse"></canvas>
 <section><label><input id="crossed" type="checkbox" checked> Cross terminals</label>
 <label>Reach <input id="width" type="range" min="35" max="200" step="any" value="101"></label>
+<label><input id="match" type="checkbox"> Match gain</label>
 <button id="restore">Tested join</button></section>
 <output id="gain"></output>
-<p>Changing the join clears its memory above. The flash reader keeps listening. The impulse drawing shows the difference after each crossing without another flash. The join advances on events, so the mode can survive silence even while the fly gate closes.</p>
+<p>Match gain adjusts the incoming flash to keep the response to sustained alternation comparable. Changing the join clears its memory above. The flash reader keeps listening. The impulse drawing shows the difference after each crossing without another flash. The join advances on events, so the mode can survive silence even while the fly gate closes.</p>
 <h2>Feed the transform back</h2>
 <p>Start with six signed gaps from the scramble. Each spoke is one complex number. Press the button twice to reverse the circular order, then twice more to get home.</p>
 <canvas id="loop" width="840" height="210" aria-label="Six complex values after repeated unitary Fourier transforms"></canvas>
@@ -42,7 +43,7 @@ input{max-width:100%;vertical-align:middle}
 const weights={"ear": [0.6149764060974121, 1.3602243661880493], "width": -1.5526363849639893, "gain": 3.303243398666382, "floor": -8.200987815856934, "sites": [[-1.0710036754608154, 1.0807862281799316, -1.077152967453003], [1.0840835571289062, -1.0791254043579102, 1.0778180360794067]], "radius": -0.7468448877334595, "power": 3.5602848529815674, "rest": -6.388740062713623, "tau": 0.5256973505020142};
 const $=id=>document.getElementById(id), ctx=document.querySelector('canvas').getContext('2d'), pen=Pyro.kit(ctx);
 const tick=rhythmReader(weights);
-let mode=0, cross=makeSeam();
+let injection=1, mode=0, cross=makeSeam();
 let word='SSLSLL', i=0, timer, running=true, trail=[], out=tick({pulse:true,dt:0});
 function draw(){
   pen.ground(840,350,13);
@@ -85,7 +86,7 @@ function schedule(){
 }
 function advance(){
   out=tick({pulse:true,dt:gap()/($('mode').selectedIndex===1?5000:1000)});
-  mode=cross(out.short-out.long);
+  mode=cross(injection*(out.short-out.long));
   trail.push([word[i],out.alternating>=.8]);trail=trail.slice(-10);
   i=(i+1)%word.length;draw();schedule();
 }
@@ -141,6 +142,7 @@ function join(width){
   const impulse=makeSeam(width,flip);
   impulse(4);
   const levels=Array.from({length:6},()=>impulse(0));
+  injection=$('match').checked?4*(1-Math.abs(levels[0])):1;
   mode=0;
   socket.ground(840,230,23);
   sc.fillStyle=Pyro.ink(1);sc.font='19px Georgia';
@@ -168,8 +170,8 @@ function join(width){
   $('gain').textContent='First crossing '+levels[0].toFixed(3)+'  /  second '+levels[1].toFixed(4)+'  /  reach '+width.toFixed(3);
   draw();
 }
-$('width').oninput=$('crossed').onchange=()=>join(Number($('width').value)/100);
-$('restore').onclick=()=>{$('width').value=100*Math.sqrt(2/Math.log(7));$('crossed').checked=true;join(Math.sqrt(2/Math.log(7)))};
+$('match').onchange=$('width').oninput=$('crossed').onchange=()=>join(Number($('width').value)/100);
+$('restore').onclick=()=>{$('match').checked=false;$('width').value=100*Math.sqrt(2/Math.log(7));$('crossed').checked=true;join(Math.sqrt(2/Math.log(7)))};
 plot();clock();choose(word);$('restore').click();
 </script>
 </html>
