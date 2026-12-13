@@ -2,6 +2,10 @@
 
 The owner's long-term question is how a natural-language request could become a volumetric brain. A useful intermediate product is a pair of situations where two plausible brains would act differently. Save those situations before choosing a part. They let a later builder check the choice even if a different reader wrote the wiring.
 
+## Before committing to a reading
+
+[The leaf experiment](LEAVES.md) starts with four completions of one sentence. A designer can test which first computation keeps the most later choices open. Keep the timing explicit. If the partner can be chosen after clarification, more options survive than when the whole code must be installed first. A leaf's usefulness also depends on whether a sensor can change, disappear or become stuck on.
+
 ## One decision the compiler can check
 
 > Let memory overrule the eyes.

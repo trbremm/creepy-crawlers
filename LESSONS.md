@@ -79,6 +79,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L43** A capability plan written by reading the code still got 2 of 9 want lines wrong (wrong clock checkpoint, a missing quarter-turn delay); only a parity replay of the lowered board against the reference found them. **Do:** lower every plan and replay it against its source before trusting the plan or its score. ([fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)) · fires on: `volumes/ladder/*` `volumes/ladder.py`
 - **L45** A clash that the right build and a merging control both pass cannot choose (the fish's decode clash passed with both wants on one carrier). **Do:** run every sheet's clashes on the board AND on its merging control (`python -m volumes.clash`), and add the cross rows the control slips through. ([clashes](log/2026-12-13/1056-the-fish-s-clashes-run-on-the-compiled-board.md)) · fires on: `volumes/ladder/*` `volumes/clash.py` `volumes/lower.py`
 
+- **L45** A first leaf can keep three readings open with a later partner while any fixed pair serves only two. **Do:** declare when the partner is chosen and which events must preserve answers before ranking parts. ([Leaf experiment](agent_shelf/LEAVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+
 ## Retired
 
 (none yet)
