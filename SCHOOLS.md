@@ -200,7 +200,7 @@ These are dated accounts of the objectives used at the time. The earlier seek, g
   (b, √(1−b²)). Then x = a·b. Map: 5/6 seeds under 0.05. Product: RMSE 0.019–0.033 (3–19× better than the best flat cell). Two twists in a
   row (a·b·c): 0.016–0.022, errors do not grow. The leg's gain through it: turning 1.09–1.12 of the teacher, 5/5 (LOG 14:39).
 - **Lesson:** let shape do the operation; train only the map the shape cannot know. It is the seam lesson again.
-- **Why the flat cell failed (2026-12-13, L71):** it heard a and b as first ripples round its ring and spoke through the arrow port, which reads the first ripple only. With a round base that map is odd, and a·b is even, so the port could not carry it (miss 1.00 on 3/3 seeds in a ring model). Reading the second ripple with four ring slices made a·b at ½x-8x ([tensorvol](tensorvol/README.md)). The twist works because turning an arrow is itself a product.
+- **Why the flat cell failed (2026-12-13, L98):** it heard a and b as first ripples round its ring and spoke through the arrow port, which reads the first ripple only. With a round base that map is odd, and a·b is even, so the port could not carry it (miss 1.00 on 3/3 seeds in a ring model). Reading the second ripple with four ring slices made a·b at ½x-8x ([tensorvol](tensorvol/README.md)). The twist works because turning an arrow is itself a product.
 
 ### 5. The eye stack: lamina, then medulla on the frozen lamina
 - **Lamina** (`vision/lamina.py`): each column's own change (high-pass). 2/3 at first: seed 1 settles to a constant output, as it did in

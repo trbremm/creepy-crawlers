@@ -47,7 +47,7 @@ Runs: `python tensorvol/product.py` (arms A, B, C, T, Td × targets ab, abc, aa 
 
 **What changed in my mind.** L14 was too broad: products fail at the arrow port by symmetry, and the cure is a read-out of the second ripple plus a few slices, or a twist. L15's missing ingredient for choosing is plausibly a ring-wide mean on an evenly placed ring; and a mixed-density school with jittered points may be asking the part to choose against the sample. Neither is shown inside a shelf part yet.
 
-**Lookup and reuse.** L14 (reframed by L71), L15 (L72 names the ingredient), L25/L44 (½x as a sample: choice at ½x shows the same), L08 (lag per join: the cost of non-local wiring), SCHOOLS 4 (the twist is a product by rotation; same law). Nothing on the shelf was retrained.
+**Lookup and reuse.** L14 (reframed by L98), L15 (L72 names the ingredient), L25/L44 (½x as a sample: choice at ½x shows the same), L08 (lag per join: the cost of non-local wiring), SCHOOLS 4 (the twist is a product by rotation; same law). Nothing on the shelf was retrained.
 
 **Odd or suspicious.** Arm A schooled itself to a large base (b = 2.35) and near-zero gains, i.e. it learned to answer 0, the best an odd map can do on an even target. The C4 page plot can show 0.01-0.02 on one draw where the 20-draw median is 0.05 at ½x. The chooser parameters were set by hand on a few trials of G and T at K = 3 and gap 5% (selected there, tested on the full grid).
 
