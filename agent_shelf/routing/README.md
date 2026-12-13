@@ -2,6 +2,8 @@
 
 The director can ask one of three frozen local Qwen3 1.7B Q8 contexts. Each sees the whole question. One has instructions to add, one to find a distance, and one to choose a maximum. Their names describe the prompts. The model can ignore its role. A fourth, general context sees the three options.
 
+See the [hive backlog](../BACKLOG.md) for the next comparisons on meaning, context and communication.
+
 ## Reproduce the experiment
 
 From this directory with Python and NumPy, replay saved outputs without loading a language model.

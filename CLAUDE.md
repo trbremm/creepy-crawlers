@@ -6,6 +6,8 @@
 
 This folder continues a long research thread (claude.ai project "Moire AI research"). The owner's stubborn idea is that emergent, regular, multiscale patterns (like moiré) can be turned into tools for machine learning. It has since grown into **volumetric networks**: neurons laid out in space, wired only to their neighbours, with structure (clusters, modules) that can be seen, cut and combined.
 
+Read the [original research summary](MOIRE_HISTORY.txt) for the experiments behind that idea. The [specialist coordinator](SPECIALIST_COORDINATOR.md) and [hive backlog](agent_shelf/BACKLOG.md) turn the question of what survives a change of scale into comparisons we can run.
+
 The owner wants to understand and *see* the complexity, not ship a product. Explain results plainly and be honest about what fails. Report results with numbers and how many runs/seeds they rest on. Single-seed results have misled us before.
 
 ## Machine

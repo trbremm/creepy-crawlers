@@ -7,6 +7,8 @@ Act as a RESEARCHER for the assigned scope. Read [AGENTS.md](AGENTS.md), [CLAUDE
 3. Run the smallest decisive experiment in your assigned worktree. Record the command, revision, sample count, result, and limits. State whether the evidence is from an isolated part, a fixed-input replay, or a live body where action changes the next sensation. If a failure identifies the missing link, retain it and say what the evidence rules out.
 4. Stop when the comparison answers the assigned question or when a concrete blocker prevents the next in-scope test. Leave a reproducible handoff with the source commit, files or artifacts, and the next decision. Publish only within the permissions given for the task.
 
+For an apparent loss of information, [check the index and readout](SPECIALIST_COORDINATOR.md#did-we-lose-the-index-to-meaning) before increasing capacity. Hold the message fixed and change only how the consumer reads it. If two cases are identical at every input the consumer can use but require different answers, move upstream. Record where rechecking the source becomes necessary.
+
 ## Brief
 
 **Positive results** — What passed, by how much, and at which evidence level?

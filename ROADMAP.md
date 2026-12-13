@@ -17,6 +17,8 @@ means; it's the intentionality." Boards are one route. Knowing why a part works 
 The project began as "regular, multiscale patterns (like moiré) as tools for machine learning", and grew into **volumetric networks**:
 neurons placed in space that hear each other by distance, with structure that can be seen, cut and joined.
 
+The [owner's account of the early research](MOIRE_HISTORY.txt) records both the failed shortcuts and the recurring question. When patterns overlap, which relationships can a reader still use at a different scale? The odometer, clap game and volume experiments offer different ways to test that. Treat the historical account as a starting point for finding evidence.
+
 ## Decisions in force
 
 | Date | Decision | Where |
@@ -159,7 +161,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 3h. The hive: routing questions between local language models (`agent_shelf/routing/`): **started 12-12**
 - A director asks one of three frozen Qwen3 1.7B contexts (add, distance, maximum) or a generalist; small word networks learn which to ask. Replays need only Python and NumPy.
 - Results on 12-12 (one model checkpoint, fixed question banks): a [learned router ties the strongest fixed reader](log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md); restricting replies to digits turns some rejected replies into wrong numbers; choosing the operation first, then exact arithmetic, scored 9/12 with three classifier seeds and 11–12/12 with a Qwen label plus lookup ([log 17:47](log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md), [README](agent_shelf/routing/README.md)).
-- Not yet connected to volumes or creatures; where it joins the volume method is an open question for the owner.
+- On 12-13 the [eight-world replay](log/2026-12-13/0850-replaying-the-hive-s-eight-worlds.md) connected two readers to the frozen fly adder. Swapping signal strengths reversed all four disagreements across three checkpoints. Exact addition agreed. This establishes a gain effect on fixed inputs. Live use and learned trust remain open.
+- [Hive backlog](agent_shelf/BACKLOG.md) · [Try the recorded context experiment](docs/hive/index.html). Next isolate which part of the history changes a choice while holding its ending fixed.
 
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).
