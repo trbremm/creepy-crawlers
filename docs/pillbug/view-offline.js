@@ -764,9 +764,6 @@
   function multiply([w, x, y, z], [a, b, c, d]) {
     return [w * a - x * b - y * c - z * d, w * b + x * a + y * d - z * c, w * c - x * d + y * a + z * b, w * d + x * c - y * b + z * a];
   }
-  function rotateBy(q, point) {
-    return multiply(multiply(q, [0, ...point]), [q[0], -q[1], -q[2], -q[3]]).slice(1);
-  }
   function createSpatialTwin({ height = level, roughness = level, spin = [1, 0, 0, 0], ...options } = {}) {
     const twin = createTwin(options);
     let rotation = [...spin];
@@ -965,6 +962,11 @@
         };
       }
       return { kind, start, heading, stones, ...ground2 };
+    }
+    if (kind === "hills") {
+      const bump = ([x, y], cx, cy, h, r) => h * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / r);
+      const height = (point) => bump(point, 1.15, 0.72, 0.1, 0.14) + bump(point, 2, 1.1, 0.12, 0.18) - bump(point, 1.7, 0.5, 0.06, 0.1);
+      return { kind, start, heading, stones: [], roughness: () => 0, spatial: true, height };
     }
     const stripe = kind === "gravel" ? [0, WIDTH] : [0.98 + offset * 0.1, 1.65 + offset * 0.1];
     const roughness = ([x]) => kind !== "smooth" && x >= stripe[0] && x <= stripe[1] ? 1 : 0;
@@ -1510,194 +1512,17 @@
     }
   }
 
-  // docs/pillbug/sim.mjs
-  var WIDTH2 = DEFAULT.width;
-  var HEIGHT2 = DEFAULT.height;
-  var DT2 = C.DT;
-  var WALK_UNIT2 = 0.036;
-  var ENERGY2 = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
-  var TURN3 = 2 * Math.PI;
-
-  // docs/pillbug/spatial-view.mjs
-  var TAU = Math.PI * 2;
-  var add3 = (a, b) => a.map((v, i) => v + b[i]);
-  var scale3 = (a, k) => a.map((v) => v * k);
-  var average = (values) => values.reduce((a, b) => a + b, 0) / values.length;
-  var wrap = (index, n) => (index + n) % n;
-  function spatialView(ctx2, canvas2, kit) {
-    const bed = document.createElement("canvas");
-    bed.width = canvas2.width;
-    bed.height = canvas2.height;
-    const ground2 = bed.getContext("2d");
-    const P2 = kit(ctx2);
-    const size = 265, tilt = 0.63;
-    let world2, height, sin, cos;
-    function depth([x, y]) {
-      return (x - WIDTH2 / 2) * sin + (y - HEIGHT2 / 2) * cos;
-    }
-    function project([x, y, z]) {
-      return [
-        canvas2.width / 2 + size * ((x - WIDTH2 / 2) * cos - (y - HEIGHT2 / 2) * sin),
-        canvas2.height / 2 + size * (tilt * depth([x, y]) - 0.86 * z)
-      ];
-    }
-    function polygon(g, points, fill, outline) {
-      g.beginPath();
-      points.forEach((point, i) => {
-        const [x, y] = project(point);
-        if (i === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      });
-      g.closePath();
-      g.fillStyle = fill;
-      g.fill();
-      if (outline) {
-        g.strokeStyle = outline;
-        g.lineWidth = 0.7;
-        g.stroke();
-      }
-    }
-    function setWorld(next, angle) {
-      world2 = next;
-      height = world2.height ?? level;
-      sin = Math.sin(angle);
-      cos = Math.cos(angle);
-      kit(ground2).ground(bed.width, bed.height, 5);
-      const faces = [], nx = 78, ny = 45;
-      const point = (i, j) => {
-        const xy = [WIDTH2 * i / nx, HEIGHT2 * j / ny];
-        return [...xy, height(xy)];
-      };
-      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-        const vertices = [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)];
-        const a = vertices[0], b = vertices[2];
-        const texture2 = world2.roughness(a);
-        const shade = Math.min(20, Math.max(-18, (a[2] - b[2]) * 2300));
-        const speckle = Math.sin(i * 35.17 + j * 57.1) * (2 + 5 * texture2);
-        const color = [211 - 44 * texture2, 181 - 25 * texture2, 137 - 10 * texture2].map((value) => Math.round(value + shade + speckle));
-        faces.push({ vertices, color: `rgb(${color.join(",")})` });
-      }
-      const slab = [point(0, 0), point(nx, 0), point(nx, ny), point(0, ny)];
-      slab.forEach((point2, i) => {
-        const next2 = slab[(i + 1) % slab.length];
-        polygon(ground2, [point2, next2, add3(next2, [0, 0, -0.07]), add3(point2, [0, 0, -0.07])], "#806046");
-      });
-      for (const { vertices, color } of faces.sort((a, b) => average(a.vertices.map(depth)) - average(b.vertices.map(depth)))) {
-        polygon(ground2, vertices, color, color);
-      }
-    }
-    function stone({ position, radius, height: rise = 0.14 }) {
-      const base = height(position) - 0.018;
-      const n = 20;
-      const ring = Array.from({ length: n }, (_, i) => {
-        const t = TAU * i / n;
-        return [position[0] + radius * Math.cos(t), position[1] + radius * Math.sin(t), base];
-      });
-      const rim = ring.map((point) => add3(point, [0, 0, rise]));
-      const crown = rim.map((point) => point.map((v, i) => i === 2 ? v + 0.027 : 0.82 * v + 0.18 * position[i]));
-      const sides = ring.map((point, i) => {
-        const j = (i + 1) % n;
-        const light = 42 + Math.round(13 * Math.cos(TAU * i / n + 2.2));
-        return { points: [point, ring[j], rim[j], rim[i]], top: [rim[i], rim[j], crown[j], crown[i]], light };
-      });
-      for (const side of sides.sort((a, b) => average(a.points.map(depth)) - average(b.points.map(depth)))) {
-        polygon(ctx2, side.points, `hsl(32 13% ${side.light}%)`, "#59483955");
-        polygon(ctx2, side.top, `hsl(37 14% ${side.light + 12}%)`);
-      }
-      polygon(ctx2, crown, "#958673", "#69584a");
-    }
-    function bug2(state) {
-      const { pose, heading, curl } = state;
-      const { center, normal } = pose;
-      const tangent = [
-        Math.cos(heading),
-        Math.sin(heading),
-        -(normal[0] * Math.cos(heading) + normal[1] * Math.sin(heading)) / normal[2]
-      ];
-      const forward = scale3(tangent, 1 / Math.hypot(...tangent));
-      const [a, b, c] = normal, [x, y, z] = forward;
-      const side = [b * z - c * y, c * x - a * z, a * y - b * x];
-      const axes = (x2, y2, z2) => add3(add3(scale3(forward, x2), scale3(side, y2)), scale3(normal, z2));
-      if (curl < 0.97) {
-        ctx2.globalAlpha = 1 - curl;
-        pose.feet.forEach((foot, i) => {
-          const [x2, y2] = state.hips[i];
-          const hip = add3(center, axes(x2 * WALK_UNIT2, y2 * WALK_UNIT2, -0.014));
-          const knee = add3(scale3(add3(hip, foot), 0.5), [0, 0, 0.023]);
-          P2.leg([project(hip), project(knee), project(foot)], [1.2, 0.95, 0.4], { seed: i + 71, w: 1.1 });
-        });
-        ctx2.globalAlpha = 1;
-      }
-      const n = 22, rows = 10;
-      const sphere = world2.spatial && state.posture === "roll";
-      function vertex(row, column2) {
-        const t = Math.PI * row / rows, a2 = TAU * wrap(column2, n) / n;
-        const point = [Math.sin(t) * Math.cos(a2), Math.sin(t) * Math.sin(a2), Math.cos(t)];
-        if (sphere) return add3(center, scale3(rotateBy(pose.rotation, point), 0.036));
-        return add3(center, axes(
-          point[0] * (0.105 - 0.068 * curl),
-          point[1] * (0.044 - 8e-3 * curl),
-          point[2] * (0.03 + 6e-3 * curl)
-        ));
-      }
-      const faces = [];
-      for (let row = 0; row < rows; row++) for (let col = 0; col < n; col++) {
-        const points = [vertex(row, col), vertex(row + 1, col), vertex(row + 1, col + 1), vertex(row, col + 1)];
-        const z2 = average(points.map((v) => v[2]));
-        const shade = Math.round(36 + 340 * (z2 - center[2]) - (col % 3 === 0 ? 8 : 0));
-        faces.push({ points, order: average(points.map(depth)) + z2 * 0.65, shade });
-      }
-      for (const { points, shade } of faces.sort((a2, b2) => a2.order - b2.order)) {
-        polygon(ctx2, points, `hsl(26 37% ${shade}%)`, "#492d2059");
-      }
-      WHISKERS.forEach(({ angle, reach }, i) => {
-        const pressure = state.senses.whiskers[i];
-        if (pressure <= 0.04) return;
-        const d = reach * (1 - pressure);
-        const tip = [center[0] + d * Math.cos(heading + angle), center[1] + d * Math.sin(heading + angle), center[2]];
-        P2.seg(...project(center), ...project(tip), { w: 1.1, a: 0.55, ends: false });
-      });
-    }
-    function draw2(state, trail2) {
-      ctx2.drawImage(bed, 0, 0);
-      P2.trail(trail2.map((xy) => project([...xy, height(xy) + 3e-3])), { a: 0.33, w: 1.8 });
-      const [sx, sy] = project([...state.goal, height(state.goal) + 4e-3]);
-      P2.smudge(sx, sy, 25, 16, { tint: "moss", a: 0.63 });
-      P2.circle(sx, sy, 18, { w: 1.25, a: 0.56, seed: 33 });
-      P2.label("shelter", sx, sy - 24, { align: "center", size: 15 });
-      const objects = [
-        ...world2.stones.map((rock) => ({ position: rock.position, draw: () => stone(rock) })),
-        { position: state.position, draw: () => bug2(state) }
-      ];
-      objects.sort((a, b) => depth(a.position) - depth(b.position)).forEach((item) => item.draw());
-    }
-    function pick(px, py) {
-      const u = (px - canvas2.width / 2) / size;
-      const v = (py - canvas2.height / 2) / size;
-      let x = WIDTH2 / 2, y = HEIGHT2 / 2, z = 0;
-      for (let i = 0; i < 8; i++) {
-        const depth2 = (v + 0.86 * z) / tilt;
-        x = WIDTH2 / 2 + cos * u + sin * depth2;
-        y = HEIGHT2 / 2 - sin * u + cos * depth2;
-        z = height([x, y]);
-      }
-      return [x, y];
-    }
-    return { setWorld, draw: draw2, pick };
-  }
-
   // docs/pillbug/view.mjs
   var $ = (id) => document.getElementById(id);
   var canvas = $("garden");
   var ctx = canvas.getContext("2d");
   var P = Pyro.kit(ctx);
-  var relief = spatialView(ctx, canvas, Pyro.kit);
   var W = canvas.width;
   var H = canvas.height;
-  var scale4 = 320;
-  var left = (W - WIDTH * scale4) / 2;
-  var top = (H - HEIGHT * scale4) / 2;
-  var map = ([x, y]) => [left + scale4 * x, top + scale4 * y];
+  var scale3 = 320;
+  var left = (W - WIDTH * scale3) / 2;
+  var top = (H - HEIGHT * scale3) / 2;
+  var map = ([x, y]) => [left + scale3 * x, top + scale3 * y];
   var far = [2.55, 0.82];
   var near = [0.55, 0.82];
   var colors = { ground: Pyro.tint("ochre", 0.13), shell: Pyro.tint("clay", 0.29) };
@@ -1753,12 +1578,12 @@
   function drawGround() {
     const g = ground.ctx;
     ground.ground(W, H, 5);
-    const x = WIDTH * scale4, y = HEIGHT * scale4;
+    const x = WIDTH * scale3, y = HEIGHT * scale3;
     g.fillStyle = colors.ground;
     g.fillRect(left, top, x, y);
     ground.stippleRect(left, top, x, y, { n: 1500, even: true, side: "even", a: 0.11, seed: 48, dot: 1.5 });
     if (world.stripe && world.kind !== "smooth") {
-      const [a, b] = world.stripe.map((v) => left + v * scale4);
+      const [a, b] = world.stripe.map((v) => left + v * scale3);
       g.fillStyle = Pyro.tint("ash", 0.14);
       g.fillRect(a, top, b - a, y);
       ground.stippleRect(a, top, b - a, y, { n: 1400, side: "even", a: 0.23, seed: 2 });
@@ -1769,10 +1594,11 @@
         ground.ball(px, py, r, { ry: r * 0.66, n: 10, a: 0.42, sa: 0.27, seed: i, wash: Pyro.tint("ash", 0.24) });
       }
     }
+    if (world.height) drawSlopes(g, x, y);
     if (world.height) {
       for (let py = 2; py < y; py += 4) {
         for (let px = 2; px < x; px += 4) {
-          const point = [px / scale4, py / scale4];
+          const point = [px / scale3, py / scale3];
           const rough = world.roughness(point);
           if (!rough) continue;
           g.fillStyle = Pyro.tint("ash", 0.19 + 10 * world.height(point));
@@ -1790,7 +1616,7 @@
       }
     }
     world.stones.forEach(({ position, radius }, i) => {
-      const [px, py] = map(position), r = radius * scale4;
+      const [px, py] = map(position), r = radius * scale3;
       ground.smudge(px + 7, py + 7, r + 5, r + 2, { a: 0.51 });
       ground.ball(px, py, r, { n: 650, a: 0.9, sa: 0.77, seed: i + 39, wash: Pyro.tint("ash", 0.55) });
       ground.curve([
@@ -1806,7 +1632,33 @@
     if (world.stripe && world.kind !== "gravel") ground.label("smooth ground", left + 10, top - 12, { size: 18, a: 0.73 });
     if (world.stripe && world.kind !== "smooth") {
       const middle = (world.stripe[0] + world.stripe[1]) / 2;
-      ground.label("gravel", left + middle * scale4, top - 12, { align: "center", size: 18, a: 0.82 });
+      ground.label("gravel", left + middle * scale3, top - 12, { align: "center", size: 18, a: 0.82 });
+    }
+  }
+  function drawSlopes(g, w, h) {
+    const step = 3, d = step / scale3, levels = 0.02;
+    const cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
+    const z = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) z[j * cols + i] = world.height([i * d, j * d]);
+    for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) {
+      const gx = (z[j * cols + i + 1] - z[j * cols + i - 1]) / (2 * d);
+      const gy = (z[(j + 1) * cols + i] - z[(j - 1) * cols + i]) / (2 * d);
+      const lit = -(gx * -0.7 + gy * -0.7);
+      const shade = Math.max(-1, Math.min(1, lit * 3));
+      if (Math.abs(shade) < 0.03) continue;
+      g.fillStyle = shade < 0 ? `rgba(58,34,16,${0.62 * -shade})` : `rgba(255,248,226,${0.5 * shade})`;
+      g.fillRect(left + i * step - step / 2, top + j * step - step / 2, step, step);
+    }
+    g.fillStyle = "rgba(58,34,16,0.55)";
+    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+      const a = Math.floor(z[j * cols + i] / levels);
+      if (a !== Math.floor(z[j * cols + i + 1] / levels) || a !== Math.floor(z[(j + 1) * cols + i] / levels)) {
+        if (Pyro.hn(i * 7.1 + j * 13.3) < 0.18) continue;
+        const r = 0.7 + 0.6 * Pyro.hn(i * 3.3 + j * 1.7);
+        g.beginPath();
+        g.arc(left + i * step, top + j * step, r, 0, 7);
+        g.fill();
+      }
     }
   }
   function drawShelter(state) {
@@ -1831,7 +1683,7 @@
       ctx.globalAlpha = 1 - tuck;
       state.hips.forEach(([hx, hy], i) => {
         const [fx, fy] = state.feet[i], side = Math.sign(hy);
-        const unit = WALK_UNIT * scale4;
+        const unit = WALK_UNIT * scale3;
         const hip = [hx * unit, hy * unit];
         const foot = [fx * unit, (fy - side * state.lift[i] * 0.25) * unit];
         const knee = [(hx + fx) * unit / 2 + 1.8, (hy + fy) * unit / 2 + side * 4.5];
@@ -1863,10 +1715,6 @@
     ctx.restore();
   }
   function draw(state) {
-    if ($("camera").value === "relief") {
-      relief.draw(state, trail);
-      return;
-    }
     ctx.drawImage(texture, 0, 0);
     P.trail(trail.map(map), { a: 0.32, w: 2, every: 2 });
     if ($("sensing").value === "feelers") {
@@ -1874,8 +1722,8 @@
       const c = Math.cos(state.heading), s = Math.sin(state.heading);
       state.senses.tips.forEach((value, i) => {
         const lateral = FEELER_SPREAD * (i === 0 ? 1 : -1);
-        const px = x + scale4 * (FEELER_ARM * c - lateral * s);
-        const py = y + scale4 * (FEELER_ARM * s + lateral * c);
+        const px = x + scale3 * (FEELER_ARM * c - lateral * s);
+        const py = y + scale3 * (FEELER_ARM * s + lateral * c);
         P.seg(x, y, px, py, { w: 0.65, a: 0.29, ends: false });
         P.circle(px, py, value ? 5 : 3, { w: 1.2, a: value ? 0.85 : 0.5, seed: i + 74 });
       });
@@ -1885,7 +1733,7 @@
       WHISKERS.forEach(({ angle, reach }, i) => {
         const pressure = state.senses.whiskers[i];
         if (pressure <= 0.03) return;
-        const length3 = scale4 * reach * (1 - pressure), direction2 = state.heading + angle;
+        const length3 = scale3 * reach * (1 - pressure), direction2 = state.heading + angle;
         const tip = [origin[0] + length3 * Math.cos(direction2), origin[1] + length3 * Math.sin(direction2)];
         P.seg(...origin, ...tip, { w: 1.25, a: 0.52, ends: false });
         P.circle(...tip, 3.5, { w: 1.35, a: 0.85, seed: 93 + i });
@@ -1893,8 +1741,8 @@
     }
     drawShelter(state);
     drawBug(state);
-    P.seg(left + 3, H - 19, left + 0.25 * scale4, H - 19, { w: 1, a: 0.55, ends: false });
-    P.label("25 cm", left + 0.25 * scale4 + 8, H - 14, { size: 16, a: 0.68 });
+    P.seg(left + 3, H - 19, left + 0.25 * scale3, H - 19, { w: 1, a: 0.55, ends: false });
+    P.label("25 cm", left + 0.25 * scale3 + 8, H - 14, { size: 16, a: 0.68 });
   }
   var ticks = 0;
   var jumps = 0;
@@ -1970,11 +1818,7 @@
     trail = [];
     budget = startTime = 0;
     drawGround();
-    setCamera();
-  }
-  function setCamera() {
-    $("azimuthRow").hidden = $("camera").value !== "relief";
-    relief.setWorld(world, $("azimuth").valueAsNumber * Math.PI / 180);
+    for (const b of document.querySelectorAll("#arenas button")) b.setAttribute("aria-pressed", String(b.dataset.ground === kind));
     refresh();
   }
   function refresh() {
@@ -2009,8 +1853,10 @@
   });
   $("gapWidth").addEventListener("change", restart);
   $("gapTrial").addEventListener("change", restart);
-  $("camera").addEventListener("change", setCamera);
-  $("azimuth").addEventListener("input", setCamera);
+  for (const b of document.querySelectorAll("#arenas button")) b.addEventListener("click", () => {
+    $("ground").value = b.dataset.ground;
+    $("ground").dispatchEvent(new Event("change"));
+  });
   $("sensing").addEventListener("change", restart);
   $("scentMode").addEventListener("change", restart);
   $("near").addEventListener("click", () => {
@@ -2035,7 +1881,7 @@
     const rect = canvas.getBoundingClientRect();
     const px = (event.clientX - rect.left) * W / rect.width;
     const py = (event.clientY - rect.top) * H / rect.height;
-    const [x, y] = $("camera").value === "relief" ? relief.pick(px, py) : [(px - left) / scale4, (py - top) / scale4];
+    const [x, y] = [(px - left) / scale3, (py - top) / scale3];
     if (x >= 0 && x <= WIDTH && y >= 0 && y <= HEIGHT) place([x, y]);
   });
   function animate(now) {
