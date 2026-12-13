@@ -47,6 +47,9 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m volumes", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    grow = commands.add_parser("grow", help="Develop a local pulse ring from 'Flash every N ticks'")
+    grow.add_argument("request")
+    grow.add_argument("--out", type=Path, required=True, help="New development directory")
     build = commands.add_parser("build", help="Compile a descriptor into an artifact (or a Godot script)")
     build.add_argument("descriptor", type=Path)
     build.add_argument("--out", required=True, type=Path, help="Write to a fresh artifact path")
@@ -66,7 +69,10 @@ def main():
 
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
-        if args.command == "build":
+        if args.command == "grow":
+            from .genome import export
+            export(args.request, args.out)
+        elif args.command == "build":
             descriptor = json.loads(args.descriptor.read_text(encoding="utf-8"))
             target = "drf" if args.reference and args.target == "auto" else args.target
             if target == "godot":

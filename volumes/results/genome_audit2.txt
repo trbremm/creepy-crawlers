@@ -1,0 +1,16 @@
+4 cells/sign/steps/slots 4 1 4 10
+6 cells/sign/steps/slots 6 1 6 14
+8 cells/sign/steps/slots 4 -1 7 16
+  match {'cells': 4, 'closed': True, 'sign': -1, 'moves': [[1, 1], [2, 1]], 'steps': 7, 'slots': 16, 'flashes': [0, 8, 16, 24, 32], 'passed': True}
+  match {'cells': 8, 'closed': True, 'sign': 1, 'moves': [[3, 1], [4, 1]], 'steps': 8, 'slots': 18, 'flashes': [0, 8, 16, 24, 32], 'passed': True}
+  reversed sign {'steps': 4, 'slots': 10, 'flashes': [0, 4, 8, 12, 16, 20, 24, 28, 32], 'passed': False}
+  separate toggle {'steps': 10, 'slots': 22, 'flashes': [0, 8, 16, 24, 32], 'passed': True}
+  unrestricted clock {'steps': 2, 'slots': 24, 'flashes': [0, 8, 16, 24, 32], 'passed': True}
+10 cells/sign/steps/slots 10 1 10 22
+  match {'cells': 10, 'closed': True, 'sign': 1, 'moves': [[4, 1], [5, 1]], 'steps': 10, 'slots': 22, 'flashes': [0, 10, 20, 30, 40], 'passed': True}
+  reversed sign {'steps': 13, 'slots': 28, 'flashes': [0, 20, 40], 'passed': False}
+  unrestricted clock {'steps': 2, 'slots': 30, 'flashes': [0, 10, 20, 30, 40], 'passed': True}
+12 cells/sign/steps/slots 6 -1 9 20
+14 cells/sign/steps/slots 14 1 14 30
+16 cells/sign/steps/slots 8 -1 11 24
+All seven even periods passed. Six odd periods rejected.

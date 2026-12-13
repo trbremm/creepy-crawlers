@@ -37,10 +37,16 @@
   }
 
   // One stationary recording in g, sensor frame, host times in seconds.
-  function record(kind, d, seed, bench = null) {
+  function record(kind, d, seed, bench = null, onsets = null) {
     const R = rng(seed), p = params(d, R), n = Math.round(DURATION / GRID);
     const world = Array.from({length: n}, () => [0, 0, 1]);
     const taps = [];
+    if (onsets !== null) {
+      if (kind !== 'phrase' || !Array.isArray(onsets) ||
+          onsets.some((t,i) => !Number.isFinite(t) || t < 1 || t >= DURATION || (i && t <= onsets[i-1])))
+        throw RangeError('Expected ordered phrase onsets after quiet calibration');
+      taps.push(...onsets);
+    }
     if (kind === 'single') taps.push(R.uniform(1.3, 2.6));
     if (kind === 'quick') { taps.push(R.uniform(1.3, 2.0)); taps.push(taps[0] + R.uniform(.22, .40)); }
     if (kind === 'spaced') { taps.push(R.uniform(1.3, 1.9)); taps.push(taps[0] + R.uniform(.72, 1.0)); }
