@@ -304,6 +304,10 @@ def main():
         if mode == "pulse":
             sub.add_argument("--bearing", type=bounded(-180, 180), default=0.0,
                              help="Pulse direction in arena degrees, positive to the left")
+            sub.add_argument("--units", type=int, default=20, choices=range(1, MAX_MOTOR + 1),
+                             metavar=f"1..{MAX_MOTOR}", help="Motor units of the push (default 20)")
+            sub.add_argument("--pulse-seconds", type=bounded(0.1, 1.5), default=0.3,
+                             help="Length of the push; the rest of --seconds records the stop")
         if mode == "deploy":
             sub.add_argument("module", help="BOLT controller returning signed left and right motor units")
             sub.add_argument("--motor-limit", type=int, default=MAX_MOTOR, metavar="1..255")
@@ -345,7 +349,7 @@ def main():
         args.gain = 200
 
         def pulse(sample, frame):
-            return dict(speed=0.1 if 0.3 <= sample["t"] < 0.6 else 0.0,
+            return dict(speed=args.units / args.gain if 0.3 <= sample["t"] < 0.3 + args.pulse_seconds else 0.0,
                         heading=math.radians(args.bearing))
 
         context = nullcontext(pulse)
@@ -357,7 +361,8 @@ def main():
                          period_ms=PERIOD_MS, heading_zero=getattr(args, "heading_zero", None),
                          motor_limit=getattr(args, "motor_limit", None),
                          gain=getattr(args, "gain", None), controller=getattr(args, "module", None),
-                         bearing=getattr(args, "bearing", None)))
+                         bearing=getattr(args, "bearing", None), units=getattr(args, "units", None),
+                         pulse_seconds=getattr(args, "pulse_seconds", None)))
         run_body(connected(toy), args, trace, step)
 
 
