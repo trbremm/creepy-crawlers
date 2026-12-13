@@ -23,13 +23,13 @@ label{font:22px Georgia,serif}select{font-size:19px;padding:6px 10px}
 aside{padding:10px 0}article{border-top:1px solid #c9ab7c;padding-top:16px;margin-top:20px}
 a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
 @media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:12px}main{margin-top:8px}header{gap:16px}footer{gap:5px;padding:8px}button{padding:8px 11px;font-size:14px}#note{min-height:0}}
-</style></head><body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+</style><link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head><body>
 <style>
 body{color-scheme:light}header{margin-bottom:16px}h1{font-size:clamp(34px,4.4vw,55px)}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-nav button[aria-pressed=true]{background:#67371d;color:#fff4d8}
+#species{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#species button[aria-pressed=true]{background:#67371d;color:#fff4d8}
 canvas{aspect-ratio:720/470;touch-action:none;cursor:crosshair}
 figure{top:8px}aside{padding:0}article{margin-top:16px}
 #hint{font:20px/1.35 Georgia;margin:12px 0 16px}
@@ -41,12 +41,12 @@ figure{top:8px}aside{padding:0}article{margin-top:16px}
 #stats{display:flex;justify-content:space-between;margin:9px 0}
 #tip{font-size:15px}#legend{font-size:14px;margin:9px 0;color:#6b482d}
 @media(min-width:851px){section{grid-template-columns:minmax(0,1fr) 320px}figure{max-width:calc((100vh - 95px)*1.53)}}
-@media(max-width:600px){nav button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
+@media(max-width:600px){#species button{font-size:14px;padding:7px 10px}main{width:95%}#clock{font-size:12px}#legend{font-size:13px}}
 </style>
 <main>
 <header><div><small>DrFrankenstein &nbsp; / &nbsp; Living circuits</small><h1>Five little nervous systems</h1></div>
 <a href="genome.html">Grow a pulse ↗</a></header>
-<nav aria-label="Choose a body"></nav>
+<nav id="species" aria-label="Choose a body"></nav>
 <section>
 <div><figure id="stage">
 <canvas width="1440" height="940" aria-label="Live creature and the cells that drive it"></canvas>

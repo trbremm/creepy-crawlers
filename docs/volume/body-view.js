@@ -121,7 +121,7 @@ function reset(kind){
   $('#tag').textContent=name;$('#title').textContent=title;$('#hint').textContent=hint;
   $('#action').textContent=action;$('#tip').textContent=tip;
   $('#count').textContent=sim.brain.cells.length+' cells';
-  for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.id===kind));
+  for(const btn of document.querySelectorAll('#species button'))btn.setAttribute('aria-pressed',String(btn.id===kind));
   const box=$('#meters');box.replaceChildren();
   for(const group of ['inputs','outputs']){
     const label=document.createElement('small');label.textContent=group;box.append(label);
@@ -140,7 +140,7 @@ function place(x,y){
   Object.assign(sim.cue,{x,y,on:true});draw();
 }
 for(const [kind,[name]] of Object.entries(text)){
-  const btn=document.createElement('button');btn.id=kind;btn.textContent=name;btn.onclick=()=>reset(kind);$('nav').append(btn);
+  const btn=document.createElement('button');btn.id=kind;btn.textContent=name;btn.onclick=()=>reset(kind);$('#species').append(btn);
 }
 $('#pause').onclick=()=>{playing=!playing;draw()};
 $('#step').onclick=()=>{playing=false;advance()};
