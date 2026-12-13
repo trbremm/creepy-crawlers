@@ -1,0 +1,14 @@
+## 2026-12-12 22:50 — Prediction: a body sense learned from sole pressure replaces the ideal COM input
+
+
+**Why.** The support scaffold (biped/growth_support.py) reads the ideal centre of mass. This is the first scaffold to replace in the toddler (coordinator 20:53: trained senses first, then a real step). The lean answer is a body map: the COM over each foot as a linear function of felt joint angles and pelvis tilt. The body learns it from its own soles while it stands on two feet.
+
+**Built.** `biped/growth_sense.py` (BodySense): 29 joint angles + pelvis roll/pitch + bias → COM offset (lateral, fore-aft) over each foot, in sole coordinates and hip-height units. Velocity = the same map times the felt joint rates. Teacher (reference only, never at run time): centre of pressure under both soles while both carry ≥10% of the weight. Rule: recursive least squares, forgetting time 200 T. Live tuning (BOLT rule): on two feet the low-passed mismatch between sense and pressure reopens learning above 30% and closes it below 15%. `growth_support.Support(sense=...)` takes it. The scaffold was refactored to read COM relative to each foot (`ideal_rel`), and matches the old controller to 2e-7 rad over a full episode.
+
+**Found while building (an interesting failure).** The first practice swayed the toddler every 8 T and learned from the pressure centre. The map came out no better than its mean. Reason: the pressure centre is not the weight plus noise. It is COM − (h/g)·ẍ, and for a sway that term is in phase and about 60% of the swing, so it never averages out. Slow practice fixes it: a sway period of 30–50 T, wiggles 5× slower. Teacher-vs-truth error falls from .064 L to .005 L. Sole-frame targets (pressure maps report in the sole's own frame) fixed a slow drift from foot yaw. LMS reached only 1–1.4% L in 600 T; RLS reaches .2–.3% L (toddler ≈ 1 mm, adult ≈ 3 mm).
+
+**Test.** Practice 600 T on two feet at g = 0, seeds 1–3 (toddler gains `growth_toddler_s<s>.json` drive the scaffold during practice). Then for g = 0, .5, 1, run the episode (shift, lift, recover; kick ×3; 8 test seeds × 2 sides) with the support reading (a) ideal COM, (b) the frozen toddler map, (c) the toddler map after 40 T of live tuning on two feet at that size.
+
+**Prediction.** (b) = (a) on the toddler (≥ 15/16). Frozen map at g = 1: map error grows (proportions change: head 18% → 8% of mass) but stays under ~1% L, because the outputs are in body units. Recovery drops by ≤ 3/16. (c) recovers to (a) everywhere, with the surprise gate opening at g = 1 and maybe not at g = .5.
+
+**What would change my mind.** If (b) fails on the toddler, the support needs something the map lacks (the COM velocity from joint rates may be too noisy). If the frozen map carries perfectly to the adult, the growth-by-design units already do the tuning, and live tuning is not needed for this sense.
