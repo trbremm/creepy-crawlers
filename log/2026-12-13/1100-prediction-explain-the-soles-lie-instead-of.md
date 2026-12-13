@@ -44,3 +44,15 @@ Follows LOG 10:33 (trust gates). Person 10:30: cognition, not tuning. Coordinato
 **Test.** A gate on the sense's own novelty: f'Pf, how far this felt pose is from the poses it learned on (the RLS leverage; `trust.py` kind `novel`, K = 2). Seeds 1-3, gains frozen, same eval.
 - **Prediction:** novel beats none at adult size (> 32/48), comes near the tilt rule (41/48), and its mean trust is high (> .9).
 - **Would change my mind:** novel does no better than none. Then pose leverage is not the mechanism either, and the tilt rule helps for a reason not yet named.
+
+**Novel results** (`trust_s*_novel.json`): 88/192 overall, adult 24/48 (seed adults 16 / 0 / 8), mean trust .87.
+- **Prediction failed.** It is worse than none.
+
+**A suspicion about the measure.**
+- Seed 3's adult flips between 16/16 (none, tilt: identical maps) and 8/16 (EVERY soft gate, even K = 4 at trust .92, and both explain runs).
+- Seed 2's adult is 0-9 everywhere.
+- These binary flips (one side on or off) suggest the frozen-gain recovery test sits on a knife edge. Small changes in the map may flip a whole side, so the gate comparisons above may be within the noise of practice itself.
+
+**Control (should have come first; cf. the integrator's L50).**
+- Same eval, no gate, two other practice seeds (`--pseed 9000, 10000`), seeds 1-3.
+- If the totals spread by more than about 20/192, or adult by about 10/48, the gate differences above are not evidence.

@@ -50,6 +50,7 @@ def main():
     ap.add_argument('--practice_T', type=float, default=240.0)
     ap.add_argument('--K', type=float, default=2.0, help='trust falls off at K x the cue\'s running mean')
     ap.add_argument('--explain', choices=('head', 'com'), default=None, help='learn the teacher\'s lie with this acceleration cue (explain.py)')
+    ap.add_argument('--pseed', type=int, default=8000, help='practice seed base (control: change it to see how much practice alone moves the result)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     s, t0 = a.seed, time.time()
@@ -71,7 +72,7 @@ def main():
         else:
             S = GS.BodySense(len(W[0]), W)
         S.P = np.eye(S.P.shape[0]) * 0.1
-        S, hist, _ = GS.practice(g, 8000 + 10 * s + k, a.practice_T, sense=S, p=scaffold, force_open=True,
+        S, hist, _ = GS.practice(g, a.pseed + 10 * s + k, a.practice_T, sense=S, p=scaffold, force_open=True,
                                  lifts=True, get_up=True, gate=None if a.gate == 'none' else gate)
         W = S.Wm.tolist()
         lie = np.round(S.B, 4).tolist() if a.explain else None
@@ -90,7 +91,7 @@ def main():
         print(json.dumps({k2: v for k2, v in row.items() if k2 != 'map'}), flush=True)
     Path(a.out).write_text(json.dumps({'seed': s, 'gate': a.gate, 'gains': f'growth_live_tilt_s{s}.json rows[-1]',
                                        'scaffold': f'growth_toddler_s{s}.json', 'start_map': f'sense_toddler_lifts2_s{s}.json',
-                                       'practice_T': a.practice_T, 'K': a.K, 'explain': a.explain, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
+                                       'practice_T': a.practice_T, 'K': a.K, 'explain': a.explain, 'pseed': a.pseed, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
 
 
 if __name__ == '__main__':
