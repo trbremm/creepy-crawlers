@@ -42,3 +42,8 @@ Earlier list (Director, 12-12 22:00, partly superseded):
 2. Rung 5: a per-column version of F (the copy predicts each column's flow), so a small object moving on its own is the per-column residual.
 3. Put the copy into the flying fruit fly (fly/fly.py turns by halteres + hand flow): replace the hand flow with eye flow minus F.
 4. Adaptation rung for a real camera.
+
+**Update 12-13 02:55 (rung 5a, figure from flow).** Shelf eye finds a figure on a moving background 0.32-0.35 (chance 0.25), camouflage control
+higher; a local-motion medulla school (`localmed.py`, s1/s5/s6) 0.33-0.39, failed 3/3; hand Reichardt baseline per column corr 0.14-0.28 with
+true local motion, worse at 24-32 columns. Column motion is dominated by local texture loudness (rung 2c's fault, unaveraged). Next: opposing
+motion by SIGN (fly FD cells), not magnitude. LOG 2026-12-13 02:21.
