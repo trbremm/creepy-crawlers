@@ -36,6 +36,11 @@ ASSEMBLIES = ROOT/"volumes"/"assemblies"
 RANGES = json.loads((ROOT/"volumes"/"school_ranges.json").read_text(encoding="utf-8"))["families"]
 
 
+# Functions the bug needs that the ladder's vocabulary (volumes/ladder.py FUNCTIONS, IR thread) lacks: added here
+# only, in this process, and reported as an ask. "turn" is the half-turn mirror op (geometry, L06).
+EXTRA_FUNCTIONS = {"step": dict(jobs=("leg",), ops=("turn",))}
+
+
 class Trace(list):
     def add(self, rule, lesson, did, kind):
         self.append(dict(rule=rule, lesson=lesson, did=did, evidence=kind))
@@ -54,7 +59,7 @@ def ramp(n, step=0.05):
     return [round(step*(k + 1), 4) for k in range(n)]
 
 
-def derive_sheet(card, T):
+def derive_sheet(card, T, rules="general"):
     """Want lines from the card's needs, senses, actions and body, by rules G1-G5; clash rows by templates C*."""
     tick, N, nums = card["tick_ms"], card["body"]["segments"], card["numbers"]
     beat = nums["beat_ticks"]
@@ -70,9 +75,27 @@ def derive_sheet(card, T):
     act = next(iter(card["actions"]))           # the one action ring (joint angles along the chain)
     head_made = []                               # (port, meaning, range, signed) of wants the head makes for the joints
 
+    general = rules == "general"
+    leg_act = next((a for a, x in card["actions"].items() if x.get("at") == "legs"), None)
+    own = next((n for n, x in card["senses"].items() if x.get("proprio")), None)
     for need in card["needs"]:
         sense = card["senses"][need["sensed_by"]]
         eye = need["sensed_by"]
+        # G1b (added 12-13 for the bug, out of sample): a mirror pair of senses already says the side -> turn toward
+        if general and need.get("approach") and sense["code"] == "pair" and "mirror" in sense.get("layout", ""):
+            root["ports"]["s"] = port("internal", "dip", [-nums["steer_max"], nums["steer_max"]],
+                                      "steer: + = turn left, toward the brighter left eye", tick)
+            head["wants"].append(dict(
+                id="turn", does="turn_toward", senses=[eye], acts=["s"],
+                clash=dict(situations=[{eye: [1.0, 0.0], "tick": 0}, {eye: [0.0, 1.0], "tick": 0}],
+                           expect=[dict(port="s", tick=2, case=0, interval=[0.05, nums["steer_max"]], reads="sign"),
+                                   dict(port="s", tick=2, case=1, interval=[-nums["steer_max"], -0.05], reads="sign")],
+                           rules_out=f"turning away from the {need['what']}, or toward the dimmer eye"),
+                paraphrases=dict(keep=f"Turn toward the eye that sees more {need['what']}.",
+                                 change=f"Turn toward the eye that sees less {need['what']}.")))
+            head_made.append(("s", "steer", nums["steer_max"], True))
+            T.add("G1b approach (pair)", "L37 (mirror sides), shelf job seek", f"need {need['what']} + mirror pair {eye} -> turn_toward ({eye}->s)",
+                  "measured on the bug (seek parts); added after stage 1 missed it")
         # G1: approach + a directional ring that reports the needed thing -> locate (side) then turn toward it
         if need.get("approach") and sense["code"] == "ring" and "direction" in sense.get("layout", ""):
             n = sense["size"]
@@ -124,7 +147,7 @@ def derive_sheet(card, T):
                   "given by the card (the card names the reaction; no rule invents it)")
 
     # G3: locomotion by undulation over N joints -> a clock and a travelling wave, one slice per joint
-    if card["body"]["locomotion"] == "undulate":
+    if card["body"]["locomotion"] == "undulate" or (general and card["body"]["locomotion"] == "walk"):
         root["ports"]["c"] = port("internal", "arrow", [-1, 1], f"body clock phase arrow, period {beat} ticks", tick)
         root["ports"]["y"] = port("internal", "ring", [-1, 1], "clock copy at each joint, delayed one tick per joint",
                                   tick, N)
@@ -175,6 +198,26 @@ def derive_sheet(card, T):
           f"{len(head_made)} head-made wants read at {N} joints -> {len(head_made)} relay lines; sharing is a plan pass, not a want",
           "measured on the fish (PRs 296, 303); inferred elsewhere")
 
+    if card["body"]["locomotion"] == "walk" and general and leg_act:
+        # G5b (added for the bug): each leg steps from the wave and steer of its segment and its own state; right legs mirrored
+        senses = ["y"] + [f"{p}_k" for p, *_ in head_made] + ([own] if own else [])
+        joint["id"] = "leg"
+        joint["wants"].append(dict(
+            id="step", does="step", senses=senses, acts=[leg_act],
+            clash=dict(situations=[{"y": 0.5, "tick": 0}, {"y": -0.5, "tick": 0}],
+                       expect=[dict(port=leg_act, tick=2, differ=[0, 1], min_gap=0.05)],
+                       rules_out="a leg that ignores the wave (template: a second reader must add the stance/swing rows)"),
+            paraphrases=dict(keep="Swing each leg with the beat of its segment, leaning with the steer.",
+                             change="Swing every leg at once, whatever the beat.")))
+        T.add("G5b step", "L06 (sign changes by geometry: right legs through a half turn); L07 (school a chain as a chain)",
+              f"walk on {card['body']['segments']} x {card['body'].get('legs_per_segment', 2)} legs -> one step line per leg "
+              f"({', '.join(senses)} -> {leg_act}), right side mirrored", "measured on the bug; added after stage 1 missed it")
+        T.add("G6 twist?", "L98 (a twist multiplies)", "no rule asks for a steer-dependent stride gain: the twist the hand bug "
+              "carries came from the arena's search (stage DT), not from the body; not added", "a design the rules cannot derive")
+        root["scopes"] = [head, body, cord, joint]
+        return dict(format="wants-sheet", version=1, sentence=card["sentence"], written_by="autobrain (claude:e7zbqv)",
+                    judged_by="pending: generated from a body card; clashes are templates, a second reader has not judged them",
+                    source=f"autobrain/design.py from {card['name']}.body.json", scope=root)
     # G5: the action ring mixes the joint's wave, vigour and steer (per-joint scope)
     amp, gs = nums["wave_amp"], nums["steer_gain"]
     f = lambda s, v, y: round(amp*v*y - gs*s, 6)   # noqa: E731
@@ -249,7 +292,7 @@ def rank(rows, jobs, layout, lowerable, upstream=None):
     for r in rows.values():
         if r["job"] not in jobs or "no_hand" in r["missing"] or "port" in r["missing"]:
             continue                                             # a part fed by a hand scaffold cannot serve alone
-        if upstream and writes(upstream) and reads(r["id"]) != writes(upstream):
+        if upstream and writes(upstream) and reads(r["id"]) and reads(r["id"]) != writes(upstream):
             continue
         _, passed = D.density_record(meta(r["id"]))
         asm = assembly_for(r["id"], *layout) if layout else None
@@ -276,6 +319,16 @@ def derive_plan(sheet, card, T, lowerable, port_match=True):
             T.add("P1 ring length", "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
                   f"{want}: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = {beat//2 - 1}",
                   "measured on two rings")
+        if does == "step" and card["body"].get("mirror") == "left-right":
+            cands = rank(rows, jobs, None, lowerable)
+            by = [dict(kind="op", made_of="geometry", op="turn", params=dict(angle="half", where="right legs' (wave, steer)"))]
+            if cands:
+                key, pid, asm, passed, r = cands[0]
+                by.append(dict(kind="part", id=pid, density=1))
+                T.add("P2 door", "door conditions", f"{want}: {pid} ({r['status']}, misses {r['missing'] or 'nothing'}) of {len(cands)}", "measured (door report)")
+            T.add("P10 mirror", "L06", f"{want}: right legs hear (wave, steer) through a half turn: geometry, no second part", "measured on the bug")
+            plan.append(dict(want=want, by=by))
+            continue
         if does in ("mix",):
             by = [dict(kind="op", made_of="hand rule", op="gain", retire="a trained mixer cell per joint"),
                   dict(kind="op", made_of="hand rule", op="product",
@@ -453,11 +506,19 @@ def main(argv=None):
     cli.add_argument("--clash", action="store_true", help="lower the lowerable plan and rerun every clash")
     cli.add_argument("--no-port-match", action="store_true", help="ablation: rank parts by the door alone")
     cli.add_argument("--mutants", action="store_true", help="also count the standard wrong builds each sheet kills")
+    cli.add_argument("--rules", choices=("general", "fish"), default="general",
+                     help="fish = the rule set merged in PR 321, before the bug (stage 1 of the out-of-sample test)")
     a = cli.parse_args(argv)
     card = json.loads(a.card.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     T = Trace()
-    sheet = derive_sheet(card, T)
+    try:
+        sheet = derive_sheet(card, T, a.rules)
+    except KeyError as err:
+        print(f"designer stopped: the card lacks {err} (a fish-only rule ran on this body)")
+        return 1
+    if card["name"] != "fish":
+        return other_body(a, card, sheet, T)
     e, lines = L.check_sheet(sheet)
     print(f"generated sheet: {len(lines)} want lines, ladder check errors {len(e)}", *e, sep="\n  ")
     hand = json.loads(a.hand_sheet.read_text(encoding="utf-8"))
@@ -499,6 +560,44 @@ def main(argv=None):
     same = sum(r["same"] for r in report["sheet_vs_hand"]["wants"])
     print(f"sheet vs hand: {same} of {len(report['sheet_vs_hand']['wants'])} want lines identical in function and wiring; "
           f"{sum(r['same'] for r in report['sheet_vs_hand']['ports'])} of {len(report['sheet_vs_hand']['ports'])} ports identical")
+    return 0
+
+
+def other_body(a, card, sheet, T):
+    """A body without a lowering template: sheet + plan, ladder check with and without the extra vocabulary, and a
+    line-by-line comparison with the hand reference autobrain/bodies/<name>.hand.json."""
+    name = card["name"]
+    e0, _ = L.check_sheet(sheet)
+    L.FUNCTIONS.update(EXTRA_FUNCTIONS)
+    e1, lines = L.check_sheet(sheet)
+    print(f"generated sheet: {len(lines)} want lines; ladder check errors {len(e0)} as merged, {len(e1)} with "
+          f"{sorted(EXTRA_FUNCTIONS)} added", *sorted(set(e0)), sep="\n  ")
+    tag = f"{name}{'' if a.rules == 'general' else '.' + a.rules}"
+    (OUT/f"{tag}.sheet.json").write_text(L.canon(sheet), encoding="utf-8", newline="\n")
+    Tp = Trace()
+    plan, orders = derive_plan(sheet, card, Tp, False, not a.no_port_match)
+    e2, warn, sc = L.check_plan(plan, sheet, lines)
+    (OUT/f"{tag}.plan.json").write_text(L.canon(plan), encoding="utf-8", newline="\n")
+    print(f"plan: errors {len(e2)}, door warnings {len(warn)}, score {sc}", *e2, sep="\n  ")
+    ref = a.card.with_name(f"{name}.hand.json")
+    rows = []
+    if ref.is_file():
+        hand = json.loads(ref.read_text(encoding="utf-8"))
+        g = {w: (ln["does"], tuple(ln.get("senses", [])), tuple(ln["acts"])) for w, ln in lines.items()}
+        gp = {r["want"]: [view(b) for b in r["by"]] for r in plan["lines"]}
+        for h in hand["lines"]:
+            got = g.get(h["want"])
+            rows.append(dict(want=h["want"], hand=[h["does"], h["senses"], h["acts"]], generated=list(got) if got else None,
+                             line_same=bool(got) and got == (h["does"], tuple(h["senses"]), tuple(h["acts"])),
+                             hand_by=h["by"], generated_by=gp.get(h["want"])))
+        extra = sorted(set(g) - {h["want"] for h in hand["lines"]})
+        print(f"vs hand reference: {sum(r['line_same'] for r in rows)} of {len(rows)} hand lines recovered; "
+              f"{len(extra)} generated lines the hand design lacks {extra}")
+        for r in rows:
+            print(f"  {'same' if r['line_same'] else 'MISS'}  {r['want']:28} hand {r['hand_by']}  generated {r['generated_by']}")
+    rep = dict(card=a.card.name, rules=a.rules, sheet_errors_as_merged=e0, sheet_errors_extended=e1, plan_errors=e2,
+               door_warnings=warn, score=sc, orders=orders, vs_hand=rows, sheet_trace=T, plan_trace=Tp)
+    (OUT/f"{tag}.report.json").write_text(json.dumps(rep, indent=1, default=str) + "\n", encoding="utf-8")
     return 0
 
 
