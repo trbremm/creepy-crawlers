@@ -27,7 +27,7 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 1.3 Integrate sensation, wanting and action
 
-- **[CNS replay](cns/README.md).** A single detected tap changed flee strength but failed to reverse fed versus hungry commands at 100 ms in all three frozen sets. A sustained direct cue reversed all three. Test pulse memory, release and second-tap timing before attributing persistence to mood.
+- **[BOLT integration](cns/BOLT.md).** The [earlier pulse failure](cns/README.md) was bridged by two frozen delay-line readers. The new pilot routes a knock through counted needs and meadow gates. Repetition changed 72/72 hungry planar rolls at a 720 ms gap. A designed onset latch, five-tick wait and taught strength readout still supply the timing and sensitivity. To replace them, keep the gates and steering fixed and test event-to-danger output without these joins. Require release, fresh second choices at short and long gaps, and matched live returns with no quiet launches. A broader state claim needs a second reflex at matched immediate danger and needs.
 
 - **Research question.** Can one local rule tell which changes fit the creature's own action and which call for a new reaction? Compare sensed change with the change predicted from body state and the issued action. Include changes that happen without an action, such as a push, a shift in support, or a load pulling on a held object. Use the creature's current wants to decide which evidence reaches which reaction. For example, the same pull may call for holding on or letting go, depending on whether the creature still wants the object.
 - **First test.** Use the [planned BOLT tap replay](#43-bolt-shell-taps) to compare raw sensation, a body-aligned reference, and a prediction of self-motion. Then replay the same sensory history with different active wants. Score correct routing and false triggers before testing what action the body chooses.
@@ -72,6 +72,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+**[After the last beat](cns/DISPOSITION.md).** Fixed probes rule out useful long transfer from the current gates at two seconds. Slowing them amplifies a shared omission, even for regular knocks. Reopen with an independently predictive sensory context that distinguishes a train ending from a missed beat. Match the final forecast error before testing accumulation.
+
 **Shared light.** [The ninth room](docs/bolt/light-loop.html?shared=1) predicts a change across rooms given aligned strips. Compare it with the median offset on sequential visits with heading drift, changing cloud cover and unknown correspondence. Check whether compensation actually helps the frozen recognizer avoid the dusk error without creating matches in the dark. Current forecasts stay outside the navigation path.
 
 **Light memory.** [Recognition](docs/bolt/light-place.js) and [trust](docs/bolt/light-trust.js) are learned in the room replay. Survey timing and storage of drifting poses remain handwritten. Before changing the map, test whether detour error comes from withholding good matches or from pulling toward an old route. Replay the same nominations with separate position and heading corrections disabled in turn. A future write decision should improve revisits without overwriting reliable memories during an outage.
@@ -111,6 +113,8 @@ The first need under study is regaining the ability to roam. A continuing lack o
 The first observed bearing selected the matching experience and reproduced fixed-bank motion. Front writes improved live pursuit in all three saved schools. Rear writes depressed satisfaction in all three, even when limited to before or after a turn. Use front-only recall as the reference. Sweep the sign and amplitude of the rear longitudinal write in a reachable turn phase against zero before schooling another memory selector. If an effective window exists, compare phase-local credit with the original eligibility trace. [Routing result](log/2026-12-12/1112-bolt-context-recall-reaches-the-right-memory.md) · [Timing result](log/2026-12-12/1113-bolt-rear-writes-lose-value-both-before-and.md)
 
 ### 4.3 BOLT shell taps
+
+- **[Knock direction and action](cns/BOLT.md).** The pilot assumes signed impulse direction, perfect pose and 20 ms leveled acceleration. The opposite source with reversed polarity produced identical commands in all three brains. Collect marked stationary and moving traces before any physical use. Require independent evidence of side or abstain. The designed 70-tick goal, nearer end and .65 common drive can be compared with a trained movement part at the same goal port on matched dry and slick approaches, reversals, fatigue and dropped observations.
 
 The [mapped thumper](log/2026-12-12/1647-bolt-returns-to-a-remembered-thumper.md) uses fixed survey legs, calibrated timing and a known propagation speed. Its goal port takes a phase fit over remembered places. First [measure real stationary reception](sphero/ARRIVAL.md). To replace the survey, compare a body choosing its own second leg against the fixed legs at matched energy, including mirrored sources and blocked routes.
 

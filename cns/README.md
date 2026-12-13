@@ -26,6 +26,10 @@ At +7 the last row splits in all three sets. That timing was noticed after the t
 
 Compare hungry, prior, reset and priorOnly in hold1. A full scare 400 ms earlier barely changes seed 1. In seeds 2 and 3 it raises flee by about .02. Substituting the unscared hold trajectory from detection onward removes almost all the difference. Residual fear can explain it. [Prediction](../log/2026-12-13/0025-cns-prediction-for-one-tap-and-competing-needs.md) and [diagnostic](../log/2026-12-13/0026-cns-pulse-fades-before-choice.md).
 
-## Next decision
+## Follow-up in the rolling twin
+
+[Knock twice](BOLT.md) takes this replay through a trained pulse memory, counted needs and planar movement. [Play](../docs/bolt/echo.html) or inspect the [fresh comparisons](echo-fresh.json). The original decision and failed controls stay below.
+
+## Original next decision
 
 Test a frozen pulse memory at the scalar danger port against direct and extended cues. Require opposite commands by +5 across all three sets on fresh timings, no reversal on quiet rolls, release and correct response to a second tap. Keep the failed one-tick arm. Then match the immediate fear signal across histories before asking whether a slower state biases more than one reflex. Check a live body only once routing survives replay.
