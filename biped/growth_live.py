@@ -57,6 +57,7 @@ def main():
     ap.add_argument('--stages', default='0,0.25,0.5,0.75,1')
     ap.add_argument('--parts', action='store_true', help='school and test with shelf adder fsum_L1H3_s<seed> at scale 2')
     ap.add_argument('--keep', action='store_true', help='after each size, keep the best of all gain sets so far on selection worlds (700000+)')
+    ap.add_argument('--getup', action='store_true', help='practice: after a fall get up and practise on (default: practice ends at the first fall)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = Path(a.out)
@@ -67,7 +68,7 @@ def main():
     theta = np.array(json.loads((R / f'growth_toddler_s{s}_senselipm.json').read_text())['theta'])
     Wmap = json.loads((R / f'sense_toddler_lifts2_s{s}.json').read_text())['map']
     seeds = [900000 + i for i in range(8)]
-    rows, t0 = [], time.time()
+    rows, t0, falls = [], time.time(), {}
     log = open(out.with_suffix('.jsonl'), 'x')
     for k, g in enumerate(float(x) for x in a.stages.split(',')):
         prev = Wmap
@@ -75,7 +76,8 @@ def main():
             sense = GS.BodySense(len(Wmap[0]), Wmap)
             sense.P = np.eye(sense.P.shape[0]) * 0.1
             sense, hist, _ = GS.practice(g, 8000 + 10 * s + k, a.practice_T, sense=sense, p=scaffold,
-                                         force_open=True, lifts=True)
+                                         force_open=True, lifts=True, get_up=a.getup)
+            falls[str(g)] = [h['T'] for h in hist if h.get('fallen')]
             Wmap = sense.Wm.tolist()
         GSch.SENSE = (f'live stage {g}', 'lipm', Wmap)
         theta, hist = GSch.es(theta, lambda gen, g=g: g, a.gens, 100 * s + k, .15, .10, 6, 4, log)
@@ -98,7 +100,7 @@ def main():
         rows.append(row)
         print(json.dumps({k2: v for k2, v in row.items() if k2 not in ('map', 'theta', 'params')}), flush=True)
     with out.open('x') as fh:
-        json.dump({'seed': s, 'keep': a.keep, 'parts': a.parts, 'scale': 2.0 if a.parts else None, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
+        json.dump({'seed': s, 'getup': a.getup, 'practice_falls': falls, 'keep': a.keep, 'parts': a.parts, 'scale': 2.0 if a.parts else None, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
                    'scaffold_gains': f'growth_toddler_s{s}.json', 'start_gains': f'growth_toddler_s{s}_senselipm.json',
                    'start_map': f'sense_toddler_lifts2_s{s}.json', 'test_seeds': seeds, 'rows': rows}, fh, indent=1)
 
