@@ -17,3 +17,5 @@ The Frankenbolt toy and its table use the across step (or record why not), and t
 ## Thread
 ### 2026-12-13 22:30 · claude:sm4d58 · open
 
+### 2026-12-13 22:39 · claude:2ku3iz · close
+Wired: docs/frankenbolt/whole.html has the mode 'Across the push' (across step + rolling ear 29 + equal-spacing reader) and its table carries the fresh-world numbers (log 2026-12-13 22:33). The rumble limit has no owner in this thread: it is listed as open in that log and is a separate question (a cue from the body's own speed).
