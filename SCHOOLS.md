@@ -99,6 +99,18 @@ Freeze the reaction and present the fish on either side in fresh scenes. Read th
 
 ## Choosing the next test
 
+### When the question changes
+
+Keep the surprising case beside a nearby success. Where do they first diverge? Describe the operation needed there in terms another creature could share. “Replace a stored sign by tick six” gives you more to look for than “improve antenna steering.”
+
+Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md) and earlier failures for that operation. Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
+
+If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
+
+Suppose a ring holds a turn but misses the deadline when the animal needs to reverse. Keep the ring and change where the board listens. If a slice beside the writer reports the new sign on time while the four-slice average lags, check the readout before training another memory.
+
+### Comparisons by uncertainty
+
 | What is uncertain? | Smallest informative comparison | What the project has seen |
 |---|---|---|
 | Does the animal have the cue? | Replay the same contact with one change to the sensor. Measure pickup, sign, direction and latency before movement. | Across eight sheared slides, carrying the patches with the skin reduced missed section-ticks from 38/187 to 1/187. Carrying their normals also reduced bearing error from 12.6° to 5.9°. [Matched sensory fixtures](https://github.com/trbremm/creepy-crawlers/blob/bb881fbe04ea4a9efa8b68535e5aff32d7c6d443/log/2026-12-11/2059-shearing-sensory-patches-preserves-pickup.md) |
