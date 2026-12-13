@@ -1,0 +1,964 @@
+{
+ "train_size": 19984,
+ "removed_overlap": 16,
+ "seeds": {
+  "0": {
+   "train_acc": 1.0,
+   "beats_right": 25,
+   "refusals_right": 13,
+   "rows": [
+    {
+     "request": "Flash every 8 ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every 12 ticks.",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "Blink every ten ticks",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "a light that blinks once every 6 ticks",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "Pulse with a period of 14",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "make it flash every fourth tick",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "I want a lamp that lights up every 16 steps",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "blink twice every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash three times in 24 ticks",
+     "want": 8,
+     "got": 6,
+     "right": false
+    },
+    {
+     "request": "one flash per 10 ticks please",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "give me a beat of 6",
+     "want": 6,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "Heartbeat: 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "can you grow a clock that ticks every 8?",
+     "want": 8,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "period = 4",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Flash every 8 ticks!",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every   10   ticks",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "Every 14 ticks, flash.",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "light on each 6th tick",
+     "want": 6,
+     "got": 8,
+     "right": false
+    },
+    {
+     "request": "a pulse that comes back every 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "half as often as every 4 ticks",
+     "want": 8,
+     "got": 4,
+     "right": false
+    },
+    {
+     "request": "twice as fast as every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash every eight ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every sixteen ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "Grow a pulse clock with a 10-tick period",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "10 tick period blinker",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "blinker, period six",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "make a ring that beats every 12",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "flash at ticks 0, 8, 16, 24 and so on",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash on 0, 6, 12, 18...",
+     "want": 6,
+     "got": 8,
+     "right": false
+    },
+    {
+     "request": "a slow blink every 16 ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "a fast blink, every 4 ticks",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Can it flash every 9 ticks?",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 7 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 2 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 18 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 100 ticks",
+     "want": null,
+     "got": 10,
+     "right": false
+    },
+    {
+     "request": "flash every tick",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "make it walk toward food",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash sometimes",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 8 or 10 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "never flash",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 3.5 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every -8 ticks",
+     "want": null,
+     "got": 8,
+     "right": false
+    },
+    {
+     "request": "flash every eleven ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "blink every 8 seconds",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 8 ticks and every 12 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "two flashes per 12 ticks",
+     "want": 6,
+     "got": 12,
+     "right": false
+    },
+    {
+     "request": "four flashes every 32 ticks",
+     "want": 8,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "Flash 1 time every 14 ticks",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "flash every 12th tick, starting now",
+     "want": 12,
+     "got": 12,
+     "right": true
+    }
+   ]
+  },
+  "1": {
+   "train_acc": 1.0,
+   "beats_right": 28,
+   "refusals_right": 13,
+   "rows": [
+    {
+     "request": "Flash every 8 ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every 12 ticks.",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "Blink every ten ticks",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "a light that blinks once every 6 ticks",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "Pulse with a period of 14",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "make it flash every fourth tick",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "I want a lamp that lights up every 16 steps",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "blink twice every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash three times in 24 ticks",
+     "want": 8,
+     "got": 6,
+     "right": false
+    },
+    {
+     "request": "one flash per 10 ticks please",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "give me a beat of 6",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "Heartbeat: 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "can you grow a clock that ticks every 8?",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "period = 4",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Flash every 8 ticks!",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every   10   ticks",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "Every 14 ticks, flash.",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "light on each 6th tick",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "a pulse that comes back every 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "half as often as every 4 ticks",
+     "want": 8,
+     "got": 4,
+     "right": false
+    },
+    {
+     "request": "twice as fast as every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash every eight ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every sixteen ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "Grow a pulse clock with a 10-tick period",
+     "want": 10,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "10 tick period blinker",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "blinker, period six",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "make a ring that beats every 12",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "flash at ticks 0, 8, 16, 24 and so on",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash on 0, 6, 12, 18...",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "a slow blink every 16 ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "a fast blink, every 4 ticks",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Can it flash every 9 ticks?",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 7 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 2 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 18 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 100 ticks",
+     "want": null,
+     "got": 10,
+     "right": false
+    },
+    {
+     "request": "flash every tick",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "make it walk toward food",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash sometimes",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 8 or 10 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "never flash",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 3.5 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every -8 ticks",
+     "want": null,
+     "got": 8,
+     "right": false
+    },
+    {
+     "request": "flash every eleven ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "blink every 8 seconds",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 8 ticks and every 12 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "two flashes per 12 ticks",
+     "want": 6,
+     "got": 12,
+     "right": false
+    },
+    {
+     "request": "four flashes every 32 ticks",
+     "want": 8,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "Flash 1 time every 14 ticks",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "flash every 12th tick, starting now",
+     "want": 12,
+     "got": 12,
+     "right": true
+    }
+   ]
+  },
+  "2": {
+   "train_acc": 1.0,
+   "beats_right": 24,
+   "refusals_right": 12,
+   "rows": [
+    {
+     "request": "Flash every 8 ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every 12 ticks.",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "Blink every ten ticks",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "a light that blinks once every 6 ticks",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "Pulse with a period of 14",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "make it flash every fourth tick",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "I want a lamp that lights up every 16 steps",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "blink twice every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash three times in 24 ticks",
+     "want": 8,
+     "got": 12,
+     "right": false
+    },
+    {
+     "request": "one flash per 10 ticks please",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "give me a beat of 6",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "Heartbeat: 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "can you grow a clock that ticks every 8?",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "period = 4",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Flash every 8 ticks!",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every   10   ticks",
+     "want": 10,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "Every 14 ticks, flash.",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "light on each 6th tick",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "a pulse that comes back every 12 ticks",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "half as often as every 4 ticks",
+     "want": 8,
+     "got": 4,
+     "right": false
+    },
+    {
+     "request": "twice as fast as every 16 ticks",
+     "want": 8,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash every eight ticks",
+     "want": 8,
+     "got": 8,
+     "right": true
+    },
+    {
+     "request": "flash every sixteen ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "Grow a pulse clock with a 10-tick period",
+     "want": 10,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "10 tick period blinker",
+     "want": 10,
+     "got": 10,
+     "right": true
+    },
+    {
+     "request": "blinker, period six",
+     "want": 6,
+     "got": 6,
+     "right": true
+    },
+    {
+     "request": "make a ring that beats every 12",
+     "want": 12,
+     "got": 12,
+     "right": true
+    },
+    {
+     "request": "flash at ticks 0, 8, 16, 24 and so on",
+     "want": 8,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "flash on 0, 6, 12, 18...",
+     "want": 6,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "a slow blink every 16 ticks",
+     "want": 16,
+     "got": 16,
+     "right": true
+    },
+    {
+     "request": "a fast blink, every 4 ticks",
+     "want": 4,
+     "got": 4,
+     "right": true
+    },
+    {
+     "request": "Can it flash every 9 ticks?",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 7 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 2 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 18 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 100 ticks",
+     "want": null,
+     "got": 10,
+     "right": false
+    },
+    {
+     "request": "flash every tick",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "make it walk toward food",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash sometimes",
+     "want": null,
+     "got": 8,
+     "right": false
+    },
+    {
+     "request": "flash every 8 or 10 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "never flash",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 3.5 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every -8 ticks",
+     "want": null,
+     "got": 16,
+     "right": false
+    },
+    {
+     "request": "flash every eleven ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "blink every 8 seconds",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "flash every 8 ticks and every 12 ticks",
+     "want": null,
+     "got": null,
+     "right": true
+    },
+    {
+     "request": "two flashes per 12 ticks",
+     "want": 6,
+     "got": 12,
+     "right": false
+    },
+    {
+     "request": "four flashes every 32 ticks",
+     "want": 8,
+     "got": null,
+     "right": false
+    },
+    {
+     "request": "Flash 1 time every 14 ticks",
+     "want": 14,
+     "got": 14,
+     "right": true
+    },
+    {
+     "request": "flash every 12th tick, starting now",
+     "want": 12,
+     "got": null,
+     "right": false
+    }
+   ]
+  }
+ },
+ "judged": {
+  "4": {
+   "vet": true,
+   "grew": true,
+   "cells": 4
+  },
+  "6": {
+   "vet": true,
+   "grew": true,
+   "cells": 6
+  },
+  "8": {
+   "vet": true,
+   "grew": true,
+   "cells": 4
+  },
+  "10": {
+   "vet": true,
+   "grew": true,
+   "cells": 10
+  },
+  "12": {
+   "vet": true,
+   "grew": true,
+   "cells": 6
+  },
+  "14": {
+   "vet": true,
+   "grew": true,
+   "cells": 14
+  },
+  "16": {
+   "vet": true,
+   "grew": true,
+   "cells": 8
+  }
+ }
+}
