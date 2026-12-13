@@ -200,12 +200,30 @@ def check_gaps(gaps, lines):
     return errors, orders
 
 
+def check_round_trip(board, plan, lines, gaps=()):
+    """Layer 4 read back against layer 3: every want is either lowered (same parts and ops as the plan) or a named
+    lowering gap. Uses the compiler's re-derivation (volumes/lower.py)."""
+    from .lower import rederive, plan_view
+    errors = []
+    gapped = {g.get("want") for g in gaps}
+    got, want = rederive(board), plan_view(plan, skip=gapped)
+    for w in sorted(lines):
+        if w in gapped:
+            need(w not in got, errors, f"{w}: listed as a lowering gap but also found in the board")
+        elif w not in got:
+            errors.append(f"{w}: neither lowered nor listed as a gap")
+        else:
+            need(got[w] == want.get(w), errors, f"{w}: board {got[w]} differs from plan {want.get(w)}")
+    return errors
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.ladder", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = cli.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("sheet", type=Path); c.add_argument("plan", type=Path, nargs="?")
     c.add_argument("--gaps", type=Path, help="Lowering gaps JSON the compiler wrote next to the board")
+    c.add_argument("--board", type=Path, help="Lowered wiring file: check the round trip against the plan")
     k = sub.add_parser("canon"); k.add_argument("file", type=Path)
     a = cli.parse_args(argv)
     if a.cmd == "canon":
@@ -223,6 +241,11 @@ def main(argv=None):
         print("plan score:", ", ".join(f"{k} {v}" for k, v in sc.items()))
         for w in warnings:
             print("door warning:", w)
+    if a.board:
+        gaps = json.loads(a.gaps.read_text(encoding="utf-8")) if a.gaps else []
+        e4 = check_round_trip(json.loads(a.board.read_text(encoding="utf-8")), plan, lines, gaps)
+        print(f"round trip {a.board}: {len(lines) - len(gaps)} lowered, {len(gaps)} gaps, {len(e4)} differences")
+        errors += e4
     if a.gaps:
         e3, orders = check_gaps(json.loads(a.gaps.read_text(encoding="utf-8")), lines)
         errors += e3
