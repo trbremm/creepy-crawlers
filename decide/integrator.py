@@ -77,6 +77,28 @@ class RingClock:
         return self.c[2].step((s1 + s2 + 2) / 4, self.z + 0.75) > 0                         # AND: both above 0
 
 
+class MealTimer:
+    """the meal burst from shelf parts (log 2026-12-12 22:44, plan (b)): a ONE-SHOT TIMER made of a shelf relay delay line, the trained
+    compare part and the memory thread's ring bit. The 'ate' pulse enters a line of L relay slices and travels one slice per tick. The bit is
+    set by s(ate, .5) and reset when the pulse reaches the last slice, s(x_L', .6) (x > .2). While the bit is held the hunger chain
+    ticks down: about L ticks per meal (L is geometry: the meal's size on the chain). step(ate) -> down [W] bool
+    FAILED (log 2026-12-12 22:44, step (b), 12-13): right length (17-18 ticks) when it fires, but per seed and density it fires on 0-100% of
+    meals, and a second meal mostly fails: a 1-tick event is shorter than the compare part's ~3-tick settling, and the pulse reaches the
+    line's end at ~.3 (x' .65), just above the reset threshold. Kept for the record; Drives does not use it."""
+    def __init__(self, W, m=1.0, seed=0, L=None, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1')):
+        import density as DN, compare_school as CS, choose as CH
+        L = L or int(round(HNS * WD.EAT_E)); rng = np.random.default_rng(700 + seed)
+        self.line = DN.DenseStrip([None] + [lib.load(relay)] * L, m, True, rng); self.h = self.line.zeros(W); self.last = np.zeros(W)
+        p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']; self.c = [CS.Comparator(p, W, m, rng, g) for _ in range(3)]
+        self.bit = CH.BitLatch(W, m, rng); self.bit.comparators = lambda c: c; self.W = W; self.z = np.zeros(W)
+    @torch.no_grad()
+    def step(self, ate):
+        ate = np.asarray(ate, float); f = torch.tensor(np.stack([ate, self.z], 1), dtype=torch.float32)[:, None]
+        self.h, ar = self.line.step(self.h, f); xl = (ar[:, -1, 0].numpy() + 1) / 2
+        c = 0.5 * (self.c[0].step(ate, self.z + 0.5) - self.c[1].step(xl, self.z + 0.6))        # set on a meal, reset when it leaves the line
+        held = self.bit.step(c); return self.c[2].step(held, self.z + 0.5) > 0
+
+
 class Drives:
     """hunger and fatigue counted from senses: clock, the 'ate' sense, the speed sense. step(o) -> (hunger, fatigue) [W] each"""
     def __init__(self, W, m=1.0, seed=0, part=IPART):

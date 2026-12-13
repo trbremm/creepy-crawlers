@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One knock, three reactions · BOLT</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Georgia,serif}
+main{width:min(1110px,94%);margin:1.4rem auto 4rem}
+a{color:var(--acc)}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin:.4rem 0}
+h2{font-size:1.4rem;margin:.4rem 0}
+p{margin:.4rem 0 1rem}
+small,.eyebrow,label,button,select,output{font:600 14px/1.4 system-ui,sans-serif}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:1.5rem;align-items:start;margin-top:1.3rem}
+#stage{position:sticky;top:8px;background:var(--panel);padding:12px;border-radius:18px;border:1px solid var(--line)}
+canvas{display:block;width:100%;border-radius:10px;cursor:crosshair}
+.row,label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:.65rem 0}
+input{accent-color:var(--acc);min-width:0;flex:1}
+button,select{background:var(--panel);color:var(--ink);padding:.5rem .7rem;border:1px solid var(--dim);border-radius:9px}
+button{cursor:pointer}
+button:first-child{color:var(--bg);background:var(--ink)}
+output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}
+#read{display:block;color:var(--dim);min-height:2.9em}
+@media(max-width:760px){.layout{grid-template-columns:1fr}#stage{position:relative;top:0}main{margin-top:.6rem}}
+</style></head>
+<body>
+
+<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
+<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
+<main>
+<div class="eyebrow"><a href="./">BOLT</a> &nbsp; / &nbsp; rolling twin &nbsp; · &nbsp; 50 Hz</div>
+<h1>One knock, three reactions</h1>
+<p>A hungry ball rolls toward a knock. Give it a meal and the same knock sends it away. What happens if you knock twice?</p>
+<div class="layout">
+<section id="stage">
+<canvas id="board" width="1240" height="1040" aria-label="Overhead view of BOLT, its trail and the direction of the knock. Use the bearing slider to change direction."></canvas>
+<div class="row"><button id="play">Pause</button><input id="time" type="range" aria-label="Replay tick" min="85" max="295" value="85"><output id="clock"></output></div>
+<small id="read"></small>
+</section>
+<section>
+<h2>Send a vibration</h2>
+<p>Tap the wood to pick a direction. The rings mark the bearing. The little dot on the shell marks its front.</p>
+<label>Before the knock <select id="mode"><option value="hungry">No meal</option><option value="fed">Regular meals</option><option value="tired">Hard work</option></select></label>
+<label>Bearing <input type="range" id="angle" min="-180" max="180" value="35"><output id="angleText"></output></label>
+<label>Pattern <select id="pattern"><option value="2">Two knocks</option><option value="1">One knock</option><option value="0">Quiet</option></select></label>
+<label>Gap <input type="range" id="gap" min="6" max="70" value="36"><output id="gapText"></output></label>
+<label>Floor <select id="floor"><option value="nominal">Grippy</option><option value="slick">Slick</option></select></label>
+<div class="row"><button id="again">Roll again</button><button id="save">Save trace</button></div>
+<hr>
+<h2>Watch the second turn</h2>
+<p>Try 720 ms between knocks, then 1,180 ms. A recent knock can make the next one feel more threatening. After a second, that influence expires. The ball may still be moving.</p>
+<p>Follow the two wheel commands below the drawing. BOLT can reverse both wheels to back away, or turn by driving one harder than the other.</p>
+<h2>What supplies the choice?</h2>
+<p>Two counters track meals and effort. A trained reader detects a sudden change in acceleration. Short memory gives the meadow brain time to choose, and a longer memory changes the strength of the next cue.</p>
+<p>The response to repetition was taught. The timing, effort costs and length of each trip were designed. This simulation assumes a reliable heading and a vibration pointing toward its source. A real floor may reverse it.</p>
+<a href="ear.html">Explore the stationary ear</a> · <a href="../journal/#d2026-12-13">Lab notes</a>
+<hr>
+<h2 id="omission">The knock that never came</h2>
+<p>Fixed replay · world 921. The ball stays still. Compare six regular knocks with six irregular ones. Both stop at the same instant. A copy delayed by 600 ms predicts one last knock in the silence.</p>
+<p>In brain 2, try keeping only that missed beat, then removing it. Watch the request to approach new light and the evidence needed to reverse. The gate clock was deliberately slowed tenfold during listening. Choose Original to remove the experiment.</p>
+<label>Brain <select id="lane"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>Listening <select id="path"><option value="baseline">Original</option><option selected value="slow">All errors · slow</option><option value="slowLast">Last only · slow</option><option value="slowEarlier">Without last · slow</option></select></label>
+<label>Quiet <select id="pauseTicks"><option value="100">2 seconds</option><option value="200">4 seconds</option><option value="400">8 seconds</option></select></label>
+<table style="width:100%;font:14px/1.8 system-ui;text-align:right;font-variant-numeric:tabular-nums">
+<thead><tr><th>History</th><th>New</th><th>Copy</th><th>Strong</th><th>Flip</th></tr></thead>
+<tbody id="pairs"></tbody></table>
+<p id="residue" aria-live="polite"></p>
+<p>New and Copy use an unfamiliar and a familiar strip of light. Strong is a separate withdrawal test. Positive requests approach, negative ones retreat. Flip is the first evidence level that produces retreat. Each column starts from the same saved fields.</p>
+<p>Across 36 held-out pairs the original brain showed no change in these requests. The slow gate reacted even after predictable knocks. The light mapping and clock are experimental fixtures. This test measures a choice after 100 ms, without moving the ball.</p>
+</section></div></main>
+<script src="disposition-data.js"></script><script src="disposition-view.js"></script>
+<script src="../style/pyro.js"></script>
+<script src="../arena/parts.js"></script>
+<script src="../style/effortcell_parts.js"></script><script src="../style/effortcell.js"></script>
+<script src="../decide/decide_parts.js"></script><script src="../decide/brain.js"></script>
+<script src="twin.js"></script><script src="tapear.js"></script>
+<script src="echo-weights.js"></script><script src="knock-weights.js"></script>
+<script src="echo.js"></script><script src="echo-pilot.js"></script>
+<script src="echo-arena.js"></script><script src="echo-view.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body></html>
