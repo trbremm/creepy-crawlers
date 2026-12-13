@@ -127,6 +127,7 @@
           1
          ],
          "port": "bearing",
+         "reads": "sign",
          "tick": 1
         },
         {
@@ -136,6 +137,7 @@
           -0.05
          ],
          "port": "bearing",
+         "reads": "sign",
          "tick": 1
         }
        ],
@@ -174,6 +176,7 @@
           1.5
          ],
          "port": "s",
+         "reads": "sign",
          "tick": 2
         },
         {
@@ -183,6 +186,7 @@
           -0.05
          ],
          "port": "s",
+         "reads": "sign",
          "tick": 2
         }
        ],
@@ -221,6 +225,7 @@
           1.1
          ],
          "port": "v",
+         "reads": "magnitude",
          "tick": 0
         },
         {
@@ -230,6 +235,7 @@
           0.5
          ],
          "port": "v",
+         "reads": "magnitude",
          "tick": 0
         }
        ],
@@ -352,19 +358,21 @@
         {
          "case": 0,
          "interval": [
-          0.2,
-          0.6
+          0.3,
+          0.55
          ],
          "port": "s_k",
+         "reads": "magnitude",
          "tick": 40
         },
         {
          "case": 1,
          "interval": [
-          -0.6,
-          -0.2
+          -0.55,
+          -0.3
          ],
          "port": "s_k",
+         "reads": "magnitude",
          "tick": 40
         },
         {
@@ -374,10 +382,11 @@
           0.1
          ],
          "port": "s_k",
+         "reads": "magnitude",
          "tick": 40
         }
        ],
-       "rules_out": "a joint that loses the steer, flips it, or hears vigour as steer (case 2)",
+       "rules_out": "a joint that loses the steer, flips it, scales it (a halved gain gives about 0.2), or hears vigour as steer (case 2)",
        "situations": [
         {
          "s": 0.4,
@@ -422,6 +431,7 @@
           1.2
          ],
          "port": "v_k",
+         "reads": "magnitude",
          "tick": 40
         },
         {
@@ -431,6 +441,7 @@
           0.6
          ],
          "port": "v_k",
+         "reads": "magnitude",
          "tick": 40
         },
         {
@@ -440,6 +451,7 @@
           0.1
          ],
          "port": "v_k",
+         "reads": "magnitude",
          "tick": 40
         }
        ],
@@ -493,6 +505,7 @@
           0.21
          ],
          "port": "bends",
+         "reads": "magnitude",
          "tick": 0
         },
         {
@@ -502,6 +515,7 @@
           0.09
          ],
          "port": "bends",
+         "reads": "magnitude",
          "tick": 0
         },
         {
@@ -511,6 +525,7 @@
           -0.11
          ],
          "port": "bends",
+         "reads": "magnitude",
          "tick": 0
         }
        ],
@@ -558,5 +573,6 @@
  },
  "sentence": "A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.",
  "source": "water/twowant.py; v2 (12-13): sharing the cord moved from the sheet to the plan's share_channel pass, per the owner",
- "version": 1
+ "version": 1,
+ "written_by": "claude:1esl7q"
 }
