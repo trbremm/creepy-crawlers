@@ -1,0 +1,172 @@
+{
+ "format": "hand-reference",
+ "note": "The walking human with arms on docs/biped/ as a person wired it: the layered board biped/layers.py Layered (5 arrow adders) with biped/brain.py ClockLegs + DelayClock, recorded by biped/export_js.py toy() (BODY=human ARMS=1, CLOCK=delay CLOCKSEED=3 JOINTS=shared, gains biped/results/gains_layers_s3_human_arms.json, shelf adders sum_avg_s1 at 1x, told 0.8 m/s, no mark). Written AFTER the body card biped.body.json and without running any designer. biped/human_walk.py (3-D HumanWalkPolicy, a first-lift diagnostic) is NOT what the page's walker replays. Layers tick at different rates: joints and adders every 2 ms, leg layer every 10 ms, each leg's clock chain every 20 ms. Every adder answers one tick late.",
+ "source": "biped/export_js.py record() and toy(); biped/layers.py (whole); biped/brain.py ClockLegs, DelayClock, LEGTICK; biped/board.py PartAdders, make_adders, IN; biped/results/gains_layers_s3_human_arms.json",
+ "lines": [
+  {
+   "want": "/biped/leg/clock",
+   "does": "time_since",
+   "senses": [
+    "swing_k"
+   ],
+   "acts": [
+    "c_k"
+   ],
+   "by": [
+    "part relay_avg_s3 {'chain_slices': 34}, one chain per leg, ticked every 20 ms (DTICK 2 x LEGTICK 5 x 2 ms)",
+    "geometry: the swing flag is held at the chain's head while the leg swings; time since lift-off = how far the front has run",
+    "hand op: read as a ruler (count of consecutive slices from the head with arrow x > 0.5), returned as 0.97^(2 x slices) so it matches the fading-clock thresholds"
+   ]
+  },
+  {
+   "want": "/biped/leg/swap",
+   "does": "choose",
+   "senses": [
+    "touch",
+    "c_k",
+    "st"
+   ],
+   "acts": [
+    "st",
+    "swing_k"
+   ],
+   "by": [
+    "hand op (scaffold): the swing leg becomes the stance leg when its foot touches AND its clock is below C_MIN 0.399 (not a scuff right after lift-off), or when the clock is below C_MAX 0.163 (timeout); the old stance leg lifts in the same instant and its clock restarts",
+    "hand op: st is a latched state (starts: right stands, left swings); evaluated every 2 ms on a clock value refreshed every 10 ms"
+   ]
+  },
+  {
+   "want": "/biped/leg/fold",
+   "does": "choose",
+   "senses": [
+    "c_k"
+   ],
+   "acts": [
+    "lift_k"
+   ],
+   "by": [
+    "hand op: knee folds while the leg's clock is above C_LIFT 0.414 (early swing), else straight"
+   ]
+  },
+  {
+   "want": "/biped/body/place",
+   "does": "add",
+   "senses": [
+    "com",
+    "speed_cmd",
+    "st"
+   ],
+   "acts": [
+    "place"
+   ],
+   "by": [
+    "part sum_avg_s1 (adder 0, x component; input scale 2, clipped to +-0.5, one tick late)",
+    "hand op: a = CD 0.663 x (centre of mass ahead of the STANCE ankle, m), b = CV 0.065 x (com speed - commanded speed); place = A0 0.405 rad + the sum (SIMBICON-style foot placement)",
+    "hand op: st picks which ankle d is measured from"
+   ]
+  },
+  {
+   "want": "/biped/leg/step",
+   "does": "step",
+   "senses": [
+    "place",
+    "pitch",
+    "thigh",
+    "knee",
+    "lift_k",
+    "st"
+   ],
+   "acts": [
+    "qt_swing"
+   ],
+   "by": [
+    "hand op: swing hip target = place + pitch (thigh to the placement angle in the world); swing knee target = Q_LIFT -1.064 if lift_k else Q_STAND -0.056; swing ankle target = pitch - hip - knee (sole flat to the floor)"
+   ]
+  },
+  {
+   "want": "/biped/leg/stance",
+   "does": "posture",
+   "senses": [
+    "thigh",
+    "pitch",
+    "st"
+   ],
+   "acts": [
+    "qt_stance"
+   ],
+   "by": [
+    "hand op: stance hip target = its own thigh angle + P0 0.086 (holds the trunk at a small forward lean); stance knee target = Q_STAND; stance ankle target = -PUSH x max(0, -thigh_st - PUSH_A) (push-off reflex; the school left PUSH at -0.007, in effect off)"
+   ]
+  },
+  {
+   "want": "/biped/arm/balance",
+   "does": "mix",
+   "senses": [
+    "thigh",
+    "com",
+    "speed_cmd",
+    "pitch"
+   ],
+   "acts": [
+    "qt_arm"
+   ],
+   "by": [
+    "hand op: arm angle in the world = -ASW 0.608 x same-side thigh angle (counter-swing) + AV -1.320 x (com speed - commanded) + AP -1.287 x (pitch - P0); shoulder target = that + pitch"
+   ]
+  },
+  {
+   "want": "/biped/joint/servo",
+   "does": "add",
+   "senses": [
+    "qt_swing",
+    "qt_stance",
+    "thigh",
+    "knee",
+    "ankle"
+   ],
+   "acts": [
+    "legs"
+   ],
+   "by": [
+    "part sum_avg_s1 x3 (adders 1-3: hips, knees, ankles; x = right, y = left; input scale IN 0.25, clipped to +-0.5, one tick late)",
+    "hand op: a = K 1.053 x (target - joint angle); b = -D 0.034 x joint speed (the minus is a half-turn seam); ONE K and D for every joint",
+    "hand op: output x muscle size per joint kind (GH 1.512, GK 1.084, GA 0.667) is the motor command; left and right are the same servo"
+   ]
+  },
+  {
+   "want": "/biped/arm/servo",
+   "does": "add",
+   "senses": [
+    "qt_arm",
+    "shoulder"
+   ],
+   "acts": [
+    "arms"
+   ],
+   "by": [
+    "part sum_avg_s1 (adder 4; x = right, y = left), the same servo form and the same K, D as the legs; muscle size GS 0.482"
+   ]
+  }
+ ],
+ "new_verbs": [
+  {
+   "verb": "time_since",
+   "meaning": "turn 'this has been on since some moment' into a number that says how long ago (a delay line read by position), reset when the flag drops"
+  },
+  {
+   "verb": "posture",
+   "meaning": "hold a body part at an angle relative to gravity by setting a joint target from the body's own lean (no thing in the world is approached)"
+  }
+ ],
+ "not_on_card": [
+  "st: which leg is the stance leg, a latched hand state (also drawn by the toy, frame column 24)",
+  "swing_k: per-leg flag 'I am the swing leg' (1 - st for that leg), the clock chain's input",
+  "c_k: per-leg clock value (time since lift-off as 0.97^ticks); a clock in the designer's sense but per leg, restarted by touch, not a free-running phase arrow",
+  "lift_k: per-leg 'fold the knee' flag",
+  "place: swing-foot placement angle (rad, thigh in the world)",
+  "qt_swing, qt_stance, qt_arm: joint TARGET ANGLES; the body layer never sends torques, the card's actions are torques",
+  "ank: world x of each ankle (used as com - stance ankle); the card folds it into 'com'",
+  "hip: raw hip joint angle and all joint rates (hipd, kneed, ankled, shd); the card names them only as 'rate'/'also given' on thigh, knee, ankle, shoulder"
+ ],
+ "not_lines": "No steer, no turn, no locate (the body is planar; nothing is seen). No free-running clock and no travelling wave along a body: the rhythm (stride 0.76 s) exists only as the loop touch -> swap -> clock -> fold/placement -> touch. Not active in the toy run: the goal layer's walk-to-a-mark (adder 0, y: cmd = clip(GT (mark - comx), +-VMAX); target is None so cmd is the told speed), slope and effort (biped/effort*.py), pushes. Not this creature's line here: the 3-D spatial human (human_spatial.xml, human_walk.py first-lift diagnostic, human_turn.py turn wish), the toddler / kneeling / palm-lift / growth sub-lines (toddler_*.py, growth*.py, felt_palm*.py, oracle_*.py), the older boards brain.py Stand (3 adders) and Walk (5 adders, torque laws, one hand timer), LocalLegs (clockless rules, fail), HoldClock (shelf hold cell, not a clock), JOINTS=own. All 20 gains and thresholds were set by an evolution school on noisy exact adders (50 generations, 4 worlds), not by hand and not derivable from the body; trunk pitch rate (pitchd) and height are sensed but unused by this board. Which leg is 'stance' and when they swap remains a hand rule (scaffold)."
+}
