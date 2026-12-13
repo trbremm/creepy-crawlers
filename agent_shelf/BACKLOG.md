@@ -2,11 +2,13 @@
 
 **Which relationships survive a change of scale, and what lets a reader find them again?** The [early moiré research](../MOIRE_HISTORY.txt) gives us two useful controls. Give a rival the same information. Count the cost of reading a pattern as well as the cost of storing it.
 
-## Start here
+## History and address results
+
+[Crossed histories and visible tapes](../log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md). The earlier printed answer had the larger effect. A correct address reached a reader that always chose 1. Test answer format before changing that sender. The original briefs follow.
 
 Open the [recorded experiment](../docs/hive/index.html), select 110 and reverse the two examples. The question stays fixed. The forced answer changes. [Replay instructions](information/README.md) · [Evidence and limits](../log/2026-12-13/0850-replaying-the-hive-s-eight-worlds.md)
 
-**Next experiment — separate earlier assignments from earlier answers.** Start each run empty. Save the exact messages, model, decoding settings and response at one prompt, then two, then longer histories. Keep the final question identical. For the main comparison use two earlier examples plus one identical final demonstration. Cross assignment orders 01 and 10 with printed answer orders 01 and 10. Off-diagonal examples are deliberately wrong. Repeat with the common ending reversed in value, new variable names and fresh wording. Include an exact repeat after deleting the history to measure replay noise.
+**Completed comparison — separate earlier assignments from earlier answers.** Start each run empty. Save the exact messages, model, decoding settings and response at one prompt, then two, then longer histories. Keep the final question identical. For the main comparison use two earlier examples plus one identical final demonstration. Cross assignment orders 01 and 10 with printed answer orders 01 and 10. Off-diagonal examples are deliberately wrong. Repeat with the common ending reversed in value, new variable names and fresh wording. Include an exact repeat after deleting the history to measure replay noise.
 
 If only assignment order matters, vary which variable the question selects. If the printed order matters independently, test how long that effect survives neutral examples. If the interaction dominates, compare histories with equal numbers of mistakes. If the effect disappears on fresh prompts, keep it as a property of the original transcript. Compare free continuation, digit mass, forced answer and signed log odds separately. An answer preference under a supplied history is a candidate for studying wants or mood. It establishes neither an internal need nor a persistent state. The [first internal swap](../log/2026-12-13/0835-the-oldest-and-newest-examples-pull-in-opposite.md) was comparable to renaming a variable.
 
