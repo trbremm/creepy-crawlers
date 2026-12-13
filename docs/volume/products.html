@@ -45,7 +45,20 @@
           <tr><td>Plane with the shelf adder, arrows in range</td><td class="ok">0.013</td><td>3</td></tr>
           <tr><td>Shelf adder as the count's bucket</td><td class="fail">0.08-0.27: it answers a tick late, so the loop through it is two ticks long</td><td>never</td></tr>
         </table>
-        <p>Each row rests on 200 random pairs with a and b in [−0.95, 0.95]. Code is in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/products.py">volumes/products.py</a> and the boards in <code>volumes/products/</code>. The log entries are 2026-12-13 17:59 and 18:02. The between-worlds probe (<a href="universe.html">tiny universes</a>) checks that all of these are real products. A nudge to a moves the answer one way in one context and the other way in another (align 0.07-0.31, where a sum gives 1.00). Companions: <a href="tensors.html">Can a volume do what a tensor does?</a> and <a href="transformers.html">Remembering in a travelling wave</a>.</p>
+        <p><b>Pre-charging.</b> Most of the learned plane's wait goes into making b's angle. If b changes slowly, the angle can be made early and held, like a capacitor charged before it is needed. A new a then costs 2 ticks instead of 4, and those 2 are the learned adder's lag. An exact sample-and-hold (a switch that feeds back its own last value) keeps b's angle after b's input is gone. The shelf's learned hold part cannot store an angle. Radios work the same way: the mixer's local oscillator runs all the time, so its phase is always ready.</p>
+        <table class="cc-claims"><tr><th>Pre-charged plane (learned cell and adder)</th><th>Ticks to 0.05</th><th>Error after</th></tr>
+          <tr><td>Cold: a and b appear together</td><td>4</td><td>0.02</td></tr>
+          <tr><td>a changes, b's angle already made</td><td class="ok">2</td><td>0.02</td></tr>
+          <tr><td>b loaded, then unplugged; exact hold</td><td class="ok">2, and holds</td><td>0.02 after 32 ticks</td></tr>
+          <tr><td>Same with no store (cell on its input)</td><td class="fail">never</td><td>0.30</td></tr>
+          <tr><td>Same with the shelf hold part</td><td class="fail">never</td><td>0.38</td></tr>
+        </table>
+        <p><b>Seams read the remainder.</b> Halving the sum of the two turns keeps a·b and throws the rest away. Put a seam (a half-turn) on one branch and the same pair of turns gives the difference instead. That carries the products of the sines, so one pair of turns holds four products, at 0.02-0.04 each with the learned angle cell. For the count, carry b's remainder through a seam into a second, finer pass in which each tick lets in a/K. Two digits of 4 ticks match one digit of 16, and two digits of 8 match one digit of 64. Precision then grows like positional notation instead of one tick at a time. The body has to hand b over as digits.</p>
+        <table class="cc-claims"><tr><th>Count in ticks</th><th>One digit</th><th>Two digits (remainder carried)</th></tr>
+          <tr><td>8</td><td>0.020</td><td class="ok">0.010</td></tr>
+          <tr><td>16</td><td>0.010</td><td class="ok">0.0026</td></tr>
+        </table>
+        <p>Each row rests on 200 random pairs with a and b in [−0.95, 0.95]. Code is in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/products.py">volumes/products.py</a> and the boards in <code>volumes/products/</code>. The log entries are 2026-12-13 17:59, 18:02 18:40 (pre-charging, <a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/precharge.py">volumes/precharge.py</a>) and 18:41 (seams, <a href="https://github.com/trbremm/creepy-crawlers/blob/main/volumes/seam_remainder.py">volumes/seam_remainder.py</a>). The between-worlds probe (<a href="universe.html">tiny universes</a>) checks that all of these are real products. A nudge to a moves the answer one way in one context and the other way in another (align 0.07-0.31, where a sum gives 1.00). Companions: <a href="tensors.html">Can a volume do what a tensor does?</a> and <a href="transformers.html">Remembering in a travelling wave</a>.</p>
       </details>
     </div>
   </div>

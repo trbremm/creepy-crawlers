@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "description": "The remainder of the plane product, read through a seam (owner 12-13 18:40). b becomes an angle (shelf number-to-angle cell); the a arrow (length 0.4) is twisted both ways. Half the sum is (cos \u03b1 cos \u03b2, sin \u03b1 cos \u03b2); a seam (half-turn) on the down twist gives half the difference (\u2212sin \u03b1 sin \u03b2, cos \u03b1 sin \u03b2). Each read twice: exact plus and the shelf field adder.",
+ "parts": {
+  "angle": {
+   "kernel": "strip",
+   "id": "nangle_avg3x_s2",
+   "density": 1
+  },
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "seamed",
+ "modules": {
+  "seamed": {
+   "inputs": {
+    "a": "arrow64",
+    "b": "dip64"
+   },
+   "nodes": {
+    "bc": {
+     "op": "clip_dip",
+     "inputs": [
+      "@b",
+      {
+       "value": 1
+      }
+     ]
+    },
+    "bx": {
+     "op": "dip_x",
+     "inputs": [
+      "bc.out"
+     ]
+    },
+    "u": {
+     "op": "angle",
+     "inputs": [
+      "bx.out"
+     ]
+    },
+    "ubar": {
+     "op": "mirror_y",
+     "inputs": [
+      "u.out"
+     ]
+    },
+    "up": {
+     "op": "rotate",
+     "inputs": [
+      "@a",
+      {
+       "from": "u.out",
+       "delay": 1
+      }
+     ]
+    },
+    "dn": {
+     "op": "rotate",
+     "inputs": [
+      "@a",
+      {
+       "from": "ubar.out",
+       "delay": 1
+      }
+     ]
+    },
+    "seam": {
+     "op": "scale",
+     "inputs": [
+      "dn.out",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "sum_x": {
+     "op": "plus",
+     "inputs": [
+      "up.out",
+      "dn.out"
+     ]
+    },
+    "dif_x": {
+     "op": "plus",
+     "inputs": [
+      "up.out",
+      "seam.out"
+     ]
+    },
+    "sum_l": {
+     "op": "add",
+     "inputs": [
+      "up.out",
+      "dn.out"
+     ]
+    },
+    "dif_l": {
+     "op": "add",
+     "inputs": [
+      "up.out",
+      "seam.out"
+     ]
+    },
+    "sum_x_h": {
+     "op": "scale",
+     "inputs": [
+      "sum_x.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "dif_x_h": {
+     "op": "scale",
+     "inputs": [
+      "dif_x.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "sum_l_h": {
+     "op": "scale",
+     "inputs": [
+      "sum_l.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "dif_l_h": {
+     "op": "scale",
+     "inputs": [
+      "dif_l.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "sum_x": {
+     "type": "arrow64",
+     "source": "sum_x_h.out"
+    },
+    "dif_x": {
+     "type": "arrow64",
+     "source": "dif_x_h.out"
+    },
+    "sum_l": {
+     "type": "arrow64",
+     "source": "sum_l_h.out"
+    },
+    "dif_l": {
+     "type": "arrow64",
+     "source": "dif_l_h.out"
+    }
+   }
+  }
+ }
+}
