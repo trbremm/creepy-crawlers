@@ -1,0 +1,4 @@
+## 2026-12-13 08:27 — Prediction for one prompt then two then eight with reset
+
+
+mood1 shows a change in response with the ending of the supplied history. Make every message explicit. At 1 prompt ask B from ABC with empty context. At 2 prepend one answered X prompt. Continue through 8 total. Branch all zeros vs all ones, plus both orders of the same single minority among majority examples, moving it from oldest to newest. Supplied correct answers. Reset after every serialized context and check a final delete-all replay. Predict the last example dominates the movement of the single minority on average, with opposite signed shifts for opposite minorities. Check the effect at equal count and length. Report bias, B and C contrasts and free next token. If repeated examples change the B/C balance compare with a single example before claiming accumulation. Run ladder.py ladder1.
