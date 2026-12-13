@@ -29,7 +29,7 @@ UIN = 0.8                                   # the command enters the field slice
 HALF = int(os.environ.get('HALF', '1'))     # the input join is a HALF TURN (port.turn 'half', a geometric operation): turning left slides the
                                             # world right, so the eye's number has the opposite sign of the command. HALF=0: straight join
                                             # (first run, log 2026-12-12 20:06: 3/3 seeds learned only the mean, the relay cannot flip a sign)
-SUF = '' if HALF else '_straight'
+SUF = ('' if HALF else '_straight') + os.environ.get('ESUF', '')   # ESUF: weights for another eye (VEYE, drum.py)
 
 
 class Cell(torch.nn.Module):

@@ -337,8 +337,11 @@ def leg_walk(p, ns, P=16.0, s=0.0, steps=500, seed=0, teach=False):
     return dict(dist=float(np.hypot(info['x'], info['y'])), heading=float(info['heading']), belly=float(info['belly']))
 
 
+LEG_BEST = int(os.environ.get('LEG_BEST', '0'))   # 1 (log 2026-12-12 density director): keep the DAgger round whose part walked furthest straight (later rounds can unlearn)
+
+
 def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=120):
-    lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, 24, rng, 1.0)
+    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, 24, rng, 1.0)
     for r in range(rounds):
         X, Y = data; Tn = X.shape[1]
         for step in range(1, steps + 1):
@@ -348,8 +351,10 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
             if step % 250 == 0 or step == 1: print(f'leg s{SEED} round {r} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
         p = net.part(True); w = leg_walk(p, 4); tw = leg_walk(p, 4, teach=True); hist.append(dict(round=r, loss=round(loss.item(), 5), walk=w, teacher=tw))
         print(f'leg s{SEED} round {r}: walk {w} teacher {tw}', flush=True)
+        if LEG_BEST and (best is None or w['dist'] > best[0]): best = (w['dist'], r, p)          # keep the round that walked furthest (school world, seed 0)
         if r < rounds - 1: new = leg_dataset(p, 24, rng, 0.0); data = tuple(torch.cat([a, b]) for a, b in zip(data, new))
-    p = net.part(True); sc = {}
+    p = net.part(True) if not LEG_BEST else best[2]; sc = {}
+    if LEG_BEST: print(f'leg s{SEED}: kept round {best[1]} (walk {best[0]:.1f} m)', flush=True)
     for ns in (3, 4, 8, 16):
         for P in (16, 22):
             for s in (-0.5, 0.0, 0.5):
@@ -358,7 +363,7 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
                                      f"s=+0.5 heading part {sc[f'ns{ns}_P16_s+0.5']['part']['heading']:.2f} teacher {sc[f'ns{ns}_P16_s+0.5']['teacher']['heading']:.2f}", flush=True)
     k = 'ns4_P16_s+0.0'; ratio = sc[k]['part']['dist'] / max(1e-6, sc[k]['teacher']['dist'])
     turn = min(abs(sc[f'ns4_P16_s{q}']['part']['heading']) / abs(sc[f'ns4_P16_s{q}']['teacher']['heading']) for q in ('+0.5', '-0.5'))
-    meta = dict(kind='cell', job='leg', seed=SEED, port=dict(slots=lay, out_slices=outs, fields=['(wave, steer); right legs through a half turn', '(swing angle / AMAX, 2 lift - 1)'],
+    meta = dict(kind='cell', job='leg', seed=SEED, kept_round=best[1] if LEG_BEST else None, port=dict(slots=lay, out_slices=outs, fields=['(wave, steer); right legs through a half turn', '(swing angle / AMAX, 2 lift - 1)'],
                 outputs=['swing speed', 'lift speed']),
                 school=dict(script='library/school.py', env=dict(JOB='leg', SEED=SEED), steps=steps, rounds=rounds, teacher='bug/handcheck.py reflex teacher; DAgger on 4 segments; wave period 12-28'),
                 scores=dict(walk_ratio_ns4_P16=ratio, turn_ratio_ns4_P16=turn, **sc), ready=ratio >= 0.8 and turn >= 0.7,

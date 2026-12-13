@@ -58,10 +58,10 @@ def encode(command, gain, heading_zero, last_heading):
 
 
 @contextmanager
-def worker(module):
+def worker(module, mode="controller"):
     script = Path(__file__).with_name("controller-worker.mjs")
     process = subprocess.Popen(
-        ["node", str(script), module], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        ["node", str(script), module, mode], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         text=True, encoding="utf-8",
     )
     replies = Queue()
@@ -153,6 +153,23 @@ def listen(body, args, trace):
             raise TimeoutError("No accelerometer samples received during listening")
 
 
+def motor_pair(request, limit):
+    result = {}
+    for key in ("left", "right"):
+        value = request.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError("Expected finite left and right motor commands")
+        result[key] = round(max(-limit, min(limit, value)))
+    return result
+
+
+def send_pair(toy, pair):
+    # spherov2 0.12.1 Drive.RawMotorModes on BOLT (off, forward, reverse).
+    def channel(value):
+        return (0 if not value else 1 if value > 0 else 2, abs(value))
+    toy.set_raw_motors(*channel(pair["left"]), *channel(pair["right"]))
+
+
 def run_body(body, args, trace, step):
     packets = Queue(maxsize=1)
 
@@ -164,17 +181,23 @@ def run_body(body, args, trace, step):
             # Keep the older pending sample. The consumer checks its age before rolling.
             pass
 
-    command = STOP
-    heading = round(args.heading_zero) % 360
+    direct = getattr(args, "mode", None) == "deploy"
+    neutral = dict(left=0, right=0)
+    command = neutral if direct else STOP
+    heading = 0 if direct else round(args.heading_zero) % 360
     applied_motor = 0
     last_roll = -math.inf
     previous = None
     last_received = None
     frame = 0
     with body as toy:
-        drive = toy.drive_control
+        drive = None if direct else toy.drive_control
         try:
-            if step is not None:
+            if direct:
+                toy.set_stabilization(0)  # StabilizationIndexes.NO_CONTROL_SYSTEM
+                send_pair(toy, neutral)
+                emit(trace, dict(event="stabilization", enabled=False))
+            elif step is not None:
                 drive.roll_stop(heading)
             sensors = toy.sensor_control
             sensors.add_sensor_data_listener(receive)
@@ -199,16 +222,30 @@ def run_body(body, args, trace, step):
                     continue
                 last_received = received
                 sample = observation(received - start, raw, origin, previous, command)
+                if direct:
+                    sample.update(accelerometer=raw["accelerometer"], attitude=raw["attitude"])
                 previous = sample
                 emit(trace, dict(event="sample", frame=frame, host_t=received, sample=sample, raw=raw))
                 if step is not None and time.monotonic() < deadline:
                     requested = step(sample, frame)
-                    motor, angle, applied = encode(requested, args.gain, args.heading_zero, heading)
+                    if direct:
+                        applied = motor_pair(requested, args.motor_limit)
+                    else:
+                        motor, angle, applied = encode(requested, args.gain, args.heading_zero, heading)
                     now = time.monotonic()
                     if now - received >= SAMPLE_TIMEOUT:
                         raise TimeoutError("Controller command is based on stale telemetry")
                     if now >= deadline:
                         break
+                    if direct:
+                        send_pair(toy, applied)
+                        returned = time.monotonic()
+                        command = applied
+                        emit(trace, dict(event="command", frame=frame, requested=requested,
+                                         applied=applied, sent=True, send_t=now, return_t=returned,
+                                         elapsed=returned-received))
+                        frame += 1
+                        continue
                     sent = False
                     if motor and ((motor, angle) != (applied_motor, heading) or now - last_roll >= ROLL_REFRESH):
                         drive.roll_start(angle, motor)
@@ -220,12 +257,17 @@ def run_body(body, args, trace, step):
                         applied_motor, heading = motor, angle
                         sent = True
                     command = applied
+                    returned = time.monotonic()
                     emit(trace, dict(event="command", frame=frame, requested=requested,
                                      applied=applied, sent=sent, motor=motor, heading_degrees=angle,
-                                     elapsed=time.monotonic() - received))
+                                     send_t=now if sent else None, return_t=returned if sent else None,
+                                     elapsed=returned - received))
                 frame += 1
         finally:
-            if step is not None:
+            if direct:
+                send_pair(toy, neutral)
+                emit(trace, dict(event="stop", applied=neutral, host_t=time.monotonic()))
+            elif step is not None:
                 drive.roll_stop(heading)
                 emit(trace, dict(event="stop", heading_degrees=heading,
                                  host_t=time.monotonic()))
@@ -244,7 +286,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("scan", help="List nearby supported robots without connecting")
-    for mode in ("observe", "pulse", "controller", "listen"):
+    for mode in ("listen", "observe", "pulse", "controller", "deploy"):
         sub = commands.add_parser(mode)
         sub.add_argument("--address", required=True, help="Exact address printed by scan")
         sub.add_argument("--out", required=True, type=Path, help="New JSON Lines recording")
@@ -254,18 +296,24 @@ def main():
                              metavar="MS", help="Requested BOLT accelerometer interval (10 to 100 ms)")
             continue
         sub.add_argument("--seconds", type=bounded(0.5, 5), default=2.0)
-        sub.add_argument("--heading-zero", type=bounded(0, 359), default=0.0,
-                         help="Device heading aligned with +x in the locator frame")
-        if mode in ("pulse", "controller"):
+        if mode != "deploy":
+            sub.add_argument("--heading-zero", type=bounded(0, 359), default=0.0,
+                             help="Device heading aligned with +x in the locator frame")
+        if mode in ("pulse", "controller", "deploy"):
             sub.add_argument("--arm", action="store_true", required=True, help="Enable motor commands")
         if mode == "pulse":
             sub.add_argument("--bearing", type=bounded(-180, 180), default=0.0,
                              help="Pulse direction in arena degrees, positive to the left")
+        if mode == "deploy":
+            sub.add_argument("module", help="BOLT controller returning signed left and right motor units")
+            sub.add_argument("--motor-limit", type=int, default=MAX_MOTOR, metavar="1..255")
         if mode == "controller":
             sub.add_argument("module", help="Twin controller source exporting createController()")
             sub.add_argument("--gain", required=True, type=bounded(1, 10000),
                              help="Calibrated motor units per metre/second")
     args = parser.parse_args()
+    if args.mode == "deploy" and not 1 <= args.motor_limit <= 255:
+        parser.error("Expected motor limit in 1..255")
 
     from spherov2 import scanner
     from spherov2.toy.bolt import BOLT
@@ -282,6 +330,8 @@ def main():
     if len(matches) != 1:
         parser.error("Expected one robot at that address. Run scan to see available robots.")
     toy = matches[0]
+    if args.mode == "deploy" and not isinstance(toy, BOLT):
+        parser.error("Direct deployment requires BOLT")
     if args.mode == "listen":
         if not isinstance(toy, BOLT):
             parser.error("The listen mode requires a BOLT")
@@ -299,12 +349,13 @@ def main():
                         heading=math.radians(args.bearing))
 
         context = nullcontext(pulse)
-    elif args.mode == "controller":
-        context = worker(args.module)
+    elif args.mode in ("controller", "deploy"):
+        context = worker(args.module, args.mode)
     with context as step, args.out.open("x", encoding="utf-8") as trace:
         emit(trace, dict(event="session", format=1, mode=args.mode, name=toy.name,
                          address=toy.address, model=toy.toy_type.display_name, sensors=SENSORS,
-                         period_ms=PERIOD_MS, heading_zero=args.heading_zero,
+                         period_ms=PERIOD_MS, heading_zero=getattr(args, "heading_zero", None),
+                         motor_limit=getattr(args, "motor_limit", None),
                          gain=getattr(args, "gain", None), controller=getattr(args, "module", None),
                          bearing=getattr(args, "bearing", None)))
         run_body(connected(toy), args, trace, step)

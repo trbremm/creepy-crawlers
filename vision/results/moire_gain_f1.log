@@ -1,0 +1,16 @@
+memory fit corr (train) 0.834
+memory test {'corr': 0.8377625096941365, 'spread_raw': 0.9406082034111023, 'spread_left': 0.5139267721134009}
+plain s1 2.0 0.5 {'slip': 0.813, 'transient_ratio': 0.989, 'settled_ratio': 0.654, 'settled_signed_ratio': 0.285, 'kept': 1.152, 'wobble': 0.061, 'g_sd': 0.0} 9s
+plain s1 2.0 1.0 {'slip': 0.77, 'transient_ratio': 0.981, 'settled_ratio': 0.589, 'settled_signed_ratio': 0.282, 'kept': 1.345, 'wobble': 0.058, 'g_sd': 0.0} 11s
+plain s1 2.0 2.0 {'slip': 0.736, 'transient_ratio': 0.874, 'settled_ratio': 0.628, 'settled_signed_ratio': 0.396, 'kept': 1.098, 'wobble': 0.049, 'g_sd': 0.0} 12s
+plain s1 2.0 3.0 {'slip': 0.751, 'transient_ratio': 0.927, 'settled_ratio': 0.608, 'settled_signed_ratio': 0.311, 'kept': 1.121, 'wobble': 0.046, 'g_sd': 0.0} 14s
+plain s1 1.0 2.0 {'slip': 0.827, 'transient_ratio': 0.933, 'settled_ratio': 0.737, 'settled_signed_ratio': 0.31, 'kept': 1.003, 'wobble': 0.072, 'g_sd': 0.0} 16s
+plain s1 3.0 2.0 {'slip': 0.632, 'transient_ratio': 0.775, 'settled_ratio': 0.523, 'settled_signed_ratio': 0.434, 'kept': 1.277, 'wobble': 0.065, 'g_sd': 0.0} 19s
+plain s5 2.0 2.0 {'slip': 0.573, 'transient_ratio': 0.688, 'settled_ratio': 0.484, 'settled_signed_ratio': 0.428, 'kept': 1.008, 'wobble': 0.052, 'g_sd': 0.0} 22s
+moire s1 2.0 0.5 {'slip': 0.838, 'transient_ratio': 0.984, 'settled_ratio': 0.701, 'settled_signed_ratio': 0.207, 'kept': 0.976, 'wobble': 0.069, 'g_sd': 0.39} 50s
+moire s1 2.0 1.0 {'slip': 0.828, 'transient_ratio': 1.0, 'settled_ratio': 0.67, 'settled_signed_ratio': 0.2, 'kept': 1.168, 'wobble': 0.066, 'g_sd': 0.421} 51s
+moire s1 2.0 2.0 {'slip': 0.761, 'transient_ratio': 0.894, 'settled_ratio': 0.653, 'settled_signed_ratio': 0.329, 'kept': 1.031, 'wobble': 0.059, 'g_sd': 0.344} 52s
+moire s1 2.0 3.0 {'slip': 0.785, 'transient_ratio': 0.96, 'settled_ratio': 0.636, 'settled_signed_ratio': 0.24, 'kept': 0.934, 'wobble': 0.052, 'g_sd': 0.414} 54s
+moire s1 1.0 2.0 {'slip': 0.874, 'transient_ratio': 0.956, 'settled_ratio': 0.797, 'settled_signed_ratio': 0.224, 'kept': 1.023, 'wobble': 0.086, 'g_sd': 0.386} 56s
+moire s1 3.0 2.0 {'slip': 0.651, 'transient_ratio': 0.777, 'settled_ratio': 0.552, 'settled_signed_ratio': 0.376, 'kept': 1.128, 'wobble': 0.082, 'g_sd': 0.277} 59s
+moire s5 2.0 2.0 {'slip': 0.538, 'transient_ratio': 0.677, 'settled_ratio': 0.435, 'settled_signed_ratio': 0.356, 'kept': 0.892, 'wobble': 0.066, 'g_sd': 0.33} 62s

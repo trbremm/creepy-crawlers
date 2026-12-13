@@ -61,7 +61,7 @@ def unit(v):
     return v / np.linalg.norm(v)
 
 
-def record(kind, d, rng):
+def record(kind, d, rng, gap=None):
     """one stationary recording: host times, accelerometer rows (g, sensor frame), true tap times, params"""
     p = params(d, rng)
     t = np.arange(0, DURATION, GRID)
@@ -70,7 +70,7 @@ def record(kind, d, rng):
     if kind == 'single':
         taps = [rng.uniform(1.3, 2.6)]
     elif kind == 'quick':
-        taps = [rng.uniform(1.3, 2.0)]; taps.append(taps[0] + rng.uniform(.22, .40))
+        taps = [rng.uniform(1.3, 2.0)]; g = rng.uniform(.22, .40); taps.append(taps[0] + (g if gap is None else gap))
     elif kind == 'spaced':
         taps = [rng.uniform(1.3, 1.9)]; taps.append(taps[0] + rng.uniform(.72, 1.0))
     base = math.exp(rng.uniform(math.log(p['amp_lo']), math.log(p['amp_hi'])))

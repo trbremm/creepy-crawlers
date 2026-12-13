@@ -1,5 +1,7 @@
 # Research backlog
 
+For assignment status and deferred replacements on this machine, run `python lab.py list`. See the [local queue guide](LAB.md) for dependencies and the generated Markdown view. Keep research questions and retirement evidence here.
+
 Future research on discovering executable abstractions lives in the [rationality backlog](rationality/BACKLOG.md).
 
 Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line. Use this backlog to choose the next experiment. Start where the evidence first breaks between sensation, need, reaction and action. Advance a result only when the comparison warrants the next rung. The [school guide](SCHOOLS.md) gives the protocol.
@@ -24,6 +26,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 - **Parked.** The antenna's close-read handoff still misses opposite-turn overwrites. Return when a shelf fast tier passes the consumer deadline without emitting the stale direction.
 
 ### 1.3 Integrate sensation, wanting and action
+
+- **[CNS replay](cns/README.md).** A single detected tap changed flee strength but failed to reverse fed versus hungry commands at 100 ms in all three frozen sets. A sustained direct cue reversed all three. Test pulse memory, release and second-tap timing before attributing persistence to mood.
 
 - **Research question.** Can one local rule tell which changes fit the creature's own action and which call for a new reaction? Compare sensed change with the change predicted from body state and the issued action. Include changes that happen without an action, such as a push, a shift in support, or a load pulling on a held object. Use the creature's current wants to decide which evidence reaches which reaction. For example, the same pull may call for holding on or letting go, depending on whether the creature still wants the object.
 - **First test.** Use the [planned BOLT tap replay](#43-bolt-shell-taps) to compare raw sensation, a body-aligned reference, and a prediction of self-motion. Then replay the same sensory history with different active wants. Score correct routing and false triggers before testing what action the body chooses.
@@ -60,6 +64,7 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ## 4. Other creatures
 
+- **Rhythm fly.** [Staggered direction](log/2026-12-12/2305-staggered-direction-improves-but-flight-ties.md) improved angular error on six histories but tied b1 in live flight. Keep b1 until a near miss depends on the angular error. [Learned displacement](log/2026-12-12/2319-pascal-ring-paths-and-higher-order-retinal.md) improved with higher order on synthetic prediction but lost direction accuracy in 12/12 matched comparisons. Vary distractor velocity in training before changing shape again.
 - **Fly.** Keep present bearing in the rejoin board. A lead improved fixed-input bearing prediction but gave a median 0 ms live recovery gain, even after real spacing exits. Revisit only when a specific sensory delay or motor failure is measured.
 - **Foraging.** Visit age cut stale returns but missed useful ones. A perfect persistent-source observation only cleared the chooser gate on one of three fresh schedules, and the bug's eye receives ripe food rather than bare sources. Reopen when a body-available source cue can be measured.
 
@@ -149,7 +154,8 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 ### 6.4 Perpendicular channels by design
 
 - **Idea.** From a video on tensors with randomly flying rods: in many dimensions, random directions are almost always nearly perpendicular. Our port arrow is two-dimensional, so two signals sharing a port interfere. The harmonics of a ring form a perpendicular family. Field parts use three harmonics (H = 3) to set point places, not to carry separate messages. Owner: "Harnessing that with intentional design would be a great achievement of this project."
-- **Status.** Untested, and now the concrete item from this section. The mode map (6.2) found holding rings have nearly perpendicular modes, which is what this needs. It waits behind the depth line the owner chose on 12-12 (the toddler biped, with BOLT hardening alongside).
+- **Geometric lead.** [Pascal ring offsets](log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md) reduced interference on a timed two-signal replay. [Three coupled phase rings](log/2026-12-12/2355-phase-tracking-in-the-shared-pascal-tree.md) tracked drift after aligned startup. A relative update delay protected identity on changing signals. Test whether a brief delay can repair a swap after it occurs. The learned two-harmonic assignment remains open.
+- **Learned scheduling lead.** [Two local clocks](log/2026-12-13/0009-local-clocks-develop-unequal-update-rhythms.md) cut swaps on aligned common inputs but lost to immediate sampling on independent streams. Test whether receiver confidence can tell each clock when waiting hurts.
 - **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
 
 ## Handwritten parts to replace

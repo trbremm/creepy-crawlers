@@ -37,7 +37,7 @@
   }
 
   // One stationary recording in g, sensor frame, host times in seconds.
-  function record(kind, d, seed) {
+  function record(kind, d, seed, bench = null) {
     const R = rng(seed), p = params(d, R), n = Math.round(DURATION / GRID);
     const world = Array.from({length: n}, () => [0, 0, 1]);
     const taps = [];
@@ -53,7 +53,9 @@
       const fk = R.uniform(2.5, 6), tk = p.rock_tau * Math.exp(R.normal(0, .15)), Ak = A * p.rock * R.uniform(.5, 1.5);
       for (let i0 = Math.ceil(T / GRID); i0 < n; i0++) {
         const s = i0 * GRID - T, er = A * Math.exp(-s / tr) * Math.sin(2 * Math.PI * fr * s), ek = Ak * Math.exp(-s / tk) * Math.sin(2 * Math.PI * fk * s);
-        for (let j = 0; j < 3; j++) world[i0][j] += er * ring[j] + ek * rock[j];
+        for (let j = 0; j < 3; j++) world[i0][j] += bench
+          ? bench.motion(j, s, A, er, ek)
+          : er * ring[j] + ek * rock[j];
       }
     });
     if (kind === 'step') {
@@ -72,6 +74,11 @@
       }
     }
     const M = rotation(R, p.tilt);
+    if (bench) {
+      // Fixed level sensor. Draw rotation first to preserve matched noise.
+      M.splice(0, 3, [1,0,0], [0,1,0], [0,0,1]);
+      p.dt = bench.interval;
+    }
     const tau = p.dt / 3, alpha = GRID / (tau + GRID);
     const y = [0, 1, 2].map(j => world[0].reduce((acc, w, m) => acc + w * M[m][j], 0));
     const filt = new Array(n);
@@ -121,7 +128,7 @@
   }
 
   // Frozen field ear: one GRU rule per direction, neighbours averaged, readout averaged. Returns p(tap just arrived) per sample.
-  function hear(W, x, dt, dirs) {
+  function hear(W, x, dt, dirs, observe = null) {
     const H = W.H, N = dirs.length, I = 3 + H;
     const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
     let h = Array.from({length: N}, () => new Float64Array(H));
@@ -152,6 +159,7 @@
         next.push(hn);
       }
       h = next;
+      if (observe) observe(k, h);
       out.push(sig(read + W.bout));
     }
     return out;

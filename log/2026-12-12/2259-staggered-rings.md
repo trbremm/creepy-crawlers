@@ -1,0 +1,7 @@
+## 2026-12-12 22:59 ? Two staggered retinal rings
+
+[Prediction](2258-stagger-prediction.md). From fly/rhythm_handoff/vision_check run python stagger.py. The [observer](../../fly/rhythm_handoff/vision_check/stagger.cjs) asserts that all six failed live results reproduce. Only the observer sees the comparison. No new neural volumes or steering changes.
+
+Each 12-column ring supplies its first circular harmonic, a two-component arrow. Rotate the previous arrow by a phase step and subtract it from the present arrow. In [stagger.json](../../fly/rhythm_handoff/vision_check/stagger.json) each RMS array is ordered straight, simulator background phase, reversed background phase, previous mixed phase step, and previous mixed step held through changes above b1's learned gate. The last two estimates use only retinal history. Score after hunger. Quiet excludes both flash edges. Rise scores only the leading edge.
+
+In scene 2 at 2.461 s the combined residual fell from .07614 to .00659 with simulator alignment. Reversing the rotation raised it to .14758. Across six trajectories, the unguarded retinal estimate amplified quiet RMS to 2.27?7.73 times straight subtraction. Holding the estimated shift through large changes reduced it to .147?.237 times straight, with rising-edge RMS .994?1.009 times straight. This measures magnitude, not directional accuracy. The combined signal can cancel even when the inferred motion is wrong. Next check a moving target's direction separately before driving the body.

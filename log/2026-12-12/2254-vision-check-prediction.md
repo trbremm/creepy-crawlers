@@ -1,0 +1,6 @@
+## 2026-12-12 22:54 ? Live predictions for brightness and distraction
+
+Run two independent comparisons. Keep the worker-01 pilot, cadence s1 and existing flight physics. Use the actual 1 ms rings and score against the rendered schedule through capture.
+
+* Brightness. Equal and opposite temporal weights should cancel steady light. Compare p1 through p3 with their tied versions on six new mirrored pairs (902461) at stock contrast and at .43 and .45. Keep bearing b1. Predict fewer missed rises and more captures at weak contrast especially in clutter. Reject replacement for a condition if any tied reader misses an onset, adds one, falls below 10/12 captures, loses any rejection or sated trial, leaves the safe envelope or loses a previously passing flight. If the stock reader never struggles, there is no evidence for a benefit there.
+* Distraction. Replay all six original failures with p1 and the always-write b1 variant. Remove only clutter. Expect six rescues if motion of the steady spot corrupts direction. Require exact reproduction of the failures first. Compare pulse histories until the first capture and log the first steering disagreement. If removal fails to rescue a scene, look at its target motion. Keep this replay separate from fresh evidence.
