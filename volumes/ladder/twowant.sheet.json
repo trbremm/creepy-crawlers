@@ -1,0 +1,559 @@
+{
+ "format": "wants-sheet",
+ "judged_by": "pending: the clashes need a second reader or the owner (agent_shelf/DESIGN.md: the sentence-to-sheet step is the unreliable one)",
+ "scope": {
+  "id": "fish",
+  "ports": {
+   "bends": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "radians per joint relative to the piece before (water/water.py), clipped to +-1",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "c": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "body clock phase arrow, period 16 ticks",
+    "tick_ms": 20
+   },
+   "eye": {
+    "code": "ring",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "intensity of food seen in each of 12 directions, 0 = nothing",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "s": {
+    "code": "dip",
+    "range": [
+     -1.5,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "the steer seer's own sign (bearing_s*/steer_s*): which way the head should turn",
+    "tick_ms": 20
+   },
+   "s_k": {
+    "code": "ring",
+    "range": [
+     -1.5,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "steer as each joint decodes it, same sign as s",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "v": {
+    "code": "dip",
+    "range": [
+     0,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "vigour: wave amplitude multiplier, 1 = full, 0.4 = cruise",
+    "tick_ms": 20
+   },
+   "v_k": {
+    "code": "ring",
+    "range": [
+     0,
+     1.5
+    ],
+    "role": "internal",
+    "sign": "vigour as each joint decodes it",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "y": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "clock copy at each joint, delayed one tick per joint",
+    "size": 12,
+    "tick_ms": 20
+   }
+  },
+  "scopes": [
+   {
+    "id": "head",
+    "ports": {
+     "bearing": {
+      "code": "dip",
+      "range": [
+       -1,
+       1
+      ],
+      "role": "internal",
+      "sign": "bearing seer output: where the food is, sign as bearing_s*",
+      "tick_ms": 20
+     }
+    },
+    "wants": [
+     {
+      "acts": [
+       "bearing"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.05,
+          1
+         ],
+         "port": "bearing",
+         "tick": 1
+        },
+        {
+         "case": 1,
+         "interval": [
+          -1,
+          -0.05
+         ],
+         "port": "bearing",
+         "tick": 1
+        }
+       ],
+       "rules_out": "a reading that reports food presence without side (both cases the same sign)",
+       "situations": [
+        {
+         "eye": "one food blob 3 directions right of ahead",
+         "tick": 0
+        },
+        {
+         "eye": "the mirror image: 3 directions left",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "locate",
+      "id": "locate",
+      "paraphrases": {
+       "change": "Notice how much food there is.",
+       "keep": "Notice on which side the food lies."
+      },
+      "senses": [
+       "eye"
+      ]
+     },
+     {
+      "acts": [
+       "s"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.05,
+          1.5
+         ],
+         "port": "s",
+         "tick": 2
+        },
+        {
+         "case": 1,
+         "interval": [
+          -1.5,
+          -0.05
+         ],
+         "port": "s",
+         "tick": 2
+        }
+       ],
+       "rules_out": "turning away from food (sign swapped)",
+       "situations": [
+        {
+         "bearing": 0.5,
+         "tick": 0
+        },
+        {
+         "bearing": -0.5,
+         "tick": 0
+        }
+       ]
+      },
+      "does": "turn_toward",
+      "id": "turn",
+      "paraphrases": {
+       "change": "Keep clear of the food.",
+       "keep": "Head for the food."
+      },
+      "senses": [
+       "bearing"
+      ]
+     },
+     {
+      "acts": [
+       "v"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.9,
+          1.1
+         ],
+         "port": "v",
+         "tick": 0
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.3,
+          0.5
+         ],
+         "port": "v",
+         "tick": 0
+        }
+       ],
+       "rules_out": "constant vigour (arm fixed in water/twowant.py)",
+       "situations": [
+        {
+         "eye": "food at max intensity 0.3 anywhere",
+         "tick": 0
+        },
+        {
+         "eye": "empty, all 0",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "want_level",
+      "id": "vigour",
+      "paraphrases": {
+       "change": "Swim hard when no food is in view.",
+       "keep": "Swim hard while food is in view, otherwise cruise."
+      },
+      "senses": [
+       "eye"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "body",
+    "wants": [
+     {
+      "acts": [
+       "c"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1,
+          1
+         ],
+         "port": "c",
+         "tick": 40
+        }
+       ],
+       "rules_out": "a clock that settles: c at tick t and t+8 must have opposite x sign once running",
+       "situations": [
+        {
+         "note": "free running, no input",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "oscillate",
+      "id": "clock",
+      "params": {
+       "period_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Beat only when food is seen.",
+       "keep": "Keep a steady beat for the swimming wave."
+      },
+      "senses": []
+     },
+     {
+      "acts": [
+       "y"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1,
+          1
+         ],
+         "port": "y",
+         "tick": 11
+        }
+       ],
+       "rules_out": "all joints in phase: joint k must lag joint 0 by k ticks",
+       "situations": [
+        {
+         "c": "one beat",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "travel_wave",
+      "id": "wave",
+      "paraphrases": {
+       "change": "Pass the beat from tail to head.",
+       "keep": "Pass the beat from head to tail, one joint per tick."
+      },
+      "senses": [
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cord",
+    "ports": {
+     "head_sig": {
+      "code": "dip",
+      "range": [
+       -1.5,
+       1.5
+      ],
+      "role": "internal",
+      "sign": "G (s c(t) + v c(t-4)): steer on the clock, vigour on the quarter-turn clock",
+      "tick_ms": 20
+     }
+    },
+    "shares": [
+     {
+      "carries": [
+       "s",
+       "v"
+      ],
+      "channel": "head_sig",
+      "keep_apart": [
+       [
+        "s = +0.4, v = 0",
+        "s = 0, v = +0.4"
+       ],
+       [
+        "s = +0.4, v = 0.4",
+        "s = -0.4, v = 0.4"
+       ]
+      ],
+      "why": "both ride one cord; carriers a quarter turn apart keep them separable (arm shared_same merges them and must fail)"
+     }
+    ],
+    "wants": [
+     {
+      "acts": [
+       "head_sig"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1.5,
+          1.5
+         ],
+         "port": "head_sig",
+         "tick": 4
+        }
+       ],
+       "rules_out": "one carrier for both (the two situations give the same cord signal)",
+       "situations": [
+        {
+         "s": 0.4,
+         "tick": 0,
+         "v": 0
+        },
+        {
+         "s": 0,
+         "tick": 0,
+         "v": 0.4
+        }
+       ]
+      },
+      "does": "modulate",
+      "id": "send",
+      "params": {
+       "G": "1/2",
+       "quarter_ticks": 4
+      },
+      "paraphrases": {
+       "change": "Put only the steer on the cord.",
+       "keep": "Put both wishes on the cord so each can be told apart."
+      },
+      "senses": [
+       "s",
+       "v",
+       "c"
+      ]
+     },
+     {
+      "acts": [
+       "s_k",
+       "v_k"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1.5,
+          1.5
+         ],
+         "port": "s_k",
+         "tick": 40
+        }
+       ],
+       "rules_out": "a cord that loses the signal by the tail joint (tracking rms, water/twowant.py)",
+       "situations": [
+        {
+         "head_sig": "step to 0.5",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "relay",
+      "id": "carry",
+      "params": {
+       "joints": 12
+      },
+      "paraphrases": {
+       "change": "Carry the signal only to the first joint.",
+       "keep": "Carry the head's signal to every joint."
+      },
+      "senses": [
+       "head_sig"
+      ]
+     },
+     {
+      "acts": [
+       "s_k",
+       "v_k"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.2,
+          0.6
+         ],
+         "port": "s_k",
+         "tick": 40
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.2,
+          0.6
+         ],
+         "port": "v_k",
+         "tick": 40
+        }
+       ],
+       "rules_out": "decoding vigour as steer (the keep_apart pair read the same)",
+       "situations": [
+        {
+         "s": 0.4,
+         "tick": 0,
+         "v": 0
+        },
+        {
+         "s": 0,
+         "tick": 0,
+         "v": 0.4
+        }
+       ]
+      },
+      "does": "demodulate",
+      "id": "decode",
+      "params": {
+       "floor": "1/1000",
+       "window_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Each joint reads one mixed value.",
+       "keep": "Each joint reads steer and vigour back from its own beat."
+      },
+      "senses": [
+       "s_k",
+       "v_k",
+       "y"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "joint",
+    "wants": [
+     {
+      "acts": [
+       "bends"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1,
+          1
+         ],
+         "port": "bends",
+         "tick": 0
+        }
+       ],
+       "rules_out": "vigour that does not change the wave's size: case 0 bends 2.5x case 1",
+       "situations": [
+        {
+         "s_k": 0,
+         "tick": 0,
+         "v_k": 1
+        },
+        {
+         "s_k": 0,
+         "tick": 0,
+         "v_k": 0.4
+        }
+       ]
+      },
+      "does": "mix",
+      "id": "bend",
+      "params": {
+       "AMP": 0.4,
+       "GS": 0.12
+      },
+      "paraphrases": {
+       "change": "Lean toward the steer only.",
+       "keep": "Swim with the beat, harder with more vigour, and lean toward the steer."
+      },
+      "senses": [
+       "s_k",
+       "v_k",
+       "y"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.",
+ "source": "water/twowant.py (arm shared_wave); hand-written from the code by claude:1esl7q, 2026-12-13",
+ "version": 1
+}
