@@ -1,0 +1,4082 @@
+[
+ {
+  "p": 2,
+  "q": 3,
+  "k": 0,
+  "states": 192,
+  "recurrent": 192,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 48,
+  "longest_cycle": 5,
+  "cycle_lengths": [
+   1,
+   5
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[2, 3]": 6
+  }
+ },
+ {
+  "p": 2,
+  "q": 3,
+  "k": 1,
+  "states": 192,
+  "recurrent": 108,
+  "bits_lost": 0.83,
+  "eden": 48,
+  "cycles": 42,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6667,
+  "lone_packet_gaps": {
+   "[1]": 6
+  }
+ },
+ {
+  "p": 2,
+  "q": 3,
+  "k": 2,
+  "states": 192,
+  "recurrent": 108,
+  "bits_lost": 0.83,
+  "eden": 48,
+  "cycles": 36,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4444,
+  "lone_packet_gaps": {
+   "[2]": 6
+  }
+ },
+ {
+  "p": 2,
+  "q": 3,
+  "k": 3,
+  "states": 192,
+  "recurrent": 84,
+  "bits_lost": 1.193,
+  "eden": 48,
+  "cycles": 36,
+  "longest_cycle": 4,
+  "cycle_lengths": [
+   1,
+   2,
+   4
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5714,
+  "lone_packet_gaps": {
+   "[1, 3]": 6
+  }
+ },
+ {
+  "p": 2,
+  "q": 3,
+  "k": 4,
+  "states": 192,
+  "recurrent": 108,
+  "bits_lost": 0.83,
+  "eden": 48,
+  "cycles": 36,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4444,
+  "lone_packet_gaps": {
+   "[1, 2]": 6
+  }
+ },
+ {
+  "p": 2,
+  "q": 3,
+  "k": 5,
+  "states": 192,
+  "recurrent": 108,
+  "bits_lost": 0.83,
+  "eden": 48,
+  "cycles": 42,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6667,
+  "lone_packet_gaps": {
+   "[1, 2]": 6
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 0,
+  "states": 1536,
+  "recurrent": 1536,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 240,
+  "longest_cycle": 7,
+  "cycle_lengths": [
+   1,
+   7
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[3, 4]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 1,
+  "states": 1536,
+  "recurrent": 360,
+  "bits_lost": 2.093,
+  "eden": 432,
+  "cycles": 120,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6667,
+  "lone_packet_gaps": {
+   "[1, 2]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 2,
+  "states": 1536,
+  "recurrent": 540,
+  "bits_lost": 1.508,
+  "eden": 384,
+  "cycles": 132,
+  "longest_cycle": 10,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   10
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5778,
+  "lone_packet_gaps": {
+   "[1, 2]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 3,
+  "states": 1536,
+  "recurrent": 456,
+  "bits_lost": 1.752,
+  "eden": 384,
+  "cycles": 120,
+  "longest_cycle": 8,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   6,
+   8
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5263,
+  "lone_packet_gaps": {
+   "[3]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 4,
+  "states": 1536,
+  "recurrent": 552,
+  "bits_lost": 1.476,
+  "eden": 384,
+  "cycles": 108,
+  "longest_cycle": 12,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   10,
+   12
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5217,
+  "lone_packet_gaps": {
+   "[2, 4]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 5,
+  "states": 1536,
+  "recurrent": 504,
+  "bits_lost": 1.608,
+  "eden": 432,
+  "cycles": 144,
+  "longest_cycle": 8,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5238,
+  "lone_packet_gaps": {
+   "[1]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 6,
+  "states": 1536,
+  "recurrent": 744,
+  "bits_lost": 1.046,
+  "eden": 384,
+  "cycles": 120,
+  "longest_cycle": 10,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   8,
+   10
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4516,
+  "lone_packet_gaps": {
+   "[2, 3]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 7,
+  "states": 1536,
+  "recurrent": 504,
+  "bits_lost": 1.608,
+  "eden": 432,
+  "cycles": 144,
+  "longest_cycle": 8,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5238,
+  "lone_packet_gaps": {
+   "[2, 3]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 8,
+  "states": 1536,
+  "recurrent": 552,
+  "bits_lost": 1.476,
+  "eden": 384,
+  "cycles": 108,
+  "longest_cycle": 12,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   10,
+   12
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5217,
+  "lone_packet_gaps": {
+   "[1, 4]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 9,
+  "states": 1536,
+  "recurrent": 456,
+  "bits_lost": 1.752,
+  "eden": 384,
+  "cycles": 120,
+  "longest_cycle": 8,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   6,
+   8
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5263,
+  "lone_packet_gaps": {
+   "[1, 3]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 10,
+  "states": 1536,
+  "recurrent": 540,
+  "bits_lost": 1.508,
+  "eden": 384,
+  "cycles": 132,
+  "longest_cycle": 10,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   10
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5778,
+  "lone_packet_gaps": {
+   "[2]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 4,
+  "k": 11,
+  "states": 1536,
+  "recurrent": 360,
+  "bits_lost": 2.093,
+  "eden": 432,
+  "cycles": 120,
+  "longest_cycle": 6,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6667,
+  "lone_packet_gaps": {
+   "[1, 3]": 12
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 0,
+  "states": 3840,
+  "recurrent": 3840,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 540,
+  "longest_cycle": 8,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[3, 5]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 1,
+  "states": 3840,
+  "recurrent": 975,
+  "bits_lost": 1.978,
+  "eden": 1080,
+  "cycles": 180,
+  "longest_cycle": 14,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   9,
+   14
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4923,
+  "lone_packet_gaps": {
+   "[1, 3]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 2,
+  "states": 3840,
+  "recurrent": 600,
+  "bits_lost": 2.678,
+  "eden": 1080,
+  "cycles": 165,
+  "longest_cycle": 5,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.65,
+  "lone_packet_gaps": {
+   "[1, 2]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 3,
+  "states": 3840,
+  "recurrent": 1170,
+  "bits_lost": 1.715,
+  "eden": 960,
+  "cycles": 195,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   9,
+   13,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4615,
+  "lone_packet_gaps": {
+   "[3, 4]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 4,
+  "states": 3840,
+  "recurrent": 1200,
+  "bits_lost": 1.678,
+  "eden": 1080,
+  "cycles": 195,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   11,
+   12,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.525,
+  "lone_packet_gaps": {
+   "[1, 2]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 5,
+  "states": 3840,
+  "recurrent": 870,
+  "bits_lost": 2.142,
+  "eden": 960,
+  "cycles": 165,
+  "longest_cycle": 12,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   7,
+   10,
+   12
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4828,
+  "lone_packet_gaps": {
+   "[2, 5]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 6,
+  "states": 3840,
+  "recurrent": 1380,
+  "bits_lost": 1.476,
+  "eden": 960,
+  "cycles": 180,
+  "longest_cycle": 25,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   6,
+   7,
+   15,
+   25
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4783,
+  "lone_packet_gaps": {
+   "[3]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 7,
+  "states": 3840,
+  "recurrent": 615,
+  "bits_lost": 2.642,
+  "eden": 1080,
+  "cycles": 135,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.439,
+  "lone_packet_gaps": {
+   "[1]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 8,
+  "states": 3840,
+  "recurrent": 615,
+  "bits_lost": 2.642,
+  "eden": 1080,
+  "cycles": 135,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.439,
+  "lone_packet_gaps": {
+   "[2, 4]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 9,
+  "states": 3840,
+  "recurrent": 1380,
+  "bits_lost": 1.476,
+  "eden": 960,
+  "cycles": 180,
+  "longest_cycle": 25,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   6,
+   7,
+   15,
+   25
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4783,
+  "lone_packet_gaps": {
+   "[2, 3]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 10,
+  "states": 3840,
+  "recurrent": 870,
+  "bits_lost": 2.142,
+  "eden": 960,
+  "cycles": 165,
+  "longest_cycle": 12,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   7,
+   10,
+   12
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4828,
+  "lone_packet_gaps": {
+   "[1, 5]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 11,
+  "states": 3840,
+  "recurrent": 1200,
+  "bits_lost": 1.678,
+  "eden": 1080,
+  "cycles": 195,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   11,
+   12,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.525,
+  "lone_packet_gaps": {
+   "[2, 3]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 12,
+  "states": 3840,
+  "recurrent": 1170,
+  "bits_lost": 1.715,
+  "eden": 960,
+  "cycles": 195,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   9,
+   13,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4615,
+  "lone_packet_gaps": {
+   "[1, 3]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 13,
+  "states": 3840,
+  "recurrent": 600,
+  "bits_lost": 2.678,
+  "eden": 1080,
+  "cycles": 165,
+  "longest_cycle": 5,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.65,
+  "lone_packet_gaps": {
+   "[1, 4]": 15
+  }
+ },
+ {
+  "p": 3,
+  "q": 5,
+  "k": 14,
+  "states": 3840,
+  "recurrent": 975,
+  "bits_lost": 1.978,
+  "eden": 1080,
+  "cycles": 180,
+  "longest_cycle": 14,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   9,
+   14
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4923,
+  "lone_packet_gaps": {
+   "[2]": 15
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 0,
+  "states": 10240,
+  "recurrent": 10240,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 1200,
+  "longest_cycle": 9,
+  "cycle_lengths": [
+   1,
+   3,
+   9
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[4, 5]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 1,
+  "states": 10240,
+  "recurrent": 1760,
+  "bits_lost": 2.541,
+  "eden": 2880,
+  "cycles": 320,
+  "longest_cycle": 20,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   10,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.7045,
+  "lone_packet_gaps": {
+   "[1, 3]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 2,
+  "states": 10240,
+  "recurrent": 1680,
+  "bits_lost": 2.608,
+  "eden": 2560,
+  "cycles": 260,
+  "longest_cycle": 17,
+  "cycle_lengths": [
+   1,
+   4,
+   5,
+   12,
+   17
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5476,
+  "lone_packet_gaps": {
+   "[2]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 3,
+  "states": 10240,
+  "recurrent": 2420,
+  "bits_lost": 2.081,
+  "eden": 2880,
+  "cycles": 360,
+  "longest_cycle": 22,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   17,
+   21,
+   22
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5124,
+  "lone_packet_gaps": {
+   "[1, 3]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 4,
+  "states": 10240,
+  "recurrent": 1820,
+  "bits_lost": 2.492,
+  "eden": 2560,
+  "cycles": 280,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   8,
+   10,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4835,
+  "lone_packet_gaps": {
+   "[4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 5,
+  "states": 10240,
+  "recurrent": 1640,
+  "bits_lost": 2.642,
+  "eden": 2560,
+  "cycles": 320,
+  "longest_cycle": 11,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   11
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5366,
+  "lone_packet_gaps": {
+   "[3, 5]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 6,
+  "states": 10240,
+  "recurrent": 2040,
+  "bits_lost": 2.328,
+  "eden": 2560,
+  "cycles": 320,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   9,
+   10,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5294,
+  "lone_packet_gaps": {
+   "[1, 2]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 7,
+  "states": 10240,
+  "recurrent": 1960,
+  "bits_lost": 2.385,
+  "eden": 2880,
+  "cycles": 340,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[1, 2]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 8,
+  "states": 10240,
+  "recurrent": 2360,
+  "bits_lost": 2.117,
+  "eden": 2560,
+  "cycles": 280,
+  "longest_cycle": 22,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   7,
+   10,
+   12,
+   14,
+   19,
+   22
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4746,
+  "lone_packet_gaps": {
+   "[3, 4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 9,
+  "states": 10240,
+  "recurrent": 1800,
+  "bits_lost": 2.508,
+  "eden": 2880,
+  "cycles": 280,
+  "longest_cycle": 18,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   10,
+   12,
+   15,
+   18
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5111,
+  "lone_packet_gaps": {
+   "[3, 4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 10,
+  "states": 10240,
+  "recurrent": 1960,
+  "bits_lost": 2.385,
+  "eden": 2560,
+  "cycles": 280,
+  "longest_cycle": 9,
+  "cycle_lengths": [
+   1,
+   7,
+   9
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[2, 5]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 11,
+  "states": 10240,
+  "recurrent": 1800,
+  "bits_lost": 2.508,
+  "eden": 2880,
+  "cycles": 280,
+  "longest_cycle": 18,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   10,
+   12,
+   15,
+   18
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5111,
+  "lone_packet_gaps": {
+   "[1]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 12,
+  "states": 10240,
+  "recurrent": 2360,
+  "bits_lost": 2.117,
+  "eden": 2560,
+  "cycles": 280,
+  "longest_cycle": 22,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   7,
+   10,
+   12,
+   14,
+   19,
+   22
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4746,
+  "lone_packet_gaps": {
+   "[2, 4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 13,
+  "states": 10240,
+  "recurrent": 1960,
+  "bits_lost": 2.385,
+  "eden": 2880,
+  "cycles": 340,
+  "longest_cycle": 15,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   15
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[3]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 14,
+  "states": 10240,
+  "recurrent": 2040,
+  "bits_lost": 2.328,
+  "eden": 2560,
+  "cycles": 320,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   9,
+   10,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5294,
+  "lone_packet_gaps": {
+   "[2, 4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 15,
+  "states": 10240,
+  "recurrent": 1640,
+  "bits_lost": 2.642,
+  "eden": 2560,
+  "cycles": 320,
+  "longest_cycle": 11,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   11
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5366,
+  "lone_packet_gaps": {
+   "[1, 5]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 16,
+  "states": 10240,
+  "recurrent": 1820,
+  "bits_lost": 2.492,
+  "eden": 2560,
+  "cycles": 280,
+  "longest_cycle": 19,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   8,
+   10,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4835,
+  "lone_packet_gaps": {
+   "[1, 4]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 17,
+  "states": 10240,
+  "recurrent": 2420,
+  "bits_lost": 2.081,
+  "eden": 2880,
+  "cycles": 360,
+  "longest_cycle": 22,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   17,
+   21,
+   22
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5124,
+  "lone_packet_gaps": {
+   "[2, 3]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 18,
+  "states": 10240,
+  "recurrent": 1680,
+  "bits_lost": 2.608,
+  "eden": 2560,
+  "cycles": 260,
+  "longest_cycle": 17,
+  "cycle_lengths": [
+   1,
+   4,
+   5,
+   12,
+   17
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5476,
+  "lone_packet_gaps": {
+   "[2, 3]": 20
+  }
+ },
+ {
+  "p": 4,
+  "q": 5,
+  "k": 19,
+  "states": 10240,
+  "recurrent": 1760,
+  "bits_lost": 2.541,
+  "eden": 2880,
+  "cycles": 320,
+  "longest_cycle": 20,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   10,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.7045,
+  "lone_packet_gaps": {
+   "[1, 4]": 20
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 0,
+  "states": 61440,
+  "recurrent": 61440,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 5640,
+  "longest_cycle": 11,
+  "cycle_lengths": [
+   1,
+   11
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[5, 6]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 1,
+  "states": 61440,
+  "recurrent": 4380,
+  "bits_lost": 3.81,
+  "eden": 17280,
+  "cycles": 720,
+  "longest_cycle": 30,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   10,
+   30
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6986,
+  "lone_packet_gaps": {
+   "[1, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 2,
+  "states": 61440,
+  "recurrent": 6750,
+  "bits_lost": 3.186,
+  "eden": 17280,
+  "cycles": 630,
+  "longest_cycle": 44,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   8,
+   12,
+   16,
+   17,
+   33,
+   44
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5511,
+  "lone_packet_gaps": {
+   "[2, 3]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 3,
+  "states": 61440,
+  "recurrent": 7290,
+  "bits_lost": 3.075,
+  "eden": 15360,
+  "cycles": 750,
+  "longest_cycle": 40,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   6,
+   8,
+   15,
+   18,
+   22,
+   27,
+   40
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5103,
+  "lone_packet_gaps": {
+   "[2, 3]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 4,
+  "states": 61440,
+  "recurrent": 5310,
+  "bits_lost": 3.532,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 21,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   7,
+   10,
+   12,
+   16,
+   17,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5537,
+  "lone_packet_gaps": {
+   "[1, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 5,
+  "states": 61440,
+  "recurrent": 5400,
+  "bits_lost": 3.508,
+  "eden": 15360,
+  "cycles": 720,
+  "longest_cycle": 23,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   10,
+   12,
+   17,
+   23
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 6,
+  "states": 61440,
+  "recurrent": 6660,
+  "bits_lost": 3.206,
+  "eden": 15360,
+  "cycles": 570,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   9,
+   10,
+   21,
+   32,
+   38,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5315,
+  "lone_packet_gaps": {
+   "[4, 6]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 7,
+  "states": 61440,
+  "recurrent": 6420,
+  "bits_lost": 3.259,
+  "eden": 17280,
+  "cycles": 750,
+  "longest_cycle": 60,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   16,
+   17,
+   60
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.486,
+  "lone_packet_gaps": {
+   "[1, 3]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 8,
+  "states": 61440,
+  "recurrent": 6600,
+  "bits_lost": 3.219,
+  "eden": 17280,
+  "cycles": 510,
+  "longest_cycle": 41,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   12,
+   15,
+   16,
+   18,
+   24,
+   29,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5091,
+  "lone_packet_gaps": {
+   "[2]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 9,
+  "states": 61440,
+  "recurrent": 8400,
+  "bits_lost": 2.871,
+  "eden": 15360,
+  "cycles": 750,
+  "longest_cycle": 53,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   10,
+   12,
+   15,
+   16,
+   23,
+   28
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5429,
+  "lone_packet_gaps": {
+   "[1, 3]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 10,
+  "states": 61440,
+  "recurrent": 6660,
+  "bits_lost": 3.206,
+  "eden": 15360,
+  "cycles": 660,
+  "longest_cycle": 21,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   16,
+   17,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4685,
+  "lone_packet_gaps": {
+   "[4, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 11,
+  "states": 61440,
+  "recurrent": 5670,
+  "bits_lost": 3.438,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   9,
+   12,
+   16,
+   26,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5291,
+  "lone_packet_gaps": {
+   "[4, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 12,
+  "states": 61440,
+  "recurrent": 11670,
+  "bits_lost": 2.396,
+  "eden": 15360,
+  "cycles": 600,
+  "longest_cycle": 86,
+  "cycle_lengths": [
+   1,
+   4,
+   8,
+   9,
+   11,
+   14,
+   19,
+   21,
+   23,
+   27,
+   29,
+   38
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5244,
+  "lone_packet_gaps": {
+   "[3, 6]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 13,
+  "states": 61440,
+  "recurrent": 5880,
+  "bits_lost": 3.385,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 37,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   11,
+   17,
+   22,
+   37
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[1, 2]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 14,
+  "states": 61440,
+  "recurrent": 5940,
+  "bits_lost": 3.371,
+  "eden": 17280,
+  "cycles": 480,
+  "longest_cycle": 38,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   7,
+   8,
+   15,
+   19,
+   21,
+   26,
+   32,
+   38
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5354,
+  "lone_packet_gaps": {
+   "[1, 2]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 15,
+  "states": 61440,
+  "recurrent": 8820,
+  "bits_lost": 2.8,
+  "eden": 15360,
+  "cycles": 900,
+  "longest_cycle": 30,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   11,
+   14,
+   30
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[3, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 16,
+  "states": 61440,
+  "recurrent": 5940,
+  "bits_lost": 3.371,
+  "eden": 17280,
+  "cycles": 480,
+  "longest_cycle": 38,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   7,
+   8,
+   15,
+   19,
+   21,
+   26,
+   32,
+   38
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5354,
+  "lone_packet_gaps": {
+   "[4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 17,
+  "states": 61440,
+  "recurrent": 5880,
+  "bits_lost": 3.385,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 37,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   11,
+   17,
+   22,
+   37
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5306,
+  "lone_packet_gaps": {
+   "[3, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 18,
+  "states": 61440,
+  "recurrent": 11670,
+  "bits_lost": 2.396,
+  "eden": 15360,
+  "cycles": 600,
+  "longest_cycle": 86,
+  "cycle_lengths": [
+   1,
+   4,
+   8,
+   9,
+   11,
+   14,
+   19,
+   21,
+   23,
+   27,
+   29,
+   38
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5244,
+  "lone_packet_gaps": {
+   "[2, 6]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 19,
+  "states": 61440,
+  "recurrent": 5670,
+  "bits_lost": 3.438,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   9,
+   12,
+   16,
+   26,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5291,
+  "lone_packet_gaps": {
+   "[1]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 20,
+  "states": 61440,
+  "recurrent": 6660,
+  "bits_lost": 3.206,
+  "eden": 15360,
+  "cycles": 660,
+  "longest_cycle": 21,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   16,
+   17,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4685,
+  "lone_packet_gaps": {
+   "[2, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 21,
+  "states": 61440,
+  "recurrent": 8400,
+  "bits_lost": 2.871,
+  "eden": 15360,
+  "cycles": 750,
+  "longest_cycle": 53,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   10,
+   12,
+   15,
+   16,
+   23,
+   28
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5429,
+  "lone_packet_gaps": {
+   "[3, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 22,
+  "states": 61440,
+  "recurrent": 6600,
+  "bits_lost": 3.219,
+  "eden": 17280,
+  "cycles": 510,
+  "longest_cycle": 41,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   12,
+   15,
+   16,
+   18,
+   24,
+   29,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5091,
+  "lone_packet_gaps": {
+   "[3, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 23,
+  "states": 61440,
+  "recurrent": 6420,
+  "bits_lost": 3.259,
+  "eden": 17280,
+  "cycles": 750,
+  "longest_cycle": 60,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   12,
+   16,
+   17,
+   60
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.486,
+  "lone_packet_gaps": {
+   "[2, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 24,
+  "states": 61440,
+  "recurrent": 6660,
+  "bits_lost": 3.206,
+  "eden": 15360,
+  "cycles": 570,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   9,
+   10,
+   21,
+   32,
+   38,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5315,
+  "lone_packet_gaps": {
+   "[1, 6]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 25,
+  "states": 61440,
+  "recurrent": 5400,
+  "bits_lost": 3.508,
+  "eden": 15360,
+  "cycles": 720,
+  "longest_cycle": 23,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   10,
+   12,
+   17,
+   23
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[1, 5]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 26,
+  "states": 61440,
+  "recurrent": 5310,
+  "bits_lost": 3.532,
+  "eden": 17280,
+  "cycles": 690,
+  "longest_cycle": 21,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   7,
+   10,
+   12,
+   16,
+   17,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5537,
+  "lone_packet_gaps": {
+   "[2, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 27,
+  "states": 61440,
+  "recurrent": 7290,
+  "bits_lost": 3.075,
+  "eden": 15360,
+  "cycles": 750,
+  "longest_cycle": 40,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   6,
+   8,
+   15,
+   18,
+   22,
+   27,
+   40
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5103,
+  "lone_packet_gaps": {
+   "[3]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 28,
+  "states": 61440,
+  "recurrent": 6750,
+  "bits_lost": 3.186,
+  "eden": 17280,
+  "cycles": 630,
+  "longest_cycle": 44,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   8,
+   12,
+   16,
+   17,
+   33,
+   44
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5511,
+  "lone_packet_gaps": {
+   "[2, 4]": 30
+  }
+ },
+ {
+  "p": 5,
+  "q": 6,
+  "k": 29,
+  "states": 61440,
+  "recurrent": 4380,
+  "bits_lost": 3.81,
+  "eden": 17280,
+  "cycles": 720,
+  "longest_cycle": 30,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   10,
+   30
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6986,
+  "lone_packet_gaps": {
+   "[1, 5]": 30
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 0,
+  "states": 57344,
+  "recurrent": 57344,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 5264,
+  "longest_cycle": 11,
+  "cycle_lengths": [
+   1,
+   11
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[4, 7]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 1,
+  "states": 57344,
+  "recurrent": 4564,
+  "bits_lost": 3.651,
+  "eden": 16128,
+  "cycles": 588,
+  "longest_cycle": 30,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   12,
+   13,
+   15,
+   19,
+   30
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5153,
+  "lone_packet_gaps": {
+   "[1, 5]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 2,
+  "states": 57344,
+  "recurrent": 10164,
+  "bits_lost": 2.496,
+  "eden": 14336,
+  "cycles": 588,
+  "longest_cycle": 48,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   10,
+   11,
+   12,
+   13,
+   14,
+   17,
+   20,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4904,
+  "lone_packet_gaps": {
+   "[2, 3]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 3,
+  "states": 57344,
+  "recurrent": 7168,
+  "bits_lost": 3.0,
+  "eden": 16128,
+  "cycles": 868,
+  "longest_cycle": 28,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   14,
+   28
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.7109,
+  "lone_packet_gaps": {
+   "[1, 3]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 4,
+  "states": 57344,
+  "recurrent": 6804,
+  "bits_lost": 3.075,
+  "eden": 14336,
+  "cycles": 588,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   9,
+   10,
+   11,
+   18,
+   23,
+   27,
+   29,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4444,
+  "lone_packet_gaps": {
+   "[4, 6]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 5,
+  "states": 57344,
+  "recurrent": 6804,
+  "bits_lost": 3.075,
+  "eden": 16128,
+  "cycles": 672,
+  "longest_cycle": 31,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   12,
+   17,
+   18,
+   19,
+   21,
+   31
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5514,
+  "lone_packet_gaps": {
+   "[1, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 6,
+  "states": 57344,
+  "recurrent": 8540,
+  "bits_lost": 2.747,
+  "eden": 14336,
+  "cycles": 700,
+  "longest_cycle": 59,
+  "cycle_lengths": [
+   1,
+   4,
+   7,
+   9,
+   14,
+   18,
+   37,
+   52,
+   59
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5246,
+  "lone_packet_gaps": {
+   "[2]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 7,
+  "states": 57344,
+  "recurrent": 5908,
+  "bits_lost": 3.279,
+  "eden": 14336,
+  "cycles": 644,
+  "longest_cycle": 32,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   10,
+   12,
+   14,
+   16,
+   24,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5024,
+  "lone_packet_gaps": {
+   "[3, 7]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 8,
+  "states": 57344,
+  "recurrent": 8708,
+  "bits_lost": 2.719,
+  "eden": 14336,
+  "cycles": 532,
+  "longest_cycle": 43,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   9,
+   10,
+   13,
+   17,
+   18,
+   19,
+   22,
+   25,
+   29
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4566,
+  "lone_packet_gaps": {
+   "[4, 5]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 9,
+  "states": 57344,
+  "recurrent": 7784,
+  "bits_lost": 2.881,
+  "eden": 16128,
+  "cycles": 672,
+  "longest_cycle": 61,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   11,
+   12,
+   15,
+   25,
+   26,
+   31,
+   61
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4532,
+  "lone_packet_gaps": {
+   "[1, 3]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 10,
+  "states": 57344,
+  "recurrent": 5432,
+  "bits_lost": 3.4,
+  "eden": 14336,
+  "cycles": 616,
+  "longest_cycle": 41,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   15,
+   38,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4845,
+  "lone_packet_gaps": {
+   "[1, 2]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 11,
+  "states": 57344,
+  "recurrent": 5572,
+  "bits_lost": 3.363,
+  "eden": 16128,
+  "cycles": 700,
+  "longest_cycle": 26,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   9,
+   14,
+   16,
+   19,
+   26
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5427,
+  "lone_packet_gaps": {
+   "[3, 6]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 12,
+  "states": 57344,
+  "recurrent": 10444,
+  "bits_lost": 2.457,
+  "eden": 14336,
+  "cycles": 560,
+  "longest_cycle": 86,
+  "cycle_lengths": [
+   1,
+   7,
+   8,
+   16,
+   19,
+   21,
+   28,
+   42,
+   59,
+   86
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4718,
+  "lone_packet_gaps": {
+   "[4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 13,
+  "states": 57344,
+  "recurrent": 3640,
+  "bits_lost": 3.978,
+  "eden": 16128,
+  "cycles": 588,
+  "longest_cycle": 20,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   10,
+   12,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5385,
+  "lone_packet_gaps": {
+   "[1, 2]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 14,
+  "states": 57344,
+  "recurrent": 9744,
+  "bits_lost": 2.557,
+  "eden": 14336,
+  "cycles": 784,
+  "longest_cycle": 46,
+  "cycle_lengths": [
+   1,
+   3,
+   9,
+   10,
+   11,
+   16,
+   18,
+   46
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4713,
+  "lone_packet_gaps": {
+   "[2, 7]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 15,
+  "states": 57344,
+  "recurrent": 3640,
+  "bits_lost": 3.978,
+  "eden": 16128,
+  "cycles": 588,
+  "longest_cycle": 20,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   10,
+   12,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5385,
+  "lone_packet_gaps": {
+   "[3, 5]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 16,
+  "states": 57344,
+  "recurrent": 10444,
+  "bits_lost": 2.457,
+  "eden": 14336,
+  "cycles": 560,
+  "longest_cycle": 86,
+  "cycle_lengths": [
+   1,
+   7,
+   8,
+   16,
+   19,
+   21,
+   28,
+   42,
+   59,
+   86
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4718,
+  "lone_packet_gaps": {
+   "[3, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 17,
+  "states": 57344,
+  "recurrent": 5572,
+  "bits_lost": 3.363,
+  "eden": 16128,
+  "cycles": 700,
+  "longest_cycle": 26,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   9,
+   14,
+   16,
+   19,
+   26
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5427,
+  "lone_packet_gaps": {
+   "[1]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 18,
+  "states": 57344,
+  "recurrent": 5432,
+  "bits_lost": 3.4,
+  "eden": 14336,
+  "cycles": 616,
+  "longest_cycle": 41,
+  "cycle_lengths": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   15,
+   38,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4845,
+  "lone_packet_gaps": {
+   "[2, 6]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 19,
+  "states": 57344,
+  "recurrent": 7784,
+  "bits_lost": 2.881,
+  "eden": 16128,
+  "cycles": 672,
+  "longest_cycle": 61,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   11,
+   12,
+   15,
+   25,
+   26,
+   31,
+   61
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4532,
+  "lone_packet_gaps": {
+   "[3, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 20,
+  "states": 57344,
+  "recurrent": 8708,
+  "bits_lost": 2.719,
+  "eden": 14336,
+  "cycles": 532,
+  "longest_cycle": 43,
+  "cycle_lengths": [
+   1,
+   3,
+   6,
+   9,
+   10,
+   13,
+   17,
+   18,
+   19,
+   22,
+   25,
+   29
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4566,
+  "lone_packet_gaps": {
+   "[2, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 21,
+  "states": 57344,
+  "recurrent": 5908,
+  "bits_lost": 3.279,
+  "eden": 14336,
+  "cycles": 644,
+  "longest_cycle": 32,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   10,
+   12,
+   14,
+   16,
+   24,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5024,
+  "lone_packet_gaps": {
+   "[1, 7]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 22,
+  "states": 57344,
+  "recurrent": 8540,
+  "bits_lost": 2.747,
+  "eden": 14336,
+  "cycles": 700,
+  "longest_cycle": 59,
+  "cycle_lengths": [
+   1,
+   4,
+   7,
+   9,
+   14,
+   18,
+   37,
+   52,
+   59
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5246,
+  "lone_packet_gaps": {
+   "[2, 5]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 23,
+  "states": 57344,
+  "recurrent": 6804,
+  "bits_lost": 3.075,
+  "eden": 16128,
+  "cycles": 672,
+  "longest_cycle": 31,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   12,
+   17,
+   18,
+   19,
+   21,
+   31
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5514,
+  "lone_packet_gaps": {
+   "[3]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 24,
+  "states": 57344,
+  "recurrent": 6804,
+  "bits_lost": 3.075,
+  "eden": 14336,
+  "cycles": 588,
+  "longest_cycle": 42,
+  "cycle_lengths": [
+   1,
+   5,
+   7,
+   9,
+   10,
+   11,
+   18,
+   23,
+   27,
+   29,
+   42
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4444,
+  "lone_packet_gaps": {
+   "[1, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 25,
+  "states": 57344,
+  "recurrent": 7168,
+  "bits_lost": 3.0,
+  "eden": 16128,
+  "cycles": 868,
+  "longest_cycle": 28,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   7,
+   14,
+   28
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.7109,
+  "lone_packet_gaps": {
+   "[1, 6]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 26,
+  "states": 57344,
+  "recurrent": 10164,
+  "bits_lost": 2.496,
+  "eden": 14336,
+  "cycles": 588,
+  "longest_cycle": 48,
+  "cycle_lengths": [
+   1,
+   3,
+   5,
+   6,
+   10,
+   11,
+   12,
+   13,
+   14,
+   17,
+   20,
+   21
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4904,
+  "lone_packet_gaps": {
+   "[2, 4]": 28
+  }
+ },
+ {
+  "p": 4,
+  "q": 7,
+  "k": 27,
+  "states": 57344,
+  "recurrent": 4564,
+  "bits_lost": 3.651,
+  "eden": 16128,
+  "cycles": 588,
+  "longest_cycle": 30,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   12,
+   13,
+   15,
+   19,
+   30
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5153,
+  "lone_packet_gaps": {
+   "[2, 3]": 28
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 0,
+  "states": 143360,
+  "recurrent": 143360,
+  "bits_lost": 0.0,
+  "eden": 0,
+  "cycles": 12320,
+  "longest_cycle": 12,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   12
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5,
+  "lone_packet_gaps": {
+   "[5, 7]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 1,
+  "states": 143360,
+  "recurrent": 16345,
+  "bits_lost": 3.133,
+  "eden": 40320,
+  "cycles": 1120,
+  "longest_cycle": 68,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   9,
+   10,
+   12,
+   13,
+   17,
+   18,
+   19,
+   33
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5139,
+  "lone_packet_gaps": {
+   "[2, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 2,
+  "states": 143360,
+  "recurrent": 5600,
+  "bits_lost": 4.678,
+  "eden": 40320,
+  "cycles": 945,
+  "longest_cycle": 7,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6625,
+  "lone_packet_gaps": {
+   "[1, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 3,
+  "states": 143360,
+  "recurrent": 10220,
+  "bits_lost": 3.81,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 38,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   8,
+   11,
+   12,
+   13,
+   15,
+   18,
+   24
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4589,
+  "lone_packet_gaps": {
+   "[1, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 4,
+  "states": 143360,
+  "recurrent": 14140,
+  "bits_lost": 3.342,
+  "eden": 40320,
+  "cycles": 1015,
+  "longest_cycle": 112,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7,
+   12,
+   17,
+   19,
+   22,
+   23,
+   26,
+   27,
+   112
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5297,
+  "lone_packet_gaps": {
+   "[2, 3]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 5,
+  "states": 143360,
+  "recurrent": 13230,
+  "bits_lost": 3.438,
+  "eden": 35840,
+  "cycles": 980,
+  "longest_cycle": 77,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   7,
+   11,
+   12,
+   19,
+   21,
+   31,
+   35,
+   47
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4762,
+  "lone_packet_gaps": {
+   "[5, 6]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 6,
+  "states": 143360,
+  "recurrent": 13160,
+  "bits_lost": 3.445,
+  "eden": 40320,
+  "cycles": 1015,
+  "longest_cycle": 58,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   11,
+   12,
+   17,
+   19,
+   24,
+   36,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4681,
+  "lone_packet_gaps": {
+   "[2, 3]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 7,
+  "states": 143360,
+  "recurrent": 9485,
+  "bits_lost": 3.918,
+  "eden": 35840,
+  "cycles": 840,
+  "longest_cycle": 31,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   11,
+   12,
+   23,
+   26,
+   27,
+   29,
+   31
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4649,
+  "lone_packet_gaps": {
+   "[4, 7]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 8,
+  "states": 143360,
+  "recurrent": 12390,
+  "bits_lost": 3.532,
+  "eden": 40320,
+  "cycles": 1085,
+  "longest_cycle": 53,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   10,
+   12,
+   14,
+   18,
+   19,
+   38,
+   52
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4633,
+  "lone_packet_gaps": {
+   "[1, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 9,
+  "states": 143360,
+  "recurrent": 9870,
+  "bits_lost": 3.86,
+  "eden": 40320,
+  "cycles": 875,
+  "longest_cycle": 81,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   11,
+   12,
+   18,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4681,
+  "lone_packet_gaps": {
+   "[1, 3]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 10,
+  "states": 143360,
+  "recurrent": 18375,
+  "bits_lost": 2.964,
+  "eden": 35840,
+  "cycles": 980,
+  "longest_cycle": 140,
+  "cycle_lengths": [
+   1,
+   2,
+   7,
+   9,
+   10,
+   14,
+   20,
+   21,
+   27,
+   45,
+   46,
+   71
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5105,
+  "lone_packet_gaps": {
+   "[5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 11,
+  "states": 143360,
+  "recurrent": 12425,
+  "bits_lost": 3.528,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 48,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11,
+   12,
+   17,
+   21,
+   34
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4901,
+  "lone_packet_gaps": {
+   "[2]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 12,
+  "states": 143360,
+  "recurrent": 7665,
+  "bits_lost": 4.225,
+  "eden": 40320,
+  "cycles": 805,
+  "longest_cycle": 32,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7,
+   10,
+   13,
+   14,
+   17,
+   22,
+   25,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4566,
+  "lone_packet_gaps": {
+   "[4, 6]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 13,
+  "states": 143360,
+  "recurrent": 8505,
+  "bits_lost": 4.075,
+  "eden": 40320,
+  "cycles": 700,
+  "longest_cycle": 40,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   10,
+   12,
+   18,
+   20,
+   21,
+   26,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4774,
+  "lone_packet_gaps": {
+   "[1, 3]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 14,
+  "states": 143360,
+  "recurrent": 14630,
+  "bits_lost": 3.293,
+  "eden": 35840,
+  "cycles": 1155,
+  "longest_cycle": 51,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   9,
+   10,
+   12,
+   14,
+   15,
+   16,
+   18
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5407,
+  "lone_packet_gaps": {
+   "[3, 7]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 15,
+  "states": 143360,
+  "recurrent": 22365,
+  "bits_lost": 2.68,
+  "eden": 35840,
+  "cycles": 1015,
+  "longest_cycle": 131,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   11,
+   14,
+   15,
+   16
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4851,
+  "lone_packet_gaps": {
+   "[4, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 16,
+  "states": 143360,
+  "recurrent": 13335,
+  "bits_lost": 3.426,
+  "eden": 40320,
+  "cycles": 1120,
+  "longest_cycle": 61,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   13,
+   14,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5144,
+  "lone_packet_gaps": {
+   "[1, 2]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 17,
+  "states": 143360,
+  "recurrent": 9170,
+  "bits_lost": 3.967,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 54,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   14,
+   27,
+   54
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4962,
+  "lone_packet_gaps": {
+   "[4, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 18,
+  "states": 143360,
+  "recurrent": 9170,
+  "bits_lost": 3.967,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 54,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   14,
+   27,
+   54
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4962,
+  "lone_packet_gaps": {
+   "[1, 2]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 19,
+  "states": 143360,
+  "recurrent": 13335,
+  "bits_lost": 3.426,
+  "eden": 40320,
+  "cycles": 1120,
+  "longest_cycle": 61,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   13,
+   14,
+   20
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5144,
+  "lone_packet_gaps": {
+   "[3, 6]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 20,
+  "states": 143360,
+  "recurrent": 22365,
+  "bits_lost": 2.68,
+  "eden": 35840,
+  "cycles": 1015,
+  "longest_cycle": 131,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   11,
+   14,
+   15,
+   16
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4851,
+  "lone_packet_gaps": {
+   "[3, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 21,
+  "states": 143360,
+  "recurrent": 14630,
+  "bits_lost": 3.293,
+  "eden": 35840,
+  "cycles": 1155,
+  "longest_cycle": 51,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   9,
+   10,
+   12,
+   14,
+   15,
+   16,
+   18
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5407,
+  "lone_packet_gaps": {
+   "[2, 7]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 22,
+  "states": 143360,
+  "recurrent": 8505,
+  "bits_lost": 4.075,
+  "eden": 40320,
+  "cycles": 700,
+  "longest_cycle": 40,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   10,
+   12,
+   18,
+   20,
+   21,
+   26,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4774,
+  "lone_packet_gaps": {
+   "[4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 23,
+  "states": 143360,
+  "recurrent": 7665,
+  "bits_lost": 4.225,
+  "eden": 40320,
+  "cycles": 805,
+  "longest_cycle": 32,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7,
+   10,
+   13,
+   14,
+   17,
+   22,
+   25,
+   32
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4566,
+  "lone_packet_gaps": {
+   "[1]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 24,
+  "states": 143360,
+  "recurrent": 12425,
+  "bits_lost": 3.528,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 48,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11,
+   12,
+   17,
+   21,
+   34
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4901,
+  "lone_packet_gaps": {
+   "[3, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 25,
+  "states": 143360,
+  "recurrent": 18375,
+  "bits_lost": 2.964,
+  "eden": 35840,
+  "cycles": 980,
+  "longest_cycle": 140,
+  "cycle_lengths": [
+   1,
+   2,
+   7,
+   9,
+   10,
+   14,
+   20,
+   21,
+   27,
+   45,
+   46,
+   71
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5105,
+  "lone_packet_gaps": {
+   "[2, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 26,
+  "states": 143360,
+  "recurrent": 9870,
+  "bits_lost": 3.86,
+  "eden": 40320,
+  "cycles": 875,
+  "longest_cycle": 81,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   11,
+   12,
+   18,
+   19
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4681,
+  "lone_packet_gaps": {
+   "[2, 6]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 27,
+  "states": 143360,
+  "recurrent": 12390,
+  "bits_lost": 3.532,
+  "eden": 40320,
+  "cycles": 1085,
+  "longest_cycle": 53,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   10,
+   12,
+   14,
+   18,
+   19,
+   38,
+   52
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4633,
+  "lone_packet_gaps": {
+   "[3, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 28,
+  "states": 143360,
+  "recurrent": 9485,
+  "bits_lost": 3.918,
+  "eden": 35840,
+  "cycles": 840,
+  "longest_cycle": 31,
+  "cycle_lengths": [
+   1,
+   2,
+   4,
+   5,
+   8,
+   11,
+   12,
+   23,
+   26,
+   27,
+   29,
+   31
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4649,
+  "lone_packet_gaps": {
+   "[1, 7]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 29,
+  "states": 143360,
+  "recurrent": 13160,
+  "bits_lost": 3.445,
+  "eden": 40320,
+  "cycles": 1015,
+  "longest_cycle": 58,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   11,
+   12,
+   17,
+   19,
+   24,
+   36,
+   41
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4681,
+  "lone_packet_gaps": {
+   "[3, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 30,
+  "states": 143360,
+  "recurrent": 13230,
+  "bits_lost": 3.438,
+  "eden": 35840,
+  "cycles": 980,
+  "longest_cycle": 77,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   7,
+   11,
+   12,
+   19,
+   21,
+   31,
+   35,
+   47
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4762,
+  "lone_packet_gaps": {
+   "[1, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 31,
+  "states": 143360,
+  "recurrent": 14140,
+  "bits_lost": 3.342,
+  "eden": 40320,
+  "cycles": 1015,
+  "longest_cycle": 112,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7,
+   12,
+   17,
+   19,
+   22,
+   23,
+   26,
+   27,
+   112
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5297,
+  "lone_packet_gaps": {
+   "[2, 5]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 32,
+  "states": 143360,
+  "recurrent": 10220,
+  "bits_lost": 3.81,
+  "eden": 40320,
+  "cycles": 980,
+  "longest_cycle": 38,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   8,
+   11,
+   12,
+   13,
+   15,
+   18,
+   24
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.4589,
+  "lone_packet_gaps": {
+   "[2, 4]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 33,
+  "states": 143360,
+  "recurrent": 5600,
+  "bits_lost": 4.678,
+  "eden": 40320,
+  "cycles": 945,
+  "longest_cycle": 7,
+  "cycle_lengths": [
+   1,
+   2,
+   5,
+   7
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.6625,
+  "lone_packet_gaps": {
+   "[1, 6]": 35
+  }
+ },
+ {
+  "p": 5,
+  "q": 7,
+  "k": 34,
+  "states": 143360,
+  "recurrent": 16345,
+  "bits_lost": 3.133,
+  "eden": 40320,
+  "cycles": 1120,
+  "longest_cycle": 68,
+  "cycle_lengths": [
+   1,
+   2,
+   3,
+   6,
+   9,
+   10,
+   12,
+   13,
+   17,
+   18,
+   19,
+   33
+  ],
+  "conserved": true,
+  "frozen_nontrivial": 0,
+  "exchange_rate": 0.5139,
+  "lone_packet_gaps": {
+   "[3]": 35
+  }
+ }
+]

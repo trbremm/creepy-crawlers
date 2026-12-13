@@ -1,0 +1,236 @@
+[
+ {
+  "label": "1x jitter",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0,
+  "r": 0.5,
+  "one_contact": 1.0,
+  "no_contact": 0.0,
+  "several": 0.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "1x jitter",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.1,
+  "r": 0.5,
+  "one_contact": 0.987,
+  "no_contact": 0.007,
+  "several": 0.007,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   0.01,
+   1.0
+  ]
+ },
+ {
+  "label": "1x jitter",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.2,
+  "r": 0.5,
+  "one_contact": 0.867,
+  "no_contact": 0.067,
+  "several": 0.067,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   0.0,
+   0.015,
+   0.013
+  ]
+ },
+ {
+  "label": "1x jitter",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.3,
+  "r": 0.5,
+  "one_contact": 0.673,
+  "no_contact": 0.173,
+  "several": 0.153,
+  "lock_event_share": [
+   0.006,
+   0.0,
+   0.0,
+   0.005,
+   0.004
+  ]
+ },
+ {
+  "label": "1x jitter",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.5,
+  "r": 0.5,
+  "one_contact": 0.487,
+  "no_contact": 0.28,
+  "several": 0.233,
+  "lock_event_share": [
+   0.0,
+   0.0,
+   0.001,
+   0.007,
+   0.002
+  ]
+ },
+ {
+  "label": "1x jitter, wide links",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.2,
+  "r": 1.5,
+  "one_contact": 0.0,
+  "no_contact": 0.0,
+  "several": 1.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   0.999,
+   0.998
+  ]
+ },
+ {
+  "label": "1x jitter, wide links",
+  "na": 5,
+  "nb": 6,
+  "kick": 1,
+  "sigma": 0.5,
+  "r": 1.5,
+  "one_contact": 0.047,
+  "no_contact": 0.007,
+  "several": 0.947,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   0.12,
+   0.246,
+   0.518
+  ]
+ },
+ {
+  "label": "2x both rings, same kick",
+  "na": 10,
+  "nb": 12,
+  "kick": 1,
+  "sigma": 0,
+  "r": 0.5,
+  "one_contact": 0.0,
+  "no_contact": 0.0,
+  "several": 1.0,
+  "lock_event_share": [
+   0.503,
+   0.503,
+   0.503,
+   0.503,
+   0.503
+  ]
+ },
+ {
+  "label": "2x both rings, kick = new pitch difference",
+  "na": 10,
+  "nb": 12,
+  "kick": 0.5,
+  "sigma": 0,
+  "r": 0.5,
+  "one_contact": 0.0,
+  "no_contact": 0.0,
+  "several": 1.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "3x both rings, kick = new pitch difference",
+  "na": 15,
+  "nb": 18,
+  "kick": 0.3333333333333333,
+  "sigma": 0,
+  "r": 0.5,
+  "one_contact": 0.0,
+  "no_contact": 0.0,
+  "several": 1.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "2x keeping one beat (10, 11)",
+  "na": 10,
+  "nb": 11,
+  "kick": 0.2727272727272728,
+  "sigma": 0,
+  "r": 0.13636363636363635,
+  "one_contact": 1.0,
+  "no_contact": 0.0,
+  "several": 0.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "label": "3x keeping one beat (15, 16)",
+  "na": 15,
+  "nb": 16,
+  "kick": 0.12499999999999997,
+  "sigma": 0,
+  "r": 0.0625,
+  "one_contact": 1.0,
+  "no_contact": 0.0,
+  "several": 0.0,
+  "lock_event_share": [
+   0.984,
+   0.984,
+   0.984,
+   0.984,
+   0.984
+  ]
+ },
+ {
+  "label": "half keeping one beat (2, 3)",
+  "na": 2,
+  "nb": 3,
+  "kick": 5.000000000000001,
+  "sigma": 0,
+  "r": 2.5,
+  "one_contact": 1.0,
+  "no_contact": 0.0,
+  "several": 0.0,
+  "lock_event_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+]
