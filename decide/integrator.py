@@ -23,6 +23,7 @@ import meadow as WD
 NS = int(os.environ.get('INS', '16')); FULL = TW.FULL
 IPART = os.environ.get('IPART', 'twoway_s1')
 FEED = os.environ.get('FEED', 'speed')         # what the fatigue counter counts: the speed sense (old) or the motor's drive copy (log 2026-12-09 effort)
+HCLOCK, HNS = int(os.environ.get('HCLOCK', '0')), int(os.environ.get('HNS', '50'))   # hunger clock from a relay ring + compare part (log 2244)
 LEVEL = os.environ.get('ILEVEL', 'probe')     # read-out: mean (fixed +-FULL scale), probe (power-on calibration probe), count (slices with x > 0)
 
 
@@ -56,10 +57,31 @@ class Counter:
         return np.clip((self.mean() - self.lo) / (self.hi - self.lo), 0, 1)
 
 
+class RingClock:
+    """the hunger clock from shelf parts (log 2026-12-12 22:44, plan (a)): a shelf relay ring of n = 4 slices closed through a half-turn
+    seam is a clock of period about 2(n + 1) = 10 ticks at 0.5x-3x (memory/latch.py, results/ring.json). One tick per lap: the rising
+    front past slice 0 and not yet at slice 2 (x0 > 0 and x2 < 0; chosen by a scan of slice pairs and thresholds through the comparators,
+    log 2244: 26 ticks in 260 at 1x-3x, 1.00-1.04 ticks per lap), read by three copies of the trained compare part on arrows mapped
+    to 0..1: s1 = s(x0', .5), s2 = s(.5, x2'), tick = s((s1 + s2 + 2) / 4, .75) > 0 (an AND).
+    The 3-tick kick at birth (the ring starts empty, a +1 on the join starts it) is the only hand input. step() -> tick [W] bool"""
+    def __init__(self, W, m=1.0, seed=0, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1'), n=4):
+        sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
+        rng = np.random.default_rng(500 + seed); self.ring = LT.Ring(lib.load(relay), n, m, 500 + seed, W)
+        p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']; self.c = [CS.Comparator(p, W, m, rng, g) for _ in range(3)]
+        self.t = 0; self.W = W; self.z = np.zeros(W)
+    @torch.no_grad()
+    def step(self):
+        j = torch.ones(self.W) if self.t < 3 else -self.ring.last(); self.t += 1           # half-turn seam on the join (x -> -x)
+        x = (self.ring.step(j).numpy() + 1) / 2                                            # arrows -1..1 -> 0..1, the compare part's range
+        s1 = self.c[0].step(x[:, 0], self.z + 0.5); s2 = self.c[1].step(self.z + 0.5, x[:, 2])     # x0 > 0 and x2 < 0 (the rising front)
+        return self.c[2].step((s1 + s2 + 2) / 4, self.z + 0.75) > 0                         # AND: both above 0
+
+
 class Drives:
     """hunger and fatigue counted from senses: clock, the 'ate' sense, the speed sense. step(o) -> (hunger, fatigue) [W] each"""
     def __init__(self, W, m=1.0, seed=0, part=IPART):
-        self.hc = Counter(W, m, 11 + seed, part, start=0.3); self.fc = Counter(W, m, 23 + seed, part, start=0.2)
+        self.clock = RingClock(W, m, seed) if HCLOCK else None; self.nh = HNS if HCLOCK else NS    # HCLOCK=1: hunger's time from shelf parts
+        self.hc = Counter(W, m, 11 + seed, part, ns=self.nh, start=0.3); self.fc = Counter(W, m, 23 + seed, part, start=0.2)
         self.qh = np.zeros(W); self.qf = np.zeros(W); self.W = W
 
     @staticmethod
@@ -70,7 +92,8 @@ class Drives:
 
     def step(self, o):
         al = o['alive']; dt = WD.DT; v = o['speed']; w = o.get('drive', v) if FEED == 'drive' else v   # FEED=drive: effort (the drive copy) into fatigue
-        self.qh += np.where(al, NS * dt / WD.STARVE, 0) - NS * WD.EAT_E * o.get('ate', np.zeros(self.W))
+        up = np.where(al, self.clock.step(), 0) if self.clock is not None else np.where(al, NS * dt / WD.STARVE, 0)   # clock: 1 tick per lap ~ 1 s
+        self.qh += up - self.nh * WD.EAT_E * o.get('ate', np.zeros(self.W))
         self.qf += np.where(al, NS * dt * WD.TIRE * w ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
         self.qh = self._spike(self.hc, self.qh); self.qf = self._spike(self.fc, self.qf)
         return self.hc.level(), self.fc.level()
