@@ -80,6 +80,6 @@ Person 10:30: "Don't get stuck in tuning only, remember that this is a cognition
 - Only the true pelvis tilt (a hand scaffold) fixed the falling seed at adult size (9/16 vs 0 for none and 8 for surprise). It rejected just 1-5% of ticks.
 - All of this rests on 3 seeds, frozen gains and 8 worlds x 2 sides per size: a lead.
 
-**Lesson L43** added to LESSONS.md.
+**Lesson L45** added (L42-L44 taken by other threads) to LESSONS.md.
 
 **Next idea, not run.** Instead of doubting the teacher, understand it. The soles mislead by a known amount: CoP = COM - (h/g) a. A sense that learns COM from CoP plus the felt head acceleration could use every moment, including the falls, rather than throwing some away. Explaining the lie, rather than detecting it, is the cognitive alternative to doubt.
