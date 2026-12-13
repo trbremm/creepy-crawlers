@@ -66,5 +66,24 @@ class Ranges(unittest.TestCase):
                 self.assertLessEqual(r["max"]*float(Fraction(r["propose"])), r["school"]["max"] + 1e-4)
 
 
+    def test_draw_zero_is_the_shipped_export_and_other_draws_are_counted(self):
+        """Re-placing a part for the audit (log 2026-12-13 09:44): draw 0 is byte-for-byte the shipped
+        export, other draws differ, and the floor count is reported per density."""
+        try:
+            import torch  # noqa: F401
+        except ImportError:
+            self.skipTest("torch")
+        shipped = strip.load(dict(kernel="strip", id="fsum_L1H3_s2", density=1))
+        self.assertEqual(strip.export("fsum_L1H3_s2", 1, draw=0)[0]["weights"], shipped["weights"])
+        self.assertNotEqual(strip.export("fsum_L1H3_s2", 1, draw=1)[0]["weights"], shipped["weights"])
+        board = variant("1/2", "2", "fsum_L1H3_s2")
+        eps = list(self.traffic)
+        report = ranges.audit(board, eps, draws=2)
+        for r in report:
+            self.assertEqual(sorted(r["draws"]), ["0.5", "1", "2", "3"])
+            for v in r["draws"].values():
+                self.assertRegex(v["floor"], r"^[0-2]/2$")
+
+
 if __name__ == "__main__":
     unittest.main()

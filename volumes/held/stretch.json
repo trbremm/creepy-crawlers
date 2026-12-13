@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "description": "The pulse stretcher from shelf parts (library/stretch.py, log 2026-12-13 01:30): an event e lights a 6-slice relay line (relay_avg_s2, volumes/assemblies/stretch_line6.json); front half minus back half, clamped to [0, 1], is a high-pass; one compare part (compare_g4_avg_s2, gain 4) answers d > theta. Output u = (s + 1)/2: about 1 for a few ticks after an event. theta is an input (0.2 in the school). Held: compare_g4_avg_s2 is not marked ready.",
+ "parts": {
+  "line": {
+   "kernel": "strip",
+   "id": "stretch_line6",
+   "density": 1
+  },
+  "compare": {
+   "kernel": "strip",
+   "id": "compare_g4_avg_s2",
+   "density": 1
+  }
+ },
+ "entry": "stretch",
+ "modules": {
+  "stretch": {
+   "inputs": {
+    "event": "dip64",
+    "theta": "dip64"
+   },
+   "nodes": {
+    "ein": {
+     "op": "dip_x",
+     "inputs": [
+      "@event"
+     ]
+    },
+    "line": {
+     "op": "line",
+     "inputs": [
+      "ein.out"
+     ]
+    },
+    "t2": {
+     "op": "line@2",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "t3": {
+     "op": "line@3",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "t4": {
+     "op": "line@4",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "t5": {
+     "op": "line@5",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "t6": {
+     "op": "line@6",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "x1": {
+     "op": "x_of",
+     "inputs": [
+      "line.out"
+     ]
+    },
+    "x2": {
+     "op": "x_of",
+     "inputs": [
+      "t2.out"
+     ]
+    },
+    "x3": {
+     "op": "x_of",
+     "inputs": [
+      "t3.out"
+     ]
+    },
+    "x4": {
+     "op": "x_of",
+     "inputs": [
+      "t4.out"
+     ]
+    },
+    "x5": {
+     "op": "x_of",
+     "inputs": [
+      "t5.out"
+     ]
+    },
+    "x6": {
+     "op": "x_of",
+     "inputs": [
+      "t6.out"
+     ]
+    },
+    "back": {
+     "op": "plus",
+     "inputs": [
+      "b45.out",
+      "a6.out"
+     ]
+    },
+    "a1": {
+     "op": "dip_x",
+     "inputs": [
+      "x1.out"
+     ]
+    },
+    "a2": {
+     "op": "dip_x",
+     "inputs": [
+      "x2.out"
+     ]
+    },
+    "a3": {
+     "op": "dip_x",
+     "inputs": [
+      "x3.out"
+     ]
+    },
+    "a4": {
+     "op": "dip_x",
+     "inputs": [
+      "x4.out"
+     ]
+    },
+    "a5": {
+     "op": "dip_x",
+     "inputs": [
+      "x5.out"
+     ]
+    },
+    "a6": {
+     "op": "dip_x",
+     "inputs": [
+      "x6.out"
+     ]
+    },
+    "f12": {
+     "op": "plus",
+     "inputs": [
+      "a1.out",
+      "a2.out"
+     ]
+    },
+    "front": {
+     "op": "plus",
+     "inputs": [
+      "f12.out",
+      "a3.out"
+     ]
+    },
+    "b45": {
+     "op": "plus",
+     "inputs": [
+      "a4.out",
+      "a5.out"
+     ]
+    },
+    "nback": {
+     "op": "scale",
+     "inputs": [
+      "back.out",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "diff": {
+     "op": "plus",
+     "inputs": [
+      "front.out",
+      "nback.out"
+     ]
+    },
+    "dx": {
+     "op": "x_of",
+     "inputs": [
+      "diff.out"
+     ]
+    },
+    "dlo": {
+     "op": "shift_dip",
+     "inputs": [
+      "dx.out",
+      {
+       "value": "-1/2"
+      }
+     ]
+    },
+    "dcl": {
+     "op": "clip_dip",
+     "inputs": [
+      "dlo.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "d": {
+     "op": "shift_dip",
+     "inputs": [
+      "dcl.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "dg": {
+     "op": "scale_dip",
+     "inputs": [
+      "d.out",
+      {
+       "value": "4"
+      }
+     ]
+    },
+    "tg": {
+     "op": "scale_dip",
+     "inputs": [
+      "@theta",
+      {
+       "value": "4"
+      }
+     ]
+    },
+    "ca": {
+     "op": "dip_x",
+     "inputs": [
+      "dg.out"
+     ]
+    },
+    "cb": {
+     "op": "dip_x",
+     "inputs": [
+      "tg.out"
+     ]
+    },
+    "cmp": {
+     "op": "compare",
+     "inputs": [
+      "ca.out",
+      "cb.out"
+     ]
+    },
+    "half": {
+     "op": "scale_dip",
+     "inputs": [
+      "cmp.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "u": {
+     "op": "shift_dip",
+     "inputs": [
+      "half.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "u": {
+     "type": "dip64",
+     "source": "u.out"
+    }
+   }
+  }
+ }
+}

@@ -2,6 +2,10 @@
 
 **Which relationships survive a change of scale, and what lets a reader find them again?** The [early moiré research](../MOIRE_HISTORY.txt) gives us two useful controls. Give a rival the same information. Count the cost of reading a pattern as well as the cost of storing it.
 
+## From language to a volumetric brain
+
+[Design principles and failure cases](DESIGN.md) follow a sentence through two competing wirings. Next test whether a builder can generate the disagreement that exposes a wrong role assignment. Keep the behavioral reference independent of the proposed circuit.
+
 ## History and address results
 
 [Crossed histories and visible tapes](../log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md). The earlier printed answer had the larger effect. A correct address reached a reader that always chose 1. With [balanced examples](../log/2026-12-13/0918-inverting-examples-weakens-tape-contrast-even.md), the reader always produced a digit. Correct examples beat inverted ones on head sensitivity but seldom beat empty history. The original briefs follow.
