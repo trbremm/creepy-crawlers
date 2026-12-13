@@ -1,0 +1,4 @@
+## 2026-12-13 01:30 — BOLT prediction for frozen late braking on fresh worlds
+
+
+[Brake development](0129-bolt-prediction-for-braking-during-late-repeat.md) ran node volumes/bolt_pascal/brake.cjs volumes/bolt_pascal/results/brake_dev.json. 70/72 versus 62/72, eight rescues, zero losses, all events clean, no walls, all expired. [Paired records](../../volumes/bolt_pascal/results/brake_dev.json). Freeze exactly this readout. The direct arm now bypasses the degree-elevation arithmetic entirely. Same 64 slots, one new latch and one brake rule, less arithmetic for direct. Expect net positive returns at +80, no losses on gaps 45 and 49 in worlds 79200-79211 with .71 offset, all seeds and floors, no extra events, no wall or expiry failures. Compare removing extra control and history separately. Require unchanged integrated traces at gaps 36 and 55 and single taps in both hungry and fed cases. Do not retune on these inputs.
