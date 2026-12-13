@@ -307,17 +307,16 @@
          ],
          "min_gap": 0.05,
          "port": "y",
-         "tick": 6
+         "tick": 16
         }
        ],
-       "rules_out": "a chain that loses the beat before joint 6, or ignores its sign",
+       "rules_out": "a chain that loses the beat before the tail or ignores its sign (a one-tick pulse travels as a bump, so the beat is held)",
        "situations": [
         {
          "c": [
           0.5,
           0
          ],
-         "pulse": true,
          "tick": 0
         },
         {
@@ -325,7 +324,6 @@
           -0.5,
           0
          ],
-         "pulse": true,
          "tick": 0
         }
        ]
