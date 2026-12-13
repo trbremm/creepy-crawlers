@@ -4,6 +4,8 @@
 // Each constraint names the designer rule (autobrain/design.py) that would otherwise fail late or silently.
 package dna
 
+import "list"
+
 #Code: "ring" | "pair" | "dip" | "arrow"
 #Range: [number, number]
 
@@ -65,4 +67,20 @@ package dna
 	if body.locomotion == "walk" {
 		actions: [string]: {size: body.segments * body.legs_per_segment}
 	}
+}
+
+// The pulse genome of #46 genome-fold (volumes/genome.py gene()): the recipe a request compiles to before growth.
+// `cue vet -d '#Genome' schema.cue genome.json`. Each limit is one the grower would hit later.
+#Genome: {
+	version: 1
+	target:  int & >=4 & <=16              // gene(): 4 to 16 ticks
+	target:  2 * div(target, 2)             // every lattice edge changes checkerboard colour: an odd ring cannot close
+	bud:     [1, 0] | [0, 1] | [-1, 0] | [0, -1]   // one lattice step
+	turns:   [...(1 | -1)] & [_, ...]       // quarter turns the fold may use
+	hinges:  int & >=1
+	signs:   [...(1 | -1)] & [_, ...]       // +1 plain ring (beat = cells), -1 seam + detector (beat = 2 x cells)
+	budget:  int & >=4 & <=64
+	// the smallest ring that can beat `target` must fit: target/2 cells with a seam, target cells without
+	if list.Contains(signs, -1) {budget: >=div(target, 2)}
+	if !list.Contains(signs, -1) {budget: >=target}
 }
