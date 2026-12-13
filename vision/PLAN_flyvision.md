@@ -56,3 +56,6 @@ lamina (`sharplam.py TGT=bp`, glam_bp_s1-3) restores it: 0.68-0.74 at 1-3x, 3/3 
 **Update 12-13 06:20 (rung 5d).** Medulla on glam_bp (gmed_port_s{1,5,6}_bp): wide-field kept (0.84-0.96 at 1-3x) but per-column direction
 0.51-0.58, also with a per-column sign school (gmed_local_bpsign). 15 medulla schools tonight <= 0.63. Owner choice needed for rung 5:
 hand two-point correlator scaffold / two-stratum medulla / brightness contrast instead. LOG 2026-12-13 rung-5d entry.
+**Update 12-13 (rung 5e, owner's choice: two-layer medulla).** Delay + compare on glam_bp (twolayer.py, warm/cold x 3 seeds): direction
+0.37-0.59, wide-field drops; in s5 D is a clean delayed copy (corr -0.83) and C still fails. The compare (product) is the limit. Next needs the
+owner: hand two-point correlator scaffold.
