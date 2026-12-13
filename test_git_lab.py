@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,13 @@ class OverviewTest(unittest.TestCase):
                 "--observation", "seen", "--test", "check", "--retirement", "passed")
             job("claim", "cue", "--worker", "reader")
             git("update-ref", "refs/remotes/origin/main", "main")
+            # Reproduce the environment of a Git shell alias in the dirty linked tree.
+            git_dir = git("rev-parse", "--absolute-git-dir", cwd=tree).decode().strip()
+            report = subprocess.check_output(
+                [sys.executable, SCRIPT, "--report"], cwd=tree, text=True,
+                env=dict(os.environ, GIT_DIR=git_dir, GIT_INDEX_FILE=str(Path(git_dir) / "index")))
+            self.assertIn("clean     merged", report)
+            self.assertIn("2 worktrees, 2 merged, 0 without a remote ref, 1 with edits, 0 unchecked", report)
             snapshot = queue.read_bytes()
             report = lab("--report", "reader")
             self.assertIn("claimed cue (reader)", report)
