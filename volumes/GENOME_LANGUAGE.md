@@ -67,6 +67,54 @@ This tests the product proposed above directly. Multiplication changes the symme
 
 The next boundary is who chooses the splice. Give a writer a local cue and reward only a downstream consequence. Swap the cue between copies while holding the flashes fixed, then interrupt the messenger while leaving neural activity intact. This would test whether the population can control the environment that interprets its own signals.
 
+## Who requests a replacement? (#83)
+
+In the [forager lab](../docs/volume/organ-lab.html) you choose when to swap.
+The [development experiment](../log/2026-12-13/1937-can-a-bud-genome-request-its-own-organ-change.md)
+gives the bud genome a `replacement` field. It supplies polarity and a
+threshold, optionally applied to a change across one tick. The founder
+reads the mean of its existing incoming messages. Its first crossing
+requests a change. The cell has no access to the launch bit or body clock.
+
+The host binds the request to the pulse organ. The compiler checks the
+two possible layouts and transfers the memory needed for future output.
+The offspring recipe carries the rule. Each run starts with a fresh
+detector and organ. The compiler's state map and the two implementations
+are supplied by the experiment. No colony interpreter or messenger is
+required for this one destination.
+
+Run `python -S -m volumes.check_organ_gene --wiring` with Node.js for the
+one development example. A pulse begins at 13 and the founder requests a
+swap at 16. The replacement emits the last high tick. The frozen rule
+missed all 43 bursts on new worlds. Scoring one-tick changes favored
+silence. This is a working connection with an unreliable trigger.
+The next question is whether an individual incoming contact retains
+evidence that averaging loses. Keep the motor's own inputs fixed while
+changing only which contact the regulator observes.
+
+## Grow a second nose (#86)
+
+[Live development lab](../docs/volume/development-lab.html) · [Frozen genomes](results/development_freeze.json) · [Results and controls](../log/2026-12-13/1944-growing-a-second-nose-while-the-first-one-feeds.md)
+
+The juvenile samples one flavor at birth and uses it to accept food.
+Its replacement grows a central cell and two buds beside it. Once the second
+bud arrives, the new organ can take over, preserving the taste and gaining
+lateral steering. The compiler checks the taste register on its own. It
+allows the same future taste reads and writes in either encoding. The
+steering port is new and is tested by letting the animal move.
+
+All founders start with three switches off. Mutations can turn on growth,
+control at maturity and memory transfer. Five more genes affect reach,
+wiring, relative signaling phase, gain and nutrient cost per growth step.
+The [development interpreter](development.cjs) supplies the body, nutrient
+stream, two-bud anatomy and available operations. Selection scores meals.
+The three winning lineages activated all three switches. A separate control
+attached the feelers directly to the juvenile register and matched every
+trajectory. Does keeping an old organ ever become expensive enough to
+favor replacing it?
+
 ## What to preserve at the next join
 
 Store an explicit port contract beside a frozen population. Record the reference frame and handedness, signal alphabet and gain, clock origin, sample window, permitted delays, initial history, response to silence, and what is inherited on division. Keep the four-word transplant test. In line 29, A arrived at tick 11 and B at tick 10. A receiver that assumes A comes first would exchange their identities despite hearing both bits.
+
+[Local regulation on a moving body](COURIERS.md) tests the next step. Two cells now choose the splice, recipient and moment of delivery.

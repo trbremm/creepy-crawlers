@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change an organ · DrFrankenstein</title>
+<link rel="stylesheet" href="../style/pyro.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6ebd5;color:#422611;font:17px/1.5 system-ui,sans-serif}
+main{width:min(1190px,94%);margin:18px auto 55px}
+header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:22px;border-bottom:1px solid #c9ab7c;padding-bottom:18px}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.1}h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.04em}
+h2{font-size:26px;margin-top:8px}p{margin:10px 0 18px}
+small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#824120}
+section{display:grid;grid-template-columns: minmax(0,2.25fr) minmax(275px,1fr);gap:30px}
+figure{margin:0;position:sticky;top:10px;align-self:start;border-radius:18px;overflow:hidden;background:#efdbb6;border:1px solid #b99869;box-shadow:0 6px 20px #59300c14}
+canvas{display:block;width:100%;aspect-ratio:760/485}
+footer{padding:12px;background:#fff7e6;border-top:1px solid #c9ab7c}
+button,select{font:bold 16px system-ui;color:#582d18;background:#fff9e9;border:1px solid #a87c52;border-radius:22px;padding:9px 16px;cursor:pointer}
+button:hover,select:hover{background:#f5d6a1}button:disabled{opacity:.5;cursor:default}
+.primary{color:#fff7e6;background:#843912;border-color:#843912}.primary:hover{background:#602608}
+label{font:22px Georgia,serif}select{font-size:19px;padding:6px 10px}
+#note{min-height:4.6em}#contact{margin-left:auto}
+aside{padding:10px 0}article{border-top:1px solid #c9ab7c;padding-top:16px;margin-top:20px}
+a{color:#813911}output{font-variant-numeric:tabular-nums}details{font-size:15px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:850px){section{display:block}figure{position:relative;top:0}aside{margin-top:12px}main{margin-top:8px}header{gap:16px}footer{gap:5px;padding:8px}button{padding:8px 11px;font-size:14px}#note{min-height:0}}
+</style><link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head><body>
+
+<main><header><div><small>DrFrankenstein &nbsp; / &nbsp; Live lab</small><h1>Change an organ mid-stride</h1></div>
+<label>Food patch <select id="world"><option value="1">1 · spiral</option><option value="12">12 · detour</option><option value="60">60 · second chance</option></select></label></header>
+<section><figure id="stage"><canvas width="1520" height="970" aria-label="Forager, scent cells and pulse history"></canvas>
+<footer><button id="play" class="primary">Play</button><button id="step">Step</button>
+<button id="ready">Back to pulse</button><button id="restart">From birth</button></footer>
+<footer><button id="transfer">Swap with memory</button><button id="cold">Swap empty</button>
+<output id="note" style="min-height:0;font-size:15px" aria-live="polite"></output></footer></figure>
+<aside><h2>Two ticks left</h2>
+<p>The hungry forager just fired. Its timing organ keeps the signal high for four ticks. You arrive halfway through.</p>
+<p>Choose <b>Swap with memory</b>, then <b>Play</b>. Follow the red fruit. Go <b>Back to pulse</b> and try <b>Swap empty</b> instead.</p>
+<article><h2>Try a later switch</h2>
+<p>Step once before changing organs. Or let the whole pulse finish. The creature keeps its position, stored energy and growing steering cells through every switch.</p>
+<p>Try patch 12. Can forgetting help it reach the fruit?</p></article>
+<details><summary>What is running?</summary><p>The same frozen hunger and movement genomes, both from line 47, run here with a JavaScript port of two compiled pulse schedules. One reads three past inputs. The other counts down. The compiler found four ways their memory can affect the future.</p>
+<p>The map shows the moving body and first fruit. The inset magnifies motor cells in body coordinates. The pulse strip records your run. The chooser stops after firing. The motor cells keep sensing. One trial lasts 40 ticks.</p>
+<a href="genome.html">Grow a clock</a></details></aside></section></main>
+<script src="../style/pyro.js"></script><script src="organ-host.js"></script><script src="organ-lab.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script></body></html>

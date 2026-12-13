@@ -160,6 +160,10 @@ def verify(artifact):
     require(artifact.get("format")==FORMAT and type(artifact.get("version")) is int
             and artifact["version"]==1,"Expected DrFrankenstein volume artifact version 1")
     p = artifact["payload"]
+    if p["kind"] == "morph":
+        from .morph import verify_plan
+        require(digest(p)==artifact["sha256"],"Artifact checksum mismatch")
+        return verify_plan(p)
     require(p["cases"],"Missing verification cases")
     names = [engine.name(c["name"]) for c in p["cases"]]
     require(len(names)==len(set(names)), "Duplicate verification case")
@@ -197,6 +201,11 @@ def verify(artifact):
 
 
 def stream(payload,rows,case_name=None):
+    if payload["kind"] == "morph":
+        from .morph import stream as morph_stream
+        require(case_name is None, "A morph plan already fixes both cases")
+        yield from morph_stream(payload, rows)
+        return
     field = payload["kind"] in ("field", "mixed")
     if field:
         require(case_name is None,"Field streaming uses one board")
