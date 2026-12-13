@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="492" viewBox="0 0 1140 492">
+<title>Counting changed edges misses the distinction between more logic and more memory</title>
+<rect width="1140" height="492" fill="#fff7e6"/>
+<text x="570" y="42" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="29">Where does a single input flip change the answer?</text>
+<text x="570" y="74" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="400" font-size="18">Filled points mean yes. Orange edges cross from yes to no.</text>
+<text x="190" y="130" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="23">Face diagonal</text>
+<polygon points="85,348 228,348 228,214 85,214" fill="#14736f" opacity=".10"/>
+<line x1="85" y1="348" x2="152" y2="297" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="85" y1="348" x2="85" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="85" y1="348" x2="228" y2="348" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="152" y1="297" x2="152" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="152" y1="297" x2="295" y2="297" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="85" y1="214" x2="152" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="85" y1="214" x2="228" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="152" y1="163" x2="295" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="228" y1="348" x2="295" y2="297" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="228" y1="348" x2="228" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="295" y1="297" x2="295" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="228" y1="214" x2="295" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="85" cy="348" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<text x="55" y="353" text-anchor="middle" fill="#14736f" font-family="Segoe UI, sans-serif" font-weight="650" font-size="16">000</text>
+<circle cx="152" cy="297" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="85" cy="214" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="152" cy="163" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="228" cy="348" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="295" cy="297" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="228" cy="214" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<text x="259" y="219" text-anchor="middle" fill="#14736f" font-family="Segoe UI, sans-serif" font-weight="650" font-size="16">110</text>
+<circle cx="295" cy="163" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<text x="190" y="389" text-anchor="middle" fill="#ba4e21" font-family="Segoe UI, sans-serif" font-weight="650" font-size="18">6 changed edges</text>
+<text x="190" y="424" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="22">One equality test</text>
+<text x="190" y="454" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="400" font-size="16">Compare the first two bits, then gate.</text>
+<line x1="380" y1="104" x2="380" y2="467" stroke="#d8c9af" stroke-width="1" stroke-dasharray="none"/>
+<text x="570" y="130" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="23">Opposite corners</text>
+<line x1="465" y1="348" x2="532" y2="297" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="465" y1="348" x2="465" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="465" y1="348" x2="608" y2="348" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="532" y1="297" x2="532" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="532" y1="297" x2="675" y2="297" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="465" y1="214" x2="532" y2="163" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="465" y1="214" x2="608" y2="214" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="532" y1="163" x2="675" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="608" y1="348" x2="675" y2="297" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="608" y1="348" x2="608" y2="214" stroke="#b2a08a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="675" y1="297" x2="675" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="608" y1="214" x2="675" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="465" cy="348" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<text x="435" y="353" text-anchor="middle" fill="#14736f" font-family="Segoe UI, sans-serif" font-weight="650" font-size="16">000</text>
+<circle cx="532" cy="297" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="465" cy="214" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="532" cy="163" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="608" cy="348" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="675" cy="297" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="608" cy="214" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="675" cy="163" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<text x="706" y="168" text-anchor="middle" fill="#14736f" font-family="Segoe UI, sans-serif" font-weight="650" font-size="16">111</text>
+<text x="570" y="389" text-anchor="middle" fill="#ba4e21" font-family="Segoe UI, sans-serif" font-weight="650" font-size="18">6 changed edges</text>
+<text x="570" y="424" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="22">More memory</text>
+<text x="570" y="454" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="400" font-size="16">Three histories must stay distinct.</text>
+<line x1="760" y1="104" x2="760" y2="467" stroke="#d8c9af" stroke-width="1" stroke-dasharray="none"/>
+<text x="950" y="130" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="23">Parity</text>
+<line x1="845" y1="348" x2="912" y2="163" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="845" y1="348" x2="1055" y2="297" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="845" y1="348" x2="988" y2="214" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="912" y1="297" x2="845" y2="214" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="912" y1="297" x2="988" y2="348" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="912" y1="297" x2="1055" y2="163" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="845" y1="214" x2="988" y2="348" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="845" y1="214" x2="1055" y2="163" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="912" y1="163" x2="1055" y2="297" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="912" y1="163" x2="988" y2="214" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="988" y1="348" x2="1055" y2="163" stroke="#14736f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="1055" y1="297" x2="988" y2="214" stroke="#432f25" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="845" y1="348" x2="912" y2="297" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="845" y1="348" x2="845" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="845" y1="348" x2="988" y2="348" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="912" y1="297" x2="912" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="912" y1="297" x2="1055" y2="297" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="845" y1="214" x2="912" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="845" y1="214" x2="988" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="912" y1="163" x2="1055" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="988" y1="348" x2="1055" y2="297" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="988" y1="348" x2="988" y2="214" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="1055" y1="297" x2="1055" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<line x1="988" y1="214" x2="1055" y2="163" stroke="#ba4e21" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="845" cy="348" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="912" cy="297" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<circle cx="845" cy="214" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<circle cx="912" cy="163" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="988" cy="348" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<circle cx="1055" cy="297" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="988" cy="214" r="8" fill="#fff7e6" stroke="#432f25" stroke-width="2"/>
+<circle cx="1055" cy="163" r="8" fill="#14736f" stroke="#432f25" stroke-width="2"/>
+<text x="950" y="389" text-anchor="middle" fill="#ba4e21" font-family="Segoe UI, sans-serif" font-weight="650" font-size="18">12 changed edges</text>
+<text x="950" y="424" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="650" font-size="22">Two XOR updates</text>
+<text x="950" y="454" text-anchor="middle" fill="#432f25" font-family="Segoe UI, sans-serif" font-weight="400" font-size="16">Each colour forms a tetrahedron.</text>
+</svg>
