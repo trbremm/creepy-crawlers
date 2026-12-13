@@ -55,5 +55,17 @@ class Search(unittest.TestCase):
         self.assertIn('L', lookup.brief('shelf adder input range', out=None))
 
 
+class PrBody(unittest.TestCase):
+    def test_sections_match_the_template(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            lookup.pr_body('HEAD')
+        body = buf.getvalue()
+        template = open(os.path.join(lookup.ROOT, '.github', 'pull_request_template.md'), encoding='utf-8').read()
+        heads = [l for l in template.splitlines() if l.startswith('## ')]
+        self.assertEqual([l for l in body.splitlines() if l.startswith('## ')], heads)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,3 +1,4 @@
+<!-- Agents: `python lookup.py --pr > body.md` writes this body prefilled; finish its TODO lines. -->
 ## What changed and what it shows
 
 <!-- Result with numbers, how many seeds/worlds it rests on, link to the log entry. -->
