@@ -47,6 +47,13 @@ SYSTEM = {
        "steer_sign: 'left' if a positive steer turns left, 'right' if it turns right, 'unstated' if it outputs a steer "
        "without saying its sign, 'none' if it does not output a steer."),
 }
+# Few-shot examples (--shots): 8 descriptions with their hand-key answers, picked 2026-12-13 to cover every kind and
+# the two steer signs; they are scored separately (the other 32 are the test).
+SHOTS = {"seek_s1": dict(in_="pair", out="dip", steer_sign="left"), "relay_avg_s1": dict(in_="dip", out="dip", steer_sign="none"),
+         "bearing_s2": dict(in_="ring", out="arrow", steer_sign="none"), "gate_flee_avg_s1": dict(in_="multi", out="dip", steer_sign="none"),
+         "angle_field_s1": dict(in_="dip", out="arrow", steer_sign="none"), "norm_e05_avg_s2": dict(in_="arrow", out="arrow", steer_sign="none"),
+         "steer_s2": dict(in_="arrow", out="dip", steer_sign="unstated"), "leg_field_half2_s2": dict(in_="multi", out="multi", steer_sign="none")}
+
 SCHEMA = {"type": "object", "properties": {"in": {"enum": KINDS}, "out": {"enum": KINDS}, "steer_sign": {"enum": SIGNS}},
           "required": ["in", "out", "steer_sign"]}
 
@@ -66,8 +73,18 @@ def templates():
     return {names[0]: dict(desc=json.loads(k), parts=names) for k, names in seen.items()}
 
 
-def ask(url, system, desc):
-    prompt = (f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\nPort: {json.dumps(desc)}<|im_end|>\n"
+def shots_text(T):
+    """chat turns showing the 8 examples (their descriptions from the shelf, answers from the hand key)"""
+    out = ""
+    for name, ans in SHOTS.items():
+        desc = next(t["desc"] for t in T.values() if name in t["parts"])
+        a = json.dumps({"in": ans["in_"], "out": ans["out"], "steer_sign": ans["steer_sign"]})
+        out += f"<|im_start|>user\nPort: {json.dumps(desc)}<|im_end|>\n<|im_start|>assistant\n{a}<|im_end|>\n"
+    return out
+
+
+def ask(url, system, desc, shots=""):
+    prompt = (f"<|im_start|>system\n{system}<|im_end|>\n{shots}<|im_start|>user\nPort: {json.dumps(desc)}<|im_end|>\n"
               "<|im_start|>assistant\n<think>\n\n</think>\n\n")
     body = json.dumps(dict(prompt=prompt, n_predict=60, temperature=0, json_schema=SCHEMA, cache_prompt=True)).encode()
     req = urllib.request.Request(url + "/completion", body, {"Content-Type": "application/json"})
@@ -89,7 +106,7 @@ def serve():
     log = open(ROOT/"autobrain/out/llama-server.log", "a")
     kw = dict(creationflags=subprocess.CREATE_NO_WINDOW) if sys.platform == "win32" else {}
     proc = subprocess.Popen([str(exe), "-m", str(model), "--host", "127.0.0.1", "--port", str(port), "-t", "4",
-                             "-c", "2048", "-np", "1"], stdout=log, stderr=log, **kw)
+                             "-c", "4096", "-np", "1"], stdout=log, stderr=log, **kw)
     url = f"http://127.0.0.1:{port}"
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     for _ in range(240):
@@ -109,6 +126,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("--url")
     cli.add_argument("--model-name", default="qwen3-1.7b-q8")
+    cli.add_argument("--shots", action="store_true", help="show the 8 SHOTS examples first (file gets a .shots suffix)")
     a = cli.parse_args()
     (ROOT/"autobrain/out").mkdir(exist_ok=True)
     proc = None
@@ -117,19 +135,20 @@ def main():
         url, proc = serve()
     try:
         out, T = {}, templates()
+        shots = shots_text(T) if a.shots else ""
         t0 = time.time()
         for i, (name, t) in enumerate(sorted(T.items())):
             out[name] = dict(parts=len(t["parts"]))
             for pid, system in SYSTEM.items():
                 try:
-                    out[name][pid] = ask(url, system, t["desc"])
+                    out[name][pid] = ask(url, system, t["desc"], shots)
                 except Exception as err:      # an unparsable answer is a wrong answer, kept as such
                     out[name][pid] = dict(error=str(err)[:200])
             print(f"{i + 1:2}/{len(T)} {name:24} A {out[name]['A'].get('in')}/{out[name]['A'].get('out')}/"
                   f"{out[name]['A'].get('steer_sign')}  B {out[name]['B'].get('in')}/{out[name]['B'].get('out')}/"
                   f"{out[name]['B'].get('steer_sign')}", flush=True)
-        res = dict(model=a.model_name, seconds=round(time.time() - t0, 1), schema=SCHEMA, system=SYSTEM, answers=out)
-        path = ROOT/f"autobrain/out/ports.{a.model_name}.json"
+        res = dict(model=a.model_name + (" shots" if a.shots else ""), shots=sorted(SHOTS) if a.shots else [], seconds=round(time.time() - t0, 1), schema=SCHEMA, system=SYSTEM, answers=out)
+        path = ROOT/f"autobrain/out/ports.{a.model_name}{'.shots' if a.shots else ''}.json"
         path.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
         print("wrote", path)
     finally:

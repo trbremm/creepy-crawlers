@@ -28,8 +28,8 @@ def standin(desc):
             "steer_sign": "unknown"}
 
 
-def score(answers, label):
-    T = TR.templates()
+def score(answers, label, skip=()):
+    T = {n: t for n, t in TR.templates().items() if not any(p in skip for p in t["parts"])}
     keyed = {n: next(k for k in KEY if k in t["parts"]) for n, t in T.items()}
     rows = {}
     for f in ("in", "out", "steer_sign"):
@@ -47,11 +47,16 @@ def main():
     T = TR.templates()
     out = {}
     out["standin"] = score({n: standin(t["desc"]) for n, t in T.items()}, "text parser (stand-in)")
+    out["standin 32"] = score({n: standin(t["desc"]) for n, t in T.items()}, "  same, without the 8 examples", TR.SHOTS)
     for path in sys.argv[1:]:
         res = json.loads(Path(path).read_text(encoding="utf-8"))
+        skip = res.get("shots", [])
         for pid in ("A", "B"):
             out[f"{res['model']} {pid}"] = score({n: a.get(pid, {}) for n, a in res["answers"].items()},
-                                                 f"{res['model']} prompt {pid}")
+                                                 f"{res['model']} prompt {pid}", skip)
+            if not skip:     # the same 32 descriptions a few-shot run is tested on, for a fair comparison
+                out[f"{res['model']} {pid} on 32"] = score({n: a.get(pid, {}) for n, a in res["answers"].items()},
+                                                          f"  same, without the 8 examples", TR.SHOTS)
         same = sum(all(a["A"].get(f) == a["B"].get(f) for f in ("in", "out", "steer_sign")) for a in res["answers"].values())
         print(f"{res['model']}: prompts A and B agree on {same}/{len(res['answers'])} descriptions; {res['seconds']} s")
     (ROOT/"autobrain/out/ports.score.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
