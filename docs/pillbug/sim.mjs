@@ -23,7 +23,7 @@ export const ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, roug
 // Drive power of the shell's two motors for one twin tick. The twin's motor term is the
 // acceleration the motors ask of the ball (before gravity); force = mass x that. Each motor
 // carries half: current = force / (2k), electrical power = I^2 R + F.v / 2, no regeneration.
-export function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+export function motorForce(config, velocity, command, surfaceDrag = 0) {
   const speed = Math.min(Math.max(command.speed, 0), config.maxSpeed);
   const desired = [speed * Math.cos(command.heading), speed * Math.sin(command.heading)];
   const drag = config.rollingDrag + surfaceDrag;
@@ -31,11 +31,26 @@ export function rollWatts(config, velocity, command, surfaceDrag = 0, model = mo
   let net = [want[0] - drag * velocity[0], want[1] - drag * velocity[1]];
   const size = Math.hypot(...net);
   if (size > config.traction) net = net.map(v => v * config.traction / size);
-  const force = [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+  return [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+}
+
+export function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+  const force = motorForce(config, velocity, command, surfaceDrag);
   const k = model.backEmfVoltsPerMetrePerSecond;
   const each = Math.hypot(...force) / 2 / k;
   const mechanical = (force[0] * velocity[0] + force[1] * velocity[1]) / 2;
   return 2 * Math.max(0, each * each * model.windingOhms + mechanical);
+}
+// Local budgets used by pillbug/budget-probe.mjs and the toy's "Load sense" (log 2026-12-13 15:08).
+// Hand-set: refill is about 1.5x each part's flat cruise draw (drive .11/s, legs .025/s).
+export const LOCAL_BUDGET = Object.freeze({
+  capacity: Object.freeze({ legs: 0.06, drive: 0.2 }), refill: Object.freeze({ legs: 0.04, drive: 0.15 }),
+  floor: 0.1, loadTau: 1.0,
+});
+// Toy modes: 'off' one body reserve; 'shell' the drive passes up its load; 'shared' legs too.
+export function loadSense(mode) {
+  if (mode !== 'shell' && mode !== 'shared') return {};
+  return { legClimb: true, budgets: { ...LOCAL_BUDGET, cascade: 'load', legLoad: mode === 'shared' } };
 }
 const MARGIN = 0.12;
 const TURN = 2 * Math.PI;
@@ -66,6 +81,13 @@ export function course(kind = 'mixed', seed = 12, aperture) {
     const height = point => bump(point, 1.15, 0.72, 0.10, 0.14) + bump(point, 2.00, 1.10, 0.12, 0.18)
       - bump(point, 1.70, 0.50, 0.06, 0.10);
     return { kind, start, heading, stones: [], roughness: () => 0, spatial: true, height };
+  }
+  if (kind === 'ramp') {
+    // One long smooth climb up to a plateau that holds the shelter (energy line, 12-13).
+    // The seed sets the rise (0.10 to 0.22 m over 1.1 m), so worlds differ in steepness.
+    const rise = 0.10 + 0.12 * ((Math.sin(seed * 7.31) + 1) / 2);
+    const height = ([x]) => { const u = clamp((x - 0.95) / 1.1); return rise * u * u * (3 - 2 * u); };
+    return { kind, rise, start, heading, stones: [], roughness: () => 0, spatial: true, height };
   }
   const stripe = kind === 'gravel' ? [0, WIDTH] : [0.98 + offset * 0.10, 1.65 + offset * 0.10];
   const roughness = ([x]) => kind !== 'smooth' && x >= stripe[0] && x <= stripe[1] ? 1 : 0;
@@ -101,7 +123,8 @@ export function receptors(world, field, position, heading, feelers) {
 
 export function createPillbug({ world = course(), goal = [2.55, 0.82],
   feelers = true, need = 0.8, energy = 0.84, rollCost = 'flat', seed = 1, density = 16, clockAngle = 0,
-  board = frozenBoard(seed, density), avoid = true, scentMode = 'off', mind = null } = {}) {
+  board = frozenBoard(seed, density), avoid = true, scentMode = 'off', mind = null,
+  budgets = null, legClimb = false } = {}) {
   const walker = new Crawler(14, 0.95);
   const stones = world.stones ?? [];
   if (world.height) {
@@ -124,6 +147,11 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   energy = clamp(energy);
   let sensed, wants, reflexes, echo = null, effort = 0;
   let eye, lastScent, ticks = 0, change = 0, influence = 0;
+  const local = budgets ? { legs: 1, drive: 1 } : null;
+  const strain = part => local ? 1 - local[part] : 0;
+  let load = 0, lastLoad = 0, walkLoad = 0;
+  const partPower = part => local ? clamp(local[part] / budgets.floor) * clamp(energy / FULL_POWER_RESERVE)
+    : clamp(energy / FULL_POWER_RESERVE);
   setGoal(goal);
 
   function spend(kind, requested) {
@@ -135,6 +163,39 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
 
   // Low reserve limits actuator power in either gait.
   const motorPower = () => clamp(energy / FULL_POWER_RESERVE);
+
+  // Local budgets (owner 12-13: "Energy budget should be local too (to each part) and cascade
+  // to the decision"). Opt-in; null keeps the single body reserve. Each actuator group works
+  // from its own small store (capacity in reserve units), which refills from the body reserve
+  // at a fixed rate. A part whose store runs low loses power (as the body does near empty), and
+  // its strain (1 - store) can be passed up to the roll want: budgets.cascade is
+  //   'none'    stores limit power only; the want sees the body reserve as before;
+  //   'fatigue' every strain joins the want's tiredness port (max with 1 - reserve);
+  //   'resist'  leg strain joins tiredness, drive strain joins the ground-texture port
+  //             (the frozen want's trained meaning: "the ground fights the shell");
+  //   'load'    like 'resist', but what the drive passes up is its LOAD, a second-order sense:
+  //             the push its motors make minus the push spent on the shell's own inertia
+  //             (mass x measured acceleration) and on rolling drag, as a fraction of full
+  //             traction. Slowing down does not relieve it, unlike store strain. The drive
+  //             keeps it as a leaky trace (time constant budgets.loadTau s), also while idle.
+  //             With budgets.legLoad the walking legs feed the same trace with their own lift.
+  // Both joins are hand wiring into ports the frozen want already has: declared scaffolds.
+  function draw(part, kind, requested) {
+    if (!local) return spend(kind, requested);
+    const capacity = budgets.capacity[part];
+    const paid = Math.min(local[part] * capacity, requested);
+    local[part] -= paid / capacity;
+    energySpent[kind] += paid;
+    return paid;
+  }
+  function refill() {
+    for (const part of Object.keys(local)) {
+      const capacity = budgets.capacity[part];
+      const flow = Math.min(budgets.refill[part] * DT, (1 - local[part]) * capacity, energy);
+      energy -= flow;
+      local[part] += flow / capacity;
+    }
+  }
 
   function setGoal(point) {
     destination = [clamp(point[0], MARGIN, WIDTH - MARGIN), clamp(point[1], MARGIN, HEIGHT - MARGIN)];
@@ -148,7 +209,17 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     sensed = receptors(world, point => shelterField(point, destination), position, heading, feelers);
     const { scent, cover, contact, tips } = sensed;
     const [seek] = board.seek(scent, need, cover);
-    const [roll] = board.roll(scent, need, 1 - energy, (tips[0] + tips[1]) / 2, contact);
+    let tired = 1 - energy, ground = (tips[0] + tips[1]) / 2;
+    if (local && budgets.cascade === 'fatigue') tired = Math.max(tired, strain('legs'), strain('drive'));
+    if (local && budgets.cascade === 'resist') {
+      tired = Math.max(tired, strain('legs'));
+      ground = Math.max(ground, strain('drive'));
+    }
+    if (local && budgets.cascade === 'load') {
+      tired = Math.max(tired, strain('legs'));
+      ground = Math.max(ground, load);
+    }
+    const [roll] = board.roll(scent, need, tired, ground, contact);
     if (scentMode !== 'off') {
       if (!eye) {
         eye = scentEye(scent);
@@ -195,15 +266,25 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   }
 
   function roll(steer) {
-    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
+    const command = { speed: DEFAULT.maxSpeed * reflexes.drive * partPower('drive') * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
     const { observeEvery, dt } = twin.config;
-    let travelled = 0, roughTravel = 0, climbed = 0, joules = 0;
+    let travelled = 0, roughTravel = 0, climbed = 0, joules = 0, pushedBack = 0;
     for (let tick = 0; tick < observeEvery; tick++) {
       const { position: current, velocity: before } = twin.snapshot().robot;
-      joules += rollWatts(twin.config, before, command, 50 * world.roughness(current)) * dt;
+      const surfaceDrag = 50 * world.roughness(current);
+      joules += rollWatts(twin.config, before, command, surfaceDrag) * dt;
       if (world.spatial) twin.step(command);
-      else twin.step(command, { surfaceDrag: 50 * world.roughness(current) });
-      const next = twin.snapshot().robot.position;
+      else twin.step(command, { surfaceDrag });
+      const { position: next, velocity: after } = twin.snapshot().robot;
+      if (local) {
+        // Second-order load: motor push - inertia - drag, along the way the shell is going.
+        const { mass, rollingDrag, traction } = twin.config;
+        const push = motorForce(twin.config, before, command, surfaceDrag);
+        const residual = push.map((f, i) => f - mass * (after[i] - before[i]) / dt
+          - mass * (rollingDrag + surfaceDrag) * before[i]);
+        const way = norm(before) > 0.02 ? before.map(v => v / norm(before)) : [Math.cos(command.heading), Math.sin(command.heading)];
+        pushedBack += Math.max(0, residual[0] * way[0] + residual[1] * way[1]) / (mass * traction) / observeEvery;
+      }
       const middle = next.map((value, i) => (value + current[i]) / 2);
       const distance = Math.hypot(next[0] - current[0], next[1] - current[1]);
       travelled += distance;
@@ -216,10 +297,11 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     acceleration = next.acceleration;
     if (world.spatial) rotation = twin.pose().rotation;
     if (norm(velocity) > 0.015) heading = Math.atan2(velocity[1], velocity[0]);
+    lastLoad = pushedBack;
     spin = (spin + norm(velocity) * observeEvery * dt / DEFAULT.radius) % TURN;
     distanceRolled += travelled;
     gravelRolled += roughTravel;
-    spend('roll', rollCost === 'flat' ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
+    draw('drive', 'roll', rollCost === 'flat' ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
     heightClimbed += climbed;
     rollJoules += joules;
   }
@@ -263,7 +345,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     }
 
     // Static muscle friction gives small commands a physical dead band.
-    const power = clamp((wants.seek - 0.065) / 0.45) * motorPower() * Math.abs(echo?.gainNow ?? 1);
+    const power = clamp((wants.seek - 0.065) / 0.45) * partPower('legs') * Math.abs(echo?.gainNow ?? 1);
     if (mind) effort = usedRoll ? reflexes.drive * motorPower() * Math.abs(echo.gainNow)
       : curl === 0 ? power : 0;
     phase = (phase + TURN * 2.8 * DT * power) % TURN;
@@ -274,12 +356,25 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       velocity = move.map(x => x / DT);
       const travelled = norm(move);
       distanceWalked += travelled;
-      spend('walk', ENERGY.walk * travelled);
+      // legClimb: legs pay the lift too (m g h at the same joule rate as the drive motors,
+      // efficiency 1: a lower bound), so neither gait climbs for free.
+      const rise = world.height ? Math.max(0, world.height(position) - world.height(old)) : 0;
+      if (legClimb) heightClimbed += rise;
+      draw('legs', 'walk', ENERGY.walk * travelled + (legClimb ? ENERGY.rollJoule * DEFAULT.mass * 9.81 * rise : 0));
+      // budgets.legLoad: the legs report the lift they make, in the drive's unit (the
+      // uphill pull of gravity as a fraction of the shell's full push).
+      if (local && budgets.legLoad && travelled > 1e-6) walkLoad = 9.81 * rise / travelled / DEFAULT.traction;
     }
 
     // Body reservoirs exchange with exposure and shelter contact.
     need = clamp(need + DT * (0.024 * (1 - sensed.cover) - 0.55 * sensed.cover));
     energy = Math.min(1, energy + ENERGY.recharge * DT * sensed.cover);
+    if (local) {
+      refill();
+      // The drive's load trace: follows the felt load while rolling, fades while idle.
+      load += (DT / budgets.loadTau) * ((usedRoll ? lastLoad : walkLoad) - load);
+      walkLoad = 0;
+    }
     sample();
 
     // Observer only. Arrival never feeds a sense, desire or motor port.
@@ -315,7 +410,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       echo: echo && { ...echo },
       wants: { ...wants }, reflexes: { ...reflexes, turnAway },
       feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],
-      distanceWalked, distanceRolled, gravelRolled, switches, heightClimbed, rollJoules,
+      local: local && { ...local, load }, distanceWalked, distanceRolled, gravelRolled, switches, heightClimbed, rollJoules,
       stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount('stone') : 0),
     };
   }
