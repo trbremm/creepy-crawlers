@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock on a checkerboard · Creepy crawlers</title>
+<style>
+.cb-readout{font-variant-numeric:tabular-nums;font-size:1.05em}
+.cb-big{font-size:1.6em;font-family:Georgia,serif}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Inside a volume · exact replay</p>
+  <h1 class="cc-title">A clock on a checkerboard</h1>
+  <p class="cc-lede">A spark runs round a ring of cells laid on a grid. Every step lands on the other colour, so it can only come home after an even number of ticks. One slow link fixes that.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="stage" width="900" height="600" aria-label="A ring of cells on a checkerboard grid. A spark moves one cell per tick; the lamp at the head flashes each time it comes round."></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><label for="cells">Cells in the ring</label><input id="cells" type="range" min="4" max="16" step="2" value="8"> <b id="ncells">8</b></div>
+        <div class="cc-row"><label><input id="slow" type="checkbox"> Slow link (two ticks)</label></div>
+        <div class="cc-row"><button class="cc-btn" id="pause" type="button">Pause</button><button class="cc-btn" id="step" type="button">Step</button>
+          <label for="speed">Speed</label><input id="speed" type="range" min="1" max="12" step="1" value="4"></div>
+      </div>
+      <p class="cb-readout">Tick <b id="tick">0</b> · the spark is on a <b id="colour">dark</b> square · Beat: <b id="beat" class="cb-big">?</b></p>
+      <p>Try to make the lamp flash every 9 ticks. With plain links you can't: drag the ring to any size and the beat stays even, because the spark changes colour at every step and must be back on the head's colour to flash. Tick the slow link. The spark spends two ticks on one link, the colours and the ticks fall out of step, and the beat becomes odd.</p>
+      <div class="cc-note"><b>Honest note.</b> The project's genome grows clocks by folding a chain of cells on a square grid. Of 42 different clocks it can grow, none has an odd beat. 6,000 random silence-keeping circuits on the same grid never timed an odd gap either. The same circuits with one slow link, one cell that fires on silence, one cell that hears itself, or sparks started on both colours did (24%, 93%, 17% and 60%). With one slow link the genome grew every odd beat from 5 to 15, built and replayed exactly by the compiler (<span id="check">checking…</span>).</div>
+      <details class="cc-more-text"><summary>How it works</summary>
+        <p>Colour the grid like a checkerboard. Neighbours always have different colours, so a spark that moves one cell per tick is on a dark square at even ticks and a light one at odd ticks. A cell can only be busy on one kind of tick, and every gap it can time is even. That costs a clock one bit: of the beats up to 16 it can make 7 of 13 (4, 6, 8 … 16).</p>
+        <p>For the two-ring clock (<a href="learnbeat.html">a clock that learns your beat</a>) it costs everything. Its two rings must share no factor, but two even rings share 2. And a ring's spark can only re-enter at a cell of the other colour, so half the re-entries are missing. Counted over the 34 ring pairs up to 12 cells: 0 beats with plain links; 608 of 1,647 with a slow link inside a ring; 1,442 with slow links on the ring and its contact, which is every beat for all 23 pairs whose rings have at least 4 cells.</p>
+        <p>Three things break the rule: a link that takes two ticks, a cell that hears its own last value (every memory latch does), and a cell that fires on silence (a pacemaker). In a body, a slow link is a slower nerve. The genome needs it as a gene: where the slow link sits is part of the beat.</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>Grown clocks with an odd beat</td><td class="no">0 of 42</td><td>every fold of 4 to 16 cells, 0 to 3 hinges, every sign</td></tr>
+          <tr><td>Random grid circuits with an odd gap</td><td class="no">0 of 6,000</td><td>3 seeds × 2,000, 64 ticks</td></tr>
+          <tr><td>The same, with one slow link</td><td class="ok">1,450 of 6,000</td><td>same draws</td></tr>
+          <tr><td>Odd beats 5 to 15 with one slow link</td><td class="ok">6 of 6, exact replay</td><td>compiled artifacts</td></tr>
+          <tr><td>Two-ring clocks with every beat</td><td>0 → 23 of 34 pairs</td><td>plain links → slow links on ring and contact</td></tr></table>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script>
+(() => {
+  // the compiler's odd rings (autobrain/dna/parity.py E3): cells, slow link -> beat
+  const COMPILED = [[4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15]];
+  const cv = document.getElementById('stage'), ctx = cv.getContext('2d'), P = Pyro.kit(ctx);
+  const S = 52, X0 = 110, Y0 = 70, GW = 13, GH = 8;
+  let n, slow, cells, pos, t, hist, paused = false, acc = 0, glow = 0;
+  function layout(n) {            // a rectangle loop with n perimeter cells, head at its top-left
+    const half = n / 2 + 2; const w = Math.ceil(half / 2), h = half - w;
+    const c = [];
+    for (let x = 0; x < w; x++) c.push([x, 0]);
+    for (let y = 1; y < h; y++) c.push([w - 1, y]);
+    for (let x = w - 2; x >= 0; x--) c.push([x, h - 1]);
+    for (let y = h - 2; y >= 1; y--) c.push([0, y]);
+    return c.map(([x, y]) => [x + 2, y + 1]);
+  }
+  // a world: one spark; links of one tick, the head -> cell 1 link of two ticks if slow
+  function World(n, slow) {
+    const W = { n, slow, at: 0, mid: false, t: 0, flashes: [0] };
+    W.step = () => {
+      if (W.mid) { W.mid = false; W.at = 1; }
+      else if (W.at === 0 && slow) { W.mid = true; }
+      else W.at = (W.at + 1) % n;
+      W.t++;
+      if (!W.mid && W.at === 0) { W.flashes.push(W.t); return true; }
+      return false;
+    };
+    return W;
+  }
+  let pass = 0;
+  for (const [c, beat] of COMPILED) { const w = World(c, true); for (let i = 0; i < 4 * beat; i++) w.step(); const f = w.flashes; if (f[f.length - 1] - f[f.length - 2] === beat) pass++; }
+  let evenOK = 0;
+  for (let c = 4; c <= 16; c += 2) { const w = World(c, false); for (let i = 0; i < 40; i++) w.step(); const f = w.flashes; if (f[f.length - 1] - f[f.length - 2] === c) evenOK++; }
+  document.getElementById('check').textContent = `${pass} of ${COMPILED.length} odd beats match, ${evenOK} of 7 plain rings even`;
+  let W;
+  const reset = () => { n = +document.getElementById('cells').value; slow = document.getElementById('slow').checked;
+    document.getElementById('ncells').textContent = n; cells = layout(n); W = World(n, slow); draw(); readout(); };
+  const xy = ([gx, gy]) => [X0 + gx * S, Y0 + gy * S];
+  function draw() {
+    P.ground(cv.width, cv.height);
+    for (let gx = 0; gx < GW; gx++) for (let gy = 0; gy < GH; gy++) {
+      const [x, y] = xy([gx, gy]);
+      if ((gx + gy) % 2 === 0) P.stippleRect(x - S / 2 + 3, y - S / 2 + 3, S - 6, S - 6, { side: 'even', n: 90, seed: gx * 31 + gy, a: .35 });
+    }
+    P.grid(X0 - S / 2, Y0 - S / 2, GW * S, GH * S, S);
+    for (let i = 0; i < n; i++) { const a = xy(cells[i]), b = xy(cells[(i + 1) % n]); P.seg(a[0], a[1], b[0], b[1], { w: 2.2 }); }
+    if (slow) { const a = xy(cells[0]), b = xy(cells[1]); P.tube([a, b], 9); P.label('slow link', (a[0] + b[0]) / 2, a[1] - 26, { size: 13, align: 'center' }); }
+    for (let i = 0; i < n; i++) { const [x, y] = xy(cells[i]); P.ball(x, y, 12, { seed: i + 3, wash: i === 0 ? Pyro.tint('moss', .5) : null }); }
+    const [hx, hy] = xy(cells[0]);
+    P.label('head', hx - 40, hy + 4, { size: 13, align: 'right' });
+    let sx, sy;
+    if (W.mid) { const a = xy(cells[0]), b = xy(cells[1]); sx = (a[0] + b[0]) / 2; sy = (a[1] + b[1]) / 2; }
+    else [sx, sy] = xy(cells[W.at]);
+    P.smudge(sx, sy, 16, 16, { tint: 'ember' }); P.ball(sx, sy, 7, { seed: 99, wash: Pyro.tint('ember', .85) });
+    P.ball(780, 480, 34, { seed: 5, wash: glow > 0 ? Pyro.tint('ochre', .4 + .5 * glow) : null }); P.label('lamp', 780, 535, { size: 14, align: 'center' });
+    const y0 = 560, x0 = 70, x1 = 690, span = 60; P.thread([x0, y0], [x1, y0]);
+    for (const f of W.flashes) { const x = x1 - (W.t - f) * (x1 - x0) / span; if (x >= x0) P.knot(x, y0, 4); }
+    for (let k = 0; k <= span; k += 2) { const x = x1 - k * (x1 - x0) / span; P.seg(x, y0 - 4, x, y0 + 4, { w: .6 }); }
+    P.label('flashes, newest right; marks every 2 ticks', x0, y0 + 22, { size: 12 });
+  }
+  function readout() {
+    document.getElementById('tick').textContent = W.t;
+    const c = W.mid ? null : cells[W.at];
+    document.getElementById('colour').textContent = c === null ? 'link (between)' : ((c[0] + c[1]) % 2 === 0 ? 'dark' : 'light');
+    const f = W.flashes; document.getElementById('beat').textContent = f.length > 1 ? `every ${f[f.length - 1] - f[f.length - 2]} ticks` : '?';
+  }
+  function tick() { if (W.step()) glow = 1; readout(); }
+  let last = performance.now();
+  function frame(now) {
+    const rate = +document.getElementById('speed').value;
+    if (!paused) { acc += (now - last) / 1000 * rate; while (acc >= 1) { tick(); acc -= 1; } }
+    glow = Math.max(0, glow - (now - last) / 400); last = now; draw(); requestAnimationFrame(frame);
+  }
+  document.getElementById('cells').oninput = reset; document.getElementById('slow').onchange = reset;
+  document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Run' : 'Pause'; };
+  document.getElementById('step').onclick = () => { tick(); draw(); };
+  reset(); requestAnimationFrame(frame);
+})();
+</script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>

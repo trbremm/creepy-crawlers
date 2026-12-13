@@ -7,13 +7,20 @@
   const W = 900, H = 620, P = Pyro.kit(ctx), tint = Pyro.tint;
   const {Whole, Lamp} = FrankenWhole, weights = TapEarWeights.hard;
   const SPAN = 48, X0 = 118, X1 = 880, DX = (X1 - X0) / SPAN;
-  const NAMES = {naive: 'Plain', blank: 'Shut the ear', subtract: 'Remember the push', offsub: 'Listen, then push', deaf: 'Numb body'};
+  const NAMES = {across: 'Across the push', naive: 'Plain', blank: 'Shut the ear', subtract: 'Remember the push', offsub: 'Listen, then push', deaf: 'Numb body'};
   const st = {arm: 'naive', d: 0, self: 2, seed: 41001, ms: 110, playing: true};
-  let animal, lamp, rows, knocks, followed, owed, timer, said;
+  let animal, lamp, rows, knocks, followed, owed, timer, said, floor, pulses, windows, done;
+  const OS = globalThis.OneStream, K = globalThis.Knocks, WAIT = 1280;
 
   function fresh() {
-    animal = new Whole({arm: st.arm, d: st.d, seed: st.seed, self: st.self, weights});
+    // 'across' is the assembled animal: the push's own line taken out of the sensor, the ear schooled
+    // while rolling, and the beat read from three equally spaced knocks so that words do not disturb it.
+    animal = st.arm === 'across'
+      ? new Whole({arm: 'naive', across: 'push', d: st.d, seed: st.seed, self: st.self, weights: RollEarWeights.across_copy29, brain: OS.READERS.lagOct()})
+      : new Whole({arm: st.arm, d: st.d, seed: st.seed, self: st.self, weights});
+    animal.parked = false;
     lamp = new Lamp(); rows = []; knocks = 0; followed = 0; owed = null; said = '';
+    floor = []; pulses = []; windows = []; done = [];
     say('Four cells, a beat of eight ticks. Watch the row "ear said" under each push.');
     controls(); draw();
   }
@@ -28,14 +35,31 @@
     $('selfOut').textContent = st.self === 0 ? 'none' : '×' + st.self;
   }
   function tick() {
-    const t = animal.brain.t + 1, r = animal.tick(lamp.sample(t));
+    const t = animal.brain.t + 1, now = t * 200, mine = floor.filter(k => k >= now && k < now + 200);
+    const r = animal.tick(lamp.sample(t), mine.map(k => (k - now) / 1000));
+    r.words = mine.map(k => (k - now) / 200);
+    floor = floor.filter(k => k >= now + 200);
     rows.push(r); if (rows.length > SPAN) rows.shift();
+    // The word ear: the same pulses, minus the ticks where the ring expected the beat, and a word needs
+    // four of its five knocks with 1.28 s of silence on both sides.
+    if (r.pred) windows.push([now, now + 200]);
+    for (const ms of r.pulses) pulses.push({t: ms});
+    pulses = pulses.filter(p => p.t > now - 14000); windows = windows.filter(w => w[1] > now - 14000);
+    let order = null;
+    for (const c of OS.listen({pulses}, {need: 4, closed: true, before: WAIT, after: WAIT, windows}))
+      if (c.at < now + 200 && !done.some(o => o.word === c.word && Math.abs(o.start - c.start) < 1500)) {
+        done.push(c); order = c.word;
+        if (c.word === 'stop') animal.parked = true;
+        if (c.word === 'here') animal.parked = false;
+      }
+    $('parked').textContent = animal.parked ? 'parked' : '';
     // A knock is followed when the ball pushes on its tick or the next.
     if (owed !== null) { followed += +(owed || r.push); owed = null; }
     if (r.beat) { knocks++; owed = r.push; }
     const beat = lamp.interval, ring = 2 * r.n;
     $('score').textContent = `${followed} of ${knocks - (owed === null ? 0 : 1)} knocks followed · knocks every ${beat} ticks · ring of ${ring}`;
-    if (r.edit) say(`Tick ${r.t}: two equal gaps of ${2 * r.edit.to} ticks. The ring ${r.edit.to > r.edit.from ? 'grows' : 'shrinks'} from ${2 * r.edit.from} to ${2 * r.edit.to} without losing its pulse.`);
+    if (order) say(`Tick ${r.t}: it heard "${order}".` + (order === 'stop' ? ' The ring keeps time, the ball stays put.' : order === 'here' ? ' It pushes again.' : ''));
+    else if (r.edit) say(`Tick ${r.t}: two equal gaps of ${2 * r.edit.to} ticks. The ring ${r.edit.to > r.edit.from ? 'grows' : 'shrinks'} from ${2 * r.edit.from} to ${2 * r.edit.to} without losing its pulse.`);
     else if (r.push && r.ear && !r.beat && !r.shut && !(rows.at(-2) || {}).beat) say(`Tick ${r.t}: no knock, yet the ear marks one. It heard its own push.`);
     else if (r.beat && !r.heard && r.shut) say(`Tick ${r.t}: a knock landed while the ear was shut.`);
     else if (r.beat && !r.ear && !r.shut) say(`Tick ${r.t}: a knock the ear missed.`);
@@ -55,6 +79,7 @@
     rows.forEach((r, i) => {
       const cx = x(i);
       if (r.t % 4 === 0) { P.seg(cx - DX / 2, 36, cx - DX / 2, rowY.push + 14, {a: .1, w: .6}); lab(String(r.t), cx - DX / 2 + 2, 30, {size: 11, a: .55}); }
+      for (const f of r.words || []) P.seg(cx - DX / 2 + f * DX, rowY.floor - 6, cx - DX / 2 + f * DX, rowY.floor + 12, {w: 1.3, a: .8});
       if (r.beat) { P.seg(cx, rowY.floor - 16, cx, rowY.floor + 12, {w: 2.2}); P.knot(cx, rowY.floor - 16, 3); P.smudge(cx, rowY.floor + 10, 8, 3, {a: .25}); }
       r.trace.forEach((s, k) => {
         const px = cx - DX / 2 + DX * (k + .5) / r.trace.length;
@@ -85,6 +110,7 @@
     if (last && last.push) P.smudge(bx - 28 * Math.sign(last.drive || 1), fy, 16, 8, {a: .3});
     P.ball(bx, fy, 23, {});
     if (last && last.beat) for (const k of [-1, 1]) P.seg(bx + k * 34, fy + 30, bx + k * 46, fy + 40, {w: 1.6});
+    if (animal.parked) lab('parked', bx, fy - 34, {size: 15, align: 'center'});
     lab(NAMES[st.arm] + (st.arm === 'deaf' ? ': its motion cannot reach its sensor' : ''), fx0, 560, {size: 14, a: .8});
   }
 
@@ -93,6 +119,12 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.arm) { st.arm = b.dataset.arm; fresh(); }
     else if (b.dataset.d) { st.d = +b.dataset.d; fresh(); }
+    else if (b.dataset.say) {
+      // Five knocks, said twice with a pause of 1.9 s, starting well clear of the last saying.
+      const word = K.example(K.words[b.dataset.say]), start = Math.max((animal.brain.t + 1) * 200 + 1500, (floor.at(-1) || 0) + 2500);
+      for (const from of [start, start + word.at(-1) + 1900]) for (const k of word) floor.push(from + k);
+      say(`"${b.dataset.say}": five knocks, said twice. It answers after a silence of 1.3 s.`);
+    }
     else if (b.dataset.n) { lamp.set(+b.dataset.n, animal.brain.t); say(`From now on, a knock every ${b.dataset.n} ticks.`); }
     else if (b.dataset.ms) st.ms = +b.dataset.ms;
     else if (b.id === 'auto') { fresh(); }
