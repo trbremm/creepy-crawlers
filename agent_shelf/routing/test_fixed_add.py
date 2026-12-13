@@ -42,3 +42,18 @@ class FixedAddTest(unittest.TestCase):
         result = self.replay("diagnostic")
         self.assertNotIn("passing",result)
         self.assertEqual(len(result["archived_long_ADD"]),6)
+
+    def test_fresh(self):
+        result = self.replay("fresh")
+        for c,r in result["cells"].items():
+            self.assertEqual(r["total"],96)
+            self.assertEqual(c in result["passing"],len(r["robust_all"])==4)
+            transfer = result["transfer"][c]
+            self.assertEqual(sum(map(len,transfer["margin_pairs"].values())),24)
+            self.assertEqual(sum(sum(h.values()) for h in transfer["story_hits"].values()),r["hits"])
+            self.assertEqual(len(transfer["contrast"]["right"]),sum(map(len,r["triples"].values())))
+            self.assertEqual(transfer["agreement"]["right"],transfer["margin_pairs"]["both"])
+            self.assertEqual(sum(map(len,transfer["agreement"].values())),24)
+            for k,ops in r["rows"].items():
+                self.assertEqual(set(ops),set(NAMES))
+                self.assertIn(result["controls"][k]["vote_"+c],ops.values())
