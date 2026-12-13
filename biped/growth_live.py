@@ -30,14 +30,22 @@ else:
 R = Path(__file__).with_name('results')
 
 
-def test(g, theta, Wmap, seeds, vel='lipm'):
+def test(g, theta, Wmap, seeds, vel='lipm', parts=0, m=1.0):
     p = params_from(theta)
+    import os
+    os.environ.setdefault('SUMPART', 'fsum_L1H3_s{seed}')
+    try:
+        from . import board
+    except ImportError:
+        import board
 
     def mk(body):
         S = GS.BodySense(len(Wmap[0]), Wmap)
         S.vel = vel
         return S.bind(body)
-    res = [episode(g, p, s, side, kick=3.0, sense=mk) for s in seeds for side in GS.SIDES]
+    res = [episode(g, p, s, side, kick=3.0, sense=mk, scale=2.0,
+                   adders=(lambda s=s: board.make_adders('part', 2, seed=parts, m=m, rng=np.random.default_rng(s + 29)))
+                   if parts else None) for s in seeds for side in GS.SIDES]
     return {'recovered': sum(r['recovered'] for r in res), 'lifted': sum(r['lifted'] for r in res), 'n': len(res)}
 
 
@@ -47,10 +55,13 @@ def main():
     ap.add_argument('--gens', type=int, default=6, help='ES generations at each size')
     ap.add_argument('--practice_T', type=float, default=240.0)
     ap.add_argument('--stages', default='0,0.25,0.5,0.75,1')
+    ap.add_argument('--parts', action='store_true', help='school and test with shelf adder fsum_L1H3_s<seed> at scale 2')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = Path(a.out)
     s = a.seed
+    if a.parts:
+        GSch.PARTS, GSch.SCALE = s, 2.0
     scaffold = json.loads((R / f'growth_toddler_s{s}.json').read_text())['params']
     theta = np.array(json.loads((R / f'growth_toddler_s{s}_senselipm.json').read_text())['theta'])
     Wmap = json.loads((R / f'sense_toddler_lifts2_s{s}.json').read_text())['map']
@@ -72,11 +83,13 @@ def main():
                'own_sense': test(g, theta, Wmap, seeds),
                'previous_size_sense': test(g, theta, prev, seeds) if g > 0 else None,
                'ideal_senses': test(g, theta, Wmap, seeds, vel='ideal'),
+               'parts': {str(m): test(g, theta, Wmap, seeds, parts=s, m=m)['recovered'] for m in (.5, 1.0, 2.0, 3.0)}
+               if a.parts else None,
                'map': Wmap, 'minutes': round((time.time() - t0) / 60, 1)}
         rows.append(row)
         print(json.dumps({k2: v for k2, v in row.items() if k2 not in ('map', 'theta', 'params')}), flush=True)
     with out.open('x') as fh:
-        json.dump({'seed': s, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
+        json.dump({'seed': s, 'parts': a.parts, 'scale': 2.0 if a.parts else None, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
                    'scaffold_gains': f'growth_toddler_s{s}.json', 'start_gains': f'growth_toddler_s{s}_senselipm.json',
                    'start_map': f'sense_toddler_lifts2_s{s}.json', 'test_seeds': seeds, 'rows': rows}, fh, indent=1)
 

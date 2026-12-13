@@ -48,6 +48,7 @@ class JitterAdders:
 
 JIT = 0.0
 SENSE = None  # (map file, velocity source): the support reads the learned body sense instead of ideal COM
+SCALE = 0.5  # adder input scale (Support.scale); 2 puts the arrows in the adders' schooled range (LOG 2026-12-13 03:39)
 PARTS = 0   # adder seed: school with frozen shelf field adders in the loop (density drawn per world)
 
 
@@ -79,7 +80,7 @@ def run_world(theta, g, seed, side, kick=KICK):
             S.vel = SENSE[1]
             S.mix_T = 2.0
             return S.bind(body)
-    return episode(g, params_from(theta), seed, side, kick=kick, adders=make, sense=sense)
+    return episode(g, params_from(theta), seed, side, kick=kick, adders=make, sense=sense, scale=SCALE)
 
 
 def evaluate(theta, g, seeds, kick=KICK):
