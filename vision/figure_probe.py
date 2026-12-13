@@ -12,6 +12,7 @@ import os, sys, json, math
 import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import drum as DR, eye as E, stack as SK, motion as MO
+LAST = {}   # the last world's speeds (vbg, vfig) for rung 5b's opposition probe
 N = int(os.environ.get('FN', '12')); FW = float(os.environ.get('FW', '1'))   # eye columns; figure width scale (rung 5a follow-up)
 
 
@@ -19,9 +20,9 @@ def world(B, T, rng, cond, em=2.0):
     S = SK.Stack([E.load('glam_s2', 2), E.load('gmed_port_s1_c13', 1)], N, em, rng, [False, True], jitter=True); st = S.init(B)
     tex = [MO.texture(N, rng, 'mixed') for _ in range(B)]; g = rng.uniform(0.15, 0.4, B); fl = rng.uniform(0.3, 0.6, B)
     vbg = np.zeros(B) if cond == 'still' else rng.choice([-1, 1], B) * rng.uniform(0.1, 0.25, B)
-    vrel = rng.choice([-1, 1], B) * rng.uniform(0.15, 0.3, B); vfig = vbg if cond == 'camo' else (vrel if cond == 'still' else vbg + vrel)
+    vrel = rng.choice([-1, 1], B) * rng.uniform(0.15, 0.3, B); vfig = vbg if cond == 'camo' else (vrel if cond == 'still' else (-np.sign(vbg) * np.abs(vrel) * 0.8 if cond == 'oppose' else vbg + vrel))   # oppose: rung 5b, figure 0.12-0.24 against the bg
     pos = rng.uniform(0, N, B); sh = np.zeros(B); amp = rng.choice([-1, 1], B) * rng.uniform(0.25, 0.5, B); wid = FW * rng.uniform(0.5, 0.75, B)
-    x = np.arange(N); M, X, P = [], [], []
+    x = np.arange(N); M, X, P = [], [], []; LAST.update(vbg=vbg, vfig=vfig)
     for t in range(T):
         sh += vbg; pos = np.remainder(pos + vfig, N)
         img = np.stack([fl[b] + g[b] * tex[b](sh[b]) for b in range(B)])
