@@ -101,11 +101,16 @@ def inspect_tree(tree):
     root = Path(tree["worktree"])
     if "bare" in tree or not (root / ".git").exists():
         return "unchecked"
+    # Shell aliases in linked worktrees can export the caller's GIT_DIR.
+    # Let Git discover the target checkout's own index and working directory.
+    env = os.environ.copy()
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_PREFIX"):
+        env.pop(key, None)
     try:
         output = subprocess.check_output(
             ["git", "--no-optional-locks", "-C", str(root), "status", "--porcelain=v1",
              "-z", "--untracked-files=normal", "--ignore-submodules=none"],
-            stderr=subprocess.PIPE, timeout=30)
+            env=env, stderr=subprocess.PIPE, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return "unchecked"
     return "edits" if output else "clean"
