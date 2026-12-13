@@ -1,5 +1,24 @@
 # Third palm support director
 
+## Release review, frozen 4c85ba8f996e5b649beb6577a4172227b2305a1c
+
+**Use the earlier stiffness clock as the new comparison.** Fixed .2 pulse and +6 roll. Third stiffness alone moves 520 ms earlier to 8.88-9.28 s. The same smooth ramp, peak, caps and targets apply. Neither touchdown nor pressure triggers it. Damping alone at the same time failed to add a recovery. [Prediction, drift trace and results](../log/2026-12-13/0905-does-earlier-stiffness-catch-drift-during-the.md).
+
+| Batch | All clocks pass | Only early stiffness passes | No clock passes |
+|---|---|---|---|
+| Selection | 6741 (218 ms) | 6747 (180 ms) | 6743 (loss 8.314) |
+| Fresh development after freeze | 6817 (220 ms) | 6811 (178 ms) | 6813 (loss 8.412) |
+
+Each row includes physical mirrors with the same results. In each batch unchanged / earlier stiffness / earlier damping score 2/6, 4/6, 2/6, including supported touchdown. Uninterrupted 0/6. Best retrospective choice 4/6. The same clock wins both batches. Only three independent jitters per batch. Reserve sealed. No learned readout or live tuning. Queue open.
+
+The COM paths already differ by 15 mm laterally at 8.88 in 6741 and 6747. Earlier stiffness reverses 6747 lateral drift before the old ramp starts. All four stay loaded from 9.584 s on 6747 and 9.580 on 6811. Next isolate incoming state versus early shift in 6743 and 6813 while keeping this recovery clock. Demand incompatible successful actions before schooling a selector.
+
+    python -B biped/check_support_release.py
+    python -B biped/toddler_support_release.py --seeds 6741 6747 6743 --out release_repeat.jsonl
+    python -B biped/toddler_support_release.py --seeds 6811 6813 6817 --out release_fresh_repeat.jsonl
+
+The runner checks identical frames and position, velocity and previous control hashes through 8.880, plus identical target hashes throughout. Trace columns every 20 ms from 8 to 10 s are time, COM toward planted side and back (m), tilt (rad), drop (m), minimum support (body weight). Diagnostic only. Scores use every 2 ms.
+
 ## Landing review 84e14d1d649d9e8ac20802fd2e3108cab0fc84d5
 
 [Prediction, failures and raw runs](../log/2026-12-13/0851-can-the-returning-shoulder-save-the-eased-third.md). No rescue. Crossed off/.2 transfer pulse with neutral and +/-6 degrees of third returning shoulder pitch or roll on both landing waves. The timed movement remains the only driver. First two lifts untouched. All 12 neutral scores reproduced and every offset matched its neutral frames through 8.740 s. Original assess_sequence and additional supported touchdown both give best clock 2/6 and retrospective ceiling 2/6. Only 6741 and mirror recover, with every choice except -6 roll. Full-window uninterrupted 0/6. No incompatible winners, no fresh or private starts, no training.
