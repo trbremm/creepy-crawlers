@@ -34,13 +34,14 @@ def main():
     ap.add_argument('--tests', type=int, default=8)
     ap.add_argument('--kick', type=float, default=3.0)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--scale', type=float, default=0.5, help='adder input scale (Support.scale); 0.5 = PR 229 default')
     a = ap.parse_args()
     if a.out.exists():
         ap.error(f'output exists: {a.out}')
     p = params_from(json.loads(Path(a.gains).read_text())['theta'])
     seeds = [900_000 + i for i in range(a.tests)]
     arms = [('hand', None), ('exact', None)] + [('part', m) for m in DENSITIES]
-    report = {'gains': a.gains, 'adder': os.environ['SUMPART'].format(seed=a.seed), 'kick': a.kick,
+    report = {'gains': a.gains, 'adder': os.environ['SUMPART'].format(seed=a.seed), 'kick': a.kick, 'scale': a.scale,
               'test_seeds': seeds, 'rows': []}
     for g in STAGES:
         for kind, m in arms:
@@ -53,7 +54,7 @@ def main():
                         rng = np.random.default_rng(s * 7 + (side == 'left'))
                         make = (lambda kind=kind, m=m, rng=rng:
                                 board.make_adders(kind, 2, seed=a.seed, m=m or 1.0, rng=rng))
-                    runs.append(episode(g, p, s, side, kick=a.kick, adders=make))
+                    runs.append(episode(g, p, s, side, kick=a.kick, adders=make, scale=a.scale))
             row = {'g': g, 'backend': kind, 'density': m, 'n': len(runs),
                    'recovered': sum(r['recovered'] for r in runs),
                    'lifted': sum(r['lifted'] for r in runs),
