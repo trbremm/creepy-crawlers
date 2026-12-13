@@ -41,3 +41,25 @@ Person 10:30: "Don't get stuck in tuning only, remember that this is a cognition
 **Would change my mind.**
 - If soles (a cue the teacher already has) works as well as otolith, the toddler needs no extra organ to know when to doubt its soles. The teacher's own steadiness is enough.
 - If no felt cue beats none, the hand tilt rule was using information a body does not have (the true tilt).
+
+**Results** (`biped/results/trust_s{1,2,3}_{gate}.json`). Gains frozen at each seed's adult set, so the small sizes score low for every gate. Recovered of 16 per size (.25 / .5 / .75 / adult), summed over 3 seeds:
+
+| gate | all sizes /192 | adult /48 | seed 2 adult /16 | mean trust | worse-foot bias (L, world 900000) |
+|---|---|---|---|---|---|
+| none | 102 | 32 | 0 | 1 | .025 |
+| tilt (hand, true tilt) | 101 | **41** | 9 | .95-1.0 | .024 |
+| gyro | 91 | 24 | 0 | .73-.77 | .025 |
+| otolith | 95 | 24 | 0 | .75-.80 | .025 |
+| soles | 92 | 24 | 0 | .86-.91 | .025 |
+| surprise | **122** | 32 | 8 | .78-.80 | .024 |
+
+- **Prediction 1 failed.** No felt cue reaches the hand rule at adult size. Otolith, gyro and soles are worse than no gate (24 vs 32 of 48).
+- **Prediction 2 failed.** Surprise is the best gate over all sizes (122 vs 102 for none). Its trust does not fall after growth steps (.786 -> .796 for seed 2).
+- **Prediction 3 failed.** Seed 2's adult misses with every felt cue except surprise (8/16).
+- The bias on one world barely separates the gates (.024-.025 L). That measure is too coarse, so the recoveries are the evidence here.
+- **Reading.**
+  - The hand rule rejects only 1-5% of ticks: the falls.
+  - The felt gates, scaled to their own running mean, reject about a quarter of ORDINARY moments. They treat everyday sway as suspicious and starve learning, but they still let the falls through in proportion.
+  - Doubt that helps is doubt of the rare, not of the routine.
+  - Surprise works best because its tail is made of the moments when the teacher truly lies.
+- **Next (tests the reading).** Same runs with K = 4, so trust falls only far out in each cue's tail. **Prediction:** mean trust rises to about .95, and the felt cues' adult recoveries rise toward the hand rule's 41/48. **Would change my mind:** the felt cues still trail none at K = 4. Then the timing is wrong: the cue rises after the teacher has already lied.

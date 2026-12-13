@@ -48,6 +48,7 @@ def main():
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--gate', choices=KINDS, required=True)
     ap.add_argument('--practice_T', type=float, default=240.0)
+    ap.add_argument('--K', type=float, default=2.0, help='trust falls off at K x the cue\'s running mean')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     s, t0 = a.seed, time.time()
@@ -55,6 +56,8 @@ def main():
     theta = np.array(json.loads((R / f'growth_live_tilt_s{s}.json').read_text())['rows'][-1]['theta'])
     p = params_from(theta)
     W = json.loads((R / f'sense_toddler_lifts2_s{s}.json').read_text())['map']
+    import trust as _T
+    _T.K = a.K
     gate = Gate(a.gate)
     rows = []
     for k, g in enumerate((0.25, 0.5, 0.75, 1.0), start=1):
@@ -78,7 +81,7 @@ def main():
         print(json.dumps({k2: v for k2, v in row.items() if k2 != 'map'}), flush=True)
     Path(a.out).write_text(json.dumps({'seed': s, 'gate': a.gate, 'gains': f'growth_live_tilt_s{s}.json rows[-1]',
                                        'scaffold': f'growth_toddler_s{s}.json', 'start_map': f'sense_toddler_lifts2_s{s}.json',
-                                       'practice_T': a.practice_T, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
+                                       'practice_T': a.practice_T, 'K': a.K, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
 
 
 if __name__ == '__main__':
