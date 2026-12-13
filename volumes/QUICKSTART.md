@@ -1,5 +1,7 @@
 # DrFrankenstein volume quickstart
 
+[Five little nervous systems](../docs/volume/bodies.html) · [Body ports and budding engine](BODY_PORTS.md)
+
 Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. `python -m volumes` is the one entry point: it writes DrFrankenstein artifacts for trained boards, and for a scalar descriptor such as the latch you ask for one with `--target drf` (without it you get the portable artifact of the [README quickstart](README.md), which `verify` also reads but `run` does not). `python -m volumes.drf` still works as an alias. The compiler checks the descriptor and replay before writing each JSON file.
 
 ## Grow a pulse clock
