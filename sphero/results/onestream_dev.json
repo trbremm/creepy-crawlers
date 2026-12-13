@@ -1,0 +1,12984 @@
+{
+ "signed": "claude:rqoi0l",
+ "batches": [
+  41000,
+  42000,
+  43000
+ ],
+ "worldsPerBatch": 40,
+ "rings": {
+  "gap": {
+   "hits": 76.6,
+   "hitsByBatch": [
+    77.3,
+    78.1,
+    74.2
+   ],
+   "extraPerWorld": 10,
+   "growAt": 153,
+   "shrinkAt": 285,
+   "missedAChange": 6,
+   "worldsWithUnaskedSizeChange": 12,
+   "rephasesPerWorld": 2.7,
+   "worlds": 120
+  },
+  "lag": {
+   "hits": 54,
+   "hitsByBatch": [
+    57.4,
+    49.2,
+    55.4
+   ],
+   "extraPerWorld": 16.5,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 2,
+   "worldsWithUnaskedSizeChange": 114,
+   "rephasesPerWorld": 20.5,
+   "worlds": 120
+  },
+  "lag0": {
+   "hits": 88,
+   "hitsByBatch": [
+    87.7,
+    88.4,
+    88
+   ],
+   "extraPerWorld": 3.3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 2,
+   "worldsWithUnaskedSizeChange": 102,
+   "rephasesPerWorld": 0.1,
+   "worlds": 120
+  },
+  "lagMiss": {
+   "hits": 77.6,
+   "hitsByBatch": [
+    79.1,
+    75.9,
+    77.6
+   ],
+   "extraPerWorld": 6.7,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 6,
+   "worldsWithUnaskedSizeChange": 92,
+   "rephasesPerWorld": 2.7,
+   "worlds": 120
+  },
+  "lag0Miss": {
+   "hits": 82.9,
+   "hitsByBatch": [
+    81.9,
+    84.1,
+    82.8
+   ],
+   "extraPerWorld": 3.5,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 8,
+   "worldsWithUnaskedSizeChange": 94,
+   "rephasesPerWorld": 0.1,
+   "worlds": 120
+  },
+  "lagOct": {
+   "hits": 90.9,
+   "hitsByBatch": [
+    90.6,
+    91,
+    91.1
+   ],
+   "extraPerWorld": 3.5,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 2,
+   "worldsWithUnaskedSizeChange": 49,
+   "rephasesPerWorld": 0.1,
+   "worlds": 120
+  },
+  "ideal": {
+   "hits": 93.2,
+   "hitsByBatch": [
+    93.2,
+    93.2,
+    93.2
+   ],
+   "extraPerWorld": 3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 0,
+   "rephasesPerWorld": 0,
+   "worlds": 120
+  }
+ },
+ "ringsNoWords": {
+  "gap": {
+   "hits": 89.9,
+   "hitsByBatch": [
+    90.2,
+    89,
+    90.6
+   ],
+   "extraPerWorld": 4.2,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 14,
+   "rephasesPerWorld": 0.8,
+   "worlds": 120
+  },
+  "lag": {
+   "hits": 86,
+   "hitsByBatch": [
+    86.9,
+    84.5,
+    86.6
+   ],
+   "extraPerWorld": 4.7,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 87,
+   "rephasesPerWorld": 1.8,
+   "worlds": 120
+  },
+  "lag0": {
+   "hits": 89.5,
+   "hitsByBatch": [
+    89.1,
+    89.2,
+    90.2
+   ],
+   "extraPerWorld": 3.2,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 91,
+   "rephasesPerWorld": 0,
+   "worlds": 120
+  },
+  "lagMiss": {
+   "hits": 84.1,
+   "hitsByBatch": [
+    83.2,
+    83.5,
+    85.5
+   ],
+   "extraPerWorld": 3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 87,
+   "rephasesPerWorld": 0.3,
+   "worlds": 120
+  },
+  "lag0Miss": {
+   "hits": 84.3,
+   "hitsByBatch": [
+    83.9,
+    83.4,
+    85.6
+   ],
+   "extraPerWorld": 2.8,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 91,
+   "rephasesPerWorld": 0.1,
+   "worlds": 120
+  },
+  "lagOct": {
+   "hits": 92.3,
+   "hitsByBatch": [
+    92.1,
+    92.2,
+    92.7
+   ],
+   "extraPerWorld": 3.3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 3,
+   "rephasesPerWorld": 0,
+   "worlds": 120
+  },
+  "ideal": {
+   "hits": 93.2,
+   "hitsByBatch": [
+    93.2,
+    93.2,
+    93.2
+   ],
+   "extraPerWorld": 3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 0,
+   "rephasesPerWorld": 0,
+   "worlds": 120
+  }
+ },
+ "ears": {
+  "supplied": {
+   "n": 1033,
+   "obeyed": 90.5,
+   "wrong": 0,
+   "silent": 9.5,
+   "outsidePerMinute": 0,
+   "bits": 1.81,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 88.8,
+     "wrong": 0,
+     "silent": 11.2
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 90.9,
+     "wrong": 0,
+     "silent": 9.1
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 93.1,
+     "wrong": 0,
+     "silent": 6.9
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 92.7,
+     "wrong": 0,
+     "silent": 7.3
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 92.3,
+     "wrong": 0,
+     "silent": 7.7
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 88.7,
+     "wrong": 0,
+     "silent": 11.3
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 89,
+     "wrong": 0,
+     "silent": 11
+    }
+   },
+   "table": [
+    [
+     256,
+     0,
+     0,
+     0,
+     19
+    ],
+    [
+     0,
+     210,
+     0,
+     0,
+     26
+    ],
+    [
+     0,
+     0,
+     241,
+     0,
+     24
+    ],
+    [
+     0,
+     0,
+     0,
+     228,
+     29
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 89.8,
+     "wrong": 0,
+     "bits": 1.796
+    },
+    {
+     "obeyed": 91.6,
+     "wrong": 0,
+     "bits": 1.834
+    },
+    {
+     "obeyed": 90.2,
+     "wrong": 0,
+     "bits": 1.82
+    }
+   ]
+  },
+  "silence": {
+   "n": 1033,
+   "obeyed": 6.1,
+   "wrong": 0.2,
+   "silent": 93.7,
+   "outsidePerMinute": 0.01,
+   "bits": 0.112,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 1.7,
+     "wrong": 0,
+     "silent": 98.3
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 3.4,
+     "wrong": 0.4,
+     "silent": 96.2
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 15.6,
+     "wrong": 0,
+     "silent": 84.4
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 5.6,
+     "wrong": 0,
+     "silent": 94.4
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 14.1,
+     "wrong": 0.6,
+     "silent": 85.2
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 2.3,
+     "wrong": 0.4,
+     "silent": 97.3
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 2.1,
+     "wrong": 0,
+     "silent": 97.9
+    }
+   },
+   "table": [
+    [
+     43,
+     0,
+     0,
+     0,
+     232
+    ],
+    [
+     0,
+     5,
+     0,
+     0,
+     231
+    ],
+    [
+     1,
+     0,
+     9,
+     0,
+     255
+    ],
+    [
+     1,
+     0,
+     0,
+     6,
+     250
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 4.4,
+     "wrong": 0.3,
+     "bits": 0.077
+    },
+    {
+     "obeyed": 7.6,
+     "wrong": 0.3,
+     "bits": 0.139
+    },
+    {
+     "obeyed": 6.3,
+     "wrong": 0,
+     "bits": 0.126
+    }
+   ]
+  },
+  "openStrict": {
+   "n": 1033,
+   "obeyed": 53.5,
+   "wrong": 0.6,
+   "silent": 45.9,
+   "outsidePerMinute": 0,
+   "bits": 1.045,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 51.3,
+     "wrong": 0.6,
+     "silent": 48.2
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 54.7,
+     "wrong": 0.4,
+     "silent": 44.9
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 54.9,
+     "wrong": 1.1,
+     "silent": 44
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 55.1,
+     "wrong": 0.6,
+     "silent": 44.4
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 56.6,
+     "wrong": 0.6,
+     "silent": 42.8
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 48.6,
+     "wrong": 0.8,
+     "silent": 50.6
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 55.9,
+     "wrong": 0,
+     "silent": 44.1
+    }
+   },
+   "table": [
+    [
+     151,
+     0,
+     1,
+     2,
+     121
+    ],
+    [
+     0,
+     132,
+     0,
+     0,
+     104
+    ],
+    [
+     0,
+     0,
+     146,
+     0,
+     119
+    ],
+    [
+     0,
+     0,
+     2,
+     125,
+     130
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 54.4,
+     "wrong": 1.2,
+     "bits": 1.039
+    },
+    {
+     "obeyed": 51.5,
+     "wrong": 0.6,
+     "bits": 1.021
+    },
+    {
+     "obeyed": 54.8,
+     "wrong": 0,
+     "bits": 1.098
+    }
+   ]
+  },
+  "open": {
+   "n": 1033,
+   "obeyed": 45.2,
+   "wrong": 48.9,
+   "silent": 5.9,
+   "outsidePerMinute": 0.04,
+   "bits": 0.673,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 40.6,
+     "wrong": 53.5,
+     "silent": 5.9
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 47.9,
+     "wrong": 47.9,
+     "silent": 4.2
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 45.1,
+     "wrong": 50.9,
+     "silent": 4
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 48.9,
+     "wrong": 45.5,
+     "silent": 5.6
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 51.1,
+     "wrong": 42.8,
+     "silent": 6.1
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 43.6,
+     "wrong": 48.6,
+     "silent": 7.8
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 44.1,
+     "wrong": 47.9,
+     "silent": 8.1
+    }
+   },
+   "table": [
+    [
+     125,
+     89,
+     8,
+     42,
+     11
+    ],
+    [
+     0,
+     155,
+     54,
+     8,
+     19
+    ],
+    [
+     6,
+     7,
+     211,
+     30,
+     11
+    ],
+    [
+     3,
+     30,
+     54,
+     150,
+     20
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 47.4,
+     "wrong": 48.8,
+     "bits": 0.631
+    },
+    {
+     "obeyed": 44.8,
+     "wrong": 47.7,
+     "bits": 0.737
+    },
+    {
+     "obeyed": 43.5,
+     "wrong": 50.1,
+     "bits": 0.7
+    }
+   ]
+  },
+  "openClaim": {
+   "n": 1033,
+   "obeyed": 67.4,
+   "wrong": 26.6,
+   "silent": 6,
+   "outsidePerMinute": 0.01,
+   "bits": 0.806,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 63.6,
+     "wrong": 30.3,
+     "silent": 6.1
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 56.6,
+     "wrong": 38.9,
+     "silent": 4.5
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 92.4,
+     "wrong": 3.6,
+     "silent": 4
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 73.6,
+     "wrong": 20.8,
+     "silent": 5.6
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 70.4,
+     "wrong": 23.5,
+     "silent": 6.1
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 64.2,
+     "wrong": 28,
+     "silent": 7.8
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 53.8,
+     "wrong": 38.1,
+     "silent": 8.1
+    }
+   },
+   "table": [
+    [
+     255,
+     3,
+     4,
+     2,
+     11
+    ],
+    [
+     67,
+     127,
+     2,
+     21,
+     19
+    ],
+    [
+     8,
+     52,
+     151,
+     42,
+     12
+    ],
+    [
+     37,
+     7,
+     28,
+     165,
+     20
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 72.2,
+     "wrong": 23.7,
+     "bits": 0.954
+    },
+    {
+     "obeyed": 64.8,
+     "wrong": 27.6,
+     "bits": 0.758
+    },
+    {
+     "obeyed": 65.1,
+     "wrong": 28.5,
+     "bits": 0.769
+    }
+   ]
+  },
+  "closed1": {
+   "n": 1033,
+   "obeyed": 38,
+   "wrong": 25.1,
+   "silent": 36.9,
+   "outsidePerMinute": 0.01,
+   "bits": 0.457,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 32.9,
+     "wrong": 26.7,
+     "silent": 40.4
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 18.1,
+     "wrong": 33.2,
+     "silent": 48.7
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 71.6,
+     "wrong": 15.6,
+     "silent": 12.7
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 37.6,
+     "wrong": 24.2,
+     "silent": 38.2
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 47.3,
+     "wrong": 22.8,
+     "silent": 29.9
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 31.5,
+     "wrong": 22.2,
+     "silent": 46.3
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 28.4,
+     "wrong": 30.1,
+     "silent": 41.5
+    }
+   },
+   "table": [
+    [
+     198,
+     39,
+     1,
+     2,
+     35
+    ],
+    [
+     54,
+     78,
+     0,
+     6,
+     98
+    ],
+    [
+     18,
+     19,
+     54,
+     45,
+     129
+    ],
+    [
+     38,
+     5,
+     6,
+     89,
+     119
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 36.8,
+     "wrong": 24.9,
+     "bits": 0.415
+    },
+    {
+     "obeyed": 40.1,
+     "wrong": 22.4,
+     "bits": 0.507
+    },
+    {
+     "obeyed": 37.2,
+     "wrong": 28,
+     "bits": 0.485
+    }
+   ]
+  },
+  "forecast1": {
+   "n": 1033,
+   "obeyed": 57.2,
+   "wrong": 27.1,
+   "silent": 15.7,
+   "outsidePerMinute": 0.03,
+   "bits": 1.068,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 57.9,
+     "wrong": 26.8,
+     "silent": 15.3
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 43.4,
+     "wrong": 40.8,
+     "silent": 15.8
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 80,
+     "wrong": 12.7,
+     "silent": 7.3
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 47.8,
+     "wrong": 32.6,
+     "silent": 19.7
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 61.4,
+     "wrong": 24.4,
+     "silent": 14.1
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 57.2,
+     "wrong": 21.4,
+     "silent": 21.4
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 46.2,
+     "wrong": 34.7,
+     "silent": 19.1
+    }
+   },
+   "table": [
+    [
+     221,
+     29,
+     3,
+     2,
+     20
+    ],
+    [
+     15,
+     167,
+     7,
+     2,
+     45
+    ],
+    [
+     9,
+     3,
+     170,
+     41,
+     42
+    ],
+    [
+     14,
+     0,
+     7,
+     181,
+     55
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 57.6,
+     "wrong": 27.5,
+     "bits": 1.008
+    },
+    {
+     "obeyed": 56.1,
+     "wrong": 28.2,
+     "bits": 1.099
+    },
+    {
+     "obeyed": 57.9,
+     "wrong": 25.6,
+     "bits": 1.14
+    }
+   ]
+  },
+  "truth1": {
+   "n": 1033,
+   "obeyed": 57.1,
+   "wrong": 31.8,
+   "silent": 11,
+   "outsidePerMinute": 0.01,
+   "bits": 1.174,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 53.5,
+     "wrong": 35.8,
+     "silent": 10.7
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 40,
+     "wrong": 50.2,
+     "silent": 9.8
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 77.8,
+     "wrong": 18.2,
+     "silent": 4
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 62.9,
+     "wrong": 28.1,
+     "silent": 9
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 60.1,
+     "wrong": 27,
+     "silent": 12.9
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 60.7,
+     "wrong": 24.9,
+     "silent": 14.4
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 48.3,
+     "wrong": 34.7,
+     "silent": 16.9
+    }
+   },
+   "table": [
+    [
+     214,
+     48,
+     0,
+     2,
+     11
+    ],
+    [
+     7,
+     182,
+     6,
+     1,
+     40
+    ],
+    [
+     7,
+     1,
+     184,
+     47,
+     26
+    ],
+    [
+     12,
+     1,
+     9,
+     198,
+     37
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 57,
+     "wrong": 32.7,
+     "bits": 1.167
+    },
+    {
+     "obeyed": 57,
+     "wrong": 31.7,
+     "bits": 1.226
+    },
+    {
+     "obeyed": 57.3,
+     "wrong": 31.1,
+     "bits": 1.178
+    }
+   ]
+  },
+  "closed": {
+   "n": 1033,
+   "obeyed": 36.7,
+   "wrong": 20.3,
+   "silent": 43,
+   "outsidePerMinute": 0.01,
+   "bits": 0.411,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 31.4,
+     "wrong": 21.1,
+     "silent": 47.4
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 14.3,
+     "wrong": 28.3,
+     "silent": 57.4
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 75.6,
+     "wrong": 2.5,
+     "silent": 21.8
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 37.6,
+     "wrong": 18.5,
+     "silent": 43.8
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 45.3,
+     "wrong": 19.9,
+     "silent": 34.7
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 26.1,
+     "wrong": 22.2,
+     "silent": 51.8
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 28,
+     "wrong": 30.1,
+     "silent": 41.9
+    }
+   },
+   "table": [
+    [
+     210,
+     3,
+     1,
+     1,
+     60
+    ],
+    [
+     61,
+     70,
+     0,
+     6,
+     99
+    ],
+    [
+     20,
+     24,
+     38,
+     31,
+     152
+    ],
+    [
+     43,
+     5,
+     5,
+     71,
+     133
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 37.1,
+     "wrong": 19,
+     "bits": 0.397
+    },
+    {
+     "obeyed": 36.6,
+     "wrong": 19.5,
+     "bits": 0.417
+    },
+    {
+     "obeyed": 36.3,
+     "wrong": 22.5,
+     "bits": 0.451
+    }
+   ]
+  },
+  "forecast": {
+   "n": 1033,
+   "obeyed": 66,
+   "wrong": 2.5,
+   "silent": 31.5,
+   "outsidePerMinute": 0,
+   "bits": 1.219,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 64.9,
+     "wrong": 1.7,
+     "silent": 33.5
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 64.5,
+     "wrong": 4.9,
+     "silent": 30.6
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 77.1,
+     "wrong": 0.4,
+     "silent": 22.5
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 52.2,
+     "wrong": 8.4,
+     "silent": 39.3
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 75.9,
+     "wrong": 0.6,
+     "silent": 23.5
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 62.3,
+     "wrong": 1.9,
+     "silent": 35.8
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 58.9,
+     "wrong": 3,
+     "silent": 38.1
+    }
+   },
+   "table": [
+    [
+     212,
+     1,
+     0,
+     0,
+     62
+    ],
+    [
+     6,
+     139,
+     0,
+     1,
+     90
+    ],
+    [
+     3,
+     4,
+     174,
+     3,
+     81
+    ],
+    [
+     3,
+     0,
+     1,
+     161,
+     92
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 64.6,
+     "wrong": 1.8,
+     "bits": 1.227
+    },
+    {
+     "obeyed": 65.1,
+     "wrong": 3.8,
+     "bits": 1.188
+    },
+    {
+     "obeyed": 68.3,
+     "wrong": 2,
+     "bits": 1.3
+    }
+   ]
+  },
+  "forecastStrict": {
+   "n": 1033,
+   "obeyed": 25.5,
+   "wrong": 0,
+   "silent": 74.5,
+   "outsidePerMinute": 0,
+   "bits": 0.512,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 22.1,
+     "wrong": 0,
+     "silent": 77.9
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 24.9,
+     "wrong": 0,
+     "silent": 75.1
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 22.5,
+     "wrong": 0,
+     "silent": 77.5
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 25.3,
+     "wrong": 0,
+     "silent": 74.7
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 31.5,
+     "wrong": 0,
+     "silent": 68.5
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 24.5,
+     "wrong": 0,
+     "silent": 75.5
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 30.5,
+     "wrong": 0,
+     "silent": 69.5
+    }
+   },
+   "table": [
+    [
+     62,
+     0,
+     0,
+     0,
+     213
+    ],
+    [
+     0,
+     72,
+     0,
+     0,
+     164
+    ],
+    [
+     0,
+     0,
+     66,
+     0,
+     199
+    ],
+    [
+     0,
+     0,
+     0,
+     63,
+     194
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 25.7,
+     "wrong": 0,
+     "bits": 0.515
+    },
+    {
+     "obeyed": 26.2,
+     "wrong": 0,
+     "bits": 0.526
+    },
+    {
+     "obeyed": 24.5,
+     "wrong": 0,
+     "bits": 0.496
+    }
+   ]
+  },
+  "forecastOpen": {
+   "n": 1033,
+   "obeyed": 69.2,
+   "wrong": 6.3,
+   "silent": 24.5,
+   "outsidePerMinute": 0,
+   "bits": 1.241,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 68.2,
+     "wrong": 2.8,
+     "silent": 29
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 69.8,
+     "wrong": 4.9,
+     "silent": 25.3
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 75.3,
+     "wrong": 6.9,
+     "silent": 17.8
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 56.7,
+     "wrong": 22.5,
+     "silent": 20.8
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 78.1,
+     "wrong": 3.2,
+     "silent": 18.6
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 64.6,
+     "wrong": 8.2,
+     "silent": 27.2
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 66.5,
+     "wrong": 5.1,
+     "silent": 28.4
+    }
+   },
+   "table": [
+    [
+     207,
+     11,
+     2,
+     6,
+     49
+    ],
+    [
+     0,
+     163,
+     3,
+     3,
+     67
+    ],
+    [
+     2,
+     0,
+     193,
+     3,
+     67
+    ],
+    [
+     0,
+     1,
+     14,
+     172,
+     70
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 65.8,
+     "wrong": 7.6,
+     "bits": 1.152
+    },
+    {
+     "obeyed": 70.1,
+     "wrong": 5.5,
+     "bits": 1.334
+    },
+    {
+     "obeyed": 71.8,
+     "wrong": 5.8,
+     "bits": 1.3
+    }
+   ]
+  },
+  "truth": {
+   "n": 1033,
+   "obeyed": 78.2,
+   "wrong": 1.1,
+   "silent": 20.7,
+   "outsidePerMinute": 0,
+   "bits": 1.525,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 75.7,
+     "wrong": 1.5,
+     "silent": 22.8
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 78.9,
+     "wrong": 2.6,
+     "silent": 18.5
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 86.2,
+     "wrong": 0,
+     "silent": 13.8
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 83.7,
+     "wrong": 0,
+     "silent": 16.3
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 79.4,
+     "wrong": 1,
+     "silent": 19.6
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 74.7,
+     "wrong": 0.4,
+     "silent": 24.9
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 72,
+     "wrong": 1.3,
+     "silent": 26.7
+    }
+   },
+   "table": [
+    [
+     237,
+     0,
+     0,
+     0,
+     38
+    ],
+    [
+     3,
+     170,
+     0,
+     0,
+     63
+    ],
+    [
+     1,
+     2,
+     212,
+     1,
+     49
+    ],
+    [
+     0,
+     0,
+     1,
+     192,
+     64
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 77.8,
+     "wrong": 0.9,
+     "bits": 1.515
+    },
+    {
+     "obeyed": 78.8,
+     "wrong": 1.2,
+     "bits": 1.565
+    },
+    {
+     "obeyed": 78.1,
+     "wrong": 1.2,
+     "bits": 1.531
+    }
+   ]
+  },
+  "shift": {
+   "n": 1033,
+   "obeyed": 34.7,
+   "wrong": 16.2,
+   "silent": 49.2,
+   "outsidePerMinute": 0.01,
+   "bits": 0.41,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 27.4,
+     "wrong": 14.5,
+     "silent": 58.1
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 14.3,
+     "wrong": 25.7,
+     "silent": 60
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 67.3,
+     "wrong": 3.6,
+     "silent": 29.1
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 42.1,
+     "wrong": 12.9,
+     "silent": 44.9
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 43.1,
+     "wrong": 20.9,
+     "silent": 36
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 24.9,
+     "wrong": 17.9,
+     "silent": 57.2
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 30.1,
+     "wrong": 18.2,
+     "silent": 51.7
+    }
+   },
+   "table": [
+    [
+     187,
+     7,
+     1,
+     0,
+     80
+    ],
+    [
+     32,
+     73,
+     0,
+     9,
+     122
+    ],
+    [
+     11,
+     32,
+     38,
+     25,
+     159
+    ],
+    [
+     31,
+     6,
+     4,
+     69,
+     147
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 33.6,
+     "wrong": 16.1,
+     "bits": 0.355
+    },
+    {
+     "obeyed": 34.9,
+     "wrong": 17.7,
+     "bits": 0.406
+    },
+    {
+     "obeyed": 35.4,
+     "wrong": 14.7,
+     "bits": 0.516
+    }
+   ]
+  },
+  "closed3": {
+   "n": 1033,
+   "obeyed": 29.6,
+   "wrong": 18.2,
+   "silent": 52.2,
+   "outsidePerMinute": 0.01,
+   "bits": 0.307,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 23.7,
+     "wrong": 19.1,
+     "silent": 57.2
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 11.3,
+     "wrong": 23,
+     "silent": 65.7
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 59.6,
+     "wrong": 1.5,
+     "silent": 38.9
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 32.6,
+     "wrong": 16.3,
+     "silent": 51.1
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 38.3,
+     "wrong": 17.7,
+     "silent": 44.1
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 19.5,
+     "wrong": 21.4,
+     "silent": 59.1
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 26.3,
+     "wrong": 28.8,
+     "silent": 44.9
+    }
+   },
+   "table": [
+    [
+     164,
+     3,
+     0,
+     1,
+     107
+    ],
+    [
+     60,
+     65,
+     0,
+     5,
+     106
+    ],
+    [
+     19,
+     17,
+     30,
+     25,
+     174
+    ],
+    [
+     41,
+     5,
+     5,
+     54,
+     152
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 26.9,
+     "wrong": 16.7,
+     "bits": 0.249
+    },
+    {
+     "obeyed": 30.8,
+     "wrong": 17.4,
+     "bits": 0.333
+    },
+    {
+     "obeyed": 31.1,
+     "wrong": 20.5,
+     "bits": 0.368
+    }
+   ]
+  },
+  "forecast3": {
+   "n": 1033,
+   "obeyed": 64.6,
+   "wrong": 2.2,
+   "silent": 33.2,
+   "outsidePerMinute": 0,
+   "bits": 1.199,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 64.3,
+     "wrong": 1.5,
+     "silent": 34.2
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 63.8,
+     "wrong": 3.8,
+     "silent": 32.5
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 73.8,
+     "wrong": 0.4,
+     "silent": 25.8
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 48.3,
+     "wrong": 7.3,
+     "silent": 44.4
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 74.3,
+     "wrong": 0.6,
+     "silent": 25.1
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 61.5,
+     "wrong": 1.9,
+     "silent": 36.6
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 58.1,
+     "wrong": 3,
+     "silent": 39
+    }
+   },
+   "table": [
+    [
+     203,
+     1,
+     0,
+     0,
+     71
+    ],
+    [
+     6,
+     137,
+     0,
+     1,
+     92
+    ],
+    [
+     3,
+     2,
+     172,
+     2,
+     86
+    ],
+    [
+     3,
+     0,
+     1,
+     159,
+     94
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 63.5,
+     "wrong": 1.2,
+     "bits": 1.217
+    },
+    {
+     "obeyed": 63.1,
+     "wrong": 3.8,
+     "bits": 1.147
+    },
+    {
+     "obeyed": 67.1,
+     "wrong": 1.7,
+     "bits": 1.286
+    }
+   ]
+  },
+  "truth3": {
+   "n": 1033,
+   "obeyed": 77,
+   "wrong": 1,
+   "silent": 22.1,
+   "outsidePerMinute": 0,
+   "bits": 1.502,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 74.8,
+     "wrong": 1.3,
+     "silent": 23.9
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 78.1,
+     "wrong": 2.3,
+     "silent": 19.6
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 83.3,
+     "wrong": 0,
+     "silent": 16.7
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 82.6,
+     "wrong": 0,
+     "silent": 17.4
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 77.5,
+     "wrong": 1,
+     "silent": 21.5
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 74.3,
+     "wrong": 0.4,
+     "silent": 25.3
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 71.2,
+     "wrong": 1.3,
+     "silent": 27.5
+    }
+   },
+   "table": [
+    [
+     229,
+     0,
+     0,
+     0,
+     46
+    ],
+    [
+     3,
+     168,
+     0,
+     0,
+     65
+    ],
+    [
+     1,
+     1,
+     210,
+     1,
+     52
+    ],
+    [
+     0,
+     0,
+     1,
+     191,
+     65
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 76.3,
+     "wrong": 0.6,
+     "bits": 1.499
+    },
+    {
+     "obeyed": 77.6,
+     "wrong": 1.2,
+     "bits": 1.539
+    },
+    {
+     "obeyed": 76.9,
+     "wrong": 1.2,
+     "bits": 1.505
+    }
+   ]
+  },
+  "shift3": {
+   "n": 1033,
+   "obeyed": 30,
+   "wrong": 14,
+   "silent": 56,
+   "outsidePerMinute": 0.01,
+   "bits": 0.345,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 21.3,
+     "wrong": 12.7,
+     "silent": 66
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 11.7,
+     "wrong": 20.8,
+     "silent": 67.5
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 60,
+     "wrong": 2.5,
+     "silent": 37.5
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 41.6,
+     "wrong": 11.8,
+     "silent": 46.6
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 38.6,
+     "wrong": 17.7,
+     "silent": 43.7
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 19.8,
+     "wrong": 17.1,
+     "silent": 63
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 26.7,
+     "wrong": 16.5,
+     "silent": 56.8
+    }
+   },
+   "table": [
+    [
+     165,
+     7,
+     0,
+     0,
+     103
+    ],
+    [
+     31,
+     65,
+     0,
+     6,
+     134
+    ],
+    [
+     11,
+     23,
+     31,
+     21,
+     179
+    ],
+    [
+     29,
+     6,
+     4,
+     56,
+     162
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 28.1,
+     "wrong": 13.7,
+     "bits": 0.289
+    },
+    {
+     "obeyed": 30.2,
+     "wrong": 15.7,
+     "bits": 0.341
+    },
+    {
+     "obeyed": 31.7,
+     "wrong": 12.7,
+     "bits": 0.453
+    }
+   ]
+  },
+  "forecastLong": {
+   "n": 1033,
+   "obeyed": 56.6,
+   "wrong": 0.2,
+   "silent": 43.2,
+   "outsidePerMinute": 0,
+   "bits": 1.119,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 60.1,
+     "wrong": 0,
+     "silent": 39.9
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 57,
+     "wrong": 0.4,
+     "silent": 42.6
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 63.3,
+     "wrong": 0,
+     "silent": 36.7
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 23.6,
+     "wrong": 0.6,
+     "silent": 75.8
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 69.5,
+     "wrong": 0.3,
+     "silent": 30.2
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 54.1,
+     "wrong": 0,
+     "silent": 45.9
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 51.3,
+     "wrong": 0.4,
+     "silent": 48.3
+    }
+   },
+   "table": [
+    [
+     174,
+     0,
+     0,
+     0,
+     101
+    ],
+    [
+     0,
+     121,
+     0,
+     1,
+     114
+    ],
+    [
+     0,
+     0,
+     151,
+     1,
+     113
+    ],
+    [
+     0,
+     0,
+     0,
+     139,
+     118
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 55.3,
+     "wrong": 0,
+     "bits": 1.103
+    },
+    {
+     "obeyed": 56.7,
+     "wrong": 0.3,
+     "bits": 1.121
+    },
+    {
+     "obeyed": 57.9,
+     "wrong": 0.3,
+     "bits": 1.147
+    }
+   ]
+  },
+  "truthLong": {
+   "n": 1033,
+   "obeyed": 73.4,
+   "wrong": 0,
+   "silent": 26.6,
+   "outsidePerMinute": 0,
+   "bits": 1.466,
+   "by": {
+    "beat8": {
+     "n": 544,
+     "obeyed": 72.2,
+     "wrong": 0,
+     "silent": 27.8
+    },
+    "again": {
+     "n": 265,
+     "obeyed": 74.7,
+     "wrong": 0,
+     "silent": 25.3
+    },
+    "here": {
+     "n": 275,
+     "obeyed": 77.8,
+     "wrong": 0,
+     "silent": 22.2
+    },
+    "change": {
+     "n": 178,
+     "obeyed": 77,
+     "wrong": 0,
+     "silent": 23
+    },
+    "beat12": {
+     "n": 311,
+     "obeyed": 73.3,
+     "wrong": 0,
+     "silent": 26.7
+    },
+    "me": {
+     "n": 257,
+     "obeyed": 72,
+     "wrong": 0,
+     "silent": 28
+    },
+    "stop": {
+     "n": 236,
+     "obeyed": 68.2,
+     "wrong": 0,
+     "silent": 31.8
+    }
+   },
+   "table": [
+    [
+     214,
+     0,
+     0,
+     0,
+     61
+    ],
+    [
+     0,
+     161,
+     0,
+     0,
+     75
+    ],
+    [
+     0,
+     0,
+     198,
+     0,
+     67
+    ],
+    [
+     0,
+     0,
+     0,
+     185,
+     72
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 73.1,
+     "wrong": 0,
+     "bits": 1.463
+    },
+    {
+     "obeyed": 74.4,
+     "wrong": 0,
+     "bits": 1.491
+    },
+    {
+     "obeyed": 72.6,
+     "wrong": 0,
+     "bits": 1.459
+    }
+   ]
+  }
+ },
+ "earsByReader": {
+  "gap": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 61.1,
+    "wrong": 5.2,
+    "silent": 33.7,
+    "outsidePerMinute": 0.01,
+    "bits": 1.052,
+    "by": {
+     "beat8": {
+      "n": 537,
+      "obeyed": 61.1,
+      "wrong": 2.8,
+      "silent": 36.1
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 54.3,
+      "wrong": 9.1,
+      "silent": 36.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 75.3,
+      "wrong": 1.1,
+      "silent": 23.6
+     },
+     "change": {
+      "n": 211,
+      "obeyed": 51.7,
+      "wrong": 9,
+      "silent": 39.3
+     },
+     "beat12": {
+      "n": 285,
+      "obeyed": 68.1,
+      "wrong": 7,
+      "silent": 24.9
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 55.3,
+      "wrong": 5.4,
+      "silent": 39.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 58.5,
+      "wrong": 5.5,
+      "silent": 36
+     }
+    },
+    "table": [
+     [
+      208,
+      2,
+      0,
+      0,
+      65
+     ],
+     [
+      11,
+      138,
+      0,
+      2,
+      85
+     ],
+     [
+      4,
+      5,
+      148,
+      11,
+      97
+     ],
+     [
+      10,
+      1,
+      1,
+      144,
+      101
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 61.7,
+      "wrong": 4.1,
+      "bits": 1.068
+     },
+     {
+      "obeyed": 60.5,
+      "wrong": 6.1,
+      "bits": 1.052
+     },
+     {
+      "obeyed": 61.1,
+      "wrong": 5.5,
+      "bits": 1.081
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 35.9,
+    "wrong": 14.6,
+    "silent": 49.5,
+    "outsidePerMinute": 0.01,
+    "bits": 0.435,
+    "by": {
+     "beat8": {
+      "n": 537,
+      "obeyed": 28.1,
+      "wrong": 14,
+      "silent": 57.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.8,
+      "wrong": 22.6,
+      "silent": 61.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 67.6,
+      "wrong": 3.3,
+      "silent": 29.1
+     },
+     "change": {
+      "n": 211,
+      "obeyed": 43.6,
+      "wrong": 11.4,
+      "silent": 45
+     },
+     "beat12": {
+      "n": 285,
+      "obeyed": 44.9,
+      "wrong": 18.2,
+      "silent": 36.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.7,
+      "wrong": 17.5,
+      "silent": 56.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 32.6,
+      "wrong": 15.7,
+      "silent": 51.7
+     }
+    },
+    "table": [
+     [
+      187,
+      7,
+      1,
+      0,
+      80
+     ],
+     [
+      29,
+      78,
+      0,
+      7,
+      122
+     ],
+     [
+      9,
+      29,
+      42,
+      22,
+      163
+     ],
+     [
+      30,
+      6,
+      6,
+      69,
+      146
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 35.7,
+      "wrong": 14.6,
+      "bits": 0.41
+     },
+     {
+      "obeyed": 35.8,
+      "wrong": 16,
+      "bits": 0.429
+     },
+     {
+      "obeyed": 36.3,
+      "wrong": 13.3,
+      "bits": 0.52
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 47.6,
+    "wrong": 0.1,
+    "silent": 52.3,
+    "outsidePerMinute": 0.01,
+    "bits": 0.946,
+    "by": {
+     "beat8": {
+      "n": 537,
+      "obeyed": 54.7,
+      "wrong": 0,
+      "silent": 45.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 46.4,
+      "wrong": 0,
+      "silent": 53.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 53.5,
+      "wrong": 0,
+      "silent": 46.5
+     },
+     "change": {
+      "n": 211,
+      "obeyed": 22.3,
+      "wrong": 0.5,
+      "silent": 77.3
+     },
+     "beat12": {
+      "n": 285,
+      "obeyed": 53,
+      "wrong": 0,
+      "silent": 47
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 42.8,
+      "wrong": 0,
+      "silent": 57.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 47.5,
+      "wrong": 0.4,
+      "silent": 52.1
+     }
+    },
+    "table": [
+     [
+      147,
+      0,
+      0,
+      0,
+      128
+     ],
+     [
+      0,
+      112,
+      0,
+      1,
+      123
+     ],
+     [
+      0,
+      0,
+      123,
+      0,
+      142
+     ],
+     [
+      0,
+      0,
+      0,
+      110,
+      147
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 49.1,
+      "wrong": 0,
+      "bits": 0.983
+     },
+     {
+      "obeyed": 46.5,
+      "wrong": 0.3,
+      "bits": 0.916
+     },
+     {
+      "obeyed": 47.3,
+      "wrong": 0,
+      "bits": 0.948
+     }
+    ]
+   }
+  },
+  "lag": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 53.2,
+    "wrong": 7.7,
+    "silent": 39,
+    "outsidePerMinute": 0.01,
+    "bits": 0.851,
+    "by": {
+     "beat8": {
+      "n": 522,
+      "obeyed": 52.1,
+      "wrong": 7.7,
+      "silent": 40.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 39.6,
+      "wrong": 14,
+      "silent": 46.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 73.8,
+      "wrong": 2.5,
+      "silent": 23.6
+     },
+     "change": {
+      "n": 242,
+      "obeyed": 47.5,
+      "wrong": 10.7,
+      "silent": 41.7
+     },
+     "beat12": {
+      "n": 269,
+      "obeyed": 60.6,
+      "wrong": 5.2,
+      "silent": 34.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 49.8,
+      "wrong": 6.2,
+      "silent": 44
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 48.3,
+      "wrong": 8.5,
+      "silent": 43.2
+     }
+    },
+    "table": [
+     [
+      204,
+      3,
+      0,
+      3,
+      65
+     ],
+     [
+      19,
+      115,
+      0,
+      0,
+      102
+     ],
+     [
+      11,
+      6,
+      108,
+      17,
+      123
+     ],
+     [
+      10,
+      1,
+      2,
+      131,
+      113
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 53.5,
+      "wrong": 7.3,
+      "bits": 0.826
+     },
+     {
+      "obeyed": 51.5,
+      "wrong": 8.4,
+      "bits": 0.866
+     },
+     {
+      "obeyed": 54.8,
+      "wrong": 7.5,
+      "bits": 0.909
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 34.8,
+    "wrong": 15.3,
+    "silent": 49.9,
+    "outsidePerMinute": 0.01,
+    "bits": 0.415,
+    "by": {
+     "beat8": {
+      "n": 522,
+      "obeyed": 27,
+      "wrong": 14.2,
+      "silent": 58.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.5,
+      "wrong": 24.2,
+      "silent": 60.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 66.5,
+      "wrong": 3.6,
+      "silent": 29.8
+     },
+     "change": {
+      "n": 242,
+      "obeyed": 41.3,
+      "wrong": 13.6,
+      "silent": 45
+     },
+     "beat12": {
+      "n": 269,
+      "obeyed": 44.2,
+      "wrong": 19,
+      "silent": 36.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.3,
+      "wrong": 16.3,
+      "silent": 58.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.1,
+      "wrong": 17.8,
+      "silent": 52.1
+     }
+    },
+    "table": [
+     [
+      184,
+      8,
+      0,
+      1,
+      82
+     ],
+     [
+      31,
+      73,
+      0,
+      9,
+      123
+     ],
+     [
+      11,
+      26,
+      41,
+      27,
+      160
+     ],
+     [
+      31,
+      5,
+      2,
+      69,
+      150
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 33.3,
+      "wrong": 14.3,
+      "bits": 0.372
+     },
+     {
+      "obeyed": 36.3,
+      "wrong": 16,
+      "bits": 0.441
+     },
+     {
+      "obeyed": 34.9,
+      "wrong": 15.6,
+      "bits": 0.467
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 30.4,
+    "wrong": 0.7,
+    "silent": 68.9,
+    "outsidePerMinute": 0,
+    "bits": 0.576,
+    "by": {
+     "beat8": {
+      "n": 522,
+      "obeyed": 30.7,
+      "wrong": 1,
+      "silent": 68.4
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 26,
+      "wrong": 1.9,
+      "silent": 72.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 36.4,
+      "wrong": 0.7,
+      "silent": 62.9
+     },
+     "change": {
+      "n": 242,
+      "obeyed": 18.2,
+      "wrong": 0.4,
+      "silent": 81.4
+     },
+     "beat12": {
+      "n": 269,
+      "obeyed": 40.9,
+      "wrong": 0.4,
+      "silent": 58.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 29.2,
+      "wrong": 0,
+      "silent": 70.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 29.7,
+      "wrong": 0,
+      "silent": 70.3
+     }
+    },
+    "table": [
+     [
+      100,
+      0,
+      0,
+      2,
+      173
+     ],
+     [
+      0,
+      70,
+      0,
+      0,
+      166
+     ],
+     [
+      2,
+      0,
+      69,
+      3,
+      191
+     ],
+     [
+      0,
+      0,
+      0,
+      75,
+      182
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 33,
+      "wrong": 0.6,
+      "bits": 0.643
+     },
+     {
+      "obeyed": 27.9,
+      "wrong": 1.5,
+      "bits": 0.514
+     },
+     {
+      "obeyed": 30.3,
+      "wrong": 0,
+      "bits": 0.607
+     }
+    ]
+   }
+  },
+  "lag0": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 65.3,
+    "wrong": 3.5,
+    "silent": 31.2,
+    "outsidePerMinute": 0,
+    "bits": 1.188,
+    "by": {
+     "beat8": {
+      "n": 514,
+      "obeyed": 64,
+      "wrong": 2.5,
+      "silent": 33.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 63.8,
+      "wrong": 6,
+      "silent": 30.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 77.1,
+      "wrong": 0.7,
+      "silent": 22.2
+     },
+     "change": {
+      "n": 208,
+      "obeyed": 52.9,
+      "wrong": 10.1,
+      "silent": 37
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 75.9,
+      "wrong": 0.6,
+      "silent": 23.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 60.7,
+      "wrong": 3.1,
+      "silent": 36.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 58.5,
+      "wrong": 4.2,
+      "silent": 37.3
+     }
+    },
+    "table": [
+     [
+      213,
+      1,
+      0,
+      0,
+      61
+     ],
+     [
+      9,
+      138,
+      0,
+      1,
+      88
+     ],
+     [
+      3,
+      4,
+      173,
+      5,
+      80
+     ],
+     [
+      4,
+      0,
+      2,
+      158,
+      93
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 63.7,
+      "wrong": 2.6,
+      "bits": 1.193
+     },
+     {
+      "obeyed": 64.2,
+      "wrong": 4.9,
+      "bits": 1.164
+     },
+     {
+      "obeyed": 68,
+      "wrong": 2.9,
+      "bits": 1.273
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 34.8,
+    "wrong": 16.4,
+    "silent": 48.8,
+    "outsidePerMinute": 0.01,
+    "bits": 0.415,
+    "by": {
+     "beat8": {
+      "n": 514,
+      "obeyed": 27.6,
+      "wrong": 15,
+      "silent": 57.4
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.1,
+      "wrong": 26,
+      "silent": 58.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 67.6,
+      "wrong": 3.6,
+      "silent": 28.7
+     },
+     "change": {
+      "n": 208,
+      "obeyed": 40.4,
+      "wrong": 13,
+      "silent": 46.6
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 43.1,
+      "wrong": 20.9,
+      "silent": 36
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 24.1,
+      "wrong": 17.5,
+      "silent": 58.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.5,
+      "wrong": 19.1,
+      "silent": 50.4
+     }
+    },
+    "table": [
+     [
+      188,
+      7,
+      1,
+      0,
+      79
+     ],
+     [
+      34,
+      74,
+      0,
+      9,
+      119
+     ],
+     [
+      11,
+      33,
+      40,
+      25,
+      156
+     ],
+     [
+      30,
+      5,
+      5,
+      67,
+      150
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 33.6,
+      "wrong": 16.1,
+      "bits": 0.357
+     },
+     {
+      "obeyed": 34.9,
+      "wrong": 17.4,
+      "bits": 0.411
+     },
+     {
+      "obeyed": 36,
+      "wrong": 15.6,
+      "bits": 0.517
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 55,
+    "wrong": 0.2,
+    "silent": 44.8,
+    "outsidePerMinute": 0,
+    "bits": 1.086,
+    "by": {
+     "beat8": {
+      "n": 514,
+      "obeyed": 58.2,
+      "wrong": 0,
+      "silent": 41.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 55.5,
+      "wrong": 0.4,
+      "silent": 44.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 62.5,
+      "wrong": 0,
+      "silent": 37.5
+     },
+     "change": {
+      "n": 208,
+      "obeyed": 26.4,
+      "wrong": 0.5,
+      "silent": 73.1
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 68.8,
+      "wrong": 0.3,
+      "silent": 30.9
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 51.8,
+      "wrong": 0,
+      "silent": 48.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 49.2,
+      "wrong": 0.4,
+      "silent": 50.4
+     }
+    },
+    "table": [
+     [
+      172,
+      0,
+      0,
+      0,
+      103
+     ],
+     [
+      0,
+      116,
+      0,
+      1,
+      119
+     ],
+     [
+      0,
+      0,
+      147,
+      1,
+      117
+     ],
+     [
+      0,
+      0,
+      0,
+      133,
+      124
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 52.6,
+      "wrong": 0,
+      "bits": 1.051
+     },
+     {
+      "obeyed": 55.2,
+      "wrong": 0.3,
+      "bits": 1.092
+     },
+     {
+      "obeyed": 57.1,
+      "wrong": 0.3,
+      "bits": 1.13
+     }
+    ]
+   }
+  },
+  "ideal": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 66.9,
+    "wrong": 2.2,
+    "silent": 30.9,
+    "outsidePerMinute": 0,
+    "bits": 1.242,
+    "by": {
+     "beat8": {
+      "n": 557,
+      "obeyed": 65.4,
+      "wrong": 1.4,
+      "silent": 33.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 64.5,
+      "wrong": 4.9,
+      "silent": 30.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 78.2,
+      "wrong": 0.4,
+      "silent": 21.5
+     },
+     "change": {
+      "n": 148,
+      "obeyed": 51.4,
+      "wrong": 8.8,
+      "silent": 39.9
+     },
+     "beat12": {
+      "n": 328,
+      "obeyed": 76.5,
+      "wrong": 0.6,
+      "silent": 22.9
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 63.8,
+      "wrong": 1.2,
+      "silent": 35
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 59.7,
+      "wrong": 2.5,
+      "silent": 37.7
+     }
+    },
+    "table": [
+     [
+      215,
+      1,
+      0,
+      0,
+      59
+     ],
+     [
+      5,
+      141,
+      0,
+      1,
+      89
+     ],
+     [
+      3,
+      4,
+      174,
+      3,
+      81
+     ],
+     [
+      2,
+      0,
+      1,
+      164,
+      90
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 65.2,
+      "wrong": 1.8,
+      "bits": 1.24
+     },
+     {
+      "obeyed": 66.6,
+      "wrong": 2.9,
+      "bits": 1.232
+     },
+     {
+      "obeyed": 68.9,
+      "wrong": 2,
+      "bits": 1.311
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 34.8,
+    "wrong": 16.2,
+    "silent": 49,
+    "outsidePerMinute": 0.01,
+    "bits": 0.405,
+    "by": {
+     "beat8": {
+      "n": 557,
+      "obeyed": 27.8,
+      "wrong": 14.2,
+      "silent": 58
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 14.3,
+      "wrong": 25.7,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 67.3,
+      "wrong": 3.3,
+      "silent": 29.5
+     },
+     "change": {
+      "n": 148,
+      "obeyed": 44.6,
+      "wrong": 11.5,
+      "silent": 43.9
+     },
+     "beat12": {
+      "n": 328,
+      "obeyed": 42.4,
+      "wrong": 21.6,
+      "silent": 36
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.3,
+      "wrong": 17.9,
+      "silent": 56.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.5,
+      "wrong": 18.6,
+      "silent": 50.8
+     }
+    },
+    "table": [
+     [
+      186,
+      6,
+      1,
+      1,
+      81
+     ],
+     [
+      32,
+      74,
+      0,
+      10,
+      120
+     ],
+     [
+      11,
+      32,
+      38,
+      25,
+      159
+     ],
+     [
+      31,
+      6,
+      4,
+      70,
+      146
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 33.6,
+      "wrong": 15.8,
+      "bits": 0.352
+     },
+     {
+      "obeyed": 34.9,
+      "wrong": 17.7,
+      "bits": 0.406
+     },
+     {
+      "obeyed": 36,
+      "wrong": 15,
+      "bits": 0.505
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 58.6,
+    "wrong": 0.2,
+    "silent": 41.2,
+    "outsidePerMinute": 0,
+    "bits": 1.158,
+    "by": {
+     "beat8": {
+      "n": 557,
+      "obeyed": 61,
+      "wrong": 0,
+      "silent": 39
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 57.4,
+      "wrong": 0.4,
+      "silent": 42.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 66.2,
+      "wrong": 0,
+      "silent": 33.8
+     },
+     "change": {
+      "n": 148,
+      "obeyed": 21.6,
+      "wrong": 0.7,
+      "silent": 77.7
+     },
+     "beat12": {
+      "n": 328,
+      "obeyed": 71,
+      "wrong": 0.3,
+      "silent": 28.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 56.4,
+      "wrong": 0,
+      "silent": 43.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 53.4,
+      "wrong": 0.4,
+      "silent": 46.2
+     }
+    },
+    "table": [
+     [
+      182,
+      0,
+      0,
+      0,
+      93
+     ],
+     [
+      0,
+      126,
+      0,
+      1,
+      109
+     ],
+     [
+      0,
+      0,
+      152,
+      1,
+      112
+     ],
+     [
+      0,
+      0,
+      0,
+      145,
+      112
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 57.3,
+      "wrong": 0,
+      "bits": 1.145
+     },
+     {
+      "obeyed": 58.1,
+      "wrong": 0.3,
+      "bits": 1.152
+     },
+     {
+      "obeyed": 60.2,
+      "wrong": 0.3,
+      "bits": 1.193
+     }
+    ]
+   }
+  }
+ },
+ "drop": {
+  "0": {
+   "supplied": {
+    "n": 1033,
+    "obeyed": 97.4,
+    "wrong": 0,
+    "silent": 2.6,
+    "outsidePerMinute": 0,
+    "bits": 1.95,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 96.2,
+      "wrong": 0,
+      "silent": 3.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 97.4,
+      "wrong": 0,
+      "silent": 2.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 99.3,
+      "wrong": 0,
+      "silent": 0.7
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 99.4,
+      "wrong": 0,
+      "silent": 0.6
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 98.4,
+      "wrong": 0,
+      "silent": 1.6
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 97.3,
+      "wrong": 0,
+      "silent": 2.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 95.3,
+      "wrong": 0,
+      "silent": 4.7
+     }
+    },
+    "table": [
+     [
+      273,
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      225,
+      0,
+      0,
+      11
+     ],
+     [
+      0,
+      0,
+      258,
+      0,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      250,
+      7
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 97.4,
+      "wrong": 0,
+      "bits": 1.959
+     },
+     {
+      "obeyed": 97.7,
+      "wrong": 0,
+      "bits": 1.962
+     },
+     {
+      "obeyed": 97.1,
+      "wrong": 0,
+      "bits": 1.947
+     }
+    ]
+   },
+   "openStrict": {
+    "n": 1033,
+    "obeyed": 68.9,
+    "wrong": 0.6,
+    "silent": 30.5,
+    "outsidePerMinute": 0,
+    "bits": 1.349,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 65.5,
+      "wrong": 0.5,
+      "silent": 34
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 70.2,
+      "wrong": 0.4,
+      "silent": 29.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 70.5,
+      "wrong": 1.1,
+      "silent": 28.4
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 73.6,
+      "wrong": 0.6,
+      "silent": 25.8
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 72.6,
+      "wrong": 0.6,
+      "silent": 26.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 66.5,
+      "wrong": 0.8,
+      "silent": 32.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 68.2,
+      "wrong": 0,
+      "silent": 31.8
+     }
+    },
+    "table": [
+     [
+      194,
+      0,
+      1,
+      2,
+      78
+     ],
+     [
+      0,
+      161,
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      187,
+      0,
+      78
+     ],
+     [
+      0,
+      0,
+      2,
+      171,
+      84
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 72.2,
+      "wrong": 1.2,
+      "bits": 1.392
+     },
+     {
+      "obeyed": 66.3,
+      "wrong": 0.6,
+      "bits": 1.315
+     },
+     {
+      "obeyed": 68.3,
+      "wrong": 0,
+      "bits": 1.369
+     }
+    ]
+   },
+   "open": {
+    "n": 1033,
+    "obeyed": 41.4,
+    "wrong": 56.9,
+    "silent": 1.6,
+    "outsidePerMinute": 0.04,
+    "bits": 0.612,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 35.8,
+      "wrong": 62.4,
+      "silent": 1.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 41.9,
+      "wrong": 56.2,
+      "silent": 1.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 41.8,
+      "wrong": 57.5,
+      "silent": 0.7
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 48.4,
+      "wrong": 50.3,
+      "silent": 1.3
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 47.8,
+      "wrong": 50.6,
+      "silent": 1.6
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 39.3,
+      "wrong": 59.1,
+      "silent": 1.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 42.8,
+      "wrong": 54.7,
+      "silent": 2.5
+     }
+    },
+    "table": [
+     [
+      116,
+      100,
+      10,
+      47,
+      2
+     ],
+     [
+      1,
+      155,
+      68,
+      6,
+      6
+     ],
+     [
+      7,
+      11,
+      209,
+      33,
+      5
+     ],
+     [
+      2,
+      38,
+      65,
+      148,
+      4
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 43.6,
+      "wrong": 55.6,
+      "bits": 0.589
+     },
+     {
+      "obeyed": 40.4,
+      "wrong": 57,
+      "bits": 0.627
+     },
+     {
+      "obeyed": 40.3,
+      "wrong": 58.2,
+      "bits": 0.66
+     }
+    ]
+   },
+   "closed": {
+    "n": 1033,
+    "obeyed": 36.2,
+    "wrong": 23.1,
+    "silent": 40.7,
+    "outsidePerMinute": 0.01,
+    "bits": 0.411,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 29.5,
+      "wrong": 23.7,
+      "silent": 46.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 12.1,
+      "wrong": 30.2,
+      "silent": 57.7
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 78.2,
+      "wrong": 1.1,
+      "silent": 20.7
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 40.3,
+      "wrong": 19.5,
+      "silent": 40.3
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 45.9,
+      "wrong": 23.9,
+      "silent": 30.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 24.5,
+      "wrong": 28.4,
+      "silent": 47.1
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 27.1,
+      "wrong": 35.2,
+      "silent": 37.7
+     }
+    },
+    "table": [
+     [
+      218,
+      0,
+      0,
+      0,
+      57
+     ],
+     [
+      74,
+      68,
+      0,
+      5,
+      89
+     ],
+     [
+      23,
+      28,
+      32,
+      29,
+      153
+     ],
+     [
+      58,
+      4,
+      6,
+      68,
+      121
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 38.9,
+      "wrong": 20.8,
+      "bits": 0.447
+     },
+     {
+      "obeyed": 36,
+      "wrong": 22.7,
+      "bits": 0.404
+     },
+     {
+      "obeyed": 33.7,
+      "wrong": 25.9,
+      "bits": 0.404
+     }
+    ]
+   },
+   "forecast": {
+    "n": 1033,
+    "obeyed": 74.5,
+    "wrong": 3,
+    "silent": 22.5,
+    "outsidePerMinute": 0,
+    "bits": 1.399,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 73,
+      "wrong": 2.2,
+      "silent": 24.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 70.6,
+      "wrong": 6.8,
+      "silent": 22.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 89.8,
+      "wrong": 0,
+      "silent": 10.2
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 57.9,
+      "wrong": 10.1,
+      "silent": 32.1
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 85.5,
+      "wrong": 0.9,
+      "silent": 13.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 72.8,
+      "wrong": 2.7,
+      "silent": 24.5
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 63.1,
+      "wrong": 2.5,
+      "silent": 34.3
+     }
+    },
+    "table": [
+     [
+      247,
+      0,
+      0,
+      0,
+      28
+     ],
+     [
+      6,
+      149,
+      0,
+      0,
+      81
+     ],
+     [
+      3,
+      5,
+      193,
+      4,
+      60
+     ],
+     [
+      6,
+      0,
+      1,
+      187,
+      63
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 73.4,
+      "wrong": 2,
+      "bits": 1.408
+     },
+     {
+      "obeyed": 74.4,
+      "wrong": 3.8,
+      "bits": 1.404
+     },
+     {
+      "obeyed": 75.8,
+      "wrong": 3.2,
+      "bits": 1.434
+     }
+    ]
+   },
+   "truth": {
+    "n": 1033,
+    "obeyed": 84.9,
+    "wrong": 1.3,
+    "silent": 13.8,
+    "outsidePerMinute": 0,
+    "bits": 1.65,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 82.4,
+      "wrong": 1.6,
+      "silent": 16
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 84.2,
+      "wrong": 3,
+      "silent": 12.8
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 93.1,
+      "wrong": 0,
+      "silent": 6.9
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 88.7,
+      "wrong": 0.6,
+      "silent": 10.7
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 87.4,
+      "wrong": 0.9,
+      "silent": 11.6
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 84,
+      "wrong": 0.8,
+      "silent": 15.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 77.1,
+      "wrong": 1.3,
+      "silent": 21.6
+     }
+    },
+    "table": [
+     [
+      256,
+      0,
+      0,
+      0,
+      19
+     ],
+     [
+      3,
+      182,
+      0,
+      0,
+      51
+     ],
+     [
+      1,
+      2,
+      226,
+      2,
+      34
+     ],
+     [
+      1,
+      0,
+      1,
+      216,
+      39
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 84.8,
+      "wrong": 0.9,
+      "bits": 1.66
+     },
+     {
+      "obeyed": 84.3,
+      "wrong": 1.5,
+      "bits": 1.666
+     },
+     {
+      "obeyed": 85.6,
+      "wrong": 1.4,
+      "bits": 1.666
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 64.6,
+    "wrong": 0,
+    "silent": 35.4,
+    "outsidePerMinute": 0,
+    "bits": 1.294,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 68.5,
+      "wrong": 0,
+      "silent": 31.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 63.8,
+      "wrong": 0,
+      "silent": 36.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 74.2,
+      "wrong": 0,
+      "silent": 25.8
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 24.5,
+      "wrong": 0,
+      "silent": 75.5
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 77.7,
+      "wrong": 0,
+      "silent": 22.3
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 63.8,
+      "wrong": 0,
+      "silent": 36.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 55.1,
+      "wrong": 0,
+      "silent": 44.9
+     }
+    },
+    "table": [
+     [
+      204,
+      0,
+      0,
+      0,
+      71
+     ],
+     [
+      0,
+      130,
+      0,
+      0,
+      106
+     ],
+     [
+      0,
+      0,
+      169,
+      0,
+      96
+     ],
+     [
+      0,
+      0,
+      0,
+      164,
+      93
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 63.5,
+      "wrong": 0,
+      "bits": 1.273
+     },
+     {
+      "obeyed": 64.5,
+      "wrong": 0,
+      "bits": 1.3
+     },
+     {
+      "obeyed": 65.7,
+      "wrong": 0,
+      "bits": 1.315
+     }
+    ]
+   },
+   "truthLong": {
+    "n": 1033,
+    "obeyed": 79.2,
+    "wrong": 0,
+    "silent": 20.8,
+    "outsidePerMinute": 0,
+    "bits": 1.584,
+    "by": {
+     "beat8": {
+      "n": 556,
+      "obeyed": 78.4,
+      "wrong": 0,
+      "silent": 21.6
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 78.9,
+      "wrong": 0,
+      "silent": 21.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 82.9,
+      "wrong": 0,
+      "silent": 17.1
+     },
+     "change": {
+      "n": 159,
+      "obeyed": 81.1,
+      "wrong": 0,
+      "silent": 18.9
+     },
+     "beat12": {
+      "n": 318,
+      "obeyed": 79.6,
+      "wrong": 0,
+      "silent": 20.4
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 80.9,
+      "wrong": 0,
+      "silent": 19.1
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 73.3,
+      "wrong": 0,
+      "silent": 26.7
+     }
+    },
+    "table": [
+     [
+      228,
+      0,
+      0,
+      0,
+      47
+     ],
+     [
+      0,
+      173,
+      0,
+      0,
+      63
+     ],
+     [
+      0,
+      0,
+      209,
+      0,
+      56
+     ],
+     [
+      0,
+      0,
+      0,
+      208,
+      49
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 79.2,
+      "wrong": 0,
+      "bits": 1.589
+     },
+     {
+      "obeyed": 79.1,
+      "wrong": 0,
+      "bits": 1.584
+     },
+     {
+      "obeyed": 79.3,
+      "wrong": 0,
+      "bits": 1.586
+     }
+    ]
+   }
+  },
+  "0.05": {
+   "supplied": {
+    "n": 1033,
+    "obeyed": 90.5,
+    "wrong": 0,
+    "silent": 9.5,
+    "outsidePerMinute": 0,
+    "bits": 1.81,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 88.8,
+      "wrong": 0,
+      "silent": 11.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 90.9,
+      "wrong": 0,
+      "silent": 9.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 93.1,
+      "wrong": 0,
+      "silent": 6.9
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 92.7,
+      "wrong": 0,
+      "silent": 7.3
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 92.3,
+      "wrong": 0,
+      "silent": 7.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 88.7,
+      "wrong": 0,
+      "silent": 11.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 89,
+      "wrong": 0,
+      "silent": 11
+     }
+    },
+    "table": [
+     [
+      256,
+      0,
+      0,
+      0,
+      19
+     ],
+     [
+      0,
+      210,
+      0,
+      0,
+      26
+     ],
+     [
+      0,
+      0,
+      241,
+      0,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      228,
+      29
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 89.8,
+      "wrong": 0,
+      "bits": 1.796
+     },
+     {
+      "obeyed": 91.6,
+      "wrong": 0,
+      "bits": 1.834
+     },
+     {
+      "obeyed": 90.2,
+      "wrong": 0,
+      "bits": 1.82
+     }
+    ]
+   },
+   "openStrict": {
+    "n": 1033,
+    "obeyed": 53.5,
+    "wrong": 0.6,
+    "silent": 45.9,
+    "outsidePerMinute": 0,
+    "bits": 1.045,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 51.3,
+      "wrong": 0.6,
+      "silent": 48.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 54.7,
+      "wrong": 0.4,
+      "silent": 44.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 54.9,
+      "wrong": 1.1,
+      "silent": 44
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 55.1,
+      "wrong": 0.6,
+      "silent": 44.4
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 56.6,
+      "wrong": 0.6,
+      "silent": 42.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 48.6,
+      "wrong": 0.8,
+      "silent": 50.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 55.9,
+      "wrong": 0,
+      "silent": 44.1
+     }
+    },
+    "table": [
+     [
+      151,
+      0,
+      1,
+      2,
+      121
+     ],
+     [
+      0,
+      132,
+      0,
+      0,
+      104
+     ],
+     [
+      0,
+      0,
+      146,
+      0,
+      119
+     ],
+     [
+      0,
+      0,
+      2,
+      125,
+      130
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 54.4,
+      "wrong": 1.2,
+      "bits": 1.039
+     },
+     {
+      "obeyed": 51.5,
+      "wrong": 0.6,
+      "bits": 1.021
+     },
+     {
+      "obeyed": 54.8,
+      "wrong": 0,
+      "bits": 1.098
+     }
+    ]
+   },
+   "open": {
+    "n": 1033,
+    "obeyed": 45.2,
+    "wrong": 48.9,
+    "silent": 5.9,
+    "outsidePerMinute": 0.04,
+    "bits": 0.673,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 40.6,
+      "wrong": 53.5,
+      "silent": 5.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 47.9,
+      "wrong": 47.9,
+      "silent": 4.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 45.1,
+      "wrong": 50.9,
+      "silent": 4
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 48.9,
+      "wrong": 45.5,
+      "silent": 5.6
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 51.1,
+      "wrong": 42.8,
+      "silent": 6.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 43.6,
+      "wrong": 48.6,
+      "silent": 7.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 44.1,
+      "wrong": 47.9,
+      "silent": 8.1
+     }
+    },
+    "table": [
+     [
+      125,
+      89,
+      8,
+      42,
+      11
+     ],
+     [
+      0,
+      155,
+      54,
+      8,
+      19
+     ],
+     [
+      6,
+      7,
+      211,
+      30,
+      11
+     ],
+     [
+      3,
+      30,
+      54,
+      150,
+      20
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 47.4,
+      "wrong": 48.8,
+      "bits": 0.631
+     },
+     {
+      "obeyed": 44.8,
+      "wrong": 47.7,
+      "bits": 0.737
+     },
+     {
+      "obeyed": 43.5,
+      "wrong": 50.1,
+      "bits": 0.7
+     }
+    ]
+   },
+   "closed": {
+    "n": 1033,
+    "obeyed": 36.7,
+    "wrong": 20.3,
+    "silent": 43,
+    "outsidePerMinute": 0.01,
+    "bits": 0.411,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 31.4,
+      "wrong": 21.1,
+      "silent": 47.4
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 14.3,
+      "wrong": 28.3,
+      "silent": 57.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 75.6,
+      "wrong": 2.5,
+      "silent": 21.8
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 37.6,
+      "wrong": 18.5,
+      "silent": 43.8
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 45.3,
+      "wrong": 19.9,
+      "silent": 34.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 26.1,
+      "wrong": 22.2,
+      "silent": 51.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 28,
+      "wrong": 30.1,
+      "silent": 41.9
+     }
+    },
+    "table": [
+     [
+      210,
+      3,
+      1,
+      1,
+      60
+     ],
+     [
+      61,
+      70,
+      0,
+      6,
+      99
+     ],
+     [
+      20,
+      24,
+      38,
+      31,
+      152
+     ],
+     [
+      43,
+      5,
+      5,
+      71,
+      133
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 37.1,
+      "wrong": 19,
+      "bits": 0.397
+     },
+     {
+      "obeyed": 36.6,
+      "wrong": 19.5,
+      "bits": 0.417
+     },
+     {
+      "obeyed": 36.3,
+      "wrong": 22.5,
+      "bits": 0.451
+     }
+    ]
+   },
+   "forecast": {
+    "n": 1033,
+    "obeyed": 66,
+    "wrong": 2.5,
+    "silent": 31.5,
+    "outsidePerMinute": 0,
+    "bits": 1.219,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 64.9,
+      "wrong": 1.7,
+      "silent": 33.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 64.5,
+      "wrong": 4.9,
+      "silent": 30.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 77.1,
+      "wrong": 0.4,
+      "silent": 22.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 52.2,
+      "wrong": 8.4,
+      "silent": 39.3
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 75.9,
+      "wrong": 0.6,
+      "silent": 23.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 62.3,
+      "wrong": 1.9,
+      "silent": 35.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 58.9,
+      "wrong": 3,
+      "silent": 38.1
+     }
+    },
+    "table": [
+     [
+      212,
+      1,
+      0,
+      0,
+      62
+     ],
+     [
+      6,
+      139,
+      0,
+      1,
+      90
+     ],
+     [
+      3,
+      4,
+      174,
+      3,
+      81
+     ],
+     [
+      3,
+      0,
+      1,
+      161,
+      92
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 64.6,
+      "wrong": 1.8,
+      "bits": 1.227
+     },
+     {
+      "obeyed": 65.1,
+      "wrong": 3.8,
+      "bits": 1.188
+     },
+     {
+      "obeyed": 68.3,
+      "wrong": 2,
+      "bits": 1.3
+     }
+    ]
+   },
+   "truth": {
+    "n": 1033,
+    "obeyed": 78.2,
+    "wrong": 1.1,
+    "silent": 20.7,
+    "outsidePerMinute": 0,
+    "bits": 1.525,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 75.7,
+      "wrong": 1.5,
+      "silent": 22.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 78.9,
+      "wrong": 2.6,
+      "silent": 18.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 86.2,
+      "wrong": 0,
+      "silent": 13.8
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 83.7,
+      "wrong": 0,
+      "silent": 16.3
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 79.4,
+      "wrong": 1,
+      "silent": 19.6
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 74.7,
+      "wrong": 0.4,
+      "silent": 24.9
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 72,
+      "wrong": 1.3,
+      "silent": 26.7
+     }
+    },
+    "table": [
+     [
+      237,
+      0,
+      0,
+      0,
+      38
+     ],
+     [
+      3,
+      170,
+      0,
+      0,
+      63
+     ],
+     [
+      1,
+      2,
+      212,
+      1,
+      49
+     ],
+     [
+      0,
+      0,
+      1,
+      192,
+      64
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 77.8,
+      "wrong": 0.9,
+      "bits": 1.515
+     },
+     {
+      "obeyed": 78.8,
+      "wrong": 1.2,
+      "bits": 1.565
+     },
+     {
+      "obeyed": 78.1,
+      "wrong": 1.2,
+      "bits": 1.531
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 56.6,
+    "wrong": 0.2,
+    "silent": 43.2,
+    "outsidePerMinute": 0,
+    "bits": 1.119,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 60.1,
+      "wrong": 0,
+      "silent": 39.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 57,
+      "wrong": 0.4,
+      "silent": 42.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 63.3,
+      "wrong": 0,
+      "silent": 36.7
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 23.6,
+      "wrong": 0.6,
+      "silent": 75.8
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 69.5,
+      "wrong": 0.3,
+      "silent": 30.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 54.1,
+      "wrong": 0,
+      "silent": 45.9
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 51.3,
+      "wrong": 0.4,
+      "silent": 48.3
+     }
+    },
+    "table": [
+     [
+      174,
+      0,
+      0,
+      0,
+      101
+     ],
+     [
+      0,
+      121,
+      0,
+      1,
+      114
+     ],
+     [
+      0,
+      0,
+      151,
+      1,
+      113
+     ],
+     [
+      0,
+      0,
+      0,
+      139,
+      118
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 55.3,
+      "wrong": 0,
+      "bits": 1.103
+     },
+     {
+      "obeyed": 56.7,
+      "wrong": 0.3,
+      "bits": 1.121
+     },
+     {
+      "obeyed": 57.9,
+      "wrong": 0.3,
+      "bits": 1.147
+     }
+    ]
+   },
+   "truthLong": {
+    "n": 1033,
+    "obeyed": 73.4,
+    "wrong": 0,
+    "silent": 26.6,
+    "outsidePerMinute": 0,
+    "bits": 1.466,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 72.2,
+      "wrong": 0,
+      "silent": 27.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 74.7,
+      "wrong": 0,
+      "silent": 25.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 77.8,
+      "wrong": 0,
+      "silent": 22.2
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 77,
+      "wrong": 0,
+      "silent": 23
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 73.3,
+      "wrong": 0,
+      "silent": 26.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 72,
+      "wrong": 0,
+      "silent": 28
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 68.2,
+      "wrong": 0,
+      "silent": 31.8
+     }
+    },
+    "table": [
+     [
+      214,
+      0,
+      0,
+      0,
+      61
+     ],
+     [
+      0,
+      161,
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      198,
+      0,
+      67
+     ],
+     [
+      0,
+      0,
+      0,
+      185,
+      72
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 73.1,
+      "wrong": 0,
+      "bits": 1.463
+     },
+     {
+      "obeyed": 74.4,
+      "wrong": 0,
+      "bits": 1.491
+     },
+     {
+      "obeyed": 72.6,
+      "wrong": 0,
+      "bits": 1.459
+     }
+    ]
+   }
+  },
+  "0.1": {
+   "supplied": {
+    "n": 1033,
+    "obeyed": 82,
+    "wrong": 0,
+    "silent": 18,
+    "outsidePerMinute": 0,
+    "bits": 1.64,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 79.6,
+      "wrong": 0,
+      "silent": 20.4
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 81.1,
+      "wrong": 0,
+      "silent": 18.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 82.5,
+      "wrong": 0,
+      "silent": 17.5
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 84.9,
+      "wrong": 0,
+      "silent": 15.1
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 84.3,
+      "wrong": 0,
+      "silent": 15.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 80.2,
+      "wrong": 0,
+      "silent": 19.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 84.3,
+      "wrong": 0,
+      "silent": 15.7
+     }
+    },
+    "table": [
+     [
+      227,
+      0,
+      0,
+      0,
+      48
+     ],
+     [
+      0,
+      199,
+      0,
+      0,
+      37
+     ],
+     [
+      0,
+      0,
+      215,
+      0,
+      50
+     ],
+     [
+      0,
+      0,
+      0,
+      206,
+      51
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 82.7,
+      "wrong": 0,
+      "bits": 1.654
+     },
+     {
+      "obeyed": 81.7,
+      "wrong": 0,
+      "bits": 1.633
+     },
+     {
+      "obeyed": 81.6,
+      "wrong": 0,
+      "bits": 1.639
+     }
+    ]
+   },
+   "openStrict": {
+    "n": 1033,
+    "obeyed": 43.9,
+    "wrong": 0.6,
+    "silent": 55.5,
+    "outsidePerMinute": 0,
+    "bits": 0.856,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 41.8,
+      "wrong": 0.6,
+      "silent": 57.7
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 46,
+      "wrong": 0.4,
+      "silent": 53.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 42.9,
+      "wrong": 1.1,
+      "silent": 56
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 47.2,
+      "wrong": 0.5,
+      "silent": 52.3
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 45.7,
+      "wrong": 0.7,
+      "silent": 53.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 38.9,
+      "wrong": 0.8,
+      "silent": 60.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 48.3,
+      "wrong": 0,
+      "silent": 51.7
+     }
+    },
+    "table": [
+     [
+      118,
+      0,
+      1,
+      2,
+      154
+     ],
+     [
+      0,
+      114,
+      0,
+      0,
+      122
+     ],
+     [
+      0,
+      0,
+      123,
+      0,
+      142
+     ],
+     [
+      0,
+      0,
+      2,
+      100,
+      155
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 43.9,
+      "wrong": 1.2,
+      "bits": 0.835
+     },
+     {
+      "obeyed": 41.9,
+      "wrong": 0.6,
+      "bits": 0.831
+     },
+     {
+      "obeyed": 46.1,
+      "wrong": 0,
+      "bits": 0.926
+     }
+    ]
+   },
+   "open": {
+    "n": 1033,
+    "obeyed": 44.8,
+    "wrong": 43.1,
+    "silent": 12.1,
+    "outsidePerMinute": 0.04,
+    "bits": 0.658,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 41.6,
+      "wrong": 46.3,
+      "silent": 12.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 46.4,
+      "wrong": 43,
+      "silent": 10.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 46.5,
+      "wrong": 42.9,
+      "silent": 10.5
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 47.2,
+      "wrong": 41.2,
+      "silent": 11.6
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 49,
+      "wrong": 38.7,
+      "silent": 12.3
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 42.8,
+      "wrong": 42.4,
+      "silent": 14.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 43.2,
+      "wrong": 44.1,
+      "silent": 12.7
+     }
+    },
+    "table": [
+     [
+      129,
+      73,
+      10,
+      34,
+      29
+     ],
+     [
+      0,
+      149,
+      51,
+      6,
+      30
+     ],
+     [
+      6,
+      6,
+      196,
+      29,
+      28
+     ],
+     [
+      2,
+      29,
+      45,
+      143,
+      38
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 47.7,
+      "wrong": 42.7,
+      "bits": 0.625
+     },
+     {
+      "obeyed": 43.9,
+      "wrong": 43,
+      "bits": 0.683
+     },
+     {
+      "obeyed": 42.9,
+      "wrong": 43.5,
+      "bits": 0.709
+     }
+    ]
+   },
+   "closed": {
+    "n": 1033,
+    "obeyed": 36.3,
+    "wrong": 19.2,
+    "silent": 44.5,
+    "outsidePerMinute": 0.01,
+    "bits": 0.404,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 30.9,
+      "wrong": 19.1,
+      "silent": 50
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.5,
+      "wrong": 26.8,
+      "silent": 57.7
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 69.8,
+      "wrong": 3.6,
+      "silent": 26.5
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 39.7,
+      "wrong": 19.6,
+      "silent": 40.7
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 43.7,
+      "wrong": 19,
+      "silent": 37.3
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 28,
+      "wrong": 20.2,
+      "silent": 51.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 29.7,
+      "wrong": 27.5,
+      "silent": 42.8
+     }
+    },
+    "table": [
+     [
+      193,
+      7,
+      1,
+      1,
+      73
+     ],
+     [
+      57,
+      74,
+      0,
+      4,
+      101
+     ],
+     [
+      18,
+      22,
+      42,
+      30,
+      153
+     ],
+     [
+      36,
+      6,
+      6,
+      76,
+      133
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 36.8,
+      "wrong": 18.1,
+      "bits": 0.388
+     },
+     {
+      "obeyed": 36,
+      "wrong": 19.8,
+      "bits": 0.405
+     },
+     {
+      "obeyed": 36,
+      "wrong": 19.6,
+      "bits": 0.453
+     }
+    ]
+   },
+   "forecast": {
+    "n": 1033,
+    "obeyed": 58.5,
+    "wrong": 2.7,
+    "silent": 38.8,
+    "outsidePerMinute": 0,
+    "bits": 1.055,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 57.3,
+      "wrong": 1.5,
+      "silent": 41.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 56.6,
+      "wrong": 4.9,
+      "silent": 38.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 66.9,
+      "wrong": 1.1,
+      "silent": 32
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 47.7,
+      "wrong": 9,
+      "silent": 43.2
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 67.7,
+      "wrong": 0.7,
+      "silent": 31.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 53.3,
+      "wrong": 1.9,
+      "silent": 44.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 56.4,
+      "wrong": 3,
+      "silent": 40.7
+     }
+    },
+    "table": [
+     [
+      184,
+      3,
+      0,
+      0,
+      88
+     ],
+     [
+      6,
+      133,
+      0,
+      1,
+      96
+     ],
+     [
+      4,
+      4,
+      152,
+      3,
+      102
+     ],
+     [
+      3,
+      0,
+      1,
+      138,
+      115
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 59.6,
+      "wrong": 2.6,
+      "bits": 1.096
+     },
+     {
+      "obeyed": 55.8,
+      "wrong": 3.8,
+      "bits": 1
+     },
+     {
+      "obeyed": 59.9,
+      "wrong": 1.7,
+      "bits": 1.131
+     }
+    ]
+   },
+   "truth": {
+    "n": 1033,
+    "obeyed": 70.6,
+    "wrong": 1,
+    "silent": 28.5,
+    "outsidePerMinute": 0,
+    "bits": 1.367,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 67.6,
+      "wrong": 1.3,
+      "silent": 31.1
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 69.8,
+      "wrong": 2.3,
+      "silent": 27.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 77.1,
+      "wrong": 0,
+      "silent": 22.9
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 75.9,
+      "wrong": 0,
+      "silent": 24.1
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 72.3,
+      "wrong": 1,
+      "silent": 26.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 66.9,
+      "wrong": 0.4,
+      "silent": 32.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 67.8,
+      "wrong": 1.3,
+      "silent": 30.9
+     }
+    },
+    "table": [
+     [
+      212,
+      0,
+      0,
+      0,
+      63
+     ],
+     [
+      3,
+      160,
+      0,
+      0,
+      73
+     ],
+     [
+      1,
+      2,
+      187,
+      1,
+      74
+     ],
+     [
+      0,
+      0,
+      1,
+      172,
+      84
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 71.3,
+      "wrong": 0.9,
+      "bits": 1.385
+     },
+     {
+      "obeyed": 70.1,
+      "wrong": 1.2,
+      "bits": 1.381
+     },
+     {
+      "obeyed": 70.3,
+      "wrong": 0.9,
+      "bits": 1.371
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 49.2,
+    "wrong": 0.2,
+    "silent": 50.6,
+    "outsidePerMinute": 0,
+    "bits": 0.97,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 52.8,
+      "wrong": 0,
+      "silent": 47.2
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 48.7,
+      "wrong": 0.4,
+      "silent": 50.9
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 53.5,
+      "wrong": 0,
+      "silent": 46.5
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 23.1,
+      "wrong": 0.5,
+      "silent": 76.4
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 60,
+      "wrong": 0.3,
+      "silent": 39.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 46.3,
+      "wrong": 0,
+      "silent": 53.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 47.9,
+      "wrong": 0.4,
+      "silent": 51.7
+     }
+    },
+    "table": [
+     [
+      147,
+      0,
+      0,
+      0,
+      128
+     ],
+     [
+      0,
+      113,
+      0,
+      1,
+      122
+     ],
+     [
+      0,
+      0,
+      129,
+      1,
+      135
+     ],
+     [
+      0,
+      0,
+      0,
+      119,
+      138
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 50.6,
+      "wrong": 0,
+      "bits": 1.01
+     },
+     {
+      "obeyed": 46.8,
+      "wrong": 0.3,
+      "bits": 0.921
+     },
+     {
+      "obeyed": 50.1,
+      "wrong": 0.3,
+      "bits": 0.991
+     }
+    ]
+   },
+   "truthLong": {
+    "n": 1033,
+    "obeyed": 65.9,
+    "wrong": 0,
+    "silent": 34.1,
+    "outsidePerMinute": 0,
+    "bits": 1.317,
+    "by": {
+     "beat8": {
+      "n": 534,
+      "obeyed": 64.2,
+      "wrong": 0,
+      "silent": 35.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 65.3,
+      "wrong": 0,
+      "silent": 34.7
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 69.1,
+      "wrong": 0,
+      "silent": 30.9
+     },
+     "change": {
+      "n": 199,
+      "obeyed": 69.8,
+      "wrong": 0,
+      "silent": 30.2
+     },
+     "beat12": {
+      "n": 300,
+      "obeyed": 66.3,
+      "wrong": 0,
+      "silent": 33.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 64.6,
+      "wrong": 0,
+      "silent": 35.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 64.4,
+      "wrong": 0,
+      "silent": 35.6
+     }
+    },
+    "table": [
+     [
+      190,
+      0,
+      0,
+      0,
+      85
+     ],
+     [
+      0,
+      152,
+      0,
+      0,
+      84
+     ],
+     [
+      0,
+      0,
+      173,
+      0,
+      92
+     ],
+     [
+      0,
+      0,
+      0,
+      166,
+      91
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 67.3,
+      "wrong": 0,
+      "bits": 1.344
+     },
+     {
+      "obeyed": 65.7,
+      "wrong": 0,
+      "bits": 1.314
+     },
+     {
+      "obeyed": 64.8,
+      "wrong": 0,
+      "bits": 1.304
+     }
+    ]
+   }
+  },
+  "0.2": {
+   "supplied": {
+    "n": 1033,
+    "obeyed": 64.3,
+    "wrong": 0,
+    "silent": 35.7,
+    "outsidePerMinute": 0,
+    "bits": 1.29,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 59.9,
+      "wrong": 0,
+      "silent": 40.1
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 66,
+      "wrong": 0,
+      "silent": 34
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 61.8,
+      "wrong": 0,
+      "silent": 38.2
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 66.7,
+      "wrong": 0,
+      "silent": 33.3
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 70.2,
+      "wrong": 0,
+      "silent": 29.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 59.1,
+      "wrong": 0,
+      "silent": 40.9
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 70.8,
+      "wrong": 0,
+      "silent": 29.2
+     }
+    },
+    "table": [
+     [
+      170,
+      0,
+      0,
+      0,
+      105
+     ],
+     [
+      0,
+      167,
+      0,
+      0,
+      69
+     ],
+     [
+      0,
+      0,
+      175,
+      0,
+      90
+     ],
+     [
+      0,
+      0,
+      0,
+      152,
+      105
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 62,
+      "wrong": 0,
+      "bits": 1.248
+     },
+     {
+      "obeyed": 64.8,
+      "wrong": 0,
+      "bits": 1.304
+     },
+     {
+      "obeyed": 66,
+      "wrong": 0,
+      "bits": 1.333
+     }
+    ]
+   },
+   "openStrict": {
+    "n": 1033,
+    "obeyed": 26.7,
+    "wrong": 0.2,
+    "silent": 73.1,
+    "outsidePerMinute": 0,
+    "bits": 0.531,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 25.3,
+      "wrong": 0.2,
+      "silent": 74.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 30.6,
+      "wrong": 0.4,
+      "silent": 69.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 27.3,
+      "wrong": 0,
+      "silent": 72.7
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 29,
+      "wrong": 0.4,
+      "silent": 70.6
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 27.2,
+      "wrong": 0,
+      "silent": 72.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 21,
+      "wrong": 0.4,
+      "silent": 78.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 28,
+      "wrong": 0,
+      "silent": 72
+     }
+    },
+    "table": [
+     [
+      75,
+      0,
+      0,
+      0,
+      200
+     ],
+     [
+      0,
+      66,
+      0,
+      0,
+      170
+     ],
+     [
+      0,
+      0,
+      82,
+      0,
+      183
+     ],
+     [
+      0,
+      0,
+      1,
+      54,
+      202
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 25.4,
+      "wrong": 0.3,
+      "bits": 0.498
+     },
+     {
+      "obeyed": 24.7,
+      "wrong": 0.3,
+      "bits": 0.502
+     },
+     {
+      "obeyed": 30,
+      "wrong": 0,
+      "bits": 0.603
+     }
+    ]
+   },
+   "open": {
+    "n": 1033,
+    "obeyed": 43.3,
+    "wrong": 31.1,
+    "silent": 25.7,
+    "outsidePerMinute": 0.02,
+    "bits": 0.589,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 38.9,
+      "wrong": 34.4,
+      "silent": 26.7
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 44.9,
+      "wrong": 31.7,
+      "silent": 23.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 42.5,
+      "wrong": 31.6,
+      "silent": 25.8
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 49.2,
+      "wrong": 28.2,
+      "silent": 22.6
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 46,
+      "wrong": 27.6,
+      "silent": 26.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 40.5,
+      "wrong": 29.2,
+      "silent": 30.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 45.3,
+      "wrong": 31.8,
+      "silent": 22.9
+     }
+    },
+    "table": [
+     [
+      117,
+      53,
+      8,
+      26,
+      71
+     ],
+     [
+      2,
+      139,
+      34,
+      7,
+      54
+     ],
+     [
+      5,
+      7,
+      166,
+      25,
+      62
+     ],
+     [
+      4,
+      17,
+      33,
+      125,
+      78
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 44.7,
+      "wrong": 31,
+      "bits": 0.575
+     },
+     {
+      "obeyed": 43,
+      "wrong": 31.1,
+      "bits": 0.661
+     },
+     {
+      "obeyed": 42.1,
+      "wrong": 31.1,
+      "bits": 0.596
+     }
+    ]
+   },
+   "closed": {
+    "n": 1033,
+    "obeyed": 34.1,
+    "wrong": 14.7,
+    "silent": 51.2,
+    "outsidePerMinute": 0.01,
+    "bits": 0.413,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 27.7,
+      "wrong": 15.3,
+      "silent": 57
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 17.7,
+      "wrong": 22.3,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 59.3,
+      "wrong": 4.7,
+      "silent": 36
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 41.3,
+      "wrong": 14.7,
+      "silent": 44
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 39.3,
+      "wrong": 13.6,
+      "silent": 47.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.7,
+      "wrong": 12.1,
+      "silent": 62.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 32.2,
+      "wrong": 20.8,
+      "silent": 47
+     }
+    },
+    "table": [
+     [
+      164,
+      10,
+      1,
+      1,
+      99
+     ],
+     [
+      41,
+      79,
+      0,
+      5,
+      111
+     ],
+     [
+      11,
+      20,
+      47,
+      28,
+      159
+     ],
+     [
+      22,
+      2,
+      3,
+      70,
+      160
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 32.2,
+      "wrong": 16.1,
+      "bits": 0.349
+     },
+     {
+      "obeyed": 34.3,
+      "wrong": 14.8,
+      "bits": 0.429
+     },
+     {
+      "obeyed": 35.7,
+      "wrong": 13.3,
+      "bits": 0.498
+     }
+    ]
+   },
+   "forecast": {
+    "n": 1033,
+    "obeyed": 44.4,
+    "wrong": 2.2,
+    "silent": 53.3,
+    "outsidePerMinute": 0,
+    "bits": 0.795,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 40.3,
+      "wrong": 1,
+      "silent": 58.7
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 40.4,
+      "wrong": 4.5,
+      "silent": 55.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 51.6,
+      "wrong": 0.7,
+      "silent": 47.6
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 41.3,
+      "wrong": 6.3,
+      "silent": 52.4
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 55.1,
+      "wrong": 0.7,
+      "silent": 44.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 38.5,
+      "wrong": 1.9,
+      "silent": 59.5
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 47,
+      "wrong": 1.7,
+      "silent": 51.3
+     }
+    },
+    "table": [
+     [
+      142,
+      2,
+      0,
+      0,
+      131
+     ],
+     [
+      3,
+      111,
+      0,
+      1,
+      121
+     ],
+     [
+      2,
+      4,
+      109,
+      4,
+      146
+     ],
+     [
+      3,
+      0,
+      2,
+      99,
+      153
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 43.6,
+      "wrong": 2,
+      "bits": 0.798
+     },
+     {
+      "obeyed": 43.6,
+      "wrong": 2.9,
+      "bits": 0.786
+     },
+     {
+      "obeyed": 46.1,
+      "wrong": 1.7,
+      "bits": 0.867
+     }
+    ]
+   },
+   "truth": {
+    "n": 1033,
+    "obeyed": 55.2,
+    "wrong": 0.9,
+    "silent": 43.9,
+    "outsidePerMinute": 0,
+    "bits": 1.064,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 49.9,
+      "wrong": 1.2,
+      "silent": 48.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 56.2,
+      "wrong": 2.3,
+      "silent": 41.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 57.1,
+      "wrong": 0,
+      "silent": 42.9
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 60.7,
+      "wrong": 0,
+      "silent": 39.3
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 59.9,
+      "wrong": 1.1,
+      "silent": 39
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 51,
+      "wrong": 0.4,
+      "silent": 48.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 56.4,
+      "wrong": 0.8,
+      "silent": 42.8
+     }
+    },
+    "table": [
+     [
+      157,
+      0,
+      0,
+      0,
+      118
+     ],
+     [
+      1,
+      133,
+      0,
+      1,
+      101
+     ],
+     [
+      1,
+      2,
+      151,
+      1,
+      110
+     ],
+     [
+      0,
+      0,
+      1,
+      131,
+      125
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 54.1,
+      "wrong": 0.6,
+      "bits": 1.058
+     },
+     {
+      "obeyed": 54.9,
+      "wrong": 1.2,
+      "bits": 1.082
+     },
+     {
+      "obeyed": 56.5,
+      "wrong": 0.9,
+      "bits": 1.095
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 36.1,
+    "wrong": 0.4,
+    "silent": 63.5,
+    "outsidePerMinute": 0,
+    "bits": 0.7,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 36.5,
+      "wrong": 0,
+      "silent": 63.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 32.1,
+      "wrong": 0.8,
+      "silent": 67.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 41.5,
+      "wrong": 0,
+      "silent": 58.5
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 21.8,
+      "wrong": 1.2,
+      "silent": 77
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 48.5,
+      "wrong": 0.4,
+      "silent": 51.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 31.9,
+      "wrong": 0.4,
+      "silent": 67.7
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 39,
+      "wrong": 0.4,
+      "silent": 60.6
+     }
+    },
+    "table": [
+     [
+      114,
+      0,
+      0,
+      0,
+      161
+     ],
+     [
+      0,
+      92,
+      0,
+      1,
+      143
+     ],
+     [
+      1,
+      0,
+      85,
+      1,
+      178
+     ],
+     [
+      0,
+      0,
+      1,
+      82,
+      174
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 36.5,
+      "wrong": 0,
+      "bits": 0.729
+     },
+     {
+      "obeyed": 34.6,
+      "wrong": 0.6,
+      "bits": 0.67
+     },
+     {
+      "obeyed": 37.2,
+      "wrong": 0.6,
+      "bits": 0.73
+     }
+    ]
+   },
+   "truthLong": {
+    "n": 1033,
+    "obeyed": 51.2,
+    "wrong": 0,
+    "silent": 48.8,
+    "outsidePerMinute": 0,
+    "bits": 1.024,
+    "by": {
+     "beat8": {
+      "n": 509,
+      "obeyed": 46.6,
+      "wrong": 0,
+      "silent": 53.4
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 51.7,
+      "wrong": 0,
+      "silent": 48.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 51.6,
+      "wrong": 0,
+      "silent": 48.4
+     },
+     "change": {
+      "n": 252,
+      "obeyed": 56.7,
+      "wrong": 0,
+      "silent": 43.3
+     },
+     "beat12": {
+      "n": 272,
+      "obeyed": 54.8,
+      "wrong": 0,
+      "silent": 45.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 48.2,
+      "wrong": 0,
+      "silent": 51.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 53.4,
+      "wrong": 0,
+      "silent": 46.6
+     }
+    },
+    "table": [
+     [
+      142,
+      0,
+      0,
+      0,
+      133
+     ],
+     [
+      0,
+      126,
+      0,
+      0,
+      110
+     ],
+     [
+      0,
+      0,
+      137,
+      0,
+      128
+     ],
+     [
+      0,
+      0,
+      0,
+      124,
+      133
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 50.6,
+      "wrong": 0,
+      "bits": 1.014
+     },
+     {
+      "obeyed": 51.2,
+      "wrong": 0,
+      "bits": 1.027
+     },
+     {
+      "obeyed": 51.9,
+      "wrong": 0,
+      "bits": 1.046
+     }
+    ]
+   }
+  }
+ },
+ "width": {
+  "80": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 62,
+    "wrong": 7.1,
+    "silent": 31,
+    "outsidePerMinute": 0,
+    "bits": 1.061,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 59.6,
+      "wrong": 7.5,
+      "silent": 32.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 57,
+      "wrong": 10.6,
+      "silent": 32.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 78.9,
+      "wrong": 0.7,
+      "silent": 20.4
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 51.7,
+      "wrong": 11.2,
+      "silent": 37.1
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 72,
+      "wrong": 3.9,
+      "silent": 24.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 53.7,
+      "wrong": 8.2,
+      "silent": 38.1
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 56.8,
+      "wrong": 9.3,
+      "silent": 33.9
+     }
+    },
+    "table": [
+     [
+      219,
+      0,
+      0,
+      0,
+      56
+     ],
+     [
+      19,
+      134,
+      0,
+      3,
+      80
+     ],
+     [
+      5,
+      5,
+      157,
+      12,
+      86
+     ],
+     [
+      11,
+      0,
+      4,
+      144,
+      98
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 61.1,
+      "wrong": 6.7,
+      "bits": 1.054
+     },
+     {
+      "obeyed": 62.5,
+      "wrong": 7,
+      "bits": 1.098
+     },
+     {
+      "obeyed": 62.2,
+      "wrong": 7.5,
+      "bits": 1.083
+     }
+    ]
+   },
+   "forecastStrict": {
+    "n": 1033,
+    "obeyed": 28.1,
+    "wrong": 0,
+    "silent": 71.9,
+    "outsidePerMinute": 0,
+    "bits": 0.561,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 23.7,
+      "wrong": 0,
+      "silent": 76.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 24.5,
+      "wrong": 0,
+      "silent": 75.5
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 32.7,
+      "wrong": 0,
+      "silent": 67.3
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 27.5,
+      "wrong": 0,
+      "silent": 72.5
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 36,
+      "wrong": 0,
+      "silent": 64
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.7,
+      "wrong": 0,
+      "silent": 74.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 29.2,
+      "wrong": 0,
+      "silent": 70.8
+     }
+    },
+    "table": [
+     [
+      90,
+      0,
+      0,
+      0,
+      185
+     ],
+     [
+      0,
+      69,
+      0,
+      0,
+      167
+     ],
+     [
+      0,
+      0,
+      65,
+      0,
+      200
+     ],
+     [
+      0,
+      0,
+      0,
+      66,
+      191
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 26.9,
+      "wrong": 0,
+      "bits": 0.536
+     },
+     {
+      "obeyed": 28.2,
+      "wrong": 0,
+      "bits": 0.564
+     },
+     {
+      "obeyed": 29.1,
+      "wrong": 0,
+      "bits": 0.586
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 37,
+    "wrong": 17.6,
+    "silent": 45.4,
+    "outsidePerMinute": 0.01,
+    "bits": 0.439,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 30.1,
+      "wrong": 18,
+      "silent": 51.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.1,
+      "wrong": 24.9,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 72,
+      "wrong": 2.2,
+      "silent": 25.8
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 44.4,
+      "wrong": 12.9,
+      "silent": 42.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 44.7,
+      "wrong": 19.6,
+      "silent": 35.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 28,
+      "wrong": 19.8,
+      "silent": 52.1
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.5,
+      "wrong": 25,
+      "silent": 44.5
+     }
+    },
+    "table": [
+     [
+      200,
+      3,
+      1,
+      0,
+      71
+     ],
+     [
+      48,
+      75,
+      0,
+      8,
+      105
+     ],
+     [
+      14,
+      25,
+      40,
+      27,
+      159
+     ],
+     [
+      37,
+      5,
+      4,
+      77,
+      134
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 37.4,
+      "wrong": 17,
+      "bits": 0.416
+     },
+     {
+      "obeyed": 36.9,
+      "wrong": 17.4,
+      "bits": 0.433
+     },
+     {
+      "obeyed": 36.6,
+      "wrong": 18.4,
+      "bits": 0.5
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 42.3,
+    "wrong": 0.5,
+    "silent": 57.2,
+    "outsidePerMinute": 0,
+    "bits": 0.815,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 42.5,
+      "wrong": 0.7,
+      "silent": 56.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 41.5,
+      "wrong": 0.4,
+      "silent": 58.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 50.5,
+      "wrong": 0,
+      "silent": 49.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 21.3,
+      "wrong": 0.6,
+      "silent": 78.1
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 54,
+      "wrong": 0,
+      "silent": 46
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 35.8,
+      "wrong": 0.8,
+      "silent": 63.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 40.7,
+      "wrong": 0.8,
+      "silent": 58.5
+     }
+    },
+    "table": [
+     [
+      139,
+      0,
+      0,
+      0,
+      136
+     ],
+     [
+      1,
+      96,
+      0,
+      1,
+      138
+     ],
+     [
+      1,
+      0,
+      110,
+      0,
+      154
+     ],
+     [
+      1,
+      0,
+      1,
+      92,
+      163
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 39.2,
+      "wrong": 0.3,
+      "bits": 0.768
+     },
+     {
+      "obeyed": 46.5,
+      "wrong": 0.9,
+      "bits": 0.886
+     },
+     {
+      "obeyed": 41.2,
+      "wrong": 0.3,
+      "bits": 0.821
+     }
+    ]
+   }
+  },
+  "120": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 66.4,
+    "wrong": 4,
+    "silent": 29.6,
+    "outsidePerMinute": 0,
+    "bits": 1.193,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 66.4,
+      "wrong": 3.5,
+      "silent": 30.1
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 63.4,
+      "wrong": 7.2,
+      "silent": 29.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 80,
+      "wrong": 0.4,
+      "silent": 19.6
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 51.1,
+      "wrong": 10.1,
+      "silent": 38.8
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 75.2,
+      "wrong": 1.3,
+      "silent": 23.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 59.9,
+      "wrong": 3.9,
+      "silent": 36.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 61,
+      "wrong": 4.7,
+      "silent": 34.3
+     }
+    },
+    "table": [
+     [
+      221,
+      0,
+      0,
+      0,
+      54
+     ],
+     [
+      9,
+      144,
+      0,
+      2,
+      81
+     ],
+     [
+      4,
+      4,
+      170,
+      9,
+      78
+     ],
+     [
+      5,
+      0,
+      2,
+      157,
+      93
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 65.2,
+      "wrong": 2.3,
+      "bits": 1.22
+     },
+     {
+      "obeyed": 67.2,
+      "wrong": 4.9,
+      "bits": 1.185
+     },
+     {
+      "obeyed": 66.9,
+      "wrong": 4.6,
+      "bits": 1.235
+     }
+    ]
+   },
+   "forecastStrict": {
+    "n": 1033,
+    "obeyed": 28,
+    "wrong": 0,
+    "silent": 72,
+    "outsidePerMinute": 0,
+    "bits": 0.56,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 25.2,
+      "wrong": 0,
+      "silent": 74.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 25.7,
+      "wrong": 0,
+      "silent": 74.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 29.5,
+      "wrong": 0,
+      "silent": 70.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 25.8,
+      "wrong": 0,
+      "silent": 74.2
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 34.1,
+      "wrong": 0,
+      "silent": 65.9
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 25.7,
+      "wrong": 0,
+      "silent": 74.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 31.4,
+      "wrong": 0,
+      "silent": 68.6
+     }
+    },
+    "table": [
+     [
+      81,
+      0,
+      0,
+      0,
+      194
+     ],
+     [
+      0,
+      74,
+      0,
+      0,
+      162
+     ],
+     [
+      0,
+      0,
+      68,
+      0,
+      197
+     ],
+     [
+      0,
+      0,
+      0,
+      66,
+      191
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 26.6,
+      "wrong": 0,
+      "bits": 0.531
+     },
+     {
+      "obeyed": 28.5,
+      "wrong": 0,
+      "bits": 0.572
+     },
+     {
+      "obeyed": 28.8,
+      "wrong": 0,
+      "bits": 0.578
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 36.4,
+    "wrong": 17.4,
+    "silent": 46.2,
+    "outsidePerMinute": 0.01,
+    "bits": 0.425,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 29.6,
+      "wrong": 17.1,
+      "silent": 53.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 15.1,
+      "wrong": 24.9,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 69.5,
+      "wrong": 3.3,
+      "silent": 27.3
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 44.4,
+      "wrong": 12.9,
+      "silent": 42.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 43.7,
+      "wrong": 20.6,
+      "silent": 35.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 27.6,
+      "wrong": 19.8,
+      "silent": 52.5
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 31.4,
+      "wrong": 22.9,
+      "silent": 45.8
+     }
+    },
+    "table": [
+     [
+      193,
+      6,
+      1,
+      0,
+      75
+     ],
+     [
+      43,
+      77,
+      0,
+      8,
+      108
+     ],
+     [
+      13,
+      26,
+      40,
+      27,
+      159
+     ],
+     [
+      36,
+      5,
+      5,
+      76,
+      135
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 36,
+      "wrong": 17.3,
+      "bits": 0.381
+     },
+     {
+      "obeyed": 36.3,
+      "wrong": 17.7,
+      "bits": 0.422
+     },
+     {
+      "obeyed": 36.9,
+      "wrong": 17.3,
+      "bits": 0.511
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 53.4,
+    "wrong": 0.3,
+    "silent": 46.3,
+    "outsidePerMinute": 0,
+    "bits": 1.048,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 57.2,
+      "wrong": 0.4,
+      "silent": 42.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 54,
+      "wrong": 0.8,
+      "silent": 45.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 60,
+      "wrong": 0,
+      "silent": 40
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 21.3,
+      "wrong": 0.6,
+      "silent": 78.1
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 65.3,
+      "wrong": 0,
+      "silent": 34.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 50.2,
+      "wrong": 0,
+      "silent": 49.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 48.7,
+      "wrong": 0.4,
+      "silent": 50.8
+     }
+    },
+    "table": [
+     [
+      165,
+      0,
+      0,
+      0,
+      110
+     ],
+     [
+      0,
+      115,
+      0,
+      1,
+      120
+     ],
+     [
+      1,
+      0,
+      143,
+      1,
+      120
+     ],
+     [
+      0,
+      0,
+      0,
+      129,
+      128
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 51.5,
+      "wrong": 0,
+      "bits": 1.028
+     },
+     {
+      "obeyed": 55.5,
+      "wrong": 0.9,
+      "bits": 1.065
+     },
+     {
+      "obeyed": 53.3,
+      "wrong": 0,
+      "bits": 1.069
+     }
+    ]
+   }
+  },
+  "200": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 66,
+    "wrong": 2.5,
+    "silent": 31.5,
+    "outsidePerMinute": 0,
+    "bits": 1.219,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 64.9,
+      "wrong": 1.7,
+      "silent": 33.5
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 64.5,
+      "wrong": 4.9,
+      "silent": 30.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 77.1,
+      "wrong": 0.4,
+      "silent": 22.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 52.2,
+      "wrong": 8.4,
+      "silent": 39.3
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 75.9,
+      "wrong": 0.6,
+      "silent": 23.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 62.3,
+      "wrong": 1.9,
+      "silent": 35.8
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 58.9,
+      "wrong": 3,
+      "silent": 38.1
+     }
+    },
+    "table": [
+     [
+      212,
+      1,
+      0,
+      0,
+      62
+     ],
+     [
+      6,
+      139,
+      0,
+      1,
+      90
+     ],
+     [
+      3,
+      4,
+      174,
+      3,
+      81
+     ],
+     [
+      3,
+      0,
+      1,
+      161,
+      92
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 64.6,
+      "wrong": 1.8,
+      "bits": 1.227
+     },
+     {
+      "obeyed": 65.1,
+      "wrong": 3.8,
+      "bits": 1.188
+     },
+     {
+      "obeyed": 68.3,
+      "wrong": 2,
+      "bits": 1.3
+     }
+    ]
+   },
+   "forecastStrict": {
+    "n": 1033,
+    "obeyed": 25.5,
+    "wrong": 0,
+    "silent": 74.5,
+    "outsidePerMinute": 0,
+    "bits": 0.512,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 22.1,
+      "wrong": 0,
+      "silent": 77.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 24.9,
+      "wrong": 0,
+      "silent": 75.1
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 22.5,
+      "wrong": 0,
+      "silent": 77.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 25.3,
+      "wrong": 0,
+      "silent": 74.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 31.5,
+      "wrong": 0,
+      "silent": 68.5
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 24.5,
+      "wrong": 0,
+      "silent": 75.5
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.5,
+      "wrong": 0,
+      "silent": 69.5
+     }
+    },
+    "table": [
+     [
+      62,
+      0,
+      0,
+      0,
+      213
+     ],
+     [
+      0,
+      72,
+      0,
+      0,
+      164
+     ],
+     [
+      0,
+      0,
+      66,
+      0,
+      199
+     ],
+     [
+      0,
+      0,
+      0,
+      63,
+      194
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 25.7,
+      "wrong": 0,
+      "bits": 0.515
+     },
+     {
+      "obeyed": 26.2,
+      "wrong": 0,
+      "bits": 0.526
+     },
+     {
+      "obeyed": 24.5,
+      "wrong": 0,
+      "bits": 0.496
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 34.7,
+    "wrong": 16.2,
+    "silent": 49.2,
+    "outsidePerMinute": 0.01,
+    "bits": 0.41,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 27.4,
+      "wrong": 14.5,
+      "silent": 58.1
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 14.3,
+      "wrong": 25.7,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 67.3,
+      "wrong": 3.6,
+      "silent": 29.1
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 42.1,
+      "wrong": 12.9,
+      "silent": 44.9
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 43.1,
+      "wrong": 20.9,
+      "silent": 36
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 24.9,
+      "wrong": 17.9,
+      "silent": 57.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 30.1,
+      "wrong": 18.2,
+      "silent": 51.7
+     }
+    },
+    "table": [
+     [
+      187,
+      7,
+      1,
+      0,
+      80
+     ],
+     [
+      32,
+      73,
+      0,
+      9,
+      122
+     ],
+     [
+      11,
+      32,
+      38,
+      25,
+      159
+     ],
+     [
+      31,
+      6,
+      4,
+      69,
+      147
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 33.6,
+      "wrong": 16.1,
+      "bits": 0.355
+     },
+     {
+      "obeyed": 34.9,
+      "wrong": 17.7,
+      "bits": 0.406
+     },
+     {
+      "obeyed": 35.4,
+      "wrong": 14.7,
+      "bits": 0.516
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 56.6,
+    "wrong": 0.2,
+    "silent": 43.2,
+    "outsidePerMinute": 0,
+    "bits": 1.119,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 60.1,
+      "wrong": 0,
+      "silent": 39.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 57,
+      "wrong": 0.4,
+      "silent": 42.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 63.3,
+      "wrong": 0,
+      "silent": 36.7
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 23.6,
+      "wrong": 0.6,
+      "silent": 75.8
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 69.5,
+      "wrong": 0.3,
+      "silent": 30.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 54.1,
+      "wrong": 0,
+      "silent": 45.9
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 51.3,
+      "wrong": 0.4,
+      "silent": 48.3
+     }
+    },
+    "table": [
+     [
+      174,
+      0,
+      0,
+      0,
+      101
+     ],
+     [
+      0,
+      121,
+      0,
+      1,
+      114
+     ],
+     [
+      0,
+      0,
+      151,
+      1,
+      113
+     ],
+     [
+      0,
+      0,
+      0,
+      139,
+      118
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 55.3,
+      "wrong": 0,
+      "bits": 1.103
+     },
+     {
+      "obeyed": 56.7,
+      "wrong": 0.3,
+      "bits": 1.121
+     },
+     {
+      "obeyed": 57.9,
+      "wrong": 0.3,
+      "bits": 1.147
+     }
+    ]
+   }
+  },
+  "400": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 48.9,
+    "wrong": 2.2,
+    "silent": 48.9,
+    "outsidePerMinute": 0,
+    "bits": 0.883,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 43.4,
+      "wrong": 1.3,
+      "silent": 55.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 43.8,
+      "wrong": 3.4,
+      "silent": 52.8
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 53.8,
+      "wrong": 1.5,
+      "silent": 44.7
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 40.4,
+      "wrong": 7.9,
+      "silent": 51.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 63.3,
+      "wrong": 0.6,
+      "silent": 36
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 47.1,
+      "wrong": 2.7,
+      "silent": 50.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 50.8,
+      "wrong": 1.3,
+      "silent": 47.9
+     }
+    },
+    "table": [
+     [
+      148,
+      4,
+      0,
+      0,
+      123
+     ],
+     [
+      3,
+      120,
+      0,
+      0,
+      113
+     ],
+     [
+      2,
+      4,
+      117,
+      2,
+      140
+     ],
+     [
+      3,
+      0,
+      3,
+      122,
+      129
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 49.4,
+      "wrong": 2.6,
+      "bits": 0.905
+     },
+     {
+      "obeyed": 48.3,
+      "wrong": 2.3,
+      "bits": 0.881
+     },
+     {
+      "obeyed": 49,
+      "wrong": 1.7,
+      "bits": 0.929
+     }
+    ]
+   },
+   "forecastStrict": {
+    "n": 1033,
+    "obeyed": 15.9,
+    "wrong": 0,
+    "silent": 84.1,
+    "outsidePerMinute": 0,
+    "bits": 0.323,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 13.2,
+      "wrong": 0,
+      "silent": 86.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 16.6,
+      "wrong": 0,
+      "silent": 83.4
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 14.9,
+      "wrong": 0,
+      "silent": 85.1
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 16.3,
+      "wrong": 0,
+      "silent": 83.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 20.3,
+      "wrong": 0,
+      "silent": 79.7
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 7.4,
+      "wrong": 0,
+      "silent": 92.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 25.4,
+      "wrong": 0,
+      "silent": 74.6
+     }
+    },
+    "table": [
+     [
+      41,
+      0,
+      0,
+      0,
+      234
+     ],
+     [
+      0,
+      60,
+      0,
+      0,
+      176
+     ],
+     [
+      0,
+      0,
+      44,
+      0,
+      221
+     ],
+     [
+      0,
+      0,
+      0,
+      19,
+      238
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 15.5,
+      "wrong": 0,
+      "bits": 0.312
+     },
+     {
+      "obeyed": 15.4,
+      "wrong": 0,
+      "bits": 0.313
+     },
+     {
+      "obeyed": 16.7,
+      "wrong": 0,
+      "bits": 0.346
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 25.8,
+    "wrong": 16.1,
+    "silent": 58.1,
+    "outsidePerMinute": 0.01,
+    "bits": 0.26,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 18.9,
+      "wrong": 15.8,
+      "silent": 65.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 10.9,
+      "wrong": 23.4,
+      "silent": 65.7
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 45.8,
+      "wrong": 11.6,
+      "silent": 42.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 29.2,
+      "wrong": 9,
+      "silent": 61.8
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 36,
+      "wrong": 20.6,
+      "silent": 43.4
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 18.7,
+      "wrong": 16,
+      "silent": 65.4
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 27.1,
+      "wrong": 13.1,
+      "silent": 59.7
+     }
+    },
+    "table": [
+     [
+      128,
+      26,
+      2,
+      2,
+      117
+     ],
+     [
+      19,
+      66,
+      0,
+      10,
+      141
+     ],
+     [
+      6,
+      38,
+      29,
+      18,
+      174
+     ],
+     [
+      21,
+      12,
+      4,
+      52,
+      168
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 25.1,
+      "wrong": 15.8,
+      "bits": 0.237
+     },
+     {
+      "obeyed": 25.6,
+      "wrong": 16.9,
+      "bits": 0.254
+     },
+     {
+      "obeyed": 26.8,
+      "wrong": 15.6,
+      "bits": 0.337
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 42.3,
+    "wrong": 0.7,
+    "silent": 57,
+    "outsidePerMinute": 0,
+    "bits": 0.808,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 40.8,
+      "wrong": 0.4,
+      "silent": 58.8
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 38.9,
+      "wrong": 1.1,
+      "silent": 60
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 44.4,
+      "wrong": 1.1,
+      "silent": 54.5
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 18.5,
+      "wrong": 2.2,
+      "silent": 79.2
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 58.5,
+      "wrong": 0.3,
+      "silent": 41.2
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 42,
+      "wrong": 0.4,
+      "silent": 57.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 44.1,
+      "wrong": 0,
+      "silent": 55.9
+     }
+    },
+    "table": [
+     [
+      122,
+      3,
+      0,
+      0,
+      150
+     ],
+     [
+      0,
+      104,
+      0,
+      0,
+      132
+     ],
+     [
+      1,
+      1,
+      103,
+      1,
+      159
+     ],
+     [
+      0,
+      0,
+      1,
+      108,
+      148
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 42.7,
+      "wrong": 1.2,
+      "bits": 0.813
+     },
+     {
+      "obeyed": 42.4,
+      "wrong": 0.3,
+      "bits": 0.833
+     },
+     {
+      "obeyed": 41.8,
+      "wrong": 0.6,
+      "bits": 0.814
+     }
+    ]
+   }
+  },
+  "600": {
+   "forecast": {
+    "n": 1033,
+    "obeyed": 31.7,
+    "wrong": 2,
+    "silent": 66.3,
+    "outsidePerMinute": 0,
+    "bits": 0.565,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 24.6,
+      "wrong": 1.1,
+      "silent": 74.3
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 30.2,
+      "wrong": 3,
+      "silent": 66.8
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 32,
+      "wrong": 1.8,
+      "silent": 66.2
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 27.5,
+      "wrong": 7.3,
+      "silent": 65.2
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 46.3,
+      "wrong": 0.6,
+      "silent": 53.1
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 26.1,
+      "wrong": 2.3,
+      "silent": 71.6
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 39,
+      "wrong": 0.8,
+      "silent": 60.2
+     }
+    },
+    "table": [
+     [
+      88,
+      5,
+      0,
+      0,
+      182
+     ],
+     [
+      2,
+      92,
+      0,
+      0,
+      142
+     ],
+     [
+      1,
+      4,
+      81,
+      2,
+      177
+     ],
+     [
+      2,
+      0,
+      2,
+      69,
+      184
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 31.9,
+      "wrong": 2.6,
+      "bits": 0.567
+     },
+     {
+      "obeyed": 31.7,
+      "wrong": 1.7,
+      "bits": 0.599
+     },
+     {
+      "obeyed": 31.4,
+      "wrong": 1.7,
+      "bits": 0.594
+     }
+    ]
+   },
+   "forecastStrict": {
+    "n": 1033,
+    "obeyed": 9.2,
+    "wrong": 0,
+    "silent": 90.8,
+    "outsidePerMinute": 0,
+    "bits": 0.19,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 6.4,
+      "wrong": 0,
+      "silent": 93.6
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 9.4,
+      "wrong": 0,
+      "silent": 90.6
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 8.7,
+      "wrong": 0,
+      "silent": 91.3
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 12.4,
+      "wrong": 0,
+      "silent": 87.6
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 12.2,
+      "wrong": 0,
+      "silent": 87.8
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 0.8,
+      "wrong": 0,
+      "silent": 99.2
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 18.6,
+      "wrong": 0,
+      "silent": 81.4
+     }
+    },
+    "table": [
+     [
+      24,
+      0,
+      0,
+      0,
+      251
+     ],
+     [
+      0,
+      44,
+      0,
+      0,
+      192
+     ],
+     [
+      0,
+      0,
+      25,
+      0,
+      240
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      255
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 9.9,
+      "wrong": 0,
+      "bits": 0.203
+     },
+     {
+      "obeyed": 9.3,
+      "wrong": 0,
+      "bits": 0.192
+     },
+     {
+      "obeyed": 8.4,
+      "wrong": 0,
+      "bits": 0.174
+     }
+    ]
+   },
+   "shift": {
+    "n": 1033,
+    "obeyed": 18,
+    "wrong": 13.1,
+    "silent": 68.9,
+    "outsidePerMinute": 0.01,
+    "bits": 0.173,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 10.8,
+      "wrong": 14.2,
+      "silent": 75
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 10.2,
+      "wrong": 16.6,
+      "silent": 73.2
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 30.9,
+      "wrong": 12.7,
+      "silent": 56.4
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 16.9,
+      "wrong": 8.4,
+      "silent": 74.7
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 31.2,
+      "wrong": 13.8,
+      "silent": 55
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 7,
+      "wrong": 11.7,
+      "silent": 81.3
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 23.7,
+      "wrong": 11,
+      "silent": 65.3
+     }
+    },
+    "table": [
+     [
+      86,
+      31,
+      1,
+      2,
+      155
+     ],
+     [
+      16,
+      56,
+      1,
+      9,
+      154
+     ],
+     [
+      1,
+      35,
+      27,
+      8,
+      194
+     ],
+     [
+      9,
+      16,
+      4,
+      19,
+      209
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 16.4,
+      "wrong": 14,
+      "bits": 0.149
+     },
+     {
+      "obeyed": 19.8,
+      "wrong": 12.5,
+      "bits": 0.211
+     },
+     {
+      "obeyed": 17.9,
+      "wrong": 12.7,
+      "bits": 0.196
+     }
+    ]
+   },
+   "forecastLong": {
+    "n": 1033,
+    "obeyed": 28.2,
+    "wrong": 0.9,
+    "silent": 71,
+    "outsidePerMinute": 0,
+    "bits": 0.525,
+    "by": {
+     "beat8": {
+      "n": 544,
+      "obeyed": 23.5,
+      "wrong": 0.6,
+      "silent": 75.9
+     },
+     "again": {
+      "n": 265,
+      "obeyed": 27.5,
+      "wrong": 1.1,
+      "silent": 71.3
+     },
+     "here": {
+      "n": 275,
+      "obeyed": 27.6,
+      "wrong": 1.5,
+      "silent": 70.9
+     },
+     "change": {
+      "n": 178,
+      "obeyed": 15.2,
+      "wrong": 2.8,
+      "silent": 82
+     },
+     "beat12": {
+      "n": 311,
+      "obeyed": 43.7,
+      "wrong": 0.3,
+      "silent": 55.9
+     },
+     "me": {
+      "n": 257,
+      "obeyed": 23.7,
+      "wrong": 0.8,
+      "silent": 75.5
+     },
+     "stop": {
+      "n": 236,
+      "obeyed": 34.3,
+      "wrong": 0,
+      "silent": 65.7
+     }
+    },
+    "table": [
+     [
+      76,
+      4,
+      0,
+      0,
+      195
+     ],
+     [
+      0,
+      81,
+      0,
+      0,
+      155
+     ],
+     [
+      0,
+      2,
+      73,
+      1,
+      189
+     ],
+     [
+      1,
+      0,
+      1,
+      61,
+      194
+     ]
+    ],
+    "batches": [
+     {
+      "obeyed": 28.4,
+      "wrong": 1.5,
+      "bits": 0.528
+     },
+     {
+      "obeyed": 29.1,
+      "wrong": 0.6,
+      "bits": 0.555
+     },
+     {
+      "obeyed": 27.1,
+      "wrong": 0.6,
+      "bits": 0.528
+     }
+    ]
+   }
+  }
+ },
+ "quiet": {
+  "supplied": {
+   "n": 1040,
+   "obeyed": 96.3,
+   "wrong": 0,
+   "silent": 3.8,
+   "outsidePerMinute": 0,
+   "bits": 1.93,
+   "by": {
+    "beat8": {
+     "n": 622,
+     "obeyed": 95,
+     "wrong": 0,
+     "silent": 5
+    },
+    "me": {
+     "n": 261,
+     "obeyed": 95.4,
+     "wrong": 0,
+     "silent": 4.6
+    },
+    "change": {
+     "n": 418,
+     "obeyed": 98.1,
+     "wrong": 0,
+     "silent": 1.9
+    },
+    "again": {
+     "n": 274,
+     "obeyed": 94.2,
+     "wrong": 0,
+     "silent": 5.8
+    },
+    "stop": {
+     "n": 253,
+     "obeyed": 98,
+     "wrong": 0,
+     "silent": 2
+    },
+    "here": {
+     "n": 252,
+     "obeyed": 97.6,
+     "wrong": 0,
+     "silent": 2.4
+    }
+   },
+   "table": [
+    [
+     246,
+     0,
+     0,
+     0,
+     6
+    ],
+    [
+     0,
+     248,
+     0,
+     0,
+     5
+    ],
+    [
+     0,
+     0,
+     258,
+     0,
+     16
+    ],
+    [
+     0,
+     0,
+     0,
+     249,
+     12
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 95.4,
+     "wrong": 0,
+     "bits": 1.914
+    },
+    {
+     "obeyed": 96.8,
+     "wrong": 0,
+     "bits": 1.931
+    },
+    {
+     "obeyed": 96.5,
+     "wrong": 0,
+     "bits": 1.933
+    }
+   ]
+  },
+  "silence": {
+   "n": 1040,
+   "obeyed": 82.8,
+   "wrong": 0,
+   "silent": 17.2,
+   "outsidePerMinute": 0,
+   "bits": 1.665,
+   "by": {
+    "beat8": {
+     "n": 622,
+     "obeyed": 81.8,
+     "wrong": 0,
+     "silent": 18.2
+    },
+    "me": {
+     "n": 261,
+     "obeyed": 83.9,
+     "wrong": 0,
+     "silent": 16.1
+    },
+    "change": {
+     "n": 418,
+     "obeyed": 84.2,
+     "wrong": 0,
+     "silent": 15.8
+    },
+    "again": {
+     "n": 274,
+     "obeyed": 78.1,
+     "wrong": 0,
+     "silent": 21.9
+    },
+    "stop": {
+     "n": 253,
+     "obeyed": 79.8,
+     "wrong": 0,
+     "silent": 20.2
+    },
+    "here": {
+     "n": 252,
+     "obeyed": 89.7,
+     "wrong": 0,
+     "silent": 10.3
+    }
+   },
+   "table": [
+    [
+     226,
+     0,
+     0,
+     0,
+     26
+    ],
+    [
+     0,
+     202,
+     0,
+     0,
+     51
+    ],
+    [
+     0,
+     0,
+     214,
+     0,
+     60
+    ],
+    [
+     0,
+     0,
+     0,
+     219,
+     42
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 82.3,
+     "wrong": 0,
+     "bits": 1.654
+    },
+    {
+     "obeyed": 81.3,
+     "wrong": 0,
+     "bits": 1.651
+    },
+    {
+     "obeyed": 84.7,
+     "wrong": 0,
+     "bits": 1.698
+    }
+   ]
+  },
+  "open": {
+   "n": 1040,
+   "obeyed": 90.1,
+   "wrong": 3,
+   "silent": 6.9,
+   "outsidePerMinute": 0,
+   "bits": 1.738,
+   "by": {
+    "beat8": {
+     "n": 622,
+     "obeyed": 88.4,
+     "wrong": 2.7,
+     "silent": 8.8
+    },
+    "me": {
+     "n": 261,
+     "obeyed": 88.1,
+     "wrong": 3.4,
+     "silent": 8.4
+    },
+    "change": {
+     "n": 418,
+     "obeyed": 92.6,
+     "wrong": 3.3,
+     "silent": 4.1
+    },
+    "again": {
+     "n": 274,
+     "obeyed": 89.4,
+     "wrong": 3.3,
+     "silent": 7.3
+    },
+    "stop": {
+     "n": 253,
+     "obeyed": 90.5,
+     "wrong": 2.4,
+     "silent": 7.1
+    },
+    "here": {
+     "n": 252,
+     "obeyed": 92.5,
+     "wrong": 2.8,
+     "silent": 4.8
+    }
+   },
+   "table": [
+    [
+     233,
+     4,
+     1,
+     2,
+     12
+    ],
+    [
+     0,
+     232,
+     3,
+     0,
+     18
+    ],
+    [
+     1,
+     1,
+     251,
+     1,
+     20
+    ],
+    [
+     0,
+     0,
+     3,
+     236,
+     22
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 88.1,
+     "wrong": 3.2,
+     "bits": 1.687
+    },
+    {
+     "obeyed": 92.2,
+     "wrong": 2.9,
+     "bits": 1.826
+    },
+    {
+     "obeyed": 89.9,
+     "wrong": 2.9,
+     "bits": 1.735
+    }
+   ]
+  },
+  "closed": {
+   "n": 1040,
+   "obeyed": 83.7,
+   "wrong": 1.3,
+   "silent": 15,
+   "outsidePerMinute": 0,
+   "bits": 1.64,
+   "by": {
+    "beat8": {
+     "n": 622,
+     "obeyed": 80.9,
+     "wrong": 1.1,
+     "silent": 18
+    },
+    "me": {
+     "n": 261,
+     "obeyed": 78.9,
+     "wrong": 1.5,
+     "silent": 19.5
+    },
+    "change": {
+     "n": 418,
+     "obeyed": 87.8,
+     "wrong": 1.7,
+     "silent": 10.5
+    },
+    "again": {
+     "n": 274,
+     "obeyed": 81,
+     "wrong": 2.6,
+     "silent": 16.4
+    },
+    "stop": {
+     "n": 253,
+     "obeyed": 82.2,
+     "wrong": 1.2,
+     "silent": 16.6
+    },
+    "here": {
+     "n": 252,
+     "obeyed": 92.9,
+     "wrong": 0,
+     "silent": 7.1
+    }
+   },
+   "table": [
+    [
+     234,
+     0,
+     0,
+     0,
+     18
+    ],
+    [
+     1,
+     210,
+     0,
+     0,
+     42
+    ],
+    [
+     3,
+     1,
+     223,
+     2,
+     45
+    ],
+    [
+     2,
+     0,
+     0,
+     208,
+     51
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 82.3,
+     "wrong": 1.2,
+     "bits": 1.589
+    },
+    {
+     "obeyed": 85.1,
+     "wrong": 2,
+     "bits": 1.688
+    },
+    {
+     "obeyed": 83.6,
+     "wrong": 0.9,
+     "bits": 1.65
+    }
+   ]
+  }
+ },
+ "rate": {
+  "3-5": {
+   "ears": {
+    "supplied": {
+     "n": 2242,
+     "obeyed": 90.5,
+     "wrong": 0,
+     "silent": 9.5,
+     "outsidePerMinute": 0,
+     "bits": 1.811,
+     "by": {
+      "beat8": {
+       "n": 1076,
+       "obeyed": 87.9,
+       "wrong": 0,
+       "silent": 12.1
+      },
+      "again": {
+       "n": 559,
+       "obeyed": 90.2,
+       "wrong": 0,
+       "silent": 9.8
+      },
+      "here": {
+       "n": 578,
+       "obeyed": 91.5,
+       "wrong": 0,
+       "silent": 8.5
+      },
+      "me": {
+       "n": 565,
+       "obeyed": 91.9,
+       "wrong": 0,
+       "silent": 8.1
+      },
+      "beat12": {
+       "n": 551,
+       "obeyed": 92.6,
+       "wrong": 0,
+       "silent": 7.4
+      },
+      "stop": {
+       "n": 540,
+       "obeyed": 88.5,
+       "wrong": 0,
+       "silent": 11.5
+      },
+      "change": {
+       "n": 615,
+       "obeyed": 93.3,
+       "wrong": 0,
+       "silent": 6.7
+      }
+     },
+     "table": [
+      [
+       529,
+       0,
+       0,
+       0,
+       49
+      ],
+      [
+       0,
+       478,
+       0,
+       0,
+       62
+      ],
+      [
+       0,
+       0,
+       504,
+       0,
+       55
+      ],
+      [
+       0,
+       0,
+       0,
+       519,
+       46
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 91.9,
+       "wrong": 0,
+       "bits": 1.841
+      },
+      {
+       "obeyed": 88.4,
+       "wrong": 0,
+       "bits": 1.767
+      },
+      {
+       "obeyed": 91.3,
+       "wrong": 0,
+       "bits": 1.827
+      }
+     ]
+    },
+    "open": {
+     "n": 2242,
+     "obeyed": 37.5,
+     "wrong": 57.3,
+     "silent": 5.2,
+     "outsidePerMinute": 0.24,
+     "bits": 0.484,
+     "by": {
+      "beat8": {
+       "n": 1076,
+       "obeyed": 33.3,
+       "wrong": 60.6,
+       "silent": 6.1
+      },
+      "again": {
+       "n": 559,
+       "obeyed": 34,
+       "wrong": 60.8,
+       "silent": 5.2
+      },
+      "here": {
+       "n": 578,
+       "obeyed": 36,
+       "wrong": 59.9,
+       "silent": 4.2
+      },
+      "me": {
+       "n": 565,
+       "obeyed": 40.5,
+       "wrong": 54.5,
+       "silent": 5
+      },
+      "beat12": {
+       "n": 551,
+       "obeyed": 45.4,
+       "wrong": 49.7,
+       "silent": 4.9
+      },
+      "stop": {
+       "n": 540,
+       "obeyed": 39.6,
+       "wrong": 53.7,
+       "silent": 6.7
+      },
+      "change": {
+       "n": 615,
+       "obeyed": 37.9,
+       "wrong": 58.2,
+       "silent": 3.9
+      }
+     },
+     "table": [
+      [
+       233,
+       177,
+       55,
+       89,
+       24
+      ],
+      [
+       1,
+       333,
+       149,
+       21,
+       36
+      ],
+      [
+       17,
+       79,
+       368,
+       66,
+       29
+      ],
+      [
+       4,
+       78,
+       115,
+       340,
+       28
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 38.7,
+       "wrong": 56,
+       "bits": 0.488
+      },
+      {
+       "obeyed": 38.1,
+       "wrong": 56.2,
+       "bits": 0.517
+      },
+      {
+       "obeyed": 35.8,
+       "wrong": 59.6,
+       "bits": 0.466
+      }
+     ]
+    },
+    "forecast": {
+     "n": 2242,
+     "obeyed": 56.9,
+     "wrong": 10.3,
+     "silent": 32.8,
+     "outsidePerMinute": 0,
+     "bits": 0.898,
+     "by": {
+      "beat8": {
+       "n": 1076,
+       "obeyed": 60.8,
+       "wrong": 7,
+       "silent": 32.2
+      },
+      "again": {
+       "n": 559,
+       "obeyed": 44.4,
+       "wrong": 17.5,
+       "silent": 38.1
+      },
+      "here": {
+       "n": 578,
+       "obeyed": 79.4,
+       "wrong": 2.2,
+       "silent": 18.3
+      },
+      "me": {
+       "n": 565,
+       "obeyed": 54.3,
+       "wrong": 8.8,
+       "silent": 36.8
+      },
+      "beat12": {
+       "n": 551,
+       "obeyed": 58.3,
+       "wrong": 13.1,
+       "silent": 28.7
+      },
+      "stop": {
+       "n": 540,
+       "obeyed": 48.5,
+       "wrong": 12.8,
+       "silent": 38.7
+      },
+      "change": {
+       "n": 615,
+       "obeyed": 48.9,
+       "wrong": 13.5,
+       "silent": 37.6
+      }
+     },
+     "table": [
+      [
+       465,
+       4,
+       2,
+       1,
+       106
+      ],
+      [
+       45,
+       269,
+       14,
+       3,
+       209
+      ],
+      [
+       15,
+       41,
+       256,
+       34,
+       213
+      ],
+      [
+       23,
+       2,
+       10,
+       322,
+       208
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 57.9,
+       "wrong": 9.3,
+       "bits": 0.935
+      },
+      {
+       "obeyed": 55.5,
+       "wrong": 11.3,
+       "bits": 0.875
+      },
+      {
+       "obeyed": 57.4,
+       "wrong": 10.2,
+       "bits": 0.93
+      }
+     ]
+    },
+    "forecastLong": {
+     "n": 2242,
+     "obeyed": 33.1,
+     "wrong": 0.2,
+     "silent": 66.6,
+     "outsidePerMinute": 0,
+     "bits": 0.653,
+     "by": {
+      "beat8": {
+       "n": 1076,
+       "obeyed": 40.8,
+       "wrong": 0.2,
+       "silent": 59
+      },
+      "again": {
+       "n": 559,
+       "obeyed": 27,
+       "wrong": 0.4,
+       "silent": 72.6
+      },
+      "here": {
+       "n": 578,
+       "obeyed": 46.5,
+       "wrong": 0.3,
+       "silent": 53.1
+      },
+      "me": {
+       "n": 565,
+       "obeyed": 34,
+       "wrong": 0.2,
+       "silent": 65.8
+      },
+      "beat12": {
+       "n": 551,
+       "obeyed": 40.8,
+       "wrong": 0.4,
+       "silent": 58.8
+      },
+      "stop": {
+       "n": 540,
+       "obeyed": 24.3,
+       "wrong": 0,
+       "silent": 75.7
+      },
+      "change": {
+       "n": 615,
+       "obeyed": 12.8,
+       "wrong": 0.2,
+       "silent": 87
+      }
+     },
+     "table": [
+      [
+       269,
+       1,
+       0,
+       1,
+       307
+      ],
+      [
+       0,
+       131,
+       0,
+       0,
+       409
+      ],
+      [
+       0,
+       1,
+       151,
+       1,
+       406
+      ],
+      [
+       0,
+       0,
+       1,
+       192,
+       372
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 34,
+       "wrong": 0.3,
+       "bits": 0.676
+      },
+      {
+       "obeyed": 33.2,
+       "wrong": 0,
+       "bits": 0.669
+      },
+      {
+       "obeyed": 32.2,
+       "wrong": 0.4,
+       "bits": 0.633
+      }
+     ]
+    }
+   },
+   "rings": {
+    "gap": {
+     "hits": 44.5,
+     "hitsByBatch": [
+      43.4,
+      49.7,
+      40.5
+     ],
+     "extraPerWorld": 29.9,
+     "growAt": null,
+     "shrinkAt": null,
+     "missedAChange": 120,
+     "worldsWithUnaskedSizeChange": 0,
+     "rephasesPerWorld": 2.5,
+     "worlds": 120
+    },
+    "lag0": {
+     "hits": 66,
+     "hitsByBatch": [
+      65.3,
+      65.2,
+      67.4
+     ],
+     "extraPerWorld": 6.8,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 0,
+     "worldsWithUnaskedSizeChange": 120,
+     "rephasesPerWorld": 6.1,
+     "worlds": 120
+    },
+    "lagOct": {
+     "hits": 70.9,
+     "hitsByBatch": [
+      71.8,
+      67.8,
+      73.1
+     ],
+     "extraPerWorld": 7.1,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 1,
+     "worldsWithUnaskedSizeChange": 120,
+     "rephasesPerWorld": 5.7,
+     "worlds": 120
+    }
+   }
+  },
+  "7-11": {
+   "ears": {
+    "supplied": {
+     "n": 1033,
+     "obeyed": 90.5,
+     "wrong": 0,
+     "silent": 9.5,
+     "outsidePerMinute": 0,
+     "bits": 1.81,
+     "by": {
+      "beat8": {
+       "n": 544,
+       "obeyed": 88.8,
+       "wrong": 0,
+       "silent": 11.2
+      },
+      "again": {
+       "n": 265,
+       "obeyed": 90.9,
+       "wrong": 0,
+       "silent": 9.1
+      },
+      "here": {
+       "n": 275,
+       "obeyed": 93.1,
+       "wrong": 0,
+       "silent": 6.9
+      },
+      "change": {
+       "n": 178,
+       "obeyed": 92.7,
+       "wrong": 0,
+       "silent": 7.3
+      },
+      "beat12": {
+       "n": 311,
+       "obeyed": 92.3,
+       "wrong": 0,
+       "silent": 7.7
+      },
+      "me": {
+       "n": 257,
+       "obeyed": 88.7,
+       "wrong": 0,
+       "silent": 11.3
+      },
+      "stop": {
+       "n": 236,
+       "obeyed": 89,
+       "wrong": 0,
+       "silent": 11
+      }
+     },
+     "table": [
+      [
+       256,
+       0,
+       0,
+       0,
+       19
+      ],
+      [
+       0,
+       210,
+       0,
+       0,
+       26
+      ],
+      [
+       0,
+       0,
+       241,
+       0,
+       24
+      ],
+      [
+       0,
+       0,
+       0,
+       228,
+       29
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 89.8,
+       "wrong": 0,
+       "bits": 1.796
+      },
+      {
+       "obeyed": 91.6,
+       "wrong": 0,
+       "bits": 1.834
+      },
+      {
+       "obeyed": 90.2,
+       "wrong": 0,
+       "bits": 1.82
+      }
+     ]
+    },
+    "open": {
+     "n": 1033,
+     "obeyed": 45.2,
+     "wrong": 48.9,
+     "silent": 5.9,
+     "outsidePerMinute": 0.04,
+     "bits": 0.673,
+     "by": {
+      "beat8": {
+       "n": 544,
+       "obeyed": 40.6,
+       "wrong": 53.5,
+       "silent": 5.9
+      },
+      "again": {
+       "n": 265,
+       "obeyed": 47.9,
+       "wrong": 47.9,
+       "silent": 4.2
+      },
+      "here": {
+       "n": 275,
+       "obeyed": 45.1,
+       "wrong": 50.9,
+       "silent": 4
+      },
+      "change": {
+       "n": 178,
+       "obeyed": 48.9,
+       "wrong": 45.5,
+       "silent": 5.6
+      },
+      "beat12": {
+       "n": 311,
+       "obeyed": 51.1,
+       "wrong": 42.8,
+       "silent": 6.1
+      },
+      "me": {
+       "n": 257,
+       "obeyed": 43.6,
+       "wrong": 48.6,
+       "silent": 7.8
+      },
+      "stop": {
+       "n": 236,
+       "obeyed": 44.1,
+       "wrong": 47.9,
+       "silent": 8.1
+      }
+     },
+     "table": [
+      [
+       125,
+       89,
+       8,
+       42,
+       11
+      ],
+      [
+       0,
+       155,
+       54,
+       8,
+       19
+      ],
+      [
+       6,
+       7,
+       211,
+       30,
+       11
+      ],
+      [
+       3,
+       30,
+       54,
+       150,
+       20
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 47.4,
+       "wrong": 48.8,
+       "bits": 0.631
+      },
+      {
+       "obeyed": 44.8,
+       "wrong": 47.7,
+       "bits": 0.737
+      },
+      {
+       "obeyed": 43.5,
+       "wrong": 50.1,
+       "bits": 0.7
+      }
+     ]
+    },
+    "forecast": {
+     "n": 1033,
+     "obeyed": 66,
+     "wrong": 2.5,
+     "silent": 31.5,
+     "outsidePerMinute": 0,
+     "bits": 1.219,
+     "by": {
+      "beat8": {
+       "n": 544,
+       "obeyed": 64.9,
+       "wrong": 1.7,
+       "silent": 33.5
+      },
+      "again": {
+       "n": 265,
+       "obeyed": 64.5,
+       "wrong": 4.9,
+       "silent": 30.6
+      },
+      "here": {
+       "n": 275,
+       "obeyed": 77.1,
+       "wrong": 0.4,
+       "silent": 22.5
+      },
+      "change": {
+       "n": 178,
+       "obeyed": 52.2,
+       "wrong": 8.4,
+       "silent": 39.3
+      },
+      "beat12": {
+       "n": 311,
+       "obeyed": 75.9,
+       "wrong": 0.6,
+       "silent": 23.5
+      },
+      "me": {
+       "n": 257,
+       "obeyed": 62.3,
+       "wrong": 1.9,
+       "silent": 35.8
+      },
+      "stop": {
+       "n": 236,
+       "obeyed": 58.9,
+       "wrong": 3,
+       "silent": 38.1
+      }
+     },
+     "table": [
+      [
+       212,
+       1,
+       0,
+       0,
+       62
+      ],
+      [
+       6,
+       139,
+       0,
+       1,
+       90
+      ],
+      [
+       3,
+       4,
+       174,
+       3,
+       81
+      ],
+      [
+       3,
+       0,
+       1,
+       161,
+       92
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 64.6,
+       "wrong": 1.8,
+       "bits": 1.227
+      },
+      {
+       "obeyed": 65.1,
+       "wrong": 3.8,
+       "bits": 1.188
+      },
+      {
+       "obeyed": 68.3,
+       "wrong": 2,
+       "bits": 1.3
+      }
+     ]
+    },
+    "forecastLong": {
+     "n": 1033,
+     "obeyed": 56.6,
+     "wrong": 0.2,
+     "silent": 43.2,
+     "outsidePerMinute": 0,
+     "bits": 1.119,
+     "by": {
+      "beat8": {
+       "n": 544,
+       "obeyed": 60.1,
+       "wrong": 0,
+       "silent": 39.9
+      },
+      "again": {
+       "n": 265,
+       "obeyed": 57,
+       "wrong": 0.4,
+       "silent": 42.6
+      },
+      "here": {
+       "n": 275,
+       "obeyed": 63.3,
+       "wrong": 0,
+       "silent": 36.7
+      },
+      "change": {
+       "n": 178,
+       "obeyed": 23.6,
+       "wrong": 0.6,
+       "silent": 75.8
+      },
+      "beat12": {
+       "n": 311,
+       "obeyed": 69.5,
+       "wrong": 0.3,
+       "silent": 30.2
+      },
+      "me": {
+       "n": 257,
+       "obeyed": 54.1,
+       "wrong": 0,
+       "silent": 45.9
+      },
+      "stop": {
+       "n": 236,
+       "obeyed": 51.3,
+       "wrong": 0.4,
+       "silent": 48.3
+      }
+     },
+     "table": [
+      [
+       174,
+       0,
+       0,
+       0,
+       101
+      ],
+      [
+       0,
+       121,
+       0,
+       1,
+       114
+      ],
+      [
+       0,
+       0,
+       151,
+       1,
+       113
+      ],
+      [
+       0,
+       0,
+       0,
+       139,
+       118
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 55.3,
+       "wrong": 0,
+       "bits": 1.103
+      },
+      {
+       "obeyed": 56.7,
+       "wrong": 0.3,
+       "bits": 1.121
+      },
+      {
+       "obeyed": 57.9,
+       "wrong": 0.3,
+       "bits": 1.147
+      }
+     ]
+    }
+   },
+   "rings": {
+    "gap": {
+     "hits": 76.6,
+     "hitsByBatch": [
+      77.3,
+      78.1,
+      74.2
+     ],
+     "extraPerWorld": 10,
+     "growAt": 153,
+     "shrinkAt": 285,
+     "missedAChange": 6,
+     "worldsWithUnaskedSizeChange": 12,
+     "rephasesPerWorld": 2.7,
+     "worlds": 120
+    },
+    "lag0": {
+     "hits": 88,
+     "hitsByBatch": [
+      87.7,
+      88.4,
+      88
+     ],
+     "extraPerWorld": 3.3,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 2,
+     "worldsWithUnaskedSizeChange": 102,
+     "rephasesPerWorld": 0.1,
+     "worlds": 120
+    },
+    "lagOct": {
+     "hits": 90.9,
+     "hitsByBatch": [
+      90.6,
+      91,
+      91.1
+     ],
+     "extraPerWorld": 3.5,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 2,
+     "worldsWithUnaskedSizeChange": 49,
+     "rephasesPerWorld": 0.1,
+     "worlds": 120
+    }
+   }
+  },
+  "15-20": {
+   "ears": {
+    "supplied": {
+     "n": 573,
+     "obeyed": 89,
+     "wrong": 0,
+     "silent": 11,
+     "outsidePerMinute": 0,
+     "bits": 1.774,
+     "by": {
+      "beat8": {
+       "n": 326,
+       "obeyed": 88.3,
+       "wrong": 0,
+       "silent": 11.7
+      },
+      "again": {
+       "n": 151,
+       "obeyed": 89.4,
+       "wrong": 0,
+       "silent": 10.6
+      },
+      "change": {
+       "n": 128,
+       "obeyed": 92.2,
+       "wrong": 0,
+       "silent": 7.8
+      },
+      "here": {
+       "n": 152,
+       "obeyed": 89.5,
+       "wrong": 0,
+       "silent": 10.5
+      },
+      "beat12": {
+       "n": 119,
+       "obeyed": 87.4,
+       "wrong": 0,
+       "silent": 12.6
+      },
+      "me": {
+       "n": 153,
+       "obeyed": 87.6,
+       "wrong": 0,
+       "silent": 12.4
+      },
+      "stop": {
+       "n": 117,
+       "obeyed": 89.7,
+       "wrong": 0,
+       "silent": 10.3
+      }
+     },
+     "table": [
+      [
+       136,
+       0,
+       0,
+       0,
+       16
+      ],
+      [
+       0,
+       105,
+       0,
+       0,
+       12
+      ],
+      [
+       0,
+       0,
+       135,
+       0,
+       16
+      ],
+      [
+       0,
+       0,
+       0,
+       134,
+       19
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 91.6,
+       "wrong": 0,
+       "bits": 1.829
+      },
+      {
+       "obeyed": 86.9,
+       "wrong": 0,
+       "bits": 1.732
+      },
+      {
+       "obeyed": 88.5,
+       "wrong": 0,
+       "bits": 1.76
+      }
+     ]
+    },
+    "open": {
+     "n": 573,
+     "obeyed": 45.2,
+     "wrong": 49,
+     "silent": 5.8,
+     "outsidePerMinute": 0.02,
+     "bits": 0.663,
+     "by": {
+      "beat8": {
+       "n": 326,
+       "obeyed": 41.4,
+       "wrong": 53.4,
+       "silent": 5.2
+      },
+      "again": {
+       "n": 151,
+       "obeyed": 43,
+       "wrong": 51.7,
+       "silent": 5.3
+      },
+      "change": {
+       "n": 128,
+       "obeyed": 51.6,
+       "wrong": 44.5,
+       "silent": 3.9
+      },
+      "here": {
+       "n": 152,
+       "obeyed": 46.1,
+       "wrong": 48.7,
+       "silent": 5.3
+      },
+      "beat12": {
+       "n": 119,
+       "obeyed": 48.7,
+       "wrong": 42,
+       "silent": 9.2
+      },
+      "me": {
+       "n": 153,
+       "obeyed": 41.2,
+       "wrong": 51.6,
+       "silent": 7.2
+      },
+      "stop": {
+       "n": 117,
+       "obeyed": 52.1,
+       "wrong": 42.7,
+       "silent": 5.1
+      }
+     },
+     "table": [
+      [
+       72,
+       40,
+       5,
+       27,
+       8
+      ],
+      [
+       0,
+       85,
+       21,
+       5,
+       6
+      ],
+      [
+       3,
+       6,
+       112,
+       22,
+       8
+      ],
+      [
+       0,
+       25,
+       27,
+       90,
+       11
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 43.5,
+       "wrong": 52.9,
+       "bits": 0.693
+      },
+      {
+       "obeyed": 42.9,
+       "wrong": 49.7,
+       "bits": 0.687
+      },
+      {
+       "obeyed": 49.2,
+       "wrong": 44.5,
+       "bits": 0.723
+      }
+     ]
+    },
+    "forecast": {
+     "n": 573,
+     "obeyed": 64.4,
+     "wrong": 3.5,
+     "silent": 32.1,
+     "outsidePerMinute": 0,
+     "bits": 1.182,
+     "by": {
+      "beat8": {
+       "n": 326,
+       "obeyed": 68.1,
+       "wrong": 2.1,
+       "silent": 29.8
+      },
+      "again": {
+       "n": 151,
+       "obeyed": 59.6,
+       "wrong": 7.3,
+       "silent": 33.1
+      },
+      "change": {
+       "n": 128,
+       "obeyed": 50.8,
+       "wrong": 9.4,
+       "silent": 39.8
+      },
+      "here": {
+       "n": 152,
+       "obeyed": 80.3,
+       "wrong": 0,
+       "silent": 19.7
+      },
+      "beat12": {
+       "n": 119,
+       "obeyed": 68.9,
+       "wrong": 0.8,
+       "silent": 30.3
+      },
+      "me": {
+       "n": 153,
+       "obeyed": 55.6,
+       "wrong": 5.2,
+       "silent": 39.2
+      },
+      "stop": {
+       "n": 117,
+       "obeyed": 61.5,
+       "wrong": 0.9,
+       "silent": 37.6
+      }
+     },
+     "table": [
+      [
+       122,
+       0,
+       0,
+       0,
+       30
+      ],
+      [
+       1,
+       72,
+       0,
+       0,
+       44
+      ],
+      [
+       1,
+       4,
+       91,
+       5,
+       50
+      ],
+      [
+       2,
+       2,
+       1,
+       88,
+       60
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 68.6,
+       "wrong": 5.8,
+       "bits": 1.202
+      },
+      {
+       "obeyed": 63.4,
+       "wrong": 2.1,
+       "bits": 1.211
+      },
+      {
+       "obeyed": 61.3,
+       "wrong": 2.6,
+       "bits": 1.197
+      }
+     ]
+    },
+    "forecastLong": {
+     "n": 573,
+     "obeyed": 53.1,
+     "wrong": 0.3,
+     "silent": 46.6,
+     "outsidePerMinute": 0,
+     "bits": 1.047,
+     "by": {
+      "beat8": {
+       "n": 326,
+       "obeyed": 61,
+       "wrong": 0,
+       "silent": 39
+      },
+      "again": {
+       "n": 151,
+       "obeyed": 52.3,
+       "wrong": 0,
+       "silent": 47.7
+      },
+      "change": {
+       "n": 128,
+       "obeyed": 24.2,
+       "wrong": 1.6,
+       "silent": 74.2
+      },
+      "here": {
+       "n": 152,
+       "obeyed": 61.8,
+       "wrong": 0,
+       "silent": 38.2
+      },
+      "beat12": {
+       "n": 119,
+       "obeyed": 62.2,
+       "wrong": 0,
+       "silent": 37.8
+      },
+      "me": {
+       "n": 153,
+       "obeyed": 44.4,
+       "wrong": 1.3,
+       "silent": 54.2
+      },
+      "stop": {
+       "n": 117,
+       "obeyed": 53.8,
+       "wrong": 0,
+       "silent": 46.2
+      }
+     },
+     "table": [
+      [
+       94,
+       0,
+       0,
+       0,
+       58
+      ],
+      [
+       0,
+       63,
+       0,
+       0,
+       54
+      ],
+      [
+       0,
+       0,
+       79,
+       0,
+       72
+      ],
+      [
+       0,
+       2,
+       0,
+       68,
+       83
+      ]
+     ],
+     "batches": [
+      {
+       "obeyed": 57.6,
+       "wrong": 0,
+       "bits": 1.159
+      },
+      {
+       "obeyed": 49.2,
+       "wrong": 0.5,
+       "bits": 0.964
+      },
+      {
+       "obeyed": 52.4,
+       "wrong": 0.5,
+       "bits": 1.037
+      }
+     ]
+    }
+   },
+   "rings": {
+    "gap": {
+     "hits": 82.4,
+     "hitsByBatch": [
+      81.6,
+      84.4,
+      81.1
+     ],
+     "extraPerWorld": 7.5,
+     "growAt": 141,
+     "shrinkAt": 277,
+     "missedAChange": 2,
+     "worldsWithUnaskedSizeChange": 8,
+     "rephasesPerWorld": 2,
+     "worlds": 120
+    },
+    "lag0": {
+     "hits": 88.6,
+     "hitsByBatch": [
+      87.4,
+      88.5,
+      89.8
+     ],
+     "extraPerWorld": 3.3,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 0,
+     "worldsWithUnaskedSizeChange": 95,
+     "rephasesPerWorld": 0,
+     "worlds": 120
+    },
+    "lagOct": {
+     "hits": 91.4,
+     "hitsByBatch": [
+      90.5,
+      91.8,
+      92
+     ],
+     "extraPerWorld": 3.5,
+     "growAt": 129,
+     "shrinkAt": 277,
+     "missedAChange": 0,
+     "worldsWithUnaskedSizeChange": 23,
+     "rephasesPerWorld": 0.1,
+     "worlds": 120
+    }
+   }
+  }
+ },
+ "animalEars": {
+  "supplied": {
+   "n": 795,
+   "obeyed": 90.1,
+   "wrong": 0,
+   "silent": 9.9,
+   "outsidePerMinute": 0,
+   "bits": 0.896,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 89,
+     "wrong": 0,
+     "silent": 11
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 89.4,
+     "wrong": 0,
+     "silent": 10.6
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 90.8,
+     "wrong": 0,
+     "silent": 9.2
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 91.6,
+     "wrong": 0,
+     "silent": 8.4
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 91.2,
+     "wrong": 0,
+     "silent": 8.8
+    }
+   },
+   "table": [
+    [
+     327,
+     0,
+     0,
+     0,
+     33
+    ],
+    [
+     0,
+     389,
+     0,
+     0,
+     46
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 90.3,
+     "wrong": 0,
+     "bits": 0.899
+    },
+    {
+     "obeyed": 90.8,
+     "wrong": 0,
+     "bits": 0.904
+    },
+    {
+     "obeyed": 89.1,
+     "wrong": 0,
+     "bits": 0.886
+    }
+   ]
+  },
+  "silence": {
+   "n": 795,
+   "obeyed": 8.8,
+   "wrong": 0.4,
+   "silent": 90.8,
+   "outsidePerMinute": 0,
+   "bits": 0.078,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 2.7,
+     "wrong": 0.5,
+     "silent": 96.8
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 4.8,
+     "wrong": 0.2,
+     "silent": 94.9
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 13.6,
+     "wrong": 0.6,
+     "silent": 85.8
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 20.1,
+     "wrong": 0,
+     "silent": 79.9
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 7.8,
+     "wrong": 1,
+     "silent": 91.2
+    }
+   },
+   "table": [
+    [
+     49,
+     2,
+     0,
+     0,
+     309
+    ],
+    [
+     1,
+     21,
+     0,
+     0,
+     413
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 10.1,
+     "wrong": 0.4,
+     "bits": 0.091
+    },
+    {
+     "obeyed": 6.9,
+     "wrong": 0.4,
+     "bits": 0.063
+    },
+    {
+     "obeyed": 9.4,
+     "wrong": 0.4,
+     "bits": 0.087
+    }
+   ]
+  },
+  "open": {
+   "n": 795,
+   "obeyed": 45.2,
+   "wrong": 49.4,
+   "silent": 5.4,
+   "outsidePerMinute": 0.01,
+   "bits": 0.357,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 40.5,
+     "wrong": 53.8,
+     "silent": 5.6
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 49.9,
+     "wrong": 43.9,
+     "silent": 6.2
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 39.4,
+     "wrong": 56.1,
+     "silent": 4.4
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 55.4,
+     "wrong": 39.4,
+     "silent": 5.2
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 40.2,
+     "wrong": 54.9,
+     "silent": 4.9
+    }
+   },
+   "table": [
+    [
+     145,
+     115,
+     13,
+     71,
+     16
+    ],
+    [
+     1,
+     297,
+     99,
+     11,
+     27
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 47,
+     "wrong": 47.8,
+     "bits": 0.405
+    },
+    {
+     "obeyed": 43.5,
+     "wrong": 51.1,
+     "bits": 0.348
+    },
+    {
+     "obeyed": 44.9,
+     "wrong": 49.4,
+     "bits": 0.338
+    }
+   ]
+  },
+  "closed": {
+   "n": 795,
+   "obeyed": 54,
+   "wrong": 14.5,
+   "silent": 31.6,
+   "outsidePerMinute": 0,
+   "bits": 0.314,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 56.1,
+     "wrong": 14.2,
+     "silent": 29.7
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 34.7,
+     "wrong": 25.1,
+     "silent": 40.2
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 77.2,
+     "wrong": 1.7,
+     "silent": 21.1
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 58.6,
+     "wrong": 9.2,
+     "silent": 32.1
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 33.3,
+     "wrong": 28.4,
+     "silent": 38.2
+    }
+   },
+   "table": [
+    [
+     280,
+     2,
+     2,
+     0,
+     76
+    ],
+    [
+     93,
+     163,
+     0,
+     4,
+     175
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 56.3,
+     "wrong": 15.3,
+     "bits": 0.342
+    },
+    {
+     "obeyed": 53.8,
+     "wrong": 14.5,
+     "bits": 0.319
+    },
+    {
+     "obeyed": 51.7,
+     "wrong": 13.6,
+     "bits": 0.288
+    }
+   ]
+  },
+  "forecast": {
+   "n": 795,
+   "obeyed": 67.3,
+   "wrong": 2.3,
+   "silent": 30.4,
+   "outsidePerMinute": 0,
+   "bits": 0.602,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 65.8,
+     "wrong": 0.9,
+     "silent": 33.3
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 58.6,
+     "wrong": 4.1,
+     "silent": 37.2
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 77.8,
+     "wrong": 0,
+     "silent": 22.2
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 78.3,
+     "wrong": 0.8,
+     "silent": 20.9
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 47.1,
+     "wrong": 11.8,
+     "silent": 41.2
+    }
+   },
+   "table": [
+    [
+     280,
+     0,
+     0,
+     0,
+     80
+    ],
+    [
+     16,
+     257,
+     0,
+     0,
+     162
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 68.3,
+     "wrong": 1.1,
+     "bits": 0.677
+    },
+    {
+     "obeyed": 64.5,
+     "wrong": 3.1,
+     "bits": 0.531
+    },
+    {
+     "obeyed": 69.1,
+     "wrong": 2.6,
+     "bits": 0.613
+    }
+   ]
+  },
+  "truth": {
+   "n": 795,
+   "obeyed": 80.8,
+   "wrong": 0.5,
+   "silent": 18.7,
+   "outsidePerMinute": 0,
+   "bits": 0.784,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 79.3,
+     "wrong": 0.2,
+     "silent": 20.5
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 77.7,
+     "wrong": 0.9,
+     "silent": 21.4
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 84.4,
+     "wrong": 0,
+     "silent": 15.6
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 83.5,
+     "wrong": 0.8,
+     "silent": 15.7
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 80.4,
+     "wrong": 1,
+     "silent": 18.6
+    }
+   },
+   "table": [
+    [
+     304,
+     0,
+     0,
+     0,
+     56
+    ],
+    [
+     3,
+     339,
+     0,
+     0,
+     93
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 80.2,
+     "wrong": 0.4,
+     "bits": 0.785
+    },
+    {
+     "obeyed": 80.9,
+     "wrong": 0.4,
+     "bits": 0.782
+    },
+    {
+     "obeyed": 81.1,
+     "wrong": 0.8,
+     "bits": 0.788
+    }
+   ]
+  },
+  "shift": {
+   "n": 795,
+   "obeyed": 52.2,
+   "wrong": 8.8,
+   "silent": 39,
+   "outsidePerMinute": 0.01,
+   "bits": 0.376,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 53.2,
+     "wrong": 5.2,
+     "silent": 41.7
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 35.2,
+     "wrong": 14.3,
+     "silent": 50.6
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 72.8,
+     "wrong": 2.2,
+     "silent": 25
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 57.4,
+     "wrong": 8.8,
+     "silent": 33.7
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 35.3,
+     "wrong": 24.5,
+     "silent": 40.2
+    }
+   },
+   "table": [
+    [
+     263,
+     7,
+     0,
+     0,
+     90
+    ],
+    [
+     43,
+     163,
+     0,
+     9,
+     220
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 53.7,
+     "wrong": 9,
+     "bits": 0.414
+    },
+    {
+     "obeyed": 50.8,
+     "wrong": 8.4,
+     "bits": 0.389
+    },
+    {
+     "obeyed": 52.1,
+     "wrong": 9.1,
+     "bits": 0.356
+    }
+   ]
+  },
+  "forecastLong": {
+   "n": 795,
+   "obeyed": 59.1,
+   "wrong": 0,
+   "silent": 40.9,
+   "outsidePerMinute": 0,
+   "bits": 0.616,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 59.9,
+     "wrong": 0,
+     "silent": 40.1
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 50.6,
+     "wrong": 0,
+     "silent": 49.4
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 69.4,
+     "wrong": 0,
+     "silent": 30.6
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 74.7,
+     "wrong": 0,
+     "silent": 25.3
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 17.6,
+     "wrong": 0,
+     "silent": 82.4
+    }
+   },
+   "table": [
+    [
+     250,
+     0,
+     0,
+     0,
+     110
+    ],
+    [
+     0,
+     220,
+     0,
+     0,
+     215
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 60.8,
+     "wrong": 0,
+     "bits": 0.649
+    },
+    {
+     "obeyed": 56.1,
+     "wrong": 0,
+     "bits": 0.576
+    },
+    {
+     "obeyed": 60.4,
+     "wrong": 0,
+     "bits": 0.626
+    }
+   ]
+  },
+  "truthLong": {
+   "n": 795,
+   "obeyed": 74.8,
+   "wrong": 0,
+   "silent": 25.2,
+   "outsidePerMinute": 0,
+   "bits": 0.746,
+   "by": {
+    "beat8": {
+     "n": 444,
+     "obeyed": 73.2,
+     "wrong": 0,
+     "silent": 26.8
+    },
+    "stop": {
+     "n": 435,
+     "obeyed": 73.8,
+     "wrong": 0,
+     "silent": 26.2
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 76.1,
+     "wrong": 0,
+     "silent": 23.9
+    },
+    "beat12": {
+     "n": 249,
+     "obeyed": 79.5,
+     "wrong": 0,
+     "silent": 20.5
+    },
+    "change": {
+     "n": 102,
+     "obeyed": 70.6,
+     "wrong": 0,
+     "silent": 29.4
+    }
+   },
+   "table": [
+    [
+     274,
+     0,
+     0,
+     0,
+     86
+    ],
+    [
+     0,
+     321,
+     0,
+     0,
+     114
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 76.9,
+     "wrong": 0,
+     "bits": 0.769
+    },
+    {
+     "obeyed": 74,
+     "wrong": 0,
+     "bits": 0.736
+    },
+    {
+     "obeyed": 73.6,
+     "wrong": 0,
+     "bits": 0.733
+    }
+   ]
+  }
+ },
+ "animal": {
+  "ideal flash + supplied framing": {
+   "parkedAsAsked": 93.1,
+   "byBatch": [
+    93.4,
+    93.5,
+    92.5
+   ],
+   "pushedOnFreeKnocks": 86.4,
+   "pushesWhileAskedToStop": 1.6
+  },
+  "one stream: supplied framing": {
+   "parkedAsAsked": 93.1,
+   "byBatch": [
+    93.4,
+    93.5,
+    92.5
+   ],
+   "pushedOnFreeKnocks": 83.7,
+   "pushesWhileAskedToStop": 1.6
+  },
+  "one stream: open lenient": {
+   "parkedAsAsked": 81.3,
+   "byBatch": [
+    81.9,
+    80.3,
+    81.9
+   ],
+   "pushedOnFreeKnocks": 59.9,
+   "pushesWhileAskedToStop": 1
+  },
+  "one stream: closed": {
+   "parkedAsAsked": 73.1,
+   "byBatch": [
+    75.7,
+    72.2,
+    71.3
+   ],
+   "pushedOnFreeKnocks": 82.1,
+   "pushesWhileAskedToStop": 9.9
+  },
+  "one stream: closed + forecast": {
+   "parkedAsAsked": 80.8,
+   "byBatch": [
+    81.4,
+    78.8,
+    82.2
+   ],
+   "pushedOnFreeKnocks": 80.6,
+   "pushesWhileAskedToStop": 6.2
+  },
+  "one stream: closed + shifted mask": {
+   "parkedAsAsked": 72.7,
+   "byBatch": [
+    74.4,
+    71.2,
+    72.6
+   ],
+   "pushedOnFreeKnocks": 81.2,
+   "pushesWhileAskedToStop": 9.8
+  },
+  "one stream: long silence + forecast": {
+   "parkedAsAsked": 74.5,
+   "byBatch": [
+    74.6,
+    73.5,
+    75.3
+   ],
+   "pushedOnFreeKnocks": 75.9,
+   "pushesWhileAskedToStop": 7.8
+  },
+  "one stream: long silence + true beat away": {
+   "parkedAsAsked": 80.9,
+   "byBatch": [
+    82.8,
+    79.8,
+    80.2
+   ],
+   "pushedOnFreeKnocks": 73.1,
+   "pushesWhileAskedToStop": 4.3
+  },
+  "one stream: long silence + forecast, gap reader": {
+   "parkedAsAsked": 72.9,
+   "byBatch": [
+    73.7,
+    72.6,
+    72.4
+   ],
+   "pushedOnFreeKnocks": 70.5,
+   "pushesWhileAskedToStop": 7.9
+  }
+ },
+ "animalTwiceEars": {
+  "supplied": {
+   "n": 733,
+   "obeyed": 99.5,
+   "wrong": 0,
+   "silent": 0.5,
+   "outsidePerMinute": 0,
+   "bits": 0.994,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 98.9,
+     "wrong": 0,
+     "silent": 1.1
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 99.5,
+     "wrong": 0,
+     "silent": 0.5
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 99.4,
+     "wrong": 0,
+     "silent": 0.6
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 100,
+     "wrong": 0,
+     "silent": 0
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 100,
+     "wrong": 0,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     358,
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     371,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 99.6,
+     "wrong": 0,
+     "bits": 1
+    },
+    {
+     "obeyed": 99.2,
+     "wrong": 0,
+     "bits": 0.992
+    },
+    {
+     "obeyed": 99.6,
+     "wrong": 0,
+     "bits": 1
+    }
+   ]
+  },
+  "silence": {
+   "n": 733,
+   "obeyed": 13.6,
+   "wrong": 0,
+   "silent": 86.4,
+   "outsidePerMinute": 0.01,
+   "bits": 0.141,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 6.6,
+     "wrong": 0,
+     "silent": 93.4
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 8,
+     "wrong": 0,
+     "silent": 92
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 19.4,
+     "wrong": 0,
+     "silent": 80.6
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 25.8,
+     "wrong": 0,
+     "silent": 74.2
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 10.7,
+     "wrong": 0,
+     "silent": 89.3
+    }
+   },
+   "table": [
+    [
+     70,
+     0,
+     0,
+     0,
+     290
+    ],
+    [
+     0,
+     30,
+     0,
+     0,
+     343
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 12.8,
+     "wrong": 0,
+     "bits": 0.133
+    },
+    {
+     "obeyed": 12.2,
+     "wrong": 0,
+     "bits": 0.126
+    },
+    {
+     "obeyed": 15.9,
+     "wrong": 0,
+     "bits": 0.163
+    }
+   ]
+  },
+  "open": {
+   "n": 733,
+   "obeyed": 18,
+   "wrong": 82,
+   "silent": 0,
+   "outsidePerMinute": 0.13,
+   "bits": 0.363,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 13.5,
+     "wrong": 86.5,
+     "silent": 0
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 20.6,
+     "wrong": 79.4,
+     "silent": 0
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 15.3,
+     "wrong": 84.7,
+     "silent": 0
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 22.1,
+     "wrong": 77.9,
+     "silent": 0
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 24.1,
+     "wrong": 75.9,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     174,
+     109,
+     17,
+     60,
+     0
+    ],
+    [
+     2,
+     263,
+     91,
+     17,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 17.7,
+     "wrong": 82.3,
+     "bits": 0.351
+    },
+    {
+     "obeyed": 17.6,
+     "wrong": 82.4,
+     "bits": 0.401
+    },
+    {
+     "obeyed": 18.8,
+     "wrong": 81.2,
+     "bits": 0.375
+    }
+   ]
+  },
+  "closed": {
+   "n": 733,
+   "obeyed": 65.1,
+   "wrong": 24.8,
+   "silent": 10.1,
+   "outsidePerMinute": 0.02,
+   "bits": 0.368,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 69.2,
+     "wrong": 20.7,
+     "silent": 10.1
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 38.1,
+     "wrong": 47.2,
+     "silent": 14.7
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 93.1,
+     "wrong": 1.7,
+     "silent": 5.3
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 67.6,
+     "wrong": 26.2,
+     "silent": 6.1
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 45.5,
+     "wrong": 35.7,
+     "silent": 18.8
+    }
+   },
+   "table": [
+    [
+     338,
+     3,
+     0,
+     0,
+     19
+    ],
+    [
+     120,
+     192,
+     3,
+     3,
+     55
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 62.6,
+     "wrong": 28.8,
+     "bits": 0.327
+    },
+    {
+     "obeyed": 64.9,
+     "wrong": 22.9,
+     "bits": 0.402
+    },
+    {
+     "obeyed": 67.8,
+     "wrong": 22.9,
+     "bits": 0.379
+    }
+   ]
+  },
+  "forecast": {
+   "n": 733,
+   "obeyed": 83.2,
+   "wrong": 8.9,
+   "silent": 7.9,
+   "outsidePerMinute": 0,
+   "bits": 0.725,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 86.5,
+     "wrong": 6.1,
+     "silent": 7.4
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 75.3,
+     "wrong": 13.9,
+     "silent": 10.7
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 91.4,
+     "wrong": 3.6,
+     "silent": 5
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 82.8,
+     "wrong": 9.4,
+     "silent": 7.8
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 73.2,
+     "wrong": 17,
+     "silent": 9.8
+    }
+   },
+   "table": [
+    [
+     337,
+     3,
+     2,
+     0,
+     18
+    ],
+    [
+     22,
+     307,
+     4,
+     0,
+     40
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 84.4,
+     "wrong": 9.1,
+     "bits": 0.736
+    },
+    {
+     "obeyed": 82.9,
+     "wrong": 7.8,
+     "bits": 0.733
+    },
+    {
+     "obeyed": 82.4,
+     "wrong": 9.8,
+     "bits": 0.726
+    }
+   ]
+  },
+  "truth": {
+   "n": 733,
+   "obeyed": 89.1,
+   "wrong": 7.4,
+   "silent": 3.5,
+   "outsidePerMinute": 0,
+   "bits": 0.928,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 90.5,
+     "wrong": 5.6,
+     "silent": 4
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 82.6,
+     "wrong": 13.1,
+     "silent": 4.3
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 95.8,
+     "wrong": 1.4,
+     "silent": 2.8
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 91,
+     "wrong": 7,
+     "silent": 2
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 80.4,
+     "wrong": 14.3,
+     "silent": 5.4
+    }
+   },
+   "table": [
+    [
+     349,
+     1,
+     0,
+     0,
+     10
+    ],
+    [
+     2,
+     350,
+     5,
+     0,
+     16
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 88.9,
+     "wrong": 7,
+     "bits": 0.96
+    },
+    {
+     "obeyed": 89.4,
+     "wrong": 8.2,
+     "bits": 0.915
+    },
+    {
+     "obeyed": 89,
+     "wrong": 6.9,
+     "bits": 0.93
+    }
+   ]
+  },
+  "shift": {
+   "n": 733,
+   "obeyed": 64.5,
+   "wrong": 19.6,
+   "silent": 15.8,
+   "outsidePerMinute": 0.04,
+   "bits": 0.406,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 69.2,
+     "wrong": 11.1,
+     "silent": 19.6
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 47.2,
+     "wrong": 30.3,
+     "silent": 22.5
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 82.5,
+     "wrong": 8.6,
+     "silent": 8.9
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 66,
+     "wrong": 27.5,
+     "silent": 6.6
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 45.5,
+     "wrong": 31.3,
+     "silent": 23.2
+    }
+   },
+   "table": [
+    [
+     312,
+     15,
+     0,
+     1,
+     32
+    ],
+    [
+     66,
+     209,
+     5,
+     9,
+     84
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 63,
+     "wrong": 23,
+     "bits": 0.382
+    },
+    {
+     "obeyed": 62,
+     "wrong": 18,
+     "bits": 0.454
+    },
+    {
+     "obeyed": 68.6,
+     "wrong": 18,
+     "bits": 0.396
+    }
+   ]
+  },
+  "forecastLong": {
+   "n": 733,
+   "obeyed": 77.8,
+   "wrong": 0.3,
+   "silent": 22,
+   "outsidePerMinute": 0,
+   "bits": 0.777,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 86.5,
+     "wrong": 0.3,
+     "silent": 13.3
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 70.2,
+     "wrong": 0.5,
+     "silent": 29.2
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 85.6,
+     "wrong": 0,
+     "silent": 14.4
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 82,
+     "wrong": 0,
+     "silent": 18
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 39.3,
+     "wrong": 0.9,
+     "silent": 59.8
+    }
+   },
+   "table": [
+    [
+     308,
+     0,
+     0,
+     0,
+     52
+    ],
+    [
+     2,
+     262,
+     0,
+     0,
+     109
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 74.9,
+     "wrong": 0.8,
+     "bits": 0.71
+    },
+    {
+     "obeyed": 79.2,
+     "wrong": 0,
+     "bits": 0.813
+    },
+    {
+     "obeyed": 79.2,
+     "wrong": 0,
+     "bits": 0.823
+    }
+   ]
+  },
+  "truthLong": {
+   "n": 733,
+   "obeyed": 93.3,
+   "wrong": 0,
+   "silent": 6.7,
+   "outsidePerMinute": 0,
+   "bits": 0.935,
+   "by": {
+    "beat8": {
+     "n": 377,
+     "obeyed": 94.2,
+     "wrong": 0,
+     "silent": 5.8
+    },
+    "stop": {
+     "n": 373,
+     "obeyed": 92,
+     "wrong": 0,
+     "silent": 8
+    },
+    "here": {
+     "n": 360,
+     "obeyed": 94.7,
+     "wrong": 0,
+     "silent": 5.3
+    },
+    "beat12": {
+     "n": 244,
+     "obeyed": 93.9,
+     "wrong": 0,
+     "silent": 6.1
+    },
+    "change": {
+     "n": 112,
+     "obeyed": 89.3,
+     "wrong": 0,
+     "silent": 10.7
+    }
+   },
+   "table": [
+    [
+     341,
+     0,
+     0,
+     0,
+     19
+    ],
+    [
+     0,
+     343,
+     0,
+     0,
+     30
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 91.8,
+     "wrong": 0,
+     "bits": 0.927
+    },
+    {
+     "obeyed": 95.5,
+     "wrong": 0,
+     "bits": 0.955
+    },
+    {
+     "obeyed": 92.7,
+     "wrong": 0,
+     "bits": 0.929
+    }
+   ]
+  }
+ },
+ "animalTwice": {
+  "ideal flash + supplied framing": {
+   "parkedAsAsked": 99.6,
+   "byBatch": [
+    99.5,
+    99.6,
+    99.8
+   ],
+   "pushedOnFreeKnocks": 91.7,
+   "pushesWhileAskedToStop": 0.1
+  },
+  "one stream: supplied framing": {
+   "parkedAsAsked": 99.6,
+   "byBatch": [
+    99.5,
+    99.6,
+    99.8
+   ],
+   "pushedOnFreeKnocks": 87,
+   "pushesWhileAskedToStop": 0.1
+  },
+  "one stream: open lenient": {
+   "parkedAsAsked": 88.4,
+   "byBatch": [
+    86.6,
+    89.6,
+    88.9
+   ],
+   "pushedOnFreeKnocks": 64.4,
+   "pushesWhileAskedToStop": 0.1
+  },
+  "one stream: closed": {
+   "parkedAsAsked": 88.2,
+   "byBatch": [
+    87.1,
+    88.6,
+    88.8
+   ],
+   "pushedOnFreeKnocks": 84.2,
+   "pushesWhileAskedToStop": 4.6
+  },
+  "one stream: closed + forecast": {
+   "parkedAsAsked": 94.6,
+   "byBatch": [
+    94.2,
+    94.9,
+    94.6
+   ],
+   "pushedOnFreeKnocks": 83.2,
+   "pushesWhileAskedToStop": 1.7
+  },
+  "one stream: closed + shifted mask": {
+   "parkedAsAsked": 87.8,
+   "byBatch": [
+    87,
+    88.2,
+    88.2
+   ],
+   "pushedOnFreeKnocks": 80.6,
+   "pushesWhileAskedToStop": 4
+  },
+  "one stream: long silence + forecast": {
+   "parkedAsAsked": 90.7,
+   "byBatch": [
+    90.1,
+    91.3,
+    90.6
+   ],
+   "pushedOnFreeKnocks": 81.9,
+   "pushesWhileAskedToStop": 2.9
+  },
+  "one stream: long silence + true beat away": {
+   "parkedAsAsked": 95.7,
+   "byBatch": [
+    95.1,
+    96.6,
+    95.5
+   ],
+   "pushedOnFreeKnocks": 83.6,
+   "pushesWhileAskedToStop": 1
+  },
+  "one stream: long silence + forecast, gap reader": {
+   "parkedAsAsked": 87.9,
+   "byBatch": [
+    88.5,
+    87.7,
+    87.5
+   ],
+   "pushedOnFreeKnocks": 74.1,
+   "pushesWhileAskedToStop": 3.1
+  }
+ },
+ "animalTwiceRings": {
+  "gap": {
+   "hits": 74.4,
+   "hitsByBatch": [
+    73.8,
+    74,
+    75.3
+   ],
+   "extraPerWorld": 10.3,
+   "growAt": 129,
+   "shrinkAt": 301,
+   "missedAChange": 4,
+   "worldsWithUnaskedSizeChange": 8,
+   "rephasesPerWorld": 2,
+   "worlds": 120
+  },
+  "lagOct": {
+   "hits": 86.7,
+   "hitsByBatch": [
+    85.3,
+    87.2,
+    87.6
+   ],
+   "extraPerWorld": 4.3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 3,
+   "worldsWithUnaskedSizeChange": 93,
+   "rephasesPerWorld": 1.3,
+   "worlds": 120
+  },
+  "ideal": {
+   "hits": 93.2,
+   "hitsByBatch": [
+    93.2,
+    93.2,
+    93.2
+   ],
+   "extraPerWorld": 3,
+   "growAt": 129,
+   "shrinkAt": 277,
+   "missedAChange": 0,
+   "worldsWithUnaskedSizeChange": 0,
+   "rephasesPerWorld": 0,
+   "worlds": 120
+  }
+ },
+ "twiceAll": {
+  "supplied": {
+   "n": 623,
+   "obeyed": 99,
+   "wrong": 0,
+   "silent": 1,
+   "outsidePerMinute": 0,
+   "bits": 1.975,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 98.7,
+     "wrong": 0,
+     "silent": 1.3
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 98.8,
+     "wrong": 0,
+     "silent": 1.2
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 99.4,
+     "wrong": 0,
+     "silent": 0.6
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 99.6,
+     "wrong": 0,
+     "silent": 0.4
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 98.5,
+     "wrong": 0,
+     "silent": 1.5
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 99.4,
+     "wrong": 0,
+     "silent": 0.6
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 100,
+     "wrong": 0,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     162,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     129,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     161,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     165,
+     1
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 99,
+     "wrong": 0,
+     "bits": 1.988
+    },
+    {
+     "obeyed": 98.6,
+     "wrong": 0,
+     "bits": 1.971
+    },
+    {
+     "obeyed": 99.5,
+     "wrong": 0,
+     "bits": 1.978
+    }
+   ]
+  },
+  "silence": {
+   "n": 623,
+   "obeyed": 10.1,
+   "wrong": 0.2,
+   "silent": 89.7,
+   "outsidePerMinute": 0,
+   "bits": 0.202,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 4.6,
+     "wrong": 0.3,
+     "silent": 95.2
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 4.3,
+     "wrong": 0.6,
+     "silent": 95.1
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 26.4,
+     "wrong": 0,
+     "silent": 73.6
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 19.6,
+     "wrong": 0,
+     "silent": 80.4
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 4.6,
+     "wrong": 0,
+     "silent": 95.4
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 4.2,
+     "wrong": 0,
+     "silent": 95.8
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 4.8,
+     "wrong": 0,
+     "silent": 95.2
+    }
+   },
+   "table": [
+    [
+     43,
+     0,
+     0,
+     0,
+     120
+    ],
+    [
+     0,
+     6,
+     0,
+     0,
+     125
+    ],
+    [
+     0,
+     0,
+     7,
+     1,
+     155
+    ],
+    [
+     0,
+     0,
+     0,
+     7,
+     159
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 11.7,
+     "wrong": 0,
+     "bits": 0.239
+    },
+    {
+     "obeyed": 10,
+     "wrong": 0,
+     "bits": 0.213
+    },
+    {
+     "obeyed": 8.7,
+     "wrong": 0.5,
+     "bits": 0.164
+    }
+   ]
+  },
+  "open": {
+   "n": 623,
+   "obeyed": 22,
+   "wrong": 77.8,
+   "silent": 0.2,
+   "outsidePerMinute": 0.1,
+   "bits": 0.711,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 19.1,
+     "wrong": 80.6,
+     "silent": 0.3
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 20.9,
+     "wrong": 79.1,
+     "silent": 0
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 19,
+     "wrong": 80.4,
+     "silent": 0.6
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 26.5,
+     "wrong": 73.5,
+     "silent": 0
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 22.9,
+     "wrong": 77.1,
+     "silent": 0
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 25.3,
+     "wrong": 74.7,
+     "silent": 0
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 23.8,
+     "wrong": 76.2,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     84,
+     53,
+     5,
+     20,
+     1
+    ],
+    [
+     0,
+     91,
+     35,
+     5,
+     0
+    ],
+    [
+     4,
+     6,
+     127,
+     26,
+     0
+    ],
+    [
+     0,
+     22,
+     38,
+     106,
+     0
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 21.5,
+     "wrong": 78,
+     "bits": 0.762
+    },
+    {
+     "obeyed": 20.5,
+     "wrong": 79.5,
+     "bits": 0.66
+    },
+    {
+     "obeyed": 24,
+     "wrong": 76,
+     "bits": 0.748
+    }
+   ]
+  },
+  "closed": {
+   "n": 623,
+   "obeyed": 44.8,
+   "wrong": 33.1,
+   "silent": 22.2,
+   "outsidePerMinute": 0.05,
+   "bits": 0.655,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 42.5,
+     "wrong": 32.5,
+     "silent": 25
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 14.7,
+     "wrong": 43.6,
+     "silent": 41.7
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 95.1,
+     "wrong": 3.1,
+     "silent": 1.8
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 48.3,
+     "wrong": 33.5,
+     "silent": 18.3
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 35.1,
+     "wrong": 45,
+     "silent": 19.8
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 32.5,
+     "wrong": 42.8,
+     "silent": 24.7
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 47.6,
+     "wrong": 38.1,
+     "silent": 14.3
+    }
+   },
+   "table": [
+    [
+     158,
+     2,
+     0,
+     0,
+     3
+    ],
+    [
+     36,
+     67,
+     0,
+     2,
+     26
+    ],
+    [
+     17,
+     23,
+     33,
+     22,
+     68
+    ],
+    [
+     42,
+     4,
+     9,
+     70,
+     41
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 42.4,
+     "wrong": 34.1,
+     "bits": 0.624
+    },
+    {
+     "obeyed": 43.8,
+     "wrong": 34.3,
+     "bits": 0.653
+    },
+    {
+     "obeyed": 48.1,
+     "wrong": 30.8,
+     "bits": 0.747
+    }
+   ]
+  },
+  "forecast": {
+   "n": 623,
+   "obeyed": 82.5,
+   "wrong": 9.1,
+   "silent": 8.3,
+   "outsidePerMinute": 0,
+   "bits": 1.473,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 82.3,
+     "wrong": 7.8,
+     "silent": 9.9
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 69.9,
+     "wrong": 17.8,
+     "silent": 12.3
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 95.7,
+     "wrong": 2.5,
+     "silent": 1.8
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 84.3,
+     "wrong": 10,
+     "silent": 5.7
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 80.2,
+     "wrong": 9.2,
+     "silent": 10.7
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 83.7,
+     "wrong": 7.2,
+     "silent": 9
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 66.7,
+     "wrong": 23.8,
+     "silent": 9.5
+    }
+   },
+   "table": [
+    [
+     159,
+     1,
+     0,
+     0,
+     3
+    ],
+    [
+     2,
+     113,
+     2,
+     0,
+     14
+    ],
+    [
+     4,
+     10,
+     116,
+     13,
+     20
+    ],
+    [
+     3,
+     1,
+     3,
+     144,
+     15
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 84.4,
+     "wrong": 9.3,
+     "bits": 1.591
+    },
+    {
+     "obeyed": 81,
+     "wrong": 9,
+     "bits": 1.448
+    },
+    {
+     "obeyed": 82.2,
+     "wrong": 9.1,
+     "bits": 1.438
+    }
+   ]
+  },
+  "truth": {
+   "n": 623,
+   "obeyed": 91.2,
+   "wrong": 4.8,
+   "silent": 4,
+   "outsidePerMinute": 0,
+   "bits": 1.835,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 89.8,
+     "wrong": 4.8,
+     "silent": 5.4
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 87.7,
+     "wrong": 6.7,
+     "silent": 5.5
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 97.5,
+     "wrong": 1.2,
+     "silent": 1.2
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 92.6,
+     "wrong": 5.2,
+     "silent": 2.2
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 85.5,
+     "wrong": 8.4,
+     "silent": 6.1
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 92.8,
+     "wrong": 3.6,
+     "silent": 3.6
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 100,
+     "wrong": 0,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     160,
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     122,
+     1,
+     0,
+     8
+    ],
+    [
+     1,
+     0,
+     149,
+     4,
+     9
+    ],
+    [
+     0,
+     0,
+     0,
+     160,
+     6
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 91.2,
+     "wrong": 5.9,
+     "bits": 1.849
+    },
+    {
+     "obeyed": 91,
+     "wrong": 3.8,
+     "bits": 1.878
+    },
+    {
+     "obeyed": 91.3,
+     "wrong": 4.8,
+     "bits": 1.812
+    }
+   ]
+  },
+  "shift": {
+   "n": 623,
+   "obeyed": 46.4,
+   "wrong": 27.9,
+   "silent": 25.7,
+   "outsidePerMinute": 0.04,
+   "bits": 0.653,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 46.2,
+     "wrong": 22.8,
+     "silent": 30.9
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 17.2,
+     "wrong": 40.5,
+     "silent": 42.3
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 88.3,
+     "wrong": 7.4,
+     "silent": 4.3
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 46.1,
+     "wrong": 36.1,
+     "silent": 17.8
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 45,
+     "wrong": 27.5,
+     "silent": 27.5
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 34.9,
+     "wrong": 36.1,
+     "silent": 28.9
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 52.4,
+     "wrong": 28.6,
+     "silent": 19
+    }
+   },
+   "table": [
+    [
+     149,
+     7,
+     0,
+     0,
+     7
+    ],
+    [
+     17,
+     73,
+     0,
+     5,
+     36
+    ],
+    [
+     14,
+     25,
+     37,
+     18,
+     69
+    ],
+    [
+     31,
+     10,
+     5,
+     72,
+     48
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 42.9,
+     "wrong": 29.8,
+     "bits": 0.533
+    },
+    {
+     "obeyed": 47.1,
+     "wrong": 27.1,
+     "bits": 0.712
+    },
+    {
+     "obeyed": 49,
+     "wrong": 26.9,
+     "bits": 0.759
+    }
+   ]
+  },
+  "forecastLong": {
+   "n": 623,
+   "obeyed": 79.5,
+   "wrong": 0.2,
+   "silent": 20.4,
+   "outsidePerMinute": 0,
+   "bits": 1.579,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 81.5,
+     "wrong": 0.3,
+     "silent": 18.3
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 75.5,
+     "wrong": 0,
+     "silent": 24.5
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 85.3,
+     "wrong": 0.6,
+     "silent": 14.1
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 81.7,
+     "wrong": 0,
+     "silent": 18.3
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 77.1,
+     "wrong": 0,
+     "silent": 22.9
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 79.5,
+     "wrong": 0,
+     "silent": 20.5
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 19,
+     "wrong": 0,
+     "silent": 81
+    }
+   },
+   "table": [
+    [
+     139,
+     1,
+     0,
+     0,
+     23
+    ],
+    [
+     0,
+     101,
+     0,
+     0,
+     30
+    ],
+    [
+     0,
+     0,
+     123,
+     0,
+     40
+    ],
+    [
+     0,
+     0,
+     0,
+     132,
+     34
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 79,
+     "wrong": 0,
+     "bits": 1.573
+    },
+    {
+     "obeyed": 76.7,
+     "wrong": 0.5,
+     "bits": 1.528
+    },
+    {
+     "obeyed": 82.7,
+     "wrong": 0,
+     "bits": 1.64
+    }
+   ]
+  },
+  "truthLong": {
+   "n": 623,
+   "obeyed": 92.3,
+   "wrong": 0.2,
+   "silent": 7.5,
+   "outsidePerMinute": 0,
+   "bits": 1.832,
+   "by": {
+    "beat8": {
+     "n": 372,
+     "obeyed": 91.1,
+     "wrong": 0.3,
+     "silent": 8.6
+    },
+    "again": {
+     "n": 163,
+     "obeyed": 90.2,
+     "wrong": 0,
+     "silent": 9.8
+    },
+    "here": {
+     "n": 163,
+     "obeyed": 93.3,
+     "wrong": 0.6,
+     "silent": 6.1
+    },
+    "beat12": {
+     "n": 230,
+     "obeyed": 93.5,
+     "wrong": 0,
+     "silent": 6.5
+    },
+    "stop": {
+     "n": 131,
+     "obeyed": 91.6,
+     "wrong": 0,
+     "silent": 8.4
+    },
+    "me": {
+     "n": 166,
+     "obeyed": 94,
+     "wrong": 0,
+     "silent": 6
+    },
+    "change": {
+     "n": 21,
+     "obeyed": 100,
+     "wrong": 0,
+     "silent": 0
+    }
+   },
+   "table": [
+    [
+     152,
+     1,
+     0,
+     0,
+     10
+    ],
+    [
+     0,
+     120,
+     0,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     147,
+     0,
+     16
+    ],
+    [
+     0,
+     0,
+     0,
+     156,
+     10
+    ]
+   ],
+   "batches": [
+    {
+     "obeyed": 90.7,
+     "wrong": 0,
+     "bits": 1.809
+    },
+    {
+     "obeyed": 92.4,
+     "wrong": 0.5,
+     "bits": 1.83
+    },
+    {
+     "obeyed": 93.8,
+     "wrong": 0,
+     "bits": 1.856
+    }
+   ]
+  }
+ }
+}
