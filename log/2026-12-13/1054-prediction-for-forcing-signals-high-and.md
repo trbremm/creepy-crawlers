@@ -1,0 +1,3 @@
+## 2026-12-13 10:54 — Prediction for forcing signals high and removing trivial answers
+
+Lab #30. The information adviser challenges the AND result on two counts. Forcing a cue low may make some answers constant. Complementing the input convention should interchange AND and OR. I expect exact duality in both sizes and predict AND will keep a strict lead over individual wires after excluding goals with any constant edited response. A tie or reversal changes my interpretation. Check zero-gate partners and total formula costs on the three-signal data. Reuse the same class enumerator. Independently enumerate feasible decoder extensions on three signals. No learned part.
