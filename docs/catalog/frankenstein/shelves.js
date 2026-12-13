@@ -13498,6 +13498,75 @@ const FRANKENSTEIN = {
    "volume_share": "2 of 12"
   },
   {
+   "id": "strip_libbug_bend",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_libbug_bend.json",
+   "kernels": [
+    "follow"
+   ],
+   "nodes": {
+    "compiled": 1,
+    "geometry": 1,
+    "undeclared": 1
+   },
+   "volume_share": "1 of 3"
+  },
+  {
+   "id": "strip_libbug_danger",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_libbug_danger.json",
+   "kernels": [
+    "add"
+   ],
+   "nodes": {
+    "compiled": 1,
+    "undeclared": 3
+   },
+   "volume_share": "1 of 4"
+  },
+  {
+   "id": "strip_libbug_scanhold",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_libbug_scanhold.json",
+   "kernels": [
+    "hold"
+   ],
+   "nodes": {
+    "compiled": 2,
+    "geometry": 1,
+    "undeclared": 5
+   },
+   "volume_share": "2 of 8"
+  },
+  {
+   "id": "strip_libbug_scanover",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_libbug_scanover.json",
+   "kernels": [
+    "override"
+   ],
+   "nodes": {
+    "compiled": 2,
+    "geometry": 2,
+    "undeclared": 6
+   },
+   "volume_share": "2 of 10"
+  },
+  {
+   "id": "strip_libbug_twist",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_libbug_twist.json",
+   "kernels": [
+    "angle"
+   ],
+   "nodes": {
+    "compiled": 1,
+    "geometry": 2,
+    "undeclared": 2
+   },
+   "volume_share": "1 of 5"
+  },
+  {
    "id": "strip_mixed",
    "made_of": "compiled",
    "where": "volumes/boards/strip_mixed.json",

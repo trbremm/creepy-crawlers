@@ -76,7 +76,7 @@ def part(p): return {k: (v.reshape(-1).tolist() if v.dim() < 2 else v.tolist()) 
 
 
 def export():
-    names = sorted({n for d in BUGS.values() for n in [d['clock'], d['seek'], d['twist']] + d['wave'] + d['cord'] + d['legs']} | set(ANTENNAE))
+    names = sorted({n for d in list(BUGS.values()) + list(BUGS_BEFORE_1212.values()) for n in [d['clock'], d['seek'], d['twist']] + d['wave'] + d['cord'] + d['legs']} | set(ANTENNAE))   # bugs_before: the toy's Build: before (thread "Retrofit the critters bug as reference")
     names = sorted(set(names) | {n for d in SCANS.values() for n in (d['hold'], d['override'])})
     names = sorted(set(names) | {n for d in MIXES.values() for n in ([d['clock'], d.get('seek'), d.get('twist')] + d['wave'] + d['cord'] + ([] if isinstance(d['legs'], str) else d['legs'])) if n})
     cells = {n: dict(slots=lib.meta(n)['port']['slots'], outs=lib.meta(n)['port']['out_slices']) for n in names if lib.meta(n)['kind'] == 'cell'}
@@ -85,7 +85,7 @@ def export():
     names = sorted(set(names) | set(GEARS) | {GEAR_RULER})                  # the gear cells and the ruler's relay part (library/reverse.py; libbug.js Gear)                         # the place memory's ring bit (memory/bitschool.py; libbug.js MemMap)                        # the bend piece (library/bendsteer.py, turning by bending)
     for g in GEARS: cells[g] = dict(slots=lib.meta(g)['port']['slots'], outs=lib.meta(g)['port']['out_slices'])
     cells[BENDCELL] = dict(slots=lib.meta(BENDCELL)['port']['slots'], outs=lib.meta(BENDCELL)['port']['out_slices'])
-    out = dict(gears=GEARS, consts=dict(GEAR_RULER=GEAR_RULER, RULER_PIECES=12, VNORM=2.0, CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, BENDCELL=BENDCELL, BENDRATE=BENDRATE, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, antennae=ANTENNAE, scans=SCANS,
+    out = dict(gears=GEARS, consts=dict(GEAR_RULER=GEAR_RULER, RULER_PIECES=12, VNORM=2.0, CLOCK_N=CLOCK_N, PIECE=PIECE, AMAX=C.AMAX, BENDCORD=BENDCORD, BENDCELL=BENDCELL, BENDRATE=BENDRATE, SEG=M.SEG, BMAX=M.BMAX, VB=M.VB, DT=C.DT), parts={n: part(lib.load(n)) for n in names}, cells=cells, bugs=BUGS, bugs_before=BUGS_BEFORE_1212, antennae=ANTENNAE, scans=SCANS,
                source='library/export_libbug.py: library/parts/*.pt; antenna v3 parts are labelled not ready on the shelf (none meets its bar)')
     path = os.path.join(HERE, '..', 'walk', 'web', 'libbug_parts.json'); json.dump(out, open(path, 'w'), separators=(',', ':')); print('wrote', path, os.path.getsize(path), 'bytes')
 

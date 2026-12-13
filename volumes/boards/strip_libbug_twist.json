@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "description": "One leg's twist join of the critters library bug (library/compose.py Brain, twist): an angle part hears the steer this leg hears (right legs through a half turn, applied in the body) and answers with an arrow; the leg's swing, as the dip arrow (swing, 0), is turned by that arrow's angle and its x read back, so the swing is multiplied by the gain the steer asks for (port.turn). The leg cell itself stays in the body: leg_s2/s3 have summed links and the board gate refuses them.",
+ "parts": {
+  "angle": {"kernel": "strip", "id": "angle_field_s3", "density": 1}
+ },
+ "entry": "twist",
+ "modules": {
+  "twist": {
+   "inputs": {"steer": "dip64", "swing": "dip64"},
+   "nodes": {
+    "steer_arrow": {"op": "dip_x", "inputs": ["@steer"]},
+    "angle_cell": {"op": "angle", "inputs": ["steer_arrow.out"]},
+    "swing_arrow": {"op": "dip_x", "inputs": ["@swing"]},
+    "turned": {"op": "rotate", "inputs": ["swing_arrow.out", "angle_cell.out"]},
+    "swing_out": {"op": "x_of", "inputs": ["turned.out"]}
+   },
+   "outputs": {"swing": {"type": "dip64", "source": "swing_out.out"}}
+  }
+ }
+}

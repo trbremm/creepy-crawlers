@@ -53,7 +53,10 @@ def compile_variant(board, seed, density):
     *path, last = board.get("vary", "part").split(".")
     for key in path:
         node = node[key]
-    node[last] = dict(node[last], seed=seed, density=density)
+    if node[last].get("kernel") == "strip":   # a strip part is named by its shelf id: `vary_id` spells it per seed
+        node[last] = dict(node[last], id=board["vary_id"].format(seed=seed), density=density)
+    else:
+        node[last] = dict(node[last], seed=seed, density=density)
     if "parts" in spec:
         mixed = compile_mixed(spec)
         return mixed, dict(format=mixed["format"], program=mixed["program"],
