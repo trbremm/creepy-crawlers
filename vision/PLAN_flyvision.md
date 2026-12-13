@@ -47,3 +47,6 @@ Earlier list (Director, 12-12 22:00, partly superseded):
 higher; a local-motion medulla school (`localmed.py`, s1/s5/s6) 0.33-0.39, failed 3/3; hand Reichardt baseline per column corr 0.14-0.28 with
 true local motion, worse at 24-32 columns. Column motion is dominated by local texture loudness (rung 2c's fault, unaveraged). Next: opposing
 motion by SIGN (fly FD cells), not magnitude. LOG 2026-12-13 02:21.
+**Update 12-13 03:45 (rung 5b, opposite direction).** Sign cures the camouflage false alarm but the shelf medulla knows the direction under a
+one-column figure only 0.58-0.62 (hand 2-neighbour detector 0.73-0.80); 6 direction schools (warm/fresh x 3 seeds) 0.45-0.61. The medulla
+slice pools 2-3 columns. Next: a short-reach medulla (bar >= 0.72), then a tracking memory for the locator. LOG 2026-12-13 02:40.
