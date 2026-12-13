@@ -934,7 +934,7 @@
   var DT = C.DT;
   var WALK_UNIT = 0.036;
   var ARRIVAL = 0.085;
-  var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
+  var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, climb: 1.2, recharge: 0.16 });
   var MARGIN = 0.12;
   var TURN2 = 2 * Math.PI;
   var SCENT_ARM = 0.045;
@@ -1003,6 +1003,7 @@
     feelers = true,
     need = 0.8,
     energy = 0.84,
+    climbCost = ENERGY.climb,
     seed = 1,
     density = 16,
     clockAngle = 0,
@@ -1028,7 +1029,7 @@
     let phase = clockAngle, spin = 0, curl = 0, turnAway = 0, twin;
     let rotation = [1, 0, 0, 0], acceleration = [0, 0];
     let time = 0, arrivedAt = null, destination;
-    let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
+    let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0;
     const energySpent = { curl: 0, walk: 0, roll: 0 };
     energy = clamp3(energy);
     let sensed, wants, reflexes, echo = null, effort = 0;
@@ -1098,7 +1099,7 @@
     function roll(steer) {
       const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
       const { observeEvery, dt } = twin.config;
-      let travelled = 0, roughTravel = 0;
+      let travelled = 0, roughTravel = 0, climbed = 0;
       for (let tick = 0; tick < observeEvery; tick++) {
         const current = twin.snapshot().robot.position;
         if (world2.spatial) twin.step(command);
@@ -1108,6 +1109,7 @@
         const distance = Math.hypot(next2[0] - current[0], next2[1] - current[1]);
         travelled += distance;
         roughTravel += distance * world2.roughness(middle);
+        if (world2.height) climbed += Math.max(0, world2.height(next2) - world2.height(current));
       }
       const next = twin.observe();
       position = next.position;
@@ -1118,7 +1120,8 @@
       spin = (spin + norm2(velocity) * observeEvery * dt / DEFAULT.radius) % TURN2;
       distanceRolled += travelled;
       gravelRolled += roughTravel;
-      spend("roll", ENERGY.roll * travelled + ENERGY.rough * roughTravel);
+      spend("roll", ENERGY.roll * travelled + ENERGY.rough * roughTravel + climbCost * climbed);
+      heightClimbed += climbed;
     }
     function step() {
       time += DT;
@@ -1230,6 +1233,7 @@
         distanceRolled,
         gravelRolled,
         switches,
+        heightClimbed,
         stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount("stone") : 0)
       };
     }
