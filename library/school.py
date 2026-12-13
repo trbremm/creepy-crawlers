@@ -348,7 +348,7 @@ LEG_BEST = int(os.environ.get('LEG_BEST', '0'))   # 1 (log 2026-12-12 density di
 
 
 def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=120):
-    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, 24, rng, 1.0)
+    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, int(os.environ.get('LEG_N', '24')), rng, 1.0)   # LEG_N: teacher rollouts in round 0
     for r in range(rounds):
         X, Y = data; Tn = X.shape[1]
         for step in range(1, steps + 1):
