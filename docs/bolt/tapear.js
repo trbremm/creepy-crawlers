@@ -37,7 +37,7 @@
   }
 
   // One stationary recording in g, sensor frame, host times in seconds.
-  function record(kind, d, seed, bench = null, onsets = null) {
+  function record(kind, d, seed, bench = null, onsets = null, gains = null) {
     const R = rng(seed), p = params(d, R), n = Math.round(DURATION / GRID);
     const world = Array.from({length: n}, () => [0, 0, 1]);
     const taps = [];
@@ -50,9 +50,13 @@
     if (kind === 'single') taps.push(R.uniform(1.3, 2.6));
     if (kind === 'quick') { taps.push(R.uniform(1.3, 2.0)); taps.push(taps[0] + R.uniform(.22, .40)); }
     if (kind === 'spaced') { taps.push(R.uniform(1.3, 1.9)); taps.push(taps[0] + R.uniform(.72, 1.0)); }
+    // Scale impacts after drawing their parameters so paired omissions keep
+    // the same orientation, noise, sample times and other impacts.
+    if(gains && (kind!=='phrase'||gains.length!==taps.length||
+        gains.some(v=>!Number.isFinite(v)||v<0)))throw RangeError('Expected one gain per impact');
     const base = Math.exp(R.uniform(Math.log(p.amp_lo), Math.log(p.amp_hi)));
     taps.forEach((T, i) => {
-      const A = base * (i ? Math.exp(R.uniform(Math.log(.6), Math.log(1.6))) : 1);
+      const A = base * (i ? Math.exp(R.uniform(Math.log(.6), Math.log(1.6))) : 1) * (gains?.[i]??1);
       const ring = unit([.3 * R.normal(), .3 * R.normal(), 1 + .3 * R.normal()]);
       const fr = R.uniform(25, 60), tr = R.uniform(.008, .03);
       const ang = R.uniform(0, 2 * Math.PI), rock = [Math.cos(ang), Math.sin(ang), 0];
@@ -101,7 +105,7 @@
       if (k >= 3 && R.uniform() < p.drop) continue;
       rows.push({t: host, true_t: tt, x: a[0], y: a[1], z: a[2]});
     }
-    return {kind, goal: GOAL[kind], d, params: p, taps, rows};
+    return {kind, goal: GOAL[kind], d, params: p, taps:gains?taps.filter((_,i)=>gains[i]>0):taps, rows};
   }
 
   const median = xs => { const s = xs.slice().sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };

@@ -187,12 +187,24 @@ globalThis.Franken = (() => {
       this.twin=createTwin({start:[.32,.825]});
       this.dir=1;
     }
+    // Optional simulated command port. The clock keeps running while parked.
+    growEar(){
+      this.listener=new globalThis.Knocks.Listener();
+      this.parked=false;
+      return this.listener;
+    }
+    hearWord(pulses){
+      const read=this.listener.hear(pulses);
+      if(read.answer==='stop')this.parked=true;
+      if(read.answer==='here')this.parked=false;
+      return read;
+    }
     tick(beat){
       const b=this.brain, pred=b.forecast();
       const x=this.twin.observe().position[0];
       if(x>2.42) this.dir=-1;
       if(x<.38) this.dir=1;
-      const cmd={speed:pred ? .72 : 0,heading:this.dir>0?0:Math.PI};
+      const cmd={speed:pred && !this.parked ? .72 : 0,heading:this.dir>0?0:Math.PI};
       const surprise=b.sense(beat);
       for(let j=0;j<40;j++) this.twin.step(cmd);
       const obs=this.twin.observe();
