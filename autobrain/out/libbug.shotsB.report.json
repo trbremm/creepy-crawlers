@@ -1,0 +1,313 @@
+{
+ "card": "libbug.body.json",
+ "rules": "general",
+ "sheet_errors_as_merged": [
+  "/libbug port eyes: code must be one of ('dip', 'arrow', 'whole', 'ring', 'flag')",
+  "/libbug/leg/step: does must be one of ['add', 'choose', 'demodulate', 'hold', 'locate', 'mix', 'modulate', 'multiply', 'oscillate', 'relay', 'travel_wave', 'turn_toward', 'want_level']"
+ ],
+ "sheet_errors_extended": [
+  "/libbug port eyes: code must be one of ('dip', 'arrow', 'whole', 'ring', 'flag')"
+ ],
+ "plan_errors": [],
+ "door_warnings": [
+  "/libbug/head/turn: part seek_v3_s1: seek_v3_s1 does not record density-averaged links",
+  "/libbug/leg/step: part leg_s3: leg_s3 does not record density-averaged links"
+ ],
+ "score": {
+  "wants": 5,
+  "distinct_checkpoints": 5,
+  "ops": 1,
+  "hand_rules": 0,
+  "gaps": 0,
+  "volume_share": "5 of 6",
+  "alternatives": 0,
+  "passes": 0,
+  "open_questions": 0
+ },
+ "orders": [
+  "compiler: export a ring of 7 x wave_invert_field_s1 (volumes/assemblies) so /libbug/body/clock can lower",
+  "compiler: export a chain of 6 x wave_body_field_H1q_s1 (volumes/assemblies) so /libbug/body/wave can lower",
+  "compiler: export a chain of 6 x relay_avg_s3 (volumes/assemblies) so /libbug/cord/carry_steer can lower"
+ ],
+ "vs_hand": [
+  {
+   "want": "/libbug/head/turn",
+   "hand": [
+    "turn_toward",
+    [
+     "eyes"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "generated": [
+    "turn_toward",
+    [
+     "eyes"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "part seek_v3_s3"
+   ],
+   "generated_by": [
+    "part seek_v3_s1"
+   ]
+  },
+  {
+   "want": "/libbug/body/clock",
+   "hand": [
+    "oscillate",
+    [],
+    [
+     "c"
+    ]
+   ],
+   "generated": [
+    "oscillate",
+    [],
+    [
+     "c"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "part wave_invert_s2 {'ring_slices': 7}"
+   ],
+   "generated_by": [
+    "part wave_invert_field_s1 {'ring_slices': 7}"
+   ]
+  },
+  {
+   "want": "/libbug/body/wave",
+   "hand": [
+    "travel_wave",
+    [
+     "c"
+    ],
+    [
+     "y"
+    ]
+   ],
+   "generated": [
+    "travel_wave",
+    [
+     "c"
+    ],
+    [
+     "y"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "part wave_invert_s3"
+   ],
+   "generated_by": [
+    "part wave_body_field_H1q_s1"
+   ]
+  },
+  {
+   "want": "/libbug/cord/carry_steer",
+   "hand": [
+    "relay",
+    [
+     "s"
+    ],
+    [
+     "s_k"
+    ]
+   ],
+   "generated": [
+    "relay",
+    [
+     "s"
+    ],
+    [
+     "s_k"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "part frelay_L1H3_s3 {'chain_slices': 6}"
+   ],
+   "generated_by": [
+    "part relay_avg_s3 {'chain_slices': 6}"
+   ]
+  },
+  {
+   "want": "/libbug/leg/step",
+   "hand": [
+    "step",
+    [
+     "y",
+     "s_k",
+     "own"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "generated": [
+    "step",
+    [
+     "y",
+     "s_k",
+     "own"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "op turn half (right legs, geometry)",
+    "part leg_s2 / leg_s3"
+   ],
+   "generated_by": [
+    "op turn",
+    "part leg_s3"
+   ]
+  },
+  {
+   "want": "/libbug/leg/twist",
+   "hand": [
+    "steer_gain",
+    [
+     "s_k"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "generated": null,
+   "line_same": false,
+   "hand_by": [
+    "part angle_field_s3",
+    "op turn by arrow (geometry)"
+   ],
+   "generated_by": null
+  }
+ ],
+ "sheet_trace": [
+  {
+   "rule": "G1b approach (pair)",
+   "lesson": "L37 (mirror sides), shelf job seek",
+   "did": "need food + mirror pair eyes -> turn_toward (eyes->s)",
+   "evidence": "measured on the bug (seek parts); added after stage 1 missed it"
+  },
+  {
+   "rule": "G3 rhythm",
+   "lesson": "L102 (a travelling wave turns how long ago into how far away); L07 (school a chain as a chain)",
+   "did": "undulation over 6 joints -> oscillate (period 16) + travel_wave c->y, one slice per joint",
+   "evidence": "measured: fish, millipede, bug bodies"
+  },
+  {
+   "rule": "G4 carry",
+   "lesson": "L100 (deadlines, not windows); L60 (cross rows); L97 decides sharing later, in the plan",
+   "did": "1 head-made wants read at 6 joints -> 1 relay lines; sharing is a plan pass, not a want",
+   "evidence": "measured on the fish (PRs 296, 303); inferred elsewhere"
+  },
+  {
+   "rule": "G5b step",
+   "lesson": "L06 (sign changes by geometry: right legs through a half turn); L07 (school a chain as a chain)",
+   "did": "walk on 6 x 2 legs -> one step line per leg (y, s_k, own -> legs), right side mirrored",
+   "evidence": "measured on the bug; added after stage 1 missed it"
+  },
+  {
+   "rule": "G6 twist?",
+   "lesson": "L98 (a twist multiplies)",
+   "did": "no rule asks for a steer-dependent stride gain: the twist the hand bug carries came from the arena's search (stage DT), not from the body; not added",
+   "evidence": "a design the rules cannot derive"
+  }
+ ],
+ "plan_trace": [
+  {
+   "rule": "P2b port match",
+   "lesson": "L05; PLAN_ir stage 4 (codes on ports)",
+   "did": "/libbug/head/turn: reads the body sense eyes (pair): 24 candidates left",
+   "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+  },
+  {
+   "rule": "P2c steer sign",
+   "lesson": "L110 (ports need machine-read code, sign and range)",
+   "did": "/libbug/head/turn: + must turn left; parts whose steer turns the other way dropped",
+   "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/libbug/head/turn: seek_v3_s1 (ready, misses ['links'], density passed [1.0]) of 24 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P1 ring length",
+   "lesson": "assemblies ring7 (period 16) and libbug_clock_B (7 slices, period 16)",
+   "did": "/libbug/body/clock: an inverting ring of n slices + 1 field beats with period 2(n+1) -> n = 7",
+   "evidence": "measured on two rings"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/libbug/body/clock: wave_invert_field_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2b port match",
+   "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+   "did": "/libbug/body/wave: reads what wave_invert_field_s1 writes (dip): 15 candidates left",
+   "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/libbug/body/wave: wave_body_field_H1q_s1 (ready, misses nothing, density passed [0.5, 1.0, 2.0, 3.0]) of 15 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2b port match",
+   "lesson": "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
+   "did": "/libbug/cord/carry_steer: reads what seek_v3_s1 writes (dip): 20 candidates left",
+   "evidence": "port codes from autobrain/out/ports.qwen3-1.7b-q8.shots.json:B"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions, then density passed (L24, L25, L44)",
+   "did": "/libbug/cord/carry_steer: relay_avg_s3 (ready, misses nothing, density passed [1.0, 2.0, 3.0]) of 20 candidates [best on the shelf]",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P2 door",
+   "lesson": "door conditions",
+   "did": "/libbug/leg/step: leg_s3 (ready, misses ['links']) of 38",
+   "evidence": "measured (door report)"
+  },
+  {
+   "rule": "P10 mirror",
+   "lesson": "L06",
+   "did": "/libbug/leg/step: right legs hear (wave, steer) through a half turn: geometry, no second part",
+   "evidence": "measured on the bug"
+  },
+  {
+   "rule": "P4 share",
+   "lesson": "L97 (merge only slow wants, few readers, beside a clock); owner rule: fewest hand-written parts",
+   "did": "1 relay lines, 1 slow enough (deadline one beat = window, at the edge), 6 readers, decoder is hand ops (4 per reader) -> one cord per want; the shared cord kept as an alternative",
+   "evidence": "measured: capacity 8 wants at 1x-3x (PR 296); inferred: the reader count limit"
+  },
+  {
+   "rule": "P6 choose",
+   "lesson": "L50 (a chooser pays only when cases need incompatible actions); L72 (ring-wide mean)",
+   "did": "1 need(s), no two needs pull the action ring apart -> no chooser line",
+   "evidence": "measured (L50 in two bodies)"
+  },
+  {
+   "rule": "P8 lag",
+   "lesson": "L08 (a tick per join), L100 (deadline)",
+   "did": "eye -> tail bend about 8 ticks; the cord alone 6 ticks vs the deadline 15: fits",
+   "evidence": "predicted here; compared with the clash run below"
+  }
+ ]
+}
