@@ -54,7 +54,8 @@
    "rank": "feature",
    "title": "BOLT",
    "blurb": "A rolling ball robot with a memory. Place targets, nudge it, and watch remembered paths change how it rolls. A simulated twin of the real Sphero.",
-   "image": "bolt/icon.png"
+   "image": "bolt/icon.png",
+   "question": "Can remembered approaches change how a ball rolls?"
   },
   {
    "path": "pillbug/",
@@ -62,7 +63,8 @@
    "rank": "feature",
    "title": "Pillbug",
    "blurb": "Fourteen legs and a shell. Move its shelter and watch it decide whether to walk, roll up, or turn away.",
-   "card": "style/cards/pillbug.svg"
+   "card": "style/cards/pillbug.svg",
+   "question": "Can a shelter memory borrowed from BOLT steer a new body?"
   },
   {
    "path": "fly/",
@@ -70,16 +72,17 @@
    "rank": "feature",
    "title": "A fruit fly",
    "blurb": "Two wings, two eye rings and a brain made of five copies of one small trained part. Drop fruit and watch it fly.",
-   "card": "style/cards/fly.svg"
+   "card": "style/cards/fly.svg",
+   "question": "Can five copies of one small part fly a fly?"
   },
   {
    "path": "tentacle/",
    "level": "creatures",
    "rank": "feature",
    "title": "Ink tentacle",
-   "blurb": "One tiny rule in every segment. Real physics in the page; it curls round whatever drifts by.",
+   "blurb": "One tiny rule in every segment. Real physics in the page; start with one arm, add more, and it curls round whatever drifts by.",
    "card": "style/cards/tentacle.svg",
-   "shell": "float"
+   "question": "Can one tiny rule per segment catch and carry food?"
   },
   {
    "path": "critters/",
@@ -88,7 +91,8 @@
    "title": "Live critters",
    "blurb": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
    "card": "style/cards/critters.svg",
-   "shell": "float"
+   "shell": "float",
+   "question": "Do parts trained apart make a bug that copes?"
   },
   {
    "path": "biped/",
@@ -96,7 +100,8 @@
    "rank": "card",
    "title": "A walker with arms",
    "blurb": "A human body balancing on small shelf parts: it stands, takes pushes and walks at the speed you ask.",
-   "card": "style/cards/biped.svg"
+   "card": "style/cards/biped.svg",
+   "question": "Can shelf parts balance a body with arms?"
   },
   {
    "path": "spider/",
@@ -104,7 +109,8 @@
    "rank": "card",
    "title": "The web spinner",
    "blurb": "A spider lays an orb web by feel, from a few small parts.",
-   "card": "style/cards/spider.svg"
+   "card": "style/cards/spider.svg",
+   "question": "Can a few small parts spin a web by feel?"
   },
   {
    "path": "water/",
@@ -112,7 +118,8 @@
    "rank": "card",
    "title": "Water creatures",
    "blurb": "A fish, an octopus and a crab in a still pond, made from the same shelf of parts.",
-   "card": "style/cards/water.svg"
+   "card": "style/cards/water.svg",
+   "question": "Does the same shelf work under water?"
   },
   {
    "path": "hopper/",
@@ -120,7 +127,8 @@
    "rank": "card",
    "title": "A peering grasshopper",
    "blurb": "It sways its head to judge a distance, then loads its jump to match.",
-   "card": "style/cards/hopper.svg"
+   "card": "style/cards/hopper.svg",
+   "question": "Can peering judge how far to jump?"
   },
   {
    "path": "bolt/echo.html",
@@ -128,7 +136,8 @@
    "rank": "card",
    "title": "Knock twice",
    "blurb": "Feed BOLT, tire it out or let it go hungry. The same knock sends it different ways.",
-   "card": "style/cards/bolt-echo.svg"
+   "card": "style/cards/bolt-echo.svg",
+   "question": "Does hunger change what the same knock means?"
   },
   {
    "path": "bolt/taps.html",
@@ -136,7 +145,8 @@
    "rank": "card",
    "title": "The little sandworm",
    "blurb": "Plant a thumper. BOLT learns its rhythm between rolls and follows it through the sand.",
-   "card": "style/cards/bolt-taps.svg"
+   "card": "style/cards/bolt-taps.svg",
+   "question": "Can a rhythm be learned between rolls?"
   },
   {
    "path": "bolt/ear.html",
@@ -144,7 +154,8 @@
    "rank": "card",
    "title": "The toddler ear",
    "blurb": "A still BOLT listens for pairs of knocks, with an ear schooled on its worst sensor first.",
-   "card": "style/cards/bolt-ear.svg"
+   "card": "style/cards/bolt-ear.svg",
+   "question": "Does schooling on the worst sensor first help?"
   },
   {
    "path": "fly/rhythm.html",
@@ -152,7 +163,8 @@
    "rank": "card",
    "title": "Who gets the next flash?",
    "blurb": "Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?",
-   "card": "style/cards/fly-rhythm.svg"
+   "card": "style/cards/fly-rhythm.svg",
+   "question": "Can a stranger steal the fly’s attention?"
   },
   {
    "path": "antennae/",
@@ -160,7 +172,8 @@
    "rank": "card",
    "title": "Antennae that scan",
    "blurb": "Feelers swept by the bug’s own clock help it out of a jam in the wood pile.",
-   "card": "style/cards/antennae.svg"
+   "card": "style/cards/antennae.svg",
+   "question": "Can sweeping feelers get a bug out of a jam?"
   },
   {
    "path": "reverse/",
@@ -168,7 +181,8 @@
    "rank": "card",
    "title": "Backing out",
    "blurb": "Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.",
-   "card": "style/cards/reverse.svg"
+   "card": "style/cards/reverse.svg",
+   "question": "When should a long bug walk backwards?"
   },
   {
    "path": "bend/",
@@ -176,7 +190,8 @@
    "rank": "card",
    "title": "Turning by bending",
    "blurb": "A bend starts at the head and travels down the body as the bug walks.",
-   "card": "style/cards/bend.svg"
+   "card": "style/cards/bend.svg",
+   "question": "Can a bend travel down a body to turn it?"
   },
   {
    "path": "tentacle-skin/",
@@ -184,7 +199,8 @@
    "rank": "card",
    "title": "A skin for the tentacle",
    "blurb": "Touch cells with their own spacing: one skin fits every arm size.",
-   "card": "style/cards/tentacle-skin.svg"
+   "card": "style/cards/tentacle-skin.svg",
+   "question": "Can one skin fit every arm size?"
   },
   {
    "path": "catalog/",
@@ -192,7 +208,8 @@
    "rank": "feature",
    "title": "The parts shelves",
    "blurb": "Every trained part, drawn from its learned points, with a card: what it does, how well, on how many seeds.",
-   "card": "style/cards/catalog.svg"
+   "card": "style/cards/catalog.svg",
+   "question": "What does each part do, and how sure are we?"
   },
   {
    "path": "bestiary/",
@@ -200,7 +217,8 @@
    "rank": "feature",
    "title": "Bestiary",
    "blurb": "Every working creature as a little diagram of the parts it is made of and the ports that join them.",
-   "card": "style/cards/bestiary.svg"
+   "card": "style/cards/bestiary.svg",
+   "question": "Which parts make which animals?"
   },
   {
    "path": "vision/",
@@ -208,7 +226,8 @@
    "rank": "card",
    "title": "Eyes",
    "blurb": "An insect eye as a ring of units sharing one rule: where the light is and which way the world slides.",
-   "card": "style/cards/vision.svg"
+   "card": "style/cards/vision.svg",
+   "question": "Can one shared rule make an eye?"
   },
   {
    "path": "flyvision/",
@@ -216,7 +235,8 @@
    "rank": "card",
    "title": "Seeing what you cause",
    "blurb": "One cell predicts what the bug’s own turn will look like; another turns to make the world move as it wants.",
-   "card": "style/cards/flyvision.svg"
+   "card": "style/cards/flyvision.svg",
+   "question": "Can a bug tell its own motion from the world’s?"
   },
   {
    "path": "memory/",
@@ -224,7 +244,8 @@
    "rank": "card",
    "title": "Memory rings",
    "blurb": "A relay closed into a ring holds a bit. One twist in the ring makes it a clock.",
-   "card": "style/cards/memory.svg"
+   "card": "style/cards/memory.svg",
+   "question": "Can a ring remember, and a twist make it a clock?"
   },
   {
    "path": "neurons/",
@@ -232,7 +253,8 @@
    "rank": "card",
    "title": "A chooser",
    "blurb": "Some points calm their neighbours. A ring of them picks one option among several.",
-   "card": "style/cards/neurons.svg"
+   "card": "style/cards/neurons.svg",
+   "question": "Can calming neighbours pick one option?"
   },
   {
    "path": "habit/",
@@ -240,7 +262,8 @@
    "rank": "card",
    "title": "Getting used to it",
    "blurb": "A link that tires of its own traffic: the ring stops startling at a repeated touch, not at a new one.",
-   "card": "style/cards/habit.svg"
+   "card": "style/cards/habit.svg",
+   "question": "Can a link get used to a repeated touch?"
   },
   {
    "path": "decide/",
@@ -248,7 +271,8 @@
    "rank": "card",
    "title": "Choosing",
    "blurb": "Two small cells read hunger, tiredness and fear and pick: forage, flee or rest.",
-   "card": "style/cards/decide.svg"
+   "card": "style/cards/decide.svg",
+   "question": "Can two small cells weigh hunger, fear and tiredness?"
   },
   {
    "path": "channels/",
@@ -256,7 +280,8 @@
    "rank": "card",
    "title": "Two messages, one path",
    "blurb": "Two wants travel down one cord without mixing, when their carriers are at right angles.",
-   "card": "style/cards/channels.svg"
+   "card": "style/cards/channels.svg",
+   "question": "Can two messages share one path?"
   },
   {
    "path": "tm/",
@@ -264,7 +289,8 @@
    "rank": "card",
    "title": "An imprecise Turing machine",
    "blurb": "A binary counter run by trained volumes along a tape, checked step by step.",
-   "card": "style/cards/tm.svg"
+   "card": "style/cards/tm.svg",
+   "question": "Can trained volumes run a Turing machine?"
   },
   {
    "path": "lab/",
@@ -272,7 +298,8 @@
    "rank": "card",
    "title": "Make your own brain",
    "blurb": "Wire real trained units together and watch a bug live with the brain you built.",
-   "card": "style/cards/lab.svg"
+   "card": "style/cards/lab.svg",
+   "question": "What happens with a brain you wire yourself?"
   },
   {
    "path": "energy/",
@@ -280,7 +307,8 @@
    "rank": "card",
    "title": "Energy balance",
    "blurb": "How much activity and information crosses each join, creature by creature.",
-   "card": "style/cards/energy.svg"
+   "card": "style/cards/energy.svg",
+   "question": "Where does activity and information flow?"
   },
   {
    "path": "volume/seams.html",
@@ -288,7 +316,8 @@
    "rank": "feature",
    "title": "How seams work",
    "blurb": "Twist one join of a trained loop and it computes something else. No retraining.",
-   "card": "style/cards/volume-seams.svg"
+   "card": "style/cards/volume-seams.svg",
+   "question": "Can a twist change what a loop computes?"
   },
   {
    "path": "volume/",
@@ -296,7 +325,8 @@
    "rank": "feature",
    "title": "Volume viewer",
    "blurb": "Points, not wires: neurons placed by training, hearing their neighbours through one distance curve.",
-   "card": "style/cards/volume.svg"
+   "card": "style/cards/volume.svg",
+   "question": "What does a trained volume look like?"
   },
   {
    "path": "volume/moire.html",
@@ -304,7 +334,8 @@
    "rank": "card",
    "title": "The listening tree",
    "blurb": "Move a firefly among 128 leaves. Two rhythms scan the rim and find it.",
-   "card": "style/cards/volume-moire.svg"
+   "card": "style/cards/volume-moire.svg",
+   "question": "Can two rhythms find a firefly?"
   },
   {
    "path": "volume/router.html",
@@ -312,7 +343,8 @@
    "rank": "card",
    "title": "A tree that routes",
    "blurb": "Signals choose their way down a curved tree.",
-   "card": "style/cards/volume-router.svg"
+   "card": "style/cards/volume-router.svg",
+   "question": "Can a curved tree route signals?"
   },
   {
    "path": "volume/comparison.html",
@@ -320,7 +352,8 @@
    "rank": "card",
    "title": "Comparing",
    "blurb": "Greater than, equal to, and a chain of local swaps.",
-   "image": "volume/comparison-sockets.png"
+   "image": "volume/comparison-sockets.png",
+   "question": "Can local swaps compare and sort?"
   },
   {
    "path": "density/",
@@ -328,7 +361,8 @@
    "rank": "card",
    "title": "Parts as fields",
    "blurb": "Why parts broke when thinned out, and how smooth fields of points fixed it.",
-   "card": "style/cards/density.svg"
+   "card": "style/cards/density.svg",
+   "question": "Why did parts fail when thinned, and what fixed it?"
   },
   {
    "path": "method/",
@@ -376,7 +410,8 @@
    "rank": "card",
    "title": "What did the reader hear?",
    "blurb": "Small language models routing questions to each other: swap two examples and see the answer flip.",
-   "card": "style/cards/hive.svg"
+   "card": "style/cards/hive.svg",
+   "question": "Do small language models really read the examples?"
   },
   {
    "path": "calib/",
@@ -384,7 +419,8 @@
    "rank": "card",
    "title": "The sleep probe",
    "blurb": "Recalibrating frozen parts without retraining: a part listens to itself and sets one gain.",
-   "card": "style/cards/calib.svg"
+   "card": "style/cards/calib.svg",
+   "question": "Can a part recalibrate itself while it sleeps?"
   },
   {
    "path": "fly/rhythm-lab.html",

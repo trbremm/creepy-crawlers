@@ -16,6 +16,9 @@
     '<path d="M6.2 22.2 2.6 25.6" stroke="#c0391b" stroke-width="3" stroke-linecap="round"/>' +
     '<circle cx="16" cy="16" r="2.6" fill="currentColor" opacity=".8"/></svg>';
 
+  // the question a toy asks, shown in the bar (pages.json "question"): a small burnt hook
+  var QMARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 5.6C5.4 3.6 7 2.6 8.6 2.8c1.8.2 2.8 1.7 2.4 3.2-.4 1.4-2.2 1.9-2.8 3.1-.2.5-.2 1-.2 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="13.2" r="1.2" fill="currentColor"/></svg>';
+
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -54,6 +57,8 @@
       if (lv) crumb += '<a class="cc-tag lv-' + lv.id + '" href="' + root + '#' + lv.id + '">' + esc(lv.title) + '</a>';
       if (parent) crumb += '<span class="sep">/</span><a href="' + root + parent.path + '">' + esc(parent.title) + '</a>';
       crumb += '<span class="sep">/</span><b>' + esc(page.title) + '</b>';
+      var q = page.question;
+      if (q) crumb += '<span class="cc-q" title="The question this page asks">' + QMARK + esc(q) + '</span>';
     }
     nav.innerHTML = '<a class="cc-mark" href="' + root + '" title="Home">' + MARK + 'Creepy crawlers</a>' +
       '<span class="cc-crumb">' + crumb + '</span>' +

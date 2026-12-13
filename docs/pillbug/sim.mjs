@@ -35,6 +35,14 @@ export function course(kind = 'mixed', seed = 12, aperture) {
     }
     return { kind, start, heading, stones, ...ground };
   }
+  if (kind === 'hills') {
+    // Smooth rolling hills on bare ground: two mounds and a hollow, no gravel.
+    // Same frozen parts as the hillside; only the ground shape is new.
+    const bump = ([x, y], cx, cy, h, r) => h * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / r);
+    const height = point => bump(point, 1.15, 0.72, 0.10, 0.14) + bump(point, 2.00, 1.10, 0.12, 0.18)
+      - bump(point, 1.70, 0.50, 0.06, 0.10);
+    return { kind, start, heading, stones: [], roughness: () => 0, spatial: true, height };
+  }
   const stripe = kind === 'gravel' ? [0, WIDTH] : [0.98 + offset * 0.10, 1.65 + offset * 0.10];
   const roughness = ([x]) => kind !== 'smooth' && x >= stripe[0] && x <= stripe[1] ? 1 : 0;
   return { kind, stripe, roughness, start, heading, stones: [] };
