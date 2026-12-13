@@ -7,7 +7,9 @@ trace recorded from it.
 A clash runs when every situation value is a number on a port the board takes as input, or on an
 internal port the board can be clamped at (CLAMPS: the node that carries the port becomes a held
 input; a ring port is clamped on every element; an arrow value clamps its x, the only part the next
-op reads). A situation holds its values from its tick on (0 before); "pulse": true sets them on that
+op reads). A ring port takes one value per element (a list as long as the ring) in a situation, and an expect
+interval may be one [lo, hi] per element, so a mis-wired element cannot hide behind a shared value.
+A situation holds its values from its tick on (0 before); "pulse": true sets them on that
 tick only; "note" is a comment. Expect rows: {port, tick, case, interval}; {port, tick, differ: [a, b],
 min_gap} (cases a and b at least min_gap apart); {port, case, flip: [t1, t2]} (the sign changes
 between the two ticks). A ring port in `expect` must hold on every element. Prose situations or rules are reported as not runnable (a
@@ -150,8 +152,15 @@ def _sits(sit, ports, clamps):
         for k, v in st.items():
             if k in ("tick", "pulse", "note"):
                 continue
-            x = float(v[0] if isinstance(v, list) else v)
             names = [f"{k}__{i}" for i in range(len(clamps[k]))] if k in clamps else [k]
+            ring = isinstance(v, list) and (ports or {}).get(k, {}).get("code") == "ring"
+            if ring:   # one value per element, so a mis-wired element can show (L56)
+                if len(v) != len(names):
+                    raise ValueError(f"situation {k}: {len(v)} values for {len(names)} elements")
+                for n, x in zip(names, v):
+                    vals[n] = float(x)
+                continue
+            x = float(v[0] if isinstance(v, list) else v)   # an arrow clamps its x
             for n in names:
                 vals[n] = x
         out.append((t0, pulse, vals))
@@ -199,8 +208,11 @@ def clashes(sheet, board, probes=None, clamps=None):
             size = ports[e["port"]].get("size", 0)
             if "interval" in e:
                 vals = _read(runs[e["case"]][e["tick"]], e["port"], size)
-                lo, hi = e["interval"]
-                ok &= all(lo <= x <= hi for x in vals)
+                iv = e["interval"]
+                per = iv if isinstance(iv[0], list) else [iv]*len(vals)   # per-element intervals on a ring
+                if len(per) != len(vals):
+                    raise ValueError(f"{path}: {len(per)} intervals for {len(vals)} elements of {e['port']}")
+                ok &= all(lo <= x <= hi for x, (lo, hi) in zip(vals, per))
                 worst.append([round(min(vals), 4), round(max(vals), 4)])
             elif "differ" in e:
                 a, b = (_read(runs[c][e["tick"]], e["port"], size) for c in e["differ"])
