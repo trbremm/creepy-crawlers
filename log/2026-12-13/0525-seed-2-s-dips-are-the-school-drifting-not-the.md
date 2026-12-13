@@ -24,7 +24,7 @@ Follows LOG 2026-12-13 (entry "Own senses, shelf adders and growth together"). C
 | 3 | all | 0 (toddler) every time | as before | as before |
 
 - **Prediction failed for seed 2**: the three-quarter dip is gone (16/16, 61/64), but the half size got worse (8 vs 12) and the adult is unchanged (8/16, 31/64). Seeds 1 and 3 unchanged.
-- **Selection almost always keeps the toddler's gains** (12 of 12 choices for seeds 1 and 3, 3 of 4 for seed 2). After the toddler, the 6 ES generations per size never beat the toddler set on selection worlds. This repeats the 12-12 lesson from a new angle: school the smallest body, then grow it with the gains frozen and only the sense re-learned.
+- **Selection almost always keeps the toddler's gains** (8 of 8 real choices for seeds 1 and 3, 3 of 4 for seed 2: 11 of 12). After the toddler, the 6 ES generations per size never beat the toddler set on selection worlds. This repeats the 12-12 lesson from a new angle: school the smallest body, then grow it with the gains frozen and only the sense re-learned.
 - **Seed 2's 8/16 is one side, every time** (`/tmp/sides.py`, stored theta and map per row): left 8/8 at every size, right 0/8 at .25, .5 and 1 (8/8 at .75). The same gains recover both sides on the toddler, so the school is not the cause; the falsifier fired.
 - Right-sole sense error during the lift (`single_stance_error`, world 900000, RMS in L): seed 2 right .025 / .015 / .018 / .038 at .25 / .5 / .75 / 1, left .008-.015. Worse on the right at .25 and 1, but not at .5, where it still fails. So RMS error alone does not explain it; a bias in a particular direction may. Seed 1 is .005-.02 on both sides.
 
