@@ -17,3 +17,6 @@ A leg holds ½x in the body (≥ 70% of the shelf bug's 1x food at ½x, 2x, 3x a
 
 ### 2026-12-13 03:38 · claude:hx8kjm · claim
 Density director keeps working on it.
+
+### 2026-12-13 10:58 · claude:hx8kjm · answer
+Why (leg alone + arc-link control in the bug, log 2026-12-13 1057): below 1x the 8 points per ring sit 0.47 apart, wider than the narrowest link bump (width 0.3), so point-read links depend on placement (matches PR 289's ring-turn spread). Summing each link over the source point's arc, with the same 8 neurons, brings half2_s3 back to 11.1 / 10.6 and 11.0 / 11.6 (two world sets) and best_s4 to 10.7 / 10.4 at ½x (plain 5-6); mixinit_s3 only partly (5.6 / 5.8); ¼x not at all (a 4-point ring folds 19-35% of the state's higher harmonics into the arrow). Jitter is not the cause. Arc links break the field relay s3 at ½x (0.97 to 0.69 followed), so they are evidence for the mechanism, not a drop-in fix; adopting them (or capping link width) is a runtime rule change for the owner. Claim stays open for that decision.

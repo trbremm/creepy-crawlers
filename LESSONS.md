@@ -52,6 +52,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L26** The field leg's ½x loss sits inside the leg's own slices, not its connections, and starts anywhere below 1x (¾x = ½x). **Do:** fix the part's interior, not the port. ([density curve](log/2026-12-13/0342-field-leg-density-curve-the-loss-starts-below-1x.md), [debt item](debt/research/2026-12-13-field-leg-still-fails-at-half-density.md)) · fires on: `library/leg*` `~leg_field`
 - **L27** A whole creature can starve on any jittered cloud, even at 1x, while each part passes alone. **Do:** test the creature on jittered clouds at ½x-3x, not only the exact 1x sample. ([reference bug](log/2026-12-13/0132-reference-bug-retrofit-results.md)) · fires on: `library/bug_density.py` `library/refbug.py` `walk/web/*`
 - **L28** Heads on a closed two-way ring die at ½x, and it is not a gain problem. **Do:** read the debt item before another gain sweep on ring heads. ([dial heads](debt/research/2026-12-12-dial-heads-die-at-half-density.md)) · fires on: `decide/*` `~dial`
+- **L43** Below 1x a field part behaves like its sample: 8 points per ring sit wider apart than the narrowest link bump, so each placement is a different part. Arc links (each point stands for its arc) restore the leg at ½x with the same 8 neurons, but break a relay. **Do:** check link width vs sparsest spacing before schooling harder. ([why](log/2026-12-13/1057-why-the-field-leg-fails-below-1x-a-link-bump.md)) · fires on: `library/fieldpart.py` `~field_`
 
 ## Senses
 
