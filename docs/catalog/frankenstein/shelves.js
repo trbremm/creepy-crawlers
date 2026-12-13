@@ -8,7 +8,8 @@ const FRANKENSTEIN = {
   "decisions": "Decisions & priorities",
   "navigation": "Navigation & steering",
   "motion": "Movement & coordination",
-  "signals": "Signal processing & wiring"
+  "signals": "Signal processing & wiring",
+  "unassigned": "Needs classification"
  },
  "made_of": {
   "volume": "Trained point-cloud volume: local links in space, runs at other densities and sizes",
@@ -3144,6 +3145,96 @@ const FRANKENSTEIN = {
    },
    "metadata": "library/parts/follow_chain_avg_s3.json",
    "weights": "library/parts/follow_chain_avg_s3.pt"
+  },
+  {
+   "id": "foppose_L1H3_s1",
+   "declared": "foppose_L1H3_s1",
+   "job": "oppose",
+   "label": "oppose",
+   "shelf": "unassigned",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "whole arrow"
+   },
+   "bar": null,
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/foppose_L1H3_s1.json",
+   "weights": "library/parts/foppose_L1H3_s1.pt"
+  },
+  {
+   "id": "foppose_L1H3_s2",
+   "declared": "foppose_L1H3_s2",
+   "job": "oppose",
+   "label": "oppose",
+   "shelf": "unassigned",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "whole arrow"
+   },
+   "bar": null,
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/foppose_L1H3_s2.json",
+   "weights": "library/parts/foppose_L1H3_s2.pt"
+  },
+  {
+   "id": "foppose_L1H3_s3",
+   "declared": "foppose_L1H3_s3",
+   "job": "oppose",
+   "label": "oppose",
+   "shelf": "unassigned",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1
+    ],
+    "out_code": "whole arrow"
+   },
+   "bar": null,
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/foppose_L1H3_s3.json",
+   "weights": "library/parts/foppose_L1H3_s3.pt"
   },
   {
    "id": "frelay_L1H3_s1",
