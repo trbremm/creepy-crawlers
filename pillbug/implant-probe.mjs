@@ -85,8 +85,7 @@ for(const task of ['short','long','smooth','spatial',.98,1.05,'shuttle']) for(co
   }
   if(task==='shuttle') assert.ok(c.choices[1]<0 && a.choices[1]>0);
   if(['smooth','spatial',.98,1.05].includes(task)) {
-    // 12-13: rolling uphill now pays for height (ENERGY.climb); the hillside trip of seed 3 went 27.1 -> 33.2 s.
-    assert.ok(a.arrival!==null && a.arrival<(task==='spatial'?40:30));
+    assert.ok(a.arrival!==null && a.arrival<30);
     assert.deepEqual(a.trace,c.trace);
   }
 }
