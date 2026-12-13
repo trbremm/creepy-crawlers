@@ -258,7 +258,7 @@ function show(state) {
   $('grownRow').hidden = $('grownNote').hidden = !state.grown;
   if (state.grown) {
     const g = state.grown, n = x => x.toFixed(2);
-    $('grownNote').textContent = `roll ${n(g.rates.roll[0])} · walk ${n(g.rates.walk[0])} per m · uphill roll ${n(g.rates.up.roll)} · walk ${n(g.rates.up.walk)} · getting going ${n(g.switchCost)} · stone memory ${g.cells} cells`;
+    $('grownNote').textContent = `roll ${n(g.rates.roll[0])} · walk ${n(g.rates.walk[0])} per m · uphill roll ${n(g.rates.up.roll)} · walk ${n(g.rates.up.walk)} · getting going ${n(g.switchCost)} · stone memory ${g.cells} cells · stalls felt ${g.stalls}${g.rolls ? ` · counts on a roll lasting ${n(g.reach)} m` : ''}${g.frustration > 0 ? ' (stuck now)' : ''}`;
   }
   if (state.local) $('load').textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(' · ');
   $('scent').textContent = percent(state.senses.scent);
