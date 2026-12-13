@@ -43,6 +43,8 @@
           <tr><td>The designer's own test bands on the hand board</td><td class="no">4 pass, 1 fail (one joint overshoots: .506 against .50)</td><td>exact replay</td></tr>
           <tr><td>Wrong builds killed by the test cases</td><td id="mut">hand sheet 17 of 21; generated 13 of 21 (its 4 misses sit on the one line whose band fails the correct board)</td><td>standard mutants of the two-cord board</td></tr>
           <tr><td>A body the rules never saw (the library bug)</td><td class="no">0 of 6 lines with the fish rules; 5 of 6 after adding 3 general rules (the leg twist, found by the arena search, is missing)</td><td>1 body</td></tr>
+          <tr><td>A small language model reads part ports (40 descriptions)</td><td>no examples: 2-4 of 32 fully right, and its misreads left the fish without a body wave; 8 examples: 16-17 of 32, same plans as the text parser</td><td>1 model, 2 prompts</td></tr>
+          <tr><td>The compiler's DNA (a body card) checked by a real checker (CUE)</td><td class="ok">13 of 13 broken cards refused with the field named (the designer stopped on 3, built from 10 anyway); 3 well-formed cards with the wrong meaning pass, as predicted</td><td>2 bodies, mutants by the schema's author</td></tr>
           <tr><td>Predicted time from steer to the tail</td><td class="ok">12 ticks predicted, 12 measured (deadline 15)</td><td>exact replay</td></tr></table>
         <p>Rules and their evidence: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/autobrain/README.md">autobrain/README.md</a>. Lessons used: L03, L05, L08, L50, L60, L61, L71, L72, L80, L97, L98, L100, L101, L102.</p>
       </details>
