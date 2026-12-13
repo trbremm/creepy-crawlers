@@ -1,0 +1,5 @@
+## 2026-12-12 23:56 — BOLT host characterization and simulation checks
+
+sphero/hardware.py scan with the existing temporary Sphero venv found no BOLT or SPRK+. No device connected or driven. Existing live calibration data were simulated. Added host send and SDK return times to hardware.py, characterize.py reads one JSONL trial, and check_rocking.py checks synthetic data, motor symmetry, withholding motion and exact replay. python -m unittest sphero.check_hardware sphero.check_rocking passed 13 tests. Irregular 2 Hz synthetic pitch with decay 1.2/s recovered within .005, still trace rejected, simulated 30 ms SDK call and 80-180 ms first motion bracket recovered. No measured radio latency.
+
+Next comparison, timing only. Use the same ideal rate feedback, change just the sample period then command delay on 240 new worlds seed 908722. Predict the 5 ms arm beats the delayed arm in median RMS, even with identical sensors. If not, revisit the sensor advantage. Keep this separate from the frozen policy exam.

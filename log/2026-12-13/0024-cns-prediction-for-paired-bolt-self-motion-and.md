@@ -1,0 +1,8 @@
+## 2026-12-13 00:24 — CNS prediction for paired BOLT self-motion and tap replay
+
+
+Will the creature mistake its own roll for a knock before need or mood even enters the choice? I expect attitude correction to remove rocking but leave acceleration at a reversal. A second rolling twin driven solely by issued commands with reduced motor gain should remove more false onsets without losing timely taps. Keep the simpler arm if the extra context fails that comparison.
+
+Starting at 3d35d110, [§1.3 and §4.3](../../BACKLOG.md). Run node cns/sense.cjs on 72 paired synthetic rolls at 50 Hz (3 noise seeds × 3 pitches × 2 mirrored command profiles × 4 strike conditions). Each tap has an identical no-tap twin. Compare a fixed resting gravity vector, estimated gravity alignment, and alignment plus predicted self-motion. All use a 0.14 g threshold on residual magnitude and the same rising-edge rule. Count one hit from onset through +2 ticks (40 ms) and every unmatched onset as false. Also check how many timely hits are absent from the matched quiet trace. Advance only if false events fall and all previously timely tap cases survive. Save the first mistake per arm. Reserve fresh timing, surfaces and actual accelerometry for verification.
+
+The [stationary detector](../../docs/bolt/taps.js) waits 120 ms for quiet, longer than this deadline. Reuse its displacement from resting acceleration, with a causal onset stand-in at the one-bit event port instead. Motor physics comes from [RollingBall](../../docs/bolt/twin.js). Pitch, orientation estimates, sensor noise, strike waveforms, predictor and onset rule are synthetic scaffolds. Fixed replay only. No learned sensor or claim about physical BOLT timing.

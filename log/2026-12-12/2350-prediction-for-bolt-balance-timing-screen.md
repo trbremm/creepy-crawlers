@@ -1,0 +1,3 @@
+## 2026-12-12 23:50 — Prediction for BOLT balance timing screen
+
+Question: could remote timing warrant recruiting an onboard reflex? Principle: test if old corrections reinforce rocking. Compare the same damping rule in a passive rocking toy after a kick with feedback off, ideal 5 ms local, 100 ms remote with no lag, 40 ms fixed lag or matched 0/80 ms jitter. Sweep 1, 2, 3 Hz as hypothetical body rates. Predict at least one rate where steady delay alone worsens final RMS angle vs passive. If only jitter hurts, prioritize measuring tails. If neither hurts, test actual timing before adding a local organ. Synthetic closed loop, no BOLT dynamics inferred.
