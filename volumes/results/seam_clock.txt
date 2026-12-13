@@ -1,0 +1,47 @@
+spontaneous 367 joint period 3 counts at 192..194 [ [ 16, 4 ], [ 16, 0 ], [ 12, 4 ] ]
+phase bound 0.00002439472709333053 cosine margin 0.1769155515251333 safe true
+tie -1e-12 identical true
+tie 1e-12 identical true
+isolated joint period 3 counts at 192..194 [ [ 6, 2 ], [ 8, 2 ], [ 8, 0 ] ]
+phase bound 4.382385062770082e-9 cosine margin 0.17690154335383731 safe true
+tie -1e-12 identical true
+tie 1e-12 identical true
+remove at 0,0 joint period 3 counts at 192..194 [ [ 8, 2 ], [ 8, 0 ], [ 6, 2 ] ]
+phase bound 3.077106479780783e-9 cosine margin 0.17690154504059727 safe true
+tie -1e-12 identical true
+tie 1e-12 identical true
+remove at 11,12 joint period 3 counts at 192..194 [ [ 6, 2 ], [ 8, 2 ], [ 8, 0 ] ]
+phase bound 4.382385062770082e-9 cosine margin 0.17690154335383731 safe true
+tie -1e-12 identical true
+tie 1e-12 identical true
+remove at 32,0 joint period 3 counts at 192..194 [ [ 6, 2 ], [ 8, 2 ], [ 8, 0 ] ]
+phase bound 4.382385062770082e-9 cosine margin 0.17690154335383731 safe true
+tie -1e-12 identical true
+tie 1e-12 identical true
+phase 0 # short active, X long active, o long empty
+......
+.##...
+.#o...
+...o#.
+...##.
+......
+phase 1 # short active, X long active, o long empty
+......
+.##...
+.#X...
+...X#.
+...##.
+......
+phase 2 # short active, X long active, o long empty
+......
+.##...
+.##...
+...##.
+...##.
+......
+live first cell difference -1 late cell period 3 last population 8
+short first cell difference 2 late cell period 2 last population 8
+stop first cell difference 2 late cell period 2 last population 8
+freeze0 first cell difference 3 late cell period 1 last population 8
+freeze1 first cell difference 3 late cell period 1 last population 8
+freeze2 first cell difference 2 late cell period 2 last population 8
