@@ -43,3 +43,9 @@ seems to favour pooled motion. Candidate next steps for the owner to choose: (a)
 neighbouring lamina columns (a named hand scaffold, like the hand detector) and a school to replace it later; (b) a medulla with two
 strata (delay + compare, vision.md: the earlier motion work needed a delayed second stratum); (c) leave figure-from-flow and use
 brightness contrast (0.60-0.64) for figures.
+
+Notes (~06:35). (1) `results/gmed_local_bpsign_s*.json` hold localmed's built-in tests, which pair the medulla with glam_s2, the wrong
+lamina: ignore their 'figure'/'signs' blocks; the numbers above come from `oppose.py` with LAM=glam_bp_s<k>
+(`results/oppose_probe_bpsign_s*.json`). (2) Codex (codex:nightlamina) reframed the band-pass lamina lead while this ran: on matched fresh
+scenes across densities the slower code scores 64-65% vs the old 56% (raw image 70%), 3/3 seeds; the 70% bar does not hold
+(log/2026-12-13/0420-...). My per-density worlds were different pictures at each density. The site now carries the matched numbers.
