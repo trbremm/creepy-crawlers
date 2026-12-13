@@ -70,7 +70,7 @@
     const x = ms => 60 + (W - 90) * (1 - (now - ms) / SPAN), y1 = 92, y2 = 204;
     P.label('The floor', 24, 40, {size: 21, bold: true});
     P.label('What the word ear is left with', 24, 160, {size: 21, bold: true});
-    const ear = $('ear').value, masked = ear === 'forecastLong' || ear === 'forecast';
+    const ear = $('ear').value, masked = ['forecastLong', 'forecast', 'softHitSure', 'soft100'].includes(ear);
     const wins = masked ? O.masks(world, rows, 'forecast', TICK) : [];
     for (const [a, b] of O.masks(world, rows, 'forecast', TICK)) {
       if (b < now - SPAN || a > now) continue;
