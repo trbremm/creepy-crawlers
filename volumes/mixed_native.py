@@ -47,6 +47,8 @@ GEOMETRY = {   # C++ for mixed_board.geometry, same operation order
     "scale_xy": "Pair{{{1}*{0}[0], {2}*{0}[1]}}",
     "plus": "Pair{{{0}[0]+{1}[0], {0}[1]+{1}[1]}}",
     "switch": "({0}[0] >= 0.5 ? {1} : {2})",
+    "times": "Pair{{{0}[0]*{1}[0], 0.}}",
+    "over": "Pair{{{0}[0]/std::max({1}[0], {2}), 0.}}",
 }
 
 

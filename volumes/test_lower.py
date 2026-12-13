@@ -1,0 +1,137 @@
+"""Lowering helpers (volumes/lower.py): the fish's hand demodulator as declared board nodes, against
+water/twowant.py's own Delay and Mean classes (needs torch, which twowant imports)."""
+import math
+import unittest
+
+from . import artifacts as api
+from . import lower
+from .mixed_board import MixedRunner
+
+
+def demod_board():
+    nodes = {}
+    s = lower.demodulator(nodes, "@cord", "@y", 16, 0, "1/2", "steer")
+    v = lower.demodulator(nodes, "@cord", "@y", 16, 4, "1/2", "vigour", lo=0, hi="3/2")
+    return {"version": 1, "description": "test: the two-want fish's demodulator for one joint",
+            "parts": {"cord": {"kernel": "strip", "id": "relay_avg_s3", "density": 1}},
+            "entry": "joint",
+            "modules": {"joint": {"inputs": {"cord": "dip64", "y": "dip64", "head": "dip64"},
+                                  "nodes": {**nodes,
+                                            "relay": {"op": "cord", "inputs": ["@head"]}},
+                                  "outputs": {"steer": {"type": "dip64", "source": s},
+                                              "vigour": {"type": "dip64", "source": v},
+                                              "relay": {"type": "dip64", "source": "relay.out"}}}}}
+
+
+class Demodulator(unittest.TestCase):
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_matches_the_fishs_hand_demodulator(self):
+        import sys
+        import numpy as np
+        from .strip import ROOT
+        sys.path.insert(0, str(ROOT/"water"))
+        import twowant as TW
+        runner = MixedRunner(api.build(demod_board())["payload"]["board"])
+        yq, mI, mQ, mYI, mYQ = TW.Delay(1, 4), TW.Mean(1), TW.Mean(1), TW.Mean(1), TW.Mean(1)
+        worst = 0.
+        for t in range(200):
+            y = math.cos(2*math.pi*t/16 + .3)
+            sw, vw = (.7 if t < 90 else -.4), (.3 if t < 50 else 1.1)
+            cord = .5*(sw*y + vw*math.cos(2*math.pi*(t-4)/16 + .3))   # both wants on the joint's own carrier copy
+            refQ = yq.step(np.array([y]))
+            s = mI.step(np.array([cord*y]))/(TW.G*np.maximum(mYI.step(np.array([y*y])), 1e-3))
+            v = mQ.step(cord*refQ)/(TW.G*np.maximum(mYQ.step(refQ*refQ), 1e-3))
+            s, v = float(np.clip(s, -1.5, 1.5)[0]), float(np.clip(v, 0, 1.5)[0])
+            got = runner.step(dict(cord=cord, y=y, head=0.))
+            worst = max(worst, abs(got["steer"] - s), abs(got["vigour"] - v))
+        self.assertLess(worst, 1e-12)
+        self.assertAlmostEqual(got["steer"], -.4, delta=.1)    # it decodes the wants, not just copies the math
+        self.assertAlmostEqual(got["vigour"], 1.1, delta=.1)
+
+    @unittest.skipUnless(__import__("shutil").which(__import__("os").environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native_matches(self):
+        import tempfile
+        from pathlib import Path
+        from .native_board import NativeHandle, build
+        payload = api.build(demod_board())["payload"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = build(payload["board"], Path(temp)/"brain.so")
+            self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class FishFromPlan(unittest.TestCase):
+    """volumes/ladder/twowant.{sheet,plan}.json lowered (volumes/lower.py) -> volumes/held/fish_twowant.json."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from .strip import ROOT
+        L = ROOT/"volumes"/"ladder"
+        cls.sheet = json.loads((L/"twowant.sheet.json").read_bytes())
+        cls.plan = json.loads((L/"twowant.plan.json").read_bytes())
+        cls.board, cls.gaps = lower.lower_twowant(cls.sheet, cls.plan)
+        cls.held = json.loads((ROOT/"volumes"/"held"/"fish_twowant.json").read_bytes())
+        cls.held_gaps = json.loads((ROOT/"volumes"/"held"/"fish_twowant.gaps.json").read_bytes())
+
+    def test_lowering_reproduces_the_held_board_and_gaps(self):
+        self.assertEqual(self.board, self.held)
+        self.assertEqual(self.gaps, self.held_gaps)
+        self.assertEqual(sorted(g["want"] for g in self.gaps),
+                         ["/fish/head/locate", "/fish/head/turn", "/fish/head/vigour"])
+
+    def test_round_trip_rederives_the_plan(self):
+        """board -> plan view equals the plan's own view, minus the lines left as gaps"""
+        skip = {g["want"] for g in self.gaps}
+        self.assertEqual(lower.rederive(self.held), lower.plan_view(self.plan, skip))
+
+    def test_missing_parameter_is_refused(self):
+        import copy
+        sheet = copy.deepcopy(self.sheet)
+        for s in sheet["scope"]["scopes"]:
+            for w in s.get("wants", []):
+                w.get("params", {}).pop("G", None)
+        with self.assertRaises(lower.Gap):
+            lower.lower_twowant(sheet, self.plan)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_board_is_the_hand_fish(self):
+        """against water/twowant.py TwoWantFish (shared_wave, brain 2, 1x) in float64, head bypassed:
+        300 ticks, steer and vigour both switching"""
+        import sys
+        import numpy as np
+        import torch
+        from .strip import ROOT
+        for d in ("water", "library"):
+            sys.path.insert(0, str(ROOT/d))
+        import twowant as TW
+        runner = MixedRunner(api.build(self.held)["payload"]["board"])
+        fish = TW.TwoWantFish("shared_wave", 2, 1.0, np.random.default_rng(0))   # built in float32, as exported
+        old = torch.get_default_dtype()
+        torch.set_default_dtype(torch.float64)
+        try:
+            for st in (fish.clock.st, fish.wave.st, fish.cord.st):
+                for k, v in list(vars(st).items()):
+                    if torch.is_tensor(v) and v.is_floating_point():
+                        setattr(st, k, v.double())
+            for obj, k in ((fish, "c_prev"), (fish, "head"), (fish.clock, "h"), (fish.clock, "prev"),
+                           (fish.wave, "h"), (fish.cord, "h")):
+                setattr(obj, k, getattr(obj, k).double())
+            steer = [0.]
+            fish.seer.step = lambda eye: steer[0]
+            worst, L = 0., fish.clock.L
+            for t in range(300):
+                steer[0] = .6 if t < 120 else (-.5 if t < 220 else .1)
+                food = t < 90 or t >= 200
+                eye = np.zeros(12)
+                eye[3] = .3 if food else 0.
+                want = fish.step(eye)
+                kick = [math.sin(math.pi*t/L), 0.] if t < L else [0., 0.]
+                got = runner.step(dict(s=steer[0], v=1. if food else TW.CRUISE, kick=kick, closed=float(t >= L)))
+                worst = max(worst, max(abs(got[f"bend{k}"] - float(want[k])) for k in range(12)))
+        finally:
+            torch.set_default_dtype(old)
+        self.assertLess(worst, 1e-12)
