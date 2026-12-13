@@ -22,6 +22,86 @@ detector and cost rule are supplied by [the developer](genome.py).
 Optimization runs at compile time. See the [experiment](../log/2026-12-13/1423-drfrankenstein-grows-a-folded-pulse-circuit.md)
 for the long-delay control, replay and limits.
 
+## Replace a running clock
+
+Try the [compiled pair](results/metamorphosis8/child/morph.json) from the repository root.
+The first four inputs run the toggle clock. The next five run a signed ring.
+
+~~~powershell
+$closed = '{"open":false}'
+(@($closed)*4 + @('"swap"') + @($closed)*5) | python -m volumes run volumes/results/metamorphosis8/child/morph.json
+~~~
+
+Read the flash column as `100000001`. Change `'"swap"'` to `'null'` and
+the restart adds a flash at tick 4. Or replace the input at tick 3 with
+an opening. The packet dies and the swap preserves the silence.
+
+~~~powershell
+(@($closed)*3 + @('{"open":true}', '"swap"') + @($closed)*5) | python -m volumes run volumes/results/metamorphosis8/child/morph.json
+~~~
+
+To reproduce the compiler's choice, start with a separate toggle and ask
+the compiler to grow alternatives. Use new directory names.
+
+~~~powershell
+python -m volumes grow "Flash every 8 ticks" --variant toggle --out parent8
+python -m volumes evolve parent8 --out child8
+python -m volumes verify child8/morph.json
+~~~
+
+The [selection record](results/metamorphosis8/child/selection.json) shows why the
+10-operation toggle gave way to a 7-operation reversing ring. Opening only
+at tick 3 distinguishes the 8-operation plain ring at tick 8. The search
+ranks scheduled operations per tick among these three layouts. The count
+doesn't measure execution time. Try periods 12 and 16 too. Other supported
+even periods have no half-length fold in this grammar. With no cheaper
+equivalent, the output keeps the ancestor and omits `morph.json`.
+
+The child directory includes the chosen standalone `circuit.json`. Its
+`morph.json`, when present, embeds both source artifacts and the transfer
+tables. It starts on the parent. Send the JSON string `"swap"` to switch
+either way between ticks. Send `null` to return to the parent at startup.
+Neither control consumes a tick. The swap reads the current delayed values,
+looks up their behavior class and installs a representative in the other
+layout. Only the active circuit runs. The compiler builds replacements
+before streaming begins.
+
+### Compare your own scalar circuits
+
+~~~powershell
+python -m volumes compare parent8/circuit.json child8/circuit.json
+python -m volumes morph parent8/circuit.json child8/circuit.json --out pair8.json
+python -m volumes verify pair8.json
+~~~
+
+Use DrFrankenstein artifacts from grow or build --target drf. Both commands check the first case of each verified scalar artifact unless
+you pass `--left-case NAME` and `--right-case NAME`. A mismatch reports a
+shortest input trace and exits unsuccessfully. The compiler compares named
+inputs and ordered outputs, including types. It tries every combination
+of up to six flags by default. For scalar inputs, supply `--alphabet rows.json`
+with a JSON array of 1 to 64 distinct complete rows. For example, a single
+scalar port x can use `[{"x":0},{"x":1}]`. Only those rows can be streamed
+through this pair. Restricting the alphabet changes the equivalence claim.
+
+The analysis stops without a plan beyond 1,024 combined reachable states.
+Verification rebuilds the tables and checks output and successor class in
+both directions for every reachable state and allowed input. This covers
+future observations through the selected ports. The target may have a
+different internal history. Learned field boards and native libraries
+remain outside this transfer path. [Research record](../log/2026-12-13/1914-drfrankenstein-swaps-a-running-genome-clock.md).
+
+## Switch a pulse organ in a moving forager
+
+Open the [live organ lab](../docs/volume/organ-lab.html). Patch 1 starts
+before tick 10. Try both swaps there, then try patch 12. The animal's
+growing motor cells keep running. Only the four-tick pulse memory changes.
+
+Run `python -S -m volumes.organ_swap` with Node.js available to compare
+the compiled organ with the original forager. Use `--offset 1` or
+`--offset 3` to change when the swap happens, and `--out NEW_DIRECTORY`
+to save the plan and traces. The default experiment uses 32 mirrored pairs,
+each hungry and fed. [Evidence](../log/2026-12-13/1926-a-forager-swaps-its-pulse-organ-in-mid-stride.md).
+
 ## Grow a reader that turns
 
 This Python experiment needs NumPy. Two senders X and Y repeat one pulse per
