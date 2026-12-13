@@ -94,33 +94,6 @@
       "export_sources": []
     },
     {
-      "key": "critters/danger",
-      "toy": "docs/critters/index.html",
-      "descriptor": "volumes/boards/strip_libbug_danger.json",
-      "out": "docs/critters/compiled/danger.js",
-      "refresh": [],
-      "refreshes": [],
-      "sources": [
-        "library/parts/fsum_L1H3_s1.pt",
-        "library/parts/fsum_L1H3_s3.pt",
-        "volumes/boards/strip/fsum_L1H3_s1.d1.weights.json",
-        "volumes/boards/strip/fsum_L1H3_s3.d1.weights.json",
-        "volumes/boards/strip_libbug_danger.json"
-      ],
-      "variants": {
-        "seed": [
-          1,
-          3
-        ],
-        "density": [
-          1
-        ]
-      },
-      "vary": "parts.add",
-      "vary_id": "fsum_L1H3_s{seed}",
-      "export_sources": []
-    },
-    {
       "key": "critters/scanhold",
       "toy": "docs/critters/index.html",
       "descriptor": "volumes/boards/strip_libbug_scanhold.json",

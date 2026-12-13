@@ -213,6 +213,13 @@ neurons placed in space that hear each other by distance, with structure that ca
   3. **Transfer directional sockets to a local field port.** Unpaired and paired directional sockets passed every tree route, address change and withdrawal through 128 leaves across three frozen checkpoints. One same-phase rival entered both cones at ½× in the 128-leaf field. Check angular clearance under jitter before using the port as a shelf route. [Router replay](docs/volume/router.html#field-transfer) · [Run and controls](log/2026-12-12/0007-unpaired-directional-routing-meets-the-tree-bar.md).
   4. **Test motion shortfall in the Sphero twin.** Adapt the crawler's local command-versus-motion signal to rolling telemetry. Compare impulse-only and shortfall signals on matched free rolls, impacts and sustained obstructions before attaching a reverse controller. Measure false triggers and detection delay, then score resumed motion and escape separately if a controller is tested. [Virtual twin](sphero/README.md) and [reverse probe](log/2026-12-10/1933-short-motor-reversals-restore-motion-but.md).
 
+### 6c. The reference bug (owner 12-12 21:19: retrofit one bug first, only with parts that earned it): **active since 12-12**
+- The critters library bug is the project's reference creature: every new part must prove itself in it. Recipe and status:
+  [`library/REFERENCE_BUG.md`](library/REFERENCE_BUG.md); results log 2026-12-13 01:32. Toy: Build switch before / now / reference.
+- 12-13: off exact 1x it starves on any jittered cloud; legs and clock/wave are the killers; with legs held exact the field clock + wave keep
+  5-8 food at ½x-3x, so **a leg that holds off 1x is the one missing part**. Field scan parts win at ½x (pool lead); the compiled danger join
+  with the field adder lost (more deaths); twist + bend run compiled and tie. Other creatures (spider, grasshopper, water) wait for the owner.
+
 ### 7. Smaller and older lines
 - `sprite/`: pixel-art in-betweening school (12-05, another session; **not committed**).
 - `rings/`: living rings for a camera stage (12-02, done).

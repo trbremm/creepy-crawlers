@@ -10,7 +10,7 @@ for f in glob.glob(f'{D}/*_s{SP}.json'):
     R[(d['build'], d['bug'])] = {w['world']: w for w in d['worlds']}
 lines = []
 for bug in 'ABC':
-    for b in ('before', 'now', 'ref'):
+    for b in ('before', 'now', 'ref', 'refnd'):
         w = R.get((b, bug))
         if not w: continue
         e = [x['eaten'] for x in w.values()]; died = [x['died'] for x in w.values() if x['died']]
@@ -18,11 +18,11 @@ for bug in 'ABC':
         if b != 'before' and R.get(('before', bug)):
             p = R[('before', bug)]; dd = np.array([w[k]['eaten'] - p[k]['eaten'] for k in w if k in p]); se = dd.std(ddof=1) / np.sqrt(len(dd))
             line += f' | vs before {dd.mean():+.2f}, 95% {dd.mean() - 1.96 * se:+.2f}..{dd.mean() + 1.96 * se:+.2f}'
-        if b == 'ref' and R.get(('now', bug)):
+        if b in ('ref', 'refnd') and R.get(('now', bug)):
             p = R[('now', bug)]; dd = np.array([w[k]['eaten'] - p[k]['eaten'] for k in w if k in p]); se = dd.std(ddof=1) / np.sqrt(len(dd))
             line += f' | vs now {dd.mean():+.2f}, 95% {dd.mean() - 1.96 * se:+.2f}..{dd.mean() + 1.96 * se:+.2f}'
         lines.append(line)
-for b in ('before', 'now', 'ref'):
+for b in ('before', 'now', 'ref', 'refnd'):
     ws = [x for bug in 'ABC' for x in (R.get((b, bug)) or {}).values()]
     if ws: lines.append(f'all {b:7s} worlds {len(ws)} food {np.mean([x["eaten"] for x in ws]):5.2f} died {sum(1 for x in ws if x["died"])}')
 txt = '\n'.join(lines); print(txt); open(f'{D}/summary_s{SP}.txt', 'w').write(txt + '\n')

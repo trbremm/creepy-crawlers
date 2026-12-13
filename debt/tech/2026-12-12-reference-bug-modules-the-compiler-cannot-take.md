@@ -19,9 +19,9 @@ cannot be compiled today:
 3. **Eye ring**: `vision.Seer` runs bearing_s3 / steer_s1 on the old `bug/vol.py` Ribbon kernel (summed links). No kernel for it, and its
    parts are 1x-only or density gaps.
 4. **Legs**: leg_s2/s3 have summed links; the board gate refuses them (the IR thread's decision). No field leg passed (0/4, density Director).
-5. **Danger adder**: docs/terrain/adders.js is the fly's legacy adder; `fly_field_adder` kernel exists, a board for it is easy (next here).
+5. **Danger adder**: compiled with the shelf field adder fsum_L1H3 (`strip_libbug_danger.json`), but it cost lives in the toy (39 vs 26 deaths of 72), so the toy keeps the page adder. A board with the toy's own adder part (the fly's sum_avg) is the like-for-like next step.
 
-Count today: 2 of 8 modules of the default bug compile (twist, bend).
+Count: 2 of 8 modules of the default bug run compiled in the toy (twist, bend), plus the scan hold and override when Scan is on.
 
 ## Done when
 

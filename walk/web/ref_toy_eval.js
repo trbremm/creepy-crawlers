@@ -1,5 +1,5 @@
 // node walk/web/ref_toy_eval.js BUILD BUG W0 NW SECS [SPIDER] [TWIST] > out.json : the critters toy's library bug, current or reference build
-// (docs/critters/index.html, its Build buttons: BUILD = before | now | ref), in NW fresh island worlds (seeds W0..W0+NW-1, the same worlds for every
+// (docs/critters/index.html, its Build buttons: BUILD = before | now | ref | refnd (ref with the danger join as the old page adder)), in NW fresh island worlds (seeds W0..W0+NW-1, the same worlds for every
 // build), SECS simulated seconds each, the whole arena running as in the toy (other bugs, spider, pits), default eyes (eye ring + danger eye),
 // bending on. Per world: food eaten by the watched library bug, ticks in water and in pits, how it died and when, and its head every 50 ticks
 // (so two builds can be compared tick for tick). TWIST = cur | ref | none overrides only the twist join (ref = compiled board) for parity checks.
@@ -17,8 +17,8 @@ const [build = 'current', bug = 'A', w0 = 1, nw = 4, secs = 90, spider = 1] = pr
   const res = await pg.evaluate(([build, bug, w0, nw, secs, spider]) => window.__T(`(() => { const build = ${JSON.stringify(build)}, w0 = ${w0}, nw = ${nw}, secs = ${secs}, spider = ${spider};
     const out = [];
     for (let w = w0; w < w0 + nw; w++) {
-      setType('libbug'); libbugSel = ${JSON.stringify(bug)}; libbugEyes = 'd1'; libbugBend = true; libbugBuild = build;
-      window.__seed(1000 + w * 7919); newWorld(); ctl = libBrain(libbugSel, env.ns); ctxSave(WA); if (!spider) pred = null;   // same world for every build
+      setType('libbug'); libbugSel = ${JSON.stringify(bug)}; libbugEyes = 'd1'; libbugBend = true; libbugBuild = build === 'refnd' ? 'ref' : build;
+      window.__seed(1000 + w * 7919); newWorld(); ctl = libBrain(libbugSel, env.ns); if (build === 'refnd' && ctl.danger) ctl.danger.board = null; ctxSave(WA); if (!spider) pred = null;   // same world for every build
       const A0 = WA; let wet = 0, inPit = 0, T = Math.round(secs / 0.02), t = 0; const heads = [];
       for (; t < T && WA === A0 && !A0.dead; t++) { arenaStep(); steps++; if (WA !== A0 || A0.dead) break;
         if (!env.lead) { out.push({ world: w, err: "no lead", t }); break; } const h = env.lead(ctl.reverse)[0];

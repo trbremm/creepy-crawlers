@@ -13,7 +13,7 @@ critters toy's Parts row:
 | --- | --- |
 | before | the parts before 12-12: cord relay_s1-3 and twist angle_s2/s3 (summed 16-point parts), page copies |
 | now | the density Director's swap (PR 204): cord frelay_L1H3 and twist angle_field, baked at 1x, page copies |
-| reference | now, plus the twist joins, bend cells, danger join and (with Scan on) the scan hold and override as **compiled boards** (`volumes/boards/strip_libbug_*.json` -> `docs/critters/compiled/*.js`) |
+| reference | now, plus the twist joins, bend cells and (with Scan on) the field scan hold and override as **compiled boards** (`volumes/boards/strip_libbug_*.json` -> `docs/critters/compiled/*.js`) |
 
 Modules and what each is for (default: bending, eye ring with danger eye, antennae off):
 
@@ -22,14 +22,23 @@ Modules and what each is for (default: bending, eye ring with danger eye, antenn
 | clock ring (rhythm) | wave_invert_s2/s3, 7 slices closed | volume | no: loops refused | fails off exact 1x (chatters at 2x-3x) |
 | wave chain (gait phase down the body) | wave_invert_s2/s3 pieces | volume | no: multi-slice pieces | fails off exact 1x |
 | eye ring + steer (where food is) | bearing_s3 + steer_s1 (old Ribbon kernel) | volume | no kernel | not on the density path |
-| danger join (steer away from water, pits) | shelf arrow adder; reference: fsum_L1H3 field adder | volume | **yes** | field adder holds |
+| danger join (steer away from water, pits) | the fly's arrow adder (page copy) | volume | compiled with fsum_L1H3, but that cost lives in the toy: not used | field adder holds on its bench |
 | cord (steer down the body) | relay / frelay | volume | no: multi-slice pieces | **unused while bending**: legs hear no steer |
 | legs (stride) | leg_s2/s3 | volume | no: summed links, gate refuses | fails off exact 1x; field leg 0/4 |
 | twist join (stroke gain from steer) | angle / angle_field + turn | volume + geometry | **yes** | field holds; while bending it hears steer 0 |
 | bend cells (follow the leader) | follow_chain_avg_s3 | volume | **yes** (= page copy to 9e-8) | holds |
 | scan hold / override (antennae) | hold_d97, override; reference: field | volume | **yes** | field holds; commit is still a hand rule |
 
-So: 9 modules, all but the commit and the glue are trained volumes; 5 of 9 compile.
+So: 9 modules, all trained volumes (the scan's commit, the odometer, servo and joins are hand glue). 4 run compiled in the reference build
+(twist, bend, scan hold, scan override); the danger join compiles but lost.
+
+## Where it stands (2026-12-13, log 01:32)
+
+- Off exact 1x the whole bug starves on any jittered cloud, even 1x jittered. Two modules do it: the legs and the clock/wave. With the legs held
+  exact, the field clock + wave keep 5-8 food (55-75% of exact 1x) at ½x, 1x, 2x and 3x. **A leg that holds off 1x is the one thing missing.**
+- Field scan parts: tie 1x-3x, win ½x inside the bug (pool lead). Danger join with the field adder: more deaths. Cord: unused while bending.
+- Toy at 1x, 72 islands: reference (twist + bend compiled) ties now.
+- Default build stays "now" until the bug improves at ½x.
 
 ## The recipe (for spider, grasshopper, water creatures: one at a time, with the owner)
 
