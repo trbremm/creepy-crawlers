@@ -8,7 +8,7 @@ Once you can name a candidate computation, choose the simplest shape and wiring 
 
 ## 1. Define the skill and the port
 
-State the input, output, timing, and pass bar in one or two sentences. Include what should happen when the input goes quiet or changes late. Distinguish functions that should settle to the current input from memories that should retain evidence across a quiet period. Use the existing field ports and look for frozen shelf parts before designing a new one. [School recipe](SCHOOLS.md) · [Shelf datasheets](PARTS.md) · [Port code](library/port.py)
+State the input, output, timing, and pass bar in one or two sentences. Include what should happen when the input goes quiet or changes late. Distinguish functions that should settle to the current input from memories that should retain evidence across a quiet period. Use the existing field ports and look for frozen shelf parts before designing a new one: `python lookup.py <operation>` lists the shelf jobs, datasheets and [lessons](LESSONS.md) that match. [School recipe](SCHOOLS.md) · [Shelf datasheets](PARTS.md) · [Port code](library/port.py)
 
 Build an independent reference using arithmetic, a small simulation, or a hand-wired circuit. Where the intended computation splits into roles, verify each against its reference before joining them. Exact descriptors are a way to test state, timing, and routing before choosing a point-cloud realization. [Descriptor engine](volumes/README.md)
 

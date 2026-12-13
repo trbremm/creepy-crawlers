@@ -104,7 +104,7 @@ Freeze the reaction and present the fish on either side in fresh scenes. Read th
 
 Keep the surprising case beside a nearby success. Where do they first diverge? Describe the operation needed there in terms another creature could share. “Replace a stored sign by tick six” gives you more to look for than “improve antenna steering.”
 
-Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md) and earlier failures for that operation. Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
+Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md), [lessons](LESSONS.md) and earlier failures for that operation (`python lookup.py <operation>` does all of them). Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
 
 If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
 
@@ -154,7 +154,8 @@ they average far below it, σ is too large.
 - [ ] Principle behind this experiment and the observation that would change the next step
 - [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
-- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+- [ ] Lookup done (`python lookup.py <operation>`): lessons by id that apply ([LESSONS.md](LESSONS.md)), shelf parts it stands on, which operation could replace it
+- [ ] A lesson this result teaches, if it would change someone else's next decision, added as one line to LESSONS.md
 - [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.
 - [ ] Trace the deployed target port and run the frozen replacement with its teacher and fallback disconnected. Record fixed-input and live evidence separately.
 - [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite

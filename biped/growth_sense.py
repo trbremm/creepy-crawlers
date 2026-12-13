@@ -374,12 +374,14 @@ def lift_cycle(tT, side_flip, amp, period=60.0):
     return frac, ('left' if swing == 'right' else 'right'), swing, a
 
 
-def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every=0.25, lifts=False, get_up=False):
+def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every=0.25, lifts=False, get_up=False, learn_tilt=None):
     """The toddler on two feet: sway side to side with wiggles; the sense learns from its soles.
     lifts=True: slow practice of shift-lift-lower with the scaffold holding (a parent's hand), so the
     sense also learns from one sole while the other leg is up.
     get_up=True: after a fall the toddler gets up (a fresh body in the stance pose, the same sense) and
-    practises on from where the cycle was, until T_total; without it, practice ends at the first fall."""
+    practises on from where the cycle was, until T_total; without it, practice ends at the first fall.
+    learn_tilt (degrees): the sense learns only while the pelvis tilts less than this. While the body
+    tips, the soles no longer mark where the weight is (log 2026-12-13 06:56)."""
     rng = np.random.default_rng(seed)
     body = SpatialBody(morphology='human', growth=g)
     if sense is None:
@@ -392,6 +394,8 @@ def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every
     n = int(T_total * ctl.T / ctl.dt)
     hist, errs = [], []
     t_up = 0.0
+    pid = body.model.body('pelvis').id
+    cos_tilt = np.cos(np.radians(learn_tilt)) if learn_tilt is not None else -1.0
     for i in range(n):
         tT = i * ctl.dt / ctl.T
         if body.fallen():
@@ -401,6 +405,7 @@ def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every
             body = SpatialBody(morphology='human', growth=g)
             sense.bind(body)
             ctl = Support(body, p or params_from(np.zeros(9)))
+            pid = body.model.body('pelvis').id
             t_up = tT
         ramp = min(1.0, (tT - t_up) / 2)
         extra = {j: ramp * float(np.sum(A * np.sin(w * tT + ph))) for j, (A, w, ph) in wig.items()}
@@ -415,7 +420,8 @@ def practice(g, seed, T_total, sense=None, p=None, force_open=True, record_every
             frac = .6 * ramp * np.sin(2 * np.pi * tT / sway_T)
             toward = 'left' if frac > 0 else 'right'
             frac = abs(frac)
-        sense.learn(body, force_open)
+        if learn_tilt is None or body.data.xmat[pid].reshape(3, 3)[2, 2] >= cos_tilt:
+            sense.learn(body, force_open)
         if i % max(1, int(record_every * ctl.T / ctl.dt)) == 0:
             err = float(np.sqrt(np.mean((sense.predict(body) * sense.L - true_rel(body)) ** 2)) / sense.L)
             errs.append(err)
