@@ -79,6 +79,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L43** A capability plan written by reading the code still got 2 of 9 want lines wrong (wrong clock checkpoint, a missing quarter-turn delay); only a parity replay of the lowered board against the reference found them. **Do:** lower every plan and replay it against its source before trusting the plan or its score. ([fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)) · fires on: `volumes/ladder/*` `volumes/ladder.py`
 
 - **L45** A first leaf can keep three readings open with a later partner while any fixed pair serves only two. **Do:** declare when the partner is chosen and which events must preserve answers before ranking parts. ([Leaf experiment](agent_shelf/LEAVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+- **L60** One cord can carry several slow wants on perpendicular carriers (wave relay: 8 at 1x-3x, 4 at ½x; shelf relays half), but each want changes once per window and each reader needs a clock and a decoder. **Do:** merge only slow wants with few readers beside a clock; keep fast commands on their own cord. ([capacity](log/2026-12-13/1107-when-should-a-compiler-pass-merge-wants-onto.md)) · fires on: `water/twowant.py` `volumes/ladder/*` `~wrelay|twowant`
 
 ## Retired
 
