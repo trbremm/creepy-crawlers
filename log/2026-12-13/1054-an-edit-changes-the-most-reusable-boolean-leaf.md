@@ -1,0 +1,7 @@
+## 2026-12-13 10:54 — An edit changes the most reusable Boolean leaf
+
+[Prediction](1052-prediction-for-four-signals-and-the-geometry-of.md) · [Study](../../agent_shelf/LEAVES.md) · [Argument](../../agent_shelf/LEAF_PROOF.md) · [Exact counts](../../agent_shelf/information/leaf-geometry.json)
+
+Lab #30. From the project root run python -B -m agent_shelf.information.leaf_geometry. Across all 127 and 32767 nonconstant Boolean goals up to complement, 35 and 155 fit two bits under no change or any one known toggle. The seven and fifteen parity points respectively tied at 19 and 43 goals per first leaf with a partner chosen after clarification. No three-class cases. No qualifying one-flip partition split under further translations. The construction from 7 and 35 lines matched exactly, including which goals passed.
+
+The graph adviser checked the square argument and insisted that the minimum signature partition matters. The information adviser supplied the counterexample of a redundant refinement, and the project adviser independently checked repeated clears. Changing the edit to clear one signal gave 46 and 265 feasible goals, with the three and six pairwise AND cuts tied at 23 and 59. Individual wires beat the mixed parities as predicted but did not win overall. The linguist suggested the two-route example (A and B) or C. The next control asks whether a constant answer after sensor loss accounts for the advantage. No learned components.
