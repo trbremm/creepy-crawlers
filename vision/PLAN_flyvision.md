@@ -59,3 +59,8 @@ hand two-point correlator scaffold / two-stratum medulla / brightness contrast i
 **Update 12-13 (rung 5e, owner's choice: two-layer medulla).** Delay + compare on glam_bp (twolayer.py, warm/cold x 3 seeds): direction
 0.37-0.59, wide-field drops; in s5 D is a clean delayed copy (corr -0.83) and C still fails. The compare (product) is the limit. Next needs the
 owner: hand two-point correlator scaffold.
+**Update 12-13 (rung 5f, owner: hand two-point scaffold).** fixate.py live board: scaffold locator 0.20-0.27 front (none 0.17, oracle 1.00,
+brightness 0.44-0.57 but also on camouflage). Locator, not detector, is the gap. Next: evidence pooled along the path (tracking memory shifted
+by the efference copy). LOG 2026-12-13 10:35.
+**12-13 10:58: rung 5 (figure from flow) PAUSED by the owner** (Director card "Choose what to do with figure-from-flow after the scaffold
+failed": "Pause figure-from-flow"). Recorded as the 12-column eye's limit. Ladder moves on: efference copy in the flying fly (fly/fly.py).
