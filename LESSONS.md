@@ -100,6 +100,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L62** Two stored samples matched two new trained relays on the hidden clock. **Do:** compare an added relay with a same-lag buffer and let a new port become the source of the next edit. ([Growth study](agent_shelf/GROWTH.md)) · fires on: `agent_shelf/information/*` `volumes/field_board.py`
 
+- **L63** Checkerboards alone falsely diagnosed 28,188 four-bit tasks as missing an operation. **Do:** group histories by all future answers and check the state budget before adding a gate. ([Cube study](agent_shelf/PRIMITIVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+
 ## Retired
 
 (none yet)
