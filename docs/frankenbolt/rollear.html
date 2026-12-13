@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was that me? · Frankenbolt</title>
+<style>
+#stage{width:100%;height:auto;display:block}
+.cc-row output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<link rel="stylesheet" href="../style/pyro.css">
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Frankenbolt · simulated ball</p>
+  <h1 class="cc-title">Was that me?</h1>
+  <p class="cc-lede">The ball listens for knocks with the same sensor its own pushes shake. Knock, push, or do both at once, and see which ear can tell them apart.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="stage" width="900" height="600" aria-label="A rolling ball, its sensor along the nose and up, and the pulses of two ears"></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><button class="cc-btn" id="knock" type="button">Knock</button><button class="cc-btn" id="push" type="button">Push</button><button class="cc-btn" id="both" type="button">Both at once</button></div>
+        <div class="cc-row"><label><input type="checkbox" id="auto" checked> Roll and knock by itself</label></div>
+        <div class="cc-row"><label><input type="checkbox" id="copy" checked> Tell the new ear about each push</label></div>
+        <div class="cc-row"><label for="self">Own push shakes it</label><input id="self" type="range" min="0" max="4" step="0.1" value="2"><output id="selfText"></output></div>
+        <div class="cc-row"><label for="lift">Push also lifts it</label><input id="lift" type="range" min="0" max="0.3" step="0.01" value="0"><output id="liftText"></output></div>
+        <div class="cc-row"><label for="ear">New ear</label><select id="ear" class="cc-btn">
+          <option value="known_copy11">grew up in this body</option>
+          <option value="babble_copy11">feels two pushes first</option>
+          <option value="hidden_copy11">body kept secret (failed)</option></select></div>
+        <div class="cc-row"><label for="speed">Speed</label><select id="speed" class="cc-btn"><option value="1">real time</option><option value="0.25">slow</option></select>
+          <button class="cc-btn" id="pause" type="button">Pause</button><button class="cc-btn" id="again" type="button">New ball</button></div>
+      </div>
+      <p>Grey bands are the ball's own pushes. Orange dots are knocks on the floor. A green pulse is a knock heard. A red pulse is something else taken for a knock.</p>
+      <p>Start with the lift at zero, then raise it. A real ball tips when it pushes. Nobody has measured how much.</p>
+      <div class="cc-note" id="note"><b>Honest note.</b> Simulated ball and sensor. Numbers below.</div>
+      <details class="cc-more-text" id="more"><summary>How it works</summary></details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script>
+<script src="../bolt/tapear.js"></script><script src="../bolt/tapear-weights.js"></script>
+<script src="whole.js"></script><script src="rollear-weights.js"></script><script src="rollear.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>

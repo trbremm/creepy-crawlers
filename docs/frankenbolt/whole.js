@@ -19,7 +19,7 @@ globalThis.FrankenWhole = (() => {
   // stream. Sensor draws never depend on what the body does, so every arm
   // of one seed meets the same knocks, noise, sample times and drops.
   class Skin {
-    constructor(d, seed, {self = 2, rumble = .03} = {}) {
+    constructor(d, seed, {self = 2, rumble = .03, lift = 0} = {}) {
       const R = this.R = Ear.rng(seed);
       this.p = Ear.params(d, R);
       this.base = Math.exp(R.uniform(Math.log(this.p.amp_lo), Math.log(this.p.amp_hi)));
@@ -31,7 +31,7 @@ globalThis.FrankenWhole = (() => {
       this.swayP = [0, 1, 2].map(() => R.uniform(0, 6.3));
       this.next = R.uniform(0, this.p.dt); this.last = -Infinity; this.k = 0;
       this.Q = Ear.rng(seed ^ 0x5eed);      // rumble only
-      this.self = self; this.rumble = rumble;
+      this.self = self; this.rumble = rumble; this.lift = lift;
       this.i = 0; this.taps = []; this.count = 0; this.y = null;
       this.alpha = GRID / (this.p.dt / 3 + GRID);
     }
@@ -45,7 +45,9 @@ globalThis.FrankenWhole = (() => {
     }
     // Advance by seconds. forward = the cart's own acceleration in g along
     // its nose, speed in m/s. ASSUMED: gain `self` (1 linear, +1 cart
-    // pitch) and rumble (g per m/s, white at 1 ms). Returns sensor rows.
+    // pitch), rumble (g per m/s, white at 1 ms) and `lift` (the share of
+    // that own acceleration that also shows on the up axis; 0 here, varied
+    // by the rolling-ear school). Returns sensor rows.
     advance(seconds, forward = 0, speed = 0) {
       const rows = [], p = this.p, M = this.M, end = this.i + Math.round(seconds / GRID);
       while (this.taps.length && this.t - this.taps[0].T > 3) this.taps.shift();
@@ -58,7 +60,7 @@ globalThis.FrankenWhole = (() => {
           for (let j = 0; j < 3; j++) w[j] += er * k.ring[j] + ek * k.rock[j];
         }
         const v = [0, 1, 2].map(j => w[0] * M[0][j] + w[1] * M[1][j] + w[2] * M[2][j]);
-        v[0] += this.self * forward;
+        v[0] += this.self * forward; v[2] += this.lift * this.self * forward;
         if (speed && this.rumble) for (let j = 0; j < 3; j++) v[j] += this.rumble * speed * this.Q.normal();
         if (!this.y) this.y = v.slice();
         for (let j = 0; j < 3; j++) this.y[j] += this.alpha * (v[j] - this.y[j]);
@@ -68,7 +70,7 @@ globalThis.FrankenWhole = (() => {
           let host = tt + Math.abs(this.R.normal(0, p.jitter * p.dt)); host = Math.max(host, this.last + .1 * p.dt); this.last = host;
           const drop = this.k >= 3 && this.R.uniform() < p.drop;
           this.k++; this.next += p.dt;
-          if (!drop) rows.push({t: host, v: a});
+          if (!drop) rows.push({t: host, tt, v: a});
         }
       }
       return rows;
@@ -99,25 +101,33 @@ globalThis.FrankenWhole = (() => {
   }
 
   class Whole {
-    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false} = {}) {
+    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false, lift = 0, ear = null, points = 16, wake = 'quiet'} = {}) {
       if (!ARMS.includes(arm)) throw Error('Unknown arm');
       Object.assign(this, {arm, d, box});
       this.is = RECIPE[arm] || {};
       this.soft = this.is.soft ? .72 : 0;
       const own = arm !== 'deaf' && arm !== 'ideal';   // does its own motion reach the sensor?
-      this.skin = new Skin(d, seed, own ? {self, rumble} : {self: 0, rumble: 0});
+      this.skin = new Skin(d, seed, own ? {self, rumble, lift} : {self: 0, rumble: 0});
       this.brain = arm === 'ideal' ? new Brain('position') : new HearingBrain('position', exact);
       this.memory = [];              // own-push lessons: {age, v}
       this.dir = 1; this.pushAt = -1e9; this.shut = 0;
-      this.step = Ear.stream(weights, Ear.sphere(16, 716));
+      // The ear's port: (v in own-noise units, dt in s, cmd) -> p(a knock just arrived). cmd is the efference
+      // copy, the commanded speed over .72 m/s on this row (1 during a push tick). The frozen ear ignores it;
+      // an ear schooled with the copy (sphero/rollear.py) has two more inputs per point for it.
+      // `ear` replaces the stream by any function of that shape (controls: copy cut or shifted).
+      this.step = ear || (s => (v, dt, cmd) => s(v, dt, null, cmd))(Ear.stream(weights, Ear.sphere(points, 700 + points)));
       // Motor babbling in silence, then a quiet second for the ear's units.
       // Every arm lives through the same preface so the sensor stays matched.
       this.twin = createTwin({start: [.32, .825]});
       const quiet = this.run(5, false), lessons = [];
       this.zero = [0, 1, 2].map(j => median(quiet.map(r => r.v[j])));
+      const felt = [];               // the last two silent pushes, for an ear that wakes on its own babbling
       for (let n = 0; n < babble; n++) for (let k = 0; k < 8; k++) {
         if (!k) this.pushAt = this.skin.t;
-        for (const r of this.run(1, !k)) lessons.push({age: r.t - this.pushAt, v: r.v.map((c, j) => c - this.zero[j])});
+        for (const r of this.run(1, !k)) {
+          lessons.push({age: r.t - this.pushAt, v: r.v.map((c, j) => c - this.zero[j])});
+          if (n >= babble - 2) felt.push({t: r.t, v: r.v, cmd: k ? 0 : 1});
+        }
       }
       this.memory = lessons.filter(l => l.age < 1.4).sort((a, b) => a.age - b.age);
       this.twin = createTwin({start: [.32, .825]});
@@ -128,10 +138,17 @@ globalThis.FrankenWhole = (() => {
       this.unit = Math.max(1e-4, median(rest.map(v => norm(v.map((c, j) => c - m[j])))));
       // The ear wakes on the same quiet second, as in its school.
       this.prev = null; this.above = false; this.lastPulse = -1e9;
-      rows.forEach((r, k) => {
-        this.step(rest[k].map((c, j) => (c - m[j]) / this.unit), k ? r.t - rows[k - 1].t : this.skin.p.dt);
+      const still = () => rows.forEach((r, k) => {
+        this.step(rest[k].map((c, j) => (c - m[j]) / this.unit), k ? r.t - rows[k - 1].t : this.skin.p.dt, 0);
         this.prev = r.t;
       });
+      still();
+      // wake 'babble': the ear is also given its memory of the last two silent pushes (same units, with
+      // the command), then the quiet second again. Nothing new is drawn from the sensor, so worlds stay matched.
+      if (wake === 'babble') {
+        felt.forEach((r, k) => this.step(r.v.map((c, j) => (c - this.zero[j]) / this.unit), k ? r.t - felt[k - 1].t : this.skin.p.dt, r.cmd));
+        still();
+      }
     }
     // One or more ticks of body and sensor.
     // A hard push asks for .72 m/s during one tick. A soft push (after the
@@ -184,7 +201,7 @@ globalThis.FrankenWhole = (() => {
       for (const r of rows) {
         const v = this.clean(r).map(c => c / this.unit), dt = this.prev === null ? this.skin.p.dt : r.t - this.prev;
         this.prev = r.t;
-        const p = this.step(v, dt); peak = Math.max(peak, p);
+        const p = this.step(v, dt, push ? 1 : 0); peak = Math.max(peak, p);
         if (p > .5 && !this.above && r.t - this.lastPulse >= Ear.REFRACTORY) { pulses++; this.lastPulse = r.t; }
         this.above = p > .5;
         trace.push({t: r.t, p, v: r.v, fed: v});
