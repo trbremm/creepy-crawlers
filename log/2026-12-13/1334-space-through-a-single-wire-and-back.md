@@ -1,0 +1,19 @@
+## 2026-12-13 13:34 — Space through a single wire and back
+
+
+#40 space-time-loop. Can geometry send a spatial word through one contact over time and reconstruct it in a loop? Owner also asks about use through transformation and quantum observation. Classical isolated probe. Manager coordinating. Prior #37 detector blindness and PARTS.md ring close motivate a wire read alongside a return check. Treasurer allocated one CPU enumeration and two advisers, 3–5 min.
+
+Before running, blind physics and project advisers independently predict that two reflections x → −x then x → s−x translate each ring by s. Swap the two ports at 0 first. For all 256 inputs on A, B initially blank, s=1 should give 256 histories, a complete copy on B with A cleared after eight ticks and a return at sixteen. At s=2 expect 16 histories but identical return success. Rival explanation is a late read alone. After exchanging objections check B at four and track an odd pulse at every tick. Compare straight, single reflection, paired mirrors, and reversed sides. Occupied count should stay fixed.
+
+Keep recordings fixed and vary the cyclic start. Expect 36 classes at unit stride and full recovery with phase restored. Ask a downstream gate to detect any adjacent pair on the circle versus the original site zero. Predict only the former survives unknown phase. To separate recording from disturbance, compare an untouched link with a blank classical detector that copies or intercepts the first crossing bit. Only interception should affect return, on half the words. Stop at this distinction. No claim about physical energy or quantum dynamics.
+
+## Result
+
+Run `python volumes/space_time_loop.py --audit`. [Source](../../volumes/space_time_loop.py) and [raw replay](../../volumes/results/space_time_loop.txt). Python 3.13, exact permutations, no training or seeds. One bidirectional contact swaps one bit each way per tick. The logged history is passive and never drives the rings. No external decoder or reset supplies the return.
+
+* For ±1, all 256 words arrive intact at tick 8 and return at tick 16. Example 10110001 sends 11000110 at +1. Mirroring the whole system reverses motion and preserves the contact sequence. Straight, one mirror at zero and two coincident mirrors each give two histories. All return tests pass even there. Occupied count is constant in unobserved trials.
+* At +2 the receiver has 16 states at tick 4 and one at tick 8. The 16 histories contain only the even cells. Site zero reaches B on ticks 1–4 and 9–12. Site one never arrives. All 256 words return. A separate moving-contact calculation matched 12,288 intermediate states across +1, −1 and +2.
+* The recorded +1 stream with its start erased has 36 rotation classes. In 34 the original site zero is ambiguous. A circular adjacent-pair gate is right 2048/2048, reading the first sample as site zero gives 1152/2048. Undoing the phase and reflection recovers 2048/2048 words. These are offline predicates, not extra transport.
+* At +1 copy and catch both record site zero 256/256. Copy leaves every ring frame unchanged. Catch swaps with a blank detector, giving 128/256 exact returns. For 10110001 the final A is 00110001 and detector 1. This is explicit classical coupling. No energy model or quantum measurement was simulated.
+
+Decision: stop as both advisers concur. The extra midpoint read separated unreachable sites from a missed arrival, justifying it over a return-only test. Keep that check for similar loops. About three minutes elapsed, seconds of CPU, two specialist exchanges and Treasurer. Token use unavailable. No batches or credit, balances outstanding 2,614,784 cached, 38,057 uncached, 12,612 output. Next question: can a receiver with no shared start learn a landmark from the stream itself, and what pattern capacity would it cost?
