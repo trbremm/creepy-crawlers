@@ -37,6 +37,7 @@ CUR = {'mod': 'clock'}
 
 _meta = lib.meta
 PERLEG = int(os.environ.get('PERLEG', '0'))
+SETTLE = os.environ.get('SETTLE', '')   # readout | point | link: every strip of MODS settles toward its own 1x self on inputs recorded in a 1x day (library/settle.py, log 2026-12-13)
 LEGARM = os.environ.get('LEGARM', '')   # nojit: leg clouds without jitter; quad / quadnoself: arc-quadrature leg clouds (legwhy.GroupStrip, log 2026-12-13 10:35)
 LEGSPLIT = os.environ.get('LEGSPLIT', '')   # field: only the legs' field (port) slices at density M, part slices at 1x; part: the reverse   # 1: every leg its own cell (own cloud) instead of one shared strip for all legs of a part
 
@@ -88,6 +89,13 @@ class DBrain(CP.Brain):
             # modules kept at 1x: exact port.Strip, or for a field part its fixed 1x sample (no jitter)
             return lambda slots, loop=False: (FP.CloudStrip(slots, 1.0, rng, sigma=0.0, loop=loop) if any(isinstance(q, FP.FieldPart) for q in slots) else _plain(slots, loop=loop))
         CUR['mod'] = 'clock'; lib.load = load; lib.meta = meta; orig_cell, orig_chain, orig_ring = CP.Cell.__init__, CP.Chain.__init__, CP.Ring.__init__; nchain = [0]
+        self.made = []
+        def hook(f, mod):
+            def mk(slots, loop=False):
+                st = f(slots, loop=loop); self.made.append((mod, st, slots, loop)); return st
+            return mk
+        _route = route
+        route = lambda mod: hook(_route(mod), mod)
         # compose.Brain builds in this order: clock ring, wave chain, seek cell, cord chain, leg cells, twist cell
         def ring(self_, *a, **k): PT.Strip = route('clock'); orig_ring(self_, *a, **k)
         def chain(self_, *a, **k): PT.Strip = route('wave' if nchain[0] == 0 else 'cord'); nchain[0] += 1; orig_chain(self_, *a, **k)
@@ -98,13 +106,33 @@ class DBrain(CP.Brain):
         finally: CP.Ring.__init__, CP.Chain.__init__, CP.Cell.__init__ = orig_ring, orig_chain, orig_cell; PT.Strip = _plain; lib.load = _load; lib.meta = _meta
 
 
+def remembered_day(sp):
+    """the exact-1x bug lives one day on a world no test uses (900000); every strip's inputs are recorded, in build order"""
+    import settle as SE
+    rec = SE.Recorder(); br = DBrain(sp, 1.0, [], np.random.default_rng(1))
+    for mod, st, slots, loop in br.made: rec.wrap(st)
+    BG.day(br, NS, 900000); return rec
+
+
+def settle_brain(br, rec):
+    import settle as SE
+    losses = []
+    for i, (mod, st, slots, loop) in enumerate(br.made):
+        if mod not in MODS: continue
+        X, T = rec.inputs(i)
+        losses.append(SE.settle(st, SE.ref_of(slots, loop), X, SETTLE, T=T, seed=i))
+    return losses
+
+
 def main():
-    sp = make_spec(BUG, NS, SWAP); res = []; t0 = time.time()
+    sp = make_spec(BUG, NS, SWAP); res = []; t0 = time.time(); rec = remembered_day(sp) if SETTLE else None
     for w in range(WORLDS):
         ws = WBASE + w; rng = np.random.default_rng(ws + int(7919 * M))
-        br = DBrain(sp, M, MODS, rng); r = BG.day(br, NS, ws); res.append(dict(world=ws, **r))
+        br = DBrain(sp, M, MODS, rng)
+        if SETTLE: settle_brain(br, rec)
+        r = BG.day(br, NS, ws); res.append(dict(world=ws, **r))
     e = [r['eaten'] for r in res]
-    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{"perleg_" if PERLEG else ""}{"split-" + LEGSPLIT + "_" if LEGSPLIT else ""}{"arm-" + LEGARM + "_" if LEGARM else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
+    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{"perleg_" if PERLEG else ""}{"split-" + LEGSPLIT + "_" if LEGSPLIT else ""}{"arm-" + LEGARM + "_" if LEGARM else ""}{"settle-" + SETTLE + "_" if SETTLE else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
     print(f'{SPECS} bug {BUG} ns {NS} m {M:g} mods {",".join(MODS) or "none"} swap {",".join(SWAP) or "-"}: food {np.mean(e):.2f} sd {np.std(e):.2f} '
           f'dist {np.mean([r["dist"] for r in res]):.1f} ({WORLDS} worlds) {time.time() - t0:.0f}s', flush=True)
     os.makedirs(f'{HERE}/results/bug_density', exist_ok=True)
