@@ -58,6 +58,8 @@ When two parts should perform mirrored operations, start with one local rule and
 
 When deciding what to pursue, read [How to choose a research question](SCHOOLS.md#how-to-choose-a-research-question). It follows a surprising observation through competing explanations to an experiment whose result determines the next move.
 
+**Come back to the shelf when the experiment surprises you.** If progress stalls, a corner case breaks the prediction or you're about to add an exception, ask what smaller job the trace just revealed. Before tuning again, [look for that job across creatures](SCHOOLS.md#when-the-question-changes). A part that couldn't solve the original problem might supply this step or a useful control.
+
 When a new problem resembles a shelf part, [test the abstraction](SCHOOLS.md#how-to-abstract-a-problem-with-a-homomorphism). Name the operations the map preserves and look for two states it merges that respond differently to the same event.
 
 Start with the decisions in [ROADMAP.md](ROADMAP.md) and the working agreements in [CLAUDE.md](CLAUDE.md). Use [SCHOOLS.md](SCHOOLS.md) when designing an experiment.
