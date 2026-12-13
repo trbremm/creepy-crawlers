@@ -1,0 +1,75 @@
+{
+ "alternatives": [],
+ "answered": [],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "seek_v3_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/libbug/head/turn"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_field_s1",
+     "kind": "part",
+     "params": {
+      "ring_slices": 7
+     }
+    }
+   ],
+   "want": "/libbug/body/clock"
+  },
+  {
+   "by": [
+    {
+     "kind": "gap",
+     "order": "school a travel_wave part: port ['c']->['y'], density 1/2x-3x"
+    }
+   ],
+   "want": "/libbug/body/wave"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "relay_avg_s3",
+     "kind": "part",
+     "params": {
+      "chain_slices": 6
+     }
+    }
+   ],
+   "want": "/libbug/cord/carry_steer"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "geometry",
+     "op": "turn",
+     "params": {
+      "angle": "half",
+      "where": "right legs' (wave, steer)"
+     }
+    },
+    {
+     "density": 1,
+     "id": "leg_s3",
+     "kind": "part"
+    }
+   ],
+   "want": "/libbug/leg/step"
+  }
+ ],
+ "made_by": "autobrain/design.py (best on the shelf) from libbug.body.json",
+ "open_questions": [],
+ "sheet_sha256": "8195c83cae5696714c17f169aaffd20e627d6257e5ed26398f906186ce91f55b",
+ "version": 1
+}
