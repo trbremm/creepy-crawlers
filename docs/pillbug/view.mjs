@@ -1,4 +1,4 @@
-import { course, createPillbug, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=echo1';
+import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=load1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
@@ -249,6 +249,8 @@ function show(state) {
   $('energySpent').textContent = [curl, walk, roll].map(value => (value * 100).toFixed(1) + '%').join(' / ');
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
   $('rollWork').textContent = (state.rollJoules * 1000).toFixed(0) + ' mJ · ' + (100 * state.heightClimbed).toFixed(1) + ' cm climbed';
+  $('loadRow').hidden = $('load').hidden = !state.local;
+  if (state.local) $('load').textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(' · ');
   $('scent').textContent = percent(state.senses.scent);
   const { scentChange, rollShift } = state.senses;
   const delta = Math.round(100 * rollShift);
@@ -293,7 +295,7 @@ function restart() {
   const mind = mode === 'original' ? null : implant(seed, mode !== 'cut', mode === 'extended');
   bug = createPillbug({ world, mind, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
-    scentMode: $('scentMode').value, seed, rollCost: 'motor' });
+    scentMode: $('scentMode').value, seed, rollCost: 'motor', ...loadSense($('loadSense').value) });
   resetNose();
   trail = [];
   budget = startTime = 0;
@@ -340,6 +342,7 @@ for (const b of document.querySelectorAll('#arenas button')) b.addEventListener(
 });
 $('sensing').addEventListener('change', restart);
 $('scentMode').addEventListener('change', restart);
+$('loadSense').addEventListener('change', restart);
 $('near').addEventListener('click', () => { $('demo').value = 'manual'; target = near; restart(); });
 $('far').addEventListener('click', () => { $('demo').value = 'manual'; target = gap ? GAP_GOAL : far; restart(); });
 $('initialNeed').addEventListener('input', () => {
