@@ -1,5 +1,7 @@
 # Research backlog
 
+For assignment status and deferred replacements on this machine, run `python lab.py list`. See the [local queue guide](LAB.md) for dependencies and the generated Markdown view. Keep research questions and retirement evidence here.
+
 Future research on discovering executable abstractions lives in the [rationality backlog](rationality/BACKLOG.md).
 
 Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line. Use this backlog to choose the next experiment. Start where the evidence first breaks between sensation, need, reaction and action. Advance a result only when the comparison warrants the next rung. The [school guide](SCHOOLS.md) gives the protocol.
