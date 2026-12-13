@@ -49,7 +49,21 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     grow = commands.add_parser("grow", help="Develop a local pulse ring from 'Flash every N ticks'")
     grow.add_argument("request")
+    grow.add_argument("--variant", choices=("auto","plain","signed","toggle"), default="auto")
     grow.add_argument("--out", type=Path, required=True, help="New development directory")
+    evolve = commands.add_parser("evolve", help="Grow a cheaper equivalent clock and compile its live swap")
+    evolve.add_argument("source", type=Path, help="Directory produced by grow or evolve")
+    evolve.add_argument("--out", type=Path, required=True, help="New development directory")
+    for action, help_text in (("compare", "Find shared memory or a shortest counterexample"),
+                              ("morph", "Compile a verified bidirectional live swap")):
+        cmd = commands.add_parser(action, help=help_text)
+        cmd.add_argument("left", type=Path)
+        cmd.add_argument("right", type=Path)
+        cmd.add_argument("--left-case", help="Left scalar case (default first)")
+        cmd.add_argument("--right-case", help="Right scalar case (default first)")
+        cmd.add_argument("--alphabet", type=Path, help="JSON array of allowed input rows (default all flag combinations)")
+        if action == "morph":
+            cmd.add_argument("--out", type=Path, required=True)
     build = commands.add_parser("build", help="Compile a descriptor into an artifact (or a Godot script)")
     build.add_argument("descriptor", type=Path)
     build.add_argument("--out", required=True, type=Path, help="Write to a fresh artifact path")
@@ -66,12 +80,33 @@ def main():
     native.add_argument("artifact", type=Path)
     native.add_argument("--out", type=Path, required=True, help="New directory for library, C header and manifest")
     args = parser.parse_args()
+    from . import artifacts as api
+    from .engine import require
 
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
         if args.command == "grow":
             from .genome import export
-            export(args.request, args.out)
+            export(args.request, args.out, args.variant)
+            return
+        elif args.command=="evolve":
+            from .genome import evolve
+            report = evolve(args.source, args.out)
+            for trial in report["trials"]:
+                print(trial["layout"], trial.get("reason") or trial["evidence"])
+            print(f"Selected {report['selected']} | {report['before']} -> {report['after']} steps/tick")
+            return
+        elif args.command in ("compare", "morph"):
+            from .morph import compile_plan, summary
+            alphabet = api.read(args.alphabet) if args.alphabet else None
+            require(not args.alphabet or isinstance(alphabet, list), "Expected an alphabet array")
+            result = compile_plan(api.read(args.left), api.read(args.right),
+                                  args.left_case, args.right_case, alphabet)
+            if args.command == "morph":
+                api.write(args.out, result)
+                print("Built", args.out)
+            print(summary(result["payload"]))
+            return
         elif args.command == "build":
             descriptor = json.loads(args.descriptor.read_text(encoding="utf-8"))
             target = "drf" if args.reference and args.target == "auto" else args.target
