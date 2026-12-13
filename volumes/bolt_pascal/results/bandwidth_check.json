@@ -1,0 +1,1702 @@
+{
+  "all": {
+    "n": 480,
+    "tries": 220,
+    "wrong": 35,
+    "ordinary": {
+      "ok": 348,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 357,
+      "save": 29,
+      "lose": 20,
+      "mean": 1.360752749799583,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "held": {
+      "ok": 357,
+      "save": 29,
+      "lose": 20,
+      "mean": 1.5821275396614924,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "zero": {
+      "ok": 333,
+      "save": 28,
+      "lose": 43,
+      "mean": -4.516961882714725,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 349,
+      "save": 28,
+      "lose": 27,
+      "mean": -1.8419108472558103,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 356,
+      "save": 29,
+      "lose": 21,
+      "mean": 0.657218587374759,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 356,
+      "save": 29,
+      "lose": 21,
+      "mean": 0.8266183902705632,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "heldVsLive": {
+      "ok": 357,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.2213747898619112,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 333,
+      "save": 0,
+      "lose": 24,
+      "mean": -5.877714632514309,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907,
+        178921
+      ]
+    },
+    "retryVsLive": {
+      "ok": 349,
+      "save": 0,
+      "lose": 8,
+      "mean": -3.2026635970553894,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178921
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 356,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.7035341624248228,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsHeld": {
+      "ok": 349,
+      "save": 0,
+      "lose": 8,
+      "mean": -3.424038386917299,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178921
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 356,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.7555091493909304,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsZero": {
+      "ok": 349,
+      "save": 16,
+      "lose": 0,
+      "mean": 2.675051035458916,
+      "winners": [
+        178905,
+        178907,
+        178904
+      ],
+      "losers": []
+    }
+  },
+  "sent0": {
+    "n": 80,
+    "tries": 0,
+    "wrong": 0,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 13.36685466938278,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "held": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 14.261347577705425,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "zero": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 10.509209582028058,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "retry": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 10.509209582028058,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "retryOtherwiseSteer": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 13.36685466938278,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "retryOtherwiseHold": {
+      "ok": 76,
+      "save": 18,
+      "lose": 0,
+      "mean": 14.261347577705425,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": []
+    },
+    "heldVsLive": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.8944929083226469,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": -2.857645087354717,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsLive": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": -2.857645087354717,
+      "winners": [],
+      "losers": []
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": -3.7521379956773635,
+      "winners": [],
+      "losers": []
+    },
+    "activeVsHeld": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 76,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    }
+  },
+  "sent40": {
+    "n": 80,
+    "tries": 0,
+    "wrong": 0,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 69,
+      "save": 11,
+      "lose": 0,
+      "mean": 7.210563366563306,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178921,
+        178904
+      ],
+      "losers": []
+    },
+    "held": {
+      "ok": 69,
+      "save": 11,
+      "lose": 0,
+      "mean": 7.247186231298622,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178921,
+        178904
+      ],
+      "losers": []
+    },
+    "zero": {
+      "ok": 68,
+      "save": 10,
+      "lose": 0,
+      "mean": 4.248317432390067,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178904
+      ],
+      "losers": []
+    },
+    "retry": {
+      "ok": 68,
+      "save": 10,
+      "lose": 0,
+      "mean": 4.248317432390067,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178904
+      ],
+      "losers": []
+    },
+    "retryOtherwiseSteer": {
+      "ok": 69,
+      "save": 11,
+      "lose": 0,
+      "mean": 7.210563366563306,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178921,
+        178904
+      ],
+      "losers": []
+    },
+    "retryOtherwiseHold": {
+      "ok": 69,
+      "save": 11,
+      "lose": 0,
+      "mean": 7.247186231298622,
+      "winners": [
+        178922,
+        178923,
+        178920,
+        178921,
+        178904
+      ],
+      "losers": []
+    },
+    "heldVsLive": {
+      "ok": 69,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.03662286473532031,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 68,
+      "save": 0,
+      "lose": 1,
+      "mean": -2.962245934173235,
+      "winners": [],
+      "losers": [
+        178921
+      ]
+    },
+    "retryVsLive": {
+      "ok": 68,
+      "save": 0,
+      "lose": 1,
+      "mean": -2.962245934173235,
+      "winners": [],
+      "losers": [
+        178921
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 69,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 68,
+      "save": 0,
+      "lose": 1,
+      "mean": -2.998868798908554,
+      "winners": [],
+      "losers": [
+        178921
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 69,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 68,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    }
+  },
+  "sent100": {
+    "n": 80,
+    "tries": 55,
+    "wrong": 35,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": 0.35427880041765125,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "held": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": 0.3490379777739242,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "zero": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -3.107457080068402,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retry": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -1.6799914032814716,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.391524249318297,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.39190958148535804,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "heldVsLive": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.005240822643727132,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -3.461735880486052,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsLive": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -2.0342702036991236,
+      "winners": [],
+      "losers": []
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.745803049735948,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -2.0290293810553957,
+      "winners": [],
+      "losers": []
+    },
+    "activeVsHeld": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.740947559259282,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 57,
+      "save": 0,
+      "lose": 0,
+      "mean": 1.4274656767869307,
+      "winners": [],
+      "losers": []
+    }
+  },
+  "drop0": {
+    "n": 80,
+    "tries": 55,
+    "wrong": 0,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.057903685152909626,
+      "winners": [],
+      "losers": []
+    },
+    "held": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.31569364652144805,
+      "winners": [],
+      "losers": []
+    },
+    "zero": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -8.899777841057434,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 54,
+      "save": 0,
+      "lose": 4,
+      "mean": -4.014547624861324,
+      "winners": [],
+      "losers": [
+        178904,
+        178906
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -1.3866755096541992,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -1.295528467797677,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "heldVsLive": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.3735973316743576,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -8.841874155904526,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryVsLive": {
+      "ok": 54,
+      "save": 0,
+      "lose": 4,
+      "mean": -3.956643939708413,
+      "winners": [],
+      "losers": [
+        178904,
+        178906
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -1.3287718245012896,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsHeld": {
+      "ok": 54,
+      "save": 0,
+      "lose": 4,
+      "mean": -4.330241271382771,
+      "winners": [],
+      "losers": [
+        178904,
+        178906
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 57,
+      "save": 0,
+      "lose": 1,
+      "mean": -1.6112221143191252,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsZero": {
+      "ok": 54,
+      "save": 8,
+      "lose": 0,
+      "mean": 4.885230216196111,
+      "winners": [
+        178905,
+        178907,
+        178904
+      ],
+      "losers": []
+    }
+  },
+  "drop40": {
+    "n": 80,
+    "tries": 55,
+    "wrong": 0,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 51,
+      "save": 0,
+      "lose": 7,
+      "mean": -3.84854553979437,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "held": {
+      "ok": 51,
+      "save": 0,
+      "lose": 7,
+      "mean": -3.81349825262134,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "zero": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -12.216953836464585,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 50,
+      "save": 0,
+      "lose": 8,
+      "mean": -7.435052707991457,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 51,
+      "save": 0,
+      "lose": 7,
+      "mean": -4.88255898617114,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 51,
+      "save": 0,
+      "lose": 7,
+      "mean": -4.884824789939154,
+      "winners": [],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "heldVsLive": {
+      "ok": 51,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.03504728717302695,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 46,
+      "save": 0,
+      "lose": 5,
+      "mean": -8.36840829667021,
+      "winners": [],
+      "losers": [
+        178905,
+        178906,
+        178907,
+        178904
+      ]
+    },
+    "retryVsLive": {
+      "ok": 50,
+      "save": 0,
+      "lose": 1,
+      "mean": -3.5865071681970884,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 51,
+      "save": 0,
+      "lose": 0,
+      "mean": -1.0340134463767707,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 50,
+      "save": 0,
+      "lose": 1,
+      "mean": -3.621554455370112,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 51,
+      "save": 0,
+      "lose": 0,
+      "mean": -1.0713265373178111,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 50,
+      "save": 4,
+      "lose": 0,
+      "mean": 4.781901128473125,
+      "winners": [
+        178905,
+        178907,
+        178904
+      ],
+      "losers": []
+    }
+  },
+  "drop100": {
+    "n": 80,
+    "tries": 55,
+    "wrong": 0,
+    "ordinary": {
+      "ok": 58,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -8.86073111261896,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "held": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -8.867001942709122,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "zero": {
+      "ok": 40,
+      "save": 0,
+      "lose": 18,
+      "mean": -17.635109553116074,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 44,
+      "save": 0,
+      "lose": 14,
+      "mean": -12.679400361818734,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -9.973347766553893,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 46,
+      "save": 0,
+      "lose": 12,
+      "mean": -9.976560628158492,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "heldVsLive": {
+      "ok": 46,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.006270830090158433,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 40,
+      "save": 0,
+      "lose": 6,
+      "mean": -8.774378440497106,
+      "winners": [],
+      "losers": [
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryVsLive": {
+      "ok": 44,
+      "save": 0,
+      "lose": 2,
+      "mean": -3.8186692491997696,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 46,
+      "save": 0,
+      "lose": 0,
+      "mean": -1.112616653934928,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 44,
+      "save": 0,
+      "lose": 2,
+      "mean": -3.8123984191096114,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 46,
+      "save": 0,
+      "lose": 0,
+      "mean": -1.1095586854493626,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 44,
+      "save": 4,
+      "lose": 0,
+      "mean": 4.9557091912973394,
+      "winners": [
+        178905,
+        178907
+      ],
+      "losers": []
+    }
+  },
+  "push0": {
+    "n": 96,
+    "tries": 44,
+    "wrong": 6,
+    "ordinary": {
+      "ok": 72,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 72,
+      "save": 6,
+      "lose": 6,
+      "mean": 1.3688749461844936,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "held": {
+      "ok": 72,
+      "save": 6,
+      "lose": 6,
+      "mean": 1.592737943467099,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "zero": {
+      "ok": 65,
+      "save": 6,
+      "lose": 13,
+      "mean": -4.510074424718595,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 69,
+      "save": 6,
+      "lose": 9,
+      "mean": -1.834298294544287,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 71,
+      "save": 6,
+      "lose": 7,
+      "mean": 0.6680177822116747,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 71,
+      "save": 6,
+      "lose": 7,
+      "mean": 0.8401847203502553,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "heldVsLive": {
+      "ok": 72,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.2238629972826043,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 65,
+      "save": 0,
+      "lose": 7,
+      "mean": -5.878949370903091,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryVsLive": {
+      "ok": 69,
+      "save": 0,
+      "lose": 3,
+      "mean": -3.2031732407287823,
+      "winners": [],
+      "losers": [
+        178904,
+        178906
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 71,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.7008571639728194,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsHeld": {
+      "ok": 69,
+      "save": 0,
+      "lose": 3,
+      "mean": -3.4270362380113837,
+      "winners": [],
+      "losers": [
+        178904,
+        178906
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 71,
+      "save": 0,
+      "lose": 1,
+      "mean": -0.7525532231168434,
+      "winners": [],
+      "losers": [
+        178904
+      ]
+    },
+    "retryVsZero": {
+      "ok": 69,
+      "save": 4,
+      "lose": 0,
+      "mean": 2.675776130174309,
+      "winners": [
+        178905,
+        178907
+      ],
+      "losers": []
+    }
+  },
+  "push154": {
+    "n": 192,
+    "tries": 88,
+    "wrong": 14,
+    "ordinary": {
+      "ok": 138,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 143,
+      "save": 12,
+      "lose": 7,
+      "mean": 1.359339745438459,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "held": {
+      "ok": 143,
+      "save": 12,
+      "lose": 7,
+      "mean": 1.5793566162462243,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "zero": {
+      "ok": 134,
+      "save": 11,
+      "lose": 15,
+      "mean": -4.51954361297038,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 140,
+      "save": 11,
+      "lose": 9,
+      "mean": -1.8438811559541328,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 143,
+      "save": 12,
+      "lose": 7,
+      "mean": 0.6552816054506747,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 143,
+      "save": 12,
+      "lose": 7,
+      "mean": 0.822484920784483,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "heldVsLive": {
+      "ok": 143,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.22001687080776586,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 134,
+      "save": 0,
+      "lose": 9,
+      "mean": -5.878883358408835,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907,
+        178921
+      ]
+    },
+    "retryVsLive": {
+      "ok": 140,
+      "save": 0,
+      "lose": 3,
+      "mean": -3.203220901392591,
+      "winners": [],
+      "losers": [
+        178906,
+        178921
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 143,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.7040581399877843,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 140,
+      "save": 0,
+      "lose": 3,
+      "mean": -3.423237772200359,
+      "winners": [],
+      "losers": [
+        178906,
+        178921
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 143,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.7568716954617418,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 140,
+      "save": 6,
+      "lose": 0,
+      "mean": 2.6756624570162426,
+      "winners": [
+        178904,
+        178905,
+        178907
+      ],
+      "losers": []
+    }
+  },
+  "push157": {
+    "n": 192,
+    "tries": 88,
+    "wrong": 15,
+    "ordinary": {
+      "ok": 138,
+      "save": 0,
+      "lose": 0,
+      "mean": 0,
+      "winners": [],
+      "losers": []
+    },
+    "one": {
+      "ok": 142,
+      "save": 11,
+      "lose": 7,
+      "mean": 1.3581046559682477,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "held": {
+      "ok": 142,
+      "save": 11,
+      "lose": 7,
+      "mean": 1.5795932611739574,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "zero": {
+      "ok": 134,
+      "save": 11,
+      "lose": 15,
+      "mean": -4.517823881457144,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retry": {
+      "ok": 140,
+      "save": 11,
+      "lose": 9,
+      "mean": -1.8437468149132483,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseSteer": {
+      "ok": 142,
+      "save": 11,
+      "lose": 7,
+      "mean": 0.6537559718803847,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "retryOtherwiseHold": {
+      "ok": 142,
+      "save": 11,
+      "lose": 7,
+      "mean": 0.8239686947167951,
+      "winners": [
+        178920,
+        178921,
+        178922,
+        178923,
+        178904
+      ],
+      "losers": [
+        178904,
+        178906,
+        178907,
+        178905
+      ]
+    },
+    "heldVsLive": {
+      "ok": 142,
+      "save": 0,
+      "lose": 0,
+      "mean": 0.22148860520570968,
+      "winners": [],
+      "losers": []
+    },
+    "zeroVsLive": {
+      "ok": 134,
+      "save": 0,
+      "lose": 8,
+      "mean": -5.875928537425388,
+      "winners": [],
+      "losers": [
+        178904,
+        178905,
+        178906,
+        178907
+      ]
+    },
+    "retryVsLive": {
+      "ok": 140,
+      "save": 0,
+      "lose": 2,
+      "mean": -3.201851470881494,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "retryOtherwiseSteerVsLive": {
+      "ok": 142,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.7043486840878631,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsHeld": {
+      "ok": 140,
+      "save": 0,
+      "lose": 2,
+      "mean": -3.423340076087205,
+      "winners": [],
+      "losers": [
+        178906
+      ]
+    },
+    "activeVsHeld": {
+      "ok": 142,
+      "save": 0,
+      "lose": 0,
+      "mean": -0.7556245664571623,
+      "winners": [],
+      "losers": []
+    },
+    "retryVsZero": {
+      "ok": 140,
+      "save": 6,
+      "lose": 0,
+      "mean": 2.6740770665438975,
+      "winners": [
+        178904,
+        178905,
+        178907
+      ],
+      "losers": []
+    }
+  }
+}

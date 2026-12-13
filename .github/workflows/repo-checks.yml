@@ -20,8 +20,13 @@ jobs:
         run: python debt/show.py
       - name: Verification pool (verdicts independent; new ready parts need a verified lead)
         run: python debt/pool.py check --strict
+      - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
+        run: python docs/tools/site.py check
       - name: Hive routing offline checks
         working-directory: agent_shelf/routing
         run: |
           pip install numpy
-          python -m unittest test_channel test_director test_intent
+          python -m unittest test_channel test_director test_intent test_triples
+      - name: Hive history and message replays
+        working-directory: agent_shelf/information
+        run: python -m unittest test_crossover test_edits test_format_probe

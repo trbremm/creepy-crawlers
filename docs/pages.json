@@ -1,0 +1,588 @@
+{
+ "about": "The site registry: every page in docs/, its level and rank. Edit, then run python docs/tools/site.py build. Guide: docs/style/SITE.md.",
+ "levels": [
+  {
+   "id": "idea",
+   "n": "",
+   "title": "The idea",
+   "line": "What the project believes, from a burnt dot to an animal that wants.",
+   "landing": false
+  },
+  {
+   "id": "creatures",
+   "n": "I",
+   "title": "Creatures",
+   "line": "Small animals you can poke. Each one is a stack of tiny skills, learned one at a time."
+  },
+  {
+   "id": "parts",
+   "n": "II",
+   "title": "Parts",
+   "line": "The skills on the shelf. Each was trained alone, then frozen and reused in many bodies."
+  },
+  {
+   "id": "volume",
+   "n": "III",
+   "title": "Inside a volume",
+   "line": "Points in space that only listen to their neighbours. The shape does part of the thinking."
+  },
+  {
+   "id": "method",
+   "n": "IV",
+   "title": "Method",
+   "line": "How we work, what failed, and the notebooks behind every claim."
+  },
+  {
+   "id": "archive",
+   "n": "",
+   "title": "Side paths",
+   "line": "Older toys and dropped ideas, kept for the record."
+  }
+ ],
+ "pages": [
+  {
+   "path": "idea/",
+   "level": "idea",
+   "rank": "feature",
+   "title": "The idea, at six distances",
+   "blurb": "What the project believes, told from a burnt dot on wood to a small animal that wants something.",
+   "card": "style/cards/idea.svg"
+  },
+  {
+   "path": "bolt/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "BOLT",
+   "blurb": "A rolling ball robot with a memory. Place targets, nudge it, and watch remembered paths change how it rolls. A simulated twin of the real Sphero.",
+   "image": "bolt/icon.png"
+  },
+  {
+   "path": "pillbug/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Pillbug",
+   "blurb": "Fourteen legs and a shell. Move its shelter and watch it decide whether to walk, roll up, or turn away.",
+   "card": "style/cards/pillbug.svg"
+  },
+  {
+   "path": "fly/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "A fruit fly",
+   "blurb": "Two wings, two eye rings and a brain made of five copies of one small trained part. Drop fruit and watch it fly.",
+   "card": "style/cards/fly.svg"
+  },
+  {
+   "path": "tentacle/",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Ink tentacle",
+   "blurb": "One tiny rule in every segment. Real physics in the page; it curls round whatever drifts by.",
+   "card": "style/cards/tentacle.svg",
+   "shell": "float"
+  },
+  {
+   "path": "critters/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Live critters",
+   "blurb": "A bug built from trained parts. It sees pits and water and steers away. Drop a moth, or pull off a leg.",
+   "card": "style/cards/critters.svg",
+   "shell": "float"
+  },
+  {
+   "path": "biped/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A walker with arms",
+   "blurb": "A human body balancing on small shelf parts: it stands, takes pushes and walks at the speed you ask.",
+   "card": "style/cards/biped.svg"
+  },
+  {
+   "path": "spider/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The web spinner",
+   "blurb": "A spider lays an orb web by feel, from a few small parts.",
+   "card": "style/cards/spider.svg"
+  },
+  {
+   "path": "water/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Water creatures",
+   "blurb": "A fish, an octopus and a crab in a still pond, made from the same shelf of parts.",
+   "card": "style/cards/water.svg"
+  },
+  {
+   "path": "hopper/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A peering grasshopper",
+   "blurb": "It sways its head to judge a distance, then loads its jump to match.",
+   "card": "style/cards/hopper.svg"
+  },
+  {
+   "path": "bolt/echo.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Knock twice",
+   "blurb": "Feed BOLT, tire it out or let it go hungry. The same knock sends it different ways.",
+   "card": "style/cards/bolt-echo.svg"
+  },
+  {
+   "path": "bolt/taps.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The little sandworm",
+   "blurb": "Plant a thumper. BOLT learns its rhythm between rolls and follows it through the sand.",
+   "card": "style/cards/bolt-taps.svg"
+  },
+  {
+   "path": "bolt/ear.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "The toddler ear",
+   "blurb": "A still BOLT listens for pairs of knocks, with an ear schooled on its worst sensor first.",
+   "card": "style/cards/bolt-ear.svg"
+  },
+  {
+   "path": "fly/rhythm.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Who gets the next flash?",
+   "blurb": "Two lamps pass a rhythm between them. Can a stranger steal the fly’s attention?",
+   "card": "style/cards/fly-rhythm.svg"
+  },
+  {
+   "path": "antennae/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Antennae that scan",
+   "blurb": "Feelers swept by the bug’s own clock help it out of a jam in the wood pile.",
+   "card": "style/cards/antennae.svg"
+  },
+  {
+   "path": "reverse/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Backing out",
+   "blurb": "Long bugs learn when to walk backwards, and a chain of relays tells them when to stop.",
+   "card": "style/cards/reverse.svg"
+  },
+  {
+   "path": "bend/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "Turning by bending",
+   "blurb": "A bend starts at the head and travels down the body as the bug walks.",
+   "card": "style/cards/bend.svg"
+  },
+  {
+   "path": "tentacle-skin/",
+   "level": "creatures",
+   "rank": "card",
+   "title": "A skin for the tentacle",
+   "blurb": "Touch cells with their own spacing: one skin fits every arm size.",
+   "card": "style/cards/tentacle-skin.svg"
+  },
+  {
+   "path": "catalog/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "The parts shelves",
+   "blurb": "Every trained part, drawn from its learned points, with a card: what it does, how well, on how many seeds.",
+   "card": "style/cards/catalog.svg"
+  },
+  {
+   "path": "bestiary/",
+   "level": "parts",
+   "rank": "feature",
+   "title": "Bestiary",
+   "blurb": "Every working creature as a little diagram of the parts it is made of and the ports that join them.",
+   "card": "style/cards/bestiary.svg"
+  },
+  {
+   "path": "vision/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Eyes",
+   "blurb": "An insect eye as a ring of units sharing one rule: where the light is and which way the world slides.",
+   "card": "style/cards/vision.svg"
+  },
+  {
+   "path": "flyvision/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Seeing what you cause",
+   "blurb": "One cell predicts what the bug’s own turn will look like; another turns to make the world move as it wants.",
+   "card": "style/cards/flyvision.svg"
+  },
+  {
+   "path": "memory/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Memory rings",
+   "blurb": "A relay closed into a ring holds a bit. One twist in the ring makes it a clock.",
+   "card": "style/cards/memory.svg"
+  },
+  {
+   "path": "neurons/",
+   "level": "parts",
+   "rank": "card",
+   "title": "A chooser",
+   "blurb": "Some points calm their neighbours. A ring of them picks one option among several.",
+   "card": "style/cards/neurons.svg"
+  },
+  {
+   "path": "habit/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Getting used to it",
+   "blurb": "A link that tires of its own traffic: the ring stops startling at a repeated touch, not at a new one.",
+   "card": "style/cards/habit.svg"
+  },
+  {
+   "path": "decide/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Choosing",
+   "blurb": "Two small cells read hunger, tiredness and fear and pick: forage, flee or rest.",
+   "card": "style/cards/decide.svg"
+  },
+  {
+   "path": "channels/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Two messages, one path",
+   "blurb": "Two wants travel down one cord without mixing, when their carriers are at right angles.",
+   "card": "style/cards/channels.svg"
+  },
+  {
+   "path": "tm/",
+   "level": "parts",
+   "rank": "card",
+   "title": "An imprecise Turing machine",
+   "blurb": "A binary counter run by trained volumes along a tape, checked step by step.",
+   "card": "style/cards/tm.svg"
+  },
+  {
+   "path": "lab/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Make your own brain",
+   "blurb": "Wire real trained units together and watch a bug live with the brain you built.",
+   "card": "style/cards/lab.svg"
+  },
+  {
+   "path": "energy/",
+   "level": "parts",
+   "rank": "card",
+   "title": "Energy balance",
+   "blurb": "How much activity and information crosses each join, creature by creature.",
+   "card": "style/cards/energy.svg"
+  },
+  {
+   "path": "volume/seams.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "How seams work",
+   "blurb": "Twist one join of a trained loop and it computes something else. No retraining.",
+   "card": "style/cards/volume-seams.svg"
+  },
+  {
+   "path": "volume/",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Volume viewer",
+   "blurb": "Points, not wires: neurons placed by training, hearing their neighbours through one distance curve.",
+   "card": "style/cards/volume.svg"
+  },
+  {
+   "path": "volume/moire.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "The listening tree",
+   "blurb": "Move a firefly among 128 leaves. Two rhythms scan the rim and find it.",
+   "card": "style/cards/volume-moire.svg"
+  },
+  {
+   "path": "volume/router.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A tree that routes",
+   "blurb": "Signals choose their way down a curved tree.",
+   "card": "style/cards/volume-router.svg"
+  },
+  {
+   "path": "volume/comparison.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Comparing",
+   "blurb": "Greater than, equal to, and a chain of local swaps.",
+   "image": "volume/comparison-sockets.png"
+  },
+  {
+   "path": "density/",
+   "level": "volume",
+   "rank": "card",
+   "title": "Parts as fields",
+   "blurb": "Why parts broke when thinned out, and how smooth fields of points fixed it.",
+   "card": "style/cards/density.svg"
+  },
+  {
+   "path": "method/",
+   "level": "method",
+   "rank": "feature",
+   "title": "The method",
+   "blurb": "How it works: one shared local rule, shape that computes, small schools, parts joined at ports.",
+   "card": "style/cards/method.svg"
+  },
+  {
+   "path": "schools/",
+   "level": "method",
+   "rank": "feature",
+   "title": "Schools that compound",
+   "blurb": "How a small skill is taught alone, tested in a body, and kept on the shelf.",
+   "card": "style/cards/schools.svg"
+  },
+  {
+   "path": "journal/",
+   "level": "method",
+   "rank": "card",
+   "title": "Journal",
+   "blurb": "Day by day: what worked, what failed and taught us something, and how many runs it rests on.",
+   "card": "style/cards/journal.svg"
+  },
+  {
+   "path": "notes/",
+   "level": "method",
+   "rank": "card",
+   "title": "Field notes",
+   "blurb": "The whole story as chapters, from the first experiments to walking, flying and rolling bugs.",
+   "card": "style/cards/notes.svg"
+  },
+  {
+   "path": "toys/",
+   "level": "method",
+   "rank": "card",
+   "title": "How the toys are fed",
+   "blurb": "Toy brains are compiled from the shelf and rebuilt on every change, so the toys run the current research.",
+   "card": "style/cards/toys.svg"
+  },
+  {
+   "path": "hive/",
+   "level": "method",
+   "rank": "card",
+   "title": "What did the reader hear?",
+   "blurb": "Small language models routing questions to each other: swap two examples and see the answer flip.",
+   "card": "style/cards/hive.svg"
+  },
+  {
+   "path": "calib/",
+   "level": "method",
+   "rank": "card",
+   "title": "The sleep probe",
+   "blurb": "Recalibrating frozen parts without retraining: a part listens to itself and sets one gain.",
+   "card": "style/cards/calib.svg"
+  },
+  {
+   "path": "fly/rhythm-lab.html",
+   "level": "method",
+   "rank": "card",
+   "title": "The rhythm lab",
+   "blurb": "Recorded replies of the fly to a familiar lamp and a stranger, side by side.",
+   "card": "style/cards/fly-rhythm-lab.svg"
+  },
+  {
+   "path": "godot-fly/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Godot fly",
+   "blurb": "The compiled fly controller running in a game engine.",
+   "card": "style/cards/godot-fly.svg"
+  },
+  {
+   "path": "arena/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Evolution arena",
+   "blurb": "Bugs compete for food and evolution picks which trained parts fill each slot.",
+   "card": "style/cards/arena.svg"
+  },
+  {
+   "path": "terrain/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Terrain arena",
+   "blurb": "A valley with a river and bridges; an eye made of shelf parts keeps bugs out of the water.",
+   "card": "style/cards/terrain.svg"
+  },
+  {
+   "path": "zeta/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Zeta functions",
+   "blurb": "An idea tested honestly: counting the shelf like primes. Mostly negative.",
+   "card": "style/cards/zeta.svg"
+  },
+  {
+   "path": "vivarium/",
+   "level": "archive",
+   "rank": "card",
+   "title": "Vivarium",
+   "blurb": "A floating island grown from a seed. Dropped direction, kept as a sketch.",
+   "card": "style/cards/vivarium.svg"
+  },
+  {
+   "path": "bolt/duet.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Two shells"
+  },
+  {
+   "path": "bolt/habit.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "A change underfoot"
+  },
+  {
+   "path": "bolt/light-loop.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "A room remembered"
+  },
+  {
+   "path": "bolt/light.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Light and direction"
+  },
+  {
+   "path": "bolt/listen-twice.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Listen twice"
+  },
+  {
+   "path": "bolt/moving-eye.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "The moving eye"
+  },
+  {
+   "path": "bolt/place-memory.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Place memory"
+  },
+  {
+   "path": "bolt/recall.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Memory arena"
+  },
+  {
+   "path": "bolt/senses.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Senses"
+  },
+  {
+   "path": "sphero/impacts.html",
+   "rank": "sub",
+   "parent": "bolt/",
+   "title": "Impact diagnostics"
+  },
+  {
+   "path": "biped/two-palms.html",
+   "rank": "sub",
+   "parent": "biped/",
+   "title": "Two hands in turn"
+  },
+  {
+   "path": "biped/third-lift.html",
+   "rank": "sub",
+   "parent": "biped/",
+   "title": "The third lift"
+  },
+  {
+   "path": "tentacle/lab.html",
+   "rank": "sub",
+   "parent": "tentacle/",
+   "title": "Tentacle lab"
+  },
+  {
+   "path": "tentacle/capsule-shear.html",
+   "rank": "sub",
+   "parent": "tentacle/",
+   "title": "Capsule shear"
+  },
+  {
+   "path": "catalog/table.html",
+   "rank": "sub",
+   "parent": "catalog/",
+   "title": "The periodic table (history)"
+  },
+  {
+   "path": "catalog/frankenstein/index.html",
+   "rank": "sub",
+   "parent": "catalog/",
+   "title": "Parts by capability"
+  },
+  {
+   "path": "volume/lattice.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Early lattice volumes"
+  },
+  {
+   "path": "volume/passes.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Clustering passes"
+  },
+  {
+   "path": "volume/rhythm.html",
+   "rank": "sub",
+   "parent": "volume/",
+   "title": "Three gaps in memory"
+  },
+  {
+   "path": "vivarium/sketch.html",
+   "rank": "sub",
+   "parent": "vivarium/",
+   "title": "Vivarium sketch"
+  },
+  {
+   "path": "sphero/index.html",
+   "rank": "skip",
+   "why": "redirect"
+  },
+  {
+   "path": "volume/ribbon.html",
+   "rank": "skip",
+   "why": "redirect"
+  },
+  {
+   "path": "godot-fly/game.html",
+   "rank": "skip",
+   "why": "frame"
+  },
+  {
+   "path": "bend/results.html",
+   "rank": "skip",
+   "why": "fragment"
+  },
+  {
+   "path": "bend/template.html",
+   "rank": "skip",
+   "why": "template"
+  },
+  {
+   "path": "terrain/results_note.html",
+   "rank": "skip",
+   "why": "fragment"
+  }
+ ]
+}

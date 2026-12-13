@@ -1,0 +1,7 @@
+## 2026-12-13 04:06 — BOLT prediction for a free running clock and arrived anchors
+
+Parent audit verified 269/352 base, 12/15 rescues at 80 ms and 17/18 at 100 ms across both cuts. Verdict conditional on aligned samples. Challenge. Can a continuously sampling host provide both the cue and a useful retry by the original deadlines, including the initial position anchor?
+
+Replay 0352 gaps 42 and 48 plus matched 45-tick spacing as a positive alignment control. Cover all five absolute phases of a 100 ms clock. At each fixed action deadline (second knock tick and +100 ms) take only packets whose capture plus transport plus compute and motor reserve fit. Compare transport/compute/motor milliseconds 0/0/0, 10/0/0, 10/5/5 and 20/5/5. Max age 80 ms at execution with 40 ms sensitivity. Require the two newest position samples 100 ms apart at first decision to show at least 8 mm, then a distinct post-action sample before retry, opposing motion and frozen 100 ms threshold. Missing or stale anchors suppress action. Simulate a missing anchor and missing follow-up packet.
+
+Predict the old gaps admit no exact host-triggered pair because phases cannot see both peaks. Gap 45 should work on one phase with zero reserve. Positive latency cannot meet an onset-time command deadline. Separate host cue, initial eligibility, retry-only conditional outcomes and actual ordinary-pilot fallback. Retain pilot's 20 ms steering. A fixed onset deadline measures preservation only, not a delayed-response solution.
