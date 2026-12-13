@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was that me? · Frankenbolt</title>
+<style>
+#stage{width:100%;height:auto;display:block}
+.cc-row output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<link rel="stylesheet" href="../style/pyro.css">
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Frankenbolt · simulated ball</p>
+  <h1 class="cc-title">Was that me?</h1>
+  <p class="cc-lede">The ball listens for knocks with the same sensor its own pushes shake. Knock, push, or do both at once, and see which ear can tell them apart.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="stage" width="900" height="600" aria-label="A rolling ball, its sensor along the nose and up, and the pulses of two ears"></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><button class="cc-btn" id="knock" type="button">Knock</button><button class="cc-btn" id="push" type="button">Push</button><button class="cc-btn" id="both" type="button">Both at once</button></div>
+        <div class="cc-row"><label><input type="checkbox" id="auto" checked> Roll and knock by itself</label></div>
+        <div class="cc-row"><label><input type="checkbox" id="across" checked> New ear listens across its own push</label></div>
+        <div class="cc-row"><label><input type="checkbox" id="copy" checked> New ear is told about each push</label></div>
+        <div class="cc-row"><label for="self">Own push shakes it</label><input id="self" type="range" min="0" max="4" step="0.1" value="2"><output id="selfText"></output></div>
+        <div class="cc-row"><label for="lift">Push also lifts it</label><input id="lift" type="range" min="0" max="0.3" step="0.01" value="0"><output id="liftText"></output></div>
+        <div class="cc-row"><label for="ear">New ear</label><select id="ear" class="cc-btn">
+          <option value="across_copy11">schooled while rolling</option>
+          <option value="old">the old ear again</option>
+          <option value="place_known_copy11">schooled without listening across (failed)</option></select></div>
+        <div class="cc-row"><label for="speed">Speed</label><select id="speed" class="cc-btn"><option value="1">real time</option><option value="0.25">slow</option></select>
+          <button class="cc-btn" id="pause" type="button">Pause</button><button class="cc-btn" id="again" type="button">New ball</button></div>
+      </div>
+      <p>Grey bands are the ball's own pushes. Orange dots are knocks on the floor. A green pulse is a knock heard. A red pulse is something else taken for a knock.</p>
+      <p>Untick listening across and the new ear hears its pushes too. Raise the lift and start a new ball: it finds the new direction by itself.</p>
+      <div class="cc-note"><b>Honest note.</b> A simulated ball and sensor; nothing here was measured on a real one. How hard a push shakes the sensor, and how much it lifts, are guesses, so you can change them.</div>
+      <details class="cc-more-text"><summary>How it works</summary>
+        <p>Before anything knocks, the ball pushes twice in silence. Whatever those pushes did to its sensor points along one direction. That direction is "me". While a push lasts, the new ear is given the sensor with that direction taken out, so a push leaves almost nothing and a knock, which rings across it, stays.</p>
+        <p>Being told about the push was not enough by itself. Ears schooled with only the motor command learned to stop listening while they pushed. Ears schooled where knocks often came with pushes learned to expect a knock at every push.</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>Old ear, plain: follows a change of beat</td><td class="fail">0 of 20</td><td>2 sets of 20 worlds</td></tr>
+          <tr><td>Ears told about the push, four schools</td><td class="fail">0 to 3 of 20</td><td>27 ears</td></tr>
+          <tr><td>Old ear, listening across its push</td><td class="ok">14 and 17 of 20</td><td>2 sets of 20 worlds</td></tr>
+          <tr><td>Ears schooled behind that step</td><td class="ok">17 to 20 of 20</td><td>3 seeds &times; 2 sets of 20 worlds</td></tr>
+          <tr><td>The same on a noisier sensor</td><td>12 to 16 of 20</td><td>3 seeds &times; 2 sets</td></tr>
+          <tr><td>Rolling rumble three times louder</td><td class="fail">1 to 3 of 20</td><td>3 seeds &times; 20 worlds</td></tr></table>
+        <p>The whole animal lives on <a href="./">Frankenbolt's page</a>. The numbers and the failures are in the <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/2220-rolling-tap-ear-results-the-copy-alone-teaches.md">notebook entry</a>.</p>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script><script src="parts.js"></script><script src="live.js"></script>
+<script src="../bolt/tapear.js"></script><script src="../bolt/tapear-weights.js"></script>
+<script src="whole.js"></script><script src="rollear-weights.js"></script><script src="rollear.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>
