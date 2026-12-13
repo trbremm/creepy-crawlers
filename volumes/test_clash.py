@@ -126,5 +126,27 @@ class ElementAndArrive(unittest.TestCase):
         self.assertEqual(self._row(silent, self.board)["status"], "fail")
 
 
+class Mutants(unittest.TestCase):
+    """standard wrong builds from the board's structure (python -m volumes.clash --mutants)"""
+    @classmethod
+    def setUpClass(cls):
+        FishV2Clashes.setUpClass.__func__(cls)
+        cls.ms = {m[0]: m for m in clash.mutants(cls.board)}
+
+    def test_generated_from_structure(self):
+        self.assertEqual(len(self.ms), 67)
+        self.assertIn("fish:joint6.y reads body.y7 instead of body.y6", self.ms)
+        self.assertIn("fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 doubled", self.ms)
+
+    def test_a_doubled_steer_gain_is_killed_and_an_equivalent_swap_survives(self):
+        """v and y feed a product, so swapping them is the same build: a survivor is a question, not a fault"""
+        rep = {
+            k: [r["want"] for r in clash.clashes(self.sheet, clash._apply(self.board, self.ms[k])) if r["status"] == "fail"]
+            for k in ("fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 doubled",
+                      "fish:joint6 inputs v and y swapped")}
+        self.assertIn("/fish/cord/carry_steer", rep["fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 doubled"])
+        self.assertEqual(rep["fish:joint6 inputs v and y swapped"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
