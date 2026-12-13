@@ -1,0 +1,17 @@
+relay_avg_s3           L 0.72 BW 0.001 loss +0.65  rescue rowsum +0.53 global +0.68 point +0.60 link +0.70  rank: rowsum
+frelay_L1H3_s1         L 0.36 BW 0.051 loss +0.06  rescue rowsum +0.25 global +0.00 point +1.00 link +1.00  rank: holds
+frelay_L1H3_s3         L 0.45 BW 0.022 loss +0.26  rescue rowsum +0.68 global +0.26 point +1.00 link +1.00  rank: rowsum
+wave_body_avg_s2       L 0.76 BW 0.005 loss +0.33  rescue rowsum -0.04 global -0.29 point +0.88 link +1.00  rank: point
+wave_invert_field_s3   L 0.49 BW 0.005 loss +0.00  rescue rowsum +nan global +nan point +nan link +nan  rank: holds
+seek_v3_s1             L 0.23 BW 0.194 loss +0.66  rescue rowsum -0.07 global +0.04 point +0.11 link +0.12  rank: none works
+seek_v3_field_s1       L 0.80 BW 0.036 loss +0.40  rescue rowsum -0.60 global +0.08 point +0.66 link +0.97  rank: point
+nangle_avg3x_s2        L 0.21 BW 0.329 loss +0.74  rescue rowsum +0.39 global -0.18 point +0.41 link +0.77  rank: link
+nangle_field_s1        L 0.28 BW 0.170 loss +0.25  rescue rowsum -1.28 global +0.13 point -0.25 link +1.00  rank: link
+angle_s2               L 0.24 BW 0.265 loss +0.89  rescue rowsum -0.04 global +0.13 point +0.42 link +0.65  rank: link
+angle_field_s1         L 0.41 BW 0.170 loss +0.18  rescue rowsum +0.29 global -1.28 point -0.23 link +1.17  rank: link
+leg_field_half2_s3     L 0.61 BW 0.183 loss +0.39  rescue rowsum -0.63 global -0.46 point +0.24 link +0.65  rank: link
+leg_s3                 L 0.22 BW 0.714 loss +0.99  rescue rowsum +0.00 global +0.01 point +0.00 link +0.00  rank: none works
+antenna_v3_avg_s1      L 0.57 BW 0.105 loss +0.37  rescue rowsum -0.23 global -0.16 point +0.15 link +0.68  rank: link
+Spearman loss~L -0.35 p nan | loss~BW 0.58 p nan
+among 12 losing parts: rescue point ~L 0.53 ~BW -0.55
+among 12 losing parts: rescue link ~L 0.36 ~BW -0.55
