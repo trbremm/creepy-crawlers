@@ -17,7 +17,7 @@ jobs:
           python-version: '3.12'
       - name: Build, replay and compile on CPU
         run: |
-          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip
+          python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip volumes.test_lower
           python -m unittest volumes.test_shelves volumes.test_door
           pip install numpy && python -m unittest volumes.test_ranges   # range audit, warning only (volumes/ranges.py)
           python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
