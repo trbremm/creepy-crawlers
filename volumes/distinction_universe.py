@@ -284,6 +284,30 @@ def branches_experiment(lo=3, hi=14, depth=20):
     return out
 
 
+def reversible_experiment(lo=3, hi=16, steps=64):
+    """Reversible twin (owner 16:23, many-worlds): s(t+1) = (1+x) s(t) XOR s(t-1), s(-1) = 0.
+    Rows are mask lists; ranks give exact counts over all 2**N first rows."""
+    out = []
+    for n in range(lo, hi + 1):
+        prev, cur = [0] * n, [1 << i for i in range(n)]
+        half = n // 2
+        row = dict(n=n, one_row=[], two_rows=[], half_a=[], half_b=[], shared=[], returns=None)
+        first = (tuple(prev), tuple(cur))
+        for t in range(steps + 1):
+            row['one_row'].append(rank(cur))
+            row['two_rows'].append(rank(cur + prev))
+            a, b = rank(cur[:half]), rank(cur[half:])
+            row['half_a'].append(a)
+            row['half_b'].append(b)
+            row['shared'].append(a + b - rank(cur))
+            nxt = [cur[i] ^ cur[(i + 1) % n] ^ prev[i] for i in range(n)]
+            prev, cur = cur, nxt
+            if row['returns'] is None and (tuple(prev), tuple(cur)) == first:
+                row['returns'] = t + 1
+        out.append(row)
+    return out
+
+
 def gates_experiment():
     res = {}
     w2 = two_contact_worlds()
@@ -326,10 +350,11 @@ def main():
     ap.add_argument('--gates', action='store_true')
     ap.add_argument('--forget', action='store_true')
     ap.add_argument('--branches', action='store_true')
+    ap.add_argument('--reversible', action='store_true')
     ap.add_argument('--json')
     a = ap.parse_args()
     report = {}
-    if a.rings or not (a.gates or a.forget or a.branches):
+    if a.rings or not (a.gates or a.forget or a.branches or a.reversible):
         r = rings_experiment()
         report['rings'] = r
         print('ring  odd*2^v   history bits by depth            final  pred  at  pred  period  brute=rank@3')
@@ -364,6 +389,13 @@ def main():
             print(f"ring {x['n']:2}: plain states {x['plain_states'][:6]}.. heaviest {x['plain_heaviest'][:6]}..; "
                   f"signed weight {[round(w, 3) for w in x['signed_weight'][:6]]}.. vanishes at depth {first_zero} "
                   f"(predicted {2 ** v}); one bit merges at {merge}")
+    if a.reversible:
+        r = reversible_experiment()
+        report['reversible'] = r
+        for x in r:
+            print(f"ring {x['n']:2}: two rows min {min(x['two_rows'])}; one row {x['one_row'][:12]} min {min(x['one_row'][1:])}; "
+                  f"half {x['half_a'][:10]}; shared between halves {x['shared'][:12]} max {max(x['shared'])}; "
+                  f"whole history returns after {x['returns']}")
     if a.json:
         with open(a.json, 'w') as f:
             json.dump(report, f)
