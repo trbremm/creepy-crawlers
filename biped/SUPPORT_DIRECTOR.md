@@ -1,5 +1,16 @@
 # Third palm support director
 
+## Entry review 19bc188028c1a1802309bbd98894d73b5398fb9e
+
+Keep the stiffness clock unchanged. [Entry comparison and all starts](../log/2026-12-13/0921-can-a-short-shoulder-push-protect-third-entry.md). A +3 degree outward roll on the upcoming lifting shoulder for 160 ms starting 7.840 or 8.000 changed no pass/fail outcome. Same target budget, different background gains. Both and no change passed 6741, 6747, 6811, 6817 and their mirrors. 6743 and 6813 still failed. Best clock and retrospective bound 8/12 including touchdown. Uninterrupted 0/12. All development, no fresh trials triggered, reserve sealed.
+
+In 6813 the early push removed only .716 mm of a 3.057 mm lateral COM difference from unchanged 6811 at shift onset. Three isolated knee losses remained before 8.480. Even allowing a diagnostic restart, clearance was 158 ms. The latest tested decision at 8.000 has pressure through 7.998 and 80 ms history. No effective deadline or incompatible choices established. Next locate when the 6811/6813 separation first grows during the second hold, before increasing the command. No sensory selector justified yet.
+
+    python -B biped/check_support_entry.py
+    python -B biped/toddler_support_entry.py --seeds 6813 6743 6741 6747 6811 6817 --out entry_repeat.jsonl
+
+The later runner also exports entry losses and diagnostic clearance. Raw pressure keys are decision ms with one tick lag, lifting minus planted side rear and palm loads in body weights. The trace is time, lateral and backward COM offsets, tilt and minimum support. Sensor data never chooses the action.
+
 ## Release review, frozen 4c85ba8f996e5b649beb6577a4172227b2305a1c
 
 **Use the earlier stiffness clock as the new comparison.** Fixed .2 pulse and +6 roll. Third stiffness alone moves 520 ms earlier to 8.88-9.28 s. The same smooth ramp, peak, caps and targets apply. Neither touchdown nor pressure triggers it. Damping alone at the same time failed to add a recovery. [Prediction, drift trace and results](../log/2026-12-13/0905-does-earlier-stiffness-catch-drift-during-the.md).
