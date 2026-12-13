@@ -1,0 +1,35 @@
+{
+ "format": "body-card",
+ "version": 1,
+ "name": "libbug",
+ "written_by": "claude:e7zbqv",
+ "source": "what a person knows about the critters library bug's body (library/milli.py Millipede, bug/seek.py eyes, library/compose.py) without its brain",
+ "sentence": "A six-segment bug with two eyes and twelve legs that walks toward food it sees.",
+ "tick_ms": 20,
+ "body": {
+  "segments": 6,
+  "legs_per_segment": 2,
+  "head": "front",
+  "mirror": "left-right",
+  "locomotion": "walk"
+ },
+ "senses": {
+  "eyes": {"code": "pair", "size": 2, "range": [0, 1], "at": "head", "moves_with": "head",
+           "layout": "left and right eye, a mirror pair",
+           "reports": "food", "sign": "brightness of food in the left and the right eye"},
+  "own": {"code": "ring", "size": 12, "range": [-1, 1], "at": "legs", "proprio": true,
+          "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right"}
+ },
+ "actions": {
+  "legs": {"code": "ring", "size": 12, "range": [-1, 1], "at": "legs",
+           "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right"}
+ },
+ "needs": [
+  {"what": "food", "sensed_by": "eyes", "approach": true}
+ ],
+ "numbers": {
+  "note": "numbers no rule derives: the card must give them",
+  "beat_ticks": 16,
+  "steer_max": 1.0
+ }
+}

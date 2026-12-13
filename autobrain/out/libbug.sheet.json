@@ -1,0 +1,379 @@
+{
+ "format": "wants-sheet",
+ "judged_by": "pending: generated from a body card; clashes are templates, a second reader has not judged them",
+ "scope": {
+  "id": "libbug",
+  "ports": {
+   "c": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "body clock phase arrow, period 16 ticks",
+    "tick_ms": 20
+   },
+   "eyes": {
+    "code": "pair",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "brightness of food in the left and the right eye",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "legs": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "own": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "sense",
+    "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+    "size": 12,
+    "tick_ms": 20
+   },
+   "s": {
+    "code": "dip",
+    "range": [
+     -1.0,
+     1.0
+    ],
+    "role": "internal",
+    "sign": "steer: + = turn left, toward the brighter left eye",
+    "tick_ms": 20
+   },
+   "s_k": {
+    "code": "ring",
+    "range": [
+     -1.0,
+     1.0
+    ],
+    "role": "internal",
+    "sign": "steer as each joint hears it",
+    "size": 6,
+    "tick_ms": 20
+   },
+   "y": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "clock copy at each joint, delayed one tick per joint",
+    "size": 6,
+    "tick_ms": 20
+   }
+  },
+  "scopes": [
+   {
+    "id": "head",
+    "ports": {},
+    "wants": [
+     {
+      "acts": [
+       "s"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.05,
+          1.0
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 2
+        },
+        {
+         "case": 1,
+         "interval": [
+          -1.0,
+          -0.05
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 2
+        }
+       ],
+       "rules_out": "turning away from the food, or toward the dimmer eye",
+       "situations": [
+        {
+         "eyes": [
+          1.0,
+          0.0
+         ],
+         "tick": 0
+        },
+        {
+         "eyes": [
+          0.0,
+          1.0
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "turn_toward",
+      "id": "turn",
+      "paraphrases": {
+       "change": "Turn toward the eye that sees less food.",
+       "keep": "Turn toward the eye that sees more food."
+      },
+      "senses": [
+       "eyes"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "body",
+    "wants": [
+     {
+      "acts": [
+       "c"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "flip": [
+          40,
+          48
+         ],
+         "port": "c"
+        }
+       ],
+       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
+       "situations": [
+        {
+         "note": "no inputs; the ring's start-up kick is the host's",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "oscillate",
+      "id": "clock",
+      "params": {
+       "period_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Beat only when food is seen.",
+       "keep": "Keep a steady beat for the swimming wave."
+      },
+      "senses": []
+     },
+     {
+      "acts": [
+       "y"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "y",
+         "tick": 16
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 5,
+         "level": 0.3,
+         "port": "y"
+        }
+       ],
+       "rules_out": "a chain that loses the beat or its sign before the tail, or delivers it later than one beat",
+       "situations": [
+        {
+         "c": [
+          0.5,
+          0
+         ],
+         "tick": 0
+        },
+        {
+         "c": [
+          -0.5,
+          0
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "travel_wave",
+      "id": "wave",
+      "paraphrases": {
+       "change": "Pass the beat from tail to head.",
+       "keep": "Pass the beat from head to tail, one joint per tick."
+      },
+      "senses": [
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cord",
+    "wants": [
+     {
+      "acts": [
+       "s_k"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.3,
+          0.5
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 1,
+         "interval": [
+          -0.5,
+          -0.3
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.1,
+          0.1
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "arrive": [
+          0,
+          8
+         ],
+         "case": 0,
+         "element": 0,
+         "level": 0.2,
+         "port": "s_k"
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 5,
+         "level": 0.2,
+         "port": "s_k"
+        }
+       ],
+       "rules_out": "a joint that loses, flips or scales the steer, hears another want as steer, or hears it later than half a beat (head) or one beat (tail)",
+       "situations": [
+        {
+         "s": 0.4,
+         "tick": 0
+        },
+        {
+         "s": -0.4,
+         "tick": 0
+        },
+        {
+         "s": 0,
+         "tick": 0
+        }
+       ]
+      },
+      "does": "relay",
+      "id": "carry_steer",
+      "params": {
+       "joints": 6
+      },
+      "paraphrases": {
+       "change": "Every joint learns something other than the steer.",
+       "keep": "Every joint learns the head's steer."
+      },
+      "senses": [
+       "s"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "leg",
+    "wants": [
+     {
+      "acts": [
+       "legs"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "legs",
+         "tick": 2
+        }
+       ],
+       "rules_out": "a leg that ignores the wave (template: a second reader must add the stance/swing rows)",
+       "situations": [
+        {
+         "tick": 0,
+         "y": 0.5
+        },
+        {
+         "tick": 0,
+         "y": -0.5
+        }
+       ]
+      },
+      "does": "step",
+      "id": "step",
+      "paraphrases": {
+       "change": "Swing every leg at once, whatever the beat.",
+       "keep": "Swing each leg with the beat of its segment, leaning with the steer."
+      },
+      "senses": [
+       "y",
+       "s_k",
+       "own"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A six-segment bug with two eyes and twelve legs that walks toward food it sees.",
+ "source": "autobrain/design.py from libbug.body.json",
+ "version": 1,
+ "written_by": "autobrain (claude:e7zbqv)"
+}
