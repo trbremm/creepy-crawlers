@@ -1,0 +1,15 @@
+range 0.1
+relay (transmission)     nudge signal   {'CD': 0.054, 'align': 0.999
+scan hold (memory)       nudge touch    {'CD': 0.001, 'align': 1.0
+scan override (choice)   nudge steer    {'CD': 0.098, 'align': 0.998
+scan override (choice)   nudge commit   {'CD': 0.098, 'align': 0.998
+range 0.25
+relay (transmission)     nudge signal   {'CD': 0.19, 'align': 0.991
+scan hold (memory)       nudge touch    {'CD': 0.004, 'align': 1.0
+scan override (choice)   nudge steer    {'CD': 0.312, 'align': 0.991
+scan override (choice)   nudge commit   {'CD': 0.31, 'align': 0.991
+range 0.8
+relay (transmission)     nudge signal   {'CD': 0.554, 'align': 0.968
+scan hold (memory)       nudge touch    {'CD': 0.03, 'align': 1.0
+scan override (choice)   nudge steer    {'CD': 0.816, 'align': 0.978
+scan override (choice)   nudge commit   {'CD': 0.824, 'align': 0.978

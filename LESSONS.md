@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L36** When a result looks too good, look for a leak: the rival gets the same information, state resets between trials, the readout does no hidden work. ([AGENTS.md](AGENTS.md#research-working-agreements)) · fires on: `debt/pool/*`
 - **L37** Mirrored sides give identical results, so two sides per world only double the count. **Do:** one side per world in schools, and report per side when misses are one-sided. ([seed 2](log/2026-12-13/0525-seed-2-s-dips-are-the-school-drifting-not-the.md)) · fires on: `biped/*`
 - **L55** Paraphrase agreement is not correctness: longer definitions raised agreement 15→19/24 as correct agreement fell 15→12; editing only MAX broke 4/4 sums. **Do:** score interpretation apart from execution, add a near-neighbour sentence that must change the action, rerun every line after any edit. ([DESIGN](agent_shelf/DESIGN.md), [MAX](log/2026-12-13/0947-changing-only-max-can-break-a-real-sum-in-both.md)) · fires on: `agent_shelf/routing/*` `volumes/ladder/*` `volumes/ladder.py`
-- **L143** In the XOR exchange universe, losing history is arithmetic: a ring of N keeps 2^(N-2^v) states for ever (N = odd*2^v); only rings of 4, 8, 16 forget everything, and 768/843 three-contact worlds lose only the complement. **Do:** before reading meaning into a halving, factor the step's linear map; check a non-power-of-two size. ([log](log/2026-12-13/1601-distinction-gated-universe-forgetting-is.md)) · fires on: `volumes/*universe*.py` `volumes/distinction_*.py` `~causal univers`
+- **L146** Differences are shared across contexts only near rest: AND localises only with a quiet present and past, and boards' context dependence grows with background (relay 0.05→0.55, gate 0.10→0.82); no shelf board flips sign. **Do:** keep cords and gates near rest; build a product from ON/OFF gates. ([log](log/2026-12-13/1721-localisation-needs-a-quiet-background-in-time.md)) · fires on: `volumes/*universe*.py` `volumes/between_worlds*.py` `volumes/worlds_instrument.py` `~crosstalk|product`
 
 ## Compiler, CI and tooling
 
@@ -123,6 +123,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Retired
 
+- **L143** → L146 (merged; the ring arithmetic of forgetting stays in [its log](log/2026-12-13/1601-distinction-gated-universe-forgetting-is.md))
 - **L125** → L41 (merged: both are about merging a fast `main`; [replay](log/2026-12-13/1509-collaborative-journaling-which-files-collide.md))
 - **L39** → L38 (merged: both are about generated files that differ between machines). A Windows CRLF checkout made five generated boards look stale. **Do:** check line endings before rebuilding generated files. ([CRLF](log/2026-12-13/0321-bolt-split-replay-and-frozen-fly-recheck.md))
 - **L111** → L110 (merged: sheet rules did not carry from the fish to the library bug, 0/6 then 5/6 with 3 general rules; [bug](log/2026-12-13/1440-out-of-sample-body-for-the-brain-designer-the.md)).
