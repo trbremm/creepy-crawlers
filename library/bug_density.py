@@ -37,6 +37,7 @@ CUR = {'mod': 'clock'}
 
 _meta = lib.meta
 PERLEG = int(os.environ.get('PERLEG', '0'))
+LEGARM = os.environ.get('LEGARM', '')   # nojit: leg clouds without jitter; quad / quadnoself: arc-quadrature leg clouds (legwhy.GroupStrip, log 2026-12-13 10:35)
 LEGSPLIT = os.environ.get('LEGSPLIT', '')   # field: only the legs' field (port) slices at density M, part slices at 1x; part: the reverse   # 1: every leg its own cell (own cloud) instead of one shared strip for all legs of a part
 
 
@@ -76,6 +77,11 @@ class DBrain(CP.Brain):
         def route(mod):
             CUR['mod'] = mod
             if mod in mods:
+                if mod == 'legs' and LEGARM == 'nojit': return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, sigma=0.0, loop=loop)
+                if mod == 'legs' and LEGARM.startswith('settle'):
+                    import legwhy; return lambda slots, loop=False: legwhy.Settled(slots, m, rng, loop=loop, mode=LEGARM.split('-')[1])
+                if mod == 'legs' and LEGARM.startswith('quad'):
+                    import legwhy; return lambda slots, loop=False: legwhy.GroupStrip(slots, m, rng, noself=LEGARM == 'quadnoself')
                 if mod == 'legs' and LEGSPLIT == 'field': return lambda slots, loop=False: FP.CloudStrip(slots, 1.0, rng, loop=loop, m_field=m)
                 if mod == 'legs' and LEGSPLIT == 'part': return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, loop=loop, m_field=1.0)
                 return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, loop=loop)
@@ -98,7 +104,7 @@ def main():
         ws = WBASE + w; rng = np.random.default_rng(ws + int(7919 * M))
         br = DBrain(sp, M, MODS, rng); r = BG.day(br, NS, ws); res.append(dict(world=ws, **r))
     e = [r['eaten'] for r in res]
-    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{"perleg_" if PERLEG else ""}{"split-" + LEGSPLIT + "_" if LEGSPLIT else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
+    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{"perleg_" if PERLEG else ""}{"split-" + LEGSPLIT + "_" if LEGSPLIT else ""}{"arm-" + LEGARM + "_" if LEGARM else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
     print(f'{SPECS} bug {BUG} ns {NS} m {M:g} mods {",".join(MODS) or "none"} swap {",".join(SWAP) or "-"}: food {np.mean(e):.2f} sd {np.std(e):.2f} '
           f'dist {np.mean([r["dist"] for r in res]):.1f} ({WORLDS} worlds) {time.time() - t0:.0f}s', flush=True)
     os.makedirs(f'{HERE}/results/bug_density', exist_ok=True)
