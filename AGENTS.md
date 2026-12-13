@@ -45,6 +45,14 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 - **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
 - Items that need a change of direction or rule `ask` the owner and wait.
 
+## The site (docs/, 2026-12-13)
+
+Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
+
+- Start a page from `docs/style/templates/` (toy or reading page). Register it in `docs/pages.json`, then run `python docs/tools/site.py build` to regenerate the landing buttons and the top bar's registry.
+- `python docs/tools/site.py check` runs in `repo-checks` and fails on an unregistered page, a stale landing page, a page without the shell, a broken relative link or mojibake.
+- With every result: a journal line, the page it belongs to, and a current landing card (rank `feature` for the most alive toys; `archive` for dropped lines). Visual leftovers go in `debt/tech/2026-12-13-site-health-pages-still-carry-their-own-css.md`.
+
 ## Research working agreements
 
 Before making a page, including a standalone notebook or local HTML demo, read the [page rules](docs/README.md#rules-for-every-page-owner-2026-12-08) and [drawing guide](docs/style/STYLE.md). Start from a nearby toy. Give the owner something they can change in the running experiment and check that it changes what happens next. Put recorded comparisons and checkpoint choices in the lab. Open the delivered page itself and try the controls.
