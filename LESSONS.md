@@ -114,6 +114,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L103** Two odd histories passed 4,096 continuations each while their averaged state failed all of them in two clouds. **Do:** test the replacement state itself through multiple future steps before merging equivalent histories. ([Frozen replay](agent_shelf/EMERGENCE.md)) · fires on: `agent_shelf/emergence/*` `agent_shelf/information/*`
 
+- **L104** One extra zero on 001 opened a full eight-cue path to 010 in six parity clouds. Advancing both opened none. **Do:** test relative timing with a task-preserving cue and charge its tick before mixing states. ([Paths](agent_shelf/PATHS.md)) · fires on: `agent_shelf/emergence/*` `autobrain/*`
+
 ## Retired
 
 - **L14** → L98 (too broad: the flat multiplier failed at the arrow port by symmetry, not because tanh cells cannot multiply; tensorvol/README.md). tanh cells cannot make a product (flat multiplier 0/3, override as product 0/1, two-layer delay+compare medulla 0/6). **Do:** use a twist or a sum form; treat any compare-by-product as the risky step. ([SCHOOLS 4](SCHOOLS.md#4-multiplier-a-twist-plus-a-tiny-map-flat-cell-failed), [two-layer medulla](log/2026-12-13/0900-vision-ladder-rung-5e-a-two-layer-medulla-delay.md)) · fires on: `vision/twolayer.py` `~product|mult_|correlat`
