@@ -108,6 +108,12 @@ Inside the designer (`--ports key|<answers.json>:A`), the 8-example answers and 
 
 First test of the DNA (`autobrain/dna/schema.cue`, `python autobrain/dna/mutants.py --cue <cue>`): CUE's checker refused **13 of 13** body cards broken one thing at a time, each with a message naming the field. The designer, given the same cards, stopped on 3 and silently wrote a sheet for 10. Three cards that are well-formed but say the wrong thing (flee instead of approach, a slower beat, left and right swapped) pass, as predicted: meaning needs a round trip, not a schema. The schema and the mutants have the same author, so this shows the schema says what was meant, not that it catches mistakes nobody thought of. Log: `log/2026-12-13/1514-*`.
 
+## Starting from the genome (genome-fold, #46; owner 15:46)
+
+The owner's "computational DNA" is genome-fold's genome (`volumes/genome.py`): a recipe the grower turns into a folded pulse ring. Its front door, `gene()`, is a regex for one phrasing.
+- **Live beat change** (`autobrain/dna/contact_switch.py`, L141): a ring folded with two contacts changes beat and keeps its single packet if the contact moves while the docking cell holds the packet; random switch moments lose or double it. Log 1548.
+- **Front door** (`autobrain/frontdoor/`, L140): a char-level model trained on generated requests got 24-28 of 35 held-out beats (regex 4), but 7-9 of 50 requests per seed became wrong, well-formed genomes ("every 100 ticks" -> 10) that `cue vet -d '#Genome'` and the grower passed. Meaning needs a round trip. Log 1550.
+
 ## What is missing, ranked by how much autonomy each buys
 
 1. **A body the rules have not seen** (this thread, next). The critters library bug already has hand boards (`volumes/boards/strip_libbug_*`). It has two needs that pull apart (food and danger), so the chooser rule P6 and the nerves-vs-hormones rule meet a second case. If the designer recovers the bug's hand design, the rules generalise. If not, the miss shows which lesson was fish-shaped.
