@@ -1,0 +1,2153 @@
+{
+ "version": 1,
+ "description": "Lowered by volumes/lower.py from claude:1esl7q from water/twowant.py arm shared_wave, brain 2; corrected 12-13 by the compiler thread's parity run (clock wave_invert_s3, ring of 7, decode delay) (sheet 7787a5810696): \"A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.\" Head lines not lowered: see gaps. kick/closed start the clock ring as compose.Ring does (host-supplied start-up scaffold).",
+ "parts": {
+  "clock": {
+   "kernel": "strip",
+   "id": "ring7_wave_invert_s3",
+   "density": 1
+  },
+  "wave": {
+   "kernel": "strip",
+   "id": "fish_wave12",
+   "density": 1
+  },
+  "carry": {
+   "kernel": "strip",
+   "id": "wrelay_cord12_s2",
+   "density": 1
+  }
+ },
+ "entry": "fish",
+ "modules": {
+  "fish/body": {
+   "inputs": {
+    "kick": "arrow64",
+    "closed": "dip64"
+   },
+   "nodes": {
+    "clock__wire__field": {
+     "op": "switch",
+     "inputs": [
+      "@closed",
+      {
+       "from": "clock__wire__t.out",
+       "delay": 1
+      },
+      "@kick"
+     ]
+    },
+    "clock__part": {
+     "op": "clock",
+     "inputs": [
+      "clock__wire__field.out"
+     ]
+    },
+    "clock__wire__t": {
+     "op": "clock@7",
+     "inputs": [
+      "clock__part.out"
+     ]
+    },
+    "clock__wire__c": {
+     "op": "x_of",
+     "inputs": [
+      "clock__part.out"
+     ]
+    },
+    "wave__wire__in": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "clock__wire__c.out",
+       "delay": 1
+      }
+     ]
+    },
+    "wave__part": {
+     "op": "wave",
+     "inputs": [
+      "wave__wire__in.out"
+     ]
+    },
+    "wave__wire__y0": {
+     "op": "x_of",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__t1": {
+     "op": "wave@2",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y1": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t1.out"
+     ]
+    },
+    "wave__wire__t2": {
+     "op": "wave@3",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y2": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t2.out"
+     ]
+    },
+    "wave__wire__t3": {
+     "op": "wave@4",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y3": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t3.out"
+     ]
+    },
+    "wave__wire__t4": {
+     "op": "wave@5",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y4": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t4.out"
+     ]
+    },
+    "wave__wire__t5": {
+     "op": "wave@6",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y5": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t5.out"
+     ]
+    },
+    "wave__wire__t6": {
+     "op": "wave@7",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y6": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t6.out"
+     ]
+    },
+    "wave__wire__t7": {
+     "op": "wave@8",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y7": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t7.out"
+     ]
+    },
+    "wave__wire__t8": {
+     "op": "wave@9",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y8": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t8.out"
+     ]
+    },
+    "wave__wire__t9": {
+     "op": "wave@10",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y9": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t9.out"
+     ]
+    },
+    "wave__wire__t10": {
+     "op": "wave@11",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y10": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t10.out"
+     ]
+    },
+    "wave__wire__t11": {
+     "op": "wave@12",
+     "inputs": [
+      "wave__part.out"
+     ]
+    },
+    "wave__wire__y11": {
+     "op": "x_of",
+     "inputs": [
+      "wave__wire__t11.out"
+     ]
+    }
+   },
+   "outputs": {
+    "c": {
+     "type": "dip64",
+     "source": "clock__wire__c.out"
+    },
+    "y0": {
+     "type": "dip64",
+     "source": "wave__wire__y0.out"
+    },
+    "y1": {
+     "type": "dip64",
+     "source": "wave__wire__y1.out"
+    },
+    "y2": {
+     "type": "dip64",
+     "source": "wave__wire__y2.out"
+    },
+    "y3": {
+     "type": "dip64",
+     "source": "wave__wire__y3.out"
+    },
+    "y4": {
+     "type": "dip64",
+     "source": "wave__wire__y4.out"
+    },
+    "y5": {
+     "type": "dip64",
+     "source": "wave__wire__y5.out"
+    },
+    "y6": {
+     "type": "dip64",
+     "source": "wave__wire__y6.out"
+    },
+    "y7": {
+     "type": "dip64",
+     "source": "wave__wire__y7.out"
+    },
+    "y8": {
+     "type": "dip64",
+     "source": "wave__wire__y8.out"
+    },
+    "y9": {
+     "type": "dip64",
+     "source": "wave__wire__y9.out"
+    },
+    "y10": {
+     "type": "dip64",
+     "source": "wave__wire__y10.out"
+    },
+    "y11": {
+     "type": "dip64",
+     "source": "wave__wire__y11.out"
+    }
+   }
+  },
+  "fish/cord": {
+   "inputs": {
+    "s": "dip64",
+    "v": "dip64",
+    "c": "dip64",
+    "y0": "dip64",
+    "y1": "dip64",
+    "y2": "dip64",
+    "y3": "dip64",
+    "y4": "dip64",
+    "y5": "dip64",
+    "y6": "dip64",
+    "y7": "dip64",
+    "y8": "dip64",
+    "y9": "dip64",
+    "y10": "dip64",
+    "y11": "dip64"
+   },
+   "nodes": {
+    "send__delay__cq_in": {
+     "op": "scale_dip",
+     "inputs": [
+      "@c",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "send__delay__cq": {
+     "op": "scale_dip",
+     "inputs": [
+      {
+       "from": "send__delay__cq_in.out",
+       "delay": 4
+      },
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "send__product__i": {
+     "op": "times",
+     "inputs": [
+      "@s",
+      "@c"
+     ]
+    },
+    "send__product__q": {
+     "op": "times",
+     "inputs": [
+      "@v",
+      "send__delay__cq.out"
+     ]
+    },
+    "send__add__iq_xa": {
+     "op": "dip_x",
+     "inputs": [
+      "send__product__i.out"
+     ]
+    },
+    "send__add__iq_xb": {
+     "op": "dip_x",
+     "inputs": [
+      "send__product__q.out"
+     ]
+    },
+    "send__add__iq_s": {
+     "op": "plus",
+     "inputs": [
+      "send__add__iq_xa.out",
+      "send__add__iq_xb.out"
+     ]
+    },
+    "send__add__iq": {
+     "op": "x_of",
+     "inputs": [
+      "send__add__iq_s.out"
+     ]
+    },
+    "send__wire__g": {
+     "op": "scale_dip",
+     "inputs": [
+      "send__add__iq.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "send__wire__x": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "send__wire__g.out",
+       "delay": 1
+      }
+     ]
+    },
+    "carry__part": {
+     "op": "carry",
+     "inputs": [
+      "send__wire__x.out"
+     ]
+    },
+    "carry__wire__k0": {
+     "op": "x_of",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "decode0": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k0.out",
+      "y": "@y0"
+     }
+    },
+    "carry__wire__t1": {
+     "op": "carry@2",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k1": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t1.out"
+     ]
+    },
+    "decode1": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k1.out",
+      "y": "@y1"
+     }
+    },
+    "carry__wire__t2": {
+     "op": "carry@3",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k2": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t2.out"
+     ]
+    },
+    "decode2": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k2.out",
+      "y": "@y2"
+     }
+    },
+    "carry__wire__t3": {
+     "op": "carry@4",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k3": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t3.out"
+     ]
+    },
+    "decode3": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k3.out",
+      "y": "@y3"
+     }
+    },
+    "carry__wire__t4": {
+     "op": "carry@5",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k4": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t4.out"
+     ]
+    },
+    "decode4": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k4.out",
+      "y": "@y4"
+     }
+    },
+    "carry__wire__t5": {
+     "op": "carry@6",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k5": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t5.out"
+     ]
+    },
+    "decode5": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k5.out",
+      "y": "@y5"
+     }
+    },
+    "carry__wire__t6": {
+     "op": "carry@7",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k6": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t6.out"
+     ]
+    },
+    "decode6": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k6.out",
+      "y": "@y6"
+     }
+    },
+    "carry__wire__t7": {
+     "op": "carry@8",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k7": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t7.out"
+     ]
+    },
+    "decode7": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k7.out",
+      "y": "@y7"
+     }
+    },
+    "carry__wire__t8": {
+     "op": "carry@9",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k8": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t8.out"
+     ]
+    },
+    "decode8": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k8.out",
+      "y": "@y8"
+     }
+    },
+    "carry__wire__t9": {
+     "op": "carry@10",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k9": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t9.out"
+     ]
+    },
+    "decode9": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k9.out",
+      "y": "@y9"
+     }
+    },
+    "carry__wire__t10": {
+     "op": "carry@11",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k10": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t10.out"
+     ]
+    },
+    "decode10": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k10.out",
+      "y": "@y10"
+     }
+    },
+    "carry__wire__t11": {
+     "op": "carry@12",
+     "inputs": [
+      "carry__part.out"
+     ]
+    },
+    "carry__wire__k11": {
+     "op": "x_of",
+     "inputs": [
+      "carry__wire__t11.out"
+     ]
+    },
+    "decode11": {
+     "use": "fish/cord/decode",
+     "inputs": {
+      "cord": "carry__wire__k11.out",
+      "y": "@y11"
+     }
+    }
+   },
+   "outputs": {
+    "s0": {
+     "type": "dip64",
+     "source": "decode0.s"
+    },
+    "v0": {
+     "type": "dip64",
+     "source": "decode0.v"
+    },
+    "s1": {
+     "type": "dip64",
+     "source": "decode1.s"
+    },
+    "v1": {
+     "type": "dip64",
+     "source": "decode1.v"
+    },
+    "s2": {
+     "type": "dip64",
+     "source": "decode2.s"
+    },
+    "v2": {
+     "type": "dip64",
+     "source": "decode2.v"
+    },
+    "s3": {
+     "type": "dip64",
+     "source": "decode3.s"
+    },
+    "v3": {
+     "type": "dip64",
+     "source": "decode3.v"
+    },
+    "s4": {
+     "type": "dip64",
+     "source": "decode4.s"
+    },
+    "v4": {
+     "type": "dip64",
+     "source": "decode4.v"
+    },
+    "s5": {
+     "type": "dip64",
+     "source": "decode5.s"
+    },
+    "v5": {
+     "type": "dip64",
+     "source": "decode5.v"
+    },
+    "s6": {
+     "type": "dip64",
+     "source": "decode6.s"
+    },
+    "v6": {
+     "type": "dip64",
+     "source": "decode6.v"
+    },
+    "s7": {
+     "type": "dip64",
+     "source": "decode7.s"
+    },
+    "v7": {
+     "type": "dip64",
+     "source": "decode7.v"
+    },
+    "s8": {
+     "type": "dip64",
+     "source": "decode8.s"
+    },
+    "v8": {
+     "type": "dip64",
+     "source": "decode8.v"
+    },
+    "s9": {
+     "type": "dip64",
+     "source": "decode9.s"
+    },
+    "v9": {
+     "type": "dip64",
+     "source": "decode9.v"
+    },
+    "s10": {
+     "type": "dip64",
+     "source": "decode10.s"
+    },
+    "v10": {
+     "type": "dip64",
+     "source": "decode10.v"
+    },
+    "s11": {
+     "type": "dip64",
+     "source": "decode11.s"
+    },
+    "v11": {
+     "type": "dip64",
+     "source": "decode11.v"
+    }
+   }
+  },
+  "fish/cord/decode": {
+   "inputs": {
+    "cord": "dip64",
+    "y": "dip64"
+   },
+   "nodes": {
+    "decode__wire__sr": {
+     "op": "scale_dip",
+     "inputs": [
+      "@y",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "decode__product__sp": {
+     "op": "times",
+     "inputs": [
+      "@cord",
+      "decode__wire__sr.out"
+     ]
+    },
+    "decode__product__sq2": {
+     "op": "times",
+     "inputs": [
+      "decode__wire__sr.out",
+      "decode__wire__sr.out"
+     ]
+    },
+    "decode__mean__sp_a0": {
+     "op": "dip_x",
+     "inputs": [
+      "decode__product__sp.out"
+     ]
+    },
+    "decode__mean__sp_a1": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 1
+      }
+     ]
+    },
+    "decode__mean__sp_s1": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_a0.out",
+      "decode__mean__sp_a1.out"
+     ]
+    },
+    "decode__mean__sp_a2": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 2
+      }
+     ]
+    },
+    "decode__mean__sp_s2": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s1.out",
+      "decode__mean__sp_a2.out"
+     ]
+    },
+    "decode__mean__sp_a3": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 3
+      }
+     ]
+    },
+    "decode__mean__sp_s3": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s2.out",
+      "decode__mean__sp_a3.out"
+     ]
+    },
+    "decode__mean__sp_a4": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 4
+      }
+     ]
+    },
+    "decode__mean__sp_s4": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s3.out",
+      "decode__mean__sp_a4.out"
+     ]
+    },
+    "decode__mean__sp_a5": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 5
+      }
+     ]
+    },
+    "decode__mean__sp_s5": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s4.out",
+      "decode__mean__sp_a5.out"
+     ]
+    },
+    "decode__mean__sp_a6": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 6
+      }
+     ]
+    },
+    "decode__mean__sp_s6": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s5.out",
+      "decode__mean__sp_a6.out"
+     ]
+    },
+    "decode__mean__sp_a7": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 7
+      }
+     ]
+    },
+    "decode__mean__sp_s7": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s6.out",
+      "decode__mean__sp_a7.out"
+     ]
+    },
+    "decode__mean__sp_a8": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 8
+      }
+     ]
+    },
+    "decode__mean__sp_s8": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s7.out",
+      "decode__mean__sp_a8.out"
+     ]
+    },
+    "decode__mean__sp_a9": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 9
+      }
+     ]
+    },
+    "decode__mean__sp_s9": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s8.out",
+      "decode__mean__sp_a9.out"
+     ]
+    },
+    "decode__mean__sp_a10": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 10
+      }
+     ]
+    },
+    "decode__mean__sp_s10": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s9.out",
+      "decode__mean__sp_a10.out"
+     ]
+    },
+    "decode__mean__sp_a11": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 11
+      }
+     ]
+    },
+    "decode__mean__sp_s11": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s10.out",
+      "decode__mean__sp_a11.out"
+     ]
+    },
+    "decode__mean__sp_a12": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 12
+      }
+     ]
+    },
+    "decode__mean__sp_s12": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s11.out",
+      "decode__mean__sp_a12.out"
+     ]
+    },
+    "decode__mean__sp_a13": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 13
+      }
+     ]
+    },
+    "decode__mean__sp_s13": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s12.out",
+      "decode__mean__sp_a13.out"
+     ]
+    },
+    "decode__mean__sp_a14": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 14
+      }
+     ]
+    },
+    "decode__mean__sp_s14": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s13.out",
+      "decode__mean__sp_a14.out"
+     ]
+    },
+    "decode__mean__sp_a15": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sp.out",
+       "delay": 15
+      }
+     ]
+    },
+    "decode__mean__sp_s15": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sp_s14.out",
+      "decode__mean__sp_a15.out"
+     ]
+    },
+    "decode__mean__sp_x": {
+     "op": "x_of",
+     "inputs": [
+      "decode__mean__sp_s15.out"
+     ]
+    },
+    "decode__mean__sp": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__mean__sp_x.out",
+      {
+       "value": "1/16"
+      }
+     ]
+    },
+    "decode__mean__sq_a0": {
+     "op": "dip_x",
+     "inputs": [
+      "decode__product__sq2.out"
+     ]
+    },
+    "decode__mean__sq_a1": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 1
+      }
+     ]
+    },
+    "decode__mean__sq_s1": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_a0.out",
+      "decode__mean__sq_a1.out"
+     ]
+    },
+    "decode__mean__sq_a2": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 2
+      }
+     ]
+    },
+    "decode__mean__sq_s2": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s1.out",
+      "decode__mean__sq_a2.out"
+     ]
+    },
+    "decode__mean__sq_a3": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 3
+      }
+     ]
+    },
+    "decode__mean__sq_s3": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s2.out",
+      "decode__mean__sq_a3.out"
+     ]
+    },
+    "decode__mean__sq_a4": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 4
+      }
+     ]
+    },
+    "decode__mean__sq_s4": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s3.out",
+      "decode__mean__sq_a4.out"
+     ]
+    },
+    "decode__mean__sq_a5": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 5
+      }
+     ]
+    },
+    "decode__mean__sq_s5": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s4.out",
+      "decode__mean__sq_a5.out"
+     ]
+    },
+    "decode__mean__sq_a6": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 6
+      }
+     ]
+    },
+    "decode__mean__sq_s6": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s5.out",
+      "decode__mean__sq_a6.out"
+     ]
+    },
+    "decode__mean__sq_a7": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 7
+      }
+     ]
+    },
+    "decode__mean__sq_s7": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s6.out",
+      "decode__mean__sq_a7.out"
+     ]
+    },
+    "decode__mean__sq_a8": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 8
+      }
+     ]
+    },
+    "decode__mean__sq_s8": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s7.out",
+      "decode__mean__sq_a8.out"
+     ]
+    },
+    "decode__mean__sq_a9": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 9
+      }
+     ]
+    },
+    "decode__mean__sq_s9": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s8.out",
+      "decode__mean__sq_a9.out"
+     ]
+    },
+    "decode__mean__sq_a10": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 10
+      }
+     ]
+    },
+    "decode__mean__sq_s10": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s9.out",
+      "decode__mean__sq_a10.out"
+     ]
+    },
+    "decode__mean__sq_a11": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 11
+      }
+     ]
+    },
+    "decode__mean__sq_s11": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s10.out",
+      "decode__mean__sq_a11.out"
+     ]
+    },
+    "decode__mean__sq_a12": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 12
+      }
+     ]
+    },
+    "decode__mean__sq_s12": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s11.out",
+      "decode__mean__sq_a12.out"
+     ]
+    },
+    "decode__mean__sq_a13": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 13
+      }
+     ]
+    },
+    "decode__mean__sq_s13": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s12.out",
+      "decode__mean__sq_a13.out"
+     ]
+    },
+    "decode__mean__sq_a14": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 14
+      }
+     ]
+    },
+    "decode__mean__sq_s14": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s13.out",
+      "decode__mean__sq_a14.out"
+     ]
+    },
+    "decode__mean__sq_a15": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__sq2.out",
+       "delay": 15
+      }
+     ]
+    },
+    "decode__mean__sq_s15": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__sq_s14.out",
+      "decode__mean__sq_a15.out"
+     ]
+    },
+    "decode__mean__sq_x": {
+     "op": "x_of",
+     "inputs": [
+      "decode__mean__sq_s15.out"
+     ]
+    },
+    "decode__mean__sq": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__mean__sq_x.out",
+      {
+       "value": "1/16"
+      }
+     ]
+    },
+    "decode__divide__s": {
+     "op": "over",
+     "inputs": [
+      "decode__mean__sp.out",
+      "decode__mean__sq.out",
+      {
+       "value": "1/1000"
+      }
+     ]
+    },
+    "decode__divide__sg": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__divide__s.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "decode__wire__sc_c": {
+     "op": "shift_dip",
+     "inputs": [
+      "decode__divide__sg.out",
+      {
+       "value": "0"
+      }
+     ]
+    },
+    "decode__wire__sc_k": {
+     "op": "clip_dip",
+     "inputs": [
+      "decode__wire__sc_c.out",
+      {
+       "value": "3/2"
+      }
+     ]
+    },
+    "decode__wire__sc": {
+     "op": "shift_dip",
+     "inputs": [
+      "decode__wire__sc_k.out",
+      {
+       "value": "0"
+      }
+     ]
+    },
+    "decode__delay__vq_in": {
+     "op": "scale_dip",
+     "inputs": [
+      "@y",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "decode__delay__vq": {
+     "op": "scale_dip",
+     "inputs": [
+      {
+       "from": "decode__delay__vq_in.out",
+       "delay": 4
+      },
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "decode__product__vp": {
+     "op": "times",
+     "inputs": [
+      "@cord",
+      "decode__delay__vq.out"
+     ]
+    },
+    "decode__product__vq2": {
+     "op": "times",
+     "inputs": [
+      "decode__delay__vq.out",
+      "decode__delay__vq.out"
+     ]
+    },
+    "decode__mean__vp_a0": {
+     "op": "dip_x",
+     "inputs": [
+      "decode__product__vp.out"
+     ]
+    },
+    "decode__mean__vp_a1": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 1
+      }
+     ]
+    },
+    "decode__mean__vp_s1": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_a0.out",
+      "decode__mean__vp_a1.out"
+     ]
+    },
+    "decode__mean__vp_a2": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 2
+      }
+     ]
+    },
+    "decode__mean__vp_s2": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s1.out",
+      "decode__mean__vp_a2.out"
+     ]
+    },
+    "decode__mean__vp_a3": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 3
+      }
+     ]
+    },
+    "decode__mean__vp_s3": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s2.out",
+      "decode__mean__vp_a3.out"
+     ]
+    },
+    "decode__mean__vp_a4": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 4
+      }
+     ]
+    },
+    "decode__mean__vp_s4": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s3.out",
+      "decode__mean__vp_a4.out"
+     ]
+    },
+    "decode__mean__vp_a5": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 5
+      }
+     ]
+    },
+    "decode__mean__vp_s5": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s4.out",
+      "decode__mean__vp_a5.out"
+     ]
+    },
+    "decode__mean__vp_a6": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 6
+      }
+     ]
+    },
+    "decode__mean__vp_s6": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s5.out",
+      "decode__mean__vp_a6.out"
+     ]
+    },
+    "decode__mean__vp_a7": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 7
+      }
+     ]
+    },
+    "decode__mean__vp_s7": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s6.out",
+      "decode__mean__vp_a7.out"
+     ]
+    },
+    "decode__mean__vp_a8": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 8
+      }
+     ]
+    },
+    "decode__mean__vp_s8": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s7.out",
+      "decode__mean__vp_a8.out"
+     ]
+    },
+    "decode__mean__vp_a9": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 9
+      }
+     ]
+    },
+    "decode__mean__vp_s9": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s8.out",
+      "decode__mean__vp_a9.out"
+     ]
+    },
+    "decode__mean__vp_a10": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 10
+      }
+     ]
+    },
+    "decode__mean__vp_s10": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s9.out",
+      "decode__mean__vp_a10.out"
+     ]
+    },
+    "decode__mean__vp_a11": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 11
+      }
+     ]
+    },
+    "decode__mean__vp_s11": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s10.out",
+      "decode__mean__vp_a11.out"
+     ]
+    },
+    "decode__mean__vp_a12": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 12
+      }
+     ]
+    },
+    "decode__mean__vp_s12": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s11.out",
+      "decode__mean__vp_a12.out"
+     ]
+    },
+    "decode__mean__vp_a13": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 13
+      }
+     ]
+    },
+    "decode__mean__vp_s13": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s12.out",
+      "decode__mean__vp_a13.out"
+     ]
+    },
+    "decode__mean__vp_a14": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 14
+      }
+     ]
+    },
+    "decode__mean__vp_s14": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s13.out",
+      "decode__mean__vp_a14.out"
+     ]
+    },
+    "decode__mean__vp_a15": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vp.out",
+       "delay": 15
+      }
+     ]
+    },
+    "decode__mean__vp_s15": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vp_s14.out",
+      "decode__mean__vp_a15.out"
+     ]
+    },
+    "decode__mean__vp_x": {
+     "op": "x_of",
+     "inputs": [
+      "decode__mean__vp_s15.out"
+     ]
+    },
+    "decode__mean__vp": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__mean__vp_x.out",
+      {
+       "value": "1/16"
+      }
+     ]
+    },
+    "decode__mean__vq_a0": {
+     "op": "dip_x",
+     "inputs": [
+      "decode__product__vq2.out"
+     ]
+    },
+    "decode__mean__vq_a1": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 1
+      }
+     ]
+    },
+    "decode__mean__vq_s1": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_a0.out",
+      "decode__mean__vq_a1.out"
+     ]
+    },
+    "decode__mean__vq_a2": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 2
+      }
+     ]
+    },
+    "decode__mean__vq_s2": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s1.out",
+      "decode__mean__vq_a2.out"
+     ]
+    },
+    "decode__mean__vq_a3": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 3
+      }
+     ]
+    },
+    "decode__mean__vq_s3": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s2.out",
+      "decode__mean__vq_a3.out"
+     ]
+    },
+    "decode__mean__vq_a4": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 4
+      }
+     ]
+    },
+    "decode__mean__vq_s4": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s3.out",
+      "decode__mean__vq_a4.out"
+     ]
+    },
+    "decode__mean__vq_a5": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 5
+      }
+     ]
+    },
+    "decode__mean__vq_s5": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s4.out",
+      "decode__mean__vq_a5.out"
+     ]
+    },
+    "decode__mean__vq_a6": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 6
+      }
+     ]
+    },
+    "decode__mean__vq_s6": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s5.out",
+      "decode__mean__vq_a6.out"
+     ]
+    },
+    "decode__mean__vq_a7": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 7
+      }
+     ]
+    },
+    "decode__mean__vq_s7": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s6.out",
+      "decode__mean__vq_a7.out"
+     ]
+    },
+    "decode__mean__vq_a8": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 8
+      }
+     ]
+    },
+    "decode__mean__vq_s8": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s7.out",
+      "decode__mean__vq_a8.out"
+     ]
+    },
+    "decode__mean__vq_a9": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 9
+      }
+     ]
+    },
+    "decode__mean__vq_s9": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s8.out",
+      "decode__mean__vq_a9.out"
+     ]
+    },
+    "decode__mean__vq_a10": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 10
+      }
+     ]
+    },
+    "decode__mean__vq_s10": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s9.out",
+      "decode__mean__vq_a10.out"
+     ]
+    },
+    "decode__mean__vq_a11": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 11
+      }
+     ]
+    },
+    "decode__mean__vq_s11": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s10.out",
+      "decode__mean__vq_a11.out"
+     ]
+    },
+    "decode__mean__vq_a12": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 12
+      }
+     ]
+    },
+    "decode__mean__vq_s12": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s11.out",
+      "decode__mean__vq_a12.out"
+     ]
+    },
+    "decode__mean__vq_a13": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 13
+      }
+     ]
+    },
+    "decode__mean__vq_s13": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s12.out",
+      "decode__mean__vq_a13.out"
+     ]
+    },
+    "decode__mean__vq_a14": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 14
+      }
+     ]
+    },
+    "decode__mean__vq_s14": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s13.out",
+      "decode__mean__vq_a14.out"
+     ]
+    },
+    "decode__mean__vq_a15": {
+     "op": "dip_x",
+     "inputs": [
+      {
+       "from": "decode__product__vq2.out",
+       "delay": 15
+      }
+     ]
+    },
+    "decode__mean__vq_s15": {
+     "op": "plus",
+     "inputs": [
+      "decode__mean__vq_s14.out",
+      "decode__mean__vq_a15.out"
+     ]
+    },
+    "decode__mean__vq_x": {
+     "op": "x_of",
+     "inputs": [
+      "decode__mean__vq_s15.out"
+     ]
+    },
+    "decode__mean__vq": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__mean__vq_x.out",
+      {
+       "value": "1/16"
+      }
+     ]
+    },
+    "decode__divide__v": {
+     "op": "over",
+     "inputs": [
+      "decode__mean__vp.out",
+      "decode__mean__vq.out",
+      {
+       "value": "1/1000"
+      }
+     ]
+    },
+    "decode__divide__vg": {
+     "op": "scale_dip",
+     "inputs": [
+      "decode__divide__v.out",
+      {
+       "value": "2"
+      }
+     ]
+    },
+    "decode__wire__vc_c": {
+     "op": "shift_dip",
+     "inputs": [
+      "decode__divide__vg.out",
+      {
+       "value": "-3/4"
+      }
+     ]
+    },
+    "decode__wire__vc_k": {
+     "op": "clip_dip",
+     "inputs": [
+      "decode__wire__vc_c.out",
+      {
+       "value": "3/4"
+      }
+     ]
+    },
+    "decode__wire__vc": {
+     "op": "shift_dip",
+     "inputs": [
+      "decode__wire__vc_k.out",
+      {
+       "value": "3/4"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "s": {
+     "type": "dip64",
+     "source": "decode__wire__sc.out"
+    },
+    "v": {
+     "type": "dip64",
+     "source": "decode__wire__vc.out"
+    }
+   }
+  },
+  "fish/joint": {
+   "inputs": {
+    "s": "dip64",
+    "v": "dip64",
+    "y": "dip64"
+   },
+   "nodes": {
+    "bend__product__vy": {
+     "op": "times",
+     "inputs": [
+      "@v",
+      "@y"
+     ]
+    },
+    "bend__gain__a": {
+     "op": "scale_dip",
+     "inputs": [
+      "bend__product__vy.out",
+      {
+       "value": "2/5"
+      }
+     ]
+    },
+    "bend__gain__s": {
+     "op": "scale_dip",
+     "inputs": [
+      "@s",
+      {
+       "value": "-3/25"
+      }
+     ]
+    },
+    "bend__add__b_xa": {
+     "op": "dip_x",
+     "inputs": [
+      "bend__gain__a.out"
+     ]
+    },
+    "bend__add__b_xb": {
+     "op": "dip_x",
+     "inputs": [
+      "bend__gain__s.out"
+     ]
+    },
+    "bend__add__b_s": {
+     "op": "plus",
+     "inputs": [
+      "bend__add__b_xa.out",
+      "bend__add__b_xb.out"
+     ]
+    },
+    "bend__add__b": {
+     "op": "x_of",
+     "inputs": [
+      "bend__add__b_s.out"
+     ]
+    }
+   },
+   "outputs": {
+    "bend": {
+     "type": "dip64",
+     "source": "bend__add__b.out"
+    }
+   }
+  },
+  "fish": {
+   "inputs": {
+    "v": "dip64",
+    "s": "dip64",
+    "kick": "arrow64",
+    "closed": "dip64"
+   },
+   "nodes": {
+    "body": {
+     "use": "fish/body",
+     "inputs": {
+      "kick": "@kick",
+      "closed": "@closed"
+     }
+    },
+    "cord": {
+     "use": "fish/cord",
+     "inputs": {
+      "s": "@s",
+      "v": "@v",
+      "c": "body.c",
+      "y0": "body.y0",
+      "y1": "body.y1",
+      "y2": "body.y2",
+      "y3": "body.y3",
+      "y4": "body.y4",
+      "y5": "body.y5",
+      "y6": "body.y6",
+      "y7": "body.y7",
+      "y8": "body.y8",
+      "y9": "body.y9",
+      "y10": "body.y10",
+      "y11": "body.y11"
+     }
+    },
+    "joint0": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s0",
+      "v": "cord.v0",
+      "y": "body.y0"
+     }
+    },
+    "joint1": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s1",
+      "v": "cord.v1",
+      "y": "body.y1"
+     }
+    },
+    "joint2": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s2",
+      "v": "cord.v2",
+      "y": "body.y2"
+     }
+    },
+    "joint3": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s3",
+      "v": "cord.v3",
+      "y": "body.y3"
+     }
+    },
+    "joint4": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s4",
+      "v": "cord.v4",
+      "y": "body.y4"
+     }
+    },
+    "joint5": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s5",
+      "v": "cord.v5",
+      "y": "body.y5"
+     }
+    },
+    "joint6": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s6",
+      "v": "cord.v6",
+      "y": "body.y6"
+     }
+    },
+    "joint7": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s7",
+      "v": "cord.v7",
+      "y": "body.y7"
+     }
+    },
+    "joint8": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s8",
+      "v": "cord.v8",
+      "y": "body.y8"
+     }
+    },
+    "joint9": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s9",
+      "v": "cord.v9",
+      "y": "body.y9"
+     }
+    },
+    "joint10": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s10",
+      "v": "cord.v10",
+      "y": "body.y10"
+     }
+    },
+    "joint11": {
+     "use": "fish/joint",
+     "inputs": {
+      "s": "cord.s11",
+      "v": "cord.v11",
+      "y": "body.y11"
+     }
+    }
+   },
+   "outputs": {
+    "bend0": {
+     "type": "dip64",
+     "source": "joint0.bend"
+    },
+    "bend1": {
+     "type": "dip64",
+     "source": "joint1.bend"
+    },
+    "bend2": {
+     "type": "dip64",
+     "source": "joint2.bend"
+    },
+    "bend3": {
+     "type": "dip64",
+     "source": "joint3.bend"
+    },
+    "bend4": {
+     "type": "dip64",
+     "source": "joint4.bend"
+    },
+    "bend5": {
+     "type": "dip64",
+     "source": "joint5.bend"
+    },
+    "bend6": {
+     "type": "dip64",
+     "source": "joint6.bend"
+    },
+    "bend7": {
+     "type": "dip64",
+     "source": "joint7.bend"
+    },
+    "bend8": {
+     "type": "dip64",
+     "source": "joint8.bend"
+    },
+    "bend9": {
+     "type": "dip64",
+     "source": "joint9.bend"
+    },
+    "bend10": {
+     "type": "dip64",
+     "source": "joint10.bend"
+    },
+    "bend11": {
+     "type": "dip64",
+     "source": "joint11.bend"
+    }
+   }
+  }
+ }
+}

@@ -61,3 +61,77 @@ class Demodulator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FishFromPlan(unittest.TestCase):
+    """volumes/ladder/twowant.{sheet,plan}.json lowered (volumes/lower.py) -> volumes/held/fish_twowant.json."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from .strip import ROOT
+        L = ROOT/"volumes"/"ladder"
+        cls.sheet = json.loads((L/"twowant.sheet.json").read_bytes())
+        cls.plan = json.loads((L/"twowant.plan.json").read_bytes())
+        cls.board, cls.gaps = lower.lower_twowant(cls.sheet, cls.plan)
+        cls.held = json.loads((ROOT/"volumes"/"held"/"fish_twowant.json").read_bytes())
+        cls.held_gaps = json.loads((ROOT/"volumes"/"held"/"fish_twowant.gaps.json").read_bytes())
+
+    def test_lowering_reproduces_the_held_board_and_gaps(self):
+        self.assertEqual(self.board, self.held)
+        self.assertEqual(self.gaps, self.held_gaps)
+        self.assertEqual(sorted(g["want"] for g in self.gaps),
+                         ["/fish/head/locate", "/fish/head/turn", "/fish/head/vigour"])
+
+    def test_round_trip_rederives_the_plan(self):
+        """board -> plan view equals the plan's own view, minus the lines left as gaps"""
+        skip = {g["want"] for g in self.gaps}
+        self.assertEqual(lower.rederive(self.held), lower.plan_view(self.plan, skip))
+
+    def test_missing_parameter_is_refused(self):
+        import copy
+        sheet = copy.deepcopy(self.sheet)
+        for s in sheet["scope"]["scopes"]:
+            for w in s.get("wants", []):
+                w.get("params", {}).pop("G", None)
+        with self.assertRaises(lower.Gap):
+            lower.lower_twowant(sheet, self.plan)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_board_is_the_hand_fish(self):
+        """against water/twowant.py TwoWantFish (shared_wave, brain 2, 1x) in float64, head bypassed:
+        300 ticks, steer and vigour both switching"""
+        import sys
+        import numpy as np
+        import torch
+        from .strip import ROOT
+        for d in ("water", "library"):
+            sys.path.insert(0, str(ROOT/d))
+        import twowant as TW
+        runner = MixedRunner(api.build(self.held)["payload"]["board"])
+        fish = TW.TwoWantFish("shared_wave", 2, 1.0, np.random.default_rng(0))   # built in float32, as exported
+        old = torch.get_default_dtype()
+        torch.set_default_dtype(torch.float64)
+        try:
+            for st in (fish.clock.st, fish.wave.st, fish.cord.st):
+                for k, v in list(vars(st).items()):
+                    if torch.is_tensor(v) and v.is_floating_point():
+                        setattr(st, k, v.double())
+            for obj, k in ((fish, "c_prev"), (fish, "head"), (fish.clock, "h"), (fish.clock, "prev"),
+                           (fish.wave, "h"), (fish.cord, "h")):
+                setattr(obj, k, getattr(obj, k).double())
+            steer = [0.]
+            fish.seer.step = lambda eye: steer[0]
+            worst, L = 0., fish.clock.L
+            for t in range(300):
+                steer[0] = .6 if t < 120 else (-.5 if t < 220 else .1)
+                food = t < 90 or t >= 200
+                eye = np.zeros(12)
+                eye[3] = .3 if food else 0.
+                want = fish.step(eye)
+                kick = [math.sin(math.pi*t/L), 0.] if t < L else [0., 0.]
+                got = runner.step(dict(s=steer[0], v=1. if food else TW.CRUISE, kick=kick, closed=float(t >= L)))
+                worst = max(worst, max(abs(got[f"bend{k}"] - float(want[k])) for k in range(12)))
+        finally:
+            torch.set_default_dtype(old)
+        self.assertLess(worst, 1e-12)
