@@ -116,6 +116,18 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}li.ok::marker{conte
   </table></div>
   <p class="note">Food per minute. On the shared wave cord the fish eats as well as with two cords, at every density and for all 3 brains. The shelf cord loses a third of the food for one brain. The same-carrier control starves. The honest catch: the vigour want itself is a poor scaffold. A fish that always swims hard eats more (36 to 39), so this shows two wants sharing a cord without loss, not a second want worth having. The receiver is a hand demodulator. A lead in the verification pool, waiting for an independent check.</p>
 
+  <h2 id="when">When is a shared cord worth it?</h2>
+  <p>The owner asked whether this is a tool for brain design, and suggested a compiler pass should decide it. So the useful result is the pass's rule. How many wants fit on one 12-slice cord? Carriers spaced over a 32-tick window, a fixed power budget, 3 seeds × 4 densities × 2 placements per cell, 288 runs, nothing trained:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Wants on one cord</th><th class="n">1</th><th class="n">2</th><th class="n">4</th><th class="n">6</th><th class="n">8</th><th class="n">12</th></tr></thead>
+    <tbody>
+      <tr><td>wave relay, 1×–3×</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td class="n"><b>18/18</b></td><td class="n">16/18</td></tr>
+      <tr><td>wave relay, ½×</td><td class="n">6/6</td><td class="n">6/6</td><td class="n">6/6</td><td class="n">4/6</td><td class="n">3/6</td><td class="n">2/6</td></tr>
+      <tr><td>shelf relay, 1×–3×</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">10/18</td><td class="n">7/18</td><td class="n">2/18</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sharing saves wiring, not learning: one 12-slice cord is 208 points and about 5,000 links at 1× (47,000 at 3×), and every cord holds the same 73 learned numbers. It costs speed: a want can change only once per window. It also costs a clock beside the cord and a decoder (product, mean, divide) at every reader. <b>Rule of thumb:</b> merge slow wants that travel far to few readers alongside a clock, like drives and moods sent to every segment. Keep fast commands that every joint must follow on their own line, like steering, gait and stance. Animals split it the same way. Hormones and modulators reach everywhere slowly, and motor nerves run point to point. This result gives one reason for that split: shared wiring is cheap, but it caps how fast each message can change.</p>
+
   <h2>What this leaves</h2>
   <p>Designed perpendicular channels work at the port: two wants, one carrier pair, and a receiver that knows the phase. The price is set by how much the path saturates and how well it carries a wave. Pascal geometry does not set it. A short shelf cord is enough today, and a relay schooled on waves carries the pair over a long one (lead). Still open: a body whose second want pays off, a trained receiver in place of the hand demodulator, and a receiver that keeps its phase without being told (Codex's three-ring tracker, a separate lead).</p>
   <p class="note">Runs: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/0235-pascal-phase-offsets-verified-as-reframed.md">result log</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/0219-prediction-for-verifying-pascal-phase-offsets.md">predictions</a> · <a href="https://github.com/trbremm/creepy-crawlers/tree/main/fly/rhythm_handoff/depth">code and raw results</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md">Codex's lead</a>.</p>
