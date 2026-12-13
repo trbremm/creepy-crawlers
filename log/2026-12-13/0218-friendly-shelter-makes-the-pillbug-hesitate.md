@@ -1,0 +1,5 @@
+## 2026-12-13 02:18 — Friendly shelter makes the pillbug hesitate
+
+[Prediction](0218-prediction-for-the-pillbug-when-shelter-comes.md). Run node pillbug/friendly-shelter.mjs from root. New live smooth-world probe, 600 ticks at 50 Hz, checkpoints 1–3, normal one-second history or prior disconnected. Shelter jumps to 65 cm ahead on world x at tick 100, then 15 or 135 cm at 136. All pulses [100,136]. Commands at 141 were -98/-97/-87 for either jump with history, +69/+38/+75 without. Close case surprised me. At 205 the intact bugs were still 14.7–15.0 cm away. Negative drive need not produce retreat. First contact ticks 310/313/313 versus 182/214/179, settled 310/313/313 versus 182/215/179. Far settled 528/531/482 versus 391/407/375. Both benefit from continuing here. This cannot tell us when quitting pays.
+
+Next prediction on the same scent traces. A short minus long strip should distinguish rise from fall by tick 140 before the tick 141 command. Test also two artificial histories ending at identical scent (0.3 or 0.7 to 0.5), and flat 0.5. If opposite signs disappear at equal endpoints, suspect level. If late, check timing before proposing a join.
