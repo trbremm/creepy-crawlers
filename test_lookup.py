@@ -67,5 +67,12 @@ class PrBody(unittest.TestCase):
         self.assertEqual([l for l in body.splitlines() if l.startswith('## ')], heads)
 
 
+class NextId(unittest.TestCase):
+    def test_above_every_id_in_this_tree(self):
+        nid, _ = lookup.next_id(fetch=False)
+        here = [int(l['id'][1:]) for l in lookup.lessons(open(lookup.LESSONS, encoding='utf-8').read())]
+        self.assertGreater(int(nid[1:]), max(here))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -267,32 +267,83 @@ def assembly_for(pid, kind, n):
 
 
 CODES = ("arrow", "ring", "eye", "dip")
+PORTS_LABEL = "text"
+PORTS = None   # part id -> {in, out, steer_sign} from a translation (--ports); None = the text parser below
 
 
 def code_of(text):
     """Stand-in: the first port code word in a part's free-text port field (stage 4 of PLAN_ir.md would declare it)."""
     words = re.findall(r"[a-z]+", str(text).lower())
-    return next((w for w in words if w in CODES), None)
+    w = next((w for w in words if w in CODES), None)
+    return {"eye": "pair"}.get(w, w)
+
+
+def load_ports(spec):
+    """--ports text | key | <answers.json>[:A|B]. key = the hand key (autobrain/translate/key.json, first answer of
+    each field); a model's answers file maps each port description to codes for every part sharing it. Descriptions
+    a few-shot run used as examples take the key's answer (the model was shown exactly that)."""
+    if spec == "text":
+        return None
+    sys.path.insert(0, str(ROOT/"autobrain/translate"))
+    import translate as TR
+    key = json.loads((ROOT/"autobrain/translate/key.json").read_text(encoding="utf-8"))["parts"]
+    T = TR.templates()
+    by_t = {n: {f: v[0] for f, v in key[next(k for k in key if k in t["parts"])].items()} for n, t in T.items()}
+    if spec != "key":
+        path, _, pid = spec.partition(":")
+        res = json.loads(Path(path).read_text(encoding="utf-8"))
+        for n, a in res["answers"].items():
+            if a.get(pid or "A"):
+                by_t[n] = {f: a[pid or "A"].get(f) for f in ("in", "out", "steer_sign")}
+    return {part: by_t[n] for n, t in T.items() for part in t["parts"]}
 
 
 def reads(pid):
+    if PORTS is not None:
+        return PORTS.get(pid, {}).get("in")
     port = meta(pid).get("port") or {}
     return code_of((port.get("fields") or [port.get("reads", "")])[0])
 
 
 def writes(pid):
+    if PORTS is not None:
+        return PORTS.get(pid, {}).get("out")
     port = meta(pid).get("port") or {}
     return code_of((port.get("outputs") or [port.get("writes", "")])[0])
 
 
-def rank(rows, jobs, layout, lowerable, upstream=None):
+def steer_sign(pid):
+    return (PORTS or {}).get(pid, {}).get("steer_sign")
+
+
+def fits(a, b):
+    """two port codes can be joined: equal, or either unknown / several fields (multi says nothing about each)"""
+    return not a or not b or "multi" in (a, b) or a == b
+
+
+def wanted_sign(sheet, name, depth=3):
+    """which way + turns on the sheet's steer port: '+ = turn left' / '+ = right', following 'same sign as <port>'"""
+    p = port_of(sheet, name) or {}
+    txt = str(p.get("sign", ""))
+    m = re.search(r"\+ = (?:turn )?(left|right)", txt)
+    if m:
+        return m.group(1)
+    m = re.search(r"same sign as (\w+)", txt)
+    return wanted_sign(sheet, m.group(1), depth - 1) if m and depth else None
+
+
+def rank(rows, jobs, layout, lowerable, upstream=None, sense_code=None, sign=None):
     """Shelf candidates for a job, best first, by the door's own conditions (volumes/door.py) then density.
-    With `upstream` (the part that writes this line's input), a candidate must read the code that part writes."""
+    With `upstream` (the part that writes this line's input) a candidate must read the code that part writes; with
+    `sense_code` (the line reads a body sense) it must read that code; with `sign` its steer must turn that way."""
     out = []
+    want_in = writes(upstream) if upstream else sense_code
     for r in rows.values():
         if r["job"] not in jobs or "no_hand" in r["missing"] or "port" in r["missing"]:
             continue                                             # a part fed by a hand scaffold cannot serve alone
-        if upstream and writes(upstream) and reads(r["id"]) and reads(r["id"]) != writes(upstream):
+        if want_in and not fits(want_in, reads(r["id"])):
+            continue
+        if sign and steer_sign(r["id"]) in ("left", "right") and steer_sign(r["id"]) != sign:
             continue
         _, passed = D.density_record(meta(r["id"]))
         asm = assembly_for(r["id"], *layout) if layout else None
@@ -339,10 +390,21 @@ def derive_plan(sheet, card, T, lowerable, port_match=True):
             plan.append(dict(want=want, by=by))
             continue
         up = next((writer[p] for p in ln.get("senses", []) if p in writer), None) if port_match else None
-        cands = rank(rows, jobs, layout, lowerable, up)
+        body = [p for p in ln.get("senses", []) if p not in writer]
+        bp = (port_of(sheet, body[0]) or {}) if port_match and PORTS is not None and not up and len(body) == 1 else {}
+        sense = bp.get("code") if bp.get("role") == "sense" else None    # a body sense, not a hand op's output
+        sign = wanted_sign(sheet, ln["acts"][0]) if port_match and PORTS is not None and does == "turn_toward" else None
+        cands = rank(rows, jobs, layout, lowerable, up, sense, sign)
+        source = "stand-in: parsed from free text" if PORTS is None else f"port codes from {PORTS_LABEL}"
         if up and writes(up):
             T.add("P2b port match", "L05 (parts are schooled on one upstream); PLAN_ir stage 4 (codes on ports)",
-                  f"{want}: reads what {up} writes ({writes(up)}): {len(cands)} candidates left", "stand-in: parsed from free text")
+                  f"{want}: reads what {up} writes ({writes(up)}): {len(cands)} candidates left", source)
+        elif sense:
+            T.add("P2b port match", "L05; PLAN_ir stage 4 (codes on ports)",
+                  f"{want}: reads the body sense {body[0]} ({sense}): {len(cands)} candidates left", source)
+        if sign:
+            T.add("P2c steer sign", "L110 (ports need machine-read code, sign and range)",
+                  f"{want}: + must turn {sign}; parts whose steer turns the other way dropped", source)
         if not cands:
             op = {"want_level": "threshold"}.get(does)
             by = [dict(kind="op", made_of="hand rule", op=op,
@@ -506,9 +568,14 @@ def main(argv=None):
     cli.add_argument("--clash", action="store_true", help="lower the lowerable plan and rerun every clash")
     cli.add_argument("--no-port-match", action="store_true", help="ablation: rank parts by the door alone")
     cli.add_argument("--mutants", action="store_true", help="also count the standard wrong builds each sheet kills")
+    cli.add_argument("--ports", default="text",
+                     help="where port codes come from: text (parser), key (hand key), or <answers.json>[:A|B] (a model)")
+    cli.add_argument("--tag", default="", help="suffix for output files (keeps runs with other --ports apart)")
     cli.add_argument("--rules", choices=("general", "fish"), default="general",
                      help="fish = the rule set merged in PR 321, before the bug (stage 1 of the out-of-sample test)")
     a = cli.parse_args(argv)
+    global PORTS, PORTS_LABEL
+    PORTS, PORTS_LABEL = load_ports(a.ports), a.ports
     card = json.loads(a.card.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     T = Trace()
@@ -523,7 +590,7 @@ def main(argv=None):
     print(f"generated sheet: {len(lines)} want lines, ladder check errors {len(e)}", *e, sep="\n  ")
     hand = json.loads(a.hand_sheet.read_text(encoding="utf-8"))
     report = dict(card=a.card.name, sheet_check=e, sheet_vs_hand=compare_sheets(sheet, hand), plans={})
-    name = card["name"]
+    name = card["name"] + a.tag
     (OUT/f"{name}.sheet.json").write_text(L.canon(sheet), encoding="utf-8", newline="\n")
     for target, tsheet in (("generated", sheet), ("hand", hand)):
         for lowerable in (True, False):
@@ -572,7 +639,7 @@ def other_body(a, card, sheet, T):
     e1, lines = L.check_sheet(sheet)
     print(f"generated sheet: {len(lines)} want lines; ladder check errors {len(e0)} as merged, {len(e1)} with "
           f"{sorted(EXTRA_FUNCTIONS)} added", *sorted(set(e0)), sep="\n  ")
-    tag = f"{name}{'' if a.rules == 'general' else '.' + a.rules}"
+    tag = f"{name}{'' if a.rules == 'general' else '.' + a.rules}{a.tag}"
     (OUT/f"{tag}.sheet.json").write_text(L.canon(sheet), encoding="utf-8", newline="\n")
     Tp = Trace()
     plan, orders = derive_plan(sheet, card, Tp, False, not a.no_port_match)

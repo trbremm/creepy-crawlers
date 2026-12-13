@@ -77,6 +77,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L101** An efference copy must err small: in the flying fly a copy 25% too big wrecks flight (fruit 20 -> 6), 20% too small costs nothing, 20 ms late costs a third. The shelf follow cell worked once shrunk to 0.6. **Do:** check a copy's size against the real reafference before tuning its timing. ([rung 6](log/2026-12-13/1112-vision-ladder-rung-6-does-the-flying-fly-need-a.md)) · fires on: `fly/fly.py` `~COPY`
 - **L120** A cost the want part cannot sense moves the reserve, not the choice: charged for climbing, the pillbug spent more reserve but rolled as much (walked share .16 -> .15, 9 trips); its roll want sees gravel, not slope. **Do:** before adding a cost to change behaviour, check a sense feeding the want carries its cause. ([uphill](log/2026-12-13/1108-pillbug-pays-to-roll-uphill-does-it-switch-to.md)) · fires on: `pillbug/*` `energy/*` `sphero/*`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
+- **L140** Judge a port translator by the build: a 1.7B model zero-shot misread the wave ports and the fish lost its body wave (no board); with 8 examples it got 16-17/32 ports fully right and built the parser's plans. **Do:** keep a small model's answers behind the clashes and lowering. ([log](log/2026-12-13/1512-translated-part-ports-in-the-brain-designer.md)) · fires on: `autobrain/*` `~translat`
 
 ## Evidence and verification
 
@@ -118,6 +119,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L103** Two odd histories passed 4,096 continuations each while their averaged state failed all of them in two clouds. **Do:** test the replacement state itself through multiple future steps before merging equivalent histories. ([Frozen replay](agent_shelf/EMERGENCE.md)) · fires on: `agent_shelf/emergence/*` `agent_shelf/information/*`
 
 - **L104** One extra zero on 001 opened a full eight-cue path to 010 in six parity clouds. Advancing both opened none. **Do:** test relative timing with a task-preserving cue and charge its tick before mixing states. ([Paths](agent_shelf/PATHS.md)) · fires on: `agent_shelf/emergence/*` `autobrain/*`
+- **L125** Merge conflicts here are appends, not disagreements: 65 of 70 conflicted merges of main (12-12/13) were only the journal, LESSONS.md or a generated file. **Do:** let union merge keep both sides and checks catch twin ids or a twice-edited day heading; take lesson ids from `python lookup.py --next-id`. ([replay](log/2026-12-13/1509-collaborative-journaling-which-files-collide.md)) · fires on: `.gitattributes` `LESSONS.md` `docs/journal/index.html`
 
 ## Retired
 
