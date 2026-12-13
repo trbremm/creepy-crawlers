@@ -65,7 +65,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 ## Senses
 
-- **L121** A cue can answer your own push backwards first: the palm toddler's touch load went the wrong way for ~100 ms after its hip push, so fast feedback failed; slow integral action on it matched the oracle (fresh 19/20, clock 6/20). **Do:** probe a cue's response to your own action before a loop. ([felt drift](log/2026-12-13/1510-felt-pressure-carries-the-palm-toddler-s-drift.md)) · fires on: `biped/*` `~feedback`
+- **L162** A body learns by pushing only what lives in its own senses and clock: six pushes gave a hidden BOLT its speed scale, floor, lag and reading age (80/80), never its ruler or aim (stops on a mark 135, 162, 239 of 240: guess, card, card + tape). **Do:** probe your own act before a loop; ask outside for scale. ([card](log/2026-12-13/2159-bolt-body-card-results-on-80-hidden-bodies-and.md)) · fires on: `biped/*` `sphero/*` `docs/bolt/*` `~feedback|calibrat`
 - **L29** Motion detectors report temporal frequency: the same turn reads ±70% across textures, and lateness, not loudness, caps steadying. **Do:** fix the loop's lag before cleaning the eye. ([constancy](log/2026-12-12/2240-vision-ladder-rung-2c-speed-constancy-by-a.md), [cleaner eye](log/2026-12-12/2235-vision-ladder-a-cleaner-eye-does-not-steady-the.md)) · fires on: `vision/*`
 - **L30** A lamina that reports one-tick change drops local direction; a band-pass lamina restores part of it. **Do:** check what the upstream code keeps before schooling the next layer harder. ([band-pass](log/2026-12-13/0420-does-the-band-pass-lamina-still-dip-at-double.md)) · fires on: `vision/*lam*` `~glam_`
 - **L31** Direction can live in movement, not in the sensor: BOLT's "listen twice" side came from listening after moving, not from prealignment. **Do:** run the ablation that removes the claimed cause. ([listen twice](log/2026-12-13/0221-listen-twice-verified-on-the-tap-twin-the.md)) · fires on: `sphero/*`
@@ -124,6 +124,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 ## Retired
 
 - **L43** → L153 (merged with the fish head's parity: both say only a replay against the hand creature validates a lowering; [fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)).
+- **L121** → L162 (merged with the BOLT body card). A cue can answer your own push backwards first: the palm toddler's touch load went the wrong way for ~100 ms after its hip push, so fast feedback failed; slow integral action on it matched the oracle (fresh 19/20, clock 6/20). **Do:** probe a cue's response to your own action before a loop. ([felt drift](log/2026-12-13/1510-felt-pressure-carries-the-palm-toddler-s-drift.md))
 - **L144** → L147 (merged with the grown pillbug's learned costs). A gravel cost typed wrong on its body card designed a bug that starved (0/18); measured on the body, 18/18. ([log](log/2026-12-13/1645-pillbug-designed-without-a-hand-results-against.md))
 - **L143** → L146 (merged; the ring arithmetic of forgetting stays in [its log](log/2026-12-13/1601-distinction-gated-universe-forgetting-is.md))
 - **L125** → L41 (merged: both are about merging a fast `main`; [replay](log/2026-12-13/1509-collaborative-journaling-which-files-collide.md))
