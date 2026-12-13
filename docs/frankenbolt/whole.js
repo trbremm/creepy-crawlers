@@ -101,14 +101,15 @@ globalThis.FrankenWhole = (() => {
   }
 
   class Whole {
-    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false, lift = 0, ear = null, points = 16, wake = 'quiet', across = 'off'} = {}) {
+    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false, lift = 0, ear = null, points = 16, wake = 'quiet', across = 'off', brain = null} = {}) {
       if (!ARMS.includes(arm)) throw Error('Unknown arm');
       Object.assign(this, {arm, d, box});
       this.is = RECIPE[arm] || {};
       this.soft = this.is.soft ? .72 : 0;
       const own = arm !== 'deaf' && arm !== 'ideal';   // does its own motion reach the sensor?
       this.skin = new Skin(d, seed, own ? {self, rumble, lift} : {self: 0, rumble: 0});
-      this.brain = arm === 'ideal' ? new Brain('position') : new HearingBrain('position', exact);
+      // `brain`: another beat reader with the same port (forecast, sense), e.g. OneStream.READERS.lagOct().
+      this.brain = brain || (arm === 'ideal' ? new Brain('position') : new HearingBrain('position', exact));
       this.memory = [];              // own-push lessons: {age, v}
       this.dir = 1; this.pushAt = -1e9; this.shut = 0;
       // The ear's port: (v in own-noise units, dt in s, cmd) -> p(a knock just arrived). cmd is the efference
@@ -202,23 +203,27 @@ globalThis.FrankenWhole = (() => {
       const a = m[lo], b = m[hi], f = b.age > a.age ? Math.min(1, Math.max(0, (age - a.age) / (b.age - a.age))) : 0;
       return v.map((c, j) => c - (a.v[j] + f * (b.v[j] - a.v[j])));
     }
-    tick(beat) {
-      const b = this.brain, pred = b.forecast(), x = this.twin.observe().position[0];
+    // beat: a knock 20 ms into this tick. knocks: more knocks, in seconds after the tick's start (words).
+    // this.parked: the ring keeps running but the ball does not push.
+    tick(beat, knocks = []) {
+      const b = this.brain, pred = b.forecast(), x = this.twin.observe().position[0], t0 = this.skin.t;
+      this.start ??= t0;
+      for (const k of knocks) this.skin.knock(t0 + k);
       if (x > 2.42) this.dir = -1;
       if (x < .38) this.dir = 1;
       if (beat) this.skin.knock(this.skin.t + .02);
       // 'offbeat' moves the motor contact one cell on: listen on the
       // forecast tick, push on the next, shutter over the push only.
-      const push = this.is.late ? !!this.owed : pred;
+      const push = (this.is.late ? !!this.owed : pred) && !this.parked;
       this.owed = pred;
       if (push) { this.pushAt = this.skin.t; this.shut = 2; }
       const rows = this.run(1, push);
-      let pulses = 0, peak = 0; const trace = [];
+      let pulses = 0, peak = 0; const trace = [], times = [];
       for (const r of rows) {
         const v = this.clean(r).map(c => c / this.unit), dt = this.prev === null ? this.skin.p.dt : r.t - this.prev;
         this.prev = r.t;
         const p = this.step(v, dt, push ? 1 : 0); peak = Math.max(peak, p);
-        if (p > .5 && !this.above && r.t - this.lastPulse >= Ear.REFRACTORY) { pulses++; this.lastPulse = r.t; }
+        if (p > .5 && !this.above && r.t - this.lastPulse >= Ear.REFRACTORY) { pulses++; this.lastPulse = r.t; times.push(1000 * (r.t - this.start)); }
         this.above = p > .5;
         trace.push({t: r.t, p, v: r.v, fed: v});
       }
@@ -227,7 +232,7 @@ globalThis.FrankenWhole = (() => {
       const heard = this.arm === 'ideal' ? beat : shut ? (!!this.is.assume && pred) : ear;
       const surprise = b.sense(heard);
       const obs = this.twin.observe();
-      return {t: b.t, beat, pred, push, ear, heard, shut, peak, surprise, edit: b.edit, gap: b.gap, repeat: b.repeat, plan: b.plan,
+      return {t: b.t, beat, pred, push, ear, heard, shut, peak, pulses: times, surprise, edit: b.edit, gap: b.gap, repeat: b.repeat, plan: b.plan,
         n: b.ring.body.length, packet: b.ring.packet(), x: obs.position[0], velocity: obs.velocity[0],
         drive: this.dir * (push ? .72 : 0), trace};
     }
