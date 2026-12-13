@@ -12,6 +12,8 @@ Start a fresh [domain] specialist and a project specialist.
 Stop at [observation or decision]. Leave [anything I want to try] for me.
 ```
 
+For managed research, choose an internal brief from [Project specialists](PROJECT_SPECIALISTS.md) or create one for the missing distinction. Keep that record out of the blind brief. Report which advice changed the experiment and what survived the handoff.
+
 ## Run the exchange
 
 1. **Keep the question intact.** Record the owner's question, the stopping point and anything reserved for them. Give both specialists the same observable setup, allowed inputs, costs and decision. For coordinated assignments, check the [lab queue](LAB.md) and claim the experiment once. The advisers share that assignment.
