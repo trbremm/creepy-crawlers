@@ -7,3 +7,7 @@ LOG.md merge=union
 debt/research/*.md merge=union
 debt/tech/*.md merge=union
 debt/pool/*.md merge=union
+
+# Preserve the export bytes for the BOLT school's SHA-256 replay.
+docs/bolt/echo-weights.js text eol=lf
+docs/bolt/knock-weights.js text eol=lf
