@@ -20,3 +20,6 @@ Owner 12-12 20:13 (project chat): has bought a real Sphero SPRK+ and a BOLT, sec
 
 ### 2026-12-12 22:23 · claude:x8753x · answer
 Arrival-day protocol for the tap ear: sphero/FLOOR_TRIALS.md (9 stationary recordings per ball, ~15 min). 'python sphero/tapear.py place quiet.jsonl taps.jsonl' places a real recording on the twin's ladder (interval, jitter, dropouts, noise, drift, tilt, knock peak and loud time); 'hear' runs the frozen ears on it. Twin result and why it is twin-only: log 2026-12-12 21:35.
+
+### 2026-12-13 22:01 · claude:5hc4wa · answer
+Day-one script for the moving body: python sphero/day_one.py (--demo rehearses on a hidden fake ball). It listens, makes six capped pushes, fits a body card (sphero/bodycard.py: units per m/s, motor floor, lag, loop delay, stopping, ruler from the tape, own push in the accelerometer) and rolls to a mark with it. Checklist sphero/DAY_ONE.md; twin evidence log 2026-12-13 21:59 (80 hidden bodies). Item stays open until a real folder of recordings exists.

@@ -298,7 +298,12 @@ def load(part):
                 f"{pid}: the shelf checkpoint changed since its strip export; export it again")
     w = exported["weights"]
     require(exported["output"] in WIDTH and all(k in WIDTH for k in exported["inputs"]), "Unknown port type")
-    require(len(exported["inputs"]) == exported["layout"].count("F"), "One input per field slice")
+    if "ribbon" in exported:   # volumes/ribbon.py: inputs drive cell points directly, no field slices
+        require(sorted({i for i in w["fin"] if i >= 0}) == list(range(len(exported["inputs"]))),
+                "A ribbon export's inputs must each drive some point")
+        require("out_slices" not in exported, "Ribbon exports have one output")
+    else:
+        require(len(exported["inputs"]) == exported["layout"].count("F"), "One input per field slice")
     require(all(len(w[k]) == w["n"] for k in ("isf", "sl", "A", "base", "fin", "fu", "rd")), "Ragged strip weights")
     return exported
 
@@ -334,8 +339,12 @@ def replay(part):
 
 
 def write(pid, density, force=False):
-    exported, ref = (export_assembly(pid, density) if (ASSEMBLIES/f"{pid}.json").is_file()
-                     else export(pid, density))
+    from . import ribbon
+    if ribbon.is_ribbon(pid):
+        exported, ref = ribbon.export(pid, density)
+    else:
+        exported, ref = (export_assembly(pid, density) if (ASSEMBLIES/f"{pid}.json").is_file()
+                         else export(pid, density))
     OUT.mkdir(parents=True, exist_ok=True)
     for path, data in zip(paths(pid, density), (exported, ref)):
         with path.open("w" if force else "x", encoding="utf-8") as file:

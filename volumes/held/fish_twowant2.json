@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "Lowered by volumes/lower.py from claude:1esl7q from water/twowant.py arm shared_wave, brain 2; corrected 12-13 by the compiler thread's parity run (clock wave_invert_s3, ring of 7, decode delay); v2 with the share_channel pass (sheet 0337eae7ac60): \"A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.\" Head lines not lowered: see gaps. kick/closed start the clock ring as compose.Ring does (host-supplied start-up scaffold).",
+ "description": "Lowered by volumes/lower.py from claude:1esl7q from water/twowant.py arm shared_wave, brain 2; corrected 12-13 by the compiler thread's parity run (clock wave_invert_s3, ring of 7, decode delay); v2 with the share_channel pass (sheet 0337eae7ac60): \"A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.\" Head lowered: eye ring -> bearing ring (ribbon kernel) -> steer one tick later; vigour = threshold on the ring's peak (hand rule). kick/closed start the clock ring as compose.Ring does (host-supplied start-up scaffold).",
  "parts": {
   "clock": {
    "kernel": "strip",
@@ -12,6 +12,16 @@
    "id": "fish_wave12",
    "density": 1
   },
+  "eye": {
+   "kernel": "strip",
+   "id": "bearing_s2",
+   "density": 1
+  },
+  "steer": {
+   "kernel": "strip",
+   "id": "steer_s2",
+   "density": 1
+  },
   "carry": {
    "kernel": "strip",
    "id": "wrelay_cord12_s2",
@@ -20,6 +30,156 @@
  },
  "entry": "fish",
  "modules": {
+  "fish/head": {
+   "inputs": {
+    "eye0": "dip64",
+    "eye1": "dip64",
+    "eye2": "dip64",
+    "eye3": "dip64",
+    "eye4": "dip64",
+    "eye5": "dip64",
+    "eye6": "dip64",
+    "eye7": "dip64",
+    "eye8": "dip64",
+    "eye9": "dip64",
+    "eye10": "dip64",
+    "eye11": "dip64"
+   },
+   "nodes": {
+    "locate__part": {
+     "op": "eye",
+     "inputs": [
+      "@eye0",
+      "@eye1",
+      "@eye2",
+      "@eye3",
+      "@eye4",
+      "@eye5",
+      "@eye6",
+      "@eye7",
+      "@eye8",
+      "@eye9",
+      "@eye10",
+      "@eye11"
+     ]
+    },
+    "turn__part": {
+     "op": "steer",
+     "inputs": [
+      {
+       "from": "locate__part.out",
+       "delay": 1
+      }
+     ]
+    },
+    "vigour__max__k1": {
+     "op": "max",
+     "inputs": [
+      "@eye0",
+      "@eye1"
+     ]
+    },
+    "vigour__max__k2": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k1.out",
+      "@eye2"
+     ]
+    },
+    "vigour__max__k3": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k2.out",
+      "@eye3"
+     ]
+    },
+    "vigour__max__k4": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k3.out",
+      "@eye4"
+     ]
+    },
+    "vigour__max__k5": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k4.out",
+      "@eye5"
+     ]
+    },
+    "vigour__max__k6": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k5.out",
+      "@eye6"
+     ]
+    },
+    "vigour__max__k7": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k6.out",
+      "@eye7"
+     ]
+    },
+    "vigour__max__k8": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k7.out",
+      "@eye8"
+     ]
+    },
+    "vigour__max__k9": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k8.out",
+      "@eye9"
+     ]
+    },
+    "vigour__max__k10": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k9.out",
+      "@eye10"
+     ]
+    },
+    "vigour__max__k11": {
+     "op": "max",
+     "inputs": [
+      "vigour__max__k10.out",
+      "@eye11"
+     ]
+    },
+    "vigour__threshold": {
+     "op": "threshold",
+     "inputs": [
+      "vigour__max__k11.out",
+      {
+       "value": "1/20"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2/5"
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "s": {
+     "type": "dip64",
+     "source": "turn__part.out"
+    },
+    "v": {
+     "type": "dip64",
+     "source": "vigour__threshold.out"
+    },
+    "bearing": {
+     "type": "arrow64",
+     "source": "locate__part.out"
+    }
+   }
+  },
   "fish/body": {
    "inputs": {
     "kick": "arrow64",
@@ -1968,8 +2128,18 @@
   },
   "fish": {
    "inputs": {
-    "v": "dip64",
-    "s": "dip64",
+    "eye0": "dip64",
+    "eye1": "dip64",
+    "eye2": "dip64",
+    "eye3": "dip64",
+    "eye4": "dip64",
+    "eye5": "dip64",
+    "eye6": "dip64",
+    "eye7": "dip64",
+    "eye8": "dip64",
+    "eye9": "dip64",
+    "eye10": "dip64",
+    "eye11": "dip64",
     "kick": "arrow64",
     "closed": "dip64"
    },
@@ -1984,8 +2154,8 @@
     "cord": {
      "use": "fish/cord",
      "inputs": {
-      "s": "@s",
-      "v": "@v",
+      "s": "head.s",
+      "v": "head.v",
       "c": "body.c",
       "y0": "body.y0",
       "y1": "body.y1",
@@ -1999,6 +2169,23 @@
       "y9": "body.y9",
       "y10": "body.y10",
       "y11": "body.y11"
+     }
+    },
+    "head": {
+     "use": "fish/head",
+     "inputs": {
+      "eye0": "@eye0",
+      "eye1": "@eye1",
+      "eye2": "@eye2",
+      "eye3": "@eye3",
+      "eye4": "@eye4",
+      "eye5": "@eye5",
+      "eye6": "@eye6",
+      "eye7": "@eye7",
+      "eye8": "@eye8",
+      "eye9": "@eye9",
+      "eye10": "@eye10",
+      "eye11": "@eye11"
      }
     },
     "joint0": {

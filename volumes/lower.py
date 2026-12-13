@@ -168,8 +168,10 @@ def lower_twowant(sheet, plan):
                 gaps.append(dict(want=path, missing="kernel", name=b["id"],
                                  why="no exported chain of this part" if chained else
                                      "the strip kernel cannot take this part's layout"))
-        if ln["by"] and all(b["kind"] == "op" for b in ln["by"]) and "threshold" in _ops(ln):
-            gaps.append(dict(want=path, missing="op", name="max", why="the vigour threshold reads eye.max()"))
+        for b in _by(ln, "op"):
+            if b["op"] == "threshold" and not {"over", "high", "low"} <= set(b.get("params", {})):
+                gaps.append(dict(want=path, missing="op", name="threshold",
+                                 why="the threshold op needs params over, high and low on its plan entry"))
     for P in plan.get("passes", []):
         for b in P["by"]:
             from .strip import ASSEMBLIES
@@ -177,11 +179,19 @@ def lower_twowant(sheet, plan):
                 gaps.append(dict(want=f"pass:{P['id']}", missing="kernel", name=b["id"],
                                  why="the strip kernel cannot take this part's layout"))
     head = {p for p in lines if p.startswith(f"/{root}/head/")}
-    for p in head:
-        for port in wants[p]["acts"]:
-            if port in sheet["scope"]["ports"]:
-                inputs[port] = "dip64"
     n = sheet["scope"]["ports"]["y"]["size"]
+    head_gaps = [g for g in gaps if g["want"] in head]
+    if head_gaps:   # the head stays outside: its acts (s, v) are board inputs
+        named = {g["want"] for g in head_gaps}
+        gaps += [dict(want=p, missing="op", name="head", why="the head template lowers locate, turn and the level "
+                      "want together; another head line has a gap") for p in sorted(head - named)]
+        for p in head:
+            for port in wants[p]["acts"]:
+                if port in sheet["scope"]["ports"]:
+                    inputs[port] = "dip64"
+    else:
+        mods[f"{root}/head"], head_parts, eye = _head(sheet, wants, lines, root)
+        inputs.update({f"{eye}{k}": "dip64" for k in range(sheet["scope"]["ports"][eye]["size"])})
 
     # /fish/body: clock (ring) and wave (chain)
     clock, wave = wants[f"/{root}/body/clock"], wants[f"/{root}/body/wave"]
@@ -192,6 +202,8 @@ def lower_twowant(sheet, plan):
     ring = _ring_of(cpart["id"], int(cpart["params"]["ring_slices"]))
     chain = _chain_slices(_by(wl, "part")[0]["id"], n, None)
     parts = {"clock": dict(kernel="strip", id=ring, density=1), "wave": dict(kernel="strip", id=chain, density=1)}
+    if not head_gaps:
+        parts.update(head_parts)
     B = {}
     B[_n("clock", "wire", "field")] = {"op": "switch", "inputs": ["@closed", {"from": _n("clock", "wire", "t") + ".out", "delay": 1}, "@kick"]}
     B[_n("clock", "part")] = {"op": "clock", "inputs": [_n("clock", "wire", "field") + ".out"]}
@@ -322,6 +334,9 @@ def lower_twowant(sheet, plan):
     R = {"body": {"use": f"{root}/body", "inputs": {"kick": "@kick", "closed": "@closed"}},
          "cord": {"use": f"{root}/cord", "inputs": {"s": "@s", "v": "@v", "c": "body.c",
                                                     **{f"y{k}": f"body.y{k}" for k in range(n)}}}}
+    if not head_gaps:
+        R["head"] = {"use": f"{root}/head", "inputs": {f"{eye}{k}": f"@{eye}{k}" for k in range(n_eye(sheet, eye))}}
+        R["cord"]["inputs"].update(s="head.s", v="head.v")
     rout = {}
     for k in range(n):
         R[f"joint{k}"] = {"use": f"{root}/joint", "inputs": {"s": f"cord.s{k}", "v": f"cord.v{k}", "y": f"body.y{k}"}}
@@ -329,10 +344,59 @@ def lower_twowant(sheet, plan):
     mods[root] = {"inputs": {**inputs, "kick": "arrow64", "closed": "dip64"}, "nodes": R, "outputs": rout}
     board = {"version": 1,
              "description": f"Lowered by volumes/lower.py from {plan.get('made_by', 'a plan')} (sheet {plan['sheet_sha256'][:12]}): "
-                            f"\"{sheet['sentence']}\" Head lines not lowered: see gaps. kick/closed start the clock ring "
+                            f"\"{sheet['sentence']}\" "
+                            + ("Head lines not lowered: see gaps. " if head_gaps else
+                               "Head lowered: eye ring -> bearing ring (ribbon kernel) -> steer one tick later; "
+                               "vigour = threshold on the ring's peak (hand rule). ")
+                            + "kick/closed start the clock ring "
                             "as compose.Ring does (host-supplied start-up scaffold).",
              "parts": parts, "entry": root, "modules": mods}
     return board, gaps
+
+
+def n_eye(sheet, eye):
+    return sheet["scope"]["ports"][eye]["size"]
+
+
+def _head(sheet, wants, lines, root):
+    """/<root>/head: locate (a ring part from the eye ring to an arrow), turn (a part reading that arrow
+    one tick later, as the Seer joins its parts) and the level want (a threshold on the ring's peak).
+    Returns (module, parts, eye port name)."""
+    hw = {p.rsplit("/", 1)[1]: wants[p] for p in lines if p.startswith(f"/{root}/head/")}
+    by_does = {w["does"]: w for w in hw.values()}
+    for d in ("locate", "turn_toward", "want_level"):
+        if d not in by_does:
+            raise Gap(f"/{root}/head: no want that does {d}")
+    loc, turn, lev = by_does["locate"], by_does["turn_toward"], by_does["want_level"]
+    eye, = loc["senses"]
+    if lev["senses"] != [eye] or turn["senses"] != loc["acts"]:
+        raise Gap(f"/{root}/head: the head template needs locate and want_level on one ring and turn on locate's act")
+    m = n_eye(sheet, eye)
+    lp, tp = _by(lines[loc["_path"]], "part"), _by(lines[turn["_path"]], "part")
+    if len(lp) != 1 or len(tp) != 1:
+        raise Gap(f"/{root}/head: locate and turn are each served by one part")
+    th, = [b for b in _by(lines[lev["_path"]], "op") if b["op"] == "threshold"]
+    P = th["params"]
+    H = {}
+    li, ti, vi = loc["id"], turn["id"], lev["id"]
+    H[_n(li, "part")] = {"op": "eye", "inputs": [f"@{eye}{k}" for k in range(m)]}
+    H[_n(ti, "part")] = {"op": "steer", "inputs": [{"from": _n(li, "part") + ".out", "delay": 1}]}
+    peak = f"@{eye}0"
+    for k in range(1, m):
+        H[_n(vi, "max", f"k{k}")] = {"op": "max", "inputs": [peak, f"@{eye}{k}"]}
+        peak = _n(vi, "max", f"k{k}") + ".out"
+    H[_n(vi, "threshold")] = {"op": "threshold", "inputs": [peak, _lit(Fraction(str(P["over"]))),
+                                                           _lit(Fraction(str(P["high"]))), _lit(Fraction(str(P["low"])))]}
+    s_port, = turn["acts"]
+    v_port, = lev["acts"]
+    b_port, = loc["acts"]
+    mod = {"inputs": {f"{eye}{k}": "dip64" for k in range(m)}, "nodes": H,
+           "outputs": {s_port: {"type": "dip64", "source": _n(ti, "part") + ".out"},
+                       v_port: {"type": "dip64", "source": _n(vi, "threshold") + ".out"},
+                       b_port: {"type": "arrow64", "source": _n(li, "part") + ".out"}}}
+    parts = {"eye": dict(kernel="strip", id=lp[0]["id"], density=1),
+             "steer": dict(kernel="strip", id=tp[0]["id"], density=1)}
+    return mod, parts, eye
 
 
 def _demod(nodes, cord, ref, win, quarter, G, floor, rng, tag, want="decode"):
