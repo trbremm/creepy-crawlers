@@ -77,6 +77,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L42** A hand scaffold in the body's Python (the fish's demodulator) lowers to declared exact board ops (`times`, `over`, delays) and replays < 1e-12. **Do:** put scaffolds in the board via `volumes/lower.py` so the wiring shows every hand rule. ([lowering](log/2026-12-13/1041-lowering-the-fish-s-hand-demodulator-into-board.md)) · fires on: `volumes/lower.py` `water/*` `~Mean\(|Delay\(
 - **L43** A capability plan written by reading the code still got 2 of 9 want lines wrong (wrong clock checkpoint, a missing quarter-turn delay); only a parity replay of the lowered board against the reference found them. **Do:** lower every plan and replay it against its source before trusting the plan or its score. ([fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)) · fires on: `volumes/ladder/*` `volumes/ladder.py`
 
+- **L44** A first leaf can keep three readings open with a later partner while any fixed pair serves only two. **Do:** declare when the partner is chosen and which events must preserve answers before ranking parts. ([Leaf experiment](agent_shelf/LEAVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+
 ## Retired
 
 (none yet)
