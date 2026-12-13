@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>The third lift</title>
+<style>
+body{margin:2vh auto;padding:0 4%;max-width:940px;background:#101d27;color:#f6edd9;font:17px system-ui}
+h1{font-size:clamp(28px,5vw,50px);margin:0}p{color:#b4c7cd;line-height:1.5}
+button,select{cursor:pointer}canvas,input{width:100%;accent-color:#ffb765}button,select{font:inherit;padding:8px;background:#213944;color:inherit;border:1px solid #587381;border-radius:6px;margin:4px}output{white-space:nowrap}
+</style>
+<body data-third>
+<a href="two-palms.html" style="color:#71d6cd">← Two hands in turn</a>
+<h1>The third lift</h1>
+<p>Same simulated body, no reset. Watch the right knee as the left hand prepares to rise again. The moving arm is amber.</p>
+<select disabled aria-label="Movement"><option>6741 · 3° · Recovery</option><option>6741 · 4° · Fall</option><option>6743 · 3° · Hand stays down</option><option>6747 · 3° · High lift, fall</option></select>
+<button disabled id="play">Play at half speed</button><button disabled id="first">Second lift</button><button disabled id="check">First support loss</button><button disabled id="peak">Third lift</button> <output></output>
+<canvas width="960" height="490" aria-label="Front view with palm clearance and four support loads"></canvas>
+<input disabled aria-label="Replay time" type="range" min="0" max="700" value="440">
+<p id="reading" aria-live="polite"></p>
+<p><b>Try both runs of 6741.</b> Only the planted shoulder offset during the second landing changed. Choose First support loss. At 3° the right knee unloaded at 8.972 seconds, after the hand came down. At 4° it unloaded at 8.376 seconds, before the hand rose. The button jumps to an exact physics sample for each run. The slider advances in 20 ms steps.</p>
+<p>In 6747 the palm rose 124 mm during a fall. The successful lift in 6741 reached only 62 mm. Height alone would pick the wrong movement.</p>
+<p>The two-lift control passed all six starts. Adding the third lift passed two of six at 3° and none at 4°. The timer and joint servo supplied the movements. These trials test support, not forward travel.</p>
+<script src="third-lift-data.js"></script>
+<script src="palm-replay.js"></script>
