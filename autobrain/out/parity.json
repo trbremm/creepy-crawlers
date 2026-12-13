@@ -1,0 +1,262 @@
+{
+ "e1": {
+  "distinct_grown_circuits": 42,
+  "with_odd_gap": 0,
+  "periods": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   20,
+   24,
+   28,
+   32
+  ]
+ },
+ "e3": {
+  "odd_rings": [
+   {
+    "period": 5,
+    "cells": 4,
+    "moves": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 4,
+    "artifact": "scalar | 2 cases, 42 ticks, 42 explicit checks, exact replay"
+   },
+   {
+    "period": 7,
+    "cells": 6,
+    "moves": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 6,
+    "artifact": "scalar | 2 cases, 58 ticks, 58 explicit checks, exact replay"
+   },
+   {
+    "period": 9,
+    "cells": 8,
+    "moves": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 8,
+    "artifact": "scalar | 2 cases, 74 ticks, 74 explicit checks, exact replay"
+   },
+   {
+    "period": 11,
+    "cells": 10,
+    "moves": [
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 10,
+    "artifact": "scalar | 2 cases, 90 ticks, 90 explicit checks, exact replay"
+   },
+   {
+    "period": 13,
+    "cells": 12,
+    "moves": [
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 12,
+    "artifact": "scalar | 2 cases, 106 ticks, 106 explicit checks, exact replay"
+   },
+   {
+    "period": 15,
+    "cells": 14,
+    "moves": [
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "passed": true,
+    "steps": 14,
+    "artifact": "scalar | 2 cases, 122 ticks, 122 explicit checks, exact replay"
+   }
+  ],
+  "vernier": {
+   "unit": {
+    "pairs": 34,
+    "pairs_with_every_beat": 0,
+    "beats": 0,
+    "of": 1647
+   },
+   "ring_lag": {
+    "pairs": 34,
+    "pairs_with_every_beat": 0,
+    "beats": 608,
+    "of": 1647
+   },
+   "ring_and_contact_lag": {
+    "pairs": 34,
+    "pairs_with_every_beat": 23,
+    "beats": 1442,
+    "of": 1647
+   }
+  },
+  "missing_odd_contacts": {
+   "4": [],
+   "6": [],
+   "8": [],
+   "10": [],
+   "12": [],
+   "14": []
+  },
+  "even_contacts_found": {
+   "4": [],
+   "6": [],
+   "8": [],
+   "10": [],
+   "12": []
+  }
+ },
+ "e2": {
+  "none": [
+   {
+    "seed": 0,
+    "circuits": 2000,
+    "still_active_at_end": 1898,
+    "with_odd_gap": 0
+   },
+   {
+    "seed": 1,
+    "circuits": 2000,
+    "still_active_at_end": 1893,
+    "with_odd_gap": 0
+   },
+   {
+    "seed": 2,
+    "circuits": 2000,
+    "still_active_at_end": 1912,
+    "with_odd_gap": 0
+   }
+  ],
+  "lag": [
+   {
+    "seed": 0,
+    "circuits": 2000,
+    "still_active_at_end": 1909,
+    "with_odd_gap": 484
+   },
+   {
+    "seed": 1,
+    "circuits": 2000,
+    "still_active_at_end": 1907,
+    "with_odd_gap": 474
+   },
+   {
+    "seed": 2,
+    "circuits": 2000,
+    "still_active_at_end": 1920,
+    "with_odd_gap": 492
+   }
+  ],
+  "pacemaker": [
+   {
+    "seed": 0,
+    "circuits": 2000,
+    "still_active_at_end": 1996,
+    "with_odd_gap": 1884
+   },
+   {
+    "seed": 1,
+    "circuits": 2000,
+    "still_active_at_end": 1996,
+    "with_odd_gap": 1856
+   },
+   {
+    "seed": 2,
+    "circuits": 2000,
+    "still_active_at_end": 1996,
+    "with_odd_gap": 1855
+   }
+  ],
+  "colours": [
+   {
+    "seed": 0,
+    "circuits": 2000,
+    "still_active_at_end": 1894,
+    "with_odd_gap": 1224
+   },
+   {
+    "seed": 1,
+    "circuits": 2000,
+    "still_active_at_end": 1889,
+    "with_odd_gap": 1177
+   },
+   {
+    "seed": 2,
+    "circuits": 2000,
+    "still_active_at_end": 1913,
+    "with_odd_gap": 1203
+   }
+  ],
+  "self": [
+   {
+    "seed": 0,
+    "circuits": 2000,
+    "still_active_at_end": 1912,
+    "with_odd_gap": 343
+   },
+   {
+    "seed": 1,
+    "circuits": 2000,
+    "still_active_at_end": 1906,
+    "with_odd_gap": 322
+   },
+   {
+    "seed": 2,
+    "circuits": 2000,
+    "still_active_at_end": 1926,
+    "with_odd_gap": 354
+   }
+  ]
+ }
+}
