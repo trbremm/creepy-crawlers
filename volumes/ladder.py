@@ -37,6 +37,12 @@ FUNCTIONS = {
     "mix": dict(jobs=("sum", "mult"), ops=("gain", "add", "product")),
 }
 OP_KINDS = ("geometry", "hand rule")
+# Optimisation passes a plan may apply across want lines (owner 12-13: "the cord will probably belong to an
+# optimization pass"). A pass serves several lines at once; the lines' own clashes are what it must still pass.
+PASSES = {
+    "share_channel": dict(jobs=("relay",), ops=("product", "delay", "add", "gain", "mean", "divide"),
+                          serves=("relay",)),
+}
 
 
 def canon(value):
@@ -146,6 +152,7 @@ def check_plan(plan, sheet, lines):
     need(plan.get("format") == "capability-plan" and plan.get("version") == 1, errors, "expected capability-plan version 1")
     need(plan.get("sheet_sha256") == sha(sheet), errors, "plan was made for another version of the sheet (sheet_sha256)")
     covered = {}
+    passes = {p.get("id"): p for p in plan.get("passes", [])}
     for row in plan.get("lines", []):
         want = row.get("want")
         need(want in lines, errors, f"plan line for unknown want {want!r}")
@@ -153,48 +160,71 @@ def check_plan(plan, sheet, lines):
         covered[want] = row
         does = lines.get(want, {}).get("does")
         allowed = FUNCTIONS.get(does, dict(jobs=(), ops=()))
-        need(row.get("by"), errors, f"{want}: say what serves it (part, op or gap)")
+        need(row.get("by"), errors, f"{want}: say what serves it (part, op, pass or gap)")
         for by in row.get("by", []):
-            kind = by.get("kind")
-            if kind == "part":
-                rec = part_record(by.get("id", ""))
-                need(rec is not None, errors, f"{want}: no shelf part or assembly {by.get('id')!r}")
-                if rec:
-                    need(rec["job"] in allowed["jobs"], errors,
-                         f"{want}: {by['id']} does job {rec['job']!r}, not one that serves {does!r} {allowed['jobs']}")
-                    need(isinstance(by.get("density"), (int, float)), errors, f"{want}: {by['id']} needs a density")
-                    warnings += [f"{want}: {w}" for w in D.board_warnings(
-                        {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
-            elif kind == "op":
-                need(by.get("op") in allowed["ops"], errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
-                need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
-                if by.get("made_of") == "hand rule":
-                    need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
-            elif kind == "gap":
-                need(by.get("order"), errors, f"{want}: a gap is a work order (port, range, density bar)")
-            else:
-                errors.append(f"{want}: kind must be part, op or gap")
+            if by.get("kind") == "pass":
+                p = passes.get(by.get("id"))
+                need(p is not None and want in p.get("serves", []), errors,
+                     f"{want}: pass {by.get('id')!r} not found or does not list this want")
+                continue
+            warnings += check_by(by, want, allowed, does, errors)
+    for pid, p in passes.items():
+        rule = PASSES.get(p.get("pass"))
+        need(rule is not None, errors, f"pass {pid}: unknown pass {p.get('pass')!r}; known {sorted(PASSES)}")
+        if not rule:
+            continue
+        need(len(p.get("serves", [])) >= 2, errors, f"pass {pid}: a pass serves two or more want lines")
+        for w in p.get("serves", []):
+            need(lines.get(w, {}).get("does") in rule["serves"], errors, f"pass {pid}: cannot serve {w}")
+        need(p.get("must_keep_apart"), errors, f"pass {pid}: say which clashes prove it keeps the wants apart")
+        for by in p.get("by", []):
+            warnings += check_by(by, f"pass {pid}", rule, p.get("pass"), errors)
     for want in lines:
         need(want in covered, errors, f"{want}: not covered by the plan")
     return errors, warnings, score(plan, lines)
 
 
+def check_by(by, want, allowed, does, errors):
+    warnings = []
+    kind = by.get("kind")
+    if kind == "part":
+        rec = part_record(by.get("id", ""))
+        need(rec is not None, errors, f"{want}: no shelf part or assembly {by.get('id')!r}")
+        if rec:
+            need(rec["job"] in allowed["jobs"], errors,
+                 f"{want}: {by['id']} does job {rec['job']!r}, not one that serves {does!r} {allowed['jobs']}")
+            need(isinstance(by.get("density"), (int, float)), errors, f"{want}: {by['id']} needs a density")
+            warnings += [f"{want}: {w}" for w in D.board_warnings(
+                {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
+    elif kind == "op":
+        need(by.get("op") in allowed["ops"], errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
+        need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
+        if by.get("made_of") == "hand rule":
+            need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
+    elif kind == "gap":
+        need(by.get("order"), errors, f"{want}: a gap is a work order (port, range, density bar)")
+    else:
+        errors.append(f"{want}: kind must be part, op, pass or gap")
+    return warnings
+
+
 def score(plan, lines):
     parts, ops, hand, gaps = set(), 0, 0, 0
-    for row in plan.get("lines", []):
-        for by in row.get("by", []):
-            if by.get("kind") == "part":
-                rec = part_record(by.get("id", ""))
-                parts.update(rec["pieces"] if rec else [by.get("id")])
-            elif by.get("kind") == "op":
-                ops += 1
-                hand += by.get("made_of") == "hand rule"
-            elif by.get("kind") == "gap":
-                gaps += 1
+    entries = [by for row in plan.get("lines", []) for by in row.get("by", [])]
+    entries += [by for p in plan.get("passes", []) for by in p.get("by", [])]
+    for by in entries:
+        if by.get("kind") == "part":
+            rec = part_record(by.get("id", ""))
+            parts.update(rec["pieces"] if rec else [by.get("id")])
+        elif by.get("kind") == "op":
+            ops += 1
+            hand += by.get("made_of") == "hand rule"
+        elif by.get("kind") == "gap":
+            gaps += 1
     served = len(parts) + ops + gaps
     return dict(wants=len(lines), distinct_checkpoints=len(parts), ops=ops, hand_rules=hand, gaps=gaps,
                 volume_share=f"{len(parts)} of {served}", alternatives=len(plan.get("alternatives", [])),
-                open_questions=len(plan.get("open_questions", [])))
+                passes=len(plan.get("passes", [])), open_questions=len(plan.get("open_questions", [])))
 
 
 LOWERING_MISSING = ("kernel", "op")

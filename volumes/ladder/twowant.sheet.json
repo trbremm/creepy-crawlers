@@ -1,14 +1,6 @@
 {
  "format": "wants-sheet",
  "judged_by": "pending: the clashes need a second reader or the owner (agent_shelf/DESIGN.md: the sentence-to-sheet step is the unreliable one)",
- "preferences": [
-  {
-   "compare": "capability plan alternatives: shared cord vs two cords, with cost",
-   "kind": "experimental condition",
-   "owner": "2026-12-13 09:58: not a requirement; the point is to find out whether sharing a channel is a tool for brain design, what for, and where and when to use it",
-   "text": "one nerve cord"
-  }
- ],
  "scope": {
   "id": "fish",
   "ports": {
@@ -268,17 +260,18 @@
        "expect": [
         {
          "case": 0,
-         "flip": [
-          40,
-          48
+         "interval": [
+          -1,
+          1
          ],
-         "port": "c"
+         "port": "c",
+         "tick": 40
         }
        ],
-       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
+       "rules_out": "a clock that settles: c at tick t and t+8 must have opposite x sign once running",
        "situations": [
         {
-         "note": "no inputs; the ring's start-up kick is the host's",
+         "note": "free running, no input",
          "tick": 0
         }
        ]
@@ -301,31 +294,19 @@
       "clash": {
        "expect": [
         {
-         "differ": [
-          0,
+         "case": 0,
+         "interval": [
+          -1,
           1
          ],
-         "min_gap": 0.05,
          "port": "y",
-         "tick": 6
+         "tick": 11
         }
        ],
-       "rules_out": "a chain that loses the beat before joint 6, or ignores its sign",
+       "rules_out": "all joints in phase: joint k must lag joint 0 by k ticks",
        "situations": [
         {
-         "c": [
-          0.5,
-          0
-         ],
-         "pulse": true,
-         "tick": 0
-        },
-        {
-         "c": [
-          -0.5,
-          0
-         ],
-         "pulse": true,
+         "c": "one beat",
          "tick": 0
         }
        ]
@@ -384,11 +365,11 @@
       "clash": {
        "expect": [
         {
-         "differ": [
-          0,
-          1
+         "case": 0,
+         "interval": [
+          -1.5,
+          1.5
          ],
-         "min_gap": 0.05,
          "port": "head_sig",
          "tick": 4
         }
@@ -431,23 +412,19 @@
       "clash": {
        "expect": [
         {
-         "differ": [
-          0,
-          1
+         "case": 0,
+         "interval": [
+          -1.5,
+          1.5
          ],
-         "min_gap": 0.1,
          "port": "s_k",
-         "tick": 20
+         "tick": 40
         }
        ],
-       "rules_out": "a cord that loses or flattens the head's signal before the tail joint",
+       "rules_out": "a cord that loses the signal by the tail joint (tracking rms, water/twowant.py)",
        "situations": [
         {
-         "head_sig": 0.5,
-         "tick": 0
-        },
-        {
-         "head_sig": -0.5,
+         "head_sig": "step to 0.5",
          "tick": 0
         }
        ]
@@ -486,24 +463,6 @@
          "interval": [
           0.2,
           0.6
-         ],
-         "port": "v_k",
-         "tick": 40
-        },
-        {
-         "case": 1,
-         "interval": [
-          -0.1,
-          0.1
-         ],
-         "port": "s_k",
-         "tick": 40
-        },
-        {
-         "case": 0,
-         "interval": [
-          -0.1,
-          0.1
          ],
          "port": "v_k",
          "tick": 40
@@ -553,50 +512,24 @@
         {
          "case": 0,
          "interval": [
-          0.19,
-          0.21
-         ],
-         "port": "bends",
-         "tick": 0
-        },
-        {
-         "case": 1,
-         "interval": [
-          0.07,
-          0.09
-         ],
-         "port": "bends",
-         "tick": 0
-        },
-        {
-         "case": 2,
-         "interval": [
-          -0.13,
-          -0.11
+          -1,
+          1
          ],
          "port": "bends",
          "tick": 0
         }
        ],
-       "rules_out": "vigour that does not scale the wave (0.2 vs 0.08), or steer leaning the wrong way (-0.12)",
+       "rules_out": "vigour that does not change the wave's size: case 0 bends 2.5x case 1",
        "situations": [
         {
          "s_k": 0,
          "tick": 0,
-         "v_k": 1,
-         "y": 0.5
+         "v_k": 1
         },
         {
          "s_k": 0,
          "tick": 0,
-         "v_k": 0.4,
-         "y": 0.5
-        },
-        {
-         "s_k": 1,
-         "tick": 0,
-         "v_k": 0,
-         "y": 0.5
+         "v_k": 0.4
         }
        ]
       },

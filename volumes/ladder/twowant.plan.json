@@ -1,16 +1,10 @@
 {
  "alternatives": [
   {
-   "costs": "one more 12-slice cord (12 more slices); removes 7 hand-rule ops (send delay/product/add, decode delay/product/mean/divide)",
+   "costs": "one more 12-slice cord, no carrier scaffolds",
    "differs": "/fish/cord: two plain relay cords (relay_avg_s2), no modulate or decode",
-   "diverges_on": "none known: every clash here passes for both; water/twowant.py runs both arms (two_cords vs shared_wave) for food, energy and tracking",
+   "diverges_on": "none known: the sheet does not say whether one cord is required",
    "id": "two_cords"
-  }
- ],
- "answered": [
-  {
-   "answer": "Neither: an experimental condition to learn whether sharing a channel is a design tool (owner, 2026-12-13 09:58). Keep both plans and compare them.",
-   "question": "Is one cord a requirement or a preference?"
   }
  ],
  "format": "capability-plan",
@@ -156,7 +150,9 @@
   }
  ],
  "made_by": "claude:1esl7q from water/twowant.py arm shared_wave, brain 2; corrected 12-13 by the compiler thread's parity run (clock wave_invert_s3, ring of 7, decode delay)",
- "open_questions": [],
- "sheet_sha256": "bbbecc6ed7d6ced1f36d4dfeb8812dd5d00711ac397d628fa136e0b08c6f4e05",
+ "open_questions": [
+  "The sentence says 'down one nerve cord'. Is one cord a requirement (then two_cords is ruled out) or a preference for fewer parts? The two plans act the same on every clash written here."
+ ],
+ "sheet_sha256": "7787a5810696fd8615469c3ae0aefb05f8d5a2b53b5a30aa8bdf56400edccd61",
  "version": 1
 }
