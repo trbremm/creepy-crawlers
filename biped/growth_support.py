@@ -171,9 +171,9 @@ def perturb(body, L, seed, side, kick=1.0):
 
 # Episode in body time T: settle, shift (2-6), hold, lift (8-9 up, 11.5-13 down), shift back (16-20), end 24.
 def episode(g, p, seed, side, stance=1.0, amp=2.0, loadgain=True, kick=1.0, record=None, every_T=0.5, adders=None,
-            sense=None):
+            sense=None, scale=0.5):
     body = SpatialBody(morphology='human', growth=g, stance=stance)
-    ctl = Support(body, p, loadgain, adders() if adders else None, sense=sense(body) if sense else None)
+    ctl = Support(body, p, loadgain, adders() if adders else None, scale=scale, sense=sense(body) if sense else None)
     perturb(body, ctl.L, seed, side, kick)
     support = other(side)
     T, dt = ctl.T, ctl.dt
