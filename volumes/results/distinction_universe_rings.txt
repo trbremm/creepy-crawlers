@@ -1,0 +1,27 @@
+ring  odd*2^v   history bits by depth            final  pred  at  pred  period  brute=rank@3
+   3   3*1   [3, 2, 2]                             2     2   1    1  3      4=4 ok  gate differ: alive
+   4   1*4   [4, 3, 2, 1, 0, 0]                    0     0   4    4  1      2=2 ok  gate differ: extinct at depth 4
+   5   5*1   [5, 4, 4]                             4     4   1    1  15     16=16 ok  gate differ: alive
+   6   3*2   [6, 5, 4, 4]                          4     4   2    2  6      16=16 ok  gate differ: alive
+   7   7*1   [7, 6, 6]                             6     6   1    1  7      64=64 ok  gate differ: alive
+   8   1*8   [8, 7, 6, 5, 4, 3, 2, 1, 0, 0]        0     0   8    8  1      32=32 ok  gate differ: extinct at depth 8
+   9   9*1   [9, 8, 8]                             8     8   1    1  63     256=256 ok  gate differ: alive
+  10   5*2   [10, 9, 8, 8]                         8     8   2    2  30     256=256 ok  gate differ: alive
+  11  11*1   [11, 10, 10]                         10    10   1    1  None   1024=1024 ok  gate differ: alive
+  12   3*4   [12, 11, 10, 9, 8, 8]                 8     8   4    4  12     512=512 ok  gate differ: alive
+  13  13*1   [13, 12, 12]                         12    12   1    1  None   None=4096 ok  gate differ: alive
+  14   7*2   [14, 13, 12, 12]                     12    12   2    2  14     None=4096 ok  gate differ: alive
+  15  15*1   [15, 14, 14]                         14    14   1    1  15     None=16384 ok  gate differ: alive
+  16   1*16  [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0]    0     0  16   16  1      None=8192 ok  gate differ: extinct at depth 16
+ring  full memory: dies at depth (bits in last layer)  lives for ever if horizon <  bits kept
+   3            3 (2)                                 2        2
+   4            4 (1)                                 1        0
+   5            7 (4)                                 6        4
+   6            6 (4)                                 4        4
+   7            8 (6)                                 7        6
+   8            8 (1)                                 1        0
+   9           15 (8)                                14        8
+  10           14 (8)                                12        8
+  11           32 (10)                                31       10
+  12           12 (8)                                 8        8
+  13           64 (12)                                63       12
