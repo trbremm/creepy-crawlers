@@ -56,3 +56,28 @@ Follows LOG 10:33 (trust gates). Person 10:30: cognition, not tuning. Coordinato
 **Control (should have come first; cf. the integrator's L50).**
 - Same eval, no gate, two other practice seeds (`--pseed 9000, 10000`), seeds 1-3.
 - If the totals spread by more than about 20/192, or adult by about 10/48, the gate differences above are not evidence.
+
+**Control results** (`trust_s*_none_p{9000,10000}.json`, no gate, practice seeds changed only):
+
+| practice seeds | all sizes /192 | adult /48 | seed adults |
+|---|---|---|---|
+| 8000 (used above) | 102 | 32 | 16 / 0 / 16 |
+| 9000 | 102 | 28 | 13 / 7 / 8 |
+| 10000 | 102 | 32 | 8 / 8 / 16 |
+
+**What survives.**
+- Totals over 4 sizes x 3 seeds are steady under practice noise (102 all three times). So they can be compared:
+  - surprise 122 (+20) is above the noise;
+  - the motion gates (gyro 91, otolith 95, soles 92), novel 88, explain-head 90 and explain-com 102 are at or below no gate.
+- Adult totals move 28-32 under practice noise. The true-tilt rule's 41 is above that. The felt gates' 24-26 are a little below.
+- **Single-seed adult stories are not evidence.** Seed 1's adult moves 8-16 and seed 2's 0-8 with the practice seed alone. That includes the seed 2 "rescues" of logs 05:25-08:45 (one seed, one practice seed each).
+- The recovery test with frozen gains sits on a knife edge: a whole side switches on or off.
+
+**Conclusion of the trust line (3 seeds, 1 practice seed per gate, control as above). A lead.**
+- Of every way tried to decide when to learn from the soles, only the learner's own surprise helps across growth.
+- Doubting motion (head turn, head acceleration, sole unrest), doubting unfamiliar poses and explaining the acceleration do not.
+- The hand rule on the true tilt helps the adult, using information a body does not have.
+
+**Next, if this line continues.**
+- Surprise over 3 practice seeds per seed, to make it solid.
+- A trained surprise-trust part in the style of BOLT's light trust, replacing the hand form.
