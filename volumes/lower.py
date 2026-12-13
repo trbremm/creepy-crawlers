@@ -139,15 +139,10 @@ def _ring_of(part_id, n):
     raise Gap(f"no ring assembly of {n} x {part_id}")
 
 
-STRIP_OK = None
-
-
-def _strip_ok(pid):
-    global STRIP_OK
-    if STRIP_OK is None:
-        from .strip import candidates
-        STRIP_OK = {p: p_ is not None for p, _, p_, _ in candidates()}
-    return STRIP_OK.get(pid, False)
+def _strip_ok(pid, density=1):
+    """the compiler can load this part: a pinned strip export exists (volumes/boards/strip)"""
+    from .strip import paths
+    return paths(pid, density)[0].is_file()
 
 
 def lower_twowant(sheet, plan):
