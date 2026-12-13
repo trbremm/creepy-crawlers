@@ -1,0 +1,214 @@
+"""The language ladder, layers 2 and 3: wants sheets and capability plans (volumes/PLAN_ir.md, "From a sentence to a board").
+
+    python -m volumes.ladder check volumes/ladder/twowant.sheet.json volumes/ladder/twowant.plan.json
+    python -m volumes.ladder canon <file>        # rewrite in canonical form (sorted keys, indent 1)
+
+Layer 2, the wants sheet, says what the creature must do, with no part names. Layer 3, the capability plan, names
+the shelf part, geometry op, scaffold or gap that serves each want line. Lowering layer 3 to a wiring file
+(layer 4) lives in the compiler. This module only parses and checks; it refuses rather than guesses.
+Lessons from the hive research (agent_shelf/DESIGN.md) are rules here: every line carries an acceptance clash and
+two paraphrases, ports carry role, sign and time, every shared channel names two states it must keep apart, and
+alternatives that still fit become questions for the owner.
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from . import door as D, shelves as S
+
+ROLES = ("sense", "need", "act", "internal")
+CODES = ("dip", "arrow", "whole", "ring", "flag")
+# Function vocabulary of the sheet -> shelf jobs that may serve it, and ops (no weights) that may serve it.
+FUNCTIONS = {
+    "relay": dict(jobs=("relay",), ops=()),
+    "oscillate": dict(jobs=("invert", "timer"), ops=()),
+    "travel_wave": dict(jobs=("body", "bendcord"), ops=()),
+    "locate": dict(jobs=("bearing", "range"), ops=()),
+    "turn_toward": dict(jobs=("steer", "seek"), ops=()),
+    "add": dict(jobs=("sum",), ops=("add",)),
+    "multiply": dict(jobs=("mult",), ops=("product",)),
+    "hold": dict(jobs=("hold", "bit"), ops=()),
+    "choose": dict(jobs=("gate_flee", "gate_rest", "select", "choose", "commit"), ops=()),
+    "want_level": dict(jobs=("gate_flee", "gate_rest"), ops=("threshold",)),
+    "modulate": dict(jobs=(), ops=("product", "delay", "add", "gain")),
+    "demodulate": dict(jobs=(), ops=("product", "mean", "divide", "delay")),
+    "mix": dict(jobs=("sum", "mult"), ops=("gain", "add", "product")),
+}
+OP_KINDS = ("geometry", "hand rule")
+
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+
+
+def sha(value):
+    return hashlib.sha256(canon(value).encode()).hexdigest()
+
+
+def need(cond, errors, message):
+    if not cond:
+        errors.append(message)
+
+
+def check_port(name, p, where, errors):
+    label = f"{where} port {name}"
+    if not isinstance(p, dict):
+        errors.append(f"{label}: expected an object"); return
+    need(p.get("role") in ROLES, errors, f"{label}: role must be one of {ROLES}")
+    need(p.get("code") in CODES, errors, f"{label}: code must be one of {CODES}")
+    need(isinstance(p.get("sign"), str) and p["sign"].strip(), errors, f"{label}: sign convention missing (what + means)")
+    r = p.get("range")
+    need(isinstance(r, list) and len(r) == 2 and all(isinstance(v, (int, float)) for v in r) and r[0] < r[1],
+         errors, f"{label}: range [lo, hi] missing")
+    need(isinstance(p.get("tick_ms"), (int, float)) and p["tick_ms"] > 0, errors, f"{label}: tick_ms missing")
+    if p.get("code") == "ring":
+        need(isinstance(p.get("size"), int) and p["size"] > 0, errors, f"{label}: a ring port needs its size")
+
+
+def walk(scope, path, visible, errors, out):
+    """Collect want lines as {"<path>/<id>": line}; check ports, references, clashes, paraphrases, shares."""
+    sid = scope.get("id")
+    need(isinstance(sid, str) and sid, errors, f"{path or '/'}: scope without id")
+    here = f"{path}/{sid}"
+    ports = scope.get("ports", {})
+    for name, p in ports.items():
+        check_port(name, p, here, errors)
+    seen = {**visible, **ports}
+    for line in scope.get("wants", []):
+        lid = f"{here}/{line.get('id')}"
+        need(line.get("id"), errors, f"{here}: want line without id")
+        need(lid not in out, errors, f"{lid}: duplicate want")
+        out[lid] = line
+        need(line.get("does") in FUNCTIONS, errors, f"{lid}: does must be one of {sorted(FUNCTIONS)}")
+        for key in ("senses", "needs", "acts"):
+            for port in line.get(key, []):
+                need(port in seen, errors, f"{lid}: unknown port {port!r} in {key}")
+        need(line.get("acts"), errors, f"{lid}: a want must act on a port")
+        clash = line.get("clash") or {}
+        need(clash.get("situations") and clash.get("expect") and clash.get("rules_out"), errors,
+             f"{lid}: clash needs situations, expect (port, tick, interval) and rules_out")
+        for e in clash.get("expect", []):
+            need(e.get("port") in seen and isinstance(e.get("tick"), int) and isinstance(e.get("interval"), list)
+                 and len(e["interval"]) == 2, errors, f"{lid}: expect rows need port, tick and interval")
+        para = line.get("paraphrases") or {}
+        need(para.get("keep") and para.get("change"), errors,
+             f"{lid}: paraphrases need one that keeps the action and a near neighbour that changes it")
+    for share in scope.get("shares", []):
+        cid = f"{here}/{share.get('channel')}"
+        need(len(share.get("carries", [])) >= 2, errors, f"{cid}: a shared channel carries two or more signals")
+        need(share.get("keep_apart") and all(len(pair) == 2 for pair in share["keep_apart"]), errors,
+             f"{cid}: name the pairs of states the channel must keep apart")
+    for child in scope.get("scopes", []):
+        walk(child, here, seen, errors, out)
+
+
+def check_sheet(sheet):
+    errors, lines = [], {}
+    need(sheet.get("format") == "wants-sheet" and sheet.get("version") == 1, errors, "expected wants-sheet version 1")
+    need(isinstance(sheet.get("sentence"), str) and sheet["sentence"], errors, "keep the original sentence")
+    need(sheet.get("judged_by"), errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
+    walk(sheet.get("scope", {}), "", {}, errors, lines)
+    return errors, lines
+
+
+def part_record(pid):
+    meta = S.PARTS/(pid+".json")
+    if meta.is_file():
+        m = json.loads(meta.read_bytes())
+        return dict(job=m.get("job"), made_of=S.made_of(m), pieces=[pid])
+    assembly = S.ROOT/"volumes/assemblies"/(pid+".json")
+    if assembly.is_file():
+        a = json.loads(assembly.read_bytes())
+        pieces = sorted({p.removesuffix("@1x") for p, _ in a.get("pieces", [])})
+        jobs = {json.loads((S.PARTS/(p+".json")).read_bytes()).get("job") for p in pieces if (S.PARTS/(p+".json")).is_file()}
+        return dict(job=jobs.pop() if len(jobs) == 1 else None, made_of="volume", pieces=pieces)
+    return None
+
+
+def check_plan(plan, sheet, lines):
+    errors, warnings = [], []
+    need(plan.get("format") == "capability-plan" and plan.get("version") == 1, errors, "expected capability-plan version 1")
+    need(plan.get("sheet_sha256") == sha(sheet), errors, "plan was made for another version of the sheet (sheet_sha256)")
+    covered = {}
+    for row in plan.get("lines", []):
+        want = row.get("want")
+        need(want in lines, errors, f"plan line for unknown want {want!r}")
+        need(want not in covered, errors, f"{want}: covered twice")
+        covered[want] = row
+        does = lines.get(want, {}).get("does")
+        allowed = FUNCTIONS.get(does, dict(jobs=(), ops=()))
+        need(row.get("by"), errors, f"{want}: say what serves it (part, op or gap)")
+        for by in row.get("by", []):
+            kind = by.get("kind")
+            if kind == "part":
+                rec = part_record(by.get("id", ""))
+                need(rec is not None, errors, f"{want}: no shelf part or assembly {by.get('id')!r}")
+                if rec:
+                    need(rec["job"] in allowed["jobs"], errors,
+                         f"{want}: {by['id']} does job {rec['job']!r}, not one that serves {does!r} {allowed['jobs']}")
+                    need(isinstance(by.get("density"), (int, float)), errors, f"{want}: {by['id']} needs a density")
+                    warnings += [f"{want}: {w}" for w in D.board_warnings(
+                        {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
+            elif kind == "op":
+                need(by.get("op") in allowed["ops"], errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
+                need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
+                if by.get("made_of") == "hand rule":
+                    need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
+            elif kind == "gap":
+                need(by.get("order"), errors, f"{want}: a gap is a work order (port, range, density bar)")
+            else:
+                errors.append(f"{want}: kind must be part, op or gap")
+    for want in lines:
+        need(want in covered, errors, f"{want}: not covered by the plan")
+    return errors, warnings, score(plan, lines)
+
+
+def score(plan, lines):
+    parts, ops, hand, gaps = set(), 0, 0, 0
+    for row in plan.get("lines", []):
+        for by in row.get("by", []):
+            if by.get("kind") == "part":
+                rec = part_record(by.get("id", ""))
+                parts.update(rec["pieces"] if rec else [by.get("id")])
+            elif by.get("kind") == "op":
+                ops += 1
+                hand += by.get("made_of") == "hand rule"
+            elif by.get("kind") == "gap":
+                gaps += 1
+    served = len(parts) + ops + gaps
+    return dict(wants=len(lines), distinct_checkpoints=len(parts), ops=ops, hand_rules=hand, gaps=gaps,
+                volume_share=f"{len(parts)} of {served}", alternatives=len(plan.get("alternatives", [])),
+                open_questions=len(plan.get("open_questions", [])))
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(prog="python -m volumes.ladder", description=__doc__,
+                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = cli.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check"); c.add_argument("sheet", type=Path); c.add_argument("plan", type=Path, nargs="?")
+    k = sub.add_parser("canon"); k.add_argument("file", type=Path)
+    a = cli.parse_args(argv)
+    if a.cmd == "canon":
+        a.file.write_text(canon(json.loads(a.file.read_text(encoding="utf-8"))), encoding="utf-8", newline="\n")
+        return 0
+    sheet = json.loads(a.sheet.read_text(encoding="utf-8"))
+    errors, lines = check_sheet(sheet)
+    if a.sheet.read_text(encoding="utf-8") != canon(sheet):
+        errors.append(f"{a.sheet}: not in canonical form (python -m volumes.ladder canon)")
+    print(f"sheet {a.sheet}: {len(lines)} want lines, sha256 {sha(sheet)[:12]}")
+    if a.plan:
+        plan = json.loads(a.plan.read_text(encoding="utf-8"))
+        e2, warnings, sc = check_plan(plan, sheet, lines)
+        errors += e2
+        print("plan score:", ", ".join(f"{k} {v}" for k, v in sc.items()))
+        for w in warnings:
+            print("door warning:", w)
+    for e in errors:
+        print("ERROR:", e)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

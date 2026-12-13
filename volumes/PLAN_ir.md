@@ -77,6 +77,30 @@ The toys pipeline (`volumes/TOYS.md`, `python -m volumes.toys`) uses field-board
 
 Field names for 3–5 are agreed here before the compiler thread implements them.
 
+## From a sentence to a board: the language ladder (12-13, with "Direct the volume compiler")
+
+Owner (12-13): add layers between a natural-language description of a brain and the wiring files, "a non ambiguous version or one that uses parts efficiently", nesting like parentheses in conversation, and "use lessons from the llm hive research" ([agent_shelf/DESIGN.md](../agent_shelf/DESIGN.md)).
+
+| Layer | Form | Owner of the format | Check into the next layer |
+| --- | --- | --- | --- |
+| 1. Sentence | the owner's words, kept verbatim in the sheet | owner | a second reader or the owner judges the sheet's clashes |
+| 2. Wants sheet | `volumes/ladder/<name>.sheet.json` | IR thread | `python -m volumes.ladder check` |
+| 3. Capability plan | `volumes/ladder/<name>.plan.json` | IR thread | ladder check + shelf door per part; range audit (`volumes/ranges.py`) |
+| 4. Wiring file | `volumes/boards/*.json` (or `held/`) | compiler thread | board gate; placement-draw count |
+| 5. Artifact, native | `python -m volumes build / native` | compiler thread | replay at start and after reset |
+
+**Wants sheet (layer 2): unambiguous, no part names.** One root scope; scopes nest like parentheses, and each nested scope lowers to one module or assembly whose ports are the ones its parent names. Each port declares `role` (sense, need, act, internal), `code` (dip, arrow, whole, ring with `size`, flag), `sign` (what + means), `range` and `tick_ms`; a missing one is an error. Each want line says what it `senses` and `needs`, what it `does` (one word from a fixed vocabulary of functions, `FUNCTIONS` in `volumes/ladder.py`) and what it `acts` on. No conditionals: a choice is a want line whose function is `choose`. Hive lessons written in as rules:
+- every line carries its **clash**: the smallest pair of situations where plausible readings act differently, with the expected port, tick and interval, and the reading it rules out. It is written before any part is chosen and kept independent of the wiring, because replaying a build's own trace cannot tell which behaviour was wanted;
+- every line carries two **paraphrases**: one that must keep the action and a near neighbour that must change it, since agreement alone rewarded wrong definitions (15→19 agreement while correct fell 15→12);
+- every **shared channel** names the pairs of states it must keep apart (a mean merges 01 and 10; one carrier merges steer and vigour);
+- the sheet keeps the sentence and says who **judged** its clashes: the sentence-to-sheet step is the unreliable one (the right circuit 2 of 4 times with the input named), so the sheet is the contract.
+
+**Capability plan (layer 3): efficient, and honest about what is not a volume.** Each want line is served by shelf parts or assemblies (job must match the function; density given), geometry or hand-rule ops (a hand rule names the evidence that retires it), or a gap (a work order with port, range and density bar for a school or the verification pool). The plan pins the sheet by SHA-256 of its canonical form. The checker prints a score so two plans for one sheet can be compared: distinct checkpoints, ops, hand rules, gaps, volume share, alternatives, open questions. Alternatives that still fit are kept; where they diverge on a situation the sentence leaves open, that situation is written as a question for the owner, not guessed.
+
+**Still to do.** (1) Changing one line must rerun every line's clashes (changing only MAX broke sums): needs the lowering, so the clashes can run as replays on the built board. (2) Clash intervals are hand-set; several in the fish fixture are weak (the clock, wave and cord clashes only bound the range) and need a sharper machine-checkable form (for example "x sign at t and t+8 differ"). (3) Round-trip: sheet → plan → wiring → re-derived plan identical. (4) A second reader judges the fish sheet.
+
+**First fixture:** the two-want fish (`water/twowant.py`, arm shared_wave): 9 want lines in 4 nested scopes, plan score 5 checkpoints, 10 hand-rule ops, volume share 5 of 15, one alternative (two cords) and one open question (is "one cord" a requirement?). The compiler thread lowers it to `volumes/held/twowant_cord.json` plus named scaffold ops.
+
 ## What stays out
 - Control flow and conditionals in the wiring. A choice is a trained part (a gate cell), not a feature of the IR.
 - Schools and experiments stay free of the IR; it applies at the shelf door.
