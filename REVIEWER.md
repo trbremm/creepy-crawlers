@@ -15,6 +15,8 @@ Trace the live path from the animal's cue through the target port to its consume
 
 ## Decide what happens next
 
+For a deferred replacement, check the [local queue](LAB.md) for its capability and port. Link the shared backlog entry in the observation and update an existing open item when another board uses the same scaffold. Use `--deferred` for work awaiting a decision.
+
 - **Steer the worker** when a finding changes the current conclusion or the next experiment inside the worker's assignment. Send one concrete next step. Cite the trace, code or result behind it. Name the signal or port to check, what should stay frozen and the result that would change the decision. If the worker is unreachable, give the supervisor the same handoff to forward. Route changes of research direction through the supervisor and owner.
 - **Add to the replacement backlog** when a handwritten runtime dependency remains and retiring it is outside the current assignment or premature. Find or add one entry for the capability and port in [BACKLOG.md](BACKLOG.md). Record the active source, consumer, evidence, dependency and the smallest retirement test. Update an existing entry when the same scaffold appears in another board. A backlog entry records future work and leaves the worker on the current experiment.
 
