@@ -1,6 +1,6 @@
 """The language ladder, layers 2 and 3: wants sheets and capability plans (volumes/PLAN_ir.md, "From a sentence to a board").
 
-    python -m volumes.ladder check volumes/ladder/twowant.sheet.json volumes/ladder/twowant.plan.json
+    python -m volumes.ladder check volumes/ladder/twowant2.sheet.json volumes/ladder/twowant2.plan.json
     python -m volumes.ladder canon <file>        # rewrite in canonical form (sorted keys, indent 1)
 
 Layer 2, the wants sheet, says what the creature must do, with no part names. Layer 3, the capability plan, names
