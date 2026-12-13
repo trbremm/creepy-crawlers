@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import eye as E
 W2, K = E.W2, E.K
 RHO, SIGMA = float(os.environ.get('RHO', '0.7')), float(os.environ.get('SIGMA', '0.05'))
+MREACH = float(os.environ.get('MREACH', '0'))   # 0 = the shared link reach W2.REACH (1.6) everywhere
 MS_TRAIN = [0.5, 1.0, 2.0]; MS_TEST = [0.5, 1.0, 2.0, 3.0]
 
 
@@ -33,7 +34,9 @@ class Stack:
         x, y, s = torch.cat(X), torch.cat(Y), torch.cat(Sx); self.lay, self.col, self.pt = torch.cat(LAY), torch.cat(COL), torch.cat(PT); n = len(x); self.n = n
         dz = s[None, :] - s[:, None]; dz = dz - N * torch.round(dz / N)
         d = torch.sqrt((x[None] - x[:, None]) ** 2 + (y[None] - y[:, None]) ** 2 + dz ** 2 + 1e-9)
-        win = torch.clamp(1 - (d / W2.REACH) ** 2, min=0) ** 2 * (1 - torch.eye(n)); bd = win[..., None] * torch.exp(-((d[..., None] - W2.CENTRES) / W2.BW) ** 2)
+        reach = torch.full((n,), W2.REACH)
+        if MREACH > 0: reach[self.lay >= 1] = MREACH   # rung 5c: a short-reach medulla (listeners in layers >= 1 hear only this close)
+        win = torch.clamp(1 - (d / reach[:, None]) ** 2, min=0) ** 2 * (1 - torch.eye(n)); bd = win[..., None] * torch.exp(-((d[..., None] - W2.CENTRES) / W2.BW) ** 2)
         st = lambda key: torch.stack([p[key] for p in Ps])
         Bc, Gc = st('B')[self.lay], (st('G') * torch.tensor([-1.0 if v else 1.0 for v in mir])[:, None])[self.lay]   # a mirrored layer flips the directional curve too                                        # listener = row
         self.W = ((bd * Bc[:, None]).sum(-1) + (bd * Gc[:, None]).sum(-1) * dz / d) / m
