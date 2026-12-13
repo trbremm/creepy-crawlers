@@ -1,0 +1,13 @@
+## 2026-12-13 10:06 — Can two influences give an unlabelled network an axis
+
+Exploratory side experiment. One repeated averaging rule, no training or positions. Random connected undirected graphs on 31 nodes with 40 wires, seeds 11,29,47. Each free node starts with two random readings. Hold A and B at opposite pairs, mix halfway toward neighbour means for 3000 steps. Predict the free nodes alone lose their second independent direction (minor/total variance below 1e-8), retain at least five distinct positions rounded to hundredths of the A-B span, and predict B-first frequency to within .05 for every free node in 3000 independent walks each. Swapping sources reverses the order. Reindexing nodes preserves it. Equal pins collapse it. Distinct nonopposite pins may work too, refuting necessity of opposite signs. Fully connected symmetry should destroy distinctions. A third independent pin should open a second direction. No inference about physics. The shelf relay propagates signals but the smaller operation here is just neighbour averaging.
+
+## Result
+
+[Try it](../../docs/volume/poles.html). [Local rule](../../docs/volume/poles.js). [Check](../../volumes/check_poles.cjs) with node volumes/check_poles.cjs NEW.json. [Raw results](../../volumes/poles_development.json). Separate exploratory toy, outside toddler qualification.
+
+All three met the bar. Seeds 11, 29, 47 gave 13, 11, 15 distinct hundredth bins among free knots. Minor variance share fell from .396, .406, .437 to below 3e-16. With C it settled at .292, .081, .070. Worst absolute walk differences were .0222, .0167, .0381. 87 starts, 3000 walks each. Complete connectivity (more edges) and equal signals each collapsed the free knots. Node permutation preserved values, swap reversed the order and two distinct positive pairs preserved the fractional positions. Opposite signs were unnecessary.
+
+Why it works. Starting from a free knot, the chance of hitting B first is the average of that chance over its neighbours, since the first hop picks one uniformly. The same relation holds for each settled dial. Thus each knot reads A plus its B-first probability times the difference between B and A. The endpoints supply the direction in signal space. Connectivity supplies the individual fractions. A line of states emerged without spatial coordinates, but no physical dimension or learned representation was demonstrated.
+
+On seed 29 knot 10 predicted .403 and reached B 1239 times in 3000. Chrome controls tested on the delivered page, including adding and removing C, single and repeated walks, selection, scattering and rewiring. With A, B and C, the same binary question about B loses which of A and C occurred. The simulation is classical.
