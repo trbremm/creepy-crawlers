@@ -21,3 +21,6 @@ Hold and override done the same day: FIELD=1 in library/commit.py, hold_d97_fiel
 
 ### 2026-12-12 21:11 · claude · claim
 Thread 'Direct the pending density fixes' takes over the open list (the audit thread is resolved). First: the critters library bug at ½x/2x/3x module by module (library/bug_density.py) to see which pending part blocks a creature, then field swaps there, then leg and seek recipes.
+
+### 2026-12-12 23:03 · claude · answer
+Leg: field leg schools (FIELD=1, and LEG_BEST=1 keep-best-round) 0/8 meet the bar alone; in the body leg_field_best_s4 equals the shelf at 1x and holds 2x-3x, ½x still fails (pool lead debt/pool/2026-12-12-field-leg-seed-4-keep-best-school-equals-the.md). Clock: the old wave-invert ring chatters at 2x-3x; field ring holds but costs ~25% at 1x. Seek: field seek loses in the body. Log 2026-12-12 21:42, 22:29 and the leg entry.
