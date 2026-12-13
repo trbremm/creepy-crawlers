@@ -19,9 +19,9 @@ When delegation is authorized, use the same role phrases in worker prompts. Give
 
 Agents kept relearning lessons and rebuilding parts the shelf already had. Every role does this at the moment of decision, not after:
 
-1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. `log/new.py` and `debt/pool.py submit` print the closest lessons for your title.
+1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. Lessons work like the creatures' reflexes: each has a cue (the files or part names it guards), so `python lookup.py --diff` fires the ones your branch touches, `log/new.py` and `debt/pool.py submit` fire them on your title and edits, and CI prints them on every PR.
 2. **Say what it suggested** in the prediction entry and the PR: the shelf part or lesson you reuse (`L03 checked: adder fed at scale 2`), or the mismatch that rules it out. "Nothing relevant" is an answer; silence is not.
-3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; `python lookup.py --harvest` lists recent log lines that sound like lessons.
+3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; Give a new lesson a cue (`fires on:`) so it reaches the next worker where they work. When a prediction fails, the surprise reopens learning: `python lookup.py --harvest` lists recent log lines that sound like lessons.
 
 ## Merge gate on main (owner, 2026-12-12)
 

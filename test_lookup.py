@@ -28,6 +28,22 @@ class Check(unittest.TestCase):
         self.assertTrue(any('cap' in e for e in self.errs(text)))
 
 
+class Reflex(unittest.TestCase):
+    def test_cues_fire_on_paths_and_added_lines(self):
+        text = ('- **L01** Fieldpart rule ([e](x)) · fires on: `library/fieldpart.py`\n'
+                '- **L02** Adder range ([e](x)) · fires on: `~fsum_`\n- **L03** Silent ([e](x))\n')
+        items = lookup.lessons(text)
+        self.assertEqual(items[0]['cues'], ['library/fieldpart.py'])
+        self.assertNotIn('fires on', items[0]['text'])
+        fired = [l['id'] for l, _ in lookup.fire(['library/fieldpart.py'], ['p = load("fsum_L1H3_s1")'], items)]
+        self.assertEqual(fired, ['L01', 'L02'])
+        self.assertEqual(lookup.fire(['README.md'], ['nothing'], items), [])
+
+    def test_bad_regex_cue(self):
+        root = tempfile.mkdtemp(); open(os.path.join(root, 'ev.md'), 'w').write('x')
+        self.assertTrue(lookup.check('- **L01** a ([e](ev.md)) · fires on: `~(unclosed`\n', root=root)[0])
+
+
 class Search(unittest.TestCase):
     def test_words_and_score(self):
         self.assertIn('half', lookup.words('legs at ½x density'))

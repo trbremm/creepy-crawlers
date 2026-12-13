@@ -4,7 +4,7 @@
 
 ## Lookup and reuse
 
-<!-- What did `python lookup.py <operation>` suggest? Name the lessons by id (LESSONS.md) and the shelf parts you reused,
+<!-- What did `python lookup.py <operation>` and `python lookup.py --diff` (the lessons your change fires; CI prints them too) suggest? Name the lessons by id (LESSONS.md) and the shelf parts you reused,
      or the mismatch that ruled one out. "Nothing relevant" is a fine answer; an empty section is not. -->
 
 ## Lesson for the next worker

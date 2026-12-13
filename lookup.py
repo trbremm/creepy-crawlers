@@ -9,10 +9,13 @@ examples and failures that teach), the verification pool and debt items, and log
    python lookup.py --lessons                   -> every active lesson, by topic
    python lookup.py --check                     -> CI: LESSONS.md format, ids, links, length cap
    python lookup.py --harvest [--days 3]        -> recent log lines that sound like a lesson and are not in LESSONS.md yet
+   python lookup.py --diff [base]               -> fire the lessons whose cue matches what this branch changes (default base origin/main)
+
+Lessons are reflexes (LESSONS.md): a cue ("fires on": path globs, or ~regex over added lines), a reaction (Do:) and evidence.
 
 log/new.py and debt/pool.py submit call brief() so the lookup appears at the moment an entry or a lead is started.
 Pure standard library; reads metadata only."""
-import os, re, sys, glob, json, datetime
+import os, re, sys, glob, json, datetime, fnmatch, subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LESSONS = os.path.join(ROOT, 'LESSONS.md')
@@ -24,6 +27,13 @@ SYN = {'½x': 'half', '½×': 'half', '½': 'half', '0.5x': 'half', 'halfx': 'ha
        'checkpoint': 'checkpoint', 'ckpt': 'checkpoint', 'adders': 'adder', 'fsum': 'adder'}
 LESSON_RE = re.compile(r'^- \*\*(L\d{2,3})\*\* (.+)$')
 LINK_RE = re.compile(r'\]\(([^)\s]+)\)')
+CUE_SPLIT = ' · fires on: '
+
+
+def split_cue(text):
+    """Lesson text and its cues: path globs, and '~regex' cues over added lines."""
+    body, _, cue = text.partition(CUE_SPLIT)
+    return body, re.findall(r'`([^`]+)`', cue)
 
 
 def words(text):
@@ -76,7 +86,8 @@ def lessons(text=None):
             continue
         m = LESSON_RE.match(line)
         if m:
-            out.append(dict(id=m.group(1), topic=topic, text=m.group(2), links=LINK_RE.findall(m.group(2))))
+            body, cues = split_cue(m.group(2))
+            out.append(dict(id=m.group(1), topic=topic, text=body, cues=cues, links=LINK_RE.findall(body)))
     return out
 
 
@@ -188,10 +199,13 @@ def brief(text, out=sys.stderr, k=3):
             return ''
         les = [dict(text=f'{l["id"]} {l["text"]}', key=l['topic'] + ' ' + l['text']) for l in lessons()]
         hl = best(q, les, k, 0.34); hs = best(q, shelf_jobs(), k, 0.5)
-        if not hl and not hs:
+        shown = {r['text'].split()[0] for r in hl}
+        fired = [(l, why) for l, why in fire(*changes()) if l['id'] not in shown][:k]
+        if not hl and not hs and not fired:
             return ''
         lines = ['Lookup for this title (python lookup.py <words> for more):']
         lines += ['  lesson ' + re.sub(r'\]\([^)]*\)', ']', r['text'])[:200] for r in hl]
+        lines += [f'  reflex {l["id"]} (you changed {why}) ' + re.sub(r'\]\([^)]*\)', ']', l['text'])[:180] for l, why in fired]
         lines += ['  shelf  ' + r['text'].split('  (python')[0][:160] for r in hs]
         msg = '\n'.join(lines)
         if out:
@@ -242,11 +256,62 @@ def check(text=None, root=ROOT):
                 errs.append(f'line {n}: retired {lid} must say "→ Lnn" (replaced by) or "wrong:" / "no longer" (why)')
         else:
             active += 1
-            if len(line) > LINE_MAX:
+            for c in split_cue(m.group(2))[1]:
+                if c.startswith('~'):
+                    try: re.compile(c[1:])
+                    except re.error: errs.append(f'line {n}: {lid} cue {c} is not a valid regex')
+            if len(line.partition(CUE_SPLIT)[0]) > LINE_MAX:
                 errs.append(f'line {n}: {lid} is {len(line)} characters; keep a lesson under {LINE_MAX} (detail belongs in the evidence)')
     if active > CAP:
         errs.append(f'{active} active lessons; the cap is {CAP}: merge or retire some before adding')
     return errs, active
+
+
+def changes(base=None):
+    """Changed paths and added lines: base...HEAD if base is given, else the working tree against HEAD plus untracked files."""
+    def git(*a):
+        r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        return r.stdout if r.returncode == 0 else ''
+    rng = [base, 'HEAD'] if base else ['HEAD']
+    paths = set(git('diff', '--name-only', *rng).split())
+    if not base:
+        paths |= set(git('ls-files', '--others', '--exclude-standard').split())
+    added = [l[1:] for l in git('diff', '-U0', *rng, '--', '.', ':(exclude)*.md', ':(exclude)docs', ':(exclude)*.html').splitlines()
+             if l.startswith('+') and not l.startswith('+++')]
+    return sorted(paths - {'LESSONS.md'}), added
+
+
+def fire(paths, added, items=None):
+    """Lessons whose cue matches a changed path or an added line, each with what triggered it."""
+    out = []
+    for l in items if items is not None else lessons():
+        why = None
+        for c in l['cues']:
+            if c.startswith('~'):
+                rx = re.compile(c[1:])
+                hit = next((a for a in added if rx.search(a)), None)
+                if hit is not None:
+                    why = f'added line matches {c}'; break
+            else:
+                hit = next((p for p in paths if fnmatch.fnmatch(p, c)), None)
+                if hit:
+                    why = hit; break
+        if why:
+            out.append((l, why))
+    return out
+
+
+def reflexes(base=None):
+    paths, added = changes(base)
+    hits = fire(paths, added)
+    print(f'Reflexes for {len(paths)} changed file(s) ({"since " + base if base else "working tree"}):')
+    for l, why in hits:
+        plain = re.sub(r'\]\([^)]*\)', ']', l['text'])
+        print(f'  {l["id"]} ({why}) {plain[:300]}')
+    if not hits:
+        print('  (no lesson cue matches these changes)')
+    else:
+        print('Say in the PR which of these you checked (the "Lookup and reuse" section).')
 
 
 HINT = re.compile(r'\b(lesson|gotcha|was wrong|misled|the real cause|turned out|never again|do not repeat|root cause)\b', re.I)
@@ -280,6 +345,8 @@ def main():
         sys.exit(1 if errs else 0)
     if args[0] == '--lessons':
         return show_lessons()
+    if args[0] == '--diff':
+        return reflexes(args[1] if len(args) > 1 else 'origin/main')
     if args[0] == '--harvest':
         days = int(args[args.index('--days') + 1]) if '--days' in args else 3
         return harvest(days)
