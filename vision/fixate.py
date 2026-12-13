@@ -23,7 +23,8 @@ import eye as E, stack as SK, motion as MO
 torch.set_num_threads(1)
 N, G_TURN, TAU = 12, 0.4, 3.0
 LSEED, K = int(os.environ.get('LSEED', '1')), float(os.environ.get('K', '5'))
-REL = int(os.environ.get('REL', '1')); EV = float(os.environ.get('EV', '6'))   # evidence map leak (ticks)
+BOTH = float(os.environ.get('BOTH', '2'))
+REL, TRACK = int(os.environ.get('REL', '1')), int(os.environ.get('TRACK', '0')); EV = float(os.environ.get('EV', '6'))   # evidence map leak (ticks)
 B, T, START = int(os.environ.get('B', '64')), int(os.environ.get('T', '300')), 40
 
 
@@ -34,6 +35,14 @@ class TwoPoint:
     """S1 + S2 scaffolds on any lamina read-out"""
     def __init__(self, B):
         self.lp5 = None; self.h = np.zeros((B, N)); self.w10 = np.zeros(B); self.e = np.zeros((B, N))
+    def shift(self, w):
+        """S4 (TRACK=1): the evidence map keeps its place in the world while the bug turns by w columns (eye frame moves by -w):
+        linear-interpolated roll. Uses the body's true turn (a scaffold for the efference copy, forward cell F of rung 3)."""
+        if not TRACK: return
+        k = np.floor(w).astype(int); f = (w - k)[:, None]; e = self.e
+        a = np.stack([np.roll(e[b], -k[b]) for b in range(len(w))]); c = np.stack([np.roll(e[b], -k[b] - 1) for b in range(len(w))])
+        self.e = (1 - f) * a + f * c
+
     def __call__(self, L):
         if self.lp5 is None: self.lp5 = L.copy()
         self.lp5 += (L - self.lp5) / 5; h = L - self.lp5; d = self.h; self.h = h
@@ -43,6 +52,8 @@ class TwoPoint:
         self.e += (-np.sign(self.w10)[:, None] * r - self.e) / EV
         return self.e.argmax(1)
 
+    def evidence(self): return self.e
+
 
 def run(arm, cond, m, rng, record=False):
     tex = [MO.texture(N, rng, 'mixed') for _ in range(B)]; g = rng.uniform(0.15, 0.4, B); fl = rng.uniform(0.3, 0.6, B)
@@ -50,7 +61,7 @@ def run(arm, cond, m, rng, record=False):
     vfig = vbg.copy() if cond == 'camo' else -np.sign(vbg) * rng.uniform(0.12, 0.24, B)
     amp = rng.choice([-1, 1], B) * rng.uniform(0.25, 0.5, B); wid = rng.uniform(0.5, 0.75, B)
     fig = rng.uniform(0, N, B); sh = np.zeros(B); psi = np.zeros(B); w = np.zeros(B); x = np.arange(N)
-    lam = {'twopoint': f'glam_bp_s{LSEED}', 'twopoint_old': 'glam_s2', 'shelf': 'glam_s2'}.get(arm)
+    lam = {'twopoint': f'glam_bp_s{LSEED}', 'both': f'glam_bp_s{LSEED}', 'twopoint_old': 'glam_s2', 'shelf': 'glam_s2'}.get(arm)
     S = None
     if lam: S = SK.Stack([E.load(lam, 2)] + ([E.load('gmed_port_s1_c13', 1)] if arm == 'shelf' else []), N, m, rng, [False, True][:1 + (arm == 'shelf')], jitter=True); st = S.init(B)
     tp = TwoPoint(B); bears, rec = [], []
@@ -65,9 +76,12 @@ def run(arm, cond, m, rng, record=False):
         if arm in ('twopoint', 'twopoint_old'): tgt = tp(o[:, 0])
         elif arm == 'shelf': tgt = np.abs(o[:, 1] - o[:, 1].mean(1, keepdims=True)).argmax(1)
         elif arm == 'oracle': tgt = np.round(np.remainder(eye_fig, N)).astype(int) % N   # control: the true figure column (tests the loop, not the eye)
+        elif arm == 'both':   # S5: brightness contrast picks candidates, the two-point opposition evidence (S1-S2) weighs them
+            tp(o[:, 0]); cb = np.abs(img - img.mean(1, keepdims=True)); ev = tp.evidence(); ev = ev / (np.abs(ev).max(1, keepdims=True) + 1e-6)
+            tgt = (cb * np.clip(1 + BOTH * ev, 0, None)).argmax(1)
         elif arm == 'bright': tgt = np.abs(img - img.mean(1, keepdims=True)).argmax(1)
         u = np.zeros(B) if arm == 'none' else np.clip(K * wrap(tgt.astype(float)) / 6, -1, 1)
-        w = w + (G_TURN * u - w) / TAU; psi = psi + w
+        w = w + (G_TURN * u - w) / TAU; psi = psi + w; tp.shift(w)
         bears.append(wrap(fig - psi))
         if record: rec.append(dict(img=np.round(img[:4], 3).tolist(), fig=np.round(wrap(fig - psi)[:4], 3).tolist(), tgt=(tgt[:4].tolist() if arm != 'none' else None), u=np.round(u[:4], 3).tolist()))
     bb = np.abs(np.array(bears)[START:])

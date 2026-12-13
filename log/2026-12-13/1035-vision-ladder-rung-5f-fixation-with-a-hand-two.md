@@ -48,3 +48,10 @@ right 64-74% of the time cannot pick one column of twelve. In the probe (rung 5b
 only 0.33-0.41; in closed loop it is worse, because steering changes the slip the evidence map is integrating. Figure from flow in this
 12-column eye needs evidence pooled over space and time along the figure's path (a tracking memory that shifts with the bug's own turn,
 the efference copy rung 3 already has), not a better per-column detector. Scaffolds kept as written (S1-S3), none retired.
+
+### Two quick tries on the tuning worlds only (rng 5, 32 worlds, 2x; not test results)
+- S4 tracking (TRACK=1): the evidence map shifted with the bug's own turn (true turn; the forward cell would supply it). Front 0.17-0.19
+  (leak 6/15/30) vs 0.21 untracked: no help. The evidence itself is too weak to accumulate.
+- S5 both (BOTH=1/2/4): brightness candidates weighted by the two-point opposition evidence. Front 0.29-0.34 against the bg, 0.21-0.27 on
+  camouflage (brightness alone 0.52 / 0.55): motion makes the pick more specific but loses more than half the fixation. Not pursued.
+Stopping rung 5 tuning here; the owner decides whether to continue (bigger eye with path pooling) or pause figure-from-flow.
