@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can it hear over itself? · Frankenbolt</title>
+<style>
+#score{font-family:Georgia,serif;font-size:19px;margin:0}
+#say{min-height:3.2em;margin:0}
+.cc-row label{min-width:5.2em}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Creature · simulated</p>
+  <h1 class="cc-title">Can it hear over itself?</h1>
+  <p class="cc-lede">Someone knocks on the floor in a steady beat. Frankenbolt feels the knocks through its body and pushes itself along in time. But every push shakes the same body, about seven times harder than a knock. Change how it listens and see whether it can still notice when the beat changes.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage" id="stage"><canvas id="view" width="1800" height="1240" aria-label="Knocks on the floor, what the body felt, what the ear said, the pushes, the ring and the rolling ball"></canvas></div>
+    <div class="cc-side">
+      <p id="score" aria-live="polite"></p>
+      <div class="cc-controls">
+        <div class="cc-row"><label>Listening</label>
+          <span class="cc-seg" id="arms">
+            <button class="cc-btn" type="button" data-arm="naive">Plain</button>
+            <button class="cc-btn" type="button" data-arm="blank">Shut the ear</button>
+            <button class="cc-btn" type="button" data-arm="subtract">Remember the push</button>
+            <button class="cc-btn" type="button" data-arm="offsub">Listen, then push</button>
+            <button class="cc-btn" type="button" data-arm="deaf">Numb body</button>
+          </span></div>
+        <div class="cc-row"><label>Beat</label>
+          <span class="cc-seg" id="beats">
+            <button class="cc-btn" type="button" id="auto">8 → 12 → 8</button>
+            <button class="cc-btn" type="button" data-n="8">8</button>
+            <button class="cc-btn" type="button" data-n="12">12</button>
+            <button class="cc-btn" type="button" data-n="16">16</button>
+          </span></div>
+        <div class="cc-row"><label>Sensor</label>
+          <span class="cc-seg" id="levels">
+            <button class="cc-btn" type="button" data-d="0">Sharp</button>
+            <button class="cc-btn" type="button" data-d="0.25">Middling</button>
+            <button class="cc-btn" type="button" data-d="1">Slow</button>
+          </span></div>
+        <div class="cc-row"><label for="self">Own shake</label><input id="self" type="range" min="0" max="4" step="0.25" value="2"><output id="selfOut"></output></div>
+        <div class="cc-row"><button class="cc-btn" type="button" id="pause">Pause</button><button class="cc-btn" type="button" id="step">Step</button>
+          <button class="cc-btn" type="button" id="again">New floor</button>
+          <span class="cc-seg" id="speeds"><button class="cc-btn" type="button" data-ms="260">slow</button><button class="cc-btn on" type="button" data-ms="110">normal</button><button class="cc-btn" type="button" data-ms="35">fast</button></span></div>
+      </div>
+      <p id="say" aria-live="polite"></p>
+      <p>Start with <b>Plain</b>. The ear marks a knock at every push, so the ring hears its own beat confirmed and never grows when the knocks slow down. Then try <b>Listen, then push</b>: it listens on the tick it expects a knock, pushes one tick later, shuts its ear over the push and subtracts what a push felt like before.</p>
+      <div class="cc-note"><b>Honest note.</b> A simulated ball and sensor; no real ball yet. How hard a push shakes the sensor is a guess you can change with the slider. The ear is one frozen, schooled part. The ring, the shutter, the one-tick wait and the remembered push are written by hand. In 20 fresh sensor worlds the plain animal followed the change in 0, the three pieces together in 13, and an animal whose motion cannot reach its sensor in 16.</div>
+      <details class="cc-more-text"><summary>How it works, and what failed</summary>
+        <p>The ring is the growing clock of <a href="index.html">Frankenbolt</a>: a pulse runs round a loop of cells and the ball pushes when it returns to the first cell. Two equal gaps between knocks that surprised it make the loop grow or shrink. There the ring read a perfect flash. Here it reads the <a href="../bolt/ear.html">tap ear</a>, a schooled part that turns the shaking of the accelerometer into "a knock just arrived".</p>
+        <p>Rows on the board, top to bottom: knocks on the floor; what the body felt (pale) and what the ear was given (dark); what the ear said, with hatching where the ear was shut; the pushes.</p>
+        <table class="cc-claims"><tr><th>Listening</th><th>Followed 8 → 12 → 8</th><th>Sensor worlds</th></tr>
+          <tr><td>Perfect flash, no ear</td><td class="ok">20 of 20</td><td>20, sharp sensor</td></tr>
+          <tr><td>Numb body: motion cannot reach the sensor</td><td class="ok">16 of 20</td><td>20</td></tr>
+          <tr><td>Plain</td><td class="fail">0 of 20</td><td>20; it marked 214 of 215 of its own lone pushes as knocks</td></tr>
+          <tr><td>Shut the ear over the push</td><td class="fail">0 of 20</td><td>20</td></tr>
+          <tr><td>Remember the push and subtract it</td><td class="fail">2 of 20</td><td>20</td></tr>
+          <tr><td>Push softly</td><td class="fail">0 of 20</td><td>20</td></tr>
+          <tr><td>Listen, then push; shut; remember (all three)</td><td class="ok">13 of 20</td><td>20 untouched worlds; 13 of 20 on the first 20 too</td></tr>
+          <tr><td>All three, fresh beats from 8, 12, 16</td><td class="ok">57 of 60 stretches end on the right ring</td><td>20; numb body 60 of 60, plain 21 of 60</td></tr></table>
+        <p>Why each piece alone fails. Shutting the ear also shuts out the knock that lands with the push, the one that says "you are right". Subtracting a remembered push cancels the long tail but not the two sharp edges, because the push is so much louder than a knock that the memory would have to be right to one part in a hundred. Pushing softly is still far louder than a knock. And after a push the ear stays dull for about three ticks.</p>
+        <p>With the slow sensor nothing follows the change, numb or not: the ear hears only about half the knocks. Numbers and replay: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1901-frankenbolt-whole-can-it-hear-the-beat-over-its.md">notebook entry</a>, <code>node sphero/check_whole.cjs</code>.</p>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="../bolt/tapear.js"></script><script src="../bolt/tapear-weights.js"></script>
+<script src="parts.js"></script><script src="live.js"></script><script src="whole.js"></script>
+<script src="wholeview.js"></script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>
