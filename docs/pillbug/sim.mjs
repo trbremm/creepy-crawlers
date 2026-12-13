@@ -3,6 +3,7 @@ import { scentEye } from './lamina.mjs';
 import { frozenBoard } from './board.mjs';
 import { createTwin, DEFAULT } from '../sphero/twin.mjs';
 import { createSpatialTwin, level } from '../sphero/spatial.mjs';
+import { motorModel } from '../bolt/recall/motor-energy.js';
 import { gapCourse } from './gap.mjs';
 import { slidePastStones, stonesFor, unevenGround, whiskerPressure } from './terrain.mjs';
 
@@ -12,8 +13,30 @@ export const DT = C.DT;
 export const WALK_UNIT = 0.036;
 export const ARRIVAL = 0.085;
 // Rates use fractions of a full reserve, per metre or per full shell closure.
-// climb: reserve per metre of height the rolling shell gains (owner 12-13: rolling uphill costs effort).
-export const ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, climb: 1.2, recharge: 0.16 });
+// Rolling pays BOLT's motor bill (owner 12-13: "a second order, and inertia"): electrical work
+// of the two drive motors pushing the shell's mass, from BOLT's own motor model
+// (docs/bolt/recall/motor-energy.js). rollJoule converts joules to reserve; it is calibrated so
+// steady rolling on smooth flat ground costs what the old flat rate (0.095 per metre) did.
+// roll and rough are the old flat rates, kept for the 'flat' cost model only.
+export const ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, rollJoule: 1.54, recharge: 0.16 });
+
+// Drive power of the shell's two motors for one twin tick. The twin's motor term is the
+// acceleration the motors ask of the ball (before gravity); force = mass x that. Each motor
+// carries half: current = force / (2k), electrical power = I^2 R + F.v / 2, no regeneration.
+export function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+  const speed = Math.min(Math.max(command.speed, 0), config.maxSpeed);
+  const desired = [speed * Math.cos(command.heading), speed * Math.sin(command.heading)];
+  const drag = config.rollingDrag + surfaceDrag;
+  const want = [(desired[0] - velocity[0]) / config.motorTau, (desired[1] - velocity[1]) / config.motorTau];
+  let net = [want[0] - drag * velocity[0], want[1] - drag * velocity[1]];
+  const size = Math.hypot(...net);
+  if (size > config.traction) net = net.map(v => v * config.traction / size);
+  const force = [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+  const k = model.backEmfVoltsPerMetrePerSecond;
+  const each = Math.hypot(...force) / 2 / k;
+  const mechanical = (force[0] * velocity[0] + force[1] * velocity[1]) / 2;
+  return 2 * Math.max(0, each * each * model.windingOhms + mechanical);
+}
 const MARGIN = 0.12;
 const TURN = 2 * Math.PI;
 const SCENT_ARM = 0.045;
@@ -77,7 +100,7 @@ export function receptors(world, field, position, heading, feelers) {
 }
 
 export function createPillbug({ world = course(), goal = [2.55, 0.82],
-  feelers = true, need = 0.8, energy = 0.84, climbCost = ENERGY.climb, seed = 1, density = 16, clockAngle = 0,
+  feelers = true, need = 0.8, energy = 0.84, rollCost = 'flat', seed = 1, density = 16, clockAngle = 0,
   board = frozenBoard(seed, density), avoid = true, scentMode = 'off', mind = null } = {}) {
   const walker = new Crawler(14, 0.95);
   const stones = world.stones ?? [];
@@ -96,7 +119,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let phase = clockAngle, spin = 0, curl = 0, turnAway = 0, twin;
   let rotation = [1, 0, 0, 0], acceleration = [0, 0];
   let time = 0, arrivedAt = null, destination;
-  let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0;
+  let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
   let sensed, wants, reflexes, echo = null, effort = 0;
@@ -174,9 +197,10 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   function roll(steer) {
     const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
     const { observeEvery, dt } = twin.config;
-    let travelled = 0, roughTravel = 0, climbed = 0;
+    let travelled = 0, roughTravel = 0, climbed = 0, joules = 0;
     for (let tick = 0; tick < observeEvery; tick++) {
-      const current = twin.snapshot().robot.position;
+      const { position: current, velocity: before } = twin.snapshot().robot;
+      joules += rollWatts(twin.config, before, command, 50 * world.roughness(current)) * dt;
       if (world.spatial) twin.step(command);
       else twin.step(command, { surfaceDrag: 50 * world.roughness(current) });
       const next = twin.snapshot().robot.position;
@@ -195,8 +219,9 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     spin = (spin + norm(velocity) * observeEvery * dt / DEFAULT.radius) % TURN;
     distanceRolled += travelled;
     gravelRolled += roughTravel;
-    spend('roll', ENERGY.roll * travelled + ENERGY.rough * roughTravel + climbCost * climbed);
+    spend('roll', rollCost === 'flat' ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
     heightClimbed += climbed;
+    rollJoules += joules;
   }
 
   function step() {
@@ -290,7 +315,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       echo: echo && { ...echo },
       wants: { ...wants }, reflexes: { ...reflexes, turnAway },
       feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],
-      distanceWalked, distanceRolled, gravelRolled, switches, heightClimbed,
+      distanceWalked, distanceRolled, gravelRolled, switches, heightClimbed, rollJoules,
       stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount('stone') : 0),
     };
   }
