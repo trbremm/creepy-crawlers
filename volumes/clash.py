@@ -2,7 +2,7 @@
 change; agent_shelf/DESIGN.md, volumes/PLAN_ir.md). Behaviour is judged on the built board, never on a
 trace recorded from it.
 
-    python -m volumes.clash volumes/ladder/twowant.sheet.json volumes/held/fish_twowant.json
+    python -m volumes.clash volumes/ladder/twowant2.sheet.json volumes/held/fish_twowant2.json
 
 A clash runs when every situation value is a number on a port the board takes as input, or on an
 internal port the board can be clamped at (CLAMPS: the node that carries the port becomes a held
@@ -60,21 +60,26 @@ def probe_board(board, probes):
 
 
 def fish_probes(board):
-    """readable ports of a lowered two-want fish (v1 send/carry/decode or v2 share_channel pass)"""
+    """readable ports of a lowered two-want fish (v1 send/carry/decode, v2 share_channel pass, or two
+    cords); head_sig and cord_k exist only where one cord carries both wants"""
     cord = board["modules"]["fish/cord"]["nodes"]
-    g = next(n for n in cord if n.endswith("__wire__g"))
-    k = next(n for n, v in cord.items() if v.get("op") == "carry").rsplit("__", 1)[0]
-    return dict(
-        {"head_sig": f"fish/cord:{g}.out", "c": "fish:body.c"},
-        **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
-        **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)},
-        **{f"cord_k{i}": f"fish/cord:{k}__wire__k{i}.out" for i in range(12)})   # the raw cord as joint i hears it
+    g = next((n for n in cord if n.endswith("__wire__g")), None)
+    k = next((n for n, v in cord.items() if v.get("op") == "carry"), None)
+    pr = dict({"c": "fish:body.c"},
+              **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
+              **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)})
+    if g:
+        pr["head_sig"] = f"fish/cord:{g}.out"
+    if k:
+        k = k.rsplit("__", 1)[0]
+        pr.update({f"cord_k{i}": f"fish/cord:{k}__wire__k{i}.out" for i in range(12)})   # the raw cord as joint i hears it
+    return pr
 
 
 def fish_clamps(board):
     """internal ports a clash may set, and the node(s) that carry each"""
     pr = fish_probes(board)
-    return {"c": ["fish/body:clock__wire__c.out"], "head_sig": [pr["head_sig"]],
+    return {"c": ["fish/body:clock__wire__c.out"], **({"head_sig": [pr["head_sig"]]} if "head_sig" in pr else {}),
             "s_k": [f"fish:cord.s{i}" for i in range(12)], "v_k": [f"fish:cord.v{i}" for i in range(12)],
             "y": [f"fish:body.y{i}" for i in range(12)]}
 
