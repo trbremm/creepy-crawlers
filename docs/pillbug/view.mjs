@@ -4,14 +4,12 @@ import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
 import { shelterMove } from './shelter-demo.mjs';
 import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
-import { spatialView } from './spatial-view.mjs';
 import { WHISKERS } from './terrain.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('garden');
 const ctx = canvas.getContext('2d');
 const P = Pyro.kit(ctx);
-const relief = spatialView(ctx, canvas, Pyro.kit);
 const W = canvas.width, H = canvas.height, scale = 320;
 const left = (W - WIDTH * scale) / 2, top = (H - HEIGHT * scale) / 2;
 const map = ([x, y]) => [left + scale * x, top + scale * y];
@@ -81,6 +79,7 @@ function drawGround() {
       ground.ball(px, py, r, { ry: r * 0.66, n: 10, a: 0.42, sa: 0.27, seed: i, wash: Pyro.tint('ash', 0.24) });
     }
   }
+  if (world.height) drawSlopes(g, x, y);
   if (world.height) {
     for (let py = 2; py < y; py += 4) {
       for (let px = 2; px < x; px += 4) {
@@ -116,6 +115,34 @@ function drawGround() {
   if (world.stripe && world.kind !== 'smooth') {
     const middle = (world.stripe[0] + world.stripe[1]) / 2;
     ground.label('gravel', left + middle * scale, top - 12, { align: 'center', size: 18, a: 0.82 });
+  }
+}
+
+// Slopes seen from above: burnt shading on the sides turned away from the light
+// (upper left), a pale glow on the sides facing it, and dotted contour threads
+// every 2 cm of height, like a burner tracing the hills.
+function drawSlopes(g, w, h) {
+  const step = 3, d = step / scale, levels = 0.02;
+  const cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1;
+  const z = new Float32Array(cols * rows);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) z[j * cols + i] = world.height([i * d, j * d]);
+  for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) {
+    const gx = (z[j * cols + i + 1] - z[j * cols + i - 1]) / (2 * d);
+    const gy = (z[(j + 1) * cols + i] - z[(j - 1) * cols + i]) / (2 * d);
+    const lit = -(gx * -0.7 + gy * -0.7);
+    const shade = Math.max(-1, Math.min(1, lit * 3));
+    if (Math.abs(shade) < 0.03) continue;
+    g.fillStyle = shade < 0 ? `rgba(58,34,16,${0.62 * -shade})` : `rgba(255,248,226,${0.5 * shade})`;
+    g.fillRect(left + i * step - step / 2, top + j * step - step / 2, step, step);
+  }
+  g.fillStyle = 'rgba(58,34,16,0.55)';
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const a = Math.floor(z[j * cols + i] / levels);
+    if (a !== Math.floor(z[j * cols + i + 1] / levels) || a !== Math.floor(z[(j + 1) * cols + i] / levels)) {
+      if (Pyro.hn(i * 7.1 + j * 13.3) < 0.18) continue;
+      const r = 0.7 + 0.6 * Pyro.hn(i * 3.3 + j * 1.7);
+      g.beginPath(); g.arc(left + i * step, top + j * step, r, 0, 7); g.fill();
+    }
   }
 }
 
@@ -168,7 +195,6 @@ function drawBug(state) {
 }
 
 function draw(state) {
-  if ($('camera').value === 'relief') { relief.draw(state, trail); return; }
   ctx.drawImage(texture, 0, 0);
   P.trail(trail.map(map), { a: 0.32, w: 2, every: 2 });
   if ($('sensing').value === 'feelers') {
@@ -271,12 +297,7 @@ function restart() {
   trail = [];
   budget = startTime = 0;
   drawGround();
-  setCamera();
-}
-
-function setCamera() {
-  $('azimuthRow').hidden = $('camera').value !== 'relief';
-  relief.setWorld(world, $('azimuth').valueAsNumber * Math.PI / 180);
+  for (const b of document.querySelectorAll('#arenas button')) b.setAttribute('aria-pressed', String(b.dataset.ground === kind));
   refresh();
 }
 
@@ -312,8 +333,10 @@ $('ground').addEventListener('change', () => {
 });
 $('gapWidth').addEventListener('change', restart);
 $('gapTrial').addEventListener('change', restart);
-$('camera').addEventListener('change', setCamera);
-$('azimuth').addEventListener('input', setCamera);
+for (const b of document.querySelectorAll('#arenas button')) b.addEventListener('click', () => {
+  $('ground').value = b.dataset.ground;
+  $('ground').dispatchEvent(new Event('change'));
+});
 $('sensing').addEventListener('change', restart);
 $('scentMode').addEventListener('change', restart);
 $('near').addEventListener('click', () => { $('demo').value = 'manual'; target = near; restart(); });
@@ -330,7 +353,7 @@ canvas.addEventListener('click', event => {
   const rect = canvas.getBoundingClientRect();
   const px = (event.clientX - rect.left) * W / rect.width;
   const py = (event.clientY - rect.top) * H / rect.height;
-  const [x, y] = $('camera').value === 'relief' ? relief.pick(px, py) : [(px - left) / scale, (py - top) / scale];
+  const [x, y] = [(px - left) / scale, (py - top) / scale];
   if (x >= 0 && x <= WIDTH && y >= 0 && y <= HEIGHT) place([x, y]);
 });
 
