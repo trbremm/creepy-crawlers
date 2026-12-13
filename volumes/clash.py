@@ -59,16 +59,24 @@ def probe_board(board, probes):
     return b
 
 
-FISH_PROBES = dict(
-    {"head_sig": "fish/cord:send__wire__g.out", "c": "fish:body.c"},
-    **{f"s_k{k}": f"fish:cord.s{k}" for k in range(12)}, **{f"v_k{k}": f"fish:cord.v{k}" for k in range(12)},
-    **{f"y{k}": f"fish:body.y{k}" for k in range(12)}, **{f"bends{k}": f"fish:joint{k}.bend" for k in range(12)},
-    **{f"cord_k{k}": f"fish/cord:carry__wire__k{k}.out" for k in range(12)})   # the raw cord as joint k hears it
+def fish_probes(board):
+    """readable ports of a lowered two-want fish (v1 send/carry/decode or v2 share_channel pass)"""
+    cord = board["modules"]["fish/cord"]["nodes"]
+    g = next(n for n in cord if n.endswith("__wire__g"))
+    k = next(n for n, v in cord.items() if v.get("op") == "carry").rsplit("__", 1)[0]
+    return dict(
+        {"head_sig": f"fish/cord:{g}.out", "c": "fish:body.c"},
+        **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
+        **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)},
+        **{f"cord_k{i}": f"fish/cord:{k}__wire__k{i}.out" for i in range(12)})   # the raw cord as joint i hears it
 
 
-FISH_CLAMPS = {"c": ["fish/body:clock__wire__c.out"], "head_sig": ["fish/cord:send__wire__g.out"],
-               "s_k": [f"fish:cord.s{k}" for k in range(12)], "v_k": [f"fish:cord.v{k}" for k in range(12)],
-               "y": [f"fish:body.y{k}" for k in range(12)]}
+def fish_clamps(board):
+    """internal ports a clash may set, and the node(s) that carry each"""
+    pr = fish_probes(board)
+    return {"c": ["fish/body:clock__wire__c.out"], "head_sig": [pr["head_sig"]],
+            "s_k": [f"fish:cord.s{i}" for i in range(12)], "v_k": [f"fish:cord.v{i}" for i in range(12)],
+            "y": [f"fish:body.y{i}" for i in range(12)]}
 
 
 def _swap(x, old, new):
@@ -157,8 +165,10 @@ def _run_case(built, inputs, case, T):
     return rows
 
 
-def clashes(sheet, board, probes=FISH_PROBES, clamps=FISH_CLAMPS):
+def clashes(sheet, board, probes=None, clamps=None):
     """[{want, status: pass|fail|not runnable, why, worst}] for every want in the sheet."""
+    probes = fish_probes(board) if probes is None else probes
+    clamps = fish_clamps(board) if clamps is None else clamps
     pb = probe_board(board, probes)
     inputs0 = set(pb["modules"][pb["entry"]]["inputs"]) - {"kick", "closed"}
     ports = _ports(sheet["scope"])

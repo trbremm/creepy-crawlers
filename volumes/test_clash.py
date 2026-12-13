@@ -94,5 +94,29 @@ class ClampedClashes(unittest.TestCase):
         self.assertEqual(row["status"], "fail", row)
 
 
+class FishV2Clashes(unittest.TestCase):
+    """the v2 sheet (cord as a share_channel pass) on its lowered board, and the one-carrier control"""
+    @classmethod
+    def setUpClass(cls):
+        cls.sheet = json.loads((HERE/"ladder"/"twowant2.sheet.json").read_bytes())
+        cls.plan = json.loads((HERE/"ladder"/"twowant2.plan.json").read_bytes())
+        cls.board = json.loads((HERE/"held"/"fish_twowant2.json").read_bytes())
+
+    def test_every_runnable_clash_passes(self):
+        rows = clash.clashes(self.sheet, self.board)
+        ran = {r["want"]: r["status"] for r in rows if r["status"] != "not runnable"}
+        self.assertEqual(sorted(ran), ["/fish/body/clock", "/fish/body/wave", "/fish/cord/carry_steer",
+                                       "/fish/cord/carry_vigour", "/fish/joint/bend"])
+        self.assertTrue(all(s == "pass" for s in ran.values()), rows)
+
+    def test_one_carrier_fails_the_cross_cases(self):
+        plan = copy.deepcopy(self.plan)
+        plan["passes"][0]["params"]["quarter_ticks"] = 0
+        board, _ = lower.lower_twowant(self.sheet, plan)
+        rows = {r["want"]: r for r in clash.clashes(self.sheet, board)}
+        for w in ("/fish/cord/carry_steer", "/fish/cord/carry_vigour"):
+            self.assertEqual(rows[w]["status"], "fail", rows[w])
+
+
 if __name__ == "__main__":
     unittest.main()
