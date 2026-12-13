@@ -1,0 +1,156 @@
+{
+ "map": "biped/results/sense_toddler_lifts_s2.json",
+ "gains": "biped/results/growth_toddler_s2.json",
+ "lifts": true,
+ "retune_T": 120.0,
+ "kick": 3.0,
+ "test_seeds": [
+  900000,
+  900001,
+  900002,
+  900003,
+  900004,
+  900005,
+  900006,
+  900007
+ ],
+ "rows": [
+  {
+   "g": 0.0,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16
+  },
+  {
+   "g": 0.0,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 0,
+   "lift_rmse_L": 0.01094
+  },
+  {
+   "g": 0.0,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 0,
+   "lift_rmse_L": 0.01094,
+   "retune_updates": 0,
+   "retune_hist": [
+    {
+     "T": 107.69,
+     "rmse_L": 0.01142,
+     "mismatch": 0.0478,
+     "updates": 0
+    },
+    {
+     "T": 112.58,
+     "rmse_L": 0.00974,
+     "mismatch": 0.0406,
+     "updates": 0
+    },
+    {
+     "T": 117.48,
+     "rmse_L": 0.00471,
+     "mismatch": 0.049,
+     "updates": 0
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16
+  },
+  {
+   "g": 0.5,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 0,
+   "lift_rmse_L": 0.04039
+  },
+  {
+   "g": 0.5,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 0,
+   "lift_rmse_L": 0.02381,
+   "retune_updates": 1312,
+   "retune_hist": [
+    {
+     "T": 29.32,
+     "rmse_L": 0.00599,
+     "mismatch": 0.1737,
+     "updates": 542
+    },
+    {
+     "T": 34.21,
+     "rmse_L": 0.02551,
+     "mismatch": 0.2545,
+     "updates": 1142
+    },
+    {
+     "T": 36.74,
+     "fallen": true
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "sense": "ideal",
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16
+  },
+  {
+   "g": 1.0,
+   "sense": "frozen",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 0,
+   "lift_rmse_L": 0.06405
+  },
+  {
+   "g": 1.0,
+   "sense": "retuned",
+   "n": 16,
+   "recovered": 0,
+   "lifted": 0,
+   "unloaded": 6,
+   "lift_rmse_L": 0.01914,
+   "retune_updates": 2188,
+   "retune_hist": [
+    {
+     "T": 24.72,
+     "rmse_L": 0.00334,
+     "mismatch": 0.281,
+     "updates": 899
+    },
+    {
+     "T": 29.66,
+     "rmse_L": 0.00578,
+     "mismatch": 0.2457,
+     "updates": 1659
+    },
+    {
+     "T": 34.1,
+     "fallen": true
+    }
+   ]
+  }
+ ]
+}

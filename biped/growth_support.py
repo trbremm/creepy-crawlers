@@ -41,9 +41,31 @@ def params_from(theta):
     return p
 
 
+def ideal_rel(body, foot):
+    """Ideal COM relative to each foot (diagnostic): lateral offset from the foot body,
+    fore-aft offset from the mid-foot (between ankle and sole centre), height over the foot,
+    and COM velocity. The scaffold's input; growth_sense.BodySense learns it from felt signals."""
+    m, d = body.model, body.data
+    mujoco.mj_subtreeVel(m, d)
+    com, v = d.subtree_com[1], d.subtree_linvel[1]
+    rel = {'dy': {}, 'dx': {}, 'h': {}, 'v': np.array([v[0], v[1]])}
+    for s in ('left', 'right'):
+        f = d.xpos[foot[s]]
+        rel['dy'][s] = float(com[1] - f[1])
+        rel['dx'][s] = float(com[0] - (.5 * d.geom_xpos[body.feet[s]][0] + .5 * f[0]))
+        rel['h'][s] = float(com[2] - f[2])
+    return rel
+
+
 class Support:
-    def __init__(self, body, p, loadgain=True):
+    def __init__(self, body, p, loadgain=True, adders=None, scale=0.5, sense=None):
         self.b, self.p, self.loadgain = body, p, loadgain
+        # sense: None = ideal COM relative to each foot (the scaffold); else an object whose
+        # .rel(body) returns the same dict from felt signals (biped/growth_sense.py)
+        self.sense = sense
+        # adders: None = hand arithmetic (the scaffold); else an object with .step(a, b) -> sums,
+        # two copies (balance, levelling), as biped/board.py make_adders('exact' | 'part', 2, ...)
+        self.adders, self.scale = adders, scale
         m, d = body.model, body.data
         u = body_units(m)
         self.W, self.L, self.T, self.dt = u['weight_n'], u['hip_m'], u['time_s'], m.opt.timestep
@@ -56,31 +78,49 @@ class Support:
 
     def __call__(self, lateral_frac, toward, extra=None):
         b, p, m, d = self.b, self.p, self.b.model, self.b.data
-        mujoco.mj_subtreeVel(m, d)
-        com, v = d.subtree_com[1], d.subtree_linvel[1]
+        rel = self.sense.rel(b) if self.sense is not None else ideal_rel(b, self.foot)
         loads = diagnostic_sole_loads(b)
         a = 1 - np.exp(-self.dt / self.T)
         for s in loads:
             self.share[s] += a * (loads[s] / self.W - self.share[s])
-        y0 = .5 * (d.xpos[self.foot['left']][1] + d.xpos[self.foot['right']][1])
-        ystar = y0 + p['tf'] * lateral_frac * (d.xpos[self.foot[toward]][1] - y0)
+        dyl, dyr = rel['dy']['left'], rel['dy']['right']
+        # lateral target, measured from the COM: midpoint of the feet moved tf*frac toward the support foot
+        to_mid = -.5 * (dyl + dyr)
+        reach = p['tf'] * lateral_frac * (-rel['dy'][toward] + .5 * (dyl + dyr))
         w = np.array([max(self.share[s], 1e-3) for s in ('left', 'right')])
         w /= w.sum()
-        xs = sum(wi * (.5 * d.geom_xpos[b.feet[s]][0] + .5 * d.xpos[self.foot[s]][0])
-                 for wi, s in zip(w, ('left', 'right')))
-        h = com[2] - d.xpos[self.foot[toward]][2]
-        shift = (ystar - y0) + p['Kp'] * (ystar - com[1]) - p['Kd'] * v[1] * self.T
-        psi = -np.arcsin(np.clip(shift / self.leg, -.9, .9))
-        lean = (p['Kx'] * (xs - com[0]) - p['Kxd'] * v[0] * self.T) / h
+        to_xs = -sum(wi * rel['dx'][s] for wi, s in zip(w, ('left', 'right')))
+        h = rel['h'][toward]
+        v = rel['v']
         R = d.xmat[1].reshape(3, 3)
         roll, pitch = np.arctan2(R[2, 1], R[2, 2]), -np.arcsin(R[2, 0])
         om = d.qvel[3:6]
+        # Two arrow sums: balance (lateral, sagittal) and levelling (roll, pitch), each "where" + "how fast".
+        a = np.array([[p['Kp'] * (to_mid + reach) / self.leg, p['Kx'] * to_xs / h],
+                      [p['Kr'] * roll, p['Krp'] * pitch]])
+        bb = np.array([[-p['Kd'] * v[1] * self.T / self.leg, -p['Kxd'] * v[0] * self.T / h],
+                       [p['Kr'] * .3 * om[0] * self.T, p['Krp'] * .3 * om[1] * self.T]])
+        if self.adders is None:
+            sums = a + bb
+        else:
+            n = getattr(self.adders, 'n', None) or len(getattr(self.adders, 'out', ()))
+            if n == 4:  # one law per adder, the other arrow component held at zero (no cross-talk)
+                z = np.zeros((4, 2))
+                aa, bz = z.copy(), z.copy()
+                aa[:, 0], bz[:, 0] = a.ravel(), bb.ravel()
+                sums = (np.asarray(self.adders.step(aa * self.scale, bz * self.scale))[:, 0] / self.scale).reshape(2, 2)
+            else:
+                sums = np.asarray(self.adders.step(a * self.scale, bb * self.scale)) / self.scale
+        shift = reach + self.leg * sums[0, 0]
+        psi = -np.arcsin(np.clip(shift / self.leg, -.9, .9))
+        lean = sums[0, 1]
+        level_roll, level_pitch = sums[1]
         t = {}
         for s in ('left', 'right'):
-            t[f'{s}_hip_roll'] = (psi + p['Kr'] * (roll + .3 * om[0] * self.T)) / self.ax[f'{s}_hip_roll'][0]
+            t[f'{s}_hip_roll'] = (psi + level_roll) / self.ax[f'{s}_hip_roll'][0]
             t[f'{s}_ankle_roll'] = -psi / self.ax[f'{s}_ankle_roll'][0]
             t[f'{s}_ankle_pitch'] = -lean / self.ax[f'{s}_ankle_pitch'][1]
-            t[f'{s}_hip_pitch'] = p['Krp'] * (pitch + .3 * om[1] * self.T) / self.ax[f'{s}_hip_pitch'][1]
+            t[f'{s}_hip_pitch'] = level_pitch / self.ax[f'{s}_hip_pitch'][1]
         for k, val in (extra or {}).items():
             t[k] = t.get(k, 0.0) + val
         ang, rate = b.angles(), b.velocities()
@@ -93,6 +133,23 @@ class Support:
             c = min(p['zeta'] * k * self.T, self.cmax[j])
             tq[j] = k * (t.get(j, 0.0) - ang[j]) - c * rate[j]
         return tq
+
+
+class RestCalibrated:
+    """Sleep probe for frozen adders: before the body moves, feed zero arrows for
+    `ticks`, read the resting output, and subtract it from every later sum.
+    No weight changes; one offset per adder output (log 2026-12-12 support parts)."""
+
+    def __init__(self, adders, ticks=60):
+        self.a = adders
+        z = np.zeros_like(np.asarray(adders.out, float))
+        for _ in range(ticks):
+            rest = np.asarray(adders.step(z, z), float)
+        self.offset = rest.copy()
+        self.out = z
+
+    def step(self, a, b):
+        return np.asarray(self.a.step(a, b), float) - self.offset
 
 
 def sole_low(body, side):
@@ -113,9 +170,10 @@ def perturb(body, L, seed, side, kick=1.0):
 
 
 # Episode in body time T: settle, shift (2-6), hold, lift (8-9 up, 11.5-13 down), shift back (16-20), end 24.
-def episode(g, p, seed, side, stance=1.0, amp=2.0, loadgain=True, kick=1.0, record=None, every_T=0.5):
+def episode(g, p, seed, side, stance=1.0, amp=2.0, loadgain=True, kick=1.0, record=None, every_T=0.5, adders=None,
+            sense=None):
     body = SpatialBody(morphology='human', growth=g, stance=stance)
-    ctl = Support(body, p, loadgain)
+    ctl = Support(body, p, loadgain, adders() if adders else None, sense=sense(body) if sense else None)
     perturb(body, ctl.L, seed, side, kick)
     support = other(side)
     T, dt = ctl.T, ctl.dt

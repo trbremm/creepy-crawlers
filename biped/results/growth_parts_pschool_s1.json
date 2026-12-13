@@ -1,0 +1,2537 @@
+{
+ "gains": "biped/results/growth_toddler_s1_parts1.json",
+ "adder": "fsum_L1H3_s1",
+ "kick": 3.0,
+ "test_seeds": [
+  900000,
+  900001,
+  900002,
+  900003,
+  900004,
+  900005,
+  900006,
+  900007
+ ],
+ "rows": [
+  {
+   "g": 0.0,
+   "backend": "hand",
+   "density": null,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.07305,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0179,
+     "unloaded": true,
+     "clearance_L": 0.0694,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0179,
+     "unloaded": true,
+     "clearance_L": 0.0694,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0722,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0722,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0708,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0708,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0663,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0663,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0763,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0763,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0739,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0739,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0835,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0835,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0758,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0758,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.0,
+   "backend": "exact",
+   "density": null,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.07315,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0712,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0712,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0734,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0734,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0845,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0845,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0756,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0756,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0727,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0727,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0738,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0738,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0721,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0721,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0729,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0729,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.0,
+   "backend": "part",
+   "density": 0.5,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.06989999999999999,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0694,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0717,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.069,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0711,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0691,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.067,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0696,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0682,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0794,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1011,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0685,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0784,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0779,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0679,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0702,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0908,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.0,
+   "backend": "part",
+   "density": 1.0,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.07400000000000001,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0699,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0142,
+     "unloaded": true,
+     "clearance_L": 0.0715,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0743,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0726,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0718,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0683,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0943,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0737,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0685,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0789,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0814,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0745,
+     "unloaded": true,
+     "clearance_L": 0.0867,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0771,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0759,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.069,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0858,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.0,
+   "backend": "part",
+   "density": 2.0,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.07375000000000001,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0676,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0702,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0717,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0734,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0741,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0742,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0701,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0687,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0745,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.078,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0809,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0763,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.072,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0757,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0759,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0724,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.0,
+   "backend": "part",
+   "density": 3.0,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.07405,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0674,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0714,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0717,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0716,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0837,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0661,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.075,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0712,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0841,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.079,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0818,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0765,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0788,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0766,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0676,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0731,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "hand",
+   "density": null,
+   "n": 16,
+   "recovered": 2,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.08985,
+   "runs": [
+    {
+     "survived_T": 16.332,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0888,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.332,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0888,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.348,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0855,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.348,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0855,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.707,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.088,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.707,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.088,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.755,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0888,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.755,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0888,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.927,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0909,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.927,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0909,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.482,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0953,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.482,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0953,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0971,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0971,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.839,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0938,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.839,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0938,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "exact",
+   "density": null,
+   "n": 16,
+   "recovered": 4,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.0953,
+   "runs": [
+    {
+     "survived_T": 17.155,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0939,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.155,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0939,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.146,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0956,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.146,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0956,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1027,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1027,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1033,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1033,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.098,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0949,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.098,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0949,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1048,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1048,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 18.417,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0941,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.417,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0941,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.366,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.095,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.366,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.095,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "part",
+   "density": 0.5,
+   "n": 16,
+   "recovered": 4,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.09,
+   "runs": [
+    {
+     "survived_T": 15.835,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0838,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.438,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0881,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 15.876,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0765,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.812,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.091,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.226,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0765,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.373,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0808,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.861,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.092,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.187,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0904,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1013,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1262,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.723,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0789,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.097,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.291,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0809,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 21.504,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.09,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.293,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.09,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1183,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "part",
+   "density": 1.0,
+   "n": 16,
+   "recovered": 5,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.09255,
+   "runs": [
+    {
+     "survived_T": 17.146,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0946,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.415,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0937,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.053,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0998,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.47,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0853,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0972,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.853,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.089,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.13,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0914,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.024,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.094,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.454,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0872,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.927,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0907,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1085,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1116,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0891,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1147,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.348,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.082,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.421,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.081,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "part",
+   "density": 2.0,
+   "n": 16,
+   "recovered": 4,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.0921,
+   "runs": [
+    {
+     "survived_T": 16.096,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.087,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.576,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0905,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.568,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0896,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.861,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0928,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1109,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.462,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0858,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0916,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1022,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.348,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0874,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.749,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0925,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1021,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 20.559,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0917,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.975,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0841,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.289,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0968,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1005,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.301,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0968,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 0.5,
+   "backend": "part",
+   "density": 3.0,
+   "n": 16,
+   "recovered": 2,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.089,
+   "runs": [
+    {
+     "survived_T": 15.908,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0771,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.943,
+     "min_swing_bw": 0.0073,
+     "unloaded": true,
+     "clearance_L": 0.0926,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.951,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0952,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.169,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0811,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.102,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.812,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0866,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.984,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0854,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.927,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0892,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.837,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0888,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.503,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0879,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.833,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0944,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.293,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0854,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.829,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0831,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1066,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.236,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.092,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.938,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0965,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "hand",
+   "density": null,
+   "n": 16,
+   "recovered": 0,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.1182,
+   "runs": [
+    {
+     "survived_T": 16.495,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1163,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.495,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1163,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.996,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1177,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.996,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1177,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.003,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1182,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.003,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1182,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 14.563,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1277,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 14.563,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1277,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.081,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1182,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.081,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1182,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.009,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1162,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.009,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1162,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.419,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1189,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.419,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1189,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.006,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1225,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.006,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1225,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "exact",
+   "density": null,
+   "n": 16,
+   "recovered": 16,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.1244,
+   "runs": [
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0153,
+     "unloaded": true,
+     "clearance_L": 0.1247,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0153,
+     "unloaded": true,
+     "clearance_L": 0.1247,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1256,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1256,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1237,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1237,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1243,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1243,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1252,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1252,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1228,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1228,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1245,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1245,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1227,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1227,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "part",
+   "density": 0.5,
+   "n": 16,
+   "recovered": 3,
+   "lifted": 14,
+   "unloaded": 16,
+   "median_clearance_L": 0.12060000000000001,
+   "runs": [
+    {
+     "survived_T": 15.37,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1084,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.469,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1151,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.378,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.112,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.726,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1213,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 15.37,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.0929,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.643,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1214,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 19.032,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1215,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.476,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1146,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1291,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 12.996,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.2402,
+     "lifted": false,
+     "recovered": false
+    },
+    {
+     "survived_T": 15.708,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.106,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.228,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1121,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.237,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1199,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1223,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1236,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 12.658,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.2522,
+     "lifted": false,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "part",
+   "density": 1.0,
+   "n": 16,
+   "recovered": 5,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.12154999999999999,
+   "runs": [
+    {
+     "survived_T": 17.399,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1204,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1257,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1276,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.464,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1196,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1225,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.354,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1207,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1224,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1276,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.118,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1119,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.56,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1168,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 13.835,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1785,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 14.388,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1432,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.96,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1179,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 14.121,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1481,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 18.459,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1181,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.794,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1155,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "part",
+   "density": 2.0,
+   "n": 16,
+   "recovered": 7,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.12285,
+   "runs": [
+    {
+     "survived_T": 16.32,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1144,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.646,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1212,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.391,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1149,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1217,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1276,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.313,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1118,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 14.889,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1263,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.892,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1203,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.918,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.119,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.443,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1301,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1251,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1246,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.723,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1174,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.124,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.125,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.125,
+     "lifted": true,
+     "recovered": true
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "backend": "part",
+   "density": 3.0,
+   "n": 16,
+   "recovered": 6,
+   "lifted": 16,
+   "unloaded": 16,
+   "median_clearance_L": 0.12010000000000001,
+   "runs": [
+    {
+     "survived_T": 17.139,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1161,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0012,
+     "unloaded": true,
+     "clearance_L": 0.1246,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1247,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.833,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1155,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1238,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.567,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1138,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 17.328,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1203,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 20.001,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1218,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1251,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 17.139,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1192,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.124,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 18.03,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1199,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.04,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1099,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 24.0,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1231,
+     "lifted": true,
+     "recovered": true
+    },
+    {
+     "survived_T": 16.521,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1139,
+     "lifted": true,
+     "recovered": false
+    },
+    {
+     "survived_T": 16.944,
+     "min_swing_bw": 0.0,
+     "unloaded": true,
+     "clearance_L": 0.1184,
+     "lifted": true,
+     "recovered": false
+    }
+   ]
+  }
+ ]
+}
