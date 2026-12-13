@@ -1,0 +1,487 @@
+{
+ "model": "qwen3-1.7b-q8",
+ "seconds": 487.8,
+ "note": "Run on Roland (owner's machine, CPU, llama.cpp, temperature 0, JSON schema) 2026-12-13 13:45 UTC; reconstructed from the run's printout (raw text not copied back)",
+ "answers": {
+  "angle_avg3x_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "right"
+   }
+  },
+  "antenna_s1": {
+   "A": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "antenna_v2_s1": {
+   "A": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "antscan_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "bearing_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "multi",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "bendcord_avg_f1_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "bit_chain_b2_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "none"
+   }
+  },
+  "choose_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "ring",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   }
+  },
+  "choose_nohub_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "ring",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "commit_big8k_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "multi",
+    "steer_sign": "none"
+   }
+  },
+  "compare_g4_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "copyrot_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "effort_lp94_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "fin_es_field_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "follow_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "none"
+   }
+  },
+  "foppose_L1H3_s1": {
+   "A": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "gap_eye_avg_s1": {
+   "A": {
+    "in": "multi",
+    "out": "ring",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "ring",
+    "steer_sign": "none"
+   }
+  },
+  "gate_flee_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "gate_rest_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "gear_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   }
+  },
+  "gear_avg_s1_f": {
+   "A": {
+    "in": "dip",
+    "out": "pair",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   }
+  },
+  "habit_links_s1": {
+   "A": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   }
+  },
+  "habit_startle_s1": {
+   "A": {
+    "in": "multi",
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "ring",
+    "out": "ring",
+    "steer_sign": "none"
+   }
+  },
+  "hold_d97_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "keep_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "left"
+   }
+  },
+  "keep_big_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "left"
+   }
+  },
+  "leg_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "none"
+   }
+  },
+  "loom_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "mult_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "nangle_avg3x_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "norm_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "override_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "range_avg_v1_s1": {
+   "A": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "seek_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "left"
+   }
+  },
+  "seek_v2_s1": {
+   "A": {
+    "in": "pair",
+    "out": "pair",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "left"
+   }
+  },
+  "select_avg_s1": {
+   "A": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "steer_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "multi",
+    "steer_sign": "left"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "sum_avg_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  },
+  "timer_avg_s1": {
+   "A": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "dip",
+    "out": "dip",
+    "steer_sign": "none"
+   }
+  },
+  "twoway_s1": {
+   "A": {
+    "in": "arrow",
+    "out": "arrow",
+    "steer_sign": "none"
+   },
+   "B": {
+    "in": "pair",
+    "out": "arrow",
+    "steer_sign": "none"
+   }
+  }
+ }
+}

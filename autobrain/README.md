@@ -72,6 +72,12 @@ Rerun: `python autobrain/design.py autobrain/bodies/fish.body.json --clash` (abo
 
 What is measured here is one body, one seed per checkpoint and the compiler's exact replay (no learning, no density sweep). The clash runs are deterministic, so seeds do not apply to them. The density of every chosen part is 1×.
 
+## Out of sample: the library bug (12-13, after PR 321)
+
+The bug walks on 12 legs, sees with two eyes and feels its own legs. The fish rules as merged stopped on it: **0 of 6** hand lines, because the fish's mix rule runs on every body and no rule knows two eyes or legs. With three general sheet rules added (a mirror pair of eyes → turn toward; walking gets a clock and a wave; one step line per leg, right legs through a half turn), it recovered **5 of 6** hand lines with no extra lines (`autobrain/bodies/libbug.hand.json`, written before the run).
+
+The missing line is the **twist** on each leg's swing. The arena's evolutionary search found it; nothing in the body asks for it. The plan-layer rules carried over unchanged. The sheet-layer rules did not: each new body plan needed a rule written after seeing it. The ladder also lacks a `pair` port code and a `step` function. Log: `log/2026-12-13/` entries 1436 and the results entry after it.
+
 ## What is missing, ranked by how much autonomy each buys
 
 1. **A body the rules have not seen** (this thread, next). The critters library bug already has hand boards (`volumes/boards/strip_libbug_*`). It has two needs that pull apart (food and danger), so the chooser rule P6 and the nerves-vs-hormones rule meet a second case. If the designer recovers the bug's hand design, the rules generalise. If not, the miss shows which lesson was fish-shaped.

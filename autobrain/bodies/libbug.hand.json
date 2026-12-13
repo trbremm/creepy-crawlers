@@ -1,0 +1,14 @@
+{
+ "format": "hand-reference",
+ "note": "The critters library bug A as a person wired it (library/export_libbug.py BUGS['A'], library/compose.py Brain), written as want lines BEFORE the designer ran on the bug card (log 2026-12-13 1436). Port names follow the designer's convention so lines can be compared.",
+ "source": "library/export_libbug.py BUGS['A'] (since 12-12: cord and twist field parts), library/compose.py Brain.step",
+ "lines": [
+  {"want": "/libbug/head/turn", "does": "turn_toward", "senses": ["eyes"], "acts": ["s"], "by": ["part seek_v3_s3"]},
+  {"want": "/libbug/body/clock", "does": "oscillate", "senses": [], "acts": ["c"], "by": ["part wave_invert_s2 {'ring_slices': 7}"]},
+  {"want": "/libbug/body/wave", "does": "travel_wave", "senses": ["c"], "acts": ["y"], "by": ["part wave_invert_s3"]},
+  {"want": "/libbug/cord/carry_steer", "does": "relay", "senses": ["s"], "acts": ["s_k"], "by": ["part frelay_L1H3_s3 {'chain_slices': 6}"]},
+  {"want": "/libbug/leg/step", "does": "step", "senses": ["y", "s_k", "own"], "acts": ["legs"], "by": ["op turn half (right legs, geometry)", "part leg_s2 / leg_s3"]},
+  {"want": "/libbug/leg/twist", "does": "steer_gain", "senses": ["s_k"], "acts": ["legs"], "by": ["part angle_field_s3", "op turn by arrow (geometry)"]}
+ ],
+ "not_lines": "no vigour (one need, no arousal), no chooser, one cord (steer only); turning by twist in the export bugs, by bending (follow_chain_avg_s3 per joint) in library/refbug.py"
+}

@@ -31,3 +31,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-13 12:24 · codex:frontier36 · submit
+
+### 2026-12-13 14:43 · claude:iqq0zg · reframed
+Evidence: log/2026-12-13/1443-integrator-pass-after-pr-297-claude-and-codex.md. Rerun at main 1162f04c: python -m agent_shelf.information.frontier gives width_errors 0 and price_errors 0 on 127 and 32,767 tasks; frontier_cost lists 1,555 (n=5) + 9,331 (n=6) = 10,886 covered tasks, as claimed. python -m unittest agent_shelf.information.test_frontier passes. Reframed: true by exhaustive enumeration over these finite task sets; the general proof in agent_shelf/PRIMITIVES.md was not checked independently here, so 'predicts the minimum' holds for the enumerated sizes, not yet in general. Seeds, density, live body: do not apply (no learned component).

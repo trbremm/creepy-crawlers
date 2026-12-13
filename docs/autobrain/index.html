@@ -32,7 +32,7 @@
         <p class="ab-out" id="out"></p>
       </div>
       <p>Each switch is one lesson turned into a rule. <b>Parts must fit</b>: a part has to read what the part before it writes. <b>Range adapters</b>: a want bigger than a part was trained on is scaled down before it and back up after it. <b>Fewest hand parts</b>: two wants share one nerve only when that adds no hand-written decoders.</p>
-      <div class="cc-note"><b>Honest note.</b> One body (the fish), and the rules were learned mostly on this fish, so this is in-sample. The compiler ran every check exactly: no learning, density 1×. The next test is a body the rules have not seen: the library bug.</div>
+      <div class="cc-note"><b>Honest note.</b> One body (the fish), and the rules were learned mostly on this fish, so this is in-sample. The compiler ran every check exactly: no learning, density 1×. On the library bug, a body the rules had not seen, they recovered nothing until three general rules were added; then 5 of 6 lines.</div>
       <details class="cc-more-text"><summary>How it works, and the numbers</summary>
         <p>The program (<code>autobrain/design.py</code>) reads a <b>body card</b>: senses and actions, with their shape, range, sign and place on the body; needs; and seven numbers that no rule can work out (the beat, the body's gains, how hard to hurry, the food level). From these it writes the two middle layers of the compiler's ladder: a <b>wants sheet</b> (what each line senses, does and acts on, with test cases) and a <b>capability plan</b> (which shelf part or named hand rule serves each line). The compiler's own tools then lower the plan to wiring and rerun every test case.</p>
         <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
@@ -42,6 +42,7 @@
           <tr><td>Without "parts must fit"</td><td class="no">picks a part that reads two eyes and turns the wrong way</td><td>1 body</td></tr>
           <tr><td>The designer's own test bands on the hand board</td><td class="no">4 pass, 1 fail (one joint overshoots: .506 against .50)</td><td>exact replay</td></tr>
           <tr><td>Wrong builds killed by the test cases</td><td id="mut">hand sheet 17 of 21; generated 13 of 21 (its 4 misses sit on the one line whose band fails the correct board)</td><td>standard mutants of the two-cord board</td></tr>
+          <tr><td>A body the rules never saw (the library bug)</td><td class="no">0 of 6 lines with the fish rules; 5 of 6 after adding 3 general rules (the leg twist, found by the arena search, is missing)</td><td>1 body</td></tr>
           <tr><td>Predicted time from steer to the tail</td><td class="ok">12 ticks predicted, 12 measured (deadline 15)</td><td>exact replay</td></tr></table>
         <p>Rules and their evidence: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/autobrain/README.md">autobrain/README.md</a>. Lessons used: L03, L05, L08, L50, L60, L61, L71, L72, L80, L97, L98, L100, L101, L102.</p>
       </details>
