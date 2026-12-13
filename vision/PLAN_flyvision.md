@@ -64,3 +64,7 @@ brightness 0.44-0.57 but also on camouflage). Locator, not detector, is the gap.
 by the efference copy). LOG 2026-12-13 10:35.
 **12-13 10:58: rung 5 (figure from flow) PAUSED by the owner** (Director card "Choose what to do with figure-from-flow after the scaffold
 failed": "Pause figure-from-flow"). Recorded as the 12-column eye's limit. Ladder moves on: efference copy in the flying fly (fly/fly.py).
+**Update 12-13 13:00 (rung 6: copy in the flying fly).** fly.py FLOW=eye (own rotation in the flow) halves calm fruit; ExactCopy restores it.
+Shelf follow cell as the copy fails (and schooled, copy_school.py, too) because it is ~20-30% too big at small inputs; over-sized copies
+are catastrophic, under-sized harmless (L101). Shelf cell x0.6 (CSCALE, hand scalar) = ExactCopy calm, holds 0.5-3x; gusts weaker.
+Next: learn the copy's size from its own residual (retire CSCALE); then the rhythm-fly cog-turn bed. LOG 2026-12-13 11:12.
