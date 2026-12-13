@@ -23,3 +23,6 @@ door warnings: bearing_s2, steer_s2 (links not recorded, no density results), wa
 
 ### 10:50 update: the lowering caught two errors in my plan
 The compiler thread lowered the fish (body, cord, joints; head lines as gaps) and matched water/twowant.py brain 2 to 1.2e-15 over 300 ticks. To get there it found two mistakes in my hand-written plan: the clock is `wave_invert_s3`, not s2 (bends drift by 0.4 with s2), and decode needs a quarter-turn `delay` before its product. The ring size (7) was prose in a note and is now a param. Plan re-pinned: 11 hand-rule ops, volume share 5 of 16. Evidence for the hive lesson that the description-to-plan step is the unreliable one: a plan written by reading the code still got 2 of 9 lines wrong, and only a parity replay against the reference caught them.
+
+### 11:00 update: round trip checked from the ladder side
+`python -m volumes.ladder check <sheet> <plan> --board volumes/held/fish_twowant.json --gaps volumes/held/fish_twowant.gaps.json` (uses the compiler thread's `volumes/lower.py` rederive/plan_view): 6 lowered, 3 gaps (kernel bearing_s2, kernel steer_s2, op max), 0 differences. Runs in CI (compiler-replay). Lesson L43 added (plan from code: 2 of 9 lines wrong until parity). Lookup used: L42 (scaffolds lower to declared board ops) is what made the round trip possible.
