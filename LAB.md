@@ -27,10 +27,20 @@ git lab --trees fly
 git lab --report claimed
 git lab --report fly
 git lab --report
+git lab --experiments
+git lab --experiments absent
+git lab --experiments differs
 git lab --check
 git lab --details docs/fly
 git lab --base HEAD walk
 ```
+
+Use `--experiments` to see active claims and compare each resolved item's
+evidence file with the base. Search by key, worker, path or result. A match
+means the present file agrees with the base, allowing CRLF conversion.
+An absent path or a difference deserves inspection before cleanup. Files may
+have moved or changed since resolution. The queue records a path, so this
+comparison cannot establish that every associated change was merged.
 
 Paths are relative to the repository root. The check reads changed and untracked
 files and compares their contents with the chosen commit. Details lists paths

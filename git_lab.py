@@ -65,13 +65,18 @@ def classify(path, target):
     return "different"
 
 
-def check(files, base, details):
+def base_files(base):
     targets = {}
     for entry in git("ls-tree", "-r", "-z", base).split(b"\0"):
         if entry:
             meta, name = entry.split(b"\t", 1)
             mode, _, oid = meta.decode().split()
             targets[os.fsdecode(name)] = mode, oid
+    return targets
+
+
+def check(files, base, details):
+    targets = base_files(base)
     counts = Counter()
     for status, name in files:
         result = classify(Path(name), targets.get(name))
@@ -90,11 +95,43 @@ def assignments():
         print("No local queue found")
         return jobs
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as conn:
-        for path, state, key, worker in conn.execute(
-            "SELECT worktree, state, key, worker FROM item WHERE worktree IS NOT NULL ORDER BY id"
+        for path, state, key, worker, evidence in conn.execute(
+            "SELECT worktree, state, key, worker, evidence FROM item WHERE worktree IS NOT NULL ORDER BY id"
         ):
-            jobs[Path(path)].append((state, key, worker))
+            jobs[Path(path)].append((state, key, worker, evidence))
     return jobs
+
+
+def experiments(trees, base, search):
+    roots = {Path(tree["worktree"]) for tree in trees if "bare" not in tree}
+    commit = line("rev-parse", "--verify", "--end-of-options", base + "^{commit}")
+    targets = base_files(commit)
+    print(f"Queue evidence vs {base} ({commit[:9]})")
+    counts = Counter()
+    for root, items in assignments().items():
+        for state, key, worker, evidence in items:
+            status = state
+            if state == "resolved":
+                if not evidence:
+                    status = "no evidence recorded"
+                elif evidence not in targets:
+                    status = "absent from base"
+                else:
+                    status = "in base, local unchecked"
+                    path = root / evidence
+                    if root in roots and path.resolve().is_relative_to(root.resolve()):
+                        result = classify(path, targets[evidence])
+                        if result in ("identical", "CRLF to LF matches"):
+                            status = "matches base"
+                        elif result == "different":
+                            status = "differs from base"
+            elif state == "claimed" and root not in roots:
+                status = "claimed, unregistered"
+            row = f"{status:26} {key} ({worker})  {root}  {evidence or ''}".rstrip()
+            if search.casefold() in row.casefold():
+                print(row)
+                counts[status] += 1
+    print(" | ".join(f"{n} {status}" for status, n in sorted(counts.items())) or "No matches")
 
 
 def inspect_tree(tree):
@@ -126,9 +163,9 @@ def report(trees, base, search):
         path = Path(tree["worktree"])
         branch = tree.get("branch", "(detached)").removeprefix("refs/heads/")
         items = jobs.pop(path, [])
-        info = [f"{state} {key} ({worker})" for state, key, worker in items
+        info = [f"{state} {key} ({worker})" for state, key, worker, _ in items
                 if state == "claimed" or (search and search.casefold() in f"{key} {worker}".casefold())]
-        resolved = sum(state == "resolved" for state, _, _ in items)
+        resolved = sum(state == "resolved" for state, _, _, _ in items)
         if resolved:
             info.append(f"{resolved} resolved")
         head = tree.get("HEAD", "")
@@ -150,9 +187,9 @@ def report(trees, base, search):
     print(f"{len(rows)} worktrees, {totals['merged']} merged, {totals['local']} without a remote ref, "
           f"{totals['edits']} with edits, {totals['unchecked']} unchecked")
     for path, items in jobs.items():
-        for state, key, worker in items:
+        for state, key, worker, _ in items:
             label = f"{key} ({worker})  {path}"
-            if state == "claimed" and search.casefold() in label.casefold():
+            if state == "claimed" and search.casefold() in ("claimed " + label).casefold():
                 print(f"Claim without registered worktree: {label}")
 
 
@@ -160,6 +197,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="*", help="limit status and checks to repo-relative files or folders")
     views = parser.add_mutually_exclusive_group()
+    views.add_argument("--experiments", nargs="?", const="", metavar="SEARCH",
+                       help="compare resolved queue evidence with the base and list active claims")
     views.add_argument("--report", nargs="?", const="", metavar="SEARCH",
                        help="show queue, merge, publication and working status across checkouts")
     views.add_argument("--trees", nargs="?", const="", metavar="SEARCH",
@@ -170,6 +209,9 @@ def main():
     args = parser.parse_args()
     os.chdir(line("rev-parse", "--show-toplevel"))
     trees = list(worktrees())
+    if args.experiments is not None:
+        experiments(trees, args.base, args.experiments)
+        return
     if args.report is not None:
         report(trees, args.base, args.report)
         return
