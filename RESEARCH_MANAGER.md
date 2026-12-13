@@ -28,6 +28,12 @@ Save the original result, prediction and plan. Name what improvement would justi
 
 For example, if a delayed reader fails, pause the planned search for a larger memory. Spend one probe recalibrating the reader on the new clock. If accuracy returns on fresh trials, investigate timing first. Otherwise resume the memory comparison. Record the extra probe and which planned runs it displaced.
 
+## Learn from the organisation
+
+Use the [specialist registry](PROJECT_SPECIALISTS.md) for internal briefs, domain-specific tiers and independent review. The coordinator records what a contribution changed and what the next worker could actually recover. The Treasurer consults comparable past decisions before recommending more roles or more time. Keep a useful surprise that opens a different question in the notebook without automatically spending this assignment on it.
+
+Occasionally compare a simpler team at equivalent effort. For instance, keep the same evidence and vary only whether an adviser sends a conclusion or a pair of situations that distinguish two answers. Can the receiver handle the next case? Carry promising effects into a small local hive experiment and test hive findings back in the team. Record which effects survive a change of scale. Independent review precedes adopting a general rule.
+
 ## Treasurer
 
 Advise independently of the experiment's advocates. Compare the next test with the cheapest credible alternative and stopping now. Recommend an allocation, a reason and a condition for revisiting it. The manager decides within the owner's limits.
