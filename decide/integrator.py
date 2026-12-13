@@ -99,12 +99,34 @@ class MealTimer:
         held = self.bit.step(c); return self.c[2].step(held, self.z + 0.5) > 0
 
 
+class MealBurst:
+    """the meal burst from shelf parts, second try (log 2026-12-13, after MealTimer failed): two EVENT STRETCHERS (library/stretch.py: a
+    6-slice relay line read front-minus-back by one compare copy) around a delay line of L relay slices and the ring bit. The 'ate' pulse
+    is stretched to a clean write u (~4 ticks) that sets the bit; u also travels down the line, and its arrival, stretched again, resets
+    it. While the bit is held (compare copy, held > .5) the hunger chain ticks down: about L + 2 ticks per meal (L is geometry, the meal's
+    size on the chain). No trained part was retrained. step(ate) -> down [W] bool"""
+    def __init__(self, W, m=1.0, seed=0, L=None, relay=os.environ.get('HRELAY', 'relay_avg_s2'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s2')):
+        import density as DN, compare_school as CS, choose as CH, stretch as ST
+        L = L or int(round(HNS * WD.EAT_E)) - 2; rng = np.random.default_rng(700 + seed); self.z = np.zeros(W, np.float32)
+        self.s1 = ST.Stretcher(W, m, rng, relay, cmp); self.s2 = ST.Stretcher(W, m, rng, relay, cmp)
+        self.line = DN.DenseStrip([None] + [lib.load(relay)] * L, m, True, rng); self.h = self.line.zeros(W)
+        self.bit = CH.BitLatch(W, m, rng); self.bit.comparators = lambda c: c
+        self.cd = CS.Comparator(lib.load(cmp), W, m, rng, lib.meta(cmp)['port']['gain'])
+    @torch.no_grad()
+    def step(self, ate):
+        u = self.s1.step(np.asarray(ate, np.float32)).astype(np.float32)
+        self.h, ar = self.line.step(self.h, torch.tensor(np.stack([u, self.z], 1))[:, None])
+        r = self.s2.step(np.clip(ar[:, -1, 0].numpy(), 0, 1))
+        return self.cd.step(self.bit.step(0.5 * (u - r)), self.z + 0.5) > 0
+
+
 class Drives:
     """hunger and fatigue counted from senses: clock, the 'ate' sense, the speed sense. step(o) -> (hunger, fatigue) [W] each"""
     def __init__(self, W, m=1.0, seed=0, part=IPART):
         self.clock = RingClock(W, m, seed) if HCLOCK else None; self.nh = HNS if HCLOCK else NS    # HCLOCK=1: hunger's time from shelf parts
         self.hc = Counter(W, m, 11 + seed, part, ns=self.nh, start=0.3); self.fc = Counter(W, m, 23 + seed, part, start=0.2)
         self.qh = np.zeros(W); self.qf = np.zeros(W); self.W = W
+        self.meal = MealBurst(W, m, seed) if int(os.environ.get('HMEAL', '0')) else None    # HMEAL=1: the meal's size from shelf parts too
 
     @staticmethod
     def _spike(c, q):
@@ -115,7 +137,8 @@ class Drives:
     def step(self, o):
         al = o['alive']; dt = WD.DT; v = o['speed']; w = o.get('drive', v) if FEED == 'drive' else v   # FEED=drive: effort (the drive copy) into fatigue
         up = np.where(al, self.clock.step(), 0) if self.clock is not None else np.where(al, NS * dt / WD.STARVE, 0)   # clock: 1 tick per lap ~ 1 s
-        self.qh += up - self.nh * WD.EAT_E * o.get('ate', np.zeros(self.W))
+        ate = o.get('ate', np.zeros(self.W))
+        self.qh += up - (np.where(al, self.meal.step(ate), 0) if self.meal is not None else self.nh * WD.EAT_E * ate)
         self.qf += np.where(al, NS * dt * WD.TIRE * w ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
         self.qh = self._spike(self.hc, self.qh); self.qf = self._spike(self.fc, self.qf)
         return self.hc.level(), self.fc.level()
@@ -130,7 +153,31 @@ def bench(part, m, seed, T=400, B=32):
     e = np.array(err); return dict(part=part, m=m, seed=seed, rmse=float(np.sqrt((e ** 2).mean())), worst=float(np.abs(e).max()), bias=float(e.mean()))
 
 
-if __name__ == '__main__':
+def meal_bench(m, seed, cmp, T=600, W=64, close=False):
+    """down ticks of MealBurst per meal vs its target L + 2, meals spaced L + 15..80 ticks (close: 3..15 ticks, a second meal while
+    the first is held). Returns mean, sd, share within +-4 of the target, false ticks before the first meal"""
+    rng = np.random.default_rng(seed * 7 + int(m * 10)); M = MealBurst(W, m, seed, cmp=cmp); L = int(round(HNS * WD.EAT_E)) - 2; ate = np.zeros((W, T), np.float32)
+    for b in range(W):
+        t = int(rng.integers(20, 40))
+        while t < T - 60: ate[b, t] = 1; t += int(rng.integers(3, 16)) if close and rng.random() < 0.5 else int(rng.integers(L + 15, L + 80))
+    dn = np.stack([M.step(ate[:, t]) for t in range(T)], 1); per = []
+    for b in range(W):
+        on = np.nonzero(ate[b])[0]
+        for i, t in enumerate(on): per.append(dn[b, t:on[i + 1] if i + 1 < len(on) else T].sum())
+    per = np.array(per, float); first = int(np.nonzero(ate[0])[0][0])
+    return dict(m=m, seed=seed, cmp=cmp, close=close, target=L + 2, meals=len(per), mean=round(per.mean(), 2), sd=round(per.std(), 2),
+                within4=round(float((np.abs(per - L - 2) <= 4).mean()), 3), false_early=round(float(dn[:, :first].sum() / W), 2),
+                total_vs_target=round(float(dn.sum() / (ate.sum() * (L + 2))), 3))
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['meal']:      # python decide/integrator.py meal -> decide/results/meal_burst.json
+    out = []
+    for close in (False, True):
+        for k in (1, 2, 3):
+            for m in (0.5, 1.0, 2.0, 3.0):
+                r = meal_bench(m, k, f'compare_g4_avg_s{k}', close=close); out.append(r); print(json.dumps(r), flush=True)
+    os.makedirs(os.path.join(HERE, 'results'), exist_ok=True); json.dump(out, open(os.path.join(HERE, 'results', 'meal_burst.json'), 'w'), indent=1)
+elif __name__ == '__main__':
     out = []
     for part in os.environ.get('PARTS', 'relay_avg_s3,' + IPART).split(','):
         for m in [float(x) for x in os.environ.get('MS', '0.5,1,2,3').split(',')]:

@@ -1,0 +1,5 @@
+## 2026-12-12 23:31 — Prediction for perpendicular retinal channels and shelf integration
+
+Exploratory replay. Reuse decide.integrator.Counter, 16 slices and twoway_s1 through s3. Take eight quiet milliseconds before a rise, with windows of 2, 4 and 8 ticks, combined 1:2:1. Compare radial and tangential changes of the first harmonic against its previous direction, in units of the previous magnitude. Predict tangential-only compensation lowers angular RMS versus straight, radial alone helps less. Expect long windows to lag sudden changes. Compare instantaneous and windowed analogue estimates, exact pulse counts and actual volume counts. If exact pulses already lose, change the sensory adapter first. The pulse adapter uses evenly spaced thresholds over 0 to .01 per tick. Each signed counter starts half full. Use recorded 902539 trajectories only. Scoring uses the flash time to select these windows offline. No live claim.
+
+Follow-up after the default probe fell behind exact counting. The existing positive-slice count readout should close the gap if the stored signs still encode the right number. Read both from the same states.
