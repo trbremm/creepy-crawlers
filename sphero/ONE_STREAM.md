@@ -33,6 +33,10 @@ The cost is silence, not wrong commands. A word said while the ring's size is no
 - **Speakers must leave room.** A saying every 3 to 5 s is obeyed 33% of the time.
 - **Mask width is a dial**: 200 ms (the forecast tick) is the best of 80 to 600 ms.
 
+## A graded gain (log 2026-12-13 21:13 and results)
+
+Owner's question: can a multiplier raise gains in interesting moments and lower them in boring ones? On 1,029 never-seen sayings: a gain used on everything obeys 31.7% (hard window 56.4%), because the leftovers of the beat knocks add up inside the silence. A gain for the word's own knocks plus a hard gate for the silence obeys 61.4% with 0.3% wrong. **A gain weighs evidence; only a gate keeps a silence.** The ring's confidence as the slow factor added nothing clear. `OneStream.EARS.softHitSure` is that ear.
+
 ## Use
 
 ```js

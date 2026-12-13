@@ -310,6 +310,56 @@ globalThis.OneStream = (() => {
     return {rows, commands, trace, same: same / world.ticks, freeBeats, pushed, parkedPush};
   }
 
+  // ---- a graded gain (log 2026-12-13 21:13) ------------------------------
+  // The ring's confidence: the share of its last four forecasts that were met.
+  function confidence(rows) {
+    const out = [], past = [];
+    for (const r of rows) if (r.pred) {
+      out.push({t: r.t, n: r.n, c: past.length ? past.reduce((a, b) => a + b, 0) / past.length : 1});
+      past.push(+r.heard); if (past.length > 4) past.shift();
+    }
+    return out;
+  }
+  // Every pulse keeps a weight 1 - c * k, k a triangle about the middle of a
+  // forecast tick. A word needs matched weights of `need` or more and other
+  // weights of at most `spare` within `quiet` ms either side. conf: 'ring' or a number.
+  function listenSoft(world, rows, {half = 100, conf = 'ring', need = 3.5, spare = .5, quiet = LONG, gateVeto = false} = {}) {
+    const {words} = vocabulary(), fc = confidence(rows);
+    const weight = t => {
+      let g = 0;
+      for (const f of fc) { const d = Math.abs(t - (f.t + .5) * TICK); if (d < half) g = Math.max(g, (conf === 'ring' ? f.c : conf) * (1 - d / half)); }
+      return 1 - g;
+    };
+    // gateVeto: the gain weighs a knock as evidence for a word, but as a
+    // breaker of silence a knock inside a forecast tick is simply off.
+    const off = t => fc.some(f => Math.abs(t - (f.t + .5) * TICK) < TICK / 2);
+    const P = world.pulses.map(p => ({p, w: weight(p.t), v: gateVeto ? +!off(p.t) : weight(p.t)})), cands = [];
+    for (const a0 of P) for (const w of words) for (const a of [0, 1]) {
+      const start = a0.p.t - w.off[a], used = [];
+      for (const o of w.off) {
+        const e = start + o;
+        let best = null;
+        for (const q of P) if (Math.abs(q.p.t - e) <= TOL && (!best || Math.abs(q.p.t - e) < Math.abs(best.p.t - e))) best = q;
+        if (best) used.push(best);
+      }
+      const sum = used.reduce((x, q) => x + q.w, 0);
+      if (sum < need) continue;
+      let other = 0;
+      for (const q of P) if (q.p.t >= start - quiet && q.p.t <= start + w.span + quiet && !used.includes(q)) other += q.v;
+      if (other > spare) continue;
+      cands.push({word: w.label, start, at: start + w.span + TOL + quiet, used: used.map(q => q.p), hits: sum, unknown: 0});
+    }
+    cands.sort((x, y) => x.at - y.at || y.hits - x.hits);
+    const out = [];
+    for (const c of cands) if (!out.some(o => o.word === c.word && Math.abs(o.start - c.start) < 1500 && o.used.some(q => c.used.includes(q)))) out.push(c);
+    return out;
+  }
+  // The confidence alone: the hard window, on only where c >= .5.
+  function gated(world, rows, width = TICK) {
+    const windows = confidence(rows).filter(f => f.c >= .5).map(f => [(f.t + .5) * TICK - width / 2, (f.t + .5) * TICK + width / 2]);
+    return listen(world, {need: 4, closed: true, before: LONG, after: LONG, windows});
+  }
+
   const EARS = {
     supplied: w => supplied(w),
     silence: w => silenceCut(w),
@@ -334,7 +384,13 @@ globalThis.OneStream = (() => {
     shift3: (w, rows, width) => listen(w, {need: 4, closed: true, before: BEFORE, after: BEFORE, windows: masks(w, rows, 'shift', width)}),
     forecastLong: (w, rows, width) => listen(w, {need: 4, closed: true, before: LONG, after: LONG, windows: masks(w, rows, 'forecast', width)}),
     truthLong: w => listen(w, {need: 4, closed: true, before: LONG, after: LONG, gone: p => p.src === 'beat'}),
+    soft100: (w, rows) => listenSoft(w, rows, {half: 100}),
+    soft150: (w, rows) => listenSoft(w, rows, {half: 150}),
+    softSure: (w, rows) => listenSoft(w, rows, {half: 100, conf: 1}),
+    hardGated: (w, rows) => gated(w, rows),
+    softHit: (w, rows) => listenSoft(w, rows, {half: 100, gateVeto: true}),
+    softHitSure: (w, rows) => listenSoft(w, rows, {half: 100, conf: 1, gateVeto: true}),
   };
 
-  return {TICK, TOL, GUARD, rng, vocabulary, makeWorld, beatOf, follow, ringScore, masks, listen, supplied, silenceCut, score, animal, EARS, READERS, GapBrain, LagBrain};
+  return {TICK, TOL, GUARD, rng, vocabulary, makeWorld, beatOf, follow, ringScore, masks, listen, supplied, silenceCut, score, animal, confidence, listenSoft, EARS, READERS, GapBrain, LagBrain};
 })();
