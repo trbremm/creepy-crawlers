@@ -18,6 +18,7 @@ Arms (ARMS, comma list):
   clock   clock wave_invert_s2/s3 -> wave_invert_field_s2/s3
   wave    wave chain wave_invert_s2/s3 -> wave_invert_field_s2/s3
   a+b     several swaps at once (e.g. angle+ravg)
+KEEP=leg_,wave_ keeps every strip holding such a part at exact 1x while the rest of the brain runs at density m (is the leg the only blocker?).
   BUGS=A,B,C NS=6 DS=e,0.5,1,2,3 DRAWS=3 WORLDS=10 ARMS=cur,angle python library/refbug.py  -> library/results/refbug/<OUT>.json"""
 import os, sys, json, time
 import numpy as np, torch
@@ -31,6 +32,7 @@ torch.set_num_threads(int(os.environ.get('THREADS', '1')))
 BUGS = os.environ.get('BUGS', 'A,B,C').split(','); NS = int(os.environ.get('NS', '6')); DS = os.environ.get('DS', 'e,0.5,1,2,3').split(',')
 DRAWS, WORLDS = int(os.environ.get('DRAWS', '3')), int(os.environ.get('WORLDS', '10')); W0 = int(os.environ.get('W0', '700000'))
 ARMS = os.environ.get('ARMS', 'cur,angle,ravg,clock,wave').split(','); OUT = os.environ.get('OUT', 'refbug')
+KEEP = [k for k in os.environ.get('KEEP', '').split(',') if k]          # KEEP=leg_: strips holding a part whose name starts so stay exact 1x (a control)
 
 _load = lib.load
 FIELD = lambda n: '_field' in n or n.startswith('frelay') or n.startswith('fsum')
@@ -43,7 +45,22 @@ def load(name):
     return FP.bake(fp) if BAKE['on'] else fp
 
 
-lib.load = load
+NAMES = {}                                                            # id(part) -> shelf name, for KEEP
+
+
+def named_load(name):
+    p = load(name); NAMES[id(p)] = name; return p
+
+
+lib.load = named_load
+
+
+def use(m, rng):
+    """fieldpart.use, but a strip holding a KEEP part stays an exact plain port.Strip"""
+    def make(slots, loop=False):
+        if any(p is not None and any(NAMES.get(id(p), '').startswith(k) for k in KEEP) for p in slots): return FP._Plain(slots, loop=loop)
+        return FP.CloudStrip(slots, m, rng, None, loop=loop)
+    PT.Strip = make
 
 
 def swap_one(d, arm):
@@ -57,8 +74,11 @@ def swap_one(d, arm):
     return d
 
 
+BASE = getattr(EX, 'BUGS_BEFORE_1212', EX.BUGS)                       # the toy's bugs before the 12-12 swaps (export_libbug.py)
+
+
 def parts(bug, arm):
-    d = EX.BUGS[bug]
+    d = BASE[bug]
     for a in arm.split('+'): d = swap_one(d, a)
     return d
 
@@ -66,7 +86,7 @@ def parts(bug, arm):
 def run(bug, arm, dens, draw, w):
     d = parts(bug, arm); EX.BUGS['_ref'] = d
     if dens == 'e': FP.plain(); BAKE['on'] = True
-    else: BAKE['on'] = False; FP.use(float(dens), np.random.default_rng(100 * draw + 7 + 1000 * w))
+    else: BAKE['on'] = False; use(float(dens), np.random.default_rng(100 * draw + 7 + 1000 * w))
     try: return BS.day('_ref', NS, W0 + w)
     finally: FP.plain(); BAKE['on'] = False
 

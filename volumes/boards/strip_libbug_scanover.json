@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "description": "The OVERRIDE of the critters library bug's scanning antennae (library/antscan.py Board, walk/web/libbug.js ScanAntenna): a shelf override part run as a mirror pair, out = (g(f) - g(mirror f)) / 2 with the mirror negating each arrow's x. In: the eyes' steer and the commit's turn (one tick late, kept by the page); out: the steer passed on to the cord or bend.",
+ "parts": {
+  "override": {"kernel": "strip", "id": "override_field_s1", "density": 1}
+ },
+ "entry": "scanover",
+ "modules": {
+  "scanover": {
+   "inputs": {"steer": "dip64", "commit": "dip64"},
+   "nodes": {
+    "s_f": {"op": "dip_x", "inputs": ["@steer"]},
+    "c_f": {"op": "dip_x", "inputs": ["@commit"]},
+    "s_m": {"op": "scale", "inputs": ["s_f.out", {"value": "-1"}]},
+    "c_m": {"op": "scale", "inputs": ["c_f.out", {"value": "-1"}]},
+    "g_f": {"op": "override", "inputs": ["s_f.out", "c_f.out"]},
+    "g_m": {"op": "override", "inputs": ["s_m.out", "c_m.out"]},
+    "g_m_neg": {"op": "scale", "inputs": ["g_m.out", {"value": "-1"}]},
+    "diff": {"op": "plus", "inputs": ["g_f.out", "g_m_neg.out"]},
+    "half": {"op": "scale", "inputs": ["diff.out", {"value": "1/2"}]},
+    "steer_out": {"op": "x_of", "inputs": ["half.out"]}
+   },
+   "outputs": {"steer": {"type": "dip64", "source": "steer_out.out"}}
+  }
+ }
+}

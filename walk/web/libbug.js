@@ -31,19 +31,24 @@ class PairCell {                                     // library/antscan.py PairC
 class ScanAntenna {                                  // library/antscan.py Board: feeler arrows -> mean + mirror join -> HOLD -> commit (hand rule) -> OVERRIDE
   // Feelers pivot at the head, swept by the bug's own clock: phi = +-base + scan * clock (in phase). Each feeler reports 1 - (distance to
   // the first contact) / length, written as the arrow t (sin phi, cos phi) (lateral, forward; left > 0). Trained parts: hold, override.
-  constructor(name) { const d = P.scans[name]; this.name = name; this.d = d; this.hold = new PairCell(d.hold); this.ov = new PairCell(d.override); this.hp = 0; this.cp = 0; this.hm = 0; this.dir = 0; }
+  constructor(name, compiled) { const d = P.scans[name]; this.name = name; this.d = d; this.hold = new PairCell(d.hold); this.ov = new PairCell(d.override); this.hp = 0; this.cp = 0; this.hm = 0; this.dir = 0;
+    // the reference bug: hold and override are the field parts (hold_d97_field_s<k>, override_field_s<k>; s2's override misses its bar, so s3's),
+    // each mirror pair a compiled board (volumes/boards/strip_libbug_scanhold.json, scanover.json); the commit stays the hand rule
+    const k = seedOf(d.hold); this.hb = compiled && boards('critters/scanhold') ? root.Volumes.board(boards('critters/scanhold'), k + '/1') : null;
+    this.ob = this.hb && boards('critters/scanover') ? root.Volumes.board(boards('critters/scanover'), (k === '2' ? '3' : k) + '/1') : null; }
   angles(c) { return [this.d.base + this.d.scan * c, -this.d.base + this.d.scan * c]; }
   step(s, ar) {
     const u = [-(ar[0][0] + ar[1][0]) / 2, (ar[0][1] + ar[1][1]) / 2];
-    const hn = this.hold.step([[u[1], 0]]), side = u[0], m = this.hp; this.hp = Math.max(0, hn);
+    const hn = this.hb ? this.hb.step({ touch: u[1] }).held : this.hold.step([[u[1], 0]]), side = u[0], m = this.hp; this.hp = Math.max(0, hn);
     this.hm = m; if (m < 0.04) this.dir = 0; else if (this.dir === 0) this.dir = side >= 0 ? 1 : -1;      // commit: hand-written (no school met its bar yet)
     const c = this.dir ? this.dir * Math.min(1, 0.3 + 1.4 * m) : 0;
-    const out = this.ov.step([[s, 0], [this.cp, 0]]); this.cp = c; return out; }
+    const out = this.ob ? this.ob.step({ steer: s, commit: this.cp }).steer : this.ov.step([[s, 0], [this.cp, 0]]); this.cp = c; return out; }
 }
 // compiled boards (docs/critters/compiled/*.js from volumes/toys.json, run by docs/style/volumes.js): the shelf part named by its seed
 const boards = key => (root.VOLUME_BOARDS || {})[key] && root.Volumes ? root.VOLUME_BOARDS[key] : null;
-const twistBoard = name => root.Volumes.board(boards('critters/twist'), name.replace(/^angle(_field)?_s/, '') + '/1');   // angle_s3 -> angle_field_s3
-const bendBoard = name => root.Volumes.board(boards('critters/bend'), name.replace(/^follow_chain_avg_s/, '') + '/1');
+const seedOf = name => name.match(/_s(\d+)/)[1];
+const twistBoard = name => root.Volumes.board(boards('critters/twist'), seedOf(name) + '/1');   // angle_s3 or angle_field_s3@1x -> the compiled angle_field_s3
+const bendBoard = name => root.Volumes.board(boards('critters/bend'), seedOf(name) + '/1');
 const turn = (m, u) => { const ph = Math.atan2(u[1], u[0]), c = Math.cos(ph), s = Math.sin(ph); return [c * m[0] - s * m[1], s * m[0] + c * m[1]]; };   // port.turn with a control arrow
 class Brain {
   // bug: a name in libbug_parts.json (A, B, C) or a spec { clock, wave: [..], seek | seer: { bearing, steer }, cord: [..], legs: [..] | 'old:<seed>', twist | null }
@@ -63,8 +68,8 @@ class Brain {
     else { this.legs = Array.from({ length: 2 * ns }, (_, i) => this.d.legs[i % this.d.legs.length]); this.hl = this.legs.map((n, i) => oL[i] && oL[i].n === n ? oL[i] : Object.assign(this.cell(n).state(), { n })); }
     this.ht = this.tw ? Array.from({ length: 2 * ns }, (_, i) => oT[i] || this.tw.state()) : null;
     const oB = this.twB || []; this.twB = this.ref && this.tw ? Array.from({ length: 2 * ns }, (_, i) => oB[i] || twistBoard(this.d.twist)) : null; if (this.bend) this.setBend(true); }
-  setRef(on) { this.ref = !!on && !!boards('critters/twist'); this.twB = null; this.resize(this.ns); return this.ref; }   // the reference bug: twist and bend run as compiled boards (volumes/boards/strip_libbug_*.json)
-  setAntenna(name) { this.antenna = name; this.scan = name && P.scans && P.scans[name] ? new ScanAntenna(name) : null; this.ant = name && !this.scan ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
+  setRef(on) { this.ref = !!on && !!boards('critters/twist'); this.twB = null; this.resize(this.ns); if (this.scan) this.setAntenna(this.antenna); return this.ref; }   // the reference bug: twist and bend run as compiled boards (volumes/boards/strip_libbug_*.json)
+  setAntenna(name) { this.antenna = name; this.scan = name && P.scans && P.scans[name] ? new ScanAntenna(name, this.ref) : null; this.ant = name && !this.scan ? new Cell(name) : null; this.ha = this.ant ? this.ant.state() : null; }
   feelAngles() { return this.scan ? this.scan.angles(this.c_prev[0]) : [0.5, -0.5]; }   // where the feelers point now (the clock value of the last tick, as Python)
   setBend(on) { this.bend = on ? new Bender(this.ns - 1, P.consts.BENDCELL || P.consts.BENDCORD, this.ref) : null; }   // turn by bending (library/bendsteer.py, arm leaky; before 12-09 09:08 arm joint)
   setReverse(on) { this.reverse = !!on; }

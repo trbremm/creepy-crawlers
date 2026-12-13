@@ -119,6 +119,63 @@
       "vary": "parts.add",
       "vary_id": "fsum_L1H3_s{seed}",
       "export_sources": []
+    },
+    {
+      "key": "critters/scanhold",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_scanhold.json",
+      "out": "docs/critters/compiled/scanhold.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/hold_d97_field_s1.pt",
+        "library/parts/hold_d97_field_s2.pt",
+        "library/parts/hold_d97_field_s3.pt",
+        "volumes/boards/strip/hold_d97_field_s1.d1.weights.json",
+        "volumes/boards/strip/hold_d97_field_s2.d1.weights.json",
+        "volumes/boards/strip/hold_d97_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_scanhold.json"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          2,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.hold",
+      "vary_id": "hold_d97_field_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/scanover",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_scanover.json",
+      "out": "docs/critters/compiled/scanover.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/override_field_s1.pt",
+        "library/parts/override_field_s3.pt",
+        "volumes/boards/strip/override_field_s1.d1.weights.json",
+        "volumes/boards/strip/override_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_scanover.json"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.override",
+      "vary_id": "override_field_s{seed}",
+      "export_sources": []
     }
   ],
   "runtime_selftest": [
