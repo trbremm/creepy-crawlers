@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea, at six distances · Creepy crawlers</title>
+<meta name="description" content="What this project believes, told from a burnt dot on wood to a small animal that wants things: six distances, one drawing that changes as you read.">
+<style>
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,56px);max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(14px,3vw,28px) 40px}
+.idea .stagecol{position:relative}
+.idea .stage{position:sticky;top:14px}
+.idea canvas{display:block;width:100%;aspect-ratio:1.1;border-radius:16px;box-shadow:0 1px 0 var(--line),0 18px 44px -26px rgba(58,34,21,.7)}
+.idea .cap{font:italic 500 16px/1.4 var(--serif);color:var(--mute);margin:10px 4px 0;min-height:2.8em}
+.dist{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.dist:first-of-type{min-height:60vh;justify-content:flex-start;padding-top:0}
+.dist .n{font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lv,var(--acc))}
+.dist h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--serif);margin:6px 0 12px}
+.dist p{font-size:19px;line-height:1.6;max-width:34em;margin:0 0 12px}
+.dist p.line{font:italic 500 clamp(21px,2.4vw,25px)/1.45 var(--serif);color:var(--ink)}
+.dist a.go{font-weight:600}
+@media (max-width:820px){.idea{grid-template-columns:1fr}.idea .stagecol{order:-1;position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:6px}.idea .stage{position:relative;top:0}.idea canvas{aspect-ratio:1.6}.dist{min-height:70vh}}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="idea">
+  <div class="texts">
+    <section class="dist lv-idea" data-scene="burn">
+      <p class="cc-kicker">The idea</p>
+      <h1 class="cc-title">Six distances</h1>
+      <p class="line">The same thought, seen from a burnt dot on a board to a small animal that wants something.</p>
+      <p>Scroll slowly. The drawing beside the words changes with them.</p>
+      <div style="height:5vh"></div>
+      <span class="n">1 · the burner</span>
+      <h2>A mark you cannot take back</h2>
+      <p>On a pyrography board a line is burnt, not drawn. It cannot be rubbed out; you can only draw around it. The grain was in the wood before the first mark, and the drawing works with it.</p>
+      <p>The project keeps that habit. Every result keeps its failures beside it, with the number of runs it rests on. And shape comes first: the grain before the learning.</p>
+    </section>
+
+    <section class="dist lv-volume" data-scene="moire">
+      <span class="n">2 · two combs</span>
+      <h2>A pattern neither of them holds</h2>
+      <p>Lay two regular patterns over each other, a little apart, and a third, larger pattern appears. It is in neither layer. It lives in the relation between them.</p>
+      <p>That was the stubborn idea at the start: that regular patterns meeting across scales could be made into tools for thinking, not only admired. Everything later grew from it. <a class="go" href="../volume/moire.html">The listening tree</a> still uses two rhythms that way.</p>
+    </section>
+
+    <section class="dist lv-volume" data-scene="ring">
+      <span class="n">3 · one rule</span>
+      <h2>A rule small enough to remember</h2>
+      <p>Give every point the same tiny rule: listen to your neighbours, answer them. Lay the points in a ring and a pulse goes round and round: that is a memory. Cut the ring and join it with a half twist, a seam, and the pulse comes back turned over: that is an operation.</p>
+      <p>Nothing was retrained. The shape did it. A loop schooled on 8-bit sums still adds at 128 bits, because it is a loop. <a class="go" href="../volume/seams.html">How seams work</a>.</p>
+    </section>
+
+    <section class="dist lv-creatures" data-scene="bug">
+      <span class="n">4 · the doodle bug</span>
+      <h2>Small animals, because minds start small</h2>
+      <p>Centipedes, flies, a scorpion, a pillbug: dense scribbled bodies, thin quick legs, drawn from memory. A small animal has enough wanting to be interesting and few enough parts to see all of them.</p>
+      <p>So each creature here starts from a feeling, not a motor: what does it sense, what does it need, what should it come to want? Hungry and near food, it wants the food. Which leg reaches is the body's business. <a class="go" href="../#creatures">Meet them</a>.</p>
+    </section>
+
+    <section class="dist lv-parts" data-scene="shelf">
+      <span class="n">5 · the shelf</span>
+      <h2>Skills that compound</h2>
+      <p>Each skill is taught alone, in a small school, then frozen and put on a shelf with a card: what it hears, what it says, how often it was right. Parts meet at a standard port, like plugs.</p>
+      <p>A drawer of good small tools rather than one big machine that cannot be opened. Each new animal should need fewer new things than the last. When something new is needed, a handwritten stand-in holds its place until a schooled part can take it. <a class="go" href="../catalog/">The shelves</a>.</p>
+    </section>
+
+    <section class="dist lv-method" data-scene="lean">
+      <span class="n">6 · leaner, not bigger</span>
+      <h2>A design you can read</h2>
+      <p>None of this is meant to beat large networks. A tangle that scores well tells us little. A ring you can see, a seam you can move, a want you can switch off: those might tell us a little about what thinking is made of.</p>
+      <p class="line">So the measure here is not a score. It is whether you can look inside, and understand.</p>
+      <p><a class="go" href="../method/">The method</a> · <a class="go" href="../journal/">the journal</a> · <a class="go" href="../">back to the animals</a></p>
+    </section>
+  </div>
+  <div class="stagecol"><div class="stage">
+    <canvas id="idea" role="img" aria-label="A drawing that changes with the text: a burnt line, two ring patterns making a moire, a ring with a seam, a doodled bug, parts on a shelf, a small ring beside a tangle."></canvas>
+    <p class="cap" id="cap"></p>
+  </div></div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="idea.js"></script>
+</body>
+</html>

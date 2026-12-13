@@ -1,0 +1,3 @@
+## 2026-12-13 02:30 — Prediction for a stranger arriving on the right beat
+
+Committee crossover. The time director found phase in hypothetical replies. The skeptic found a stranger inherits the rhythm. Combine their tests through the frozen retinal pathway. After five flashes on the left with 65/135 or 135/65 ms alternating gaps, try one flash on either side or stay dark, varying its delay from 40 to 240 ms. Expect opposite phase preferences at 65 and 135 ms with either side, equal cue strengths but opposite lateral commands at the two locations when accepted. If changing location changes strength the temporal answer depends on source after all. Keep a no-history control. Fixed head only. Make a small offline instrument so the owner can ask the question.

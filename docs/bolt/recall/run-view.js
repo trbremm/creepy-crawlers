@@ -266,7 +266,7 @@ function showLessons(){
 }
 function draw(){
   showLessons();
-  $('calibration').textContent='Learned response Â· Left '+Math.round(100*pilots[0].tuner.response[0])+'% Â· Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
+  $('calibration').textContent='Learned response · Left '+Math.round(100*pilots[0].tuner.response[0])+'% · Right '+Math.round(100*pilots[0].tuner.response[1])+'%';
   const layer=Number($('terrain-level').value);
   const places=source?sound.display():[];
   drawArena(pilots,course,terrain.levels[layer],source?{source,places}:null);
@@ -286,7 +286,7 @@ function draw(){
   const r=pilots[0].recall,sum=r.activity[0]+r.activity[1];
   const percent=sum?Math.round(100*r.activity[0]/sum):50;
   $('bar').style.width=percent+'%';
-  $('firm').textContent='Firm '+(sum?percent+'%':'â€”');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'â€”');
+  $('firm').textContent='Firm '+(sum?percent+'%':'—');$('slick').textContent='Slick '+(sum?(100-percent)+'%':'—');
   const pilot=pilots[0];
   const mark=selfMemory.last;
   $('self-mark').textContent=mark ?
@@ -310,7 +310,7 @@ function draw(){
     (automatic ? (active==='ahead' ? 'Ahead · ' : 'Behind · ') : '')+
       'Approach writes '+banks[active].map(v=>(v*100).toFixed(2)+' cm').join(' / ');
   $('signal').textContent=r.write===undefined?'Waiting for motion.':
-    (r.cue==null?'Awaiting acceleration':r.cue.toFixed(2)+' m/sÂ² forward')+' Â· Recall '+(r.write>=0?'+':'')+(100*r.write).toFixed(1)+' cm along heading';
+    (r.cue==null?'Awaiting acceleration':r.cue.toFixed(2)+' m/s² forward')+' · Recall '+(r.write>=0?'+':'')+(100*r.write).toFixed(1)+' cm along heading';
 }
 function applyHistory(){
   const bank=$('history').value;

@@ -1,0 +1,272 @@
+{
+  "outputs": {
+    "original": [
+      [
+        0.0,
+        -0.2874577883284176
+      ],
+      [
+        0.0,
+        0.2874577883284176
+      ]
+    ],
+    "swapped": [
+      [
+        0.0,
+        0.2874577883284176
+      ],
+      [
+        0.0,
+        -0.2874577883284176
+      ]
+    ]
+  },
+  "selection": {
+    "pulse": {
+      "pairs": {
+        "phrase": {
+          "changed": 2,
+          "both_correct": 4,
+          "pairs": 8
+        },
+        "goal": {
+          "changed": 2,
+          "both_correct": 2,
+          "pairs": 8
+        },
+        "role": {
+          "changed": 2,
+          "both_correct": 2,
+          "pairs": 8
+        },
+        "display": {
+          "changed": 6,
+          "both_correct": 2,
+          "pairs": 8
+        }
+      },
+      "hits": 10,
+      "rows": {
+        "0-0-0-0": {
+          "answer": "B",
+          "target": "B",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "0-0-0-1": {
+          "answer": "A",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "0-0-1-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "0-0-1-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "0-1-0-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "0-1-0-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "0-1-1-0": {
+          "answer": "B",
+          "target": "B",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "0-1-1-1": {
+          "answer": "A",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "1-0-0-0": {
+          "answer": "B",
+          "target": "B",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "1-0-0-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        },
+        "1-0-1-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "1-0-1-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "1-1-0-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "1-1-0-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "1-1-1-0": {
+          "answer": "B",
+          "target": "B",
+          "board": "swapped",
+          "pass_both": true
+        },
+        "1-1-1-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        }
+      }
+    },
+    "clash": {
+      "pairs": {
+        "phrase": {
+          "changed": 0,
+          "both_correct": 2,
+          "pairs": 8
+        },
+        "goal": {
+          "changed": 4,
+          "both_correct": 0,
+          "pairs": 8
+        },
+        "role": {
+          "changed": 4,
+          "both_correct": 0,
+          "pairs": 8
+        },
+        "display": {
+          "changed": 4,
+          "both_correct": 0,
+          "pairs": 8
+        }
+      },
+      "hits": 4,
+      "rows": {
+        "0-0-0-0": {
+          "answer": "A",
+          "target": "B",
+          "board": "original",
+          "pass_both": false
+        },
+        "0-0-0-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        },
+        "0-0-1-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "0-0-1-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "0-1-0-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "0-1-0-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "0-1-1-0": {
+          "answer": "A",
+          "target": "B",
+          "board": "original",
+          "pass_both": false
+        },
+        "0-1-1-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        },
+        "1-0-0-0": {
+          "answer": "A",
+          "target": "B",
+          "board": "original",
+          "pass_both": false
+        },
+        "1-0-0-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        },
+        "1-0-1-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "1-0-1-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "1-1-0-0": {
+          "answer": "B",
+          "target": "A",
+          "board": "swapped",
+          "pass_both": false
+        },
+        "1-1-0-1": {
+          "answer": "B",
+          "target": "B",
+          "board": "original",
+          "pass_both": true
+        },
+        "1-1-1-0": {
+          "answer": "A",
+          "target": "B",
+          "board": "original",
+          "pass_both": false
+        },
+        "1-1-1-1": {
+          "answer": "B",
+          "target": "A",
+          "board": "original",
+          "pass_both": false
+        }
+      }
+    }
+  }
+}

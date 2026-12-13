@@ -1,0 +1,7 @@
+## 2026-12-13 02:28 — Prediction for a pillbug that holds still to ask a question
+
+The [friendly shelter](0218-friendly-shelter-makes-the-pillbug-hesitate.md) left a puzzle. Even perfect signed scent growth might be free. Can a small interruption expose whether the bug is earning that growth? [R2](../../rationality/BACKLOG.md) asks whose clock owns a consequence.
+
+Use 50 Hz smooth ground and checkpoints 1-3. Make two movies of the relative shelter vector, one uninterrupted, one with a 15 tick pause at tick 50. Compare a fixed shelter with a rig playing those movies relative to the live bug, cancelling its translation. Same actions and sensory stream to the implant should match to 1e-9 under the original schedule. Pausing at tick 50 should flatten fixed-shelter scent and let the uninterrupted movie grow. The paused movie should fool the test. Move the intervention to tick 30. I expect this to reveal the movie by tick 45. Check actual travel and gait. Even a small coast may spoil a simple flatness test. Report raw drifts and when divergence first exceeds 1e-9, a numerical check only.
+
+The experimenter supplies stops by cutting gainNow at the actuator port. No claim of a learned probe. If the two worlds fail to match before interruption or the fixed shelter keeps approaching under zero drive, inspect the body before interpreting evidence. If the probe works, ask whether the existing implant registers the distinction.

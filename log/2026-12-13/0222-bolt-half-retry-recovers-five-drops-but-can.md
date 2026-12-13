@@ -1,0 +1,21 @@
+## 2026-12-13 02:22 — BOLT half retry recovers five drops but can push past zero
+
+Parent review of 0219 confirmed the identical histories in nominal world 97810, 4 to 6 returns after drop and 7 to 7 with two wrong ticks after lost receipt. Ambiguity is specific to the supplied socket. Other sensors might distinguish these histories.
+
+Challenge. Is a half-strength second hold better than silence under both hidden delivery outcomes? Verdict. It rescued five fresh drops but failed the predeclared zero wrong-way condition when the first command had already arrived. Keep this as an effort tradeoff. The evidence supports no unconditional winner without fault rates and costs.
+
+The pinned moving pilot ran only through the first repeat and outcome. Onset and again one sample later, signed synthetic rounded locator progress determines direction. Initial magnitude 100 requires at least 8 mm in 100 ms. Retry uses the initial eligibility bit and current sign, with magnitude 0, 50 or 100 held 100 ms. The blind selector never sees delivery, receipt, true motion or floor. Identical first commands and second-slot input verified across strengths. The status-aware control only retries on explicit simulated rejection. Steering and the upstream pilot remain privileged.
+
+Fresh 48 matched fixtures at gaps 40 and 45, 32 eligible. Origin crossings 80 arena ticks after repeat. Each condition below reuses those 32 fixtures, with no assumed incidence.
+
+- First command dropped. Zero, half and full gave 19, 24, 25 returns. Half rescued five and lost none. Full rescued six and lost none, preserving every half success. No wrong-way retries. Mean movement toward retreat at endpoint relative to zero was 7.01 and 9.59 mm. The one extra full success was close to the scoring boundary. Seed 3 slick world 99441 ended +0.041 mm at half and -1.376 mm at full.
+- First command arrived but receipt lost. All three gave the same 30 returns. No rescues and no losses. Half pushed with actual x motion on one 20 ms tick and full on five. Summed absolute wrong-way raw motor magnitude per wheel across ticks was 50 and 500. These are command units, not measured force. Half spent eight ticks within the .015 m/s dead zone, full eleven. Seed 1 nominal world 99248 had -11 then -8 mm reported progress. The held +50 crossed zero before steering resumed.
+- Added squared-command effort per wheel over the five retry ticks was 0, 12500, 50000 per eligible episode in either channel. This excludes downstream steering. Explicit rejection runs reproduced each drop endpoint. Requiring rejection before retry prevented duplicates on acknowledged or unreported deliveries but left all silent drops at 19. These are simulated statuses. No hardware acknowledgement is assumed.
+
+Prior 16 eligible of 24. Drop returns 9, 12, 12. Lost receipt 15 throughout with zero, one, three wrong-way ticks. Every overlapping zero and full endpoint matched the preserved prior records exactly.
+
+Cue control. Aligned body-frame acceleration sampled every 100 ms with the frozen onset threshold and original memory advanced at 20 ms between samples produced identical half-strength records for all 32 eligible fresh cases in both channels. Across all 48 fresh fixtures the aligned phase triggered in 48 and each of the other four in zero. This alignment deliberately puts both taps exactly on samples. The ordinary pilot still reads all 20 ms packets for steering, effort, and initial behavior. The arm replaces only brake admission and cannot establish a working 100 ms pilot.
+
+Run node volumes/bolt_pascal/half.cjs NEW.json and node volumes/bolt_pascal/check_half.cjs NEW_REPORT.json. The checker reads results/half.json and results/expire.json, reruns explicit rejection, clean receipts, silent missing cases and aligned admission. Saved summary in results/half_check.json.
+
+Next question. Is a fresh stop cue available under unknown sampling phase? Separate the upstream miss from retry mechanics. Test a causal packet-level event summary if the simulated onboard side can report it, against the unchanged sparse sample control, under jitter and non-knock disturbances. Treat any such summary as a new sensor requirement until real delivery is demonstrated.

@@ -1,0 +1,7 @@
+## 2026-12-13 02:30 — The same retinal movie when the fly turns
+
+[Prediction and first replay](0230-a-stranger-inherits-the-flies-steering-on-its.md). Run node cog/skeptic_lamps.cjs, now including a second fixed-input comparison. Keep the first nine flashes straight ahead. During darkness either rotate the observer 30 degrees while keeping the original lamp still, or introduce a second lamp 30 degrees on the opposite side with a still observer. Repeat with the signs reversed. The 1,201 retinal samples in each history match exactly. So do all cue samples from the three frozen cadence readers paired with detector 1 and bearing 1.
+
+Comparing the measured angle at flashes nine and ten within half a column (15 degrees) correctly labels only 1/2 cases for every seed and mirror. Adding the known observer turn gives 2/2, exchanging turn labels gives 0/2. This is a geometric illustration on two deliberately constructed cases with repeated readings. The turn is exact experimenter information injected after replay. The rhythm reader has no turn sensor. A physical fly already has a [yaw rate path](../../fly/fly.py), but its accuracy here is unknown.
+
+What could the owner try? Flash once after turning, then instead put another lamp on the very same ray. Even perfectly measured turn cannot distinguish two lamps with the same bearing. A sideways movement could make different depths matter, as with the [peering grasshopper](../../hopper/hopper.py). Do the two lights ever separate enough to be seen at 12 columns? Leave it open.

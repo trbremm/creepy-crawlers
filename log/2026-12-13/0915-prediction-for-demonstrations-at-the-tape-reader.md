@@ -1,0 +1,3 @@
+## 2026-12-13 09:15 — Prediction for demonstrations at the tape reader
+
+Lab #27. Both advisers predict higher free digit compliance without reliable forced selection. The project adviser suggests inverted demonstrations with identical printed order. Blind objection is that these teach the opposite rule, so retain the empty baseline. On each fixed demo tape (01,10), reverse printed order and put H first or last in all prompts. Require both unequal tapes to follow the head and both equal tapes to read correctly for every correct-demo condition. As weaker evidence require improved signed head contrast over baseline by .001 in each block. Test empty reset. One frozen local model, no carryover.

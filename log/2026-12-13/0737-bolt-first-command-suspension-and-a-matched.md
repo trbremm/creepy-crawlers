@@ -1,0 +1,25 @@
+## 2026-12-13 07:37 — BOLT first command suspension and a matched brake
+
+Parent reproduced 96 earlier starts, 24 eager false starts versus zero cancelled, 108/144 each delay and cancel, no paired flips, 34 wins and 30 losses vs stock including 22 masked losses. Cancellation was first-ever only. Eager and cancel prior agreement was imposed at the socket and supplied no independent memory validation.
+
+Challenge. Does stopping the old approach while waiting for repeat approval help? Twelve fresh hungry starts, three pilot seeds and two floors, crossed with eleven histories. Simulated 20 ms local detector and ordinary native memory with a common +40 ms validation delay on every peak. A raw repeat within 49 ticks of an accepted peak requests at peak or on approval. Dispatch costs one more tick, so earliest commands are +20 and +60 ms. The raw arm cannot know eventual approval. Only the most recent two already arrived whole-mm positions and whole-degree heading captured at 100 ms cadence and delivered 20 ms later determine signed progress. At least 8 mm along heading permits a command of magnitude 100 opposite that progress, or paired zero for exactly the same interval. We also try zero regardless of progress. Heading alignment and steering retain ideal pose in the pilot. These are synthetic local requirements, not a 100 ms host trigger demonstration.
+
+All initial steering pairs and override commands lock for exactly five ticks. At gap 9 the original hold ends at 117, deferring both zero arms to 117 despite requests at 114 and 116. No brake qualified at gaps 9 or 12. A gap of 50 is outside the repeat port. All twelve short, expired and single controls per group preserved their endpoint signs. On the long repeats, 8/12 qualified per gap. Count of true returns at 80 ticks after repeat follows.
+
+| Gap | Ordinary delay | Raw matched zero | Approved matched zero | Raw brake | Approved brake |
+|---|---:|---:|---:|---:|---:|
+|45|9|9|8|12|10|
+|48|8|9|8|12|10|
+|49|8|9|8|10|10|
+
+Raw brake rescued nine versus ordinary and seven versus raw matched zero. Approved brake rescued five versus ordinary and six versus matched zero. No strict losses for either brake. Zero on all repeats had the same strict counts as matching eligibility. Only four underlying slick starts benefited from raw braking and two from approved. No separation of general floor effects from available failures.
+
+Across 24 eligible approved branches, mean forward travel and projected velocity by approval were 5.215 mm and 130.09 mm/s with uninterrupted steering, 5.209 and 129.81 with raw zero, 5.170 and 127.84 with raw braking. Only one body integration step had changed. At +160 ms these were 19.945 and 112.96 ordinary, 17.213 and 77.67 raw brake, 18.704 and 90.72 approved brake. No negative projected velocity during either five-tick brake. This is measured in the source direction for scoring only.
+
+Follow-up control. An approved brake spans the scheduled first tick of new steering. The original implementation starts a fresh steering hold as soon as the actuator is free. To isolate that restart difference, defer all repeat steering locks through +140 ms, supplying zero at that tick if free. Every eligible arm then starts steering at +160 ms. Relative to this synchronized ordinary control, raw and approved brakes rescued ten and six with no losses. Relative to their matched zero commands the counts were eight and six. Four extra raw rescues persist when restart is held common.
+
+Costs. Positive-tail interference at gaps 45 and 49 received an explicit veto. Raw braking still intervened in 16 of 24 and reduced their approach by 12.44 mm on average, with all signs positive. Approved braking avoided all 16. With both validation samples missing at gap 45, the voter marked unknown, issued no approval and continued ordinary steering. Raw braking intervened on eight of twelve for each hidden label and reduced approach by 11.05 mm. All matched missing-tail endpoints coincided across labels, including ordinary and approved. All twelve true repeats failed and all twelve distractors approached. Missing samples affect only the voter.
+
+Verdict. Zero buys little travel by approval. Earlier braking had a real timing benefit here but unnecessarily interrupted approaches. Keep approval-only as a conservative comparison. Next try rolling the decision forward on a first qualifying rebound at +20 ms with a +40 ms fallback, respecting unknown tails, matched dispatch and locks. Check whether it captures the timing benefit without extra false actions under positive, biphasic and missing tails. Do not equate exact-mimic interference with evidence of a true repeat.
+
+Reproduce with node volumes/bolt_pascal/suspend.cjs NEW.json and node volumes/bolt_pascal/suspend_sync.cjs NEW_SYNC.json. Use node volumes/bolt_pascal/check_suspend.cjs and append ./results/suspend_sync.json for the second count. Matched zeros reuse the executed zero trajectory when eligible and ordinary otherwise. Checker verifies packet times, sign, duration, eligibility, timing, matched missing outcomes and synchronized locks. No hardware commands.

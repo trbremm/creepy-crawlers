@@ -1,0 +1,1164 @@
+{
+  "combined": {
+    "angle+": {
+      "eligible": 20,
+      "gained": 0,
+      "dropped": 0,
+      "starts": 20,
+      "never": {
+        "branches": 200,
+        "success": 157,
+        "rescues": 0,
+        "loss": 0,
+        "retry": 0,
+        "wrong": 0,
+        "retained": 0,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 10,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "meanGainMM": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "always": {
+        "branches": 200,
+        "success": 169,
+        "rescues": 12,
+        "loss": 0,
+        "retry": 200,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 9,
+        "losingStarts": 0,
+        "meanGainMM": 4.201328377302511,
+        "range": [
+          2.1853839453618056,
+          5.898525976137426
+        ]
+      },
+      "acc": {
+        "branches": 200,
+        "success": 167,
+        "rescues": 10,
+        "loss": 0,
+        "retry": 100,
+        "wrong": 0,
+        "retained": 9,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 8,
+        "losingStarts": 0,
+        "meanGainMM": 2.5948819201628495,
+        "range": [
+          0.9464502895011169,
+          4.861249147549934
+        ]
+      },
+      "progress": {
+        "branches": 200,
+        "success": 169,
+        "rescues": 12,
+        "loss": 0,
+        "retry": 193,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 9,
+        "losingStarts": 0,
+        "meanGainMM": 4.05200806981617,
+        "range": [
+          1.5652444903464715,
+          5.898525976137426
+        ]
+      },
+      "change": {
+        "branches": 200,
+        "success": 169,
+        "rescues": 12,
+        "loss": 0,
+        "retry": 163,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 9,
+        "losingStarts": 0,
+        "meanGainMM": 3.457589948054575,
+        "range": [
+          1.1808951454970635,
+          5.898525976137426
+        ]
+      },
+      "either": {
+        "branches": 200,
+        "success": 169,
+        "rescues": 12,
+        "loss": 0,
+        "retry": 174,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 9,
+        "losingStarts": 0,
+        "meanGainMM": 3.7191283460548368,
+        "range": [
+          1.4426255256780138,
+          5.898525976137426
+        ]
+      }
+    },
+    "angle-": {
+      "eligible": 21,
+      "gained": 1,
+      "dropped": 0,
+      "starts": 21,
+      "never": {
+        "branches": 210,
+        "success": 168,
+        "rescues": 0,
+        "loss": 0,
+        "retry": 0,
+        "wrong": 0,
+        "retained": 0,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 9,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "meanGainMM": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "always": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 210,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.353146063323633,
+        "range": [
+          2.0191004028956927,
+          7.2774265765742125
+        ]
+      },
+      "acc": {
+        "branches": 210,
+        "success": 177,
+        "rescues": 9,
+        "loss": 0,
+        "retry": 108,
+        "wrong": 0,
+        "retained": 9,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 7,
+        "losingStarts": 0,
+        "meanGainMM": 2.917216067111504,
+        "range": [
+          0.9041870746148699,
+          7.216740856745683
+        ]
+      },
+      "progress": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 204,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.235750983920935,
+        "range": [
+          1.4138682087745422,
+          7.2774265765742125
+        ]
+      },
+      "change": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 162,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.436272115993599,
+        "range": [
+          0.48313713727080804,
+          7.2774265765742125
+        ]
+      },
+      "either": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 171,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.63612899441355,
+        "range": [
+          0.9041870746148699,
+          7.2774265765742125
+        ]
+      }
+    },
+    "noise+": {
+      "eligible": 21,
+      "gained": 1,
+      "dropped": 0,
+      "starts": 21,
+      "never": {
+        "branches": 210,
+        "success": 168,
+        "rescues": 0,
+        "loss": 0,
+        "retry": 0,
+        "wrong": 0,
+        "retained": 0,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 9,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "meanGainMM": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "always": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 210,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.350734256898222,
+        "range": [
+          2.1031223664771894,
+          7.248283871054378
+        ]
+      },
+      "acc": {
+        "branches": 210,
+        "success": 177,
+        "rescues": 9,
+        "loss": 0,
+        "retry": 105,
+        "wrong": 0,
+        "retained": 9,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 7,
+        "losingStarts": 0,
+        "meanGainMM": 2.885582025990467,
+        "range": [
+          1.1315111928562225,
+          7.194228819419379
+        ]
+      },
+      "progress": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 203,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.214049220458159,
+        "range": [
+          2.1031223664771894,
+          7.2392792615945485
+        ]
+      },
+      "change": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 175,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.7200795348123057,
+        "range": [
+          1.4796576232581777,
+          7.2392792615945485
+        ]
+      },
+      "either": {
+        "branches": 210,
+        "success": 178,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 182,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.893227310495755,
+        "range": [
+          1.4796576232581777,
+          7.2392792615945485
+        ]
+      }
+    },
+    "noise-": {
+      "eligible": 20,
+      "gained": 0,
+      "dropped": 0,
+      "starts": 20,
+      "never": {
+        "branches": 200,
+        "success": 158,
+        "rescues": 0,
+        "loss": 0,
+        "retry": 0,
+        "wrong": 0,
+        "retained": 0,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 9,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "meanGainMM": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "always": {
+        "branches": 200,
+        "success": 168,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 200,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.215956690150589,
+        "range": [
+          2.102572210591171,
+          5.851782925079418
+        ]
+      },
+      "acc": {
+        "branches": 200,
+        "success": 167,
+        "rescues": 9,
+        "loss": 0,
+        "retry": 101,
+        "wrong": 0,
+        "retained": 9,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 7,
+        "losingStarts": 0,
+        "meanGainMM": 2.645894800310462,
+        "range": [
+          0.9001846976092474,
+          4.929889538881968
+        ]
+      },
+      "progress": {
+        "branches": 200,
+        "success": 168,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 195,
+        "wrong": 9,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.1152938571386875,
+        "range": [
+          1.489915277705957,
+          5.851782925079418
+        ]
+      },
+      "change": {
+        "branches": 200,
+        "success": 168,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 163,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.524440199327156,
+        "range": [
+          1.137138568494165,
+          5.423504402315707
+        ]
+      },
+      "either": {
+        "branches": 200,
+        "success": 168,
+        "rescues": 11,
+        "loss": 1,
+        "retry": 171,
+        "wrong": 0,
+        "retained": 11,
+        "retainedLoss": 1,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 1,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.7057101499934193,
+        "range": [
+          1.6579346182992765,
+          5.424082078190532
+        ]
+      }
+    },
+    "all": {
+      "eligible": 82,
+      "gained": 2,
+      "dropped": 0,
+      "starts": 21,
+      "never": {
+        "branches": 820,
+        "success": 651,
+        "rescues": 0,
+        "loss": 0,
+        "retry": 0,
+        "wrong": 0,
+        "retained": 0,
+        "retainedLoss": 0,
+        "newWins": 0,
+        "newLosses": 0,
+        "lostVsAcc": 37,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "meanGainMM": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "always": {
+        "branches": 820,
+        "success": 693,
+        "rescues": 45,
+        "loss": 3,
+        "retry": 820,
+        "wrong": 36,
+        "retained": 44,
+        "retainedLoss": 3,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 3,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.353010696682733,
+        "range": [
+          2.1025447313314647,
+          7.262855223814297
+        ]
+      },
+      "acc": {
+        "branches": 820,
+        "success": 688,
+        "rescues": 37,
+        "loss": 0,
+        "retry": 414,
+        "wrong": 0,
+        "retained": 36,
+        "retainedLoss": 0,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 0,
+        "winningStarts": 8,
+        "losingStarts": 0,
+        "meanGainMM": 2.8700626671520553,
+        "range": [
+          1.0294576508800357,
+          7.205484838082532
+        ]
+      },
+      "progress": {
+        "branches": 820,
+        "success": 693,
+        "rescues": 45,
+        "loss": 3,
+        "retry": 795,
+        "wrong": 36,
+        "retained": 44,
+        "retainedLoss": 3,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 3,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 4.229863674633655,
+        "range": [
+          1.6430375858260402,
+          7.258352919084382
+        ]
+      },
+      "change": {
+        "branches": 820,
+        "success": 693,
+        "rescues": 45,
+        "loss": 3,
+        "retry": 663,
+        "wrong": 0,
+        "retained": 44,
+        "retainedLoss": 3,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 3,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.624293969675326,
+        "range": [
+          1.5662558431953704,
+          7.258352919084382
+        ]
+      },
+      "either": {
+        "branches": 820,
+        "success": 693,
+        "rescues": 45,
+        "loss": 3,
+        "retry": 698,
+        "wrong": 0,
+        "retained": 44,
+        "retainedLoss": 3,
+        "newWins": 1,
+        "newLosses": 0,
+        "lostVsAcc": 3,
+        "winningStarts": 9,
+        "losingStarts": 1,
+        "meanGainMM": 3.8229756924074922,
+        "range": [
+          1.5662558431953704,
+          7.258352919084382
+        ]
+      }
+    }
+  },
+  "examples": [
+    {
+      "world": 142106,
+      "branch": "drop/1/-1",
+      "zero": 5.1381907555972415,
+      "half": -4.19595987245456,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 5.313163953814584,
+          "half": -4.021922303493675,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 5.062650663219664,
+          "half": -4.241551464184314,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 5.414255168078933,
+          "half": -3.9134589892478684,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 5.061192866505795,
+          "half": -4.257954102046083,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142107,
+      "branch": "drop/1/1",
+      "zero": 1.373383980078788,
+      "half": -7.722103014802367,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 1.5316737928128061,
+          "half": -7.52804329572091,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 1.625771947679874,
+          "half": -7.584760078946906,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 1.5553608843652984,
+          "half": -7.5169052728624335,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 1.5388227580610718,
+          "half": -7.685983336016306,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142108,
+      "branch": "drop/0/0",
+      "zero": 3.4056523283561186,
+      "half": -4.2592509838288715,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 2.536573665219557,
+          "half": -5.248868761897022,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 4.226229685141567,
+          "half": -3.30664281258998,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 3.293943851742635,
+          "half": -4.4090993752660195,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 3.619878811991769,
+          "half": -4.054794863378647,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142108,
+      "branch": "drop/1/-1",
+      "zero": 4.761261914933749,
+      "half": -2.6438840447857577,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 3.8504572641190165,
+          "half": -3.702825986396034,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 5.6422084818729505,
+          "half": -1.6462539944639698,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 4.650793780964346,
+          "half": -2.7565233727027403,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 4.958078099478281,
+          "half": -2.488352664771612,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142108,
+      "branch": "drop/1/1",
+      "zero": 2.0697106104709784,
+      "half": -5.792252576632386,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 1.2718507562418275,
+          "half": -6.760767864655078,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 2.859073503166467,
+          "half": -4.874651408924908,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 1.9344954383832478,
+          "half": -5.93546789950794,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 2.3226332255565327,
+          "half": -5.5912324032038745,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142110,
+      "branch": "drop/1/1",
+      "zero": 2.861850625272724,
+      "half": -6.842146088783635,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 2.814035072273322,
+          "half": -6.849313661191486,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 2.881219862946782,
+          "half": -6.749766836381642,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 2.9113777370479683,
+          "half": -6.756165313697818,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 2.8797234819191506,
+          "half": -6.774010998919094,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142111,
+      "branch": "drop/1/1",
+      "zero": 4.0308189929848925,
+      "half": -4.870448317379945,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 3.079972113939023,
+          "half": -5.807629146257941,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 4.74180474001133,
+          "half": -4.044997950420624,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 4.354804428296934,
+          "half": -4.482325009890575,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 3.4376172535871468,
+          "half": -5.397146539837588,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142131,
+      "branch": "drop/5/-1",
+      "zero": 2.6851255260293825,
+      "half": -7.579128031305072,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 2.5161358099649163,
+          "half": -7.781853122366537,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 2.9191386816756757,
+          "half": -7.316119761466882,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 2.7820637011044154,
+          "half": -7.442346236772713,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 2.564146881311683,
+          "half": -7.729196359714972,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142132,
+      "branch": "lost/1/1",
+      "zero": -0.07717382940982916,
+      "half": 0.4233294630945093,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 0.15570676959846225,
+          "half": 0.7276592234229482,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 0
+        },
+        {
+          "name": "angle-",
+          "zero": -0.33435432953062977,
+          "half": 0.08573472416033723,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": -1
+        },
+        {
+          "name": "noise+",
+          "zero": -0.025485665214876677,
+          "half": 0.5298674935421444,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": -1
+        },
+        {
+          "name": "noise-",
+          "zero": -0.2310277352442352,
+          "half": 0.2104965680387243,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": -1
+        }
+      ]
+    },
+    {
+      "world": 142132,
+      "branch": "drop/5/1",
+      "zero": 2.704461369294817,
+      "half": -8.539523687555178,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 2.8593902209991446,
+          "half": -8.290476871690815,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 2.5312167440962674,
+          "half": -8.815468028690042,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 2.7915651405966324,
+          "half": -8.408908486590652,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 2.5546790710441125,
+          "half": -8.733542731725763,
+          "acc": false,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142133,
+      "branch": "drop/1/-1",
+      "zero": 7.953674425077658,
+      "half": -0.1706638095014673,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 7.933407616448732,
+          "half": -0.12629565569247103,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 7.929049664519839,
+          "half": -0.17797191509165422,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 7.9627325357949985,
+          "half": -0.16873581040450017,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 7.977462329269408,
+          "half": -0.18225319554380018,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    },
+    {
+      "world": 142135,
+      "branch": "drop/5/1",
+      "zero": 0.6875651353833306,
+      "half": -9.578785933397224,
+      "variants": [
+        {
+          "name": "angle+",
+          "zero": 0.663869686255026,
+          "half": -9.669384059724312,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "angle-",
+          "zero": 0.7070473532663577,
+          "half": -9.458476865528183,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise+",
+          "zero": 0.7473970384072638,
+          "half": -9.50809549361404,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        },
+        {
+          "name": "noise-",
+          "zero": 0.6283713185354003,
+          "half": -9.635638266006051,
+          "acc": true,
+          "change": true,
+          "either": true,
+          "flip": 1
+        }
+      ]
+    }
+  ]
+}

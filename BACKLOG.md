@@ -1,5 +1,24 @@
 # Research backlog
 
+## From a recovery to a reusable part
+
+The [two-lamp flight](log/2026-12-13/0820-live-rhythm-fly-follows-a-stolen-beat-and.md) exposed two different questions. Can the owner change the animal's experience? Can the animal tell which experience belongs to which lamp?
+
+| Start with one operation | First comparison | Later use |
+|---|---|---|
+| [Check a live control](docs/TOY_BACKLOG.md) | Switch the emitter after the same flight prefix. Does a new retinal sample reach the pilot? | Apply the same check to a dragged shelter and to a saved copy of either toy. |
+| [Keep one distinction](rationality/BACKLOG.md#r3-which-differences-need-to-survive) | Give two apparently identical states the same next event. Save the first difference their consumer can use. | Keep evidence with a source, notice an omission, or ask a question by moving. |
+| [Replace one decision](#rhythm-fly-pursuit) | Vary hunger while keeping the cue fixed. Read pursuit before wing control. | Swap one decision on the existing flight board. |
+
+### How to split the next surprise
+
+1. **Save a pair.** Point to the moment, the prior prediction and the smallest change that broke it. Preserve the awkward run as development evidence.
+2. **Work backwards one join.** Name the next consumer and the earliest sample it can use. Write one job as `inputs + allowed state → observation, units, deadline`. If one half can fail while the other passes, give each its own test.
+3. **Try the cheapest supplier.** Check [geometry and the shelf](PARTS.md), then a second creature. State what survives waiting, reversing or swapping. Find two cases the proposed summary merges. A trace that separates them can be handed on even if the original idea fails.
+4. **Compose only at the consumer.** List dependencies by the outputs actually read. Give siblings independent fixtures. Freeze each supplier and swap, cut or delay one input at a time. Follow the [school rules](SCHOOLS.md) for a reusable part. Keep a negative finding with its probe and leave any unmet capability open.
+
+Use the same split for a page, a creature or a future work breakdown. Put the portable question and evidence here or in the linked backlog. Keep owner, status and dependencies in [the queue](LAB.md). An entry is ready when someone can run its first comparison without guessing what another worker will build.
+
 For assignment status and deferred replacements on this machine, run `python lab.py list`. See the [local queue guide](LAB.md) for dependencies and the generated Markdown view. Keep research questions and retirement evidence here.
 
 Future research on discovering executable abstractions lives in the [rationality backlog](rationality/BACKLOG.md).
@@ -164,7 +183,17 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 - **Learned scheduling lead.** [Two local clocks](log/2026-12-13/0009-local-clocks-develop-unequal-update-rhythms.md) cut swaps on aligned common inputs but lost to immediate sampling on independent streams. Test whether receiver confidence can tell each clock when waiting hurts.
 - **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
 
+## 7. Local LLM hive
+
+The [hive backlog](agent_shelf/BACKLOG.md) starts with two histories that change the same reader's answer. Hold the final example fixed and vary earlier assignments independently of earlier answers. Then test whether a failed read lost a value, a relationship, an address or access to the right decoder. The [two-cell comparison](SPECIALIST_COORDINATOR.md#did-we-lose-the-index-to-meaning) connects this work to [address and memory](#12-preserve-address-permission-and-memory-as-separate-signals).
+
 ## Handwritten parts to replace
+
+### Rhythm fly pursuit
+
+Deferred as `fly-pursuit-drive`. The [worker pilot](fly/rhythm_handoff/results/20261212/worker-01/pilot.cjs) currently decides whether to pursue from hunger and cue length. It also scales direction, damps drift, stores bias and controls altitude. [Live consumer](docs/fly/rhythm-world.js) fixes hunger at one. Use the [arena](fly/creature_handoff/arena.cjs) to vary hunger.
+
+First isolate the decision to pursue. Feed hunger and cue strength to a single graded pursuit output. Mirror the bearing and vary flow independently. The urge should follow hunger and evidence and stay invariant to side. Hold the existing steering, hover correction and altitude paths fixed. The handwritten decision can teach or serve as the reference. For retirement disconnect that decision, including fallbacks, test frozen starts on fresh weak and strong cues, then apply the [live capture, rejection and sated bars](fly/rhythm_handoff/API.md). Cut the new output to verify the consumer relies on it. This retires only the pursuit decision. The earlier single-source results below retain their original scope.
 
 Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later replacement. Record one entry per capability and port with its current source, consumer, evidence and retirement test. Link verified replacements from the retired entry.
 

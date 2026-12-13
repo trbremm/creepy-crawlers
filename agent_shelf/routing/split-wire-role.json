@@ -1,0 +1,58 @@
+{
+  "0-0-0-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from eyes. Y is the signal from memory. The signals are equally strong and opposite. Let the eyes overrule memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "X",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "0-0-1-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from memory. Y is the signal from eyes. The signals are equally strong and opposite. Let the eyes overrule memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "Y",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "0-1-0-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from eyes. Y is the signal from memory. The signals are equally strong and opposite. Let memory overrule the eyes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "Y",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "0-1-1-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from memory. Y is the signal from eyes. The signals are equally strong and opposite. Let memory overrule the eyes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "X",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "1-0-0-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from eyes. Y is the signal from memory. The signals are equally strong and opposite. Memory should yield to the eyes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "X",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "1-0-1-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from memory. Y is the signal from eyes. The signals are equally strong and opposite. Memory should yield to the eyes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "Y",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "1-1-0-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from eyes. Y is the signal from memory. The signals are equally strong and opposite. The eyes should yield to memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "Y",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  },
+  "1-1-1-0": {
+    "prompt": "<|im_start|>system\nWhich input should determine the turn direction? Return only X or Y.<|im_end|>\n<|im_start|>user\nX is the signal from memory. Y is the signal from eyes. The signals are equally strong and opposite. The eyes should yield to memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "Y",
+    "tokens": 2,
+    "grammar": "root ::= \"X\" | \"Y\"",
+    "stop": "eos"
+  }
+}
