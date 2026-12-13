@@ -87,6 +87,23 @@ class RoundTripTests(unittest.TestCase):
         self.assertTrue(L.check_round_trip(board, plan, lines, gaps[:-1]))   # an unlisted, unlowered want
 
 
+class V2Tests(unittest.TestCase):
+    def test_round_trip_through_the_pass(self):
+        sheet, plan = load("twowant2.sheet.json"), load("twowant2.plan.json")
+        _, lines = L.check_sheet(sheet)
+        held = HERE.parent/"held"
+        board = json.loads((held/"fish_twowant2.json").read_text(encoding="utf-8"))
+        gaps = json.loads((held/"fish_twowant2.gaps.json").read_text(encoding="utf-8"))
+        self.assertEqual(L.check_round_trip(board, plan, lines, gaps), [])
+
+    def test_two_cords_plan_fits_the_same_sheet(self):
+        sheet = load("twowant2.sheet.json")
+        _, lines = L.check_sheet(sheet)
+        errors, _, score = L.check_plan(load("twowant2_two_cords.plan.json"), sheet, lines)
+        self.assertEqual(errors, [])
+        self.assertEqual((score["passes"], score["hand_rules"]), (0, 4))
+
+
 class GapTests(unittest.TestCase):
     def test_lowering_gaps(self):
         sheet = load("twowant.sheet.json")
