@@ -1,0 +1,1322 @@
+{
+  "reference": {
+    "degrees": {
+      "hip_pitch": 4.189100074643277,
+      "hip_roll": -13.575217023531499,
+      "hip_yaw": 1.6645834066881966,
+      "spine_roll": -0.4740075377369374,
+      "spine_pitch": -1.2033555036137547,
+      "spine_yaw": 10.13156142161707,
+      "right_shoulder_roll": -13.912167473636861,
+      "right_shoulder_pitch": 4.660034212928839,
+      "right_elbow": -12.920938167038539,
+      "left_shoulder_pitch": 19.674643345336744,
+      "left_elbow": 36.731613103896585
+    },
+    "landing": [
+      -24.51012949520424,
+      11.200838341485817,
+      0.0,
+      0.27135076379526435,
+      18.722783542060665,
+      0.0
+    ],
+    "planted": [
+      4,
+      -4
+    ],
+    "return_advance": 0.12,
+    "hold_gains": [
+      4,
+      2
+    ]
+  },
+  "points": [
+    "pelvis",
+    "abdomen",
+    "chest",
+    "neck_base",
+    "head",
+    "right_thigh",
+    "right_shin",
+    "right_foot",
+    "right_heel",
+    "right_toe",
+    "right_upper_arm",
+    "right_forearm",
+    "right_hand",
+    "right_fingertips",
+    "left_thigh",
+    "left_shin",
+    "left_foot",
+    "left_heel",
+    "left_toe",
+    "left_upper_arm",
+    "left_forearm",
+    "left_hand",
+    "left_fingertips"
+  ],
+  "dt": 0.002,
+  "grid": [
+    {
+      "scale": 0.0,
+      "rank": [
+        0,
+        0.08940972122468868,
+        -1.0
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 0.0,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.296,
+            "interval": [
+              0.656,
+              0.952
+            ],
+            "freed": true,
+            "returned_fraction": 0.0,
+            "recovered": false,
+            "peak_gap": 0.09329137177626318,
+            "first_loss": 1.058,
+            "first_extra": 1.708
+          },
+          "soft_intact": true,
+          "final_loaded": 0.0,
+          "first_violation": 5.408,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.08940972122468868,
+          "worst_time": 4.358,
+          "last_loaded": 0.0,
+          "violation": 5.408,
+          "clipped": 2214
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 0.0,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.304,
+            "interval": [
+              0.654,
+              0.958
+            ],
+            "freed": true,
+            "returned_fraction": 0.0,
+            "recovered": false,
+            "peak_gap": 0.09458029570136686,
+            "first_loss": 1.048,
+            "first_extra": 1.674
+          },
+          "soft_intact": true,
+          "final_loaded": 0.0,
+          "first_violation": 5.382,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.09555562655866645,
+          "worst_time": 4.358,
+          "last_loaded": 0.0,
+          "violation": 5.382,
+          "clipped": 2214
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 0.0,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.304,
+            "interval": [
+              0.654,
+              0.958
+            ],
+            "freed": true,
+            "returned_fraction": 0.0,
+            "recovered": false,
+            "peak_gap": 0.09467999032081305,
+            "first_loss": 1.048,
+            "first_extra": 1.67
+          },
+          "soft_intact": true,
+          "final_loaded": 0.0,
+          "first_violation": 5.378,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.09584173956676854,
+          "worst_time": 4.358,
+          "last_loaded": 0.0,
+          "violation": 5.378,
+          "clipped": 2214
+        }
+      ]
+    },
+    {
+      "scale": 0.75,
+      "rank": [
+        3,
+        0.0717855750295709,
+        -0.25
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 0.75,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.25,
+            "interval": [
+              0.662,
+              0.912
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07665753631020514,
+            "first_loss": 1.628,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.0717855750295709,
+          "worst_time": 4.366,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 0.75,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.256,
+            "interval": [
+              0.658,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07880930009332093,
+            "first_loss": 1.238,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.07742089686952025,
+          "worst_time": 4.364,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 0.75,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.258,
+            "interval": [
+              0.658,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07906225988523084,
+            "first_loss": 1.218,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.07802086987245001,
+          "worst_time": 4.364,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        }
+      ]
+    },
+    {
+      "scale": 0.875,
+      "rank": [
+        3,
+        0.06507800306032832,
+        -0.125
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 0.875,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.242,
+            "interval": [
+              0.664,
+              0.906
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07204424038466284,
+            "first_loss": null,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.06507800306032832,
+          "worst_time": 4.368,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 0.875,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.246,
+            "interval": [
+              0.662,
+              0.908
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07423034296251521,
+            "first_loss": null,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.06989636173415649,
+          "worst_time": 4.366,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 0.875,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.246,
+            "interval": [
+              0.662,
+              0.908
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07443955731104951,
+            "first_loss": null,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.07054589246068771,
+          "worst_time": 4.366,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "rank": [
+        2,
+        0.0,
+        -0.0
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 1.0,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.06604319863150158,
+            "first_loss": 0.408,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.408,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 62
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 1.0,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.236,
+            "interval": [
+              0.666,
+              0.902
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.068697807612336,
+            "first_loss": null,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.059466881199536366,
+          "worst_time": 4.388,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 1.0,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.236,
+            "interval": [
+              0.666,
+              0.902
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.06926898455967728,
+            "first_loss": null,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": true,
+          "held": true,
+          "worst_entry": 0.06101523262294693,
+          "worst_time": 4.392,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 0
+        }
+      ]
+    },
+    {
+      "scale": 1.125,
+      "rank": [
+        0,
+        0.0,
+        -0.125
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 1.125,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.05857444905881601,
+            "first_loss": 0.354,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.354,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 243
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 1.125,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.06203200007541446,
+            "first_loss": 0.364,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.364,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 146
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 1.125,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.062447425659190356,
+            "first_loss": 0.364,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.364,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 128
+        }
+      ]
+    },
+    {
+      "scale": 1.25,
+      "rank": [
+        0,
+        0.0,
+        -0.25
+      ],
+      "rows": [
+        {
+          "seed": 6681,
+          "flip": false,
+          "scale": 1.25,
+          "first": {
+            "seconds": 0.242,
+            "interval": [
+              0.674,
+              0.916
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07528746507855422,
+            "first_loss": 1.17,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 0.0,
+            "recovered": false,
+            "peak_gap": 0.09894357717881544,
+            "first_loss": 0.342,
+            "first_extra": 2.378
+          },
+          "soft_intact": true,
+          "final_loaded": 0.0,
+          "first_violation": 5.502,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.342,
+          "last_loaded": 0.0,
+          "violation": 5.502,
+          "clipped": 534
+        },
+        {
+          "seed": 6683,
+          "flip": false,
+          "scale": 1.25,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.07475199653113052,
+            "first_loss": 1.176,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 0.0,
+            "recovered": false,
+            "peak_gap": 0.052994929864032043,
+            "first_loss": 0.348,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 0.0,
+          "first_violation": 7.732,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.348,
+          "last_loaded": 0.0,
+          "violation": 7.732,
+          "clipped": 1188
+        },
+        {
+          "seed": 6687,
+          "flip": false,
+          "scale": 1.25,
+          "first": {
+            "seconds": 0.24,
+            "interval": [
+              0.674,
+              0.914
+            ],
+            "freed": true,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.0746295270542341,
+            "first_loss": 1.178,
+            "first_extra": null
+          },
+          "second": {
+            "seconds": 0.0,
+            "interval": null,
+            "freed": false,
+            "returned_fraction": 1.0,
+            "recovered": true,
+            "peak_gap": 0.05352660194961567,
+            "first_loss": 0.35,
+            "first_extra": null
+          },
+          "soft_intact": true,
+          "final_loaded": 1.0,
+          "first_violation": null,
+          "passed": false,
+          "held": false,
+          "worst_entry": 0.0,
+          "worst_time": 4.35,
+          "last_loaded": 1.0,
+          "violation": null,
+          "clipped": 615
+        }
+      ]
+    }
+  ],
+  "selected": 0.75,
+  "runs": [
+    {
+      "seed": 6711,
+      "flip": false,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.246,
+        "interval": [
+          0.672,
+          0.918
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07699532281445663,
+        "first_loss": 1.158,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.234,
+        "interval": [
+          0.67,
+          0.904
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.0707852088054697,
+        "first_loss": null,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.05552105565735023,
+      "worst_time": 4.37,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6711,
+      "flip": true,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.246,
+        "interval": [
+          0.672,
+          0.918
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07699532281445656,
+        "first_loss": 1.158,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.234,
+        "interval": [
+          0.67,
+          0.904
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07078520880547033,
+        "first_loss": null,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.05552105565735625,
+      "worst_time": 4.37,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6713,
+      "flip": false,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.242,
+        "interval": [
+          0.674,
+          0.916
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07529514664054683,
+        "first_loss": 1.17,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.25,
+        "interval": [
+          0.662,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07661548932522626,
+        "first_loss": 1.628,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.07165640870100277,
+      "worst_time": 4.366,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6713,
+      "flip": true,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.242,
+        "interval": [
+          0.674,
+          0.916
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07529514664054676,
+        "first_loss": 1.17,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.25,
+        "interval": [
+          0.662,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07661548932522572,
+        "first_loss": 1.628,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.07165640870100057,
+      "worst_time": 4.366,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6717,
+      "flip": false,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.236,
+        "interval": [
+          0.676,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.0736469856167402,
+        "first_loss": 1.19,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.264,
+        "interval": [
+          0.656,
+          0.92
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.08150028211816004,
+        "first_loss": 1.164,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.08534319008935769,
+      "worst_time": 4.364,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6717,
+      "flip": true,
+      "scale": 0.75,
+      "first": {
+        "seconds": 0.236,
+        "interval": [
+          0.676,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07364698561674024,
+        "first_loss": 1.19,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.264,
+        "interval": [
+          0.656,
+          0.92
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.0815002821181598,
+        "first_loss": 1.164,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.08534319008935837,
+      "worst_time": 4.364,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6711,
+      "flip": false,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.246,
+        "interval": [
+          0.672,
+          0.918
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07699532281445663,
+        "first_loss": 1.158,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.0,
+        "interval": null,
+        "freed": false,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.05679417443466239,
+        "first_loss": 0.348,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": false,
+      "held": false,
+      "worst_entry": 0.0,
+      "worst_time": 4.348,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 283
+    },
+    {
+      "seed": 6711,
+      "flip": true,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.246,
+        "interval": [
+          0.672,
+          0.918
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07699532281445656,
+        "first_loss": 1.158,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.0,
+        "interval": null,
+        "freed": false,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.05679417443466271,
+        "first_loss": 0.348,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": false,
+      "held": false,
+      "worst_entry": 0.0,
+      "worst_time": 4.348,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 283
+    },
+    {
+      "seed": 6713,
+      "flip": false,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.242,
+        "interval": [
+          0.674,
+          0.916
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07529514664054683,
+        "first_loss": 1.17,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.0,
+        "interval": null,
+        "freed": false,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.06597657901349625,
+        "first_loss": 0.406,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": false,
+      "held": false,
+      "worst_entry": 0.0,
+      "worst_time": 4.406,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 63
+    },
+    {
+      "seed": 6713,
+      "flip": true,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.242,
+        "interval": [
+          0.674,
+          0.916
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07529514664054676,
+        "first_loss": 1.17,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.0,
+        "interval": null,
+        "freed": false,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.0659765790134947,
+        "first_loss": 0.406,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": false,
+      "held": false,
+      "worst_entry": 0.0,
+      "worst_time": 4.406,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 63
+    },
+    {
+      "seed": 6717,
+      "flip": false,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.236,
+        "interval": [
+          0.676,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.0736469856167402,
+        "first_loss": 1.19,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.244,
+        "interval": [
+          0.662,
+          0.906
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07235711961277712,
+        "first_loss": null,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.06950645833277538,
+      "worst_time": 4.368,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    },
+    {
+      "seed": 6717,
+      "flip": true,
+      "scale": 1.0,
+      "first": {
+        "seconds": 0.236,
+        "interval": [
+          0.676,
+          0.912
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07364698561674024,
+        "first_loss": 1.19,
+        "first_extra": null
+      },
+      "second": {
+        "seconds": 0.244,
+        "interval": [
+          0.662,
+          0.906
+        ],
+        "freed": true,
+        "returned_fraction": 1.0,
+        "recovered": true,
+        "peak_gap": 0.07235711961277862,
+        "first_loss": null,
+        "first_extra": null
+      },
+      "soft_intact": true,
+      "final_loaded": 1.0,
+      "first_violation": null,
+      "passed": true,
+      "held": true,
+      "worst_entry": 0.069506458332776,
+      "worst_time": 4.368,
+      "last_loaded": 1.0,
+      "violation": null,
+      "clipped": 0
+    }
+  ]
+}

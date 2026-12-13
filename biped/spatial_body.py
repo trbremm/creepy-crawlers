@@ -58,6 +58,16 @@ class SpatialBody:
             raise ValueError('terrain fixtures require the human morphology')
         if morphology == 'foundation':
             self.model = mujoco.MjModel.from_xml_string(xml())
+        elif morphology == 'toddler':
+            if growth is not None or stance != 1.0:
+                raise ValueError('the fixed kneeling toddler has no growth or stance parameters')
+            if __package__:
+                from .toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
+            else:
+                from toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
+            self.model = mujoco.MjModel.from_xml_string(toddler_xml())
+            self.hands = {side: int(self.model.body(side + '_hand').geomadr[0])
+                          for side in ('right', 'left')}
         elif morphology == 'human':
             path = Path(__file__).with_name('human_spatial.xml')
             if growth is not None or stance != 1.0:
@@ -94,6 +104,9 @@ class SpatialBody:
         # Fall line: the adult's .55 m pelvis height, scaled with a grown body.
         z0 = float(self.data.xpos[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'pelvis'), 2])
         self.fall_z = .55 if (growth is None and stance == 1.0) else .55 * z0 / .9275
+
+        if morphology == 'toddler':
+            self.fall_z = FALL_HEIGHT_FRACTION * z0
 
     def vestibular(self):
         """Head-frame angular velocity (rad/s) and specific force (m/s²)."""
