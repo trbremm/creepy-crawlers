@@ -19,6 +19,7 @@ request to the sheet's author for a checkable form), never guessed. `shares[].ke
 as "a = x, b = y" run too: the decoded ports must separate the two states.
 """
 import argparse
+from fractions import Fraction
 import copy
 import json
 import math
@@ -281,12 +282,106 @@ def keep_apart(sheet, built, inputs=("s", "v")):
     return rows
 
 
+def _group(name):
+    """want__label__tag with the copy number dropped (moving-mean taps a1..a16 are one group)"""
+    return "__".join(name.split("__")[:3]).rstrip("0123456789") if "__" in name else name.rstrip("0123456789")
+
+
+def mutants(board):
+    """standard wrong builds generated from the board's structure (report-only, the hive lesson that a
+    suite is judged by the wrong builds it kills): per node group (<want>__<label>__<tag>) the first literal
+    negated and doubled and the first delayed link set to 0 and +1; per family of indexed uses (joint0..)
+    the middle member's same-typed inputs swapped and its indexed inputs read from the next index."""
+    out = []
+    for mpath, mod in board["modules"].items():
+        seen_lit, seen_del = set(), set()
+        for name, node in mod["nodes"].items():
+            ins = node.get("inputs")
+            if not isinstance(ins, list):
+                continue
+            g = _group(name)
+            for i, x in enumerate(ins):
+                if isinstance(x, dict) and "value" in x and g not in seen_lit:
+                    seen_lit.add(g)
+                    v = Fraction(x["value"])
+                    for tag, nv in (("negated", -v), ("doubled", 2*v)):
+                        if nv != v:
+                            out.append((f"{mpath}:{name} literal {x['value']} {tag}", mpath, name, i, {"value": str(nv)}))
+                if isinstance(x, dict) and "delay" in x and g not in seen_del:
+                    seen_del.add(g)
+                    for nd in sorted({0, x["delay"] + 1} - {x["delay"]}):
+                        out.append((f"{mpath}:{name} delay {x['delay']} -> {nd}", mpath, name, i, dict(x, delay=nd)))
+        fams = {}
+        for name, node in mod["nodes"].items():
+            if "use" in node and name[-1:].isdigit():
+                fams.setdefault(name.rstrip("0123456789"), []).append(int(name[len(name.rstrip("0123456789")):]))
+        for fam, ks in fams.items():
+            k = sorted(ks)[len(ks)//2]
+            name = f"{fam}{k}"
+            ins = mod["nodes"][name]["inputs"]
+            child = board["modules"][mod["nodes"][name]["use"]]["inputs"]
+            keys = sorted(ins)
+            for i, a in enumerate(keys):
+                for b in keys[i+1:]:
+                    if child[a] == child[b]:
+                        out.append((f"{mpath}:{name} inputs {a} and {b} swapped", mpath, name, "swap", (a, b)))
+            for key, src in ins.items():
+                nxt = re.sub(rf"(?<!\d){k}(?=(\.|$))", str(k + 1 if k + 1 in ks else k - 1), src)
+                if nxt != src:
+                    out.append((f"{mpath}:{name}.{key} reads {nxt} instead of {src}", mpath, name, key, nxt))
+    return out
+
+
+def _apply(board, m):
+    _, mpath, name, where, what = m
+    b = copy.deepcopy(board)
+    node = b["modules"][mpath]["nodes"][name]
+    if where == "swap":
+        x, y = what
+        node["inputs"][x], node["inputs"][y] = node["inputs"][y], node["inputs"][x]
+    else:
+        node["inputs"][where] = what
+    return b
+
+
+def mutation_report(sheet, board, limit=None, log=None):
+    """{mutant: [wants whose clash failed]}; an empty list is a survivor (a wrong build no row tells apart)"""
+    rows = {}
+    for m in mutants(board)[:limit]:
+        try:
+            r = clashes(sheet, _apply(board, m))
+        except Exception as err:      # a mutant the compiler refuses is not a test of the sheet
+            rows[m[0]] = f"refused: {str(err)[:80]}"
+            continue
+        rows[m[0]] = [x["want"] for x in r if x["status"] == "fail"]
+        if log:
+            log(f"{'killed' if rows[m[0]] else 'SURVIVED':9} {m[0]}  {rows[m[0]] or ''}")
+    return rows
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="python -m volumes.clash", description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("sheet")
     cli.add_argument("board")
+    cli.add_argument("--mutants", action="store_true", help="report which standard wrong builds the clashes kill")
+    cli.add_argument("--max", type=int, default=None, help="at most this many mutants")
     a = cli.parse_args(argv)
+    if a.mutants:
+        rep = mutation_report(json.loads(Path(a.sheet).read_bytes()), json.loads(Path(a.board).read_bytes()),
+                              a.max, log=lambda t: print(t, flush=True))
+        tried = {k: v for k, v in rep.items() if isinstance(v, list)}
+        live = [k for k, v in tried.items() if not v]
+        per = {}
+        for v in tried.values():
+            for w in v:
+                per[w] = per.get(w, 0) + 1
+        print(f"\nkilled {len(tried) - len(live)} of {len(tried)} ({len(rep) - len(tried)} refused by the compiler)")
+        for w, n in sorted(per.items()):
+            print(f"  {w:40} kills {n}")
+        for k in live:
+            print(f"question for the sheet: which clash tells apart a build where {k}?")
+        return 0
     rows = clashes(json.loads(Path(a.sheet).read_bytes()), json.loads(Path(a.board).read_bytes()))
     for r in rows:
         print(f"{r['status']:13} {r['want']:40} {r.get('why') or r.get('ranges') or r.get('separation')}")
