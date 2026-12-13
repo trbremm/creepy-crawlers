@@ -404,9 +404,29 @@
          "port": "s_k",
          "reads": "magnitude",
          "tick": 40
+        },
+        {
+         "arrive": [
+          0,
+          8
+         ],
+         "case": 0,
+         "element": 0,
+         "level": 0.2,
+         "port": "s_k"
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 11,
+         "level": 0.2,
+         "port": "s_k"
         }
        ],
-       "rules_out": "a joint that loses the steer, flips it, scales it (a halved gain gives about 0.2), or hears vigour as steer (case 2)",
+       "rules_out": "a joint that loses the steer, flips it, scales it (a halved gain gives about 0.2), or hears vigour as steer (case 2); or one that delivers it too late: the first joint within half a beat (8 ticks), the tail within one beat (15). A deadline, not a window: separate cords arrive sooner (tail at 12) than the shared one (steer 8, vigour 14)",
        "situations": [
         {
          "s": 0.4,
@@ -473,9 +493,29 @@
          "port": "v_k",
          "reads": "magnitude",
          "tick": 40
+        },
+        {
+         "arrive": [
+          0,
+          8
+         ],
+         "case": 0,
+         "element": 0,
+         "level": 0.5,
+         "port": "v_k"
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 11,
+         "level": 0.5,
+         "port": "v_k"
         }
        ],
-       "rules_out": "a joint that loses the vigour or hears steer as vigour (case 2)",
+       "rules_out": "a joint that loses the vigour or hears steer as vigour (case 2); or one that delivers it too late: the first joint within half a beat (8 ticks), the tail within one beat (15). A deadline, not a window: separate cords arrive sooner (tail at 12) than the shared one (steer 8, vigour 14)",
        "situations": [
         {
          "s": 0,
@@ -603,9 +643,121 @@
          "port": "bends",
          "reads": "magnitude",
          "tick": 0
+        },
+        {
+         "case": 4,
+         "interval": [
+          [
+           0.007,
+           0.013
+          ],
+          [
+           0.017,
+           0.023
+          ],
+          [
+           0.027,
+           0.033
+          ],
+          [
+           0.037,
+           0.043
+          ],
+          [
+           0.047,
+           0.053
+          ],
+          [
+           0.057,
+           0.063
+          ],
+          [
+           0.067,
+           0.073
+          ],
+          [
+           0.077,
+           0.083
+          ],
+          [
+           0.087,
+           0.093
+          ],
+          [
+           0.097,
+           0.103
+          ],
+          [
+           0.107,
+           0.113
+          ],
+          [
+           0.117,
+           0.123
+          ]
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 5,
+         "interval": [
+          [
+           -0.009,
+           -0.003
+          ],
+          [
+           -0.015,
+           -0.009
+          ],
+          [
+           -0.021,
+           -0.015
+          ],
+          [
+           -0.027,
+           -0.021
+          ],
+          [
+           -0.033,
+           -0.027
+          ],
+          [
+           -0.039,
+           -0.033
+          ],
+          [
+           -0.045,
+           -0.039
+          ],
+          [
+           -0.051,
+           -0.045
+          ],
+          [
+           -0.057,
+           -0.051
+          ],
+          [
+           -0.063,
+           -0.057
+          ],
+          [
+           -0.069,
+           -0.063
+          ],
+          [
+           -0.075,
+           -0.069
+          ]
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
         }
        ],
-       "rules_out": "vigour that does not scale the wave (0.2 vs 0.08), or steer leaning the wrong way (-0.12); or a joint that reads another joint's wave (case 3, per joint)",
+       "rules_out": "vigour that does not scale the wave (0.2 vs 0.08), or steer leaning the wrong way (-0.12); or a joint that reads another joint's wave (case 3, per joint); or a joint that reads another joint's vigour or steer (cases 4, 5)",
        "situations": [
         {
          "s_k": 0,
@@ -644,6 +796,46 @@
           0.55,
           0.6
          ]
+        },
+        {
+         "note": "vigour differs per joint",
+         "s_k": 0,
+         "tick": 0,
+         "v_k": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6
+         ],
+         "y": 0.5
+        },
+        {
+         "note": "steer differs per joint",
+         "s_k": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6
+         ],
+         "tick": 0,
+         "v_k": 0,
+         "y": 0.5
         }
        ]
       },
