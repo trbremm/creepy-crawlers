@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "description": "A count in two digits (owner 12-13 18:40: seams to separate the remainder). b = (n + m/K)/K: for n ticks a switch lets a into the bucket (coarse digit); at the seam the remainder's m ticks let a/K in (fine digit); negative turns the whole input over. Read bucket / K. 2K ticks for 1/K^2 precision.",
+ "parts": {
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "digits",
+ "modules": {
+  "digits": {
+   "parameters": {
+    "inv_k": "1/4"
+   },
+   "inputs": {
+    "a": "dip64",
+    "coarse": "dip64",
+    "finer": "dip64",
+    "negative": "dip64"
+   },
+   "nodes": {
+    "av": {
+     "op": "dip_x",
+     "inputs": [
+      "@a"
+     ]
+    },
+    "fine": {
+     "op": "scale",
+     "inputs": [
+      "av.out",
+      {
+       "value": {
+        "param": "inv_k"
+       }
+      }
+     ]
+    },
+    "zero": {
+     "op": "scale",
+     "inputs": [
+      "av.out",
+      {
+       "value": "0"
+      }
+     ]
+    },
+    "cp": {
+     "op": "switch",
+     "inputs": [
+      "@coarse",
+      "av.out",
+      "zero.out"
+     ]
+    },
+    "fp": {
+     "op": "switch",
+     "inputs": [
+      "@finer",
+      "fine.out",
+      "zero.out"
+     ]
+    },
+    "g": {
+     "op": "plus",
+     "inputs": [
+      "cp.out",
+      "fp.out"
+     ]
+    },
+    "gs": {
+     "op": "scale",
+     "inputs": [
+      "g.out",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "gg": {
+     "op": "switch",
+     "inputs": [
+      "@negative",
+      "gs.out",
+      "g.out"
+     ]
+    },
+    "acc": {
+     "op": "plus",
+     "inputs": [
+      "gg.out",
+      {
+       "from": "acc.out",
+       "delay": 1
+      }
+     ]
+    },
+    "lacc": {
+     "op": "add",
+     "inputs": [
+      "gg.out",
+      {
+       "from": "lacc.out",
+       "delay": 1
+      }
+     ]
+    },
+    "read": {
+     "op": "scale",
+     "inputs": [
+      "acc.out",
+      {
+       "value": {
+        "param": "inv_k"
+       }
+      }
+     ]
+    },
+    "ab": {
+     "op": "x_of",
+     "inputs": [
+      "read.out"
+     ]
+    }
+   },
+   "outputs": {
+    "ab": {
+     "type": "dip64",
+     "source": "ab.out"
+    },
+    "learned_bucket": {
+     "type": "arrow64",
+     "source": "lacc.out"
+    }
+   }
+  }
+ }
+}

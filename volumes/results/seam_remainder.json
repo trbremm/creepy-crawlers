@@ -1,0 +1,174 @@
+{
+ "plane": {
+  "a b (sum x), exact plus": {
+   "rms_per_tick": [
+    0.6336,
+    0.321,
+    0.0328,
+    0.0233,
+    0.0224,
+    0.0212,
+    0.0202,
+    0.0196,
+    0.0191,
+    0.0189
+   ],
+   "settled_tick": 3,
+   "rms_end": 0.0189
+  },
+  "a b (sum x), shelf adder": {
+   "rms_per_tick": [
+    0.3176,
+    0.4936,
+    0.3189,
+    0.0715,
+    0.0281,
+    0.0258,
+    0.0248,
+    0.0242,
+    0.0236,
+    0.0232
+   ],
+   "settled_tick": 5,
+   "rms_end": 0.0232
+  },
+  "sqrt(1-a2) b (sum y), exact plus": {
+   "rms_per_tick": [
+    0.9251,
+    0.4717,
+    0.0497,
+    0.035,
+    0.0317,
+    0.0299,
+    0.0285,
+    0.0276,
+    0.0269,
+    0.0265
+   ],
+   "settled_tick": 3,
+   "rms_end": 0.0265
+  },
+  "sqrt(1-a2) b (sum y), shelf adder": {
+   "rms_per_tick": [
+    0.4694,
+    0.6981,
+    0.4709,
+    0.119,
+    0.0408,
+    0.0258,
+    0.0218,
+    0.02,
+    0.0188,
+    0.0189
+   ],
+   "settled_tick": 5,
+   "rms_end": 0.0189
+  },
+  "-sqrt(1-a2) sqrt(1-b2) (seam x), exact plus": {
+   "rms_per_tick": [
+    0.683,
+    0.2263,
+    0.0722,
+    0.0393,
+    0.0383,
+    0.0387,
+    0.0379,
+    0.0371,
+    0.0365,
+    0.0362
+   ],
+   "settled_tick": 4,
+   "rms_end": 0.0362
+  },
+  "-sqrt(1-a2) sqrt(1-b2) (seam x), shelf adder": {
+   "rms_per_tick": [
+    0.6825,
+    0.6834,
+    0.1891,
+    0.0915,
+    0.048,
+    0.0421,
+    0.0404,
+    0.0396,
+    0.0389,
+    0.0384
+   ],
+   "settled_tick": 5,
+   "rms_end": 0.0384
+  },
+  "a sqrt(1-b2) (seam y), exact plus": {
+   "rms_per_tick": [
+    0.4606,
+    0.1512,
+    0.0466,
+    0.0256,
+    0.0274,
+    0.0278,
+    0.0273,
+    0.0268,
+    0.0264,
+    0.0262
+   ],
+   "settled_tick": 3,
+   "rms_end": 0.0262
+  },
+  "a sqrt(1-b2) (seam y), shelf adder": {
+   "rms_per_tick": [
+    0.4606,
+    0.4752,
+    0.1345,
+    0.0681,
+    0.0462,
+    0.0459,
+    0.0452,
+    0.0449,
+    0.0444,
+    0.0441
+   ],
+   "settled_tick": 5,
+   "rms_end": 0.0441
+  }
+ },
+ "count": {
+  "two digits K=3": {
+   "ticks": 6,
+   "rms": 0.0193
+  },
+  "two digits K=4": {
+   "ticks": 8,
+   "rms": 0.0104
+  },
+  "two digits K=6": {
+   "ticks": 12,
+   "rms": 0.0041
+  },
+  "two digits K=8": {
+   "ticks": 16,
+   "rms": 0.0026
+  },
+  "one digit K=6": {
+   "ticks": 6,
+   "rms": 0.0279
+  },
+  "one digit K=8": {
+   "ticks": 8,
+   "rms": 0.0198
+  },
+  "one digit K=9": {
+   "ticks": 9,
+   "rms": 0.0193
+  },
+  "one digit K=16": {
+   "ticks": 16,
+   "rms": 0.0104
+  },
+  "one digit K=36": {
+   "ticks": 36,
+   "rms": 0.0041
+  },
+  "one digit K=64": {
+   "ticks": 64,
+   "rms": 0.0026
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "description": "A pre-charged plane multiplier (owner 12-13 18:37: 'pre trigger the multiplier with a capacitor'). b becomes an angle through the shelf number-to-angle cell; the arrow a (length 0.4, the adder's schooled range) is twisted both ways by that angle, the twists added by the shelf field adder and halved: x = a b. Three read-outs differ only in what stores the angle: live (the cell itself), sample-and-hold (switch on load, exact geometry), and the shelf hold part.",
+ "parts": {
+  "angle": {
+   "kernel": "strip",
+   "id": "nangle_avg3x_s2",
+   "density": 1
+  },
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  },
+  "hold": {
+   "kernel": "strip",
+   "id": "hold_d97_field_s1",
+   "density": 1
+  }
+ },
+ "entry": "precharged",
+ "modules": {
+  "precharged": {
+   "inputs": {
+    "a": "arrow64",
+    "b": "dip64",
+    "load": "dip64"
+   },
+   "nodes": {
+    "A": {
+     "op": "scale",
+     "inputs": [
+      "@a",
+      {
+       "value": "1"
+      }
+     ]
+    },
+    "bc": {
+     "op": "clip_dip",
+     "inputs": [
+      "@b",
+      {
+       "value": 1
+      }
+     ]
+    },
+    "bx": {
+     "op": "dip_x",
+     "inputs": [
+      "bc.out"
+     ]
+    },
+    "u": {
+     "op": "angle",
+     "inputs": [
+      "bx.out"
+     ]
+    },
+    "held": {
+     "op": "switch",
+     "inputs": [
+      "@load",
+      "u.out",
+      {
+       "from": "held.out",
+       "delay": 1
+      }
+     ]
+    },
+    "us": {
+     "op": "scale",
+     "inputs": [
+      "u.out",
+      {
+       "value": "2/5"
+      }
+     ]
+    },
+    "lh": {
+     "op": "hold",
+     "inputs": [
+      "us.out"
+     ]
+    },
+    "live_bar": {
+     "op": "mirror_y",
+     "inputs": [
+      {
+       "from": "u.out",
+       "delay": 1
+      }
+     ]
+    },
+    "live_up": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      {
+       "from": "u.out",
+       "delay": 1
+      }
+     ]
+    },
+    "live_dn": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      "live_bar.out"
+     ]
+    },
+    "live_sum": {
+     "op": "add",
+     "inputs": [
+      "live_up.out",
+      "live_dn.out"
+     ]
+    },
+    "live_half": {
+     "op": "scale",
+     "inputs": [
+      "live_sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "live_ab": {
+     "op": "x_of",
+     "inputs": [
+      "live_half.out"
+     ]
+    },
+    "sh_bar": {
+     "op": "mirror_y",
+     "inputs": [
+      {
+       "from": "held.out",
+       "delay": 1
+      }
+     ]
+    },
+    "sh_up": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      {
+       "from": "held.out",
+       "delay": 1
+      }
+     ]
+    },
+    "sh_dn": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      "sh_bar.out"
+     ]
+    },
+    "sh_sum": {
+     "op": "add",
+     "inputs": [
+      "sh_up.out",
+      "sh_dn.out"
+     ]
+    },
+    "sh_half": {
+     "op": "scale",
+     "inputs": [
+      "sh_sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "sh_ab": {
+     "op": "x_of",
+     "inputs": [
+      "sh_half.out"
+     ]
+    },
+    "lh_bar": {
+     "op": "mirror_y",
+     "inputs": [
+      {
+       "from": "lh.out",
+       "delay": 1
+      }
+     ]
+    },
+    "lh_up": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      {
+       "from": "lh.out",
+       "delay": 1
+      }
+     ]
+    },
+    "lh_dn": {
+     "op": "rotate",
+     "inputs": [
+      "A.out",
+      "lh_bar.out"
+     ]
+    },
+    "lh_sum": {
+     "op": "add",
+     "inputs": [
+      "lh_up.out",
+      "lh_dn.out"
+     ]
+    },
+    "lh_half": {
+     "op": "scale",
+     "inputs": [
+      "lh_sum.out",
+      {
+       "value": "1/2"
+      }
+     ]
+    },
+    "lh_ab": {
+     "op": "x_of",
+     "inputs": [
+      "lh_half.out"
+     ]
+    }
+   },
+   "outputs": {
+    "live": {
+     "type": "dip64",
+     "source": "live_ab.out"
+    },
+    "held": {
+     "type": "dip64",
+     "source": "sh_ab.out"
+    },
+    "learned_hold": {
+     "type": "dip64",
+     "source": "lh_ab.out"
+    },
+    "angle": {
+     "type": "arrow64",
+     "source": "u.out"
+    },
+    "stored": {
+     "type": "arrow64",
+     "source": "held.out"
+    }
+   }
+  }
+ }
+}

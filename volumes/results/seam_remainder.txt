@@ -1,0 +1,18 @@
+plane  a b (sum x), exact plus                              settled at tick 3  rms end 0.0189
+plane  a b (sum x), shelf adder                             settled at tick 5  rms end 0.0232
+plane  sqrt(1-a2) b (sum y), exact plus                     settled at tick 3  rms end 0.0265
+plane  sqrt(1-a2) b (sum y), shelf adder                    settled at tick 5  rms end 0.0189
+plane  -sqrt(1-a2) sqrt(1-b2) (seam x), exact plus          settled at tick 4  rms end 0.0362
+plane  -sqrt(1-a2) sqrt(1-b2) (seam x), shelf adder         settled at tick 5  rms end 0.0384
+plane  a sqrt(1-b2) (seam y), exact plus                    settled at tick 3  rms end 0.0262
+plane  a sqrt(1-b2) (seam y), shelf adder                   settled at tick 5  rms end 0.0441
+count  two digits K=3       {'ticks': 6, 'rms': 0.0193}
+count  two digits K=4       {'ticks': 8, 'rms': 0.0104}
+count  two digits K=6       {'ticks': 12, 'rms': 0.0041}
+count  two digits K=8       {'ticks': 16, 'rms': 0.0026}
+count  one digit K=6        {'ticks': 6, 'rms': 0.0279}
+count  one digit K=8        {'ticks': 8, 'rms': 0.0198}
+count  one digit K=9        {'ticks': 9, 'rms': 0.0193}
+count  one digit K=16       {'ticks': 16, 'rms': 0.0104}
+count  one digit K=36       {'ticks': 36, 'rms': 0.0041}
+count  one digit K=64       {'ticks': 64, 'rms': 0.0026}
