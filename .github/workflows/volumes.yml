@@ -19,13 +19,14 @@ jobs:
         run: |
           python -S -m unittest volumes.test_artifacts volumes.test_tensor_ir volumes.test_mixed volumes.test_strip
           python -m unittest volumes.test_shelves volumes.test_door
+          pip install numpy && python -m unittest volumes.test_ranges   # range audit, warning only (volumes/ranges.py)
           python -m volumes.door   # shelf door report, warning only (volumes/PLAN_ir.md)
           python -m volumes.door --boards   # all boards, report only until the legacy fly boards retire
           python -m volumes.door --boards --strict --match 'strip_*.json'   # board gate, owner decision D1 (12-12)
           python -S volumes/check_engine.py
           python -S -m volumes build volumes/examples/latch.json --target drf --out latch.json
           python -S -m volumes verify latch.json
-          for name in relay strip_relay fly strip_fly mixed strip_mixed strip_glue strip_stand strip_gear; do
+          for name in relay strip_relay fly strip_fly mixed strip_mixed strip_glue strip_stand strip_gear strip_toddler_support; do
             python -S -m volumes build volumes/boards/$name.json --out $name.json
             python -S -m volumes verify $name.json
             python -S -m volumes native $name.json --out $name-native

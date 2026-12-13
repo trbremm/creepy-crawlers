@@ -8,22 +8,24 @@ function draw(){
  el('output').textContent=checking ? checkTime().toFixed(3)+' s' : (t.value/50).toFixed(2)+' s'
  el('#reading').textContent=checking ? 'Lighter knee region: '+Math.min(loads[2],loads[3]).toFixed(1)+'% of body weight' : ''
  c.clearRect(0,0,960,490)
+ if(window.Pyro)Pyro.kit(c).ground(960,490,4);else{c.fillStyle='#ead6ab';c.fillRect(0,0,960,490)}
  const xy=([x,y,z])=>[300+660*y,412-660*z]
- const right=third ? (+t.value>=200 && +t.value<400) : (+t.value>=200)!==(choice.selectedIndex===1);const gold='#ffb765', blue='#71d6cd', pale='#e7e4d7'
+ const right=third ? (+t.value>=200 && +t.value<400) : (+t.value>=200)!==(choice.selectedIndex===1);const gold='#b4461a', blue='#346e78', pale='#ecd9b3', ink='#3a2210'   // the pyrography board: ember and sea washes, burnt ink
  function line(ids,color,width){
   c.beginPath()
   ids.forEach(i=>c.lineTo(...xy(p[i])))
-  c.strokeStyle=color;c.lineWidth=width;c.lineCap=c.lineJoin='round';c.stroke()
+  c.lineCap=c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=width+3;c.stroke()
+  c.strokeStyle=color;c.lineWidth=width;c.stroke()
  }
- c.fillStyle='#45616c';c.fillRect(0,412,600,2)
+ c.fillStyle=ink;c.fillRect(0,412,600,2)
  line([9,7,6,5,0,14,15,16,18],blue,17)
  line([0,1,2,3,4],pale,31)
  line([10,3,19],pale,19)
  line([10,11,12,13],right?gold:blue,15)
  line([19,20,21,22],right?blue:gold,15)
- c.beginPath();c.arc(...xy(p[4]),40,0,2*Math.PI);c.fillStyle=pale;c.fill()
- function label(str,x,y,color=pale,size=21){
-  c.fillStyle=color;c.font=size+'px system-ui';c.fillText(str,x,y)
+ c.beginPath();c.arc(...xy(p[4]),40,0,2*Math.PI);c.fillStyle=pale;c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke()
+ function label(str,x,y,color=ink,size=21){
+  c.fillStyle=color;c.font='italic '+size+'px Alegreya, Georgia, serif';c.fillText(str,x,y)
  }
  label(right?'Right palm clearance':'Left palm clearance',620,60)
  label(Math.max(0,gap).toFixed(1)+' mm',620,112,gold,42)

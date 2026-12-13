@@ -183,6 +183,10 @@ The owner raised these in the project chat on 12-12 between 21:45 and 21:52. The
 - **Learned scheduling lead.** [Two local clocks](log/2026-12-13/0009-local-clocks-develop-unequal-update-rhythms.md) cut swaps on aligned common inputs but lost to immediate sampling on independent streams. Test whether receiver confidence can tell each clock when waiting hurts.
 - **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
 
+## 7. Local LLM hive
+
+The [hive backlog](agent_shelf/BACKLOG.md) starts with two histories that change the same reader's answer. Hold the final example fixed and vary earlier assignments independently of earlier answers. Then test whether a failed read lost a value, a relationship, an address or access to the right decoder. The [two-cell comparison](SPECIALIST_COORDINATOR.md#did-we-lose-the-index-to-meaning) connects this work to [address and memory](#12-preserve-address-permission-and-memory-as-separate-signals).
+
 ## Handwritten parts to replace
 
 ### Rhythm fly pursuit

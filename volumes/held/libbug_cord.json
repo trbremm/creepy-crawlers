@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "description": "The cord of critters library bug B at 8 segments (library/compose.py Chain, as Brain runs it): one strip of two field-relay pieces (volumes/assemblies/libbug_cord_B8.json), the steer of the previous tick at the head, and the join field fed one tick late by the arrow of the slice before it (a tap). Outputs: the steer each segment hears (arrow x). The seek, legs and the rest of the bug stay in the body. Kept in volumes/held/, not boards/: its pieces frelay_L1H3_s1/s3 are not marked ready, so the board gate refuses it until the pool lead on the field relay in the critters bug is verified (debt/pool/2026-12-12-field-relay-and-field-angle-hold-the-legs-turn.md).",
+ "parts": {
+  "cord": {
+   "kernel": "strip",
+   "id": "libbug_cord_B8",
+   "density": 1
+  }
+ },
+ "entry": "cord",
+ "modules": {
+  "cord": {
+   "inputs": {
+    "steer": "dip64"
+   },
+   "nodes": {
+    "head": {
+     "op": "dip_x",
+     "inputs": [
+      "@steer"
+     ]
+    },
+    "cord": {
+     "op": "cord",
+     "inputs": [
+      {
+       "from": "head.out",
+       "delay": 1
+      },
+      {
+       "from": "t4.out",
+       "delay": 1
+      }
+     ]
+    },
+    "t2": {
+     "op": "cord@2",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t3": {
+     "op": "cord@3",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t4": {
+     "op": "cord@4",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t6": {
+     "op": "cord@6",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t7": {
+     "op": "cord@7",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t8": {
+     "op": "cord@8",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "t9": {
+     "op": "cord@9",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "seg0": {
+     "op": "x_of",
+     "inputs": [
+      "cord.out"
+     ]
+    },
+    "seg1": {
+     "op": "x_of",
+     "inputs": [
+      "t2.out"
+     ]
+    },
+    "seg2": {
+     "op": "x_of",
+     "inputs": [
+      "t3.out"
+     ]
+    },
+    "seg3": {
+     "op": "x_of",
+     "inputs": [
+      "t4.out"
+     ]
+    },
+    "seg4": {
+     "op": "x_of",
+     "inputs": [
+      "t6.out"
+     ]
+    },
+    "seg5": {
+     "op": "x_of",
+     "inputs": [
+      "t7.out"
+     ]
+    },
+    "seg6": {
+     "op": "x_of",
+     "inputs": [
+      "t8.out"
+     ]
+    },
+    "seg7": {
+     "op": "x_of",
+     "inputs": [
+      "t9.out"
+     ]
+    }
+   },
+   "outputs": {
+    "seg0": {
+     "type": "dip64",
+     "source": "seg0.out"
+    },
+    "seg1": {
+     "type": "dip64",
+     "source": "seg1.out"
+    },
+    "seg2": {
+     "type": "dip64",
+     "source": "seg2.out"
+    },
+    "seg3": {
+     "type": "dip64",
+     "source": "seg3.out"
+    },
+    "seg4": {
+     "type": "dip64",
+     "source": "seg4.out"
+    },
+    "seg5": {
+     "type": "dip64",
+     "source": "seg5.out"
+    },
+    "seg6": {
+     "type": "dip64",
+     "source": "seg6.out"
+    },
+    "seg7": {
+     "type": "dip64",
+     "source": "seg7.out"
+    }
+   }
+  }
+ }
+}

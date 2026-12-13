@@ -17,6 +17,8 @@ means; it's the intentionality." Boards are one route. Knowing why a part works 
 The project began as "regular, multiscale patterns (like moiré) as tools for machine learning", and grew into **volumetric networks**:
 neurons placed in space that hear each other by distance, with structure that can be seen, cut and joined.
 
+The [owner's account of the early research](MOIRE_HISTORY.txt) records both the failed shortcuts and the recurring question. When patterns overlap, which relationships can a reader still use at a different scale? The odometer, clap game and volume experiments offer different ways to test that. Treat the historical account as a starting point for finding evidence.
+
 ## Decisions in force
 
 | Date | Decision | Where |
@@ -147,6 +149,7 @@ neurons placed in space that hear each other by distance, with structure that ca
 - Chooser + dial (LOG 2026-12-09 evening): by which option is kept, the chooser alone holds 0.83-0.91 of tie scenes once settled (120-tick holds, ½x-3x); the dial board holds worse (0.45-0.63). Dial suits few fixed options.
 - Next: train "pick the best" (clear winners scored hard) with wide/faint options and ½x, retest in the web; then antenna commit / decision selector; then adaptation, pacemaker, modulatory types.
 ### 3f. BOLT, the rolling robot and its twin (`sphero/`, toy `docs/bolt/`): **active since 12-10, the featured toy**
+- **12-13 · [BOLT braking simulation](log/2026-12-13/0908-bolt-brake-timing-forecast-versus-fixed-early.md) · stopped.** Choosing between early and late braking returned on the same 38 of 46 eligible paths as always braking early. The [experiment archive](volumes/bolt_pascal/README.md) records sensor limits and false retreats. The live pilot is unchanged.
 - **12-13 · [Knock twice](cns/BOLT.md).** Simulated planar integration of a learned onset, two temporal readers, meadow needs and gates, and shelf steering. At a 720 ms gap the hungry ball crossed back past its start in 72/72 fresh cases versus 0/72 without prior evidence. Sensitization is taught. Physical polarity, timing and odometry remain unverified. [Play](docs/bolt/echo.html)
 - A planar virtual twin of a Sphero BOLT / SPRK+ and a PC Bluetooth host that drive the same controller interface. Work so far: bump attribution, motion shortfall and release cues, a reverse-pulse withdrawal, approach and light-place memory, a terrain cascade on the shelf OR volume and listening router, shell taps and a helical "ear".
 - **Evidence level:** simulator, fixed replay and fake transport. The live withdrawal ran with the simulator supplying the blocked cue, the need and the pulse ([log 12-12 11:13](log/2026-12-12/1113-bolt-body-can-withdraw-under-ideal-cue.md)). A hardware scan found no robot on 12-12; physical traces are pending ([research debt](debt/research/2026-12-12-bolt-real-floor-trials.md)).
@@ -159,7 +162,8 @@ neurons placed in space that hear each other by distance, with structure that ca
 ### 3h. The hive: routing questions between local language models (`agent_shelf/routing/`): **started 12-12**
 - A director asks one of three frozen Qwen3 1.7B contexts (add, distance, maximum) or a generalist; small word networks learn which to ask. Replays need only Python and NumPy.
 - Results on 12-12 (one model checkpoint, fixed question banks): a [learned router ties the strongest fixed reader](log/2026-12-12/1727-hive-router-ties-its-strongest-fixed-reader-on.md); restricting replies to digits turns some rejected replies into wrong numbers; choosing the operation first, then exact arithmetic, scored 9/12 with three classifier seeds and 11–12/12 with a Qwen label plus lookup ([log 17:47](log/2026-12-12/1747-hive-chooses-an-operation-before-verified.md), [README](agent_shelf/routing/README.md)).
-- Not yet connected to volumes or creatures; where it joins the volume method is an open question for the owner.
+- On 12-13 the [eight-world replay](log/2026-12-13/0850-replaying-the-hive-s-eight-worlds.md) connected two readers to the frozen fly adder. Swapping signal strengths reversed all four disagreements across three checkpoints. Exact addition agreed. This establishes a gain effect on fixed inputs. Live use and learned trust remain open.
+- [Hive backlog](agent_shelf/BACKLOG.md) · [Try the recorded context experiment](docs/hive/index.html). Next isolate which part of the history changes a choice while holding its ending fixed.
 
 ### 4. Tentacle (`walk/tentacle_toy/`, `LOG_tentacle.md`): **toy published; one school paused**
 - "Touch school" mode (push, wrap, grab, deliver) is live in the Ink tentacle page and in `docs/tentacle/` (REVIEW 12-07 08:55).

@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "description": "The toddler's support sums (biped/growth_support.py Support) as a wiring file: two shelf field adders, the balance and the levelling law, each fed its two arrows times the input scale S and read back times 1/S. S = 2, the scale verified live in PR 248 (the toddler's own default 0.5 runs the adders cold: volumes/ranges.py, log 2026-12-13 09:17). Arrows in law units; the sums come one tick late.",
+ "parts": {
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "support",
+ "modules": {
+  "support": {
+   "parameters": {
+    "S": "2",
+    "INV_S": "1/2"
+   },
+   "inputs": {
+    "bal_a": "arrow64",
+    "bal_b": "arrow64",
+    "lev_a": "arrow64",
+    "lev_b": "arrow64"
+   },
+   "nodes": {
+    "bal_a_in": {
+     "op": "scale",
+     "inputs": [
+      "@bal_a",
+      {
+       "value": {
+        "param": "S"
+       }
+      }
+     ]
+    },
+    "bal_b_in": {
+     "op": "scale",
+     "inputs": [
+      "@bal_b",
+      {
+       "value": {
+        "param": "S"
+       }
+      }
+     ]
+    },
+    "bal_sum": {
+     "op": "add",
+     "inputs": [
+      "bal_a_in.out",
+      "bal_b_in.out"
+     ]
+    },
+    "bal_out": {
+     "op": "scale",
+     "inputs": [
+      "bal_sum.out",
+      {
+       "value": {
+        "param": "INV_S"
+       }
+      }
+     ]
+    },
+    "lev_a_in": {
+     "op": "scale",
+     "inputs": [
+      "@lev_a",
+      {
+       "value": {
+        "param": "S"
+       }
+      }
+     ]
+    },
+    "lev_b_in": {
+     "op": "scale",
+     "inputs": [
+      "@lev_b",
+      {
+       "value": {
+        "param": "S"
+       }
+      }
+     ]
+    },
+    "lev_sum": {
+     "op": "add",
+     "inputs": [
+      "lev_a_in.out",
+      "lev_b_in.out"
+     ]
+    },
+    "lev_out": {
+     "op": "scale",
+     "inputs": [
+      "lev_sum.out",
+      {
+       "value": {
+        "param": "INV_S"
+       }
+      }
+     ]
+    }
+   },
+   "outputs": {
+    "bal": {
+     "type": "arrow64",
+     "source": "bal_out.out"
+    },
+    "lev": {
+     "type": "arrow64",
+     "source": "lev_out.out"
+    }
+   }
+  }
+ }
+}
