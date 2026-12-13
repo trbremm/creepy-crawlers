@@ -165,15 +165,19 @@ def settle(st, p, mode='link', steps=int(os.environ.get('SETTLE_STEPS', '150')),
     ref = FP.CloudStrip([None if c == 'F' else p for c in LAY], 1.0, np.random.default_rng(seed), sigma=0.0)
     if mode == 'rowsum':                      # no fitting: each part point's incoming links scaled so its row sum equals the 1x cloud's at the nearest angle
         g = rowsum_gain(st, ref); st.W = st.W * g[:, None]; return float(g.std())
-    X, _ = teacher_inputs(); y1 = run(ref, X).detach(); W0 = st.W.clone()
-    e = torch.zeros(1 if mode == 'global' else st.N, 1 if mode in ('point', 'global') else st.N, requires_grad=True); opt = torch.optim.Adam([e], lr=0.05)
+    X, _ = teacher_inputs(); y1 = run(ref, X).detach(); W0 = st.W.clone(); rd0 = st.rd.clone()
+    e = torch.zeros(1 if mode == 'global' else st.N, 1 if mode in ('point', 'global', 'readout') else st.N, requires_grad=True); opt = torch.optim.Adam([e], lr=0.05)
     rng = np.random.default_rng(seed + 1); crop = 80
     for it in range(steps):
         idx = torch.tensor(rng.integers(0, X.shape[0], 8)); w0 = int(rng.integers(0, X.shape[1] - crop))
-        st.W = W0 * (1 + torch.tanh(e)); h = st.zeros(8); out = []
+        if mode == 'readout': st.rd = rd0 * (1 + torch.tanh(e))
+        else: st.W = W0 * (1 + torch.tanh(e))
+        h = st.zeros(8); out = []
         for t in range(crop): h, ar = st.step(h, X[idx, w0 + t]); out.append(ar[:, OUTS, 0])
         loss = ((torch.stack(out, 1) - y1[idx, w0:w0 + crop])[:, 10:] ** 2).mean(); opt.zero_grad(); loss.backward(); opt.step()
-    st.W = (W0 * (1 + torch.tanh(e))).detach(); return float(loss)
+    if mode == 'readout': st.rd = (rd0 * (1 + torch.tanh(e))).detach()
+    else: st.W = (W0 * (1 + torch.tanh(e))).detach()
+    return float(loss)
 
 
 def rowsum_gain(st, ref, lo=0.25, hi=4.0):

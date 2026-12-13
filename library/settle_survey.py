@@ -29,17 +29,23 @@ def slow_fields(B, T, nf, rng):
 @torch.enable_grad()
 def fit(st, ref, mode, rng):
     if mode == 'rowsum': st.W = st.W * L.rowsum_gain(st, ref)[:, None]; return
-    nf = len(st.fidx); W0 = st.W.clone(); B, T = 8, 40
-    e = torch.zeros(1 if mode == 'global' else st.N, 1 if mode in ('point', 'global') else st.N, requires_grad=True); opt = torch.optim.Adam([e], lr=0.05)
+    # controls (log 1203 owed): 'shuf' = per-link factors fitted to the 1x strip's answers to OTHER inputs (shuffled targets);
+    # 'readout' = one gain per point on the read-out only (same freedom as 'point', links untouched)
+    nf = len(st.fidx); W0 = st.W.clone(); rd0 = st.rd.clone(); B, T = 8, 40; base = 'link' if mode == 'shuf' else mode
+    e = torch.zeros(1 if base == 'global' else st.N, 1 if base in ('point', 'global', 'readout') else st.N, requires_grad=True); opt = torch.optim.Adam([e], lr=0.05)
     for it in range(STEPS):
         f = slow_fields(B, T, nf, rng) if nf else None
+        g = slow_fields(B, T, nf, rng) if (nf and mode == 'shuf') else f
         with torch.no_grad():
             h = ref.zeros(B); ys = []
-            for t in range(T): h, ar = ref.step(h, f[:, t] if nf else None); ys.append(ar)
-        st.W = W0 * (1 + torch.tanh(e)); h = st.zeros(B); xs = []
+            for t in range(T): h, ar = ref.step(h, g[:, t] if nf else None); ys.append(ar)
+        if mode == 'readout': st.rd = rd0 * (1 + torch.tanh(e))
+        else: st.W = W0 * (1 + torch.tanh(e))
+        h = st.zeros(B); xs = []
         for t in range(T): h, ar = st.step(h, f[:, t] if nf else None); xs.append(ar)
         loss = ((torch.stack(xs, 1) - torch.stack(ys, 1))[:, 5:] ** 2).mean(); opt.zero_grad(); loss.backward(); opt.step()
-    st.W = (W0 * (1 + torch.tanh(e))).detach()
+    if mode == 'readout': st.rd = (rd0 * (1 + torch.tanh(e))).detach()
+    else: st.W = (W0 * (1 + torch.tanh(e))).detach()
 
 
 def route(mode, m, seed):
@@ -85,9 +91,11 @@ def predict(names):
 
 def ladder(name):
     meta, _ = load(name); key, sgn = MAIN[meta['job']]; res = dict(part=name, key=key, sign=sgn, m=M, clouds=CLOUDS, steps=STEPS); t0 = time.time()
-    route('exact1', 1.0, 4242); res['exact1'] = AE.test(name); PT.Strip = AE._Plain
+    prev = f'{OUT}/{name}.json'
+    if os.environ.get('TAG') and os.path.exists(prev): res['exact1'] = json.load(open(prev))['exact1']
+    else: route('exact1', 1.0, 4242); res['exact1'] = AE.test(name); PT.Strip = AE._Plain
     print(name, 'exact 1x', res['exact1'], flush=True)
-    for mode in ('none', 'rowsum', 'global', 'point', 'link'):
+    for mode in os.environ.get('RUNGS', 'none,rowsum,global,point,link').split(','):
         sc = []
         for c in range(CLOUDS):
             route(mode, M, 3000 + c)
