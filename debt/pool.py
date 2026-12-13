@@ -26,7 +26,7 @@ PASSING = ('verified', 'reframed')
 SECTIONS = ('## Claim', '## Rerun', '## Unproven', '## Verify against', '## Thread')
 EVIDENCE = re.compile(r'(log/|results/|https?://|\.json|\.jsonl|\.txt)')
 
-CRITERIA = """Tick what applies and say why the rest do not. A verdict note lists the ones checked and links the evidence.
+CRITERIA = """Tick only what the Claim's own numbers show, and say why the rest do not apply (LESSONS.md L34). A verdict note lists the ones checked and links the evidence.
 - [ ] Rerun from the recorded command and commit reproduces the claimed numbers.
 - [ ] At least 3 independent training seeds per learned arm, early failures counted.
 - [ ] Fresh worlds, placements or inputs that did not select the model or tune the rule.
@@ -163,6 +163,11 @@ def cmd_submit(args):
                 f'## Unproven\nWhat this evidence does not cover yet.\n\n## Verify against\n{CRITERIA}\n\n'
                 f'## Thread\n### {day} {hm} · {who} · submit\n\n')
     print(os.path.relpath(path, ROOT).replace(os.sep, '/'))
+    try:                                                           # lessons that bear on this claim (lookup.py, 2026-12-13)
+        sys.path.insert(0, ROOT); import lookup
+        lookup.brief(title)
+    except Exception:
+        pass
 
 
 def cmd_list():

@@ -20,6 +20,15 @@ jobs:
         run: python debt/show.py
       - name: Verification pool (verdicts independent; new ready parts need a verified lead)
         run: python debt/pool.py check --strict
+      - name: Lessons index (LESSONS.md format, ids, evidence links, length cap) and lookup tests
+        run: |
+          python lookup.py --check
+          python -m unittest test_lookup
+      - name: Lesson reflexes fired by this change (report only, LESSONS.md)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
+          python lookup.py --diff FETCH_HEAD || true
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
         run: python docs/tools/site.py check
       - name: Hive routing offline checks

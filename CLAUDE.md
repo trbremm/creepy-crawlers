@@ -28,6 +28,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
 ## Where to find things
 
+- **`LESSONS.md`** and **`python lookup.py <words>`**: what the project already learned, one line each with evidence, and one search over lessons, shelf, datasheets, schools, pool and log. **Run it before you design, wire or tune** ([AGENTS.md](AGENTS.md#before-you-build-look-up-then-say-what-you-reused-owner-2026-12-13)).
 - **`ROADMAP.md`**: the goal, the decisions in force, every line of work with its status, and links to every plan. **Start here.**
 - **`PARTS.md`**: datasheets of finished and near-finished parts (what goes in and out, where each is exact, how many seeds).
 - **`log/`**: every run with its numbers. `log/<day>/` holds one file per entry (from 2026-12-08), `log/<day>.md` one file per earlier day; `python log/show.py` gives the index. `LOG.md` is only a pointer now. `LOG_arena.md` and `LOG_tentacle.md` hold the logs of two branches merged on 12-06.

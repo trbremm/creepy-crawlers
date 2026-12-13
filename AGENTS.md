@@ -15,6 +15,14 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 
 When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. Give fresh project workers the repository and guide. For a blind domain adviser, the coordinator keeps the repository details and sends only the self-contained [domain brief](SPECIALIST_COORDINATOR.md#briefs-to-copy). State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
 
+## Before you build: look up, then say what you reused (owner, 2026-12-13)
+
+Agents kept relearning lessons and rebuilding parts the shelf already had. Every role does this at the moment of decision, not after:
+
+1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. Lessons work like the creatures' reflexes: each has a cue (the files or part names it guards), so `python lookup.py --diff` fires the ones your branch touches, `log/new.py` and `debt/pool.py submit` fire them on your title and edits, and CI prints them on every PR.
+2. **Say what it suggested** in the prediction entry and the PR: the shelf part or lesson you reuse (`L03 checked: adder fed at scale 2`), or the mismatch that rules it out. "Nothing relevant" is an answer; silence is not.
+3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; Give a new lesson a cue (`fires on:`) so it reaches the next worker where they work. When a prediction fails, the surprise reopens learning: `python lookup.py --harvest` lists recent log lines that sound like lessons.
+
 ## Merge gate on main (owner, 2026-12-12)
 
 `main` only takes commits whose checks passed. A ruleset on `main` ([.github/rulesets/merge-gate-main.json](.github/rulesets/README.md), active since 2026-12-12 21:28) requires these jobs, which run on every pull request: `quickstart`, `compiler-replay`, `toy-boards`, `density`, `repo-checks` (log names and UTF-8, debt channel, the verification pool's shelf gate, hive tests). The PR branch must also be up to date with `main`, so two green PRs cannot break `main` together. Nobody bypasses it, the owner's account included, because every agent works through that account.
