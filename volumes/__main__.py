@@ -62,11 +62,25 @@ def main():
     native = commands.add_parser("native", help="Build and test a native CPU library for a DrFrankenstein field board")
     native.add_argument("artifact", type=Path)
     native.add_argument("--out", type=Path, required=True, help="New directory for library, C header and manifest")
+    predict = commands.add_parser("predict", help="Static restoring states and observation times for scalar feedback")
+    predict.add_argument("descriptor", type=Path)
+    predict.add_argument("observer", type=Path, help="JSON pulse domain samples, constants, output and radius")
+    predict.add_argument("--out", type=Path)
     args = parser.parse_args()
 
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
-        if args.command == "build":
+        if args.command == "predict":
+            from .distinctions import forecast
+            result = forecast(*(json.loads(p.read_text(encoding="utf-8-sig"))
+                                for p in (args.descriptor, args.observer)))
+            report = json.dumps(result, indent=2, allow_nan=False)
+            if args.out:
+                with args.out.open("x", encoding="utf-8") as file:
+                    print(report, file=file)
+            else:
+                print(report)
+        elif args.command == "build":
             descriptor = json.loads(args.descriptor.read_text(encoding="utf-8"))
             target = "drf" if args.reference and args.target == "auto" else args.target
             if target == "godot":
