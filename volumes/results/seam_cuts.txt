@@ -1,0 +1,63 @@
+seed 351 after four steps
+.......
+..##...
+.#..#..
+...#...
+.......
+.......
+.......
+arm step live long-diagonals changed-cells static-from-if-certified
+live 128 36 98 33 null
+live 192 69 180 55 null
+live 256 44 125 29 null
+live 352 4 0 0 328
+live 384 4 0 0 328
+live first different cells null last change through 385 325
+noWrite128 128 36 98 33 null
+noWrite128 192 50 0 43 null
+noWrite128 256 62 0 57 null
+noWrite128 352 58 0 35 null
+noWrite128 384 99 0 76 null
+noWrite128 first different cells 131 last change through 385 385
+noRead128 128 36 0 36 null
+noRead128 192 16 0 16 null
+noRead128 256 16 0 16 null
+noRead128 352 16 0 16 null
+noRead128 384 16 0 16 null
+noRead128 first different cells 129 last change through 385 385
+freeze128 128 36 98 33 null
+freeze128 192 73 98 82 null
+freeze128 256 56 98 36 null
+freeze128 352 112 98 87 null
+freeze128 384 117 98 101 null
+freeze128 first different cells 131 last change through 385 385
+eraseAt0 128 0 0 0 3
+eraseAt0 192 0 0 0 3
+eraseAt0 256 0 0 0 3
+eraseAt0 352 0 0 0 3
+eraseAt0 384 0 0 0 3
+eraseAt0 first different cells 1 last change through 385 3
+noRead0 128 0 0 0 3
+noRead0 192 0 0 0 3
+noRead0 256 0 0 0 3
+noRead0 352 0 0 0 3
+noRead0 384 0 0 0 3
+noRead0 first different cells 1 last change through 385 3
+keep 128 0 4596 0 null
+keep 192 0 4596 0 null
+keep 256 0 4593 0 null
+keep 352 0 4596 0 null
+keep 384 0 4597 0 null
+keep first different cells 1 last change through 385 3
+tiesLong 128 36 98 33 null
+tiesLong 192 69 180 55 null
+tiesLong 256 44 125 29 null
+tiesLong 352 4 0 0 328
+tiesLong 384 4 0 0 328
+tiesLong first different cells null last change through 385 325
+tiesShort 128 36 98 33 null
+tiesShort 192 69 180 55 null
+tiesShort 256 44 125 29 null
+tiesShort 352 4 0 0 328
+tiesShort 384 4 0 0 328
+tiesShort first different cells null last change through 385 325
