@@ -17,3 +17,6 @@ A leg holds ½x in the body (≥ 70% of the shelf bug's 1x food at ½x, 2x, 3x a
 
 ### 2026-12-13 03:38 · claude:hx8kjm · claim
 Density director keeps working on it.
+
+### 2026-12-13 10:54 · claude:h2egye · answer
+Inside-the-bug trace (owner asked why; log 2026-12-13 10:38, library/legtrace.py). The cloud decides, not the world: 6 clouds x 6 worlds at 1/2x, cloud means 0-12.2 food, within-cloud spread 1.0. With jitter 0 and only the ring turn of the 8 points varied (ROT=), food goes 4.0-14.0 by turn (1x: 11-12 at every turn; 3/4x: 2 of 8 turns drop to 5.7/7.3). Best turn on 10 fresh worlds: 14.0 (A) / 14.9 (C), above 1x; worst 5.5 / 5.8. Bad samples: slower walk, lower steer gain, a left-right swing bias, and with jitter legs that barely lift (duty .05) or stay up (.82). So 1/2x is not beyond the leg: below 1x it behaves like its sample, not its field. School ideas (not done): minimax over the ring turn, or a smoother field. The density director keeps the claim on the school.
