@@ -20,7 +20,7 @@ If only assignment order matters, vary which variable the question selects. If t
 
 [Edits, joins and equal votes](../log/2026-12-13/0915-same-edited-score-different-cost-to-recover-the.md) cover comparisons 2 through 4. A count and a targeted answer tied after a flip but required different numbers of rechecks. All four ideal joins preserved XOR. Only ordered lookup always supported the next write. The actual split messages were constant. One frozen adder took the right input on every conflict. Try an observable reliability cue before attributing trust.
 
-**Menu stability remains open.** [The three-way test](../log/2026-12-13/0929-explicit-hive-definitions-lose-the-winning.md) found 15 repairs and 24 regressions. Neither wording preserved a single triple across orders. Original GMA tied both votes on this story. Freeze the ADD definition and change the GAP and MAX definitions independently to locate the failure. Keep the sum question as a control.
+**Menu stability remains open (#4).** Holding ADD fixed, changing MAX alone broke [four sums on flags](../log/2026-12-13/0947-changing-only-max-can-break-a-real-sum-in-both.md). [All 96 fresh sums passed](../log/2026-12-13/1012-more-agreement-on-margins-includes-seven-shared.md). No definition set preserved a complete triple across orders. At GMA with both edits, Uma 33 and Eli 12 produced MAX for both margin questions and the winning count. Hold this order fixed. Replace role words with names, then supply the intended subtraction. Keep the winning count as a control. Separate interpreting the story from mapping a known relation to a label.
 
 ## Comparison briefs
 

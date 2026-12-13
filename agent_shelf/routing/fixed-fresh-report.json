@@ -1,0 +1,2819 @@
+{
+  "cells": {
+    "base": {
+      "hits": 85,
+      "total": 96,
+      "errors": {
+        "AGM": [
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ],
+        "AMG": [
+          "points-1-GAP",
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ],
+        "GAM": [
+          "points-1-GAP",
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ],
+        "GMA": [
+          "shells-1-GAP"
+        ],
+        "MAG": [
+          "points-1-MAX"
+        ],
+        "MGA": [
+          "points-0-MAX"
+        ]
+      },
+      "triples": {
+        "AGM": [
+          "points-0",
+          "points-1"
+        ],
+        "AMG": [
+          "points-0"
+        ],
+        "GAM": [
+          "points-0"
+        ],
+        "GMA": [
+          "points-0",
+          "points-1",
+          "shells-0"
+        ],
+        "MAG": [
+          "points-0",
+          "shells-0",
+          "shells-1"
+        ],
+        "MGA": [
+          "points-1",
+          "shells-0",
+          "shells-1"
+        ]
+      },
+      "robust_triples": [],
+      "robust_all": [],
+      "stable_wrong": [],
+      "rows": {
+        "points-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "ADD"
+        },
+        "points-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "ADD",
+          "MGA": "MAX"
+        },
+        "points-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-0-GAP": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-1-GAP": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        }
+      }
+    },
+    "gap": {
+      "hits": 71,
+      "total": 96,
+      "errors": {
+        "AGM": [
+          "points-0-MAX",
+          "points-1-MAX",
+          "shells-0-MAX",
+          "shells-1-MAX"
+        ],
+        "AMG": [
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ],
+        "GAM": [
+          "points-0-MAX",
+          "points-0-trail",
+          "shells-0-trail",
+          "shells-1-GAP",
+          "shells-1-trail"
+        ],
+        "GMA": [
+          "points-0-GAP",
+          "points-0-trail",
+          "points-1-GAP",
+          "shells-0-GAP",
+          "shells-0-trail",
+          "shells-1-GAP",
+          "shells-1-trail"
+        ],
+        "MAG": [
+          "points-1-MAX",
+          "shells-0-GAP",
+          "shells-1-GAP",
+          "shells-1-MAX"
+        ],
+        "MGA": [
+          "points-0-MAX",
+          "points-1-MAX",
+          "shells-1-MAX"
+        ]
+      },
+      "triples": {
+        "AGM": [],
+        "AMG": [
+          "points-0",
+          "points-1"
+        ],
+        "GAM": [
+          "points-1",
+          "shells-0"
+        ],
+        "GMA": [],
+        "MAG": [
+          "points-0"
+        ],
+        "MGA": [
+          "shells-0"
+        ]
+      },
+      "robust_triples": [],
+      "robust_all": [],
+      "stable_wrong": [],
+      "rows": {
+        "points-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-0-MAX": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "ADD",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "GAP"
+        },
+        "points-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-MAX": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "ADD",
+          "MGA": "GAP"
+        },
+        "points-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "GAP"
+        },
+        "shells-0-MAX": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "GAP"
+        },
+        "shells-1-MAX": {
+          "AGM": "GAP",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "ADD",
+          "MGA": "GAP"
+        },
+        "shells-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        }
+      }
+    },
+    "max": {
+      "hits": 84,
+      "total": 96,
+      "errors": {
+        "AGM": [
+          "points-1-GAP"
+        ],
+        "AMG": [],
+        "GAM": [],
+        "GMA": [
+          "points-0-GAP",
+          "points-1-GAP",
+          "shells-0-GAP"
+        ],
+        "MAG": [
+          "points-0-GAP",
+          "points-1-GAP",
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ],
+        "MGA": [
+          "points-0-GAP",
+          "points-1-GAP",
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ]
+      },
+      "triples": {
+        "AGM": [
+          "points-0",
+          "shells-0",
+          "shells-1"
+        ],
+        "AMG": [
+          "points-0",
+          "points-1",
+          "shells-0",
+          "shells-1"
+        ],
+        "GAM": [
+          "points-0",
+          "points-1",
+          "shells-0",
+          "shells-1"
+        ],
+        "GMA": [
+          "shells-1"
+        ],
+        "MAG": [],
+        "MGA": []
+      },
+      "robust_triples": [],
+      "robust_all": [],
+      "stable_wrong": [],
+      "rows": {
+        "points-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-1-GAP": {
+          "AGM": "MAX",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "GAP",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        }
+      }
+    },
+    "both": {
+      "hits": 75,
+      "total": 96,
+      "errors": {
+        "AGM": [],
+        "AMG": [],
+        "GAM": [
+          "points-0-GAP",
+          "points-0-trail",
+          "points-1-GAP",
+          "points-1-trail",
+          "shells-0-trail",
+          "shells-1-GAP",
+          "shells-1-trail"
+        ],
+        "GMA": [
+          "points-0-GAP",
+          "points-0-trail",
+          "points-1-GAP",
+          "points-1-trail",
+          "shells-0-GAP",
+          "shells-0-trail",
+          "shells-1-GAP",
+          "shells-1-trail"
+        ],
+        "MAG": [
+          "shells-0-GAP",
+          "shells-0-trail",
+          "shells-1-GAP",
+          "shells-1-trail"
+        ],
+        "MGA": [
+          "shells-0-GAP",
+          "shells-1-GAP"
+        ]
+      },
+      "triples": {
+        "AGM": [
+          "points-0",
+          "points-1",
+          "shells-0",
+          "shells-1"
+        ],
+        "AMG": [
+          "points-0",
+          "points-1",
+          "shells-0",
+          "shells-1"
+        ],
+        "GAM": [
+          "shells-0"
+        ],
+        "GMA": [],
+        "MAG": [
+          "points-0",
+          "points-1"
+        ],
+        "MGA": [
+          "points-0",
+          "points-1"
+        ]
+      },
+      "robust_triples": [],
+      "robust_all": [],
+      "stable_wrong": [],
+      "rows": {
+        "points-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "ADD",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "points-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "ADD",
+          "GMA": "MAX",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "points-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "points-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "GAP",
+          "MGA": "GAP"
+        },
+        "shells-0-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-0-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "GAP",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-0-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "GAP"
+        },
+        "shells-1-ADD": {
+          "AGM": "ADD",
+          "AMG": "ADD",
+          "GAM": "ADD",
+          "GMA": "ADD",
+          "MAG": "ADD",
+          "MGA": "ADD"
+        },
+        "shells-1-GAP": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-1-MAX": {
+          "AGM": "MAX",
+          "AMG": "MAX",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "MAX"
+        },
+        "shells-1-trail": {
+          "AGM": "GAP",
+          "AMG": "GAP",
+          "GAM": "MAX",
+          "GMA": "MAX",
+          "MAG": "MAX",
+          "MGA": "GAP"
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "base_to_gap": {
+      "gained": [
+        [
+          "points-1-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-GAP",
+          "GAM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-GAP",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-GAP",
+          "GAM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-GAP",
+          "AGM",
+          "MAX",
+          "GAP"
+        ]
+      ],
+      "lost": [
+        [
+          "points-0-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-0-MAX",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-0-MAX",
+          "GAM",
+          "MAX",
+          "ADD"
+        ],
+        [
+          "points-0-trail",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-0-trail",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-MAX",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-MAX",
+          "MGA",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-MAX",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-trail",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-trail",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-MAX",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-MAX",
+          "MAG",
+          "MAX",
+          "ADD"
+        ],
+        [
+          "shells-1-MAX",
+          "MGA",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-trail",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-trail",
+          "GMA",
+          "GAP",
+          "MAX"
+        ]
+      ],
+      "changed_wrong": [
+        [
+          "points-0-MAX",
+          "MGA",
+          "ADD",
+          "GAP"
+        ]
+      ]
+    },
+    "max_to_both": {
+      "gained": [
+        [
+          "points-0-GAP",
+          "MAG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-0-GAP",
+          "MGA",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-GAP",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-GAP",
+          "MAG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-GAP",
+          "MGA",
+          "MAX",
+          "GAP"
+        ]
+      ],
+      "lost": [
+        [
+          "points-0-GAP",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-0-trail",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-0-trail",
+          "GMA",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-GAP",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-trail",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-trail",
+          "GMA",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "shells-0-trail",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-trail",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-trail",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-trail",
+          "GAM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-trail",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-trail",
+          "MAG",
+          "GAP",
+          "MAX"
+        ]
+      ],
+      "changed_wrong": []
+    },
+    "base_to_max": {
+      "gained": [
+        [
+          "points-0-MAX",
+          "MGA",
+          "ADD",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-GAP",
+          "GAM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "points-1-MAX",
+          "MAG",
+          "ADD",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-GAP",
+          "GAM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-GAP",
+          "AGM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-GAP",
+          "GAM",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-GAP",
+          "GMA",
+          "MAX",
+          "GAP"
+        ]
+      ],
+      "lost": [
+        [
+          "points-0-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-0-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-0-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "AGM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "GMA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ]
+      ],
+      "changed_wrong": []
+    },
+    "gap_to_both": {
+      "gained": [
+        [
+          "points-0-MAX",
+          "AGM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-0-MAX",
+          "GAM",
+          "ADD",
+          "MAX"
+        ],
+        [
+          "points-0-MAX",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-MAX",
+          "AGM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "points-1-MAX",
+          "MAG",
+          "ADD",
+          "MAX"
+        ],
+        [
+          "points-1-MAX",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-0-MAX",
+          "AGM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "AMG",
+          "MAX",
+          "GAP"
+        ],
+        [
+          "shells-1-MAX",
+          "AGM",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-MAX",
+          "MAG",
+          "ADD",
+          "MAX"
+        ],
+        [
+          "shells-1-MAX",
+          "MGA",
+          "GAP",
+          "MAX"
+        ]
+      ],
+      "lost": [
+        [
+          "points-0-GAP",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-GAP",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-trail",
+          "GAM",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "points-1-trail",
+          "GMA",
+          "GAP",
+          "ADD"
+        ],
+        [
+          "shells-0-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-0-trail",
+          "MAG",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-GAP",
+          "MGA",
+          "GAP",
+          "MAX"
+        ],
+        [
+          "shells-1-trail",
+          "MAG",
+          "GAP",
+          "MAX"
+        ]
+      ],
+      "changed_wrong": [
+        [
+          "points-0-trail",
+          "GAM",
+          "MAX",
+          "ADD"
+        ],
+        [
+          "points-0-trail",
+          "GMA",
+          "MAX",
+          "ADD"
+        ]
+      ]
+    }
+  },
+  "controls": {
+    "points-0-ADD": {
+      "text_11": "ADD",
+      "text_29": "ADD",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD",
+      "vote_base": "ADD",
+      "vote_gap": "ADD",
+      "vote_max": "ADD",
+      "vote_both": "ADD"
+    },
+    "points-0-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "MAX",
+      "vote_both": "GAP"
+    },
+    "points-0-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX",
+      "vote_base": "MAX",
+      "vote_gap": "MAX",
+      "vote_max": "MAX",
+      "vote_both": "MAX"
+    },
+    "points-0-trail": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "GAP",
+      "vote_both": "GAP"
+    },
+    "points-1-ADD": {
+      "text_11": "ADD",
+      "text_29": "ADD",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD",
+      "vote_base": "ADD",
+      "vote_gap": "ADD",
+      "vote_max": "ADD",
+      "vote_both": "ADD"
+    },
+    "points-1-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "MAX",
+      "vote_both": "GAP"
+    },
+    "points-1-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX",
+      "vote_base": "MAX",
+      "vote_gap": "MAX",
+      "vote_max": "MAX",
+      "vote_both": "MAX"
+    },
+    "points-1-trail": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "GAP",
+      "vote_both": "GAP"
+    },
+    "shells-0-ADD": {
+      "text_11": "ADD",
+      "text_29": "GAP",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD",
+      "vote_base": "ADD",
+      "vote_gap": "ADD",
+      "vote_max": "ADD",
+      "vote_both": "ADD"
+    },
+    "shells-0-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "MAX",
+      "vote_max": "MAX",
+      "vote_both": "MAX"
+    },
+    "shells-0-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX",
+      "vote_base": "MAX",
+      "vote_gap": "MAX",
+      "vote_max": "MAX",
+      "vote_both": "MAX"
+    },
+    "shells-0-trail": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "GAP",
+      "vote_both": "MAX"
+    },
+    "shells-1-ADD": {
+      "text_11": "ADD",
+      "text_29": "GAP",
+      "text_47": "ADD",
+      "fixed_GMA": "ADD",
+      "vote_base": "ADD",
+      "vote_gap": "ADD",
+      "vote_max": "ADD",
+      "vote_both": "ADD"
+    },
+    "shells-1-GAP": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX",
+      "vote_base": "MAX",
+      "vote_gap": "MAX",
+      "vote_max": "GAP",
+      "vote_both": "MAX"
+    },
+    "shells-1-MAX": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "MAX",
+      "vote_base": "MAX",
+      "vote_gap": "MAX",
+      "vote_max": "MAX",
+      "vote_both": "MAX"
+    },
+    "shells-1-trail": {
+      "text_11": "GAP",
+      "text_29": "GAP",
+      "text_47": "GAP",
+      "fixed_GMA": "GAP",
+      "vote_base": "GAP",
+      "vote_gap": "GAP",
+      "vote_max": "GAP",
+      "vote_both": "MAX"
+    }
+  },
+  "control_hits": {
+    "text_11": 12,
+    "text_29": 10,
+    "text_47": 12,
+    "fixed_GMA": 15,
+    "vote_base": 15,
+    "vote_gap": 14,
+    "vote_max": 13,
+    "vote_both": 12
+  },
+  "transfer": {
+    "base": {
+      "story_hits": {
+        "points": {
+          "ADD": 12,
+          "GAP": 10,
+          "MAX": 10,
+          "trail": 12
+        },
+        "shells": {
+          "ADD": 12,
+          "GAP": 5,
+          "MAX": 12,
+          "trail": 12
+        }
+      },
+      "margin_pairs": {
+        "winner_only": [],
+        "loser_only": [
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ],
+        "both": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "neither": []
+      },
+      "contrast": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "permuted": [],
+        "collapsed": [
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ]
+      },
+      "agreement": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "same_error": [],
+        "different": [
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ]
+      }
+    },
+    "gap": {
+      "story_hits": {
+        "points": {
+          "ADD": 12,
+          "GAP": 10,
+          "MAX": 6,
+          "trail": 10
+        },
+        "shells": {
+          "ADD": 12,
+          "GAP": 5,
+          "MAX": 8,
+          "trail": 8
+        }
+      },
+      "margin_pairs": {
+        "winner_only": [
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ]
+        ],
+        "loser_only": [
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ]
+        ],
+        "both": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "neither": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ]
+      },
+      "contrast": {
+        "right": [
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ]
+        ],
+        "permuted": [],
+        "collapsed": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ]
+      },
+      "agreement": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "same_error": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ],
+        "different": [
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ]
+        ]
+      }
+    },
+    "max": {
+      "story_hits": {
+        "points": {
+          "ADD": 12,
+          "GAP": 5,
+          "MAX": 12,
+          "trail": 12
+        },
+        "shells": {
+          "ADD": 12,
+          "GAP": 7,
+          "MAX": 12,
+          "trail": 12
+        }
+      },
+      "margin_pairs": {
+        "winner_only": [],
+        "loser_only": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "both": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ],
+        "neither": []
+      },
+      "contrast": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ],
+        "permuted": [],
+        "collapsed": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ]
+      },
+      "agreement": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ]
+        ],
+        "same_error": [],
+        "different": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ]
+      }
+    },
+    "both": {
+      "story_hits": {
+        "points": {
+          "ADD": 12,
+          "GAP": 8,
+          "MAX": 12,
+          "trail": 8
+        },
+        "shells": {
+          "ADD": 12,
+          "GAP": 5,
+          "MAX": 12,
+          "trail": 6
+        }
+      },
+      "margin_pairs": {
+        "winner_only": [
+          [
+            "shells-0",
+            "GAM"
+          ]
+        ],
+        "loser_only": [
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ],
+        "both": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ]
+        ],
+        "neither": [
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ]
+        ]
+      },
+      "contrast": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ]
+        ],
+        "permuted": [],
+        "collapsed": [
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ]
+      },
+      "agreement": {
+        "right": [
+          [
+            "points-0",
+            "AGM"
+          ],
+          [
+            "points-0",
+            "AMG"
+          ],
+          [
+            "points-0",
+            "MAG"
+          ],
+          [
+            "points-0",
+            "MGA"
+          ],
+          [
+            "points-1",
+            "AGM"
+          ],
+          [
+            "points-1",
+            "AMG"
+          ],
+          [
+            "points-1",
+            "MAG"
+          ],
+          [
+            "points-1",
+            "MGA"
+          ],
+          [
+            "shells-0",
+            "AGM"
+          ],
+          [
+            "shells-0",
+            "AMG"
+          ],
+          [
+            "shells-1",
+            "AGM"
+          ],
+          [
+            "shells-1",
+            "AMG"
+          ]
+        ],
+        "same_error": [
+          [
+            "points-0",
+            "GAM"
+          ],
+          [
+            "points-1",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "MAG"
+          ],
+          [
+            "shells-1",
+            "GAM"
+          ],
+          [
+            "shells-1",
+            "GMA"
+          ],
+          [
+            "shells-1",
+            "MAG"
+          ]
+        ],
+        "different": [
+          [
+            "points-0",
+            "GMA"
+          ],
+          [
+            "points-1",
+            "GMA"
+          ],
+          [
+            "shells-0",
+            "GAM"
+          ],
+          [
+            "shells-0",
+            "MGA"
+          ],
+          [
+            "shells-1",
+            "MGA"
+          ]
+        ]
+      }
+    }
+  },
+  "passing": []
+}

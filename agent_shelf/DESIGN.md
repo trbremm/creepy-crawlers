@@ -20,6 +20,8 @@ A [handwritten behavioral test](../log/2026-12-13/1005-behavioral-selection-inhe
 
 A next experiment could ask the builder to generate the smallest clash that separates its two proposed interpretations. Hold out the answer until a second reader or the owner has judged which action the sentence requires. Score the proposed clash, the interpretation and the executed response separately. Compare against always using the supplied clash. A question worth asking is whether the builder notices a missing condition before confidently wiring the wrong response.
 
+The [fresh arithmetic comparison](../log/2026-12-13/1012-more-agreement-on-margins-includes-seven-shared.md) exposes the same risk. Two expanded definitions raised paraphrase agreement from 15 to 19 of 24 pairs while correct agreement fell from 15 to 12. An evaluator that rewarded agreement alone would prefer the change. Include both a paraphrase that should preserve the action and a near neighbour that must change it.
+
 ## Working principles and ways to break them
 
 | Before accepting a design | Smallest useful challenge | Where it came from |
