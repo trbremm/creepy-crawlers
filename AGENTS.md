@@ -46,6 +46,8 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 
 ## Research working agreements
 
+For coordinated assignments across linked worktrees, check the [local queue](LAB.md) with `python lab.py list`. Claim once in the assigned worktree. Keep shared debt claims and verification verdicts in their existing channels.
+
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
 
 Use the [agent roles](SCHOOLS.md#agent-roles) to decide what you owe the next builder. A builder composes verified shelf parts and names any missing capability at its port. A school worker owns that gap and hands back a reproducible school, frozen checkpoint and evidence. A supervisor defines the acceptance test and verifies which code actually supplies the capability in the live creature.

@@ -11,6 +11,8 @@ Replace `[TOPIC]` with the question or line of work you want to pursue. Add a st
 
 ## Operating prompt
 
+Check `python lab.py list` in the [local queue](LAB.md) before assigning work across linked worktrees. Reuse or add an item with the next test and dependencies. Claim it with the worker name and assigned worktree and include its key in the handoff. Resolve it with evidence after review. Keep exploratory sketches in the notebook.
+
 Supervise the requested topic. Read `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, and `BACKLOG.md` before assigning work. Use `SCHOOLS.md`, `PARTS.md`, and the relevant experiment logs to choose the next test. Check which chats and branches already cover the topic. Reuse verified work and route independent questions to separate worktrees.
 
 Define a concrete decision for each worker. Give them the evidence and exact revision they need, the ports or files they own, the comparison to run, and the result that would end their assignment. For dependent tasks, agree on the shared port and its units before integration. While a dependency is pending, let workers prepare independent fixtures or verify prior results.
