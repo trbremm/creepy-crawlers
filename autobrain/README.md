@@ -78,6 +78,20 @@ The bug walks on 12 legs, sees with two eyes and feels its own legs. The fish ru
 
 The missing line is the **twist** on each leg's swing. The arena's evolutionary search found it; nothing in the body asks for it. The plan-layer rules carried over unchanged. The sheet-layer rules did not: each new body plan needed a rule written after seeing it. The ladder also lacks a `pair` port code and a `step` function. Log: `log/2026-12-13/` entries 1436 and the results entry after it.
 
+## A third body, run live: the pillbug (12-13, thread "Redesign the pillbug through the compiler")
+
+The pillbug walks on 14 legs or curls up and rolls, smells its shelter and pays energy per metre. Its card (`bodies/pillbug.body.json`) was written from the body and world before the hand brain was read. The designer as merged wrote 3 lines (the walking). Six rules in `gaits.py` (an arrow sense turns toward; keep off; **gaits + a cost table make one choose line whose cue is the sense of the cost's cause and whose threshold is arithmetic on the costs**; hold; arrive; lead sense) brought it to 9 lines, 6 of the hand design's 9 by function.
+
+This is the first designed brain run in a live body (`docs/pillbug/designed.mjs`, the toy's "Wants designed" switch):
+
+| | hand pillbug | designed, costs typed | designed, costs measured on the body |
+|---|---|---|---|
+| arrivals, gravel crossing, motor bill (18 trips) | 18 | **0** | 18 |
+| arrivals over 6 arenas x 4 densities (432 trips) | 405 | | 430 (rules), 424 (schooled cells, 3 seeds) |
+| stone contacts per trip | 39 | | 46-51 |
+
+Two findings for the designer: a number typed on the card can design a creature that starves, and **the cost table can be measured** by forcing each gait over each ground (`pillbug/cost-probe.mjs`), which removes that number from the person's list. The generated clashes missed the fatal mistake (a gait that ignores the ground passed all rows) until a row per sensed cost cause was added (13 of 15 wrong builds caught). Still a person's: the card, the lowering to running code, and a memory for the keep-off line. Log: `log/2026-12-13/1628-*` (predictions) and `1645-*` (results).
+
 ## A small language model reads the ports (12-13, owner: "plug a small llm")
 
 Parts describe their ports in prose, so the designer had a regex stand-in. A local model (Qwen3 1.7B, llama.cpp on the owner's machine, answers held to fixed choices) read the 40 distinct port descriptions on the shelf: input kind, output kind and steer sign, scored against a hand key written before it ran (`autobrain/translate/`).

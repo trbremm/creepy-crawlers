@@ -1,0 +1,112 @@
+{
+ "alternatives": [],
+ "answered": [],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "seek_v3_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/head/turn"
+  },
+  {
+   "by": [
+    {
+     "kind": "gap",
+     "order": "school a arrive part: port ['cover']->['go'], density 1/2x-3x"
+    }
+   ],
+   "want": "/pillbug_motor/head/arrive"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "steer_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/head/keep_off"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "fsum_L1H3_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/head/steer_sum"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "choose_avg_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/head/gait"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "hold_d97_field_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/head/commit"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_field_s1",
+     "kind": "part",
+     "params": {
+      "ring_slices": 7
+     }
+    }
+   ],
+   "want": "/pillbug_motor/body/clock"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_body_field_H1q_s1",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/body/wave"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "geometry",
+     "op": "turn",
+     "params": {
+      "angle": "half",
+      "where": "right legs' (wave, steer)"
+     }
+    },
+    {
+     "density": 1,
+     "id": "leg_s3",
+     "kind": "part"
+    }
+   ],
+   "want": "/pillbug_motor/leg/step"
+  }
+ ],
+ "made_by": "autobrain/design.py (best on the shelf) from pillbug_motor.body.json",
+ "open_questions": [],
+ "sheet_sha256": "cff9913257cc072c50d555e84db827b5057528b30774565d6d4016e8bc1e784e",
+ "version": 1
+}

@@ -1,0 +1,715 @@
+{
+ "format": "wants-sheet",
+ "judged_by": "pending: generated from a body card; clashes are templates, a second reader has not judged them",
+ "scope": {
+  "id": "pillbug",
+  "ports": {
+   "c": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "body clock phase arrow, period 16 ticks",
+    "tick_ms": 20
+   },
+   "contact": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "roughness of the ground under the body: 0 smooth, 1 gravel",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "cover": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "1 when the body is under the shelter (within 0.085 m)",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "curl": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "act",
+    "sign": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "curl_cmd": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "internal",
+    "sign": "the gait the body is committed to",
+    "tick_ms": 20
+   },
+   "drive": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "rolling command when closed: (speed, heading) as an arrow in the world frame",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "go": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "internal",
+    "sign": "1 = keep moving, 0 = stop and open",
+    "tick_ms": 20
+   },
+   "gradient": {
+    "code": "arrow",
+    "range": [
+     -0.09,
+     0.09
+    ],
+    "role": "sense",
+    "sign": "(+ = more shelter scent ahead, + = more to the left)",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "legs": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+    "size": 14,
+    "tick_ms": 20
+   },
+   "load": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "own": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "sense",
+    "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+    "size": 14,
+    "tick_ms": 20
+   },
+   "roll_want": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "internal",
+    "sign": "1 = rolling pays from here, 0 = walking pays",
+    "tick_ms": 20
+   },
+   "s": {
+    "code": "dip",
+    "range": [
+     -1.0,
+     1.0
+    ],
+    "role": "internal",
+    "sign": "steer: + = turn left",
+    "tick_ms": 20
+   },
+   "s_all": {
+    "code": "dip",
+    "range": [
+     -1.0,
+     1.0
+    ],
+    "role": "internal",
+    "sign": "the steer the body follows",
+    "tick_ms": 20
+   },
+   "s_off": {
+    "code": "dip",
+    "range": [
+     -2.0,
+     2.0
+    ],
+    "role": "internal",
+    "sign": "steer away from the stone: + = turn left",
+    "tick_ms": 20
+   },
+   "scent": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "exp(-distance to the shelter in metres): 1 at the shelter",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "tips": {
+    "code": "pair",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "roughness under the left and the right feeler tip",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "whiskers": {
+    "code": "ring",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right",
+    "size": 4,
+    "tick_ms": 20
+   },
+   "y": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "clock copy at each joint, delayed one tick per joint",
+    "size": 7,
+    "tick_ms": 20
+   }
+  },
+  "scopes": [
+   {
+    "id": "head",
+    "ports": {},
+    "wants": [
+     {
+      "acts": [
+       "s"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.05,
+          1.0
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 2
+        },
+        {
+         "case": 1,
+         "interval": [
+          -1.0,
+          -0.05
+         ],
+         "port": "s",
+         "reads": "sign",
+         "tick": 2
+        },
+        {
+         "case": 2,
+         "interval": [
+          0.5,
+          1.0
+         ],
+         "port": "s",
+         "reads": "magnitude",
+         "tick": 2
+        }
+       ],
+       "rules_out": "turning away from the shelter; a weak turn when the shelter is behind",
+       "situations": [
+        {
+         "gradient": [
+          0.045,
+          0.045
+         ],
+         "tick": 0
+        },
+        {
+         "gradient": [
+          0.045,
+          -0.045
+         ],
+         "tick": 0
+        },
+        {
+         "gradient": [
+          -0.045,
+          0.0045
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "turn_toward",
+      "id": "turn",
+      "paraphrases": {
+       "change": "Turn toward where the shelter smells weaker.",
+       "keep": "Turn toward where the shelter smells stronger."
+      },
+      "senses": [
+       "gradient"
+      ]
+     },
+     {
+      "acts": [
+       "go"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0,
+          0.1
+         ],
+         "port": "go",
+         "reads": "magnitude",
+         "tick": 1
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.9,
+          1
+         ],
+         "port": "go",
+         "reads": "magnitude",
+         "tick": 1
+        }
+       ],
+       "rules_out": "moving on once under the shelter",
+       "situations": [
+        {
+         "cover": 1,
+         "tick": 0
+        },
+        {
+         "cover": 0,
+         "tick": 0
+        }
+       ]
+      },
+      "does": "arrive",
+      "id": "arrive",
+      "paraphrases": {
+       "change": "Speed up when under the shelter.",
+       "keep": "Stop when under the shelter."
+      },
+      "senses": [
+       "cover"
+      ]
+     },
+     {
+      "acts": [
+       "s_off"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -2.0,
+          -1.0
+         ],
+         "port": "s_off",
+         "reads": "magnitude",
+         "tick": 2
+        },
+        {
+         "case": 1,
+         "interval": [
+          1.0,
+          2.0
+         ],
+         "port": "s_off",
+         "reads": "magnitude",
+         "tick": 2
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.05,
+          0.05
+         ],
+         "port": "s_off",
+         "reads": "magnitude",
+         "tick": 2
+        }
+       ],
+       "rules_out": "turning into the stone, or a push too weak to outvote the steer",
+       "situations": [
+        {
+         "tick": 0,
+         "whiskers": [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+         ]
+        },
+        {
+         "tick": 0,
+         "whiskers": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+         ]
+        },
+        {
+         "tick": 0,
+         "whiskers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+         ]
+        }
+       ]
+      },
+      "does": "turn_away",
+      "id": "keep_off",
+      "paraphrases": {
+       "change": "Turn toward the side that touches a stone.",
+       "keep": "Turn away from the side that touches a stone."
+      },
+      "senses": [
+       "whiskers"
+      ]
+     },
+     {
+      "acts": [
+       "s_all"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          -1.0,
+          -0.5
+         ],
+         "port": "s_all",
+         "reads": "magnitude",
+         "tick": 1
+        }
+       ],
+       "rules_out": "a steer toward the shelter that wins against a touched stone",
+       "situations": [
+        {
+         "s": 1.0,
+         "s_off": -2.0,
+         "tick": 0
+        }
+       ]
+      },
+      "does": "add",
+      "id": "steer_sum",
+      "paraphrases": {
+       "change": "Heading home wins over avoiding.",
+       "keep": "Avoiding wins over heading home."
+      },
+      "senses": [
+       "s",
+       "s_off"
+      ]
+     },
+     {
+      "acts": [
+       "roll_want"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.9,
+          1
+         ],
+         "port": "roll_want",
+         "reads": "magnitude",
+         "tick": 2
+        },
+        {
+         "case": 1,
+         "interval": [
+          0,
+          0.1
+         ],
+         "port": "roll_want",
+         "reads": "magnitude",
+         "tick": 2
+        }
+       ],
+       "rules_out": "curling when the way left is too short to earn the curl back; never rolling",
+       "situations": [
+        {
+         "contact": 0,
+         "scent": 0.223,
+         "tick": 0
+        },
+        {
+         "contact": 0,
+         "scent": 0.789,
+         "tick": 0
+        }
+       ]
+      },
+      "does": "choose",
+      "id": "gait",
+      "params": {
+       "break_even_m": {
+        "rough ground": 2.25,
+        "smooth": 0.474
+       }
+      },
+      "paraphrases": {
+       "change": "Roll only when the shelter is near.",
+       "keep": "Roll when the way left is long enough to earn back the cost of curling."
+      },
+      "senses": [
+       "tips",
+       "contact",
+       "scent"
+      ]
+     },
+     {
+      "acts": [
+       "curl_cmd"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "case": 0,
+         "interval": [
+          0.9,
+          1
+         ],
+         "port": "curl_cmd",
+         "reads": "magnitude",
+         "tick": 10
+        },
+        {
+         "case": 1,
+         "interval": [
+          0,
+          0.1
+         ],
+         "port": "curl_cmd",
+         "reads": "magnitude",
+         "tick": 10
+        }
+       ],
+       "rules_out": "a gait that flips back at the tipping point (the dithering of PR 329)",
+       "situations": [
+        {
+         "roll_want": 1,
+         "then": {
+          "roll_want": 0.5,
+          "tick": 5
+         },
+         "tick": 0
+        },
+        {
+         "roll_want": 0,
+         "then": {
+          "roll_want": 0.5,
+          "tick": 5
+         },
+         "tick": 0
+        }
+       ]
+      },
+      "does": "hold",
+      "id": "commit",
+      "paraphrases": {
+       "change": "Change gait whenever the balance tips.",
+       "keep": "Stay in the gait you chose until the other clearly pays."
+      },
+      "senses": [
+       "roll_want"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "body",
+    "wants": [
+     {
+      "acts": [
+       "c"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "flip": [
+          40,
+          48
+         ],
+         "port": "c"
+        }
+       ],
+       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
+       "situations": [
+        {
+         "note": "no inputs; the ring's start-up kick is the host's",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "oscillate",
+      "id": "clock",
+      "params": {
+       "period_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Beat only when food is seen.",
+       "keep": "Keep a steady beat for the swimming wave."
+      },
+      "senses": []
+     },
+     {
+      "acts": [
+       "y"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "y",
+         "tick": 16
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 6,
+         "level": 0.3,
+         "port": "y"
+        }
+       ],
+       "rules_out": "a chain that loses the beat or its sign before the tail, or delivers it later than one beat",
+       "situations": [
+        {
+         "c": [
+          0.5,
+          0
+         ],
+         "tick": 0
+        },
+        {
+         "c": [
+          -0.5,
+          0
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "travel_wave",
+      "id": "wave",
+      "paraphrases": {
+       "change": "Pass the beat from tail to head.",
+       "keep": "Pass the beat from head to tail, one joint per tick."
+      },
+      "senses": [
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cord",
+    "wants": []
+   },
+   {
+    "id": "leg",
+    "wants": [
+     {
+      "acts": [
+       "legs"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "legs",
+         "tick": 2
+        }
+       ],
+       "rules_out": "a leg that ignores the wave (template: a second reader must add the stance/swing rows)",
+       "situations": [
+        {
+         "tick": 0,
+         "y": 0.5
+        },
+        {
+         "tick": 0,
+         "y": -0.5
+        }
+       ]
+      },
+      "does": "step",
+      "id": "step",
+      "paraphrases": {
+       "change": "Swing every leg at once, whatever the beat.",
+       "keep": "Swing each leg with the beat of its segment, leaning with the steer."
+      },
+      "senses": [
+       "y",
+       "own"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre.",
+ "source": "autobrain/design.py from pillbug.body.json",
+ "version": 1,
+ "written_by": "autobrain (claude:e7zbqv)"
+}
