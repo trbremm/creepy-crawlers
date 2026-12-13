@@ -199,6 +199,6 @@
     return {p, pulses: ps, goal: rhythm(ps), unit, magnitude: x.map(norm)};
   }
 
-  const api = {CLASSES, GOAL, EASY, HARD, record, ownUnits, sphere, stream, hear, pulses, rhythm, listen, rng};
+  const api = {CLASSES, GOAL, EASY, HARD, REFRACTORY, params, rotation, record, ownUnits, sphere, stream, hear, pulses, rhythm, listen, rng};
   if (typeof module !== 'undefined') module.exports = api; else root.TapEar = api;
 })(globalThis);
