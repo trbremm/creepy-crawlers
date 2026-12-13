@@ -1,0 +1,150 @@
+{
+ "alternatives": [
+  {
+   "costs": "one more 12-slice cord, no carrier scaffolds",
+   "differs": "/fish/cord: two plain relay cords (relay_avg_s2), no modulate or decode",
+   "diverges_on": "none known: the sheet does not say whether one cord is required",
+   "id": "two_cords"
+  }
+ ],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "bearing_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/locate"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "steer_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/turn"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "threshold",
+     "retire": "a trained want-level cell (food seen -> vigour) meets the vigour clash at 1/2x-3x, 3 seeds"
+    }
+   ],
+   "want": "/fish/head/vigour"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_s2",
+     "kind": "part"
+    }
+   ],
+   "note": "a ring of 7 inverters (compose.Ring)",
+   "want": "/fish/body/clock"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_body_avg_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/body/wave"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "delay",
+     "retire": "a trained quarter-turn delay or a geometric phase shift on the clock ring"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "a trained multiplier (mult) at the cord head"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "a field adder (sum)"
+    }
+   ],
+   "want": "/fish/cord/send"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wrelay_cord12_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/cord/carry"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "a trained multiplier per joint"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "mean",
+     "retire": "a trained low-pass (hold) over one period"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "divide",
+     "retire": "a normalising cell"
+    }
+   ],
+   "want": "/fish/cord/decode"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "retire": "a trained mixer cell per joint"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "mult"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "sum"
+    }
+   ],
+   "want": "/fish/joint/bend"
+  }
+ ],
+ "made_by": "claude:1esl7q from water/twowant.py arm shared_wave, brain 2",
+ "open_questions": [
+  "The sentence says 'down one nerve cord'. Is one cord a requirement (then two_cords is ruled out) or a preference for fewer parts? The two plans act the same on every clash written here."
+ ],
+ "sheet_sha256": "7787a5810696fd8615469c3ae0aefb05f8d5a2b53b5a30aa8bdf56400edccd61",
+ "version": 1
+}
