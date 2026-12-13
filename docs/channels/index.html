@@ -101,8 +101,22 @@ li.fail::marker{content:'✗  '}li.mix::marker{content:'~  '}li.ok::marker{conte
     <li class="fail">Field relays carry no oscillation over 12 slices, even alone (0 of 144). They were schooled to hold steps, and holding a level is not carrying a wave. This failure is in the path, not in the sharing.</li>
   </ul>
 
+  <h2 id="wave">A relay schooled on waves, and a fish with two wants (lead)</h2>
+  <p>The shelf relays were schooled on held steps, so I schooled a relay on waves instead (<code>wrelay_avg</code>, 4 seeds, the same port, density-averaged links, ½× to 3× in every batch). It still relays the steer line. On the 12-slice cord, all four now carry the shared pair at 1× to 3× (35/36 runs with a 16-tick carrier, 36/36 with 32 ticks, against 9/27 and 12/27 for the shelf relays). ½× and the fast 8-tick carrier stay weak.</p>
+  <p>Then a live body: a 12-joint fish whose head sends two wants down one cord, steer and vigour (how hard to swim). The carriers come from the fish's own clock ring, and the swimming wave gives every joint its phase reference for free. 8 fresh ponds × 3 brains per density:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Cord</th><th class="n">½×</th><th class="n">1×</th><th class="n">2×</th><th class="n">3×</th></tr></thead>
+    <tbody>
+      <tr><td>two separate cords (the ideal)</td><td class="n">23.1</td><td class="n">28.9</td><td class="n">30.5</td><td class="n">27.0</td></tr>
+      <tr><td><b>one wave-relay cord, shared</b></td><td class="n"><b>24.5</b></td><td class="n"><b>29.5</b></td><td class="n"><b>28.4</b></td><td class="n"><b>28.8</b></td></tr>
+      <tr><td>one shelf cord, shared</td><td class="n">21.9</td><td class="n">19.5</td><td class="n">21.9</td><td class="n">22.7</td></tr>
+      <tr><td>one cord, same carrier (control)</td><td class="n">0.0</td><td class="n">0.2</td><td class="n">0.0</td><td class="n">0.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Food per minute. On the shared wave cord the fish eats as well as with two cords, at every density and for all 3 brains. The shelf cord loses a third of the food for one brain. The same-carrier control starves. The honest catch: the vigour want itself is a poor scaffold. A fish that always swims hard eats more (36 to 39), so this shows two wants sharing a cord without loss, not a second want worth having. The receiver is a hand demodulator. A lead in the verification pool, waiting for an independent check.</p>
+
   <h2>What this leaves</h2>
-  <p>Designed perpendicular channels work at the port: two wants, one carrier pair, and a receiver that knows the phase. The price is set by how much the path saturates and how well it carries a wave. Pascal geometry does not set it. A short shelf cord is enough today. A long one needs a relay schooled on oscillating signals. That missing part is the next school. Two things are still untested: a body that acts on two wants carried this way, and a receiver that keeps its phase without being told (Codex's three-ring tracker, a separate lead).</p>
+  <p>Designed perpendicular channels work at the port: two wants, one carrier pair, and a receiver that knows the phase. The price is set by how much the path saturates and how well it carries a wave. Pascal geometry does not set it. A short shelf cord is enough today, and a relay schooled on waves carries the pair over a long one (lead). Still open: a body whose second want pays off, a trained receiver in place of the hand demodulator, and a receiver that keeps its phase without being told (Codex's three-ring tracker, a separate lead).</p>
   <p class="note">Runs: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/0235-pascal-phase-offsets-verified-as-reframed.md">result log</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/0219-prediction-for-verifying-pascal-phase-offsets.md">predictions</a> · <a href="https://github.com/trbremm/creepy-crawlers/tree/main/fly/rhythm_handoff/depth">code and raw results</a> · <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md">Codex's lead</a>.</p>
   </div>
 </div>
