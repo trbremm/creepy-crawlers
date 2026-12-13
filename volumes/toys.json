@@ -41,6 +41,114 @@
         "library/fieldpart.py",
         "fly/export_field.py"
       ]
+    },
+    {
+      "key": "critters/twist",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_twist.json",
+      "out": "docs/critters/compiled/twist.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/angle_field_s2.pt",
+        "library/parts/angle_field_s3.pt",
+        "volumes/boards/strip/angle_field_s2.d1.weights.json",
+        "volumes/boards/strip/angle_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_twist.json"
+      ],
+      "variants": {
+        "seed": [
+          2,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.angle",
+      "vary_id": "angle_field_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/bend",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_bend.json",
+      "out": "docs/critters/compiled/bend.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/follow_chain_avg_s3.pt",
+        "volumes/boards/strip/follow_chain_avg_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_bend.json"
+      ],
+      "variants": {
+        "seed": [
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.follow",
+      "vary_id": "follow_chain_avg_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/scanhold",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_scanhold.json",
+      "out": "docs/critters/compiled/scanhold.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/hold_d97_field_s1.pt",
+        "library/parts/hold_d97_field_s2.pt",
+        "library/parts/hold_d97_field_s3.pt",
+        "volumes/boards/strip/hold_d97_field_s1.d1.weights.json",
+        "volumes/boards/strip/hold_d97_field_s2.d1.weights.json",
+        "volumes/boards/strip/hold_d97_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_scanhold.json"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          2,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.hold",
+      "vary_id": "hold_d97_field_s{seed}",
+      "export_sources": []
+    },
+    {
+      "key": "critters/scanover",
+      "toy": "docs/critters/index.html",
+      "descriptor": "volumes/boards/strip_libbug_scanover.json",
+      "out": "docs/critters/compiled/scanover.js",
+      "refresh": [],
+      "refreshes": [],
+      "sources": [
+        "library/parts/override_field_s1.pt",
+        "library/parts/override_field_s3.pt",
+        "volumes/boards/strip/override_field_s1.d1.weights.json",
+        "volumes/boards/strip/override_field_s3.d1.weights.json",
+        "volumes/boards/strip_libbug_scanover.json"
+      ],
+      "variants": {
+        "seed": [
+          1,
+          3
+        ],
+        "density": [
+          1
+        ]
+      },
+      "vary": "parts.override",
+      "vary_id": "override_field_s{seed}",
+      "export_sources": []
     }
   ],
   "runtime_selftest": [
