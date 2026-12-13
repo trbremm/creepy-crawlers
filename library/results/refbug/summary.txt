@@ -1,0 +1,52 @@
+Whole bug A (bend, two eyes, food in 60 s; de = exact 1x, others jittered clouds): food per world
+arm                            de           d0.5             d1             d2             d3
+wave                 9.40 (n  10)   0.57 (n  30)   1.33 (n  30)   0.12 (n  16)   0.06 (n  16)
+cur                 11.70 (n  10)   0.23 (n  30)   0.93 (n  30)   0.27 (n  30)   0.00 (n  16)
+angle               11.10 (n  10)   0.43 (n  30)   0.97 (n  30)   0.27 (n  30)   0.00 (n  16)
+clock                7.50 (n  10)   0.70 (n  30)   2.47 (n  30)   2.97 (n  30)   2.50 (n  16)
+ravg                11.70 (n  10)              -              -              -              -
+frelay              11.70 (n  10)              -              -              -              -
+
+Whole bug B (bend, two eyes, food in 60 s; de = exact 1x, others jittered clouds): food per world
+arm                            de           d0.5             d1             d2             d3
+wave                10.30 (n  10)   0.37 (n  30)   0.83 (n  30)   0.19 (n  16)   0.12 (n  16)
+cur                 11.70 (n  10)   0.33 (n  30)   0.97 (n  30)   0.27 (n  30)   0.06 (n  16)
+angle               11.80 (n  10)   0.37 (n  30)   1.00 (n  30)   0.30 (n  30)   0.12 (n  16)
+clock                8.70 (n  10)   0.53 (n  30)   1.73 (n  30)   3.17 (n  30)   3.00 (n  16)
+ravg                11.70 (n  10)              -              -              -              -
+frelay              11.70 (n  10)              -              -              -              -
+
+Whole bug C (bend, two eyes, food in 60 s; de = exact 1x, others jittered clouds): food per world
+arm                            de           d0.5             d1             d2             d3
+wave                 9.40 (n  10)   0.23 (n  30)   0.60 (n  30)   0.12 (n  16)              -
+cur                 11.00 (n  10)   0.27 (n  30)   0.67 (n  30)   0.27 (n  30)   0.06 (n  16)
+angle               11.00 (n  10)   0.27 (n  30)   0.60 (n  30)   0.30 (n  30)   0.06 (n  16)
+clock                9.00 (n  10)   0.30 (n  30)   0.80 (n  30)   1.67 (n  30)   1.19 (n  16)
+ravg                11.00 (n  10)              -              -              -              -
+frelay              11.00 (n  10)              -              -              -              -
+
+Control, bug A: legs held at exact 1x, the rest at density m
+arm                            de           d0.5             d1             d2             d3
+cur                             -   2.06 (n  16)   2.19 (n  16)   0.19 (n  16)   0.31 (n  16)
+clock+wave                      -   5.44 (n  16)   5.81 (n  16)   6.38 (n  16)   6.19 (n  16)
+angle+clock+wave                -   6.56 (n  16)   5.25 (n  16)   6.31 (n  16)   5.94 (n  16)
+
+Control, bug B: legs held at exact 1x, the rest at density m
+arm                            de           d0.5             d1             d2             d3
+cur                             -   1.88 (n  16)   2.56 (n  16)   0.12 (n  16)   0.19 (n  16)
+clock+wave                      -   6.06 (n  16)   7.25 (n  16)   7.94 (n  16)   8.44 (n  16)
+angle+clock+wave                -   7.31 (n  16)   7.31 (n  16)   8.44 (n  16)   8.19 (n  16)
+
+Control, bug C: legs held at exact 1x, the rest at density m
+arm                            de           d0.5             d1             d2             d3
+cur                             -   0.81 (n  16)   4.69 (n  16)   0.12 (n  16)   0.12 (n  16)
+clock+wave                      -   5.88 (n  16)   7.06 (n  16)   6.00 (n  16)   6.88 (n  16)
+angle+clock+wave                -   8.00 (n  16)   7.88 (n  16)   6.44 (n  16)   6.75 (n  16)
+
+Scan antennae inside bug A (wood world, only the scan parts at density m): food, stuck share
+none: food 4.12 stuck 0.489
+de    avg  5.75 stuck 0.182 | field  7.00 stuck 0.098 | field - avg +1.25, 95% -0.33..+2.83 (n 24 paired)
+d0.5  avg  5.08 stuck 0.284 | field  6.54 stuck 0.223 | field - avg +1.46, 95% +0.05..+2.87 (n 24 paired)
+d1    avg  6.46 stuck 0.223 | field  6.79 stuck 0.182 | field - avg +0.33, 95% -1.24..+1.91 (n 24 paired)
+d2    avg  6.50 stuck 0.205 | field  5.67 stuck 0.223 | field - avg -0.83, 95% -2.12..+0.46 (n 24 paired)
+d3    avg  5.79 stuck 0.223 | field  6.58 stuck 0.208 | field - avg +0.79, 95% -0.76..+2.34 (n 24 paired)
