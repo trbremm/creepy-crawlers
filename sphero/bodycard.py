@@ -109,6 +109,10 @@ def read_push(path):
         fits.append(dict(axis=axis, gain=slope, r2=1 - float(resid @ resid) / total))
     nose = max(fits, key=lambda f: f["r2"])
     out["nose"] = nose
+    # The direction along which its own push shakes the sensor (unit vector over x, y, z, signed by the push).
+    slopes = np.array([f["gain"] for f in fits])
+    if np.linalg.norm(slopes) > 1e-9:
+        out["push_direction"] = (slopes / np.linalg.norm(slopes)).tolist()
     loud = np.abs(dev).max(axis=1) > 4 * max(out["noise_g"], 1e-4)
     late = np.flatnonzero(loud & (t > t_off))
     out["quiet_after_stop_s"] = float(t[late[-1]] - t_off) if late.size else 0.0
@@ -217,6 +221,19 @@ def build(pushes, quiet=None, taps=None, tape_cm=None):
     card["nose_agree"] = f"{len(same)} of {len(use)}"
     card["self_gain"] = med([n["gain"] for n in same])
     card["self_gain_r2"] = med([n["r2"] for n in same])
+    # Is the push one fixed direction in the sensor? (The rolling ear of PR 374 rests on that.)
+    def mean_direction(group):
+        vectors = np.array([p["push_direction"] for p in group if "push_direction" in p])
+        if not len(vectors):
+            return None, None
+        mean = vectors.mean(axis=0)
+        mean = mean / max(np.linalg.norm(mean), 1e-9)
+        return mean, float(np.mean(vectors @ mean))
+    direction, agreement = mean_direction([p for p in use if abs(p["bearing_deg"]) < 1])
+    card["push_direction"] = direction.tolist() if direction is not None else None
+    card["push_direction_agreement"] = agreement
+    turned, _ = mean_direction([p for p in use if abs(p["bearing_deg"]) >= 1])
+    card["push_direction_when_turned"] = float(turned @ direction) if turned is not None and direction is not None else None
     card["knock_peak_g"] = taps["knock_peak_g"] if taps else None
     card["knocks_found"] = len(taps["knocks"]) if taps else None
     card["push_over_knock"] = card["push_peak_g"] / taps["knock_peak_g"] if taps and taps["knock_peak_g"] else None
@@ -254,6 +271,13 @@ def report(card):
     out.append(f"stopping distance: {card['stop_cm_per_mps']:.1f} cm per m/s of speed after the stop is sent")
     out.append(f"nose axis of the accelerometer: {card['nose_axis']} ({card['nose_agree']} pushes agree, r2 {card['self_gain_r2']:.2f})")
     out.append(f"own push is {card['push_over_noise']:.0f}x its resting noise; quiet again {card['quiet_after_stop_s']:.2f} s after a stop")
+    if card["push_direction"]:
+        d = card["push_direction"]
+        turned = card["push_direction_when_turned"]
+        out.append(f"its push shakes the sensor along x {d[0]:+.2f}, y {d[1]:+.2f}, z {d[2]:+.2f}; pushes ahead agree {card['push_direction_agreement']:.2f} "
+                   "(1 = always the same direction)" + ("" if turned is None else f"; a push to the left: {turned:+.2f}"))
+    if card["push_over_knock"] is not None:
+        out.append(f"a 30-unit push peaks at {card['push_peak_g']:.3f} g, a knock at {card['knock_peak_g']:.3f} g ({card['knocks_found']} knocks found)")
     if card["knocks_found"] == 0:
         out.append("no knock stood out of the noise in the knock recording (5x the resting noise): knock harder or closer")
     if card["ruler"] is None:
