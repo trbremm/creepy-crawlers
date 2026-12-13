@@ -85,6 +85,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L43** A capability plan written by reading the code still got 2 of 9 want lines wrong (wrong clock checkpoint, a missing quarter-turn delay); only a parity replay of the lowered board against the reference found them. **Do:** lower every plan and replay it against its source before trusting the plan or its score. ([fish plan](log/2026-12-13/1042-language-ladder-wants-sheet-and-capability-plan.md)) · fires on: `volumes/ladder/*` `volumes/ladder.py`
 - **L56** A build checked against cases generated from itself passes with two inputs swapped, and equal-input cases never expose a swap (antenna override: same .4751 both ways; .2255 vs .3886 once opposed). **Do:** replay one external target, written from the request, against every candidate build, with the inputs opposed. ([swapped inputs](log/2026-12-13/0957-same-shaped-inputs-pass-replay-and-turn-in.md)) · fires on: `volumes/artifacts.py` `volumes/lower.py` `volumes/boards/*` `volumes/ladder/*`
 
+- **L45** A first leaf can keep three readings open with a later partner while any fixed pair serves only two. **Do:** declare when the partner is chosen and which events must preserve answers before ranking parts. ([Leaf experiment](agent_shelf/LEAVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+
 ## Retired
 
 (none yet)
