@@ -1,0 +1,139 @@
+{
+ "hist": [
+  {
+   "step": 1,
+   "m": 1.0,
+   "loss": 0.12297
+  },
+  {
+   "step": 250,
+   "m": 1.0,
+   "loss": 0.03587
+  },
+  {
+   "step": 500,
+   "m": 0.75,
+   "loss": 0.04865
+  },
+  {
+   "step": 750,
+   "m": 1.0,
+   "loss": 0.04043
+  },
+  {
+   "step": 1000,
+   "m": 3.0,
+   "loss": 0.03931
+  },
+  {
+   "step": 1250,
+   "m": 0.75,
+   "loss": 0.04476
+  },
+  {
+   "step": 1500,
+   "m": 3.0,
+   "loss": 0.03975
+  },
+  {
+   "step": 1750,
+   "m": 3.0,
+   "loss": 0.0371
+  },
+  {
+   "step": 2000,
+   "m": 0.75,
+   "loss": 0.04263
+  },
+  {
+   "step": 2250,
+   "m": 0.5,
+   "loss": 0.0477
+  },
+  {
+   "step": 2500,
+   "m": 0.5,
+   "loss": 0.04587
+  },
+  {
+   "step": 2750,
+   "m": 2.0,
+   "loss": 0.03851
+  },
+  {
+   "step": 3000,
+   "m": 3.0,
+   "loss": 0.03841
+  }
+ ],
+ "kind": "cell",
+ "job": "event",
+ "seed": 1,
+ "made_of": "volume",
+ "rule": "averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05 (300 steps at 1x first)",
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "out_code": "dip (x)",
+  "fields": [
+   "(GIN x e, 0)"
+  ],
+  "outputs": [
+   "sign of a brief event for 3 ticks from onset, 2 tick(s) late"
+  ],
+  "gain": 1.0,
+  "lag": 2,
+  "hold": 3
+ },
+ "scaffolds": {},
+ "school": {
+  "script": "library/event_school.py",
+  "env": {
+   "SEED": 1,
+   "STEPS": 3000,
+   "TAG": "",
+   "MS": [
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "CURR": 300,
+   "NP": 2,
+   "GIN": 1.0,
+   "HOLD": 3
+  },
+  "teacher": "sign of the event for 3 ticks from onset",
+  "inputs": "signed pulses of 1-3 ticks, size .3-1, over noise and drift up to .1"
+ },
+ "scores": {
+  "m0.5": {
+   "caught": 0.7217,
+   "quiet": 0.8943
+  },
+  "m1": {
+   "caught": 0.8407,
+   "quiet": 0.853
+  },
+  "m2": {
+   "caught": 0.8444,
+   "quiet": 0.8235
+  },
+  "m3": {
+   "caught": 0.821,
+   "quiet": 0.8522
+  }
+ },
+ "ready": false,
+ "passes_bar": false,
+ "bar": "caught >= 0.98 and quiet >= 0.98 at 1x-3x",
+ "note": "not ready until a verification pool lead is verified by another agent (AGENTS.md)",
+ "minutes": 3.6
+}
