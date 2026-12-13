@@ -101,7 +101,18 @@ class V2Tests(unittest.TestCase):
         _, lines = L.check_sheet(sheet)
         errors, _, score = L.check_plan(load("twowant2_two_cords.plan.json"), sheet, lines)
         self.assertEqual(errors, [])
-        self.assertEqual((score["passes"], score["hand_rules"]), (0, 4))
+        self.assertEqual((score["passes"], score["hand_rules"]), (0, 8))   # 4 head/clock ops + 2 range adapters per cord
+
+    def test_range_adapter_needs_where_and_retire(self):
+        sheet = load("twowant2.sheet.json")
+        _, lines = L.check_sheet(sheet)
+        plan = load("twowant2_two_cords.plan.json")
+        row = next(r for r in plan["lines"] if r["want"] == "/fish/cord/carry_vigour")
+        del row["by"][0]["where"]
+        del row["by"][-1]["retire"]
+        errors, _, _ = L.check_plan(plan, sheet, lines)
+        self.assertTrue(any("does not serve" in e for e in errors))
+        self.assertTrue(any("retires" in e for e in errors))
 
 
 class GapTests(unittest.TestCase):

@@ -184,6 +184,12 @@ def check_plan(plan, sheet, lines):
     return errors, warnings, score(plan, lines)
 
 
+# A range adapter scales a want into the range a part was schooled on and back out ("where": "in" | "out").
+# Any line may carry one, as a hand rule naming what retires it (the fish's relay cords: compiler thread 12-13,
+# v = 1.0 is twice the relay family's schooled |x| ~ .48 and arrives as .70 without halving in, doubling out).
+RANGE_ADAPTERS = ("gain",)
+
+
 def check_by(by, want, allowed, does, errors):
     warnings = []
     kind = by.get("kind")
@@ -197,7 +203,8 @@ def check_by(by, want, allowed, does, errors):
             warnings += [f"{want}: {w}" for w in D.board_warnings(
                 {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
     elif kind == "op":
-        need(by.get("op") in allowed["ops"], errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
+        adapter = by.get("op") in RANGE_ADAPTERS and by.get("where") in ("in", "out")
+        need(by.get("op") in allowed["ops"] or adapter, errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
         need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
         if by.get("made_of") == "hand rule":
             need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
