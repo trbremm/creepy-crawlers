@@ -2,9 +2,10 @@
  "alternatives": [
   {
    "costs": "one more 12-slice cord; 7 fewer hand-rule ops",
-   "differs": "no share_channel pass: /fish/cord/carry_steer and carry_vigour each by one relay cord (relay_avg_s2 x 12)",
-   "diverges_on": "none known: both must pass the same carry clashes",
-   "id": "two_cords"
+   "differs": "no share_channel pass: each carry line by its own relay cord (relay_avg_s2 x 12)",
+   "diverges_on": "to be measured: both plans must pass the same carry clashes",
+   "id": "two_cords",
+   "plan": "volumes/ladder/twowant2_two_cords.plan.json"
   }
  ],
  "answered": [

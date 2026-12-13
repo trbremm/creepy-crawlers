@@ -251,13 +251,16 @@ def check_round_trip(board, plan, lines, gaps=()):
     errors = []
     gapped = {g.get("want") for g in gaps}
     got, want = rederive(board), plan_view(plan, skip=gapped)
+    via_pass = {w: "pass:" + by["id"] for row in plan.get("lines", []) for by in row.get("by", [])
+                if by.get("kind") == "pass" for w in [row["want"]]}
     for w in sorted(lines):
+        key = via_pass.get(w, w)
         if w in gapped:
-            need(w not in got, errors, f"{w}: listed as a lowering gap but also found in the board")
-        elif w not in got:
+            need(key not in got, errors, f"{w}: listed as a lowering gap but also found in the board")
+        elif key not in got:
             errors.append(f"{w}: neither lowered nor listed as a gap")
-        else:
-            need(got[w] == want.get(w), errors, f"{w}: board {got[w]} differs from plan {want.get(w)}")
+    for key in sorted(set(got) | {k for k in want if k not in gapped}):
+        need(got.get(key) == want.get(key), errors, f"{key}: board {got.get(key)} differs from plan {want.get(key)}")
     return errors
 
 
