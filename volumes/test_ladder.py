@@ -62,6 +62,31 @@ class LadderTests(unittest.TestCase):
         self.assertTrue(any("not covered" in e for e in L.check_plan(p, self.sheet, lines)[0]))
 
 
+class PassTests(unittest.TestCase):
+    def test_v2_shares_the_cord_in_a_pass(self):
+        sheet, plan = load("twowant2.sheet.json"), load("twowant2.plan.json")
+        errors, lines = L.check_sheet(sheet)
+        self.assertEqual(errors, [])
+        self.assertNotIn("/fish/cord/decode", lines)          # the cord is no longer a want
+        errors, _, score = L.check_plan(plan, sheet, lines)
+        self.assertEqual(errors, [])
+        self.assertEqual(score["passes"], 1)
+        bad = copy.deepcopy(plan)
+        bad["passes"][0]["serves"] = ["/fish/cord/carry_steer", "/fish/joint/bend"]   # a bend cannot share a relay
+        self.assertTrue(any("cannot serve" in e for e in L.check_plan(bad, sheet, lines)[0]))
+
+
+class RoundTripTests(unittest.TestCase):
+    def test_held_fish_board(self):
+        sheet, plan = load("twowant.sheet.json"), load("twowant.plan.json")
+        _, lines = L.check_sheet(sheet)
+        held = HERE.parent/"held"
+        board = json.loads((held/"fish_twowant.json").read_text(encoding="utf-8"))
+        gaps = json.loads((held/"fish_twowant.gaps.json").read_text(encoding="utf-8"))
+        self.assertEqual(L.check_round_trip(board, plan, lines, gaps), [])
+        self.assertTrue(L.check_round_trip(board, plan, lines, gaps[:-1]))   # an unlisted, unlowered want
+
+
 class GapTests(unittest.TestCase):
     def test_lowering_gaps(self):
         sheet = load("twowant.sheet.json")
