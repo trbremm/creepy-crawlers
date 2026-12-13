@@ -54,3 +54,8 @@ One file per journal line, assembled by `site.py build` (as the log is): it woul
 On the next 30 main-into-branch merges after this lands (`python results/workflow/conflict_replay.py --since <merge time>`; run from a tree without the union lines to see the baseline): conflicts in the journal, LESSONS.md and pages.js ≤ 2 (was ~25% of merges), and no lesson id taken twice (`lookup.py --check` red on a twin id) by an agent that ran `--next-id`. What would change my mind: agents resolving by GitHub's update-branch button (no driver), which would leave the conflicts as they were.
 
 Effort: about 40 minutes, one agent, git only.
+
+
+### Live case, minutes later
+
+Merging main into this branch (union already active here) went through with no conflict, and `lookup.py --check` then failed: another PR had taken L121 on main while this one held it. The other thread had not used `--next-id`. Renumbered this lesson to L125 with `--next-id`. This is the predicted path: union keeps both, the twin-id check stops it before main.
