@@ -12,12 +12,15 @@ import os, sys, json, math
 import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import drum as DR, eye as E, stack as SK, motion as MO
+EYE = None   # hook: f(N, em, rng) -> (Stack, read-out layer)
 LAST = {}   # the last world's speeds (vbg, vfig) for rung 5b's opposition probe
 N = int(os.environ.get('FN', '12')); FW = float(os.environ.get('FW', '1'))   # eye columns; figure width scale (rung 5a follow-up)
 
 
 def world(B, T, rng, cond, em=2.0, *, lamina='glam_s2', medulla='gmed_port_s1_c13'):
-    S = SK.Stack([E.load(lamina, 2), E.load(medulla, 1)], N, em, rng, [False, True], jitter=True); st = S.init(B)
+    if EYE is not None: S, RO = EYE(N, em, rng)   # rung 5e: another eye (e.g. a two-layer medulla), read-out layer RO
+    else: S, RO = SK.Stack([E.load(lamina, 2), E.load(medulla, 1)], N, em, rng, [False, True], jitter=True), 1
+    st = S.init(B)
     tex = [MO.texture(N, rng, 'mixed') for _ in range(B)]; g = rng.uniform(0.15, 0.4, B); fl = rng.uniform(0.3, 0.6, B)
     vbg = np.zeros(B) if cond == 'still' else rng.choice([-1, 1], B) * rng.uniform(0.1, 0.25, B)
     vrel = rng.choice([-1, 1], B) * rng.uniform(0.15, 0.3, B); vfig = vbg if cond == 'camo' else (vrel if cond == 'still' else (-np.sign(vbg) * np.abs(vrel) * 0.8 if cond == 'oppose' else vbg + vrel))   # oppose: rung 5b, figure 0.12-0.24 against the bg
@@ -28,7 +31,7 @@ def world(B, T, rng, cond, em=2.0, *, lamina='glam_s2', medulla='gmed_port_s1_c1
         img = np.stack([fl[b] + g[b] * tex[b](sh[b]) for b in range(B)])
         dd = np.remainder(x[None] - pos[:, None] + N / 2, N) - N / 2; img = img + amp[:, None] * np.exp(-dd ** 2 / (2 * wid[:, None] ** 2))
         img = np.clip(img + 0.03 * rng.standard_normal((B, N)), 0, 1).astype(np.float32)
-        o, st = S.step(torch.tensor(img)[..., None], st); M.append(o[:, 1].numpy()); X.append(img); P.append(pos.copy())
+        o, st = S.step(torch.tensor(img)[..., None], st); M.append(o[:, RO].detach().numpy()); X.append(img); P.append(pos.copy())
     return np.stack(M, 1), np.stack(X, 1), np.stack(P, 1)
 
 
