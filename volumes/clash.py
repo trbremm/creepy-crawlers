@@ -1,0 +1,267 @@
+"""Run a wants sheet's clashes on a lowered board (the hive lesson: rerun every line's cases on any
+change; agent_shelf/DESIGN.md, volumes/PLAN_ir.md). Behaviour is judged on the built board, never on a
+trace recorded from it.
+
+    python -m volumes.clash volumes/ladder/twowant.sheet.json volumes/held/fish_twowant.json
+
+A clash runs when every situation value is a number on a port the board takes as input, or on an
+internal port the board can be clamped at (CLAMPS: the node that carries the port becomes a held
+input; a ring port is clamped on every element; an arrow value clamps its x, the only part the next
+op reads). A situation holds its values from its tick on (0 before); "pulse": true sets them on that
+tick only; "note" is a comment. Expect rows: {port, tick, case, interval}; {port, tick, differ: [a, b],
+min_gap} (cases a and b at least min_gap apart); {port, case, flip: [t1, t2]} (the sign changes
+between the two ticks). A ring port in `expect` must hold on every element. Prose situations or rules are reported as not runnable (a
+request to the sheet's author for a checkable form), never guessed. `shares[].keep_apart` pairs written
+as "a = x, b = y" run too: the decoded ports must separate the two states.
+"""
+import argparse
+import copy
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+from . import artifacts as api
+from .mixed_board import MixedRunner
+
+SETTLE = 80   # ticks a keep_apart probe runs before it is read (clock start + cord + one mean window)
+
+
+def _wants(scope, path, out):
+    for w in scope.get("wants", []):
+        out[f"{path}/{w['id']}"] = (w, scope)
+    for s in scope.get("scopes", []):
+        _wants(s, f"{path}/{s['id']}", out)
+    return out
+
+
+def _ports(scope, out=None):
+    out = {} if out is None else out
+    out.update(scope.get("ports", {}))
+    for s in scope.get("scopes", []):
+        _ports(s, out)
+    return out
+
+
+def probe_board(board, probes):
+    """The board with extra root outputs: probes = {name: "module path:source"} (source inside it)."""
+    b = copy.deepcopy(board)
+    root = b["entry"]
+    for name, where in probes.items():
+        mpath, src = where.split(":")
+        if mpath == root:
+            b["modules"][root]["outputs"][name] = {"type": "dip64", "source": src}
+            continue
+        b["modules"][mpath]["outputs"][f"probe_{name}"] = {"type": "dip64", "source": src}
+        user = next(n for n, node in b["modules"][root]["nodes"].items() if node.get("use") == mpath)
+        b["modules"][root]["outputs"][name] = {"type": "dip64", "source": f"{user}.probe_{name}"}
+    return b
+
+
+def fish_probes(board):
+    """readable ports of a lowered two-want fish (v1 send/carry/decode or v2 share_channel pass)"""
+    cord = board["modules"]["fish/cord"]["nodes"]
+    g = next(n for n in cord if n.endswith("__wire__g"))
+    k = next(n for n, v in cord.items() if v.get("op") == "carry").rsplit("__", 1)[0]
+    return dict(
+        {"head_sig": f"fish/cord:{g}.out", "c": "fish:body.c"},
+        **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
+        **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)},
+        **{f"cord_k{i}": f"fish/cord:{k}__wire__k{i}.out" for i in range(12)})   # the raw cord as joint i hears it
+
+
+def fish_clamps(board):
+    """internal ports a clash may set, and the node(s) that carry each"""
+    pr = fish_probes(board)
+    return {"c": ["fish/body:clock__wire__c.out"], "head_sig": [pr["head_sig"]],
+            "s_k": [f"fish:cord.s{i}" for i in range(12)], "v_k": [f"fish:cord.v{i}" for i in range(12)],
+            "y": [f"fish:body.y{i}" for i in range(12)]}
+
+
+def _swap(x, old, new):
+    if x == old:
+        return new
+    if isinstance(x, list):
+        return [_swap(v, old, new) for v in x]
+    if isinstance(x, dict):
+        return {k: _swap(v, old, new) for k, v in x.items()}
+    return x
+
+
+def clamp_board(board, clamps):
+    """The board with each internal source replaced by a held root input: clamps = {input name:
+    "module path:source"}. A node source becomes a pass-through of the input (so delayed reads of it
+    still work); a submodule output is swapped, wherever the module reads it, for a pass-through node. What the
+    clamped node computed stays on the board as an extra output, so upstream parts keep a live path."""
+    b = copy.deepcopy(board)
+    root, keep = b["entry"], {}
+    for name, where in clamps.items():
+        mpath, src = where.split(":")
+        mod = b["modules"][mpath]
+        node, port = src.split(".")
+        through = {"op": "scale_dip", "inputs": [f"@{name}", {"value": "1"}]}
+        if node in mod["nodes"] and "use" not in mod["nodes"][node]:
+            mod["nodes"][f"unclamped__{node}"] = mod["nodes"][node]   # kept live (read out) so parts upstream stay on a path
+            mod["nodes"][node] = through
+            keep[f"unclamped__{name}"] = f"{mpath}:unclamped__{node}.out"
+        else:
+            mod["nodes"] = {k: _swap(v, src, f"clamp__{name}.out") for k, v in mod["nodes"].items()}
+            mod["outputs"] = _swap(mod["outputs"], src, f"clamp__{name}.out")
+            mod["nodes"][f"clamp__{name}"] = through
+            keep[f"unclamped__{name}"] = where
+        child = mpath
+        while True:
+            b["modules"][child]["inputs"][name] = "dip64"
+            if child == root:
+                break
+            parent = child.rsplit("/", 1)[0]
+            for n in b["modules"][parent]["nodes"].values():
+                if n.get("use") == child:
+                    n["inputs"][name] = f"@{name}"
+            child = parent
+    return probe_board(b, keep)
+
+
+def host(t):
+    """the declared start-up scaffold: kick the clock ring for 8 ticks as compose.Ring does, then close it"""
+    return dict(kick=[math.sin(math.pi*t/8), 0.] if t < 8 else [0., 0.], closed=float(t >= 8))
+
+
+def run(board, values, ticks):
+    r = MixedRunner(board)
+    return [r.step({**values, **host(t)}) for t in range(ticks)]
+
+
+def _read(row, port, size):
+    return [row[f"{port}{k}"] for k in range(size)] if size else [row[port]]
+
+
+def _sits(sit, ports, clamps):
+    """situations -> ({clamp input or board input: per-case value function of t}, ports set)"""
+    out = []
+    for st in sit:
+        t0, pulse, vals = st.get("tick", 0), st.get("pulse", False), {}
+        for k, v in st.items():
+            if k in ("tick", "pulse", "note"):
+                continue
+            x = float(v[0] if isinstance(v, list) else v)
+            names = [f"{k}__{i}" for i in range(len(clamps[k]))] if k in clamps else [k]
+            for n in names:
+                vals[n] = x
+        out.append((t0, pulse, vals))
+    return out
+
+
+def _run_case(built, inputs, case, T):
+    t0, pulse, vals = case
+    rows = []
+    r = MixedRunner(built)
+    for t in range(T):
+        on = t == t0 if pulse else t >= t0
+        row = {k: 0. for k in inputs}
+        row.update({k: (v if on else 0.) for k, v in vals.items()})
+        rows.append(r.step({**row, **host(t)}))
+    return rows
+
+
+def clashes(sheet, board, probes=None, clamps=None):
+    """[{want, status: pass|fail|not runnable, why, worst}] for every want in the sheet."""
+    probes = fish_probes(board) if probes is None else probes
+    clamps = fish_clamps(board) if clamps is None else clamps
+    pb = probe_board(board, probes)
+    inputs0 = set(pb["modules"][pb["entry"]]["inputs"]) - {"kick", "closed"}
+    ports = _ports(sheet["scope"])
+    out = []
+    for path, (w, _) in _wants(sheet["scope"], "/" + sheet["scope"]["id"], {}).items():
+        sit, exp = w["clash"]["situations"], w["clash"]["expect"]
+        bad = [k for s in sit for k, v in s.items() if k not in ("tick", "pulse", "note") and (
+            not isinstance(v if not isinstance(v, list) else v[0], (int, float)) or (k not in inputs0 and k not in clamps))]
+        unread = [e["port"] for e in exp if e["port"] not in probes and f"{e['port']}0" not in probes]
+        if bad or unread:
+            out.append(dict(want=path, status="not runnable",
+                            why=f"situation sets {sorted(set(bad))} (not numeric, or not a board input or clamp)" if bad else
+                                f"port {sorted(set(unread))} is not readable on the board"))
+            continue
+        used = sorted({k for s in sit for k in s if k in clamps and k not in inputs0})
+        cb = clamp_board(pb, {f"{k}__{i}": src for k in used for i, src in enumerate(clamps[k])})
+        built = api.build(cb)["payload"]["board"]
+        inputs = set(cb["modules"][cb["entry"]]["inputs"]) - {"kick", "closed"}
+        T = max(max(e.get("flip", [e.get("tick", 0)])) for e in exp) + 1
+        runs = [_run_case(built, inputs, c, T) for c in _sits(sit, ports, clamps)]
+        ok, worst = True, []
+        for e in exp:
+            size = ports[e["port"]].get("size", 0)
+            if "interval" in e:
+                vals = _read(runs[e["case"]][e["tick"]], e["port"], size)
+                lo, hi = e["interval"]
+                ok &= all(lo <= x <= hi for x in vals)
+                worst.append([round(min(vals), 4), round(max(vals), 4)])
+            elif "differ" in e:
+                a, b = (_read(runs[c][e["tick"]], e["port"], size) for c in e["differ"])
+                gaps = [abs(x - y) for x, y in zip(a, b)]
+                ok &= min(gaps) >= e["min_gap"]
+                worst.append(dict(gap_min=round(min(gaps), 4), gaps=[round(g, 3) for g in gaps]) if size else
+                             dict(gap=round(gaps[0], 4)))
+            elif "flip" in e:
+                t1, t2 = e["flip"]
+                x1, x2 = (_read(runs[e.get("case", 0)][t], e["port"], size) for t in (t1, t2))
+                flips = [p*q < 0 for p, q in zip(x1, x2)]
+                ok &= all(flips)
+                worst.append(dict(at=[t1, t2], x=[[round(v, 4) for v in x1], [round(v, 4) for v in x2]]))
+            else:
+                raise ValueError(f"{path}: unknown expect row {e}")
+        out.append(dict(want=path, status="pass" if ok else "fail", ranges=worst))
+    built = api.build(pb)["payload"]["board"]
+    out += keep_apart(sheet, built, inputs0)
+    return out
+
+
+def _state(text):
+    return {k.strip(): float(v) for k, v in re.findall(r"(\w+)\s*=\s*([-+.\d]+)", text)}
+
+
+def keep_apart(sheet, built, inputs=("s", "v")):
+    """each shares[].keep_apart pair: both states run SETTLE ticks; every carried port's decoded copy
+    (port_k) must differ between them by at least half the difference written in the states"""
+    rows = []
+    ports = _ports(sheet["scope"])
+
+    def scopes(s):
+        yield s
+        for c in s.get("scopes", []):
+            yield from scopes(c)
+    for sc in scopes(sheet["scope"]):
+        for share in sc.get("shares", []):
+            for a, b in share["keep_apart"]:
+                sa, sb = _state(a), _state(b)
+                ra, rb = (run(built, {**{k: 0. for k in inputs}, **st}, SETTLE)[-1] for st in (sa, sb))
+                need, ok, got = {}, True, {}
+                for p in share["carries"]:
+                    dp = abs(sa.get(p, 0.) - sb.get(p, 0.))
+                    if not dp:
+                        continue
+                    size = ports[f"{p}_k"].get("size", 0)
+                    d = [abs(x - y) for x, y in zip(_read(ra, f"{p}_k", size), _read(rb, f"{p}_k", size))]
+                    got[p] = round(min(d), 4)
+                    need[p] = dp/2
+                    ok &= min(d) >= dp/2
+                rows.append(dict(want=f"share {share['channel']}: {a} | {b}", status="pass" if ok else "fail",
+                                 separation=got, bar={k: round(v, 4) for k, v in need.items()}))
+    return rows
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(prog="python -m volumes.clash", description=__doc__,
+                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("sheet")
+    cli.add_argument("board")
+    a = cli.parse_args(argv)
+    rows = clashes(json.loads(Path(a.sheet).read_bytes()), json.loads(Path(a.board).read_bytes()))
+    for r in rows:
+        print(f"{r['status']:13} {r['want']:40} {r.get('why') or r.get('ranges') or r.get('separation')}")
+    return int(any(r["status"] == "fail" for r in rows))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

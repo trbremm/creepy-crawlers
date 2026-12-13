@@ -59,6 +59,62 @@ class Demodulator(unittest.TestCase):
             self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
 
 
+class FishV2FromPlan(unittest.TestCase):
+    """volumes/ladder/twowant2.{sheet,plan}.json: the cord is one share_channel pass serving
+    carry_steer and carry_vigour -> volumes/held/fish_twowant2.json, the same machine as v1."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from .strip import ROOT
+        L, H = ROOT/"volumes"/"ladder", ROOT/"volumes"/"held"
+        cls.sheet = json.loads((L/"twowant2.sheet.json").read_bytes())
+        cls.plan = json.loads((L/"twowant2.plan.json").read_bytes())
+        cls.board, cls.gaps = lower.lower_twowant(cls.sheet, cls.plan)
+        cls.held = json.loads((H/"fish_twowant2.json").read_bytes())
+        cls.held_gaps = json.loads((H/"fish_twowant2.gaps.json").read_bytes())
+        cls.v1 = json.loads((H/"fish_twowant.json").read_bytes())
+
+    def test_lowering_reproduces_the_held_board_and_gaps(self):
+        self.assertEqual(self.board, self.held)
+        self.assertEqual(self.gaps, self.held_gaps)
+
+    def test_round_trip_reads_the_pass_back_as_one_unit(self):
+        skip = {g["want"] for g in self.gaps}
+        back = lower.rederive(self.held)
+        self.assertEqual(back, lower.plan_view(self.plan, skip))
+        self.assertIn("pass:cord", back)
+        self.assertIn("modulate:delay", back["pass:cord"]["ops"])
+        self.assertIn("demodulate:mean", back["pass:cord"]["ops"])
+
+    def test_same_machine_as_v1(self):
+        """the pass changes names, not the computation: bends equal to v1's on 200 ticks of switching wants"""
+        import math
+        from .clash import host
+        from .mixed_board import MixedRunner
+        from . import artifacts as api
+        r1, r2 = (MixedRunner(api.build(b)["payload"]["board"]) for b in (self.v1, self.held))
+        for t in range(200):
+            row = dict(s=0.4*math.copysign(1, math.sin(t/23)), v=0.4 + 0.6*(t // 50 % 2), **host(t))
+            a, b = r1.step(row), r2.step(row)
+            self.assertEqual(a, b, t)
+
+    def test_missing_pass_parameter_is_refused(self):
+        import copy
+        plan = copy.deepcopy(self.plan)
+        plan["passes"][0]["params"].pop("quarter_ticks")
+        with self.assertRaises(lower.Gap):
+            lower.lower_twowant(self.sheet, plan)
+
+    def test_pass_stage_without_its_ops_is_refused(self):
+        import copy
+        plan = copy.deepcopy(self.plan)
+        p = plan["passes"][0]
+        p["by"] = [b for b in p["by"] if not (b.get("stage") == "demodulate" and b.get("op") == "mean")]
+        with self.assertRaises(lower.Gap):
+            lower.lower_twowant(self.sheet, plan)
+
+
 if __name__ == "__main__":
     unittest.main()
 
