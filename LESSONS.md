@@ -75,6 +75,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L40** Changing `library/fieldpart.py` changes the fly toy's board hash. **Do:** rerun `python -m volumes.toys build` and commit the bundle in the same PR; after adding parts, `python -m volumes.shelves --build`. ([toys pipeline](volumes/TOYS.md)) · fires on: `library/fieldpart.py` `library/parts/*`
 - **L41** `main` moves fast and refuses a PR that is behind it. **Do:** merge `main` in (or `update-branch`), wait for the five checks, merge at once. ([merge gate](AGENTS.md#merge-gate-on-main-owner-2026-12-12)) · fires on: `.github/workflows/*`
 - **L42** A hand scaffold in the body's Python (the fish's demodulator) lowers to declared exact board ops (`times`, `over`, delays) and replays < 1e-12. **Do:** put scaffolds in the board via `volumes/lower.py` so the wiring shows every hand rule. ([lowering](log/2026-12-13/1041-lowering-the-fish-s-hand-demodulator-into-board.md)) · fires on: `volumes/lower.py` `water/*` `~Mean\(|Delay\(
+- **L43** A clash that the right build and a merging control both pass cannot choose (the fish's decode clash passed with both wants on one carrier). **Do:** run every sheet's clashes on the board AND on its merging control (`python -m volumes.clash`), and add the cross rows the control slips through. ([clashes](log/2026-12-13/1056-the-fish-s-clashes-run-on-the-compiled-board.md)) · fires on: `volumes/ladder/*` `volumes/clash.py` `volumes/lower.py`
 
 ## Retired
 
