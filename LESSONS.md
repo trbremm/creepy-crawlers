@@ -108,6 +108,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L63** Checkerboards alone falsely diagnosed 28,188 four-bit tasks as missing an operation. **Do:** group histories by all future answers and check the state budget before adding a gate. ([Cube study](agent_shelf/PRIMITIVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
 - **L100** A clash window copied from one build encodes that build: the fish's arrival windows from the shared cord (tail at 8 and 14) failed the correct two-cords build, which arrives sooner (tail at 12). **Do:** write timing as a deadline the want needs (here, the tail within one beat), not a window measured on a build. ([log](log/2026-12-13/1245-fish-sheet-gets-a-per-joint-bend-ramp-and.md)) · fires on: `volumes/ladder/*` `volumes/clash.py`
 
+- **L103** Two odd histories passed 4,096 continuations each while their averaged state failed all of them in two clouds. **Do:** test the replacement state itself through multiple future steps before merging equivalent histories. ([Frozen replay](agent_shelf/EMERGENCE.md)) · fires on: `agent_shelf/emergence/*` `agent_shelf/information/*`
+
 ## Retired
 
 - **L14** → L98 (too broad: the flat multiplier failed at the arrow port by symmetry, not because tanh cells cannot multiply; tensorvol/README.md). tanh cells cannot make a product (flat multiplier 0/3, override as product 0/1, two-layer delay+compare medulla 0/6). **Do:** use a twist or a sum form; treat any compare-by-product as the risky step. ([SCHOOLS 4](SCHOOLS.md#4-multiplier-a-twist-plus-a-tiny-map-flat-cell-failed), [two-layer medulla](log/2026-12-13/0900-vision-ladder-rung-5e-a-two-layer-medulla-delay.md)) · fires on: `vision/twolayer.py` `~product|mult_|correlat`
