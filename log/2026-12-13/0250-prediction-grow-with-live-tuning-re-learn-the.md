@@ -1,0 +1,8 @@
+## 2026-12-13 02:50 — Prediction: grow with live tuning: re-learn the sense and keep schooling the gains at each size
+
+
+Follows LOG 2026-12-13 02:45 (own-sense gains balance the toddler for 1-2 seeds but lose growth). Coordinator 02:49: try the owner's original idea first ("train a toddler body first and then grow it by design with live tuning"); the lower-velocity law (lean and lean-rate as one turning arrow, owner 12-12 21:17) stays the second arm.
+
+**Design.** `biped/growth_live.py`. Start: toddler gains schooled on own senses (`growth_toddler_s<s>_senselipm.json`) and the toddler sense map (`sense_toddler_lifts2_s<s>.json`). Steps g = 0, .25, .5, .75, 1. At each step: (1) 240 T practice re-learns the sense map, with the ORIGINAL toddler scaffold gains and ideal senses holding the body (a parent's hand, not the child's own gains, which fell in practice last night); (2) 6 ES generations of the nine gains with the new map and the pressure velocity in the loop; (3) fresh-world test (900000-900007 x 2 sides): new gains on own senses, the same gains on the previous size's map (does re-learning the sense matter?), and with ideal senses (control). Seeds 1, 2, 3.
+
+**Prediction.** Own senses: >= 12/16 at every size for seed 1, and >= 8/16 at the adult for seed 2; seed 3 stays low (it never learned on the toddler). The previous-size map does worse than the re-learned one at every step after .25 (by >= 4/16 at .75 and 1). **Would change my mind:** if the own-sense score falls at every step even with re-schooling, the felt velocity is the bottleneck, not the tuning, and the turning-arrow law is the next move.
