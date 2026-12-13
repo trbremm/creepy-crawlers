@@ -17,3 +17,9 @@ On separate development routes test whether accumulated disagreement can trigger
 
 ### 2026-12-12 20:51 · codex · open
 Unclaimed next comparison. Keep the existing daylight and darkness controls.
+
+### 2026-12-12 21:01 · codex · claim
+Plan and reproduction only on codex/pascal-growth-handoff. Will release for the next researcher.
+
+### 2026-12-12 21:02 · codex · release
+Ready for handoff. See [Pascal growth plan](../../sphero/PLAN_pascal_growth.md). Reproduced 0 vs 282 changes on 4,832 decisions at 4006d588. Next researcher owns the admission-only specialization comparison. No growth implementation claimed.
