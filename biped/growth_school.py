@@ -47,6 +47,7 @@ class JitterAdders:
 
 
 JIT = 0.0
+SENSE = None  # (map file, velocity source): the support reads the learned body sense instead of ideal COM
 PARTS = 0   # adder seed: school with frozen shelf field adders in the loop (density drawn per world)
 
 
@@ -65,7 +66,20 @@ def run_world(theta, g, seed, side, kick=KICK):
     elif JIT:
         rng = np.random.default_rng(seed + 17)
         make = lambda: JitterAdders(rng, JIT)  # noqa: E731
-    return episode(g, params_from(theta), seed, side, kick=kick, adders=make)
+    sense = None
+    if SENSE:
+        try:
+            from . import growth_sense as GS
+        except ImportError:
+            import growth_sense as GS
+        Wmap = SENSE[2]
+
+        def sense(body):
+            S = GS.BodySense(len(Wmap[0]), Wmap)
+            S.vel = SENSE[1]
+            S.mix_T = 2.0
+            return S.bind(body)
+    return episode(g, params_from(theta), seed, side, kick=kick, adders=make, sense=sense)
 
 
 def evaluate(theta, g, seeds, kick=KICK):
@@ -114,10 +128,14 @@ def main():
     ap.add_argument('--kick', type=float, default=KICK)
     ap.add_argument('--jitter', type=float, default=0.0, help='school against adder-like gain errors')
     ap.add_argument('--parts', type=int, default=0, help='school with shelf field adder seed N in the loop')
+    ap.add_argument('--sense', help='body-sense map file (growth_sense.py): school with the learned sense in the loop')
+    ap.add_argument('--vel', default='lipm', help='velocity source for --sense: lipm | ideal | washout')
     a = ap.parse_args()
-    global JIT, PARTS
+    global JIT, PARTS, SENSE
     JIT, PARTS = a.jitter, a.parts
-    out = a.out or Path(__file__).with_name('results') / (f'growth_{a.arm}_s{a.seed}' + (f'_jit{a.jitter:g}' if a.jitter else '') + (f'_parts{a.parts}' if a.parts else '') + '.json')
+    if a.sense:
+        SENSE = (a.sense, a.vel, json.loads(Path(a.sense).read_text())['map'])
+    out = a.out or Path(__file__).with_name('results') / (f'growth_{a.arm}_s{a.seed}' + (f'_jit{a.jitter:g}' if a.jitter else '') + (f'_parts{a.parts}' if a.parts else '') + (f'_sense{a.vel}' if a.sense else '') + '.json')
     if out.exists():
         ap.error(f'output exists: {out}')
 
@@ -162,7 +180,7 @@ def main():
     with out.open('x') as fh:
         json.dump({'arm': a.arm, 'seed': a.seed, 'init': a.init, 'names': NAMES, 'theta': theta.tolist(),
                    'params': params_from(theta), 'gens': a.gens, 'sigma': a.sigma, 'lr': a.lr,
-                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK, 'jitter': a.jitter, 'parts': a.parts,
+                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK, 'jitter': a.jitter, 'parts': a.parts, 'sense': a.sense, 'vel': a.vel if a.sense else None,
                    'minutes': (time.time() - t0) / 60, 'final_mean_fit': hist[-1]['mean_fit']}, fh, indent=1)
 
 
