@@ -89,10 +89,75 @@ def brake_teacher(dist):
     return float(np.clip((dist - D_NEAR) / (D_FAR - D_NEAR), 0, 1))
 
 
+FLOW = os.environ.get('FLOW', 'perfect')   # vision ladder rung 6 (Director, 12-13): what the board's flow sense is
+H0 = 0.15                                   # the height at which eye flow (rad/s) x H0 reads as m/s
+
+
+def flow_sense(v, wb, fly):
+    """FLOW=perfect: the true horizontal velocity (hand sense, as before). FLOW=eye: a downward-looking eye's optic flow, in m/s at H0:
+    translation v_xy H0 / h plus the flow of the fly's OWN rotation (pitch and roll rates move the floor image by omega x H0 whatever
+    the height). FLOW=eye_halt: eye flow minus the rotation the halteres measure (a sense: the exact rotational part removed).
+    FLOW=eye_copy: eye flow minus the rotation a forward cell predicts from the fly's own hinge commands (the efference copy)."""
+    if FLOW == 'perfect': return v[:2]
+    h = max(float(fly.p[2]), 0.02); rot = H0 * np.array([wb[1], -wb[0]])      # pitch rate -> fore-aft flow, roll rate -> sideways flow
+    f = v[:2] * H0 / h + rot
+    if FLOW == 'eye_halt': f = f - rot
+    if FLOW == 'eye_copy': f = f - H0 * COPY.predict()
+    return f
+
+
+class ExactCopy:
+    """SCAFFOLD (rung 6, named): the fly's own rotation predicted from its own hinge commands by the true torque and damping law of
+    walk/flight.py (an exact internal model; no senses, no gyroscopic term). Port: commands in, rotation (roll, pitch, yaw rates) out.
+    Retire: a schooled forward cell (vision/efference.py recipe) that matches it in flight."""
+    def __init__(self): self.w = np.zeros(3)
+    def predict(self): return np.array([self.w[1], -self.w[0]])
+    def update(self, u):
+        LL, LR = FL.lift(u['phiL']), FL.lift(u['phiR'])
+        tau = np.array([(LR - LL) * 0.6 * FL.R, -(LL + LR) * FL.R2 * FL.R * np.sin(u['phi0']), 0.1 * u['yaw'] * (LL + LR) * FL.R])
+        for _ in range(SUB): self.w = self.w + (tau - FL.CROT * self.w) / FL.I * DT
+    def reset(self): self.w[:] = 0
+
+
+class FollowCopy:
+    """rung 6 copy from a SHELF part (no new school): the fly's own rotation is its torque command through a 50 ms lag. The lag is the
+    shelf FOLLOW cell (library/parts/follow_chain_avg_s<seed>: y += (x - y)/5 per tick, density-averaged), one per axis, clocked once
+    every DIV = 10 brain ticks (a clock divider: 5 x 10 = 50 ms, the body's damping time) on the mean command of those ticks.
+    SCAFFOLDS (named): the gains from command to steady rotation (KPITCH, KROLL: the body's torque law at hover, as ExactCopy) and the clock
+    divider. Port: commands in, (pitch rate, -roll rate) out."""
+    def __init__(self, seed, m=1.0, rng=None):
+        name = os.environ.get('COPYPART', 'follow_chain_avg_s{seed}').format(seed=seed); rng = rng or np.random.default_rng(seed)
+        self.exact = name == 'exact'                                                # control: the exact leak y += (x - y)/5 on the same clock and inputs
+        if not self.exact: self.st = DN.DenseStrip([None, lib.load(name), lib.load(name)], m, True, rng); self.h = self.st.zeros(2)
+        self.acc = np.zeros(2); self.n = 0; self.y = np.zeros(2); self.q = [np.zeros(2)] * CDELAY
+        L0 = FL.lift(FL.PHI_HOVER); dl = (FL.lift(FL.PHI_HOVER * 1.01) - FL.lift(FL.PHI_HOVER * 0.99)) / 0.02
+        self.k = np.array([-(2 * L0) * FL.R2 * FL.R / FL.CROT[1] * CSC[0], 2 * dl * 0.6 * FL.R / FL.CROT[0] * CSC[1]])   # rate per unit of (phi0, dr) input x CSC
+    def predict(self): return CSCALE * np.array([self.k[0] * self.y[0], -self.k[1] * self.y[1]])   # CSCALE: readout size knob (scaffold test)
+    @torch.no_grad()
+    def update(self, u):
+        dr = (u['phiR'] - u['phiL']) / max(u['phiR'] + u['phiL'], 1e-6)
+        self.acc += np.array([np.sin(u['phi0']) / CSC[0], dr / CSC[1]]); self.n += 1
+        if self.n < DIV: return
+        x = np.clip(self.acc / self.n, -1, 1); self.acc[:] = 0; self.n = 0
+        if self.exact:                                                              # control; CDELAY (clock ticks) and CGAIN mimic the cell's faults
+            self.q.append(x); x = self.q.pop(0); self.y = self.y + (CGAIN * x - self.y) / (50 / DIV); return
+        f = torch.tensor([[x[0], 0.0], [x[1], 0.0]], dtype=torch.float32)[:, None]
+        self.h, ar = self.st.step(self.h, f); self.y = ar[:, 2, 0].numpy().astype(float)
+    def reset(self):
+        if not self.exact: self.h = self.st.zeros(2)
+        self.acc[:] = 0; self.n = 0; self.y[:] = 0; self.q = [np.zeros(2)] * CDELAY
+
+
+DIV = int(os.environ.get('DIV', '10')); CSC = (float(os.environ.get('CSC_P', '0.04')), float(os.environ.get('CSC_R', '0.005')))   # input scales: the 99th percentile of |sin phi0| and |dr| in calm flight (0.031, 0.004)
+COPYKIND = os.environ.get('COPY', 'exact'); CDELAY = int(os.environ.get('CDELAY', '0')); CGAIN = float(os.environ.get('CGAIN', '1')); CSCALE = float(os.environ.get('CSCALE', '1'))
+COPY = None
+if FLOW == 'eye_copy': COPY = ExactCopy() if COPYKIND == 'exact' else FollowCopy(int(os.environ.get('COPYSEED', '1')), float(os.environ.get('COPYM', '1')))
+
+
 def senses(fly, fruit):
     Hh, yaw = heading(fly.Rm); up = Hh @ fly.Rm[:, 2]; v = Hh @ fly.v
     wb = fly.w                                                                   # body rates (roll, pitch, yaw)
-    return dict(tilt=np.array([up[0], up[1]]), halt=np.array([wb[1], -wb[0]]), r=wb[2], flow=v[:2], vz=v[2],
+    return dict(tilt=np.array([up[0], up[1]]), halt=np.array([wb[1], -wb[0]]), r=wb[2], flow=flow_sense(v, wb, fly), vz=v[2],
                 bh=ommatidia(fly, fruit, 'h'), bv=ommatidia(fly, fruit, 'v'))
 
 
@@ -215,8 +280,10 @@ class Brain:
         o = self.o; cz = max(float(np.dot(fly.Rm[:, 2], [0, 0, 1])), 0.3)
         phi = FL.PHI_HOVER * math.sqrt(max(1 + W['KZ'] * o[CLIMB, 0], 0) / cz); dr = -W['KR'] * o[STEADY, 1]
         self.trace = dict(lean=o[LEAN].copy(), steady=o[STEADY].copy(), climb=float(o[CLIMB, 0]), turn=float(o[TURN, 0]), eh=self.eh.copy(), ev=self.ev.copy(), g=self.B.g if self.B else 1.0)
-        return dict(phiL=float(np.clip(phi * (1 - dr), 0, 3.0)), phiR=float(np.clip(phi * (1 + dr), 0, 3.0)),
-                    phi0=float(np.clip(-W['KP'] * o[STEADY, 0], -0.6, 0.6)), yaw=float(np.clip(W['KY'] * o[TURN, 0], -1, 1)))
+        u = dict(phiL=float(np.clip(phi * (1 - dr), 0, 3.0)), phiR=float(np.clip(phi * (1 + dr), 0, 3.0)),
+                 phi0=float(np.clip(-W['KP'] * o[STEADY, 0], -0.6, 0.6)), yaw=float(np.clip(W['KY'] * o[TURN, 0], -1, 1)))
+        if COPY is not None: COPY.update(u)
+        return u
 
 
 class Hand:
@@ -230,6 +297,7 @@ def new_fruit(rng): return np.array([rng.uniform(0.08, ROOM - 0.08), rng.uniform
 
 def world(brain, seed, secs=20.0, record=0):
     rng = np.random.default_rng(seed); fly = FL.Fly((rng.uniform(0.1, 0.4), rng.uniform(0.1, 0.4), 0.15), seed)
+    if COPY is not None: COPY.reset()
     fly.Rm = FL.rot(np.array([0, 0, rng.uniform(-np.pi, np.pi)])); fruit = new_fruit(rng); eaten, crashes, tr, u, k = 0, 0, [], None, 0
     pause = 0; dists = []; speeds = []
     while fly.t < secs:
@@ -242,6 +310,7 @@ def world(brain, seed, secs=20.0, record=0):
         if fly.p[2] <= 0 or tilt > np.deg2rad(80) or np.any(fly.p < -0.02) or np.any(fly.p > ROOM + 0.02):
             crashes += 1; fly.p = np.clip(fly.p, 0.05, ROOM - 0.05); fly.p[2] = max(fly.p[2], 0.1); fly.v[:] = 0; fly.w[:] = 0
             fly.Rm = FL.rot(np.array([0, 0, heading(fly.Rm)[1]])); pause = int(0.5 / DT)
+            if COPY is not None: COPY.reset()
         if k % 200 == 0: dists.append(float(np.linalg.norm(fly.p - fruit)))
     return dict(eaten=eaten, crashes=crashes, mean_dist_cm=round(100 * float(np.mean(dists)), 2), soft=int(sum(v < SOFT for v in speeds)),
                 contact_cm_s=round(100 * float(np.mean(speeds)), 1) if speeds else None), tr

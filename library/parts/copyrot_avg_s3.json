@@ -1,0 +1,93 @@
+{
+ "name": "copyrot_avg_s3",
+ "kind": "cell",
+ "job": "follow",
+ "seed": 3,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P"
+  ],
+  "out_slices": [
+   2
+  ],
+  "fields": [
+   "(own command / scale, 0)"
+  ],
+  "outputs": [
+   "own rotation / steady gain"
+  ],
+  "lag": 1
+ },
+ "school": {
+  "script": "fly/copy_school.py",
+  "env": {
+   "SEED": 3,
+   "STEPS": 1500
+  },
+  "steps": 1500,
+  "start": "follow_chain_avg_s3",
+  "teacher": "leaky follower y += (x - y) / 5, one tick late; inputs: the fly's own commands (worlds 900-929) and cord.line"
+ },
+ "rule": "averaged links (divided by density), density 0.5-3x per batch with jitter 0.05",
+ "scores": {
+  "fly_before": {
+   "m0.5": [
+    0.0327964723110199,
+    0.0493481419980526
+   ],
+   "m1": [
+    0.036565423011779785,
+    0.0493481419980526
+   ],
+   "m2": [
+    0.0325876884162426,
+    0.0493481419980526
+   ],
+   "m3": [
+    0.03349347785115242,
+    0.0493481419980526
+   ]
+  },
+  "fly_after": {
+   "m0.5": [
+    0.04506554827094078,
+    0.0493481419980526
+   ],
+   "m1": [
+    0.04025910049676895,
+    0.0493481419980526
+   ],
+   "m2": [
+    0.03491334617137909,
+    0.0493481419980526
+   ],
+   "m3": [
+    0.03686325252056122,
+    0.0493481419980526
+   ]
+  },
+  "cord": {
+   "m0.5": {
+    "rmse": 0.06434983015060425,
+    "rmse_copy": 0.20519450306892395
+   },
+   "m1": {
+    "rmse": 0.07378415763378143,
+    "rmse_copy": 0.20519450306892395
+   },
+   "m2": {
+    "rmse": 0.05797988921403885,
+    "rmse_copy": 0.20519450306892395
+   },
+   "m3": {
+    "rmse": 0.06044979393482208,
+    "rmse_copy": 0.20519450306892395
+   }
+  }
+ },
+ "ready": false,
+ "held": "rung 6 lead: needs an independent verdict (verification pool) before ready",
+ "minutes": 6.7
+}
