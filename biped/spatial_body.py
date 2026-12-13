@@ -53,7 +53,7 @@ def xml():
 
 
 class SpatialBody:
-    def __init__(self, *, morphology='foundation', terrain=None, growth=None, stance=1.0):
+    def __init__(self, *, morphology='foundation', terrain=None, growth=None, stance=1.0, toddler_touch=False):
         if terrain is not None and morphology != 'human':
             raise ValueError('terrain fixtures require the human morphology')
         if morphology == 'foundation':
@@ -65,6 +65,11 @@ class SpatialBody:
                 from .toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
             else:
                 from toddler_body import FALL_HEIGHT_FRACTION, toddler_xml
+            if toddler_touch:
+                if __package__:
+                    from .toddler_touch import touch_xml as toddler_xml
+                else:
+                    from toddler_touch import touch_xml as toddler_xml
             self.model = mujoco.MjModel.from_xml_string(toddler_xml())
             self.hands = {side: int(self.model.body(side + '_hand').geomadr[0])
                           for side in ('right', 'left')}
