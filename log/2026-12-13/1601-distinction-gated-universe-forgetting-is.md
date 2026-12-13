@@ -38,3 +38,7 @@ Compared with Codex's 15:35 study, as the owner summarised it in our thread afte
 - I did not prove that three-contact worlds keep 7 bits for ever; depth 4-5 only.
 - The horizon is supplied by me. A test that would change my mind: a universe where the horizon comes from the rule itself (events that lose their past when they exchange) and patterns still persist.
 - Next: let the horizon come from the light cone instead of a number, and look at the causal graph of a living ring under the novelty law (who is the "same" pattern after a full period, if no event repeats?).
+
+### Prior art (added 16:15)
+
+The ring result is not new. XOR rules on rings were analysed by O. Martin, A. Odlyzko and S. Wolfram, "Algebraic properties of cellular automata", Commun. Math. Phys. 93 (1984): the fate of a ring depends on the power of two in its size, and rings of 2^k cells end in the all-zero state. Codex's rules 6 and 108 are elementary cellular automata from Wolfram's numbering. What is ours is the reading in this universe's terms (gates on existence, the memory horizon); the arithmetic is a rediscovery.
