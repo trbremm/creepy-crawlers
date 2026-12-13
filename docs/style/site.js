@@ -83,6 +83,34 @@
     document.body.appendChild(box);
   }
 
+  /* Faint moiré behind the page (owner 12-13): two families of burnt rings, one drifting with the scroll,
+     so their interference slides as you read. Fixed, behind everything, never catches a click. */
+  function moire() {
+    if (document.querySelector('.cc-moire')) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'cc-moire'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 0 1000 1000'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    function family(cx, cy, gap, n) {
+      var g = document.createElementNS(NS, 'g');
+      var d = '';
+      for (var r = gap; r < gap * n; r += gap) d += 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+      var path = document.createElementNS(NS, 'path'); path.setAttribute('d', d);
+      g.appendChild(path); svg.appendChild(g); return g;
+    }
+    var a = family(760, 180, 13, 90), b = family(800, 230, 13.6, 90);
+    document.body.insertBefore(svg, document.body.firstChild);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var queued = false;
+    function move() {
+      queued = false;
+      var y = window.scrollY || 0;
+      b.setAttribute('transform', 'translate(' + (-0.04 * y).toFixed(1) + ' ' + (-0.18 * y).toFixed(1) + ') rotate(' + (y * 0.004).toFixed(2) + ' 800 230)');
+      a.setAttribute('transform', 'translate(0 ' + (-0.08 * y).toFixed(1) + ')');
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+  }
+
   function shell(reg) {
     try {
       var mode = document.body.getAttribute('data-cc') || '';
@@ -97,6 +125,7 @@
         a.style.color = '#3a2415'; document.body.appendChild(a); return;
       }
       bar(reg, page);
+      if (document.body.getAttribute('data-cc-more') !== 'off') moire();
       if (page && page.rank !== 'skip' && document.body.getAttribute('data-cc-more') !== 'off') more(reg, page);
     } catch (e) { if (window.console) console.warn('site.js', e); }
   }

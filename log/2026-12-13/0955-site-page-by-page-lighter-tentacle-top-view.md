@@ -14,3 +14,8 @@ Owner asked (09:49): go page by page; tentacle lighter on phones (start with 1 a
 3 world seeds (12, 31, 57) x 3 brain seeds = 9 trips: 9/9 reach shelter in 11.1–13.4 s (smooth ground: 6.2–6.6 s, hillside: 18.3–34.8 s). Body height peaks 11.5–13.4 cm (smooth 5.0 cm), so the route climbs the first mound. All trips walk, curl, roll and uncurl. Lead only: one goal, no density or gap test on the hills.
 
 Screens: desktop and phone for pillbug (hills, hillside) and tentacle; 11 folded pages loaded without page errors.
+
+## 10:20 additions (owner 10:14 and 10:17)
+- BOLT on phones (owner screenshot: arena a tiny square): `docs/bolt/course.css` phone block lets the page scroll and gives each board the full width at its own aspect; sub-page links become chips; scores stack; sound-map buttons share a row. `pin.js` floats the arena while the settings scroll.
+- Palette lighter and less brown (`site.css` tokens: paper #faf6ee, ink #2f2822; dark mode neutral charcoal). Wood boards stay wood.
+- Faint moiré behind every page with the bar (`site.js` `moire()`): two ring families in the level's wash at 7.5% opacity; one drifts with the scroll, so the interference slides. Static under reduced motion; off on app pages and in print.

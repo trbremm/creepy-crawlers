@@ -9,9 +9,9 @@
 
 :root{color-scheme:light dark;
   /* the board and the burner */
-  --bg:light-dark(#f2e6cc,#1a120c);--panel:light-dark(#f8efdc,#241911);--ink:light-dark(#3a2415,#f1dfc0);
-  --mute:light-dark(#6e5038,#cdb592);--dim:light-dark(#8a6d52,#a88e6c);--line:light-dark(#dcc6a0,#4a3626);
-  --acc:light-dark(#8a3b1e,#e3995f);--accent:var(--acc);--code:light-dark(#efe2c6,#2a1e14);
+  --bg:light-dark(#faf6ee,#161519);--panel:light-dark(#fffdf8,#1f1d22);--ink:light-dark(#2f2822,#ebe5db);
+  --mute:light-dark(#6d635a,#b8afa3);--dim:light-dark(#978d82,#8c847a);--line:light-dark(#e9e1d3,#34312f);
+  --acc:light-dark(#a4441c,#e8a06a);--accent:var(--acc);--code:light-dark(#f4eee3,#232126);
   /* soft washes, the only colour (Pyro.tint) */
   --ember:light-dark(#b4461a,#ff8a4c);--ash:light-dark(#3f6a8a,#86b6e3);--moss:light-dark(#5d7a2a,#a9cf6a);
   --ochre:light-dark(#a8761f,#e2b45a);--plum:light-dark(#7a3d5c,#d79bbb);--sea:light-dark(#2f6e78,#82c4cc);
@@ -24,6 +24,10 @@
   --radius:12px;--read:68ch}
 
 html{-webkit-text-size-adjust:100%}
+.cc-moire{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;fill:none;
+  stroke:var(--lv,var(--acc));stroke-width:.7;opacity:.075}
+@media (prefers-color-scheme:dark){.cc-moire{opacity:.11}}
+@media print{.cc-moire{display:none}}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);text-wrap:balance}
 a{color:var(--acc)}
