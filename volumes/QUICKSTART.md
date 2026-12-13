@@ -145,6 +145,8 @@ Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `di
 `scale` and `scale_dip` (times a constant), `scale_xy` (one constant per axis), `shift` and
 `shift_dip` (plus a constant), `clip` and `clip_dip` (clamp to ±k), `pack` (two dips into one arrow),
 `plus` (v + u, exact), `switch` (flag ≥ ½ picks the first arrow: a time switch from the body),
+`times` (a·b) and `over` (a / max(b, k)): hand rules for scaffolds such as a carrier demodulator; `volumes/lower.py`
+emits delays, moving means and the fish's demodulator from them,
 `rotate` (turn v by the angle of u). Constants are literal values at the operation, for example
 `{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
 (`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json); [the biped's Stand controller](boards/strip_stand.json).
