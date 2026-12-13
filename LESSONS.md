@@ -93,6 +93,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L46** A one-tick delay left the old reader at 29% world accuracy while refitting recovered 64%. **Do:** refit on the changed clock and retest the same probes before declaring a lost distinction. ([Pulse experiment](agent_shelf/CRITICALITY.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
 - **L61** A design trick can hide a range adapter: the fish's shared cord passed and two relay cords failed (v = 1.0 fell to .70) only because the share's gain kept signals in the relay's schooled range. **Do:** check each want's range against the part's before comparing designs; write adapters as ops. ([two cords](log/2026-12-13/1138-two-cords-need-range-adapters-the-shared-cord.md)) · fires on: `volumes/ladder/*` `volumes/lower.py` `volumes/ranges.py`
 
+- **L62** Two stored samples matched two new trained relays on the hidden clock. **Do:** compare an added relay with a same-lag buffer and let a new port become the source of the next edit. ([Growth study](agent_shelf/GROWTH.md)) · fires on: `agent_shelf/information/*` `volumes/field_board.py`
+
 ## Retired
 
 (none yet)
