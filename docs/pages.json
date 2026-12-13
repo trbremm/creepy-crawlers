@@ -319,6 +319,15 @@
    "card": "style/cards/volume-poles.svg"
   },
   {
+   "path": "volume/tensors.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Can a volume do what a tensor does?",
+   "blurb": "A ring of points multiplies and chooses at any density; a list of connections cannot be resampled. Shake the points and see which skill survives.",
+   "card": "style/cards/volume-tensors.svg",
+   "question": "Can volumes do what tensors do, and vice versa?"
+  },
+  {
    "path": "volume/seams.html",
    "level": "volume",
    "rank": "feature",
@@ -420,6 +429,15 @@
    "blurb": "Small language models routing questions to each other: swap two examples and see the answer flip.",
    "card": "style/cards/hive.svg",
    "question": "Do small language models really read the examples?"
+  },
+  {
+   "path": "workflow/",
+   "level": "method",
+   "rank": "card",
+   "title": "Does the workflow follow its own rules?",
+   "blurb": "Agents as the points of a volume: rules hold where they sit at the act, and every agent now reads everything.",
+   "card": "style/cards/workflow.svg",
+   "question": "Is the workflow a summing part?"
   },
   {
    "path": "calib/",
