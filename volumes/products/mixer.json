@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "description": "Ring mixer (the transformer-and-diodes product): a carrier flag c is on for a share (1+b)/2 of the ticks. A switch passes a when c is on and -a when off (the diode ring's sign flip), and a leaky average with a one-tick loop (y = (1-1/K) y + s/K) smooths the switched signal toward a\u00b7(2\u00b7share-1) = a\u00b7b.",
+ "parts": {
+  "add": {
+   "kernel": "strip",
+   "id": "fsum_L1H3_s1",
+   "density": 1
+  }
+ },
+ "entry": "mixer",
+ "modules": {
+  "mixer": {
+   "parameters": {
+    "keep": "7/8",
+    "inv_k": "1/8"
+   },
+   "inputs": {
+    "a": "dip64",
+    "c": "dip64"
+   },
+   "nodes": {
+    "av": {
+     "op": "dip_x",
+     "inputs": [
+      "@a"
+     ]
+    },
+    "minus": {
+     "op": "scale",
+     "inputs": [
+      "av.out",
+      {
+       "value": "-1"
+      }
+     ]
+    },
+    "s": {
+     "op": "switch",
+     "inputs": [
+      "@c",
+      "av.out",
+      "minus.out"
+     ]
+    },
+    "new": {
+     "op": "scale",
+     "inputs": [
+      "s.out",
+      {
+       "value": {
+        "param": "inv_k"
+       }
+      }
+     ]
+    },
+    "old": {
+     "op": "scale",
+     "inputs": [
+      {
+       "from": "y.out",
+       "delay": 1
+      },
+      {
+       "value": {
+        "param": "keep"
+       }
+      }
+     ]
+    },
+    "y": {
+     "op": "plus",
+     "inputs": [
+      "new.out",
+      "old.out"
+     ]
+    },
+    "ab": {
+     "op": "x_of",
+     "inputs": [
+      "y.out"
+     ]
+    },
+    "lold": {
+     "op": "scale",
+     "inputs": [
+      {
+       "from": "ly.out",
+       "delay": 1
+      },
+      {
+       "value": {
+        "param": "keep"
+       }
+      }
+     ]
+    },
+    "ly": {
+     "op": "add",
+     "inputs": [
+      "new.out",
+      "lold.out"
+     ]
+    },
+    "lab": {
+     "op": "x_of",
+     "inputs": [
+      "ly.out"
+     ]
+    }
+   },
+   "outputs": {
+    "ab": {
+     "type": "dip64",
+     "source": "ab.out"
+    },
+    "ab_learned_add": {
+     "type": "dip64",
+     "source": "lab.out"
+    }
+   }
+  }
+ }
+}

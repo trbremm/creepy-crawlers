@@ -1,0 +1,30 @@
+time K=4                     ab              {'ticks_to_005': 3, 'best_rms': 0.043, 'best_tick': 4, 'instrument': {'CD': 1.003, 'align': 0.067, 'gain': 1.8, 'persist': 1.0, 'spread': 1, 'size': 0.024517032653525665}}
+                             rms per tick [0.2042, 0.11, 0.0486, 0.043, 0.043, 0.043, 0.043, 0.043]
+time K=4                     ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.1958, 'best_tick': 4}
+                             rms per tick [0.3177, 0.2332, 0.2247, 0.1958, 0.217, 0.2039, 0.2215, 0.2086]
+mixer K=4                    ab              {'ticks_to_005': None, 'best_rms': 0.0875, 'best_tick': 10, 'instrument': {'CD': 0.963, 'align': 0.313, 'gain': 2.0, 'persist': 1.0, 'spread': 1, 'size': 0.05809555116541469}}
+                             rms per tick [0.3061, 0.1892, 0.1362, 0.1268, 0.1548, 0.0929, 0.0963, 0.1156, 0.1243, 0.0875, 0.1032, 0.1221]
+mixer K=4                    ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.1836, 'best_tick': 7}
+                             rms per tick [0.3177, 0.3084, 0.2128, 0.2258, 0.2341, 0.2786, 0.1836, 0.2146, 0.237, 0.2706, 0.1887, 0.2117]
+time K=8                     ab              {'ticks_to_005': 6, 'best_rms': 0.0198, 'best_tick': 8, 'instrument': {'CD': 0.996, 'align': 0.091, 'gain': 1.917, 'persist': 1.0, 'spread': 1, 'size': 0.02982412632241281}}
+                             rms per tick [0.2584, 0.2033, 0.1526, 0.107, 0.0674, 0.0359, 0.0199, 0.0198, 0.0198, 0.0198, 0.0198, 0.0198]
+time K=8                     ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.2354, 'best_tick': 6}
+                             rms per tick [0.3177, 0.274, 0.2651, 0.2458, 0.2421, 0.2354, 0.2381, 0.2375, 0.245, 0.2445, 0.2496, 0.249]
+mixer K=8                    ab              {'ticks_to_005': 15, 'best_rms': 0.0442, 'best_tick': 15, 'instrument': {'CD': 0.99, 'align': 0.158, 'gain': 2.0, 'persist': 1.0, 'spread': 1, 'size': 0.07576523569375}}
+                             rms per tick [0.3146, 0.254, 0.2187, 0.1785, 0.1678, 0.138, 0.1024, 0.1203, 0.1341, 0.0993, 0.087, 0.0686]
+mixer K=8                    ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.1589, 'best_tick': 15}
+                             rms per tick [0.3177, 0.3154, 0.2536, 0.2782, 0.2198, 0.2604, 0.1849, 0.214, 0.2155, 0.2533, 0.1845, 0.2296]
+time K=16                    ab              {'ticks_to_005': 11, 'best_rms': 0.0104, 'best_tick': 15, 'instrument': {'CD': 0.994, 'align': 0.09, 'gain': 1.95, 'persist': 1.0, 'spread': 1, 'size': 0.036504132846711744}}
+                             rms per tick [0.2875, 0.2583, 0.2302, 0.2031, 0.1772, 0.1523, 0.1287, 0.1064, 0.0855, 0.0663, 0.0488, 0.0331]
+time K=16                    ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.2703, 'best_tick': 9}
+                             rms per tick [0.3177, 0.2955, 0.2904, 0.2802, 0.2765, 0.2728, 0.2716, 0.2704, 0.2703, 0.2704, 0.271, 0.2717]
+mixer K=16                   ab              {'ticks_to_005': 30, 'best_rms': 0.0213, 'best_tick': 47, 'instrument': {'CD': 0.993, 'align': 0.113, 'gain': 2.0, 'persist': 1.0, 'spread': 1, 'size': 0.10516633445153827}}
+                             rms per tick [0.3206, 0.29, 0.2676, 0.2483, 0.2302, 0.2188, 0.2041, 0.1901, 0.179, 0.1664, 0.1596, 0.143]
+mixer K=16                   ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.1332, 'best_tick': 95}
+                             rms per tick [0.3177, 0.3213, 0.2833, 0.2986, 0.2612, 0.28, 0.2477, 0.2636, 0.2355, 0.2506, 0.2159, 0.2378]
+plane                        ab              {'ticks_to_005': 1, 'best_rms': 0.0, 'best_tick': 1, 'instrument': {'CD': 0.992, 'align': 0.1, 'gain': 2.0, 'persist': 1.0, 'spread': 1, 'size': 0.024727392679891057}}
+                             rms per tick [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+plane                        ab_learned_add  {'ticks_to_005': None, 'best_rms': 0.0843, 'best_tick': 8}
+                             rms per tick [0.3177, 0.1788, 0.1247, 0.1019, 0.0918, 0.0873, 0.0853, 0.0843]
+glue (learned angle cell)    ab              {'raw': {'rms_per_tick': [0.3177, 0.3595, 0.3198, 0.1804, 0.1239, 0.0999, 0.0893, 0.0846, 0.0825, 0.0815], 'ticks_to_005': None, 'best_rms': 0.0815, 'best_tick': 10}, 'fitted_gain': 0.752, 'after_gain': {'rms_per_tick': [0.3054, 0.3896, 0.3149, 0.1325, 0.0709, 0.0532, 0.0488, 0.0482, 0.0479, 0.0475], 'ticks_to_005': 7, 'best_rms': 0.0475, 'best_tick': 10}, 'instrument': {'CD': 0.98, 'align': 0.189, 'gain': 2.001, 'persist': 1.0, 'spread': 1, 'size': 0.019593366186492715}}
+                             rms per tick [0.3177, 0.3595, 0.3198, 0.1804, 0.1239, 0.0999, 0.0893, 0.0846, 0.0825, 0.0815]
