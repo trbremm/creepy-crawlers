@@ -63,3 +63,23 @@ Person 10:30: "Don't get stuck in tuning only, remember that this is a cognition
   - Doubt that helps is doubt of the rare, not of the routine.
   - Surprise works best because its tail is made of the moments when the teacher truly lies.
 - **Next (tests the reading).** Same runs with K = 4, so trust falls only far out in each cue's tail. **Prediction:** mean trust rises to about .95, and the felt cues' adult recoveries rise toward the hand rule's 41/48. **Would change my mind:** the felt cues still trail none at K = 4. Then the timing is wrong: the cue rises after the teacher has already lied.
+
+**K = 4 results** (`trust_s*_{gate}_K4.json`), recovered over all sizes /192 and adult /48, against K = 2:
+- gyro: 86 and 26 (was 91 and 24).
+- otolith: 84 and 24 (was 95 and 24).
+- soles: 101 and 24 (was 92 and 24).
+- surprise: 112 and 25 (was 122 and 32).
+- Mean trust rose to .89-.92, as predicted, but the recoveries did not.
+- **The falsifier fired.** The felt cues still trail no gate at all (102 and 32).
+
+**What this says.**
+- Seed 3 never falls in practice, and the hand gate leaves it identical to no gate (trust 1.0, adult 16/16). Every felt gate, even the mild K = 4 one, costs it half its adult recoveries (8/16).
+- So down-weighting the moments when the body moves hurts by itself. Those moments, lifting and lowering, carry what the sense needs to know about the body in motion.
+- The motion cues cannot tell informative motion from lying motion.
+- Surprise can, at least partly, because it IS the teacher's error. It is the best gate over all sizes (122/192 at K = 2). It is not confirmation bias: its trust does not fall after growth, because its scale follows its own running mean.
+- Only the true pelvis tilt (a hand scaffold) fixed the falling seed at adult size (9/16 vs 0 for none and 8 for surprise). It rejected just 1-5% of ticks.
+- All of this rests on 3 seeds, frozen gains and 8 worlds x 2 sides per size: a lead.
+
+**Lesson L42** added to LESSONS.md.
+
+**Next idea, not run.** Instead of doubting the teacher, understand it. The soles mislead by a known amount: CoP = COM - (h/g) a. A sense that learns COM from CoP plus the felt head acceleration could use every moment, including the falls, rather than throwing some away. Explaining the lie, rather than detecting it, is the cognitive alternative to doubt.
