@@ -2,6 +2,26 @@
 
 Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. `python -m volumes` is the one entry point: it writes DrFrankenstein artifacts for trained boards, and for a scalar descriptor such as the latch you ask for one with `--target drf` (without it you get the portable artifact of the [README quickstart](README.md), which `verify` also reads but `run` does not). `python -m volumes.drf` still works as an alias. The compiler checks the descriptor and replay before writing each JSON file.
 
+## Grow a pulse clock
+
+[Open the toy](../docs/volume/genome.html) locally. Try eight ticks, then ten.
+The experimental request language accepts “Flash every N ticks” with even N from 4 to 16.
+Choose a new directory for each build.
+
+~~~powershell
+python -m volumes grow "Flash every 8 ticks" --out pulse8
+python -m volumes verify pulse8/circuit.json
+1..17 | ForEach-Object { '{"open":false}' } | python -m volumes run pulse8/circuit.json
+~~~
+
+The lamp emits 1 at ticks 0, 8 and 16. Send `null` to restart. Opening the tip
+with `{"open":true}` blocks the next transfer into the final cell.
+The directory holds the growth recipe, trials including rejected candidates,
+ordinary descriptor and executable artifact. The square grid, hinge search,
+detector and cost rule are supplied by [the developer](genome.py).
+Optimization runs at compile time. See the [experiment](../log/2026-12-13/1423-drfrankenstein-grows-a-folded-pulse-circuit.md)
+for the long-delay control, replay and limits.
+
 ## Watch a pulse travel
 
 ~~~powershell
