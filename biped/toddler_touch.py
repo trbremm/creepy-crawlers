@@ -2,10 +2,7 @@
 
 from xml.etree import ElementTree as ET
 
-if __package__:
-    from .toddler_body import toddler_xml
-else:
-    from toddler_body import toddler_xml
+from toddler_body import toddler_xml
 
 
 SIDES = ('right', 'left')
