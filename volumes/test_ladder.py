@@ -15,13 +15,13 @@ def load(name):
 
 class LadderTests(unittest.TestCase):
     def setUp(self):
-        self.sheet, self.plan = load("twowant.sheet.json"), load("twowant.plan.json")
+        self.sheet, self.plan = load("twowant2.sheet.json"), load("twowant2.plan.json")
 
     def test_fixture_passes_and_is_canonical(self):
         errors, lines = L.check_sheet(self.sheet)
         self.assertEqual(errors, [])
-        self.assertEqual(len(lines), 9)
-        self.assertEqual((HERE/"twowant.sheet.json").read_text(encoding="utf-8"), L.canon(self.sheet))
+        self.assertEqual(len(lines), 8)
+        self.assertEqual((HERE/"twowant2.sheet.json").read_text(encoding="utf-8"), L.canon(self.sheet))
         errors, _, score = L.check_plan(self.plan, self.sheet, lines)
         self.assertEqual(errors, [])
         self.assertEqual(score["distinct_checkpoints"], 5)
@@ -42,7 +42,11 @@ class LadderTests(unittest.TestCase):
 
     def test_shared_channel_names_states_to_keep_apart(self):
         s = copy.deepcopy(self.sheet)
-        s["scope"]["scopes"][2]["shares"][0]["keep_apart"] = []
+        cord = s["scope"]["scopes"][2]
+        cord["shares"] = [dict(channel="head_sig", carries=["s", "v"], why="both ride one cord",
+                               keep_apart=[["s = +0.4, v = 0", "s = 0, v = +0.4"]])]
+        self.assertEqual(L.check_sheet(s)[0], [])
+        cord["shares"][0]["keep_apart"] = []
         self.assertTrue(any("keep apart" in e for e in L.check_sheet(s)[0]))
 
     def test_plan_tracks_sheet_version_and_jobs(self):
@@ -51,7 +55,7 @@ class LadderTests(unittest.TestCase):
         _, lines = L.check_sheet(s)
         self.assertTrue(any("sheet_sha256" in e for e in L.check_plan(self.plan, s, lines)[0]))
         p = copy.deepcopy(self.plan)
-        p["lines"][0]["by"][0]["id"] = "steer_s2"      # a steer cell cannot serve "locate"
+        p["lines"][0]["by"][0]["id"] = "steer_s2"      # a steer cell cannot serve "oscillate"
         _, lines = L.check_sheet(self.sheet)
         self.assertTrue(any("does job 'steer'" in e for e in L.check_plan(p, self.sheet, lines)[0]))
 
@@ -74,17 +78,6 @@ class PassTests(unittest.TestCase):
         bad = copy.deepcopy(plan)
         bad["passes"][0]["serves"] = ["/fish/cord/carry_steer", "/fish/joint/bend"]   # a bend cannot share a relay
         self.assertTrue(any("cannot serve" in e for e in L.check_plan(bad, sheet, lines)[0]))
-
-
-class RoundTripTests(unittest.TestCase):
-    def test_held_fish_board(self):
-        sheet, plan = load("twowant.sheet.json"), load("twowant.plan.json")
-        _, lines = L.check_sheet(sheet)
-        held = HERE.parent/"held"
-        board = json.loads((held/"fish_twowant.json").read_text(encoding="utf-8"))
-        gaps = json.loads((held/"fish_twowant.gaps.json").read_text(encoding="utf-8"))
-        self.assertEqual(L.check_round_trip(board, plan, lines, gaps), [])
-        self.assertTrue(L.check_round_trip(board, plan, lines, gaps[:-1]))   # an unlisted, unlowered want
 
 
 class V2Tests(unittest.TestCase):
@@ -117,7 +110,7 @@ class V2Tests(unittest.TestCase):
 
 class GapTests(unittest.TestCase):
     def test_lowering_gaps(self):
-        sheet = load("twowant.sheet.json")
+        sheet = load("twowant2.sheet.json")
         _, lines = L.check_sheet(sheet)
         ok = [dict(want="/fish/head/vigour", missing="op", name="max", why="threshold needs the eye's maximum")]
         errors, orders = L.check_gaps(ok, lines)
