@@ -231,14 +231,14 @@ NAMES = ('hip_pitch','hip_roll','hip_yaw','spine_roll','spine_pitch','spine_yaw'
 
 
 class Trial:
-    def __init__(self, return_advance=0.0, release_end=1.39, duration=3.0):
+    def __init__(self, return_advance=0.0, release_end=1.39, duration=3.0, touch=False):
         if duration < 3:
             raise ValueError("Recovery scoring requires at least three seconds")
         if not .97 < release_end <= 3:
             raise ValueError("Shift release must finish after onset and within the trial")
         if not 0 <= return_advance <= .24:
             raise ValueError("Return must start after the palm lift ramp")
-        b = self.b = SpatialBody(morphology='toddler')
+        b = self.b = SpatialBody(morphology='toddler', toddler_touch=touch)
         self.groups = register(b)
         if not kneel_pose(b, PARAMETERS):
             raise ValueError('tuck unavailable')
@@ -270,7 +270,7 @@ class Trial:
     def run(self, x, seed=101, flip=False, mode='both', test=False, hip_pulse=0.,
             diagnostic=None, placement_pitch=0., landing=None, full=False, planted=None,
             hold_gains=(1., 1.), alternate_at=None,
-            first_bias_scale=1., intermediate_scales=(), extra_frame=None):
+            first_bias_scale=1., intermediate_scales=(), extra_frame=None, ease=None):
         if len(intermediate_scales) and (planted is None or alternate_at is None):
             raise ValueError("Intermediate offsets require planted and alternating targets")
         if first_bias_scale != 1. and (planted is None or alternate_at is None):
@@ -291,6 +291,10 @@ class Trial:
             return np.deg2rad([values.get(n,0) for n in self.names])
         targets = self.start[self.q] + self.shift*offsets(shift)*(mode!='lift')
         targets += self.lift*offsets(dict(left_shoulder_pitch=lp,left_elbow=le))*(mode!='shift')
+        if ease is not None:
+            if alternate_at is None or len(intermediate_scales) != 1:
+                raise ValueError("Third transfer requires exactly three lifts")
+            shift_vector = offsets(shift)
         if hip_pulse:
             targets += self.brake*offsets(dict(right_hip_roll=hip_pulse, left_hip_roll=-hip_pulse))
         if placement_pitch:
@@ -342,6 +346,9 @@ class Trial:
             if alternate_at is not None and i and i % swap == 0 and i//swap < len(scales):
                 side = 'left' if side == 'right' else 'right'
                 palm = side+'_palm'
+            if ease is not None and i >= 2*swap:
+                local = i - 2*swap
+                target -= ease(self, local) * self.shift[local] * shift_vector
             if diagnostic is not None:
                 diagnostic(self, i, target)
             # Vectorized toddler_stance_probe.posture_servo
