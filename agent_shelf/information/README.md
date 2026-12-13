@@ -2,6 +2,8 @@
 
 Open [Context.html](Context.html) locally or [try the published replay](https://trbremm.github.io/creepy-crawlers/hive/). The first example asks for B with A=1, B=1 and C=0. Press **Reverse**. The answers in the two earlier demonstrations exchange places. The current question stays unchanged and the forced answer flips. Press **Reset** to remove the history, or move one zero across seven examples. All rows come from saved forward passes. The menu exposes only histories we measured.
 
+The [hive backlog](../BACKLOG.md) lists the controls to run next and the claims this replay leaves open.
+
 ## What survived
 
 | Question | Observation | Trace |
