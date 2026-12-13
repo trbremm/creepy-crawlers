@@ -29,7 +29,8 @@ class FishV2Clashes(unittest.TestCase):
         rows = clash.clashes(self.sheet, self.board)
         ran = {r["want"]: r["status"] for r in rows if r["status"] != "not runnable"}
         self.assertEqual(sorted(ran), ["/fish/body/clock", "/fish/body/wave", "/fish/cord/carry_steer",
-                                       "/fish/cord/carry_vigour", "/fish/joint/bend"])
+                                       "/fish/cord/carry_vigour", "/fish/head/locate", "/fish/head/turn",
+                                       "/fish/head/vigour", "/fish/joint/bend"])   # the head runs since sheet 49d0028097d4
         self.assertTrue(all(s == "pass" for s in ran.values()), rows)
 
     def test_one_carrier_fails_the_cross_cases(self):
