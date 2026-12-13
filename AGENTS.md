@@ -7,7 +7,7 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Prompt | Guide | Responsibility |
 | --- | --- | --- |
 | Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
-| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, and publish and check the affected toys. |
+| Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, publish and check the affected toys, and spread the resulting lessons to the lines they affect. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
 | Act as a SPECIALIST COORDINATOR for [question]. | [SPECIALIST_COORDINATOR.md](SPECIALIST_COORDINATOR.md) | Compare independent domain and project advice, exchange objections and test the first disagreement. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
@@ -22,6 +22,7 @@ Agents kept relearning lessons and rebuilding parts the shelf already had. Every
 1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. Lessons work like the creatures' reflexes: each has a cue (the files or part names it guards), so `python lookup.py --diff` fires the ones your branch touches, `log/new.py` and `debt/pool.py submit` fire them on your title and edits, and CI prints them on every PR.
 2. **Say what it suggested** in the prediction entry and the PR: the shelf part or lesson you reuse (`L03 checked: adder fed at scale 2`), or the mismatch that rules it out. "Nothing relevant" is an answer; silence is not.
 3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; Give a new lesson a cue (`fires on:`) so it reaches the next worker where they work. When a prediction fails, the surprise reopens learning: `python lookup.py --harvest` lists recent log lines that sound like lessons.
+4. **Spread it** (integrators especially, owner 2026-12-13): a lesson that changes another active line's work also goes to that line, as a note on its open debt or pool item, or as a short message where its agent has a channel. See [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md#close-the-pass).
 
 ## Merge gate on main (owner, 2026-12-12)
 
