@@ -1,0 +1,23 @@
+'use strict';
+const [w,b,v,c,u,d] = PARAMETERS;
+function layer(x, matrix, bias) {
+  return matrix.map((row,i) => Math.tanh(row.reduce((s,k,j) => s+k*x[j], bias[i])));
+}
+function pair(a,b0,t) {
+  const hidden = layer(layer([a,b0,t],w,b),v,c);
+  return u[0].reduce((s,k,j) => s+k*hidden[j], d[0]);
+}
+module.exports = () => {
+  // Deciseconds. Empty slots are zero. Saturate the timer at one second.
+  let a=0, b=0, c=0, age=0, seen=false;
+  return ({pulse,dt}) => {
+    age = Math.min(10, age + 10*dt);
+    if (pulse) {
+      if (seen) [a,b,c] = [b,c,age];
+      seen=true;
+      age=0;
+    }
+    const logit = Math.min(pair(a,b,age), pair(b,c,age));
+    return 1/(1+Math.exp(-logit));
+  };
+};

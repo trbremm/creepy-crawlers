@@ -1,0 +1,16 @@
+{
+ "name": "rhythm_s3",
+ "kind": "radial",
+ "made_of": "tensor",
+ "job": "rhythm",
+ "seed": 3,
+ "ready": false,
+ "port": "pulse, dt seconds -> alternating, short, long",
+ "school": "fly/rhythm_school/train.py",
+ "scores": "fly/rhythm_school/results.json",
+ "scaffolds": {
+  "history": "three event delays (hand buffer)",
+  "pulse": "retinal or accelerometer peaks (hand detector)"
+ },
+ "held": "Pending independent replication"
+}

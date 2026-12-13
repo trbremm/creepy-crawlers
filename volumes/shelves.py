@@ -27,13 +27,15 @@ SHELVES = {
     "decisions": ("Decisions & priorities", {
         "choose":"Select one location", "commit":"Maintain a side choice",
         "select":"Choose between fleeing and resting", "gate_flee":"Set the urge to flee",
-        "gate_rest":"Set the urge to rest", "override":"Override a steering command"}),
+        "gate_rest":"Set the urge to rest", "override":"Override a steering command",
+        "compare":"Tell whether one level is above another"}),
     "navigation": ("Navigation & steering", {
         "seek":"Steer toward a cue","steer":"Convert a bearing to steering","gear":"Choose forward or reverse"}),
     "motion": ("Movement & coordination", {
         "leg":"Control a walking leg","fin":"Control a fin","tentacle bend":"Bend a tentacle",
         "follow":"Follow a neighbouring bend","bendcord":"Carry a bend along the body","body":"Propagate a body wave"}),
     "signals": ("Signal processing & wiring", {
+        "rhythm":"Read pulse intervals and short-long alternation",
         "angle":"Encode steering as an angle","nangle":"Encode a number as an angle",
         "sum":"Add arrows","mult":"Multiply signals","norm":"Normalize an arrow",
         "invert":"Invert a travelling signal","relay":"Relay a signal"}),
@@ -126,6 +128,9 @@ def links(meta):
     if "norm=false" in text:
         return "summed"
     if "averag" in text or "norm=true" in text or "fieldpart" in text:
+        return "averaged"
+    school = meta.get("school")
+    if isinstance(school, dict) and school.get("avg") is True:   # library/reverse.py, antscan.py schools
         return "averaged"
     return "not recorded"
 

@@ -5,6 +5,23 @@ import { capsuleCollisionShape, capsuleMesh, capsuleVolume, shearPoint } from '.
 export const WALL_DEPTH = 0.16;
 export const MOUTH_DEPTH = -0.12;
 
+// Diagnostic joint-port scaffold: controls and forces are from the most recent
+// physics step. The generalized load is not an individual muscle sensor.
+export function musclePairFeedback(data, qa, dof, positive, negative) {
+  const activation = [data.ctrl[positive], data.ctrl[negative]];
+  const actuatorTorque = data.actuator_force[positive] - data.actuator_force[negative];
+  const signedLoad = data.qfrc_constraint[dof] + data.qfrc_applied[dof];
+  return { activation, actuatorTorque, angle: data.qpos[qa], velocity: data.qvel[dof], signedLoad,
+    opposition: actuatorTorque ? Math.max(0, -Math.sign(actuatorTorque) * signedLoad) : null };
+}
+
+export function muscleFeedback(data, arm) {
+  const planar = arm.qa.map((qa, k) => musclePairFeedback(data, qa, arm.dof[k], arm.R[k], arm.Lm[k]));
+  const depth = arm.depth.qa.map((qa, k) => musclePairFeedback(data, qa, arm.depth.dof[k], arm.depth.pos[k], arm.depth.neg[k]));
+  const twist = (arm.twist || []).map(j => musclePairFeedback(data, j.qa, j.dof, j.pos, j.neg));
+  return { planar, depth, twist };
+}
+
 export function makeCapsuleShear(model, geom) {
   const radius = model.geom_size[3 * geom], length = 2 * model.geom_size[3 * geom + 1];
   const section = { geom, radius, length, strain: [0, 0], load: [0, 0] };

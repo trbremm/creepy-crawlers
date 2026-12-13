@@ -5,7 +5,7 @@
     {
       "key": "fly/flight",
       "toy": "docs/fly/index.html",
-      "descriptor": "volumes/boards/fly.json",
+      "descriptor": "volumes/boards/fly_toy.json",
       "out": "docs/fly/compiled/flight.js",
       "refresh": [
         "fly/export_field.py"
@@ -19,7 +19,8 @@
         "library/parts/fsum_L1H3_s3.pt",
         "library/fieldpart.py",
         "fly/export_field.py",
-        "docs/fly/fly_parts.js"
+        "docs/fly/fly_parts.js",
+        "volumes/boards/fly_toy.json"
       ],
       "variants": {
         "seed": [
@@ -31,7 +32,21 @@
           1,
           2
         ]
-      }
+      },
+      "vary": "parts.fly_field_adder",
+      "export_sources": [
+        "library/parts/fsum_L1H3_s1.pt",
+        "library/parts/fsum_L1H3_s2.pt",
+        "library/parts/fsum_L1H3_s3.pt",
+        "library/fieldpart.py",
+        "fly/export_field.py"
+      ]
     }
+  ],
+  "runtime_selftest": [
+    "volumes/boards/strip_fly.json",
+    "volumes/boards/strip_glue.json",
+    "volumes/boards/strip_mixed.json",
+    "volumes/boards/strip_stand.json"
   ]
 }

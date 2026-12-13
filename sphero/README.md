@@ -1,5 +1,7 @@
 # Sphero virtual twin
 
+[Knock twice](../docs/bolt/echo.html) runs the planar BOLT listener offline. See the [sensor and wheel interface, school and tests](../cns/BOLT.md).
+
 Try the [mapped thumper](../docs/bolt/index.html) with **Plant thumper**, then **Return**. For a stationary robot, start with [First listen](ARRIVAL.md).
 
 ## Hear taps through a surface
@@ -126,5 +128,13 @@ After measuring direction and drive response, use `controller --arm --address AD
 - The first locator sample defines the origin. Device right and forward map to arena negative y and positive x. Locator and velocity are converted from cm and cm/s. Heading is converted from counterclockwise radians to clockwise device degrees. Observations use the monotonic host clock at notification delivery.
 - The device is asked for a 100 ms stream. The acceleration port uses a difference of two odometry velocities over their measured receipt interval. Raw accelerometer and attitude are included in the log. This acceleration estimate is a scaffold at the same planar port as the twin. Replace it when a gravity-compensated estimate tracks matched starts, stops, and impacts on both bodies with lower error or latency against external tracking.
 - The pulse is a handwritten drive scaffold. It gives the roll port a known command at bring-up. A frozen board can take the same port after matching the direction, stop and latency checks from reset. The pulse's conversion of 20 motor units to a nominal 0.1 m/s is provisional. The controller path requires a per-body measured gain.
-- Motor runs require explicit arming, cap output at 30 device units and end within a five-second sampling window. The host attempts to stop on normal exit, interruption, stale samples, and failed controller replies. A lost Bluetooth link or blocked SDK call can delay or prevent delivery of the stop.
+- Pulse and heading controller runs require explicit arming, cap output at 30 device units and end within a five-second sampling window. The host attempts to stop on normal exit, interruption, stale samples, and failed controller replies. A lost Bluetooth link or blocked SDK call can delay or prevent delivery of the stop.
 - With no robot connected, run `python -m unittest sphero.check_hardware` and `node --test sphero/check.mjs`. These exercise the port with an isolated fake transport and replay the existing twin controller through the same cross-process interface.
+
+### BOLT deployment
+
+Use `python sphero/hardware.py deploy --help` for the direct port. The earlier pulse and speed/heading controller modes are commissioning references. Deployment requires an exact BOLT address, a new output file, explicit arming and a JavaScript module exporting `createController()`. Its callback receives `(sample, frame)` with device `accelerometer`, `attitude`, the previous applied `command` and the existing planar observations. Check odometry with stabilization off before relying on it.
+
+Return `{left, right}` in signed motor units. Positive drives forward, negative reverses and zero switches that motor off. The host rounds and caps each side independently at 30 by default. An explicit `--motor-limit` accepts 1 through 255. The trace records requested and applied values. The board owns balance and steering. There is no speed, yaw or upright correction in the host.
+
+Each session requests no stabilization before the initial motor-off packet. No roll commands or automatic stabilization restoration occur in this mode. The host requests 100 ms telemetry and samples for 0.5 to 5 seconds. It attempts motor-off on exit, including failures. Transport loss can prevent delivery. Verify physical stop behavior and timing in a contained rig before free movement. [Offline checks](../log/2026-12-12/2347-direct-bolt-motor-port-offline-checks.md)

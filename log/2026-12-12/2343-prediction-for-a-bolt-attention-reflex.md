@@ -1,0 +1,3 @@
+## 2026-12-12 23:43 — Prediction for a BOLT attention reflex
+
+Principle: uncertainty should recruit attention when something happened. Compare a frozen tap crossing alone with the same crossing plus weak horizontal evidence over 120 ms. Expect at 20 ms more attention on detected vertical knocks than on detected direct bumps by 40 percentage points, and fewer than 5% of quiet windows requesting attention. Include hum, tabletop and 100 ms as stress cases. Compare identical inputs with explicit polarity ambiguity supplied by context. If detection misses dominate, examine the event cue before training a reaction. Handwritten reference port for fixed replays only. No action choice.

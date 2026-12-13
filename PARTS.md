@@ -1,5 +1,7 @@
 # Parts list (datasheets)
 
+**Held lead** · [Fly rhythm](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md), rhythm_s1–3. Pulse and seconds in, short, long and alternating evidence out. Three trained radial readers passed the flight API with a supplied three-gap history. All accepted local fragments of scrambled rhythms. [Toy](docs/volume/rhythm.html)
+
 Started 2026-12-07 (owner: "Agreed", to keeping a one-line datasheet per part, after the sphere results). The goal is to design a brain
 the way one designs a circuit board: parts with a known job, joined at standard interfaces. Each entry says what the part takes in, what
 it gives out, where it is exact, and how many seeds that rests on. Numbers come from the log (`log/<day>/` from 2026-12-08, `log/<day>.md` earlier) and
@@ -126,6 +128,8 @@ These are reusable at their documented interfaces. Readiness on the spatial shel
 | **Stretched reach cell** (`walk/tentacle_toy/mirror/stretch.mjs`, `mirror/stretch_res_single_2.json` best; on the tentacle page as `CELL_STRETCH`) | per segment: own angle, speed, tip error in the segment's frame, place along the arm, neighbours' messages | two muscle activations + messages | 16 segments in water, targets 0.35-1.55 m (left; right by the reflect operation) | **ready, 1 of 3 seeds** (seed 2): far 1.3-1.55 m median miss 7-9 cm vs 26-29 for the shelf curl cell; one arm eats 47.8 vs 36.0 per 2 min (16 games). Seeds 1, 3 held (LOG 12-09 02:xx). Not density-averaged (the cell has no point cloud; segment count is its density: tested 16 only) |
 | **Fin cell** (`water/finschool.py`, `library/parts/fin_es_s<seed>`; averaged links, density ½×–3× per batch/generation) | field (wave y, steer s) at a joint, from the shelf's wave chain and cord | bend = (0.4/0.75) × arrow x of slice 1 | sup stage (teacher: the hand glue 0.4 y − 0.12 s, one tick late): RMSE 0.013–0.043 at 1×–3×, 0.14–0.27 at ½×, 3/3. ES stage in the water (σ 0.005, lr 0.002, 12 pairs, 100 generations): fish course speed on fresh courses 4.51–4.56 m/s at 1× (hand glue 4.13, sup 4.07–4.34), 4.26–4.44 at 2× (hand 3.88), 4.22–4.49 at 3× (hand 3.76), 3.71–4.06 at ½× (hand 3.29), 3/3 (LOG 12-09 water final) | **ready, 3/3 seeds** (bar: ≥ 0.9 × hand glue at 1×–3×). In the pond the fish eats as with hand glue (29–33 food/min) |
 ## Boards built
+
+**Lead awaiting independent review** · [Rhythm fly](fly/rhythm_handoff/vision_check/README.md). Two 12-column rings at 1 ms feed [onset](fly/rhythm_handoff/retina/README.md), [bearing](fly/rhythm_handoff/bearing/README.md) and [cadence](fly/rhythm_handoff/school/README.md). Three tied readers with b1 and s1 each passed 108/108 simulated flights across weak and stock contrasts. [Verification request](debt/pool/2026-12-12-tied-temporal-weights-preserve-weak-flashes-on.md)
 
 - **The pillbug** ([ports and checkpoints](pillbug/PLAN.md)) uses two frozen desire fields and separate shell, rolling and mirrored leg reflex fields. A geometric clock supplies leg phase. Local scent differences supply steering. The Crawler and BOLT plants share a shell with mechanical end stops. All three checkpoints passed two sets of three live course variants. Shell opening peaked at 0.096 m/s on the second holdout. The fields are verified for this board. [Toy](docs/pillbug/)
 

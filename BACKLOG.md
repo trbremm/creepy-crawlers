@@ -1,5 +1,7 @@
 # Research backlog
 
+For assignment status and deferred replacements on this machine, run `python lab.py list`. See the [local queue guide](LAB.md) for dependencies and the generated Markdown view. Keep research questions and retirement evidence here.
+
 Future research on discovering executable abstractions lives in the [rationality backlog](rationality/BACKLOG.md).
 
 Use [ROADMAP.md](ROADMAP.md) for standing decisions and the history of each line. Use this backlog to choose the next experiment. Start where the evidence first breaks between sensation, need, reaction and action. Advance a result only when the comparison warrants the next rung. The [school guide](SCHOOLS.md) gives the protocol.
@@ -24,6 +26,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 - **Parked.** The antenna's close-read handoff still misses opposite-turn overwrites. Return when a shelf fast tier passes the consumer deadline without emitting the stale direction.
 
 ### 1.3 Integrate sensation, wanting and action
+
+- **[BOLT integration](cns/BOLT.md).** The [earlier pulse failure](cns/README.md) was bridged by two frozen delay-line readers. The new pilot routes a knock through counted needs and meadow gates. Repetition changed 72/72 hungry planar rolls at a 720 ms gap. A designed onset latch, five-tick wait and taught strength readout still supply the timing and sensitivity. To replace them, keep the gates and steering fixed and test event-to-danger output without these joins. Require release, fresh second choices at short and long gaps, and matched live returns with no quiet launches. A broader state claim needs a second reflex at matched immediate danger and needs.
 
 - **Research question.** Can one local rule tell which changes fit the creature's own action and which call for a new reaction? Compare sensed change with the change predicted from body state and the issued action. Include changes that happen without an action, such as a push, a shift in support, or a load pulling on a held object. Use the creature's current wants to decide which evidence reaches which reaction. For example, the same pull may call for holding on or letting go, depending on whether the creature still wants the object.
 - **First test.** Use the [planned BOLT tap replay](#43-bolt-shell-taps) to compare raw sensation, a body-aligned reference, and a prediction of self-motion. Then replay the same sensory history with different active wants. Score correct routing and false triggers before testing what action the body chooses.
@@ -60,12 +64,15 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ## 4. Other creatures
 
+- **Rhythm fly.** [Staggered direction](log/2026-12-12/2305-staggered-direction-improves-but-flight-ties.md) improved angular error on six histories but tied b1 in live flight. Keep b1 until a near miss depends on the angular error. [Learned displacement](log/2026-12-12/2319-pascal-ring-paths-and-higher-order-retinal.md) improved with higher order on synthetic prediction but lost direction accuracy in 12/12 matched comparisons. Vary distractor velocity in training before changing shape again.
 - **Fly.** Keep present bearing in the rejoin board. A lead improved fixed-input bearing prediction but gave a median 0 ms live recovery gain, even after real spacing exits. Revisit only when a specific sensory delay or motor failure is measured.
 - **Foraging.** Visit age cut stale returns but missed useful ones. A perfect persistent-source observation only cleared the chooser gate on one of three fresh schedules, and the bug's eye receives ripe food rather than bare sources. Reopen when a body-available source cue can be measured.
 
 - **Pillbug.** The forward terrain cue prevented rolling on gravel in all three mixed routes and their reversals. Contact-only choice saved 1.50–1.52 s. The archived counter reported 7.7 cm on gravel. Clipping each recorded rolling segment at the strip boundaries gives 8.7–8.9 cm. Verify the distance counter on crossings in both directions before sweeping cue distance across varied strip widths and entries. Freeze both gaits and the reaction. Score trip time, rolling distance on gravel and speed at first contact. The result will set the terrain sensing range to test in a live body. [Pillbug plan](pillbug/PLAN.md)
 
 ### 4.1 BOLT creature
+
+**[After the last beat](cns/DISPOSITION.md).** Fixed probes rule out useful long transfer from the current gates at two seconds. Slowing them amplifies a shared omission, even for regular knocks. Reopen with an independently predictive sensory context that distinguishes a train ending from a missed beat. Match the final forecast error before testing accumulation.
 
 **Shared light.** [The ninth room](docs/bolt/light-loop.html?shared=1) predicts a change across rooms given aligned strips. Compare it with the median offset on sequential visits with heading drift, changing cloud cover and unknown correspondence. Check whether compensation actually helps the frozen recognizer avoid the dusk error without creating matches in the dark. Current forecasts stay outside the navigation path.
 
@@ -107,6 +114,8 @@ The first observed bearing selected the matching experience and reproduced fixed
 
 ### 4.3 BOLT shell taps
 
+- **[Knock direction and action](cns/BOLT.md).** The pilot assumes signed impulse direction, perfect pose and 20 ms leveled acceleration. The opposite source with reversed polarity produced identical commands in all three brains. Collect marked stationary and moving traces before any physical use. Require independent evidence of side or abstain. The designed 70-tick goal, nearer end and .65 common drive can be compared with a trained movement part at the same goal port on matched dry and slick approaches, reversals, fatigue and dropped observations.
+
 The [mapped thumper](log/2026-12-12/1647-bolt-returns-to-a-remembered-thumper.md) uses fixed survey legs, calibrated timing and a known propagation speed. Its goal port takes a phase fit over remembered places. First [measure real stationary reception](sphero/ARRIVAL.md). To replace the survey, compare a body choosing its own second leg against the fixed legs at matched energy, including mirrored sources and blocked routes.
 
 - **[Helical pickup](log/2026-12-12/1618-the-bolt-ear-follows-its-contacts.md).** The live sandworm now routes scalar samples through geometric contacts. Pitch, sample timing and the moment readout are designed. A straight ear can still score an accidental arrival. Test loss of coherence under reflections and timing jitter before letting the pilot trust a weak phase estimate.
@@ -126,11 +135,46 @@ The [mapped thumper](log/2026-12-12/1647-bolt-returns-to-a-remembered-thumper.md
 - **Optimization pain point.** Pruning the fly removed 64 operations per update and retained fewer slots, with no reliable speedup. Leave the full runner as the baseline. Require measured runtime gain and preserved consumed outputs before promoting another cut.
 - **Publication gap.** Research branches should carry provenance, failure conditions and reproducible traces. Integrating a replay and changing a toy's default controller are separate decisions. Check Pages asset URLs after a replay merges.
 
+## 6. Phase, modes and perpendicular channels (owner ideas, 2026-12-12)
+
+The owner raised these in the project chat on 12-12 between 21:45 and 21:52. They are ideas to test, not results. Each entry names the test that would show whether it holds.
+
+### 6.1 Use the complex plane on purpose
+
+- **Idea.** "We are not necessarily using the complex plane to explore possibilities." An arrow on a ring port is a complex number: length and phase. A rotation join, the half-turn join (multiply by −1) and a delay (a phase shift that grows with frequency) are then one operation, a complex gain.
+- **Test.** Give one link type a gain and a phase instead of a real weight. Rebuild one existing board that uses a half-turn join and a delay line (for example the efference-copy board in `vision/optomotor.py`) with complex links and compare part count, error and density transfer (½×–3×, 3 seeds) against the current board. Keep it only if the board gets leaner or easier to read at equal error.
+
+### 6.2 Mode maps: recurrence and harmonics at several scales
+
+- **Idea.** "Modes of recurrency and harmonics at different scales must brush past it for the information theory part of it." Every loop board has modes; each mode is a point in the complex plane whose radius says whether it grows or dies and whose angle says how fast it turns over.
+- **Test.** Draw the mode map of a few shelf loop boards (relay ring, memory bit ring, clock ring, the choice dial). Track how the modes move with density, with growth and when one part is swapped for another. Check whether the map predicts the known failures (heads dying at ½×, latching) before they are run.
+- **First result (12-12, PR 200, [log](log/2026-12-12/2153-mode-maps-of-loop-boards-results-dial-deaths.md), [zeta page](docs/zeta/)).** The map did **not** predict which ½× dial heads die, nor pulse travel along relay chains: a travelling pulse is not a mode. A tool for that would follow how a small nudge grows along the moving front. What held: rings that hold a pattern have nearly perpendicular modes, more so with more points, while relay chains carry signals on a bundle of nearly overlapping modes. Holding versus moving shows up as perpendicular versus leaning modes.
+
+### 6.3 Signal alignment and divergence
+
+- **Idea.** "Maybe it could answer something about signal divergence and alignment." In mode terms, two routes or two joined parts are aligned when they share a mode at the same phase. They diverge when the phase drifts a little at each hop, or when modes that should be separate leak into each other.
+- **Test.** On a pair where one case works and the other fails (for example the same choice-dial ring at 1×, where heads live, and at ½×, where they die), measure phase drift per hop and the overlap between modes. Alignment is useful if those two numbers separate the working case from the failing one on fresh clouds and seeds.
+
+### 6.4 Perpendicular channels by design
+
+- **Idea.** From a video on tensors with randomly flying rods: in many dimensions, random directions are almost always nearly perpendicular. Our port arrow is two-dimensional, so two signals sharing a port interfere. The harmonics of a ring form a perpendicular family. Field parts use three harmonics (H = 3) to set point places, not to carry separate messages. Owner: "Harnessing that with intentional design would be a great achievement of this project."
+- **Geometric lead.** [Pascal ring offsets](log/2026-12-12/2339-spatial-and-temporal-staggering-through-a.md) reduced interference on a timed two-signal replay. [Three coupled phase rings](log/2026-12-12/2355-phase-tracking-in-the-shared-pascal-tree.md) tracked drift after aligned startup. A relative update delay protected identity on changing signals. Test whether a brief delay can repair a swap after it occurs. The learned two-harmonic assignment remains open.
+- **Learned scheduling lead.** [Two local clocks](log/2026-12-13/0009-local-clocks-develop-unequal-update-rhythms.md) cut swaps on aligned common inputs but lost to immediate sampling on independent streams. Test whether receiver confidence can tell each clock when waiting hurts.
+- **Test.** Train a part that carries two messages on two harmonics of one ring and reads each back. Score cross-leakage between the two messages, at ½×–3× density and 3 seeds, against two separate rings as the control.
+
 ## Handwritten parts to replace
 
 Use this [reviewer queue](REVIEWER.md) to record runtime scaffolds for later replacement. Record one entry per capability and port with its current source, consumer, evidence and retirement test. Link verified replacements from the retired entry.
 
+### Meadow rest latch set and reset
+
+- **Current source and port.** `decide/choose.py` `BitLatch.comparators`: write +1 into the ring bit `bit_ring_b4_s2` while fatigue > .75, −1 below .15, 0 between. It is the `held` input of the meadow boards (hand selector, trained gates, choice dial) and is listed as a hand input of all 28 gate/select parts.
+- **Replacement (lead, 12-12).** `library/compare_school.py`: two copies of `compare_g4_avg_s<k>` write the same bit (`LATCH=cmp:<part>`). Live tie at 1x–3x (3 seeds × 256 fresh worlds × 2 boards). It narrowly misses the isolated bar. [Log](log/2026-12-12/2134-handwritten-parts-ranked-first-target-the-rest.md) · [Pool lead](debt/pool/2026-12-12-two-copies-of-one-trained-compare-part-replace.md)
+- **Retirement.** An independent verifier confirms the lead. Then make `cmp` the toy default and the boards' default latch, and change the 28 parts' `held` scaffold note from hand to parts. The threshold constants and the 3-tick power-on reset remain.
+
 ### Rhythm fly cadence reader
+
+- **Held lead.** [Fly school and BOLT replay](log/2026-12-12/2210-fly-rhythm-reaches-synthetic-bolt-taps.md) passed the original benchmark in three starts. A shuffled decoy broke rejection in all 12 flights for both the learned and handwritten readers. Verify independently and test a longer listening window against fresh shuffles.
 
 - **Current source and port.** The handwritten cadence reader accepts rising-edge events and tick duration and emits evidence in [0, 1] to gate visual steering. The six [frozen submissions](fly/rhythm_handoff/results/20261212/) provide working references.
 - **Evidence.** Each submission rejected 12/12 grouped-rhythm lights in live flight. Holding the cadence port open lost all 12 rejections while preserving all food captures. [Rhythm fly handoff](log/2026-12-12/1147-blind-rhythm-fly-shelf-gap-comparison.md)
