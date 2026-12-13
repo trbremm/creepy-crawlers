@@ -937,14 +937,14 @@
     };
   }
 
-  // docs/pillbug/sim.mjs?v=echo1
+  // docs/pillbug/sim.mjs?v=load1
   var WIDTH = DEFAULT.width;
   var HEIGHT = DEFAULT.height;
   var DT = C.DT;
   var WALK_UNIT = 0.036;
   var ARRIVAL = 0.085;
   var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, rollJoule: 1.54, recharge: 0.16 });
-  function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+  function motorForce(config, velocity, command, surfaceDrag = 0) {
     const speed = Math.min(Math.max(command.speed, 0), config.maxSpeed);
     const desired = [speed * Math.cos(command.heading), speed * Math.sin(command.heading)];
     const drag = config.rollingDrag + surfaceDrag;
@@ -952,11 +952,24 @@
     let net = [want[0] - drag * velocity[0], want[1] - drag * velocity[1]];
     const size = Math.hypot(...net);
     if (size > config.traction) net = net.map((v) => v * config.traction / size);
-    const force = [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+    return [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+  }
+  function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+    const force = motorForce(config, velocity, command, surfaceDrag);
     const k = model.backEmfVoltsPerMetrePerSecond;
     const each = Math.hypot(...force) / 2 / k;
     const mechanical = (force[0] * velocity[0] + force[1] * velocity[1]) / 2;
     return 2 * Math.max(0, each * each * model.windingOhms + mechanical);
+  }
+  var LOCAL_BUDGET = Object.freeze({
+    capacity: Object.freeze({ legs: 0.06, drive: 0.2 }),
+    refill: Object.freeze({ legs: 0.04, drive: 0.15 }),
+    floor: 0.1,
+    loadTau: 1
+  });
+  function loadSense(mode) {
+    if (mode !== "shell" && mode !== "shared") return {};
+    return { legClimb: true, budgets: { ...LOCAL_BUDGET, cascade: "load", legLoad: mode === "shared" } };
   }
   var MARGIN = 0.12;
   var TURN2 = 2 * Math.PI;
@@ -990,6 +1003,14 @@
       const bump = ([x, y], cx, cy, h, r) => h * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / r);
       const height = (point) => bump(point, 1.15, 0.72, 0.1, 0.14) + bump(point, 2, 1.1, 0.12, 0.18) - bump(point, 1.7, 0.5, 0.06, 0.1);
       return { kind, start, heading, stones: [], roughness: () => 0, spatial: true, height };
+    }
+    if (kind === "ramp") {
+      const rise = 0.1 + 0.12 * ((Math.sin(seed * 7.31) + 1) / 2);
+      const height = ([x]) => {
+        const u = clamp3((x - 0.95) / 1.1);
+        return rise * u * u * (3 - 2 * u);
+      };
+      return { kind, rise, start, heading, stones: [], roughness: () => 0, spatial: true, height };
     }
     const stripe = kind === "gravel" ? [0, WIDTH] : [0.98 + offset * 0.1, 1.65 + offset * 0.1];
     const roughness = ([x]) => kind !== "smooth" && x >= stripe[0] && x <= stripe[1] ? 1 : 0;
@@ -1033,7 +1054,9 @@
     board = frozenBoard(seed, density),
     avoid = true,
     scentMode = "off",
-    mind = null
+    mind = null,
+    budgets = null,
+    legClimb = false
   } = {}) {
     const walker = new Crawler(14, 0.95);
     const stones = world2.stones ?? [];
@@ -1057,6 +1080,10 @@
     energy = clamp3(energy);
     let sensed, wants, reflexes, echo = null, effort = 0;
     let eye, lastScent, ticks2 = 0, change = 0, influence = 0;
+    const local = budgets ? { legs: 1, drive: 1 } : null;
+    const strain = (part) => local ? 1 - local[part] : 0;
+    let load = 0, lastLoad = 0, walkLoad = 0;
+    const partPower = (part) => local ? clamp3(local[part] / budgets.floor) * clamp3(energy / FULL_POWER_RESERVE) : clamp3(energy / FULL_POWER_RESERVE);
     setGoal(goal);
     function spend(kind, requested) {
       const paid = Math.min(energy, requested);
@@ -1065,6 +1092,22 @@
       return paid;
     }
     const motorPower = () => clamp3(energy / FULL_POWER_RESERVE);
+    function draw2(part, kind, requested) {
+      if (!local) return spend(kind, requested);
+      const capacity = budgets.capacity[part];
+      const paid = Math.min(local[part] * capacity, requested);
+      local[part] -= paid / capacity;
+      energySpent[kind] += paid;
+      return paid;
+    }
+    function refill() {
+      for (const part of Object.keys(local)) {
+        const capacity = budgets.capacity[part];
+        const flow = Math.min(budgets.refill[part] * DT, (1 - local[part]) * capacity, energy);
+        energy -= flow;
+        local[part] += flow / capacity;
+      }
+    }
     function setGoal(point) {
       destination = [clamp3(point[0], MARGIN, WIDTH - MARGIN), clamp3(point[1], MARGIN, HEIGHT - MARGIN)];
       arrivedAt = null;
@@ -1076,7 +1119,17 @@
       sensed = receptors(world2, (point) => shelterField(point, destination), position, heading, feelers);
       const { scent, cover, contact, tips } = sensed;
       const [seek] = board.seek(scent, need, cover);
-      const [roll2] = board.roll(scent, need, 1 - energy, (tips[0] + tips[1]) / 2, contact);
+      let tired = 1 - energy, ground2 = (tips[0] + tips[1]) / 2;
+      if (local && budgets.cascade === "fatigue") tired = Math.max(tired, strain("legs"), strain("drive"));
+      if (local && budgets.cascade === "resist") {
+        tired = Math.max(tired, strain("legs"));
+        ground2 = Math.max(ground2, strain("drive"));
+      }
+      if (local && budgets.cascade === "load") {
+        tired = Math.max(tired, strain("legs"));
+        ground2 = Math.max(ground2, load);
+      }
+      const [roll2] = board.roll(scent, need, tired, ground2, contact);
       if (scentMode !== "off") {
         if (!eye) {
           eye = scentEye(scent);
@@ -1120,15 +1173,23 @@
       stoneContacts += contact.contacts;
     }
     function roll(steer) {
-      const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
+      const command = { speed: DEFAULT.maxSpeed * reflexes.drive * partPower("drive") * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
       const { observeEvery, dt } = twin.config;
-      let travelled = 0, roughTravel = 0, climbed = 0, joules = 0;
+      let travelled = 0, roughTravel = 0, climbed = 0, joules = 0, pushedBack = 0;
       for (let tick = 0; tick < observeEvery; tick++) {
         const { position: current, velocity: before } = twin.snapshot().robot;
-        joules += rollWatts(twin.config, before, command, 50 * world2.roughness(current)) * dt;
+        const surfaceDrag = 50 * world2.roughness(current);
+        joules += rollWatts(twin.config, before, command, surfaceDrag) * dt;
         if (world2.spatial) twin.step(command);
-        else twin.step(command, { surfaceDrag: 50 * world2.roughness(current) });
-        const next2 = twin.snapshot().robot.position;
+        else twin.step(command, { surfaceDrag });
+        const { position: next2, velocity: after } = twin.snapshot().robot;
+        if (local) {
+          const { mass, rollingDrag, traction } = twin.config;
+          const push = motorForce(twin.config, before, command, surfaceDrag);
+          const residual = push.map((f, i) => f - mass * (after[i] - before[i]) / dt - mass * (rollingDrag + surfaceDrag) * before[i]);
+          const way = norm2(before) > 0.02 ? before.map((v) => v / norm2(before)) : [Math.cos(command.heading), Math.sin(command.heading)];
+          pushedBack += Math.max(0, residual[0] * way[0] + residual[1] * way[1]) / (mass * traction) / observeEvery;
+        }
         const middle = next2.map((value, i) => (value + current[i]) / 2);
         const distance = Math.hypot(next2[0] - current[0], next2[1] - current[1]);
         travelled += distance;
@@ -1141,10 +1202,11 @@
       acceleration = next.acceleration;
       if (world2.spatial) rotation = twin.pose().rotation;
       if (norm2(velocity) > 0.015) heading = Math.atan2(velocity[1], velocity[0]);
+      lastLoad = pushedBack;
       spin = (spin + norm2(velocity) * observeEvery * dt / DEFAULT.radius) % TURN2;
       distanceRolled += travelled;
       gravelRolled += roughTravel;
-      spend("roll", rollCost === "flat" ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
+      draw2("drive", "roll", rollCost === "flat" ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
       heightClimbed += climbed;
       rollJoules += joules;
     }
@@ -1187,7 +1249,7 @@
         }) : createTwin({ start: position, velocity, stones });
         switches++;
       }
-      const power = clamp3((wants.seek - 0.065) / 0.45) * motorPower() * Math.abs(echo?.gainNow ?? 1);
+      const power = clamp3((wants.seek - 0.065) / 0.45) * partPower("legs") * Math.abs(echo?.gainNow ?? 1);
       if (mind) effort = usedRoll ? reflexes.drive * motorPower() * Math.abs(echo.gainNow) : curl === 0 ? power : 0;
       phase = (phase + TURN2 * 2.8 * DT * power) % TURN2;
       if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
@@ -1196,10 +1258,18 @@
         velocity = move.map((x) => x / DT);
         const travelled = norm2(move);
         distanceWalked += travelled;
-        spend("walk", ENERGY.walk * travelled);
+        const rise = world2.height ? Math.max(0, world2.height(position) - world2.height(old)) : 0;
+        if (legClimb) heightClimbed += rise;
+        draw2("legs", "walk", ENERGY.walk * travelled + (legClimb ? ENERGY.rollJoule * DEFAULT.mass * 9.81 * rise : 0));
+        if (local && budgets.legLoad && travelled > 1e-6) walkLoad = 9.81 * rise / travelled / DEFAULT.traction;
       }
       need = clamp3(need + DT * (0.024 * (1 - sensed.cover) - 0.55 * sensed.cover));
       energy = Math.min(1, energy + ENERGY.recharge * DT * sensed.cover);
+      if (local) {
+        refill();
+        load += DT / budgets.loadTau * ((usedRoll ? lastLoad : walkLoad) - load);
+        walkLoad = 0;
+      }
       sample();
       if (arrivedAt === null && sensed.cover && !twin && curl === 0 && norm2(velocity) <= 0.12) arrivedAt = time;
     }
@@ -1254,6 +1324,7 @@
         feet: walker.feet(),
         hips: walker.hip.map((p) => [...p]),
         lift: [...walker.h],
+        local: local && { ...local, load },
         distanceWalked,
         distanceRolled,
         gravelRolled,
@@ -1800,6 +1871,8 @@
     $("energySpent").textContent = [curl, walk, roll].map((value) => (value * 100).toFixed(1) + "%").join(" / ");
     $("speed").textContent = state.speed.toFixed(2) + " m/s";
     $("rollWork").textContent = (state.rollJoules * 1e3).toFixed(0) + " mJ \xB7 " + (100 * state.heightClimbed).toFixed(1) + " cm climbed";
+    $("loadRow").hidden = $("load").hidden = !state.local;
+    if (state.local) $("load").textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(" \xB7 ");
     $("scent").textContent = percent(state.senses.scent);
     const { scentChange, rollShift } = state.senses;
     const delta = Math.round(100 * rollShift);
@@ -1844,7 +1917,8 @@
       energy: $("initialReserve").valueAsNumber / 100,
       scentMode: $("scentMode").value,
       seed,
-      rollCost: "motor"
+      rollCost: "motor",
+      ...loadSense($("loadSense").value)
     });
     resetNose();
     trail = [];
@@ -1891,6 +1965,7 @@
   });
   $("sensing").addEventListener("change", restart);
   $("scentMode").addEventListener("change", restart);
+  $("loadSense").addEventListener("change", restart);
   $("near").addEventListener("click", () => {
     $("demo").value = "manual";
     target = near;
