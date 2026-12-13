@@ -1,0 +1,608 @@
+{
+  "31-tail-0": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "31-tail-1": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "31-tail-10": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    }
+  ],
+  "31-random-32": [
+    {
+      "window": [
+        49,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [
+        48
+      ],
+      "blindEndpoints": [
+        "missed",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        113,
+        158
+      ],
+      "first": 159,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ],
+  "31-random-256": [
+    {
+      "window": [
+        48,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        113,
+        158
+      ],
+      "first": 159,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ],
+  "67-tail-0": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "67-tail-1": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "67-tail-10": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    }
+  ],
+  "67-random-32": [
+    {
+      "window": [
+        52,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "blindEndpoints": [
+        "missed",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        113,
+        158
+      ],
+      "first": 159,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ],
+  "67-random-256": [
+    {
+      "window": [
+        48,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        113,
+        158
+      ],
+      "first": 159,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ],
+  "109-tail-0": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "109-tail-1": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        80
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 81,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "missed",
+      "earlyOn": [
+        81,
+        84,
+        89,
+        90
+      ],
+      "blind89": "missed"
+    }
+  ],
+  "109-tail-10": [
+    {
+      "q": 1,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    },
+    {
+      "q": 0.99,
+      "short": [
+        50,
+        89
+      ],
+      "long": [
+        120,
+        150
+      ],
+      "alarm": 90,
+      "pooled": [
+        50,
+        150
+      ],
+      "alarmAt85": "pending",
+      "earlyOn": [
+        90
+      ],
+      "blind89": "unknown"
+    }
+  ],
+  "109-random-32": [
+    {
+      "window": [
+        49,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [
+        48
+      ],
+      "blindEndpoints": [
+        "missed",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        115,
+        155
+      ],
+      "first": 156,
+      "offset": -3,
+      "early": [
+        113,
+        114,
+        156,
+        157,
+        158
+      ],
+      "blindEndpoints": [
+        "missed",
+        "missed"
+      ]
+    }
+  ],
+  "109-random-256": [
+    {
+      "window": [
+        48,
+        83
+      ],
+      "first": 84,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "window": [
+        113,
+        158
+      ],
+      "first": 159,
+      "offset": 0,
+      "early": [],
+      "blindEndpoints": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}
