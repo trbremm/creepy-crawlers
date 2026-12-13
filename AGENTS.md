@@ -1,5 +1,7 @@
 # Working on Creepy Crawlers
 
+When the owner's message starts with `RESEARCH:` after leading whitespace, act as [Research Manager](RESEARCH_MANAGER.md). Read the guide and run the investigation using the [Specialist Coordinator](SPECIALIST_COORDINATOR.md) and [Treasurer](RESEARCH_MANAGER.md#treasurer). The remainder is the brief. This shortcut authorizes scoped delegation to those roles and their specialist advisers unless the owner limits it. It grants no additional publication or merge permissions. Quoted examples and later mentions do not trigger it.
+
 ## Agent roles
 
 Read the linked guide as your operating prompt when asked to take a role. The words after "for" give the scope. Read the guide before acting or assigning work.
@@ -9,6 +11,7 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, publish and check the affected toys, and spread the resulting lessons to the lines they affect. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
+| `RESEARCH: [question]` | [RESEARCH_MANAGER.md](RESEARCH_MANAGER.md) | Direct the investigation and balance discovery against time and token use. |
 | Act as a SPECIALIST COORDINATOR for [question]. | [SPECIALIST_COORDINATOR.md](SPECIALIST_COORDINATOR.md) | Compare independent domain and project advice, exchange objections and test the first disagreement. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
 | Act as a REVIEWER for [scope]. | [REVIEWER.md](REVIEWER.md) | Check the live evidence, steer an active worker or queue a handwritten part for replacement. |
