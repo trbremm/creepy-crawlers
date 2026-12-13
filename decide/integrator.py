@@ -77,6 +77,68 @@ class RingClock:
         return self.c[2].step((s1 + s2 + 2) / 4, self.z + 0.75) > 0                         # AND: both above 0
 
 
+class FatigueTicks:
+    """fatigue's spike makers from shelf parts (log 2026-12-13 03:03): two relay rings with a half-turn seam and copies of the trained
+    compare part. Ring B (n=3, lap tick ~.127 per tick, read as in RingClock) paces both ways; ring A (n=4, period ~10) is the PWM wave.
+      rest   dn = AND(s(STILL, v), tick_B)                       (.127 per tick vs the body's REST_F x NS x DT = .133)
+      effort up = AND(s(.12 + SPAN w^2, xA0'), tick_B)          (duty of the PWM rises with w^2; SPAN sets the full-effort duty)
+    SPAN is the one geometry constant (set once at 1x; FSPAN env). step(v, w) -> (up, dn) [W] bool
+    FAILED for effort (log 2026-12-13 03:03, `python decide/integrator.py fatigue` / `prescaler`): the PWM duty is graded and monotone in
+    w^2 (.10-.40 at 1x), but both clocks have even periods (8 and 10 ticks: a half-turn ring's period is 2 laps), so ring B's tick samples
+    only 5 phases of ring A and the effort rate locks to 0 or a few fixed values that change with density. Dividing the PWM by a two-way
+    dial of 12 instead (prescaler_bench) gives the right mean rate (PWM/12: .033 at w = 1 vs .036) but its carry, a one-tick coincidence
+    of the shift and the head at slice 0, is too brief for the compare part (~3-tick settling): 0 ticks at 1x. Rest (still AND tick_B)
+    works: .125 per tick vs .133 where ring B ticks once per lap. Kept for the record; Drives uses it only with FTICKS=1."""
+    def __init__(self, W, m=1.0, seed=0, relay=os.environ.get('HRELAY', 'relay_avg_s3'), cmp=os.environ.get('HCMP', 'compare_g4_avg_s1'), span=None):
+        sys.path.insert(0, os.path.join(ROOT, 'memory')); import latch as LT, compare_school as CS
+        self.B = RingClock(W, m, 40 + seed, relay, cmp, n=3); self.A = LT.Ring(lib.load(relay), 4, m, 600 + seed, W)
+        rng = np.random.default_rng(650 + seed); p = lib.load(cmp); g = lib.meta(cmp)['port']['gain']
+        self.c = [CS.Comparator(p, W, m, rng, g) for _ in range(4)]; self.t = 0; self.z = np.zeros(W)
+        self.span = span if span is not None else float(os.environ.get('FSPAN', '0.25'))
+    @torch.no_grad()
+    def step(self, v, w):
+        tb = self.B.step().astype(float) * 2 - 1                                             # lap tick of ring B as -1/+1
+        j = torch.ones(len(self.z)) if self.t < 3 else -self.A.last(); self.t += 1
+        xa = (self.A.step(j).numpy() + 1) / 2
+        still = self.c[0].step(self.z + WD.STILL, np.asarray(v, float)); pwm = self.c[1].step(0.12 + self.span * np.asarray(w, float) ** 2, xa[:, 0])
+        dn = self.c[2].step((still + tb + 2) / 4, self.z + 0.75) > 0; up = self.c[3].step((pwm + tb + 2) / 4, self.z + 0.75) > 0
+        return up, dn
+
+
+def fatigue_bench(m, seed, T=1500, W=40, span=None):
+    """ticks per tick of FatigueTicks vs the body's rates: still lanes (v = 0) and moving lanes at w = 0.2..1 held for T ticks"""
+    ws = np.repeat(np.linspace(0.2, 1.0, 5), (W - 4) // 5 + 1)[:W - 4]; v = np.concatenate([np.zeros(4), ws]); w = v.copy()
+    F = FatigueTicks(len(v), m, seed, span=span); U = []; D = []
+    for t in range(T):
+        u, d = F.step(v, w); U.append(u); D.append(d)
+    U = np.array(U)[60:].mean(0); D = np.array(D)[60:].mean(0); rest_t = NS * WD.DT * WD.REST_F; eff_t = NS * WD.DT * WD.TIRE
+    rows = dict(m=m, seed=seed, rest=round(float(D[:4].mean()), 4), rest_target=round(rest_t, 4), false_rest=round(float(D[4:].mean()), 4))
+    for x in np.unique(ws): rows[f'w{x:.1f}'] = [round(float(U[4:][ws == x].mean()), 4), round(eff_t * x * x, 4)]
+    rows['false_up_still'] = round(float(U[:4].mean()), 4); return rows
+
+
+def prescaler_bench(m, seed, span=0.25, T=1500, n=12):
+    """FatigueTicks' PWM divided by a two-way dial of n (decide/dial.py): the dial shifts on each PWM tick; an effort tick is read as
+    AND(PWM, head edge at slice 0) through compare copies. Returns per effort level the effort ticks per tick, the ideal PWM / n, and the
+    share of ticks the edge is seen"""
+    import dial as DL, compare_school as CS
+    w = np.repeat(np.linspace(0.2, 1.0, 5), 4); W = len(w); F = FatigueTicks(W, m, seed, span=span); D = DL.Dial(W, m, seed, n=n)
+    rng = np.random.default_rng(900 + seed); p = lib.load('compare_g4_avg_s1'); g = lib.meta('compare_g4_avg_s1')['port']['gain']
+    c = [CS.Comparator(p, W, m, rng, g) for _ in range(5)]; z = np.zeros(W); U = []; P = []; B = []
+    with torch.no_grad():
+        for t in range(T):
+            j = torch.ones(W) if F.t < 3 else -F.A.last(); F.t += 1
+            xa = (F.A.step(j).numpy() + 1) / 2; pwm = F.c[1].step(0.12 + span * w ** 2, xa[:, 0])
+            x = (D.ar[:, :, 0].numpy() + 1) / 2; b = c[2].step((c[0].step(x[:, 0], z + 0.5) + c[1].step(z + 0.5, x[:, n - 1]) + 2) / 4, z + 0.75)
+            up = c[4].step((c[3].step((pwm + 1) / 2, z + 0.5) + b + 2) / 4, z + 0.75) > 0
+            D.tick(np.where(pwm > 0, 1, 0)); U.append(up); P.append(pwm > 0); B.append(b > 0)
+    U, P, B = (np.array(a)[100:] for a in (U, P, B)); r = dict(m=m, seed=seed)
+    for i, x in enumerate(np.linspace(0.2, 1.0, 5)):
+        k = slice(4 * i, 4 * i + 4); r[f'w{x:.1f}'] = dict(up=round(float(U[:, k].mean()), 4), pwm_over_n=round(float(P[:, k].mean() / n), 4),
+                                                          edge=round(float(B[:, k].mean()), 3), target=round(NS * WD.DT * WD.TIRE * x * x, 4))
+    return r
+
+
 class MealTimer:
     """the meal burst from shelf parts (log 2026-12-12 22:44, plan (b)): a ONE-SHOT TIMER made of a shelf relay delay line, the trained
     compare part and the memory thread's ring bit. The 'ate' pulse enters a line of L relay slices and travels one slice per tick. The bit is
@@ -127,6 +189,7 @@ class Drives:
         self.hc = Counter(W, m, 11 + seed, part, ns=self.nh, start=0.3); self.fc = Counter(W, m, 23 + seed, part, start=0.2)
         self.qh = np.zeros(W); self.qf = np.zeros(W); self.W = W
         self.meal = MealBurst(W, m, seed) if int(os.environ.get('HMEAL', '0')) else None    # HMEAL=1: the meal's size from shelf parts too
+        self.fat = FatigueTicks(W, m, seed) if int(os.environ.get('FTICKS', '0')) else None  # FTICKS=1: fatigue's ticks from shelf parts
 
     @staticmethod
     def _spike(c, q):
@@ -140,7 +203,10 @@ class Drives:
         ate = o.get('ate', np.zeros(self.W))
         self.qh += up - (np.where(al, self.meal.step(ate), 0) if self.meal is not None else self.nh * WD.EAT_E * ate)
         self.qf += np.where(al, NS * dt * WD.TIRE * w ** 2, 0) - np.where(al & (v < WD.STILL), NS * dt * WD.REST_F, 0)
-        self.qh = self._spike(self.hc, self.qh); self.qf = self._spike(self.fc, self.qf)
+        self.qh = self._spike(self.hc, self.qh)
+        if self.fat is None: self.qf = self._spike(self.fc, self.qf)
+        else:
+            fu, fd = self.fat.step(v, w); fu &= al; fd &= al & ~fu; self.fc.tick(fu, fu | fd)
         return self.hc.level(), self.fc.level()
 
 
@@ -170,7 +236,17 @@ def meal_bench(m, seed, cmp, T=600, W=64, close=False):
                 total_vs_target=round(float(dn.sum() / (ate.sum() * (L + 2))), 3))
 
 
-if __name__ == '__main__' and sys.argv[1:] == ['meal']:      # python decide/integrator.py meal -> decide/results/meal_burst.json
+if __name__ == '__main__' and sys.argv[1:] == ['fatigue']:   # python decide/integrator.py fatigue -> decide/results/fatigue_ticks.json
+    out = []
+    for k in (0, 1, 2):
+        for m in (0.5, 1.0, 2.0, 3.0):
+            r = fatigue_bench(m, k); out.append(r); print(json.dumps(r), flush=True)
+    os.makedirs(os.path.join(HERE, 'results'), exist_ok=True); json.dump(out, open(os.path.join(HERE, 'results', f'fatigue_ticks{os.environ.get("TAG", "")}.json'), 'w'), indent=1)
+elif __name__ == '__main__' and sys.argv[1:] == ['prescaler']:   # -> decide/results/fatigue_prescaler.json
+    out = [prescaler_bench(m, k) for m in (0.5, 1.0, 2.0, 3.0) for k in (0, 1, 2)]
+    for r in out: print(json.dumps(r))
+    json.dump(out, open(os.path.join(HERE, 'results', 'fatigue_prescaler.json'), 'w'), indent=1)
+elif __name__ == '__main__' and sys.argv[1:] == ['meal']:      # python decide/integrator.py meal -> decide/results/meal_burst.json
     out = []
     for close in (False, True):
         for k in (1, 2, 3):
