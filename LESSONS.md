@@ -89,6 +89,8 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 
 - **L45** A first leaf can keep three readings open with a later partner while any fixed pair serves only two. **Do:** declare when the partner is chosen and which events must preserve answers before ranking parts. ([Leaf experiment](agent_shelf/LEAVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
 
+- **L46** A one-tick delay left the old reader at 29% world accuracy while refitting recovered 64%. **Do:** refit on the changed clock and retest the same probes before declaring a lost distinction. ([Pulse experiment](agent_shelf/CRITICALITY.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+
 ## Retired
 
 (none yet)
