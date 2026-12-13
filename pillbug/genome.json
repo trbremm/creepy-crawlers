@@ -1,0 +1,21 @@
+{
+ "format": "pillbug-genome",
+ "version": 1,
+ "written_by": "claude:in2zza",
+ "note": "What the grown pillbug is born with. Everything it does beyond this it grows or learns while it lives. Fields marked typed are numbers a person chose; fields marked inherited come from an earlier measured or designed result.",
+ "body_card": "autobrain/bodies/pillbug.body.json",
+ "wants": {"from": "autobrain/out/pillbug.design.json", "note": "inherited: the six want lines the designer wrote from the body card with the TYPED cost table (the one that starved on gravel). The cost numbers in it are only a prior belief here."},
+ "beat": {"request": "Flash every 16 ticks", "grown": "pillbug/grown/clock16", "note": "the walking clock is a pulse ring grown by volumes/genome.py: 8 cells and a sign seam. Read with a half-circle dipole it is the legs' phase arrow."},
+ "cost_memory": {
+  "prior": "wants.gait.rates",
+  "confidence_m": 0.1,
+  "horizon_m": 10,
+  "note": "typed: how many metres of experience the inherited belief is worth, and over how many metres travelled a learned rate fades back to the genome"
+ },
+ "stone_memory": {
+  "cells": 0, "grow_by": 4, "budget": 64, "retouch_ticks": 50,
+  "note": "typed: the touch strip is born empty; it grows when a stone is touched again soon after the memory of the last touch ran out"
+ },
+ "arousal": {"vigour": "need", "note": "the urge to move is the need for cover itself"},
+ "molts": [8, 16, 32, 48]
+}
