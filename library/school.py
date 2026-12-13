@@ -306,11 +306,15 @@ def leg_fields(y, s, a, h, side):
     return np.stack([np.stack([y * side, s * side], 1), np.stack([a / C.AMAX, 2 * h - 1], 1)], 1)
 
 
-def leg_rollout(p, ns, P, ph, sline, steps, rng, beta, record=True, noise=0.05):
+def leg_rollout(p, ns, P, ph, sline, steps, rng, beta, record=True, noise=0.05, roll_m=None):
     import milli as M
     from handcheck import teacher
     lay, outs = LAYOUT['leg']; e = M.Millipede(ns); e.reset(int(rng.integers(1 << 30))); side, sg = e.side, e.sg; X, Y = [], []
-    st = PT.Strip([None if s == 'F' else p for s in lay]) if p is not None else None; hh = st.zeros(e.n) if st else None
+    slots = [None if s == 'F' else p for s in lay]
+    if p is not None and roll_m is not None:                 # LEG_MIXROLL: the frozen leg drives the body at another point density
+        import fieldpart as FP; st = FP.CloudStrip(slots, roll_m, rng)
+    else: st = PT.Strip(slots) if p is not None else None
+    hh = st.zeros(e.n) if st else None
     for t in range(steps):
         y = np.array([(-1) ** i * np.sin(2 * np.pi * (t - (i + 1)) / P + ph) for i in range(ns)]) + noise * rng.standard_normal(ns); s = np.full(ns, sline[t])
         f = leg_fields(y[sg], s[sg], e.a, e.h, side); sw, lf = teacher(y[sg], e.a, e.h, s[sg], side); tgt = np.stack([sw, lf], 1)
@@ -328,20 +332,23 @@ def leg_dataset(p, n, rng, beta, ns=4, steps=240):
     Xs, Ys = [], []
     for _ in range(n):
         P = rng.uniform(12, 28); ph = rng.uniform(0, 2 * np.pi); sl = line(1, steps, rng)[0].numpy() * (rng.random() < 0.7)
-        (X, Y), _ = leg_rollout(p, ns, P, ph, sl, steps, rng, beta); Xs.append(X.transpose(1, 0, 2, 3)); Ys.append(Y.transpose(1, 0, 2))
+        rm = float(rng.choice(MS_AVG)) if (LEG_MIXROLL and p is not None) else None
+        (X, Y), _ = leg_rollout(p, ns, P, ph, sl, steps, rng, beta, roll_m=rm); Xs.append(X.transpose(1, 0, 2, 3)); Ys.append(Y.transpose(1, 0, 2))
     return torch.tensor(np.concatenate(Xs), dtype=torch.float32), torch.tensor(np.concatenate(Ys), dtype=torch.float32)
 
 
-def leg_walk(p, ns, P=16.0, s=0.0, steps=500, seed=0, teach=False):
-    rng = np.random.default_rng(seed); _, info = leg_rollout(None if teach else p, ns, P, 0.0, np.full(steps, s), steps, rng, beta=0.0, record=False)
+def leg_walk(p, ns, P=16.0, s=0.0, steps=500, seed=0, teach=False, m=None):
+    rng = np.random.default_rng(seed); _, info = leg_rollout(None if teach else p, ns, P, 0.0, np.full(steps, s), steps, rng, beta=0.0, record=False, roll_m=m)
     return dict(dist=float(np.hypot(info['x'], info['y'])), heading=float(info['heading']), belly=float(info['belly']))
 
 
+LEG_MIXROLL = int(os.environ.get('LEG_MIXROLL', '0'))   # 1 (log 2026-12-13): DAgger rollouts with the frozen field leg at a density drawn from MS; LEG_BEST then
+                                                     # keeps the round with the best mean walk over 0.5x, 1x, 2x (one jittered cloud each)
 LEG_BEST = int(os.environ.get('LEG_BEST', '0'))   # 1 (log 2026-12-12 density director): keep the DAgger round whose part walked furthest straight (later rounds can unlearn)
 
 
 def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=120):
-    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, 24, rng, 1.0)
+    best = None; lay, outs = LAYOUT['leg']; opt = torch.optim.Adam(net.parameters(), lr=0.01); hist = []; t0 = time.time(); data = leg_dataset(None, int(os.environ.get('LEG_N', '24')), rng, 1.0)   # LEG_N: teacher rollouts in round 0
     for r in range(rounds):
         X, Y = data; Tn = X.shape[1]
         for step in range(1, steps + 1):
@@ -351,7 +358,9 @@ def school_leg(net, rng, steps, rounds=int(os.environ.get('ROUNDS', '3')), crop=
             if step % 250 == 0 or step == 1: print(f'leg s{SEED} round {r} step {step} loss {loss.item():.4f} {time.time() - t0:.0f}s', flush=True)
         p = net.part(True); w = leg_walk(p, 4); tw = leg_walk(p, 4, teach=True); hist.append(dict(round=r, loss=round(loss.item(), 5), walk=w, teacher=tw))
         print(f'leg s{SEED} round {r}: walk {w} teacher {tw}', flush=True)
-        if LEG_BEST and (best is None or w['dist'] > best[0]): best = (w['dist'], r, p)          # keep the round that walked furthest (school world, seed 0)
+        sel = float(np.mean([leg_walk(p, 4, m=mm)['dist'] for mm in (0.5, 1.0, 2.0)])) if LEG_MIXROLL else w['dist']
+        if LEG_MIXROLL: print(f'leg s{SEED} round {r}: mean walk over 0.5x/1x/2x {sel:.1f} m', flush=True)
+        if LEG_BEST and (best is None or sel > best[0]): best = (sel, r, p)          # keep the round that walked furthest (school world, seed 0)
         if r < rounds - 1: new = leg_dataset(p, 24, rng, 0.0); data = tuple(torch.cat([a, b]) for a, b in zip(data, new))
     p = net.part(True) if not LEG_BEST else best[2]; sc = {}
     if LEG_BEST: print(f'leg s{SEED}: kept round {best[1]} (walk {best[0]:.1f} m)', flush=True)
@@ -412,6 +421,8 @@ def wave_score(p, job, pieces, seed, B=64):
 
 def main():
     torch.manual_seed(SEED); rng = np.random.default_rng(SEED + 31); net = FP.FieldPart(SEED) if FIELD else Part(SEED); t0 = time.time()
+    if FIELD and os.environ.get('INIT'):                      # INIT=<field part>: start from a shelf field part (compounding school)
+        net.load_state_dict(FP.load(os.environ['INIT']).state_dict()); net.requires_grad_(True)
     steps = int(os.environ.get('STEPS', dict(relay=4000, seek=2000, leg=1500, antenna=2000, mult=3000, angle=2000, nangle=2000, wave_body=4000, wave_invert=4000)[JOB]))
     p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle, nangle=school_nangle,
                          wave_body=school_wave, wave_invert=school_wave)[JOB](net, rng, steps)

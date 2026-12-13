@@ -35,9 +35,18 @@ _plain, _load = PT.Strip, lib.load
 CUR = {'mod': 'clock'}
 
 
+_meta = lib.meta
+PERLEG = int(os.environ.get('PERLEG', '0'))
+LEGSPLIT = os.environ.get('LEGSPLIT', '')   # field: only the legs' field (port) slices at density M, part slices at 1x; part: the reverse   # 1: every leg its own cell (own cloud) instead of one shared strip for all legs of a part
+
+
+def meta(name): return _meta(name.split('#')[0])
+
+
 def load(name):
     """lib.load that also returns field parts (FieldPart modules). A baked name <field part>@1x (what the toy runs) is the baked 1x
     sample when its module stays at 1x and the field part itself, resampled at density M, when its module is in MODS"""
+    name = name.split('#')[0]
     if name.endswith('@1x'): return FP.load(name[:-3]) if CUR['mod'] in MODS else _load(name)
     return FP.load(name) if lib.meta(name).get('field') else _load(name)
 
@@ -56,7 +65,8 @@ def make_spec(bug, ns, sw):
     if 'twist' in sw: sp['twist'] = swap(sp['twist'])
     if 'seek' in sw: sp['seek'] = swap(sp['seek'])
     if 'cord' in sw: sp['cord'] = [[swap(p), n] for p, n in sp['cord']]
-    if 'legs' in sw: sp['legs'] = [LEGPART] * len(sp['legs'])           # every leg the same candidate leg part (LEGPART)
+    if 'legs' in sw: sp['legs'] = [LEGPART] * len(sp['legs'])
+    if PERLEG: sp['legs'] = [f'{n}#{i}' for i, n in enumerate(sp['legs'])]           # every leg the same candidate leg part (LEGPART)
     return sp
 
 
@@ -65,10 +75,13 @@ class DBrain(CP.Brain):
     def __init__(self, spec, m, mods, rng):
         def route(mod):
             CUR['mod'] = mod
-            if mod in mods: return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, loop=loop)
+            if mod in mods:
+                if mod == 'legs' and LEGSPLIT == 'field': return lambda slots, loop=False: FP.CloudStrip(slots, 1.0, rng, loop=loop, m_field=m)
+                if mod == 'legs' and LEGSPLIT == 'part': return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, loop=loop, m_field=1.0)
+                return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, loop=loop)
             # modules kept at 1x: exact port.Strip, or for a field part its fixed 1x sample (no jitter)
             return lambda slots, loop=False: (FP.CloudStrip(slots, 1.0, rng, sigma=0.0, loop=loop) if any(isinstance(q, FP.FieldPart) for q in slots) else _plain(slots, loop=loop))
-        CUR['mod'] = 'clock'; lib.load = load; orig_cell, orig_chain, orig_ring = CP.Cell.__init__, CP.Chain.__init__, CP.Ring.__init__; nchain = [0]
+        CUR['mod'] = 'clock'; lib.load = load; lib.meta = meta; orig_cell, orig_chain, orig_ring = CP.Cell.__init__, CP.Chain.__init__, CP.Ring.__init__; nchain = [0]
         # compose.Brain builds in this order: clock ring, wave chain, seek cell, cord chain, leg cells, twist cell
         def ring(self_, *a, **k): PT.Strip = route('clock'); orig_ring(self_, *a, **k)
         def chain(self_, *a, **k): PT.Strip = route('wave' if nchain[0] == 0 else 'cord'); nchain[0] += 1; orig_chain(self_, *a, **k)
@@ -76,7 +89,7 @@ class DBrain(CP.Brain):
             PT.Strip = route('seek' if nchain[0] == 1 and name == spec.get('seek') else ('twist' if name == spec.get('twist') else 'legs')); orig_cell(self_, name, B)
         CP.Ring.__init__, CP.Chain.__init__, CP.Cell.__init__ = ring, chain, cell
         try: super().__init__(spec)
-        finally: CP.Ring.__init__, CP.Chain.__init__, CP.Cell.__init__ = orig_ring, orig_chain, orig_cell; PT.Strip = _plain; lib.load = _load
+        finally: CP.Ring.__init__, CP.Chain.__init__, CP.Cell.__init__ = orig_ring, orig_chain, orig_cell; PT.Strip = _plain; lib.load = _load; lib.meta = _meta
 
 
 def main():
@@ -85,7 +98,7 @@ def main():
         ws = WBASE + w; rng = np.random.default_rng(ws + int(7919 * M))
         br = DBrain(sp, M, MODS, rng); r = BG.day(br, NS, ws); res.append(dict(world=ws, **r))
     e = [r['eaten'] for r in res]
-    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
+    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{"perleg_" if PERLEG else ""}{"split-" + LEGSPLIT + "_" if LEGSPLIT else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
     print(f'{SPECS} bug {BUG} ns {NS} m {M:g} mods {",".join(MODS) or "none"} swap {",".join(SWAP) or "-"}: food {np.mean(e):.2f} sd {np.std(e):.2f} '
           f'dist {np.mean([r["dist"] for r in res]):.1f} ({WORLDS} worlds) {time.time() - t0:.0f}s', flush=True)
     os.makedirs(f'{HERE}/results/bug_density', exist_ok=True)
