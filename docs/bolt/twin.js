@@ -33,9 +33,15 @@
   const norm = ([x, y]) => Math.hypot(x, y);
   const dot = ([x, y], [u, v]) => x * u + y * v;
 
+  // Body parameters a worn or weak ball may differ in (defaults = the fitted twin).
+  // motorTau: motor lag (s); torque: battery sag (x full power); yaw: carriage turn
+  // gain; imbalance: right motor weaker by this fraction (negative: left weaker).
+  const nominalBody = { motorTau: 0.09, torque: 1, yaw: 24, imbalance: 0 };
+
   class RollingBall {
-    constructor(floor = floors.nominal) {
+    constructor(floor = floors.nominal, body = nominalBody) {
       this.floor = floor;
+      this.body = body;
       this.pos = start.slice();
       this.th = -Math.PI / 2;
       this.velocity = [0, 0];
@@ -61,15 +67,17 @@
     }
 
     copy() {
-      return Object.assign(new RollingBall(this.floor), this);
+      return Object.assign(new RollingBall(this.floor, this.body), this);
     }
 
     step(left, right) {
       if (this.hitWall) return;
       if (!Number.isFinite(left) || !Number.isFinite(right)) throw new RangeError('Motor commands must be finite.');
       const { grip, rollingResistance } = this.floor;
-      const motorResponse = -Math.expm1(-dt / 0.09);
-      this.motors = [left, right].map((input, i) => this.motors[i] + motorResponse * (clamp(input, 255) / 255 - this.motors[i]));
+      const { motorTau, torque, yaw, imbalance } = this.body;
+      const motorResponse = -Math.expm1(-dt / motorTau);
+      const strength = [1 + Math.min(0, imbalance), 1 - Math.max(0, imbalance)].map((k) => k * torque);
+      this.motors = [left, right].map((input, i) => this.motors[i] + motorResponse * (strength[i] * clamp(input, 255) / 255 - this.motors[i]));
       const common = (this.motors[0] + this.motors[1]) / 2;
       const differential = (this.motors[0] - this.motors[1]) / 2;
       this.motorLoad = dot(this.motors, this.motors) / 2;
@@ -78,7 +86,7 @@
       // Effective yaw response of the carriage. Differential motor torque turns
       // its drive axis; linear momentum stays in world coordinates.
       const oldYawRate = this.yawRate;
-      this.yawRate += dt * (24 * differential - 4.5 * this.yawRate);
+      this.yawRate += dt * (yaw * differential - 4.5 * this.yawRate);
       this.th += dt * this.yawRate;
       const forward = [Math.cos(this.th), Math.sin(this.th)];
       const side = [-forward[1], forward[0]];
@@ -89,7 +97,7 @@
       this.rim = this.rim.map((rim, i) => rim + dt * (driveForce * forward[i] + sideForce * side[i]) / rimMass);
       // Integrate signed actuator work before the separate floor impulse.
       const rollWork = appliedForce * (oldRimSpeed + dot(this.rim, forward)) * dt / 2;
-      const yawWork = yawInertia * 24 * differential * (oldYawRate + this.yawRate) * dt / 2;
+      const yawWork = yawInertia * yaw * differential * (oldYawRate + this.yawRate) * dt / 2;
       this.driveWork += Math.max(0, rollWork) + Math.max(0, yawWork);
       this.brakeWork += Math.max(0, -rollWork) + Math.max(0, -yawWork);
 
@@ -314,7 +322,7 @@
   }
 
   const pulseProgram = (left, right) => 'async function startProgram() {\n  await rawMotor(' + left + ', ' + right + ', ' + pulseSeconds + ');\n}';
-  const api = { Twin, RollingBall, ShelfController, TrialController, LagPredictor, arena, floors, pulseProgram, dt, start, reach };
+  const api = { Twin, RollingBall, nominalBody, ShelfController, TrialController, LagPredictor, arena, floors, pulseProgram, dt, start, reach };
   if (typeof module !== 'undefined') module.exports = api;
   else root.BoltTwin = api;
 })(typeof window !== 'undefined' ? window : globalThis);
