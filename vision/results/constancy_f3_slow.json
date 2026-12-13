@@ -1,0 +1,169 @@
+{
+ "fseed": 3,
+ "arms": {
+  "probe": {
+   "tuned": {
+    "a": 1.0,
+    "tau": 1.0,
+    "TG": 30.0
+   },
+   "dev": {
+    "slip": 0.802315852043059,
+    "transient_ratio": 0.9183243572353323,
+    "settled_ratio": 0.7101964479379674,
+    "settled_signed_ratio": 0.5339536755128954,
+    "kept": 1.0989447281309048,
+    "a": 1.0,
+    "tau": 1.0,
+    "TG": 30.0
+   },
+   "test": {
+    "eyes1_m2_cell0.5": {
+     "slip": 0.8365384586623287,
+     "transient_ratio": 0.9819379038142878,
+     "settled_ratio": 0.7368321441656803,
+     "settled_signed_ratio": 0.5126209220458172,
+     "kept": 1.2273526754635293,
+     "wobble": 0.05776796879228333,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes1_m2_cell1": {
+     "slip": 0.8862854765338836,
+     "transient_ratio": 0.9965390572939634,
+     "settled_ratio": 0.7857713963943715,
+     "settled_signed_ratio": 0.5611719819575888,
+     "kept": 1.309864570317426,
+     "wobble": 0.06237234427497513,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes1_m2_cell2": {
+     "slip": 0.8490225905991674,
+     "transient_ratio": 0.9637938447446766,
+     "settled_ratio": 0.7627842981403542,
+     "settled_signed_ratio": 0.5198113320686071,
+     "kept": 1.1185333132368347,
+     "wobble": 0.06401405316423646,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes1_m2_cell3": {
+     "slip": 0.8749017028804547,
+     "transient_ratio": 1.004693297626273,
+     "settled_ratio": 0.7813365350490843,
+     "settled_signed_ratio": 0.5660135658321565,
+     "kept": 1.1541306364536659,
+     "wobble": 0.06152229417243941,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes1_m1_cell2": {
+     "slip": 0.8708340727282723,
+     "transient_ratio": 0.9590763483913899,
+     "settled_ratio": 0.8000619324197588,
+     "settled_signed_ratio": 0.5185186551653999,
+     "kept": 1.0851501488253317,
+     "wobble": 0.06632376883150148,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes1_m3_cell2": {
+     "slip": 0.762512104091115,
+     "transient_ratio": 0.8377214965712478,
+     "settled_ratio": 0.6918258953157903,
+     "settled_signed_ratio": 0.5205891712692227,
+     "kept": 1.229920978867255,
+     "wobble": 0.05834581831939488,
+     "g_sd_across_drums": 0.0
+    },
+    "eyes5_m2_cell2": {
+     "slip": 0.7643281602910306,
+     "transient_ratio": 0.875181038408994,
+     "settled_ratio": 0.6924473331465363,
+     "settled_signed_ratio": 0.5735310106407975,
+     "kept": 1.1358601574930725,
+     "wobble": 0.05829163091824459,
+     "g_sd_across_drums": 0.0
+    }
+   }
+  },
+  "fit": {
+   "tuned": {
+    "a": 1.0,
+    "tau": 1.0,
+    "TG": 200.0
+   },
+   "dev": {
+    "slip": 0.8339560433316126,
+    "transient_ratio": 0.9399683514583314,
+    "settled_ratio": 0.7492250055724576,
+    "settled_signed_ratio": 0.3555536668482291,
+    "kept": 1.0023088230197137,
+    "a": 1.0,
+    "tau": 1.0,
+    "TG": 200.0
+   },
+   "test": {
+    "eyes1_m2_cell0.5": {
+     "slip": 0.8946342254515454,
+     "transient_ratio": 0.9947863398863047,
+     "settled_ratio": 0.8302013013390613,
+     "settled_signed_ratio": 0.30281911427978186,
+     "kept": 1.1267111561571663,
+     "wobble": 0.08508258547926124,
+     "g_sd_across_drums": 0.358366989599582
+    },
+    "eyes1_m2_cell1": {
+     "slip": 0.9318847609947025,
+     "transient_ratio": 1.0546904213557915,
+     "settled_ratio": 0.8221420102654465,
+     "settled_signed_ratio": 0.2958466833265497,
+     "kept": 1.0556894668551355,
+     "wobble": 0.07658120018973695,
+     "g_sd_across_drums": 0.294470771304101
+    },
+    "eyes1_m2_cell2": {
+     "slip": 0.8826623733710406,
+     "transient_ratio": 0.9991681870358834,
+     "settled_ratio": 0.8005005221582261,
+     "settled_signed_ratio": 0.20268814552731096,
+     "kept": 1.0334571872149092,
+     "wobble": 0.0829750851550682,
+     "g_sd_across_drums": 0.360638083127449
+    },
+    "eyes1_m2_cell3": {
+     "slip": 0.9047316312416831,
+     "transient_ratio": 0.9979314213940608,
+     "settled_ratio": 0.8610499524522454,
+     "settled_signed_ratio": 0.40231189802192985,
+     "kept": 1.0879940251349054,
+     "wobble": 0.0756733622936739,
+     "g_sd_across_drums": 0.49841988061294457
+    },
+    "eyes1_m1_cell2": {
+     "slip": 1.0210526283762327,
+     "transient_ratio": 1.0985701646608574,
+     "settled_ratio": 0.9510914705283331,
+     "settled_signed_ratio": 0.3628269817415346,
+     "kept": 1.139326434340093,
+     "wobble": 0.0994531351104594,
+     "g_sd_across_drums": 0.4182028410277858
+    },
+    "eyes1_m3_cell2": {
+     "slip": 0.7018566995522884,
+     "transient_ratio": 0.8014680126928416,
+     "settled_ratio": 0.6345971628437006,
+     "settled_signed_ratio": 0.2439693109132141,
+     "kept": 0.9573774804877874,
+     "wobble": 0.0786340029976546,
+     "g_sd_across_drums": 0.30503791374846856
+    },
+    "eyes5_m2_cell2": {
+     "slip": 0.6726805407029138,
+     "transient_ratio": 0.8219790149797634,
+     "settled_ratio": 0.581455824732367,
+     "settled_signed_ratio": 0.3380748206616199,
+     "kept": 0.8685446694223312,
+     "wobble": 0.06472892362366568,
+     "g_sd_across_drums": 0.3614215599484824
+    }
+   }
+  }
+ }
+}

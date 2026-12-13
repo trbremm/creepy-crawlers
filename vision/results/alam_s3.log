@@ -1,0 +1,39 @@
+alam s3 step 1 m 3.0 loss 0.0274 0s
+alam s3 step 100 m 2.0 loss 0.0333 13s
+alam s3 step 200 m 0.5 loss 0.0426 25s
+alam s3 step 300 m 2.0 loss 0.0389 39s
+alam s3 step 400 m 1.0 loss 0.0473 52s
+alam s3 step 500 m 2.0 loss 0.0261 65s
+alam s3 step 600 m 3.0 loss 0.0359 78s
+alam s3 step 700 m 3.0 loss 0.0382 92s
+alam s3 step 800 m 0.5 loss 0.0529 105s
+alam s3 step 900 m 0.5 loss 0.0616 118s
+alam s3 step 1000 m 3.0 loss 0.0274 132s
+alam s3 step 1100 m 1.0 loss 0.0406 148s
+alam s3 step 1200 m 3.0 loss 0.0258 162s
+alam s3 step 1300 m 1.0 loss 0.0382 179s
+alam s3 step 1400 m 2.0 loss 0.0275 193s
+alam s3 step 1500 m 3.0 loss 0.0230 208s
+old {'m0.5_corr_weber': 0.679, 'm0.5_still_leak': 0.064, 'm1_corr_weber': 0.798, 'm1_still_leak': 0.029, 'm2_corr_weber': 0.801, 'm2_still_leak': 0.033, 'm3_corr_weber': 0.812, 'm3_still_leak': 0.044}
+old_meds1_m0.5_light1 {'false_sd': 0.361, 'false_absmean': 0.358, 'offset': 0.2, 'signal': -0.069, 'snr': -0.19, 'signal_spread': 0.339}
+old_meds1_m1_light1 {'false_sd': 0.158, 'false_absmean': 0.436, 'offset': 0.433, 'signal': 0.154, 'snr': 0.977, 'signal_spread': 0.071}
+old_meds1_m2_light0.5 {'false_sd': 0.198, 'false_absmean': 0.497, 'offset': 0.469, 'signal': 0.106, 'snr': 0.537, 'signal_spread': 0.031}
+old_meds1_m2_light1 {'false_sd': 0.23, 'false_absmean': 0.196, 'offset': -0.021, 'signal': 0.176, 'snr': 0.763, 'signal_spread': 0.352}
+old_meds1_m2_light1.5 {'false_sd': 0.123, 'false_absmean': 0.083, 'offset': 0.015, 'signal': 0.052, 'snr': 0.421, 'signal_spread': 0.163}
+old_meds1_m3_light1 {'false_sd': 0.148, 'false_absmean': 0.446, 'offset': 0.446, 'signal': 0.191, 'snr': 1.296, 'signal_spread': 0.099}
+old_meds5_m2_light1 {'false_sd': 0.045, 'false_absmean': 0.373, 'offset': -0.373, 'signal': 0.12, 'snr': 2.675, 'signal_spread': 0.115}
+old_hand_meds1_m0.5_light1 {'false_sd': 0.246, 'false_absmean': 0.243, 'offset': -0.11, 'signal': -0.117, 'snr': -0.479, 'signal_spread': 0.408}
+old_hand_meds1_m1_light1 {'false_sd': 0.011, 'false_absmean': 0.59, 'offset': 0.59, 'signal': 0.14, 'snr': 12.197, 'signal_spread': 0.02}
+old_hand_meds1_m2_light0.5 {'false_sd': 0.006, 'false_absmean': 0.093, 'offset': -0.093, 'signal': 0.005, 'snr': 0.798, 'signal_spread': 0.033}
+old_hand_meds1_m2_light1 {'false_sd': 0.011, 'false_absmean': 0.2, 'offset': -0.2, 'signal': 0.049, 'snr': 4.613, 'signal_spread': 0.203}
+old_hand_meds1_m2_light1.5 {'false_sd': 0.034, 'false_absmean': 0.262, 'offset': -0.262, 'signal': 0.045, 'snr': 1.334, 'signal_spread': 0.226}
+old_hand_meds1_m3_light1 {'false_sd': 0.031, 'false_absmean': 0.591, 'offset': 0.591, 'signal': 0.101, 'snr': 3.243, 'signal_spread': 0.158}
+old_hand_meds5_m2_light1 {'false_sd': 0.04, 'false_absmean': 0.346, 'offset': -0.346, 'signal': 0.107, 'snr': 2.695, 'signal_spread': 0.128}
+adapt {'m0.5_corr_weber': 0.688, 'm0.5_still_leak': 0.097, 'm1_corr_weber': 0.818, 'm1_still_leak': 0.039, 'm2_corr_weber': 0.845, 'm2_still_leak': 0.023, 'm3_corr_weber': 0.85, 'm3_still_leak': 0.027}
+adapt_meds1_m0.5_light1 {'false_sd': 0.366, 'false_absmean': 0.344, 'offset': 0.156, 'signal': -0.03, 'snr': -0.083, 'signal_spread': 0.28}
+adapt_meds1_m1_light1 {'false_sd': 0.089, 'false_absmean': 0.489, 'offset': 0.489, 'signal': 0.078, 'snr': 0.878, 'signal_spread': 0.055}
+adapt_meds1_m2_light0.5 {'false_sd': 0.031, 'false_absmean': 0.566, 'offset': 0.566, 'signal': 0.028, 'snr': 0.902, 'signal_spread': 0.009}
+adapt_meds1_m2_light1 {'false_sd': 0.078, 'false_absmean': 0.481, 'offset': 0.481, 'signal': 0.043, 'snr': 0.551, 'signal_spread': 0.052}
+adapt_meds1_m2_light1.5 {'false_sd': 0.18, 'false_absmean': 0.389, 'offset': 0.371, 'signal': 0.083, 'snr': 0.459, 'signal_spread': 0.127}
+adapt_meds1_m3_light1 {'false_sd': 0.068, 'false_absmean': 0.549, 'offset': 0.549, 'signal': 0.026, 'snr': 0.387, 'signal_spread': 0.04}
+adapt_meds5_m2_light1 {'false_sd': 0.044, 'false_absmean': 0.191, 'offset': -0.191, 'signal': 0.097, 'snr': 2.175, 'signal_spread': 0.102}

@@ -1,0 +1,5 @@
+## 2026-12-12 22:41 — Prediction for retinal pulse detection
+
+Principle — rotation redistributes brightness while a flash adds light. Can a shared linear neuron learn this from two raw frames? Predict opposite temporal weights and no need for a refractory clock. A current-frame-only control should confuse clutter and sustained light. If motion alone fires the reader, try local spatial comparisons next.
+
+Screen three final seeds against independent synthetic pairs. Then replay actual worker-01 ring histories from 12 fresh mirrored scenes, moving targets, with and without steady clutter, food, grouped and sated. Count every missed and extra tick against rendered onsets, require zero for exact cadence timing. Compare the original detector and three frozen replacements with identical bearing, s1 cadence, pilot and flight boards. Require at least 10/12 captures, 12/12 reject and sated, 36/36 safe and no loss from baseline. Disconnect pulses in matched hungry food flights to check necessity.
