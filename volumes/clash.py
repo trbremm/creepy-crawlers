@@ -54,13 +54,18 @@ def probe_board(board, probes):
     b = copy.deepcopy(board)
     root = b["entry"]
     for name, where in probes.items():
+        where, _, comp = where.partition("@")   # "@x"/"@y": one component of an arrow; "@arrow": the arrow
         mpath, src = where.split(":")
+        kind = "arrow64" if comp == "arrow" else "dip64"
+        if comp in ("x", "y"):
+            b["modules"][mpath]["nodes"][f"probe__{name}"] = {"op": f"{comp}_of", "inputs": [src]}
+            src = f"probe__{name}.out"
         if mpath == root:
-            b["modules"][root]["outputs"][name] = {"type": "dip64", "source": src}
+            b["modules"][root]["outputs"][name] = {"type": kind, "source": src}
             continue
-        b["modules"][mpath]["outputs"][f"probe_{name}"] = {"type": "dip64", "source": src}
+        b["modules"][mpath]["outputs"][f"probe_{name}"] = {"type": kind, "source": src}
         user = next(n for n, node in b["modules"][root]["nodes"].items() if node.get("use") == mpath)
-        b["modules"][root]["outputs"][name] = {"type": "dip64", "source": f"{user}.probe_{name}"}
+        b["modules"][root]["outputs"][name] = {"type": kind, "source": f"{user}.probe_{name}"}
     return b
 
 
@@ -74,7 +79,9 @@ def fish_probes(board):
               **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
               **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)})
     if "head" in board["modules"]["fish"]["nodes"]:   # head lowered: s, v and the bearing arrow are internal
-        pr.update(s="fish:head.s", v="fish:head.v")   # bearing is an arrow here, the sheet says dip: not probed
+        loc = next(n for n, v in board["modules"]["fish/head"]["nodes"].items() if v.get("op") == "eye")
+        pr.update({"s": "fish:head.s", "v": "fish:head.v", "bearing_x": f"fish/head:{loc}.out@x",
+                   "bearing_y": f"fish/head:{loc}.out@y"})   # bearing is an arrow: read per component
     if g:
         pr["head_sig"] = f"fish/cord:{g}.out"
     if k:
@@ -89,7 +96,8 @@ def fish_clamps(board):
     return {"c": ["fish/body:clock__wire__c.out"], **({"head_sig": [pr["head_sig"]]} if "head_sig" in pr else {}),
             "s_k": [f"fish:cord.s{i}" for i in range(12)], "v_k": [f"fish:cord.v{i}" for i in range(12)],
             "y": [f"fish:body.y{i}" for i in range(12)],
-            **({"s": [pr["s"]], "v": [pr["v"]]} if "s" in pr else {})}
+            **({"s": [pr["s"]], "v": [pr["v"]], "bearing": [pr["bearing_x"].rsplit("@", 1)[0] + "@arrow"]}
+               if "s" in pr else {})}
 
 
 def _swap(x, old, new):
@@ -110,22 +118,24 @@ def clamp_board(board, clamps):
     b = copy.deepcopy(board)
     root, keep = b["entry"], {}
     for name, where in clamps.items():
+        where, _, comp = where.partition("@")   # "@arrow": the clamped source is an arrow
+        kind, tag = ("arrow64", "@arrow") if comp == "arrow" else ("dip64", "")
         mpath, src = where.split(":")
         mod = b["modules"][mpath]
         node, port = src.split(".")
-        through = {"op": "scale_dip", "inputs": [f"@{name}", {"value": "1"}]}
+        through = {"op": "scale" if comp == "arrow" else "scale_dip", "inputs": [f"@{name}", {"value": "1"}]}
         if node in mod["nodes"] and "use" not in mod["nodes"][node]:
             mod["nodes"][f"unclamped__{node}"] = mod["nodes"][node]   # kept live (read out) so parts upstream stay on a path
             mod["nodes"][node] = through
-            keep[f"unclamped__{name}"] = f"{mpath}:unclamped__{node}.out"
+            keep[f"unclamped__{name}"] = f"{mpath}:unclamped__{node}.out{tag}"
         else:
             mod["nodes"] = {k: _swap(v, src, f"clamp__{name}.out") for k, v in mod["nodes"].items()}
             mod["outputs"] = _swap(mod["outputs"], src, f"clamp__{name}.out")
             mod["nodes"][f"clamp__{name}"] = through
-            keep[f"unclamped__{name}"] = where
+            keep[f"unclamped__{name}"] = where + tag
         child = mpath
         while True:
-            b["modules"][child]["inputs"][name] = "dip64"
+            b["modules"][child]["inputs"][name] = kind
             if child == root:
                 break
             parent = child.rsplit("/", 1)[0]
@@ -146,6 +156,11 @@ def run(board, values, ticks):
     return [r.step({**values, **host(t)}) for t in range(ticks)]
 
 
+def _key(e):
+    """the probe an expect row reads: the port, or one component of an arrow port ("component": "x" | "y")"""
+    return f"{e['port']}_{e['component']}" if "component" in e else e["port"]
+
+
 def _read(row, port, size):
     return [row[f"{port}{k}"] for k in range(size)] if size else [row[port]]
 
@@ -158,8 +173,16 @@ def _sits(sit, ports, clamps):
         for k, v in st.items():
             if k in ("tick", "pulse", "note"):
                 continue
-            names = [f"{k}__{i}" for i in range(len(clamps[k]))] if k in clamps else [k]
-            ring = isinstance(v, list) and (ports or {}).get(k, {}).get("code") == "ring"
+            code = (ports or {}).get(k, {}).get("code")
+            names = ([f"{k}__{i}" for i in range(len(clamps[k]))] if k in clamps else
+                     [f"{k}{i}" for i in range(ports[k]["size"])] if code == "ring" else [k])
+            if code == "arrow" and k in clamps and all(c.endswith("@arrow") for c in clamps[k]):   # an arrow clamp takes [x, y]
+                if not (isinstance(v, list) and len(v) == 2):
+                    raise ValueError(f"situation {k}: an arrow port takes [x, y]")
+                for n in names:
+                    vals[n] = [float(v[0]), float(v[1])]
+                continue
+            ring = isinstance(v, list) and code == "ring"
             if ring:   # one value per element, so a mis-wired element can show (L56)
                 if len(v) != len(names):
                     raise ValueError(f"situation {k}: {len(v)} values for {len(names)} elements")
@@ -177,10 +200,12 @@ def _run_case(built, inputs, case, T):
     t0, pulse, vals = case
     rows = []
     r = MixedRunner(built)
+    kinds = {k: kind for k, (_, kind) in built["program"]["inputs"].items()}
+    zero = lambda k: [0., 0.] if kinds.get(k) == "arrow64" else 0.
     for t in range(T):
         on = t == t0 if pulse else t >= t0
-        row = {k: 0. for k in inputs}
-        row.update({k: (v if on else 0.) for k, v in vals.items()})
+        row = {k: zero(k) for k in inputs}
+        row.update({k: (v if on else zero(k)) for k, v in vals.items()})
         rows.append(r.step({**row, **host(t)}))
     return rows
 
@@ -196,8 +221,11 @@ def clashes(sheet, board, probes=None, clamps=None):
     for path, (w, _) in _wants(sheet["scope"], "/" + sheet["scope"]["id"], {}).items():
         sit, exp = w["clash"]["situations"], w["clash"]["expect"]
         bad = [k for s in sit for k, v in s.items() if k not in ("tick", "pulse", "note") and (
-            not isinstance(v if not isinstance(v, list) else v[0], (int, float)) or (k not in inputs0 and k not in clamps))]
-        unread = [e["port"] for e in exp if e["port"] not in probes and f"{e['port']}0" not in probes]
+            not isinstance(v if not isinstance(v, list) else v[0], (int, float)) or
+            (k not in inputs0 and f"{k}0" not in inputs0 and k not in clamps) or
+            (k in clamps and all(c.endswith("@arrow") for c in clamps[k]) and
+             not (isinstance(v, list) and len(v) == 2)))]   # an arrow on the board set by a dip on the sheet
+        unread = [_key(e) for e in exp if _key(e) not in probes and f"{_key(e)}0" not in probes]
         if bad or unread:
             out.append(dict(want=path, status="not runnable",
                             why=f"situation sets {sorted(set(bad))} (not numeric, or not a board input or clamp)" if bad else
@@ -215,7 +243,7 @@ def clashes(sheet, board, probes=None, clamps=None):
             size = ports[e["port"]].get("size", 0)
 
             def rd(case, t, e=e, size=size):
-                v = _read(runs[case][t], e["port"], size)
+                v = _read(runs[case][t], _key(e), size)
                 return [v[e["element"]]] if "element" in e else v   # one named joint of a ring
             if "arrive" in e:
                 t1, t2 = e["arrive"]

@@ -150,3 +150,41 @@ class Mutants(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeadClashes(unittest.TestCase):
+    """numeric head clashes on the whole fish: eye rings map onto board inputs eye0..eye11, the bearing
+    arrow is read per component ("component": "x" | "y") and clamped as [x, y] inside the head"""
+    @classmethod
+    def setUpClass(cls):
+        FishV2Clashes.setUpClass.__func__(cls)
+        sheet = copy.deepcopy(cls.sheet)
+        head = next(s for s in sheet["scope"]["scopes"] if s["id"] == "head")
+        head["ports"]["bearing"]["code"] = "arrow"
+        w = {x["id"]: x for x in head["wants"]}
+
+        def one(i):
+            return [.3 if k == i else 0. for k in range(12)]
+        w["locate"]["clash"] = {"situations": [{"eye": one(3)}, {"eye": one(9)}, {"eye": one(0)}], "expect": [
+            {"case": 0, "port": "bearing", "component": "y", "interval": [.05, 1], "tick": 3},
+            {"case": 1, "port": "bearing", "component": "y", "interval": [-1, -.05], "tick": 3},
+            {"case": 2, "port": "bearing", "component": "x", "interval": [.05, 1], "tick": 3},
+            {"case": 2, "port": "bearing", "component": "y", "interval": [-.05, .05], "tick": 3}]}
+        w["turn"]["clash"] = {"situations": [{"bearing": [0, .5]}, {"bearing": [0, -.5]}], "expect": [
+            {"case": 0, "port": "s", "interval": [.05, 1.5], "tick": 3},
+            {"case": 1, "port": "s", "interval": [-1.5, -.05], "tick": 3}]}
+        w["vigour"]["clash"] = {"situations": [{"eye": [.3]*12}, {"eye": [0.]*12}, {"eye": one(3)}], "expect": [
+            {"case": 0, "port": "v", "interval": [.9, 1.1], "tick": 0},
+            {"case": 1, "port": "v", "interval": [.3, .5], "tick": 0},
+            {"case": 2, "port": "v", "interval": [.9, 1.1], "tick": 0}]}
+        cls.head_sheet = sheet
+
+    def test_head_clashes_run_and_pass(self):
+        rows = {r["want"]: r["status"] for r in clash.clashes(self.head_sheet, self.board)}
+        for want in ("/fish/head/locate", "/fish/head/turn", "/fish/head/vigour"):
+            self.assertEqual(rows[want], "pass", want)
+
+    def test_a_negated_threshold_is_killed(self):
+        m = next(m for m in clash.mutants(self.board) if m[0] == "fish/head:vigour__threshold literal 1/20 negated")
+        rows = {r["want"]: r["status"] for r in clash.clashes(self.head_sheet, clash._apply(self.board, m))}
+        self.assertEqual(rows["/fish/head/vigour"], "fail")
