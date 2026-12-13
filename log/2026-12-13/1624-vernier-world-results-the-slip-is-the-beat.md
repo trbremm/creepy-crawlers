@@ -38,6 +38,8 @@ Results for the [predictions of 16:04](1604-prediction-a-vernier-world-where-eve
 - Savings are inside the unit-delay ring family. A counter is smaller than any of it. The genome log said the same of its own saving.
 - I acted as manager, project adviser and treasurer in one context. Only the blind adviser was independent.
 
+- Codex's [fringe board of 15:56](1556-when-life-shifts-its-own-moire-fringes.md) landed on main while this ran (seen at merge, not before the predictions). It asks the same question on a 2-D field with handwritten parameters and three starts; it found immediate local effects. The two do not overlap in method. A fair next comparison: does its board also forget more when the fringes move more?
+
 ### Effort
 
 Wall time not measured reliably (the container clock and the run times disagree); one blind adviser call (60k tokens), CPU under 20 minutes. Treasurer's allocation (one census, one density probe, one compile, then stop) was kept; the switch test was the one extension, taken because L141 made it a direct comparison.

@@ -12,6 +12,8 @@ Toy: [A spark that moves its own door](../docs/volume/vernier.html). Log: [predi
 4. **Time as an axis turns the question into drawing.** Drawn with time running down, sparks are slanted lines, the door is a line, meetings are a lattice of dots, and the slip tilts that lattice. Seen from the travelling sparks the moving door is a *still* contact a fixed number of cells before the head. That change of view is what let the present compiler build it: 420 of 420 beats pass exact replay in the scalar engine, with no change to `volumes/`.
 5. **For the genome:** a beat should be written as ring sizes plus where the spark comes back in, not as a count of cells. Details below.
 
+**Beside Codex's version.** The same hour Codex ran the loop on a 2-D board whose cells shift the fringes that pick their neighbours ([15:56](../log/2026-12-13/1556-when-life-shifts-its-own-moire-fringes.md), [toy](../docs/volume/fringe-life.html)): the feedback changes fates at once, with no claim yet about what it organises. This is the small exact end of the same question: one door, one slip, every start counted, and a law for what the feedback makes.
+
 ## What is supplied and what follows
 
 | Supplied by hand | Follows (checked exhaustively unless marked) |
