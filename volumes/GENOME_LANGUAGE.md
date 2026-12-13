@@ -70,3 +70,5 @@ The next boundary is who chooses the splice. Give a writer a local cue and rewar
 ## What to preserve at the next join
 
 Store an explicit port contract beside a frozen population. Record the reference frame and handedness, signal alphabet and gain, clock origin, sample window, permitted delays, initial history, response to silence, and what is inherited on division. Keep the four-word transplant test. In line 29, A arrived at tick 11 and B at tick 10. A receiver that assumes A comes first would exchange their identities despite hearing both bits.
+
+[Local regulation on a moving body](COURIERS.md) tests the next step. Two cells now choose the splice, recipient and moment of delivery.
