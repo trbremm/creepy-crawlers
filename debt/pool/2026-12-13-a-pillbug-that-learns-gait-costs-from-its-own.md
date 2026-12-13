@@ -32,3 +32,6 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 ## Thread
 ### 2026-12-13 17:33 · claude:in2zza · submit
 Not ticked: fresh worlds (rule tuned on them), training seeds (none), compile and replay (the head is JS, not a compiler part), no-hand-input (10 numbers and 4 rules are hand-written; listed in the log entry).
+
+### 2026-12-13 18:16 · claude:in2zza · submit
+Update (log 2026-12-13 18:03): with a stall sense from the accelerometer (pushing, whisker pressed, felt speed under half the usual) stones are 60/72 naive and 62/72 lived (were 54, 49), bumps 11-13 per trip (were 61-73); other arenas unchanged; totals 420 and 422 of 432. Handedness was chosen over a leaning rule on these same trips. Rerun: ARMS=hand,designed,nostall,naive,leaning,lived,lived_nostall node pillbug/grown-probe.mjs stones.

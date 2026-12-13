@@ -147,7 +147,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
-  let sensed, wants, reflexes, echo = null, effort = 0, designed = null, moved = 0;
+  let sensed, wants, reflexes, echo = null, effort = 0, designed = null, moved = 0, lastMove = [0, 0], accel = [0, 0], lastHeading = null, turned = 0;
   let eye, lastScent, ticks = 0, change = 0, influence = 0;
   const local = budgets ? { legs: 1, drive: 1 } : null;
   const strain = part => local ? 1 - local[part] : 0;
@@ -247,7 +247,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     influence = sign * .65 * change * 4 * p * (1 - p);
     wants = { seek: clamp(seek), roll: clamp(p + influence) };
     if (brain) {
-      designed = brain.step(sensed, { energy, need, curl, rolling: Boolean(twin), moved, speed: norm(velocity), tilt: tilt() });
+      designed = brain.step(sensed, { energy, need, curl, rolling: Boolean(twin), moved, speed: norm(velocity), tilt: tilt(), accel, turned });
       wants = { seek: clamp(designed.seek), roll: clamp(designed.roll) };
     }
     sensed.scentChange = change;
@@ -367,6 +367,13 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
 
     const move = position.map((x, i) => x - old[i]);
     moved = norm(move);
+    // Accelerometer: the body's own change of velocity over the tick, in the body frame [forward, lateral].
+    const kick = move.map((x, i) => (x - lastMove[i]) / (DT * DT));
+    accel = [kick[0] * Math.cos(heading) + kick[1] * Math.sin(heading), -kick[0] * Math.sin(heading) + kick[1] * Math.cos(heading)];
+    lastMove = move;
+    // Gyro: how far the body turned this tick.
+    turned = lastHeading === null ? 0 : Math.atan2(Math.sin(heading - lastHeading), Math.cos(heading - lastHeading));
+    lastHeading = heading;
     if (!usedRoll) {
       velocity = move.map(x => x / DT);
       const travelled = norm(move);

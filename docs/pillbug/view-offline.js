@@ -1079,7 +1079,7 @@
     let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
     const energySpent = { curl: 0, walk: 0, roll: 0 };
     energy = clamp3(energy);
-    let sensed, wants, reflexes, echo = null, effort = 0, designed = null, moved = 0;
+    let sensed, wants, reflexes, echo = null, effort = 0, designed = null, moved = 0, lastMove = [0, 0], accel = [0, 0], lastHeading = null, turned = 0;
     let eye, lastScent, ticks2 = 0, change = 0, influence = 0;
     const local = budgets ? { legs: 1, drive: 1 } : null;
     const strain = (part) => local ? 1 - local[part] : 0;
@@ -1153,7 +1153,7 @@
       influence = sign * 0.65 * change * 4 * p * (1 - p);
       wants = { seek: clamp3(seek), roll: clamp3(p + influence) };
       if (brain) {
-        designed = brain.step(sensed, { energy, need, curl, rolling: Boolean(twin), moved, speed: norm2(velocity), tilt: tilt() });
+        designed = brain.step(sensed, { energy, need, curl, rolling: Boolean(twin), moved, speed: norm2(velocity), tilt: tilt(), accel, turned });
         wants = { seek: clamp3(designed.seek), roll: clamp3(designed.roll) };
       }
       sensed.scentChange = change;
@@ -1266,6 +1266,11 @@
       if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
       const move = position.map((x, i) => x - old[i]);
       moved = norm2(move);
+      const kick = move.map((x, i) => (x - lastMove[i]) / (DT * DT));
+      accel = [kick[0] * Math.cos(heading) + kick[1] * Math.sin(heading), -kick[0] * Math.sin(heading) + kick[1] * Math.cos(heading)];
+      lastMove = move;
+      turned = lastHeading === null ? 0 : Math.atan2(Math.sin(heading - lastHeading), Math.cos(heading - lastHeading));
+      lastHeading = heading;
       if (!usedRoll) {
         velocity = move.map((x) => x / DT);
         const travelled = norm2(move);
@@ -2042,6 +2047,16 @@
       "retouch_ticks": 50,
       "note": "typed: the touch strip is born empty; it grows when a stone is touched again soon after the memory of the last touch ran out"
     },
+    "accelerometer": {
+      "tick": 0.02,
+      "learn_s": 1,
+      "patience_s": 0.5,
+      "release": 0.5,
+      "handed": 1,
+      "note": "typed: the bug sums its accelerometer into a felt velocity (tick = seconds per reading). learn_s: how fast free walking teaches the usual speed. A stall is pushing with the legs while moving slower than release x usual; held for patience_s it is full frustration, which turns the bug. handed: the side it tries when nothing else leans. usual: inherited belief of the free walking speed in m/s (a newborn that meets a stone before it ever walked free has no expectation to miss; first run, 0 stalls); free walking then teaches the real one. turn: the most a full frustration turns the bug, in half turns (0.5 = a quarter turn, along the stone's face).",
+      "usual": 0.1,
+      "turn": 0.5
+    },
     "arousal": {
       "vigour": "need",
       "note": "the urge to move is the need for cover itself"
@@ -2072,7 +2087,7 @@
       out = tick();
     }, arrow, flash: () => out[0] > 0, cells: () => [...out] };
   }
-  function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = "split", slope = true, clean = true, stoneRead = "mean" } = {}) {
+  function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = "split", slope = true, clean = true, stoneRead = "mean", stall = true } = {}) {
     const design = genome.wants.design, { steer_max: top2, gait } = design;
     const SLOPES = slope ? 3 : 1;
     const spread = (r) => Array.from({ length: SLOPES }, () => r);
@@ -2090,6 +2105,30 @@
     const clock = grownClock(genome.beat);
     let switchCost = memory?.switchCost ?? gait.switch_cost, entries = memory?.entries ?? 0, entering = false, entry = 0;
     let strip = [], committed = 0, lastEnergy = null, lastSpeed = 0, touching = false, sinceTouch = Infinity, lessons = 0, grew = 0;
+    const acc = genome.accelerometer;
+    const stride = +genome.beat.request.match(/\d+/)[0], beat = [];
+    let felt = [0, 0], usual = memory?.usual ? [...memory.usual] : [acc.usual, acc.usual, acc.usual], pushed = 0, frustration = 0, side = acc.handed, stalls = 0;
+    function listen(sensed, body, go) {
+      if (!stall || !body.accel) return 0;
+      const c = Math.cos(body.turned ?? 0), sn = Math.sin(body.turned ?? 0);
+      felt = [felt[0] * c + felt[1] * sn + body.accel[0] * acc.tick, -felt[0] * sn + felt[1] * c + body.accel[1] * acc.tick];
+      beat.unshift([...felt]);
+      beat.length = Math.min(beat.length, acc.smooth === false ? 1 : stride);
+      const speed = Math.hypot(...[0, 1].map((i) => beat.reduce((sum, v) => sum + v[i], 0) / beat.length)), pressed = Math.max(...sensed.whiskers) > 0.08;
+      pushed = go > 0.3 && !body.rolling && body.curl === 0 ? pushed + 1 : 0;
+      const pushing = pushed > (acc.startup === false ? 0 : 2 * stride);
+      const k = acc.slopes === false ? 1 : slopeOf(body.tilt);
+      if (pushing && !pressed) usual[k] += (speed - usual[k]) * acc.tick / acc.learn_s;
+      const stalled = pushing && (pressed || acc.touch === false) && speed < acc.release * usual[k];
+      const was = frustration;
+      frustration = clamp5(frustration + (stalled ? 1 : -1) * acc.tick / acc.patience_s);
+      if (was === 0 && frustration > 0) {
+        stalls++;
+        const lean = sensed.whiskers[1] + sensed.whiskers[3] - (sensed.whiskers[0] + sensed.whiskers[2]);
+        side = !acc.lean ? acc.handed : Math.abs(lean) > 0.05 ? Math.sign(lean) : Math.abs(sensed.gradient[1]) > 1e-4 ? Math.sign(sensed.gradient[1]) : acc.handed;
+      }
+      return acc.turn * side * frustration;
+    }
     function feel(sensed, body) {
       const spent = lastEnergy === null ? 0 : lastEnergy - body.energy;
       lastEnergy = body.energy;
@@ -2118,12 +2157,13 @@
       }
       const running = body.rolling ? body.curl === 1 : body.curl === 0;
       if (!running || spent === 0 && body.moved === 0) return;
+      if (stall && frustration > 0) return;
       if (clean && body.rolling && (committed < 0.5 || Math.max(...sensed.whiskers) > 0.08)) return;
       if (inertia === "steady" && change > 0.02 * Math.max(body.speed, 1e-6)) return;
-      const felt = inertia === "none" || inertia === "steady" ? spent : Math.max(0, spent - invested);
+      const felt2 = inertia === "none" || inertia === "steady" ? spent : Math.max(0, spent - invested);
       const g = body.rolling ? "roll" : "walk", c = sensed.contact > 0.5 ? 1 : 0, k = slopeOf(body.tilt);
       const was = rate(g, c, k);
-      cost[g][c][k].E += felt;
+      cost[g][c][k].E += felt2;
       cost[g][c][k].D += body.moved;
       if (Math.abs(rate(g, c, k) - was) > 0.1 * was) lessons++;
       const keep = Math.exp(-body.moved / horizon);
@@ -2167,7 +2207,7 @@
       const want = wantRoll(sensed, body);
       committed = sensed.cover ? 0 : want > gait.hold.up ? 1 : want < gait.hold.down ? 0 : committed;
       const turn = clamp5(Math.atan2(sensed.gradient[1], sensed.gradient[0]) * design.turn.gain, -top2, top2);
-      const steer = clamp5(turn + keepOff(sensed.whiskers), -top2, top2);
+      const steer = clamp5(turn + keepOff(sensed.whiskers) + listen(sensed, body, go), -top2, top2);
       return { seek: go, roll: committed, rollWant: want, steer: Math.PI * steer };
     }
     return {
@@ -2185,9 +2225,13 @@
         entry = 0;
         touching = false;
         sinceTouch = Infinity;
+        felt = [0, 0];
+        frustration = 0;
+        beat.length = 0;
+        pushed = 0;
       },
-      memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries }),
-      report: () => ({ cells, grew, lessons, switchCost, rates: {
+      memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries, usual: [...usual] }),
+      report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, rates: {
         walk: [rate("walk", 0, LEVEL), rate("walk", 1, LEVEL)],
         roll: [rate("roll", 0, LEVEL), rate("roll", 1, LEVEL)],
         up: slope ? { walk: rate("walk", 0, 2), roll: rate("roll", 0, 2) } : null
@@ -2478,7 +2522,7 @@
     $("grownRow").hidden = $("grownNote").hidden = !state.grown;
     if (state.grown) {
       const g = state.grown, n = (x) => x.toFixed(2);
-      $("grownNote").textContent = `roll ${n(g.rates.roll[0])} \xB7 walk ${n(g.rates.walk[0])} per m \xB7 uphill roll ${n(g.rates.up.roll)} \xB7 walk ${n(g.rates.up.walk)} \xB7 getting going ${n(g.switchCost)} \xB7 stone memory ${g.cells} cells`;
+      $("grownNote").textContent = `roll ${n(g.rates.roll[0])} \xB7 walk ${n(g.rates.walk[0])} per m \xB7 uphill roll ${n(g.rates.up.roll)} \xB7 walk ${n(g.rates.up.walk)} \xB7 getting going ${n(g.switchCost)} \xB7 stone memory ${g.cells} cells \xB7 stalls felt ${g.stalls}${g.frustration > 0 ? " (stuck now)" : ""}`;
     }
     if (state.local) $("load").textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(" \xB7 ");
     $("scent").textContent = percent(state.senses.scent);

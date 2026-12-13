@@ -27,7 +27,7 @@ export function grownClock(beat = GENOME.beat) {
 }
 
 // memory: what an earlier life left (cost rates, strip length). options switch parts off for controls.
-export function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = 'split', slope = true, clean = true, stoneRead = 'mean' } = {}) {
+export function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = 'split', slope = true, clean = true, stoneRead = 'mean', stall = true } = {}) {
   const design = genome.wants.design, { steer_max: top, gait } = design;
   // Belief per gait, ground [smooth, rough] and slope [down, level, up]. The genome knows nothing of slopes:
   // all three start at the same number. slope: false keeps one bucket (the run that taught "rolling is dear").
@@ -45,6 +45,43 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
   const clock = grownClock(genome.beat);
   let switchCost = memory?.switchCost ?? gait.switch_cost, entries = memory?.entries ?? 0, entering = false, entry = 0;
   let strip = [], committed = 0, lastEnergy = null, lastSpeed = 0, touching = false, sinceTouch = Infinity, lessons = 0, grew = 0;
+
+  // Accelerometer (owner, 12-13 18:01: "it would need to listen to its accelerometer to care about the stones").
+  // Summed over time the accelerometer is the bug's own felt velocity. Pushing while that stays far below the
+  // speed it has learned to expect from its legs is a STALL; stall held over time is frustration, and frustration
+  // turns the bug even when both front whiskers press alike and the keep-off difference is zero.
+  const acc = genome.accelerometer;
+  const stride = +genome.beat.request.match(/\d+/)[0], beat = [];
+  let felt = [0, 0], usual = memory?.usual ? [...memory.usual] : [acc.usual, acc.usual, acc.usual], pushed = 0, frustration = 0, side = acc.handed, stalls = 0;
+  function listen(sensed, body, go) {
+    if (!stall || !body.accel) return 0;
+    // The gyro turns the remembered velocity into today's body frame before the new reading is added.
+    const c = Math.cos(body.turned ?? 0), sn = Math.sin(body.turned ?? 0);
+    felt = [felt[0] * c + felt[1] * sn + body.accel[0] * acc.tick, -felt[0] * sn + felt[1] * c + body.accel[1] * acc.tick];
+    // One beat of its own grown clock is one stride: the mean over a beat takes the gait's shake out of the
+    // felt speed (second run: read tick by tick the shake alone made 70-130 false stalls per trip).
+    beat.unshift([...felt]); beat.length = Math.min(beat.length, acc.smooth === false ? 1 : stride);
+    const speed = Math.hypot(...[0, 1].map(i => beat.reduce((sum, v) => sum + v[i], 0) / beat.length)), pressed = Math.max(...sensed.whiskers) > 0.08;
+    // Getting going is not a stall (third run: every uncurling read as one): the legs must have pushed two strides.
+    pushed = go > 0.3 && !body.rolling && body.curl === 0 ? pushed + 1 : 0;
+    const pushing = pushed > (acc.startup === false ? 0 : 2 * stride);
+    // The usual speed is learned per slope, like the costs (third run: walking uphill read as a stall).
+    const k = acc.slopes === false ? 1 : slopeOf(body.tilt);
+    if (pushing && !pressed) usual[k] += (speed - usual[k]) * acc.tick / acc.learn_s;   // free walking teaches it
+    // Slow with nothing touching is the ground's doing (fourth run: a newborn on its first ramp turned aside);
+    // slow WITH a whisker pressed is a stone's. touch: false is that control.
+    const stalled = pushing && (pressed || acc.touch === false) && speed < acc.release * usual[k];
+    const was = frustration;
+    frustration = clamp(frustration + (stalled ? 1 : -1) * acc.tick / acc.patience_s);
+    if (was === 0 && frustration > 0) {
+      stalls++;
+      // Which way out: its handedness. (lean: true is the cleverer rule that lost: away from the harder-pressed
+      // side, else the way the scent leans. The scent leans back into the stone: 30 bumps a trip against 11.)
+      const lean = (sensed.whiskers[1] + sensed.whiskers[3]) - (sensed.whiskers[0] + sensed.whiskers[2]);
+      side = !acc.lean ? acc.handed : Math.abs(lean) > 0.05 ? Math.sign(lean) : Math.abs(sensed.gradient[1]) > 1e-4 ? Math.sign(sensed.gradient[1]) : acc.handed;
+    }
+    return acc.turn * side * frustration;                    // a quarter turn at most: along the stone's face
+  }
 
   function feel(sensed, body) {
     // Tiredness as a sense: the reserve's drop is the felt cost of what the body is doing.
@@ -76,6 +113,7 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     if (!running || (spent === 0 && body.moved === 0)) return;
     // Causes the bug can sense and that are not the ground's doing are kept out of the rate (fifth run:
     // braking before gravel and bumping stones both taught "rolling on smooth ground is dear").
+    if (stall && frustration > 0) return;                       // a stall is the stone's doing, not the floor's
     if (clean && body.rolling && (committed < 0.5 || Math.max(...sensed.whiskers) > 0.08)) return;
     if (inertia === 'steady' && change > 0.02 * Math.max(body.speed, 1e-6)) return;
     const felt = inertia === 'none' || inertia === 'steady' ? spent : Math.max(0, spent - invested);
@@ -131,14 +169,14 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     const want = wantRoll(sensed, body);
     committed = sensed.cover ? 0 : want > gait.hold.up ? 1 : want < gait.hold.down ? 0 : committed;
     const turn = clamp(Math.atan2(sensed.gradient[1], sensed.gradient[0]) * design.turn.gain, -top, top);
-    const steer = clamp(turn + keepOff(sensed.whiskers), -top, top);
+    const steer = clamp(turn + keepOff(sensed.whiskers) + listen(sensed, body, go), -top, top);
     return { seek: go, roll: committed, rollWant: want, steer: Math.PI * steer };
   }
   return {
     step, phase: () => { const [x, y] = clock.arrow(); return Math.atan2(y, x); },
-    reset() { committed = 0; strip = []; lastEnergy = null; lastSpeed = 0; entering = false; entry = 0; touching = false; sinceTouch = Infinity; },
-    memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries }),
-    report: () => ({ cells, grew, lessons, switchCost, rates: { walk: [rate('walk', 0, LEVEL), rate('walk', 1, LEVEL)], roll: [rate('roll', 0, LEVEL), rate('roll', 1, LEVEL)],
+    reset() { committed = 0; strip = []; lastEnergy = null; lastSpeed = 0; entering = false; entry = 0; touching = false; sinceTouch = Infinity; felt = [0, 0]; frustration = 0; beat.length = 0; pushed = 0; },
+    memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries, usual: [...usual] }),
+    report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, rates: { walk: [rate('walk', 0, LEVEL), rate('walk', 1, LEVEL)], roll: [rate('roll', 0, LEVEL), rate('roll', 1, LEVEL)],
       up: slope ? { walk: rate('walk', 0, 2), roll: rate('roll', 0, 2) } : null } }),
   };
 }

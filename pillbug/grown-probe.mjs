@@ -21,6 +21,11 @@ const genome = structuredClone(GENOME);
 if (env('HORIZON', '')) genome.cost_memory.horizon_m = +env('HORIZON');
 if (env('GROWBY', '')) genome.stone_memory.grow_by = +env('GROWBY');
 const typed = structuredClone(genome); typed.wants.design = typed.wants.typed;      // born with the typed cost table
+const handedOnly = structuredClone(genome); handedOnly.accelerometer.lean = true;                              // control: the cleverer way out (lost)
+const twitchy = structuredClone(genome); twitchy.accelerometer.smooth = false;                                  // control: felt speed read tick by tick
+const eager = structuredClone(genome); eager.accelerometer.startup = false;                                    // control: getting going counts as a stall
+const oneusual = structuredClone(genome); oneusual.accelerometer.slopes = false;                               // control: one usual speed for all slopes
+const notouch = structuredClone(genome); notouch.accelerometer.touch = false;                                  // control: any slowness is a stall
 const bill = cost === 'motor' ? { rollCost: 'motor', legClimb: true } : {};
 
 function trip(kind, ws, seed, density, brain) {
@@ -56,6 +61,13 @@ const ARMS = {
   raw: () => grownHead({ genome, inertia: 'none' }),
   steady: () => grownHead({ genome, inertia: 'steady' }),
   second: () => grownHead({ genome, inertia: 'second' }),
+  nostall: () => grownHead({ genome, stall: false }),
+  lived_nostall: seed => grownHead({ genome, stall: false, memory: life(seed, 'nostall', { stall: false }).memory }),
+  leaning: () => grownHead({ genome: handedOnly }),
+  twitchy: () => grownHead({ genome: twitchy }),
+  eager: () => grownHead({ genome: eager }),
+  oneusual: () => grownHead({ genome: oneusual }),
+  notouch: () => grownHead({ genome: notouch }),
   nolearn: () => grownHead({ genome, learn: false, grow: false }),
   nogrow: () => grownHead({ genome, grow: false }),
   lived_nogrow: seed => grownHead({ genome, grow: false, memory: life(seed, 'nogrow', { grow: false }).memory }),

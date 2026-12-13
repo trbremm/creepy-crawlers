@@ -29,6 +29,16 @@
   "retouch_ticks": 50,
   "note": "typed: the touch strip is born empty; it grows when a stone is touched again soon after the memory of the last touch ran out"
  },
+ "accelerometer": {
+  "tick": 0.02,
+  "learn_s": 1,
+  "patience_s": 0.5,
+  "release": 0.5,
+  "handed": 1,
+  "note": "typed: the bug sums its accelerometer into a felt velocity (tick = seconds per reading). learn_s: how fast free walking teaches the usual speed. A stall is pushing with the legs while moving slower than release x usual; held for patience_s it is full frustration, which turns the bug. handed: the side it tries when nothing else leans. usual: inherited belief of the free walking speed in m/s (a newborn that meets a stone before it ever walked free has no expectation to miss; first run, 0 stalls); free walking then teaches the real one. turn: the most a full frustration turns the bug, in half turns (0.5 = a quarter turn, along the stone's face).",
+  "usual": 0.1,
+  "turn": 0.5
+ },
  "arousal": {
   "vigour": "need",
   "note": "the urge to move is the need for cover itself"
