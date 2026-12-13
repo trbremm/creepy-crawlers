@@ -134,7 +134,7 @@ class Mutants(unittest.TestCase):
         cls.ms = {m[0]: m for m in clash.mutants(cls.board)}
 
     def test_generated_from_structure(self):
-        self.assertEqual(len(self.ms), 67)
+        self.assertEqual(len(self.ms), 71)   # 67 + the head: steer delay 1 -> 0, 2; threshold literal negated, doubled
         self.assertIn("fish:joint6.y reads body.y7 instead of body.y6", self.ms)
         self.assertIn("fish/cord/demodulate:pass_cord_demodulate__divide__sg literal 2 doubled", self.ms)
 

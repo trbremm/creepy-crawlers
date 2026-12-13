@@ -127,7 +127,7 @@ class FishTwoCords(unittest.TestCase):
         for plan in (self.bare, self.adapted):
             board, gaps = lower.lower_twowant(self.sheet, plan)
             self.assertEqual(lower.rederive(board), lower.plan_view(plan, {g["want"] for g in gaps}))
-            self.assertEqual(sorted(g["want"] for g in gaps), ["/fish/head/locate", "/fish/head/turn", "/fish/head/vigour"])
+            self.assertEqual(gaps, [])
 
     def test_a_relay_cord_squashes_full_vigour_without_a_range_adapter(self):
         """relay_avg_s2 was schooled on |x| up to ~.48: v = 1.0 arrives as ~.7 at the tail; halving in and
@@ -165,8 +165,10 @@ class FishFromPlan(unittest.TestCase):
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
     def test_board_is_the_hand_fish(self):
-        """against water/twowant.py TwoWantFish (shared_wave, brain 2, 1x) in float64, head bypassed:
-        300 ticks, steer and vigour both switching"""
+        """against water/twowant.py TwoWantFish (shared_wave, brain 2, 1x) in float64, head included (the
+        Seer: bearing_s2 mirror ring, steer_s2; vigour threshold on the eye's peak): 3 food paths x 400 ticks,
+        food wandering round the ring and gone for 80 ticks. The Seer rounds its eye input to float32, so the
+        board is fed the same rounded values; its ring phases are taken in float64."""
         import sys
         import numpy as np
         import torch
@@ -174,30 +176,36 @@ class FishFromPlan(unittest.TestCase):
         for d in ("water", "library"):
             sys.path.insert(0, str(ROOT/d))
         import twowant as TW
+        import vision as VI
         runner = MixedRunner(api.build(self.held)["payload"]["board"])
-        fish = TW.TwoWantFish("shared_wave", 2, 1.0, np.random.default_rng(0))   # built in float32, as exported
         old = torch.get_default_dtype()
-        torch.set_default_dtype(torch.float64)
-        try:
-            for st in (fish.clock.st, fish.wave.st, fish.cord.st):
-                for k, v in list(vars(st).items()):
-                    if torch.is_tensor(v) and v.is_floating_point():
-                        setattr(st, k, v.double())
-            for obj, k in ((fish, "c_prev"), (fish, "head"), (fish.clock, "h"), (fish.clock, "prev"),
-                           (fish.wave, "h"), (fish.cord, "h")):
-                setattr(obj, k, getattr(obj, k).double())
-            steer = [0.]
-            fish.seer.step = lambda eye: steer[0]
-            worst, L = 0., fish.clock.L
-            for t in range(300):
-                steer[0] = .6 if t < 120 else (-.5 if t < 220 else .1)
-                food = t < 90 or t >= 200
-                eye = np.zeros(12)
-                eye[3] = .3 if food else 0.
-                want = fish.step(eye)
-                kick = [math.sin(math.pi*t/L), 0.] if t < L else [0., 0.]
-                got = runner.step(dict(s=steer[0], v=1. if food else TW.CRUISE, kick=kick, closed=float(t >= L)))
-                worst = max(worst, max(abs(got[f"bend{k}"] - float(want[k])) for k in range(12)))
-        finally:
-            torch.set_default_dtype(old)
+        worst = 0.
+        for seed in (0, 1, 2):
+            fish = TW.TwoWantFish("shared_wave", 2, 1.0, np.random.default_rng(0))   # built in float32, as exported
+            torch.set_default_dtype(torch.float64)
+            try:
+                for st in (fish.clock.st, fish.wave.st, fish.cord.st):
+                    for k, v in list(vars(st).items()):
+                        if torch.is_tensor(v) and v.is_floating_point():
+                            setattr(st, k, v.double())
+                for obj, k in ((fish, "c_prev"), (fish, "head"), (fish.clock, "h"), (fish.clock, "prev"),
+                               (fish.wave, "h"), (fish.cord, "h"), (fish.seer, "m")):
+                    setattr(obj, k, getattr(obj, k).double())
+                for r in (fish.seer.eye, fish.seer.eyem, fish.seer.st):
+                    for a in ("W", "gin", "ro", "c", "bias", "A", "h"):
+                        setattr(r, a, getattr(r, a).double())
+                fish.seer.ph = 2*math.pi*torch.arange(12, dtype=torch.float64)/12
+                runner.reset()
+                rng, L, ang = np.random.default_rng(seed), fish.clock.L, 0.
+                for t in range(400):
+                    ang += rng.normal(0, .15)
+                    eye = (VI.ring_eyes(np.zeros(2), 0., np.array([[3*math.cos(ang), 3*math.sin(ang)]]), 12)
+                           if not 150 < t < 230 else np.zeros(12))
+                    want = fish.step(eye)
+                    kick = [math.sin(math.pi*t/L), 0.] if t < L else [0., 0.]
+                    got = runner.step(dict(**{f"eye{k}": float(np.float32(eye[k])) for k in range(12)},
+                                           kick=kick, closed=float(t >= L)))
+                    worst = max(worst, max(abs(got[f"bend{k}"] - float(want[k])) for k in range(12)))
+            finally:
+                torch.set_default_dtype(old)
         self.assertLess(worst, 1e-12)

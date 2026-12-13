@@ -73,6 +73,8 @@ def fish_probes(board):
     pr = dict({"c": "fish:body.c"},
               **{f"s_k{i}": f"fish:cord.s{i}" for i in range(12)}, **{f"v_k{i}": f"fish:cord.v{i}" for i in range(12)},
               **{f"y{i}": f"fish:body.y{i}" for i in range(12)}, **{f"bends{i}": f"fish:joint{i}.bend" for i in range(12)})
+    if "head" in board["modules"]["fish"]["nodes"]:   # head lowered: s, v and the bearing arrow are internal
+        pr.update(s="fish:head.s", v="fish:head.v")   # bearing is an arrow here, the sheet says dip: not probed
     if g:
         pr["head_sig"] = f"fish/cord:{g}.out"
     if k:
@@ -86,7 +88,8 @@ def fish_clamps(board):
     pr = fish_probes(board)
     return {"c": ["fish/body:clock__wire__c.out"], **({"head_sig": [pr["head_sig"]]} if "head_sig" in pr else {}),
             "s_k": [f"fish:cord.s{i}" for i in range(12)], "v_k": [f"fish:cord.v{i}" for i in range(12)],
-            "y": [f"fish:body.y{i}" for i in range(12)]}
+            "y": [f"fish:body.y{i}" for i in range(12)],
+            **({"s": [pr["s"]], "v": [pr["v"]]} if "s" in pr else {})}
 
 
 def _swap(x, old, new):
@@ -243,8 +246,10 @@ def clashes(sheet, board, probes=None, clamps=None):
             else:
                 raise ValueError(f"{path}: unknown expect row {e}")
         out.append(dict(want=path, status="pass" if ok else "fail", ranges=worst))
-    built = api.build(pb)["payload"]["board"]
-    out += keep_apart(sheet, built, inputs0)
+    held = {k: v[0] for k, v in clamps.items() if k in ("s", "v") and k not in inputs0 and len(v) == 1}
+    cb = clamp_board(pb, held) if held else pb   # a lowered head: the carried wants are set at its outputs
+    built = api.build(cb)["payload"]["board"]
+    out += keep_apart(sheet, built, set(cb["modules"][cb["entry"]]["inputs"]) - {"kick", "closed"})
     return out
 
 
