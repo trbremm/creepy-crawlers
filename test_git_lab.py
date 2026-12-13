@@ -74,8 +74,20 @@ class OverviewTest(unittest.TestCase):
             git("commit", "-qm", "local", cwd=tree)
             report = lab("--report", "cue")
             self.assertIn("outside base no remote ref", report)
+            self.assertIn("1 claimed", lab("--experiments", "cue"))
+            job("add", "trial", "--title", "Trial", "--observation", "seen",
+                "--test", "check", "--retirement", "passed")
+            job("claim", "trial", "--worker", "reader")
+            job("resolve", "trial", "--evidence", "sample/a b")
+            self.assertIn("1 matches base", lab("--experiments", "trial"))
+            self.assertIn("1 absent from base", lab("--experiments", "trial", "--base", "HEAD"))
+            (tree / "sample/a b").write_bytes(b"later")
+            self.assertIn("1 differs from base", lab("--experiments", "trial"))
             git("worktree", "remove", "--force", str(tree))
             self.assertIn("Claim without registered worktree", lab_from_repo(repo))
+            report = subprocess.check_output([sys.executable, SCRIPT, "--experiments"], cwd=repo, text=True)
+            self.assertIn("1 in base, local unchecked", report)
+            self.assertIn("1 claimed, unregistered", report)
 
 
 def lab_from_repo(repo):
