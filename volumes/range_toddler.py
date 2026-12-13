@@ -3,7 +3,10 @@
 Replays the compiled shelf adders (density-1 strip exports, volumes.ranges.FastStrip) on the toddler's
 recorded exact-sum traffic (energy/results/toddler_traffic.npz from JOB=record python energy/toddler_scale.py)
 at several input scales, and measures each adder's competence envelope on its school generator.
-    python -m volumes.range_toddler   -> volumes/results/range_toddler.json
+    python -m volumes.range_toddler         -> volumes/results/range_toddler.json
+    python -m volumes.range_toddler draws   -> volumes/results/range_toddler_draws.json: the same sweep on the
+        live code path (log 2026-12-13 09:44): densities 0.5-3, DRAWS placement draws each, float32, set
+        against live recovery per gains x adder x density (energy/results/toddler_live_g*_a*_S*.json)
 """
 import json
 import sys
@@ -84,5 +87,44 @@ def main():
     print("wrote", path)
 
 
+MS = (0.5, 1, 2, 3)
+DRAWS = 8
+DSCALES = (0.25, 0.5, 1, 2)
+
+
+def draws():
+    """Sweep per (adder, density, draw) on traffic gains 1-3, float32; then the live table per density."""
+    import os
+    T = np.load(ROOT/"energy"/"results"/"toddler_traffic.npz")
+    n_draws = int(os.environ.get("DRAWS", DRAWS))
+    out = dict(draws=n_draws, dtype="float32", rows=[], live=[])
+    traffic = {}
+    for k in (1, 2, 3):
+        a, b, ep = T[f"a{k}"], T[f"b{k}"], T[f"ep{k}"]
+        cm = np.concatenate([cancel_mask(a[i0:i0+n-1], b[i0:i0+n-1]) for i0, n in zip(np.cumsum([0]+list(ep[:-1])), ep)])
+        traffic[k] = (a, b, ep, cm)
+    for j in (1, 2, 3):
+        for m in MS:
+            for d in range(n_draws):
+                f = FastStrip(strip.export(f"fsum_L1H3_s{j}", m, draw=d)[0], np.float32)
+                for k, (a, b, ep, cm) in traffic.items():
+                    for S in DSCALES:
+                        e = replay(f, a, b, ep, S).astype(float)
+                        row = dict(gains=k, adder=j, m=m, draw=d, scale=S,
+                                   rmse=round(float(np.sqrt((e**2).mean())), 5),
+                                   rmse_cancel=round(float(np.sqrt((e[cm]**2).mean())), 5))
+                        out["rows"].append(row)
+                print(j, m, d, [r["rmse"] for r in out["rows"][-len(DSCALES)*3:][:len(DSCALES)]], flush=True)
+    for k in (1, 2, 3):
+        for j in (1, 2, 3):
+            for S in ("0.5", "2"):
+                for r in json.loads((ROOT/"energy"/"results"/f"toddler_live_g{k}_a{j}_S{S}.json").read_text()):
+                    out["live"].append(dict(gains=k, adder=j, scale=float(S), g=r["g"], m=r["m"],
+                                            recovered=r["recovered"], n=r["n"]))
+    path = Path(__file__).resolve().parent/"results"/"range_toddler_draws.json"
+    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print("wrote", path)
+
+
 if __name__ == "__main__":
-    main()
+    draws() if sys.argv[1:] == ["draws"] else main()

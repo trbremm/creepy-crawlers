@@ -373,6 +373,68 @@ class ChainAssembly(unittest.TestCase):
         self.assertLess(worst, 1e-12)
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_two_want_cord_matches_the_fishs_chain(self):
+        """held/twowant_cord.json against water/finschool.py DChain at 1x (the fish's runtime) in float64,
+        driven by two wants on quadrature carriers of period 16, as water/twowant.py sends them."""
+        import math
+        import sys
+        import torch
+        for d in ("library", "water"):
+            sys.path.insert(0, str(strip.ROOT/d))
+        import finschool
+        from .mixed_board import MixedRunner
+        chain = finschool.DChain(finschool.get("wrelay_avg_s2"), 12, 1.0, None)
+        for attr in ("W", "base", "A", "fw", "rd"):
+            setattr(chain.st, attr, getattr(chain.st, attr).double())
+        chain.h = chain.h.double()
+        runner = MixedRunner(api.build(api.read(HERE/"held/twowant_cord.json"))["payload"]["board"])
+        worst, prev = 0., 0.
+        for t in range(160):
+            s, v = (.8 if t < 80 else -.5), (.4 if t < 40 else 1.)
+            head = .5*(s*math.cos(2*math.pi*t/16) + v*math.cos(2*math.pi*(t-4)/16))
+            got = runner.step(dict(head=head))
+            want = chain.step(torch.tensor([[prev, 0.]], dtype=torch.float64))[0]
+            prev = head
+            worst = max(worst, max(abs(got[f"joint{k}"] - float(want[k])) for k in range(12)))
+        self.assertLess(worst, 1e-12)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_stretcher_matches_the_library_stretcher(self):
+        """held/stretch.json against library/stretch.py Stretcher at 1x in float64: 12 random events in 300 ticks."""
+        import sys
+        import numpy as np
+        import torch
+        sys.path.insert(0, str(strip.ROOT/"library"))
+        import compare_school
+        import stretch
+        from .mixed_board import MixedRunner
+        ref = stretch.Stretcher(1, 1.0, None)
+        old = torch.get_default_dtype()
+        torch.set_default_dtype(torch.float64)
+        try:
+            for st in (ref.line, ref.c.st):
+                for attr in ("W", "base", "A", "fw", "rd"):
+                    setattr(st, attr, getattr(st, attr).double())
+            h, hc = ref.line.zeros(1).double(), ref.c.st.zeros(1).double()
+            runner = MixedRunner(api.build(api.read(HERE/"held/stretch.json"))["payload"]["board"])
+            rng = np.random.default_rng(5)
+            ev = np.zeros(300)
+            ev[rng.choice(300, 12, replace=False)] = rng.uniform(.3, 1, 12)
+            worst, lit = 0., 0
+            for e in map(float, ev):
+                h, ar = ref.line.step(h, torch.tensor([[[e, 0.]]]))
+                x = ar[:, 1:, 0].numpy()
+                d = float(np.clip(x[:, :3].sum(1) - x[:, 3:].sum(1), 0, 1)[0])
+                hc, ac = ref.c.st.step(hc, torch.tensor([[[4*d, 0.], [4*.2, 0.]]]))
+                want = (float(ac[0, compare_school.OUT, 0]) + 1)/2
+                got = runner.step(dict(event=e, theta=.2))["u"]
+                worst, lit = max(worst, abs(got - want)), lit + (got >= .7)
+        finally:
+            torch.set_default_dtype(old)
+        self.assertLess(worst, 1e-12)
+        self.assertGreater(lit, 12)    # it stretches: more lit ticks than events
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
     def test_clock_ring_matches_the_bugs_ring(self):
         """held/libbug_clock.json, kicked as compose.Ring kicks itself, against compose.Ring in float64 (64 ticks)."""
         import math

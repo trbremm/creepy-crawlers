@@ -163,3 +163,7 @@ school's maximum: two of the three shelf adders gain from a bigger scale
 on the toddler's traffic, the third does not care ([log](../log/2026-12-13/0917-specialist-exchange-should-the-compiler-check.md)).
 It never changes a board: a proposal is a flag for a blind live A/B, and the scale is a literal the
 wiring's author writes in only after that test. Warning only.
+`--draws N` also re-places each strip part N times at ½x to 3x and counts, per density, the draws on
+which a bigger scale helps. A board ships one draw, so the plain audit speaks for that board; the
+count speaks for the part. On the toddler the count ranked live recovery by adder and density far
+better than the error itself ([log](../log/2026-12-13/0944-range-check-on-the-live-code-path-densities.md)).

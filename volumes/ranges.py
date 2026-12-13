@@ -194,12 +194,12 @@ SWEEP = (Fraction(1, 4), Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4))
 GAIN = 0.75   # propose a scale only if it cuts the replay error by a quarter or more
 
 
-def sweep(part, episodes, teacher):
+def sweep(part, episodes, teacher, exported=False):
     """The part's error on its own recorded inputs scaled by k (output divided by k), against the
     job's teacher one tick late, for k in SWEEP: the competence envelope on this board's traffic."""
     import numpy as np
     from .strip import load
-    f = FastStrip(load(part) if "weights" not in part else part)
+    f = part if exported else FastStrip(load(part) if "weights" not in part else part)
     out = {}
     for k in SWEEP:
         se, n = 0., 0
@@ -214,7 +214,26 @@ def sweep(part, episodes, teacher):
     return out
 
 
-def audit(board, episodes):
+def floor_rate(part, episodes, teacher, cap, densities=(0.5, 1, 2, 3), draws=8):
+    """How often a bigger input scale (within cap) cuts the error by GAIN, over placement draws of the
+    part at each density (log 2026-12-13 09:44). A compiled board ships ONE draw; this says whether its
+    verdict is a property of the part or of that draw. Field and strip parts only; float32 like the live body."""
+    import numpy as np
+    from .strip import export
+    out = {}
+    for m in densities:
+        hits, errs = 0, []
+        for d in range(draws):
+            f = FastStrip(export(part["id"], m, draw=d)[0], np.float32)
+            env = sweep(f, episodes, teacher, exported=True)
+            safe = [k for k in env if Fraction(k) > 1 and float(Fraction(k)) <= cap]
+            hits += bool(safe) and min(env[k] for k in safe) <= GAIN*env["1"]
+            errs.append(env["1"])
+        out[str(m)] = dict(floor=f"{hits}/{draws}", median_rmse=round(float(np.median(errs)), 6))
+    return out
+
+
+def audit(board, episodes, draws=0):
     """Per part node: input sizes vs the school's, status, and for parts whose job has an exact
     teacher (sum) the replay error on this traffic at input scales 1/4..4 and a proposed scale."""
     import statistics
@@ -256,6 +275,9 @@ def audit(board, episodes):
                 row["note"] = f"error {row['sweep']['1']:.3g} -> {row['sweep'][best]:.3g} at input scale {best}"
             else:
                 row["note"] = "error insensitive to input scale here; leave the wiring"
+            if draws and parts[op].get("kernel") == "strip":
+                cap = school["max"]/sizes[-1] if sizes[-1] else 4.
+                row["draws"] = floor_rate(parts[op], eps, teacher, cap, draws=draws)
         elif row["status"] != "ok" and med > 0:
             row["hint"] = str(nice(school["median"] / med))
             row["note"] = "no exact teacher for this job: the scale hint is the median rule only"
@@ -270,6 +292,9 @@ def show(report):
         tip = f"; propose input scale x{r['propose']}" if "propose" in r else ""
         tip += f"; {r['note']}" if "note" in r else ""
         lines.append(f"{r['status']:7} {r['node']:14} {r['id']:22} median {r['median']:.4g}, p95 {r['p95']:.4g}{extra}{tip}")
+        if "draws" in r:
+            lines.append(" "*24 + "other placement draws, scale helps on: " +
+                         ", ".join(f"{m}x {v['floor']}" for m, v in r["draws"].items()))
     return "\n".join(lines)
 
 
@@ -283,6 +308,8 @@ def main(argv=None):
     au.add_argument("board", help="A built artifact (python -m volumes build) or a board descriptor")
     au.add_argument("--traffic", required=True)
     au.add_argument("--json", action="store_true")
+    au.add_argument("--draws", type=int, default=0,
+                    help="also re-place each strip part N times at densities 0.5-3 and count how often a bigger scale helps")
     args = cli.parse_args(argv)
     if args.cmd == "measure":
         data = measure()
@@ -303,7 +330,7 @@ def main(argv=None):
     from . import artifacts as api
     data = json.loads(Path(args.board).read_bytes())
     board = (data if "payload" in data else api.build(data))["payload"]["board"]
-    report = audit(board, read_traffic(args.traffic))
+    report = audit(board, read_traffic(args.traffic), args.draws)
     print(json.dumps(report, indent=1) if args.json else show(report))
     return 0
 
@@ -314,8 +341,9 @@ class FastStrip:
     """numpy float64 runner of one exported strip part (same arithmetic order as portable.FieldRunner
     up to summation order); batches B independent copies. For audits on long traffic, not for artifacts."""
 
-    def __init__(self, exported):
+    def __init__(self, exported, dtype=None):
         import numpy as np
+        self.dtype = dtype or np.float64
         from .portable import kernel_layout, kernel_ports
         w = exported["weights"]
         n = w["n"]
@@ -340,14 +368,16 @@ class FastStrip:
         """X [B, T, inputs, 2] (dip inputs as (x, 0)) -> out [B, T, 2] (dip outputs keep y = 0)."""
         import numpy as np
         B, T = X.shape[:2]
-        h = np.zeros((B, self.n))
-        out = np.zeros((B, T, 2))
-        a = self.alpha
+        d = self.dtype
+        A, base, W, U, R, X = (np.asarray(v, d) for v in (self.A, self.base, self.W, self.U, self.R, X))
+        h = np.zeros((B, self.n), d)
+        out = np.zeros((B, T, 2), d)
+        a = d(self.alpha)
         for t in range(T):
-            cells = (1-a)*h + a*np.tanh(self.A*h + h @ self.W.T + self.base)
-            fields = np.einsum("bic,ikc->bk", X[:, t], self.U)
+            cells = (1-a)*h + a*np.tanh(A*h + h @ W.T + base)
+            fields = np.einsum("bic,ikc->bk", X[:, t], U)
             h = np.where(self.isf, fields, cells)
-            out[:, t] = h @ self.R
+            out[:, t] = h @ R
         if self.out == "dip64":
             out[..., 1] = 0.
         return out

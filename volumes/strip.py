@@ -104,16 +104,16 @@ def candidates(ready_only=False):
     return rows
 
 
-def _dense(part, p, density, norm):
+def _dense(part, p, density, norm, draw=0):
     import numpy as np
     sys.path.insert(0, str(ROOT/"library"))
     import density as dn
     require(not dn.JIT1, "Unset JIT1: exports use the standard placement")
     return dn, dn.DenseStrip([None if s == "F" else part for s in p["layout"]], density, norm,
-                             np.random.default_rng(0), loop=p["loop"])
+                             np.random.default_rng(draw), loop=p["loop"])
 
 
-def _cloud(saved, p, density):
+def _cloud(saved, p, density, draw=0):
     """A field part sampled at this density: even field rings, the part's field resampled, jitter SIGMA."""
     import numpy as np
     sys.path.insert(0, str(ROOT/"library"))
@@ -123,7 +123,7 @@ def _cloud(saved, p, density):
     fp.load_state_dict(saved["state"])
     fp.requires_grad_(False)
     return dn, fpt.CloudStrip([None if s == "F" else fp for s in p["layout"]], density,
-                              np.random.default_rng(0), loop=p["loop"])
+                              np.random.default_rng(draw), loop=p["loop"])
 
 
 def probe_inputs(kinds, ticks=REPLAY_TICKS):
@@ -143,7 +143,9 @@ def probe_inputs(kinds, ticks=REPLAY_TICKS):
             for name, f in cases]
 
 
-def export(pid, density=1):
+def export(pid, density=1, draw=0):
+    """draw: the placement seed. Shipped exports use draw 0; audits (volumes/ranges.py) sample others
+    to see how much a verdict depends on the one draw a board ships."""
     import torch
     source = PARTS/f"{pid}.pt"
     meta = json.loads(source.with_suffix(".json").read_bytes())
@@ -153,7 +155,7 @@ def export(pid, density=1):
     cloud = k == CLOUD_KEYS
     norm = cloud or links_averaged(meta)
     with __import__("torch").no_grad():
-        dn, st = _cloud(part, p, density) if cloud else _dense(part, p, density, norm)
+        dn, st = _cloud(part, p, density, draw) if cloud else _dense(part, p, density, norm, draw)
     fslices = [i for i, s in enumerate(p["layout"]) if s == "F"]
     n = st.N
     isf, sl = st.isf.tolist(), st.sl.tolist()
@@ -173,6 +175,8 @@ def export(pid, density=1):
                     inputs=p["inputs"], out_slice=p["out_slice"], output=p["output"],
                     **({"out_slices": p["out_slices"]} if len(p["out_slices"]) > 1 else {}),
                     pair=meta.get("pair"), alpha=dn.PT.ALPHA, weights=weights)
+    if draw:
+        exported["placement"] = exported["placement"].replace("default_rng(0)", f"default_rng({draw})")
     return exported, dict(part=spec, cases=reference(st, p))
 
 
