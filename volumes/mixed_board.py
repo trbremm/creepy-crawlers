@@ -32,6 +32,7 @@ ADAPTERS = {
     "clip": (("arrow64", GAIN), "arrow64"),       # each component clamped to [-k, k]
     "scale_xy": (("arrow64", GAIN, GAIN), "arrow64"),  # (kx v.x, ky v.y)
     "plus": (("arrow64", "arrow64"), "arrow64"),  # v + u, exact (a learned adder is fsum_*)
+    "switch": (("dip64", "arrow64", "arrow64"), "arrow64"),  # u if flag >= 1/2 else v: a time switch from the body
 }
 
 
@@ -52,6 +53,8 @@ def geometry(op, args):
         return (k*args[0][0], k*args[0][1])
     if op == "pack":
         return (args[0][0], args[1][0])
+    if op == "switch":
+        return args[1] if args[0][0] >= 0.5 else args[2]
     if op == "plus":
         return (args[0][0]+args[1][0], args[0][1]+args[1][1])
     if op in ("shift", "shift_dip"):
@@ -85,11 +88,26 @@ def part_operations(parts):
             exported = load(part)
             ins, out = kernel_ports(exported)
             ops[key] = (tuple(ins), out)
+            for s in exported.get("out_slices", ()):   # taps: a multi-output part's other outputs
+                if s != exported["out_slice"]:
+                    ops[tap_name(key, s)] = ((out,), out)
         else:
             require(key == part["kernel"] and key in LEGACY,
                     f"{key}: unknown kernel; the older kernels are keyed by their own names")
             ops[key] = LEGACY[key]
     return ops
+
+
+def tap_name(key, slice_):
+    return f"{key}@{slice_}"
+
+
+def tap_of(op):
+    """(part name, slice) for a tap operation `<part>@<slice>`, else None."""
+    if "@" not in op:
+        return None
+    key, s = op.rsplit("@", 1)
+    return key, int(s)
 
 
 def compiler_for(parts, spec):
@@ -116,6 +134,13 @@ def schedule(spec):
     require(all(kind in WIDTH for key in ("inputs", "outputs") for _, kind in program[key].values()),
             "Board inputs and outputs are arrows or dips; gains are constants inside the wiring")
     ops = {op for _, op, _ in program["steps"]}
+    producers = {dest: op for dest, op, _ in program["steps"]}
+    for _, op, links in program["steps"]:
+        if tap_of(op):
+            (src, delay, _), = links
+            require(delay == 0 and producers.get(src) == tap_of(op)[0],
+                    f"A tap {op} reads its own part's node on the same tick: wire it to a {tap_of(op)[0]} node's output, "
+                    "with no delay")
     missing = set(spec["parts"]) - ops
     require(not missing, f"Mixed boards need every part on a live path; unused: {sorted(missing)}")
     require(program["depth"] <= 256, "Mixed boards support up to 255 ticks of delay")
@@ -182,6 +207,9 @@ class MixedRunner:
                     for src, delay, init in links]
             if op == "copy":
                 value = args[0]
+            elif tap_of(op):
+                key, s = tap_of(op)
+                value = self.cells[links[0][0]].tap(s)
             elif op in ADAPTERS:
                 value = geometry(op, args)
             else:

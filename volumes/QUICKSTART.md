@@ -123,10 +123,17 @@ two checks: the part alone against the school runtime that trained it (`part_rep
 library/density.py in float64) and the whole board on probe drives. 75 of the 103 ready parts
 fit today, including field parts (library/fieldpart.py), which are resampled at the export
 density: `python -m volumes.strip export fsum_L1H3_s1 --density 0.5`. A part with several out
-slices (gear, leg) is selected once per output, `{"kernel": "strip", "id": "leg_s3", "density": 1,
-"out": 2}`: one node per output, and nodes fed the same inputs hold the same state
-([gear mirror pair](boards/strip_gear.json); the millipede leg pair on leg_s3 lives in
-test_strip.py, because leg_s3 has summed links and the board gate refuses it).
+slices (gear, leg, chains) gives its first out slice at its node; a **tap** node
+`{"op": "<part>@<slice>", "inputs": ["<node>.out"]}` reads another out slice from the same state on
+the same tick (or select one with `"out": <slice>`; [gear mirror pair](boards/strip_gear.json)).
+
+**Assemblies**: several shelf parts in one strip, as `library/compose.py` builds a bug's chains and
+clock ring. `volumes/assemblies/<name>.json` is `{"kind": "chain", "pieces": [[part, n], ...]}` or
+`{"kind": "ring", "part": id, "n": n}`; `python -m volumes.strip export <name>` writes one export
+pinned to every piece's checkpoint (`<id>@1x` is a field part baked at 1x, as the toys run it).
+Every field slice is an input; joins are wired in the board with a tap one tick late
+([bug B's cord](held/libbug_cord.json), [its clock](held/libbug_clock.json), both equal to
+compose.Chain / compose.Ring to 1e-12 and kept in held/ until their parts pass the shelf door).
 Rings of columns do not fit yet. [The fly board on the shelf adder](boards/strip_fly.json).
 `shelf_relay` and `fly_field_adder` remain as aliases for the existing boards.
 
@@ -137,7 +144,22 @@ compute a − b). Adapters `dip_x`/`dip_y` turn a dip into an arrow; names of ad
 Geometry in the wiring (no weights): `x_of`, `y_of` (arrow to dip), `dip_x`, `dip_y`, `mirror_y`,
 `scale` and `scale_dip` (times a constant), `scale_xy` (one constant per axis), `shift` and
 `shift_dip` (plus a constant), `clip` and `clip_dip` (clamp to ±k), `pack` (two dips into one arrow),
-`plus` (v + u, exact),
+`plus` (v + u, exact), `switch` (flag ≥ ½ picks the first arrow: a time switch from the body),
 `rotate` (turn v by the angle of u). Constants are literal values at the operation, for example
 `{"op": "scale", "inputs": ["sum.out", {"value": "-37/100"}]}`, or module parameters
 (`{"value": {"param": "eye_gain"}}`); there are no gain ports. [The fly brake as a board](boards/strip_glue.json); [the biped's Stand controller](boards/strip_stand.json).
+
+## Input ranges
+
+A frozen part only knows the input sizes its school showed it. `python -m volumes.ranges audit
+<artifact or board> --traffic rows.jsonl` runs a board on recorded inputs (one JSON object per
+tick, a blank line between episodes) and reports, per part node, the median and 95th percentile
+of its largest input against the school's (`volumes/school_ranges.json`, sampled from the
+schools' own generators by `python -m volumes.ranges measure`): `cold` (median below a third of
+the school's), `hot` (above 1.5x its maximum) or `ok`. For parts whose job has an exact teacher
+(the adders) it replays the part on that traffic at input scales 1/4 to 4 and proposes a scale
+only where the error drops by a quarter and the largest recorded input, scaled, stays within the
+school's maximum: two of the three shelf adders gain from a bigger scale
+on the toddler's traffic, the third does not care ([log](../log/2026-12-13/0917-specialist-exchange-should-the-compiler-check.md)).
+It never changes a board: a proposal is a flag for a blind live A/B, and the scale is a literal the
+wiring's author writes in only after that test. Warning only.

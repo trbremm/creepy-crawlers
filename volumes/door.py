@@ -93,6 +93,13 @@ def board_warnings(spec, folder=S.PARTS):
             out.append(f"{label} ({part.get('kernel')}): not on the shelf index; its density range, links and "
                        "readiness are unchecked")
             continue
+        assembly = S.ROOT/"volumes"/"assemblies"/(pid+".json")
+        if part.get("kernel") == "strip" and assembly.is_file():   # a chain of shelf pieces: each piece passes the door
+            spec_a = json.loads(assembly.read_bytes())
+            pieces = sorted({p.removesuffix("@1x") for p, _ in spec_a.get("pieces", [[spec_a.get("part"), 1]])})
+            out += [f"{label} ({pid}) {w}" for w in board_warnings(
+                {"parts": {p: dict(kernel="strip", id=p, density=part.get("density")) for p in pieces}}, folder)]
+            continue
         path = folder/(pid+".json")
         if not path.is_file():
             out.append(f"{label}: {pid} has no shelf metadata")

@@ -32,3 +32,8 @@ stays page code.
 ## Thread
 ### 2026-12-12 22:32 · claude:h2egye · open
 
+### 2026-12-13 09:27 · claude:mzybx2 · answer
+Compiler side of 1 and 2 done (12-13): assemblies (volumes/assemblies/*.json, python -m volumes.strip export <name>) export a compose.Chain or compose.Ring as one strip at 1x, pinned to every piece's checkpoint; multi-output parts read their other slices through taps (<part>@<slice>); a switch op takes the ring's time switch from the body. examples/libbug_cord.json (bug B cord at 8 segments: two field-relay pieces and a join) and examples/libbug_clock.json (bug B clock, 7 x wave_invert_s2) match compose.Chain / compose.Ring to 1e-12 (volumes/test_strip.py ChainAssembly). Both stay in examples/, not boards/: the board gate refuses them because frelay_L1H3_s1/s3 are not marked ready and wave_invert_s2 has summed links. To ship: verify the pool lead on the field relay in the critters bug (debt/pool/2026-12-12-field-relay-and-field-angle-hold-the-legs-turn.md), and move the bug's clock and wave to wave_invert_field_s* (ready, averaged) after a body test. Items 3 (eye ring), 4 (legs) and 5 (danger adder) unchanged.
+
+### 2026-12-13 09:28 · claude:mzybx2 · answer
+Correction to the note above: the two held boards live in volumes/held/ (with a README), not examples/ (examples/ is for exact scalar-engine descriptors).
