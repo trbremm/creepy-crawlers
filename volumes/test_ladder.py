@@ -59,6 +59,35 @@ class LadderTests(unittest.TestCase):
         _, lines = L.check_sheet(self.sheet)
         self.assertTrue(any("does job 'steer'" in e for e in L.check_plan(p, self.sheet, lines)[0]))
 
+    def test_intervals_say_sign_or_magnitude(self):
+        s = copy.deepcopy(self.sheet)
+        row = s["scope"]["scopes"][2]["wants"][0]["clash"]["expect"][0]
+        del row["reads"]
+        self.assertTrue(any("sign" in e and "magnitude" in e for e in L.check_sheet(s)[0]))
+
+    def test_arrival_row_on_one_joint(self):
+        s = copy.deepcopy(self.sheet)
+        ex = s["scope"]["scopes"][2]["wants"][0]["clash"]["expect"]
+        ex.append(dict(port="s_k", case=0, element=11, arrive=[10, 30], level=0.2))
+        self.assertEqual(L.check_sheet(s)[0], [])
+        ex[-1]["arrive"] = [30, 10]
+        self.assertTrue(L.check_sheet(s)[0])
+
+    def test_per_element_interval(self):
+        s = copy.deepcopy(self.sheet)
+        ex = s["scope"]["scopes"][3]["wants"][0]["clash"]["expect"][0]
+        ex["interval"] = [[.02*(k+1) - .005, .02*(k+1) + .005] for k in range(12)]
+        self.assertEqual(L.check_sheet(s)[0], [])
+        ex["interval"][3] = [.5, .1]
+        self.assertTrue(L.check_sheet(s)[0])
+
+    def test_author_cannot_judge_own_sheet(self):
+        s = copy.deepcopy(self.sheet)
+        s["judged_by"] = s["written_by"] + " 12-13"
+        self.assertTrue(any("own author" in e for e in L.check_sheet(s)[0]))
+        s["judged_by"] = "owner 12-13"
+        self.assertEqual(L.check_sheet(s)[0], [])
+
     def test_uncovered_want_is_an_error(self):
         p = copy.deepcopy(self.plan)
         p["lines"].pop()
