@@ -2087,7 +2087,7 @@
       out = tick();
     }, arrow, flash: () => out[0] > 0, cells: () => [...out] };
   }
-  function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = "split", slope = true, clean = true, stoneRead = "mean", stall = true } = {}) {
+  function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = "split", slope = true, clean = true, stoneRead = "mean", stall = true, runs = "newest", aborted = false } = {}) {
     const design = genome.wants.design, { steer_max: top2, gait } = design;
     const SLOPES = slope ? 3 : 1;
     const spread = (r) => Array.from({ length: SLOPES }, () => r);
@@ -2129,6 +2129,18 @@
       }
       return acc.turn * side * frustration;
     }
+    let rolls = [], rollRun = 0, wasRolling = false, walkedSince = 0;
+    function remember(body) {
+      if (body.rolling) rollRun += body.moved;
+      else if (wasRolling) {
+        rolls.unshift(rollRun);
+        rolls.length = Math.min(rolls.length, 8);
+        rollRun = 0;
+        walkedSince = 0;
+      } else walkedSince += body.moved;
+      wasRolling = body.rolling;
+    }
+    const reach = () => !runs || !rolls.length ? Infinity : (runs === "mean" ? rolls.reduce((a, b) => a + b, 0) / rolls.length : rolls[0]) + walkedSince;
     function feel(sensed, body) {
       const spent = lastEnergy === null ? 0 : lastEnergy - body.energy;
       lastEnergy = body.energy;
@@ -2146,6 +2158,10 @@
           entering = true;
           entry += spent;
           return;
+        }
+        if (entering && !aborted && !body.rolling) {
+          entering = false;
+          entry = 0;
         }
         if (entering) {
           entries++;
@@ -2178,7 +2194,7 @@
       const left2 = -Math.log(Math.max(sensed.scent, 1e-6));
       const ground2 = Math.max(sensed.tips[0], sensed.tips[1], sensed.contact);
       const at = (g) => rate(g, 0, k) + (rate(g, 1, k) - rate(g, 0, k)) * ground2;
-      const saving = (at("walk") - at("roll")) * left2;
+      const saving = (at("walk") - at("roll")) * (committed > 0.5 ? left2 : Math.min(left2, reach()));
       const margin = committed > 0.5 ? saving + (clean ? switchCost : 0) : saving - switchCost;
       return clamp5(0.5 + margin / switchCost);
     }
@@ -2195,13 +2211,15 @@
       sinceTouch = pressed ? 0 : sinceTouch + 1;
       touching = pressed;
       const total = strip.reduce((sum, x) => sum + x, 0);
-      const remembered = stoneRead === "sum" ? total : strip.length ? total / strip.length : 0;
+      const first = strip.findIndex((x) => x !== 0);
+      const remembered = stoneRead === "sum" ? total : stoneRead === "newest" ? first < 0 ? 0 : strip[first] * (1 - first / strip.length) : strip.length ? total / strip.length : 0;
       strip.unshift(now);
       strip.length = Math.min(strip.length, cells);
       return design.keep_off.gain * clamp5(now + remembered, -1, 1);
     }
     function step(sensed, body) {
       clock.step();
+      remember(body);
       feel(sensed, body);
       const go = body.need * (1 - sensed.cover);
       const want = wantRoll(sensed, body);
@@ -2229,9 +2247,13 @@
         frustration = 0;
         beat.length = 0;
         pushed = 0;
+        rolls = [];
+        rollRun = 0;
+        wasRolling = false;
+        walkedSince = 0;
       },
       memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries, usual: [...usual] }),
-      report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, rates: {
+      report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, reach: reach(), rolls: rolls.length, rates: {
         walk: [rate("walk", 0, LEVEL), rate("walk", 1, LEVEL)],
         roll: [rate("roll", 0, LEVEL), rate("roll", 1, LEVEL)],
         up: slope ? { walk: rate("walk", 0, 2), roll: rate("roll", 0, 2) } : null
@@ -2522,7 +2544,7 @@
     $("grownRow").hidden = $("grownNote").hidden = !state.grown;
     if (state.grown) {
       const g = state.grown, n = (x) => x.toFixed(2);
-      $("grownNote").textContent = `roll ${n(g.rates.roll[0])} \xB7 walk ${n(g.rates.walk[0])} per m \xB7 uphill roll ${n(g.rates.up.roll)} \xB7 walk ${n(g.rates.up.walk)} \xB7 getting going ${n(g.switchCost)} \xB7 stone memory ${g.cells} cells \xB7 stalls felt ${g.stalls}${g.frustration > 0 ? " (stuck now)" : ""}`;
+      $("grownNote").textContent = `roll ${n(g.rates.roll[0])} \xB7 walk ${n(g.rates.walk[0])} per m \xB7 uphill roll ${n(g.rates.up.roll)} \xB7 walk ${n(g.rates.up.walk)} \xB7 getting going ${n(g.switchCost)} \xB7 stone memory ${g.cells} cells \xB7 stalls felt ${g.stalls}${g.rolls ? ` \xB7 counts on a roll lasting ${n(g.reach)} m` : ""}${g.frustration > 0 ? " (stuck now)" : ""}`;
     }
     if (state.local) $("load").textContent = [state.local.load, state.local.drive, state.local.legs].map(percent).join(" \xB7 ");
     $("scent").textContent = percent(state.senses.scent);

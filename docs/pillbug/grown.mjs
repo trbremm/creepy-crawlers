@@ -27,7 +27,7 @@ export function grownClock(beat = GENOME.beat) {
 }
 
 // memory: what an earlier life left (cost rates, strip length). options switch parts off for controls.
-export function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = 'split', slope = true, clean = true, stoneRead = 'mean', stall = true } = {}) {
+export function grownHead({ genome = GENOME, memory = null, learn = true, grow = true, inertia = 'split', slope = true, clean = true, stoneRead = 'mean', stall = true, runs = 'newest', aborted = false } = {}) {
   const design = genome.wants.design, { steer_max: top, gait } = design;
   // Belief per gait, ground [smooth, rough] and slope [down, level, up]. The genome knows nothing of slopes:
   // all three start at the same number. slope: false keeps one bucket (the run that taught "rolling is dear").
@@ -83,6 +83,18 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     return acc.turn * side * frustration;                    // a quarter turn at most: along the stone's face
   }
 
+  // Memory of how far a roll lasts (third go): a strip of roll lengths, newest first. Age is distance: what the
+  // newest roll lasted plus how far the bug has walked since is how far it counts on the next one lasting.
+  let rolls = [], rollRun = 0, wasRolling = false, walkedSince = 0;
+  function remember(body) {
+    if (body.rolling) rollRun += body.moved;
+    else if (wasRolling) { rolls.unshift(rollRun); rolls.length = Math.min(rolls.length, 8); rollRun = 0; walkedSince = 0; }
+    else walkedSince += body.moved;
+    wasRolling = body.rolling;
+  }
+  const reach = () => !runs || !rolls.length ? Infinity
+    : (runs === 'mean' ? rolls.reduce((a, b) => a + b, 0) / rolls.length : rolls[0]) + walkedSince;
+
   function feel(sensed, body) {
     // Tiredness as a sense: the reserve's drop is the felt cost of what the body is doing.
     const spent = lastEnergy === null ? 0 : lastEnergy - body.energy;
@@ -103,6 +115,7 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     const gaining = body.rolling && (body.speed === 0 || body.speed - before > genome.cost_memory.settled * body.speed);
     if (inertia === 'split') {
       if (closing || (entering && gaining)) { entering = true; entry += spent; return; }
+      if (entering && !aborted && !body.rolling) { entering = false; entry = 0; }   // an aborted roll teaches nothing about getting going
       if (entering) {
         entries++;
         switchCost += (entry - switchCost) / (entries + 1);          // the genome's belief counts as one entry
@@ -136,7 +149,7 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     const left = -Math.log(Math.max(sensed.scent, 1e-6));
     const ground = Math.max(sensed.tips[0], sensed.tips[1], sensed.contact);
     const at = g => rate(g, 0, k) + (rate(g, 1, k) - rate(g, 0, k)) * ground;
-    const saving = (at('walk') - at('roll')) * left;
+    const saving = (at('walk') - at('roll')) * (committed > 0.5 ? left : Math.min(left, reach()));
     // A switch is paid to enter; leaving is only worth it if coming back would not be (clean: the same cost).
     const margin = committed > 0.5 ? saving + (clean ? switchCost : 0) : saving - switchCost;
     return clamp(0.5 + margin / switchCost);
@@ -157,13 +170,17 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
     // Read the strip as a mean, not a sum (finding 11; the summed strip of the sixth run held the turn at
     // full strength for the whole memory and turned the bug round into the stone).
     const total = strip.reduce((sum, x) => sum + x, 0);
-    const remembered = stoneRead === 'sum' ? total : strip.length ? total / strip.length : 0;
+    // newest: the newest remembered touch wins, fading with its place on the strip (L124: a mean cannot change its mind).
+    const first = strip.findIndex(x => x !== 0);
+    const remembered = stoneRead === 'sum' ? total : stoneRead === 'newest' ? (first < 0 ? 0 : strip[first] * (1 - first / strip.length))
+      : strip.length ? total / strip.length : 0;
     strip.unshift(now);                      // age is distance along the strip
     strip.length = Math.min(strip.length, cells);
     return design.keep_off.gain * clamp(now + remembered, -1, 1);
   }
   function step(sensed, body) {
     clock.step();
+    remember(body);
     feel(sensed, body);
     const go = body.need * (1 - sensed.cover);                               // arousal: the need itself
     const want = wantRoll(sensed, body);
@@ -174,9 +191,9 @@ export function grownHead({ genome = GENOME, memory = null, learn = true, grow =
   }
   return {
     step, phase: () => { const [x, y] = clock.arrow(); return Math.atan2(y, x); },
-    reset() { committed = 0; strip = []; lastEnergy = null; lastSpeed = 0; entering = false; entry = 0; touching = false; sinceTouch = Infinity; felt = [0, 0]; frustration = 0; beat.length = 0; pushed = 0; },
+    reset() { committed = 0; strip = []; lastEnergy = null; lastSpeed = 0; entering = false; entry = 0; touching = false; sinceTouch = Infinity; felt = [0, 0]; frustration = 0; beat.length = 0; pushed = 0; rolls = []; rollRun = 0; wasRolling = false; walkedSince = 0; },
     memory: () => ({ cost: structuredClone(cost), cells, switchCost, entries, usual: [...usual] }),
-    report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, rates: { walk: [rate('walk', 0, LEVEL), rate('walk', 1, LEVEL)], roll: [rate('roll', 0, LEVEL), rate('roll', 1, LEVEL)],
+    report: () => ({ cells, grew, lessons, switchCost, usual: usual[1], stalls, frustration, reach: reach(), rolls: rolls.length, rates: { walk: [rate('walk', 0, LEVEL), rate('walk', 1, LEVEL)], roll: [rate('roll', 0, LEVEL), rate('roll', 1, LEVEL)],
       up: slope ? { walk: rate('walk', 0, 2), roll: rate('roll', 0, 2) } : null } }),
   };
 }

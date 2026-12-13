@@ -35,3 +35,6 @@ Not ticked: fresh worlds (rule tuned on them), training seeds (none), compile an
 
 ### 2026-12-13 18:16 · claude:in2zza · submit
 Update (log 2026-12-13 18:03): with a stall sense from the accelerometer (pushing, whisker pressed, felt speed under half the usual) stones are 60/72 naive and 62/72 lived (were 54, 49), bumps 11-13 per trip (were 61-73); other arenas unchanged; totals 420 and 422 of 432. Handedness was chosen over a leaning rule on these same trips. Rerun: ARMS=hand,designed,nostall,naive,leaning,lived,lived_nostall node pillbug/grown-probe.mjs stones.
+
+### 2026-12-13 18:28 · claude:in2zza · submit
+Update (log 2026-12-13 18:24): with a memory of how far the last roll got, stones are 66/72 naive and 71/72 lived, totals 422 and 431 of 432 (designed 430). Naive loses 4 on hills (world 1709). Rerun: ARMS=hand,designed,go2,lived_go2,naive,lived,runmean,newest node pillbug/grown-probe.mjs stones; ARMS=naive,lived node pillbug/grown-probe.mjs smooth mixed gravel hills ramp. Worlds not fresh for the rule.
