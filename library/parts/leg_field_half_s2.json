@@ -1,0 +1,337 @@
+{
+ "name": "leg_field_half_s2",
+ "runtime": "library/fieldpart.py CloudStrip (FieldPart: sampled afresh at any density)",
+ "kind": "cell",
+ "job": "leg",
+ "seed": 2,
+ "kept_round": 0,
+ "port": {
+  "slots": [
+   "F",
+   "P",
+   "P",
+   "F"
+  ],
+  "out_slices": [
+   1,
+   2
+  ],
+  "fields": [
+   "(wave, steer); right legs through a half turn",
+   "(swing angle / AMAX, 2 lift - 1)"
+  ],
+  "outputs": [
+   "swing speed",
+   "lift speed"
+  ]
+ },
+ "school": {
+  "script": "library/school.py",
+  "env": {
+   "JOB": "leg",
+   "SEED": 2
+  },
+  "steps": 1500,
+  "rounds": 3,
+  "teacher": "bug/handcheck.py reflex teacher; DAgger on 4 segments; wave period 12-28"
+ },
+ "scores": {
+  "walk_ratio_ns4_P16": 0.8254988356644725,
+  "turn_ratio_ns4_P16": 0.07779344958314949,
+  "ns3_P16_s-0.5": {
+   "part": {
+    "dist": 11.751585067141953,
+    "heading": 1.0813941168652816,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 1.1227008483203256,
+    "heading": -6.737956095247671,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns3_P16_s+0.0": {
+   "part": {
+    "dist": 14.579141692490268,
+    "heading": 0.10087049166589883,
+    "belly": 0.3333333333333333
+   },
+   "teacher": {
+    "dist": 23.52306748796924,
+    "heading": -0.21235245839224837,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns3_P16_s+0.5": {
+   "part": {
+    "dist": 2.2461087292408055,
+    "heading": 1.1619672934658836,
+    "belly": 1.0
+   },
+   "teacher": {
+    "dist": 0.6385677798845725,
+    "heading": 6.4830192384045615,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns3_P22_s-0.5": {
+   "part": {
+    "dist": 11.010284138123337,
+    "heading": -1.2996597795763967,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 0.5115173350149183,
+    "heading": -5.974986297737483,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns3_P22_s+0.0": {
+   "part": {
+    "dist": 10.637888291403247,
+    "heading": -0.23069563177345612,
+    "belly": 1.0
+   },
+   "teacher": {
+    "dist": 22.280696511391803,
+    "heading": -0.1495492479220993,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns3_P22_s+0.5": {
+   "part": {
+    "dist": 13.89800898115761,
+    "heading": 1.6830033981379344,
+    "belly": 0.3333333333333333
+   },
+   "teacher": {
+    "dist": 1.195792777711657,
+    "heading": 5.800796653734227,
+    "belly": 0.3333333333333333
+   }
+  },
+  "ns4_P16_s-0.5": {
+   "part": {
+    "dist": 8.240962282830072,
+    "heading": 0.42197516743562463,
+    "belly": 0.25
+   },
+   "teacher": {
+    "dist": 1.5309035940152824,
+    "heading": -5.424302042096702,
+    "belly": 0.0
+   }
+  },
+  "ns4_P16_s+0.0": {
+   "part": {
+    "dist": 16.36750907864714,
+    "heading": 0.04006550003555172,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 19.82741631061462,
+    "heading": -0.08291318903344234,
+    "belly": 0.0
+   }
+  },
+  "ns4_P16_s+0.5": {
+   "part": {
+    "dist": 3.8810405468977933,
+    "heading": 2.5960953420057096,
+    "belly": 1.0
+   },
+   "teacher": {
+    "dist": 1.8510253888556214,
+    "heading": 5.331874033189416,
+    "belly": 0.0
+   }
+  },
+  "ns4_P22_s-0.5": {
+   "part": {
+    "dist": 11.561929327084036,
+    "heading": -0.6194940412149379,
+    "belly": 0.25
+   },
+   "teacher": {
+    "dist": 3.0182115199027155,
+    "heading": -4.911678435054804,
+    "belly": 0.25
+   }
+  },
+  "ns4_P22_s+0.0": {
+   "part": {
+    "dist": 13.716500993113518,
+    "heading": 0.0011245013835442207,
+    "belly": 0.25
+   },
+   "teacher": {
+    "dist": 19.938566116584422,
+    "heading": -0.006311560008197078,
+    "belly": 0.25
+   }
+  },
+  "ns4_P22_s+0.5": {
+   "part": {
+    "dist": 11.135057795629928,
+    "heading": 1.084566912835085,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 3.0462833709549915,
+    "heading": 4.906257103811155,
+    "belly": 0.25
+   }
+  },
+  "ns8_P16_s-0.5": {
+   "part": {
+    "dist": 3.4912059368381487,
+    "heading": 0.07591625968083468,
+    "belly": 0.75
+   },
+   "teacher": {
+    "dist": 6.731540273324123,
+    "heading": -2.0126150160855776,
+    "belly": 0.125
+   }
+  },
+  "ns8_P16_s+0.0": {
+   "part": {
+    "dist": 8.840400221855703,
+    "heading": 0.007079437393852152,
+    "belly": 0.25
+   },
+   "teacher": {
+    "dist": 12.787320389115445,
+    "heading": 0.008769814314191373,
+    "belly": 0.125
+   }
+  },
+  "ns8_P16_s+0.5": {
+   "part": {
+    "dist": 4.376075282307886,
+    "heading": 0.1691444046826185,
+    "belly": 0.375
+   },
+   "teacher": {
+    "dist": 6.65476998368988,
+    "heading": 2.028120566762298,
+    "belly": 0.125
+   }
+  },
+  "ns8_P22_s-0.5": {
+   "part": {
+    "dist": 1.7125958249178346,
+    "heading": -0.060297049910504844,
+    "belly": 1.0
+   },
+   "teacher": {
+    "dist": 7.88396637368009,
+    "heading": -2.0383102092382064,
+    "belly": 0.25
+   }
+  },
+  "ns8_P22_s+0.0": {
+   "part": {
+    "dist": 11.24355914556555,
+    "heading": 0.06167437240359986,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 15.013445090727599,
+    "heading": -0.019864695439932,
+    "belly": 0.25
+   }
+  },
+  "ns8_P22_s+0.5": {
+   "part": {
+    "dist": 15.90650700218974,
+    "heading": 0.9059941837578814,
+    "belly": 0.0
+   },
+   "teacher": {
+    "dist": 7.878220067315896,
+    "heading": 2.023049562673667,
+    "belly": 0.25
+   }
+  },
+  "ns16_P16_s-0.5": {
+   "part": {
+    "dist": 10.579125962986833,
+    "heading": -0.18557802353294092,
+    "belly": 0.1875
+   },
+   "teacher": {
+    "dist": 7.079885954742575,
+    "heading": -0.4524413463645434,
+    "belly": 0.3125
+   }
+  },
+  "ns16_P16_s+0.0": {
+   "part": {
+    "dist": 18.741504854968362,
+    "heading": 0.024071637365873328,
+    "belly": 0.0625
+   },
+   "teacher": {
+    "dist": 11.353017132192623,
+    "heading": 0.000565809703305924,
+    "belly": 0.3125
+   }
+  },
+  "ns16_P16_s+0.5": {
+   "part": {
+    "dist": 2.5065977355746747,
+    "heading": 0.10343918343790669,
+    "belly": 0.375
+   },
+   "teacher": {
+    "dist": 7.087615679424098,
+    "heading": 0.4536043966390329,
+    "belly": 0.3125
+   }
+  },
+  "ns16_P22_s-0.5": {
+   "part": {
+    "dist": 7.944787346208769,
+    "heading": -0.12877941998966866,
+    "belly": 0.4375
+   },
+   "teacher": {
+    "dist": 8.028424605873147,
+    "heading": -0.5598299781577339,
+    "belly": 0.25
+   }
+  },
+  "ns16_P22_s+0.0": {
+   "part": {
+    "dist": 5.010976904442876,
+    "heading": 0.003565429377824168,
+    "belly": 0.4375
+   },
+   "teacher": {
+    "dist": 12.928637235541862,
+    "heading": -0.0028606436581727927,
+    "belly": 0.25
+   }
+  },
+  "ns16_P22_s+0.5": {
+   "part": {
+    "dist": 7.03929392270838,
+    "heading": 0.07128458641860791,
+    "belly": 0.25
+   },
+   "teacher": {
+    "dist": 8.010544692814554,
+    "heading": 0.5573978871351037,
+    "belly": 0.25
+   }
+  }
+ },
+ "ready": false,
+ "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+ "minutes": 4.6,
+ "log": "LOG 2026-12-08 10:34 (design)",
+ "version": "v1",
+ "field": true,
+ "rule": "field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05"
+}

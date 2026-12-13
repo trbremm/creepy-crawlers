@@ -8023,6 +8023,474 @@ const FRANKENSTEIN = {
    "weights": "library/parts/leg_field_best_s4.pt"
   },
   {
+   "id": "leg_field_half2_s1",
+   "declared": "leg_field_half2_s1",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half2_s1.json",
+   "weights": "library/parts/leg_field_half2_s1.pt"
+  },
+  {
+   "id": "leg_field_half2_s2",
+   "declared": "leg_field_half2_s2",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half2_s2.json",
+   "weights": "library/parts/leg_field_half2_s2.pt"
+  },
+  {
+   "id": "leg_field_half2_s3",
+   "declared": "leg_field_half2_s3",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half2_s3.json",
+   "weights": "library/parts/leg_field_half2_s3.pt"
+  },
+  {
+   "id": "leg_field_half_s1",
+   "declared": "leg_field_half_s1",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half_s1.json",
+   "weights": "library/parts/leg_field_half_s1.pt"
+  },
+  {
+   "id": "leg_field_half_s2",
+   "declared": "leg_field_half_s2",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half_s2.json",
+   "weights": "library/parts/leg_field_half_s2.pt"
+  },
+  {
+   "id": "leg_field_half_s3",
+   "declared": "leg_field_half_s3",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_half_s3.json",
+   "weights": "library/parts/leg_field_half_s3.pt"
+  },
+  {
+   "id": "leg_field_mix_s1",
+   "declared": "leg_field_mix_s1",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mix_s1.json",
+   "weights": "library/parts/leg_field_mix_s1.pt"
+  },
+  {
+   "id": "leg_field_mix_s2",
+   "declared": "leg_field_mix_s2",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mix_s2.json",
+   "weights": "library/parts/leg_field_mix_s2.pt"
+  },
+  {
+   "id": "leg_field_mix_s3",
+   "declared": "leg_field_mix_s3",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mix_s3.json",
+   "weights": "library/parts/leg_field_mix_s3.pt"
+  },
+  {
+   "id": "leg_field_mixinit_s1",
+   "declared": "leg_field_mixinit_s1",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mixinit_s1.json",
+   "weights": "library/parts/leg_field_mixinit_s1.pt"
+  },
+  {
+   "id": "leg_field_mixinit_s2",
+   "declared": "leg_field_mixinit_s2",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mixinit_s2.json",
+   "weights": "library/parts/leg_field_mixinit_s2.pt"
+  },
+  {
+   "id": "leg_field_mixinit_s3",
+   "declared": "leg_field_mixinit_s3",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 3,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_mixinit_s3.json",
+   "weights": "library/parts/leg_field_mixinit_s3.pt"
+  },
+  {
    "id": "leg_field_s1",
    "declared": "leg_field_s1",
    "job": "leg",
@@ -8177,6 +8645,84 @@ const FRANKENSTEIN = {
    "density": null,
    "metadata": "library/parts/leg_field_s4.json",
    "weights": "library/parts/leg_field_s4.pt"
+  },
+  {
+   "id": "leg_field_teach_s1",
+   "declared": "leg_field_teach_s1",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 1,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_teach_s1.json",
+   "weights": "library/parts/leg_field_teach_s1.pt"
+  },
+  {
+   "id": "leg_field_teach_s2",
+   "declared": "leg_field_teach_s2",
+   "job": "leg",
+   "label": "Control a walking leg",
+   "shelf": "motion",
+   "status": "experimental",
+   "made_of": "volume",
+   "links": "averaged",
+   "hand_inputs": [],
+   "kind": "cell",
+   "field": true,
+   "seed": 2,
+   "port": {
+    "slots": [
+     "F",
+     "P",
+     "P",
+     "F"
+    ],
+    "out_slices": [
+     1,
+     2
+    ],
+    "fields": [
+     "(wave, steer); right legs through a half turn",
+     "(swing angle / AMAX, 2 lift - 1)"
+    ],
+    "outputs": [
+     "swing speed",
+     "lift speed"
+    ]
+   },
+   "bar": "walks >= 80% of the teacher distance straight AND turns >= 70% of the teacher heading change at steer +-0.5 (4 segments, wave period 16)",
+   "held": null,
+   "density": null,
+   "metadata": "library/parts/leg_field_teach_s2.json",
+   "weights": "library/parts/leg_field_teach_s2.pt"
   },
   {
    "id": "leg_s1",
