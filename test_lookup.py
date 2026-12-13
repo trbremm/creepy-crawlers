@@ -74,5 +74,21 @@ class NextId(unittest.TestCase):
         self.assertGreater(int(nid[1:]), max(here))
 
 
+class PrReport(unittest.TestCase):
+    def report(self, body):
+        import io, json, contextlib
+        path = os.path.join(tempfile.mkdtemp(), 'event.json')
+        json.dump({'pull_request': {'body': body}}, open(path, 'w'))
+        with contextlib.redirect_stdout(io.StringIO()):
+            return lookup.pr_report(path)
+
+    def test_flags_missing_empty_and_todo_only(self):
+        self.assertTrue(self.report('## What changed\nx\n'))
+        self.assertTrue(self.report('## Lookup and reuse\n<!-- fill -->\n## Site\n'))
+        self.assertTrue(self.report('## Lookup and reuse\n- L01 TODO checked\n## Site\n'))
+        self.assertFalse(self.report('## Lookup and reuse\n- L01 checked: fed at scale 2\n## Site\n'))
+        self.assertTrue(self.report(None or ''))
+
+
 if __name__ == '__main__':
     unittest.main()

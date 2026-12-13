@@ -29,6 +29,9 @@ jobs:
         run: |
           git fetch --quiet --depth=1 origin "${{ github.base_ref }}"
           python lookup.py --diff FETCH_HEAD || true
+      - name: PR body names what it reused (report only; owner 2026-12-13, AGENTS.md "Before you build")
+        if: github.event_name == 'pull_request'
+        run: python lookup.py --pr-report "$GITHUB_EVENT_PATH" || true
       - name: Site health (registry, landing cards, shared shell, links, text; docs/style/SITE.md)
         run: python docs/tools/site.py check
       - name: Hive routing offline checks
