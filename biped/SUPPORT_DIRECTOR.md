@@ -1,5 +1,16 @@
 # Third palm support director
 
+## Second hold review 64d5f4929c88ad7d38d97bdd267c0f8017725327
+
+Keep 3 degrees. [Bias screen, individual passes and geometry](../log/2026-12-13/0937-where-does-the-second-hold-leave-the-third.md). Fixed early stiffness, .2 ease and +6 roll, no entry push. 2.5 and 3 passed the same 8/12 including touchdown. 3.5 lost 6747 and 6811 on both sides without gains. No choice rescued 6813 or 6743. Uninterrupted 0/12. Best retrospective choice 8/12. Local pressure through 5.398 s differed before the 5.400 decision, but no incompatible successful choices were found.
+
+At 3 degrees, 6813 minus 6811 lateral COM relative to returning hand was +.067 mm at second touchdown, -1.711 by bias onset, -2.493 at 5.860 and +1.151 by 8 s. 6743 also reversed. In 6813 lowering bias moved hand and COM about 1 mm together relative to the knee midpoint at 8 s. Next distinguish collider motion from contact patch motion during 4.92-5.8 before inferring slip. No learning or private starts. Queue open.
+
+    python -B biped/check_support_bias.py
+    python -B biped/toddler_support_bias.py --seeds 6811 6813 6743 6741 6747 6817 --out bias_repeat.jsonl
+
+Geometry in mm uses forward and toward-third-planted axes. Pairs are world knee midpoint, then COM, returning hand and opposite hand relative to that midpoint. Pressure columns are third lifting and planted knees then palms in body weights, keyed by sample ms. Only the pre-command pressure is eligible for a later selector.
+
 ## Entry review 19bc188028c1a1802309bbd98894d73b5398fb9e
 
 Keep the stiffness clock unchanged. [Entry comparison and all starts](../log/2026-12-13/0921-can-a-short-shoulder-push-protect-third-entry.md). A +3 degree outward roll on the upcoming lifting shoulder for 160 ms starting 7.840 or 8.000 changed no pass/fail outcome. Same target budget, different background gains. Both and no change passed 6741, 6747, 6811, 6817 and their mirrors. 6743 and 6813 still failed. Best clock and retrospective bound 8/12 including touchdown. Uninterrupted 0/12. All development, no fresh trials triggered, reserve sealed.
