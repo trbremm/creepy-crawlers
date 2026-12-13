@@ -113,6 +113,7 @@ def header(board):
     if any(r is not None and len(r) != 2 for r in readout):
         raise ValueError("Expected readout pairs")
     array("readout", [x for r in readout for x in (r or (0.0, 0.0))], 2*n)
+    array("readout_const", list(w.get("rc", (0.0, 0.0))), 2)
     starts, inputs_of, us = [0], [], []
     for entries in writes:
         for i, u in entries:

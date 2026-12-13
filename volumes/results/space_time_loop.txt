@@ -1,0 +1,32 @@
+joins | histories | distinct B4 B8 | exact B8 with A empty | full return
+() 2 1 1 1 256
+(0,) 2 1 1 1 256
+(0, 0) 2 1 1 1 256
+(0, 1) 256 16 256 256 256
+(0, -1) 256 16 256 256 256
+(0, 2) 16 16 1 1 256
+stride 2 10000000 wire 10000000 B occupied at [1, 2, 3, 4, 9, 10, 11, 12]
+stride 2 01000000 wire 00000000 B occupied at []
+rotation classes 36 ambiguous for site zero 34
+of 2048 word/phase pairs: adjacent, first bit as site zero, corrected word [2048, 1152, 2048]
+off detector matches 128 ring returns 256 of 256
+copy detector matches 256 ring returns 256 of 256
+catch detector matches 256 ring returns 128 of 256
+tick  ring A    ring B    detector   first eight forward bits
+   0  10110001  00000000  0          
+   1  10011000  01000000  0          1
+   2  00001100  01100000  0          11
+   3  00000110  00110000  0          110
+   4  00000011  00011000  0          1100
+   5  10000001  00001100  0          11000
+   6  10000000  01000110  0          110001
+   7  00000000  01100011  0          1100011
+   8  00000000  10110001  0          11000110
+   9  01000000  10011000  0          11000110
+  10  01100000  00001100  0          11000110
+  11  00110000  00000110  0          11000110
+  12  00011000  00000011  0          11000110
+  13  00001100  10000001  0          11000110
+  14  01000110  10000000  0          11000110
+  15  01100011  00000000  0          11000110
+  16  10110001  00000000  0          11000110

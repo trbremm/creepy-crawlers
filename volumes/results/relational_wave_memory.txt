@@ -1,0 +1,18 @@
+case        trials  gap  parity  absolute  best-pair  best-A  best-B
+none            64    64     64        64 64 8 8
+shared         512   512    512        64 512 64 64
+slip           512     0      0        64 512 64 64
+opposite       512   128    512        64 128 64 64
+independent   4096   512   2048       512 512 512 512
+best-pair uses the final frame. best-A and best-B each use a full trajectory.
+symbol 3 kicks at tick 4 2 2
+tick A        B        gap  absolute (clock corrected)
+   0 10123432 43210123   3     3
+   1 21012343 34321012   3     3
+   2 32101234 23432101   3     3
+   3 43210123 12343210   3     3
+   4 12343210 21012343   3     5
+   5 01234321 32101234   3     5
+   6 10123432 43210123   3     5
+   7 21012343 34321012   3     5
+   8 32101234 23432101   3     5

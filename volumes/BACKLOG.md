@@ -35,6 +35,12 @@ Use the [latch descriptor](examples/latch.json) and [frozen fly board](boards/fl
 - **Explain backend selection.** Expose the existing schedule report and calibration through the public CLI. Show the selected backend, batch size, profile match, and any fallback reason. Check a matching native build, a missing library, an unavailable GPU, and an out-of-range batch. [Deployment guide](README.md#deploy-the-sparse-native-cpu-runner)
 - **Make another shelf part reusable.** Use a relay to exercise the part interface already used by the multi-input fly adder. Record frame, density, weight identity, state layout, and supported runners. Verify the isolated relay’s impulse response and delay, then verify its outputs in a composed board. [Shelf migration notes](README.md#shelf-migration-boundary)
 
+The [live clock replacement workflow](QUICKSTART.md#replace-a-running-clock)
+now searches three genome layouts and verifies swaps for finite scalar
+schedules. The next boundary is replacing a submodule inside a larger running
+board. Test that the surrounding feedback keeps its timing across a swap.
+The existing plan switches whole schedules with a fixed input alphabet.
+
 ## Later — compiler guarantees and optimization
 
 - **Prove the exact scalar transformations.** Start with same-tick alias resolution, then flattening and dead-node pruning. State the initial history and prove equality of declared output traces, including delayed feedback. [Verification plan](README.md#sanity-checks-for-descriptor-compilation)

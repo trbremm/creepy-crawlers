@@ -67,6 +67,15 @@
    "question": "Can a ball refold its clock without missing a step?"
   },
   {
+   "path": "frankenbolt/whole.html",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Can it hear over itself?",
+   "blurb": "Its own push is seven times louder than a knock. Change how Frankenbolt listens and see if it still notices a new beat.",
+   "card": "style/cards/frankenbolt-whole.svg",
+   "question": "Can a ball hear the floor over its own pushes?"
+  },
+  {
    "path": "frankenbolt/loops.html",
    "level": "creatures",
    "rank": "card",
@@ -97,6 +106,14 @@
    "title": "Was that me?",
    "blurb": "Knock on the floor while the ball pushes itself. One ear hears every push as a knock. The other listens across its own push.",
    "card": "style/cards/frankenbolt-rollear.svg"
+  },
+  {
+   "path": "frankenbolt/onestream.html",
+   "level": "creatures",
+   "rank": "card",
+   "title": "One floor, two listeners",
+   "blurb": "Knock words on a floor that already carries a beat. See how the ball tells yours from the beat with nobody cutting them out.",
+   "card": "style/cards/frankenbolt-onestream.svg"
   },
   {
    "path": "pillbug/",
@@ -170,6 +187,15 @@
    "blurb": "It sways its head to judge a distance, then loads its jump to match.",
    "card": "style/cards/hopper.svg",
    "question": "Can peering judge how far to jump?"
+  },
+  {
+   "path": "bolt/bodycard.html",
+   "level": "creatures",
+   "rank": "feature",
+   "title": "Meet a new ball",
+   "blurb": "A ball you have never met writes its own body card from a few pushes. One number it cannot find alone.",
+   "card": "style/cards/bolt-bodycard.svg",
+   "question": "What can a body learn about itself by pushing?"
   },
   {
    "path": "bolt/echo.html",
@@ -423,6 +449,60 @@
    "question": "Can cells change their own neighbourhood?"
   },
   {
+   "path": "volume/habitats.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "The reach of a sense",
+   "blurb": "Touch a freshwater polyp or turn the light around a rolling marine larva. Follow the signal through twelve cells.",
+   "card": "style/cards/volume-habitats.svg",
+   "question": "How far does a signal need to travel?"
+  },
+  {
+   "path": "volume/feeding.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "A meal on the current",
+   "blurb": "Send a bead of food downstream. How long can a soft ring keep it against its skin?",
+   "card": "style/cards/volume-feeding.svg",
+   "question": "Does a meal require movement?"
+  },
+  {
+   "path": "volume/tide.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "The quiet tide pool",
+   "blurb": "Press a soft ring, alter the current and let the longest survivors breed.",
+   "card": "style/cards/volume-tide.svg",
+   "question": "What survives when movement costs energy?"
+  },
+  {
+   "path": "volume/bodies.html",
+   "level": "volume",
+   "rank": "feature",
+   "title": "Five little nervous systems",
+   "blurb": "Tap a swimmer, move a lamp or feed a worm. Watch the grown cells answer.",
+   "card": "style/cards/volume-bodies.svg",
+   "question": "Can a single seed grow a circuit that steers a body?"
+  },
+  {
+   "path": "volume/development-lab.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "A second nose",
+   "blurb": "Grow two feelers as you drift. Can a new organ remember the taste of the first berry?",
+   "card": "style/cards/volume-development-lab.svg",
+   "question": "Can a new organ inherit a taste?"
+  },
+  {
+   "path": "volume/organ-lab.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Change an organ mid-stride",
+   "blurb": "Swap a forager’s pulse organ. Does it still reach the fruit if you leave its memory behind?",
+   "card": "style/cards/volume-organ-lab.svg",
+   "question": "Can a pulse survive a change of organ?"
+  },
+  {
    "path": "volume/genome.html",
    "level": "volume",
    "rank": "feature",
@@ -448,6 +528,24 @@
    "blurb": "Tap twice. Two rings hear the gap once, move their own contacts, and keep your beat after you stop.",
    "card": "style/cards/volume-learnbeat.svg",
    "question": "Can a circuit change its own wiring to learn a rhythm?"
+  },
+  {
+   "path": "volume/couriers.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "Two couriers",
+   "blurb": "Move the food. Watch two cells spend their last messages on a swimming stroke.",
+   "card": "style/cards/volume-couriers.svg",
+   "question": "Can cells choose which instructions to send?"
+  },
+  {
+   "path": "volume/colonies.html",
+   "level": "volume",
+   "rank": "card",
+   "title": "The dividing ear",
+   "blurb": "Grow copies of a cluster. Send the same two flashes and change the question one cell answers.",
+   "card": "style/cards/volume-colonies.svg",
+   "question": "Can a message change how a cell listens?"
   },
   {
    "path": "volume/seams.html",

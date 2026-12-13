@@ -9,7 +9,7 @@ Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 Results for the prediction entry LOG 2026-12-13 19:20. Signed claude:sm4d58. Evidence type: frozen learned ears and a calibration step in the live simulated body (movement changes the next sensation); no real ball.
 
-**Reuse (lookup).** L11 (range of levels, stationary lessons kept in every batch), L20 (oracle before schooling: done late, see school 4), L101 (a copy must not need its size: the step that worked is free of the push's size), field ear form and stationary twin of `sphero/tapear.py`, Skin and the planar twin of `docs/frankenbolt/whole.js`, the animal's own babbling preface (12 silent pushes, already there for the `subtract` arm).
+**Reuse (lookup).** L11 (range of levels, stationary lessons kept in every batch), L20 (oracle before schooling: done late, see school 4), L101, now L148 (a copy must not need its size: the step that worked is free of the push's size), field ear form and stationary twin of `sphero/tapear.py`, Skin and the planar twin of `docs/frankenbolt/whole.js`, the animal's own babbling preface (12 silent pushes, already there for the `subtract` arm).
 
 **What was run.** All ears: 5,000 steps, seeds 11, 29, 47, 16 rolling lives plus 8 stationary recordings per batch at one level (0 to 1), 16 points for the first quarter then 8 to 48 jittered points, density-averaged links. Lives from `node sphero/rollear_world.cjs` (12,600 per school, seeds 500000+, kept out of the repo). I planned 3,000 steps and ran 5,000, the frozen ear's budget.
 

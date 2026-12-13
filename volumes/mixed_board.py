@@ -35,6 +35,8 @@ ADAPTERS = {
     "switch": (("dip64", "arrow64", "arrow64"), "arrow64"),  # u if flag >= 1/2 else v: a time switch from the body
     "times": (("dip64", "dip64"), "dip64"),       # a b, exact: a carrier demodulator's product (hand rule; declare it)
     "over": (("dip64", "dip64", GAIN), "dip64"),  # a / max(b, k), k > 0: a normaliser (hand rule; declare it)
+    "max": (("dip64", "dip64"), "dip64"),         # the larger of a and b, exact: a ring's peak read pairwise (hand rule)
+    "threshold": (("dip64", GAIN, GAIN, GAIN), "dip64"),  # hi if d > t else lo, (d, t, hi, lo): a level want (hand rule)
 }
 
 
@@ -65,6 +67,11 @@ def geometry(op, args):
         floor = args[2] if not isinstance(args[2], tuple) else 0.
         require(floor > 0, "over needs a positive floor k")
         return (args[0][0]/max(args[1][0], floor), 0.)
+    if op == "max":
+        return (max(args[0][0], args[1][0]), 0.)
+    if op == "threshold":
+        t, hi, lo = (a if not isinstance(a, tuple) else 0. for a in args[1:])
+        return (hi if args[0][0] > t else lo, 0.)
     if op in ("shift", "shift_dip"):
         return (args[0][0]+k, args[0][1]+k if op == "shift" else 0.)
     if op == "clip":
