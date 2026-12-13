@@ -49,6 +49,6 @@ Replay: `node sphero/onestream.mjs out.json` (2 minutes, all tables), `node sphe
 ## Not done here (owed to the whole animal)
 
 - The sensor and the frozen tap ear: pulses here are ideal times with 5% drops, 120 ms merges, 30 ms jitter and a false pulse every 30 s.
-- The animal's own pushes. A push adds pulses that neither the beat nor a word explains. The ring forecasts its own push too, so the same rule should cover it. That is a prediction.
+- The animal's own pushes. A push adds pulses that neither the beat nor a word explains. The parent study (log 19:01, L148) found the push 7 times louder than a knock, and that the animal must listen on one tick and push on the next. With that arrangement the push falls in a tick the ring also knows, so the same window rule may cover it. That is a prediction.
 - 17 points sit between the ring's forecast and the true beat: the ring knows the tick, not the place of the knock inside it, and it is blind for about 6 s after a beat change.
 - Scaffolds that remain: the forecast window, the silence rule, the equal-spacing reader and its two-miss rule are all handwritten.
