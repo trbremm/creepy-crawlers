@@ -584,6 +584,12 @@ def main(argv=None):
     except KeyError as err:
         print(f"designer stopped: the card lacks {err} (a fish-only rule ran on this body)")
         return 1
+    if a.rules == "general" and len(card["body"].get("gaits", [])) > 1:    # gaits, arrow senses, costs (gaits.py)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import gaits
+        EXTRA_FUNCTIONS.update(gaits.FUNCTIONS)
+        numbers = gaits.extend(card, sheet, T)
+        (OUT/f"{card['name']}{a.tag}.design.json").write_text(json.dumps(numbers, indent=1) + "\n", encoding="utf-8")
     if card["name"] != "fish":
         return other_body(a, card, sheet, T)
     e, lines = L.check_sheet(sheet)

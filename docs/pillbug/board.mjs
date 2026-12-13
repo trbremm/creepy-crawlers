@@ -7,7 +7,7 @@ function rowAt(coefficients, basis) {
     basis.reduce((sum, term, mode) => sum + term * coefficients[mode][column], 0));
 }
 
-function freezeCell({ incoming, outgoing }, count) {
+export function freezeCell({ incoming, outgoing }, count) {
   const sites = [];
   for (let point = 0; point < count; point++) {
     const theta = TURN * point / count;

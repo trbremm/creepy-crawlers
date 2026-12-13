@@ -1,0 +1,302 @@
+{
+ "format": "wants-sheet",
+ "judged_by": "pending: generated from a body card; clashes are templates, a second reader has not judged them",
+ "scope": {
+  "id": "pillbug",
+  "ports": {
+   "c": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "body clock phase arrow, period 16 ticks",
+    "tick_ms": 20
+   },
+   "contact": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "roughness of the ground under the body: 0 smooth, 1 gravel",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "cover": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "1 when the body is under the shelter (within 0.085 m)",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "curl": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "act",
+    "sign": "shell closure wanted: 0 open (on its legs), 1 closed (a ball)",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "drive": {
+    "code": "arrow",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "rolling command when closed: (speed, heading) as an arrow in the world frame",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "gradient": {
+    "code": "arrow",
+    "range": [
+     -0.09,
+     0.09
+    ],
+    "role": "sense",
+    "sign": "(+ = more shelter scent ahead, + = more to the left)",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "legs": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "act",
+    "sign": "per leg (swing speed, lift speed); legs 2i left, 2i+1 right",
+    "size": 14,
+    "tick_ms": 20
+   },
+   "load": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "what the motors push beyond accelerating the body's own mass and its drag (PR 329); + = working against a slope",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "own": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "sense",
+    "sign": "per leg (swing angle / AMAX, 2 lift - 1); legs 2i left, 2i+1 right",
+    "size": 14,
+    "tick_ms": 20
+   },
+   "scent": {
+    "code": "dip",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "exp(-distance to the shelter in metres): 1 at the shelter",
+    "size": 1,
+    "tick_ms": 20
+   },
+   "tips": {
+    "code": "pair",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "roughness under the left and the right feeler tip",
+    "size": 2,
+    "tick_ms": 20
+   },
+   "whiskers": {
+    "code": "ring",
+    "range": [
+     0,
+     1
+    ],
+    "role": "sense",
+    "sign": "pressure per whisker: 0 free, 1 touching a stone; order front-left, front-right, side-left, side-right",
+    "size": 4,
+    "tick_ms": 20
+   },
+   "y": {
+    "code": "ring",
+    "range": [
+     -1,
+     1
+    ],
+    "role": "internal",
+    "sign": "clock copy at each joint, delayed one tick per joint",
+    "size": 7,
+    "tick_ms": 20
+   }
+  },
+  "scopes": [
+   {
+    "id": "head",
+    "ports": {},
+    "wants": []
+   },
+   {
+    "id": "body",
+    "wants": [
+     {
+      "acts": [
+       "c"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "flip": [
+          40,
+          48
+         ],
+         "port": "c"
+        }
+       ],
+       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
+       "situations": [
+        {
+         "note": "no inputs; the ring's start-up kick is the host's",
+         "tick": 0
+        }
+       ]
+      },
+      "does": "oscillate",
+      "id": "clock",
+      "params": {
+       "period_ticks": 16
+      },
+      "paraphrases": {
+       "change": "Beat only when food is seen.",
+       "keep": "Keep a steady beat for the swimming wave."
+      },
+      "senses": []
+     },
+     {
+      "acts": [
+       "y"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "y",
+         "tick": 16
+        },
+        {
+         "arrive": [
+          0,
+          15
+         ],
+         "case": 0,
+         "element": 6,
+         "level": 0.3,
+         "port": "y"
+        }
+       ],
+       "rules_out": "a chain that loses the beat or its sign before the tail, or delivers it later than one beat",
+       "situations": [
+        {
+         "c": [
+          0.5,
+          0
+         ],
+         "tick": 0
+        },
+        {
+         "c": [
+          -0.5,
+          0
+         ],
+         "tick": 0
+        }
+       ]
+      },
+      "does": "travel_wave",
+      "id": "wave",
+      "paraphrases": {
+       "change": "Pass the beat from tail to head.",
+       "keep": "Pass the beat from head to tail, one joint per tick."
+      },
+      "senses": [
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cord",
+    "wants": []
+   },
+   {
+    "id": "leg",
+    "wants": [
+     {
+      "acts": [
+       "legs"
+      ],
+      "clash": {
+       "expect": [
+        {
+         "differ": [
+          0,
+          1
+         ],
+         "min_gap": 0.05,
+         "port": "legs",
+         "tick": 2
+        }
+       ],
+       "rules_out": "a leg that ignores the wave (template: a second reader must add the stance/swing rows)",
+       "situations": [
+        {
+         "tick": 0,
+         "y": 0.5
+        },
+        {
+         "tick": 0,
+         "y": -0.5
+        }
+       ]
+      },
+      "does": "step",
+      "id": "step",
+      "paraphrases": {
+       "change": "Swing every leg at once, whatever the beat.",
+       "keep": "Swing each leg with the beat of its segment, leaning with the steer."
+      },
+      "senses": [
+       "y",
+       "own"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A fourteen-legged bug that smells its shelter, can walk there on its legs or curl into a ball and roll there, and pays energy for every metre.",
+ "source": "autobrain/design.py from pillbug.body.json",
+ "version": 1,
+ "written_by": "autobrain (claude:e7zbqv)"
+}
