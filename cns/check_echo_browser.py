@@ -12,9 +12,20 @@ def check():
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         toy = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"docs/bolt/echo.html"
-        page.goto(toy.as_uri())
+        page.goto(sys.argv[1] if len(sys.argv)>1 and sys.argv[1].startswith("https://") else toy.as_uri())
         page.set_default_timeout(4000)
         assert not errors, errors
+        def new_light():
+            return page.locator("#pairs tr td:nth-child(2)").all_text_contents()
+        assert new_light() in (["38","29","30"], ["38","29","31"])
+        page.select_option("#path","slowLast")
+        assert new_light() == ["38","29","29"]
+        page.select_option("#path","slowEarlier")
+        assert new_light() == ["38","38","41"]
+        page.select_option("#pauseTicks","400")
+        assert new_light() == ["38"]*3
+        page.select_option("#lane","1")
+        assert new_light() == ["69"]*3
         def sample(tick):
             page.locator("#time").fill(str(tick))
             with page.expect_download() as d:

@@ -72,6 +72,8 @@ The [firefly experiment](log/2026-12-12/1502-how-long-the-tree-waits-for-the-fir
 
 ### 4.1 BOLT creature
 
+**[After the last beat](cns/DISPOSITION.md).** Fixed probes rule out useful long transfer from the current gates at two seconds. Slowing them amplifies a shared omission, even for regular knocks. Reopen with an independently predictive sensory context that distinguishes a train ending from a missed beat. Match the final forecast error before testing accumulation.
+
 **Shared light.** [The ninth room](docs/bolt/light-loop.html?shared=1) predicts a change across rooms given aligned strips. Compare it with the median offset on sequential visits with heading drift, changing cloud cover and unknown correspondence. Check whether compensation actually helps the frozen recognizer avoid the dusk error without creating matches in the dark. Current forecasts stay outside the navigation path.
 
 **Light memory.** [Recognition](docs/bolt/light-place.js) and [trust](docs/bolt/light-trust.js) are learned in the room replay. Survey timing and storage of drifting poses remain handwritten. Before changing the map, test whether detour error comes from withholding good matches or from pulling toward an old route. Replay the same nominations with separate position and heading corrections disabled in turn. A future write decision should improve revisits without overwriting reliable memories during an outage.
