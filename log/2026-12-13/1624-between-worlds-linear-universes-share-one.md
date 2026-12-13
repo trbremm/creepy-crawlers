@@ -1,7 +1,7 @@
 ## 2026-12-13 16:24 — Between worlds: linear universes share one difference, nonlinear ones scramble or realign
 
 <!-- Lookup for this title (python lookup.py <words> for more):
-  reflex L141 (you changed volumes/distinction_universe.py) In the XOR exchange universe, losing history is arithmetic: a ring of N keeps 2^(N-2^v) states for ever (N = odd*2^v); only rings of 4, 8, 16 forget everything, and 768/843 three-c
+  reflex L143 (you changed volumes/distinction_universe.py) In the XOR exchange universe, losing history is arithmetic: a ring of N keeps 2^(N-2^v) states for ever (N = odd*2^v); only rings of 4, 8, 16 forget everything, and 768/843 three-c
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 

@@ -2,7 +2,7 @@
 
 <!-- Lookup for this title (python lookup.py <words> for more):
   lesson L102 A volume can recall in context like a transformer (a strip carries the past one slice per tick; a content-weighted mean reads it), but only while its links are wider than the gaps between points:
-  lesson L141 In the XOR exchange universe, losing history is arithmetic: a ring of N keeps 2^(N-2^v) states for ever (N = odd*2^v); only rings of 4, 8, 16 forget everything, and 768/843 three-contact worlds l
+  lesson L143 In the XOR exchange universe, losing history is arithmetic: a ring of N keeps 2^(N-2^v) states for ever (N = odd*2^v); only rings of 4, 8, 16 forget everything, and 768/843 three-contact worlds l
 Name the lesson or shelf part you reuse, or the mismatch that rules it out. -->
 
 

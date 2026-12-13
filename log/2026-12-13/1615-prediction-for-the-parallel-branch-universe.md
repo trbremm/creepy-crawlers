@@ -3,7 +3,7 @@
 
 Owner 16:15: "what if you run your experiment and allow both states of a bit to exist in a parallel universe?" Reading I chose: every first row exists at once, one branch per row, all branches run through the same exchanges. Where two branches reach the same layer they merge (that merging is exactly the forgetting of [16:01](1601-distinction-gated-universe-forgetting-is.md)). Two versions: **plain** (every branch counts +1, merged branches add up) and **signed** (each starting event that is 1 carries a minus sign, as in a (0 − 1) superposition; merged branches add with their signs, so they can cancel). Also the smallest case: only one starting bit in both states, the rest fixed.
 
-Lookup: same as 15:45 (nothing on the shelf); L141 fires (factor the map first), which is what the predictions below do.
+Lookup: same as 15:45 (nothing on the shelf); L143 fires (factor the map first), which is what the predictions below do.
 
 ### Predictions (written before running)
 
