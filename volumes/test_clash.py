@@ -1,0 +1,64 @@
+"""The sheet's clashes run on the lowered fish (volumes/clash.py): every runnable row passes on the
+v2 board, and controls that should fail them do (both wants on one carrier; a one-tick pulse read at
+a single tick; a keep_apart pair on the merged carrier)."""
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from . import clash, lower
+
+HERE = Path(__file__).resolve().parent
+
+
+def _one_carrier(plan):
+    plan = copy.deepcopy(plan)
+    plan["passes"][0]["params"]["quarter_ticks"] = 0
+    return plan
+
+
+class FishV2Clashes(unittest.TestCase):
+    """the v2 sheet (cord as a share_channel pass) on its lowered board"""
+    @classmethod
+    def setUpClass(cls):
+        cls.sheet = json.loads((HERE/"ladder"/"twowant2.sheet.json").read_bytes())
+        cls.plan = json.loads((HERE/"ladder"/"twowant2.plan.json").read_bytes())
+        cls.board = json.loads((HERE/"held"/"fish_twowant2.json").read_bytes())
+
+    def test_every_runnable_clash_passes(self):
+        rows = clash.clashes(self.sheet, self.board)
+        ran = {r["want"]: r["status"] for r in rows if r["status"] != "not runnable"}
+        self.assertEqual(sorted(ran), ["/fish/body/clock", "/fish/body/wave", "/fish/cord/carry_steer",
+                                       "/fish/cord/carry_vigour", "/fish/joint/bend"])
+        self.assertTrue(all(s == "pass" for s in ran.values()), rows)
+
+    def test_one_carrier_fails_the_cross_cases(self):
+        board, _ = lower.lower_twowant(self.sheet, _one_carrier(self.plan))
+        rows = {r["want"]: r for r in clash.clashes(self.sheet, board)}
+        for w in ("/fish/cord/carry_steer", "/fish/cord/carry_vigour"):
+            self.assertEqual(rows[w]["status"], "fail", rows[w])
+
+    def test_a_pulse_on_the_clock_reaches_one_joint_per_tick(self):
+        sheet = copy.deepcopy(self.sheet)
+        wave = next(w for s in sheet["scope"]["scopes"] for w in s.get("wants", []) if w["id"] == "wave")
+        for st in wave["clash"]["situations"]:
+            st["pulse"] = True
+        wave["clash"]["expect"][0]["tick"] = 6
+        row = next(r for r in clash.clashes(sheet, self.board) if r["want"] == "/fish/body/wave")
+        self.assertEqual(row["status"], "fail")          # joints 5..11 have not heard it yet at tick 6
+        self.assertGreater(row["ranges"][0]["gaps"][4], 0.5)
+
+    def test_keep_apart_separates_the_wants_and_the_merged_carrier_does_not(self):
+        sheet = copy.deepcopy(self.sheet)
+        cord = next(s for s in sheet["scope"]["scopes"] if s["id"] == "cord")
+        cord["shares"] = [{"carries": ["s", "v"], "channel": "cord",
+                           "keep_apart": [["s = +0.4, v = 0", "s = 0, v = +0.4"]]}]
+        good = [r for r in clash.clashes(sheet, self.board) if r["want"].startswith("share")]
+        merged, _ = lower.lower_twowant(self.sheet, _one_carrier(self.plan))
+        bad = [r for r in clash.clashes(sheet, merged) if r["want"].startswith("share")]
+        self.assertEqual([r["status"] for r in good], ["pass"])
+        self.assertEqual([r["status"] for r in bad], ["fail"])
+
+
+if __name__ == "__main__":
+    unittest.main()

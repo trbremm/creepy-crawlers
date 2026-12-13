@@ -1,6 +1,6 @@
 """The language ladder, layers 2 and 3: wants sheets and capability plans (volumes/PLAN_ir.md, "From a sentence to a board").
 
-    python -m volumes.ladder check volumes/ladder/twowant.sheet.json volumes/ladder/twowant.plan.json
+    python -m volumes.ladder check volumes/ladder/twowant2.sheet.json volumes/ladder/twowant2.plan.json
     python -m volumes.ladder canon <file>        # rewrite in canonical form (sorted keys, indent 1)
 
 Layer 2, the wants sheet, says what the creature must do, with no part names. Layer 3, the capability plan, names
@@ -21,6 +21,7 @@ from . import door as D, shelves as S
 ROLES = ("sense", "need", "act", "internal")
 CODES = ("dip", "arrow", "whole", "ring", "flag")
 # Function vocabulary of the sheet -> shelf jobs that may serve it, and ops (no weights) that may serve it.
+READS = ("sign", "magnitude")
 FUNCTIONS = {
     "relay": dict(jobs=("relay",), ops=()),
     "oscillate": dict(jobs=("invert", "timer"), ops=()),
@@ -37,6 +38,12 @@ FUNCTIONS = {
     "mix": dict(jobs=("sum", "mult"), ops=("gain", "add", "product")),
 }
 OP_KINDS = ("geometry", "hand rule")
+# Optimisation passes a plan may apply across want lines (owner 12-13: "the cord will probably belong to an
+# optimization pass"). A pass serves several lines at once; the lines' own clashes are what it must still pass.
+PASSES = {
+    "share_channel": dict(jobs=("relay",), ops=("product", "delay", "add", "gain", "mean", "divide"),
+                          serves=("relay",)),
+}
 
 
 def canon(value):
@@ -89,9 +96,32 @@ def walk(scope, path, visible, errors, out):
         clash = line.get("clash") or {}
         need(clash.get("situations") and clash.get("expect") and clash.get("rules_out"), errors,
              f"{lid}: clash needs situations, expect (port, tick, interval) and rules_out")
+        n_cases = len(clash.get("situations", []))
         for e in clash.get("expect", []):
-            need(e.get("port") in seen and isinstance(e.get("tick"), int) and isinstance(e.get("interval"), list)
-                 and len(e["interval"]) == 2, errors, f"{lid}: expect rows need port, tick and interval")
+            need(e.get("port") in seen, errors, f"{lid}: expect row on unknown port {e.get('port')!r}")
+            if "element" in e:       # one element of a ring port (a joint), not every element
+                need(isinstance(e["element"], int) and e["element"] >= 0, errors, f"{lid}: element is a ring index")
+            if "interval" in e:      # the port lies in [lo, hi] at tick, in one case
+                iv = e["interval"]   # one [lo, hi], or one [lo, hi] per ring element (clash.py, PR 311)
+                pairs = iv if iv and isinstance(iv[0], list) else [iv]
+                ok = (isinstance(e.get("tick"), int) and all(len(q) == 2 and q[0] <= q[1] for q in pairs)
+                      and e.get("case", 0) < n_cases)
+                need(e.get("reads") in READS, errors,
+                     f"{lid}: an interval says what it reads: 'sign' (only the side) or 'magnitude' (the size too); "
+                     "a sign-only interval lets a halved gain through (volumes/RESEARCH_hive_for_ir.md)")
+            elif "arrive" in e:      # element first reaches |x| >= level between ticks t1 and t2 (stage-4 time)
+                ok = (len(e["arrive"]) == 2 and e["arrive"][0] <= e["arrive"][1] and isinstance(e.get("element"), int)
+                      and isinstance(e.get("level"), (int, float)) and e.get("case", 0) < n_cases)
+            elif "differ" in e:      # two cases must differ by at least min_gap at tick (catches merged readings)
+                ok = (isinstance(e.get("tick"), int) and len(e["differ"]) == 2 and max(e["differ"]) < n_cases
+                      and isinstance(e.get("min_gap"), (int, float)))
+            elif "flip" in e:        # x of the port changes sign between the two ticks
+                ok = len(e["flip"]) == 2 and e["flip"][0] < e["flip"][1]
+            else:
+                ok = False
+            need(ok, errors, f"{lid}: expect rows are interval (port, tick, interval, case, reads), differ (port, "
+                             "tick, differ [a, b], min_gap), flip (port, flip [t1, t2]) or arrive (port, element, "
+                             "arrive [t1, t2], level, case)")
         para = line.get("paraphrases") or {}
         need(para.get("keep") and para.get("change"), errors,
              f"{lid}: paraphrases need one that keeps the action and a near neighbour that changes it")
@@ -108,7 +138,14 @@ def check_sheet(sheet):
     errors, lines = [], {}
     need(sheet.get("format") == "wants-sheet" and sheet.get("version") == 1, errors, "expected wants-sheet version 1")
     need(isinstance(sheet.get("sentence"), str) and sheet["sentence"], errors, "keep the original sentence")
-    need(sheet.get("judged_by"), errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
+    for pref in sheet.get("preferences", []):
+        need(pref.get("text") and pref.get("kind") in ("preference", "experimental condition"), errors,
+             "a preference names its text and kind (preference or experimental condition)")
+    need(sheet.get("written_by"), errors, "written_by: who wrote the sheet (<agent>:<session> or owner)")
+    judge = str(sheet.get("judged_by") or "")
+    need(judge, errors, "judged_by: who checked the clashes (a second reader or the owner), or 'pending'")
+    need(judge.startswith("pending") or judge.split()[0] != sheet.get("written_by"), errors,
+         "judged_by: the sheet's own author cannot judge it (a verdict under the author's label does not count)")
     walk(sheet.get("scope", {}), "", {}, errors, lines)
     return errors, lines
 
@@ -132,6 +169,7 @@ def check_plan(plan, sheet, lines):
     need(plan.get("format") == "capability-plan" and plan.get("version") == 1, errors, "expected capability-plan version 1")
     need(plan.get("sheet_sha256") == sha(sheet), errors, "plan was made for another version of the sheet (sheet_sha256)")
     covered = {}
+    passes = {p.get("id"): p for p in plan.get("passes", [])}
     for row in plan.get("lines", []):
         want = row.get("want")
         need(want in lines, errors, f"plan line for unknown want {want!r}")
@@ -139,48 +177,78 @@ def check_plan(plan, sheet, lines):
         covered[want] = row
         does = lines.get(want, {}).get("does")
         allowed = FUNCTIONS.get(does, dict(jobs=(), ops=()))
-        need(row.get("by"), errors, f"{want}: say what serves it (part, op or gap)")
+        need(row.get("by"), errors, f"{want}: say what serves it (part, op, pass or gap)")
         for by in row.get("by", []):
-            kind = by.get("kind")
-            if kind == "part":
-                rec = part_record(by.get("id", ""))
-                need(rec is not None, errors, f"{want}: no shelf part or assembly {by.get('id')!r}")
-                if rec:
-                    need(rec["job"] in allowed["jobs"], errors,
-                         f"{want}: {by['id']} does job {rec['job']!r}, not one that serves {does!r} {allowed['jobs']}")
-                    need(isinstance(by.get("density"), (int, float)), errors, f"{want}: {by['id']} needs a density")
-                    warnings += [f"{want}: {w}" for w in D.board_warnings(
-                        {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
-            elif kind == "op":
-                need(by.get("op") in allowed["ops"], errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
-                need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
-                if by.get("made_of") == "hand rule":
-                    need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
-            elif kind == "gap":
-                need(by.get("order"), errors, f"{want}: a gap is a work order (port, range, density bar)")
-            else:
-                errors.append(f"{want}: kind must be part, op or gap")
+            if by.get("kind") == "pass":
+                p = passes.get(by.get("id"))
+                need(p is not None and want in p.get("serves", []), errors,
+                     f"{want}: pass {by.get('id')!r} not found or does not list this want")
+                continue
+            warnings += check_by(by, want, allowed, does, errors)
+    for pid, p in passes.items():
+        rule = PASSES.get(p.get("pass"))
+        need(rule is not None, errors, f"pass {pid}: unknown pass {p.get('pass')!r}; known {sorted(PASSES)}")
+        if not rule:
+            continue
+        need(len(p.get("serves", [])) >= 2, errors, f"pass {pid}: a pass serves two or more want lines")
+        for w in p.get("serves", []):
+            need(lines.get(w, {}).get("does") in rule["serves"], errors, f"pass {pid}: cannot serve {w}")
+        need(p.get("must_keep_apart"), errors, f"pass {pid}: say which clashes prove it keeps the wants apart")
+        for by in p.get("by", []):
+            warnings += check_by(by, f"pass {pid}", rule, p.get("pass"), errors)
     for want in lines:
         need(want in covered, errors, f"{want}: not covered by the plan")
     return errors, warnings, score(plan, lines)
 
 
+# A range adapter scales a want into the range a part was schooled on and back out ("where": "in" | "out").
+# Any line may carry one, as a hand rule naming what retires it (the fish's relay cords: compiler thread 12-13,
+# v = 1.0 is twice the relay family's schooled |x| ~ .48 and arrives as .70 without halving in, doubling out).
+RANGE_ADAPTERS = ("gain",)
+
+
+def check_by(by, want, allowed, does, errors):
+    warnings = []
+    kind = by.get("kind")
+    if kind == "part":
+        rec = part_record(by.get("id", ""))
+        need(rec is not None, errors, f"{want}: no shelf part or assembly {by.get('id')!r}")
+        if rec:
+            need(rec["job"] in allowed["jobs"], errors,
+                 f"{want}: {by['id']} does job {rec['job']!r}, not one that serves {does!r} {allowed['jobs']}")
+            need(isinstance(by.get("density"), (int, float)), errors, f"{want}: {by['id']} needs a density")
+            warnings += [f"{want}: {w}" for w in D.board_warnings(
+                {"parts": {by["id"]: dict(kernel="strip", id=by["id"], density=by.get("density"))}})]
+    elif kind == "op":
+        adapter = by.get("op") in RANGE_ADAPTERS and by.get("where") in ("in", "out")
+        need(by.get("op") in allowed["ops"] or adapter, errors, f"{want}: op {by.get('op')!r} does not serve {does!r}")
+        need(by.get("made_of") in OP_KINDS, errors, f"{want}: op made_of must be one of {OP_KINDS}")
+        if by.get("made_of") == "hand rule":
+            need(by.get("retire"), errors, f"{want}: a hand-rule scaffold says what evidence retires it")
+    elif kind == "gap":
+        need(by.get("order"), errors, f"{want}: a gap is a work order (port, range, density bar)")
+    else:
+        errors.append(f"{want}: kind must be part, op, pass or gap")
+    return warnings
+
+
 def score(plan, lines):
     parts, ops, hand, gaps = set(), 0, 0, 0
-    for row in plan.get("lines", []):
-        for by in row.get("by", []):
-            if by.get("kind") == "part":
-                rec = part_record(by.get("id", ""))
-                parts.update(rec["pieces"] if rec else [by.get("id")])
-            elif by.get("kind") == "op":
-                ops += 1
-                hand += by.get("made_of") == "hand rule"
-            elif by.get("kind") == "gap":
-                gaps += 1
+    entries = [by for row in plan.get("lines", []) for by in row.get("by", [])]
+    entries += [by for p in plan.get("passes", []) for by in p.get("by", [])]
+    for by in entries:
+        if by.get("kind") == "part":
+            rec = part_record(by.get("id", ""))
+            parts.update(rec["pieces"] if rec else [by.get("id")])
+        elif by.get("kind") == "op":
+            ops += 1
+            hand += by.get("made_of") == "hand rule"
+        elif by.get("kind") == "gap":
+            gaps += 1
     served = len(parts) + ops + gaps
     return dict(wants=len(lines), distinct_checkpoints=len(parts), ops=ops, hand_rules=hand, gaps=gaps,
                 volume_share=f"{len(parts)} of {served}", alternatives=len(plan.get("alternatives", [])),
-                open_questions=len(plan.get("open_questions", [])))
+                passes=len(plan.get("passes", [])), open_questions=len(plan.get("open_questions", [])))
 
 
 LOWERING_MISSING = ("kernel", "op")
@@ -207,13 +275,16 @@ def check_round_trip(board, plan, lines, gaps=()):
     errors = []
     gapped = {g.get("want") for g in gaps}
     got, want = rederive(board), plan_view(plan, skip=gapped)
+    via_pass = {w: "pass:" + by["id"] for row in plan.get("lines", []) for by in row.get("by", [])
+                if by.get("kind") == "pass" for w in [row["want"]]}
     for w in sorted(lines):
+        key = via_pass.get(w, w)
         if w in gapped:
-            need(w not in got, errors, f"{w}: listed as a lowering gap but also found in the board")
-        elif w not in got:
+            need(key not in got, errors, f"{w}: listed as a lowering gap but also found in the board")
+        elif key not in got:
             errors.append(f"{w}: neither lowered nor listed as a gap")
-        else:
-            need(got[w] == want.get(w), errors, f"{w}: board {got[w]} differs from plan {want.get(w)}")
+    for key in sorted(set(got) | {k for k in want if k not in gapped}):
+        need(got.get(key) == want.get(key), errors, f"{key}: board {got.get(key)} differs from plan {want.get(key)}")
     return errors
 
 
@@ -233,7 +304,9 @@ def main(argv=None):
     errors, lines = check_sheet(sheet)
     if a.sheet.read_text(encoding="utf-8") != canon(sheet):
         errors.append(f"{a.sheet}: not in canonical form (python -m volumes.ladder canon)")
-    print(f"sheet {a.sheet}: {len(lines)} want lines, sha256 {sha(sheet)[:12]}")
+    rows = [e for line in lines.values() for e in (line.get("clash") or {}).get("expect", []) if "interval" in e]
+    print(f"sheet {a.sheet}: {len(lines)} want lines, sha256 {sha(sheet)[:12]}, "
+          f"{sum(e.get('reads') == 'sign' for e in rows)} of {len(rows)} intervals read only the sign")
     if a.plan:
         plan = json.loads(a.plan.read_text(encoding="utf-8"))
         e2, warnings, sc = check_plan(plan, sheet, lines)

@@ -800,6 +800,15 @@
     return { config: twin.config, step, pose, observe: twin.observe, snapshot: twin.snapshot, events: twin.events, contactCount: twin.contactCount };
   }
 
+  // docs/bolt/recall/motor-energy.js
+  var motorModel = Object.freeze({
+    batteryVolts: 3.8,
+    windingOhms: 4.5,
+    backEmfVoltsPerMetrePerSecond: 2.4,
+    idleWatts: 0.38,
+    effectiveHalfTrack: 0.028
+  });
+
   // docs/pillbug/terrain.mjs
   var BODY_RADIUS = DEFAULT.radius;
   var clamp2 = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
@@ -934,7 +943,21 @@
   var DT = C.DT;
   var WALK_UNIT = 0.036;
   var ARRIVAL = 0.085;
-  var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, recharge: 0.16 });
+  var ENERGY = Object.freeze({ curl: 0.045, walk: 0.19, roll: 0.095, rough: 0.075, rollJoule: 1.54, recharge: 0.16 });
+  function rollWatts(config, velocity, command, surfaceDrag = 0, model = motorModel) {
+    const speed = Math.min(Math.max(command.speed, 0), config.maxSpeed);
+    const desired = [speed * Math.cos(command.heading), speed * Math.sin(command.heading)];
+    const drag = config.rollingDrag + surfaceDrag;
+    const want = [(desired[0] - velocity[0]) / config.motorTau, (desired[1] - velocity[1]) / config.motorTau];
+    let net = [want[0] - drag * velocity[0], want[1] - drag * velocity[1]];
+    const size = Math.hypot(...net);
+    if (size > config.traction) net = net.map((v) => v * config.traction / size);
+    const force = [config.mass * (net[0] + drag * velocity[0]), config.mass * (net[1] + drag * velocity[1])];
+    const k = model.backEmfVoltsPerMetrePerSecond;
+    const each = Math.hypot(...force) / 2 / k;
+    const mechanical = (force[0] * velocity[0] + force[1] * velocity[1]) / 2;
+    return 2 * Math.max(0, each * each * model.windingOhms + mechanical);
+  }
   var MARGIN = 0.12;
   var TURN2 = 2 * Math.PI;
   var SCENT_ARM = 0.045;
@@ -1003,6 +1026,7 @@
     feelers = true,
     need = 0.8,
     energy = 0.84,
+    rollCost = "flat",
     seed = 1,
     density = 16,
     clockAngle = 0,
@@ -1028,7 +1052,7 @@
     let phase = clockAngle, spin = 0, curl = 0, turnAway = 0, twin;
     let rotation = [1, 0, 0, 0], acceleration = [0, 0];
     let time = 0, arrivedAt = null, destination;
-    let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0;
+    let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
     const energySpent = { curl: 0, walk: 0, roll: 0 };
     energy = clamp3(energy);
     let sensed, wants, reflexes, echo = null, effort = 0;
@@ -1098,9 +1122,10 @@
     function roll(steer) {
       const command = { speed: DEFAULT.maxSpeed * reflexes.drive * motorPower() * Math.abs(echo?.gainNow ?? 1), heading: heading + steer };
       const { observeEvery, dt } = twin.config;
-      let travelled = 0, roughTravel = 0;
+      let travelled = 0, roughTravel = 0, climbed = 0, joules = 0;
       for (let tick = 0; tick < observeEvery; tick++) {
-        const current = twin.snapshot().robot.position;
+        const { position: current, velocity: before } = twin.snapshot().robot;
+        joules += rollWatts(twin.config, before, command, 50 * world2.roughness(current)) * dt;
         if (world2.spatial) twin.step(command);
         else twin.step(command, { surfaceDrag: 50 * world2.roughness(current) });
         const next2 = twin.snapshot().robot.position;
@@ -1108,6 +1133,7 @@
         const distance = Math.hypot(next2[0] - current[0], next2[1] - current[1]);
         travelled += distance;
         roughTravel += distance * world2.roughness(middle);
+        if (world2.height) climbed += Math.max(0, world2.height(next2) - world2.height(current));
       }
       const next = twin.observe();
       position = next.position;
@@ -1118,7 +1144,9 @@
       spin = (spin + norm2(velocity) * observeEvery * dt / DEFAULT.radius) % TURN2;
       distanceRolled += travelled;
       gravelRolled += roughTravel;
-      spend("roll", ENERGY.roll * travelled + ENERGY.rough * roughTravel);
+      spend("roll", rollCost === "flat" ? ENERGY.roll * travelled + ENERGY.rough * roughTravel : joules * ENERGY.rollJoule);
+      heightClimbed += climbed;
+      rollJoules += joules;
     }
     function step() {
       time += DT;
@@ -1230,6 +1258,8 @@
         distanceRolled,
         gravelRolled,
         switches,
+        heightClimbed,
+        rollJoules,
         stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount("stone") : 0)
       };
     }
@@ -1769,6 +1799,7 @@
     const { curl, walk, roll } = state.energySpent;
     $("energySpent").textContent = [curl, walk, roll].map((value) => (value * 100).toFixed(1) + "%").join(" / ");
     $("speed").textContent = state.speed.toFixed(2) + " m/s";
+    $("rollWork").textContent = (state.rollJoules * 1e3).toFixed(0) + " mJ \xB7 " + (100 * state.heightClimbed).toFixed(1) + " cm climbed";
     $("scent").textContent = percent(state.senses.scent);
     const { scentChange, rollShift } = state.senses;
     const delta = Math.round(100 * rollShift);
@@ -1812,7 +1843,8 @@
       need: $("initialNeed").valueAsNumber / 100,
       energy: $("initialReserve").valueAsNumber / 100,
       scentMode: $("scentMode").value,
-      seed
+      seed,
+      rollCost: "motor"
     });
     resetNose();
     trail = [];

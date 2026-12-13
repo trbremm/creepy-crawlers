@@ -1,0 +1,195 @@
+{
+ "alternatives": [
+  {
+   "costs": "one more 12-slice cord; 7 fewer hand-rule ops",
+   "differs": "no share_channel pass: each carry line by its own relay cord (relay_avg_s2 x 12)",
+   "diverges_on": "to be measured: both plans must pass the same carry clashes",
+   "id": "two_cords",
+   "plan": "volumes/ladder/twowant2_two_cords.plan.json"
+  }
+ ],
+ "answered": [
+  {
+   "answer": "Neither: an experimental condition to learn whether sharing a channel is a design tool (owner, 2026-12-13 09:58). Keep both plans and compare them.",
+   "question": "Is one cord a requirement or a preference?"
+  }
+ ],
+ "format": "capability-plan",
+ "lines": [
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_invert_s3",
+     "kind": "part",
+     "params": {
+      "ring_slices": 7
+     }
+    }
+   ],
+   "want": "/fish/body/clock"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "wave_body_avg_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/body/wave"
+  },
+  {
+   "by": [
+    {
+     "id": "cord",
+     "kind": "pass"
+    }
+   ],
+   "want": "/fish/cord/carry_steer"
+  },
+  {
+   "by": [
+    {
+     "id": "cord",
+     "kind": "pass"
+    }
+   ],
+   "want": "/fish/cord/carry_vigour"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "bearing_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/locate"
+  },
+  {
+   "by": [
+    {
+     "density": 1,
+     "id": "steer_s2",
+     "kind": "part"
+    }
+   ],
+   "want": "/fish/head/turn"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "threshold",
+     "retire": "a trained want-level cell (food seen -> vigour) meets the vigour clash at 1/2x-3x, 3 seeds"
+    }
+   ],
+   "want": "/fish/head/vigour"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "retire": "a trained mixer cell per joint"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "mult"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "sum"
+    }
+   ],
+   "want": "/fish/joint/bend"
+  }
+ ],
+ "made_by": "claude:1esl7q from water/twowant.py arm shared_wave, brain 2; corrected 12-13 by the compiler thread's parity run (clock wave_invert_s3, ring of 7, decode delay); v2 with the share_channel pass",
+ "open_questions": [],
+ "passes": [
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "delay",
+     "retire": "a trained quarter-turn delay or a geometric phase shift on the clock ring",
+     "stage": "modulate"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "a trained multiplier (mult) at the cord head",
+     "stage": "modulate"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "add",
+     "retire": "a field adder (sum)",
+     "stage": "modulate"
+    },
+    {
+     "density": 1,
+     "id": "wrelay_cord12_s2",
+     "kind": "part",
+     "stage": "carry"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "delay",
+     "retire": "the vigour reference is the joint's clock a quarter turn late: a geometric phase shift on the wave chain",
+     "stage": "demodulate"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "product",
+     "retire": "a trained multiplier per joint",
+     "stage": "demodulate"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "mean",
+     "retire": "a trained low-pass (hold) over one period",
+     "stage": "demodulate"
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "divide",
+     "retire": "a normalising cell",
+     "stage": "demodulate"
+    }
+   ],
+   "costs": "7 hand-rule ops (3 modulate, 4 demodulate)",
+   "id": "cord",
+   "must_keep_apart": "the cross cases (case 2) of both carry clashes: a pass that merges steer and vigour fails them",
+   "params": {
+    "G": "1/2",
+    "floor": "1/1000",
+    "quarter_ticks": 4,
+    "window_ticks": 16
+   },
+   "pass": "share_channel",
+   "saves": "one 12-slice relay cord",
+   "serves": [
+    "/fish/cord/carry_steer",
+    "/fish/cord/carry_vigour"
+   ]
+  }
+ ],
+ "sheet_sha256": "8130aba457a098788039d3bbccedfdf4eac28f2c3782f674716893c52408dbe5",
+ "version": 1
+}

@@ -157,11 +157,25 @@ def lower_twowant(sheet, plan):
     for path, ln in lines.items():
         for b in _by(ln, "part"):
             from .strip import ASSEMBLIES
+            chained = "chain_slices" in b.get("params", {})
+            if chained:
+                try:
+                    _chain_slices(b["id"], int(b["params"]["chain_slices"]), None)
+                    continue
+                except Gap:
+                    pass
             if not _strip_ok(b["id"]) and not (ASSEMBLIES/f"{b['id']}.json").is_file():
                 gaps.append(dict(want=path, missing="kernel", name=b["id"],
-                                 why="the strip kernel cannot take this part's layout"))
+                                 why="no exported chain of this part" if chained else
+                                     "the strip kernel cannot take this part's layout"))
         if ln["by"] and all(b["kind"] == "op" for b in ln["by"]) and "threshold" in _ops(ln):
             gaps.append(dict(want=path, missing="op", name="max", why="the vigour threshold reads eye.max()"))
+    for P in plan.get("passes", []):
+        for b in P["by"]:
+            from .strip import ASSEMBLIES
+            if b["kind"] == "part" and not _strip_ok(b["id"]) and not (ASSEMBLIES/f"{b['id']}.json").is_file():
+                gaps.append(dict(want=f"pass:{P['id']}", missing="kernel", name=b["id"],
+                                 why="the strip kernel cannot take this part's layout"))
     head = {p for p in lines if p.startswith(f"/{root}/head/")}
     for p in head:
         for port in wants[p]["acts"]:
@@ -198,43 +212,100 @@ def lower_twowant(sheet, plan):
         bout[f"y{k}"] = {"type": "dip64", "source": _n("wave", "wire", f"y{k}") + ".out"}
     mods[f"{root}/body"] = {"inputs": {"kick": "arrow64", "closed": "dip64"}, "nodes": B, "outputs": bout}
 
-    # /fish/cord: send, carry, decode (one decode module used n times)
-    send, carry, dec = (wants[f"/{root}/cord/{w}"] for w in ("send", "carry", "decode"))
-    sl, dl = lines[send["_path"]], lines[dec["_path"]]
-    G, Q = _param(send, "G"), int(_param(send, "quarter_ticks"))
-    floor, win = _param(dec, "floor"), int(_param(dec, "window_ticks"))
-    for need, ln in ((("delay", "product", "add"), sl), (("delay", "product", "mean", "divide"), dl)):
-        missing = set(need) - _ops(ln)
+    # /fish/cord: v1 wants send, carry, decode; v2 a share_channel pass serving carry_steer and carry_vigour
+    share = [p for p in plan.get("passes", []) if p.get("pass") == "share_channel"]
+    own = {w: lines.get(f"/{root}/cord/{w}") for w in ("carry_steer", "carry_vigour")}
+    two = not share and all(ln and _by(ln, "part") for ln in own.values())
+    if two:
+        # two_cords: one relay chain per want; joint k reads each cord's own copy, no modulation
+        C, cout = {}, {}
+        for w, port, src in (("carry_steer", "s", "@s"), ("carry_vigour", "v", "@v")):
+            b = _by(own[w], "part")[0]
+            if "chain_slices" not in b.get("params", {}):
+                raise Gap(f"{own[w]['want']}: the part entry has no chain_slices")
+            ch = _chain_slices(b["id"], int(b["params"]["chain_slices"]), None)
+            parts[w] = dict(kernel="strip", id=ch, density=1)
+            gains = {g.get("where"): g for g in own[w]["by"] if g["kind"] == "op" and g["op"] == "gain"}
+            for g in gains.values():
+                if g.get("where") not in ("in", "out") or "k" not in g.get("params", {}):
+                    raise Gap(f"{own[w]['want']}: a gain op needs where in|out and params.k")
+            if "in" in gains:
+                C[_n(w, "gain", "in")] = {"op": "scale_dip", "inputs": [src, _lit(Fraction(gains["in"]["params"]["k"]))]}
+                src = _n(w, "gain", "in") + ".out"
+            C[_n(w, "wire", "in")] = {"op": "dip_x", "inputs": [src]}
+            C[_n(w, "part")] = {"op": w, "inputs": [_n(w, "wire", "in") + ".out"]}
+            for k in range(n):
+                t = _n(w, "part") + ".out"
+                if k:
+                    C[_n(w, "wire", f"t{k}")] = {"op": f"{w}@{k+1}", "inputs": [t]}
+                    t = _n(w, "wire", f"t{k}") + ".out"
+                C[_n(w, "wire", f"{port}{k}")] = {"op": "x_of", "inputs": [t]}
+                o = _n(w, "wire", f"{port}{k}") + ".out"
+                if "out" in gains:
+                    C[_n(w, "gain", f"out{k}")] = {"op": "scale_dip", "inputs": [o, _lit(Fraction(gains["out"]["params"]["k"]))]}
+                    o = _n(w, "gain", f"out{k}") + ".out"
+                cout[f"{port}{k}"] = {"type": "dip64", "source": o}
+        mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
+                               "nodes": C, "outputs": dict(sorted(cout.items(), key=lambda kv: (int(kv[0][1:]), kv[0][0])))}
+    elif share:
+        P = share[0]
+        prm = {k: P.get("params", {}).get(k) for k in ("G", "quarter_ticks", "floor", "window_ticks")}
+        missing = [k for k, v in prm.items() if v is None]
         if missing:
-            raise Gap(f"{ln['want']}: plan lacks ops {sorted(missing)} that this template uses")
-    cordp = _by(lines[carry["_path"]], "part")[0]["id"]
-    parts["carry"] = dict(kernel="strip", id=cordp, density=1)
-    C = {}
-    cq = delay(C, "@c", Q, _n("send", "delay", "cq"))
-    C[_n("send", "product", "i")] = {"op": "times", "inputs": ["@s", "@c"]}
-    C[_n("send", "product", "q")] = {"op": "times", "inputs": ["@v", cq]}
-    tot = _dip_plus(C, _n("send", "product", "i") + ".out", _n("send", "product", "q") + ".out", _n("send", "add", "iq"))
-    C[_n("send", "wire", "g")] = {"op": "scale_dip", "inputs": [tot, _lit(G)]}
-    C[_n("send", "wire", "x")] = {"op": "dip_x", "inputs": [{"from": _n("send", "wire", "g") + ".out", "delay": 1}]}
-    C[_n("carry", "part")] = {"op": "carry", "inputs": [_n("send", "wire", "x") + ".out"]}
-    cout = {}
-    for k in range(n):
-        src = _n("carry", "part") + ".out"
-        if k:
-            C[_n("carry", "wire", f"t{k}")] = {"op": f"carry@{k+1}", "inputs": [src]}
-            src = _n("carry", "wire", f"t{k}") + ".out"
-        C[_n("carry", "wire", f"k{k}")] = {"op": "x_of", "inputs": [src]}
-        C[f"decode{k}"] = {"use": f"{root}/cord/decode", "inputs": {"cord": _n("carry", "wire", f"k{k}") + ".out", "y": f"@y{k}"}}
-        cout[f"s{k}"] = {"type": "dip64", "source": f"decode{k}.s"}
-        cout[f"v{k}"] = {"type": "dip64", "source": f"decode{k}.v"}
-    mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
-                           "nodes": C, "outputs": cout}
-    D = {}
-    rs, rv = (sheet["scope"]["ports"][p]["range"] for p in ("s_k", "v_k"))
-    s_out = _demod(D, "@cord", "@y", win, 0, G, floor, rs, "s")
-    v_out = _demod(D, "@cord", "@y", win, Q, G, floor, rv, "v")
-    mods[f"{root}/cord/decode"] = {"inputs": {"cord": "dip64", "y": "dip64"}, "nodes": D,
-                                   "outputs": {"s": {"type": "dip64", "source": s_out}, "v": {"type": "dip64", "source": v_out}}}
+            raise Gap(f"pass {P['id']}: params {missing} missing")
+        G, Q, floor, win = Fraction(prm["G"]), int(prm["quarter_ticks"]), Fraction(prm["floor"]), int(prm["window_ticks"])
+        stage = {st: {b["op"] for b in P["by"] if b["kind"] == "op" and b.get("stage") == st}
+                 for st in ("modulate", "demodulate")}
+        for st, need in (("modulate", {"delay", "product", "add"}), ("demodulate", {"delay", "product", "mean", "divide"})):
+            if need - stage[st]:
+                raise Gap(f"pass {P['id']}: stage {st} lacks ops {sorted(need - stage[st])} that this template uses")
+        carried = [b for b in P["by"] if b["kind"] == "part" and b.get("stage") == "carry"]
+        if not carried:
+            raise Gap(f"pass {P['id']}: no part for stage carry")
+        cordp = carried[0]["id"]
+        names = {st: f"pass_{P['id']}_{st}" for st in ("modulate", "carry", "demodulate")}
+        dmod = f"{root}/cord/demodulate"
+    else:
+        send, carry, dec = (wants[f"/{root}/cord/{w}"] for w in ("send", "carry", "decode"))
+        sl, dl = lines[send["_path"]], lines[dec["_path"]]
+        G, Q = _param(send, "G"), int(_param(send, "quarter_ticks"))
+        floor, win = _param(dec, "floor"), int(_param(dec, "window_ticks"))
+        for need, ln in ((("delay", "product", "add"), sl), (("delay", "product", "mean", "divide"), dl)):
+            missing = set(need) - _ops(ln)
+            if missing:
+                raise Gap(f"{ln['want']}: plan lacks ops {sorted(missing)} that this template uses")
+        cordp = _by(lines[carry["_path"]], "part")[0]["id"]
+        names = {"modulate": "send", "carry": "carry", "demodulate": "decode"}
+        dmod = f"{root}/cord/decode"
+    if not two:
+        sn, cn, dn = names["modulate"], names["carry"], names["demodulate"]
+        parts["carry"] = dict(kernel="strip", id=cordp, density=1)
+        C = {}
+        cq = delay(C, "@c", Q, _n(sn, "delay", "cq"))
+        C[_n(sn, "product", "i")] = {"op": "times", "inputs": ["@s", "@c"]}
+        C[_n(sn, "product", "q")] = {"op": "times", "inputs": ["@v", cq]}
+        tot = _dip_plus(C, _n(sn, "product", "i") + ".out", _n(sn, "product", "q") + ".out", _n(sn, "add", "iq"))
+        C[_n(sn, "wire", "g")] = {"op": "scale_dip", "inputs": [tot, _lit(G)]}
+        C[_n(sn, "wire", "x")] = {"op": "dip_x", "inputs": [{"from": _n(sn, "wire", "g") + ".out", "delay": 1}]}
+        C[_n(cn, "part")] = {"op": "carry", "inputs": [_n(sn, "wire", "x") + ".out"]}
+        cout = {}
+        for k in range(n):
+            src = _n(cn, "part") + ".out"
+            if k:
+                C[_n(cn, "wire", f"t{k}")] = {"op": f"carry@{k+1}", "inputs": [src]}
+                src = _n(cn, "wire", f"t{k}") + ".out"
+            C[_n(cn, "wire", f"k{k}")] = {"op": "x_of", "inputs": [src]}
+            C[f"decode{k}"] = {"use": dmod, "inputs": {"cord": _n(cn, "wire", f"k{k}") + ".out", "y": f"@y{k}"}}
+            cout[f"s{k}"] = {"type": "dip64", "source": f"decode{k}.s"}
+            cout[f"v{k}"] = {"type": "dip64", "source": f"decode{k}.v"}
+        mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
+                               "nodes": C, "outputs": cout}
+        D = {}
+        rs, rv = (sheet["scope"]["ports"][p]["range"] for p in ("s_k", "v_k"))
+        s_out = _demod(D, "@cord", "@y", win, 0, G, floor, rs, "s", dn)
+        v_out = _demod(D, "@cord", "@y", win, Q, G, floor, rv, "v", dn)
+        mods[dmod] = {"inputs": {"cord": "dip64", "y": "dip64"}, "nodes": D,
+                      "outputs": {"s": {"type": "dip64", "source": s_out}, "v": {"type": "dip64", "source": v_out}}}
 
     # /fish/joint: bend = AMP v y - GS s
     bend = wants[f"/{root}/joint/bend"]
@@ -264,8 +335,7 @@ def lower_twowant(sheet, plan):
     return board, gaps
 
 
-def _demod(nodes, cord, ref, win, quarter, G, floor, rng, tag):
-    want = "decode"
+def _demod(nodes, cord, ref, win, quarter, G, floor, rng, tag, want="decode"):
     r = ref
     if quarter:
         r = delay(nodes, ref, quarter, _n(want, "delay", f"{tag}q"))
@@ -293,7 +363,12 @@ def rederive(board):
             if "use" in node or "__" not in name:
                 continue
             want, label = name.split("__")[:2]
-            path = f"/{mpath}" if mpath.endswith(f"/{want}") else f"/{mpath}/{want}"
+            stage = None
+            if want.startswith("pass_"):
+                pid, stage = want[len("pass_"):].rsplit("_", 1)    # pass_<id>_<stage>: the pass is one unit
+                path = f"pass:{pid}"
+            else:
+                path = f"/{mpath}" if mpath.endswith(f"/{want}") else f"/{mpath}/{want}"
             row = out.setdefault(path, {"parts": set(), "ops": set()})
             if label == "part":
                 pid = board["parts"][node["op"]]["id"]
@@ -307,12 +382,20 @@ def rederive(board):
                 else:
                     row["parts"].add(pid)
             elif label in LABEL_OPS:
-                row["ops"].add(label)
+                row["ops"].add(f"{stage}:{label}" if stage else label)
     return {k: {"parts": sorted(v["parts"]), "ops": sorted(v["ops"])} for k, v in sorted(out.items())}
 
 
 def plan_view(plan, skip=()):
-    """The same view of the plan itself, for the round-trip comparison."""
-    return {ln["want"]: {"parts": sorted(b["id"] for b in ln["by"] if b["kind"] == "part"),
-                         "ops": sorted(b["op"] for b in ln["by"] if b["kind"] == "op")}
-            for ln in sorted(plan["lines"], key=lambda x: x["want"]) if ln["want"] not in skip}
+    """The same view of the plan itself, for the round-trip comparison. A pass is one unit
+    ("pass:<id>"); a line served only by passes is read back through its pass."""
+    def view(by):
+        return {"parts": sorted(b["id"] for b in by if b["kind"] == "part"),
+                "ops": sorted({b["op"] for b in by if b["kind"] == "op"})}
+    out = {ln["want"]: view(ln["by"]) for ln in sorted(plan["lines"], key=lambda x: x["want"])
+           if ln["want"] not in skip and not (ln["by"] and all(b["kind"] == "pass" for b in ln["by"]))}
+    for P in plan.get("passes", []):
+        if f"pass:{P['id']}" not in skip:    # ops per stage, as the board's node names carry them
+            out[f"pass:{P['id']}"] = {"parts": sorted(b["id"] for b in P["by"] if b["kind"] == "part"),
+                                      "ops": sorted({f"{b['stage']}:{b['op']}" for b in P["by"] if b["kind"] == "op"})}
+    return dict(sorted(out.items()))

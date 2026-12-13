@@ -1,6 +1,14 @@
 {
  "format": "wants-sheet",
  "judged_by": "pending: the clashes need a second reader or the owner (agent_shelf/DESIGN.md: the sentence-to-sheet step is the unreliable one)",
+ "preferences": [
+  {
+   "compare": "capability plan: pass share_channel (one cord) vs one relay per want",
+   "kind": "experimental condition",
+   "owner": "2026-12-13 09:58 and 11:00: not a requirement; the cord belongs to an optimisation pass. The sheet asks only that each joint hears steer and vigour apart",
+   "text": "one nerve cord"
+  }
+ ],
  "scope": {
   "id": "fish",
   "ports": {
@@ -119,6 +127,7 @@
           1
          ],
          "port": "bearing",
+         "reads": "sign",
          "tick": 1
         },
         {
@@ -128,6 +137,7 @@
           -0.05
          ],
          "port": "bearing",
+         "reads": "sign",
          "tick": 1
         }
        ],
@@ -166,6 +176,7 @@
           1.5
          ],
          "port": "s",
+         "reads": "sign",
          "tick": 2
         },
         {
@@ -175,6 +186,7 @@
           -0.05
          ],
          "port": "s",
+         "reads": "sign",
          "tick": 2
         }
        ],
@@ -213,6 +225,7 @@
           1.1
          ],
          "port": "v",
+         "reads": "magnitude",
          "tick": 0
         },
         {
@@ -222,6 +235,7 @@
           0.5
          ],
          "port": "v",
+         "reads": "magnitude",
          "tick": 0
         }
        ],
@@ -260,18 +274,17 @@
        "expect": [
         {
          "case": 0,
-         "interval": [
-          -1,
-          1
+         "flip": [
+          40,
+          48
          ],
-         "port": "c",
-         "tick": 40
+         "port": "c"
         }
        ],
-       "rules_out": "a clock that settles: c at tick t and t+8 must have opposite x sign once running",
+       "rules_out": "a clock that settles or runs at another period: x of c changes sign across half a period",
        "situations": [
         {
-         "note": "free running, no input",
+         "note": "no inputs; the ring's start-up kick is the host's",
          "tick": 0
         }
        ]
@@ -294,19 +307,29 @@
       "clash": {
        "expect": [
         {
-         "case": 0,
-         "interval": [
-          -1,
+         "differ": [
+          0,
           1
          ],
+         "min_gap": 0.05,
          "port": "y",
-         "tick": 11
+         "tick": 16
         }
        ],
-       "rules_out": "all joints in phase: joint k must lag joint 0 by k ticks",
+       "rules_out": "a chain that loses the beat before the tail or ignores its sign (a one-tick pulse travels as a bump, so the beat is held)",
        "situations": [
         {
-         "c": "one beat",
+         "c": [
+          0.5,
+          0
+         ],
+         "tick": 0
+        },
+        {
+         "c": [
+          -0.5,
+          0
+         ],
          "tick": 0
         }
        ]
@@ -325,61 +348,55 @@
    },
    {
     "id": "cord",
-    "ports": {
-     "head_sig": {
-      "code": "dip",
-      "range": [
-       -1.5,
-       1.5
-      ],
-      "role": "internal",
-      "sign": "G (s c(t) + v c(t-4)): steer on the clock, vigour on the quarter-turn clock",
-      "tick_ms": 20
-     }
-    },
-    "shares": [
-     {
-      "carries": [
-       "s",
-       "v"
-      ],
-      "channel": "head_sig",
-      "keep_apart": [
-       [
-        "s = +0.4, v = 0",
-        "s = 0, v = +0.4"
-       ],
-       [
-        "s = +0.4, v = 0.4",
-        "s = -0.4, v = 0.4"
-       ]
-      ],
-      "why": "both ride one cord; carriers a quarter turn apart keep them separable (arm shared_same merges them and must fail)"
-     }
-    ],
     "wants": [
      {
       "acts": [
-       "head_sig"
+       "s_k"
       ],
       "clash": {
        "expect": [
         {
          "case": 0,
          "interval": [
-          -1.5,
-          1.5
+          0.3,
+          0.55
          ],
-         "port": "head_sig",
-         "tick": 4
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 1,
+         "interval": [
+          -0.55,
+          -0.3
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.1,
+          0.1
+         ],
+         "port": "s_k",
+         "reads": "magnitude",
+         "tick": 40
         }
        ],
-       "rules_out": "one carrier for both (the two situations give the same cord signal)",
+       "rules_out": "a joint that loses the steer, flips it, scales it (a halved gain gives about 0.2), or hears vigour as steer (case 2)",
        "situations": [
         {
          "s": 0.4,
          "tick": 0,
-         "v": 0
+         "v": 0.4
+        },
+        {
+         "s": -0.4,
+         "tick": 0,
+         "v": 0.4
         },
         {
          "s": 0,
@@ -388,63 +405,21 @@
         }
        ]
       },
-      "does": "modulate",
-      "id": "send",
-      "params": {
-       "G": "1/2",
-       "quarter_ticks": 4
-      },
-      "paraphrases": {
-       "change": "Put only the steer on the cord.",
-       "keep": "Put both wishes on the cord so each can be told apart."
-      },
-      "senses": [
-       "s",
-       "v",
-       "c"
-      ]
-     },
-     {
-      "acts": [
-       "s_k",
-       "v_k"
-      ],
-      "clash": {
-       "expect": [
-        {
-         "case": 0,
-         "interval": [
-          -1.5,
-          1.5
-         ],
-         "port": "s_k",
-         "tick": 40
-        }
-       ],
-       "rules_out": "a cord that loses the signal by the tail joint (tracking rms, water/twowant.py)",
-       "situations": [
-        {
-         "head_sig": "step to 0.5",
-         "tick": 0
-        }
-       ]
-      },
       "does": "relay",
-      "id": "carry",
+      "id": "carry_steer",
       "params": {
        "joints": 12
       },
       "paraphrases": {
-       "change": "Carry the signal only to the first joint.",
-       "keep": "Carry the head's signal to every joint."
+       "change": "Every joint learns how hard to swim.",
+       "keep": "Every joint learns which way the head wants to turn."
       },
       "senses": [
-       "head_sig"
+       "s"
       ]
      },
      {
       "acts": [
-       "s_k",
        "v_k"
       ],
       "clash": {
@@ -452,10 +427,11 @@
         {
          "case": 0,
          "interval": [
-          0.2,
-          0.6
+          0.8,
+          1.2
          ],
-         "port": "s_k",
+         "port": "v_k",
+         "reads": "magnitude",
          "tick": 40
         },
         {
@@ -465,37 +441,50 @@
           0.6
          ],
          "port": "v_k",
+         "reads": "magnitude",
+         "tick": 40
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.1,
+          0.1
+         ],
+         "port": "v_k",
+         "reads": "magnitude",
          "tick": 40
         }
        ],
-       "rules_out": "decoding vigour as steer (the keep_apart pair read the same)",
+       "rules_out": "a joint that loses the vigour or hears steer as vigour (case 2)",
        "situations": [
         {
-         "s": 0.4,
+         "s": 0,
          "tick": 0,
-         "v": 0
+         "v": 1.0
         },
         {
          "s": 0,
          "tick": 0,
          "v": 0.4
+        },
+        {
+         "s": 0.4,
+         "tick": 0,
+         "v": 0
         }
        ]
       },
-      "does": "demodulate",
-      "id": "decode",
+      "does": "relay",
+      "id": "carry_vigour",
       "params": {
-       "floor": "1/1000",
-       "window_ticks": 16
+       "joints": 12
       },
       "paraphrases": {
-       "change": "Each joint reads one mixed value.",
-       "keep": "Each joint reads steer and vigour back from its own beat."
+       "change": "Every joint learns which way to turn.",
+       "keep": "Every joint learns how hard to swim."
       },
       "senses": [
-       "s_k",
-       "v_k",
-       "y"
+       "v"
       ]
      }
     ]
@@ -512,24 +501,53 @@
         {
          "case": 0,
          "interval": [
-          -1,
-          1
+          0.19,
+          0.21
          ],
          "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 1,
+         "interval": [
+          0.07,
+          0.09
+         ],
+         "port": "bends",
+         "reads": "magnitude",
+         "tick": 0
+        },
+        {
+         "case": 2,
+         "interval": [
+          -0.13,
+          -0.11
+         ],
+         "port": "bends",
+         "reads": "magnitude",
          "tick": 0
         }
        ],
-       "rules_out": "vigour that does not change the wave's size: case 0 bends 2.5x case 1",
+       "rules_out": "vigour that does not scale the wave (0.2 vs 0.08), or steer leaning the wrong way (-0.12)",
        "situations": [
         {
          "s_k": 0,
          "tick": 0,
-         "v_k": 1
+         "v_k": 1,
+         "y": 0.5
         },
         {
          "s_k": 0,
          "tick": 0,
-         "v_k": 0.4
+         "v_k": 0.4,
+         "y": 0.5
+        },
+        {
+         "s_k": 1,
+         "tick": 0,
+         "v_k": 0,
+         "y": 0.5
         }
        ]
       },
@@ -554,6 +572,7 @@
   ]
  },
  "sentence": "A fish that steers toward food it sees and swims harder while food is in sight, sending both wishes down one nerve cord to its twelve joints.",
- "source": "water/twowant.py (arm shared_wave); hand-written from the code by claude:1esl7q, 2026-12-13",
- "version": 1
+ "source": "water/twowant.py; v2 (12-13): sharing the cord moved from the sheet to the plan's share_channel pass, per the owner",
+ "version": 1,
+ "written_by": "claude:1esl7q"
 }

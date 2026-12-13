@@ -248,6 +248,7 @@ function show(state) {
   const { curl, walk, roll } = state.energySpent;
   $('energySpent').textContent = [curl, walk, roll].map(value => (value * 100).toFixed(1) + '%').join(' / ');
   $('speed').textContent = state.speed.toFixed(2) + ' m/s';
+  $('rollWork').textContent = (state.rollJoules * 1000).toFixed(0) + ' mJ · ' + (100 * state.heightClimbed).toFixed(1) + ' cm climbed';
   $('scent').textContent = percent(state.senses.scent);
   const { scentChange, rollShift } = state.senses;
   const delta = Math.round(100 * rollShift);
@@ -292,7 +293,7 @@ function restart() {
   const mind = mode === 'original' ? null : implant(seed, mode !== 'cut', mode === 'extended');
   bug = createPillbug({ world, mind, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
-    scentMode: $('scentMode').value, seed });
+    scentMode: $('scentMode').value, seed, rollCost: 'motor' });
   resetNose();
   trail = [];
   budget = startTime = 0;
