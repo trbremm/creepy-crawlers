@@ -31,6 +31,7 @@ readable, and every school that passes makes the next one smaller. That is what 
 - **Creature builder.** Start from the creature brief and the shelf datasheets. Compose frozen parts, standard ports and verified geometric operations. Check the assembled behavior in the live body. If a capability is missing, give the school worker the first uncertain link, the signal the animal can actually observe, the required timing and the consumer's pass condition. A reference behind the intended port can keep the rest of the body testable.
 - **School worker.** Own the missing operation or reaction at that port. Reuse compatible parts and geometry. If the assignment calls for learning, make the frozen part carry the target operation at runtime. Supply the reproducible school, settings, all seed outcomes, frozen checkpoint and standard readout. First test it on fresh isolated inputs or fixed histories. Then enable it at the same port and test it with the surrounding board frozen, where the body is available.
 - **Supervisor.** State at assignment time whether success means assembly, scaffold evidence or a learned replacement. Set the acceptance test before running. Trace the live path, check which state and decisions the deployed part actually carries, and verify that the reference and any task-specific fallback for that capability are disconnected during the replacement trial. Carry other active scaffolds forward in the handoff.
+- **[Specialist coordinator](SPECIALIST_COORDINATOR.md).** Keep the domain adviser independent of the lab's prior results. Ask the project specialist which shelf operation or earlier failure bears on the same question. Record both predictions, exchange objections and test what would distinguish them.
 - **Reviewer.** Check the worker's claim against the code and evidence. Steer the worker when a finding changes the current experiment. Give remaining handwritten runtime dependencies a port and a retirement test in the replacement backlog. [Reviewer role](REVIEWER.md) · [Replacement backlog](BACKLOG.md)
 
 A shelf handoff is complete when the next builder can load the part from its datasheet and test it through the same port without reconstructing the school or the experiment.
@@ -103,7 +104,7 @@ Freeze the reaction and present the fish on either side in fresh scenes. Read th
 
 Keep the surprising case beside a nearby success. Where do they first diverge? Describe the operation needed there in terms another creature could share. “Replace a stored sign by tick six” gives you more to look for than “improve antenna steering.”
 
-Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md) and earlier failures for that operation. Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
+Search [parts by capability](volumes/SHELVES.md), [datasheets](PARTS.md), [lessons](LESSONS.md) and earlier failures for that operation (`python lookup.py <operation>` does all of them). Look at how a part was joined, clocked or read. Even a failed assembly can suggest a control. Check the candidate against the signals actually available and the consumer's deadline.
 
 If a candidate could change the decision, try the smallest matched comparison on the saved cases with the rest frozen. In the next prediction or handoff, say what the shelf suggested or which specific mismatch ruled it out. Revisit the search when the evidence changes the job. Repeating the same lookup for every seed adds little.
 
@@ -153,7 +154,8 @@ they average far below it, σ is too large.
 - [ ] Principle behind this experiment and the observation that would change the next step
 - [ ] For behavior, record cue, need, urge at the port, and its rise and release criteria. For a supporting operation, record its input, output and accuracy bar.
 - [ ] For behavior, test the frozen urge in a fresh body situation and compare with the same situation with the urge held neutral
-- [ ] Shelf checked: which frozen parts it stands on; which operation could replace it
+- [ ] Lookup done (`python lookup.py <operation>`): lessons by id that apply ([LESSONS.md](LESSONS.md)), shelf parts it stands on, which operation could replace it
+- [ ] A lesson this result teaches, if it would change someone else's next decision, added as one line to LESSONS.md
 - [ ] Identify handwritten scaffolds, what each supplies during training or live use, and the same-port comparison that would retire it.
 - [ ] Trace the deployed target port and run the frozen replacement with its teacher and fallback disconnected. Record fixed-input and live evidence separately.
 - [ ] Port meaning, reachable input range, measured delay, and expected behavior after a change, release or overwrite

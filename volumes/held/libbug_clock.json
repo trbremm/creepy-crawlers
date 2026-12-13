@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "description": "The clock ring of critters library bug B (library/compose.py Ring): seven wave_invert_s2 slices closed on themselves (volumes/assemblies/libbug_clock_B.json). The body supplies the kick (a half sine, (sin(pi t / 8), 0) for t < 8) and the time switch closed = 1 from tick 8; after that the field hears the last slice one tick late (a tap). Output: the clock (field slice x). Kept in volumes/held/: wave_invert_s2 has summed links, so the board gate refuses it.",
+ "parts": {
+  "clock": {
+   "kernel": "strip",
+   "id": "libbug_clock_B",
+   "density": 1
+  }
+ },
+ "entry": "clock",
+ "modules": {
+  "clock": {
+   "inputs": {
+    "kick": "arrow64",
+    "closed": "dip64"
+   },
+   "nodes": {
+    "field": {
+     "op": "switch",
+     "inputs": [
+      "@closed",
+      {
+       "from": "t7.out",
+       "delay": 1
+      },
+      "@kick"
+     ]
+    },
+    "ring": {
+     "op": "clock",
+     "inputs": [
+      "field.out"
+     ]
+    },
+    "t7": {
+     "op": "clock@7",
+     "inputs": [
+      "ring.out"
+     ]
+    },
+    "x": {
+     "op": "x_of",
+     "inputs": [
+      "ring.out"
+     ]
+    }
+   },
+   "outputs": {
+    "clock": {
+     "type": "dip64",
+     "source": "x.out"
+    }
+   }
+  }
+ }
+}

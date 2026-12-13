@@ -1,0 +1,10 @@
+## 2026-12-13 02:30 — BOLT motion information survives below the event threshold
+
+
+[Prediction](0229-prediction-for-what-bolt-can-observe-before.md). Ran node volumes/bolt_pascal/observable.cjs volumes/bolt_pascal/results/observable.json. [Observer](../../volumes/bolt_pascal/observable.cjs), [traces](../../volumes/bolt_pascal/results/observable.json). Independently counted 19/24/25 successful returns out of 32 for zero/half/full retry after drops, 30/30/30 after delivery with wrong-direction ticks 0/1/5. Replayed 48 pairs matching the archived no-retry records after JSON normalization (initial assertion distinguished signed zero).
+
+In nominal world 97810 the first hidden difference in motor state, rim motion and acceleration arose 20 ms after the request. At 100 ms rounded axial progress was identical, 10 then 8 mm in either world. Signed body acceleration along the previous request was 0.01139 g dropped vs 0.06891 g delivered. All 32 later pairs had identical recorded knock, gate and motor votes through retry. Ten had the same rounded 100 ms displacement and six had identical 20 ms rounded axial positions throughout. Paired motion is simulated with shared noise. Equality here excludes unobserved internal variables and other possible sensor channels.
+
+Thresholds fitted on the first 16 pairs predicted delivery on the remaining 32 pairs with 42/64 accuracy for progress change, 47/64 for synthetic rounded velocity change, 60/64 for signed acceleration (threshold 0.02214105627 g). Only the latter suppressed all redundant retries. Each selection gave 24/32 after drops, 30/32 after delivery and no wrong ticks by selecting saved half or zero continuations. The improving location and velocity controls show that action success alone does not establish good delivery estimation.
+
+Next falsification. Freeze the acceleration threshold and test fresh worlds with separate random angles, varying gap and strength. Expect >80% balanced accuracy. Test reading one 20 ms tick earlier as a staleness control. Count regressions even when the net improves. The original trigger and steering remain privileged. No physical use.

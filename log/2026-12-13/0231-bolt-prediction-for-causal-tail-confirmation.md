@@ -1,0 +1,3 @@
+## 2026-12-13 02:31 — BOLT prediction for causal tail confirmation before packet delivery
+
+Challenge. A .19 g one-sample spike already defeats the latched edge. A .24 g spike exactly matches the first knock sample. At that instant a causal detector seeing only the supplied packet cannot reject it. Predict that waiting for one opposite tail sample will reject most spikes but lose one phase for the first deadline. Freeze the rule at the projection of next-minus-pre onto peak-minus-pre below -0.10 of peak energy. Confirm both knocks, preserve their common one-tick delay and run the unchanged late-memory rule. Score confirmation available by the original host deadline. No threshold search. Treat the required fast samples as hypothetical.

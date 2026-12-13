@@ -3,6 +3,7 @@ Every entry is one file, log/<day>/<HHMM>-<slug>.md, so sessions on different br
 and merges of the log cannot conflict. The day folder lists entries in time order by file name.
    python log/new.py "Title of the entry"        -> creates the file with its '## <day> <HH:MM> — <title>' heading and prints its path
    python log/new.py "Title" --time 14:05         -> a stamp other than now (e.g. for an entry written after the fact; say so in it)
+It also writes the closest lessons and shelf parts for the title (python lookup.py) into an HTML comment at the top, and prints them.
 Stamps are Europe/Amsterdam time (the owner's clock), on any machine. Write the body into the printed file; later additions to the same
 entry go into the same file. Never edit another session's entry file; add a new entry that refers to it instead."""
 import os, re, sys, datetime
@@ -32,8 +33,22 @@ def main():
     folder = os.path.join(DIR, day); os.makedirs(folder, exist_ok=True)
     base = f"{hm.replace(':', '')}-{slug(title)}"; path = os.path.join(folder, base + '.md'); k = 2
     while os.path.exists(path): path = os.path.join(folder, f'{base}-{k}.md'); k += 1
-    with open(path, 'w', encoding='utf-8', newline='\n') as f: f.write(f'## {day} {hm} — {title}\n\n')
+    hint = lookup_hint(title)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(f'## {day} {hm} — {title}\n\n')
+        if hint:                                                   # invisible on the page; the writer sees it while filling the entry
+            f.write('<!-- ' + hint.replace('--', '-') + '\nName the lesson or shelf part you reuse, or the mismatch that rules it out. -->\n\n')
     print(os.path.relpath(path, os.path.dirname(DIR)).replace(os.sep, '/'))
+    if hint: print(hint, file=sys.stderr)
+
+
+def lookup_hint(title):
+    """Closest lessons and shelf jobs for this title (lookup.py, owner 2026-12-13: reuse what the project already learned)."""
+    try:
+        sys.path.insert(0, os.path.dirname(DIR)); import lookup
+        return lookup.brief(title, out=None)
+    except Exception:
+        return ''
 
 
 if __name__ == '__main__':

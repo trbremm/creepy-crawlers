@@ -1,0 +1,323 @@
+{
+  "eligible": 24,
+  "clusters": 8,
+  "beyond": 288,
+  "matches": {
+    "all": {
+      "pairs": 498,
+      "worlds": 24,
+      "clusters": 8,
+      "early": {
+        "win": 276,
+        "tie": 0,
+        "lose": 222,
+        "mean": -0.02327194454175903
+      },
+      "final": {
+        "win": 250,
+        "tie": 0,
+        "lose": 248,
+        "mean": -0.4205338093201864
+      }
+    },
+    "sameDelivery": {
+      "pairs": 431,
+      "worlds": 24,
+      "clusters": 8,
+      "early": {
+        "win": 256,
+        "tie": 0,
+        "lose": 175,
+        "mean": 0.002993591661884593
+      },
+      "final": {
+        "win": 221,
+        "tie": 0,
+        "lose": 210,
+        "mean": -0.01695937389575934
+      }
+    },
+    "samePush": {
+      "pairs": 2,
+      "worlds": 2,
+      "clusters": 2,
+      "early": {
+        "win": 2,
+        "tie": 0,
+        "lose": 0,
+        "mean": 0.6055380898633
+      },
+      "final": {
+        "win": 2,
+        "tie": 0,
+        "lose": 0,
+        "mean": 10.176607299639787
+      }
+    },
+    "both": {
+      "pairs": 164,
+      "worlds": 22,
+      "clusters": 8,
+      "early": {
+        "win": 102,
+        "tie": 0,
+        "lose": 62,
+        "mean": 0.0056564904916847555
+      },
+      "final": {
+        "win": 77,
+        "tie": 0,
+        "lose": 87,
+        "mean": 0.0981798382356705
+      }
+    }
+  },
+  "scores": {
+    "never": {
+      "n": 432,
+      "returns": 305,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 14,
+      "retries": 0,
+      "wrong": 0,
+      "effort": 0,
+      "early": 0,
+      "final": 0
+    },
+    "always": {
+      "n": 432,
+      "returns": 325,
+      "rescues": 20,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 432,
+      "wrong": 53,
+      "effort": 5400000,
+      "early": 0.603787833005572,
+      "final": 4.17749460126485
+    },
+    "acc": {
+      "n": 432,
+      "returns": 319,
+      "rescues": 14,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 144,
+      "wrong": 0,
+      "effort": 1800000,
+      "early": 0.19711049254834592,
+      "final": 1.9096979981402025
+    },
+    "relaxed": {
+      "n": 432,
+      "returns": 321,
+      "rescues": 16,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 280,
+      "wrong": 0,
+      "effort": 3500000,
+      "early": 0.3372976925457459,
+      "final": 2.8890461628738846
+    },
+    "guarded": {
+      "n": 432,
+      "returns": 321,
+      "rescues": 16,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 264,
+      "wrong": 0,
+      "effort": 3300000,
+      "early": 0.30866118458778463,
+      "final": 2.738996685924647
+    }
+  },
+  "restricted": {
+    "never": {
+      "n": 288,
+      "returns": 235,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 0,
+      "wrong": 0,
+      "effort": 0,
+      "early": 0,
+      "final": 0
+    },
+    "always": {
+      "n": 288,
+      "returns": 241,
+      "rescues": 6,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 288,
+      "wrong": 53,
+      "effort": 3600000,
+      "early": 0.6100160106858386,
+      "final": 3.401694904686968
+    },
+    "acc": {
+      "n": 288,
+      "returns": 235,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 0,
+      "wrong": 0,
+      "effort": 0,
+      "early": 0,
+      "final": 0
+    },
+    "relaxed": {
+      "n": 288,
+      "returns": 237,
+      "rescues": 2,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 136,
+      "wrong": 0,
+      "effort": 1700000,
+      "early": 0.21028079999609967,
+      "final": 1.4690222471005232
+    },
+    "guarded": {
+      "n": 288,
+      "returns": 237,
+      "rescues": 2,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 120,
+      "wrong": 0,
+      "effort": 1500000,
+      "early": 0.1673260380591577,
+      "final": 1.2439480316766673
+    }
+  },
+  "drop": {
+    "never": {
+      "n": 216,
+      "returns": 126,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 14,
+      "retries": 0,
+      "wrong": 0,
+      "effort": 0,
+      "early": 0,
+      "final": 0
+    },
+    "always": {
+      "n": 216,
+      "returns": 146,
+      "rescues": 20,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 216,
+      "wrong": 0,
+      "effort": 2700000,
+      "early": 0.7447429633406104,
+      "final": 6.57773580242349
+    },
+    "acc": {
+      "n": 216,
+      "returns": 140,
+      "rescues": 14,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 120,
+      "wrong": 0,
+      "effort": 1500000,
+      "early": 0.39407103413799255,
+      "final": 3.8756438148823498
+    },
+    "relaxed": {
+      "n": 216,
+      "returns": 142,
+      "rescues": 16,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 183,
+      "wrong": 0,
+      "effort": 2287500,
+      "early": 0.6165630125438517,
+      "final": 5.650032229641495
+    },
+    "guarded": {
+      "n": 216,
+      "returns": 142,
+      "rescues": 16,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 183,
+      "wrong": 0,
+      "effort": 2287500,
+      "early": 0.6165630125438517,
+      "final": 5.650032229641495
+    }
+  },
+  "lost": {
+    "never": {
+      "n": 216,
+      "returns": 179,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 0,
+      "wrong": 0,
+      "effort": 0,
+      "early": 0,
+      "final": 0
+    },
+    "always": {
+      "n": 216,
+      "returns": 179,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 216,
+      "wrong": 53,
+      "effort": 2700000,
+      "early": 0.4628327026705331,
+      "final": 1.7772534001062075
+    },
+    "acc": {
+      "n": 216,
+      "returns": 179,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 24,
+      "wrong": 0,
+      "effort": 300000,
+      "early": 0.00014995095869934575,
+      "final": -0.05624781860194475
+    },
+    "relaxed": {
+      "n": 216,
+      "returns": 179,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 97,
+      "wrong": 0,
+      "effort": 1212500,
+      "early": 0.0580323725476399,
+      "final": 0.1280600961062765
+    },
+    "guarded": {
+      "n": 216,
+      "returns": 179,
+      "rescues": 0,
+      "losses": 0,
+      "lostVsAcc": 0,
+      "retries": 81,
+      "wrong": 0,
+      "effort": 1012500,
+      "early": 0.000759356631717338,
+      "final": -0.17203885779219796
+    }
+  }
+}

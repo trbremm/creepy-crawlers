@@ -76,10 +76,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .s-foot circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 </style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
 </head>
 <body>
-<style id="cc-home-style">.cc-home{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 12px;padding:5px 12px 5px 10px;border:1px solid #ddd2bf;border-radius:999px;background:#fbf8f1;color:#7a3b1e;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;position:relative;z-index:50}.cc-home:hover{background:#7a3b1e;color:#fbf8f1;border-color:#7a3b1e}.cc-home svg{width:15px;height:15px}@media (prefers-color-scheme:dark){.cc-home{background:#211c16;border-color:#3a3128;color:#d9925f}.cc-home:hover{background:#d9925f;color:#211c16}}</style>
-<a class="cc-home" href="../" title="Back to the home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M4 6.5V13.5h3V10h2v3.5h3V6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</a>
 <div class="wrap">
 <p class="num">Volumetric networks · the method</p>
 <h1>How it works</h1>
@@ -272,6 +272,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <h2>How the numbers are found</h2>
 <p>Plain Python and NumPy on a 4-core laptop, with PyTorch for the memory schools and the point-cloud volumes. Most parts are trained by a simple evolution strategy: try small random changes in pairs (+ and −), rank how they score, and step towards the better ones. The parts are small enough (from 20 to about 600 numbers) that this works without gradients through the body.</p>
 <p>Most claims rest on 3 or more seeds, and a claim that rests on fewer says so. Record the prediction before running. Report independent training seeds separately from checkpoints, worlds and repeated readings.</p>
+<p id="lessons"><b>What the project already learned</b> is kept short on purpose: one line per lesson, each with the experiment that taught it, in <a href="https://github.com/trbremm/creepy-crawlers/blob/main/LESSONS.md">LESSONS.md</a> (at most 80; wrong ones are retired with the reason, not deleted). Before designing a school or wiring a board, every agent runs <code>python lookup.py</code> with the operation it needs, which searches those lessons together with the shelf of trained parts, their datasheets, the worked examples, the open leads and the lab notebook, and then says in its prediction which part or lesson it reused. The lessons are built like the creatures&rsquo; reflexes: each has a cue (the files or part names it guards), a reaction and the evidence that taught it, so a change to the field-part code or a wiring of a shelf adder fires the lessons that guard them, at the moment of the change, without anyone reading the list.</p>
 </section>
 
 <section class="ch" id="density">

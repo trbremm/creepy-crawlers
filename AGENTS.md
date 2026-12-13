@@ -9,10 +9,19 @@ Read the linked guide as your operating prompt when asked to take a role. The wo
 | Act as a DIRECTOR for [outcome]. | [DIRECTOR.md](DIRECTOR.md) | Own the requested outcome through verification and merge any scoped repository changes into main. |
 | Act as an INTEGRATOR for [scope]. | [CODE_INTEGRATOR.md](CODE_INTEGRATOR.md) | Verify recent work, merge supported changes into main, and publish and check the affected toys. |
 | Act as a SUPERVISOR for [scope]. | [SUPERVISOR.md](SUPERVISOR.md) | Coordinate research, track dependencies, and use each result to choose the next question. |
+| Act as a SPECIALIST COORDINATOR for [question]. | [SPECIALIST_COORDINATOR.md](SPECIALIST_COORDINATOR.md) | Compare independent domain and project advice, exchange objections and test the first disagreement. |
 | Act as a RESEARCHER for [scope]. | [RESEARCHER.md](RESEARCHER.md) | Run a focused comparison and report what it supports, where it breaks, and what to test next. |
 | Act as a REVIEWER for [scope]. | [REVIEWER.md](REVIEWER.md) | Check the live evidence, steer an active worker or queue a handwritten part for replacement. |
 
-When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. If the worker starts with a fresh context, name the repository and link the guide explicitly. State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
+When delegation is authorized, use the same role phrases in worker prompts. Give each worker a narrower scope, the starting revision and worktree or files it owns, the expected evidence or deliverable, and a stopping condition. Give fresh project workers the repository and guide. For a blind domain adviser, the coordinator keeps the repository details and sends only the self-contained [domain brief](SPECIALIST_COORDINATOR.md#briefs-to-copy). State any permissions the worker needs. Director and Integrator assignments authorize publishing and merging within scope unless the owner limits the assignment. Delegation and publication by other roles require their own authorization.
+
+## Before you build: look up, then say what you reused (owner, 2026-12-13)
+
+Agents kept relearning lessons and rebuilding parts the shelf already had. Every role does this at the moment of decision, not after:
+
+1. **Look up** the operation you are about to school, wire, tune or verify: `python lookup.py <words>` searches [LESSONS.md](LESSONS.md), the shelf, PARTS.md, SCHOOLS.md, the pool and debt items, and the log in one go. Lessons work like the creatures' reflexes: each has a cue (the files or part names it guards), so `python lookup.py --diff` fires the ones your branch touches, `log/new.py` and `debt/pool.py submit` fire them on your title and edits, and CI prints them on every PR.
+2. **Say what it suggested** in the prediction entry and the PR: the shelf part or lesson you reuse (`L03 checked: adder fed at scale 2`), or the mismatch that rules it out. "Nothing relevant" is an answer; silence is not.
+3. **Leave a lesson** when a result would change someone else's next decision: one line in [LESSONS.md](LESSONS.md) with its evidence, in the same PR. Retire a lesson that turned out wrong (`wrong:` + evidence) instead of deleting it. `python lookup.py --check` runs in `repo-checks`; Give a new lesson a cue (`fires on:`) so it reaches the next worker where they work. When a prediction fails, the surprise reopens learning: `python lookup.py --harvest` lists recent log lines that sound like lessons.
 
 ## Merge gate on main (owner, 2026-12-12)
 
@@ -44,9 +53,23 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 - **Claim before you work on one, and close it in the same PR as the fix** (`python debt/note.py <item> claim|close --by …`). Claims with no note for 48 hours may be taken over. A claim decides who edits the code it names; unclaimed code is open to all.
 - Items that need a change of direction or rule `ask` the owner and wait.
 
+## The site (docs/, 2026-12-13)
+
+Every page follows [docs/style/SITE.md](docs/style/SITE.md): one registry (`docs/pages.json`), one stylesheet and shell (`docs/style/site.css`, `site.js`), the owner's pyrography drawing kit, and plain words for a general reader at the page's level. Only method, schools, journal, notes and labs are elaborate.
+
+- Start a page from `docs/style/templates/` (toy or reading page). Register it in `docs/pages.json`, then run `python docs/tools/site.py build` to regenerate the landing buttons and the top bar's registry.
+- `python docs/tools/site.py check` runs in `repo-checks` and fails on an unregistered page, a stale landing page, a page without the shell, a broken relative link or mojibake.
+- With every result: a journal line, the page it belongs to, and a current landing card (rank `feature` for the most alive toys; `archive` for dropped lines). Visual leftovers go in `debt/tech/2026-12-13-site-health-pages-still-carry-their-own-css.md`.
+
 ## Research working agreements
 
+Before making a page, including a standalone notebook or local HTML demo, read the [page rules](docs/README.md#rules-for-every-page-owner-2026-12-08) and [drawing guide](docs/style/STYLE.md). Start from a nearby toy. Give the owner something they can change in the running experiment and check that it changes what happens next. Put recorded comparisons and checkpoint choices in the lab. Open the delivered page itself and try the controls.
+
 For coordinated assignments across linked worktrees, check the [local queue](LAB.md) with `python lab.py list`. Claim once in the assigned worktree. Keep shared debt claims and verification verdicts in their existing channels.
+
+The [original moiré research](MOIRE_HISTORY.txt) asks how overlapping patterns carry relationships across scales. When a result looks surprisingly good, look for a leak first. Check that the rival gets the same information, reset state between independent trials and account for work moved into the readout.
+
+When information seems to disappear, ask what the next part needs to recover. Did we lose the value, the relationship, the index that locates it, or the ability to read it? [Change one at a time](SPECIALIST_COORDINATOR.md#did-we-lose-the-index-to-meaning). Try the next operation on two states the current summary merges. The [hive backlog](agent_shelf/BACKLOG.md) gives examples.
 
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
 

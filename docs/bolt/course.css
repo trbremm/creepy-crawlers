@@ -4,13 +4,16 @@ body.bolt-page {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.35 system-ui, sans-serif;
 }
 .bolt-workspace {
   width: min(1280px, 100%);
-  height: 100%;
+  flex: 1 1 0;
+  min-height: 0;
   margin-inline: auto;
   padding: 8px clamp(8px, 2.5vw, 24px) 10px;
   display: grid;
@@ -164,4 +167,28 @@ output, .stats, .row { font-variant-numeric: tabular-nums }
   .bolt-workspace { padding-block: 4px; gap: 4px }
   h1 { font-size: 25px }
   .bolt-title img { width: 25px; height: 25px }
+}
+
+/* Phones (owner 12-13: "BOLT aspect should adapt to the device"): stop fitting
+   everything into one screen. The page scrolls, and each board takes the full
+   width at its own aspect, so the arena is as wide as the phone. */
+@media (max-width: 700px) and (orientation: portrait), (max-width: 520px) {
+  body.bolt-page { height: auto; min-height: 100dvh; overflow: visible }
+  .bolt-workspace { flex: none; grid-template-rows: auto auto auto }
+  .bolt-panels { grid-template: auto / minmax(0, 1fr) }
+  .boards, .energy-layout, .context-layout { grid-template-rows: auto auto }
+  .arena-panel, .energy-stage, #context-recall { overflow: visible }
+  .arena-viewbox { container-type: normal }
+  #arena { width: 100% }
+  #energy-plot { height: auto; aspect-ratio: 4 / 3 }
+  #context-board { height: auto; aspect-ratio: 1 / 1 }
+  .live-settings, .energy-settings, .context-notes { overflow: visible }
+  .site-nav { gap: 5px; font-size: .78rem }
+  .site-nav a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap }
+  .scoreboard { grid-template-columns: minmax(0, 1fr) }
+  .pilot-score + .pilot-score { border-top: 1px dashed var(--line) }
+  .pilot-score h2 { font-size: .9rem; white-space: nowrap }
+  .panel .row { gap: 6px }
+  .panel .row button { flex: 1 1 auto }
+  .panel .row strong { flex: 1 0 100% }
 }

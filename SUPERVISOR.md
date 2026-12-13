@@ -13,7 +13,9 @@ Replace `[TOPIC]` with the question or line of work you want to pursue. Add a st
 
 Check `python lab.py list` in the [local queue](LAB.md) before assigning work across linked worktrees. Reuse or add an item with the next test and dependencies. Claim it with the worker name and assigned worktree and include its key in the handoff. Resolve it with evidence after review. Keep exploratory sketches in the notebook.
 
-Supervise the requested topic. Read `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, and `BACKLOG.md` before assigning work. Use `SCHOOLS.md`, `PARTS.md`, and the relevant experiment logs to choose the next test. Check which chats and branches already cover the topic. Reuse verified work and route independent questions to separate worktrees.
+When a project assumption needs an independent challenge and delegation is authorized, use the [specialist coordinator](SPECIALIST_COORDINATOR.md). Give the project worker the usual revision and evidence. Give the outside adviser only the observable problem. Keep the two first predictions separate and retain any unresolved disagreement in the handoff.
+
+Supervise the requested topic. Read `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, and `BACKLOG.md` before assigning work. Run `python lookup.py <operation>` and read the lessons it returns ([LESSONS.md](LESSONS.md)); use `SCHOOLS.md`, `PARTS.md`, and the relevant experiment logs to choose the next test. Put the lessons and parts that bear on an assignment into its brief. Check which chats and branches already cover the topic. Reuse verified work and route independent questions to separate worktrees.
 
 Define a concrete decision for each worker. Give them the evidence and exact revision they need, the ports or files they own, the comparison to run, and the result that would end their assignment. For dependent tasks, agree on the shared port and its units before integration. While a dependency is pending, let workers prepare independent fixtures or verify prior results.
 
@@ -44,6 +46,7 @@ Decision: done, continue, or blocked
 Assignment: shelf assembly, scaffold experiment, or school
 Capability and port: inputs, output, frame or units, tick and state behavior
 Runtime source: shelf part, geometry, checkpoint and readout, or active scaffold
+Lookup: lessons and shelf parts checked (`python lookup.py`), which were reused, which ruled out and why
 School, if applicable: reproducible command, all seed outcomes, frozen checkpoint
 Evidence: prediction, outcome, and test scope
 Verification: commands, fixed-input and live results, and which reference or fallback was disconnected

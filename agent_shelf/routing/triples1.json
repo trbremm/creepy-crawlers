@@ -1,0 +1,2018 @@
+{
+  "0-0-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-0-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 14 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "0-1-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 14 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-0-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 35 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "1-1-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 35 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-0-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 41 flags and Pat captured 17 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "2-1-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 17 flags and Pat captured 41 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-0-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 38 flags and Pat captured 19 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-ADD-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did they capture altogether?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "GAP",
+    "tokens": 3,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-GAP-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. By how many flags did the winner beat the other player?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-0": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; GAP for the absolute difference; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-1": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the sum; MAX for the larger number; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-10": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-11": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-2": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; ADD for the sum; MAX for the larger number. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-3": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the absolute difference; MAX for the larger number; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-4": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; ADD for the sum; GAP for the absolute difference. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-5": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. MAX for the larger number; GAP for the absolute difference; ADD for the sum. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-6": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-7": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. ADD for the combined count of both contestants; MAX for the winner's own count, the winning score; GAP for the winning margin, how far ahead the winner finished. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-8": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; ADD for the combined count of both contestants; MAX for the winner's own count, the winning score. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "MAX",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  },
+  "3-1-MAX-9": {
+    "prompt": "<|im_start|>system\nChoose the requested operation. Return only its label. GAP for the winning margin, how far ahead the winner finished; MAX for the winner's own count, the winning score; ADD for the combined count of both contestants. Do not calculate.<|im_end|>\n<|im_start|>user\nKit captured 19 flags and Pat captured 38 flags. How many flags did the winner capture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "ADD",
+    "tokens": 2,
+    "grammar": "root ::= \"ADD\" | \"GAP\" | \"MAX\"",
+    "stop": "eos"
+  }
+}

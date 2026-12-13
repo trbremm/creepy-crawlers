@@ -1,0 +1,5 @@
+## 2026-12-13 08:56 — Specialist coordination and the local hive research backlog
+
+The [original account](../../MOIRE_HISTORY.txt) is preserved as supplied. The [specialist coordinator](../../SPECIALIST_COORDINATOR.md) collects independent predictions, exchanges objections and checks them against the same trace. Project roles now point to the workflow and distinguish missing information from losing the address or readout. The [hive backlog](../../agent_shelf/BACKLOG.md) starts with a fixed ending and separates example assignment order from answer order. It also connects the two-cell test to the earlier counter and records the fly adder as a gain control.
+
+Documentation only. Compared the history file hash with the attachment, checked new local links and anchors and ran python -B -m unittest test_information in agent_shelf/information and python -B -m unittest test_channel test_director test_intent in agent_shelf/routing. All 18 passed. No new inference, live experiment or verification verdict.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the animal does · Creepy crawlers</title>
+<!-- Template for a toy (docs/style/SITE.md). Copy to docs/<name>/index.html, register it in docs/pages.json,
+     run python docs/tools/site.py build. Paths below assume one folder deep (../style/). -->
+<style>
+/* the page's own classes only; colours come from the tokens in site.css (var(--ink), var(--moss), ...) */
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Creature · simulated</p>
+  <h1 class="cc-title">What the animal does</h1>
+  <p class="cc-lede">One or two plain sentences: what it senses, what it wants, what you can do to it.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="stage" width="900" height="600" aria-label="Describe the live view"></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><label>Speed</label>
+          <span class="cc-seg"><button class="cc-btn on" type="button">real time</button><button class="cc-btn" type="button">slow</button></span>
+          <button class="cc-btn" type="button">Pause</button></div>
+        <div class="cc-row"><label for="need">Hunger</label><input id="need" type="range" min="0" max="1" step="0.01" value="0.6"></div>
+      </div>
+      <p>What to try first, in one short paragraph. Then what to watch for.</p>
+      <div class="cc-note"><b>Honest note.</b> What this rests on (runs, seeds, worlds) and what is still by hand.</div>
+      <details class="cc-more-text"><summary>How it works</summary>
+        <p>The longer explanation, the parts it is built from (link their pages), and the numbers.</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>It finds the fruit</td><td class="ok">24 of 24</td><td>3 seeds × 8 worlds</td></tr></table>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script>
+// draw with the kit: const P = Pyro.kit(ctx); P.ground(w, h); P.ball(...); colour only as Pyro.tint(...) washes
+const cv = document.getElementById('stage'), P = Pyro.kit(cv.getContext('2d'));
+P.ground(cv.width, cv.height); P.label('your animal here', cv.width / 2, cv.height / 2, { size: 22, align: 'center' });
+</script>
+</body>
+</html>

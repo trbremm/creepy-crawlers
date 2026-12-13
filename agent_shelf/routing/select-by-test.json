@@ -1,0 +1,122 @@
+{
+  "asymmetric": {
+    "original": [
+      [
+        -0.3,
+        0.36,
+        0.0,
+        0.3503281832744651
+      ],
+      [
+        0.3,
+        -0.36,
+        0.0,
+        -0.3503281832744651
+      ],
+      [
+        -0.36,
+        0.3,
+        0.0,
+        0.22807773860593986
+      ],
+      [
+        0.36,
+        -0.3,
+        0.0,
+        -0.22807773860593986
+      ]
+    ],
+    "swapped": [
+      [
+        -0.3,
+        0.36,
+        0.0,
+        -0.22807773860593986
+      ],
+      [
+        0.3,
+        -0.36,
+        0.0,
+        0.22807773860593986
+      ],
+      [
+        -0.36,
+        0.3,
+        0.0,
+        -0.3503281832744651
+      ],
+      [
+        0.36,
+        -0.3,
+        0.0,
+        0.3503281832744651
+      ]
+    ]
+  },
+  "choices": {
+    "0-0-0": {
+      "board": "swapped",
+      "requested": "X",
+      "read": "X",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "0-0-1": {
+      "board": "original",
+      "requested": "Y",
+      "read": "Y",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "0-1-0": {
+      "board": "original",
+      "requested": "Y",
+      "read": "Y",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "0-1-1": {
+      "board": "swapped",
+      "requested": "X",
+      "read": "X",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "1-0-0": {
+      "board": "swapped",
+      "requested": "X",
+      "read": "X",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "1-0-1": {
+      "board": "original",
+      "requested": "Y",
+      "read": "Y",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "1-1-0": {
+      "board": "original",
+      "requested": "Y",
+      "read": "Y",
+      "nearby": true,
+      "stated": true,
+      "intended": true
+    },
+    "1-1-1": {
+      "board": "original",
+      "requested": "X",
+      "read": "Y",
+      "nearby": false,
+      "stated": true,
+      "intended": false
+    }
+  }
+}

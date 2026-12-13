@@ -4,7 +4,7 @@ import ctypes
 from .engine import require
 from fractions import Fraction
 
-from .mixed_board import ADAPTERS, WIDTH, validate
+from .mixed_board import tap_of, ADAPTERS, WIDTH, validate
 from .portable import kernel_ports
 from .native_board import header
 from .portable import vector
@@ -46,6 +46,7 @@ GEOMETRY = {   # C++ for mixed_board.geometry, same operation order
     "clip": "Pair{{std::max(-{1}, std::min({1}, {0}[0])), std::max(-{1}, std::min({1}, {0}[1]))}}",
     "scale_xy": "Pair{{{1}*{0}[0], {2}*{0}[1]}}",
     "plus": "Pair{{{0}[0]+{1}[0], {0}[1]+{1}[1]}}",
+    "switch": "({0}[0] >= 0.5 ? {1} : {2})",
 }
 
 
@@ -63,6 +64,20 @@ def source_for(board, abi):
                 require(slot < 0, "Gains are constants")
                 return repr(float(Fraction(init)))
             return "Pair{}" if slot < 0 else f"history[(tick+depth-{d})%depth][{slot}]"
+        if tap_of(op):
+            key, sl = tap_of(op)
+            w = board["units"][key]["part"]["weights"]
+            ks = [k for k in range(w["n"]) if w["sl"][k] == sl]
+            rx = ", ".join(repr(float(w["rd"][k][0])) for k in ks)
+            ry = ", ".join(repr(float(w["rd"][k][1])) for k in ks)
+            idx = ", ".join(str(k) for k in ks)
+            dip = kernel_ports(board["units"][key]["part"])[1] == "dip64"
+            members_tap = (f"{{ static const int ix[] = {{{idx}}}; static const double rx[] = {{{rx}}}, ry[] = {{{ry}}}; "
+                           f"const double* h = c{links[0][0]}.state.data(); double x = 0, y = 0; "
+                           f"for (int i = 0; i < {len(ks)}; ++i) {{ x += h[ix[i]]*rx[i]; y += h[ix[i]]*ry[i]; }} "
+                           f"now[{dest}] = Pair{{x, {'0.' if dip else 'y'}}}; }}")
+            steps.append(members_tap)
+            continue
         kinds = ADAPTERS[op][0] if op in ADAPTERS else (
             kernel_ports(board["units"][op]["part"])[0] if op in board["units"] else ("arrow64",))
         args = [operand(link, kind) for link, kind in zip(links, kinds, strict=True)]

@@ -1,0 +1,58 @@
+{
+  "clash-0-0-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nOutputs for (X,Y)=(0.4,-0.4) then (-0.4,0.4). A gives -0.340 then 0.340. B gives 0.340 then -0.340. The signals are equally strong and opposite. Turn in the direction of X.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "clash-0-1-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nOutputs for (X,Y)=(0.4,-0.4) then (-0.4,0.4). A gives 0.340 then -0.340. B gives -0.340 then 0.340. The signals are equally strong and opposite. Turn in the direction of X.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "B",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "clash-1-0-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nOutputs for (X,Y)=(0.4,-0.4) then (-0.4,0.4). A gives -0.340 then 0.340. B gives 0.340 then -0.340. The signals are equally strong and opposite. Turn in the direction of Y.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "clash-1-1-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nOutputs for (X,Y)=(0.4,-0.4) then (-0.4,0.4). A gives 0.340 then -0.340. B gives -0.340 then 0.340. The signals are equally strong and opposite. Turn in the direction of Y.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "B",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "pulse-0-0-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nFor these circuits, the stronger isolated response determines the turn direction when signals oppose equally. Outputs for (X,Y)=(0.25,0) then (0,0.25). A gives 0.225 then 0.389. B gives 0.389 then 0.225. The signals are equally strong and opposite. Turn in the direction of X.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "pulse-0-1-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nFor these circuits, the stronger isolated response determines the turn direction when signals oppose equally. Outputs for (X,Y)=(0.25,0) then (0,0.25). A gives 0.389 then 0.225. B gives 0.225 then 0.389. The signals are equally strong and opposite. Turn in the direction of X.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "pulse-1-0-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nFor these circuits, the stronger isolated response determines the turn direction when signals oppose equally. Outputs for (X,Y)=(0.25,0) then (0,0.25). A gives 0.225 then 0.389. B gives 0.389 then 0.225. The signals are equally strong and opposite. Turn in the direction of Y.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  },
+  "pulse-1-1-0": {
+    "prompt": "<|im_start|>system\nChoose the circuit that satisfies the request. Return only A or B.<|im_end|>\n<|im_start|>user\nFor these circuits, the stronger isolated response determines the turn direction when signals oppose equally. Outputs for (X,Y)=(0.25,0) then (0,0.25). A gives 0.389 then 0.225. B gives 0.225 then 0.389. The signals are equally strong and opposite. Turn in the direction of Y.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "raw": "A",
+    "tokens": 2,
+    "grammar": "root ::= \"A\" | \"B\"",
+    "stop": "eos"
+  }
+}
