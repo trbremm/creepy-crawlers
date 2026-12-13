@@ -255,6 +255,35 @@ def forget_experiment(lo=3, hi=13):
     return out
 
 
+def branches_experiment(lo=3, hi=14, depth=20):
+    """Every first row at once, one branch per row (owner 12-13 16:15: "allow both states of a bit to
+    exist in a parallel universe"). Branches that reach the same layer state merge. plain: each branch
+    counts +1. signed: a branch carries (-1)**(number of 1s in its first row), so merging can cancel.
+    one_bit: only bit 0 in both states (rest 0), signed."""
+    out = []
+    for n in range(lo, hi + 1):
+        u = grow(n, ring(n), 'none', depth_cap=depth)
+        row = dict(n=n, plain_states=[], plain_heaviest=[], signed_states=[], signed_weight=[], one_bit=[])
+        for layer in u['layers']:
+            ms = [u['masks'][e] for e in layer]
+            amp_p, amp_s = defaultdict(int), defaultdict(int)
+            for x in range(1 << n):
+                key = tuple(bin(m & x).count('1') & 1 for m in ms)
+                amp_p[key] += 1
+                amp_s[key] += -1 if bin(x).count('1') & 1 else 1
+            row['plain_states'].append(len(amp_p))
+            row['plain_heaviest'].append(max(amp_p.values()))
+            nz = {k: a for k, a in amp_s.items() if a}
+            row['signed_states'].append(len(nz))
+            # squared weight relative to the start (2**n branches of weight 1 each)
+            row['signed_weight'].append(sum(a * a for a in nz.values()) / 2 ** n)
+            k0 = tuple(0 for m in ms)
+            k1 = tuple(bin(m & 1).count('1') & 1 for m in ms)
+            row['one_bit'].append('merged, cancelled' if k0 == k1 else 'apart')
+        out.append(row)
+    return out
+
+
 def gates_experiment():
     res = {}
     w2 = two_contact_worlds()
@@ -296,10 +325,11 @@ def main():
     ap.add_argument('--rings', action='store_true')
     ap.add_argument('--gates', action='store_true')
     ap.add_argument('--forget', action='store_true')
+    ap.add_argument('--branches', action='store_true')
     ap.add_argument('--json')
     a = ap.parse_args()
     report = {}
-    if a.rings or not (a.gates or a.forget):
+    if a.rings or not (a.gates or a.forget or a.branches):
         r = rings_experiment()
         report['rings'] = r
         print('ring  odd*2^v   history bits by depth            final  pred  at  pred  period  brute=rank@3')
@@ -324,6 +354,16 @@ def main():
         for x in f:
             print(f"{x['n']:4} {x['full_memory_dies_at']:12} ({x['full_memory_last_bits']})"
                   f"{str(x['lives_for_ever_below_horizon']):>34} {x['short_memory_bits']:8}")
+    if a.branches:
+        b = branches_experiment()
+        report['branches'] = b
+        for x in b:
+            first_zero = next((d for d, w in enumerate(x['signed_weight']) if w == 0), None)
+            m, v = odd_part(x['n'])
+            merge = next((d for d, t in enumerate(x['one_bit']) if t != 'apart'), None)
+            print(f"ring {x['n']:2}: plain states {x['plain_states'][:6]}.. heaviest {x['plain_heaviest'][:6]}..; "
+                  f"signed weight {[round(w, 3) for w in x['signed_weight'][:6]]}.. vanishes at depth {first_zero} "
+                  f"(predicted {2 ** v}); one bit merges at {merge}")
     if a.json:
         with open(a.json, 'w') as f:
             json.dump(report, f)
