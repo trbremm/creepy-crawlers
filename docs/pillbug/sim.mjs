@@ -124,7 +124,9 @@ export function receptors(world, field, position, heading, feelers) {
 export function createPillbug({ world = course(), goal = [2.55, 0.82],
   feelers = true, need = 0.8, energy = 0.84, rollCost = 'flat', seed = 1, density = 16, clockAngle = 0,
   board = frozenBoard(seed, density), avoid = true, scentMode = 'off', mind = null,
-  budgets = null, legClimb = false } = {}) {
+  budgets = null, legClimb = false, brain = null } = {}) {
+  // brain: an alternative want layer (docs/pillbug/designed.mjs). It writes the seek and roll wants and the
+  // steer; the frozen shell, drive and leg reflexes follow them as they follow the board's own wants.
   const walker = new Crawler(14, 0.95);
   const stones = world.stones ?? [];
   if (world.height) {
@@ -145,7 +147,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
-  let sensed, wants, reflexes, echo = null, effort = 0;
+  let sensed, wants, reflexes, echo = null, effort = 0, designed = null;
   let eye, lastScent, ticks = 0, change = 0, influence = 0;
   const local = budgets ? { legs: 1, drive: 1 } : null;
   const strain = part => local ? 1 - local[part] : 0;
@@ -201,6 +203,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     destination = [clamp(point[0], MARGIN, WIDTH - MARGIN), clamp(point[1], MARGIN, HEIGHT - MARGIN)];
     arrivedAt = null;
     eye = undefined;
+    brain?.reset();
     ticks = change = influence = 0;
     sample();
   }
@@ -236,6 +239,10 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     const sign = scentMode === 'reverse' ? -1 : scentMode === 'silent' ? 0 : 1;
     influence = sign * .65 * change * 4 * p * (1 - p);
     wants = { seek: clamp(seek), roll: clamp(p + influence) };
+    if (brain) {
+      designed = brain.step(sensed);
+      wants = { seek: clamp(designed.seek), roll: clamp(designed.roll) };
+    }
     sensed.scentChange = change;
     sensed.rollShift = wants.roll - p;
     const [shell] = board.shell(wants.roll, curl, norm(velocity) / DEFAULT.maxSpeed);
@@ -323,7 +330,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     }
     if (mind) echo = mind(sensed.scent, sensed.cover, effort);
     const direction = Math.atan2(sensed.gradient[1], sensed.gradient[0]) + 2.05 * turnAway + (echo?.gainNow < 0 ? Math.PI : 0);
-    const steer = Math.atan2(Math.sin(direction), Math.cos(direction));
+    const steer = brain ? designed.steer : Math.atan2(Math.sin(direction), Math.cos(direction));
     const usedRoll = Boolean(twin);
     if (usedRoll) roll(steer);
 
