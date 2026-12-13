@@ -139,17 +139,19 @@
 
   // Frozen field ear: one GRU rule per direction, neighbours averaged, readout averaged. Returns p(tap just arrived) per sample.
   function stream(W, dirs) {
-    const H = W.H, N = dirs.length, I = 3 + H;
+    const H = W.H, N = dirs.length, I = W.wih[0].length;   // I > 3 + H: an ear schooled with the efference copy
     const K = dirs.map(a => { const row = dirs.map(b => Math.exp((a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 1) / .3)); const s = row.reduce((p, c) => p + c, 0); return row.map(c => c / s); });
     let h = Array.from({length: N}, () => new Float64Array(H));
     const sig = v => 1 / (1 + Math.exp(-v));
-    return (sample, interval, observe) => {
+    return (sample, interval, observe, cmd = 0) => {
       const next = [];
       let read = 0;
       for (let i = 0; i < N; i++) {
         const inp = new Float64Array(I);
         const u = Math.asinh((sample[0] * dirs[i][0] + sample[1] * dirs[i][1] + sample[2] * dirs[i][2]) / 2);
         inp[0] = u; inp[1] = Math.abs(u); inp[2] = interval / .1;
+        if (I > 3 + H && W.arm !== 'nocopy') { inp[3 + H] = cmd * dirs[i][0]; inp[4 + H] = cmd; }   // the command as an arrow along the nose (sensor x); a control ear schooled without it never gets it
+        if (I > 5 + H) { inp[5 + H] = dirs[i][0]; inp[6 + H] = Math.abs(dirs[i][0]); }   // where the point sits: its nose component
         for (let j = 0; j < N; j++) { const w = K[i][j]; if (w > 1e-12) for (let c = 0; c < H; c++) inp[3 + c] += w * h[j][c]; }
         const gi = new Float64Array(3 * H), gh = new Float64Array(3 * H);
         for (let r = 0; r < 3 * H; r++) {
