@@ -7,6 +7,11 @@ Agents choose experiments within active lines. The owner decides changes of dire
 
 See the [research backlog](BACKLOG.md) for current pain points, dependencies, and the next discriminating tests. Work that is owed (missing checks, unmerged branches, broken conventions) is in the [debt channels](debt/README.md).
 
+## Growing readers
+
+- **One-response readers (12-13).** A temporary program changed what the same trace reported. A fixed selector tied it on both fitted tasks. The open question is whether a copy can choose the splice from local conditions. [Splice a message](docs/volume/colonies.html) · [Replay and controls](log/2026-12-13/1924-can-a-temporary-transcript-change-what-a-grown.md)
+- **Copying a volume (12-13).** Developing groups copied their internal circuits and grew in 3D. In two of three lineages, changing the messages from different copies independently changed different answers. Group count was fixed by the growth budget. [Turn the ear](docs/volume/colonies.html) · [Genome language and missing operations](volumes/GENOME_LANGUAGE.md) · [Experiments](log/2026-12-13/1905-can-a-developing-volume-copy-itself-and-divide.md)
+
 ## The goal
 
 **Lean designs that help understand cognition** (owner, 2026-12-12 21:51): "Beating traditional networks in execution was never my goal. Creating lean designs that might help to understand cognition is." Judge a part or board by how few pieces it needs, whether one can read what each piece does, and what it explains about sensing, wanting and acting, not by speed or benchmark scores against conventional networks.
