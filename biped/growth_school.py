@@ -31,8 +31,41 @@ KICK = 3.0
 STAGES = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 
+class JitterAdders:
+    """Stand-in for shelf adders while schooling: the sum one tick late, with each
+    input path (a and b) of each output component scaled by its own fixed gain
+    error (|err| <= JIT, drawn per episode), as measured on the field adders."""
+
+    def __init__(self, rng, jit):
+        self.Ga = 1 + rng.uniform(-jit, jit, (2, 2))
+        self.Gb = 1 + rng.uniform(-jit, jit, (2, 2))
+        self.out = np.zeros((2, 2))
+
+    def step(self, a, b):
+        o, self.out = self.out, np.asarray(a) * self.Ga + np.asarray(b) * self.Gb
+        return o
+
+
+JIT = 0.0
+PARTS = 0   # adder seed: school with frozen shelf field adders in the loop (density drawn per world)
+
+
 def run_world(theta, g, seed, side, kick=KICK):
-    return episode(g, params_from(theta), seed, side, kick=kick)
+    make = None
+    if PARTS:
+        import os
+        os.environ.setdefault('SUMPART', 'fsum_L1H3_s{seed}')
+        try:
+            from . import board
+        except ImportError:
+            import board
+        rng = np.random.default_rng(seed + 29)
+        m = float(rng.choice([0.5, 1.0, 2.0, 3.0]))
+        make = lambda: board.make_adders('part', 2, seed=PARTS, m=m, rng=rng)  # noqa: E731
+    elif JIT:
+        rng = np.random.default_rng(seed + 17)
+        make = lambda: JitterAdders(rng, JIT)  # noqa: E731
+    return episode(g, params_from(theta), seed, side, kick=kick, adders=make)
 
 
 def evaluate(theta, g, seeds, kick=KICK):
@@ -50,24 +83,25 @@ def es(theta, stage_of_gen, gens, seed, sigma, lr, pairs, worlds, log):
         fit = []
         for e in eps:
             for sgn in (1, -1):
-                rs = [run_world(theta + sgn * sigma * e, g, s, ('right', 'left')[i % 2])
+                rs = [run_world(theta + sgn * sigma * e, g[i % len(g)] if isinstance(g, tuple) else g,
+                                s, ('right', 'left')[i % 2])
                       for i, s in enumerate(wseeds)]
                 fit.append(np.mean([score(r) for r in rs]))
         fit = np.array(fit).reshape(pairs, 2)
         ranks = np.argsort(np.argsort(fit.ravel())).reshape(pairs, 2) / (2 * pairs - 1) - .5
         grad = ((ranks[:, 0] - ranks[:, 1])[:, None] * eps).sum(0) / (pairs * sigma)
         theta = theta + lr * grad
-        row = {'gen': gen, 'g': g, 'mean_fit': float(fit.mean()), 'best_fit': float(fit.max()),
+        row = {'gen': gen, 'g': list(g) if isinstance(g, tuple) else g, 'mean_fit': float(fit.mean()), 'best_fit': float(fit.max()),
                'theta': theta.tolist()}
         hist.append(row)
         print(json.dumps(row), file=log, flush=True)
-        print(f'gen {gen:3d} g={g:.3f} mean {fit.mean():.3f} best {fit.max():.3f}', flush=True)
+        print(f'gen {gen:3d} g={g} mean {fit.mean():.3f} best {fit.max():.3f}', flush=True)
     return theta, hist
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('arm', choices=('toddler', 'adult', 'grow', 'jump', 'eval'))
+    ap.add_argument('arm', choices=('toddler', 'adult', 'grow', 'jump', 'mixed', 'eval'))
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--init', nargs='*')
     ap.add_argument('--gens', type=int, default=30)
@@ -78,8 +112,12 @@ def main():
     ap.add_argument('--out', type=Path)
     ap.add_argument('--tests', type=int, default=8)
     ap.add_argument('--kick', type=float, default=KICK)
+    ap.add_argument('--jitter', type=float, default=0.0, help='school against adder-like gain errors')
+    ap.add_argument('--parts', type=int, default=0, help='school with shelf field adder seed N in the loop')
     a = ap.parse_args()
-    out = a.out or Path(__file__).with_name('results') / f'growth_{a.arm}_s{a.seed}.json'
+    global JIT, PARTS
+    JIT, PARTS = a.jitter, a.parts
+    out = a.out or Path(__file__).with_name('results') / (f'growth_{a.arm}_s{a.seed}' + (f'_jit{a.jitter:g}' if a.jitter else '') + (f'_parts{a.parts}' if a.parts else '') + '.json')
     if out.exists():
         ap.error(f'output exists: {out}')
 
@@ -110,6 +148,8 @@ def main():
         theta0 = np.array(json.loads(Path(a.init[0]).read_text())['theta'])
     if a.arm == 'toddler':
         stage = lambda gen: 0.0  # noqa: E731
+    elif a.arm == 'mixed':  # toddler-weighted: worlds cycle through g = 0, 0, .5, 1 every generation
+        stage = lambda gen: (0.0, 0.0, 0.5, 1.0)  # noqa: E731
     elif a.arm in ('adult', 'jump'):
         stage = lambda gen: 1.0  # noqa: E731
     else:  # grow: eight equal growth ratios, schooling continues at each size
@@ -122,7 +162,7 @@ def main():
     with out.open('x') as fh:
         json.dump({'arm': a.arm, 'seed': a.seed, 'init': a.init, 'names': NAMES, 'theta': theta.tolist(),
                    'params': params_from(theta), 'gens': a.gens, 'sigma': a.sigma, 'lr': a.lr,
-                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK,
+                   'pairs': a.pairs, 'worlds': a.worlds, 'kick': KICK, 'jitter': a.jitter, 'parts': a.parts,
                    'minutes': (time.time() - t0) / 60, 'final_mean_fit': hist[-1]['mean_fit']}, fh, indent=1)
 
 

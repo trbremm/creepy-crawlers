@@ -22,3 +22,6 @@ Partial answer (logs 2026-12-12 20:48 and the growth results entry): with gains 
 
 ### 2026-12-12 21:05 · claude · claim
 Still held: sensed cues and stepping are next in the same thread.
+
+### 2026-12-13 01:32 · claude:4y88qb · claim
+Still working: the support scaffold's ideal COM position is now a body sense learned from sole pressure (pool item debt/pool/2026-12-13-a-body-sense-learned-from-sole-pressure-linear.md, log 2026-12-13 01:26). COM velocity, pelvis tilt and sole loads remain scaffolds; shelf adders for the support sums fail on cancellation (log 2026-12-12 22:04, 22:36).
