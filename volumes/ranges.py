@@ -232,7 +232,7 @@ def audit(board, episodes):
         p95 = sizes[min(len(sizes)-1, int(.95*len(sizes)))]
         school = part_range(parts[op])
         row = dict(node=node, part=op, id=parts[op].get("id", op), ticks=len(sizes),
-                   median=round(med, 4), p95=round(p95, 4))
+                   median=round(med, 4), p95=round(p95, 4), max=round(sizes[-1], 4))
         if school is None:
             row.update(status="unknown", note="school range not recorded")
             report.append(row)
@@ -245,7 +245,11 @@ def audit(board, episodes):
         if teacher in TEACHERS:
             env = sweep(parts[op], eps, teacher)
             row["sweep"] = {k: round(v, 6) for k, v in env.items() if v is not None}
-            safe = {k: v for k, v in row["sweep"].items() if p95*float(Fraction(k)) <= HOT*school["max"]}
+            # cap (specialist exchange 12-13): the LARGEST recorded input times k stays within the
+            # school maximum; the generator is never sampled beyond it, and recovery lives in the rare
+            # large transients. A proposal is a flag for a blind live A/B, never applied by the build.
+            safe = {k: v for k, v in row["sweep"].items() if sizes[-1]*float(Fraction(k)) <= school["max"]}
+            safe.setdefault("1", row["sweep"]["1"])
             best = min(safe, key=safe.get)
             if row["sweep"][best] <= GAIN*row["sweep"]["1"]:
                 row["propose"] = best

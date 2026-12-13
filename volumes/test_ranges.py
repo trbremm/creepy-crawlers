@@ -63,7 +63,7 @@ class Ranges(unittest.TestCase):
     def test_proposals_never_push_past_the_school_maximum(self):
         for r in ranges.audit(variant("2", "1/2"), self.traffic):
             if "propose" in r:
-                self.assertLessEqual(r["p95"]*float(Fraction(r["propose"])), ranges.HOT*r["school"]["max"])
+                self.assertLessEqual(r["max"]*float(Fraction(r["propose"])), r["school"]["max"] + 1e-4)
 
 
 if __name__ == "__main__":

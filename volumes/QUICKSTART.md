@@ -158,6 +158,8 @@ of its largest input against the school's (`volumes/school_ranges.json`, sampled
 schools' own generators by `python -m volumes.ranges measure`): `cold` (median below a third of
 the school's), `hot` (above 1.5x its maximum) or `ok`. For parts whose job has an exact teacher
 (the adders) it replays the part on that traffic at input scales 1/4 to 4 and proposes a scale
-only where the error drops by a quarter: two of the three shelf adders gain from a bigger scale
+only where the error drops by a quarter and the largest recorded input, scaled, stays within the
+school's maximum: two of the three shelf adders gain from a bigger scale
 on the toddler's traffic, the third does not care ([log](../log/2026-12-13/0917-specialist-exchange-should-the-compiler-check.md)).
-It never changes a board: the scale is a literal the wiring's author writes in. Warning only.
+It never changes a board: a proposal is a flag for a blind live A/B, and the scale is a literal the
+wiring's author writes in only after that test. Warning only.
