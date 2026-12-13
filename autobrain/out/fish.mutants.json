@@ -1,0 +1,138 @@
+{
+ "hand": {
+  "base_fail": [],
+  "mutants": 22,
+  "refused": 1,
+  "killed": 17,
+  "survivors": [
+   "fish/body:clock__wire__field delay 1 -> 2",
+   "fish/body:wave__wire__in delay 1 -> 0",
+   "fish/body:wave__wire__in delay 1 -> 2",
+   "fish:joint6 inputs v and y swapped"
+  ],
+  "by_mutant": {
+   "fish/body:clock__wire__field delay 1 -> 2": [],
+   "fish/body:wave__wire__in delay 1 -> 0": [],
+   "fish/body:wave__wire__in delay 1 -> 2": [],
+   "fish/cord:carry_steer__gain__in literal 1/2 negated": [
+    "/fish/cord/carry_steer"
+   ],
+   "fish/cord:carry_steer__gain__in literal 1/2 doubled": [
+    "/fish/cord/carry_steer"
+   ],
+   "fish/cord:carry_steer__gain__out0 literal 2 negated": [
+    "/fish/cord/carry_steer"
+   ],
+   "fish/cord:carry_steer__gain__out0 literal 2 doubled": [
+    "/fish/cord/carry_steer"
+   ],
+   "fish/cord:carry_vigour__gain__in literal 1/2 negated": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__in literal 1/2 doubled": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__out0 literal 2 negated": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__out0 literal 2 doubled": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/joint:bend__gain__a literal 2/5 negated": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__a literal 2/5 doubled": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__s literal -3/25 negated": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__s literal -3/25 doubled": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs s and v swapped": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs s and y swapped": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs v and y swapped": [],
+   "fish:joint6.s reads cord.s7 instead of cord.s6": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6.v reads cord.v7 instead of cord.v6": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6.y reads body.y7 instead of body.y6": [
+    "/fish/joint/bend"
+   ]
+  }
+ },
+ "generated": {
+  "base_fail": [
+   "/fish/cord/carry_steer"
+  ],
+  "mutants": 22,
+  "refused": 1,
+  "killed": 13,
+  "survivors": [
+   "fish/body:clock__wire__field delay 1 -> 2",
+   "fish/body:wave__wire__in delay 1 -> 0",
+   "fish/body:wave__wire__in delay 1 -> 2",
+   "fish/cord:carry_steer__gain__in literal 1/2 doubled",
+   "fish/cord:carry_steer__gain__in literal 1/2 negated",
+   "fish/cord:carry_steer__gain__out0 literal 2 doubled",
+   "fish/cord:carry_steer__gain__out0 literal 2 negated",
+   "fish:joint6 inputs v and y swapped"
+  ],
+  "by_mutant": {
+   "fish/body:clock__wire__field delay 1 -> 2": [],
+   "fish/body:wave__wire__in delay 1 -> 0": [],
+   "fish/body:wave__wire__in delay 1 -> 2": [],
+   "fish/cord:carry_steer__gain__in literal 1/2 negated": [],
+   "fish/cord:carry_steer__gain__in literal 1/2 doubled": [],
+   "fish/cord:carry_steer__gain__out0 literal 2 negated": [],
+   "fish/cord:carry_steer__gain__out0 literal 2 doubled": [],
+   "fish/cord:carry_vigour__gain__in literal 1/2 negated": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__in literal 1/2 doubled": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__out0 literal 2 negated": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/cord:carry_vigour__gain__out0 literal 2 doubled": [
+    "/fish/cord/carry_vigour"
+   ],
+   "fish/joint:bend__gain__a literal 2/5 negated": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__a literal 2/5 doubled": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__s literal -3/25 negated": [
+    "/fish/joint/bend"
+   ],
+   "fish/joint:bend__gain__s literal -3/25 doubled": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs s and v swapped": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs s and y swapped": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6 inputs v and y swapped": [],
+   "fish:joint6.s reads cord.s7 instead of cord.s6": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6.v reads cord.v7 instead of cord.v6": [
+    "/fish/joint/bend"
+   ],
+   "fish:joint6.y reads body.y7 instead of body.y6": [
+    "/fish/joint/bend"
+   ]
+  }
+ }
+}
