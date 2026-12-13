@@ -20,3 +20,6 @@ door warnings: bearing_s2, steer_s2 (links not recorded, no density results), wa
 **Honest limits:** the sheet was hand-written by me from the code, not from the sentence, so it shows the format, not that a reader can produce it. Its clashes are unjudged (judged_by: pending). Three clashes (clock, wave, carry) only bound a range and cannot yet fail; they need a sharper form. Nothing runs the clashes yet: that needs the lowering. No training, no runs of the fish.
 
 **Next:** compiler thread lowers the plan; then clashes run as replays on the built board, and every line's clashes rerun when one line changes.
+
+### 10:50 update: the lowering caught two errors in my plan
+The compiler thread lowered the fish (body, cord, joints; head lines as gaps) and matched water/twowant.py brain 2 to 1.2e-15 over 300 ticks. To get there it found two mistakes in my hand-written plan: the clock is `wave_invert_s3`, not s2 (bends drift by 0.4 with s2), and decode needs a quarter-turn `delay` before its product. The ring size (7) was prose in a note and is now a param. Plan re-pinned: 11 hand-rule ops, volume share 5 of 16. Evidence for the hive lesson that the description-to-plan step is the unreliable one: a plan written by reading the code still got 2 of 9 lines wrong, and only a parity replay against the reference caught them.
