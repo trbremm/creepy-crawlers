@@ -88,7 +88,7 @@ Parts describe their ports in prose, so the designer had a regex stand-in. A loc
 | 1.7B, no examples (prompt A / B) | 7 / 9 | 12 / 18 | 27 / 27 | 2 / 4 |
 | 1.7B, 8 examples (prompt A / B) | 26 / 24 | 20 / 24 | 28 / 28 | 17 / 16 |
 
-Inside the designer (`--ports key|<answers.json>:A`), the 8-example answers and the hand key build the same fish and bug plans as the parser, with the same clashes. The no-example answers misread the wave parts' ports, the fish lost its body wave and the compiler refused to build it (L121). So the few-shot model does not hurt here, the zero-shot one does, and on these two bodies the parser was already right where it mattered. Log: `log/2026-12-13/1512-*`.
+Inside the designer (`--ports key|<answers.json>:A`), the 8-example answers and the hand key build the same fish and bug plans as the parser, with the same clashes. The no-example answers misread the wave parts' ports, the fish lost its body wave and the compiler refused to build it (L140). So the few-shot model does not hurt here, the zero-shot one does, and on these two bodies the parser was already right where it mattered. Log: `log/2026-12-13/1512-*`.
 
 **Owner's turn (15:08-15:10):** the model to train is not a port reader but the **front door**: plain language in, the compiler's DNA (body card + wants) out. Planned language for the DNA: CUE (typed values with limits, a real checker, JSON out); first test is whether its checker catches the mistakes we already know.
 
