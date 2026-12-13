@@ -1,0 +1,100 @@
+{
+  "original": {
+    "verification": "mixed | 10 operations, 4 cases, 1 part replayed against its school runtime (128 ticks), 128 ticks x 2 with reset, max error 2.22e-16, tolerance 1e-10",
+    "weights": {
+      "override": "16858a8c8567538a3420688d50b2b2911675b7738f9bbac264155de52836305d"
+    },
+    "reference_failure": null,
+    "traces": {
+      "quiet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "equal": [
+        0.0,
+        0.47507405115510454,
+        0.02916994941987932
+      ],
+      "steer": [
+        0.0,
+        0.22547110486901564,
+        -0.0044492521772146
+      ],
+      "commit": [
+        0.0,
+        0.3886410476579994,
+        0.006349403697997611
+      ],
+      "negative": [
+        0.0,
+        -0.33977554282013217,
+        -0.0003986916623035233
+      ],
+      "positive": [
+        0.0,
+        0.33977554282013217,
+        0.0003986916623035233
+      ]
+    },
+    "response": {
+      "quiet": 0.0,
+      "equal": 0.47507405115510454,
+      "steer": 0.22547110486901564,
+      "commit": 0.3886410476579994,
+      "negative": -0.33977554282013217,
+      "positive": 0.33977554282013217
+    },
+    "pulse_order": true,
+    "conflict": true
+  },
+  "swapped": {
+    "verification": "mixed | 10 operations, 4 cases, 1 part replayed against its school runtime (128 ticks), 128 ticks x 2 with reset, max error 2.22e-16, tolerance 1e-10",
+    "weights": {
+      "override": "16858a8c8567538a3420688d50b2b2911675b7738f9bbac264155de52836305d"
+    },
+    "reference_failure": "pulse startup tick 1 port steer: expected (0.38152159423196463, 0.0), observed (0.5226947135577162, 0.0)",
+    "traces": {
+      "quiet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "equal": [
+        0.0,
+        0.47507405115510454,
+        0.02916994941987932
+      ],
+      "steer": [
+        0.0,
+        0.3886410476579994,
+        0.006349403697997611
+      ],
+      "commit": [
+        0.0,
+        0.22547110486901564,
+        -0.0044492521772146
+      ],
+      "negative": [
+        0.0,
+        0.33977554282013217,
+        0.0003986916623035233
+      ],
+      "positive": [
+        0.0,
+        -0.33977554282013217,
+        -0.0003986916623035233
+      ]
+    },
+    "response": {
+      "quiet": 0.0,
+      "equal": 0.47507405115510454,
+      "steer": 0.3886410476579994,
+      "commit": 0.22547110486901564,
+      "negative": 0.33977554282013217,
+      "positive": -0.33977554282013217
+    },
+    "pulse_order": false,
+    "conflict": false
+  }
+}

@@ -1,0 +1,7 @@
+## 2026-12-13 09:55 — Prediction for detecting a wrong relation in a typed brain
+
+Lab #28, prompted by the owner's aim of using language failures to derive autonomous brain design principles. The blind adviser proposed separate .25 pulses. The project adviser knew the scanning override and proposed opposing .4 drives. Both objected to crediting a tiny output of the right sign. Compile the original and a copy with steer and commit exchanged, leaving the mirror pair intact. I expect each build to verify against its own generated replay and only the original to match the original replay. Equal inputs cannot distinguish the two. A verified artifact alone therefore cannot show which role the request intended.
+
+Use commit already supplied at the board boundary. From reset, present drives at tick 0 then zeros. Read the one-tick response relative to quiet. Require both opposite conflicts within .2 of the intended +/-.4 (half the intended magnitude), mirrored signs, and positive isolated .25 pulse responses with commit exceeding steer by at least .125 (half their intended separation). Log all ticks. These bounds distinguish two candidate assignments here, not a deployment tolerance. If the original misses, leave this proposed check unqualified.
+
+For #4 add a secondary analysis after collection began. At fixed story, orientation and menu compare agreement of margin paraphrases with correctness, separating constant responses. Check whether three distinct choices actually give the right relation on the same facts. These summaries do not change the original bar.

@@ -1,0 +1,260 @@
+{
+  "role": {
+    "0-0-0": {
+      "answer": "X",
+      "target": "X",
+      "correct": true
+    },
+    "0-0-1": {
+      "answer": "Y",
+      "target": "Y",
+      "correct": true
+    },
+    "0-1-0": {
+      "answer": "Y",
+      "target": "Y",
+      "correct": true
+    },
+    "0-1-1": {
+      "answer": "X",
+      "target": "X",
+      "correct": true
+    },
+    "1-0-0": {
+      "answer": "X",
+      "target": "X",
+      "correct": true
+    },
+    "1-0-1": {
+      "answer": "Y",
+      "target": "Y",
+      "correct": true
+    },
+    "1-1-0": {
+      "answer": "Y",
+      "target": "Y",
+      "correct": true
+    },
+    "1-1-1": {
+      "answer": "Y",
+      "target": "X",
+      "correct": false
+    }
+  },
+  "choice": {
+    "pulse-0-0": {
+      "answer": "A",
+      "target": "B",
+      "correct": false
+    },
+    "pulse-0-1": {
+      "answer": "A",
+      "target": "A",
+      "correct": true
+    },
+    "pulse-1-0": {
+      "answer": "A",
+      "target": "A",
+      "correct": true
+    },
+    "pulse-1-1": {
+      "answer": "A",
+      "target": "B",
+      "correct": false
+    },
+    "clash-0-0": {
+      "answer": "A",
+      "target": "B",
+      "correct": false
+    },
+    "clash-0-1": {
+      "answer": "B",
+      "target": "A",
+      "correct": false
+    },
+    "clash-1-0": {
+      "answer": "A",
+      "target": "A",
+      "correct": true
+    },
+    "clash-1-1": {
+      "answer": "B",
+      "target": "B",
+      "correct": true
+    }
+  },
+  "joined": {
+    "pulse": {
+      "hits": 8,
+      "cancelled": 1,
+      "rows": {
+        "0-0-0-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-0-0-1": {
+          "board": "swapped",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-0-1-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-0-1-1": {
+          "board": "swapped",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-1-0-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-1-0-1": {
+          "board": "swapped",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-1-1-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-1-1-1": {
+          "board": "swapped",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-0-0-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-0-0-1": {
+          "board": "swapped",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-0-1-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-0-1-1": {
+          "board": "swapped",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-1-0-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-1-0-1": {
+          "board": "swapped",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-1-1-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-1-1-1": {
+          "board": "swapped",
+          "correct": true,
+          "cancelled": true
+        }
+      }
+    },
+    "clash": {
+      "hits": 8,
+      "cancelled": 0,
+      "rows": {
+        "0-0-0-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-0-0-1": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-0-1-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-0-1-1": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-1-0-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-1-0-1": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "0-1-1-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "0-1-1-1": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-0-0-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-0-0-1": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-0-1-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-0-1-1": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-1-0-0": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-1-0-1": {
+          "board": "original",
+          "correct": true,
+          "cancelled": false
+        },
+        "1-1-1-0": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        },
+        "1-1-1-1": {
+          "board": "original",
+          "correct": false,
+          "cancelled": false
+        }
+      }
+    }
+  }
+}
