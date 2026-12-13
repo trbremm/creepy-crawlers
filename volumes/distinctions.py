@@ -185,6 +185,44 @@ class Analysis:
         return dict(row, ticks=clock(self.drift, x, float(s), float(end), float(self.floor)))
 
 
+    def separation(self, pulse, gap):
+        """First lasting output gap for opposite pulses in a symmetric circuit."""
+        import sympy as sp
+        x = self.x
+        size = abs(sp.Rational(str(scalar(pulse))))
+        threshold = sp.Rational(str(scalar(gap)))
+        check(0 <= size <= 1 and threshold > 0, "invalid pulse or gap")
+        check(sp.expand(self.drift.subs(x, -x)+self.drift) == 0,
+              "opposite-pulse timing needs odd feedback")
+        distance = sp.expand(self.read - self.read.subs(x, -x))
+        if distance.subs(x, 1) < 0:
+            distance = -distance
+        check(not any(0 < r < 1 for r in real_roots(distance.diff(x), x)),
+              "output gap may reverse")
+        result = dict(magnitude=str(size), minimum_gap=str(threshold), ticks=None)
+        delta = self.drift.subs(x, size)
+        if delta == 0:
+            limit = size
+        elif delta > 0:
+            limit = next(r for r in self.roots if r > size)
+        else:
+            limit = next(r for r in reversed(self.roots) if r < size)
+        final = distance.subs(x, limit)
+        result["final_gap"] = float(final)
+        if final < threshold:
+            return dict(result, reason="no lasting separation at this resolution")
+        if distance.subs(x, size) >= threshold:
+            return dict(result, ticks=[0, 0])
+        if final == threshold:
+            return dict(result, reason="approaches the gap only in the limit")
+        end = next(r for r in real_roots(distance-threshold, x) if size < r < limit)
+        return dict(result, ticks=clock(self.drift, x, float(size), float(end), float(self.floor)))
+
+
 def forecast(descriptor, spec):
     analysis = Analysis(descriptor, spec)
-    return dict(**analysis.summary(), predictions=[analysis.predict(p) for p in spec["starts"]])
+    result = dict(**analysis.summary(), predictions=[analysis.predict(p) for p in spec["starts"]])
+    if "opposite_pairs" in spec:
+        result["opposite_pairs"] = [analysis.separation(p, spec["minimum_gap"])
+                                    for p in spec["opposite_pairs"]]
+    return result

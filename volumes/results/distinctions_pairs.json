@@ -1,0 +1,146 @@
+[
+  {
+    "name": "three_resting_states",
+    "spec": {
+      "pulse": "kick",
+      "constants": {},
+      "output": "signed",
+      "radius": "1/40",
+      "starts": [
+        "2999/10000",
+        "3001/10000",
+        "-3001/10000",
+        "3/10",
+        0
+      ],
+      "opposite_pairs": [
+        "2999/10000",
+        "3001/10000",
+        "31/100",
+        "2/5"
+      ],
+      "minimum_gap": "6/5"
+    },
+    "result": [
+      {
+        "magnitude": "2999/10000",
+        "minimum_gap": "6/5",
+        "ticks": null,
+        "final_gap": 0.0,
+        "reason": "no lasting separation at this resolution"
+      },
+      {
+        "magnitude": "3001/10000",
+        "minimum_gap": "6/5",
+        "ticks": [
+          374,
+          375
+        ],
+        "final_gap": 1.6
+      },
+      {
+        "magnitude": "31/100",
+        "minimum_gap": "6/5",
+        "ticks": [
+          141,
+          141
+        ],
+        "final_gap": 1.6
+      },
+      {
+        "magnitude": "2/5",
+        "minimum_gap": "6/5",
+        "ticks": [
+          38,
+          38
+        ],
+        "final_gap": 1.6
+      }
+    ]
+  },
+  {
+    "name": "three_resting_states",
+    "spec": {
+      "pulse": "kick",
+      "constants": {},
+      "output": "power",
+      "radius": "1/40",
+      "starts": [
+        "2999/10000",
+        "3001/10000",
+        "-3001/10000",
+        "3/10",
+        0
+      ],
+      "opposite_pairs": [
+        "2999/10000",
+        "3001/10000",
+        "31/100",
+        "2/5"
+      ],
+      "minimum_gap": "6/5"
+    },
+    "result": [
+      {
+        "magnitude": "2999/10000",
+        "minimum_gap": "6/5",
+        "ticks": null,
+        "final_gap": 0.0,
+        "reason": "no lasting separation at this resolution"
+      },
+      {
+        "magnitude": "3001/10000",
+        "minimum_gap": "6/5",
+        "ticks": null,
+        "final_gap": 0.0,
+        "reason": "no lasting separation at this resolution"
+      },
+      {
+        "magnitude": "31/100",
+        "minimum_gap": "6/5",
+        "ticks": null,
+        "final_gap": 0.0,
+        "reason": "no lasting separation at this resolution"
+      },
+      {
+        "magnitude": "2/5",
+        "minimum_gap": "6/5",
+        "ticks": null,
+        "final_gap": 0.0,
+        "reason": "no lasting separation at this resolution"
+      }
+    ]
+  },
+  {
+    "name": "smooth_memory",
+    "spec": {
+      "pulse": "pulse",
+      "constants": {
+        "gain": "29/25"
+      },
+      "output": "reading",
+      "radius": "2/5",
+      "starts": [
+        "1/1000",
+        "1/1000000000000",
+        0,
+        "-1/10"
+      ],
+      "opposite_pairs": [
+        "37/100000"
+      ],
+      "minimum_gap": "1/25"
+    },
+    "result": [
+      {
+        "magnitude": "37/100000",
+        "minimum_gap": "1/25",
+        "ticks": [
+          27,
+          27
+        ],
+        "final_gap": 1.6
+      }
+    ]
+  }
+]
