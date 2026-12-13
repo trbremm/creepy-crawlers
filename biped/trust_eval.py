@@ -49,6 +49,7 @@ def main():
     ap.add_argument('--gate', choices=KINDS, required=True)
     ap.add_argument('--practice_T', type=float, default=240.0)
     ap.add_argument('--K', type=float, default=2.0, help='trust falls off at K x the cue\'s running mean')
+    ap.add_argument('--explain', choices=('head', 'com'), default=None, help='learn the teacher\'s lie with this acceleration cue (explain.py)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     s, t0 = a.seed, time.time()
@@ -61,11 +62,19 @@ def main():
     gate = Gate(a.gate)
     rows = []
     for k, g in enumerate((0.25, 0.5, 0.75, 1.0), start=1):
-        S = GS.BodySense(len(W[0]), W)
+        if a.explain:
+            try:
+                from .explain import ExplainingSense
+            except ImportError:
+                from explain import ExplainingSense
+            S = ExplainingSense(len(W[0]), W, a.explain)
+        else:
+            S = GS.BodySense(len(W[0]), W)
         S.P = np.eye(S.P.shape[0]) * 0.1
         S, hist, _ = GS.practice(g, 8000 + 10 * s + k, a.practice_T, sense=S, p=scaffold, force_open=True,
                                  lifts=True, get_up=True, gate=None if a.gate == 'none' else gate)
         W = S.Wm.tolist()
+        lie = np.round(S.B, 4).tolist() if a.explain else None
 
         def mk(body, W=W):
             X = GS.BodySense(len(W[0]), W)
@@ -76,12 +85,12 @@ def main():
         row = {'g': g, 'falls': [h['T'] for h in hist if h.get('fallen')],
                'bias_standing_on': {('left' if side == 'right' else 'right'): stance_bias(W, g, p, 900000, side) for side in GS.SIDES},
                'recovered_by_lift': rec, 'recovered': sum(rec.values()),
-               'mean_trust': round(gate.mean_trust, 3), 'minutes': round((time.time() - t0) / 60, 1), 'map': W}
+               'mean_trust': round(gate.mean_trust, 3), 'lie_B': lie, 'minutes': round((time.time() - t0) / 60, 1), 'map': W}
         rows.append(row)
         print(json.dumps({k2: v for k2, v in row.items() if k2 != 'map'}), flush=True)
     Path(a.out).write_text(json.dumps({'seed': s, 'gate': a.gate, 'gains': f'growth_live_tilt_s{s}.json rows[-1]',
                                        'scaffold': f'growth_toddler_s{s}.json', 'start_map': f'sense_toddler_lifts2_s{s}.json',
-                                       'practice_T': a.practice_T, 'K': a.K, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
+                                       'practice_T': a.practice_T, 'K': a.K, 'explain': a.explain, 'test_worlds': '900000-900007', 'rows': rows}, indent=1))
 
 
 if __name__ == '__main__':
