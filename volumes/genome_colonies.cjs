@@ -176,4 +176,4 @@ if(require.main===module){
   }
   fs.writeFileSync(process.argv[2],JSON.stringify({grammar,fields,training,threshold,lines},null,2)+'\n',{flag:'wx'});
 }
-module.exports={duplicate,develop,fields,signal,words,quantize,grade,threshold,T,N};
+module.exports={duplicate,develop,fields,signal,words,quantize,grade,threshold,T,N,vary};
