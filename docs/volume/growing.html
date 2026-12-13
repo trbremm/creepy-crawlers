@@ -16,7 +16,7 @@
 <main class="cc-wide">
   <p class="cc-kicker">Inside a volume · question</p>
   <h1 class="cc-title">A brain that grows</h1>
-  <p class="cc-lede">A part learns something while it is small, then grows: new points appear between the old ones. What should the new brain keep? Copying each point's learned setting keeps only part of the skill. Replaying what the small self <i>did</i> and settling toward it, a kind of sleep, keeps nearly all of it.</p>
+  <p class="cc-lede">A part learns something while it is small, then grows: new points appear between the old ones. What should the new brain keep? Copying each point's learned setting keeps only part of the skill. On isolated parts, replaying what the small self <i>did</i> and settling toward it (a kind of sleep) keeps more. In a live bug the two tie, and what matters is a check the brain makes on itself: carry what it learned only if it learned something, then practise.</p>
 
   <div class="cc-toy">
     <div class="cc-stage"><canvas id="stage" width="900" height="560" aria-label="Left: one ring of the part, each point with a burnt tick as long as its learned gain; new points are hollow. Right: the ring's output arrow while the input turns once, against the faint target loop."></canvas></div>
@@ -34,17 +34,22 @@
       </div>
       <p><b>Try first:</b> seek, a new skill, grown 1x. Step through <i>its genome only</i> (the skill is gone: the loop no longer follows the faint target), <i>its gains</i> (each old point keeps its setting, new points take their neighbours'), and <i>sleep on its past self</i>. The skill is a squash: the output loop should be a flattened ellipse, like a sensor that went weak in one direction. Sleep brings the loop back onto the target.</p>
       <p>Then switch to <i>nothing new</i>. Now the small brain had only learned to make up for being sparse. Carrying its gains into the grown brain makes it <i>worse</i> than its genome, so the right thing is to forget them. The brain can tell which case it is in by itself (see below).</p>
-      <div class="cc-note"><b>Honest note.</b> These are isolated shelf parts on replayed inputs, not a live creature. "Learning" and "sleep" are offline fits of one gain per point. The page draws one lineage per part, exported from Python (<code>library/export_grow_js.py</code>). The table below rests on 5 parts × 6 lineages. The skill is one chosen body change.</div>
+      <div class="cc-note"><b>Honest note.</b> These are isolated shelf parts on replayed inputs, not a live creature. "Learning" and "sleep" are offline fits of one gain per point. The page draws one lineage per part, exported from Python (<code>library/export_grow_js.py</code>). The isolated table rests on 5 parts × 6 lineages; the live rows on 2 bugs × 10 worlds. Each test uses one chosen body change.</div>
       <details class="cc-more-text"><summary>What a growing brain keeps, plainly</summary>
         <p><b>Growing is free; keeping is not.</b> A part made as a field (its wiring is a smooth rule over angle) works at any density, so new points need no new rule. But what it learned while small sits partly in point-by-point fixes for being small. Those fixes go wrong once the points change.</p>
-        <p><b>Behaviour survives, weights do not.</b> Copying the learned settings keeps 58-74% of a new skill, and keeping only their smooth shape keeps 41-52%. Replaying what the small self did and settling toward it keeps 84-93%. That costs no teacher, only the brain's own past. Pruning the same way keeps 98-99%.</p>
-        <p><b>Only copy yourself if you learned something.</b> The brain compares its learned behaviour and its plain small genome with its grown genome. If what it learned sits farther from the grown genome than its plain small genome does, it learned something real, so it sleeps on itself. Otherwise it starts from the genome. Then it practises a little.</p>
+        <p><b>On isolated parts, behaviour survives better than settings.</b> Copying the learned settings keeps 58-74% of a new skill, and keeping only their smooth shape keeps 41-52%. Replaying what the small self did and settling toward it keeps 84-93%. That costs no teacher, only the brain's own past. Pruning the same way keeps 98-99%. In the live bug, though, copying and sleeping each kept about two thirds of a leg's skill.</p>
+        <p><b>Only copy yourself if you learned something.</b> The brain compares its learned behaviour and its plain small genome with its grown genome. If what it learned sits farther from the grown genome than its plain small genome does, it learned something real, so it sleeps on itself. Otherwise it starts from the genome. Then it practises a little. In the live bug, this check plus 15 practice steps matched learning from scratch at the new size, in a weak body and in a normal one. Every fixed rule lost in one of them.</p>
         <table class="cc-claims"><tr><th>After growing ½x → 1x (2x)</th><th>New skill kept</th><th>Nothing new</th></tr>
           <tr><td>its gains, copied point by point</td><td>.65-.74 (.58-.60)</td><td class="fail">−.41-.20 (−.78 to −.52)</td></tr>
           <tr><td>the smooth field of its gains</td><td>.47-.52 (.41-.46)</td><td class="fail">−.45-.21 (−.82 to −.81)</td></tr>
           <tr><td>sleep on its past self</td><td class="ok">.88-.93 (.84-.90)</td><td>.39-.67 (.26-.28)</td></tr>
           <tr><td>genome + 15 practice steps</td><td>.75-.79 (.72-.78)</td><td class="ok">.87-.88 (.83-.85)</td></tr>
           <tr><td>its own check, then 15 practice steps</td><td class="ok">.97-.98 (.95-.97)</td><td class="ok">.87-.88 (.83-.85)</td></tr>
+          <tr><td colspan="3"><b>Live bug</b> (leg grows ½x → 1x, food per day, bugs A · C, 10 worlds)</td></tr>
+          <tr><td>weak muscles: genome / copied gains / sleep</td><td colspan="2">5.6 · 6.1 / 8.4 · 8.8 / 8.4 · 8.5</td></tr>
+          <tr><td>weak muscles: its own check + practice (learned at 1x)</td><td colspan="2" class="ok">10.1 · 9.2 (10.1 · 10.0)</td></tr>
+          <tr><td>normal body: its own check + practice (learned at 1x)</td><td colspan="2" class="ok">13.0 · 12.8 (13.5 · 13.2)</td></tr>
+          <tr><td>normal body: copied gains + practice</td><td colspan="2" class="fail">11.9 · 11.1</td></tr>
           <tr><td><b>pruned 1x → ½x</b>: gains kept / sleep on past self</td><td>.71-.72 / <span class="ok">.98-.99</span></td><td>.01-.16 / <span class="ok">.98</span></td></tr>
         </table>
         <p>Skill kept: 1 means as good as learning at the new size, 0 the genome alone, below 0 worse than the genome. Medians over 15 lineages; the two numbers are lineages 0-2 and 3 fresh ones per part. Write-up with the rules for a growing brain and the next tests: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/library/GROWING.md">library/GROWING.md</a>. Related: <a href="transformers.html">remembering in a travelling wave</a>.</p>
