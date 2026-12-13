@@ -1,5 +1,17 @@
 # Third palm support director
 
+## Graded ease review 56083e2e41405e1dc65557e7787ddb5490d094a7
+
+Keep .2. [Pressure predictions, all outcomes and matched palm diagnostic](../log/2026-12-13/0951-does-graded-easing-help-with-the-stronger.md). First 0/.2/.5 screen with 3 degree second bias, +6 roll and early third stiffness. All clocks pass 6741 and 6817, only .2 passes 6747 and 6811, none pass 6813 or 6743. Mirrors match. Best clock and retrospective selection 8/12 including touchdown. Uninterrupted 0/12. The larger pre-action knee trend on 6813 did not justify stronger easing. Six development starts only. No training or private tests. Queue open.
+
+The loaded contact moves differently from the collider. During 5.4-5.8 s the lateral integral of point velocity against the floor was -1.31, -2.07 and -12.45 mm in 6811, 6813 and 6743 respectively. The last had two brief unloading episodes. Next compare advancing second stiffness alone by 520 ms with unchanged, preserving all targets and the third clock. Measure tangential motion and gains/losses in full passes. No inference of causality from contact traces alone.
+
+    python -B biped/check_support_grade.py
+    python -B biped/toddler_support_grade.py --seeds 6813 6743 6811 6747 6741 6817 --out grade_repeat.jsonl
+    python -B biped/toddler_support_contact.py --out contact_repeat.jsonl
+
+Pressure keys are sample ms, lifting minus planted knee and palm loads. Contact records every 2 ms from second touchdown give body weight fraction, contact count, collider xy in mm, then when loaded contact xy, point velocity xy and speed in mm/s. Positive axes forward and toward returning hand. Observer has no control input.
+
 ## Second hold review 64d5f4929c88ad7d38d97bdd267c0f8017725327
 
 Keep 3 degrees. [Bias screen, individual passes and geometry](../log/2026-12-13/0937-where-does-the-second-hold-leave-the-third.md). Fixed early stiffness, .2 ease and +6 roll, no entry push. 2.5 and 3 passed the same 8/12 including touchdown. 3.5 lost 6747 and 6811 on both sides without gains. No choice rescued 6813 or 6743. Uninterrupted 0/12. Best retrospective choice 8/12. Local pressure through 5.398 s differed before the 5.400 decision, but no incompatible successful choices were found.
