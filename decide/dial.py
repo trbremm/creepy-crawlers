@@ -37,6 +37,9 @@ class Dial:
         x = torch.where(torch.cos(ang - start) > 1e-6, 0.8, -0.8)            # half ring +0.8, centred on start
         self.h = (x * torch.cos(self.fw.th))[None].repeat(W, 1); self.ar = self.fw.arrows(self.h)
         self.c = torch.tensor(np.stack([np.cos(2 * np.pi * np.arange(n) / n), np.sin(2 * np.pi * np.arange(n) / n)], 1), dtype=torch.float32)
+        hk = os.environ.get('DHEAT', '')                                   # ring links x k (log 2026-12-09 2201): a number, or 'sleep'
+        self.k = (head_k(part, m, seed, n) if hk == 'sleep' else float(hk)) if hk else 1.0
+        if self.k != 1.0: self.fw.W = self.fw.W * self.k; self.bw.W = self.bw.W * self.k
 
     @torch.no_grad()
     def tick(self, dirn):
@@ -53,6 +56,35 @@ class Dial:
 
     def angle(self):
         v = self.vec(); return np.arctan2(v[:, 1], v[:, 0])
+
+
+KGRID = [0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5]
+_REF = {}
+
+
+def held_len(part, m, seed, n, k, T=400, B=16):
+    """probe: B clean heads on this instance's own ring (links x k) moved in runs of 2-6 ticks, each run a random way (as a head travels between options), for T ticks;
+    returns the 10th percentile of head length over the second half (no world, no teacher; own rng)"""
+    os.environ['DHEAT'], old = '', os.environ.get('DHEAT', '')
+    try: d = Dial(B, m, seed, part, n)
+    finally: os.environ['DHEAT'] = old
+    d.fw.W = d.fw.W * k; d.bw.W = d.bw.W * k; rng = np.random.default_rng(7); dirn = rng.choice([-1, 1], B); left = rng.integers(1, 9, B); L = []
+    for t in range(T):
+        d.tick(dirn); left -= 1; sw = left <= 0; dirn = np.where(sw, rng.choice([-1, 1], B), dirn); left = np.where(sw, rng.integers(2, 7, B), left)
+        if t >= T // 2: L.append(np.hypot(*d.vec().T))
+    return float(np.percentile(np.concatenate(L), 10))
+
+
+def head_k(part, m, seed, n=DN_SL):
+    """heat sleep for the dial (log 2026-12-09 2201): the smallest link scale k whose probe heads stay as long (10th percentile, within 10%)
+    as the SAME part's heads at its exact 1x cloud (k = 1). Energy kit: the ring is not hot at ½x (rho .78-.89 like 1x, <4% saturated)
+    but its head runs cold (shorter, dies)."""
+    key = part if isinstance(part, str) else id(part)
+    if key not in _REF: _REF[key] = held_len(part, 1.0, 0, n, 1.0)
+    if m == 1.0: return 1.0
+    for k in KGRID:
+        if held_len(part, m, seed, n, k) >= 0.9 * _REF[key]: return k
+    return KGRID[-1]
 
 
 class Clockwork:
