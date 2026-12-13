@@ -1,0 +1,24 @@
+
+6^3 launches, 3 steps/lap, 216 paths/launch
+seam       same-site counts by launch x     changed rows vs straight
+straight   [0, 0, 0, 0, 0, 0]             0/216
+x -> 0-x   [0, 0, 0, 0, 0, 0]             144/216
+x -> 1-x   [15, 15, 2, 15, 15, 2]         216/216
+Launch (1,0,0), counts along (x,0,0) after one lap
+[15, 0, 15, 0, 2, 0]
+[15, 0, 2, 0, 15, 0]
+[0, 15, 0, 2, 0, 15]
+Translation, side swap and two-lap fields match for both mirrors.
+Two-lap return 1866/46656
+
+6^3 launches, 2 steps/lap, 36 paths/launch
+seam       same-site counts by launch x     changed rows vs straight
+straight   [6, 6, 6, 6, 6, 6]             0/216
+x -> 0-x   [6, 1, 1, 6, 1, 1]             144/216
+x -> 1-x   [0, 0, 0, 0, 0, 0]             216/216
+Launch (1,0,0), counts along (x,0,0) after one lap
+[0, 6, 0, 1, 0, 1]
+[0, 1, 0, 1, 0, 6]
+[6, 0, 1, 0, 1, 0]
+Translation, side swap and two-lap fields match for both mirrors.
+Two-lap return 90/1296
