@@ -1,0 +1,4 @@
+## 2026-12-13 00:11 — Pascal director prediction for alternating duration
+
+
+Following the [odd swaps](0006-pascal-director-finds-the-alternating-input.md), preserve natural row 12 input phase for the first 8, 32 or 96 ticks, swapping positive and negative trials on later odd lags. Same 384-tick lag window, onset 8, reference schedule and relay_avg_s3, +/-1/32 and +/-3/8. Compare to original and all-odd-swapped controls. Every site and tick keeps its mean and absolute difference. Expect late peak retention (lag 96-256) below 20% for 8 ticks, increasing through 32 to at least 90% for 96. If changing the location of the alternating interval matters more than duration, test equal-length intervals separately. Check timing and absolute alternating sum too. Only the sampled durations constrain persistence.

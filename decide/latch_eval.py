@@ -2,6 +2,7 @@
   SEED=1 BOARDS=hand,dial LATCHES=hand,bit,cmp:compare_g4_avg_s{k},none MS=0.5,1,2,3 WORLDS=256 python decide/latch_eval.py
 -> decide/results/latch_eval_s<seed><TAG>.json: per board x density x latch the means, and per-world paired differences against the
    'bit' arm (the ring bit with hand comparators, the arm being replaced; else LATCHES[0]). Eye and hold seeds = SEED (as evaluate.py's EYESEED).
+   An arm may set env vars read when the board is built: 'bit|HMEAL=1'; REF names the paired arm.
    DRIVES=chain counts hunger and fatigue with decide/integrator.py (the env is read by every board)."""
 import os, sys, json, time
 import numpy as np
@@ -20,8 +21,11 @@ def main():
         for m in MS:
             per = {}
             for lt in LATCHES:
-                os.environ['LATCH'] = lt; per[lt] = EV.evaluate(board, m, worlds, seed=SEED)
-            ref = per['bit' if 'bit' in per else LATCHES[0]]['points']
+                kind, *envs = lt.split('|')                 # an arm may set env too: 'bit|HMEAL=1' (read when the board is built)
+                for kv in envs: os.environ[kv.split('=')[0]] = kv.split('=')[1]
+                os.environ['LATCH'] = kind; per[lt] = EV.evaluate(board, m, worlds, seed=SEED)
+                for kv in envs: os.environ.pop(kv.split('=')[0])
+            ref = per[os.environ.get('REF', 'bit' if 'bit' in per else LATCHES[0])]['points']
             for lt in LATCHES:
                 r = per[lt]; d = r['points'] - ref
                 row = dict(board=board, m=m, latch=lt, **{k: round(float(np.mean(r[k])), 4) for k in KEYS if k in r},

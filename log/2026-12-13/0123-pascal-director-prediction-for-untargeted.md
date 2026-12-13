@@ -1,0 +1,4 @@
+## 2026-12-13 01:23 — Pascal director prediction for untargeted failures and direction
+
+
+Retest [the fault result](0123-pascal-director-sees-midpoint-rescues-and.md) with fresh contexts (rng 701, new amplitudes and starts) and exhaustive single erased lanes 2-14 independent of input. Same frozen threshold and spatial observer. Simulated downstream choice on first alarm is orient left of lane 8, center or right, rounding to nearest lane (half toward higher site). Correct requires both timely detection and correct side vs true patch center. Report intact preservation, losses and rescues relative to damaged straight, and all false alarms. Expect fewer losses in detection from copies than Pascal, but centroid displacement on neighboring failures might favor Pascal in direction. Count repeated fault positions separately from contexts. Keep primitive transport only.

@@ -1,0 +1,4 @@
+## 2026-12-13 00:32 — Pascal director prediction for adjacent burst timings
+
+
+Follow [identical bursts](0021-pascal-director-finds-timing-changes-identical.md) at five starts 78-82, reusing 80. Frozen relay_avg_s3 and original schedule on the same quiet chain. Compare peak absolute paired mass over 0-256 ticks relative to each burst, retaining global and 96-256 absolute controls. At each interior onset divide peak by the geometric mean of neighbors and subtract one to reject local exponential growth. Expect changing state to dominate, with all residuals under 5% in magnitude. If residuals alternate and exceed 5% in both templates, pursue parity. Measure signed phase separately relative to burst and absolute clock. Swapping trial labels must negate signed traces and leave mass fixed. These onsets are descriptive fixed replays.

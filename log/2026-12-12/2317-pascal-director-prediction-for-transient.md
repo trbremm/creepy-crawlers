@@ -1,0 +1,4 @@
+## 2026-12-12 23:17 — Pascal director prediction for transient agreement
+
+
+Review every row 14-31 of the [saved two-factor replays](2305-pascal-director-confirms-two-stretches-and.md) against its corresponding 19-factor schedule. Retain row 32 and reversal checks. Reuse tolerances per row, 5% relative paired mass, one percentage point in Pascal error and 0.2 points on separation. Expect transient mass shortfalls over 5% around row 17 for the smallest input because a linear response would track cumulative multiplier ratios. Predict that cumulative product at 1/256 within 0.1 percentage points. Expect a smaller shortfall for stronger inputs due to compression. If misses occur, choose a new split by minimizing worst cumulative product deviation over all positions using only the reference factors.

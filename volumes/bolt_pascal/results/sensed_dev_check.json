@@ -1,0 +1,119 @@
+{
+  "hungry": {
+    "n": 24,
+    "base": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 24,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 24,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 4,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 24,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 4,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0
+  },
+  "blocked": {
+    "n": 24,
+    "base": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 12,
+      "wrongOrStoppedStart": 12,
+      "wrongOrStoppedAny": 12,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0,
+    "example": {
+      "seed": 1,
+      "floor": "nominal",
+      "angle": 4.523893421169302,
+      "world": 85401,
+      "mode": "hungry",
+      "strength": 0.24,
+      "length": 245,
+      "taps": [
+        105,
+        150
+      ]
+    }
+  }
+}
