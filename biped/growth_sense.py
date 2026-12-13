@@ -87,6 +87,26 @@ def true_rel(body):
     return np.array(foot_frame(body, com, 'left') + foot_frame(body, com, 'right'))
 
 
+def sole_pressures(body):
+    """What each sole feels: its load (N) and its own pressure centre in its own frame (lateral, fore-aft)."""
+    m, d = body.model, body.data
+    sides = {geom: s for s, geom in body.feet.items()}
+    load = dict.fromkeys(SIDES, 0.0)
+    P = {s: np.zeros(2) for s in SIDES}
+    wrench = np.empty(6)
+    for i, c in enumerate(d.contact[:d.ncon]):
+        if c.efc_address < 0:
+            continue
+        for geom in (c.geom1, c.geom2):
+            if geom in sides:
+                mujoco.mj_contactForce(m, d, i, wrench)
+                fn = max(0.0, float(wrench[0]))
+                load[sides[geom]] += fn
+                P[sides[geom]] += fn * c.pos[:2]
+    cop = {s: (np.array(foot_frame(body, P[s] / load[s], s)) if load[s] > 0 else np.zeros(2)) for s in SIDES}
+    return load, cop
+
+
 def pressure_teacher(body, W):
     """Centre of pressure under the loaded soles, as an offset over each foot (reference only).
     On one foot this is the pressure map of that sole alone."""
@@ -119,6 +139,8 @@ class BodySense:
         # rule 'lms': normalised LMS; 'rls': recursive least squares with a forgetting time memory_T
         self.rule, self.memory_T = rule, memory_T
         self.vel, self.vel_tau, self.y_lp = VEL, 0.1, None
+        self.slow_T, self.mix_T = 0.5, 2.0
+        self.bias_T, self.acc_lp = None, None  # lipm: optional removal of the felt push's slow mean  # lipm: smoothing of the position check, and how fast it corrects
         self.vfoot = 'heavy'  # velocity over the most loaded sole ('share': load-weighted mix)
         self.P = np.eye(n) * (1.0 if Wmap is None else 0.01)
         self.mismatch = None  # low-passed relative error on two feet
@@ -141,7 +163,32 @@ class BodySense:
 
     def rel(self, body):
         y = self.predict(body) * self.L
-        if self.vel == 'ideal':  # remaining scaffold: COM velocity (log 2026-12-13: sensed velocity fails)
+        if self.vel == 'lipm':
+            # The weight runs away from where the feet press: a = g/h (COM - pressure centre), with
+            # COM - pressure centre = sum over soles of load share x (sensed weight offset - that sole's own
+            # pressure centre). Integrated, and pulled slowly toward the smoothed change of the sensed position.
+            load, cop = sole_pressures(body)
+            tot = sum(load.values())
+            if self.y_lp is None:
+                self.y_lp, self.v_hat = y.copy(), np.zeros(2)
+            a_w = 1 - np.exp(-self.dt / (self.slow_T * self.T))
+            y_old = self.y_lp.copy()
+            self.y_lp += a_w * (y - self.y_lp)
+            v_slow = np.zeros(2)
+            acc = np.zeros(2)
+            for k, sd in enumerate(SIDES):
+                w = load[sd] / tot if tot > .05 * self.W else .5
+                off = np.array([y[2 * k + 1], y[2 * k]]) - np.array([cop[sd][1], cop[sd][0]]) * (tot > .05 * self.W)
+                acc += w * off * 9.81 / self.h0 * (tot > .05 * self.W)
+                v_slow += w * (np.array([self.y_lp[2 * k + 1], self.y_lp[2 * k]]) - [y_old[2 * k + 1], y_old[2 * k]]) / self.dt
+            if self.bias_T:  # the weight cannot accelerate one way for long: remove the slow mean of the felt push
+                if self.acc_lp is None:
+                    self.acc_lp = acc.copy()
+                self.acc_lp += (1 - np.exp(-self.dt / (self.bias_T * self.T))) * (acc - self.acc_lp)
+                acc = acc - self.acc_lp
+            self.v_hat += self.dt * (acc + (v_slow - self.v_hat) / (self.mix_T * self.T))
+            yd = np.array([self.v_hat[1], self.v_hat[0], self.v_hat[1], self.v_hat[0]])
+        elif self.vel == 'ideal':  # remaining scaffold: COM velocity (log 2026-12-13: sensed velocity fails)
             mujoco.mj_subtreeVel(body.model, body.data)
             v = body.data.subtree_linvel[1]
             yd = np.array([v[1], v[0], v[1], v[0]])
@@ -395,7 +442,7 @@ def single_stance_error(sense, g, seed, side, p):
         rec(body, tT)
     episode(g, p, seed, side, kick=3.0, record=rec_bind, every_T=0.1)
     e = np.array(errs)
-    return float(np.sqrt(np.mean(e ** 2)) / sense.L) if len(e) else None
+    return float(np.sqrt(np.mean(e ** 2)) / sense.L) if len(e) else float('nan')
 
 
 def main():
@@ -408,9 +455,12 @@ def main():
     ap.add_argument('--gains')
     ap.add_argument('--retune_T', type=float, default=40.0)
     ap.add_argument('--tests', type=int, default=8)
+    ap.add_argument('--vel', default='ideal', help='COM velocity at test: ideal (scaffold) | lipm (felt pressure)')
     ap.add_argument('--lifts', action='store_true', help='practice includes slow shift-lift-lower cycles')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
+    global VEL
+    VEL = a.vel
     out = Path(a.out)
     if a.arm == 'practice':
         p = json.loads(Path(a.gains).read_text())['params'] if a.gains else None
@@ -436,13 +486,13 @@ def main():
                    for s in seeds for side in SIDES]
             row = {'g': g, 'sense': 'grown', 'n': len(res), 'recovered': sum(r['recovered'] for r in res),
                    'lifted': sum(r['lifted'] for r in res), 'unloaded': sum(r['unloaded'] for r in res),
-                   'lift_rmse_L': round(float(np.mean([single_stance_error(BodySense(len(Wmap[0]), Wmap), g, s,
+                   'lift_rmse_L': round(float(np.nanmean([single_stance_error(BodySense(len(Wmap[0]), Wmap), g, s,
                                                                              'right', p) for s in seeds[:4]])), 5),
                    'practice_T': a.retune_T, 'fell_in_practice': bool(rhist and rhist[-1].get('fallen'))}
             rows.append(row)
             print(json.dumps(row), flush=True)
         with out.open('x') as fh:
-            json.dump({'map': a.map, 'gains': a.gains, 'arm': 'grow', 'kick': 3.0, 'test_seeds': seeds,
+            json.dump({'map': a.map, 'gains': a.gains, 'vel': a.vel, 'arm': 'grow', 'kick': 3.0, 'test_seeds': seeds,
                        'rows': rows, 'final_map': sense.Wm.tolist()}, fh, indent=1)
         return
     rows = []
@@ -461,7 +511,7 @@ def main():
                    'lifted': sum(r['lifted'] for r in res), 'unloaded': sum(r['unloaded'] for r in res)}
             if Wmap is not None:
                 sense = BodySense(len(Wmap[0]), Wmap)
-                row['lift_rmse_L'] = round(float(np.mean([single_stance_error(sense, g, s, 'right', p)
+                row['lift_rmse_L'] = round(float(np.nanmean([single_stance_error(sense, g, s, 'right', p)
                                                           for s in seeds[:4]])), 5)
             if name == 'retuned':
                 row['retune_updates'] = retuned.updates
@@ -469,7 +519,7 @@ def main():
             rows.append(row)
             print(json.dumps({k: v for k, v in row.items() if k != 'retune_hist'}), flush=True)
     with out.open('x') as fh:
-        json.dump({'map': a.map, 'gains': a.gains, 'lifts': a.lifts, 'retune_T': a.retune_T, 'kick': 3.0, 'test_seeds': seeds, 'rows': rows}, fh, indent=1)
+        json.dump({'map': a.map, 'gains': a.gains, 'vel': a.vel, 'lifts': a.lifts, 'retune_T': a.retune_T, 'kick': 3.0, 'test_seeds': seeds, 'rows': rows}, fh, indent=1)
 
 
 if __name__ == '__main__':
