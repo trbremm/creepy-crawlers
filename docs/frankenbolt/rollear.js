@@ -1,7 +1,8 @@
 /* "Was that me?": the rolling ball, its accelerometer and two tap ears, live.
    The body and sensor are Skin and the planar twin of whole.js. The old ear was schooled on a ball
-   that never moves (sphero/tapear.py); the new ears were schooled while rolling (sphero/rollear.py)
-   and also receive the motor command. Nothing here is replayed: knocks, pushes and the two body
+   that never moves (sphero/tapear.py). The new ear is given the sensor with the direction of its own
+   push taken out while a push lasts (the direction is found from two silent pushes at the start), and
+   was schooled behind that step while rolling, with the motor command (sphero/rollear.py). Nothing here is replayed: knocks, pushes and the two body
    sliders change what the sensor reads next. */
 'use strict';
 (() => {
@@ -15,22 +16,31 @@
   function reset() {
     const skin = new Skin(0, seed++, {self: +$('self').value, rumble: .03, lift: +$('lift').value});
     S = {skin, twin: createTwin({start: [.6, .825]}), dir: 1, pushUntil: -1, nextAuto: 1.2, nextKnock: 2.1,
-      rows: [], knocks: [], pushes: [], ears: [], tally: {pushes: 0, knocks: 0}};
-    const quiet = advance(1, false);
+      rows: [], knocks: [], pushes: [], ears: [], tally: {pushes: 0, knocks: 0}, axis: [1, 0, 0], pushAt: -9};
+    const quiet = advance(1);
     const zero = [0, 1, 2].map(j => median(quiet.map(r => r.v[j])));
     const unit = Math.max(1e-4, median(quiet.map(r => Math.hypot(...r.v.map((c, j) => c - zero[j])))));
     Object.assign(S, {zero, unit, prev: null});
-    S.ears = [{name: 'Old ear', weights: TapEarWeights.hard, told: false}, {name: 'New ear', weights: RollEarWeights[$('ear').value], told: true}]
-      .map(e => ({...e, step: Ear.stream(e.weights, Ear.sphere(16, 716)), above: false, lastPulse: -9, pulses: [], own: 0, heard: 0}));
-    feed(quiet);
-    // the babble ear first feels two silent pushes of this body
-    if ($('ear').value.startsWith('babble')) for (let n = 0; n < 2; n++) { S.pushUntil = S.skin.t + .2; feed(advance(1.6, true)); }
+    const pick = $('ear').value, weights = pick === 'old' ? TapEarWeights.hard : RollEarWeights[pick];
+    S.ears = [{name: 'Old ear', weights: TapEarWeights.hard, told: false}, {name: 'New ear', weights, told: true}]
+      .map(e => ({...e, step: Ear.stream(e.weights, Ear.sphere(16, 716)), above: false, lastPulse: -9, pulses: [], own: 0, heard: 0, got: new Set()}));
+    // Two silent pushes: the main direction of what they do to the sensor is "me" (power iteration, as whole.js).
+    const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let n = 0; n < 2; n++) {
+      S.pushUntil = S.skin.t + .2;
+      for (const r of advance(1.6)) { const v = r.v.map((c, j) => c - zero[j]); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += v[i] * v[j]; }
+    }
+    let a = [1, 1, 1];
+    for (let n = 0; n < 50; n++) { a = C.map(row => row[0] * a[0] + row[1] * a[1] + row[2] * a[2]); const k = Math.hypot(...a) || 1; a = a.map(c => c / k); }
+    S.axis = a; S.pushAt = -9; S.prev = null;
+    feed(advance(1));
     S.start = S.skin.t; S.nextAuto = S.start + 1.2; S.nextKnock = S.start + 2.1;
     S.rows = []; S.pushes = []; S.tally = {pushes: 0, knocks: 0};
-    for (const e of S.ears) { e.pulses = []; e.own = e.heard = 0; }
+    S.knocks = [];
+    for (const e of S.ears) { e.pulses = []; e.own = e.heard = 0; e.got = new Set(); }
   }
   // body and sensor for `seconds`; returns sensor rows {t, v, cmd}
-  function advance(seconds, quietly) {
+  function advance(seconds) {
     const out = [];
     for (let k = Math.round(seconds / STEP); k > 0; k--) {
       const x = S.twin.observe().position[0];
@@ -50,13 +60,16 @@
       const v = r.v.map((c, j) => (c - S.zero[j]) / S.unit), dt = S.prev === null ? .02 : r.t - S.prev;
       S.prev = r.t;
       S.rows.push({t: r.t, nose: v[0], up: v[2]});
+      // the new ear listens across its own push while the push lasts
+      const k = v[0] * S.axis[0] + v[1] * S.axis[1] + v[2] * S.axis[2];
+      const clean = $('across').checked && r.t - S.pushAt < 1.4 ? v.map((c, j) => c - k * S.axis[j]) : v;
       for (const e of S.ears) {
-        const p = e.step(v, dt, null, e.told && copy ? r.cmd : 0);
+        const p = e.step(e.told ? clean : v, dt, null, e.told && copy ? r.cmd : 0);
         if (p > .5 && !e.above && r.t - e.lastPulse >= .12) {
           e.lastPulse = r.t;
-          const knock = S.knocks.some(k => r.t - k >= -.05 && r.t - k <= .2), mine = S.pushes.some(q => r.t - q >= -.05 && r.t - q <= .7);
+          const k = S.knocks.find(k => r.t - k >= -.05 && r.t - k <= .2), knock = k !== undefined, q = S.pushes.find(q => r.t - q >= -.05 && r.t - q <= .7), mine = q !== undefined;
           e.pulses.push({t: r.t, knock});
-          if (knock) e.heard++; else if (mine) e.own++;
+          if (knock) { if (!e.got.has(k)) { e.got.add(k); e.heard++; } } else if (mine && !e.got.has(-q)) { e.got.add(-q); e.own++; }
         }
         e.above = p > .5;
       }
@@ -65,7 +78,7 @@
     S.rows = S.rows.filter(r => r.t > from);
   }
   function knock() { S.knocks.push(S.skin.t + .02); S.skin.knock(S.skin.t + .02); S.tally.knocks++; }
-  function push() { if (S.skin.t < S.pushUntil + .4) return; S.pushUntil = S.skin.t + .2; S.pushes.push(S.skin.t); S.tally.pushes++; }
+  function push() { if (S.skin.t < S.pushUntil + .4) return; S.pushUntil = S.skin.t + .2; S.pushAt = S.skin.t; S.pushes.push(S.skin.t); S.tally.pushes++; }
 
   function frame(now) {
     if (last !== null && playing) {

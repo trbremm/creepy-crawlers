@@ -101,7 +101,7 @@ globalThis.FrankenWhole = (() => {
   }
 
   class Whole {
-    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false, lift = 0, ear = null, points = 16, wake = 'quiet'} = {}) {
+    constructor({arm = 'subtract', d = 0, seed = 31001, self = 2, rumble = .03, weights, exact = false, babble = 12, box = false, lift = 0, ear = null, points = 16, wake = 'quiet', across = 'off'} = {}) {
       if (!ARMS.includes(arm)) throw Error('Unknown arm');
       Object.assign(this, {arm, d, box});
       this.is = RECIPE[arm] || {};
@@ -130,6 +130,18 @@ globalThis.FrankenWhole = (() => {
         }
       }
       this.memory = lessons.filter(l => l.age < 1.4).sort((a, b) => a.age - b.age);
+      // `across`: the one direction of the sensor its own push shakes, found from the same silent pushes (the main
+      // axis of what they did to the sensor, by power iteration). The ear is then given the sensor with that
+      // direction taken out: 'always', or 'push' = only while the remembered push is still louder than rest.
+      this.across = across; this.axis = null;
+      if (across !== 'off' && own) {
+        const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+        for (const l of this.memory) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += l.v[i] * l.v[j];
+        let a = [1, 1, 1];
+        for (let n = 0; n < 50; n++) { a = C.map(row => row[0] * a[0] + row[1] * a[1] + row[2] * a[2]); const k = norm(a) || 1; a = a.map(c => c / k); }
+        this.axis = a;
+        this.tail = 1.4;      // seconds a push is remembered (the span of the babbling lessons)
+      }
       this.twin = createTwin({start: [.32, .825]});
       this.dir = 1; this.pushAt = -1e9;
       const rows = this.run(5, false), rest = rows.map(r => this.clean(r));
@@ -170,7 +182,11 @@ globalThis.FrankenWhole = (() => {
     // What the ear is given: the sensor minus its resting value and, in the
     // subtract arm, minus what the last own push did at this age before.
     clean(r) {
-      const v = r.v.map((c, j) => c - this.zero[j]);
+      let v = r.v.map((c, j) => c - this.zero[j]);
+      if (this.axis && (this.across === 'always' || r.t - this.pushAt < this.tail)) {
+        const a = this.axis, k = v[0] * a[0] + v[1] * a[1] + v[2] * a[2];
+        v = v.map((c, j) => c - k * a[j]);
+      }
       if (!this.is.memory) return v;
       const age = r.t - this.pushAt, m = this.memory;
       if (age < 0 || age > 1.4 || !m.length) return v;

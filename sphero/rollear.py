@@ -6,7 +6,8 @@ and cmd itself. Lessons: rolling lives cut from the whole Frankenbolt's body and
 pushes, knocks, some on the same tick; self gain, rumble and lift drawn per life) plus the stationary recordings of tapear.py.
 
    node sphero/rollear_world.cjs LIVES.jsonl 12600 500000              the school's lives (not kept in the repo)
-   python sphero/rollear.py train ARM SEED LIVES.jsonl OUT.pt [STEPS] [place]   ARM in copy, nocopy; place: points know where they sit
+   python sphero/rollear.py train ARM SEED LIVES.jsonl OUT.pt [STEPS] [place] [across]   ARM in copy, nocopy; place: points know where they sit;
+                                                                        across: the own-push direction is taken out while a push lasts
    python sphero/rollear.py exam OUT.json MODEL.pt...                   at rest: the tapear.py exam, same seed
    python sphero/rollear.py export WEIGHTS.js FIXTURE.json LIVES.jsonl NAME=MODEL.pt...
 """
@@ -54,11 +55,22 @@ class RollEar(nn.Module):
         return torch.stack(logits, 1)
 
 
-def load_lives(path):
-    """lives by level: each {'t', 'true_t', 'acc', 'cmd', 'taps', 'params': {'dt'}} in tapear's record form"""
+TAIL = 1.4      # seconds a push is remembered (docs/frankenbolt/whole.js, option across)
+
+
+def load_lives(path, across=False):
+    """lives by level: each {'t', 'true_t', 'acc', 'cmd', 'taps', 'params': {'dt'}} in tapear's record form.
+    across: as the animal with across='push', the direction its own push shakes (nose plus lift, which the animal finds
+    by babbling) is taken out of the sensor for TAIL seconds after each push starts."""
     by = {}
     for line in open(path):
         e = json.loads(line); a = np.array(e['rows'])
+        if across and e['pushes']:
+            ax = np.array([1., 0., e['lift']]); ax /= np.linalg.norm(ax)
+            age = np.min(np.where(a[:, None, 0] >= np.array(e['pushes'])[None], a[:, None, 0] - np.array(e['pushes'])[None], 9.), 1)
+            v = a[:, 2:5] - np.median(a[a[:, 0] < 1, 2:5], 0)
+            v[age < TAIL] -= np.outer(v[age < TAIL] @ ax, ax)
+            a[:, 2:5] = v
         by.setdefault(round(e['d'], 3), []).append({'t': a[:, 0], 'true_t': a[:, 1], 'acc': a[:, 2:5], 'cmd': a[:, 5], 'taps': e['taps'],
                                                     'pushes': e['pushes'], 'params': {'dt': e['dt']}, 'self': e['self'], 'lift': e['lift'], 'd': e['d']})
     return by
@@ -126,9 +138,9 @@ def main():
     if cmd == 'train':
         arm, seed, lives, out = sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5]
         steps = int(sys.argv[6]) if len(sys.argv) > 6 else 3000
-        place = 'place' in sys.argv[7:]
-        ear, losses = train(arm, seed, load_lives(lives), steps, log=sys.stdout, place=place)
-        torch.save({'arm': arm, 'seed': seed, 'steps': steps, 'place': place, 'losses': losses, 'state': ear.state_dict()}, out)
+        place, across = 'place' in sys.argv[7:], 'across' in sys.argv[7:]
+        ear, losses = train(arm, seed, load_lives(lives, across), steps, log=sys.stdout, place=place)
+        torch.save({'arm': arm, 'seed': seed, 'steps': steps, 'place': place, 'across': across, 'losses': losses, 'state': ear.state_dict()}, out)
     elif cmd == 'exam':
         out, paths = sys.argv[2], sys.argv[3:]
         sets = {lv: T.exam_set(lv) for lv in T.LEVELS}

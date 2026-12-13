@@ -150,7 +150,7 @@
         const inp = new Float64Array(I);
         const u = Math.asinh((sample[0] * dirs[i][0] + sample[1] * dirs[i][1] + sample[2] * dirs[i][2]) / 2);
         inp[0] = u; inp[1] = Math.abs(u); inp[2] = interval / .1;
-        if (I > 3 + H) { inp[3 + H] = cmd * dirs[i][0]; inp[4 + H] = cmd; }   // the command as an arrow along the nose (sensor x)
+        if (I > 3 + H && W.arm !== 'nocopy') { inp[3 + H] = cmd * dirs[i][0]; inp[4 + H] = cmd; }   // the command as an arrow along the nose (sensor x); a control ear schooled without it never gets it
         if (I > 5 + H) { inp[5 + H] = dirs[i][0]; inp[6 + H] = Math.abs(dirs[i][0]); }   // where the point sits: its nose component
         for (let j = 0; j < N; j++) { const w = K[i][j]; if (w > 1e-12) for (let c = 0; c < H; c++) inp[3 + c] += w * h[j][c]; }
         const gi = new Float64Array(3 * H), gh = new Float64Array(3 * H);
