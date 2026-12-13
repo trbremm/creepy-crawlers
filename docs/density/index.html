@@ -178,6 +178,11 @@ parts that lost. Wave-carrying chains needed one number or none, some parts one 
 (seek, leg) came back with nothing. So the useful labels are fineness and how many settings a sample needs, not linear vs nonlinear. Two checks: settling towards the wrong answers
 (shuffled) breaks every part, so it is not spare capacity; and for the leg and most cells, settling only <i>how the answer is read</i> from the 8 points does
 as well (leg in the bug 9.2 / 9.6). Below 1&times; the thinned leg still works out its answer; it loses the ability to read it.</li>
+<li class="ok" id="settled-bug"><b>A whole bug that settles</b> (13 December, 10 worlds per cell, bugs A / C). With every part resampled, the bug starves at
+every density, even on a jittered 1&times; cloud (0&ndash;3 food; the exact bug eats 11.6 / 12.4). Now the bug first lives one remembered day at full density;
+then, before each new day, every part's sample adjusts its links so that it answers those remembered inputs like its own full-density self. Settled, it eats
+9.0 / 9.3 at &frac12;&times;, 11.3 / 10.7 at jittered 1&times;, 8.6 / 9.7 at 2&times; and 9.0 / 10.8 at 3&times;. No part was re-schooled. Settled bugs also wander
+much farther for their food, which is not explained yet.</li>
 <li class="mix"><b>Why the leg fails at &frac12;&times;</b> (13 December, traced inside the bug): each &frac12;&times; cloud makes a <i>different</i> leg that stays the same all day.
 Across 6 clouds &times; 6 worlds the cloud sets the food (cloud means 0 to 12.2), the world hardly does. Without any jitter, just turning where the 8 points sit on the ring
 moves the food from 4 to 14 (at 1&times; every turn eats 11&ndash;12). Bad samples walk slower, turn less for the same steer, pull to one side, or lift their legs too little or too much.
