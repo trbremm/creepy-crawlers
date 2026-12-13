@@ -1,0 +1,29 @@
+python volumes/distinction_universe.py --gates --json volumes/results/distinction_universe_gates.json   (3 min 13 s, 1 CPU)
+
+two-contact worlds, gate none  : {'alive at depth 24': 60}
+   world 0 history bits [8, 6, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   world 0 events       [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+two-contact worlds, gate differ: {'extinct at depth 4': 12, 'extinct at depth 8': 48}
+   world 0 history bits [8, 6, 4, 2]
+   world 0 events       [8, 8, 8, 8]
+two-contact worlds, gate novel : {'extinct at depth 4': 12, 'extinct at depth 8': 48}
+   world 0 history bits [8, 6, 4, 2]
+   world 0 events       [8, 8, 8, 8]
+three-contact worlds, gate none  : {'alive at depth 4': 843}
+   world 0 history bits [8, 6, 6, 6, 6]
+   world 0 events       [8, 12, 24, 72, 360]
+three-contact worlds, gate differ: {'alive at depth 4': 843}
+   world 0 history bits [8, 6, 6, 6, 6]
+   world 0 events       [8, 12, 24, 72, 336]
+three-contact worlds, gate novel : {'extinct at depth 4': 3, 'alive at depth 7': 120, 'alive at depth 6': 720}
+   world 0 history bits [8, 6, 6, 6]
+   world 0 events       [8, 12, 24, 48]
+local gate, ring of 8: {'contacts': ((0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 4), (3, 6), (5, 7)), 'distinct_graphs': 128, 'last_depth': {0: 2, 1: 254}}
+
+Summary of the last layer's history bits in the 843 three-contact worlds (same for all three gates):
+  connected, not bipartite: 768 worlds keep 7 bits
+  connected, bipartite:      72 worlds keep 6 bits
+  two separate K4s:           3 worlds keep 6 bits
+Depth caps: none/differ stop at depth 4 (about 3,700 events); novel stops at 100,000 events
+(840 of 843 still growing there, so their fate is unresolved). One world of each connected
+kind checked to depth 5: 7,7,7,7,7 and 6,6,6,6.
