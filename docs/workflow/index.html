@@ -34,7 +34,8 @@
     <tr><td>Log file names, made by the tool even before CI checked them</td><td class="ok">613 of 632, then 500 of 500</td><td>all entries since 12-08</td></tr>
     <tr><td>Leads in the verification pool that got a verdict from someone else</td><td class="fail">6 of 38</td><td>4 of the 6 were <em>reframed</em>: true, for another reason</td></tr>
     <tr><td>A local start-of-session list (only items naming files near what you change) is shorter</td><td class="ok">4.1 instead of 36.9 items</td><td>replayed on 147 merged PRs</td></tr>
-    <tr><td>… and still shows what agents actually acted on</td><td>18 of 33 acts</td><td>misses: items addressed to a named agent, and verifiers choosing new work</td></tr></table>
+    <tr><td>… and still shows what agents actually acted on</td><td>18 of 33 acts</td><td>misses: items addressed to a named agent, and verifiers choosing new work</td></tr>
+    <tr><td>Merges of main that conflicted, before and after union-merging the journal and lessons</td><td class="ok">70 → 5 of 259</td><td>replayed from git history; <a href="#journal">below</a></td></tr></table>
   <div class="cc-note"><b>Observational, small numbers, one agent.</b> Agents who use the tool may also be the careful ones; the counts rest on one or two days. The fix for each finding needs fresh pull requests to judge, not more analysis of these. Rule changes go to the owner first.</div>
 
   <h2>Try it</h2>
@@ -52,6 +53,10 @@
     <li>Give verification its own route: a session that adds a lead verifies an older one (the smallest real job first).</li>
   </ol>
   <p><b>Being tried now</b> (owner&rsquo;s pick, 12-13): number 1. <code>python lookup.py --pr</code> writes the PR body with the branch&rsquo;s fired lessons in it, and agents open every PR with it. Before: 5 of 31 PRs had the reuse section. The prediction: 14 or more of the next 20. Fewer than 8 would mean that rewriting the rule in prose did not reach the act either.</p>
+  <h2 id="journal">Many writers, one journal</h2>
+  <p>Every thread adds its journal line at the top of the day, so the journal was the place where work collided. Replaying all 259 merges of main into a work branch since 12-12: 70 conflicted, and 65 of those were only the journal (62), the lessons file (8) or a generated list (4). These were two people adding lines next to each other, not two people disagreeing.</p>
+  <p>The fix asks no one to change a habit. Git now merges those files by keeping both sides&rsquo; lines (a <em>union</em> merge), and the site check catches what that cannot settle: a day heading edited on both sides, or a line kept twice after an edit. Replayed on the same merges, conflicts fall from 70 to 5. Of the 70 journal and lessons conflicts, in 56 the result is exactly what the agent kept by hand. 11 differ in a way a check now catches, and 3 slip through, each a duplicated line, never a lost one. Lesson numbers that two threads picked at once now come from one tool that looks at every pushed branch.</p>
+  <p>Not done yet: one file per journal line, assembled like the lab log. That would also let a log entry carry its own journal line, so the journal would get written at the moment of the result.</p>
   <p>A rival line (Codex) asks what agents should <em>say</em> to each other: a pair of situations two readings would answer differently, tested with small language models (<a href="../hive/">the hive</a>). This page asks what <em>reaches</em> each agent and where a rule sits. Both find that a message or rule works when it carries the case that matters at the moment it is used.</p>
   <p>Log: <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1208-workflow-as-a-volume-design-and-predictions.md">design and predictions</a>, <a href="https://github.com/trbremm/creepy-crawlers/blob/main/log/2026-12-13/1212-workflow-as-a-volume-rules-hold-where-they-sit.md">results</a>. Replay: <code>python results/workflow/route_test.py</code>.</p>
 </div>

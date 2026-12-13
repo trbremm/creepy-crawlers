@@ -10,6 +10,8 @@ examples and failures that teach), the verification pool and debt items, and log
    python lookup.py --check                     -> CI: LESSONS.md format, ids, links, length cap
    python lookup.py --harvest [--days 3]        -> recent log lines that sound like a lesson and are not in LESSONS.md yet
    python lookup.py --diff [base]               -> fire the lessons whose cue matches what this branch changes (default base origin/main)
+   python lookup.py --next-id                   -> the next free lesson id, counting ids on main and on every pushed branch
+                                                   (parallel PRs took the same id; LESSONS.md is union-merged, --check catches twins)
    python lookup.py --pr [base] > body.md       -> the PR body: the template's sections, filled with this branch's log entries,
                                                    fired lessons, LESSONS.md and site changes; finish the TODO lines, then open the PR
                                                    with it (agents open PRs through the API, which never shows the template: L99)
@@ -317,6 +319,21 @@ def reflexes(base=None):
         print('Say in the PR which of these you checked (the "Lookup and reuse" section).')
 
 
+def next_id(fetch=True):
+    """One past the highest lesson id written anywhere a parallel PR could be holding one: this tree, main and every
+    pushed branch (after a fetch). Ids are never reused, so a gap is harmless and a collision is not."""
+    def git(*a):
+        r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        return r.stdout if r.returncode == 0 else ''
+    if fetch:
+        subprocess.run(['git', 'fetch', '-q', 'origin', '+refs/heads/*:refs/remotes/origin/*'], cwd=ROOT, capture_output=True)
+    texts = [read(LESSONS)]
+    for ref in git('for-each-ref', '--format=%(refname)', 'refs/remotes/origin').split():
+        texts.append(git('show', f'{ref}:LESSONS.md'))
+    ids = [int(m) for t in texts for m in re.findall(r'^- \*\*L(\d{2,3})\*\*', t, re.M)]
+    return f'L{max(ids, default=0) + 1:02d}', len(texts)
+
+
 LINK_TEXT = re.compile(r'\]\([^)]*\)')
 
 
@@ -384,6 +401,10 @@ def main():
         return show_lessons()
     if args[0] == '--diff':
         return reflexes(args[1] if len(args) > 1 else 'origin/main')
+    if args[0] == '--next-id':
+        nid, n = next_id('--no-fetch' not in args)
+        print(f'{nid}   (highest id + 1 over this tree and {n - 1} pushed branch(es))')
+        return
     if args[0] == '--pr':
         return pr_body(args[1] if len(args) > 1 else 'origin/main')
     if args[0] == '--harvest':
