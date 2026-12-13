@@ -59,6 +59,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L30** A lamina that reports one-tick change drops local direction; a band-pass lamina restores part of it. **Do:** check what the upstream code keeps before schooling the next layer harder. ([band-pass](log/2026-12-13/0420-does-the-band-pass-lamina-still-dip-at-double.md)) · fires on: `vision/*lam*` `~glam_`
 - **L31** Direction can live in movement, not in the sensor: BOLT's "listen twice" side came from listening after moving, not from prealignment. **Do:** run the ablation that removes the claimed cause. ([listen twice](log/2026-12-13/0221-listen-twice-verified-on-the-tap-twin-the.md)) · fires on: `sphero/*`
 - **L32** A body feels where its weight is from sole pressure, but not how fast it moves (pressure velocity and head acceleration failed in the loop). **Do:** keep velocity a named scaffold until a cue carries it. ([body sense](log/2026-12-13/0126-the-toddler-balances-on-a-body-sense-learned.md)) · fires on: `biped/growth_sense.py`
+- **L42** A per-column cue right 64-74% of the time cannot pick one column of twelve: the fixation loop held a figure 1.00 with the true column and 0.20-0.27 with a hand two-point detector (chance 0.17). **Do:** run an oracle arm through the same loop first, then pool evidence along the target's path before improving the detector. ([fixation](log/2026-12-13/1035-vision-ladder-rung-5f-fixation-with-a-hand-two.md)) · fires on: `vision/fix*` `~argmax`
 
 ## Evidence and verification
 
