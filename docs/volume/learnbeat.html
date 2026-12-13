@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock that learns your beat · Creepy crawlers</title>
+<style>
+.lb-readout{font-variant-numeric:tabular-nums;font-size:1.05em}
+.lb-big{font-size:1.6em;font-family:Georgia,serif}
+</style>
+<link rel="stylesheet" href="../style/site.css">
+<script src="../style/site.js" defer></script>
+</head>
+<body>
+<main class="cc-wide">
+  <p class="cc-kicker">Inside a volume · exact replay</p>
+  <h1 class="cc-title">A clock that learns your beat</h1>
+  <p class="cc-lede">Tap twice. The circuit hears the gap once, moves two of its own contacts, and keeps flashing at your beat after you stop.</p>
+
+  <div class="cc-toy">
+    <div class="cc-stage"><canvas id="stage" width="900" height="600" aria-label="Four rings of cells. Two timer rings are reset by each tap; two clock rings flash when their sparks meet at the top. Highlighted cells are the clock's contacts."></canvas></div>
+    <div class="cc-side">
+      <div class="cc-controls">
+        <div class="cc-row"><button class="cc-btn on" id="tap" type="button">Tap (space)</button>
+          <button class="cc-btn" id="pause" type="button">Pause</button><button class="cc-btn" id="step" type="button">Step</button></div>
+        <div class="cc-row"><label for="pair">Rings</label>
+          <select id="pair"><option value="3,4">3 and 4 (beats up to 12)</option><option value="4,5">4 and 5 (up to 20)</option><option value="5,7" selected>5 and 7 (up to 35)</option><option value="7,8">7 and 8 (up to 56)</option></select></div>
+        <div class="cc-row"><label for="speed">Speed</label><input id="speed" type="range" min="2" max="20" step="1" value="6"></div>
+      </div>
+      <p class="lb-readout">Heard gap: <b id="heard">none yet</b> · Clock beat: <b id="beat" class="lb-big">?</b></p>
+      <p>Tap once, wait, tap again. From then on the lamp flashes every gap you tapped, even after you stop. Tap a new gap and it relearns. A gap longer than the two rings multiplied wraps round. The rings can only tell that many moments apart.</p>
+      <div class="cc-note"><b>Honest note.</b> Nothing here is trained. The same circuit, built by the project's compiler, learned every gap from 1 to p×q on four ring pairs (123 of 123) and relearned every pair of old and new gaps on two pairs (544 of 544), with one spark per ring at every tick. This page runs the same rules in the browser and checks itself against 4 traces from the compiler when it loads (<span id="check">checking…</span>).</div>
+      <details class="cc-more-text"><summary>How it works</summary>
+        <p>The <b>timer</b> rings (left) put their sparks back at the top at every tap. Between taps, where each spark sits is the time since the last tap, counted round 5 and round 7. Because 5 and 7 share no factor, the pair tells 35 moments apart with 12 cells. That is the Chinese remainder theorem, and it is the same trick as a vernier scale.</p>
+        <p>The <b>clock</b> rings (right) flash when both sparks reach the top together. Then each spark jumps to its ring's <b>contact</b>, the highlighted cell. At a tap, each clock contact is copied from where the timer's spark sits, reflected through the top. That reflection is the whole trick: a spark that starts there comes back to the top exactly one heard gap later. Copy without the reflection and the clock learns the wrong beat for every gap except 35 (and 6 and 12 on the 3-and-4 rings).</p>
+        <p>The learned beat is stored as two contact positions, log2(35) ≈ 5.1 bits, and nothing else. The circuit forgets when you first tapped. It keeps only the gap. Contacts are read only when a spark is at the top, so changing them can never lose or double a spark (<a href="../journal/index.html">lesson L141</a>). Built from the vernier world's genome: a beat is two ring sizes plus where the spark re-enters (<a href="genome.html">Grow a pulse</a>).</p>
+        <table class="cc-claims"><tr><th>Claim</th><th>Result</th><th>Runs</th></tr>
+          <tr><td>Learns every gap from one interval</td><td class="ok">123 of 123</td><td>rings 3·4, 4·5, 5·7, 7·8, exact</td></tr>
+          <tr><td>Relearns any new gap, one spark kept</td><td class="ok">544 of 544</td><td>every old and new gap, 3·4 and 4·5</td></tr>
+          <tr><td>Copying without the mirror</td><td class="no">only gaps p×q and p×q/2</td><td>same four pairs (control)</td></tr></table>
+      </details>
+    </div>
+  </div>
+</main>
+<script src="../style/pyro.js"></script>
+<script src="learnbeat_traces.js"></script>
+<script>
+(() => {
+  // Same rules as autobrain/dna/learn_beat.py (engine descriptor), in plain arrays.
+  function World(p, q) {
+    const one = n => { const a = new Array(n).fill(0); a[0] = 1; return a; };
+    const W = { p, q, TA: one(p), TB: one(q), CA: one(p), CB: one(q), EA: 0, EB: 0, t: 0, flash: false,
+                lastTap: null, heard: null };
+    W.step = (tap) => {
+      const ia = W.TA.indexOf(1), ib = W.TB.indexOf(1);
+      if (tap) { W.EA = (p - ia) % p; W.EB = (q - ib) % q; }
+      const fire = tap || (W.CA[0] && W.CB[0]);
+      W.flash = !!fire;
+      if (fire) { W.CA = new Array(p).fill(0); W.CB = new Array(q).fill(0); W.CA[W.EA] = 1; W.CB[W.EB] = 1; }
+      if (tap) { W.TA = one(p); W.TB = one(q); if (W.lastTap !== null) W.heard = W.t - W.lastTap; W.lastTap = W.t; }
+      const rot = a => [a[a.length - 1]].concat(a.slice(0, -1));
+      W.TA = rot(W.TA); W.TB = rot(W.TB); W.CA = rot(W.CA); W.CB = rot(W.CB);
+      W.t++;
+      return W.flash;
+    };
+    return W;
+  }
+  // self-check against the compiler's traces
+  let pass = 0;
+  for (const c of window.LEARNBEAT_TRACES) {
+    const w = World(c.p, c.q), f = [];
+    for (let t = 0; t < c.ticks; t++) if (w.step(c.taps.includes(t))) f.push(t);
+    if (JSON.stringify(f) === JSON.stringify(c.flashes)) pass++;
+  }
+  document.getElementById('check').textContent = `${pass} of ${window.LEARNBEAT_TRACES.length} match`;
+
+  const cv = document.getElementById('stage'), ctx = cv.getContext('2d'), P = Pyro.kit(ctx);
+  let w, pending = false, paused = false, acc = 0, glow = 0, flashes = [];
+  const reset = () => { const [p, q] = document.getElementById('pair').value.split(',').map(Number); w = World(p, q); flashes = []; draw(); };
+  const ringAt = (cx, cy, R, n, cells, entry, label) => {
+    P.label(label, cx, cy + R + 34, { size: 15, align: 'center' });
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + 2 * Math.PI * i / n, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      P.ball(x, y, 13, { seed: i + n * 7, wash: i === entry ? Pyro.tint('moss', .55) : null });
+      if (cells[i]) { P.smudge(x, y, 14, 14, { tint: "ember" }); P.ball(x, y, 7, { seed: 99 + i, wash: Pyro.tint('ember', .8) }); }
+    }
+    P.label('top', cx, cy - R - 24, { size: 12, align: 'center' });
+  };
+  function draw() {
+    P.ground(cv.width, cv.height);
+    P.label('timer: reset by every tap', 225, 40, { size: 17, align: 'center' });
+    P.label('clock: flashes when both sparks meet at the top', 675, 40, { size: 17, align: 'center' });
+    ringAt(115, 220, 65, w.p, w.TA, -1, `${w.p} cells`);
+    ringAt(315, 220, 85, w.q, w.TB, -1, `${w.q} cells`);
+    ringAt(585, 220, 65, w.p, w.CA, w.EA, `${w.p} cells`);
+    ringAt(785, 220, 85, w.q, w.CB, w.EB, `${w.q} cells`);
+    // lamp
+    P.ball(675, 440, 34, { seed: 5, wash: glow > 0 ? Pyro.tint('ochre', .4 + .5 * glow) : null });
+    P.label('lamp', 675, 495, { size: 14, align: 'center' });
+    // flash timeline
+    const y0 = 560, x0 = 60, x1 = 840, span = 120;
+    P.thread([x0, y0], [x1, y0]);
+    for (const f of flashes) { const x = x1 - (w.t - f) * (x1 - x0) / span; if (x >= x0) P.knot(x, y0, 4); }
+    P.label(`tick ${w.t}`, x1, y0 - 14, { size: 12, align: 'right' });
+  }
+  function tick() {
+    const tap = pending; pending = false;
+    if (w.step(tap)) { flashes.push(w.t - 1); glow = 1; }
+    document.getElementById('heard').textContent = w.heard === null ? 'none yet' : `${w.heard} ticks`;
+    const b = w.heard === null ? '?' : ((w.heard - 1) % (w.p * w.q)) + 1;
+    document.getElementById('beat').textContent = b === '?' ? '?' : `every ${b} ticks`;
+  }
+  let last = performance.now();
+  function frame(now) {
+    const rate = +document.getElementById('speed').value;
+    if (!paused) { acc += (now - last) / 1000 * rate; while (acc >= 1) { tick(); acc -= 1; } }
+    glow = Math.max(0, glow - (now - last) / 400); last = now; draw(); requestAnimationFrame(frame);
+  }
+  document.getElementById('tap').onclick = () => { pending = true; };
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); pending = true; } });
+  document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Run' : 'Pause'; };
+  document.getElementById('step').onclick = () => { tick(); draw(); };
+  document.getElementById('pair').onchange = reset;
+  reset(); requestAnimationFrame(frame);
+})();
+</script>
+<script src="../style/pin.js" data-pin="#stage"></script>
+</body>
+</html>

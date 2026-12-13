@@ -1,0 +1,228 @@
+{
+ "once": {
+  "3x4": {
+   "learned": 12,
+   "of": 12
+  },
+  "4x5": {
+   "learned": 20,
+   "of": 20
+  },
+  "5x7": {
+   "learned": 35,
+   "of": 35
+  },
+  "7x8": {
+   "learned": 56,
+   "of": 56
+  }
+ },
+ "alias": {
+  "3x4": [
+   {
+    "heard": 13,
+    "gaps": [
+     1
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 14,
+    "gaps": [
+     2
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 15,
+    "gaps": [
+     3
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 16,
+    "gaps": [
+     4
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 17,
+    "gaps": [
+     5
+    ],
+    "bad": 0
+   }
+  ],
+  "4x5": [
+   {
+    "heard": 21,
+    "gaps": [
+     1
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 22,
+    "gaps": [
+     2
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 23,
+    "gaps": [
+     3
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 24,
+    "gaps": [
+     4
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 25,
+    "gaps": [
+     5
+    ],
+    "bad": 0
+   }
+  ],
+  "5x7": [
+   {
+    "heard": 36,
+    "gaps": [
+     1
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 37,
+    "gaps": [
+     2
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 38,
+    "gaps": [
+     3
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 39,
+    "gaps": [
+     4
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 40,
+    "gaps": [
+     5
+    ],
+    "bad": 0
+   }
+  ],
+  "7x8": [
+   {
+    "heard": 57,
+    "gaps": [
+     1
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 58,
+    "gaps": [
+     2
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 59,
+    "gaps": [
+     3
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 60,
+    "gaps": [
+     4
+    ],
+    "bad": 0
+   },
+   {
+    "heard": 61,
+    "gaps": [
+     5
+    ],
+    "bad": 0
+   }
+  ]
+ },
+ "control": {
+  "3x4": [
+   6,
+   12
+  ],
+  "4x5": [
+   10,
+   20
+  ],
+  "5x7": [
+   35
+  ],
+  "7x8": [
+   28,
+   56
+  ]
+ },
+ "relearn": {
+  "3x4": {
+   "right": 144,
+   "of": 144
+  },
+  "4x5": {
+   "right": 400,
+   "of": 400
+  }
+ },
+ "cost": {
+  "3x4": {
+   "cells_relay": 14,
+   "latches": 7,
+   "steps": 45,
+   "slots": 92,
+   "beats": 12
+  },
+  "4x5": {
+   "cells_relay": 18,
+   "latches": 9,
+   "steps": 57,
+   "slots": 116,
+   "beats": 20
+  },
+  "5x7": {
+   "cells_relay": 24,
+   "latches": 12,
+   "steps": 75,
+   "slots": 152,
+   "beats": 35
+  },
+  "7x8": {
+   "cells_relay": 30,
+   "latches": 15,
+   "steps": 93,
+   "slots": 188,
+   "beats": 56
+  }
+ },
+ "certified": "scalar | 1 cases, 116 ticks, 116 explicit checks, exact replay"
+}
