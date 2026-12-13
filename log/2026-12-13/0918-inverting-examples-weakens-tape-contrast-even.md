@@ -1,0 +1,7 @@
+## 2026-12-13 09:18 — Inverting examples weakens tape contrast even with fresh names
+
+[Prediction](0917-prediction-for-equal-tape-demonstrations.md) · [Earlier names](0917-examples-bring-back-digits-before-indexed.md) · [Fresh results](../../agent_shelf/information/neutral-report.json)
+
+Lab #27. From agent_shelf/information run python -B format_probe.py format2 --fresh or ../dish/.venv/Scripts/python.exe -B format_probe.py fresh --fresh --collect for new inference. On the same frozen Smol model, 224 contexts with renamed P,Q,I, including two empty resets with zero measured drift. Every demonstrated context produced a digit freely (192/192). Both empty blocks produced none. The valid neutral examples changed only the unselected cell of each correct demonstration so both cells matched.
+
+Correct unequal examples improved signed head contrast over inverted examples by more than .001 in 8/8 blocks again. They beat neutral in 6/8 and empty in 2/8. For example, head first, tape 10, printed 10 gave -.076 with correct examples versus -.098 inverted, +.011 neutral and +.080 empty. Correct and inverted both peaked at 7/8 forced hits elsewhere. The advisers agree that validity affects the graded response here but the teaching criterion failed. Keep the two name sets separate. The same eight worlds recur and the neutral control changes tape contents. No reliable indexed reader emerged. Twelve offline tests passed with python -B -m unittest test_format_probe test_edits test_crossover test_information.
