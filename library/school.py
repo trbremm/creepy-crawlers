@@ -39,14 +39,18 @@ if AVG:
 # FIELD=1 (log 2026-12-09, "Crack the low-density scaling problem"): the part is a library/fieldpart.FieldPart (place and drive smooth
 # functions of angle, sampled afresh by every strip) and every strip is a fieldpart.CloudStrip (field slices at even angles, links averaged,
 # jitter 0.05). While schooling each strip draws its density from MS_AVG; frozen parts run at m = 1 (jittered). Saved as <job><ver>_field_s<seed>.
-FIELD = int(os.environ.get('FIELD', '0'))
+FIELD = int(os.environ.get('FIELD', '0')); ARC = int(os.environ.get('ARC', '0'))
+if ARC: os.environ.setdefault('Q', 'auto')
 if FIELD:
     import fieldpart as FP
     _frng = np.random.default_rng(SEED + 77)
     def _field_strip(slots, loop=False):
         p = next(x for x in slots if x is not None)
         train = isinstance(p, FP.FieldPart) and p.A.requires_grad
-        return FP.CloudStrip(slots, float(_frng.choice(MS_AVG)) if train else 1.0, _frng, loop=loop)
+        m = float(_frng.choice(MS_AVG)) if train else 1.0
+        if ARC:                                   # ARC=1 (log 2026-12-13, owner chose "explore it as a school"): arc links, each point stands for its arc
+            import legwhy; return legwhy.GroupStrip(slots, m, _frng, loop=loop)
+        return FP.CloudStrip(slots, m, _frng, loop=loop)
     PT.Strip = _field_strip
 
 
@@ -427,10 +431,11 @@ def main():
     p, hist, meta = dict(relay=school_relay, seek=school_seek, leg=school_leg, antenna=school_antenna, mult=school_mult, angle=school_angle, nangle=school_nangle,
                          wave_body=school_wave, wave_invert=school_wave)[JOB](net, rng, steps)
     meta['minutes'] = round((time.time() - t0) / 60, 1); meta['log'] = 'LOG 2026-12-08 10:34 (design)'
-    meta['version'] = VER.strip('_') or 'v1'; nm = f'{JOB}{VER}{"_avg" if AVG else ""}{"_field" if FIELD else ""}{os.environ.get("TAG", "")}_s{SEED}'
+    meta['version'] = VER.strip('_') or 'v1'; nm = f'{JOB}{VER}{"_avg" if AVG else ""}{"_field" if FIELD else ""}{"_arc" if ARC else ""}{os.environ.get("TAG", "")}_s{SEED}'
     if AVG: meta.update(rule='averaged links (divided by density), schooled at density 0.5-3x with jitter 0.05', log='LOG 2026-12-08 (shelf retrain with averaging)')
     if FIELD:
         meta.update(field=True, rule='field part: sampled afresh at any density, even field slices, averaged links, schooled at 0.5-3x, jitter 0.05')
+        if ARC: meta.update(arc=True, rule='field part with ARC links (each point stands for its arc, read at >= 2x; legwhy.GroupStrip, Q=auto), no jitter, schooled at 0.5-3x', ready=False, meets_school_bar=meta['ready'])
         FP.save(nm, p, meta)
     else: lib.save(nm, p, meta)
     json.dump(dict(hist=hist, **meta), open(f'{HERE}/results/school_{nm}.json', 'w'), indent=1)
