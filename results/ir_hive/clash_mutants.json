@@ -1,0 +1,1165 @@
+{
+ "baseline": [
+  [
+   "/fish/head/locate",
+   "not runnable"
+  ],
+  [
+   "/fish/head/turn",
+   "not runnable"
+  ],
+  [
+   "/fish/head/vigour",
+   "not runnable"
+  ],
+  [
+   "/fish/body/clock",
+   "pass"
+  ],
+  [
+   "/fish/body/wave",
+   "pass"
+  ],
+  [
+   "/fish/cord/carry_steer",
+   "pass"
+  ],
+  [
+   "/fish/cord/carry_vigour",
+   "pass"
+  ],
+  [
+   "/fish/joint/bend",
+   "pass"
+  ]
+ ],
+ "mutants": {
+  "M1_swap_s_v_at_cord": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_steer",
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.6940196946721999,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      0.4273,
+      0.4925
+     ],
+     [
+      0.4216,
+      0.4998
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      0.0,
+      0.0059
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4215,
+      0.5081
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M2_swap_s_v_at_joint5": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/joint/bend"
+   ],
+   "trace_max_diff": 0.9975529170725488,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      -0.12,
+      0.2
+     ],
+     [
+      -0.048,
+      0.08
+     ],
+     [
+      -0.12,
+      0.2
+     ]
+    ]
+   }
+  },
+  "M3_modulate_quarter_delay_0": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_steer",
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.5832416807512396,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.8357,
+      0.894
+     ],
+     [
+      -0.0004,
+      0.0019
+     ],
+     [
+      0.4216,
+      0.4998
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      0.0,
+      0.0059
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M4_demod_vigour_quarter_delay_0": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.561651837832922,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0172
+     ],
+     [
+      0.4216,
+      0.4998
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M5_steer_sign_flipped": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/joint/bend"
+   ],
+   "trace_max_diff": 0.1939521042450309,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      0.12,
+      0.12
+     ]
+    ]
+   }
+  },
+  "M6_decode5_reads_clock_copy_0": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_steer",
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.6157156454271444,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      -0.5562,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.2336
+     ],
+     [
+      -0.4042,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      0.0,
+      1.0642
+     ],
+     [
+      0.0,
+      0.5081
+     ],
+     [
+      0.0,
+      0.4239
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M7_joint5_bends_on_clock_copy_6": {
+   "clash_killed": false,
+   "failed_rows": [],
+   "trace_max_diff": 0.28849871584601555,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M8_decoded_steer_gain_2_to_1": {
+   "clash_killed": false,
+   "failed_rows": [],
+   "trace_max_diff": 0.048488026061257725,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.2044,
+      0.2453
+     ],
+     [
+      -0.2444,
+      -0.2138
+     ],
+     [
+      -0.0174,
+      0.0086
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M9_vigour_offset_dropped": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.2879027430854769,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      0.75,
+      0.75
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      -0.0816,
+      -0.0013
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M10_range_adapter_1_2_dropped": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/cord/carry_steer",
+    "/fish/cord/carry_vigour"
+   ],
+   "trace_max_diff": 0.3120523998522822,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.7209,
+      0.8044
+     ],
+     [
+      -0.9227,
+      -0.8461
+     ],
+     [
+      -0.0761,
+      -0.0039
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.4848,
+      1.5
+     ],
+     [
+      0.8353,
+      0.9086
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M11_bend_amplitude_halved": {
+   "clash_killed": true,
+   "failed_rows": [
+    "/fish/joint/bend"
+   ],
+   "trace_max_diff": 0.2879027430854769,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.1,
+      0.1
+     ],
+     [
+      0.04,
+      0.04
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "M12_joint5_hears_vigour_of_joint0": {
+   "clash_killed": false,
+   "failed_rows": [],
+   "trace_max_diff": 0.4541838726177849,
+   "trace_killed": true,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  },
+  "C0_identity_inserted": {
+   "clash_killed": false,
+   "failed_rows": [],
+   "trace_max_diff": 0.0,
+   "trace_killed": false,
+   "rows": {
+    "/fish/body/clock": [
+     {
+      "at": [
+       40,
+       48
+      ],
+      "x": [
+       [
+        -0.1759
+       ],
+       [
+        0.2364
+       ]
+      ]
+     }
+    ],
+    "/fish/body/wave": [
+     {
+      "gap_min": 1.0537,
+      "gaps": [
+       1.054,
+       1.107,
+       1.184,
+       1.275,
+       1.378,
+       1.475,
+       1.566,
+       1.654,
+       1.7,
+       1.724,
+       1.724,
+       1.746
+      ]
+     }
+    ],
+    "/fish/cord/carry_steer": [
+     [
+      0.4089,
+      0.4905
+     ],
+     [
+      -0.4888,
+      -0.4276
+     ],
+     [
+      -0.0348,
+      0.0172
+     ]
+    ],
+    "/fish/cord/carry_vigour": [
+     [
+      1.033,
+      1.0642
+     ],
+     [
+      0.4215,
+      0.5081
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "/fish/joint/bend": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.08,
+      0.08
+     ],
+     [
+      -0.12,
+      -0.12
+     ]
+    ]
+   }
+  }
+ }
+}
