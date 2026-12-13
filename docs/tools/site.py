@@ -13,7 +13,7 @@ The registry docs/pages.json lists every page with its level and rank (guide: do
   - a text file has broken UTF-8 or mojibake such as "â€".
 Standard library only.
 """
-import html
+import collections, html
 import json
 import os
 import re
@@ -220,6 +220,19 @@ def check():
                     t = os.path.join(t, 'index.html')
                 if not os.path.exists(t):
                     errs.append('%s: broken link %s' % (rel, link))
+
+    # The journal is union-merged (.gitattributes): both sides' lines are kept, so a day heading edited on two
+    # branches comes back twice, and a line edited on one branch comes back next to its old version.
+    jpath = os.path.join(DOCS, 'journal', 'index.html')
+    if os.path.exists(jpath):
+        jt = open(jpath, encoding='utf-8').read()
+        for day in re.findall(r'<article class="day" id="(d[\d-]+)">(.*?)</article>', jt, flags=re.S):
+            if day[1].count('<h2') > 1:
+                errs.append('journal/index.html: day %s has %d headings (a union merge kept both sides; keep one)' % (day[0], day[1].count('<h2')))
+            links = re.findall(r'^<p>.{0,12}?<a href="([^"]+)">([^<]{0,60})', day[1], flags=re.M)
+            dup = [k for k, n in collections.Counter(links).items() if n > 1]
+            for href, title in dup:
+                warns.append('journal/index.html: day %s has two lines starting "%s" (an edited line kept twice by a union merge?)' % (day[0], title))
 
     for w in warns:
         print('warning:', w)
