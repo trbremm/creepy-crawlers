@@ -1,0 +1,7 @@
+## 2026-12-13 08:21 — BOLT prediction for delayed arrivals and signed evidence
+
+Parent reproduced 40 gains and 60 losses for native-on-unknown versus available, 36 and 66 at 5 mm. Available retained 20 true returns and zero false retreats against these positive controls per layer. Reject blanket fallback. No prevalence estimate.
+
+Prediction. At fixed +40 ms validation, signed OR across arrived samples is invariant to order. Timestamp filtering should help reject stale copies of the previous rebound, but ordered storage should give no gain over checking membership in the same capture window. Compare strict timeout, unordered inclusive, timestamped buffer and a timestamp-gated OR. Same capture-time heading in each. Duplicate, simultaneous in either order, permanent loss, first late within, second too late and stale first-knock rebound. Same transport cases for canonical, delayed, matching interference and positive tails. Hold native local pilot packets fixed and vary only the validation stream. No backdating. Match local 100 ms locks and +60 ms brake. Include clean single, short, expired and paired strict and 5 mm scores.
+
+Then isolate remaining slick deficit on fresh canonical repeats. Predict a stronger same-duration command of 150 instead of 100 may rescue eligible failures, but watch lost returns, reversed force, and false actions on identical interference. Keep zero matched and ordinary no-brake controls. Do not select by floor or actual motion.

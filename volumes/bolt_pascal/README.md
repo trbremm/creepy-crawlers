@@ -17,7 +17,19 @@ The brake comparisons still depend on the 20 ms pilot trigger and idealized stee
 
 ## Replay
 
-Use a full clone with the pinned commit available. Use Node 22, Python and the local Git object 99e4e9e9d11b1e4472e054f47658c811a1f83b2e. From the repository root run
+Use a full clone with the pinned commit available. ## Final findings
+
+The [last timing comparison](../../log/2026-12-13/0908-bolt-brake-timing-forecast-versus-fixed-early.md) closed this simulation line. Across 46 eligible paths from 23 starts, predicting brake timing improved the endpoint ranking from 39 to 43 correct choices. Fixed early braking and the predictor both returned on the same 38 paths. The original controller remains unchanged.
+
+- [Missing samples](../../log/2026-12-13/0807-bolt-fallback-on-missing-samples-trades-returns.md) can leave a true knock and a disturbance with identical observations. A 20 ms local detector and 100 ms host observations have different access to the rebound.
+- [Shell rotation](../../log/2026-12-13/0853-bolt-shell-exchange-and-issued-command-forecasts.md) changed the result in a matched simulation. The controller had no direct shell measurement. Issued commands alone cannot confirm actuator delivery.
+- [Approach limits](../../log/2026-12-13/0838-bolt-progress-cap-and-matched-brake-trajectories.md) helped some genuine returns but caused the same number of extra false retreats on matching interference. Steering still used ideal pose. These results do not establish hardware performance.
+
+Run `node volumes/bolt_pascal/check_slot_rank.cjs` from the repository root to recount the final saved comparison without starting a simulation.
+
+## Reproducing the initial experiment
+
+Use Node 22, Python and the local Git object 99e4e9e9d11b1e4472e054f47658c811a1f83b2e. From the repository root run
 
 ~~~powershell
 python -B -S volumes/bolt_pascal/prepare.py

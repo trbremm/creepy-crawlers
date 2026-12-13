@@ -1,0 +1,7 @@
+## 2026-12-13 05:36 — BOLT prediction for baseline opportunities and first hold robustness
+
+Parent independently confirmed 24/32 ordinary, 28 sent, 21 silent, 24 fallback, no second-hold differences in endpoint signs. All gains seed 3 slick, all silent losses seed 1 slick. Effort-copy choice preserved 192 final projections.
+
+Challenge. Are rescues confined to one seed and floor because the other eligible starts already succeed? Count failures among all starts and specifically those admitted by the unchanged host rule. Predict seed 3 slick has most opportunities. Require failures in other eligible strata before inferring any interaction. Compare continuous signed endpoint gain even in all-success strata. Check regressions separately.
+
+Freeze six bearings, common matched noise per bearing across all seed/floor/strength combinations, .125/.135/.235 g knocks, aligned taps 105 and 150. Cross no shove or +/- x impulse .035 g equivalent at tick 154 and 20/40/80 ms dispatch. Require two consecutive 100 ms position packets for eligibility, exact frozen onset and older memory. Omit first tap packet or second tap packet, omit the next packet during a hold, or lose the override while ordinary pilot remains in charge. Acknowledgement is never provided. Hold once for five ticks then immediate ordinary steering. Keep unchanged native effort accounting. Report origin sign at 230 including zero as failure, actual host cue coverage, ordinary pilot pulse mismatch and distance. No claimed physical fallback or independent sampling rates.

@@ -1,0 +1,936 @@
+{
+  "prior": {
+    "all": {
+      "branches": 64,
+      "starts": 16,
+      "ordinary": 48,
+      "ideal": {
+        "ok": 44,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 89311.7578125
+      },
+      "poseOnly": {
+        "ok": 44,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.02568637347353008,
+        "changed": 64,
+        "meanWheelDelta": 2.359375,
+        "effort": 89525.8203125
+      },
+      "oldState": {
+        "ok": 45,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.8969036356025658,
+        "changed": 64,
+        "meanWheelDelta": 104.8828125,
+        "effort": 63033.359375
+      },
+      "both": {
+        "ok": 45,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.9343848592542905,
+        "changed": 64,
+        "meanWheelDelta": 102.6015625,
+        "effort": 66721.640625
+      },
+      "sensor": {
+        "ok": 45,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 1.3133783796256366,
+        "changed": 64,
+        "meanWheelDelta": 106.6484375,
+        "effort": 79246.875
+      },
+      "repeat": {
+        "ok": 46,
+        "save": 2,
+        "lose": 0,
+        "winningStarts": 2,
+        "losingStarts": 0,
+        "mm": 0.9293607043740408,
+        "changed": 64,
+        "meanWheelDelta": 106.3828125,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 41,
+        "save": 0,
+        "lose": 3,
+        "winningStarts": 0,
+        "losingStarts": 3,
+        "mm": -5.909851729903599,
+        "changed": 64,
+        "meanWheelDelta": 110.8359375,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 45,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.9374030936831733,
+        "changed": 64,
+        "meanWheelDelta": 103.3984375,
+        "effort": 66215.78125
+      }
+    },
+    "40_false": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 12,
+      "ideal": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88678.90625
+      },
+      "poseOnly": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.027473673078878352,
+        "changed": 16,
+        "meanWheelDelta": 1.65625,
+        "effort": 88976.875
+      },
+      "oldState": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.1200606647214286,
+        "changed": 16,
+        "meanWheelDelta": 102.75,
+        "effort": 64643.90625
+      },
+      "both": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.1172180396222693,
+        "changed": 16,
+        "meanWheelDelta": 100.9375,
+        "effort": 66795.46875
+      },
+      "sensor": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.4857125380704992,
+        "changed": 16,
+        "meanWheelDelta": 104.78125,
+        "effort": 79246.875
+      },
+      "repeat": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.0928520372007064,
+        "changed": 16,
+        "meanWheelDelta": 105.46875,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -3.020226843956826,
+        "changed": 16,
+        "meanWheelDelta": 109.59375,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.1234173014292637,
+        "changed": 16,
+        "meanWheelDelta": 101.6875,
+        "effort": 66215.78125
+      }
+    },
+    "40_true": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 12,
+      "ideal": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88791.40625
+      },
+      "poseOnly": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.0007674234417053786,
+        "changed": 16,
+        "meanWheelDelta": 1.5625,
+        "effort": 88962.03125
+      },
+      "oldState": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.5991741467637924,
+        "changed": 16,
+        "meanWheelDelta": 102.8125,
+        "effort": 64643.90625
+      },
+      "both": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.6256503190796984,
+        "changed": 16,
+        "meanWheelDelta": 100.9375,
+        "effort": 66697.03125
+      },
+      "sensor": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.9874238815970995,
+        "changed": 16,
+        "meanWheelDelta": 104.71875,
+        "effort": 79246.875
+      },
+      "repeat": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.6362407617097963,
+        "changed": 16,
+        "meanWheelDelta": 105.53125,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 8,
+        "save": 0,
+        "lose": 3,
+        "winningStarts": 0,
+        "losingStarts": 3,
+        "mm": -8.422056223038032,
+        "changed": 16,
+        "meanWheelDelta": 109.65625,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.6212074391963472,
+        "changed": 16,
+        "meanWheelDelta": 101.75,
+        "effort": 66215.78125
+      }
+    },
+    "100_false": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 12,
+      "ideal": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 89875.78125
+      },
+      "poseOnly": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.046380185589120174,
+        "changed": 16,
+        "meanWheelDelta": 3.09375,
+        "effort": 90082.1875
+      },
+      "oldState": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.1588597302923902,
+        "changed": 16,
+        "meanWheelDelta": 106.96875,
+        "effort": 61411.875
+      },
+      "both": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.204941327029531,
+        "changed": 16,
+        "meanWheelDelta": 104.25,
+        "effort": 66697.03125
+      },
+      "sensor": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.614845477993401,
+        "changed": 16,
+        "meanWheelDelta": 108.53125,
+        "effort": 79246.875
+      },
+      "repeat": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.2031468978836837,
+        "changed": 16,
+        "meanWheelDelta": 107.28125,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -3.4417388108820135,
+        "changed": 16,
+        "meanWheelDelta": 112.03125,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 11,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 1.2163944828962627,
+        "changed": 16,
+        "meanWheelDelta": 105.0625,
+        "effort": 66215.78125
+      }
+    },
+    "100_true": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 12,
+      "ideal": {
+        "ok": 8,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 89900.9375
+      },
+      "poseOnly": {
+        "ok": 8,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.028124211784416372,
+        "changed": 16,
+        "meanWheelDelta": 3.125,
+        "effort": 90082.1875
+      },
+      "oldState": {
+        "ok": 9,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.7095200006326515,
+        "changed": 16,
+        "meanWheelDelta": 107,
+        "effort": 61433.75
+      },
+      "both": {
+        "ok": 9,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.7897297512856623,
+        "changed": 16,
+        "meanWheelDelta": 104.28125,
+        "effort": 66697.03125
+      },
+      "sensor": {
+        "ok": 9,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 1.1655316208415456,
+        "changed": 16,
+        "meanWheelDelta": 108.5625,
+        "effort": 79246.875
+      },
+      "repeat": {
+        "ok": 10,
+        "save": 2,
+        "lose": 0,
+        "winningStarts": 2,
+        "losingStarts": 0,
+        "mm": 0.785203120701978,
+        "changed": 16,
+        "meanWheelDelta": 107.25,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 8,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -8.755385041737522,
+        "changed": 16,
+        "meanWheelDelta": 112.0625,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 9,
+        "save": 1,
+        "lose": 0,
+        "winningStarts": 1,
+        "losingStarts": 0,
+        "mm": 0.7885931512108195,
+        "changed": 16,
+        "meanWheelDelta": 105.09375,
+        "effort": 66215.78125
+      }
+    }
+  },
+  "fresh": {
+    "all": {
+      "branches": 64,
+      "starts": 16,
+      "ordinary": 44,
+      "ideal": {
+        "ok": 43,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88328.046875
+      },
+      "poseOnly": {
+        "ok": 43,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.06524895735608525,
+        "changed": 56,
+        "meanWheelDelta": 1.484375,
+        "effort": 89248.28125
+      },
+      "oldState": {
+        "ok": 42,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -0.10196476532854615,
+        "changed": 64,
+        "meanWheelDelta": 68.2265625,
+        "effort": 47924.8046875
+      },
+      "both": {
+        "ok": 42,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": 0.14187806225598643,
+        "changed": 64,
+        "meanWheelDelta": 57.859375,
+        "effort": 54667.265625
+      },
+      "sensor": {
+        "ok": 42,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": 0.5065787497313348,
+        "changed": 64,
+        "meanWheelDelta": 54.90625,
+        "effort": 63228.125
+      },
+      "repeat": {
+        "ok": 41,
+        "save": 0,
+        "lose": 2,
+        "winningStarts": 0,
+        "losingStarts": 2,
+        "mm": -0.12573376416061632,
+        "changed": 64,
+        "meanWheelDelta": 113.96875,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 40,
+        "save": 0,
+        "lose": 3,
+        "winningStarts": 0,
+        "losingStarts": 2,
+        "mm": -6.7779375190208,
+        "changed": 64,
+        "meanWheelDelta": 113.96875,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 42,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": 0.074984459100889,
+        "changed": 64,
+        "meanWheelDelta": 63.09375,
+        "effort": 52181.875
+      }
+    },
+    "40_false": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 11,
+      "ideal": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88508.90625
+      },
+      "poseOnly": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.05806700394482648,
+        "changed": 13,
+        "meanWheelDelta": 0.96875,
+        "effort": 89160.625
+      },
+      "oldState": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.2525742755736266,
+        "changed": 16,
+        "meanWheelDelta": 66.28125,
+        "effort": 49459.6875
+      },
+      "both": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.39716263460063284,
+        "changed": 16,
+        "meanWheelDelta": 57.75,
+        "effort": 54687.65625
+      },
+      "sensor": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.7630108130161734,
+        "changed": 16,
+        "meanWheelDelta": 54.71875,
+        "effort": 63228.125
+      },
+      "repeat": {
+        "ok": 13,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": 0.3952815877548612,
+        "changed": 16,
+        "meanWheelDelta": 113.90625,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -3.928951411261294,
+        "changed": 16,
+        "meanWheelDelta": 113.90625,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 14,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.3651230168247199,
+        "changed": 16,
+        "meanWheelDelta": 63.03125,
+        "effort": 52181.875
+      }
+    },
+    "40_true": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 11,
+      "ideal": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88686.71875
+      },
+      "poseOnly": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.03486278929051626,
+        "changed": 13,
+        "meanWheelDelta": 0.90625,
+        "effort": 89277.5
+      },
+      "oldState": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -0.267423675046772,
+        "changed": 16,
+        "meanWheelDelta": 66.3125,
+        "effort": 49497.96875
+      },
+      "both": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -0.09547838242592836,
+        "changed": 16,
+        "meanWheelDelta": 57.875,
+        "effort": 54660.46875
+      },
+      "sensor": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.21723733021171368,
+        "changed": 16,
+        "meanWheelDelta": 54.78125,
+        "effort": 63228.125
+      },
+      "repeat": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -0.4592640384015001,
+        "changed": 16,
+        "meanWheelDelta": 113.96875,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 8,
+        "save": 0,
+        "lose": 2,
+        "winningStarts": 0,
+        "losingStarts": 2,
+        "mm": -8.9105609220226,
+        "changed": 16,
+        "meanWheelDelta": 113.96875,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -0.16497201543102213,
+        "changed": 16,
+        "meanWheelDelta": 63.09375,
+        "effort": 52181.875
+      }
+    },
+    "100_false": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 11,
+      "ideal": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88037.5
+      },
+      "poseOnly": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.10112387612332772,
+        "changed": 15,
+        "meanWheelDelta": 2.0625,
+        "effort": 89277.5
+      },
+      "oldState": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.08071394747244305,
+        "changed": 16,
+        "meanWheelDelta": 70.15625,
+        "effort": 46260.78125
+      },
+      "both": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.39847934152474124,
+        "changed": 16,
+        "meanWheelDelta": 57.90625,
+        "effort": 54660.46875
+      },
+      "sensor": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.808924483235905,
+        "changed": 16,
+        "meanWheelDelta": 55.0625,
+        "effort": 63228.125
+      },
+      "repeat": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.22860833552889434,
+        "changed": 16,
+        "meanWheelDelta": 114,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": -4.6728686038212555,
+        "changed": 16,
+        "meanWheelDelta": 114,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 10,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.32839434926314587,
+        "changed": 16,
+        "meanWheelDelta": 63.125,
+        "effort": 52181.875
+      }
+    },
+    "100_true": {
+      "branches": 16,
+      "starts": 16,
+      "ordinary": 11,
+      "ideal": {
+        "ok": 9,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0,
+        "changed": 0,
+        "meanWheelDelta": 0,
+        "effort": 88079.0625
+      },
+      "poseOnly": {
+        "ok": 9,
+        "save": 0,
+        "lose": 0,
+        "winningStarts": 0,
+        "losingStarts": 0,
+        "mm": 0.06694216006567064,
+        "changed": 15,
+        "meanWheelDelta": 2,
+        "effort": 89277.5
+      },
+      "oldState": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -0.47372360931348223,
+        "changed": 16,
+        "meanWheelDelta": 70.15625,
+        "effort": 46480.78125
+      },
+      "both": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -0.13265134467549955,
+        "changed": 16,
+        "meanWheelDelta": 57.90625,
+        "effort": 54660.46875
+      },
+      "sensor": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": 0.23714237246154668,
+        "changed": 16,
+        "meanWheelDelta": 55.0625,
+        "effort": 63228.125
+      },
+      "repeat": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -0.6675609415247202,
+        "changed": 16,
+        "meanWheelDelta": 114,
+        "effort": 50000
+      },
+      "zero": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -9.599369138978048,
+        "changed": 16,
+        "meanWheelDelta": 114,
+        "effort": 0
+      },
+      "oldExact": {
+        "ok": 8,
+        "save": 0,
+        "lose": 1,
+        "winningStarts": 0,
+        "losingStarts": 1,
+        "mm": -0.2286075142532878,
+        "changed": 16,
+        "meanWheelDelta": 63.125,
+        "effort": 52181.875
+      }
+    }
+  }
+}
