@@ -147,7 +147,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   let distanceWalked = 0, distanceRolled = 0, gravelRolled = 0, switches = 0, stoneContacts = 0, heightClimbed = 0, rollJoules = 0;
   const energySpent = { curl: 0, walk: 0, roll: 0 };
   energy = clamp(energy);
-  let sensed, wants, reflexes, echo = null, effort = 0, designed = null;
+  let sensed, wants, reflexes, echo = null, effort = 0, designed = null, moved = 0;
   let eye, lastScent, ticks = 0, change = 0, influence = 0;
   const local = budgets ? { legs: 1, drive: 1 } : null;
   const strain = part => local ? 1 - local[part] : 0;
@@ -155,6 +155,13 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
   const partPower = part => local ? clamp(local[part] / budgets.floor) * clamp(energy / FULL_POWER_RESERVE)
     : clamp(energy / FULL_POWER_RESERVE);
   setGoal(goal);
+
+  // Pitch as the shell's own inertial unit feels it: the ground's slope along the heading (+ = uphill).
+  function tilt() {
+    if (!world.height) return 0;
+    const ahead = mount(position, heading, 0.02, 0), behind = mount(position, heading, -0.02, 0);
+    return (world.height(ahead) - world.height(behind)) / 0.04;
+  }
 
   function spend(kind, requested) {
     const paid = Math.min(energy, requested);
@@ -240,7 +247,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     influence = sign * .65 * change * 4 * p * (1 - p);
     wants = { seek: clamp(seek), roll: clamp(p + influence) };
     if (brain) {
-      designed = brain.step(sensed);
+      designed = brain.step(sensed, { energy, need, curl, rolling: Boolean(twin), moved, speed: norm(velocity), tilt: tilt() });
       wants = { seek: clamp(designed.seek), roll: clamp(designed.roll) };
     }
     sensed.scentChange = change;
@@ -254,7 +261,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     const actions = walker.side.map((side, leg) => {
       // The half turn joins opposite sides to the same phase ring. Reflection
       // changes the steering sign and preserves the swing/lift readout axes.
-      const angle = phase - Math.floor(leg / 2) * Math.PI * 0.66 + (side < 0 ? Math.PI : 0);
+      const angle = (brain?.phase ? brain.phase() : phase) - Math.floor(leg / 2) * Math.PI * 0.66 + (side < 0 ? Math.PI : 0);
       const [swing, lift] = board.leg(Math.cos(angle), Math.sin(angle), side * steer / Math.PI);
       return [power * (swing - walker.a[leg]) / (C.VA * DT),
         power * (lift - walker.h[leg]) / (C.VH * DT)];
@@ -359,6 +366,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
     if (!usedRoll && curl === 0 && power > 0) walk(steer, power);
 
     const move = position.map((x, i) => x - old[i]);
+    moved = norm(move);
     if (!usedRoll) {
       velocity = move.map(x => x / DT);
       const travelled = norm(move);
@@ -417,6 +425,7 @@ export function createPillbug({ world = course(), goal = [2.55, 0.82],
       echo: echo && { ...echo },
       wants: { ...wants }, reflexes: { ...reflexes, turnAway },
       feet: walker.feet(), hips: walker.hip.map(p => [...p]), lift: [...walker.h],
+      grown: brain?.report ? brain.report() : null,
       local: local && { ...local, load }, distanceWalked, distanceRolled, gravelRolled, switches, heightClimbed, rollJoules,
       stoneContacts: stoneContacts + (stones.length && twin ? twin.contactCount('stone') : 0),
     };
