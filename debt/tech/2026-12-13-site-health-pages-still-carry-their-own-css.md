@@ -26,3 +26,6 @@ Close piecemeal: append a note naming the pages you brought over. Keep this item
 ### 2026-12-13 09:17 · claude:qm5dzb · open
 Opened with the revamp (thread "Revamp the website"). The automated half of site health is in CI; this item holds the visual half.
 When you touch one of the pages above, leave it closer to the templates (`docs/style/templates/`) and append a note here.
+
+### 2026-12-13 09:56 · claude:qm5dzb · open
+Second pass: tentacle on the normal bar with 1 arm default; pillbug plan view only with arena icons; question chip in the bar; long intros on 11 toy pages folded (details.cc-fold). Still own CSS: pillbug, tentacle, bolt, decide and most part pages.
