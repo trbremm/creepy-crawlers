@@ -61,6 +61,7 @@ class FieldRunner:
         require(board["format"] == "field-board-v1" and part["kernel"] in KERNELS,
                 "Unsupported field kernel or board format")
         self.kernel = part["kernel"]
+        self.part = part
         self.in_types, self.out_type = kernel_ports(part)
         self.dip = self.out_type == "dip64"
         for _, kind in p["outputs"].values():
@@ -109,6 +110,16 @@ class FieldRunner:
         self.states[dest] = new
         out = tuple(sum(new[k]*r[axis] for k, r in self.readout) for axis in (0,1))
         return (out[0],0.) if self.dip else out
+
+    def tap(self, slice_, dest=None):
+        """The arrow a further out slice of this part reads on the current state (a multi-output part's
+        other outputs; same summation order as the main readout)."""
+        w = self.w
+        require(slice_ in self.part.get("out_slices", ()), f"Slice {slice_} is not an out slice of this part")
+        dest = next(iter(self.states)) if dest is None else dest
+        h = self.states[dest]
+        out = tuple(sum(h[k]*w["rd"][k][axis] for k in range(w["n"]) if w["sl"][k] == slice_) for axis in (0, 1))
+        return (out[0], 0.) if self.dip else out
 
     def step(self, inputs):
         p, t = self.program, self.tick

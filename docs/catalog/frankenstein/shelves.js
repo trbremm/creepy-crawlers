@@ -14251,6 +14251,19 @@ const FRANKENSTEIN = {
     "undeclared": 29
    },
    "volume_share": "3 of 32"
+  },
+  {
+   "id": "strip_toddler_support",
+   "made_of": "compiled",
+   "where": "volumes/boards/strip_toddler_support.json",
+   "kernels": [
+    "add"
+   ],
+   "nodes": {
+    "compiled": 2,
+    "undeclared": 6
+   },
+   "volume_share": "2 of 8"
   }
  ]
 };

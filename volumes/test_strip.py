@@ -231,14 +231,13 @@ LEGS = json.loads('{"version":1,"description":"One segment\'s leg pair of the mi
 class TwoOutputs(unittest.TestCase):
     """Parts with two out slices (gear, leg): one node per output, each its own instance."""
 
-    def test_output_must_be_chosen(self):
-        with self.assertRaisesRegex(ValueError, "choose one"):
-            strip.load(dict(kernel="strip", id="leg_s3", density=1))
-        with self.assertRaisesRegex(ValueError, "choose one"):
-            strip.load(dict(kernel="strip", id="leg_s3", density=1, out=0))
+    def test_output_selection(self):
+        self.assertEqual(strip.load(dict(kernel="strip", id="leg_s3", density=1))["out_slice"], 1)
         self.assertEqual(strip.load(dict(kernel="strip", id="leg_s3", density=1, out=2))["out_slice"], 2)
-        with self.assertRaisesRegex(ValueError, "choose one"):   # a one-output part names only its own slice
-            strip.load(dict(kernel="strip", id="relay_avg_s3", density=1, out=2))
+        with self.assertRaisesRegex(ValueError, "names one of them"):
+            strip.load(dict(kernel="strip", id="leg_s3", density=1, out=0))
+        with self.assertRaisesRegex(ValueError, "names one of them"):   # a one-output part has nothing to choose
+            strip.load(dict(kernel="strip", id="relay_avg_s3", density=1, out=1))
 
     def test_gear_board_is_the_mirror_pair(self):
         """library/reverse.py pair_run: out = (g(f) + g(mirror f)) / 2, mirror negates every x; k = clip((x+1)/2, 0, 1)."""
@@ -300,3 +299,107 @@ class TwoOutputs(unittest.TestCase):
         finally:
             reverse.MIR = old
         self.assertLess(worst, 1e-12)
+
+
+def gear_with_taps():
+    """strip_gear.json with one node per mirror copy and a tap for the back-steer output."""
+    spec = json.loads((HERE/"boards/strip_gear.json").read_bytes())
+    spec["parts"] = {"gear": dict(kernel="strip", id="gear_avg_s1_r", density=1)}
+    nodes = spec["modules"]["gear"]["nodes"]
+    for m in ("f", "m"):
+        nodes[f"g_{m}"]["op"] = "gear"
+        nodes[f"k_{m}"] = dict(op="gear@3", inputs=[f"g_{m}.out"])
+    return spec
+
+
+class Taps(unittest.TestCase):
+    def test_taps_equal_duplicate_nodes_exactly(self):
+        dup = api.build(api.read(HERE/"boards/strip_gear.json"))["payload"]
+        tap = api.build(gear_with_taps())["payload"]
+        self.assertEqual([t["outputs"] for c in dup["cases"] for t in c["ticks"]],
+                         [t["outputs"] for c in tap["cases"] for t in c["ticks"]])
+        self.assertEqual(sum(op == "gear" for _, op, _ in tap["board"]["program"]["steps"]), 2)
+
+    def test_tap_must_read_its_own_part_now(self):
+        spec = gear_with_taps()
+        spec["modules"]["gear"]["nodes"]["k_f"]["inputs"] = ["mir_eyes.out"]
+        with self.assertRaisesRegex(ValueError, "tap"):
+            api.build(spec)
+        spec = gear_with_taps()
+        spec["modules"]["gear"]["nodes"]["k_f"]["inputs"] = [{"from": "g_f.out", "delay": 1}]
+        with self.assertRaises(ValueError):
+            api.build(spec)
+
+    @unittest.skipUnless(shutil.which(os.environ.get("CXX", "c++")), "no C++ compiler")
+    def test_native_taps(self):
+        from .native_board import NativeHandle, build
+        payload = api.build(gear_with_taps())["payload"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = build(payload["board"], Path(temp)/"brain.so")
+            self.assertLess(api.field_replay(payload, NativeHandle(payload["board"], 1, path=path)), 1e-10)
+
+
+class ChainAssembly(unittest.TestCase):
+    """A compose.Chain of shelf pieces as one strip export, its joins wired with taps (held/libbug_cord.json)."""
+    SOURCE = HERE/"held/libbug_cord.json"
+
+    def test_assembly_pins_every_piece(self):
+        exported = strip.load(dict(kernel="strip", id="libbug_cord_B8", density=1))
+        self.assertEqual(exported["layout"], list("FPPPPFPPPP"))
+        self.assertEqual(sorted(exported["sources"]), ["frelay_L1H3_s1@1x", "frelay_L1H3_s3@1x"])
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_board_matches_the_bugs_chain(self):
+        """Against library/compose.py Chain (the bug's own runtime) in float64, steer from the board's probes."""
+        import sys
+        import torch
+        sys.path.insert(0, str(strip.ROOT/"library"))
+        import compose
+        import lib
+        spec = json.loads((strip.ASSEMBLIES/"libbug_cord_B8.json").read_bytes())
+        payload = api.build(api.read(self.SOURCE))["payload"]
+        worst = 0.
+        for case in payload["cases"]:
+            chain = compose.Chain(spec["pieces"], lib.load)
+            for attr in ("W", "base", "A", "fw", "rd"):
+                setattr(chain.st, attr, getattr(chain.st, attr).double())
+            chain.h, chain.prev = chain.h.double(), chain.prev.double()
+            prev = torch.zeros(1, 2, dtype=torch.float64)
+            for tick in case["ticks"]:
+                seg = chain.step(prev)[0]                       # Brain: the cord hears last tick's steer
+                prev = torch.tensor([[tick["inputs"]["steer"], 0.]], dtype=torch.float64)
+                got = [tick["outputs"][f"seg{i}"] for i in range(8)]
+                worst = max(worst, float((torch.tensor(got, dtype=torch.float64) - seg).abs().max()))
+        self.assertLess(worst, 1e-12)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_clock_ring_matches_the_bugs_ring(self):
+        """held/libbug_clock.json, kicked as compose.Ring kicks itself, against compose.Ring in float64 (64 ticks)."""
+        import math
+        import sys
+        import torch
+        sys.path.insert(0, str(strip.ROOT/"library"))
+        import compose
+        import lib
+        from .mixed_board import MixedRunner
+        spec = json.loads((strip.ASSEMBLIES/"libbug_clock_B.json").read_bytes())
+        ring = compose.Ring(lib.load(spec["part"]), spec["n"])
+        for attr in ("W", "base", "A", "fw", "rd"):
+            setattr(ring.st, attr, getattr(ring.st, attr).double())
+        ring.h, ring.prev = ring.h.double(), ring.prev.double()
+        board = api.build(api.read(HERE/"held/libbug_clock.json"))["payload"]["board"]
+        runner = MixedRunner(board)
+        worst, L, seen = 0., spec["n"] + 1, []
+        old = torch.get_default_dtype()
+        torch.set_default_dtype(torch.float64)   # Ring builds its kick with torch.tensor
+        try:
+            for t in range(64):
+                kick = [math.sin(math.pi*t/L), 0.] if t < L else [0., 0.]
+                got = runner.step(dict(kick=kick, closed=float(t >= L)))["clock"]
+                want = float(ring.step()[0])
+                worst = max(worst, abs(got - want))
+                seen.append(want)
+        finally:
+            torch.set_default_dtype(old)
+        self.assertLess(worst, 1e-12)
+        self.assertGreater(max(seen[32:]) - min(seen[32:]), .5)   # it keeps ticking after the kick
