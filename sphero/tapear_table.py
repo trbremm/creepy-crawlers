@@ -12,7 +12,7 @@ def table(path, points='16', baseline=None):
         b = json.load(open(baseline))
         rows.append(('taps.js as is', [[split(b[l])] for l in lv]))
     if 'handwritten_R' in r: rows.append(('taps.js pulses + R', [[split(r['handwritten_R'][l])] for l in lv]))
-    for arm in ('hard', 'easy', 'mix', 'hardraw', 'idle', 'tmpl_own', 'tmpl_hard', 'tmpl_clean'):
+    for arm in ('hard', 'easy', 'mix', 'hardraw', 'idle', 'tmpl_own', 'tmpl_hard', 'tmpl_clean', 'stack_mix', 'stack_hard'):
         ms = [m for m in r['models'] if m['arm'] == arm]
         if ms: rows.append((arm, [[split(m['scores'][points][l]) for m in ms] for l in lv]))
     out = []

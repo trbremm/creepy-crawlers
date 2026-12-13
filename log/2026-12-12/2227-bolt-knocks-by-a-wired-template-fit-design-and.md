@@ -29,3 +29,19 @@ Own-template false pulses: 0–0.1 per minute on the clean sensor, 19–24 per m
 **Against the predictions.** (1) Beat every learned ear at d = 0.25: **failed narrowly** (83 % against the range ear's 86 %), but it rescues the case that broke the toddler ear (58 %). (2) ≥ 85 % at every level but d = 1: **failed** from d = 0.5 on. (3) A wrong template costs ≥ 10 points: **held**, dramatically for the toddler template on the clean sensor (21 % against 88 %; it looks for a slow rock that sharp knocks do not have). (4) False commands ≥ 95 %: **failed** at d ≥ 0.5 (66–82 %): drift, sway and the slow rock of the noisy sensor fit a slow knock shape too often.
 
 **What it means.** A remembered knock shape fitted by wiring, with no learning beyond averaging 20 knocks and one threshold, is nearly as good as the learned ears where knocks are clear, and the knock it remembers must come from the same sensor (the ball's own knocks on arrival day). It breaks where the knock shape is slow and drift looks like a knock; there the learned listener wins (97 % no false command against 67 %). The two should stack (owner 22:28): learned ear for the evidence, template for the fit. Next arm: the template fitted to the learned ear's per-tick output instead of the raw magnitude.
+
+### Stacked arm: design and predictions (23:20)
+`sphero/tapear_stack.py`: the frozen learned ear (range- or toddler-schooled, 5000 steps, seeds 11/29/47) gathers the evidence; a template of its own output around 20 twin knocks (same level) is fitted by the same matching pursuit; k and ρ chosen on dev worlds. Prediction: the stack beats the learned ear alone on pairs at every level by ≥ 3 points (the fit removes the extra pulses that break pairs, 5–7 per minute at d = 1) and keeps ≥ 95 % no false command. If it does not, the learned ear's single-threshold readout was not what limited it.
+First stacked run stopped after 2 of 6 ears: the threshold in units of the quiet-second spread breaks on the learned ear's output, which is flat near zero in quiet, so any bump passed (overall 28–78 %, below the floor). The stack now accepts a knock when its fitted strength is ≥ a_min (in units of the mean knock in the template; a_min ∈ {0.2, 0.35, 0.5, 0.7}, with ρ, chosen on dev worlds). Those partial numbers are not used.
+
+## Stacked results (13 Dec 01:20)
+The first rerun was cut off by a session restart after 5 of 6 ears; rerun in full, same seeds, identical numbers for those 5. `sphero/results/tapear/exam-stack.json`. Pairs right d = 0 / .25 / .5 / .75 / 1 (3 ears each; a_min 0.5–0.7, ρ = 0 chosen on dev):
+
+| | pairs | no false command at d = 1 |
+|---|---|---|
+| range ear + template | 90 / 85 / 87 / 72 / 61 | 95 |
+| range ear alone | 92 / 86 / 88 / 81 / 67 | 97 |
+| toddler ear + template | 82 / 58 / 80 / 66 / 63 | 97 |
+| toddler ear alone | 82 / 58 / 76 / 76 / 72 | 97 |
+
+**Prediction failed.** The stack does not beat the learned ear anywhere by 3 points (+4 once, toddler ear at d = 0.5) and loses 6–10 points at the noisy end. The learned ear's output is already a clean knock-shaped pulse, so fitting a template to it adds nothing, and the strength gate (chosen on pooled dev worlds) drops weak knocks on the toddler sensor. The 0.5 threshold of the learned readout was not what limited it. The stacking that might still pay is the other way round: the template as a teacher or an extra input during schooling, not as a second readout.
