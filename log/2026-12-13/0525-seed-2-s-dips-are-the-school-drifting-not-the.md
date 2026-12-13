@@ -31,3 +31,12 @@ Follows LOG 2026-12-13 (entry "Own senses, shelf adders and growth together"). C
 **Corrects my diagnosis above:** the cross test pooled the sides. Seed 2's dips are a one-sided failure of the grown body on its re-learned sense, not ES drift (keep removed drift and the right side still fails).
 
 **Next:** at g = 1, seed 2: swap only the right-foot rows of the map for the ideal relation (or seed 1's map) and see whether the right side recovers; look at the sign of the right map's bias during the lift; check whether the practice gave the right foot less one-foot time.
+
+**Correction (same session, after PR 258).** In `--keep`, pool index 0 is the NEW gain set (`pool = [theta] + earlier rows`), not the toddler's. So "chosen 0" means the school's fresh set won: **11 of 12 choices kept the new set**; only seed 2 at .25 went back (to the toddler's set). Keep changed almost nothing, and seed 2's better .75 is run-to-run ES variation after that one different choice. The claim above that "selection keeps the toddler's gains" is wrong; the site said so in PR 258 and is corrected in the next PR.
+
+**Seed 2's one-sided misses are the left-foot sense** (`/tmp/swap.py`, `/tmp/bias.py`, stored theta and maps, worlds 900000-900007, right lift = standing on the left foot):
+- g = .5: own map 0/8; seed 2 map with left-foot rows (rows 0-1) from seed 1's map at the same size 8/8; all of seed 1's map 8/8.
+- g = 1: own 0/8; left rows swapped 8/8; all seed 1 8/8.
+- Signed sense error on the left foot during the lift (9-13 T, world 900000, g = 1, in L): seed 2 dy -.047 (sd .024), dx -.010; seed 1 dy -.007, dx -.011. A lateral bias of about 5% of a leg.
+
+**Next:** why that bias forms (practice seed 8000+10s+k; check how long the left foot carries the weight alone in practice) and a self-check: on one foot, held still, the weight should sit over the sole's pressure centre; when the sense disagrees, practise more on that foot (BOLT's surprise reopens learning).
