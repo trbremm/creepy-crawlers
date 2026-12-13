@@ -1,7 +1,10 @@
-import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=load1';
+import { course, createPillbug, loadSense, DT, FEELER_ARM, FEELER_SPREAD, HEIGHT, WIDTH, WALK_UNIT } from './sim.mjs?v=design1';
 import { checkEye } from './lamina.mjs';
 import { reference } from './lamina-weights.mjs';
 import { implant } from './implant.mjs';
+import { designedHead } from './designed.mjs';
+import { designedBoard } from './designed-cells.mjs';
+import { DESIGNS } from './designed-numbers.mjs';
 import { shelterMove } from './shelter-demo.mjs';
 import { gapObserver, GAP_GOAL, GAP_TRIALS } from './gap.mjs';
 import { WHISKERS } from './terrain.mjs';
@@ -228,7 +231,7 @@ function draw(state) {
 let ticks = 0, jumps = 0, lastChoice = '';
 function show(state) {
   const e = state.echo;
-  $('echoPanel').hidden = $('mind').value === 'original';
+  $('echoPanel').hidden = $('mind').value === 'original' || $('wants').value === 'designed';
   $('jumpCount').textContent = String(jumps);
   $('lastChoice').textContent = lastChoice || 'Waiting';
   $('echoDrive').textContent = !e?.remaining ? 'Following' :
@@ -291,9 +294,13 @@ function restart() {
   gap = kind === 'gap' ? gapObserver(world) : null;
   const seed = kind === 'gap' ? Math.min(3, trial + 1) : 1;
   const mode = $('mind').value;
-  document.querySelector('h1').textContent = mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
-  const mind = mode === 'original' ? null : implant(seed, mode !== 'cut', mode === 'extended');
-  bug = createPillbug({ world, mind, goal: target, feelers: $('sensing').value === 'feelers',
+  const designed = $('wants').value === 'designed';
+  document.querySelector('h1').textContent = designed ? 'Pillbug · designed wants' : mode === 'original' ? 'Pillbug' : 'Pillbug · BOLT brain';
+  const mind = mode === 'original' || designed ? null : implant(seed, mode !== 'cut', mode === 'extended');
+  // Designed wants: the want layer the designer wrote from the body card (autobrain/, measured costs),
+  // run as its schooled cells. The hand-designed pillbug stays the default.
+  const brain = designed ? designedHead(DESIGNS.motor, designedBoard(seed, 16)) : null;
+  bug = createPillbug({ world, mind, brain, goal: target, feelers: $('sensing').value === 'feelers',
     need: $('initialNeed').valueAsNumber / 100, energy: $('initialReserve').valueAsNumber / 100,
     scentMode: $('scentMode').value, seed, rollCost: 'motor', ...loadSense($('loadSense').value) });
   resetNose();
@@ -343,6 +350,7 @@ for (const b of document.querySelectorAll('#arenas button')) b.addEventListener(
 $('sensing').addEventListener('change', restart);
 $('scentMode').addEventListener('change', restart);
 $('loadSense').addEventListener('change', restart);
+$('wants').addEventListener('change', restart);
 $('near').addEventListener('click', () => { $('demo').value = 'manual'; target = near; restart(); });
 $('far').addEventListener('click', () => { $('demo').value = 'manual'; target = gap ? GAP_GOAL : far; restart(); });
 $('initialNeed').addEventListener('input', () => {

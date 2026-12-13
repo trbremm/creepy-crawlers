@@ -7,7 +7,8 @@ import { writeFileSync } from 'node:fs';
 import { implant } from '../docs/pillbug/implant.mjs';
 import { course, createPillbug } from '../docs/pillbug/sim.mjs';
 import { designedHead } from '../docs/pillbug/designed.mjs';
-import { DESIGN } from '../docs/pillbug/designed-numbers.mjs';
+import { DESIGNS } from '../docs/pillbug/designed-numbers.mjs';
+const DESIGN = DESIGNS[process.env.DESIGN ?? 'flat'];
 
 const env = (k, d) => process.env[k] ?? d;
 const arenas = process.argv.slice(2).length ? process.argv.slice(2) : ['smooth', 'mixed', 'gravel', 'hills', 'ramp', 'stones', 'uneven'];

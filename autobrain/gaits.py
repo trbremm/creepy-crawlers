@@ -126,6 +126,19 @@ def extend(card, sheet, T):
             params=dict(break_even_m={k: (round(v, 3) if math.isfinite(v) else None) for k, v in break_even.items()}),
             paraphrases=dict(keep="Roll when the way left is long enough to earn back the cost of curling.",
                              change="Roll only when the shelter is near.")))
+        # C6 (added after the wrong-build count: a gait that ignored the ground passed every clash): one clash row
+        # per cost cause the choice can sense, through each sense that reports it.
+        gait_line = head["wants"][-1]
+        for c in cues:
+            if c["saving_per_m"] < 0:
+                for s_name in (under, lead):
+                    if not s_name:
+                        continue
+                    full = [1.0]*senses[s_name]["size"] if senses[s_name]["size"] > 1 else 1.0
+                    gait_line["clash"]["situations"].append({dist: far, s_name: full, "tick": 0})
+                    gait_line["clash"]["expect"].append(dict(port="roll_want", tick=2, case=len(gait_line["clash"]["situations"]) - 1,
+                                                             interval=[0, 0.1], reads="magnitude"))
+                gait_line["clash"]["rules_out"] += f"; rolling onto {c['cause']} when that costs more than walking"
         root["ports"]["curl_cmd"] = port("internal", "dip", [0, 1], "the gait the body is committed to", tick)
         head["wants"].append(dict(
             id="commit", does="hold", senses=["roll_want"], acts=["curl_cmd"],

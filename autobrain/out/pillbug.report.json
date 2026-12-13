@@ -34,7 +34,267 @@
   "compiler: export a ring of 7 x wave_invert_field_s1 (volumes/assemblies) so /pillbug/body/clock can lower",
   "compiler: export a chain of 7 x wave_body_field_H1q_s1 (volumes/assemblies) so /pillbug/body/wave can lower"
  ],
- "vs_hand": [],
+ "vs_hand": [
+  {
+   "want": "/pillbug/head/turn",
+   "hand": [
+    "turn_toward",
+    [
+     "gradient"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "generated": [
+    "turn_toward",
+    [
+     "gradient"
+    ],
+    [
+     "s"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "hand op: angle of the scent arrow"
+   ],
+   "generated_by": [
+    "part seek_v3_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/keep_off",
+   "hand": [
+    "turn_away",
+    [
+     "whiskers",
+     "s_off",
+     "c"
+    ],
+    [
+     "s_off"
+    ]
+   ],
+   "generated": [
+    "turn_away",
+    [
+     "whiskers"
+    ],
+    [
+     "s_off"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell avoid (schooled on a hand formula): a leaky turn that remembers the touch; hand gain 2.05 rad"
+   ],
+   "generated_by": [
+    "part steer_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/steer_sum",
+   "hand": [
+    "add",
+    [
+     "s",
+     "s_off"
+    ],
+    [
+     "s_all"
+    ]
+   ],
+   "generated": [
+    "add",
+    [
+     "s",
+     "s_off"
+    ],
+    [
+     "s_all"
+    ]
+   ],
+   "line_same": true,
+   "hand_by": [
+    "hand op: sum of two angles"
+   ],
+   "generated_by": [
+    "part fsum_L1H3_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/gait",
+   "hand": [
+    "choose",
+    [
+     "scent",
+     "need",
+     "tired",
+     "tips",
+     "contact"
+    ],
+    [
+     "roll_want"
+    ]
+   ],
+   "generated": [
+    "choose",
+    [
+     "tips",
+     "contact",
+     "scent"
+    ],
+    [
+     "roll_want"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell roll (schooled on a hand formula with 7 typed numbers)"
+   ],
+   "generated_by": [
+    "part choose_avg_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/head/arrive",
+   "hand": [
+    "want_level",
+    [
+     "scent",
+     "need",
+     "cover"
+    ],
+    [
+     "go"
+    ]
+   ],
+   "generated": [
+    "arrive",
+    [
+     "cover"
+    ],
+    [
+     "go"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell seek (schooled on a hand formula): slows near the shelter, scales with the need for cover, zero under cover"
+   ],
+   "generated_by": [
+    "gap"
+   ]
+  },
+  {
+   "want": "/pillbug/head/commit",
+   "hand": [
+    "hold",
+    [
+     "roll_want",
+     "curl",
+     "speed"
+    ],
+    [
+     "curl_cmd"
+    ]
+   ],
+   "generated": [
+    "hold",
+    [
+     "roll_want"
+    ],
+    [
+     "curl_cmd"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "cell shell: its own closure and speed feed back (brakes before opening)"
+   ],
+   "generated_by": [
+    "part hold_d97_field_s1"
+   ]
+  },
+  {
+   "want": "/pillbug/body/drive",
+   "hand": [
+    "mix",
+    [
+     "roll_want",
+     "go"
+    ],
+    [
+     "drive"
+    ]
+   ],
+   "generated": null,
+   "line_same": false,
+   "hand_by": [
+    "cell drive"
+   ],
+   "generated_by": null
+  },
+  {
+   "want": "/pillbug/body/clock",
+   "hand": [
+    "oscillate",
+    [
+     "go"
+    ],
+    [
+     "c"
+    ]
+   ],
+   "generated": [
+    "oscillate",
+    [],
+    [
+     "c"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "hand op: a phase that advances with the walking power"
+   ],
+   "generated_by": [
+    "part wave_invert_field_s1 {'ring_slices': 7}"
+   ]
+  },
+  {
+   "want": "/pillbug/leg/step",
+   "hand": [
+    "step",
+    [
+     "c",
+     "s_all"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "generated": [
+    "step",
+    [
+     "y",
+     "own"
+    ],
+    [
+     "legs"
+    ]
+   ],
+   "line_same": false,
+   "hand_by": [
+    "hand op: phase offset 0.66 pi per segment, half turn for the right side",
+    "cell leg"
+   ],
+   "generated_by": [
+    "op turn",
+    "part leg_s3"
+   ]
+  }
+ ],
  "sheet_trace": [
   {
    "rule": "G3 rhythm",
