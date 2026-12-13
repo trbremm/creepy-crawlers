@@ -40,12 +40,12 @@ def sign_acc(S, P, vfig):
 
 
 def probe():
-    res = {}; med = os.environ.get('MED'); orig = FP.E.load
-    lam = os.environ.get('LAM')   # rung 5d: swap the lamina too (e.g. glam_bp_s1)
-    if med or lam: FP.E.load = lambda name, seed, *a, **k: orig((med or name) if name == 'gmed_port_s1_c13' else ((lam or name) if name == 'glam_s2' else name), seed, *a, **k)
+    res = {}
+    med = os.environ.get('MED') or 'gmed_port_s1_c13'
+    lam = os.environ.get('LAM') or 'glam_s2'
     for em in (1.0, 2.0, 3.0):
         for cond in ('oppose', 'moving', 'camo'):
-            rng = np.random.default_rng(2077 + int(em)); M, X, P = FP.world(96, 140, rng, cond, em); H = hand_emd(X)[:, 20:]; M, P = M[:, 20:], P[:, 20:]
+            rng = np.random.default_rng(2077 + int(em)); M, X, P = FP.world(96, 140, rng, cond, em, lamina=lam, medulla=med); H = hand_emd(X)[:, 20:]; M, P = M[:, 20:], P[:, 20:]
             vbg, vfig = FP.LAST['vbg'], FP.LAST['vfig']; opp = np.sign(vbg) != np.sign(vfig)
             r = {}
             for k, pick in locators(M, H).items():

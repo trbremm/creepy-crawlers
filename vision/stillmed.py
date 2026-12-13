@@ -49,8 +49,8 @@ def school():
 
 
 @torch.no_grad()
-def sign_scores(med):
-    pl = E.load(*LAM); pm = E.load(med, 1); ev = {}
+def sign_scores(med, lamina=LAM[0]):
+    pl = E.load(lamina, LAM[1]); pm = E.load(med, 1); ev = {}
     for m in (0.5, 1.0, 2.0, 3.0):
         for n in (12, 32):
             rng2 = np.random.default_rng(7700 + n + int(10 * m)); x, y, fresh = MO.scenes(64, 160, n, rng2, 'mixed', hold=(160, 161))

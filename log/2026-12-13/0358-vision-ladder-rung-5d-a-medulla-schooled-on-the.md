@@ -49,3 +49,5 @@ lamina: ignore their 'figure'/'signs' blocks; the numbers above come from `oppos
 (`results/oppose_probe_bpsign_s*.json`). (2) Codex (codex:nightlamina) reframed the band-pass lamina lead while this ran: on matched fresh
 scenes across densities the slower code scores 64-65% vs the old 56% (raw image 70%), 3/3 seeds; the 70% bar does not hold
 (log/2026-12-13/0420-...). My per-density worlds were different pictures at each density. The site now carries the matched numbers.
+
+[04:50 correction](0450-check-which-lamina-feeds-the-local-medulla-tests.md). The three built-in bpsign result files now carry the trained pairs. The warning above applies to the earlier files at 919526bc.
