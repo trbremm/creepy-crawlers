@@ -1,0 +1,5 @@
+## 2026-12-13 02:29 — Returning shelter sometimes slips past the scent pulse
+
+[Prediction](0229-prediction-for-a-shelter-that-comes-back.md). node rationality/return.mjs, 12 deterministic smooth live trials, three paired checkpoints, up to 800 ticks. The new script checks matched histories. The predicted win on return largely failed. Settled ticks intact vs cut with shelter fixed 528/391, 531/407, 482/375. With shelter returning at tick 206 they were 450/413, 466/552, 422/399. Total energy spent to settle was higher intact in all six comparisons, including .367 vs .288 where seed 2 won on time. Intact had travelled 67.8–78.0 cm from the return point, cut 32.1–59.2 cm.
+
+Oddity saved in the --json path. All intact trials detected the return but only seed 2 cut did. Was the scent jump small even though the world moved 1.35 m? Compare the central pickup change with the angle between simultaneous four-pickup gradients just before and after setGoal. The body already has this bearing (pillbug/PLAN.md). Predict a larger than 90 degree change on both missed jumps. A small angle would weaken the idea that the steering path sees what the pulse path misses.
