@@ -161,18 +161,20 @@ class Analysis:
                      if direction*(v-root) > 0 and -1 <= v <= 1]
         return min(crossings, key=lambda v: abs(v-root))
 
+    def destination(self, s):
+        delta = self.drift.subs(self.x, s)
+        if delta == 0:
+            return s
+        if delta > 0:
+            return next(r for r in self.roots if r > s)
+        return next(r for r in reversed(self.roots) if r < s)
+
     def predict(self, pulse):
         import sympy as sp
         s = sp.Rational(str(scalar(pulse)))
         check(-1 <= s <= 1, "pulse outside [-1,1]")
         x = self.x
-        delta = self.drift.subs(x, s)
-        if delta == 0:
-            root = s
-        elif delta > 0:
-            root = next(r for r in self.roots if r > s)
-        else:
-            root = next(r for r in reversed(self.roots) if r < s)
+        root = self.destination(s)
         y = self.read.subs(x, root)
         row = dict(pulse=str(s), limit=float(root), reading=float(y), restoring=root in self.stable)
         if not row["restoring"]:
@@ -183,7 +185,6 @@ class Analysis:
             return dict(row, ticks=[0, 0])
         end = self.boundary(root, 1 if s > root else -1)
         return dict(row, ticks=clock(self.drift, x, float(s), float(end), float(self.floor)))
-
 
     def separation(self, pulse, gap):
         """First lasting output gap for opposite pulses in a symmetric circuit."""
@@ -200,13 +201,7 @@ class Analysis:
         check(not any(0 < r < 1 for r in real_roots(distance.diff(x), x)),
               "output gap may reverse")
         result = dict(magnitude=str(size), minimum_gap=str(threshold), ticks=None)
-        delta = self.drift.subs(x, size)
-        if delta == 0:
-            limit = size
-        elif delta > 0:
-            limit = next(r for r in self.roots if r > size)
-        else:
-            limit = next(r for r in reversed(self.roots) if r < size)
+        limit = self.destination(size)
         final = distance.subs(x, limit)
         result["final_gap"] = float(final)
         if final < threshold:

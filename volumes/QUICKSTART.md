@@ -2,6 +2,16 @@
 
 Use Python 3.10 or later in the repository root. Portable builds and verification use only the standard library. Choose new output names. `python -m volumes` is the one entry point: it writes DrFrankenstein artifacts for trained boards, and for a scalar descriptor such as the latch you ask for one with `--target drf` (without it you get the portable artifact of the [README quickstart](README.md), which `verify` also reads but `run` does not). `python -m volumes.drf` still works as an alias. The compiler checks the descriptor and replay before writing each JSON file.
 
+## Predict a memory before replay
+
+Try the optional [static distinction analysis](DISTINCTIONS.md) with NumPy and SymPy installed.
+
+~~~powershell
+python -m volumes predict volumes/examples/three_resting_states.json volumes/observers/three_observer.json
+~~~
+
+Change the observer's output from `signed` to `power` in a copy. The same three restoring states then give just two distinct final readings. No runner or case checks are invoked by this command.
+
 ## Watch a pulse travel
 
 ~~~powershell

@@ -71,6 +71,11 @@ def main():
     errors = (OSError, ValueError, KeyError, TypeError, AttributeError)
     try:
         if args.command == "predict":
+            try:
+                import numpy
+                import sympy
+            except ImportError as exc:
+                raise ValueError("predict requires numpy and sympy (see volumes/DISTINCTIONS.md)") from exc
             from .distinctions import forecast
             result = forecast(*(json.loads(p.read_text(encoding="utf-8-sig"))
                                 for p in (args.descriptor, args.observer)))

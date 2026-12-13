@@ -16,7 +16,7 @@ def design():
         rng = Random(seed)
         draws += [f"{rng.randrange(-999999, 1000000)}/1000000" for _ in range(8)]
     smooth = json.loads((EXAMPLES/"smooth_memory.json").read_text())
-    reference = json.loads((EXAMPLES/"smooth_observer.json").read_text())
+    reference = json.loads((EXAMPLES.parent/"observers/smooth_observer.json").read_text())
     three = json.loads((EXAMPLES/"three_resting_states.json").read_text())
     yield "known", smooth, reference
     for name, gain, radius in [
