@@ -95,5 +95,36 @@ class RingElements(unittest.TestCase):
             clash.clashes(self._bend([0.1, 0.2], [0.0, 1.0]), self.board)
 
 
+class ElementAndArrive(unittest.TestCase):
+    """rows that name one ring element, and arrive rows (when a chain's signal reaches a joint)"""
+    @classmethod
+    def setUpClass(cls):
+        FishV2Clashes.setUpClass.__func__(cls)
+        cls.late = copy.deepcopy(cls.board)   # a lowering that adds two ticks of lag before the wave
+        cls.late["modules"]["fish/body"]["nodes"]["wave__wire__in"]["inputs"][0]["delay"] += 2
+
+    def _wave(self, expect):
+        sheet = copy.deepcopy(self.sheet)
+        wave = next(w for s in sheet["scope"]["scopes"] for w in s.get("wants", []) if w["id"] == "wave")
+        wave["clash"]["expect"] = expect
+        return sheet
+
+    def _row(self, sheet, board):
+        return next(r for r in clash.clashes(sheet, board) if r["want"] == "/fish/body/wave")
+
+    def test_arrive_catches_added_lag(self):
+        sheet = self._wave([{"case": 0, "port": "y", "element": 6, "arrive": [7, 9], "level": 0.3}])
+        good, late = self._row(sheet, self.board), self._row(sheet, self.late)
+        self.assertEqual((good["status"], good["ranges"][0]["first"]), ("pass", 8))
+        self.assertEqual((late["status"], late["ranges"][0]["first"]), ("fail", 10))
+
+    def test_element_rows_read_one_joint(self):
+        # at tick 6 only joints 0..4 have heard the held clock: element 4 differs, element 8 does not yet
+        heard = self._wave([{"differ": [0, 1], "min_gap": 0.05, "port": "y", "tick": 6, "element": 4}])
+        silent = self._wave([{"differ": [0, 1], "min_gap": 0.05, "port": "y", "tick": 6, "element": 8}])
+        self.assertEqual(self._row(heard, self.board)["status"], "pass")
+        self.assertEqual(self._row(silent, self.board)["status"], "fail")
+
+
 if __name__ == "__main__":
     unittest.main()
