@@ -12,6 +12,7 @@ examples and failures that teach), the verification pool and debt items, and log
    python lookup.py --diff [base]               -> fire the lessons whose cue matches what this branch changes (default base origin/main)
    python lookup.py --next-id                   -> the next free lesson id, counting ids on main and on every pushed branch
                                                    (parallel PRs took the same id; LESSONS.md is union-merged, --check catches twins)
+   python lookup.py --pr-report EVENT.json      -> CI (report only): warn when a PR body has no filled "Lookup and reuse" section
    python lookup.py --pr [base] > body.md       -> the PR body: the template's sections, filled with this branch's log entries,
                                                    fired lessons, LESSONS.md and site changes; finish the TODO lines, then open the PR
                                                    with it (agents open PRs through the API, which never shows the template: L99)
@@ -334,6 +335,32 @@ def next_id(fetch=True):
     return f'L{max(ids, default=0) + 1:02d}', len(texts)
 
 
+def pr_report(path):
+    """Report-only check of a PR body (owner, 2026-12-13: "Add the ci report"). Reads the pull_request event JSON
+    (or a Markdown file); never fails the job. Returns the list of problems."""
+    text = open(path, encoding='utf-8').read()
+    try:
+        body = (json.loads(text).get('pull_request') or {}).get('body') or ''
+    except ValueError:
+        body = text
+    problems = []
+    m = re.search(r'^##\s*Lookup and reuse[^\n]*\n(.*?)(?=^##\s|\Z)', body, re.S | re.M)
+    if not m:
+        problems.append('the PR body has no "## Lookup and reuse" section')
+    else:
+        sec = re.sub(r'<!--.*?-->', '', m.group(1), flags=re.S).strip()
+        if not sec:
+            problems.append('"Lookup and reuse" is empty')
+        elif all('TODO' in l for l in sec.splitlines() if l.strip()):
+            problems.append('"Lookup and reuse" still holds only TODO lines')
+    for p in problems:
+        print(f'::warning title=PR body::{p}. Write the body with `python lookup.py --pr origin/main > body.md`, '
+              'finish its TODO lines, and set it as the PR description (AGENTS.md, "Before you build").')
+    if not problems:
+        print('PR body: "Lookup and reuse" is filled.')
+    return problems
+
+
 LINK_TEXT = re.compile(r'\]\([^)]*\)')
 
 
@@ -401,6 +428,9 @@ def main():
         return show_lessons()
     if args[0] == '--diff':
         return reflexes(args[1] if len(args) > 1 else 'origin/main')
+    if args[0] == '--pr-report':
+        pr_report(args[1])
+        return
     if args[0] == '--next-id':
         nid, n = next_id('--no-fetch' not in args)
         print(f'{nid}   (highest id + 1 over this tree and {n - 1} pushed branch(es))')
