@@ -1,0 +1,4 @@
+## 2026-12-13 01:29 — BOLT full drive rescues one late return
+
+
+[Prediction](0128-pascal-director-prediction-for-history.md) missed. node volumes/bolt_pascal/drive.cjs volumes/bolt_pascal/results/drive_dev.json. [Readout harness](../../volumes/bolt_pascal/drive.cjs), [paired records](../../volumes/bolt_pascal/results/drive_dev.json). Full common drive on a detected late repeat rescued 1 of 10 failed returns (63/72, originally 62/72). No losses. No history yielded 0 returns. The extra middle control and direct bit gave identical full traces. Removing the change gave baseline exactly. Seed 3 slick world 78100 at gap 45 first changed wheel pair at 155 and still ended +23.82 mm. The original goal is already strong. Test earlier braking during the five-tick choice delay before selecting a final correction. No physical use.

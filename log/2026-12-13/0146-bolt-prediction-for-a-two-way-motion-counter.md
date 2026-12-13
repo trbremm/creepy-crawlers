@@ -1,0 +1,7 @@
+## 2026-12-13 01:46 — BOLT prediction for a two way motion counter
+
+Challenge. The pillbug keeps shell demand separate from measured motion. The gap probe compares command against progress. Is current signed progress enough to brake, or can a two-way tape reject a spurious locator step without missing real reversals?
+
+Use the pinned BOLT RollingBall in a straight lane. Drive both signs for 0.6 s then coast 0.1 s, or reverse the drive for 0.5 s. Also clamp under drive and introduce a single signed 4 mm locator error at the stop request. Compare on identical replay before any feedback, then let actions change the next sample. At 20 and 100 ms sample a synthetic 1 mm rounded locator along the fixed drive axis. No true speed to controls. Separate scheduled stop desire from the original pilot and knock detector.
+
+Freeze a .015 m/s current progress dead zone. Compare direct sign to two agreeing votes of net evidence from either a scalar or an independent Needs Counter. Cap evidence near four votes per side, decay toward neutral at rest. Tape initial level measures .447, so read displacement from that level with .09 threshold (first down step .043 and two .095, first up step .063). Current sign must agree before opposing with 100 motor units until next sample. Predict integrated arms reject a stationary glitch but lag after reversal. Count actual wrong-way force and stopping travel. A tie with scalar offers no unique learned benefit.
