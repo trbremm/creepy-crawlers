@@ -45,7 +45,8 @@ def poses(build):
     return [(turn(a, k), turn(b, k)) for k in range(3)]
 
 
-def scan(program, waves, contacts, cut=False):
+def start_ring(program, cut=False):
+    """Warm once and return a lap reader that preserves the circulating packet."""
     run = engine.Runner.from_program(program)
     slots = program["inputs"]
     def tick(u, v):
@@ -53,11 +54,20 @@ def scan(program, waves, contacts, cut=False):
         return run.step([(slots[k][0], v) for k, v in vals.items()])
     for _ in range(4):
         tick(0, 0)
-    for a, b in contacts:
-        for frame in waves:
-            out = tick(frame[field.index(a)], frame[field.index(b)] if b is not None else 0)
+    def lap(near, far):
+        if len(near) != 4 or len(far) != 4:
+            raise ValueError("A lap requires four samples per contact")
+        for u, v in zip(near, far):
+            out = tick(u, v)
         pair = dict(zip(program["outputs"], out))
-        yield complex(Fraction(pair["real"]), Fraction(pair["imag"]))
+        return complex(Fraction(pair["real"]), Fraction(pair["imag"]))
+    return lap
+
+
+def scan(program, waves, contacts, cut=False):
+    lap = start_ring(program, cut)
+    for a, b in contacts:
+        yield lap(field.trace(waves, a), field.trace(waves, b) if b is not None else [0]*4)
 
 
 def main():

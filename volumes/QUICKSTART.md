@@ -24,6 +24,55 @@ detector and cost rule are supplied by [the developer](genome.py).
 Optimization runs at compile time. See the [experiment](../log/2026-12-13/1423-drfrankenstein-grows-a-folded-pulse-circuit.md)
 for the long-delay control, replay and limits.
 
+## Grow a reader that turns
+
+This Python experiment needs NumPy. Two senders X and Y repeat one pulse per
+four ticks. A third sender is 10,000 times louder. Give them pulse positions
+0, 2 and 1, then ask for X, Y, Y and X without restarting the clock.
+
+~~~powershell
+python -m volumes.check_genome_reader --word 0 2 1 --cues xyyx
+python -m volumes.check_genome_reader --word 0 2 1 --cues xyyx --shift
+~~~
+
+Watch the last column change from 0 2 2 0 to 2 2 2 2 when the loud sender
+moves one lattice step. Try changing its phase or setting `--gain 0`.
+Each row shows the cue, the two sampling positions, the ring's complex
+output and the decoded pulse position. A cue occupies four ticks and a read
+takes four more. The fork returns home for each request.
+
+Now reflect the distractor and compare the old mount to one developed from
+three isolated flashes in the reflected scene. Choose a new output filename.
+
+~~~powershell
+python -m volumes.check_genome_reader --mirror --word 0 2 1
+python -m volumes.check_genome_reader --mirror --build reflected.json
+python -m volumes.check_genome_reader --mirror --reader reflected.json --word 0 2 1
+~~~
+
+The JSON records all 12 candidates, the winning gene, its reference phase and
+the clock build. Omit `--mirror` when building for the original scene. Run
+`python -m volumes.check_genome_reader` for the frozen fixture and add
+`--reflect` for the paired regrowth test. [Experiment and limits](../log/2026-12-13/1751-growing-a-reader-that-turns-toward-a-question.md).
+
+## Copy an entire population
+
+[Open the dividing ear](../docs/volume/colonies.html). Drag it to rotate the view.
+Pause and step from five cells to ten. Send two plus signs, then lower A to
+zero and check what the seed hears. Changing copy spacing regrows the organ.
+
+Use Node 22 from the root to replay the paired experiment. The checks use
+the stored freezes in `volumes/results`. Give the search a fresh filename.
+
+~~~powershell
+node volumes/genome_colonies.cjs new-colonies.json
+node volumes/check_genome_colonies.cjs
+node volumes/colony_marks.cjs
+~~~
+
+[What can this genome encode?](GENOME_LANGUAGE.md) explains the four
+gene groups, the two-sign task and the limits of the current readout.
+
 ## Watch a pulse travel
 
 ~~~powershell

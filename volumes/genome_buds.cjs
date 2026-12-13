@@ -45,16 +45,13 @@ function state(t,cells,bank,x,y,h,fx,fy,food,turn) {
     id:c.id,parent:c.parent,x:c.x,y:c.y,e:c.e,dir:c.dir,signal:c.signal,
     scent:c.scent,send:c.send,inputs:c.incoming.map(o=>o.id)}))};
 }
-function expressReplacement(rule, traffic) {
-  return !!rule && rule.polarity*traffic > rule.threshold;
-}
 function live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=null){
   const flux=mode==='lean' ? .36 : mode==='rich' ? .72 : .54;
   let cells=[cell(g,0,-1,0,0,g.heading,g.phase,1.8)];
   let x=0,y=0,h=0,food=0,[fx,fy]=w[0],bank=stock,nextId=1,spent=0;
   let exposures=0,changed=0,totalChange=0,peak=1,maxSpan=0,traffic=0,links=0;
   const stop=trial ? trial.start+40 : T;
-  let launched=false, replaced=false;
+  let launched=false;
   for(let t=0;t<stop;t++){
     if(trial && t===trial.start) trial.origin={x,y,h,food};
     const dx=fx-x,dy=fy-y,u=dx*cos(h)+dy*sin(h),v=dy*cos(h)-dx*sin(h);
@@ -68,18 +65,8 @@ function live(g,w,mode='live',meter=null,trace=null,stock=26,audit=null,trial=nu
       }
     }
     if(trial && t===trial.onset) trial.connected=!!(cells[0]?.id===0 && cells[0].incoming.length);
-    // Sample the founder's existing inputs before this tick's launch enters any cell.
-    // The intervention hook affects only this readout, never the steering calculation.
-    let request=false;
-    if(g.replacement || trial?.regulatorInput){
-      const links=cells[0]?.id===0 ? cells[0].incoming : [];
-      const mean=links.reduce((sum,c)=>sum+c.signal,0)/max(1,links.length);
-      const traffic=trial?.regulatorInput ? trial.regulatorInput(mean) : mean;
-      request=!replaced && cells[0]?.id===0 && expressReplacement(g.replacement,traffic);
-      if(request) replaced=true;
-    }
-    // Only the launch bit reaches the pulse circuitry. Request selects its layout.
-    const pulse=trial?.organ ? Number(trial.organ(launch,request)) :
+    // A mounted organ owns duration. It receives only the chooser's launch event.
+    const pulse=trial?.organ ? Number(trial.organ(launch)) :
       (trial && t>=trial.onset && t<trial.onset+4 ? 1 : 0);
     let claims=0,steer=0;
     for(const c of cells){
@@ -203,4 +190,4 @@ if(require.main===module){
   });
   if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({testSeed:660066,lines})+'\n',{flag:'wx'});
 }
-module.exports={live,evolve,replay,summarize,mutate,cell,bud,expressReplacement};
+module.exports={live,evolve,replay,summarize,mutate,cell,bud};
