@@ -1,0 +1,126 @@
+{
+ "calibration": {
+  "sum a+b": {
+   "CD": 0.0,
+   "align": 1.0,
+   "gain": 2.0,
+   "persist": 0.0,
+   "spread": 1,
+   "size": 0.02000000000000001
+  },
+  "product a*b": {
+   "CD": 1.0,
+   "align": 0.0,
+   "gain": 2.0,
+   "persist": 0.0,
+   "spread": 1,
+   "size": 0.004585426912300535
+  }
+ },
+ "boards": {
+  "relay (transmission)": {
+   "signal": {
+    "CD": 0.376,
+    "align": 0.978,
+    "gain": 1.996,
+    "persist": 0.209,
+    "spread": 3,
+    "size": 0.03296921662911771
+   }
+  },
+  "fly adders (senses)": {
+   "eye": {
+    "CD": 0.502,
+    "align": 0.916,
+    "gain": 2.001,
+    "persist": 0.678,
+    "spread": 6,
+    "size": 0.019740674415071286
+   },
+   "flow": {
+    "CD": 0.502,
+    "align": 0.914,
+    "gain": 2.002,
+    "persist": 0.671,
+    "spread": 6,
+    "size": 0.019471399149665152
+   },
+   "tilt": {
+    "CD": 0.47,
+    "align": 0.922,
+    "gain": 2.0,
+    "persist": 0.254,
+    "spread": 4,
+    "size": 0.017895186820500078
+   },
+   "halt": {
+    "CD": 0.401,
+    "align": 0.959,
+    "gain": 2.0,
+    "persist": 0.008,
+    "spread": 2,
+    "size": 0.014799949422711423
+   },
+   "height": {
+    "CD": 0.41,
+    "align": 0.951,
+    "gain": 1.995,
+    "persist": 0.009,
+    "spread": 2,
+    "size": 0.014069722754823395
+   },
+   "vz": {
+    "CD": 0.412,
+    "align": 0.949,
+    "gain": 1.996,
+    "persist": 0.009,
+    "spread": 2,
+    "size": 0.013891509047704313
+   },
+   "heading": {
+    "CD": 0.406,
+    "align": 0.957,
+    "gain": 1.996,
+    "persist": 0.009,
+    "spread": 2,
+    "size": 0.014011739841635146
+   },
+   "yawRate": {
+    "CD": 0.408,
+    "align": 0.955,
+    "gain": 1.997,
+    "persist": 0.009,
+    "spread": 2,
+    "size": 0.013703212580316171
+   }
+  },
+  "scan hold (memory)": {
+   "touch": {
+    "CD": 0.013,
+    "align": 1.0,
+    "gain": 2.0,
+    "persist": 0.802,
+    "spread": 1,
+    "size": 0.0078315482335175
+   }
+  },
+  "scan override (choice)": {
+   "steer": {
+    "CD": 0.626,
+    "align": 0.984,
+    "gain": 2.0,
+    "persist": 0.032,
+    "spread": 1,
+    "size": 0.011593804974958096
+   },
+   "commit": {
+    "CD": 0.627,
+    "align": 0.984,
+    "gain": 2.0,
+    "persist": 0.033,
+    "spread": 1,
+    "size": 0.02361965596679288
+   }
+  }
+ }
+}
