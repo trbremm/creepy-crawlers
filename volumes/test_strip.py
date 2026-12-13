@@ -399,6 +399,42 @@ class ChainAssembly(unittest.TestCase):
         self.assertLess(worst, 1e-12)
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_stretcher_matches_the_library_stretcher(self):
+        """held/stretch.json against library/stretch.py Stretcher at 1x in float64: 12 random events in 300 ticks."""
+        import sys
+        import numpy as np
+        import torch
+        sys.path.insert(0, str(strip.ROOT/"library"))
+        import compare_school
+        import stretch
+        from .mixed_board import MixedRunner
+        ref = stretch.Stretcher(1, 1.0, None)
+        old = torch.get_default_dtype()
+        torch.set_default_dtype(torch.float64)
+        try:
+            for st in (ref.line, ref.c.st):
+                for attr in ("W", "base", "A", "fw", "rd"):
+                    setattr(st, attr, getattr(st, attr).double())
+            h, hc = ref.line.zeros(1).double(), ref.c.st.zeros(1).double()
+            runner = MixedRunner(api.build(api.read(HERE/"held/stretch.json"))["payload"]["board"])
+            rng = np.random.default_rng(5)
+            ev = np.zeros(300)
+            ev[rng.choice(300, 12, replace=False)] = rng.uniform(.3, 1, 12)
+            worst, lit = 0., 0
+            for e in map(float, ev):
+                h, ar = ref.line.step(h, torch.tensor([[[e, 0.]]]))
+                x = ar[:, 1:, 0].numpy()
+                d = float(np.clip(x[:, :3].sum(1) - x[:, 3:].sum(1), 0, 1)[0])
+                hc, ac = ref.c.st.step(hc, torch.tensor([[[4*d, 0.], [4*.2, 0.]]]))
+                want = (float(ac[0, compare_school.OUT, 0]) + 1)/2
+                got = runner.step(dict(event=e, theta=.2))["u"]
+                worst, lit = max(worst, abs(got - want)), lit + (got >= .7)
+        finally:
+            torch.set_default_dtype(old)
+        self.assertLess(worst, 1e-12)
+        self.assertGreater(lit, 12)    # it stretches: more lit ticks than events
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
     def test_clock_ring_matches_the_bugs_ring(self):
         """held/libbug_clock.json, kicked as compose.Ring kicks itself, against compose.Ring in float64 (64 ticks)."""
         import math
