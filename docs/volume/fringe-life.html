@@ -20,14 +20,18 @@ p{margin:8px 0 16px}article{padding:18px 0;border-top:1px solid var(--line);marg
 input{width:100%;accent-color:var(--acc);margin:12px 0}label{font-weight:600}a{color:var(--acc)}
 #probe{min-height:3em;font-variant-numeric:tabular-nums}aside .bar{justify-content:flex-start}
 @media(max-width:760px){section{display:block}figure{position:relative;top:0}aside{margin-top:16px}button{padding:8px 13px}#stage{max-width:100%}}
+[hidden]{display:none!important}
+#receiver{cursor:default;touch-action:auto}
+#radio button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#radio output{font-size:16px}
 </style>
 <link rel="stylesheet" href="../style/site.css">
 <script src="../style/site.js" defer></script>
 </head><body>
-<main><header><h1>Life in the fringes</h1><small>96 × 96 &nbsp; / &nbsp; a living moiré</small></header>
-<section><figure><div id="stage"><canvas id="board" width="960" height="960" aria-label="Living cells on two crossed gratings. Drag to paint or erase."></canvas></div>
+<main><header><h1>Life in the fringes</h1><nav class="bar"><a href="#life">Living moiré</a> · <a href="#listen">Turn the receiver</a></nav></header>
+<section><figure><div id="stage"><canvas id="board" width="960" height="960" aria-label="Living cells on two crossed gratings. Drag to paint or erase."></canvas><canvas hidden id="receiver" width="720" height="720" aria-label="Three repeating senders and the two contacts of a rotating receiver"></canvas></div>
 <figcaption><output id="time"></output><span id="status"></span></figcaption></figure>
-<aside>
+<aside id="lifeControls">
 <div class="bar"><button id="play">Pause</button><button id="step">Step</button><button id="reset">Reset</button><button id="fresh">New seed</button></div>
 <p>Drag through a pale patch to plant cells. Start on a dark dot to erase. Watch the fringe bend where cells appear or disappear.</p>
 <label for="shift">Slide the second grating</label>
@@ -43,6 +47,26 @@ input{width:100%;accent-color:var(--acc);margin:12px 0}label{font-weight:600}a{c
 <p>Two fine square grids almost line up. The broad bands show how well they match. Every birth or death shifts one grid locally. Each trace spreads to the four nearest cells and fades a little each turn.</p>
 <p>Try sliding the grating while paused. The dots stay still. Step once to see what the new neighbourhoods do.</p>
 <a href="moire.html">Visit the listening tree</a></article>
+</aside>
+<aside id="radio" hidden>
+<small>Three senders · one field</small>
+<h2>Who can you hear?</h2>
+<p>Each sender flashes once every four ticks. The number tells you which tick. Turn the two contacts toward a sender and watch the answer below the drawing.</p>
+<div class="bar" id="aim"><button>X</button><button>Y</button><button>Z</button></div>
+<article><h2>Change the message</h2>
+<p>Tap a sender to shift its flash by one tick.</p>
+<div class="bar" id="send"><button>X</button><button>Y</button><button>Z</button></div></article>
+<article><h2>Try to drown out X</h2>
+<p>Aim at X and turn up Y. Both contacts feel the extra signal equally, so it disappears when we subtract their readings.</p>
+<button id="loud" aria-pressed="false">Boost Y ×10,000</button></article>
+<article><h2>Move the sender</h2>
+<p>With the boost off, aim at X. Move Y closer, then turn and stretch the receiver to quiet Y. Can you still read X? Take one flash from X alone to reset the clock.</p>
+<div class="bar"><button id="moveY">Move Y</button><button id="tilt">Remount</button><button id="tune">Calibrate</button><button id="restore">Reset</button></div>
+<p id="setup"></p></article>
+<details><summary>From living cells to a listening ring</summary>
+<p>After we removed the grids, two small blocks kept cycling through six, eight and eight cells. A second clock could follow the first when we gave it a sensitive enough reader.</p>
+<p>This experiment replaces those clocks with three regular senders in a 3D field. A four-cell ring grown for a flashing task supplies the beat in the Python experiment. Here we compute the same four-tick differences directly. We supply the contacts, timing and phase labels. You choose where to listen.</p>
+<a href="../journal/#d2026-12-13">Read the experiments and controls</a></details>
 </aside></section></main>
 <script src="../style/pyro.js"></script><script src="fringe-life.js"></script>
 <script>
@@ -109,4 +133,5 @@ board.onlostpointercapture=()=>{brush=null};
 function frame(t){if(running && t-previous>=1000/+$('speed').value){advance();previous=t}requestAnimationFrame(frame)}
 draw();requestAnimationFrame(frame);
 </script>
+<script src="receiver.js"></script>
 <script src="../style/pin.js" data-pin="#stage"></script></body></html>

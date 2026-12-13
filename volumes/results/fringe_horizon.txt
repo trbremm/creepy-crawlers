@@ -1,0 +1,59 @@
+seed 11 window / near / extra / fates
+0 4319 3975 1539
+1 4426 4289 1580
+2 4450 4309 1592
+4 4072 3813 1441
+8 2956 2688 1051
+16 1414 1450 496
+32 404 384 141
+equal mass removed from recent 373 378 162
+48 126 107 39
+64 34 34 12
+80 15 16 4
+96 7 6 3
+128 7 5 3
+160 7 5 2
+192 0 0 0
+seed 29 window / near / extra / fates
+0 4338 3987 1424
+1 4386 4204 1452
+2 4277 4238 1414
+4 3750 3783 1249
+8 2707 2801 894
+16 1319 1516 390
+32 354 449 90
+equal mass removed from recent 362 442 114
+48 83 114 24
+64 25 36 6
+80 8 13 2
+96 6 8 1
+128 4 4 1
+160 1 6 0
+192 0 0 0
+seed 47 window / near / extra / fates
+0 3277 2865 945
+1 3286 3034 946
+2 3265 3062 946
+4 2970 2734 871
+8 1999 2102 564
+16 967 1224 244
+32 259 337 65
+equal mass removed from recent 261 353 88
+48 88 93 16
+64 32 27 3
+80 14 11 0
+96 8 8 0
+128 4 6 0
+160 5 5 0
+192 0 0 0
+fading alive after 2 16 64 128 256 3013 399 39 39 39
+absent alive after 2 16 64 128 256 4058 4058 4058 4058 4058
+undamped alive after 2 16 64 128 256 3013 0 0 0 0
+matched alive after 2 16 64 128 256 3013 1071 1071 1070 1070
+stop64 alive after 2 16 64 128 256 3013 399 39 0 0
+fading wins / losses vs absent 39 4058
+fading wins / losses vs undamped 39 0
+fading wins / losses vs matched 1 1032
+fading wins / losses vs stop64 39 0
+beats absent and undamped 39 also fails matched 1 also needs renewal 39
+example 57 28 first failure (0 = intact) fading=0 absent=2 undamped=11 matched=3 stop64=94
