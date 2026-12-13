@@ -1,0 +1,210 @@
+{
+  "threshold": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "reread": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "sizes": {
+    "3": {
+      "total": 127,
+      "fixed": {
+        "0": 31,
+        "1": 11,
+        "2": 1
+      },
+      "all_orders": {
+        "0": 47,
+        "1": 27,
+        "infeasible": 52,
+        "2": 1
+      },
+      "boundary": {
+        "3": {
+          "old": 8
+        },
+        "6": {
+          "new": 12,
+          "memory": 20
+        },
+        "4": {
+          "old": 15
+        },
+        "5": {
+          "old": 24
+        },
+        "9": {
+          "memory": 8
+        },
+        "7": {
+          "memory": 24
+        },
+        "8": {
+          "new": 15
+        },
+        "12": {
+          "new": 1
+        }
+      },
+      "diagnostics": {
+        "width_errors": 0,
+        "price_errors": 0,
+        "face_false_positive": 32,
+        "face_false_negative": 0,
+        "routing_rescues": 32,
+        "routing_to_old": 16,
+        "cheaper_order": 0,
+        "mixed_prices": 0
+      },
+      "best_boundary_errors_and_cutoff": [
+        20,
+        8
+      ],
+      "examples": {
+        "3-old": 2,
+        "6-new": 6,
+        "4-old": 10,
+        "5-old": 14,
+        "9-memory": 22,
+        "6-memory": 24,
+        "7-memory": 26,
+        "8-new": 30,
+        "12-new": 150
+      }
+    },
+    "4": {
+      "total": 32767,
+      "fixed": {
+        "0": 156,
+        "1": 86,
+        "2": 16,
+        "3": 1
+      },
+      "all_orders": {
+        "0": 524,
+        "1": 566,
+        "infeasible": 31584,
+        "2": 92,
+        "3": 1
+      },
+      "boundary": {
+        "4": {
+          "old": 16
+        },
+        "8": {
+          "new": 48,
+          "old": 124,
+          "memory": 40
+        },
+        "6": {
+          "old": 32
+        },
+        "12": {
+          "memory": 3008,
+          "new": 336
+        },
+        "10": {
+          "memory": 512,
+          "old": 352
+        },
+        "16": {
+          "new": 70,
+          "memory": 10192
+        },
+        "14": {
+          "memory": 6752,
+          "new": 32
+        },
+        "20": {
+          "memory": 3296,
+          "new": 48
+        },
+        "18": {
+          "memory": 6688,
+          "new": 96
+        },
+        "24": {
+          "memory": 184,
+          "new": 28
+        },
+        "22": {
+          "memory": 864
+        },
+        "28": {
+          "memory": 16
+        },
+        "26": {
+          "memory": 32
+        },
+        "32": {
+          "new": 1
+        }
+      },
+      "diagnostics": {
+        "width_errors": 0,
+        "price_errors": 0,
+        "face_false_positive": 28188,
+        "face_false_negative": 0,
+        "routing_rescues": 924,
+        "routing_to_old": 368,
+        "cheaper_order": 0,
+        "mixed_prices": 0
+      },
+      "best_boundary_errors_and_cutoff": [
+        658,
+        29
+      ],
+      "examples": {
+        "4-old": 2,
+        "8-new": 6,
+        "6-old": 10,
+        "8-old": 14,
+        "12-memory": 22,
+        "8-memory": 24,
+        "10-memory": 26,
+        "12-new": 30,
+        "16-new": 150,
+        "14-memory": 158,
+        "10-old": 174,
+        "16-memory": 278,
+        "20-memory": 406,
+        "18-memory": 414,
+        "14-new": 510,
+        "18-new": 2040,
+        "24-memory": 2454,
+        "22-memory": 2486,
+        "20-new": 2550,
+        "28-memory": 10646,
+        "26-memory": 10710,
+        "24-new": 11730,
+        "32-new": 27030
+      }
+    }
+  }
+}
