@@ -102,7 +102,10 @@ def walk(scope, path, visible, errors, out):
             if "element" in e:       # one element of a ring port (a joint), not every element
                 need(isinstance(e["element"], int) and e["element"] >= 0, errors, f"{lid}: element is a ring index")
             if "interval" in e:      # the port lies in [lo, hi] at tick, in one case
-                ok = isinstance(e.get("tick"), int) and len(e["interval"]) == 2 and e.get("case", 0) < n_cases
+                iv = e["interval"]   # one [lo, hi], or one [lo, hi] per ring element (clash.py, PR 311)
+                pairs = iv if iv and isinstance(iv[0], list) else [iv]
+                ok = (isinstance(e.get("tick"), int) and all(len(q) == 2 and q[0] <= q[1] for q in pairs)
+                      and e.get("case", 0) < n_cases)
                 need(e.get("reads") in READS, errors,
                      f"{lid}: an interval says what it reads: 'sign' (only the side) or 'magnitude' (the size too); "
                      "a sign-only interval lets a halved gain through (volumes/RESEARCH_hive_for_ir.md)")

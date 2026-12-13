@@ -73,6 +73,14 @@ class LadderTests(unittest.TestCase):
         ex[-1]["arrive"] = [30, 10]
         self.assertTrue(L.check_sheet(s)[0])
 
+    def test_per_element_interval(self):
+        s = copy.deepcopy(self.sheet)
+        ex = s["scope"]["scopes"][3]["wants"][0]["clash"]["expect"][0]
+        ex["interval"] = [[.02*(k+1) - .005, .02*(k+1) + .005] for k in range(12)]
+        self.assertEqual(L.check_sheet(s)[0], [])
+        ex["interval"][3] = [.5, .1]
+        self.assertTrue(L.check_sheet(s)[0])
+
     def test_author_cannot_judge_own_sheet(self):
         s = copy.deepcopy(self.sheet)
         s["judged_by"] = s["written_by"] + " 12-13"
