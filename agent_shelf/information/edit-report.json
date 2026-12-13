@@ -1,0 +1,4968 @@
+{
+  "relays": {
+    "A": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 11,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 11,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 11,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "D": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 11,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "AB": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 10,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "BC": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 10,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "CD": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 10,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 30,
+              "digits": 120
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 40,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 48,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 96,
+              "digits": 384
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 48,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "repeat": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": {
+            "edit": -1,
+            "message": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ]
+            ]
+          },
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 14,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 22,
+              "digits": 88
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 48,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 96,
+              "digits": 384
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": null,
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 48,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 112,
+              "digits": 448
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 48,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 112,
+              "digits": 448
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    },
+    "parity": {
+      "raw": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "weight": {
+        "before": {
+          "n": 16,
+          "messages": 5,
+          "witness": null,
+          "lookup_entries": 5,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 5,
+          "witness": null,
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 5,
+          "witness": {
+            "edit": 0,
+            "message": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "worlds": [
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 20,
+          "policies": {
+            "never": {
+              "hits": 44,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 120,
+              "digits": 480
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "targeted": {
+        "before": {
+          "n": 16,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 2,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 2,
+          "witness": null,
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 2,
+          "witness": {
+            "edit": 0,
+            "message": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "worlds": [
+              [
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "lookup_entries": 8,
+          "policies": {
+            "never": {
+              "hits": 32,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      },
+      "edges": {
+        "before": {
+          "n": 16,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 16,
+          "policies": {
+            "never": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "ambiguous": {
+              "hits": 16,
+              "calls": 16,
+              "digits": 64
+            },
+            "always": {
+              "hits": 16,
+              "calls": 32,
+              "digits": 128
+            }
+          }
+        },
+        "after": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        },
+        "changed": {
+          "n": 64,
+          "messages": 16,
+          "witness": null,
+          "lookup_entries": 64,
+          "policies": {
+            "never": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "ambiguous": {
+              "hits": 64,
+              "calls": 64,
+              "digits": 256
+            },
+            "always": {
+              "hits": 64,
+              "calls": 128,
+              "digits": 512
+            }
+          }
+        }
+      }
+    }
+  },
+  "readers": {
+    "single": [
+      7,
+      8
+    ],
+    "cases": [
+      {
+        "true": [
+          1,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          0,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          0
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      },
+      {
+        "true": [
+          1,
+          1
+        ],
+        "split": [
+          1,
+          1
+        ],
+        "serialAB": [
+          1,
+          1
+        ],
+        "serialCD": [
+          1,
+          1
+        ]
+      }
+    ],
+    "joins": {
+      "False/(-1, -1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, -1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, -1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, -1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, 1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, 1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, 1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(-1, 1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, -1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, -1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, -1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, -1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, 1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, 1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, 1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "False/(1, 1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, -1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, -1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, -1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, -1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, 1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, 1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, 1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(-1, 1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, -1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, -1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, -1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, -1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, 1)/lookup": {
+        "true": {
+          "hits": [
+            16,
+            16
+          ],
+          "ceiling": [
+            16,
+            16
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, 1)/mean": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, 1)/difference": {
+        "true": {
+          "hits": [
+            16,
+            12
+          ],
+          "ceiling": [
+            16,
+            12
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      },
+      "True/(1, 1)/product": {
+        "true": {
+          "hits": [
+            16,
+            8
+          ],
+          "ceiling": [
+            16,
+            8
+          ]
+        },
+        "split": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialAB": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        },
+        "serialCD": {
+          "hits": [
+            8,
+            8
+          ],
+          "ceiling": [
+            8,
+            8
+          ]
+        }
+      }
+    }
+  }
+}
