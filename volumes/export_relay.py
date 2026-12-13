@@ -21,6 +21,10 @@ def export():
     meta = json.loads(source.with_suffix(".json").read_bytes())
     if not meta["ready"] or meta.get("held") or meta["job"]!="relay" or meta["port"]["lag"]!=1:
         raise ValueError("Expected the ready one-tick relay")
+    return _build_reference(source)
+
+
+def _build_reference(source):
     part = torch.load(source,map_location="cpu",weights_only=True)
     st = dn.DenseStrip([None,part],1,True,np.random.default_rng(0))
     i,j = st.W.nonzero(as_tuple=True)

@@ -1,0 +1,7 @@
+## 2026-12-13 01:49 — BOLT prediction for short action curves against a speed reflex
+
+Challenge. Could a speed-dependent reflex with identical information and command choices match predicted paths? The old anticipation school found a horizon/gain tradeoff. Require held-out movement and ranking checks.
+
+Restrict to a fixed startup x axis, headings within .8 radians of either x direction. Use only signed velocity from the previous 100 ms of synthetic 1 mm locator x, sampled at the existing late pulse and 100 ms earlier. Trigger remains the privileged 20 ms pilot. Compare [0,0], [50,0], [50,50], [100,0], [100,100] opposing the initial motion for two indivisible 100 ms intervals. Release means zero. All experimental arms temporarily mask regular steering for the second interval, then restore it. Include unmodified pilot and original 100 ms fixed brake as distinct preservation controls.
+
+Fit one linear displacement per action and future time (100,200 ms) on development observations only. Rank by sampled travel |x1|+|x2-x1| plus one more penalty for movement back toward the start in either interval plus 1 mm times squared normalized force per interval. Compare best fixed, speed-threshold and per-speed-bin reflex selected on the same development outcomes. Expect lower cost than fixed but no advantage over variable reflex. Require reduced cost without losing old returns to prefer prediction. Score actual hidden travel, wrong-way pushing, overshoot, final retreat and effort separately. Use fresh worlds, seeds and angles after predictions are saved.

@@ -1,0 +1,4 @@
+## 2026-12-12 22:47 — Pascal director prediction for two fresh pulse strengths
+
+
+Test [the fixed endpoint compromise](2234-pascal-director-finds-a-fixed-endpoint.md) without refitting. Use +/-0.5 and +/-0.75, untreated and with 9-12 relief matched to each untreated row 12 paired mass. Leave row 13 unchanged. Compare 19 copies of 0.8745850996959379 against the original 19 factors in pascal_shared32.json. Row 32 tolerances per strength, both absolute Pascal error differences <=1 point, both output mass differences <=5% relative, absolute separation difference <=0.2 points. Count each miss. Expect lower drive to reduce the benefit of avoiding compression, moving mass ratios toward the fixed/reference product ratio below unity. Predict both strengths pass but +/-0.5 will have lower mass ratios than +/-0.75. Away from unit input, gain fields still mean paired output mass, not divided by pulse. Frozen relay_avg_s3, quiet boundary, fixed first arrivals only.

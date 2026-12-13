@@ -1,0 +1,4 @@
+## 2026-12-13 00:13 — Pascal director prediction for late phase alone
+
+
+[Early phase](0013-pascal-director-sees-first-ninety-six-ticks.md) fell short. Compare keeping natural signs only from lag 96 onward and only for lags 96-103. Same onset 8, original factors, relay_avg_s3, both amplitudes, 384-tick replay with means and absolute half differences unchanged. If late sensitivity matters, eight late ticks should recover more than the first eight in both cases despite lower odd mass. Predict >10% late peak for the full suffix. If the late suffix has little effect in isolation, the earlier sequence may prime the response. Measure pointwise additivity too by subtracting the all-swapped control from early + suffix, comparing to original with maximum absolute site error summed per tick and divided by the original peak. A discrepancy above 5% suggests interaction.
