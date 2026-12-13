@@ -126,3 +126,7 @@ About 20 minutes by the container clock (16:27 to 16:47), no training beyond 14 
 - Put need and tiredness on the card and see what G2 (arousal) does with them.
 - Ask the compiler thread for the ring-of-7 clock and chain-of-7 wave so the walking lines can run as designed.
 - A second reader for the generated bands (the hand parts fail 8 rows on bands, none on sign).
+
+## Lesson
+
+L144 merges L120 (energy line, LOG 2026-12-13 15:08: a cost the want cannot sense moves the reserve, not the choice; a felt second-order load switched the gait only if both gaits felt it) with this entry's finding (a cost typed wrong on the card starves the designed bug; measure it on the body). LESSONS.md is at its cap of 80, so the two pillbug cost lessons share a line. Main had meanwhile merged L111 into L110 (rules per body plan); the pillbug is a third body for that lesson: 3 of 9 lines before new rules.
