@@ -915,5 +915,157 @@
     "out": "arrow"
    }
   }
+ ],
+ "qwen3-1.7b-q8 shots A": [
+  {
+   "in": [
+    26,
+    32,
+    179,
+    209
+   ],
+   "out": [
+    20,
+    32,
+    151,
+    209
+   ],
+   "steer_sign": [
+    28,
+    32,
+    192,
+    209
+   ]
+  },
+  {
+   "antenna_s1": {
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "antenna_v2_s1": {
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "antscan_avg_s1": {
+    "steer_sign": "left"
+   },
+   "choose_avg_s1": {
+    "out": "multi"
+   },
+   "commit_big8k_avg_s1": {
+    "in": "pair",
+    "steer_sign": "none"
+   },
+   "effort_lp94_s1": {
+    "in": "arrow",
+    "out": "arrow"
+   },
+   "fin_es_field_s1": {
+    "in": "multi",
+    "out": "multi"
+   },
+   "foppose_L1H3_s1": {
+    "out": "multi"
+   },
+   "habit_links_s1": {
+    "in": "multi",
+    "out": "multi"
+   },
+   "habit_startle_s1": {
+    "out": "dip"
+   },
+   "loom_avg_s1": {
+    "in": "multi"
+   },
+   "mult_avg_s1": {
+    "out": "multi"
+   },
+   "select_avg_s1": {
+    "out": "multi"
+   },
+   "sum_avg_s1": {
+    "out": "multi"
+   },
+   "twoway_s1": {
+    "in": "multi",
+    "out": "multi"
+   }
+  }
+ ],
+ "qwen3-1.7b-q8 shots B": [
+  {
+   "in": [
+    24,
+    32,
+    162,
+    209
+   ],
+   "out": [
+    24,
+    32,
+    166,
+    209
+   ],
+   "steer_sign": [
+    28,
+    32,
+    192,
+    209
+   ]
+  },
+  {
+   "antenna_s1": {
+    "steer_sign": "none"
+   },
+   "antenna_v2_s1": {
+    "out": "multi",
+    "steer_sign": "none"
+   },
+   "antscan_avg_s1": {
+    "steer_sign": "none"
+   },
+   "bit_chain_b2_s1": {
+    "out": "multi"
+   },
+   "commit_big8k_avg_s1": {
+    "in": "pair",
+    "steer_sign": "none"
+   },
+   "compare_g4_avg_s1": {
+    "in": "pair"
+   },
+   "effort_lp94_s1": {
+    "in": "arrow",
+    "out": "arrow"
+   },
+   "fin_es_field_s1": {
+    "in": "pair"
+   },
+   "foppose_L1H3_s1": {
+    "out": "multi"
+   },
+   "habit_links_s1": {
+    "in": "pair",
+    "out": "dip"
+   },
+   "mult_avg_s1": {
+    "in": "pair"
+   },
+   "override_avg_s1": {
+    "in": "pair"
+   },
+   "range_avg_v1_s1": {
+    "in": "ring"
+   },
+   "select_avg_s1": {
+    "out": "multi"
+   },
+   "sum_avg_s1": {
+    "out": "multi"
+   },
+   "twoway_s1": {
+    "out": "arrow"
+   }
+  }
  ]
 }
