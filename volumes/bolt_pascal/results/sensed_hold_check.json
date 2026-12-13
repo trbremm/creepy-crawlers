@@ -1,0 +1,340 @@
+{
+  "hungry": {
+    "n": 144,
+    "base": {
+      "correct": 123,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 140,
+      "rescues": 17,
+      "loss": 0,
+      "brake": 144,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 140,
+      "rescues": 17,
+      "loss": 0,
+      "brake": 135,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 22,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 140,
+      "rescues": 17,
+      "loss": 0,
+      "brake": 135,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 20,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 6,
+    "example": {
+      "seed": 1,
+      "floor": "slick",
+      "angle": 0.1806415775814131,
+      "world": 86400,
+      "mode": "hungry",
+      "strength": 0.24,
+      "length": 245,
+      "taps": [
+        105,
+        148
+      ]
+    }
+  },
+  "blocked": {
+    "n": 24,
+    "base": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 18,
+      "wrongOrStoppedStart": 18,
+      "wrongOrStoppedAny": 18,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0,
+    "example": {
+      "seed": 1,
+      "floor": "nominal",
+      "angle": 0.1806415775814131,
+      "world": 86400,
+      "mode": "hungry",
+      "strength": 0.24,
+      "length": 245,
+      "taps": [
+        105,
+        154
+      ]
+    }
+  },
+  "fed": {
+    "n": 24,
+    "base": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 24,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 19,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 4,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 24,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 22,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 7,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 3
+  },
+  "tired": {
+    "n": 24,
+    "base": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0
+  },
+  "quiet": {
+    "n": 6,
+    "base": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0
+  },
+  "single": {
+    "n": 6,
+    "base": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "ideal": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "cmd": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "acc": {
+      "correct": 0,
+      "rescues": 0,
+      "loss": 0,
+      "brake": 0,
+      "wrongOrStoppedStart": 0,
+      "wrongOrStoppedAny": 0,
+      "unclean": 0,
+      "wall": 0,
+      "pre": 0,
+      "unexpired": 0
+    },
+    "changedComparedWithCommand": 0
+  }
+}

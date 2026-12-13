@@ -1,0 +1,6 @@
+## 2026-12-12 23:34 — Pascal director sees delayed relay output collapse
+
+
+[Prediction](2333-pascal-director-prediction-for-eight-quiet-ticks.md) held, but the reference moved much more than expected. python -B -S -m volumes.pascal_delay --out volumes/results/pascal_delay32.json. Omit --out for replay. [Runner](../../volumes/pascal_delay.py), [quiet histories and signed arrivals](../../volumes/results/pascal_delay32.json). Added optional delays to pascal_director.grow, pascal_matched.quiet_chain and pascal_fresh.inputs. Only the root sees eight zeros. Each subsequent relay reads its parents' complete quiet history before arrival. Zero-delay signed rows matched saved replays within 1e-10.
+
+Both schedules still agreed on all 190 delayed row checks. Worst mass, error and separation discrepancies were 4.317%, 0.269 points and 0.0212 points. But for the untreated 1/32 pulse the reference mass went from 1.305708 to 0.003591 at row 32. At 3/8 it went from 3.161127 to 0.039611. The matched relief profiles retained similarly little. At row 12 both masses were still within 0.11% of startup. Untreated ratios first went below half at row 21 and 22 respectively. Row 32 quiet output changed from +0.212 to -0.241. This concerns first arrival only. Later responses may still carry the pulse.

@@ -1,0 +1,4 @@
+## 2026-12-12 22:02 — Pascal director prediction for persistence after matching
+
+
+Starting with both saved profiles at paired gain 2.9761 (full precision) and quiet boundaries, follow first arrivals through depth 32. Compare the same frozen relay_avg_s3 against a pure half-split delay acting on each excursion. The normalized delay control represents any common linear row gain. Geometric spreading alone may erase profile differences. If stronger compression does extra work, the relay should leave less than half the delay control's profile separation (half L1 between normalized profiles) at row 32. Also report whether the row 16 advantage in error against Pascal stays positive. Expect it to shrink without reversing. A reversal would suggest distinct roles for tails and center. No training or body.

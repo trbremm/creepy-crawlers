@@ -1,0 +1,7 @@
+## 2026-12-13 02:04 — BOLT prediction for persistent Local and command loss
+
+Parent review of 0153 independently confirms native 3.5 delay eight, 69/72 speed and Local, seven accepted with no slowing and 17 slowdowns without request. Disconnecting feedback changed none of 144 slots.
+
+Challenge. Does learned memory retry a lost first brake before the two-slot window ends, and does it still accept a distinct second stop? Predict Local retries too late (six updates), while one pending bit retries on the next sample at risk of duplicate delivery on lost acknowledgement. Expect persistent stale actions between requests. Count both deliveries and wrong-way ticks.
+
+Freeze two real pairs at [105,150,255,300] in the 20 ms pilot. Sample every 100 ms, offer exactly two held commands per detected late cue as in 0153. Ordinary pilot owns every other tick. Compare all three table-identical Local fits in lockstep against one pulse and a one-bit retry latch sharing the isolated 8 mm threshold. All share a current signed locator veto on requests that would aid motion or issue at zero. Test normal receipt, dropping slot one of first stop, losing just its simulated socket receipt, and physically clamping after first request for both holds. The second stop always has a clean channel. No synthetic receipt from slowing or simulator velocity. Measure delivered attempts during remaining motion separately from actual slowing. No device claims.
