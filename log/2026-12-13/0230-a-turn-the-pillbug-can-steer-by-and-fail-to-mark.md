@@ -1,0 +1,5 @@
+## 2026-12-13 02:30 — A turn the pillbug can steer by and fail to mark
+
+[Prediction](0229-returning-shelter-sometimes-slips-past-the.md). Reran node rationality/return.mjs --json with before/after receptor snapshots bracketing the return at tick 206, same pose. Correction for both 02:18 and 02:29. The 1.35 m offset was requested. The arena clamps goal x to 2.68, so actual return jumps were 1.126, 1.188 and 1.097 m.
+
+In the prior-cut bodies all three gradients swung 180 degrees to within .001. Central scent changes at frozen pose were -.00171, +.30569, -.05038. Only the middle jump made a pulse. The detector actually compares successive ticks, which include motion. Cutting prior leaves onset detection active. The intact bodies had driven the other way. No angular swing (<.001 degrees), all three pulsed. Scent magnitude can be blind to a reversal while the steering path has the direction. A useful next comparison is two sources that switch at equal radius versus one continuously moving around the animal, keeping the central scent constant. Reuse the mounted receptors and compare source histories before teaching a new response.
