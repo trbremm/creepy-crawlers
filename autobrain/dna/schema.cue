@@ -84,3 +84,18 @@ import "list"
 	if list.Contains(signs, -1) {budget: >=div(target, 2)}
 	if !list.Contains(signs, -1) {budget: >=target}
 }
+
+// The vernier gene (vernier/README.md proposal 1, PR 337): a beat as two coprime ring sizes (pitches, grown) plus
+// where the spark re-enters (entries, contacts that may move while running). Its meaning is one line of arithmetic:
+// the beat is the number in 1..p*q whose remainders are the entries (0 and 0 mean p*q), so a front door's gene can be
+// checked by round trip. CUE checks the arithmetic; coprimality is checked for the small pitches the toys use.
+#VernierGene: {
+	version: 1
+	beat:    int & >=1
+	pitches: [int & >=2, int & >=2]
+	entries: [int & >=0 & <pitches[0], int & >=0 & <pitches[1]]
+	beat:    <=(pitches[0] * pitches[1])
+	entries: [mod(beat, pitches[0]), mod(beat, pitches[1])]
+	_shared: [for d in list.Range(2, 17, 1) if mod(pitches[0], d) == 0 && mod(pitches[1], d) == 0 {d}]
+	_shared: []                                // no common factor (checked up to 16)
+}

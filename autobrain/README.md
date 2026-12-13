@@ -100,6 +100,9 @@ The owner's "computational DNA" is genome-fold's genome (`volumes/genome.py`): a
 - **Live beat change** (`autobrain/dna/contact_switch.py`, L141): a ring folded with two contacts changes beat and keeps its single packet if the contact moves while the docking cell holds the packet; random switch moments lose or double it. Log 1548.
 - **Front door** (`autobrain/frontdoor/`, L140): a char-level model trained on generated requests got 24-28 of 35 held-out beats (regex 4), but 7-9 of 50 requests per seed became wrong, well-formed genomes ("every 100 ticks" -> 10) that `cue vet -d '#Genome'` and the grower passed. Meaning needs a round trip. Log 1550.
 
+- **A clock that learns a beat** (`autobrain/dna/learn_beat.py`, toy `docs/volume/learnbeat.html`, L141): a timer ring pair measures the gap between two taps; its spark positions, copied through a mirror into a vernier clock's contact latches, make the clock flash at that gap from then on. Every gap 1..p*q on 4 pairs (123/123), every relearn on 2 pairs (544/544), exact replay; no-mirror control wrong almost everywhere. Computation setting geometry with the present engine ops. Log 1635.
+- **Vernier gene in CUE** (`#VernierGene`): beat, pitches, entries with entries = beat mod pitches and beat <= p*q checked by `cue vet`; the gene carries its own meaning as arithmetic.
+
 ## What is missing, ranked by how much autonomy each buys
 
 1. **A body the rules have not seen** (this thread, next). The critters library bug already has hand boards (`volumes/boards/strip_libbug_*`). It has two needs that pull apart (food and danger), so the chooser rule P6 and the nerves-vs-hormones rule meet a second case. If the designer recovers the bug's hand design, the rules generalise. If not, the miss shows which lesson was fish-shaped.
