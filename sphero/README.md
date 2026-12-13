@@ -4,6 +4,8 @@
 
 Try the [mapped thumper](../docs/bolt/index.html) with **Plant thumper**, then **Return**. For a stationary robot, start with [First listen](ARRIVAL.md).
 
+**The balls have arrived?** Start with [Day one](DAY_ONE.md): `python sphero/day_one.py --demo` rehearses it, `--address` runs it. The ball measures its own body (a body card) before any loop is closed on it.
+
 ## Hear taps through a surface
 
 [Open the listening bench](https://trbremm.github.io/creepy-crawlers/bolt/taps.html) on a phone or load a local BOLT recording. The phone and the BOLT are separate experiments. The page can use a detected rhythm to start or pause a simulated search. It never drives hardware.
