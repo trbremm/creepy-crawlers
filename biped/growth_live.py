@@ -56,6 +56,7 @@ def main():
     ap.add_argument('--practice_T', type=float, default=240.0)
     ap.add_argument('--stages', default='0,0.25,0.5,0.75,1')
     ap.add_argument('--parts', action='store_true', help='school and test with shelf adder fsum_L1H3_s<seed> at scale 2')
+    ap.add_argument('--keep', action='store_true', help='after each size, keep the best of all gain sets so far on selection worlds (700000+)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = Path(a.out)
@@ -78,7 +79,15 @@ def main():
             Wmap = sense.Wm.tolist()
         GSch.SENSE = (f'live stage {g}', 'lipm', Wmap)
         theta, hist = GSch.es(theta, lambda gen, g=g: g, a.gens, 100 * s + k, .15, .10, 6, 4, log)
-        row = {'g': g, 'theta': theta.tolist(), 'params': params_from(theta),
+        kept = None
+        if a.keep:  # memory of skills: the school's step can be worse than a set it had; pick on selection worlds
+            pool = [theta] + [np.array(r['theta']) for r in rows]
+            sel = [700000 + 10 * k + i for i in range(6)]
+            scores = [np.mean([GSch.score(r) for r in GSch.evaluate(th, g, sel)]) for th in pool]
+            best = int(np.argmax(scores))
+            kept = {'scores': [round(float(x), 3) for x in scores], 'chosen': best}
+            theta = pool[best]
+        row = {'g': g, 'theta': theta.tolist(), 'params': params_from(theta), 'kept': kept,
                'train_fit': hist[-1]['mean_fit'] if hist else None,
                'own_sense': test(g, theta, Wmap, seeds),
                'previous_size_sense': test(g, theta, prev, seeds) if g > 0 else None,
@@ -89,7 +98,7 @@ def main():
         rows.append(row)
         print(json.dumps({k2: v for k2, v in row.items() if k2 not in ('map', 'theta', 'params')}), flush=True)
     with out.open('x') as fh:
-        json.dump({'seed': s, 'parts': a.parts, 'scale': 2.0 if a.parts else None, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
+        json.dump({'seed': s, 'keep': a.keep, 'parts': a.parts, 'scale': 2.0 if a.parts else None, 'gens_per_size': a.gens, 'practice_T': a.practice_T, 'vel': 'lipm',
                    'scaffold_gains': f'growth_toddler_s{s}.json', 'start_gains': f'growth_toddler_s{s}_senselipm.json',
                    'start_map': f'sense_toddler_lifts2_s{s}.json', 'test_seeds': seeds, 'rows': rows}, fh, indent=1)
 
