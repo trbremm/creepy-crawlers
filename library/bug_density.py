@@ -27,6 +27,7 @@ WORLDS, WBASE = int(os.environ.get('WORLDS', '10')), int(os.environ.get('WBASE',
 ALL = ['clock', 'wave', 'seek', 'cord', 'legs', 'twist']
 MODS = ALL if MODS == 'all' else ([] if MODS == 'none' else MODS.split(','))
 FIELD_OF = {'wave_invert_s': 'wave_invert_field_s', 'angle_s': 'angle_field_s', 'seek_v3_s': 'seek_v3_field_s', 'relay_s': 'frelay_L1H3_s'}
+LEGPART = os.environ.get('LEGPART', 'leg_field_best_s4')   # SWAP=legs: the leg part every leg gets
 SPECS = os.environ.get('SPECS', 'before')   # before: the toy bugs as they were before this thread (export_libbug.BUGS_BEFORE_1212); toy: export_libbug.BUGS now
 _plain, _load = PT.Strip, lib.load
 
@@ -55,6 +56,7 @@ def make_spec(bug, ns, sw):
     if 'twist' in sw: sp['twist'] = swap(sp['twist'])
     if 'seek' in sw: sp['seek'] = swap(sp['seek'])
     if 'cord' in sw: sp['cord'] = [[swap(p), n] for p, n in sp['cord']]
+    if 'legs' in sw: sp['legs'] = [LEGPART] * len(sp['legs'])           # every leg the same candidate leg part (LEGPART)
     return sp
 
 
@@ -83,7 +85,7 @@ def main():
         ws = WBASE + w; rng = np.random.default_rng(ws + int(7919 * M))
         br = DBrain(sp, M, MODS, rng); r = BG.day(br, NS, ws); res.append(dict(world=ws, **r))
     e = [r['eaten'] for r in res]
-    tag = f'{"toy_" if SPECS == "toy" else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
+    tag = f'{"toy_" if SPECS == "toy" else ""}{LEGPART + "_" if "legs" in SWAP else ""}{BUG}_ns{NS}_m{M:g}_{"-".join(MODS) or "none"}{"_sw-" + "-".join(SWAP) if SWAP else ""}{OUT}'
     print(f'{SPECS} bug {BUG} ns {NS} m {M:g} mods {",".join(MODS) or "none"} swap {",".join(SWAP) or "-"}: food {np.mean(e):.2f} sd {np.std(e):.2f} '
           f'dist {np.mean([r["dist"] for r in res]):.1f} ({WORLDS} worlds) {time.time() - t0:.0f}s', flush=True)
     os.makedirs(f'{HERE}/results/bug_density', exist_ok=True)
