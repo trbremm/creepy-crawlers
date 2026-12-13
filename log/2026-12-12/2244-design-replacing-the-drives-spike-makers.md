@@ -55,3 +55,24 @@ Starved share: .230 vs .212 (hand board) and .218 vs .230 (dial).
 **Reading.** The hunger clock from a shelf ring plus the shelf compare part ties the hand clock at 1x–3x. The paired sem per cell is about 0.45, and the pooled means are within ±0.25. ½x fails, because the 4-slice clock and the chain both fail there. Left by hand on hunger: the meal burst (accumulator), the birth kick of the ring (3 ticks), the readout's slice choice and thresholds (wiring constants, chosen by a scan), and HNS = 50 (matches the clock to the meadow's 50 s starvation time, a sense tuned to its body).
 
 **Next:** (b) meal burst from a relay delay line, (c) fatigue rest-down as the same clock gated by compare(speed, STILL), then the effort oscillator.
+
+### Step (b): meal burst as a one-shot timer from shelf parts. Failed (12-13 00:45)
+
+**First try: the shelf hold cell + compare.** On a 1-tick pulse, `hold_d97_avg_s1..3` (mirror pair) gives fading tails that differ about 3× between seeds. At 1x, the value after 20 ticks is .01 for s1, .06 for s2 and .12 for s3. A threshold on it would give each seed a different meal size, so I dropped it.
+
+**Second try: `MealTimer`** (`decide/integrator.py`, kept for the record, not used). An 'ate' pulse runs down a line of L = 18 `relay_avg_s3` slices; it travels one slice per tick and leaves the last slice at about .3 amplitude. A ring bit `bit_ring_b4_s2` is set by s(ate, .5) and reset by s(x_L', .6). The hunger chain ticks down while the bit is held. With one lane traced at 1x it works: the bit is set at the pulse, held for 17 ticks and reset when the pulse leaves. In batches it does not: 32 lanes per run, 2 meals, the first at 8 different times. Share of meals with 14–22 down ticks:
+
+| reset threshold | m | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| .60 | 1x | .75 / .00 | .75 / .00 | .75 / .00 |
+| .60 | 2x | 1.0 / .50 | .00 / .00 | .62 / .75 |
+| .60 | 3x | .62 / .00 | .62 / .38 | .00 / .00 |
+| .57 | 1x–3x | mostly 0 | | |
+
+(first meal / second meal)
+
+**Why.** A 1-tick event is shorter than the compare part's settling time of about 3 ticks. Its output reached only +.05 on the pulse tick, so the set write (c = .53 for one tick) is marginal for the bit, which needs ≥ 2 ticks at |c| ≥ .4. The reset is marginal too: the pulse arrives at x' ≈ .65 against a .60 threshold. Lowering it to .57 makes resets fire on noise, so nothing holds.
+
+**What this rules out and what it shows.** Wiring constants around the existing shelf parts will not make a reliable one-shot timer. The compare part was schooled on slowly moving levels, not on events. The missing shelf skill is an **event cell**: a part that turns a brief pulse into a clean write of fixed length, a pulse stretcher or monostable. It would also serve the rhythm fly (pulse detection, BACKLOG) and the BOLT shell taps. That is a school of its own: pulses of 1–3 ticks in, a write of ±1 for 3 ticks out, at 0.5–3x, with three seeds.
+
+**Fatigue (c) also needs a school.** Its two rates (rest: full scale in 12 s; effort: 45 s at full speed) would need clocks of different periods. Only the n = 4 ring gives a reliable period on the shelf, and longer rings fall into short modes (ring.json). So both remaining spike makers wait on new trained parts: an event cell and a rate-controlled oscillator.
