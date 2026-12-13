@@ -106,6 +106,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L62** Two stored samples matched two new trained relays on the hidden clock. **Do:** compare an added relay with a same-lag buffer and let a new port become the source of the next edit. ([Growth study](agent_shelf/GROWTH.md)) · fires on: `agent_shelf/information/*` `volumes/field_board.py`
 
 - **L63** Checkerboards alone falsely diagnosed 28,188 four-bit tasks as missing an operation. **Do:** group histories by all future answers and check the state budget before adding a gate. ([Cube study](agent_shelf/PRIMITIVES.md)) · fires on: `agent_shelf/information/*` `volumes/ladder/*`
+- **L100** A clash window copied from one build encodes that build: the fish's arrival windows from the shared cord (tail at 8 and 14) failed the correct two-cords build, which arrives sooner (tail at 12). **Do:** write timing as a deadline the want needs (here, the tail within one beat), not a window measured on a build. ([log](log/2026-12-13/1245-fish-sheet-gets-a-per-joint-bend-ramp-and.md)) · fires on: `volumes/ladder/*` `volumes/clash.py`
 
 ## Retired
 
