@@ -6,9 +6,59 @@ export const GENOME = {
  "note": "What the grown pillbug is born with. Everything it does beyond this it grows or learns while it lives. Fields marked typed are numbers a person chose; fields marked inherited come from an earlier measured or designed result.",
  "body_card": "autobrain/bodies/pillbug.body.json",
  "wants": {
-  "from": "autobrain/out/pillbug.design.json",
-  "note": "inherited: the six want lines the designer wrote from the body card with the TYPED cost table (the one that starved on gravel). The cost numbers in it are only a prior belief here.",
+  "from": "autobrain/out/pillbug_motor.design.json",
+  "note": "inherited: the six want lines the designer wrote from the body card. The cost numbers in it are the belief the bug is born with; cost_memory.belief says which table (measured on the body, or typed).",
   "design": {
+   "card": "pillbug_motor",
+   "steer_max": 1.0,
+   "turn": {
+    "sense": "gradient",
+    "rule": "steer = angle of the arrow / pi, clipped to steer_max",
+    "gain": 0.3183098861837907
+   },
+   "keep_off": {
+    "sense": "whiskers",
+    "gain": 2.0,
+    "rule": "s_off = gain x (mean pressure on the right - mean pressure on the left)"
+   },
+   "gait": {
+    "reads": [
+     "tips",
+     "contact",
+     "scent"
+    ],
+    "lead": "tips",
+    "under": "contact",
+    "distance_from": "scent",
+    "switch_cost": 0.045,
+    "break_even_m": {
+     "smooth": 0.5874673629242819,
+     "rough ground": null
+    },
+    "rule": "curl when (walk rate - roll rate on the ground sensed) x distance left > switch cost; once curled, open only when (roll rate on the ground sensed - walk rate) x distance left > 0 or on arrival",
+    "rates": {
+     "walk": 0.19,
+     "roll_smooth": 0.1134,
+     "roll_by_cause": {
+      "rough ground": 4.554600000000001
+     }
+    },
+    "hold": {
+     "up": 0.75,
+     "down": 0.25,
+     "rule": "a latch: on above up, off below down (G9)"
+    }
+   },
+   "blind": [
+    {
+     "cause": "climb",
+     "optional_sense": [
+      "load"
+     ]
+    }
+   ]
+  },
+  "typed": {
    "card": "pillbug",
    "steer_max": 1.0,
    "turn": {
@@ -220,7 +270,10 @@ export const GENOME = {
   "prior": "wants.gait.rates",
   "confidence_m": 0.1,
   "horizon_m": 10,
-  "note": "typed: how many metres of experience the inherited belief is worth, and over how many metres travelled a learned rate fades back to the genome"
+  "motion_per_v2": 0.1463,
+  "settled": 0.01,
+  "note": "typed: confidence_m (how many metres of experience the inherited belief is worth), horizon_m (metres travelled over which a learned rate fades back to the genome), settled (speed growing less than this fraction per tick means the gait has settled), slope (tilt beyond which the ground counts as up or down). motion_per_v2 is a body fact: half the shell mass in reserve units (1.54 x 0.19 / 2).",
+  "slope": 0.03
  },
  "stone_memory": {
   "cells": 0,

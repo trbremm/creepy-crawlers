@@ -180,7 +180,7 @@ details p { margin: 6px 0 0 }
 </div>
 <div class="field">
   <label for="wants">Wants designed</label>
-  <select id="wants"><option value="hand">By hand</option><option value="designed">From the body card</option></select>
+  <select id="wants"><option value="hand">By hand</option><option value="designed">From the body card</option><option value="grown">Grown from a genome</option></select>
 </div>
 <div class="field">
   <label for="loadSense">Load sense</label>
@@ -222,7 +222,7 @@ details p { margin: 6px 0 0 }
 <div class="gauge"><label for="rollWant">Roll</label><meter id="rollWant" max="1"></meter><output id="rollValue"></output></div>
 <div class="gauge"><label for="need">Cover need</label><meter id="need" max="1"></meter><output id="needValue"></output></div>
 <div class="gauge"><label for="energy">Reserve</label><meter id="energy" max="1"></meter><output id="energyValue"></output></div>
-<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Rolling motor work</dt><dd id="rollWork"></dd><dt id="loadRow" hidden>Felt load · shell store / leg store</dt><dd id="load" hidden></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
+<dl><dt>Spent on curl / walk / roll</dt><dd id="energySpent"></dd><dt>Speed</dt><dd id="speed"></dd><dt>Rolling motor work</dt><dd id="rollWork"></dd><dt id="grownRow" hidden>Learned costs (share of reserve)</dt><dd id="grownNote" hidden></dd><dt id="loadRow" hidden>Felt load · shell store / leg store</dt><dd id="load" hidden></dd><dt>Shelter scent</dt><dd id="scent"></dd><dt>Ground pickups</dt><dd id="texture"></dd><dt id="whiskerRow">Whisker touch</dt><dd id="whiskers"></dd><dt>Body height</dt><dd id="elevation"></dd><dt id="gapReadout" hidden>Gap outcome</dt><dd id="gapResult" hidden></dd><dt>Trip time</dt><dd id="time"></dd></dl>
 </section>
 <details><summary>How the simulation works</summary>
 <p class="labOnly" hidden>Try Twice at 720 ms. Watch the second choice, then switch the brain to memory off to replay. At 1.3 seconds only the longer memory should recognize the repeat. Automatic runs start on smooth ground. Click the arena to take over.</p>
@@ -250,7 +250,7 @@ details p { margin: 6px 0 0 }
     });
     document.body.append(script);
   } else {
-    import('./view.mjs?v=design1').catch(error => {
+    import('./view.mjs?v=grown1').catch(error => {
       console.error(error);
       showGardenLoadError();
     });

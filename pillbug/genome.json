@@ -4,18 +4,39 @@
  "written_by": "claude:in2zza",
  "note": "What the grown pillbug is born with. Everything it does beyond this it grows or learns while it lives. Fields marked typed are numbers a person chose; fields marked inherited come from an earlier measured or designed result.",
  "body_card": "autobrain/bodies/pillbug.body.json",
- "wants": {"from": "autobrain/out/pillbug.design.json", "note": "inherited: the six want lines the designer wrote from the body card with the TYPED cost table (the one that starved on gravel). The cost numbers in it are only a prior belief here."},
- "beat": {"request": "Flash every 16 ticks", "grown": "pillbug/grown/clock16", "note": "the walking clock is a pulse ring grown by volumes/genome.py: 8 cells and a sign seam. Read with a half-circle dipole it is the legs' phase arrow."},
+ "wants": {
+  "from": "autobrain/out/pillbug_motor.design.json",
+  "note": "inherited: the six want lines the designer wrote from the body card. The cost numbers in it are the belief the bug is born with; cost_memory.belief says which table (measured on the body, or typed)."
+ },
+ "beat": {
+  "request": "Flash every 16 ticks",
+  "grown": "pillbug/grown/clock16",
+  "note": "the walking clock is a pulse ring grown by volumes/genome.py: 8 cells and a sign seam. Read with a half-circle dipole it is the legs' phase arrow."
+ },
  "cost_memory": {
   "prior": "wants.gait.rates",
   "confidence_m": 0.1,
   "horizon_m": 10,
-  "note": "typed: how many metres of experience the inherited belief is worth, and over how many metres travelled a learned rate fades back to the genome"
+  "motion_per_v2": 0.1463,
+  "settled": 0.01,
+  "note": "typed: confidence_m (how many metres of experience the inherited belief is worth), horizon_m (metres travelled over which a learned rate fades back to the genome), settled (speed growing less than this fraction per tick means the gait has settled), slope (tilt beyond which the ground counts as up or down). motion_per_v2 is a body fact: half the shell mass in reserve units (1.54 x 0.19 / 2).",
+  "slope": 0.03
  },
  "stone_memory": {
-  "cells": 0, "grow_by": 4, "budget": 64, "retouch_ticks": 50,
+  "cells": 0,
+  "grow_by": 4,
+  "budget": 64,
+  "retouch_ticks": 50,
   "note": "typed: the touch strip is born empty; it grows when a stone is touched again soon after the memory of the last touch ran out"
  },
- "arousal": {"vigour": "need", "note": "the urge to move is the need for cover itself"},
- "molts": [8, 16, 32, 48]
+ "arousal": {
+  "vigour": "need",
+  "note": "the urge to move is the need for cover itself"
+ },
+ "molts": [
+  8,
+  16,
+  32,
+  48
+ ]
 }

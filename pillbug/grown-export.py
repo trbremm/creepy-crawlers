@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 g = json.loads((ROOT/"pillbug/genome.json").read_text(encoding="utf-8"))
 g["wants"]["design"] = json.loads((ROOT/g["wants"]["from"]).read_text(encoding="utf-8"))
+g["wants"]["typed"] = json.loads((ROOT/"autobrain/out/pillbug.design.json").read_text(encoding="utf-8"))   # the belief that starves: control
 clock = ROOT/g["beat"]["grown"]
 growth = json.loads((clock/"growth.json").read_text(encoding="utf-8"))
 g["beat"]["ring"] = json.loads((clock/"descriptor.json").read_text(encoding="utf-8"))["modules"]["ring"]["nodes"]
