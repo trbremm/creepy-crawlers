@@ -671,7 +671,7 @@
    "best_tick": 95
   }
  },
- "plane": {
+ "plane, arrows 1.0": {
   "ab": {
    "rms_per_tick": [
     0.0,
@@ -711,7 +711,7 @@
    "best_tick": 8
   }
  },
- "glue (learned angle cell)": {
+ "glue (learned angle cell), heading 1.0": {
   "ab": {
    "raw": {
     "rms_per_tick": [
@@ -755,6 +755,93 @@
     "persist": 1.0,
     "spread": 1,
     "size": 0.019593366186492715
+   }
+  }
+ },
+ "plane, arrows 0.4": {
+  "ab": {
+   "rms_per_tick": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ticks_to_005": 1,
+   "best_rms": 0.0,
+   "best_tick": 1,
+   "instrument": {
+    "CD": 0.992,
+    "align": 0.1,
+    "gain": 2.0,
+    "persist": 1.0,
+    "spread": 1,
+    "size": 0.02472739267989109
+   }
+  },
+  "ab_learned_add": {
+   "rms_per_tick": [
+    0.3176,
+    0.061,
+    0.0173,
+    0.0127,
+    0.0126,
+    0.0125,
+    0.0126,
+    0.0125
+   ],
+   "ticks_to_005": 3,
+   "best_rms": 0.0125,
+   "best_tick": 6
+  }
+ },
+ "glue (learned angle cell), heading 0.4": {
+  "ab": {
+   "raw": {
+    "rms_per_tick": [
+     0.3176,
+     0.4936,
+     0.3189,
+     0.0715,
+     0.0281,
+     0.0258,
+     0.0248,
+     0.0242,
+     0.0236,
+     0.0232
+    ],
+    "ticks_to_005": 5,
+    "best_rms": 0.0232,
+    "best_tick": 10
+   },
+   "fitted_gain": 1.041,
+   "after_gain": {
+    "rms_per_tick": [
+     0.3054,
+     0.4846,
+     0.3092,
+     0.072,
+     0.0267,
+     0.0212,
+     0.0194,
+     0.0185,
+     0.0179,
+     0.0176
+    ],
+    "ticks_to_005": 5,
+    "best_rms": 0.0176,
+    "best_tick": 10
+   },
+   "instrument": {
+    "CD": 0.989,
+    "align": 0.147,
+    "gain": 1.999,
+    "persist": 1.0,
+    "spread": 1,
+    "size": 0.026964465785875382
    }
   }
  }

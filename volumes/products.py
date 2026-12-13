@@ -76,22 +76,27 @@ def carrier(b, K, T):
     return out
 
 
+AMP = {'amp': 1.0}   # length of the arrow a rides on (plane, glue); the shelf adder was schooled on 0-0.5 (L03)
+
+
 def timelines(kind, a, b, K, T):
+    amp = AMP['amp']
     if kind == 'time':
         return [dict(a=a, **f) for f in count_flags(b, K, T)]
     if kind == 'mixer':
         return [dict(a=a, c=c) for c in carrier(b, K, T)]
     if kind == 'plane':
-        return [dict(A=phase(a), B=phase(b))] * T
+        return [dict(A=[amp * v for v in phase(a)], B=phase(b))] * T
     if kind == 'glue':   # g = b, heading = (a, sqrt(1-a^2)); x of eye should be ~ g * a
-        return [dict(g=b, heading=phase(a))] * T
+        return [dict(g=b, heading=[amp * v for v in phase(a)])] * T
     raise ValueError(kind)
 
 
 def read(kind, row, key):
+    amp = AMP['amp'] if kind in ('plane', 'glue') else 1.0
     if kind == 'glue':
-        return row['eye'][0]
-    return row[key]
+        return row['eye'][0] / amp
+    return row[key] / amp
 
 
 def errors(kind, art, pairs, K, T, key):
@@ -154,9 +159,14 @@ def main():
         arts[f'time K={K}'] = ('time', build(HERE / 'products/time.json', TMP / f'time{K}.json', {'inv_k': f'1/{K}'}), K, K + 4)
         arts[f'mixer K={K}'] = ('mixer', build(HERE / 'products/mixer.json', TMP / f'mixer{K}.json',
                                               {'inv_k': f'1/{K}', 'keep': f'{K - 1}/{K}'}), K, 8 * K)
-    arts['plane'] = ('plane', build(HERE / 'products/plane.json', TMP / 'plane.json'), 1, 8)
-    arts['glue (learned angle cell)'] = ('glue', build(HERE / 'boards/strip_glue.json', TMP / 'glue.json'), 1, 10)
-    for name, (kind, art, K, T) in arts.items():
+    plane = build(HERE / 'products/plane.json', TMP / 'plane.json')
+    glue = build(HERE / 'boards/strip_glue.json', TMP / 'glue.json')
+    for amp in (1.0, 0.4):
+        arts[f'plane, arrows {amp}'] = ('plane', plane, 1, 8, amp)
+        arts[f'glue (learned angle cell), heading {amp}'] = ('glue', glue, 1, 10, amp)
+    for name, spec in arts.items():
+        kind, art, K, T = spec[:4]
+        AMP['amp'] = spec[4] if len(spec) > 4 else 1.0
         keys = ['ab'] if kind == 'glue' else ['ab', 'ab_learned_add']
         report[name] = {}
         for key in keys:
@@ -172,8 +182,8 @@ def main():
                 s['instrument'] = instrument(kind, art, pairs[:120], K, T, key)
             report[name][key] = s
             short = {k: v for k, v in s.items() if k != 'rms_per_tick'}
-            print(f'{name:28} {key:15} {short}')
-            print(f'{"":28} rms per tick {s.get("rms_per_tick", s.get("raw", {}).get("rms_per_tick"))[:12]}')
+            print(f'{name:42} {key:15} {short}')
+            print(f'{"":42} rms per tick {s.get("rms_per_tick", s.get("raw", {}).get("rms_per_tick"))[:12]}')
     if a.json:
         Path(a.json).write_text(json.dumps(report, indent=1))
 
