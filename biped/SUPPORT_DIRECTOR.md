@@ -1,5 +1,19 @@
 # Third palm support director
 
+## Landing review 84e14d1d649d9e8ac20802fd2e3108cab0fc84d5
+
+[Prediction, failures and raw runs](../log/2026-12-13/0851-can-the-returning-shoulder-save-the-eased-third.md). No rescue. Crossed off/.2 transfer pulse with neutral and +/-6 degrees of third returning shoulder pitch or roll on both landing waves. The timed movement remains the only driver. First two lifts untouched. All 12 neutral scores reproduced and every offset matched its neutral frames through 8.740 s. Original assess_sequence and additional supported touchdown both give best clock 2/6 and retrospective ceiling 2/6. Only 6741 and mirror recover, with every choice except -6 roll. Full-window uninterrupted 0/6. No incompatible winners, no fresh or private starts, no training.
+
+6743 fails before landing can act. In 6747 the pulse permits supported touchdown with every offset. +6 roll delays violation longest. Its 8.934 knee dip reverses at 8.944. Persistent absence starts at 9.638, after the landing waves end at 9.390. Recovery becomes mathematically impossible at 10.760, before drop at 10.932. The first export recorded only end-window recovery. Use the corrected window repeat for first exclusion. Physical irreversibility remains unknown. Compare the same +6 command in 6741, continuously loaded from 9.046. Next inspect drift through release in these two traces before changing another command.
+
+    python -B biped/check_support_landing.py
+    python -B biped/toddler_support_landing.py --seeds 6747 6741 6743 --out landing_repeat.jsonl
+    python -B biped/toddler_support_landing.py --seeds 6747 6741 --pulse-only --candidate 0 6 --out contacts_repeat.jsonl
+
+The later runner includes contact intervals and the corrected exclusion time. Trends are [ms from 8 s, rear difference change, palm difference change] sampled every 20 ms relative to 8.158, lifting side minus planted side in body weights. Before/after first lost support are separate offline groups. No tilt filter or floor diagnostic enters control. Lab #8 open.
+
+## Initial action review
+
 Local review checkpoint fc8ad4bf18672daa231acdd92006248f7e7a6ccf on 87569fdfa3c4cb676836028a329ab94f06599348. Lab #8 remains claimed. [Predictions and amendments](../log/2026-12-13/0834-can-easing-the-third-transfer-preserve-knee.md). Development only. No private runs, trained weights or candidate for qualification.
 
 ## Decision
