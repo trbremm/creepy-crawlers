@@ -78,6 +78,8 @@ class DBrain(CP.Brain):
             CUR['mod'] = mod
             if mod in mods:
                 if mod == 'legs' and LEGARM == 'nojit': return lambda slots, loop=False: FP.CloudStrip(slots, m, rng, sigma=0.0, loop=loop)
+                if mod == 'legs' and LEGARM.startswith('settle'):
+                    import legwhy; return lambda slots, loop=False: legwhy.Settled(slots, m, rng, loop=loop, mode=LEGARM.split('-')[1])
                 if mod == 'legs' and LEGARM.startswith('quad'):
                     import legwhy; return lambda slots, loop=False: legwhy.GroupStrip(slots, m, rng, noself=LEGARM == 'quadnoself')
                 if mod == 'legs' and LEGSPLIT == 'field': return lambda slots, loop=False: FP.CloudStrip(slots, 1.0, rng, loop=loop, m_field=m)

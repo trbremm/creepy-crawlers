@@ -13,10 +13,13 @@ import numpy as np, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ.setdefault('JOB', 'leg')
 import port as PT, fieldpart as FP, school as S
 torch.set_num_threads(1)
-PART = os.environ.get('PART', 'leg_field_half2_s3'); NCL = int(os.environ.get('CLOUDS', '12')); Q = int(os.environ.get('Q', '5'))
+PART = os.environ.get('PART', 'leg_field_half2_s3'); NCL = int(os.environ.get('CLOUDS', '12')); Q = os.environ.get('Q', '5')   # 'auto': q = ceil(2 / m), so every arc is read at >= 2x (the arc-link school, log 2026-12-13)
 MS = [float(v) for v in os.environ.get('MS', '0.5,0.75,1,1.5,2,3').split(',')]
 ARMS = os.environ.get('ARMS', 'plain,nojit,quad,quadnoself').split(',')
 LAY, OUTS = S.LAYOUT['leg']
+
+
+def qfor(m): return max(1, math.ceil(2 / m - 1e-9)) if Q == 'auto' else int(Q)
 
 
 class GroupStrip:
@@ -24,8 +27,8 @@ class GroupStrip:
     consecutive points of each slice. The state lives on the m-cloud (one value per group); the receiver is the group's middle point;
     the link from group J sums the big cloud's links from J's Q points (already divided by the big density, so the sum is the arc's share).
     noself: drop the links from the receiver's own group (the arc it sits in)."""
-    def __init__(self, slots, m, rng, noself=False, loop=False):
-        big = FP.CloudStrip(slots, m * Q, rng, sigma=0.0, loop=loop); self.S = big.S
+    def __init__(self, slots, m, rng, noself=False, loop=False, q=None):
+        q = q or qfor(m); big = FP.CloudStrip(slots, m * q, rng, sigma=0.0, loop=loop); Q = q; self.S = big.S
         grp = torch.zeros(big.N, dtype=torch.long); rep = []; g = 0
         for s in range(big.S):
             idx = (big.sl == s).nonzero().flatten(); n = len(idx); ng = n // Q
@@ -116,7 +119,7 @@ def main():
     print(f"ref 12x: rho {res['ref']['modes']['rho']:.3f} walk {res['ref']['walk']} rmse vs teacher {res['ref']['rmse_teacher']:.3f} turn {res['ref']['turn']}", flush=True)
     for arm in ARMS:
         for m in MS:
-            if arm.startswith('quad') and abs(round(16 * m * Q) - 16 * m * Q) > 1e-6: continue
+            if arm.startswith('quad') and abs(round(16 * m * qfor(m)) - 16 * m * qfor(m)) > 1e-6: continue
             rows = []
             for c in range(NCL):
                 st = make(p, m, arm, 1000 + c); r = dict(cloud=c)
@@ -152,3 +155,37 @@ def main():
 
 
 if __name__ == '__main__': main()
+
+
+# ---------------------------------------------------------------- elastic links (owner 12-13 10:02 "Consider plastic/elastic volumes here")
+def settle(st, p, mode='link', steps=int(os.environ.get('SETTLE_STEPS', '150')), seed=0):
+    """Let a sparse cloud's links adjust to the points it got, offline ("sleep"), with no teacher and no task: the cloud replays recorded
+    leg inputs and its links stretch so that its outputs match the same part at 1x (sigma 0, the baked part toys run). mode 'point': one gain
+    per receiving point on all its incoming links (synaptic scaling); 'link': one factor per link (upper bound of elasticity). In place."""
+    ref = FP.CloudStrip([None if c == 'F' else p for c in LAY], 1.0, np.random.default_rng(seed), sigma=0.0)
+    if mode == 'rowsum':                      # no fitting: each part point's incoming links scaled so its row sum equals the 1x cloud's at the nearest angle
+        g = rowsum_gain(st, ref); st.W = st.W * g[:, None]; return float(g.std())
+    X, _ = teacher_inputs(); y1 = run(ref, X).detach(); W0 = st.W.clone()
+    e = torch.zeros(1 if mode == 'global' else st.N, 1 if mode in ('point', 'global') else st.N, requires_grad=True); opt = torch.optim.Adam([e], lr=0.05)
+    rng = np.random.default_rng(seed + 1); crop = 80
+    for it in range(steps):
+        idx = torch.tensor(rng.integers(0, X.shape[0], 8)); w0 = int(rng.integers(0, X.shape[1] - crop))
+        st.W = W0 * (1 + torch.tanh(e)); h = st.zeros(8); out = []
+        for t in range(crop): h, ar = st.step(h, X[idx, w0 + t]); out.append(ar[:, OUTS, 0])
+        loss = ((torch.stack(out, 1) - y1[idx, w0:w0 + crop])[:, 10:] ** 2).mean(); opt.zero_grad(); loss.backward(); opt.step()
+    st.W = (W0 * (1 + torch.tanh(e))).detach(); return float(loss)
+
+
+def rowsum_gain(st, ref, lo=0.25, hi=4.0):
+    a, b = st.W.sum(1), ref.W.sum(1); g = torch.ones(st.N)
+    for i in (~st.isf).nonzero().flatten().tolist():
+        j = ((ref.sl == st.sl[i]) & ~ref.isf).nonzero().flatten(); dj = torch.remainder(ref.th[j] - st.th[i] + math.pi, 2 * math.pi) - math.pi
+        jj = j[dj.abs().argmin()]; r = float(b[jj] / a[i]) if abs(float(a[i])) > 1e-6 else 1.0; g[i] = min(hi, max(lo, r))
+    return g
+
+
+class Settled:
+    def __new__(cls, slots, m, rng, loop=False, mode='link'):
+        st = FP.CloudStrip(slots, m, rng, loop=loop); p = next(x for x in slots if x is not None)
+        if isinstance(p, FP.FieldPart) and len(slots) == len(LAY): settle(st, p, mode)
+        return st
