@@ -25,3 +25,22 @@ Follows LOG 10:33 (trust gates). Person 10:30: cognition, not tuning. Coordinato
 **Would change my mind.**
 - If com does not beat none, the falls were not the problem: the sense's errors come from elsewhere (for example, map capacity on one foot).
 - If B stays near 0 with com, practice holds too little acceleration to learn the law, and the falls are too brief to teach it.
+
+**Results** (`biped/results/explain_s{1,2,3}_{com,head}.json`), recovered /192 over 4 sizes and /48 at adult:
+- com (oracle): 102 and 24. Seed adults 16 / 0 / 8.
+- head (felt): 90 and 31. Seed adults 16 / 1 / 14.
+- For comparison: none 102 and 32; true tilt 101 and 41; surprise 122 and 32.
+- The learned lie term B, adult size, lateral and fore-aft rows: seed 1 about -.36 to -.40; seed 3 -.12 to -.26; seed 2 -.02 to -.20. Physics says about -1.
+- **Prediction 1 failed.** Even the true acceleration does not beat no correction. B comes out at a third of the law or less.
+- **Prediction 2 roughly held**: head lies between none and com overall, but it is better at adult size than com.
+- **The falsifier fired.** If explaining the lie does not help, the falls' acceleration was not what biased the map.
+
+**What the tilt rule had that the motion cues lack.**
+- The sense's features include the pelvis tilt.
+- When the body tips more than about 6 deg, the features leave the range of poses the sense is used in. A linear least-squares fit is pulled hardest by those far-out points (leverage).
+- The true-tilt rule and surprise both cut those points. Motion cues cut ordinary moving poses instead, and explaining the acceleration leaves the far poses in.
+- **Hypothesis:** doubt belongs to unfamiliar states, not to motion.
+
+**Test.** A gate on the sense's own novelty: f'Pf, how far this felt pose is from the poses it learned on (the RLS leverage; `trust.py` kind `novel`, K = 2). Seeds 1-3, gains frozen, same eval.
+- **Prediction:** novel beats none at adult size (> 32/48), comes near the tilt rule (41/48), and its mean trust is high (> .9).
+- **Would change my mind:** novel does no better than none. Then pose leverage is not the mechanism either, and the tilt rule helps for a reason not yet named.

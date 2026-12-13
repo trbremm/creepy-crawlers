@@ -15,6 +15,7 @@ Cues:
     otolith   the head's horizontal acceleration (otoliths, ignoring their tilt/acceleration ambiguity)
     soles     how fast the pressure centre moves (the soles' own unrest)
     surprise  how far the soles disagree with the sense's own prediction (self-trust)
+    novel     how unfamiliar the felt pose is to the sense (its own leverage f'Pf: far from the poses it learned on)
 """
 import numpy as np
 import mujoco
@@ -26,7 +27,7 @@ except ImportError:
 
 K = 2.0
 MEAN_T = 20.0
-KINDS = ('none', 'tilt', 'gyro', 'otolith', 'soles', 'surprise')
+KINDS = ('none', 'tilt', 'gyro', 'otolith', 'soles', 'surprise', 'novel')
 
 
 class Gate:
@@ -74,6 +75,9 @@ class Gate:
             if t is None:
                 return None
             return float(np.linalg.norm(t / sense.L - sense.predict(body)))
+        if self.kind == 'novel':
+            f = GS.features(body)
+            return float(f @ sense.P @ f)
         raise ValueError(self.kind)
 
     def __call__(self, body, sense):
