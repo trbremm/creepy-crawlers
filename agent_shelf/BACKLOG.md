@@ -4,7 +4,7 @@
 
 ## From language to a volumetric brain
 
-[Which distinctions survive pruning?](CRITICALITY.md) [The frozen relay test](GROWTH.md) found the useful delay and matched new relays with storage. [The checkerboard study](PRIMITIVES.md) found when a one-bit reader needs conditional reversal. Next test whether a learned update develops that transition under a matched memory budget.
+[Which distinctions survive pruning?](CRITICALITY.md) [The frozen relay test](GROWTH.md) found the useful delay and matched new relays with storage. [The checkerboard study](PRIMITIVES.md) found when a one-bit reader needs conditional reversal. [Trained clouds](EMERGENCE.md) learned the transition but a state average could reverse the future answer. Next test whether a curved path can connect the two states without crossing a failure region.
 
 [Which leaf keeps the most intentions open?](LEAVES.md) The designer can test a first leaf by counting the distinctions left on either side of its cut. Next separate which interpretation the owner prefers from which events the creature encounters. After a barrier clears and the light remains hidden, does the creature have a bearing to use, and should it use it? Test the actual retained signal before inferring a preference.
 
