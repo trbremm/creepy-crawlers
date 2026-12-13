@@ -157,9 +157,17 @@ def lower_twowant(sheet, plan):
     for path, ln in lines.items():
         for b in _by(ln, "part"):
             from .strip import ASSEMBLIES
+            chained = "chain_slices" in b.get("params", {})
+            if chained:
+                try:
+                    _chain_slices(b["id"], int(b["params"]["chain_slices"]), None)
+                    continue
+                except Gap:
+                    pass
             if not _strip_ok(b["id"]) and not (ASSEMBLIES/f"{b['id']}.json").is_file():
                 gaps.append(dict(want=path, missing="kernel", name=b["id"],
-                                 why="the strip kernel cannot take this part's layout"))
+                                 why="no exported chain of this part" if chained else
+                                     "the strip kernel cannot take this part's layout"))
         if ln["by"] and all(b["kind"] == "op" for b in ln["by"]) and "threshold" in _ops(ln):
             gaps.append(dict(want=path, missing="op", name="max", why="the vigour threshold reads eye.max()"))
     for P in plan.get("passes", []):
@@ -206,7 +214,40 @@ def lower_twowant(sheet, plan):
 
     # /fish/cord: v1 wants send, carry, decode; v2 a share_channel pass serving carry_steer and carry_vigour
     share = [p for p in plan.get("passes", []) if p.get("pass") == "share_channel"]
-    if share:
+    own = {w: lines.get(f"/{root}/cord/{w}") for w in ("carry_steer", "carry_vigour")}
+    two = not share and all(ln and _by(ln, "part") for ln in own.values())
+    if two:
+        # two_cords: one relay chain per want; joint k reads each cord's own copy, no modulation
+        C, cout = {}, {}
+        for w, port, src in (("carry_steer", "s", "@s"), ("carry_vigour", "v", "@v")):
+            b = _by(own[w], "part")[0]
+            if "chain_slices" not in b.get("params", {}):
+                raise Gap(f"{own[w]['want']}: the part entry has no chain_slices")
+            ch = _chain_slices(b["id"], int(b["params"]["chain_slices"]), None)
+            parts[w] = dict(kernel="strip", id=ch, density=1)
+            gains = {g.get("where"): g for g in own[w]["by"] if g["kind"] == "op" and g["op"] == "gain"}
+            for g in gains.values():
+                if g.get("where") not in ("in", "out") or "k" not in g.get("params", {}):
+                    raise Gap(f"{own[w]['want']}: a gain op needs where in|out and params.k")
+            if "in" in gains:
+                C[_n(w, "gain", "in")] = {"op": "scale_dip", "inputs": [src, _lit(Fraction(gains["in"]["params"]["k"]))]}
+                src = _n(w, "gain", "in") + ".out"
+            C[_n(w, "wire", "in")] = {"op": "dip_x", "inputs": [src]}
+            C[_n(w, "part")] = {"op": w, "inputs": [_n(w, "wire", "in") + ".out"]}
+            for k in range(n):
+                t = _n(w, "part") + ".out"
+                if k:
+                    C[_n(w, "wire", f"t{k}")] = {"op": f"{w}@{k+1}", "inputs": [t]}
+                    t = _n(w, "wire", f"t{k}") + ".out"
+                C[_n(w, "wire", f"{port}{k}")] = {"op": "x_of", "inputs": [t]}
+                o = _n(w, "wire", f"{port}{k}") + ".out"
+                if "out" in gains:
+                    C[_n(w, "gain", f"out{k}")] = {"op": "scale_dip", "inputs": [o, _lit(Fraction(gains["out"]["params"]["k"]))]}
+                    o = _n(w, "gain", f"out{k}") + ".out"
+                cout[f"{port}{k}"] = {"type": "dip64", "source": o}
+        mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
+                               "nodes": C, "outputs": dict(sorted(cout.items(), key=lambda kv: (int(kv[0][1:]), kv[0][0])))}
+    elif share:
         P = share[0]
         prm = {k: P.get("params", {}).get(k) for k in ("G", "quarter_ticks", "floor", "window_ticks")}
         missing = [k for k, v in prm.items() if v is None]
@@ -236,34 +277,35 @@ def lower_twowant(sheet, plan):
         cordp = _by(lines[carry["_path"]], "part")[0]["id"]
         names = {"modulate": "send", "carry": "carry", "demodulate": "decode"}
         dmod = f"{root}/cord/decode"
-    sn, cn, dn = names["modulate"], names["carry"], names["demodulate"]
-    parts["carry"] = dict(kernel="strip", id=cordp, density=1)
-    C = {}
-    cq = delay(C, "@c", Q, _n(sn, "delay", "cq"))
-    C[_n(sn, "product", "i")] = {"op": "times", "inputs": ["@s", "@c"]}
-    C[_n(sn, "product", "q")] = {"op": "times", "inputs": ["@v", cq]}
-    tot = _dip_plus(C, _n(sn, "product", "i") + ".out", _n(sn, "product", "q") + ".out", _n(sn, "add", "iq"))
-    C[_n(sn, "wire", "g")] = {"op": "scale_dip", "inputs": [tot, _lit(G)]}
-    C[_n(sn, "wire", "x")] = {"op": "dip_x", "inputs": [{"from": _n(sn, "wire", "g") + ".out", "delay": 1}]}
-    C[_n(cn, "part")] = {"op": "carry", "inputs": [_n(sn, "wire", "x") + ".out"]}
-    cout = {}
-    for k in range(n):
-        src = _n(cn, "part") + ".out"
-        if k:
-            C[_n(cn, "wire", f"t{k}")] = {"op": f"carry@{k+1}", "inputs": [src]}
-            src = _n(cn, "wire", f"t{k}") + ".out"
-        C[_n(cn, "wire", f"k{k}")] = {"op": "x_of", "inputs": [src]}
-        C[f"decode{k}"] = {"use": dmod, "inputs": {"cord": _n(cn, "wire", f"k{k}") + ".out", "y": f"@y{k}"}}
-        cout[f"s{k}"] = {"type": "dip64", "source": f"decode{k}.s"}
-        cout[f"v{k}"] = {"type": "dip64", "source": f"decode{k}.v"}
-    mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
-                           "nodes": C, "outputs": cout}
-    D = {}
-    rs, rv = (sheet["scope"]["ports"][p]["range"] for p in ("s_k", "v_k"))
-    s_out = _demod(D, "@cord", "@y", win, 0, G, floor, rs, "s", dn)
-    v_out = _demod(D, "@cord", "@y", win, Q, G, floor, rv, "v", dn)
-    mods[dmod] = {"inputs": {"cord": "dip64", "y": "dip64"}, "nodes": D,
-                  "outputs": {"s": {"type": "dip64", "source": s_out}, "v": {"type": "dip64", "source": v_out}}}
+    if not two:
+        sn, cn, dn = names["modulate"], names["carry"], names["demodulate"]
+        parts["carry"] = dict(kernel="strip", id=cordp, density=1)
+        C = {}
+        cq = delay(C, "@c", Q, _n(sn, "delay", "cq"))
+        C[_n(sn, "product", "i")] = {"op": "times", "inputs": ["@s", "@c"]}
+        C[_n(sn, "product", "q")] = {"op": "times", "inputs": ["@v", cq]}
+        tot = _dip_plus(C, _n(sn, "product", "i") + ".out", _n(sn, "product", "q") + ".out", _n(sn, "add", "iq"))
+        C[_n(sn, "wire", "g")] = {"op": "scale_dip", "inputs": [tot, _lit(G)]}
+        C[_n(sn, "wire", "x")] = {"op": "dip_x", "inputs": [{"from": _n(sn, "wire", "g") + ".out", "delay": 1}]}
+        C[_n(cn, "part")] = {"op": "carry", "inputs": [_n(sn, "wire", "x") + ".out"]}
+        cout = {}
+        for k in range(n):
+            src = _n(cn, "part") + ".out"
+            if k:
+                C[_n(cn, "wire", f"t{k}")] = {"op": f"carry@{k+1}", "inputs": [src]}
+                src = _n(cn, "wire", f"t{k}") + ".out"
+            C[_n(cn, "wire", f"k{k}")] = {"op": "x_of", "inputs": [src]}
+            C[f"decode{k}"] = {"use": dmod, "inputs": {"cord": _n(cn, "wire", f"k{k}") + ".out", "y": f"@y{k}"}}
+            cout[f"s{k}"] = {"type": "dip64", "source": f"decode{k}.s"}
+            cout[f"v{k}"] = {"type": "dip64", "source": f"decode{k}.v"}
+        mods[f"{root}/cord"] = {"inputs": {"s": "dip64", "v": "dip64", "c": "dip64", **{f"y{k}": "dip64" for k in range(n)}},
+                               "nodes": C, "outputs": cout}
+        D = {}
+        rs, rv = (sheet["scope"]["ports"][p]["range"] for p in ("s_k", "v_k"))
+        s_out = _demod(D, "@cord", "@y", win, 0, G, floor, rs, "s", dn)
+        v_out = _demod(D, "@cord", "@y", win, Q, G, floor, rv, "v", dn)
+        mods[dmod] = {"inputs": {"cord": "dip64", "y": "dip64"}, "nodes": D,
+                      "outputs": {"s": {"type": "dip64", "source": s_out}, "v": {"type": "dip64", "source": v_out}}}
 
     # /fish/joint: bend = AMP v y - GS s
     bend = wants[f"/{root}/joint/bend"]
@@ -349,7 +391,7 @@ def plan_view(plan, skip=()):
     ("pass:<id>"); a line served only by passes is read back through its pass."""
     def view(by):
         return {"parts": sorted(b["id"] for b in by if b["kind"] == "part"),
-                "ops": sorted(b["op"] for b in by if b["kind"] == "op")}
+                "ops": sorted({b["op"] for b in by if b["kind"] == "op"})}
     out = {ln["want"]: view(ln["by"]) for ln in sorted(plan["lines"], key=lambda x: x["want"])
            if ln["want"] not in skip and not (ln["by"] and all(b["kind"] == "pass" for b in ln["by"]))}
     for P in plan.get("passes", []):
