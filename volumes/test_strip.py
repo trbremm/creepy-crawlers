@@ -373,6 +373,32 @@ class ChainAssembly(unittest.TestCase):
         self.assertLess(worst, 1e-12)
 
     @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
+    def test_two_want_cord_matches_the_fishs_chain(self):
+        """held/twowant_cord.json against water/finschool.py DChain at 1x (the fish's runtime) in float64,
+        driven by two wants on quadrature carriers of period 16, as water/twowant.py sends them."""
+        import math
+        import sys
+        import torch
+        for d in ("library", "water"):
+            sys.path.insert(0, str(strip.ROOT/d))
+        import finschool
+        from .mixed_board import MixedRunner
+        chain = finschool.DChain(finschool.get("wrelay_avg_s2"), 12, 1.0, None)
+        for attr in ("W", "base", "A", "fw", "rd"):
+            setattr(chain.st, attr, getattr(chain.st, attr).double())
+        chain.h = chain.h.double()
+        runner = MixedRunner(api.build(api.read(HERE/"held/twowant_cord.json"))["payload"]["board"])
+        worst, prev = 0., 0.
+        for t in range(160):
+            s, v = (.8 if t < 80 else -.5), (.4 if t < 40 else 1.)
+            head = .5*(s*math.cos(2*math.pi*t/16) + v*math.cos(2*math.pi*(t-4)/16))
+            got = runner.step(dict(head=head))
+            want = chain.step(torch.tensor([[prev, 0.]], dtype=torch.float64))[0]
+            prev = head
+            worst = max(worst, max(abs(got[f"joint{k}"] - float(want[k])) for k in range(12)))
+        self.assertLess(worst, 1e-12)
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("torch"), "no torch")
     def test_clock_ring_matches_the_bugs_ring(self):
         """held/libbug_clock.json, kicked as compose.Ring kicks itself, against compose.Ring in float64 (64 ticks)."""
         import math

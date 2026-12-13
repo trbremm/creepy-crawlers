@@ -8,3 +8,4 @@ in `volumes/test_strip.py`, until their parts pass the door; then they move to `
 |---|---|
 | libbug_cord.json | frelay_L1H3_s1/s3 are not marked ready (pool lead on the field relay in the critters bug) |
 | libbug_clock.json | wave_invert_s2 has summed links |
+| twowant_cord.json | wrelay_avg_s2 is not marked ready (pool lead on the wave relay, 2026-12-13) |
