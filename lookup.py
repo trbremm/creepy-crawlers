@@ -10,6 +10,9 @@ examples and failures that teach), the verification pool and debt items, and log
    python lookup.py --check                     -> CI: LESSONS.md format, ids, links, length cap
    python lookup.py --harvest [--days 3]        -> recent log lines that sound like a lesson and are not in LESSONS.md yet
    python lookup.py --diff [base]               -> fire the lessons whose cue matches what this branch changes (default base origin/main)
+   python lookup.py --pr [base] > body.md       -> the PR body: the template's sections, filled with this branch's log entries,
+                                                   fired lessons, LESSONS.md and site changes; finish the TODO lines, then open the PR
+                                                   with it (agents open PRs through the API, which never shows the template: L99)
 
 Lessons are reflexes (LESSONS.md): a cue ("fires on": path globs, or ~regex over added lines), a reaction (Do:) and evidence.
 
@@ -314,6 +317,40 @@ def reflexes(base=None):
         print('Say in the PR which of these you checked (the "Lookup and reuse" section).')
 
 
+LINK_TEXT = re.compile(r'\]\([^)]*\)')
+
+
+def pr_body(base='origin/main'):
+    """The PR template's sections, prefilled from what the branch changes, so the reuse rule sits at the act of opening a PR."""
+    mb = subprocess.run(['git', 'merge-base', base, 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    base = mb or base                      # only what this branch adds, even when main has moved on
+    paths, added = changes(base)
+    hits = fire(paths, added)
+    logs = [p for p in paths if re.match(r'log/\d{4}-\d\d-\d\d/\d{4}-.+\.md$', p)]
+    def git(*a):
+        r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        return r.stdout if r.returncode == 0 else ''
+    new_lessons = [l[3:].strip() for l in git('diff', '-U0', base, 'HEAD', '--', 'LESSONS.md').splitlines()
+                   if l.startswith('+') and LESSON_RE.match(l[1:].strip()) and '→' not in l and 'wrong:' not in l]
+    site = sorted({p.split('/')[1] for p in paths if p.startswith('docs/') and p.count('/') >= 2 and not p.startswith('docs/style/')})
+    out = ['## What changed and what it shows', '']
+    out += [f'- Log: `{p}`' for p in logs] or ['- (no log entry in this branch)']
+    out += ['', 'TODO: the result with numbers and how many seeds/worlds it rests on.', '', '## Lookup and reuse', '']
+    if hits:
+        out += ['Lessons this branch fires (`python lookup.py --diff`). Say for each whether you checked it and how:']
+        out += [f'- {l["id"]} ({why}): {LINK_TEXT.sub("]", l["text"])[:160]} TODO checked / not relevant because ...'
+                for l, why in hits]
+    else:
+        out += ['No lesson cue matches these changes.']
+    out += ['', 'TODO: shelf parts reused (`python lookup.py <operation>`), or "nothing relevant".', '',
+            '## Lesson for the next worker', '']
+    out += [f'- {re.sub(r" · fires on: .*$", "", l)[:200]}' for l in new_lessons] or ['TODO: a LESSONS.md line, or "none".']
+    out += ['', '## Site', '']
+    journal = 'docs/journal/index.html' in paths
+    out += [f'Journal line: {"yes" if journal else "TODO: none (say why)"}. Pages: {", ".join(site) if site else "none"}.']
+    print('\n'.join(out))
+
+
 HINT = re.compile(r'\b(lesson|gotcha|was wrong|misled|the real cause|turned out|never again|do not repeat|root cause)\b', re.I)
 
 
@@ -347,6 +384,8 @@ def main():
         return show_lessons()
     if args[0] == '--diff':
         return reflexes(args[1] if len(args) > 1 else 'origin/main')
+    if args[0] == '--pr':
+        return pr_body(args[1] if len(args) > 1 else 'origin/main')
     if args[0] == '--harvest':
         days = int(args[args.index('--days') + 1]) if '--days' in args else 3
         return harvest(days)
