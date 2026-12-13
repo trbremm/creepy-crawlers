@@ -1,0 +1,17 @@
+group spin speed trials correct-gap-1 correct-gap-3
+all 2 1 2048 2048 1792
+all 2 -1 2048 1792 2048
+all 0 1 2048 2048 1792
+all 0 -1 2048 2048 1792
+balanced 2 1 128 128 0
+balanced 2 -1 128 0 128
+balanced 0 1 128 128 0
+balanced 0 -1 128 128 0
+spin 2: speed, detector bit -> possible (gap 1, gap 3) answers
+(-1, 0) -> [(0, 0), (1, 0)]
+(-1, 1) -> [(0, 1), (1, 1)]
+(1, 0) -> [(0, 0), (0, 1)]
+(1, 1) -> [(1, 0), (1, 1)]
+B at tick 8: 11000000 spin 2 head start 0
+head +1  samples 10000001  detector 1
+head -1  samples 10000100  detector 0
