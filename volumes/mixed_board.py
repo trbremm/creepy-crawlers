@@ -33,6 +33,8 @@ ADAPTERS = {
     "scale_xy": (("arrow64", GAIN, GAIN), "arrow64"),  # (kx v.x, ky v.y)
     "plus": (("arrow64", "arrow64"), "arrow64"),  # v + u, exact (a learned adder is fsum_*)
     "switch": (("dip64", "arrow64", "arrow64"), "arrow64"),  # u if flag >= 1/2 else v: a time switch from the body
+    "times": (("dip64", "dip64"), "dip64"),       # a b, exact: a carrier demodulator's product (hand rule; declare it)
+    "over": (("dip64", "dip64", GAIN), "dip64"),  # a / max(b, k), k > 0: a normaliser (hand rule; declare it)
 }
 
 
@@ -57,6 +59,12 @@ def geometry(op, args):
         return args[1] if args[0][0] >= 0.5 else args[2]
     if op == "plus":
         return (args[0][0]+args[1][0], args[0][1]+args[1][1])
+    if op == "times":
+        return (args[0][0]*args[1][0], 0.)
+    if op == "over":
+        floor = args[2] if not isinstance(args[2], tuple) else 0.
+        require(floor > 0, "over needs a positive floor k")
+        return (args[0][0]/max(args[1][0], floor), 0.)
     if op in ("shift", "shift_dip"):
         return (args[0][0]+k, args[0][1]+k if op == "shift" else 0.)
     if op == "clip":
