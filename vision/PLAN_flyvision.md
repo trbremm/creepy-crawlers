@@ -50,3 +50,6 @@ motion by SIGN (fly FD cells), not magnitude. LOG 2026-12-13 02:21.
 **Update 12-13 03:45 (rung 5b, opposite direction).** Sign cures the camouflage false alarm but the shelf medulla knows the direction under a
 one-column figure only 0.58-0.62 (hand 2-neighbour detector 0.73-0.80); 6 direction schools (warm/fresh x 3 seeds) 0.45-0.61. The medulla
 slice pools 2-3 columns. Next: a short-reach medulla (bar >= 0.72), then a tracking memory for the locator. LOG 2026-12-13 02:40.
+**Update 12-13 04:55 (rung 5c).** Correction: not blur. An ideal hand one-tick-change code scores the same 0.57-0.59; the lamina's one-tick
+change drops local direction (noise kept, steady pattern lost). Short-reach medullas (6) and sharper change laminas (3) fail. A band-pass
+lamina (`sharplam.py TGT=bp`, glam_bp_s1-3) restores it: 0.68-0.74 at 1-3x, 3/3 (pool lead). Next: a medulla schooled on glam_bp.
