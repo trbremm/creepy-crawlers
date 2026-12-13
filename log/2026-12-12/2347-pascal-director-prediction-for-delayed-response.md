@@ -1,0 +1,4 @@
+## 2026-12-12 23:47 — Pascal director prediction for delayed response peaks
+
+
+Follow the [exchange experiment](2335-pascal-director-locates-the-loss-downstream-of.md). Inject each signed startup row 12 excursion once at t=12 or 20 into the aligned quiet chain. Keep the 19 reference factors, frozen relay_avg_s3 and quiet subtraction at every tick. Measure row 32 through lag 96 after first arrival. Require signed first-arrival parity at every row to 1e-10. If peaks occupy the final 16 ticks or the last 16 ticks remain above 10% of peak, double the window to 192 and flag continuing activity. Compare sum of absolute per-site half differences and signed totals. Expect the delayed peak to recover at least 10% of startup peak for both amplitudes and a negative signed total at one or more delayed peaks, given earlier sign reversals in the simple chain. Otherwise consider sustained attenuation. No body or training.

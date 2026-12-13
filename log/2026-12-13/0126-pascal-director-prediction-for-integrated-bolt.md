@@ -1,0 +1,4 @@
+## 2026-12-13 01:26 — Pascal director prediction for integrated BOLT knock timing
+
+
+Apply directly to simulated BOLT Knock Twice, git 99e4e9e9d11b1e4472e054f47658c811a1f83b2e. No edits to the reference tree. Independent of the light policy or prior spatial split experiments. Run the real moving arena, three frozen seeds and two floors. Reproduce the existing planar gap 36 reference first. Explore fresh development worlds 78100-78105, offsets .19, onset 105, gaps 36,45,49,55 and weaker knocks. Expect at least one sign-correct second decision without a return past the start by +80 at the longer in-window gaps because more progress precedes the knock. The 55 control is expected to approach. Verify exact motor and trajectory preservation when the older classifier's four contributions are degree-elevated to five before thresholding. Hold out worlds 79200-79211 with offset .71. Freeze all correction choices before that comparison. No physical controller or messaging.

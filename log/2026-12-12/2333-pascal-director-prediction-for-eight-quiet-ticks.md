@@ -1,0 +1,4 @@
+## 2026-12-12 23:33 — Pascal director prediction for eight quiet ticks
+
+
+Test the [frozen six-join switch](2320-pascal-director-verifies-the-earlier-switch.md) after eight zero input ticks at the root, propagating full quiet histories through relay_avg_s3 without resetting at pulse onset. Check both signs of 1/32 and 3/8 at first arrival, matched row 12 pair as before. Require zero-delay signed replay parity to 1e-10 before delay. Expect both schedules to agree within all prior tolerances (5% mass, 1 point Pascal error, 0.2 points separation) throughout rows 14-32 since cumulative product stays close. Startup memory could still change the reference itself. Expect at least one reference output mass at row 32 to move by >5% from startup. If so separate row 12 inputs from later quiet states. No body or training.

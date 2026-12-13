@@ -1,0 +1,3 @@
+## 2026-12-13 02:05 — BOLT prediction for a second eligible brake after recovery
+
+Surprise. All 48 runs detected both pairs but the second stop saw only 0 or 1 mm of progress. This cannot test a genuine second brake. Keep the first results. Add a fixed external push to the simulated body during the final 15 ticks up to the second repeat (+0.018 m/s per tick along the signed initial axis, including rim for rolling). The brake sees only the ordinary measured locator. Expect the second cue to have eligible motion in both signs. Check for added pulses, real rearming and changes relative to a fresh threshold response. Preserve ordinary pilot outside the stop slots.
