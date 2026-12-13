@@ -1,0 +1,3 @@
+## 2026-12-13 00:53 — BOLT traction or rest on the second turn
+
+[Sampled rest comparison](../../cns/echo-commit.json). 65/72 versus 64/72, well short of 95%. All singles retained but fatigue alone cannot explain slick. Test .65 gain on the common wheel drive, keeping the turn unchanged and continuous rest. Slowing the first approach should reduce the stopping distance on slick. Compare with sampled rest at the same gain and previous full drive. Keep lower gain only if at least 69/72 repeats cross, every hungry/fed single sign holds and tired remains under 5 mm. If still tied favor continuous rest. Verify fresh bearings once after selection. No change to the 1.6 s observation.
