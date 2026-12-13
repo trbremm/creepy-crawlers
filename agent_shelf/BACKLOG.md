@@ -4,7 +4,7 @@
 
 ## History and address results
 
-[Crossed histories and visible tapes](../log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md). The earlier printed answer had the larger effect. A correct address reached a reader that always chose 1. Test answer format before changing that sender. The original briefs follow.
+[Crossed histories and visible tapes](../log/2026-12-13/0911-earlier-printed-answers-shift-odds-while-the.md). The earlier printed answer had the larger effect. A correct address reached a reader that always chose 1. With [balanced examples](../log/2026-12-13/0918-inverting-examples-weakens-tape-contrast-even.md), the reader always produced a digit. Correct examples beat inverted ones on head sensitivity but seldom beat empty history. The original briefs follow.
 
 Open the [recorded experiment](../docs/hive/index.html), select 110 and reverse the two examples. The question stays fixed. The forced answer changes. [Replay instructions](information/README.md) · [Evidence and limits](../log/2026-12-13/0850-replaying-the-hive-s-eight-worlds.md)
 
@@ -12,7 +12,11 @@ Open the [recorded experiment](../docs/hive/index.html), select 110 and reverse 
 
 If only assignment order matters, vary which variable the question selects. If the printed order matters independently, test how long that effect survives neutral examples. If the interaction dominates, compare histories with equal numbers of mistakes. If the effect disappears on fresh prompts, keep it as a property of the original transcript. Compare free continuation, digit mass, forced answer and signed log odds separately. An answer preference under a supplied history is a candidate for studying wants or mood. It establishes neither an internal need nor a persistent state. The [first internal swap](../log/2026-12-13/0835-the-oldest-and-newest-examples-pull-in-opposite.md) was comparable to renaming a variable.
 
-## Open comparisons
+## Comparison results
+
+[Edits, joins and equal votes](../log/2026-12-13/0915-same-edited-score-different-cost-to-recover-the.md) cover comparisons 2 through 4. A count and a targeted answer tied after a flip but required different numbers of rechecks. All four ideal joins preserved XOR. Only ordered lookup always supported the next write. The actual split messages were constant. One frozen adder took the right input on every conflict. Try an observable reliability cue before attributing trust.
+
+## Comparison briefs
 
 Choose the first uncertain link. These are proposed tests. Use the [specialist coordinator](../SPECIALIST_COORDINATOR.md) when a domain assumption needs an independent challenge.
 
