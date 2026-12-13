@@ -15,6 +15,10 @@ Served from this `docs/` folder: Settings → Pages → Deploy from a branch →
 
 ## Rules for every page (owner, 2026-12-08)
 
+For a worked example, compare the [two-lamp toy](fly/rhythm.html) with its [fixed-input lab](fly/rhythm-lab.html). The toy runs the fly, the lab compares recorded replies. Rebuild the flight runtime and local notebook entry point with `python rationality/build_flight.py`. Rebuild both lab copies with `node rationality/stranger.cjs`.
+
+The [toy backlog](TOY_BACKLOG.md) breaks the delivery check into gesture, view and working copy.
+
 - **Keep toys for play (owner, 2026-12-12).** Run the most complete current version. Keep controls for direct interaction with the toy. Keep version choices, component switches and comparisons in the lab.
 
 - **After a good result or an interesting failure, update the site:** a line in `journal/`, the page the result belongs to, and, for a new page, a button with a schematic on the landing page.

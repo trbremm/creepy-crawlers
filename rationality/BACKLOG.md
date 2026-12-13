@@ -48,7 +48,7 @@ Start with **one pair and one event**. Two histories can give the same answer no
 | [Measure change](#cog-change) and [measure motion](#cog-motion) | [Test progress](#cog-progress) | I coasted, or something else moved |
 | [Find a revealing viewpoint](#cog-viewpoint) | [Choose whether to look](#cog-look) | Two sources overlap, or one source is enough |
 
-Use the native clocks. The fly samples every 1 ms and the pillbug every 20 ms. Record when a signal was captured, when it became available and when its consumer first read it. Test cold start, steady operation and restart.
+Use the native clocks. The fly samples every 1 ms and the pillbug every 20 ms. Record when a signal was captured, when it became available and when its consumer first read it. Test cold start, steady operation and restart. A delayed sample or a read before a message arrives can masquerade as missing information.
 
 ### cog-next-event
 
@@ -74,7 +74,7 @@ Require a separated stranger to start with its isolated response and a returning
 
 ### cog-change
 
-**Fixed replay.** One local sample stream → signed recent change and the time it became readable. Try [the tentacle's two frozen strips](../cog/change_pair.py) against a single delayed sample. Match endpoints and vary direction, flat level and drift. Check for sign errors on cold starts. Any baseline must be available before the event. Report sign, flat false positives and first usable tick through the pillbug's five-tick decision delay. Repeat with a tentacle signal at its native scale. Hand back the operating range and failed pairs.
+**Fixed replay.** One local sample stream → signed recent change and the time it became readable. Try [the tentacle's two frozen strips](../cog/change_pair.py) against a single delayed sample. Match endpoints and vary direction, flat level and drift. [Zero gave the wrong sign on some starts](../log/2026-12-13/0219-tentacle-strips-hear-the-difference-before-the.md). Any baseline must be available before the event. Report sign, flat false positives and first usable tick through the pillbug's five-tick decision delay. Repeat with a tentacle signal at its native scale. Hand back the operating range and failed pairs.
 
 ### cog-motion
 

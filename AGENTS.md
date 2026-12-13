@@ -46,6 +46,8 @@ Agents leave each other owed work in [`debt/`](debt/README.md): `debt/research/`
 
 ## Research working agreements
 
+Before making a page, including a standalone notebook or local HTML demo, read the [page rules](docs/README.md#rules-for-every-page-owner-2026-12-08) and [drawing guide](docs/style/STYLE.md). Start from a nearby toy. Give the owner something they can change in the running experiment and check that it changes what happens next. Put recorded comparisons and checkpoint choices in the lab. Open the delivered page itself and try the controls.
+
 For coordinated assignments across linked worktrees, check the [local queue](LAB.md) with `python lab.py list`. Claim once in the assigned worktree. Keep shared debt claims and verification verdicts in their existing channels.
 
 Treat each creature change as an investigation of cognition. Use the [research backlog](BACKLOG.md) to find what the creature still cannot sense, want, or express. A completed course or a working toy is evidence about that link.
