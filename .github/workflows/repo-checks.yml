@@ -38,6 +38,8 @@ jobs:
           python -m unittest test_channel test_director test_intent test_triples test_fixed_add test_wiring_choice
       - name: Leaf coverage and finite geometry
         run: python -m unittest agent_shelf.information.test_breadth
+      - name: Hive criticality, growth, primitive frontier and reversal replays
+        run: python -m unittest agent_shelf.information.test_criticality agent_shelf.information.test_growth agent_shelf.information.test_frontier agent_shelf.emergence.test_reversal
       - name: Hive history and message replays
         working-directory: agent_shelf/information
         run: python -m unittest test_crossover test_edits test_format_probe
