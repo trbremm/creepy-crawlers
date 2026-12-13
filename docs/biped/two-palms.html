@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Two hands in turn</title>
+<style>
+body{margin:2vh auto;padding:0 4%;max-width:940px;background:#101d27;color:#f6edd9;font:17px system-ui}
+h1{font-size:clamp(28px,5vw,50px);margin:0}p{color:#b4c7cd;line-height:1.5}
+button,select{cursor:pointer}canvas,input{width:100%;accent-color:#ffb765}button,select{font:inherit;padding:8px;background:#213944;color:inherit;border:1px solid #587381;border-radius:6px;margin:4px}output{white-space:nowrap}
+</style>
+<a href="./#two-palms" style="color:#71d6cd">← Biped experiments</a><h1>Two hands in turn</h1>
+<p>Simulated toddler Â· Moving arm in amber Â· Joint landmarks viewed from the front</p>
+<select aria-label="Movement"><option>Left first Â· 3Â°</option><option>Right first Â· 3Â°</option><option>Left first Â· 4Â° control</option></select>
+<button id="play">Play at half speed</button><button id="first">First lift</button><button id="check">Knee check</button><button id="peak">Second lift</button> <output></output>
+<canvas width="960" height="490"></canvas>
+<input aria-label="Replay time" type="range" min="0" max="700" value="240">
+<p id="reading" aria-live="polite"></p>
+<p><b>Try the knee check.</b> At 4.348 seconds, switch between the two left-first runs. Only the planted shoulder offset during the first landing changed. At 3° the left knee still carries 6.4% of body weight. At 4° it briefly carries none. Both runs end on four supports.</p>
+<p>Seed 6711. The slider samples every 20 ms. The knee check shows an extra physics sample between frames. Across three starts and their mirror images, the 3° setting passed both supported lifts in 6 of 6 runs, the 4° setting in 2 of 6.</p>
+<p>A timed servo drives the two lifts without resetting the body. It reads joint angles and rates. It never sees the load bars.</p>
+<script src="two-palms-data.js"></script>
+<script>
+const el=s=>document.querySelector(s), c=el('canvas').getContext('2d'), t=el('input'), choice=el('select')
+let timer, checking=false
+function draw(){
+ const [p,gap,loads,extra]=checking ? detail[choice.selectedIndex] : runs[choice.selectedIndex][+t.value]
+ el('output').textContent=checking ? '4.348 s' : (t.value/50).toFixed(2)+' s'
+ el('#reading').textContent=checking ? 'Lighter knee region: '+Math.min(loads[2],loads[3]).toFixed(1)+'% of body weight' : ''
+ c.clearRect(0,0,960,490)
+ const xy=([x,y,z])=>[300+660*y,412-660*z]
+ const right=(+t.value>=200)!==(choice.selectedIndex===1);const gold='#ffb765', blue='#71d6cd', pale='#e7e4d7'
+ function line(ids,color,width){
+  c.beginPath()
+  ids.forEach(i=>c.lineTo(...xy(p[i])))
+  c.strokeStyle=color;c.lineWidth=width;c.lineCap=c.lineJoin='round';c.stroke()
+ }
+ c.fillStyle='#45616c';c.fillRect(0,412,600,2)
+ line([9,7,6,5,0,14,15,16,18],blue,17)
+ line([0,1,2,3,4],pale,31)
+ line([10,3,19],pale,19)
+ line([10,11,12,13],right?gold:blue,15)
+ line([19,20,21,22],right?blue:gold,15)
+ c.beginPath();c.arc(...xy(p[4]),40,0,2*Math.PI);c.fillStyle=pale;c.fill()
+ function label(str,x,y,color=pale,size=21){
+  c.fillStyle=color;c.font=size+'px system-ui';c.fillText(str,x,y)
+ }
+ label(right?'Right palm clearance':'Left palm clearance',620,60)
+ label(Math.max(0,gap).toFixed(1)+' mm',620,112,gold,42)
+ label('Load in % of body weight',620,178)
+ loads.forEach((v,i)=>{
+  const y=220+52*i
+  label(['Right palm','Left palm','Right knee region','Left knee region'][i],620,y)
+  label(v.toFixed(1)+'%',865,y)
+  c.fillStyle=i===(right?0:1)?gold:blue;c.fillRect(620,y+9,Math.min(320,v*3.2),7)
+ })
+ if(extra.length)label('Extra floor contact with '+extra.join(', ').replaceAll('_',' '),10,465,gold,18)
+}
+function stop(){clearInterval(timer);timer=null;el('#play').textContent='Play at half speed'}
+el('#play').onclick=()=>{
+ if(timer)return stop()
+ checking=false
+ if(+t.value===+t.max||+t.value===240)t.value=0
+ el('#play').textContent='Pause';draw()
+ timer=setInterval(()=>{t.value=+t.value+1;draw();if(+t.value===+t.max)stop()},40)
+}
+function jump(frame,check=false){stop();checking=check;t.value=frame;draw()}
+el('#peak').onclick=()=>jump(240)
+el('#first').onclick=()=>jump(40)
+el('#check').onclick=()=>jump(217,true)
+t.oninput=()=>jump(t.value)
+choice.onchange=()=>{stop();draw()}
+draw()
+</script>
