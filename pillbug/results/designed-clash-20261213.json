@@ -1,0 +1,4381 @@
+{
+ "sheet": "autobrain/out/pillbug_motor.sheet.json",
+ "designed": [
+  {
+   "want": "turn",
+   "case": 0,
+   "reads": "sign",
+   "interval": [
+    0.05,
+    1
+   ],
+   "value": 0.25,
+   "ok": true
+  },
+  {
+   "want": "turn",
+   "case": 1,
+   "reads": "sign",
+   "interval": [
+    -1,
+    -0.05
+   ],
+   "value": -0.25,
+   "ok": true
+  },
+  {
+   "want": "turn",
+   "case": 2,
+   "reads": "magnitude",
+   "interval": [
+    0.5,
+    1
+   ],
+   "value": 0.968,
+   "ok": true
+  },
+  {
+   "want": "arrive",
+   "case": 0,
+   "reads": "magnitude",
+   "interval": [
+    0,
+    0.1
+   ],
+   "value": 0,
+   "ok": true
+  },
+  {
+   "want": "arrive",
+   "case": 1,
+   "reads": "magnitude",
+   "interval": [
+    0.9,
+    1
+   ],
+   "value": 1,
+   "ok": true
+  },
+  {
+   "want": "keep_off",
+   "case": 0,
+   "reads": "magnitude",
+   "interval": [
+    -2,
+    -1
+   ],
+   "value": -2,
+   "ok": true
+  },
+  {
+   "want": "keep_off",
+   "case": 1,
+   "reads": "magnitude",
+   "interval": [
+    1,
+    2
+   ],
+   "value": 2,
+   "ok": true
+  },
+  {
+   "want": "keep_off",
+   "case": 2,
+   "reads": "magnitude",
+   "interval": [
+    -0.05,
+    0.05
+   ],
+   "value": 0,
+   "ok": true
+  },
+  {
+   "want": "steer_sum",
+   "case": 0,
+   "reads": "magnitude",
+   "interval": [
+    -1,
+    -0.5
+   ],
+   "value": -1,
+   "ok": true
+  },
+  {
+   "want": "gait",
+   "case": 0,
+   "reads": "magnitude",
+   "interval": [
+    0.9,
+    1
+   ],
+   "value": 1,
+   "ok": true
+  },
+  {
+   "want": "gait",
+   "case": 1,
+   "reads": "magnitude",
+   "interval": [
+    0,
+    0.1
+   ],
+   "value": 0.001,
+   "ok": true
+  },
+  {
+   "want": "gait",
+   "case": 2,
+   "reads": "magnitude",
+   "interval": [
+    0,
+    0.1
+   ],
+   "value": 0,
+   "ok": true
+  },
+  {
+   "want": "gait",
+   "case": 3,
+   "reads": "magnitude",
+   "interval": [
+    0,
+    0.1
+   ],
+   "value": 0,
+   "ok": true
+  },
+  {
+   "want": "commit",
+   "case": 0,
+   "reads": "magnitude",
+   "interval": [
+    0.9,
+    1
+   ],
+   "value": 1,
+   "ok": true
+  },
+  {
+   "want": "commit",
+   "case": 1,
+   "reads": "magnitude",
+   "interval": [
+    0,
+    0.1
+   ],
+   "value": 0,
+   "ok": true
+  }
+ ],
+ "cells": [
+  {
+   "seed": 1,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.896,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.87,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": -0.015,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.94,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.149,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.029,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.03,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.801,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.826,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": -0.002,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.975,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.159,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.008,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.008,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.83,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.827,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0.005,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.989,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.166,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.83,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.821,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0.005,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.988,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.165,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.882,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.917,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0.007,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.934,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.151,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.044,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.032,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.861,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.873,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.938,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.191,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.024,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.022,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.847,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.865,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.942,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.191,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.017,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.017,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.846,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.863,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.942,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.191,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.013,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.012,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.758,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.718,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": -0.008,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.969,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.18,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.024,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.028,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.831,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.748,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.989,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.153,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.024,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.017,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.815,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.787,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": -0.001,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.982,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.166,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.006,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -1.817,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 1.792,
+     "ok": true
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.982,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.167,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.012,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.015,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 1,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "hand": [
+  {
+   "seed": 1,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.022,
+     "ok": false
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.892,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.653,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.653,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.813,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.182,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.042,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.01,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.01,
+     "ok": false
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.893,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.653,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.653,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.807,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.186,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.006,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.004,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.002,
+     "ok": false
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.888,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.623,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.623,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.81,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.19,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.005,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.004,
+     "ok": false
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.887,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.616,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.616,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.81,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.19,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.004,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.006,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.044,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.865,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.487,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.487,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.814,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.182,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.017,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.011,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.026,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.867,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.553,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.553,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.823,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.186,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.036,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.008,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.011,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.877,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.576,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.576,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.82,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.203,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.026,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.003,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.008,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.878,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.611,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.611,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.82,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.202,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.025,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.002,
+     "ok": true
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 8,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.013,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.887,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.553,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.553,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.826,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.198,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.005,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.004,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 16,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.006,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.888,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.567,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.567,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.839,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.2,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.003,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.001,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 32,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.002,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.885,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.535,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.535,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.837,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.193,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.005,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "density": 48,
+   "rows": [
+    {
+     "want": "turn",
+     "case": 0,
+     "reads": "sign",
+     "interval": [
+      0.05,
+      1
+     ],
+     "value": 0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 1,
+     "reads": "sign",
+     "interval": [
+      -1,
+      -0.05
+     ],
+     "value": -0.25,
+     "ok": true
+    },
+    {
+     "want": "turn",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0.5,
+      1
+     ],
+     "value": 0.968,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.001,
+     "ok": true
+    },
+    {
+     "want": "arrive",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.885,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -2,
+      -1
+     ],
+     "value": -0.53,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      1,
+      2
+     ],
+     "value": 0.53,
+     "ok": false
+    },
+    {
+     "want": "keep_off",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      -0.05,
+      0.05
+     ],
+     "value": 0,
+     "ok": true
+    },
+    {
+     "want": "steer_sum",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      -1,
+      -0.5
+     ],
+     "value": -1,
+     "ok": true
+    },
+    {
+     "want": "gait",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0.837,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0.194,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 2,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": -0.005,
+     "ok": false
+    },
+    {
+     "want": "gait",
+     "case": 3,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 0,
+     "reads": "magnitude",
+     "interval": [
+      0.9,
+      1
+     ],
+     "value": 0,
+     "ok": false
+    },
+    {
+     "want": "commit",
+     "case": 1,
+     "reads": "magnitude",
+     "interval": [
+      0,
+      0.1
+     ],
+     "value": 0,
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "mutants": [
+  {
+   "name": "turn: sign flipped",
+   "caught": true,
+   "by": [
+    "turn"
+   ]
+  },
+  {
+   "name": "turn: reads only left-right",
+   "caught": true,
+   "by": [
+    "turn"
+   ]
+  },
+  {
+   "name": "keep_off: sides swapped",
+   "caught": true,
+   "by": [
+    "keep_off"
+   ]
+  },
+  {
+   "name": "keep_off: half gain",
+   "caught": false,
+   "by": []
+  },
+  {
+   "name": "keep_off: front whiskers only",
+   "caught": false,
+   "by": []
+  },
+  {
+   "name": "steer_sum: ignores keep_off",
+   "caught": true,
+   "by": [
+    "steer_sum"
+   ]
+  },
+  {
+   "name": "gait: ignores the distance left",
+   "caught": true,
+   "by": [
+    "gait"
+   ]
+  },
+  {
+   "name": "gait: ignores the ground",
+   "caught": true,
+   "by": [
+    "gait"
+   ]
+  },
+  {
+   "name": "gait: reads contact, not the feelers",
+   "caught": true,
+   "by": [
+    "gait"
+   ]
+  },
+  {
+   "name": "gait: inverted",
+   "caught": true,
+   "by": [
+    "gait"
+   ]
+  },
+  {
+   "name": "gait: curl cost forgotten",
+   "caught": true,
+   "by": [
+    "gait"
+   ]
+  },
+  {
+   "name": "commit: no latch",
+   "caught": true,
+   "by": [
+    "commit"
+   ]
+  },
+  {
+   "name": "commit: stuck open",
+   "caught": true,
+   "by": [
+    "commit"
+   ]
+  },
+  {
+   "name": "arrive: inverted",
+   "caught": true,
+   "by": [
+    "arrive"
+   ]
+  },
+  {
+   "name": "arrive: never stops",
+   "caught": true,
+   "by": [
+    "arrive"
+   ]
+  }
+ ]
+}
