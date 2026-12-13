@@ -1,0 +1,5 @@
+## 2026-12-12 23:56 — Can a moving hold outlive its first sucker?
+
+The previous arm keeps its first touch map and weakens every sucker together. Compare it with a live drum field and overlapping transfer. Use the current physical contact along the section to excite the drum inputs. Check a slide both ways, a gap and a different object. Count a confirmed transfer only if the new site receives pressure after the old sucker has switched off. Keep contact, transfer and delivery distinct.
+
+Project actual travel against each preceding muscle pair request, including twist. A driven joint which moves backwards should show more unmet effort than one following the drive. Reverse physical sides and compare the magnitudes. Test the full arm with pressure, motion and movement of the object coupled. I expect some transfers during difficult carries. If the first sucker never releases, the moving skin alone has not solved it. If nearby deliveries suffer, reconsider the coupling. Preserve the earlier pilot data. No general feeding claim.

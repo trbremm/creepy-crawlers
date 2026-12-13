@@ -41,8 +41,8 @@ class Fixture:
         finally:
             self.calls.append("closed")
 
-    def run(self, step, trace):
-        args = SimpleNamespace(seconds=2, heading_zero=0, gain=200)
+    def run(self, step, trace, mode="controller"):
+        args = SimpleNamespace(seconds=2, heading_zero=0, gain=200, mode=mode, motor_limit=30)
         with patch.object(hardware.time, "monotonic", return_value=100.1), patch.object(
             hardware, "take", side_effect=self.packet
         ):
@@ -99,6 +99,43 @@ class HardwareChecks(unittest.TestCase):
         with patch.object(hardware.time, "monotonic", side_effect=[100, 131]), self.assertRaises(TimeoutError):
             hardware.listen(nullcontext(fixture.toy), args, StringIO())
         self.assertEqual(fixture.calls, ["wake", ("accelerometer",), ("disable", "accelerometer")])
+
+    def test_deploy(self):
+        for failure in ("stream", "invalid", "disable"):
+            with self.subTest(failure=failure):
+                f = Fixture([(100, raw(0, 0)), (100.1, raw(1, 2))])
+                del f.toy.drive_control
+                def disable(value):
+                    f.calls.append(("stabilization", value))
+                    if failure == "disable":
+                        raise RuntimeError("failed to disable")
+                f.toy.set_stabilization = disable
+                f.toy.set_raw_motors = lambda *args: f.calls.append(args)
+                def step(sample, frame):
+                    self.assertEqual(sample["attitude"]["yaw"], 0)
+                    self.assertEqual(sample["accelerometer"]["z"], 1)
+                    if frame:
+                        self.assertEqual(sample["command"], dict(left=-30, right=12))
+                        if failure == "invalid":
+                            return hardware.STOP
+                    return dict(left=-40, right=12)
+                error = dict(stream=TimeoutError, invalid=ValueError, disable=RuntimeError)[failure]
+                with self.assertRaises(error):
+                    f.run(step, StringIO(), "deploy")
+                off = (0, 0, 0, 0)
+                expected = ["wake", ("stabilization", 0)]
+                if failure != "disable":
+                    expected += [off, hardware.SENSORS, (2, 30, 1, 12)]
+                    if failure == "stream":
+                        expected.append((2, 30, 1, 12))
+                self.assertEqual(f.calls, expected + [off, "closed"])
+
+    def test_deploy_worker(self):
+        with TemporaryDirectory() as directory:
+            module = Path(directory) / "raw.mjs"
+            module.write_text("export const createController=()=>s=>({left:s.x,right:-s.x});")
+            with hardware.worker(str(module), "deploy") as step:
+                self.assertEqual(step({"x": 13}, 0), {"left": 13, "right": -13})
 
     def test_motion_frame_and_heading(self):
         first = hardware.observation(0, raw(10, 20), [0.2, -0.1], None, hardware.STOP)

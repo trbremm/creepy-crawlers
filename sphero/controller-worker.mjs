@@ -9,13 +9,14 @@ console.info = console.error;
 console.debug = console.error;
 const { createController } = await import(pathToFileURL(resolve(process.argv[2])).href);
 const controller = createController();
+const keys = process.argv[3] === 'deploy' ? ['left', 'right'] : ['speed', 'heading'];
 process.stdout.write('{"ready":true}\n');
 
 for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
   const { sample, frame } = JSON.parse(line);
   const command = await controller(sample, frame);
-  if (!Number.isFinite(command?.speed) || !Number.isFinite(command?.heading)) {
-    throw new TypeError('Expected finite speed and heading');
+  if (!keys.every(key => Number.isFinite(command?.[key]))) {
+    throw new TypeError('Expected finite ' + keys.join(' and '));
   }
-  process.stdout.write(JSON.stringify({ speed: command.speed, heading: command.heading }) + '\n');
+  process.stdout.write(JSON.stringify(Object.fromEntries(keys.map(k => [k, command[k]]))) + '\n');
 }
