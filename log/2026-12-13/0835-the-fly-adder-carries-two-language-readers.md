@@ -1,0 +1,8 @@
+## 2026-12-13 08:35 — The fly adder carries two language readers after one tick
+
+
+[Prediction](0831-prediction-for-the-fly-adder-joining-two-local.md) · [Early read and timing correction](0832-fly-join-reads-the-startup-state-before-the.md) · [Delayed](../../agent_shelf/information/delayed.json) · [Warmed](../../agent_shelf/information/warm.json)
+
+Replayed the pair1 Qwen and single1 Smol facts as two-component arrows into fly.Adders. Three existing sum_avg checkpoints at density 1, placement seeds 71 to 73. The third is a diagnostic checkpoint that missed its original 3x school bar. No training. One step after the write, straight graded arrow RMSE was .0819, .0647, .1274 cold and essentially unchanged after ten zero steps. All three matched the 16 Qwen signs on straight, swapped and double-turn joins, giving 15/16 true facts including the same error for B on 101. One turn with graded inputs and absolute component > .25 detected agreement versus disagreement correctly on 16,16,12 out of 16. Swapping the two sides with one turn gave 15,16,13. Twice reversed restored straight. Frozen adder error matters near the boundary.
+
+Qwen got a larger input magnitude by construction. The exact sum has identical signs. Equal hard strengths leave four exact ties and the warmed frozen adders score 13,13,11 facts. Do not infer learned reliability from simple addition. Next swap the strengths with the questions unchanged to test the louder-input explanation under matched saturation. The sign and magnitude thresholds are diagnostic readouts. This is a fixed replay, not an autonomous creature or a new qualified part.
