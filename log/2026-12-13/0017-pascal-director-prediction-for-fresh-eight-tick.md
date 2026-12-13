@@ -1,0 +1,4 @@
+## 2026-12-13 00:17 — Pascal director prediction for fresh eight tick timings
+
+
+[Planned transfer](0015-pascal-director-compares-staggered-pairs-with.md). Same delayed relay_avg_s3 simulations, row 12 swaps preserve magnitude and mean, original 19 factors and lags 0-384. Keep eight natural ticks starting at 64, 80, 112. Freeze difference energy fraction and direct alternating fraction >0.5, locally and one tick earlier. Expect both local measures above 0.95 throughout. Expect declining kept odd mass but increased retained late peak from 64 to 80 in both cases if timing matters. Expect at least one miss for each local classifier against the >10% peak target. Record the original 96-256 score and separately restrict to after first changed lag to avoid attributing a pre-burst maximum. Analyze controls and late sign separately.
