@@ -31,7 +31,7 @@ claude:ehv4m6. Owner (12-13, 09:58): "For the fish: just interesting to find out
 
 **Where it pays in the creatures.** Merging pays when slow wants travel far to few readers. Examples: drives and moods (hunger, fatigue, fear level) sent from a head to many segments or arms, an octopus's 8 arms × 6 pieces, a long body's tail. It does not pay for fast commands that every joint must follow at once: the fish's steer, the bug's bend wave, the biped's stance timing. Those keep their own line. That split, slow broadcast signals sharing one channel and fast commands on dedicated lines, is also how animals do it: modulators and hormones go everywhere slowly, and motor nerves are point to point. It gives a concrete reason the split exists. Shared wiring is cheap to grow but caps how fast each message can change.
 
-**Rule for the pass (LESSONS L60).** Merge K wants onto one cord only when all of these hold:
+**Rule for the pass (LESSONS L70).** Merge K wants onto one cord only when all of these hold:
 - each want changes slower than the window (≥ 32 ticks here);
 - a clock already runs beside the cord to every reader;
 - the cord part is schooled on waves (K ≤ 8 at 1×–3×, K ≤ 4 at ½×; shelf relays K ≤ 4 and ≤ 2);
