@@ -41,19 +41,15 @@
   {
    "by": [
     {
-     "density": 1,
-     "id": "relay_avg_s2",
-     "kind": "part",
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
      "params": {
-      "chain_slices": 12
-     }
-    }
-   ],
-   "note": "its own cord: joint k reads the relay's arrow x at slice k directly, so no modulate or demodulate ops",
-   "want": "/fish/cord/carry_steer"
-  },
-  {
-   "by": [
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
     {
      "density": 1,
      "id": "relay_avg_s2",
@@ -61,9 +57,53 @@
      "params": {
       "chain_slices": 12
      }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
     }
    ],
-   "note": "its own cord: joint k reads the relay's arrow x at slice k directly, so no modulate or demodulate ops",
+   "note": "its own cord: joint k reads the relay's arrow x at slice k. The relay family was schooled on |x| up to about .48, so v = 1.0 is halved into the cord and doubled out (without the gains carry_vigour case 0 fails: 1.0 arrives as .70 at joint 11; compiler thread 12-13)",
+   "want": "/fish/cord/carry_steer"
+  },
+  {
+   "by": [
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "1/2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "in"
+    },
+    {
+     "density": 1,
+     "id": "relay_avg_s2",
+     "kind": "part",
+     "params": {
+      "chain_slices": 12
+     }
+    },
+    {
+     "kind": "op",
+     "made_of": "hand rule",
+     "op": "gain",
+     "params": {
+      "k": "2"
+     },
+     "retire": "a relay schooled on the want's full range",
+     "where": "out"
+    }
+   ],
+   "note": "its own cord: joint k reads the relay's arrow x at slice k. The relay family was schooled on |x| up to about .48, so v = 1.0 is halved into the cord and doubled out (without the gains carry_vigour case 0 fails: 1.0 arrives as .70 at joint 11; compiler thread 12-13)",
    "want": "/fish/cord/carry_vigour"
   },
   {
